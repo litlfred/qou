@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/build-docs.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/n-table-next-2026-12-07",
+    "sha": "d535df9e21034eac140e863836a63ff07c700027",
+    "pr": "claude/n-table-next-2026-12-07",
+    "run": "48831862231"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/build-docs",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "build-docs",
+      "title": "/build-docs",
+      "description": "Builds the Lean HTML documentation (doc-gen4) locally in the workspace.",
+      "instructionsPath": "skills/local/build-docs.md",
+      "instructionLines": 36,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

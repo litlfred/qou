@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:meson-to-proton-via-borromean</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-meson-to-proton-via-borromean",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:meson-to-proton-via-borromean",
+  "kind": "remark",
+  "title": "Proton formation: three pair productions and the energy scale $\\mathbf{E}_0$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-energy-scale-planck",
+    "papers/quantum-observable-universe/blocks/def-borromean-quark"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-categorical-proton",
+  "tags": [
+    "proton",
+    "baryon-number",
+    "borromean",
+    "energy-scale",
+    "typed-crossings",
+    "beta-decay",
+    "formation-chain",
+    "hecke-algebra",
+    "computational-witness",
+    "pair-production"
+  ],
+  "text": "meson-to-proton-via-borromean.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-meson-to-proton-via-borromean/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:meson-to-proton-via-borromean</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-meson-to-proton-via-borromean</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:meson-to-proton-via-borromean">en/quantum-observable-universe/#rem:meson-to-proton-via-borromean</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Proton formation: three pair productions and the energy scale <code class="language-math math-inline">\mathbf{E}_0</code>.</strong> Baryon number conservation prevents adding a quark to a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-meson">meson</a> to form a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a>. A meson consists of a quark--antiquark pair (<code class="language-math math-inline">q\bar{q}</code>) and carries baryon number <code class="language-math math-inline">B = 0</code>. A single quark carries <code class="language-math math-inline">B = 1/3</code>. Their sum <code class="language-math math-inline">q\bar{q} + q</code> yields <code class="language-math math-inline">B = 1/3</code>. A baryon requires <code class="language-math math-inline">B = 1</code>. Baryon number conservation prevents the antiquark from spontaneously converting into a quark.</p>
+<h2>Meson instability at <code class="language-math math-inline">q_0</code></h2>
+<p>The meson word is the Hopf class <code class="language-math math-inline">\sigma_0^{\pm 2}</code> (<a href="../../../../../en/quantum-observable-universe/#def:categorical-meson">meson</a>), with normal forms</p>
+<pre><code class="language-math math-display">  \mathrm{NF}(\pi^+) = \mathbf{1} + h\,\sigma_0 \approx \mathbf{1} + 0.209\,\sigma_0,
+  \qquad
+  \mathrm{NF}(\pi^-) = (1 + h^2)\,\mathbf{1} - h\,\sigma_0 \approx 1.044\,\mathbf{1} - 0.209\,\sigma_0 ,</code></pre>
+<p>with nets <code class="language-math math-inline">\approx +1.209</code> and <code class="language-math math-inline">\approx +0.835</code>. Only <code class="language-math math-inline">\pi^-</code> has a negative coefficient, so a demand-profile argument does not make both chiralities unstable. The meson's instability is an observed input, not a consequence of the normal form: it is the observed fact that the meson is not confined by a three-component Borromean closure. Observations align with this property. The charged pion decays in <code class="language-math math-inline">\sim 26</code> ns. Borromean topology <code class="language-math math-inline">\mathcal{B}_3</code> confinement provides genuine 3-body binding. This produces the only stable hadronic states, the proton and neutron.</p>
+<h2>Three pair productions yield one proton</h2>
+<p>The proton requires three quarks (<code class="language-math math-inline">\mathfrak{u}\mathfrak{u}\mathfrak{d}</code>) with no antiquarks. Three independent quark--antiquark productions supply these constituents. Colliding colored photons create each <code class="language-math math-inline">q\bar{q}</code> pair:</p>
+<pre><code class="language-math math-display">  \gamma\gamma \xrightarrow{L_+}
+  \mathfrak{u}_1 + \bar{\mathfrak{u}}_1
+  \qquad
+  \gamma\gamma \xrightarrow{L_+}
+  \mathfrak{u}_2 + \bar{\mathfrak{u}}_2
+  \qquad
+  \gamma\gamma \xrightarrow{L_-}
+  \mathfrak{d}_3 + \bar{\mathfrak{d}}_3</code></pre>
+<p>The Borromean braid <code class="language-math math-inline">\mathcal{B}_3 = (\sigma_0\sigma_1^{-1})^3</code> confines three quarks (<code class="language-math math-inline">\mathfrak{u}_1</code>, <code class="language-math math-inline">\mathfrak{u}_2</code>, <code class="language-math math-inline">\mathfrak{d}_3</code>) selected from these six particles:</p>
+<pre><code class="language-math math-display">  \mathfrak{p}
+  = 
+  \mathcal{B}_3(\mathfrak{u}, \mathfrak{u}, \mathfrak{d})</code></pre>
+<p>The three antiquarks (<code class="language-math math-inline">\bar{\mathfrak{u}}_1</code>, <code class="language-math math-inline">\bar{\mathfrak{u}}_2</code>, <code class="language-math math-inline">\bar{\mathfrak{d}}_3</code>) annihilate back to photons or form an antiproton <code class="language-math math-inline">\bar{\mathfrak{p}}</code>. Total baryon number remains conserved: <code class="language-math math-inline">3 \times (1/3 - 1/3) = 0</code> input, <code class="language-math math-inline">1 + (-1) = 0</code> output.</p>
+<h2>Typed crossings: the physical proton and neutron</h2>
+<p>Untyped composition yields <code class="language-math math-inline">\mathrm{net} \approx 1.506</code>. The CODATA <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span> proton net is <code class="language-math math-inline">\approx 0.999</code>. Typed crossings close this gap. Quark flavor determines the crossing eigenvalue in <code class="language-math math-inline">H_3(q)</code>.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Crossing type</th>
+<th align="left">Hecke eigenvalue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code class="language-math math-inline">\mathfrak{u}</code>-<code class="language-math math-inline">\mathfrak{u}</code> (<code class="language-math math-inline">\sigma</code>)</td>
+<td align="left"><code class="language-math math-inline">+q</code></td>
+</tr>
+<tr>
+<td align="left"><code class="language-math math-inline">\mathfrak{d}</code>-<code class="language-math math-inline">\mathfrak{d}</code> (<code class="language-math math-inline">\sigma - h_{\mathrm{A}}\cdot\mathbf{1}</code>)</td>
+<td align="left"><code class="language-math math-inline">-q^{-1}</code></td>
+</tr>
+<tr>
+<td align="left"><code class="language-math math-inline">\mathfrak{u}</code>-<code class="language-math math-inline">\mathfrak{d}</code> (<code class="language-math math-inline">\sigma - \tfrac{1}{2}h_{\mathrm{A}}\cdot\mathbf{1}</code>)</td>
+<td align="left">mixed</td>
+</tr>
+</tbody>
+</table>
+<p>The term <code class="language-math math-inline">h_{\mathrm{A}}</code> equals <code class="language-math math-inline">q - q^{-1}</code>. Down-quark crossings carry a <code class="language-math math-inline">-h_{\mathrm{A}}\cdot\mathbf{1}</code> shift. This shift reduces the net coefficient.</p>
+<p>Typed crossings at <code class="language-math math-inline">q_0 \approx 1.1100</code> produce:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Nucleon</th>
+<th align="left">Quark content</th>
+<th align="right"><code class="language-math math-inline">\mathrm{net}</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Proton <code class="language-math math-inline">\mathfrak{p}</code></td>
+<td align="left"><code class="language-math math-inline">\mathfrak{u}\mathfrak{u}\mathfrak{d}</code></td>
+<td align="right"><code class="language-math math-inline">+0.9991</code></td>
+</tr>
+<tr>
+<td align="left">Neutron <code class="language-math math-inline">\mathfrak{n}</code></td>
+<td align="left"><code class="language-math math-inline">\mathfrak{u}\mathfrak{d}\mathfrak{d}</code></td>
+<td align="right"><code class="language-math math-inline">+0.8108</code></td>
+</tr>
+</tbody>
+</table>
+<h2>The scale <code class="language-math math-inline">\mathfrak{E}_0 = Q / |\Delta\mathrm{net}|</code></h2>
+<p>The normal form coefficients represent dimensionless Laurent polynomials in <code class="language-math math-inline">q</code>. Converting them to physical energies (MeV) requires a single scale <code class="language-math math-inline">\mathfrak{E}_0</code>. The beta decay <code class="language-math math-inline">Q</code>-value fixes this scale.</p>
+<ol>
+<li>
+<p><strong>Linearity.</strong> The normal form computation constitutes a linear map on the 6-dimensional vector space <code class="language-math math-inline">H_3(q)</code>. Therefore, <code class="language-math math-inline">\mathrm{NF}(\mathfrak{n} - \mathfrak{p}) = \mathrm{NF}(\mathfrak{n}) - \mathrm{NF}(\mathfrak{p})</code>. The net difference equals the sum of all coefficient differences:</p>
+<pre><code class="language-math math-display">  \Delta\mathrm{net}
+  = 
+  \mathrm{net}(\mathfrak{n}) - \mathrm{net}(\mathfrak{p})
+  = 
+  0.8108 - 0.9991
+  = 
+  -0.1883.</code></pre>
+</li>
+<li>
+<p><strong>Calibration.</strong> Beta decay <code class="language-math math-inline">\mathfrak{n} \to \mathfrak{p} + e^- + \bar\nu_e</code> releases <code class="language-math math-inline">\mathfrak{Q}_\beta = \mathfrak{m}_{\mathfrak{n}} - \mathfrak{m}_{\mathfrak{p}} - \mathfrak{m}_e \approx 0.782 \text{ MeV}</code>. This supplies the energy equivalent of the dimensionless transition <code class="language-math math-inline">\Delta\mathrm{net}</code>:</p>
+<pre><code class="language-math math-display">  \mathfrak{E}_0
+  = 
+  \frac{\mathfrak{Q}_\beta}{|\Delta\mathrm{net}|}
+  = 
+  \frac{0.782}{0.1883}
+   \approx  4.155 \text{ MeV}.</code></pre>
+</li>
+<li>
+<p><strong>Well-definedness.</strong> The fixed aether parameter <code class="language-math math-inline">q_0</code> determines all normal form coefficients. CODATA 2022 measures <code class="language-math math-inline">\mathfrak{Q}_\beta</code> to <code class="language-math math-inline">\pm 0.6</code> eV precision. Typed crossings mandate the negative sign <code class="language-math math-inline">\Delta\mathrm{net} &#x3C; 0</code>. The extra down quark in <code class="language-math math-inline">[\mathfrak{u}, \mathfrak{d}, \mathfrak{d}]</code> introduces <code class="language-math math-inline">-h_{\mathrm{A}}</code> shifts. These shifts lower the neutron net below the proton net. The ratio remains well-defined.</p>
+</li>
+</ol>
+<p>The parameter <code class="language-math math-inline">\mathfrak{E}_0</code> dictates the energy budget. Each normal form coefficient difference <code class="language-math math-inline">\Delta_i</code> contributes <code class="language-math math-inline">\Delta_i \times \mathfrak{E}_0</code> MeV to the decay energy. The six terms sum exactly to <code class="language-math math-inline">\mathfrak{Q}_\beta</code>.</p>
+<p><strong>Full derivation.</strong>
+Minimum action principles derive the confinement operator <code class="language-math math-inline">\mathcal{B}_3</code>. Nucleon normal forms remain independent of photon polarization. The beta decay channel emerges as the <code class="language-math math-inline">e^- &#x3C; 0</code> coefficient in the confined normal form.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/meson-to-proton-via-borromean.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/meson-to-proton-via-borromean.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:meson-to-proton-via-borromean</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Proton formation: three pair productions and the energy scale $\mathbf{E}_0$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-energy-scale-planck</li><li>papers/quantum-observable-universe/blocks/def-borromean-quark</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-categorical-proton</dd>
+<dt>tags</dt><dd><ul><li>proton</li><li>baryon-number</li><li>borromean</li><li>energy-scale</li><li>typed-crossings</li><li>beta-decay</li><li>formation-chain</li><li>hecke-algebra</li><li>computational-witness</li><li>pair-production</li></ul></dd>
+<dt>text</dt><dd>meson-to-proton-via-borromean.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:spectral-decomposition-qvalue-interpretation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-spectral-decomposition-qvalue-interpretation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:spectral-decomposition-qvalue-interpretation",
+  "kind": "remark",
+  "title": "Torus knots on $\\Sigma_4$ as a self-dual basis: why the $Q$-value decomposition is exact and terminates at degree $2$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue",
+  "tags": [
+    "spectral-decomposition",
+    "q-value",
+    "torus-knots",
+    "hecke-algebra",
+    "beta-decay"
+  ],
+  "text": "spectral-decomposition-qvalue-interpretation.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-spectral-decomposition-qvalue-interpretation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:spectral-decomposition-qvalue-interpretation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-spectral-decomposition-qvalue-interpretation</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:spectral-decomposition-qvalue-interpretation">en/quantum-observable-universe/#rem:spectral-decomposition-qvalue-interpretation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Torus knots on <code class="language-math math-inline">\Sigma_4</code> as a self-dual basis: why the <code class="language-math math-inline">Q</code>-value decomposition is exact and terminates at degree <code class="language-math math-inline">2</code>.</strong> The torus knots embeddable on <code class="language-math math-inline">\Sigma_4</code> form a <strong>complete, self-dual basis</strong> for the regular representation of the Iwahori--Hecke algebra <code class="language-math math-inline">H_n(q)</code>. The <code class="language-math math-inline">Q</code>-value of <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-beta-decay-skein">beta decay</a> is the spectral decomposition of the decay operator in this basis. The decomposition is <strong>exact and finite</strong>. It terminates at degree <code class="language-math math-inline">2</code> because the embeddability bound on <code class="language-math math-inline">\Sigma_4</code> kills all higher jets.</p>
+<h3>The six embeddable torus knots on <code class="language-math math-inline">\Sigma_4</code></h3>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:spectral-decomposition-qvalue-table1-data">Table 1</a>.</p>
+<p>Degree-<code class="language-math math-inline">1</code> knots are already encoded in <code class="language-math math-inline">\mathcal{Q}_{\mathrm{bare}}</code> through distinct vertex weights (<code class="language-math math-inline">\mathfrak{p} {}^i\!\oplus_j \mathfrak{p}</code>, <code class="language-math math-inline">\mathfrak{n} {}^i\!\oplus_j \mathfrak{n}</code>, <code class="language-math math-inline">\mathfrak{p} {}^i\!\oplus_j \mathfrak{n}</code> — inter-particle Hopf links with crossing indices <code class="language-math math-inline">i, j</code>), so <code class="language-math math-inline">F = 1</code> for shells <code class="language-math math-inline">1</code>–<code class="language-math math-inline">4</code>. The active correction comes from degree-<code class="language-math math-inline">2</code> knots only.</p>
+<h3>Jet bundle structure</h3>
+<p>The knot operators form a <strong>jet bundle over the exceptional divisor chain</strong> of <code class="language-math math-inline">\Sigma_g</code>. The jet index is the Gröbner--Shirshov class (the degree in the degree tower) of each torus knot.</p>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:spectral-decomposition-qvalue-table2-data">Table 2</a>.</p>
+<p>The jet decomposition is exact and finite. This finiteness arises not from truncation, but from the finite dimensionality of the regular representation of <code class="language-math math-inline">H_n(q)</code> on <code class="language-math math-inline">\Sigma_g</code>. Completeness follows from the self-duality <code class="language-math math-inline">\tau(r,s) \leftrightarrow \tau(s,r)</code> and the Rosso–Jones expansion. Every irrep of <code class="language-math math-inline">H_n(q)</code> is recoverable from the torus knot invariants. Consequently, the knots form a complete orthogonal basis under the Markov trace inner product.</p>
+<h3>Geometric interpretation</h3>
+<p>Each factor in <code class="language-math math-inline">Q</code> reads geometrically:</p>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:spectral-decomposition-qvalue-table3-data">Table 3</a>.</p>
+<p>The ratio <code class="language-math math-inline">\hbar_q / \ln q = 0.9496</code> is the <strong>discretisation correction</strong>. The exceptional divisors are <code class="language-math math-inline">q</code>-spaced (discrete), not <code class="language-math math-inline">e</code>-spaced (continuous).</p>
+<h3>Shell correction proportions</h3>
+<p>The product <code class="language-math math-inline">\prod F(\tau, N)</code> reduces to two categorically defined proportions for shells <code class="language-math math-inline">\geq 5</code> (<code class="language-math math-inline">N > 28</code>):</p>
+<p><strong>Degree-2 shell factor</strong> (<code class="language-math math-inline">F_{\mathrm{deg2}}</code>).
+For shells at degree <code class="language-math math-inline">2</code> in the torus knot tower, the two embeddable degree-<code class="language-math math-inline">2</code> knots <code class="language-math math-inline">\tau(2,9)</code> and <code class="language-math math-inline">\tau(3,4)</code> contribute a <strong>Rosso--Jones weighted average</strong>:</p>
+<pre><code class="language-math math-display">  F_{\mathrm{deg2}}
+  = \frac{
+      J(\tau(2,9)) \cdot \mathrm{tr}_M(\tau(2,9) \cdot \Delta_\beta)
+    + J(\tau(3,4)) \cdot \mathrm{tr}_M(\tau(3,4) \cdot \Delta_\beta)
+    }{
+      \bigl(J(\tau(2,9)) + J(\tau(3,4))\bigr)
+      \cdot \mathrm{tr}_M(\Delta_\beta)
+    }
+  \approx 3.6844,</code></pre>
+<p>where <code class="language-math math-inline">J(\tau(r,s)) = \sum_{\lambda \vdash r} d_\lambda(q) \cdot \omega_\lambda^s</code> is the Rosso--Jones invariant (the quantum-dimension weighted trace of the full twist on each irrep of <code class="language-math math-inline">H_r(q)</code>), and <code class="language-math math-inline">\Delta_\beta = T_{\mathrm{mix}} - T_{nn}</code> is the beta-decay difference operator. The Rosso--Jones weights are the <a href="../../../../../en/quantum-observable-universe/#prop:rj-canonical-inner-product">canonical inner product on <code class="language-math math-inline">R(H_r(q))</code></a>. Schur orthogonality forces this structure; they assign each degree-<code class="language-math math-inline">2</code> knot its Rosso--Jones invariant <code class="language-math math-inline">J(\tau)</code> with zero fitting freedom.</p>
+<p>At <code class="language-math math-inline">q = q_0</code>, with the <code class="language-math math-inline">\mathfrak{sl}_2</code> quantum dimensions <code class="language-math math-inline">d_\lambda(q) = \prod_{\square}[2+c(\square)]_q/[h(\square)]_q</code> (so <code class="language-math math-inline">d_{(1^3)} = 0</code>), <code class="language-math math-inline">J(\tau(2,9)) \approx 7.3936</code> and <code class="language-math math-inline">J(\tau(3,4)) \approx 16.3851</code>, giving <code class="language-math math-inline">\tau(3,4)</code> approximately <code class="language-math math-inline">2.216\times</code> the weight of <code class="language-math math-inline">\tau(2,9)</code>. With these weights and the Markov traces at <code class="language-math math-inline">z = q^3/(q^2+1)</code> — <code class="language-math math-inline">\mathrm{tr}_M(\tau(2,9)\cdot\Delta_\beta) \approx 0.89764</code>, <code class="language-math math-inline">\mathrm{tr}_M(\tau(3,4)\cdot\Delta_\beta) \approx 0.91725</code>, and <code class="language-math math-inline">\mathrm{tr}_M(\Delta_\beta) \approx 0.24730</code> (for <code class="language-math math-inline">\Delta_\beta = \sigma_0\sigma_1^{-1}</code>) — the displayed ratio evaluates to <code class="language-math math-inline">F_{\mathrm{deg2}} \approx 3.6844 > 1</code>, so it acts as an amplification rather than a suppression.</p>
+<p><strong>Kummer tower decomposition.</strong>
+The two degree-<code class="language-math math-inline">2</code> knots correspond to the prime factorisation of the Euler characteristic <code class="language-math math-inline">|\chi(A)| = 6 = 2 \times 3</code> through the Kummer tower filtration (<a href="../../../../../en/quantum-observable-universe/#rem:kummer-filtration-obstruction">Kummer filtration</a>):</p>
+<ul>
+<li><code class="language-math math-inline">\tau(3,4)</code> has <code class="language-math math-inline">s = 4 = 2^2</code>. This is the <strong><code class="language-math math-inline">\mu_2</code> branch</strong> of the Kummer tower (even/odd parity).</li>
+<li><code class="language-math math-inline">\tau(2,9)</code> has <code class="language-math math-inline">s = 9 = 3^2</code>. This is the <strong><code class="language-math math-inline">\mu_3</code> branch</strong> (threefold symmetry).</li>
+</ul>
+<p>The Chinese Remainder Theorem decomposition <code class="language-math math-inline">\mathbb{Z}/6\mathbb{Z} \cong \mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/3\mathbb{Z}</code> produces exactly these two independent components. The Rosso--Jones weights are the quantum dimensions of the corresponding Kummer components. <code class="language-math math-inline">J(\tau(3,4)) > J(\tau(2,9))</code> because the <code class="language-math math-inline">\mu_2</code> component (parity) possesses a larger quantum dimension in the degree-<code class="language-math math-inline">2</code> representation ring than the <code class="language-math math-inline">\mu_3</code> component (threefold symmetry).</p>
+<p><strong>Pauli exclusion factor</strong> (<code class="language-math math-inline">F_{\mathrm{Pauli}}</code>).
+For magic-number neutron shells (<code class="language-math math-inline">N \in \{2, 8, 20, 28, 50, 82, 126\}</code>), the filled shell projects onto the alternating irrep <code class="language-math math-inline">(1^3)</code> via the Young symmetrizer <code class="language-math math-inline">e_{(1^3)}</code>:</p>
+<pre><code class="language-math math-display">  F_{\mathrm{Pauli}}
+  = \frac{|\mathrm{tr}_{\mathrm{alt}}(\Delta_\beta)|}
+         {|\mathrm{tr}(\Delta_\beta)|}
+  = \frac{|\lambda_{\mathrm{alt}}|}{|\lambda_{\mathrm{sym}}|},</code></pre>
+<p>where <code class="language-math math-inline">\mathrm{tr}_{\mathrm{alt}}</code> evaluates each Hecke word <code class="language-math math-inline">w</code> with eigenvalue <code class="language-math math-inline">(-q^{-1})^{\ell(w)}</code> (alternating channel) and <code class="language-math math-inline">\mathrm{tr}</code> uses <code class="language-math math-inline">q^{\ell(w)}</code> (symmetric channel). This evaluates the ratio of alternating to symmetric eigenvalues of <code class="language-math math-inline">\Delta_\beta</code> in the <code class="language-math math-inline">6 \times 6</code> regular representation of <code class="language-math math-inline">H_3(q)</code>. These character evaluations do not involve the Markov parameter. For <code class="language-math math-inline">\Delta_\beta = \sigma_0\sigma_1^{-1}</code> both characters equal <code class="language-math math-inline">1</code>, so this character ratio equals <code class="language-math math-inline">1</code>, whereas the Markov-trace Pauli quotient in part (iii) of the corollary vanishes identically at <code class="language-math math-inline">z = q^3/(q^2+1)</code> because <code class="language-math math-inline">y_{(1^3)} = 0</code>.</p>
+<p><strong>Combined formula.</strong>
+For a <code class="language-math math-inline">\beta^-</code> decay with the converting neutron in shell degree <code class="language-math math-inline">d</code> and neutron occupation parity <code class="language-math math-inline">p</code>:</p>
+<pre><code class="language-math math-display">  Q
+  = \mathcal{Q}_{\mathrm{bare}}
+    \times F_{\mathrm{deg2}}^{[d \geq 2]}
+    \times F_{\mathrm{Pauli}}^{[N \in \mathrm{magic}]},</code></pre>
+<p>where <code class="language-math math-inline">[\cdot]</code> is the Iverson bracket. At <code class="language-math math-inline">z = q^3/(q^2+1)</code>, <code class="language-math math-inline">F_{\mathrm{deg2}} \approx 3.6844</code> and the Markov-trace Pauli factor vanishes on filled shells (such as <code class="language-math math-inline">{}^{137}\mathrm{Cs}</code> with <code class="language-math math-inline">N = 82</code>).</p>
+<h3>Benchmark <code class="language-math math-inline">Q</code>-values at <code class="language-math math-inline">z = q^3/(q^2+1)</code></h3>
+<p>The bare term and the combined formula, evaluated at the proton-anchored <code class="language-math math-inline">q_0</code> with <code class="language-math math-inline">z = q^3/(q^2+1)</code>, the normalisation <code class="language-math math-inline">|\log_q(P_{\mathrm{dau}}/P_{\mathrm{par}})|\cdot\hbar_q\cdot m_e/3</code> of the corollary, and nucleons ordered protons first (<code class="language-math math-inline">F_{\mathrm{deg2}} \approx 3.6844</code> applied for converting-neutron shells <code class="language-math math-inline">\geq 5</code>; for <code class="language-math math-inline">{}^{137}\mathrm{Cs}</code> at <code class="language-math math-inline">N = 82</code>, the Markov-trace Pauli factor gives <code class="language-math math-inline">0</code>). <code class="language-math math-inline">{}^{3}\mathrm{H}</code> (<code class="language-math math-inline">N = 2</code>) and <code class="language-math math-inline">{}^{14}\mathrm{C}</code> (<code class="language-math math-inline">N = 8</code>) also fill a shell, but lie in shells <code class="language-math math-inline">1</code>–<code class="language-math math-inline">4</code>, where <code class="language-math math-inline">F = 1</code>; read literally, part (iii) of the corollary would give <code class="language-math math-inline">Q = 0</code> for them as well.</p>
+<table>
+<thead>
+<tr>
+<th align="center">Decay</th>
+<th align="center"><code class="language-math math-inline">N</code></th>
+<th align="center">Shell</th>
+<th align="center"><code class="language-math math-inline">\mathcal{Q}_{\mathrm{bare}}</code> (MeV)</th>
+<th align="center">Error</th>
+<th align="center">Combined <code class="language-math math-inline">Q</code> (MeV)</th>
+<th align="center">Error</th>
+<th align="center"><code class="language-math math-inline">Q_{\mathrm{exp}}</code> (MeV)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center"><code class="language-math math-inline">{}^{3}\mathrm{H}</code></td>
+<td align="center"><code class="language-math math-inline">2</code></td>
+<td align="center"><code class="language-math math-inline">1</code></td>
+<td align="center"><code class="language-math math-inline">\approx 0.03675</code></td>
+<td align="center"><code class="language-math math-inline">+97.5\%</code></td>
+<td align="center"><code class="language-math math-inline">\approx 0.03675</code></td>
+<td align="center"><code class="language-math math-inline">+97.5\%</code></td>
+<td align="center"><code class="language-math math-inline">0.01861</code></td>
+</tr>
+<tr>
+<td align="center"><code class="language-math math-inline">{}^{14}\mathrm{C}</code></td>
+<td align="center"><code class="language-math math-inline">8</code></td>
+<td align="center"><code class="language-math math-inline">2</code></td>
+<td align="center"><code class="language-math math-inline">\approx 0.14379</code></td>
+<td align="center"><code class="language-math math-inline">-8.1\%</code></td>
+<td align="center"><code class="language-math math-inline">\approx 0.14379</code></td>
+<td align="center"><code class="language-math math-inline">-8.1\%</code></td>
+<td align="center"><code class="language-math math-inline">0.15648</code></td>
+</tr>
+<tr>
+<td align="center"><code class="language-math math-inline">{}^{60}\mathrm{Co}</code></td>
+<td align="center"><code class="language-math math-inline">33</code></td>
+<td align="center"><code class="language-math math-inline">5</code></td>
+<td align="center"><code class="language-math math-inline">\approx 0.08553</code></td>
+<td align="center"><code class="language-math math-inline">-73.1\%</code></td>
+<td align="center"><code class="language-math math-inline">\approx 0.31514</code></td>
+<td align="center"><code class="language-math math-inline">-1.0\%</code></td>
+<td align="center"><code class="language-math math-inline">0.31817</code></td>
+</tr>
+<tr>
+<td align="center"><code class="language-math math-inline">{}^{90}\mathrm{Sr}</code></td>
+<td align="center"><code class="language-math math-inline">52</code></td>
+<td align="center"><code class="language-math math-inline">6</code></td>
+<td align="center"><code class="language-math math-inline">\approx 0.05482</code></td>
+<td align="center"><code class="language-math math-inline">-90.0\%</code></td>
+<td align="center"><code class="language-math math-inline">\approx 0.20198</code></td>
+<td align="center"><code class="language-math math-inline">-63.0\%</code></td>
+<td align="center"><code class="language-math math-inline">0.54590</code></td>
+</tr>
+<tr>
+<td align="center"><code class="language-math math-inline">{}^{137}\mathrm{Cs}</code></td>
+<td align="center"><code class="language-math math-inline">82</code></td>
+<td align="center"><code class="language-math math-inline">6</code></td>
+<td align="center"><code class="language-math math-inline">\approx 0.15314</code></td>
+<td align="center"><code class="language-math math-inline">-70.2\%</code></td>
+<td align="center"><code class="language-math math-inline">0</code></td>
+<td align="center"><code class="language-math math-inline">-100\%</code></td>
+<td align="center"><code class="language-math math-inline">0.51400</code></td>
+</tr>
+<tr>
+<td align="center"><code class="language-math math-inline">{}^{210}\mathrm{Bi}</code></td>
+<td align="center"><code class="language-math math-inline">127</code></td>
+<td align="center"><code class="language-math math-inline">8</code></td>
+<td align="center"><code class="language-math math-inline">\approx 0.52314</code></td>
+<td align="center"><code class="language-math math-inline">-55.0\%</code></td>
+<td align="center"><code class="language-math math-inline">\approx 1.92747</code></td>
+<td align="center"><code class="language-math math-inline">+65.8\%</code></td>
+<td align="center"><code class="language-math math-inline">1.16270</code></td>
+</tr>
+</tbody>
+</table>
+<p>The bare term misses by <code class="language-math math-inline">8</code>–<code class="language-math math-inline">98\%</code> and the combined formula by <code class="language-math math-inline">1</code>–<code class="language-math math-inline">100\%</code>. The single close entry (<code class="language-math math-inline">{}^{60}\mathrm{Co}</code>) sits among misses of tens of percent on both sides and is not evidence for the formula. The same computation reproduces Table 1 and the values of <code class="language-math math-inline">J</code> and <code class="language-math math-inline">F_{\mathrm{deg2}}</code> above.</p>
+<h3>Error structure</h3>
+<p>Let <code class="language-math math-inline">\varepsilon = \delta q / q \approx 1.2 \times 10^{-8}</code> (CODATA <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span>). The parametric error is <code class="language-math math-inline">O(\varepsilon)</code>, which is negligible. The structural errors are <code class="language-math math-inline">O(1)</code> relative to <code class="language-math math-inline">\varepsilon</code>: at <code class="language-math math-inline">z = q^3/(q^2+1)</code> they are <code class="language-math math-inline">8</code>–<code class="language-math math-inline">98\%</code> for <code class="language-math math-inline">\mathcal{Q}_{\mathrm{bare}}</code> and <code class="language-math math-inline">1</code>–<code class="language-math math-inline">100\%</code> for the combined formula (table above), arising from nucleon ordering in <code class="language-math math-inline">\mathcal{Q}_{\mathrm{bare}}</code>, degree-<code class="language-math math-inline">2</code> Rosso--Jones weighting over two knots, degree-tower truncation, and the vanishing of the <code class="language-math math-inline">(1^3)</code> Pauli branch. Whether the decomposition is complete is a separate claim; these residuals do not test it.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/spectral-decomposition-qvalue-interpretation.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/spectral-decomposition-qvalue-interpretation.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:spectral-decomposition-qvalue-interpretation</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Torus knots on $\Sigma_4$ as a self-dual basis: why the $Q$-value decomposition is exact and terminates at degree $2$</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue</dd>
+<dt>tags</dt><dd><ul><li>spectral-decomposition</li><li>q-value</li><li>torus-knots</li><li>hecke-algebra</li><li>beta-decay</li></ul></dd>
+<dt>text</dt><dd>spectral-decomposition-qvalue-interpretation.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

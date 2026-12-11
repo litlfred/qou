@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/klein1884-ikosaeder/blocks/prose-sec-099",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "kind": "prose",
+  "title": "§ 8. Allgemeines über die von uns auszuführenden Rechnungen.",
+  "pageStart": 208,
+  "pageEnd": 209,
+  "text": "../sections/sec-099-8-allgemeines-über-die-von-uns-auszuführenden-re.md",
+  "derivedFrom": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/klein1884-ikosaeder",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/klein1884-ikosaeder",
+  "provenance": "ingested"
+}

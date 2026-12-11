@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3c43",
+  "dcterms:title": "Seq-3: consolidate A_ω fork findings (both branches -> anchor-invariance prune) into audit doc",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T08:47:43Z",
+  "dcterms:modified": "2026-07-18T08:58:47Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-xhjl/",
+    "dcterms:identifier": "qou-xhjl",
+    "dcterms:title": "Session: 1ppq path reevaluation post-week (faddeev branch)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3c43--seq-3-consolidate-a-%CF%89-fork-findings-both-branches.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5lm6",
+  "dcterms:title": "Rivin math/9907032 utilization + gap-closure workplan",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-15T15:57:49Z",
+  "dcterms:modified": "2026-11-29T16:45:03Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5lm6--rivin-math9907032-utilization-gap-closure-workplan.md"
+  },
+  "dcterms:description": "Derived from the analysis docs/audits/2026-08-15-rivin-9907032-comb-opt-analysis.md. Rivin \"Combinatorial optimization in geometry\" is the foundational LP/network-flow source under the QOU LP/SDP-dual spine + Casson-Rivin angle-structure polytope. Children = the formalizable targets. CLOSABLE-NOW (new content, standard): LP weak-duality, Lemma 1.2, Thm 1.4 uniqueness→qou-krvm(ii). CONDITIONAL: Farkas strong duality, cutset sufficiency. HARD MATHLIB GAP: idvt T2 (Mostow Λ-volume, existing bean qou-idvt/krvm), ck0g general seminormal rep (existing bean qou-im9l)."
+}

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:gqou-multiindex-transfer-and-quantum-pressure-unification</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:gqou-multiindex-transfer-and-quantum-pressure-unification",
+  "kind": "theorem",
+  "title": "$G_{\\mathrm{QOU}}^{\\mathrm{local}}$ multi-index bijection, rank-$4$ transfer-matrix and Kron--Schur completeness, and Madelung quantum-pressure unification across $\\mathcal{O}_{\\mathrm{QOU}}$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-qou-flat-d4-operator-exhaustion",
+    "papers/quantum-observable-universe/blocks/prop-qou-full-tower-uv-and-curved-incompleteness-of-sm27",
+    "papers/quantum-observable-universe/blocks/thm-qou-operator-exhaustion-vs-physics-sm",
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
+    "papers/quantum-observable-universe/blocks/prop-transfer-matrix-identities",
+    "papers/quantum-observable-universe/blocks/prop-kron-reduction",
+    "papers/quantum-observable-universe/blocks/prop-kirchhoff-tellegen-ckm-light-binding",
+    "papers/quantum-observable-universe/blocks/prop-q-tetrahedron-algebra-leonard-hinge-bridge",
+    "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
+    "papers/quantum-observable-universe/blocks/prop-two-port-transfer-channel-calculus",
+    "papers/quantum-observable-universe/blocks/prop-tetrahedral-drift-sweedler-mean-and-euler-operator"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gqou-multiindex-transfer-and-quantum-pressure-unification"
+  ],
+  "cites": [
+    "references/madelung1927",
+    "references/bohm1952",
+    "references/reshetikhin-turaev1990"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "operator-completeness",
+    "transfer-matrix",
+    "kron-reduction",
+    "quantum-pressure",
+    "tellegen-gyrator"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.gqou_multiindex_transfer_and_quantum_pressure_package",
+  "text": "gqou-multiindex-transfer-and-quantum-pressure-unification.md",
+  "leanSource": "gqou-multiindex-transfer-and-quantum-pressure-unification.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:gqou-multiindex-transfer-and-quantum-pressure-unification</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:gqou-multiindex-transfer-and-quantum-pressure-unification">en/quantum-observable-universe/#thm:gqou-multiindex-transfer-and-quantum-pressure-unification</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem</span> <strong><code class="language-math math-inline">G_{\mathrm{QOU}}^{\mathrm{local}}</code> multi-index bijection, rank-<code class="language-math math-inline">4</code> transfer-matrix and Kron--Schur completeness, and Madelung quantum-pressure unification across <code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}</code>.</strong> Let <code class="language-math math-inline">R</code> be a strictly linearly ordered commutative ring equipped with invertible substrate units <code class="language-math math-inline">q, q_{\mathrm{Inv}} \in R</code> satisfying <code class="language-math math-inline">1 &#x3C; q</code> and <code class="language-math math-inline">q \cdot q_{\mathrm{Inv}} = 1</code>. Under the local symmetry factorization <code class="language-math math-inline">G_{\mathrm{QOU}}^{\mathrm{local}} = (S_3 \times S_2) \times W(A_3) \times \mathbb{Z}_2^{\mathrm{bar}}</code> acting on <code class="language-math math-inline">K^5 = W \oplus V</code> (<code class="language-math math-inline">\dim W = 3</code>, <code class="language-math math-inline">\dim V = 2</code>), the simplicial tetrahedral group <code class="language-math math-inline">W(A_3) \cong S_4</code>, and the bar involution <code class="language-math math-inline">q \leftrightarrow q_{\mathrm{Inv}}</code>, the <code class="language-math math-inline">35</code>-class active catalog <code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}^{\mathrm{active}}</code> (Rows 1--35) and open low-energy neutral sector (Row 36) of <a href="../../../../../en/quantum-observable-universe/#thm:qou-operator-exhaustion-vs-physics-sm">the operator-exhaustion comparison theorem</a> satisfy three structural laws:</p>
+<ol>
+<li>
+<p><em><code class="language-math math-inline">G_{\mathrm{QOU}}^{\mathrm{local}}</code> Künneth--Levi multi-index bijection.</em> Across the twelve exterior bidegrees <code class="language-math math-inline">(p, r) \in \{0, 1, 2, 3\} \times \{0, 1, 2\}</code> of <code class="language-math math-inline">\Lambda^p W \otimes \Lambda^r V \subset \Lambda K^5</code>:</p>
+<ul>
+<li>the even-sum condition <code class="language-math math-inline">p + r \equiv 0 \pmod 2</code> selects six Weyl kinetic bidegrees <code class="language-math math-inline">\psi[p, r]</code> for <code class="language-math math-inline">(p, r) \in \{(1, 1), (2, 0), (2, 2), (3, 1), (0, 2), (0, 0)\}</code> (Rows 5--10, <a href="../../../../../en/quantum-observable-universe/#prop:even-strand-generation">even-strand generation</a>);</li>
+<li>non-trivial Levi gauge-factor incidences <code class="language-math math-inline">J[k; p, r]</code> for <code class="language-math math-inline">k \in \{3, 2, 1\}</code> (<code class="language-math math-inline">p \in \{1, 2\}</code> for <code class="language-math math-inline">\mathrm{SU}(3)_{\mathrm{c}}</code>, <code class="language-math math-inline">r = 1</code> for <code class="language-math math-inline">\mathrm{SU}(2)_L</code>, and <code class="language-math math-inline">2p \neq 3r</code> for <code class="language-math math-inline">\mathrm{U}(1)_Y</code>) have cardinalities <code class="language-math math-inline">3</code>, <code class="language-math math-inline">2</code>, and <code class="language-math math-inline">5</code>, summing to <code class="language-math math-inline">3 + 2 + 5 = 10</code> vertices (Rows 11--20);</li>
+<li>even-sum <code class="language-math math-inline">\mathrm{SU}(2)_L</code>-singlet targets <code class="language-math math-inline">Y[p_R, r_R]</code> with <code class="language-math math-inline">r_R \in \{0, 2\}</code> have cardinality <code class="language-math math-inline">4</code> (Rows 24--27), so together with the <code class="language-math math-inline">4</code> Yang--Mills/Pontryagin classes (<code class="language-math math-inline">\mathrm{YM}[1], \mathrm{YM}[2], \mathrm{YM}[3], \mathrm{YM}[3,\theta]</code>, Rows 1--4) and <code class="language-math math-inline">3</code> symmetric <code class="language-math math-inline">(3)</code>-idempotent Higgs classes (<code class="language-math math-inline">H[(3); 0], H[(3); 2], H[(3); 4]</code>, Rows 21--23), the flat single-doublet <code class="language-math math-inline">d \le 4</code> count satisfies <code class="language-math math-inline">4 + 6 + 10 + 3 + 4 = 27</code>;</li>
+<li>extending by the eight active beyond-Standard-Model indices <code class="language-math math-inline">H[(2,1); 0]</code>, <code class="language-math math-inline">H[(2,1); \mathrm{mix}]</code>, <code class="language-math math-inline">K[2; (0,0)]</code>, <code class="language-math math-inline">K[2; (3,2)]</code>, <code class="language-math math-inline">K[3; A_3]</code>, <code class="language-math math-inline">D[2, +; A_3]</code>, <code class="language-math math-inline">D[1, +; h_q]</code>, and <code class="language-math math-inline">D[1, -; \hbar_q]</code> (Rows 28--35, <a href="../../../../../en/quantum-observable-universe/#prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27">full-tower incompleteness</a>) yields an injective <code class="language-math math-inline">35</code>-element multi-index assignment disjoint from the neutral kernel index <code class="language-math math-inline">Z[\ker G_{\mathrm{SM}}]</code> (Row 36).</li>
+</ul>
+</li>
+<li>
+<p><em>Rank-<code class="language-math math-inline">4</code> <code class="language-math math-inline">2 \times 2</code> transfer-matrix completeness, non-abelian Tellegen gyrator generation, Kron--Schur elimination, and balanced writhe.</em> For every two-port step operator <code class="language-math math-inline">M = (m_{11}, m_{12}, m_{21}, m_{22}) \in R^4</code>, define the unfolded propagation backbone <code class="language-math math-inline">U(M) := m_{22}</code>, the <code class="language-math math-inline">2\times</code>-cleared reversible Kirchhoff strand-hop conductance <code class="language-math math-inline">H_{\mathrm{sym}}(M) := m_{12} + m_{21}</code>, the Hecke skein-fold impedance excess <code class="language-math math-inline">Z_{\mathrm{skein}}(M) := m_{11} - m_{22}</code>, and the <code class="language-math math-inline">2\times</code>-cleared non-reciprocal Tellegen gyrator skew <code class="language-math math-inline">G_{\mathrm{skew}}(M) := m_{12} - m_{21}</code> (<a href="../../../../../en/quantum-observable-universe/#prop:transfer-matrix-identities">transfer-matrix identities</a>; <a href="../../../../../en/quantum-observable-universe/#prop:kirchhoff-tellegen-ckm-light-binding">Kirchhoff--Tellegen light binding</a>):</p>
+<ul>
+<li>every <code class="language-math math-inline">M \in R^4</code> reconstructs uniquely via</li>
+</ul>
+</li>
+</ol>
+<pre><code class="language-math math-display">  (2 m_{11},\; 2 m_{12},\; 2 m_{21},\; 2 m_{22})
+  \;=\;
+  \bigl(2\,U(M) + 2\,Z_{\mathrm{skein}}(M),\; H_{\mathrm{sym}}(M) + G_{\mathrm{skew}}(M),\; H_{\mathrm{sym}}(M) - G_{\mathrm{skew}}(M),\; 2\,U(M)\bigr),</code></pre>
+<p>so equality of <code class="language-math math-inline">(U, H_{\mathrm{sym}}, Z_{\mathrm{skein}}, G_{\mathrm{skew}})</code> implies <code class="language-math math-inline">M = N</code> in <code class="language-math math-inline">R^4</code>, leaving zero fifth transfer-matrix channel;</p>
+<ul>
+<li>the canonical single-crossing transfer matrix <code class="language-math math-inline">T(h_q, c, d) := (c h_q + d, c, c, d)</code> with <code class="language-math math-inline">h_q := q - q_{\mathrm{Inv}}</code> satisfies <code class="language-math math-inline">(U, H_{\mathrm{sym}}, Z_{\mathrm{skein}}, G_{\mathrm{skew}})(T(h_q, c, d)) = (d, 2c, c h_q, 0)</code> and <code class="language-math math-inline">T(h_q, 1, 0)\cdot T(h_q, 1, -h_q) = (1, 0, 0, 1)</code>;</li>
+<li>multiplying two symmetric <code class="language-math math-inline">2 \times 2</code> steps <code class="language-math math-inline">M_1 = (a_1, c_1, c_1, d_1)</code> and <code class="language-math math-inline">M_2 = (a_2, c_2, c_2, d_2)</code> yields</li>
+</ul>
+<pre><code class="language-math math-display">  G_{\mathrm{skew}}(M_1 M_2) \;=\; (a_1 - d_1) c_2 \;-\; c_1 (a_2 - d_2),</code></pre>
+<p>so the fourth (Tellegen gyrator) channel is populated whenever consecutive steps carry non-proportional skein impedance (<a href="../../../../../en/quantum-observable-universe/#prop:two-port-transfer-channel-calculus">two-port transfer-channel calculus</a>, Item 1);</p>
+<ul>
+<li>cleared one-vertex <a href="../../../../../en/quantum-observable-universe/#prop:kron-reduction">star--mesh elimination</a> <code class="language-math math-inline">S_{\mathrm{Kron}}(D_{\mathrm{int}}, A_0, b_L, b_R) := D_{\mathrm{int}} A_0 - b_L b_R</code> shifts the boundary coupling by <code class="language-math math-inline">S_{\mathrm{Kron}}(D_{\mathrm{int}}, A_0, b_L, b_R) - D_{\mathrm{int}} A_0 = -b_L b_R</code>, leaves it unchanged (<code class="language-math math-inline">S_{\mathrm{Kron}}(D_{\mathrm{int}}, A_0, 0, 0) = D_{\mathrm{int}} A_0</code>) when <code class="language-math math-inline">b_L = b_R = 0</code>, and induces two-port skew <code class="language-math math-inline">u_2 v_1 - u_1 v_2</code> under chiral three-to-two port elimination; on the amphicheiral figure-eight crossing sequence <code class="language-math math-inline">\varepsilon(4_1) = (1, -1, 1, -1)</code>, net gauge writhe <code class="language-math math-inline">\sum_i \varepsilon_i = 0</code> vanishes while total unsigned crossing complexity <code class="language-math math-inline">\sum_i \lvert\varepsilon_i\rvert = 4 > 0</code> is strictly positive. The reading of these channels as operator rows is <a href="../../../../../en/quantum-observable-universe/#rem:gqou-row-channel-dictionary">the row--channel dictionary</a>.</li>
+</ul>
+<ol start="3">
+<li><em>Unification of Madelung quantum pressure, chiral quantum pressure, quantum-pressure gradient, and <code class="language-math math-inline">q</code>-tetrahedral packing energy.</em> Set <code class="language-math math-inline">\hbar_q := 1 - q_{\mathrm{Inv}}</code> (<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-chiral-quantum-pressure">chiral quantum pressure</a>, Row 35), <code class="language-math math-inline">\overline{\hbar_q} := 1 - q</code>, <code class="language-math math-inline">Q_{\mathrm{bulk}}(q) := 2 - (q + q_{\mathrm{Inv}})</code> (<a href="../../../../../en/quantum-observable-universe/#prop:discrete-quantum-pressure">discrete quantum pressure</a> <span class="cite" data-keys="madelung1927 bohm1952">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/madelung1927/">Madelung 1927</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bohm1952/">Bohm 1952</a>]</span>), <code class="language-math math-inline">h_q := q - q_{\mathrm{Inv}}</code> (<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-pressure-gradient">quantum-pressure gradient</a> factor, Row 34), and <code class="language-math math-inline">S_{\mathrm{cell}}(q) := (q - 1)^2 q_{\mathrm{Inv}}^3</code> (<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-q-tetrahedral-packing-energy"><code class="language-math math-inline">q</code>-tetrahedral packing energy</a>, Row 33). Then in <code class="language-math math-inline">R</code>:</li>
+</ol>
+<pre><code class="language-math math-display">  \hbar_q\,\overline{\hbar_q} \;=\; Q_{\mathrm{bulk}}(q) \;=\; -q\,\hbar_q^2,
+  \qquad
+  q\cdot 1 + q_{\mathrm{Inv}}(-1) \;=\; h_q \;=\; (q + 1)\hbar_q,
+  \qquad
+  -Q_{\mathrm{bulk}}(q)\,q_{\mathrm{Inv}}^2 \;=\; S_{\mathrm{cell}}(q),</code></pre>
+<p>with second logarithmic derivative <code class="language-math math-inline">q\cdot 1 - q_{\mathrm{Inv}}(-1) = q + q_{\mathrm{Inv}}</code> <span class="cite" data-keys="reshetikhin-turaev1990">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/reshetikhin-turaev1990/">Reshetikhin and Turaev 1990</a>]</span>, the integer identity <code class="language-math math-inline">2(-2) + 4 = 0</code> for the exponents of the cleared uniaxial cometric (the cancellation of linear drift over the tetrahedral cell itself is Item 1 of <a href="../../../../../en/quantum-observable-universe/#prop:tetrahedral-drift-sweedler-mean-and-euler-operator">the tetrahedral proposition</a>, and the Euler identities hold as a derivation of <code class="language-math math-inline">R[q, q^{-1}]</code> by its Item 3), and strict sign hierarchy <code class="language-math math-inline">Q_{\mathrm{bulk}}(q) &#x3C; 0</code>, <code class="language-math math-inline">0 &#x3C; \hbar_q</code>, <code class="language-math math-inline">\overline{\hbar_q} &#x3C; 0</code>, <code class="language-math math-inline">0 &#x3C; h_q</code>, and <code class="language-math math-inline">0 &#x3C; S_{\mathrm{cell}}(q)</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/gqou-multiindex-transfer-and-quantum-pressure-unification.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/gqou-multiindex-transfer-and-quantum-pressure-unification.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:gqou-multiindex-transfer-and-quantum-pressure-unification</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>$G_{\mathrm{QOU}}^{\mathrm{local}}$ multi-index bijection, rank-$4$ transfer-matrix and Kron--Schur completeness, and Madelung quantum-pressure unification across $\mathcal{O}_{\mathrm{QOU}}$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-qou-flat-d4-operator-exhaustion</li><li>papers/quantum-observable-universe/blocks/prop-qou-full-tower-uv-and-curved-incompleteness-of-sm27</li><li>papers/quantum-observable-universe/blocks/thm-qou-operator-exhaustion-vs-physics-sm</li><li>papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure</li><li>papers/quantum-observable-universe/blocks/prop-transfer-matrix-identities</li><li>papers/quantum-observable-universe/blocks/prop-kron-reduction</li><li>papers/quantum-observable-universe/blocks/prop-kirchhoff-tellegen-ckm-light-binding</li><li>papers/quantum-observable-universe/blocks/prop-q-tetrahedron-algebra-leonard-hinge-bridge</li><li>papers/quantum-observable-universe/blocks/prop-even-strand-generation</li><li>papers/quantum-observable-universe/blocks/prop-two-port-transfer-channel-calculus</li><li>papers/quantum-observable-universe/blocks/prop-tetrahedral-drift-sweedler-mean-and-euler-operator</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-gqou-multiindex-transfer-and-quantum-pressure-unification</dd>
+<dt>cites</dt><dd><ul><li>references/madelung1927</li><li>references/bohm1952</li><li>references/reshetikhin-turaev1990</li></ul></dd>
+<dt>tags</dt><dd><ul><li>appendix</li><li>standard-model</li><li>operator-completeness</li><li>transfer-matrix</li><li>kron-reduction</li><li>quantum-pressure</li><li>tellegen-gyrator</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.gqou_multiindex_transfer_and_quantum_pressure_package</dd>
+<dt>text</dt><dd>gqou-multiindex-transfer-and-quantum-pressure-unification.md</dd>
+<dt>leanSource</dt><dd>gqou-multiindex-transfer-and-quantum-pressure-unification.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

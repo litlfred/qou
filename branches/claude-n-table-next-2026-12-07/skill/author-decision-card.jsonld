@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/author-decision-card.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/n-table-next-2026-12-07",
+    "sha": "d535df9e21034eac140e863836a63ff07c700027",
+    "pr": "claude/n-table-next-2026-12-07",
+    "run": "48831862231"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/author-decision-card",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "author-decision-card",
+      "title": "Author decision card",
+      "description": "\"Put one decision to the paper's author or editor as a structured card: what is decided, blast radius as links, default if unanswered, a recommendation marked as judgement, and per option what it means, gains, costs, risks and commits to, with every claim labelled Derived / Conditional / Open / Reading / Negative / Measured comparison. A JSON schema (schemas/decision-card/) and a checker (scripts/check-decision-card.py) are part of the skill. Use before every request_decision card, AskUserQuestion, or any ask that hands the owner a choice about the paper.\"",
+      "instructionsPath": "skills/local/author-decision-card.md",
+      "instructionLines": 156,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

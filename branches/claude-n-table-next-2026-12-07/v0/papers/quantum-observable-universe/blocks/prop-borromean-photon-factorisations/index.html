@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:borromean-photon-factorisations</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-borromean-photon-factorisations",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:borromean-photon-factorisations",
+  "kind": "proposition",
+  "title": "Linking neutrality selects the photon factorisation of the Borromean core",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/prop-borromean-two-photon-factorisation"
+  ],
+  "cites": [
+    "references/iwahori1964",
+    "references/kassel2008"
+  ],
+  "tags": [
+    "photon",
+    "borromean",
+    "gamma-gamma",
+    "linking-neutrality",
+    "hecke-algebra"
+  ],
+  "leanRef": "qou:QOU.PhotonNeutralSelection.neutral_selects_corpus",
+  "text": "borromean-photon-factorisations.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-borromean-photon-factorisations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:borromean-photon-factorisations</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-borromean-photon-factorisations</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:borromean-photon-factorisations">en/quantum-observable-universe/#prop:borromean-photon-factorisations</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Linking neutrality selects the photon factorisation of the Borromean core.</strong> <em>Let <code class="language-math math-inline">h = q - q^{-1}</code> with <code class="language-math math-inline">h \ne 0</code> and <code class="language-math math-inline">h^2 + 2 \ne 0</code>, over a domain. Suppose two <a href="../../../../../en/quantum-observable-universe/#def:photon">photons</a> satisfy <code class="language-math math-inline">\gamma(\varphi)\,\gamma(\psi) = V^3</code> with <code class="language-math math-inline">V = \sigma_0\sigma_1^{-1}</code>. Suppose also that, in the formal expansion of <code class="language-math math-inline">\gamma(\varphi)\gamma(\psi)</code> in the group algebra of <code class="language-math math-inline">B_3</code>, the coefficients of the four braid elements <code class="language-math math-inline">\sigma_0</code>, <code class="language-math math-inline">\sigma_1</code>, <code class="language-math math-inline">\sigma_0V</code>, <code class="language-math math-inline">\sigma_1V</code> vanish:</em></p>
+<pre><code class="language-math math-display">  \varphi_0 + \psi_0 + \varphi_{01}\psi_1 = 0,\quad \varphi_1 + \psi_1 = 0,\quad \varphi_0\psi_{01} = 0,\quad \varphi_1\psi_{01} = 0 .</code></pre>
+<p><em>Then <code class="language-math math-inline">\varphi_0 = \varphi_1 = \psi_0 = \psi_1 = 0</code>, and <code class="language-math math-inline">\{\varphi_{01}, \psi_{01}\} = \{qh, -q^{-1}h\}</code>, so the factorisation is the one in <a href="../../../../../en/quantum-observable-universe/#prop:borromean-two-photon-factorisation">the two-photon factorisation</a>.</em></p>
+<p><strong>Proof.</strong> Write the six coordinate equations of <code class="language-math math-inline">\gamma(\varphi)\gamma(\psi) = V^3</code> in the basis <code class="language-math math-inline">T_e, T_0, T_1, T_{01}, T_{10}, T_{010}</code>. If <code class="language-math math-inline">\psi_{01} = 0</code>, a combination of these equations with the four conditions gives <code class="language-math math-inline">h^3(h^2 + 2) = 0</code>, which is excluded. Otherwise the last two conditions give <code class="language-math math-inline">\varphi_0 = \varphi_1 = 0</code>, and then <code class="language-math math-inline">\psi_1 = 0</code> and <code class="language-math math-inline">\psi_0 = 0</code>. Both photons then lie on the line <code class="language-math math-inline">1 + R\,V</code>. Because <code class="language-math math-inline">1, V, V^2</code> are linearly independent and <code class="language-math math-inline">V^3 = 1 + h^2V - h^2V^2</code>, the vertex weights satisfy <code class="language-math math-inline">\varphi_{01} + \psi_{01} = h^2</code> and <code class="language-math math-inline">\varphi_{01}\psi_{01} = -h^2</code>. <code class="language-math math-inline">\square</code></p>
+<p>The four braid elements above are not linking-neutral, while <code class="language-math math-inline">1</code>, <code class="language-math math-inline">V</code> and <code class="language-math math-inline">V^2</code> are. The expansion contains five further non-neutral elements, <code class="language-math math-inline">\sigma_0^2</code>, <code class="language-math math-inline">\sigma_0\sigma_1</code>, <code class="language-math math-inline">\sigma_1\sigma_0</code>, <code class="language-math math-inline">\sigma_1^2</code> and <code class="language-math math-inline">V\sigma_0</code>. Imposing linking neutrality on each term of the expansion sets all nine coefficients to zero, and the four used above already force the conclusion. Under that reading of neutrality the vertex weights <code class="language-math math-inline">qh</code> and <code class="language-math math-inline">-q^{-1}h</code> are derived rather than chosen.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/borromean-photon-factorisations.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/borromean-photon-factorisations.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:borromean-photon-factorisations</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Linking neutrality selects the photon factorisation of the Borromean core</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-photon</li><li>papers/quantum-observable-universe/blocks/prop-borromean-two-photon-factorisation</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/iwahori1964</li><li>references/kassel2008</li></ul></dd>
+<dt>tags</dt><dd><ul><li>photon</li><li>borromean</li><li>gamma-gamma</li><li>linking-neutrality</li><li>hecke-algebra</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.PhotonNeutralSelection.neutral_selects_corpus</dd>
+<dt>text</dt><dd>borromean-photon-factorisations.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

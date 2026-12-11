@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-base-ring-normalisation-constraint",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:base-ring-normalisation-constraint",
+  "kind": "remark",
+  "title": "Which normalisations live in the ground ring",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-commring-constructivist-trust-boundary",
+    "papers/quantum-observable-universe/blocks/prop-q-step-identities"
+  ],
+  "tags": [
+    "ground-ring",
+    "characteristic-p",
+    "normalisation",
+    "markov-trace"
+  ],
+  "leanRef": "qou:QOU.Core.QStepIdentities.zmod13_three_zero",
+  "text": "base-ring-normalisation-constraint.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/qou-model-rulings.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/n-table-next-2026-12-07",
+    "sha": "d535df9e21034eac140e863836a63ff07c700027",
+    "pr": "claude/n-table-next-2026-12-07",
+    "run": "48831862231"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/qou-model-rulings",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "qou-model-rulings",
+      "title": "QOU model rulings: photon, aether, symmetric crystals",
+      "description": "\"Standing owner rulings on what the QOU model's objects are: the photon form (fourth term σ₀σ₁⁻¹), aether and brane terminology, and the symmetric-crystal (KLR / Kashiwara) authoring shortcuts. Read before touching photons, terminology or the Hecke reduction engine.\"",
+      "instructionsPath": "skills/local/qou-model-rulings.md",
+      "instructionLines": 128,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

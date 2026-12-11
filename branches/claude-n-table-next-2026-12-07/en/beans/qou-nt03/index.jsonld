@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nt03",
+  "dcterms:title": "N-table C: Lepton words — the T(2,2g) ladder and the neutrino (N5, N8)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-04T16:00:00Z",
+  "dcterms:modified": "2026-12-04T16:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-nt00/",
+    "dcterms:identifier": "qou-nt00",
+    "dcterms:title": "Milestone: N-table to zero — strangle the named-choice register"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nt03--epic-n-table-lepton-words-ladder-and-neutrino-n5-n8.md"
+  },
+  "dcterms:description": "N5 (absorbs N6, N7): the charged lepton of generation g is the positive T(2,2g) class. N8: neutrino = unknot. Leads: generations = jet levels (#9945) and linking number = generation; derive the ladder from the jet tower. Checked Dec 4: N8 does not follow from N26 (that extension makes the electron one-component, against N5)."
+}

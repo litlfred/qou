@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-uipl",
+  "dcterms:title": "Per-paper Lean overview pages for every ingested library paper (mockup, then staging URL)",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T14:45:00Z",
+  "dcterms:modified": "2026-12-11T14:45:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ufju/",
+    "dcterms:identifier": "qou-ufju",
+    "dcterms:title": "UI and site presentation"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uipl--per-paper-lean-overview-pages-for-every-ingested-l.md"
+  },
+  "dcterms:description": "Owner, 2026-12-11 14:25Z (card tap in project thread \"Plan the UI milestone\"): \"The qou site (all of it)\" on \"Which UI should the UI milestone cover?\". Survey of gh-pages and Actions at 14:30-14:45Z the same day.\n\nOwner, 2026-12-04 11:55-11:57 AM: every ingested paper gets Lean for its results via the ingest skills, plus a per-paper \"this paper's Lean\" overview page, built from paper summaries and the KG snapshot. Fair use only: no full paper text, proper attribution, links back to the source. The owner asked for mockups and staging URLs.\n\ngh-pages has `en/lean/fothleitner2003`, `en/lean/leitner2005`, `en/lean/ugb`; no general per-paper page exists. Done when: a mockup goes to the owner on a card, then one page per library entry renders from the KG (summary, result list, Lean status per result, citation, source link) and has a preview URL."
+}

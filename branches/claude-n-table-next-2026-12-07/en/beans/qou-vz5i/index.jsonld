@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vz5i",
+  "dcterms:title": "Checkpoint 4: Conjecture-Discharge Lean 4 Modules (MurphyLagrange, BorromeanBrunnian, BraneTower/CPT)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-19T12:46:13Z",
+  "dcterms:modified": "2026-11-19T12:46:13Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vz5i--checkpoint-4-conjecture-discharge-lean-4-modules-m.md"
+  },
+  "dcterms:description": "Formalized and wired into `QOU.lean` (`0 sorry`, `0 axiom`):\n- `QOU.MassEndomorphism.MurphyLagrangeCentralIdempotents`\n- `QOU.BraidKnot.BorromeanBrunnianStrandDeletion`\n- `QOU.Nuclear.BraneTowerExponentialDecayAndCPTClosure` (with upgraded 80-dps `computations/c_k_beta_decay_witness.py` & `c-k-beta-decay-bound.witness.json`, `scriptHash: 8a4da07e7001`)."
+}

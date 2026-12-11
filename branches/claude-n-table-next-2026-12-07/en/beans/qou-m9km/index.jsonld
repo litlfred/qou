@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-m9km",
+  "dcterms:title": "EPIC: CKM and PMNS mixing from S3 ⊂ S5 overlaps",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-04T15:55:00Z",
+  "dcterms:modified": "2026-12-04T15:55:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-m9km--epic-ckm-and-pmns-mixing-from-s3-s5-overlaps.md"
+  },
+  "dcterms:description": "Open item from the SM / eightfold-way hub thread \"Run the stability epic on SM and 8-fold gaps\" (Carl, 2026-12-04: \"make sure each is epic under milestone and siblings attacking\").\n\n**Owner thread:** S5 Derive CKM and PMNS mixing.\n\nDerive the CKM/PMNS textures (qou-gen3) from S3 ⊂ S5 overlap structure on the generation ladder of PR #11313. No fitting.\n\n**Related beans:** qou-gen3, qou-x4qm.\n\nRules: no empirical values in formal proofs; no fitting; literature first; axiom / core-definition / master-parameter changes need Carl's own tap. Cross-front map: project file stability-sm-8fold-2026-12-04/gap-map.md."
+}

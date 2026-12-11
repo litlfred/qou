@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rcn7",
+  "dcterms:title": "Compute Borromean 3-body cluster sign+scale (0-fit)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-26T12:47:03Z",
+  "dcterms:modified": "2026-07-26T12:54:07Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rcn7--compute-borromean-3-body-cluster-signscale-0-fit.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/qou-merge-workflow.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/n-table-next-2026-12-07",
+    "sha": "d535df9e21034eac140e863836a63ff07c700027",
+    "pr": "claude/n-table-next-2026-12-07",
+    "run": "48831862231"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/qou-merge-workflow",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "qou-merge-workflow",
+      "title": "QOU branch, PR and merge workflow",
+      "description": "\"How work moves to main in qou: fast merges with one pre-merge gate, rebuilding the site after every merge, sibling-intent coordination, branch naming, combining related work, and the branch + PR rules.\"",
+      "instructionsPath": "skills/local/qou-merge-workflow.md",
+      "instructionLines": 542,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

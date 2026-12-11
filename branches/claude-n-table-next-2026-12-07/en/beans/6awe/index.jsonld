@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "6awe",
+  "dcterms:title": "De-axiomatise the 29 stub formalisations (Tier-2 carriers)",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-06T04:10:20Z",
+  "dcterms:modified": "2026-11-28T21:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-6qbv/",
+    "dcterms:identifier": "qou-6qbv",
+    "dcterms:title": "De-vacuify Lean :True carriers — replace with real statements"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/6awe--epic-de-axiomatise-the-29-stub-formalisations-tier.md"
+  },
+  "dcterms:description": "Tier audit: docs/audits/2026-07-06-stub-formalisation-tier-audit.md. 19/29 are Tier-1 genuine theorems (complete). 10 are Tier-2 conditional carriers whose substantive claim is axiomatised as a structure field; de-axiomatise = derive/cross-wire the field. Children below, ordered by tractability.\n\n\n\nFormer title (before 2026-10-04, when this became a story under a programme epic): EPIC: de-axiomatise the 29 stub formalisations (Tier-2 carriers)\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10088 (`24a6b857af15db6891231dec89dadf9822ad1aeb`)."
+}

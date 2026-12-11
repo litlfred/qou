@@ -1,0 +1,937 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-1504.00792v2",
+  "blocks": [
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 1,
+      "pageEnd": 6,
+      "target": "../sections/sec-000-1-introduction.md",
+      "narrative": null,
+      "content": "An isoradial graph G = (V, E) is a planar embedded graph such that all faces are inscribable\nin a circle of radius 1. In this paper we introduce a one-parameter family of massive Lapla-\ncian operators (∆m(k))k∈[0,1) deﬁned on inﬁnite isoradial graphs, and study its remarkable\nproperties. The massive Laplacian operator ∆ m(k) : CV→ CV involves elliptic functions, it\nis deﬁned by\n(∆m(k)f)(x) =\n∑\ny∼x\nρ(θxy|k)[f(x)−f(y)] +m2(x|k)f(x), (1)\n∗Laboratoire de Probabilit´ es et Mod` eles Al´ eatoires, Universit´ e Pierre et Marie Curie, 4 place\nJussieu, F-75005 Paris. Email: cedric.boutillier@upmc.fr\n†L",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "TheZ-invariant massive Laplacian on isoradial graphs\nC´ edric Boutillier∗ B´ eatrice de Tili` ere† Kilian Raschel‡\nJanuary 17, 2017\nAbstract\nWe introduce a one-parameter family of massive Laplacian operators (∆ m(k))k∈[0,1)\ndeﬁned on isoradial graphs, involving elliptic functions. We prove an explicit formula for\nthe inverse of ∆ m(k), the massive Green function, which has the remarkable property of\nonly depending on the local geometry of the graph, and compute its asymptotics. We\nstudy the corresponding statistical mechanics model of random rooted spanning forests.\nWe prove an explicit local",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Isoradial graphs",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "../sections/sec-001-21-isoradial-graphs.md",
+      "narrative": null,
+      "content": "of the statistical mechanics model of rooted spanning forests. Theorem 34 proves an\nexplicit, local expression for an inﬁnite volume Boltzmann measure involving the Green\nfunction of Theorem 12. Theorem 36 proves an explicit, local expression for the free\nenergy of the model, and Theorem 38 shows a second order phase transition at k = 0\nin the rooted spanning forest model. At k = 0, one recovers the Laplacian considered\nin [Ken02]. We thus provide a proof that the corresponding spanning tree model is\ncritical. Theorem 41 proves that our one-parameter family of massive Laplacian deﬁnes\na one-pa",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Generalities",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "../sections/sec-002-2-generalities.md",
+      "narrative": null,
+      "content": "In this section we review two of the main notions underlying this work: isoradial graphs and\nelliptic functions.\n2.1 Isoradial graphs\nIsoradial graphs, whose name comes from the paper [Ken02], see also [Duf68, Mer01] are\ndeﬁned as follows. A planar graph G = (V, E) is isoradial, if it can be embedded in the plane\nin such a way that all internal faces are inscribable in a circle, with all circles having the\nsame radius, and such that all circumcenters are in the interior of the faces, see Figure 1\n(top left). From now on, when we speak of an isoradial graph G, we mean an isoradial graph\ntogethe",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Diamond graph, angles and train-tracks",
+      "pageStart": 6,
+      "pageEnd": 8,
+      "target": "../sections/sec-003-211-diamond-graph-angles-and-train-tracks.md",
+      "narrative": null,
+      "content": "The diamond graph, denoted G⋄, is constructed from an isoradial graph G and its dual G∗.\nVertices of G⋄ are those of G and those of G∗. A dual vertex of G∗ is joined to all primal\n6\nFigure 1: Top left: piece of an inﬁnite isoradial graph G (in black) with the circumcircles of\nthe faces. Top right: the same piece of inﬁnite graph G with its diamond graph G⋄. Bottom\nleft: the isoradial graph superimposed with its dual graph, whose vertices are the centers\nof the circumcircles. Bottom right: the diamond graph with a few train-tracks pictured as\npaths of the dual graph of G⋄.\nvertices on the bound",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Isoradial graphs as monotone surfaces of the hypercubic lattice",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/sec-004-212-isoradial-graphs-as-monotone-surfaces-of-the.md",
+      "narrative": null,
+      "content": "An isoradial graph G is said to be quasicrystalline if the number 𝓁 of possible directions\n±eiα assigned to edges of its diamond graph G⋄ is ﬁnite; 𝓁 is known as the dimension of the\nisoradial graph. The degree of a vertex of G is at most 2 𝓁, and at a vertex of its diamond\ngraph G⋄, there can be edges with direction ±eiα1,..., ±eiα𝓁. The graph G⋄ can then be\nseen as the projection of a monotone surface in Z𝓁, see [Thu90] for 𝓁 = 3, and also for\nexample [BMS05, BFR08], where the lattice Z𝓁 is spanned by unit vectors e1,...,e 𝓁, i.e., the\nimage by the linear map ej↦→eiαj. Rhombic faces",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Natural operations on isoradial graphs",
+      "pageStart": 8,
+      "pageEnd": 9,
+      "target": "../sections/sec-005-213-natural-operations-on-isoradial-graphs.md",
+      "narrative": null,
+      "content": "Train-track tilting. Recall that a direction±eiα is assigned to every train-track ofG. If we\nslightly change the angleα, so that none of the rhombi of the train-track becomes ﬂat during\nthe deformation, we get a new isoradial embedding of the graphG. The structure of the graph\nhas not changed, however, if quantities are deﬁned through geometric characteristics of the\n8\nisoradial embedding ( e.g., the angles of the rhombi as is the case in this article), then this\noperation provides a continuous one-parameter family of transformations for these quantities.\nThis operation is called train-track t",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Elliptic functions",
+      "pageStart": 9,
+      "pageEnd": 12,
+      "target": "../sections/sec-006-22-elliptic-functions.md",
+      "narrative": null,
+      "content": "This article strongly relies on Jacobi elliptic functions, which we now present. Useful formu-\nlas are given in Appendix A, our reference is the book of Lawden [Law89] and the one of\nAbramowitz and Stegun [AS64].\n9\nElliptic modulus and quarter periods. Letk∈ [0, 1], referred to as the elliptic modulus,\nand let k′ =\n√\n1−k2 be the complementary elliptic modulus. The complete elliptic integral\nof the ﬁrst kind , denoted K = K(k), and the complete elliptic integral of the second kind ,\ndenoted E =E(k), are deﬁned by:\nK =K(k) =\n∫ π/2\n0\n1√\n1−k2 sin2τ\ndτ, E =E(k) =\n∫ π/2\n0\n√\n1−k2 sin2τ dτ.\nThe comple",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Massive Laplacian on isoradial graphs",
+      "pageStart": 12,
+      "pageEnd": 12,
+      "target": "../sections/sec-007-3-massive-laplacian-on-isoradial-graphs.md",
+      "narrative": null,
+      "content": "In Section 3.1, we introduce a one-parameter family (∆ m(k))k∈[0,1) of massive Laplacian op-\nerators deﬁned on an inﬁnite isoradial graph G, involving elliptic functions. We prove that\nthe mass is non-negative and that the conductances and mass are analytic at k = 0. Then, in\nSection 3.2, we show that the equation ∆ m(k)f = 0 satisﬁes 3 -dimensional consistency. Fi-\nnally, in Section 3.3, we introduce the discretek-massive exponential function, which induces\na family of massive harmonic functions. The latter play a key role in the explicit formula for\nthe massive Green function.\nIn the whole o",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Definitions",
+      "pageStart": 12,
+      "pageEnd": 14,
+      "target": "../sections/sec-008-31-definitions.md",
+      "narrative": null,
+      "content": "Deﬁnition 3.1. Suppose that edges of the graph G are assigned positive conductances\n(ρ(e))e∈E and that vertices are assigned (squared) masses (m2(x))x∈V. Then, the massive\nLaplacian operator ∆m : CV→ CV is deﬁned by:\n(∆mf)(x) =\n∑\ny∼x\nρ(xy)[f(x)−f(y)] +m2(x)f(x), (10)\n=d(x)f(x)−\n∑\ny∼x\nρ(xy)f(y),\nwhere d(x) = m2(x) +∑\ny∼xρ(xy). The massive Laplacian operator is represented by an\ninﬁnite matrix, also denoted ∆m, whose rows and columns are indexed by vertices of G, and\n12\nwhose coeﬃcients are given by:\n∀x,y∈ V, ∆m(x,y ) =\n\n\n\n−ρ(xy) if y∼x,\nd(x) if y =x,\n0 otherwise .\nA function f in CV is mas",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Massive harmonic functions and the star-triangle transformation",
+      "pageStart": 14,
+      "pageEnd": 17,
+      "target": "../sections/sec-009-32-massive-harmonic-functions-and-the-star-trian.md",
+      "narrative": null,
+      "content": "Proposition 8 below proves that the equation ∆ m(k)f = 0 satisﬁes 3 -dimensional consis-\ntency [BS08], meaning that massive harmonic functions are compatible under star-triangle\ntransformations of the underlying graph deﬁned in Section 2.1.3.\nLet us denote by GY a ﬁnite or inﬁnite isoradial graph containing a star, and by G∆ the\nisoradial graph obtained from GY by performing a star-triangle transformation. The vertex\nset of GY is the vertex set of G∆ plus x0, see Figure 6.\nProposition 8. • Let f be a function on GY. If f is massive harmonic at x0, then for\nall vertices x of G∆, (∆m(k)\nGY\nf)(x)",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The discrete k-massive exponential function",
+      "pageStart": 17,
+      "pageEnd": 17,
+      "target": "../sections/sec-010-33-the-discrete-k-massive-exponential-function.md",
+      "narrative": null,
+      "content": "In this section we introduce the discrete k-massive exponential function . In Proposition 11,\nwe prove that it deﬁnes a family of massive harmonic functions. This is one of the key facts\nneeded to prove the local formula for the massive Green function of Theorem 12.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Definition",
+      "pageStart": 17,
+      "pageEnd": 18,
+      "target": "../sections/sec-011-331-definition.md",
+      "narrative": null,
+      "content": "Deﬁnition 3.3. The discretek-massive exponential function or simply massive exponential\nfunction, denoted e(·,·)(·|k), is a function from V⋄× V⋄× C to C. Consider a pair of vertices\nx,y of G⋄, and an edge-path x = x1,...,x n = y of the diamond-graph G⋄ from x to y; let\neiαj be the vector corresponding to the edge xjxj+1, see Figure 7. Then e(x,y)(·|k) is deﬁned\ninductively along the edges of the path as follows. For every u∈ C,\ne(xj,xj+1)(u|k) =i\n√\nk′ sc(uαj|k), e(x,y)(u|k) =\nn−1∏\nj=1\ne(xj,xj+1)(u|k), (15)\nwhere uα = u−α\n2 , and recall that αj =αj 2K\nπ .\nNote that whenk = 0, one recovers the d",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Restriction of the domain of definition",
+      "pageStart": 18,
+      "pageEnd": 18,
+      "target": "../sections/sec-012-332-restriction-of-the-domain-of-definition.md",
+      "narrative": null,
+      "content": "Recall from Section 2.2 that the elliptic function sc( ·|k) is doubly-periodic with period 2 K\nand 4iK′. Therefore the parameter u of the massive exponential function e(x,y)(u|k) deﬁned\nin (15) can be seen as living on the torus C/(4KZ + 8iK′Z). However, on this torus, the\nfunction u↦→ sc(uα|k) satisﬁes sc((u + 4iK′)α|k) = sc(uα + 2iK′|k) =− sc(uα|k).\nIf both vertices x and y belong to G, the number of sc factors in the deﬁnition of e(x,y)(u|k)\nis even, implying that e(x,y)(·|k) is an elliptic function with period 4 K and 4iK′. In the\nfollowing, when working with the massive exponential functi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Massive exponential functions are massive harmonic functions",
+      "pageStart": 18,
+      "pageEnd": 19,
+      "target": "../sections/sec-013-333-massive-exponential-functions-are-massive-ha.md",
+      "narrative": null,
+      "content": "The next proposition proves the key property of the discrete massive exponential function,\ni.e., that it deﬁnes a family of massive harmonic functions.\nProposition 11. For everyu∈ T(k), the massive exponential function e(x,y)(u|k) is massive\nharmonic on G in each variable x and y. Namely,\n∀x∈ V, ∆m(k) e(·,x)(u|k) = ∆m(k) e(x,·)(u|k) = 0.\nProof. Let y be a vertex of G. Since ∆ m is symmetric and e(x,y)(u + 2K) = e(y,x)(u), it is\nenough to prove that for every vertex x of G, (∆m e(·,y)(u))(x) = 0. Suppose that x has\ndegree n and denote by x1,...,x n the vertices incident to x, by e1,...,e n and",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Definition",
+      "pageStart": 19,
+      "pageEnd": 19,
+      "target": "../sections/sec-014-41-definition.md",
+      "narrative": null,
+      "content": "of the rhombus vectors, we have for every j\nA(θj)− sc(θj) e(xj,x)(u) = A\n(αj+1−αj\n2\n)\n+k′ sc(θj) sc(uαj+2K) sc(uαj+1+2K)\n= A(uαj+2K)− A(uαj+1+2K), by (61) of Lemma 44. (17)\nBy Section 2.1.1, the angles αj, αj+1 are such that αj+1−αj\n2 =θj. This implies that\n(αn+1 + 2K)− (α1 + 2K) =\nn∑\nj=1\nαj+1−αj = 2\nn∑\nj=1\nθj = 4K.\nWe thus have,uα1+2K =uαn+1+2K + 2K. Summing over j we obtain:\nn∑\nj=1\n[A(θj)− sc(θj) e(xj,x)(u)] =\nn∑\nj=1\n[A(uαj+2K)− A(uαj+1+2K)]\n= A(uαn+1+2K + 2K)− A(uαn+1+2K) = 0,\nwhere in the last equality we have used Equation (62) of Lemma 44 in Appendix A.2.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Massive Green function on isoradial graphs",
+      "pageStart": 19,
+      "pageEnd": 20,
+      "target": "../sections/sec-015-4-massive-green-function-on-isoradial-graphs.md",
+      "narrative": null,
+      "content": "In the whole of this section, we let G be an inﬁnite isoradial graph, and ﬁx an elliptic\nmodulus k∈ (0, 1). We consider the inverse Gm(k) of the massive Laplacian operator ∆ m(k),\nthat is the massive Green function, whose deﬁnition we recall in Section 4.1. In Theorem 12\nof Section 4.2, we prove an explicit local formula for the massive Green function. Then,\nin Theorem 14 of Section 4.3, using a saddle-point analysis, we prove explicit asymptotic\nexponential decay of the Green function.\n4.1 Deﬁnition\nThe space of functions on V with ﬁnite support is endowed with a natural scalar product:\n⟨f,g⟩",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Local formula for the massive Green function",
+      "pageStart": 20,
+      "pageEnd": 24,
+      "target": "../sections/sec-016-42-local-formula-for-the-massive-green-function.md",
+      "narrative": null,
+      "content": "Theorem 12 proves an explicit formula for the massive Green functionGm(k). Notable features\nof this theorem are explained in the introduction and brieﬂy recalled in Remark 13.\nTheorem 12. Let G be an inﬁnite isoradial graph. Then, for every pair of vertices x, y of\nG, the massive Green function Gm(k)(x,y ) has the following explicit expression:\nGm(k)(x,y ) = k′\n4iπ\n∫\nCx,y\ne(x,y)(u|k)du, (18)\nwhere the contour of integration Cx,y is the vertical closed path ϕx,y + [0, 4iK′(k)] on T(k),\nwinding once vertically and directed upwards, and ϕx,y = π\n2Kϕx,y is the angle of the ray R− →xy,\nsee Figure 8",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Asymptotics of the Green function",
+      "pageStart": 24,
+      "pageEnd": 28,
+      "target": "../sections/sec-017-43-asymptotics-of-the-green-function.md",
+      "narrative": null,
+      "content": "In this section, we suppose that the graph G is quasicrystalline and compute asymptotics of\nthe Green function Gm(k)(x,y ) when the graph distance in G⋄ betweenx and y is large.\nUnder the quasicrystalline assumption, the number of directions ±eiα assigned to edges of\nthe diamond graph G⋄ is ﬁnite, and G⋄ can be seen as the projection of a monotone surface\nin Z𝓁, see Section 2.1.2. The distance between two vertices x and y of G, measured as the\nlength of a minimal path, is thus the graph distance between x and y seen as vertices of G⋄.\nIt is also the graph distance in Z𝓁 between the correspon",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The case of periodic isoradial graphs",
+      "pageStart": 28,
+      "pageEnd": 29,
+      "target": "../sections/sec-018-5-the-case-of-periodic-isoradial-graphs.md",
+      "narrative": null,
+      "content": "In this section, we suppose that the isoradial graph G is Z2-periodic, meaning that G is\nembedded in the plane so that it is invariant under translations of Z2. The massive Laplacian\n∆m(k) is a periodic operator. It is described through its Fourier transform ∆m(k)(z,w ), which\nis the massive Laplacian matrix of the toric graph G1 = G/Z2, with modiﬁed edge-weights\non edges crossing a horizontal and vertical cycle. Objects of interest are: the characteristic\npolynomial, P∆m(k)(z,w ), equal to the determinant of the matrix ∆ m(k)(z,w ); the zero locus\nof this polynomial, known as the spectral cur",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Isoradial graphs on the torus and their train-tracks",
+      "pageStart": 29,
+      "pageEnd": 30,
+      "target": "../sections/sec-019-51-isoradial-graphs-on-the-torus-and-their-train.md",
+      "narrative": null,
+      "content": "If G is a Z2-periodic isoradial graph, then the graph G1 = G/Z2 is an isoradial graph em-\nbedded in the torus T. Let G⋄\n1 be the diamond graph of G1. Properties of train-tracks of\nplanar isoradial graphs discussed in Section 2.1.1 have to be adapted to the toroidal case, see\nalso [KS05].\nWe need the notion of intersection form for closed paths on the torus T. Let A and B be\ntwo oriented closed paths on the torus T having a ﬁnite number of intersections. Then A∧B\ndenotes the algebraic number of intersections between A and B, where an intersection is\ncounted positively (resp. negatively) if when",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Quasiperiodic functions, characteristic polynomial",
+      "pageStart": 30,
+      "pageEnd": 33,
+      "target": "../sections/sec-020-52-quasiperiodic-functions-characteristic-polyno.md",
+      "narrative": null,
+      "content": "Deﬁne~γx and~γy to be closed paths on G∗\n1, obtained from γx and γy as follows: replace any\nsequence of steps x∗→ y→ z∗ of dual, primal, dual vertices visited by γx (resp. γy) by a\n30\nγx\nγx\ne\nc\nb\na\ne\nc\ne\nc\nd\nc\nb\na\ne\ne\nd\nγy\ne\nγy\nde\nc\na,b\nab\nc\nd\ne\nFigure 9: Left: a set of non-trivial cycles on the torus with the minimum number of intersec-\ntions. Middle: the diamond graph of an isoradial graph on the torus, whose train-tracks have\nthe same combinatorics as cycles on the left. Right: cyclic ordering of the homology class of\nthe train-tracks and of the corresponding angles, represented on the trig",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-021",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The spectral curve and the amoeba of the massive Laplacian",
+      "pageStart": 33,
+      "pageEnd": 34,
+      "target": "../sections/sec-021-53-the-spectral-curve-and-the-amoeba-of-the-mass.md",
+      "narrative": null,
+      "content": "The zero set of the characteristic polynomial P∆m(k) of the massive Laplacian deﬁnes a curve,\nknown as the spectral curve, denotedCk:\nCk ={(z,w )∈ C2 :P∆m(k)(z,w ) = 0}.\nIn Proposition 21, we show that the spectral curve has geometric genus 1 and in Theorem 25,\nwe prove that it is Harnack. In Theorem 26, we prove that every genus 1 Harnack curve with\n(z,w )↔ (z−1,w−1) symmetry is the spectral curve of the massive Laplacian of a periodic\n33\nisoradial graph, for a certain value of k∈ (0, 1). These two points are reminiscent of what\nhas been done in [KO06] for the correspondence between genus 0 H",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-022",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Explicit parametrization of the spectral curve",
+      "pageStart": 34,
+      "pageEnd": 37,
+      "target": "../sections/sec-022-531-explicit-parametrization-of-the-spectral-cur.md",
+      "narrative": null,
+      "content": "the amoebaAk, see Lemmas 23 and 27. We show that its complement has a single bounded\ncomponent and prove in Proposition 28 that its area is increasing as a function of the elliptic\nmodulus k.\nFigure 11 shows the Newton polygon and the amoeba of the spectral curve of the massive\nLaplacian of the graph depicted in Figure 9, for k2 = 0.8.\n5.3.1 Explicit parametrization of the spectral curve\nForu in the torus T(k), deﬁne\nz(u|k) =\n∏\neiα∈γx\n(\ni\n√\nk′ sc(uα)\n)\n=\n∏\nT train-track in T\n(\ni\n√\nk′ sc(uαT )\n)vT\n,\nw(u|k) =\n∏\neiα∈γy\n(\ni\n√\nk′ sc(uα)\n)\n=\n∏\nT train-track in T\n(\ni\n√\nk′ sc(uαT )\n)−hT\n, (32)\nwhere α",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-023",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Spectral curve of the massive Laplacian and genus 1 Harnack curves",
+      "pageStart": 37,
+      "pageEnd": 38,
+      "target": "../sections/sec-023-532-spectral-curve-of-the-massive-laplacian-and.md",
+      "narrative": null,
+      "content": "A curve deﬁned as the zero set of a 2-variables complex polynomial with real coeﬃcients, is\nsaid to be Harnack if it is maximal, and if only one of its real connected components meets\nthe coordinate axes (including the line at inﬁnity), and the intersections with diﬀerent axes\nlie on disjoint arcs of that component [Vir02]. We now prove that the spectral curve Ck of\nthe massive Laplacian is Harnack and that every symmetric, genus 1 Harnack curve arises in\nthis way.\nTheorem 25. The spectral curveCk of the massive Laplacian ∆m(k) is a Harnack curve.\nProof. The curveCk is maximal, by Lemma 22. To",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-024",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Consequence of the Harnack property on the amoeba",
+      "pageStart": 38,
+      "pageEnd": 40,
+      "target": "../sections/sec-024-533-consequence-of-the-harnack-property-on-the-a.md",
+      "narrative": null,
+      "content": "The spectral curve Ck has genus 1 and is Harnack, so the complement of the amoeba in R2\nhas a unique bounded component, denoted by DAk. Since the characteristic polynomial is\nreciprocal, the amoeba Ak is invariant under central symmetry about the origin. Therefore,\nthe component DAk contains the origin, and corresponds to the integer point (0 , 0) of the\nNewton polygon of the characteristic polynomial P∆m(k), see Figure 11.\nThe Harnack property also implies that the boundary of the amoeba coincides with its real\nlocus [MR01]. Combining this with the explicit parametrization of the real locus o",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-025",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Further properties",
+      "pageStart": 40,
+      "pageEnd": 42,
+      "target": "../sections/sec-025-54-further-properties.md",
+      "narrative": null,
+      "content": "Since the spectral curve Ck has geometric genus 1, the space of holomorphic diﬀerential 1-\nforms onCk has dimension 1. It turns out that we can explicitly compute one of these forms\nfrom the matrix ∆ m(k)(z,w ). Before doing this, we need two lemmas about the dimension\nof the kernel of the matrix ∆ m(k)(z,w ) and the structure of the adjugate matrix, denoted\nQk(z,w ).\nLemma 29. For every (z,w )∈C k, the dimension of the kernel of the matrix ∆m(k)(z,w ) is:\ndim\n[\nker ∆m(k)(z(u),w (u))\n]\n{\n= 1 if (z,w ) is a simple point of Ck,\n> 2 if (z,w ) is a solitary node of Ck.\nMoreover, when (z,w ) is a s",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-026",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Green function on periodic isoradial graphs",
+      "pageStart": 42,
+      "pageEnd": 43,
+      "target": "../sections/sec-026-55-green-function-on-periodic-isoradial-graphs.md",
+      "narrative": null,
+      "content": "When the graph G is periodic, the massive Green function Gm can be expressed as a double\nintegral involving the Fourier transform. Indeed, the matrix ∆m(z,w ) is invertible for generic\nvalues of z and w, and the Green function is obtained as Fourier coeﬃcients of ∆ m(z,w )−1:\nif x and y are two vertices of G1 and (m,n )∈ Z2,\nGm(x + (m,n ),y ) =\n∫∫\n|z|=|w|=1\nz−mw−n(∆m(z,w )−1)x,y\ndz\n2iπz\ndw\n2iπw\n=\n∫∫\n|z|=|w|=1\nz−mw−nQx,y(z,w )\nP∆m(z,w )\ndz\n2iπz\ndw\n2iπw. (36)\nIn Section 5.5.1, we give an alternative proof of the local formula (18) of Theorem 12 for the\nmassive Green functionGm(x,y ), starting fr",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-027",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Recovering the local formula for the massive Green function",
+      "pageStart": 43,
+      "pageEnd": 44,
+      "target": "../sections/sec-027-551-recovering-the-local-formula-for-the-massive.md",
+      "narrative": null,
+      "content": "We now give an alternative proof of the local formula (18) for the massive Green function,\nstarting from the double integral formula (36). We can assume that x+(m,n ) is “below” the\nvertex y, i.e., that n⩽−1, after maybe having to change the boundary of the fundamental\ndomain, and exchanging the axes and their directions.\nWe ﬁrst transform the integral (36) deﬁning Gm(x + (m,n ),y ), by computing at ﬁxed z the\nintegral over w by residues. For a generic value of z on the unit circle S1, the function\nP∆m(z,·) has 2dx distinct non-zero roots, which all have modulus diﬀerent from 1, because\n(0, 0)",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-028",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Recovering asymptotics of the massive Green function",
+      "pageStart": 44,
+      "pageEnd": 45,
+      "target": "../sections/sec-028-552-recovering-asymptotics-of-the-massive-green.md",
+      "narrative": null,
+      "content": "Let x and y be two vertices of the fundamental domain G1, and let ( m,n )∈ Z2. We now\nexplain how to recover the asymptotics formula of Theorem 14. In the periodic case, we can let\nthe vertexx+(m,n ) tend to inﬁnity with an asymptotic direction: forr = (m,n )∈ Z2\\{0, 0},\ndenote byˆr the unit vector in the direction of r, and|r| its norm. The asymptotic regime we\nconsider corresponds to|r|→∞ andˆr→ˆr∗, whereˆr∗ is a ﬁxed direction.\nThe double integral formula (36) is the coeﬃcient ar = am,n of zmwn in the (multivariate)\nseries expansion of the rational fraction Qx,y\nP∆m in a neighborhood of |z|",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-029",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Random rooted spanning forests on isoradial graphs",
+      "pageStart": 45,
+      "pageEnd": 45,
+      "target": "../sections/sec-029-6-random-rooted-spanning-forests-on-isoradial-gr.md",
+      "narrative": null,
+      "content": "In this section we study random rooted spanning forests on isoradial graphs. In Section 6.1\nwe deﬁne the statistical mechanics model of rooted spanning forests. Then, in Section 6.2 we\nprove an explicit, local expression for an inﬁnite volume Boltzmann measure involving the\nGreen function of Theorem 12. In Section 6.3 we show an explicit, local expression for the\nfree energy of the model; we also show a second order phase transition at k = 0 in the rooted\nspanning forest model. At k = 0, one recovers the Laplacian considered in [Ken02], and we\nthus provide a proof that the corresponding spanni",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-030",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Rooted spanning forest model and related spanning trees",
+      "pageStart": 45,
+      "pageEnd": 47,
+      "target": "../sections/sec-030-61-rooted-spanning-forest-model-and-related-span.md",
+      "narrative": null,
+      "content": "Let G = (V, E) be a (not necessarily isoradial) graph. A tree of G is a connected subgraph of\nG containing no cycle. A rooted tree is a tree with a distinguished vertex, known as the root.\nThe root of a generic tree T is denoted xT. A spanning tree is a tree spanning all vertices of\nthe graph.\nA rooted spanning forest of G is a subgraph of G, spanning all vertices of the graph, such\nthat every connected component is a rooted tree. Let F(G) denote the set of rooted spanning\nforests of the graph G.\nAssume that edges of the graph G are assigned positive conductances (ρ(e))e∈E and that\nvertices ar",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-031",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Infinite volume measure",
+      "pageStart": 47,
+      "pageEnd": 48,
+      "target": "../sections/sec-031-62-infinite-volume-measure.md",
+      "narrative": null,
+      "content": "From now on, suppose that G is an inﬁnite isoradial graph, whose faces are covering the whole\nplane, with conductances ρ and masses m2 of Equations (11) and (12), for some k∈ (0, 1).\nIn the next theorem, we prove that the natural inﬁnite volume Gibbs measure on the set\nF(G) of all rooted spanning forests of G is expressed using the impedance transfer matrix Hk\ninvolving the Green function Gm(k) on G of Theorem 12.\nTheorem 34. Letk∈ (0, 1). There exists a unique measure Pk\nforest on rooted spanning forests\nof G such that for any distinct edges e1,...,e j, and any distinct vertices x1,...,x k of",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-032",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Free energy of rooted spanning forests on periodic isoradial graphs",
+      "pageStart": 48,
+      "pageEnd": 54,
+      "target": "../sections/sec-032-63-free-energy-of-rooted-spanning-forests-on-per.md",
+      "narrative": null,
+      "content": "Suppose that the isoradial graph G is Z2-periodic and let ( Gn)n>1 be the natural exhaustion\nby toroidal graphs: Gn = (Vn, En) := G/nZ2. Since conductances and masses only depend\non the elliptic modulus k, we denote by Zk\nforest(Gn) the partition function of rooted spanning\nforests of Gn.\nDeﬁne the free energy of rooted spanning forests , denoted by Fk\nforest, to be minus the expo-\nnential growth rate of the rooted spanning forest partition functions of the graphs Gn.\nFk\nforest =− lim\nn→∞\n1\nn2 logZk\nforest(Gn).\nThen, we obtain the following result.\n48\nTheorem 36. For every k∈ (0, 1), the free",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-033",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Z-invariance of the spanning forest model",
+      "pageStart": 54,
+      "pageEnd": 54,
+      "target": "../sections/sec-033-64-z-invariance-of-the-spanning-forest-model.md",
+      "narrative": null,
+      "content": "Theorem 12 proves an explicit, local expression for the massive Green function of an isoradial\ngraph with the choice of weights (2). From the point of view of statistical mechanics, this\nfeature is expected from models deﬁned on isoradial graphs that are Z-invariant. Although\nalready present in the papers [Ken99, Ons44], the notion of Z-invariance has been fully\ndeveloped by Baxter in the context of the integrable 8-vertex model [Bax78], in connection\nwith the Ising model and theq-Potts model [Bax86], and is directly related to the Yang-Baxter\nequations satisﬁed by the weights of integrable mo",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-034",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Definition",
+      "pageStart": 54,
+      "pageEnd": 55,
+      "target": "../sections/sec-034-641-definition.md",
+      "narrative": null,
+      "content": "spanning forests is indeed Z-invariant.\n6.4.1 Deﬁnition\nLet GY and G∆ be ﬁnite isoradial graphs diﬀering by a star-triangle transformation, as deﬁned\nin Section 2.1.3. For convenience of the reader, we repeat Figure 6, ﬁxing notation for vertices\nand weights around the star/triangle.\nZ-invariance imposes strong relations on the partition functions ofGY and G∆. They are more\neasily expressed using the bijection of Section 6.1: instead of considering the rooted spanning\nforest partition functions of GY and G∆, we take the spanning tree partition functions of Gr\nY\nand Gr\n∆.\n54\nρ(θ1)\nρ(θ2)\nρ(K−θ1)",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-035",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Yang-Baxter equations of rooted spanning forests",
+      "pageStart": 55,
+      "pageEnd": 58,
+      "target": "../sections/sec-035-642-yang-baxter-equations-of-rooted-spanning-for.md",
+      "narrative": null,
+      "content": "Actually, Z(GY|~T) and Z(G∆|~T) only depend on the connection properties of ~T outside of\nthe star-triangle, so that we can partition ~T(G′) according to whether the conﬁguration ~T\nsatisﬁes:\n• R{x1,x2,x3}: vertices x1,x 2,x 3 are connected to r,\n55\n• R{xi,xj}: vertices xi,xj are connected to r, xk is not; i⁄=j⁄=k,{i,j}⊂{ 1, 2, 3},\n• R{xi}: the vertex xi is connected to r, xj,xk are not; i∈{ 1, 2, 3},\n• R∅: none of the vertices x1,x 2,x 3 is connected to r.\nDenote by R any condition above. With a slight abuse of notation, if ~T satisﬁes the condition\nR, we will write Z(GY|R) for Z(GY|~T) and t",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-036",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Z-invariance of the rooted spanning forests model",
+      "pageStart": 58,
+      "pageEnd": 59,
+      "target": "../sections/sec-036-643-z-invariance-of-the-rooted-spanning-forests.md",
+      "narrative": null,
+      "content": "The next theorem proves that, with the choice of conductances and masses of Equations (11)\nand (12), the rooted spanning forest model is Z-invariant.\nTheorem 41. Let k ∈ [0, 1). Suppose that conductances assigned to edges, and masses\nassigned to vertices are given by Equations (11) and (12). Then, the model of rooted spanning\nforests is Z-invariant with constant C(k) =k′ sc(θ1) sc(θ2) sc(θ3).\nRemark 42. We conjecture that the conductances and masses from Equations (11) and (12)\nprovide a complete parametrization of the Yang-Baxter equations of rooted spanning forests.\nRemark 43. In the actual",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-037",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Useful identities involving elliptic functions",
+      "pageStart": 59,
+      "pageEnd": 59,
+      "target": "../sections/sec-037-a-useful-identities-involving-elliptic-functions.md",
+      "narrative": null,
+      "content": "In this section we list required identities satisﬁed by elliptic functions. We also derive prop-\nerties and identities satisﬁed by the functions A and H deﬁned in Section 2.2.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-038",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A.1 Identities for Jacobi elliptic functions",
+      "pageStart": 59,
+      "pageEnd": 60,
+      "target": "../sections/sec-038-a1-identities-for-jacobi-elliptic-functions.md",
+      "narrative": null,
+      "content": "Change of argument. Jacobi elliptic functions satisfy various addition formulas by quarter-\nperiods and half-periods, among which:\nsc(u−K|k) =− 1\nk′ sc(u|k)−1, ([Law89, 2.2.17–2.2.18]) (51)\ndn(u +K|k) =k′ dn(u|k)−1, ([Law89, 2.2.19]) (52)\nsc(u + 2iK′|k) =− sc(u + 2K|k) =− sc(u|k), ([Law89, 2.2.11–2.2.12]) (53)\nsc(u +iK′|k) =idn(u|k)−1, ([Law89, 2.2.17–2.2.18]) (54)\nsn(u−iK′|k) = 1\nk sn(u|k)−1, ([Law89, 2.2.11–2.2.17]). (55)\nJacobi imaginary transformation. These transformations, which are proved in [Law89,\n2.6.12], refer to the substitution of u byiu in the argument of Jacobi elliptic function",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-039",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A.2 Identities for the functions A and H",
+      "pageStart": 60,
+      "pageEnd": 62,
+      "target": "../sections/sec-039-a2-identities-for-the-functions-a-and-h.md",
+      "narrative": null,
+      "content": "Recall the deﬁnition of the function A(·|k), see Equation (8) of Section 2.2,\nA(u|k) = 1\nk′\n(\nDc(u|k) +E−K\nK u\n)\n, where Dc(u|k) =\n∫ u\n0\ndc2(v|k) dv.\nLemma 44. The function A(·|k) is odd and satisﬁes the following identities:\n• A(K−u|k) =−A(u|k) + 1\nk′ ns(u|k) dc(u|k), (60)\n• A(v−u|k) = A(v|k)− A(u|k)−k′ sc(u|k) sc(v|k) sc(v−u|k), (61)\n• A(u + 2K|k) = A(u|k), (62)\n• A(u + 2iK′|k) = A(u|k) + iπ\nk′K, (63)\n• dA\ndu (u|k) = dc2(u|k)\nk′ − K−E\nk′K . (64)\nProof. Consider Jacobi epsilon function E(·|k), see also [Law89, 3.4.25],\n∀u∈ C, E(u|k) =\n∫ u\n0\ndn2(v|k) dv. (65)\nPerforming the change of variable",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-040",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "B Explicit computations of the Green function",
+      "pageStart": 62,
+      "pageEnd": 63,
+      "target": "../sections/sec-040-b-explicit-computations-of-the-green-function.md",
+      "narrative": null,
+      "content": "In this section, we explicitly compute values of the Green function along the diagonal and for\nincident vertices. We use the explicit formula (19) of Theorem 12 and the residue theorem.\nThe second formula for incident vertices uses the symmetry of the Green function. Note that\nit is not immediate that the two formulas (b) and (c) are indeed equal. The ﬁrst is more\nuseful in the proof of Theorem 12, the third is more attractive since it only involves the\nhalf-angle θ.\nLemma 46.\n1. Let x be a vertex of G. Then, the Green function on the diagonal at x is equal to:\nGm(x,x ) = k′K′\nπ . (70)\n2. Let",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-041",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "C Identities for weights of the star-triangle transformation",
+      "pageStart": 63,
+      "pageEnd": 64,
+      "target": "../sections/sec-041-c-identities-for-weights-of-the-star-triangle-tr.md",
+      "narrative": null,
+      "content": "In this section we prove identities for weights involved in the star-triangle transformation,\nused in Sections 3.2 and 6.4. We refer to Figure 6 for notation.\nLemma 47. We have the following identities for weights involved in the star-triangle trans-\nformation:\nk′\n3∏\n𝓁=1\nρ(θ𝓁) =m2(x0) +\n3∑\n𝓁=1\nρ(θ𝓁), (71)\nm′2(xk)−m2(xk) =ρ(θk)−\n∑\n𝓁⁄=k\nρ(K−θ𝓁)−k′ρ(K−θi)ρ(K−θj)ρ(θk). (72)\n63\nProof. Equation (71) is a consequence of (61) and (62) using that θ1 +θ2 +θ3 = 2K. We now\nprove Equation (72). Note that the star-triangle transformation implies thatm′2(xk)−m2(xk)\nonly depends on three angles, that we",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-042",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "D Random walks and rooted spanning forests",
+      "pageStart": 64,
+      "pageEnd": 64,
+      "target": "../sections/sec-042-d-random-walks-and-rooted-spanning-forests.md",
+      "narrative": null,
+      "content": "In this Appendix, we collect some facts about rooted spanning forests, killed random walks\nand their link to network random walks and spanning trees, that are useful for Section 6.\nSuppose for the moment that G is a ﬁnite connected (not necessarily isoradial) graph, with a\nmassive Laplacian ∆m. Equivalently, by Equation (10), G is endowed with positive conduc-\ntances (ρ(e))e∈E and positive masses (m2(x))x∈V. Consider the graph Gr = (Vr, Er) obtained\nfrom G by adding a root vertex r and joining every vertex of G to r, as in Section 6.1. The\ngraph Gr is weighted by the function ρm, see (37).",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-043",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "D.1 Massive harmonicity on G and harmonicity on Gr",
+      "pageStart": 64,
+      "pageEnd": 65,
+      "target": "../sections/sec-043-d1-massive-harmonicity-on-g-and-harmonicity-on-g.md",
+      "narrative": null,
+      "content": "There is a natural (non-massive) Laplacian ∆r on Gr, acting on functionsf deﬁned on vertices\nof Gr:\n∀ x∈ Vr, ∆rf(x) =\n∑\nxy∈Er\nρm(xy)[f(x)−f(y)].\nThen the restriction ∆ (r)\nr of the matrix of ∆ r to vertices of G, obtained by removing the row\nand column corresponding to r, is exactly the matrix ∆ m.\nFunctions on vertices of G are in bijection with functions on vertices of Gr taking value 0 on\nr (by extension/restriction). This bijection is compatible with the Laplacians on G and Gr: if\nf is a function on G and ~f is its extension to Gr such that ~f(r) = 0, then ∆mf = ∆r~f on G.\nThe operator ∆m",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-044",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "D.2 Random walks",
+      "pageStart": 65,
+      "pageEnd": 66,
+      "target": "../sections/sec-044-d2-random-walks.md",
+      "narrative": null,
+      "content": "The network random walk (Yj)j>0 on Gr with initial statex0 is deﬁned byY0 =x0 and jumps\n∀x,y∈ Vr, P x,y = Px0[Yj+1 =y|Yj =x] =\n\n\n\nρm(xy)\nρm(x) if y∼x,\n0 otherwise ,\nwhere\nρm(x) =\n∑\ny∈Vr:y∼x\nρm(xy) =\n\n\n\n∑\ny∈V:y∼x\nρ(xy) +m2(x) if x⁄= r,\n∑\ny∈V\nm2(y) if x = r. (73)\nThe Markov matrix P = (Px,y) is related to the Laplacian ∆ r as follows: if Ar denotes the\ndiagonal matrix whose entries are the diagonal entries of the Laplacian ∆ r, then\nP =I + (Ar)−1∆r. (74)\nThis random walk is positive recurrent. The potential Vr(x,y ) of this random walk is deﬁned\nas the diﬀerence in expectation of the num",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-045",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "D.3 Spanning forests on G and spanning trees on Gr",
+      "pageStart": 66,
+      "pageEnd": 67,
+      "target": "../sections/sec-045-d3-spanning-forests-on-g-and-spanning-trees-on-g.md",
+      "narrative": null,
+      "content": "Recall the deﬁnition of rooted spanning forests onG and spanning trees of Gr from Section 6.1.\nKirchhoﬀ’s matrix-tree theorem [Kir47] states that spanning trees of Gr are counted by the\ndeterminant of ∆(r)\nr , obtained from ∆ r by deleting the row and column corresponding to r:\nTheorem 48 ([Kir47]). The spanning forest partition function of the graph G is equal to:\nZforest(G,ρ,m ) = det ∆(r)\nr .\nUsing the fact stated in Section D.1 that ∆ (r)\nr = ∆m, we exactly obtain Theorem 32.\nThe explicit expression for the Boltzmann measure of spanning trees is due to Burton and\nPemantle [BP93]. Fix an ar",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-046",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "D.4 Killed random walk on infinite graphs and convergence of the Green functions along exhaustions",
+      "pageStart": 67,
+      "pageEnd": 68,
+      "target": "../sections/sec-046-d4-killed-random-walk-on-infinite-graphs-and-con.md",
+      "narrative": null,
+      "content": "functions along exhaustions\nIn this section we deﬁne the killed random walk on an inﬁnite graphG, as well as its associated\npotential and Green function. We then prove (Lemma 50) that the Green functions associated\nto an exhaustion ( Gn)n>1 of G converge pointwise to the Green function of G. Lemma 50 is\nan important preliminary result to Theorem 34.\nIn the case where G is inﬁnite, it is not possible to consider the network random walk (Yj) on\nGr, the graph obtained from G by adding the root r connected to the other vertices, because\nthe degree of r is inﬁnite and the conductances associated to",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1504.00792v2/blocks/prose-sec-047",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "D.5 Laplacian operators and continuous time random processes",
+      "pageStart": 68,
+      "pageEnd": 71,
+      "target": "../sections/sec-047-d5-laplacian-operators-and-continuous-time-rando.md",
+      "narrative": null,
+      "content": "In this section we brieﬂy recall the probabilistic interpretation of the Laplacian ∆m on the in-\nﬁnite graph G (introduced in (10) of Section 3.1). A similar interpretation holds for Laplacian\noperators on other graphs (like on the ﬁnite graphs of Section D.2).\nThe Laplacian ∆m is the generator of a continuous time Markov process (Xt) on G, augmented\nwith an absorbing state (the root r): when at x at time t, the process waits an exponential\ntime (with parameter equal to the diagonal coeﬃcient dx), and then jumps to a neighbor of\nx with probability (78). For the same reasons as for ( Xj) and un",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

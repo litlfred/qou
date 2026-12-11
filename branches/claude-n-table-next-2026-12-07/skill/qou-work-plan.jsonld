@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/qou-work-plan.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/n-table-next-2026-12-07",
+    "sha": "d535df9e21034eac140e863836a63ff07c700027",
+    "pr": "claude/n-table-next-2026-12-07",
+    "run": "48831862231"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/qou-work-plan",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "qou-work-plan",
+      "title": "QOU work-plan policy (beans)",
+      "description": "\"Beans are the tracker and GitHub issues are intake only: the branch-mounted beans store, priorities, claiming, and closing rules for qou.\"",
+      "instructionsPath": "skills/local/qou-work-plan.md",
+      "instructionLines": 597,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

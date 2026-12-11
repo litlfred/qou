@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:graded-baer-star-Hq</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-graded-baer-star-Hq",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:graded-baer-star-Hq",
+  "kind": "conjecture",
+  "title": "Graded Baer-* on $\\mathcal{H}_q$ across the depth filtration",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether",
+    "papers/quantum-observable-universe/blocks/conj-gb-depth-period-correspondence",
+    "papers/quantum-observable-universe/blocks/prop-hecke-baer-star-generic"
+  ],
+  "cites": [
+    "references/bloch2000",
+    "references/kontsevich1995"
+  ],
+  "tags": [
+    "tier:S",
+    "graded-baer-star",
+    "graded-mikusinski",
+    "depth-filtration",
+    "explicit-witnesses",
+    "bar-involution",
+    "open-problem"
+  ],
+  "leanRef": "qou:BraidKnotOctonion.GradedBaerStarHq",
+  "text": "graded-baer-star-Hq.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-graded-baer-star-Hq/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>conj:graded-baer-star-Hq</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-graded-baer-star-Hq</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:graded-baer-star-Hq">en/quantum-observable-universe/#conj:graded-baer-star-Hq</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture</span> <em><em>Graded Baer-</em> on <code class="language-math math-inline">\mathcal{H}_q</code> across the depth filtration.</em>* <em>Let <code class="language-math math-inline">\mathcal{H}_q</code> be the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> convolution Hopf algebra (<a href="../../../../../en/quantum-observable-universe/#def:frobenius-hopf-aether">Frobenius–Hopf aether</a>), filtered by iterated-integral depth:</em></p>
+<pre><code class="language-math math-display">  G^{(0)}(\mathcal{H}_q) \;\subseteq\; G^{(1)}(\mathcal{H}_q)
+  \;\subseteq\; G^{(2)}(\mathcal{H}_q) \;\subseteq\; \cdots.</code></pre>
+<p><em>Each filtration piece <code class="language-math math-inline">G^{(n)}(\mathcal{H}_q)</code> is a Baer-</em>-ring under the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-bar-involution">bar involution</a>, and the inclusions <code class="language-math math-inline">G^{(n)} \hookrightarrow G^{(n+1)}</code> are <strong>Baer-*-morphisms</strong>: they send projections to projections and preserve the annihilator-generation property. Equivalently, <code class="language-math math-inline">\mathcal{H}_q</code> admits a system of orthogonal projections <code class="language-math math-inline">\{p_n^{(i)}\}_{n,i}</code> indexed by depth <code class="language-math math-inline">n</code> and intra-depth label <code class="language-math math-inline">i</code>, with*</p>
+<ul>
+<li><em>each <code class="language-math math-inline">p_n^{(i)}</code> self-adjoint under <code class="language-math math-inline">* \colon q \mapsto q^{-1}</code>,</em></li>
+<li><em><code class="language-math math-inline">p_n^{(i)} p_m^{(j)} = 0</code> when <code class="language-math math-inline">(n, i) \neq (m, j)</code>,</em></li>
+<li><em><code class="language-math math-inline">\sum_{i} p_n^{(i)} \cdot \mathrm{id}_{G^{(n)}} = \mathrm{id}_{G^{(n)}}</code>.</em></li>
+</ul>
+<h3>Structural justification</h3>
+<p>Three free consequences follow if discharged:</p>
+<ol>
+<li><strong>Explicit Goncharov-period witnesses.</strong> Each projection <code class="language-math math-inline">p_n^{(i)} \cdot \mathrm{Li}_n^q(z)</code> under <code class="language-math math-inline">\tau_{\mathrm{arch}}</code> generates a specific element of <code class="language-math math-inline">\mathcal{P}_n / \mathcal{P}_{n-1}</code>.</li>
+<li><strong>Graded Mikusiński localisation.</strong> The field-of-fractions tower <code class="language-math math-inline">\mathcal{M}_q^{(n)}</code> inherits a graded Baer-* structure.</li>
+<li><strong>Bar-involution-equivariant period theory.</strong> Self-adjoint <code class="language-math math-inline">p_n^{(i)}</code> generate real periods; bar-swapped pairs generate chirality-twisted periods.</li>
+</ol>
+<h3>Reduction to known structure</h3>
+<p>At depth 0: Baer-* is trivial, <code class="language-math math-inline">G^{(0)}</code> is a field. At depth 1: corresponds to the linear independence of logarithms of multiplicatively independent algebraics (Baker). At depth 2: reduces to the Hecke algebra Baer-* result (<a href="../../../../../en/quantum-observable-universe/#prop:hecke-baer-star-generic">Iwahori--Hecke algebra <code class="language-math math-inline">H_n(q)</code> is a Baer-*-ring at generic <code class="language-math math-inline">q</code></a>). At depth <code class="language-math math-inline">\geq 3</code>: open.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/stochastic-mechanics/graded-baer-star-Hq.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/stochastic-mechanics/graded-baer-star-Hq.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>conj:graded-baer-star-Hq</dd>
+<dt>kind</dt><dd>conjecture</dd>
+<dt>title</dt><dd>Graded Baer-* on $\mathcal{H}_q$ across the depth filtration</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether</li><li>papers/quantum-observable-universe/blocks/conj-gb-depth-period-correspondence</li><li>papers/quantum-observable-universe/blocks/prop-hecke-baer-star-generic</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/bloch2000</li><li>references/kontsevich1995</li></ul></dd>
+<dt>tags</dt><dd><ul><li>tier:S</li><li>graded-baer-star</li><li>graded-mikusinski</li><li>depth-filtration</li><li>explicit-witnesses</li><li>bar-involution</li><li>open-problem</li></ul></dd>
+<dt>leanRef</dt><dd>qou:BraidKnotOctonion.GradedBaerStarHq</dd>
+<dt>text</dt><dd>graded-baer-star-Hq.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

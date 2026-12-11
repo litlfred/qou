@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:li11-depth-reduction</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-li11-depth-reduction",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:li11-depth-reduction",
+  "kind": "proof",
+  "title": "Proof of the symbol-level Li_{1,1} reduction",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-li11-depth-reduction"
+  ],
+  "text": "li11-depth-reduction-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-li11-depth-reduction/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:li11-depth-reduction</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-li11-depth-reduction</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:li11-depth-reduction">en/quantum-observable-universe/#prf:li11-depth-reduction</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the symbol-level Li_{1,1} reduction.</strong> There are two steps: read off the symbol of <code class="language-math math-inline">\mathrm{Li}_{1,1}</code>, then check that the three dilogarithm symbols add up to it.</p>
+<p><em>The symbol of <code class="language-math math-inline">\mathrm{Li}_{1,1}</code>.</em> Differentiate the series term by term. In <code class="language-math math-inline">y</code>, <code class="language-math math-inline">y\,\partial_y \mathrm{Li}_{1,1} = \sum_n y^n \sum_{m&#x3C;n} x^m/m = \frac{y}{1-y}\bigl(-\log(1-xy)\bigr)</code>. In <code class="language-math math-inline">x</code>, <code class="language-math math-inline">x\,\partial_x \mathrm{Li}_{1,1} = \sum_n \frac{y^n}{n}\cdot\frac{x - x^n}{1-x}</code>. Rewriting both in logarithmic differentials gives</p>
+<pre><code class="language-math math-display">  d\,\mathrm{Li}_{1,1} = \log(1-y)\,d\log(1-x) + \log(1-xy)\bigl(d\log x - d\log(1-x)\bigr) + \log(1-xy)\,d\log(1-y).</code></pre>
+<p>Each term <code class="language-math math-inline">\log a \cdot d\log b</code> contributes <code class="language-math math-inline">a \otimes b</code> to the symbol. Alternating gives <code class="language-math math-inline">a \wedge b</code>, and the four terms give <code class="language-math math-inline">S(x,y)</code>. The same rule applied to <code class="language-math math-inline">d\,\mathrm{Li}_2(u) = -\log(1-u)\,d\log u</code> gives <code class="language-math math-inline">u \wedge (1-u) = \delta[u]</code>, which is why <code class="language-math math-inline">\delta</code> is the right map to compare against.</p>
+<p><em>The three arguments as units.</em> The whole computation happens in the free abelian group generated by <code class="language-math math-inline">x</code>, <code class="language-math math-inline">y</code>, <code class="language-math math-inline">1-x</code>, <code class="language-math math-inline">1-y</code>, <code class="language-math math-inline">1-xy</code> and <code class="language-math math-inline">-1</code>, so first write each argument <code class="language-math math-inline">f</code> and its complement <code class="language-math math-inline">1-f</code> as products of these:</p>
+<ul>
+<li><code class="language-math math-inline">f_1 = y(x-1)/(1-y) = (-1)\cdot y\cdot(1-x)\cdot(1-y)^{-1}</code>, and <code class="language-math math-inline">1 - f_1 = (1-xy)(1-y)^{-1}</code>, because <code class="language-math math-inline">1 - y + y - xy = 1 - xy</code>;</li>
+<li><code class="language-math math-inline">f_2 = y/(y-1) = (-1)\cdot y\cdot(1-y)^{-1}</code>, and <code class="language-math math-inline">1 - f_2 = (1-y)^{-1}</code>;</li>
+<li><code class="language-math math-inline">f_3 = xy</code>, and <code class="language-math math-inline">1 - f_3 = 1 - xy</code>.</li>
+</ul>
+<p>These are the only ring identities used, and each is one line of arithmetic with the given units.</p>
+<p><em>The wedge computation.</em> Expand each <code class="language-math math-inline">\delta[f_i] = f_i \wedge (1-f_i)</code> bilinearly in the basis above, using <code class="language-math math-inline">a\wedge a = 0</code> and <code class="language-math math-inline">b\wedge a = -a\wedge b</code>. Most terms cancel between <code class="language-math math-inline">\delta[f_1]</code>, <code class="language-math math-inline">-\delta[f_2]</code> and <code class="language-math math-inline">-\delta[f_3]</code>: every term involving <code class="language-math math-inline">y\wedge(1-y)</code>, <code class="language-math math-inline">y\wedge(1-xy)</code> or <code class="language-math math-inline">(-1)\wedge(1-y)</code> appears twice with opposite signs. What survives is <code class="language-math math-inline">S(x,y)</code>, plus the single term <code class="language-math math-inline">(-1)\wedge(1-xy)</code> that comes from the sign of <code class="language-math math-inline">f_1</code>. That leftover is <code class="language-math math-inline">2</code>-torsion: <code class="language-math math-inline">2\cdot\bigl((-1)\wedge z\bigr) = (-1)^2 \wedge z = 1 \wedge z = 0</code>.</p>
+<p>The Lean proof does the same. <code>arg₁</code>, <code>arg₂</code> and <code>arg₃</code> package the three arguments with their complements; their defining equations are the three ring identities, proved by <code>linear_combination</code>. <code>dehnSuslin₂_li11_reduction</code> expands bilinearly and cancels with <code>abel</code>. <code>two_smul_neg_one_wedge_eq_zero</code> is the torsion step. <code class="language-math math-inline">\square</code></p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-formalisation-notes/li11-depth-reduction-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-formalisation-notes/li11-depth-reduction-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:li11-depth-reduction</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the symbol-level Li_{1,1} reduction</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-li11-depth-reduction</dd>
+<dt>text</dt><dd>li11-depth-reduction-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

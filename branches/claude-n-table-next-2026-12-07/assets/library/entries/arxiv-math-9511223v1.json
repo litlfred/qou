@@ -1,0 +1,975 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-math-9511223v1",
+  "blocks": [
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 1",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/page-001.md",
+      "narrative": null,
+      "content": "Seminormal\nrepresen\ntations\nof\nW\neyl\ngroups\nand\nIw\nahori-Hec\nk\ne\nalgebras\nArun\nRam*\nDepartmen\nt\nof\nMathematics\nUniv\nersit\ny\nof\nSydney\nNSW\n\u000200\u0006\nAustralia\nAbstra\nct\nThe\npurp\nose\nof\nthis\npap\ner\nis\nto\ndescrib\ne\na\ngeneral\npro\ncedure\nfor\ncom-\nputing\nanalogues\nof\nY\noung's\nseminormal\nrepresen\ntations\nof\nthe\nsymmetric\ngroups.\nThe\nmetho\nd\nis\nto\ngeneralize\nthe\nJucys-Murph\ny\nelemen\nts\nin\nthe\ngroup\nalgebras\nof\nthe\nsymmetric\ngroups\nto\narbitrary\nW\neyl\ngroups\nand\nIw\nahori-Hec\nk\ne\nalgebras.\nThe\ncom\nbinatorics\nof\nthese\nelemen\nts\nallo\nws\none\nto\ncompute\nirre-\nducible\nrepresen\ntations\nexplicitly\nand\noften\nv\nery\nea",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 2",
+      "pageStart": 2,
+      "pageEnd": 2,
+      "target": "../sections/page-002.md",
+      "narrative": null,
+      "content": "\u0002\nAr\nun\nRam\nthe\nmotiv\nation\nfor\nthe\nmaterial\nin\nthe\nearlier\nsections\nm\nuc\nh\nmore\nclear\nand\nthe\nfurther\nexamples\nin\nthe\nlater\nsections\nv\nery\neasy\n.\nIn\nsuc\nh\na\nsub\nject,\nwhere\nthe\ncredit\nfor\nthe\ndisco\nv\neries\nhas\nb\neen\ntradi-\ntionally\ncomplicated\nand\nmixed\nup,\nit\nis\ndi\u000ecult\nto\nclaim\ncredit\nfor\nm\nuc\nh\nof\nan\nything.\nI\nb\neliev\ne\nthat\nm\ny\ngeneral\napproac\nh\nto\nseminormal\nrepresen\nta-\ntions\nof\nW\neyl\ngroups\nand\nIw\nahori-Hec\nk\ne\nalgebras\ngiv\nen\nin\nsections\n\u0001\nand\n\u0002\nof\nthis\npap\ner\nis\nnew,\nat\nleast\nnob\no\ndy\nexplained\nit\nto\nme\nb\nefore.\nIf\nthis\nw\nas\nthe\nstructure\nmotiv\nating\nthe\nw\nork\nof\nHo\nefsmit\n[H],\nthen",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 3",
+      "pageStart": 3,
+      "pageEnd": 3,
+      "target": "../sections/page-003.md",
+      "narrative": null,
+      "content": "Seminormal\nrepresent\na\ntions\n\u0003\nof\nm\nystique.\nI\nsupp\nose\nthat\nthis\nb\negan\nwith\nthe\nfact\nthat\nAlfred\nY\noung's\noriginal\nw\nork\nw\nas\nhard\nto\nread\nand\nb\necause\nhe\nw\nas\nsomewhat\n\\in\nthe\nwrong\nplace\nat\nthe\nrigh\nt\ntime\"\nin\nthat\nhis\nw\nork\nw\nas\ncomp\neting\nwith\nthe\nw\nork\nof\nF\nrob\nenius.\nT\no\nda\ny\nthere\nare\nv\nery\nfew\np\neople\nthat\nha\nv\ne\ncarefully\nread\nY\noung's\nw\nork\nand\nev\nen\nthose\np\neople\ncomplain\nab\nout\nthe\nwriting,\nthe\nnotation,\nand\nthe\ngeneral\nm\nysteriousness.\nThe\nsecond\nma\njor\ncomplicating\nfactor\nw\nas\nthat\nHo\nefsmit's\nthesis\nw\nas\nnev\ner\npublished.\nThe\nresult\nof\nthis\nw\nas\nthat\nsev\neral\np\neople\nredisco\nv",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 4",
+      "pageStart": 4,
+      "pageEnd": 4,
+      "target": "../sections/page-004.md",
+      "narrative": null,
+      "content": "\u0004\nAr\nun\nRam\nthat\nY\noung\nextended\nmost\nparts\nof\nhis\nw\nork\non\nthe\nsymmetric\ngroup\nto\nthe\ncases\nof\nthe\nW\neyl\ngroups\nof\nt\nyp\nes\nB\nand\nD.\nOther\ntreatmen\nts\nof\nthe\nrepresen\ntation\ntheory\nof\nthese\ngroups\nis\nin\nthe\nliterature\nbut\nis\nsparse\nand\nscattered.\nIn\nthe\nlate\n\u0001\t\u00060's,\nJucys\n[Ju],\nand\nlater\nin\nthe\nearly\n\u0001\t\b0's,\nMurph\ny\n[Mu]\ninserted\na\nnew\nand\nb\neautiful\nfeature\nin\nthis\ntheory\nb\ny\nwriting\ndo\nwn\nelemen\nts\nin\nthe\ngroup\nalgebra\nof\nthe\nsymmetric\ngroup,\nwhic\nh,\nin\nY\noung's\nirreducible\nseminormal\nrepresen\ntations\nof\nthe\nsymmetric\ngroup,\nare\nalw\na\nys\ndiagonal\nmatrices.\nEv\nen\nb\netter,\nthe\ndiagonal\nen\ntrie",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 5",
+      "pageStart": 5,
+      "pageEnd": 5,
+      "target": "../sections/page-005.md",
+      "narrative": null,
+      "content": "Seminormal\nrepresent\na\ntions\n\u0005\nG.\nBenk\nart,\nL.\nSolomon,\nand\nA.N.\nKirillo\nv\nfor\ntheir\nin\nterest\nand\nfor\nman\ny\ncon\nv\nersations\nduring\nwhic\nh\nman\ny\nparts\nof\nthis\nw\nork\nand\nthis\nsub\nject\nsolidi\fed\nfor\nme.\nI\nw\nould\nlik\ne\nto\nthank\nP\n.\nOrlik\nand\nH.\nT\nerao\nfor\nin\ntro\nducing\nand\nexplaining\nthe\nw\nork\nof\nBriesk\norn-Saito\nand\nDeligne\non\nbraid\ngroups.\nI\nw\nould\nlik\ne\nto\nthank\nNational\nScience\nF\noundation\nfor\ncon\ntin\nuing\nsupp\nort\nof\nm\ny\nw\nork,\n\frst\nwith\na\np\nosdo\nctoral\nfello\nwship\nand\nthen\nunder\nthe\ngran\nt\nDMS-\t\u000300\u0005\u0002\u0003\nat\nthe\nUniv\nersit\ny\nof\nWisconsin.\nI\nw\nould\nalso\nlik\ne\nthank\nG.\nLehrer\nfor\nman\ny\nin\nteresti",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 6",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "../sections/page-006.md",
+      "narrative": null,
+      "content": "\u0006\nAr\nun\nRam\n\u0001.\nWha\nt\nis\na\nseminormal\nrepresent\na\ntion?\nF\nor\ncon\nv\nenience\nand\nsimplicit\ny\nw\ne\nshall\nw\nork\no\nv\ner\nthe\n\feld\nC\nof\ncomplex\nn\num\nb\ners.\nLet\nf\u0001g\n=\nG\n0\n\u0012\nG\n\u0001\n\u0012\n\u0001\n\u0001\n\u0001\n\u0012\nG\nn\n=\nG\nb\ne\na\nc\nhain\nof\n\fnite\ngroups.\nLet\nV\n\u0015\nb\ne\nan\nirreducible\nmo\ndule\nfor\nG.\nUp\non\nrestriction\nto\nthe\ngroup\nG\nn\u0000\u0001\nthe\nmo\ndule\nV\n\u0015\ndecomp\noses\nas\na\ndirect\nsum\nV\n\u0015\n\u0018\n=\nV\n\u0016\n\u0001\n\b\n\u0001\n\u0001\n\u0001\n\b\nV\n\u0016\nk\nof\nirreducible\nmo\ndules\nfor\nG\nn\u0000\u0001\n.\nSimilarly\neac\nh\nof\nthese\nsummands\ndecom-\np\noses\nin\nto\nirreducible\non\nrestriction\nto\nG\nn\u0000\u0002\n,\nand\nso\non.\nA\nseminormal\nb\nasis\nof\nV\n\u0015\nis\na\nbasis\nB\n\u0015\n=\nfv\nL\ng\nof\nV\n\u0015\nthat\nexplicitly\nrealizes\nthese\ndeco",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 7",
+      "pageStart": 7,
+      "pageEnd": 7,
+      "target": "../sections/page-007.md",
+      "narrative": null,
+      "content": "Seminormal\nrepresent\na\ntions\n\u0007\nDe\fne\na\ngraph\n\u0000with\nv\nertices\nlab\neled\nb\ny\nthe\nelemen\nts\nof\nthe\nsets\n^\nG\ni\n,\nand\nsuc\nh\nthat\n\u0016\n\u0002\n^\nG\ni\u0000\u0001\nand\n\u0015\n\u0002\n^\nG\ni\nare\nconnected\nb\ny\nc\n\u0015\n\u0016\nedges.\n(\u0001:\u0001)\nThe\ngraph\n\u0000enco\ndes\nthe\nrestriction\nrules\nfor\nthe\nc\nhain\nf\u0001g\n=\nG\n0\n\u0012\n\u0001\n\u0001\n\u0001\n\u0012\nG\nn\n=\nG.\nW\ne\nshall\nassume\nthat\nthe\nunique\nelemen\nt\nin\n^\nG\n0\nis\ndenoted\n;.\nLet\n\u0016\n\u0002\n^\nG\nr\nand\n\u0015\n\u0002\n^\nG\ns\nwhere\nr\n<\ns.\nA\np\nath\nfrom\n\u0016\nto\n\u0015\nis\na\nsequence\nof\ns\n\u0000r\nedges\nconnecting\n\u0016\nto\n\u0015,\nL\n=\n(\u0016\n=\n\u0015\n(r\n)\ne\nr\n\u0000!\u0015\n(r\n+\u0001)\ne\nr\n+\u0001\n\u0000!\n\u0001\n\u0001\n\u0001\ne\ns\u0000\u0001\n\u0000!\n\u0015\n(s)\n=\n\u0015);\nsuc\nh\nthat\n\u0015\n(i)\n\u0002\n^\nG\ni\n;\nr\n\u0014\ni\n\u0014\ns:\nW\ne\ndistinguish\npaths\nwhic\nh\n\\tra\nv\nel\"\nfrom\n\u0015\n(i",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 8",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/page-008.md",
+      "narrative": null,
+      "content": "\b\nAr\nun\nRam\nwhere\nM\nd\n(C\n)\ndenotes\nthe\nalgebra\nof\nd\n\u0002\nd\nmatrices\nwith\nen\ntries\nfrom\nC\nand\nd\n\u0015\n=\nC\nar\nd(L(\u0015)).\nF\nor\neac\nh\n\u0015\n\u0002\n^\nG\nm\nde\fne\nan\nP\nm\n-mo\ndule\nb\ny\nde\fning\nV\n\u0015\n=\nC\n-\nspan\nfv\nL\nj\nL\n\u0002\nL(\u0015)g\nand\nE\nS\nT\nv\nL\n=\n\u000e\nT\nL\nv\nS\n;\n(\u0001:\u0003)\nfor\nall\npaths\nS;\nT\n;\nL\n\u0002\nL(\u0015).\nThe\nA\nm\n-mo\ndules\nV\n\u0015\n,\n\u0015\n\u0002\n^\nG\nm\n,\nrealize\nall\nof\nthe\nirreducible\nP\nm\n-mo\ndules.\nGiv\nen\na\npath\nT\n=\n(\u0015\n!\n\u0001\n\u0001\n\u0001\n!\n\u0016)\nfrom\n\u0015\nto\n\u0016\nand\na\npath\nS\n=\n(\u0016\n!\n\u0001\n\u0001\n\u0001\n!\n\u0017\n)\nfrom\n\u0016\nto\n\u0017\nde\fne\nT\n\u0003\nS\n=\n(\u0015\n!\n\u0001\n\u0001\n\u0001\n!\n\u0016\n!\n\u0001\n\u0001\n\u0001\n!\n\u0017\n)\nto\nb\ne\nthe\nconcatenation\nof\nthe\nt\nw\no\npaths.\nLet\nr\n<\ns\nand\nfor\neac\nh\n\u0015\n\u0002\n^\nG\nr\nand\neac\nh\npair\n(P\n;\nQ)\n\u0002\n\n(\u0015)\nview\nthe\neleme",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 9",
+      "pageStart": 9,
+      "pageEnd": 9,
+      "target": "../sections/page-009.md",
+      "narrative": null,
+      "content": "Seminormal\nrepresent\na\ntions\n\t\nfor\nall\n0\n\u0014\ni\n\u0014\nn.\nGiv\nen\nsuc\nh\nan\nisomorphism\n,\nirreducible\nseminormal\nrepresen\ntations\nare\ngiv\nen\nb\ny\nthe\nmo\ndules\nV\n\u0015\nin\n(\u0001.\u0003)\nwhere\nthe\naction\nof\nan\nelemen\nt\ng\n\u0002\nC\nG\nis\ngiv\nen\nb\ny\ng\nv\nL\n=\n\b(g\n)v\nL\n;\n(\u0001:\u0007)\nfor\nall\ng\n\u0002\nG.\nSupp\nose\nthat,\nfor\neac\nh\n\u0001\n\u0014\nk\n\u0014\nn,\nZ\nk\n=\nfz\nk\n;j\ng\n\u0001\u0014j\n\u0014r\nk\n(\u0001:\b)\nis\na\nset\nof\ncen\ntral\nelemen\nts\nin\nthe\ngroup\nalgebra\nC\nG\nk\n.\nLemm\na\n\u0001.\t.\nLet\nz\nk\n;j\nb\ne\na\ncen\ntral\nelemen\nt\nin\nC\nG\nk\n.\nLet\nL\n=\n(\u0015\n(0)\n!\n\u0001\n\u0001\n\u0001\n!\n\u0015\n(n)\n)\n\u0002\nL(n)\nb\ne\na\npath\nin\nthe\ngraph\n\u0000and\nlet\n\u001f\n\u0015\n(k)\nb\ne\nthe\nirreducible\nc\nharac-\nter\nof\nG\nk\nindexed\nb\ny\nthe\nelemen\nt\n\u0015\n(k\n)\n\u0002\n^\nG\nk",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 10",
+      "pageStart": 10,
+      "pageEnd": 10,
+      "target": "../sections/page-010.md",
+      "narrative": null,
+      "content": "\u00010\nAr\nun\nRam\nF\nor\neac\nh\n\u0016\n\u0002\n^\nG\nk\nlet\nc\nk\n(\u0016)\nb\ne\nthe\nordered\nr\nk\n-tuple\nc\nk\n(\u0016)\n=\n(c(z\nk\n;j\n;\n\u0016))\n\u0001\u0014j\n\u0014r\nk\n.\nDe\fne\nthe\nweight\nof\na\npath\nL\n=\n(\u0015\n(0)\n;\n:\n:\n:\n;\n\u0015\n(n)\n)\nin\n\u0000to\nb\ne\nthe\nn-tuple\nwt(L)\n=\n\u0000c\n0\n(\u0015\n(0)\n);\n\u0001\n\u0001\n\u0001\n;\nc\nn\n(\u0015\n(n)\n)\n\u0001\n:\n(\u0001:\u0001\u0001)\nThe\nfollo\nwing\nprop\nosition\nsho\nws\nthat\nin\nman\ny\ncases\nthe\nisomorphism\n\b\nin\n(\u0001.\u0006)\ncan\nb\ne\ndetermined\nmore\nor\nless\nexplicitly\n.\nProp\nosition\n\u0001.\u0001\u0002.\nThe\nc\nhoice\nof\nan\nisomorphism\n\b\nas\nin\n(\u0001.\u0006)\nis\ndeter-\nmined\nb\ny\nthe\nc\nhoice\nof\nelemen\nts\n\b(E\nM\nL\n)\n=\ne\nM\nL\n\u0002\nC\nG\nfor\neac\nh\npair\nof\npaths\nL;\nM\nin\n\u0000.\nAssume\nthat\neac\nh\npath\nin\n\u0000is\ndistinguished\nb\ny\nits\nw\neigh\nt,",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 11",
+      "pageStart": 11,
+      "pageEnd": 11,
+      "target": "../sections/page-011.md",
+      "narrative": null,
+      "content": "Seminormal\nrepresent\na\ntions\n\u0001\u0001\nIf\nM\n=\n(\u0016\n(0)\n!\n\u0001\n\u0001\n\u0001\n!\n\u0016\n(n)\n)\nis\na\npath\nin\n\u0000then\n\b(e\nLL\n)v\nM\n=\n\u000e\nLM\nv\nM\n=\nE\nLL\nv\nM\n;\nsince,\nif\nL\n\u0006=\nM\nthen\nwt(L)\n\u0006=\nwt\n(M\n).\nThe\nresult\nfollo\nws\nsince\n\b\nis\ninjectiv\ne.\n(b)\nAssume\nthat\nM\nand\nL\nare\npaths\nin\n\u0000suc\nh\nthat\nM\n\u0006=\nL.\nLet\na\n\u0002\nC\nG\nsuc\nh\nthat\ne\nM\nM\nae\nLL\n\u0006=\n0.\nThen\ne\nM\nL\nm\nust\nb\ne\na\nconstan\nt\ntimes\nthe\nelemen\nt\ne\nM\nM\nae\nLL\n\u0002\nC\nG\n.\nSince\nthe\nelemen\nts\ne\nLL\nand\ne\nM\nM\nare\ncompletely\ndetermined\nb\ny\nthe\nelemen\nts\nz\nk\n;j\nand\nthe\nconstan\nts\nc\nk\n;j\n(\u0016)\nit\nfollo\nws\nthat\nthe\nelemen\nts\ne\nM\nL\nare\ndetermined\n(up\nto\na\nconstan\nt)\nb\ny\nthem.\nR\nemark\n\u0001.\u0001\u0003.\nSupp\nose\nthat\n\b:",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 12",
+      "pageStart": 12,
+      "pageEnd": 12,
+      "target": "../sections/page-012.md",
+      "narrative": null,
+      "content": "\u0001\u0002\nAr\nun\nRam\nare\nall\nm\nultiplicit\ny\nfree.\nTh\nus,\nthe\nW\neyl\ngroups\nS\nn\n,\nW\nB\nn\n,\nW\nF\n\u0004\n,\nW\nE\n\u0006\n,\nW\nE\n\u0007\n,\nall\nfall\nin\nto\nthe\nsituation\nof\nexample\n(\u0001.\u0001\u0004)\nand\none\ncan\nuse\nthe\nsets\nZ\nk\nconsisting\nof\nall\nconjugacy\nclass\nsums\nand\nProp\nosition\n(\u0001.\u0001\u0002)\nto\ncompute\nall\nthe\nirreducible\nrepresen\ntations\nof\nthese\nW\neyl\ngroups\nand\ntheir\ncorresp\nonding\nIw\nahori-Hec\nk\ne\nalgebras\n(In\nthe\nW\nE\n\u0007\n\u0012\nW\nE\n\b\ncase\nthe\nbranc\nhing\nrule\nhas\nm\nultiplicities\n\u0014\n\u0002\nand\ncould\nb\ne\ntreated\nin\na\nsimilar\nfashion\nto\nExample\n\u0001.\u0001\u0004\nexcept\nthat\none\nw\nould\nha\nv\ne\nto\nalso\nuse\nsome\nadditional\nelemen\nts\nfrom\nthe\ncen\ntralizer\nof\nthe\nW\nE\n\u0007\nact",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 13",
+      "pageStart": 13,
+      "pageEnd": 13,
+      "target": "../sections/page-013.md",
+      "narrative": null,
+      "content": "Seminormal\nrepresent\na\ntions\n\u0001\u0003\n(\u0002.\u0001c)\nIf\nthe\nlongest\nelemen\nt\nw\nk\n;0\nin\nthe\nW\neyl\ngroup\nW\nk\nacts\nas\n\u0000\u0001\nin\nthe\nre\nection\nrepresen\ntation\nof\nW\nk\nthen\nthe\nelemen\nt\nz\nk\n;0\n=\nw\nk\n;0\nis\ncen\ntral\nin\nW\nk\n.\nF\nor\neac\nh\n0\n\u0014\nk\n\u0014\nn,\nlet\nZ\nk\ndenote\nthe\nset\nof\ncen\ntral\nelemen\nts\nin\nC\nW\nk\nwhic\nh\nare\ndetermined\nb\ny\n(\u0002.\u0001).\nDep\nending\non\nwhic\nh\ncases\napply\n,\nthe\nset\nZ\nk\ncon\ntains\neither\n\u0001,\n\u0002,\nor\n\u0003\nelemen\nts.\nIn\nview\nof\nLemma\n(\u0001.\t),\nw\ne\nde\fne,\nfor\neac\nh\nirreducible\nc\nharacter\n\u001f\nof\nthe\nW\neyl\ngroup\nW\nk\nand\neac\nh\nz\nk\n;j\n\u0002\nZ\nk\n,\na\nconstan\nt\nc\nk\n;j\n(\u001f)\n=\n\u001f(z\nk\n;j\n)\n\u001f(\u0001)\n:\n(\u0002:\u0002)\nW\ne\nshall\nuse\nthe\ncen\ntral\nelemen\nts\nin",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 14",
+      "pageStart": 14,
+      "pageEnd": 14,
+      "target": "../sections/page-014.md",
+      "narrative": null,
+      "content": "\u0001\u0004\nAr\nun\nRam\nIt\nis\na\nstandard\nfact\n([Bou]\nChap.\nIV\nx\u0002\nEx.\n\u0002\u0003-\u0002\u0004\nor\n[CR])\nthat\nthe\nIw\nahori-Hec\nk\ne\nalgebra\nH\n(q\n\u0002\n)\ncorresp\nonding\nto\na\nW\neyl\ngroup\nW\nis\nsplit-\nsemisimple\nand\nits\nirreducible\nrepresen\ntations\ncan\nb\ne\nindexed\nb\ny\nthe\nsame\nset\n^\nW\nthat\nindexes\nthe\nirreducible\nrepresen\ntations\nof\nW\n.\nF\nollo\nwing\nthe\nstandard\nnotation,\nif\nw\n\u0002\nW\nthen\nT\nw\n=\nT\ni\n\u0001\n\u0001\n\u0001\n\u0001\nT\ni\np\nwhere\nw\n=\ns\ni\n\u0001\n\u0001\n\u0001\n\u0001\ns\ni\np\nis\na\nreduced\nexpression\nfor\nw\n\u0002\nW\n.\nThe\nelemen\nt\nT\nw\n\u0002\nH\nis\nw\nell\nde\fned\nand\ndo\nes\nnot\ndep\nend\non\nthe\nc\nhoice\nof\nthe\nreduced\nexpression\nfor\nw\n.\nLet\n;\n=\n\u0001\n0\n\u0012\n\u0001\n\u0001\n\u0012\n\u0001\n\u0001\n\u0001\n\u0012\n\u0001\nn\n=\n\u0001\nb\ne\na\nc\nhain\nof\nDynki",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 15",
+      "pageStart": 15,
+      "pageEnd": 15,
+      "target": "../sections/page-015.md",
+      "narrative": null,
+      "content": "Seminormal\nrepresent\na\ntions\n\u0001\u0005\nn\num\nb\ner\nof\nshort\n(resp.\nlong)\nro\nots\nin\nR\nk\nis\nthe\nsame\nas\nthe\nn\num\nb\ner\nof\nfac-\ntors\nT\ni\nj\nin\nthe\npro\nduct\nT\nw\nk;0\n=\nT\ni\n\u0001\n\u0001\n\u0001\n\u0001\nT\ni\nN\nsuc\nh\nthat\n\u000b\ni\nj\nis\na\nshort\n(resp.\nlong)\nro\not\nin\nR\nk\n.\n(b)\nThe\nresult\nof\nBriesk\norn-Saito\nand\nDeligne\nsa\nys\nthat\nT\nw\nk;0\nis\ncen\ntral\nin\nthe\nbraid\ngroup\nwhen\nw\nk\n;0\n=\n\u0000\u0001\nin\nthe\nre\nection\nrepresen\ntation\nof\nthe\nW\neyl\ngroup\nW\nk\n.\nIt\nfollo\nws\nthat\nT\nw\nk;0\nis\ncen\ntral\nin\nH\nk\n(p\n\u0002\n;\nq\n\u0002\n).\nThe\neigen\nv\nalues\nof\nT\nw\nk;0\nm\nust\nb\ne\nsquare\nro\nots\nof\nthe\neigen\nv\nalues\nof\nT\n\u0002\nw\nk;0\nand\nthey\nm\nust\nsp\necialize\nto\nthe\neigen\nv\nalues\nof\nw\nk\n;0",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 16",
+      "pageStart": 16,
+      "pageEnd": 16,
+      "target": "../sections/page-016.md",
+      "narrative": null,
+      "content": "\u0001\u0006\nAr\nun\nRam\nv\nalue\nof\nx\nwhen\nq\nis\nsp\necialized\nto\n\u0001.\nThen\n\u0014\n([T\nw\nk;0\n]\np=\u0001\n)\n\u0002\n\u0000\u0001\nq\n\u0000q\n\u0000\u0001\n\u0015\nq\n=\u0001\n=\nX\n\u000b\u0002R\n+\nk;s\ns\n\u000b\n=\nz\nk\n;s\n;\n\u0014\n([T\nw\nk;0\n]\nq\n=\u0001\n)\n\u0002\n\u0000\u0001\np\n\u0000p\n\u0000\u0001\n\u0015\np=\u0001\n=\nX\n\u000b\u0002R\n+\nk;`\ns\n\u000b\n=\nz\nk\n;`\n;\n[T\nw\nk;0\n]\np=q\n=\u0001\n=\nw\nk\n;0\n=\nz\nk\n;0\n;\nwhere\nz\nk\n;s\n,\nz\nk\n;`\n,\nand\nz\nk\n;0\nare\nthe\ncen\ntral\nelemen\nts\nof\nC\nW\nk\ngiv\nen\nin\n(\u0002.\u0001).\nPr\no\nof.\nLet\nus\nassume,\nfor\ncon\nv\nenience,\nthat\nall\nro\nots\nin\nR\nk\nare\nthe\nsame\nlength.\nIn\nthis\ncase\nw\ne\nha\nv\ne\nonly\none\nindeterminate\nq\nand\nw\ne\nare\nw\norking\nin\nthe\nIw\nahori-Hec\nk\ne\nalgebra\nH\nk\n(q\n\u0002\n).\nThe\npro\nof\nis\nsimilar\nin\nthe\ngeneral\ncase.\nIf\nT\ni\n\u0001\n\u0001\n\u0001\n\u0001\nT\ni\nN\nis\na\nreduced",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 17",
+      "pageStart": 17,
+      "pageEnd": 17,
+      "target": "../sections/page-017.md",
+      "narrative": null,
+      "content": "Seminormal\nrepresent\na\ntions\n\u0001\u0007\n\u0003.\nType\nA\nn\u0000\u0001\n,\nthe\nsymmetric\ngr\noup\nS\nn\nThe\nWeyl\ngr\noup\nThe\nW\neyl\ngroup\nof\nthe\nro\not\nsystem\nA\nn\u0000\u0001\nis\nthe\nsymmetric\ngroup\nS\nn\nof\np\nerm\nutations\nof\nf\u0001;\n\u0002\n:\n:\n:\n;\nng.\nThe\nsimple\ntransp\nositions\ns\ni\n=\n(i\n\u0000\u0001;\ni);\n\u0002\n\u0014\ni\n\u0014\nn;\ngenerate\nS\nn\nand\nthese\nelemen\nts\nsatisfy\nthe\nrelations\ns\ni\ns\nj\n=\ns\nj\ns\ni\n;\nji\n\u0000j\nj\n>\n\u0001;\ns\ni\ns\ni+\u0001\ns\ni\n=\ns\ni+\u0001\ns\ni\ns\ni+\u0001\n;\n\u0002\n\u0014\ni\n\u0014\nn\n\u0000\u0001;\ns\n\u0002\ni\n=\n\u0001;\n\u0002\n\u0014\ni\n\u0014\nn:\n(\u0003:\u0001)\nPartitions\nand\nStandar\nd\nT\nable\naux\nAs\nin\n[Mac],\nw\ne\nshall\niden\ntify\neac\nh\npartition\n\u0015\nwith\nits\nF\nerrers\ndiagram\nand\nsa\ny\nthat\na\nb\no\nx\nb\nin\n\u0015\nis\nin\np\nosition\n(i;\nj\n)\nin\n\u0015\nif\nb\nis\nin\nro",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 18",
+      "pageStart": 18,
+      "pageEnd": 18,
+      "target": "../sections/page-018.md",
+      "narrative": null,
+      "content": "\u0001\b\nAr\nun\nRam\nThe\nc\nhain\nof\nro\not\nsystems\nA\n0\n\u0012\nA\n\u0001\n\u0012\n\u0001\n\u0001\n\u0001\n\u0012\nA\nn\u0000\u0001\ncorresp\nonds\nto\nthe\nc\nhain\nof\nW\neyl\ngroups\nS\n\u0001\n\u0012\nS\n\u0002\n\u0012\n\u0001\n\u0001\n\u0001\n\u0012\nS\nn\n;\nwhere\nS\nk\ndenotes\nthe\nsymmetric\ngroup\nof\np\nerm\nutations\nof\n\u0001;\n\u0002;\n:\n:\n:\n;\nk\n.\nThe\nirreducible\nrepresen\ntations\nof\nthe\nsymmetric\ngroup\nS\nk\nare\nindexed\nb\ny\nthe\npartitions\n\u0015\nsuc\nh\nthat\nj\u0015j\n=\nk\n.\nThe\nrestriction\nrule\nfrom\nS\nk\nto\nS\nk\n\u0000\u0001\nis\ngiv\nen\nb\ny\nV\n\u0015\n?\ny\nS\nk\nS\nk\u0000\u0001\n\u0018\n=\nM\n\u0016\u0002\u0015\n\u0000V\n\u0016\n;\nwhere\nthe\nsum\nis\no\nv\ner\nall\npartitions\n\u0016\nof\nk\n\u0000\u0001\nthat\nare\ngotten\nfrom\n\u0015\nb\ny\nremo\nving\none\nb\no\nx.\nF\nor\nthe\nc\nhain\nS\n\u0001\n\u0012\nS\n\u0002\n\u0012\n\u0001\n\u0001\n\u0001\n\u0012\nS\nn\n,\nthe\ngraph\n\u0000de\fned\nin\n(\u0001.\u0001)\nis\nthe\nY\noung\nlatt",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 19",
+      "pageStart": 19,
+      "pageEnd": 19,
+      "target": "../sections/page-019.md",
+      "narrative": null,
+      "content": "Seminormal\nrepresent\na\ntions\n\u0001\t\nof\nthe\nW\neyl\ngroup\nS\nk\ndo\nes\nnot\nact\nb\ny\n\u0000\u0001\nin\nthe\nre\nection\nrepresen\ntation.\nF\nor\neac\nh\n\u0001\n\u0014\nk\n\u0014\nn,\nthe\nset\nZ\nk\ncon\ntains\na\nsingle\nelemen\nt\nz\nk\n;`\n,\nwhic\nh\nis\nthe\ncen\ntral\nelemen\nt\nof\nC\nS\nk\ngiv\nen\nb\ny\nz\nk\n;`\n=\nX\n\u000b\u0002A\n+\nk\u0000\u0001\ns\n\u000b\n=\nX\n\u0001\u0014i<j\n\u0014k\n(i;\nj\n)\n:\n(\u0003:\u0004)\n(The\n`\nhere\nis\nspurious,\nas\nin\n(\u0002.\u0001a)\nit\nonly\nindicates\nthe\nfact\nthat\nin\nthe\nro\not\nsystem\nA\nk\n\u0000\u0001\nall\nro\nots\nare\nlong).\nSince\nthe\nelemen\nts\nz\nk\n;`\n,\n\u0001\n\u0014\nk\n\u0014\nn\nall\ncomm\nute\nwith\neac\nh\nother\nin\nC\nS\nn\n,\nit\nfollo\nws\nthat\nthe\nelemen\nts\nm\nk\n=\nz\nk\n;`\n\u0000z\nk\n\u0000\u0001;`\n=\nk\nX\ni=\u0002\n(i\n\u0000\u0001;\nk\n);\n\u0002\n\u0014\nk\n\u0014\nn;\n(\u0003:\u0005)\nall\ncomm\nute\nwith\neac",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 20",
+      "pageStart": 20,
+      "pageEnd": 20,
+      "target": "../sections/page-020.md",
+      "narrative": null,
+      "content": "\u00020\nAr\nun\nRam\nProp\nosition\n\u0003.\t.\nEac\nh\nstandard\ntableau\nL\n=\n(\u0015\n(\u0001)\n!\n\u0001\n\u0001\n\u0001\n!\n\u0015\n(n)\n)\nis\ndetermined\nuniquely\nb\ny\nits\nw\neigh\nt.\nPr\no\nof.\nTw\no\nb\no\nxes\nb\nand\nb\n0\nin\na\npartition\n\u0015\nha\nv\ne\nthe\nsame\ncon\nten\nt\nonly\nif\nthey\nlie\non\nthe\nsame\ndiagonal.\nIt\nfollo\nws\neasily\nthat,\nif\n\u0015\n(i)\nis\na\npartition,\nthen\neac\nh\nof\nthe\nb\no\nxes\nb\nthat\ncan\nb\ne\nadded\nto\n\u0015\n(i)\nto\nget\na\nnew\npartition\nhas\na\ndi\u000beren\nt\ncon\nten\nt\nct(b).\nTh\nus,\nthe\nshap\ne\n\u0015\n(i+\u0001)\nin\na\nstandard\ntableau\nL\nis\ncompletely\ndetermined\nb\ny\nthe\nprevious\nshap\ne\n\u0015\n(i)\nand\nthe\ncon\nten\nt\nct\n(b)\nof\nthe\nadded\nb\no\nx\nb.\nIt\nfollo\nws\nthat\na\nstandard\ntableau\nL\nis\ncomplet",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-021",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 21",
+      "pageStart": 21,
+      "pageEnd": 21,
+      "target": "../sections/page-021.md",
+      "narrative": null,
+      "content": "Seminormal\nrepresent\na\ntions\n\u0002\u0001\nIn\nthe\nin\nterests\nof\nspace\nw\ne\nshall\nnot\ngiv\ne\nthe\npro\nof\nof\nthe\nfollo\nwing\ntheorems\nhere.\nThe\npro\nofs\nare\nessen\ntially\nthe\nsame\nas\nthe\npro\nofs\nwhic\nh\nare\ngiv\nen\nfor\nTheorem\n(\u0004.\u0001\u0005)\nand\nTheorem\n(\u0004.\u0001\b).\nTheorem\n\u0003.\u0001\u0002.\n(Y\noung\n[Y])\nLet\n\u0015\nb\ne\na\npartition\nsuc\nh\nthat\nj\u0015j\n=\nn.\nDe\fne\nan\naction\nof\neac\nh\ngenerator\ns\n\u0002\n;\n:\n:\n:\n;\ns\nn\nof\nthe\nsymmetric\ngroup\nS\nn\non\nV\n\u0015\nb\ny\nde\fning\ns\ni\nv\nL\n=\n(s\ni\n)\nLL\nv\nL\n+\n(\u0001\n+\n(s\ni\n)\nLL\n)v\ns\ni\nL\n;\n\u0002\n\u0014\ni\n\u0014\nn;\n(\u0003:\u0001\u0003)\nwhere\ns\ni\nL\nis\nthe\nsame\nstandard\ntableau\nas\nL\nexcept\nthat\nthe\np\nositions\nof\ni\nand\ni\n\u0000\u0001\nare\nswitc\nhed\nin\ns\ni\nL.\nIf\ns\ni\nL\nis\nnot\nst",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-022",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 22",
+      "pageStart": 22,
+      "pageEnd": 22,
+      "target": "../sections/page-022.md",
+      "narrative": null,
+      "content": "\u0002\u0002\nAr\nun\nRam\nSince\nthe\nelemen\nts\nz\nk\n,\n\u0002\n\u0014\nk\n\u0014\nn,\nall\ncomm\nute\nin\nH\nA\nn\u0000\u0001\n(q\n\u0002\n)\nit\nfollo\nws\nthat\nthe\nelemen\nts\nM\nk\n,\n\u0002\n\u0014\nk\n\u0014\nn\nall\ncomm\nute\nwith\neac\nh\nother.\nR\nemark\n\u0003.\u0001\u0007.\nUsing\nthe\nrelation\nT\n\u0002\ni\n=\n(q\n\u0000q\n\u0000\u0001\n)T\ni\n+\n\u0001,\nan\neasy\ncomputation\nsho\nws\nthat\nM\nk\n\u0000\u0001\nq\n\u0000q\n\u0000\u0001\n=\nk\nX\ni=\u0002\nT\n(i\u0000\u0001;k\n)\n;\n(\u0003:\u0001\b)\nwhere\nT\n(i\u0000\u0001;k\n)\n=\nT\nk\nT\nk\n\u0000\u0001\n\u0001\n\u0001\n\u0001\nT\ni+\u0001\nT\ni\nT\ni+\u0001\n\u0001\n\u0001\n\u0001\nT\nk\n.\nThe\nelemen\nts\nin\n(\u0003.\u0001\b)\nare\nelemen\nts\nused\nb\ny\nDipp\ner,\nJames,\nand\nMurph\ny\nin\ntheir\nw\nork\non\nIw\nahori-\nHec\nk\ne\nalgebras\nof\nt\nyp\ne\nA,\nsee\n[DJ\u0001-\u0002],\n[M\u0001],\n[M\u0004].\nIt\nis\nclear\nthat\n(\u0003.\u0001\b)\ngiv\nes\na\nq\n-analogue\nof\nthe\nJucys-Murph\ny\nelemen\nts\nin\n(\u0003.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-023",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 23",
+      "pageStart": 23,
+      "pageEnd": 23,
+      "target": "../sections/page-023.md",
+      "narrative": null,
+      "content": "Seminormal\nrepresent\na\ntions\n\u0002\u0003\nTheorem\n\u0003.\u0002\u0002.\n(Ho\nefsmit\n[H])\nLet\n\u0015\nb\ne\na\npartition\nsuc\nh\nthat\nj\u0015j\n=\nn.\nDe\fne\nan\naction\nof\neac\nh\ngenerator\nT\n\u0002\n;\n:\n:\n:\n;\nT\nn\nof\nthe\nIw\nahori-Hec\nk\ne\nalgebra\nH\nA\nn\u0000\u0001\n(q\n\u0002\n)\non\nV\n\u0015\nb\ny\nde\fning\nT\ni\nv\nL\n=\n(T\ni\n)\nLL\nv\nL\n+\n(q\n\u0000\u0001\n+\n(T\ni\n)\nLL\n)v\ns\ni\nL\n;\n\u0002\n\u0014\ni\n\u0014\nn;\nwhere\ns\ni\nL\nis\nthe\nsame\nstandard\ntableau\nas\nL\nexcept\nthat\nthe\np\nositions\nof\ni\nand\ni\n\u0000\u0001\nare\nswitc\nhed\nin\ns\ni\nL.\nIf\ns\ni\nL\nis\nnot\nstandard,\nthen\nw\ne\nde\fne\nv\ns\ni\nL\n=\n0.\nThis\naction\nextends\nto\na\nw\nell\nde\fned\naction\nof\nH\nA\nn\u0000\u0001\n(q\n\u0002\n)\non\nV\n\u0015\n.\nTheorem\n\u0003.\u0002\u0003.\n(Ho\nefsmit\n[H])\nThe\nH\nA\nn\u0000\u0001\n(q\n\u0002\n)\nmo\ndules\nV\n\u0015\nde\fned\nin\nTh",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-024",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 24",
+      "pageStart": 24,
+      "pageEnd": 24,
+      "target": "../sections/page-024.md",
+      "narrative": null,
+      "content": "\u0002\u0004\nAr\nun\nRam\n\u0004.\nType\nB\nn\n,\nn\n\u0015\n\u0002\nThe\nWeyl\ngr\noup\nThe\nW\neyl\ngroup\nW\nB\nn\nof\nt\nyp\ne\nB\nn\nis\nthe\ngroup\nof\nsigned\np\nerm\nuta-\ntions\nof\n\u0001;\n\u0002;\n:\n:\n:\n;\nn.\nMore\nsp\neci\fcally\n,\nW\nB\nn\nconsists\nof\nall\np\nerm\nutations\n\u0019\nof\nf\u0000n;\n:\n:\n:\n;\n\u0000\u0001;\n\u0001;\n:\n:\n:\n;\nng\nsuc\nh\nthat\n\u0019\n(\u0000k\n)\n=\n\u0000\u0019\n(k\n)\nfor\nall\n\u0001\n\u0014\nk\n\u0014\nn.\nW\ne\nrepresen\nt\nelemen\nts\nof\nW\nB\nn\nin\ncycle\nnotation\nas\np\nerm\nutations\nof\nf\u0000n;\n:\n:\n:\n;\n\u0000\u0001;\n\u0001;\n:\n:\n:\n;\nng.\nThe\nelemen\nts\ns\n\u0001\n=\n(\u0001;\n\u0000\u0001);\nand\ns\ni\n=\n(i\n\u0000\u0001;\ni)(\u0000(i\n\u0000\u0001);\n\u0000i);\n\u0002\n\u0014\ni\n\u0014\nn;\ngenerate\nW\nB\nn\nand\nsatisfy\nthe\nrelations\ns\ni\ns\nj\n=\ns\nj\ns\ni\n;\nji\n\u0000j\nj\n>\n\u0001;\ns\ni\ns\ni+\u0001\ns\ni\n=\ns\ni+\u0001\ns\ni\ns\ni+\u0001\n;\n\u0002\n\u0014\ni\n\u0014\nn\n\u0000\u0001;\ns\n\u0001\ns\n\u0002\ns\n\u0001\ns",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-025",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 25",
+      "pageStart": 25,
+      "pageEnd": 25,
+      "target": "../sections/page-025.md",
+      "narrative": null,
+      "content": "Seminormal\nrepresent\na\ntions\n\u0002\u0005\nis\na\nstandard\ntableau\nof\nshap\ne\n((\u0003\u0003\u0002);\n(\u0004\u0001\u0001)).\nThe\nchain\nB\n0\n\u0012\nB\n\u0001\n\u0012\n\u0001\n\u0001\n\u0001\n\u0012\nB\nn\nBy\ncon\nv\nen\ntion\nw\ne\nlet\nB\n0\n=\n;\nb\ne\nthe\nempt\ny\nro\not\nsystem\nand\nB\n\u0001\n=\nA\n\u0001\n.\nThe\nc\nhain\nof\nro\not\nsystems\nB\n0\n\u0012\nB\n\u0001\n\u0012\n\u0001\n\u0001\n\u0001\n\u0012\nB\nn\ncorresp\nonds\nto\nthe\nc\nhain\nof\nW\neyl\ngroups\nf\u0001g\n\u0012\nW\nB\n\u0001\n\u0012\nW\nB\n\u0002\n\u0012\n\u0001\n\u0001\n\u0001\n\u0012\nW\nB\nn\n;\n(\u0004:\u0003)\nwhere\nW\nB\nk\ndenotes\nthe\nh\nyp\nero\nctahedral\ngroup\nof\nsigned\np\nerm\nutations\nof\n\u0001;\n\u0002;\n:\n:\n:\n;\nk\n.\nThe\nirreducible\nrepresen\ntations\nof\nthe\nsymmetric\ngroup\nW\nB\nk\nare\nin-\ndexed\nb\ny\ndouble\npartitions\n\u0015\n=\n(\u000b;\n\f\n)\nsuc\nh\nthat\nj\u0015j\n=\nj\u000bj\n+\nj\f\nj\n=\nk\n.\nThe\nrestriction\nrule\nfrom\nW\nB\nk",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-026",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 26",
+      "pageStart": 26,
+      "pageEnd": 26,
+      "target": "../sections/page-026.md",
+      "narrative": null,
+      "content": "\u0002\u0006\nAr\nun\nRam\nο\nο\n( , )\nο,\n(\n)\nο( ,\n)\nο( ,\n)\nο( , )\nο, )\n(\nο\n(\n, )\n, )\n(\nο(\n)\n,\nο,\n(\n)\nο\n(\n, )\nο,\n(\n)\nο(\n)\n,\nο( ,\n)\n,\n(\n)\n(\n, )\n,\n(\n)\n, )\n(\nFigure\n(\u0004.\u0004)\nA\nnalo\ngues\nof\nJucys-Murphy\nelements\nF\nollo\nwing\n(\u0002.\u0001),\nlet\nus\ncompute\nthe\nsets\nZ\nk\nfor\nthis\ncase.\nIn\nthe\nro\not\nsystem\nB\nk\n,\nk\n\u0015\n\u0002,\nw\ne\nha\nv\ne\nb\noth\nlong\nand\nshort\nro\nots\nand\nthe\nlongest\nelemen\nt\nw\nk\n;0\n=\n(\u0001;\n\u0000\u0001)(\u0002;\n\u0000\u0002)\n\u0001\n\u0001\n\u0001\n(k\n;\n\u0000k\n)\nof\nthe\nW\neyl\ngroup\nW\nB\nk\nacts\nb\ny\n\u0000\u0001\nin\nthe\nre\nection\nrepresen\ntation.\nF\nor\neac\nh\n\u0001\n\u0014\nk\n\u0014\nn,\nlet\nZ\nk\n=\nfz\nk\n;s\n;\nz\nk\n;`\n;\nz\nk\n;0\ng;\nwhere\nz\nk\n;s\n=\nX\n\u000b\u0002(B\nk\n)\n+\ns\ns\n\u000b\n=\nk\nX\ni=\u0001\n(i;\n\u0000i);\nz\nk\n;`\n=\nX\n\u000b\u0002(B\nk\n)\n+\n`\ns",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-027",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 27",
+      "pageStart": 27,
+      "pageEnd": 27,
+      "target": "../sections/page-027.md",
+      "narrative": null,
+      "content": "Seminormal\nrepresent\na\ntions\n\u0002\u0007\nall\ncomm\nute\nwith\neac\nh\nother\nin\nC\nW\nB\nn\n,\nit\nfollo\nws\nthat\nthe\nelemen\nts\nm\nk\n;s\n=\nz\nk\n;s\n\u0000z\nk\n\u0000\u0001;s\n=\n(k\n;\n\u0000k\n);\n\u0001\n\u0014\nk\n\u0014\nn;\nm\nk\n;`\n=\nz\nk\n;`\n\u0000z\nk\n\u0000\u0001;`\n=\nk\nX\ni=\u0002\n(i\n\u0000\u0001;\nk\n)\n+\n(i\n\u0000\u0001;\n\u0000k\n)(\u0000(i\n\u0000\u0001);\nk\n);\n\u0002\n\u0014\nk\n\u0014\nn;\nall\ncomm\nute\nwith\neac\nh\nother\nin\nC\nW\nB\nn\n.\nR\nemark\n\u0004.\u0006.\nThe\nelemen\nts\nm\nk\n;s\nand\nm\nk\n;`\nare\nthe\nappropriate\nB\nn\n-analogues\nof\nthe\nJucys-Murph\ny\nelemen\nts\n(\u0003.\u0005)\nfor\nthe\nsymmetric\ngroup.\nCherednik\n[Ch]\nhas\nused\na\nlinear\ncom\nbination\nof\nm\nk\n;s\nand\nm\nk\n;`\nas\nan\nanalogue\nof\nthe\nJucys-\nMurph\ny\nelemen\nt.\nWeights\nThe\nsign\nand\nthe\nc\nontent\nof\na\nb\no\nx\nb\nin\na\nshap\ne",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-028",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 28",
+      "pageStart": 28,
+      "pageEnd": 28,
+      "target": "../sections/page-028.md",
+      "narrative": null,
+      "content": "\u0002\b\nAr\nun\nRam\nof\nfa\n+\n\u0001;\n:\n:\n:\n;\nk\ng.\nLet\nS\na\nand\nS\nb\nb\ne\nthe\nsymmetric\ngroups\nof\np\nerm\nutations\nof\nf\u0001;\n:\n:\n:\n;\nag\nand\nfa\n+\n\u0001;\n:\n:\n:\n;\nk\ng\nresp\nectiv\nely\n.\nLet\nV\n\u0016\nb\ne\nthe\nirreducible\nmo\ndule\nfor\nthe\nsymmetric\ngroup\nS\na\nwhic\nh\nis\nlab\neled\nb\ny\nthe\npartition\n\u0016.\nExtend\nthis\nmo\ndule\nto\nthe\ngroup\nW\nB\na\nb\ny\nletting\nthe\nsigns,\ni.e.\nthe\nelemen\nt\n(\u0001;\n\u0000\u0001)\nact\ntrivially\n.\nLet\nV\n\u0017\nb\ne\nthe\nirreducible\nmo\ndule\nfor\nthe\nsymmetric\ngroup\nS\nb\nwhic\nh\nis\nlab\neled\nb\ny\n\u0017\n.\nExtend\nthis\nmo\ndule\nto\ngroup\nW\nB\nb\nb\ny\nletting\nthe\nelemen\nt\n(a\n+\n\u0001;\n\u0000(a\n+\n\u0001))\nact\nb\ny\n\u0000\u0001\non\nV\n\u0017\n.\nThen\nV\n\u0016\nand\nV\n\u0017\nare\nirreducible\nmo\ndules\nfor\nth",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-029",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 29",
+      "pageStart": 29,
+      "pageEnd": 29,
+      "target": "../sections/page-029.md",
+      "narrative": null,
+      "content": "Seminormal\nrepresent\na\ntions\n\u0002\t\nUsing\n(\u0004.\t)\nand\n(\u0004.\u00010),\n\u001f\n(\u0016;\u0017\n)\n\u0010\nP\n\u000b\u0002(B\nk\n)\n+\n`\ns\n\u000b\n\u0011\n\u001f\n(\u0016;\u0017\n)\n(\u0001)\n=\nk\n(k\n\u0000\u0001)\u001f\n(\u0016;\u0017\n)\n((\u0001;\n\u0002))\n\u001f\n(\u0016;\u0017\n)\n(\u0001)\n=\nk\n(k\n\u0000\u0001)\n\u0010\n\u0000k\n\u0000\u0002\na\u0000\u0002\n\u0001\n\u001f\n(\u0016;;)\n((\u0001;\n\u0002))\u001f\n(;;\u0017\n)\n(\u0001)\n+\n\u0000k\n\u0000\u0002\na\n\u0001\n\u001f\n(\u0016;;)\n(\u0001)\u001f\n(;;\u0017\n)\n((a\n+\n\u0001;\na\n+\n\u0002))\n\u0011\n\u0000k\na\n\u0001\n\u001f\n(\u0016;;)\n(\u0001)\u001f\n(;;\u0017\n)\n(\u0001)\n=\nk\n(k\n\u0000\u0001)\n\u0012\na(a\n\u0000\u0001)\nk\n(k\n\u0000\u0001)\n\u001f\n\u0016\n((\u0001;\n\u0002))\n\u001f\n\u0016\n(\u0001)\n+\nb(b\n\u0000\u0001)\nk\n(k\n\u0000\u0001)\n\u001f\n\u0017\n((a\n+\n\u0001;\na\n+\n\u0002))\n\u001f\n\u0017\n(\u0001)\n\u0013\n=\n\u0002\n0\n@\n\u001f\n\u0016\n\u0010\nP\n\u000b\u0002A\n+\na\u0000\u0001\ns\n\u000b\n\u0011\n\u001f\n\u0016\n(\u0001)\n+\n\u001f\n\u0017\n\u0010\nP\n\u000b\u0002A\n+\nb\u0000\u0001\ns\n\u000b\n\u0011\n\u001f\n\u0017\n(\u0001)\n\u0001\nA\n:\nThe\nv\nalue\nfor\nc\nk\n;`\n(\u0016;\n\u0017\n)\nis\nobtained\nfrom\nthis\nlast\nequation\nand\n(\u0003.\b).\nA\nsimilar\ncalculation\ngiv\nes\n\u001f\n(\u0016;\u0017\n)\n\u0010\nP\n\u000b\u0002(B\nk\n)\n+\ns\ns\n\u000b\n\u0011\n\u001f\n(",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-030",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 30",
+      "pageStart": 30,
+      "pageEnd": 30,
+      "target": "../sections/page-030.md",
+      "narrative": null,
+      "content": "\u00030\nAr\nun\nRam\nwhere,\nfor\na\ndouble\npartition\n(\u0016;\n\u0017\n),\nc\nk\n(\u0016;\n\u0017\n)\nis\nthe\ntriple\nc\nk\n(\u0016;\n\u0017\n)\n=\n(c\nk\n;s\n(\u0016;\n\u0017\n);\nc\nk\n;`\n(\u0016;\n\u0017\n);\nc\nk\n;0\n(\u0016;\n\u0017\n));\ndetermined\nb\ny\nProp\nosition\n(\u0004.\b).\nNote\nthat\nwt\n(L)\nis\ncompletely\ndetermined\nb\ny\nthe\nn-tuples\nf\nwt\n\u0001\n(L)\n=\n\u0000ct(L(\u0001));\n:\n:\n:\n;\nct\n(L(n))\n\u0001\n;\nand\nf\nwt\n\u0002\n(L)\n=\n\u0000sgn\n(L(\u0001));\n:\n:\n:\n;\nsgn\n(L(n))\n\u0001\n;\nsince\nc\nk\n;s\n(\u0015\n(k\n)\n)\n=\nP\nk\ni=\u0001\nsgn\n(L(i)),\nc\nk\n;`\n(\u0015\n(k\n)\n)\n=\nP\nk\ni=\u0001\nct\n(L(i)),\nand\nc\nk\n;0\n(\u0015\n(k\n)\n)\n=\nQ\nk\ni=\u0001\nsgn(L(i)).\nProp\nosition\n\u0004.\u0001\u0001.\nEac\nh\nstandard\ntableau\nL\n=\n(\u0015\n(\u0001)\n!\n\u0001\n\u0001\n\u0001\n!\n\u0015\n(n)\n)\nis\ndetermined\nuniquely\nb\ny\nits\nw\neigh\nt.\nPr\no\nof.\nSupp\nose\nthat\nthe\nw",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-031",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 31",
+      "pageStart": 31,
+      "pageEnd": 31,
+      "target": "../sections/page-031.md",
+      "narrative": null,
+      "content": "Seminormal\nrepresent\na\ntions\n\u0003\u0001\nW\nB\n\u0001\n\u0012\n\u0001\n\u0001\n\u0001\n\u0012\nW\nB\nn\n.\nF\nor\neac\nh\ndouble\npartition\n(\u000b;\n\f\n)\nsuc\nh\nthat\nj\u000bj\n+\nj\f\nj\n=\nn,\nlet\nV\n(\u000b;\f\n)\n=\nC\n-\nspan\nfv\nL\nj\nL\n\u0002\nL(\u000b;\n\f\n)g;\n(\u0004:\u0001\u0002)\nso\nthat\nthe\nv\nectors\nv\nL\n,\nindexed\nb\ny\nstandard\ntableaux\nL\nof\nshap\ne\n(\u000b;\n\f\n),\nform\na\nseminormal\nbasis\nof\nthe\nP\nn\n-mo\ndule\nV\n(\u000b;\f\n)\n.\nIt\nfollo\nws\nfrom\nLemma\n(\u0001.\t),\nthat\nfor\nan\ny\nc\nhoice\nof\nan\nisomorphism\n\b\nb\net\nw\neen\nthe\npath\nalgebra\nP\nn\nand\nC\nW\nB\nn\nsuc\nh\nthat\n\b(P\nk\n)\n=\nC\nW\nB\nk\n\u0012\nC\nW\nB\nn\nfor\nall\n\u0001\n\u0014\nk\n\u0014\nn,\nz\nk\n;s\nv\nL\n=\nc\nk\n;s\n(\u0015\n(k\n)\n)v\nL\n;\nz\nk\n;`\nv\nL\n=\nc\nk\n;`\n(\u0015\n(k\n)\n)v\nL\n;\nz\nk\n;0\nv\nL\n=\nc\nk\n;0\n(\u0015\n(k\n)\n)v\nL\n;\nif\nL\n=\n(\u0015\n(\u0001)\n!",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-032",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 32",
+      "pageStart": 32,
+      "pageEnd": 32,
+      "target": "../sections/page-032.md",
+      "narrative": null,
+      "content": "\u0003\u0002\nAr\nun\nRam\nStep\n\u0001.\nLet\nL\n=\n(\u0015\n(0\n!\n\u0001\n\u0001\n\u0001\n!\n\u0015\n(n)\n)\nb\ne\na\nstandard\ntableau\nof\nshap\ne\n(\u000b;\n\f\n).\nF\nor\neac\nh\n0\n\u0014\nk\n\u0014\nn\nand\neac\nh\nj\n\u0002\nfs;\n`;\n0g\n\u0001\n\u0014\nj\n\u0014\nr\nk\n,\nlet\np\nk\n;j\n(\u0015\n(k\n)\n)\n=\nY\nc\nk;j\n(\u0016)\u0006=c\nk;j\n(\u0015\n(k)\n)\nz\nk\n;j\n\u0000c\nk\n;j\n(\u0016)\nc\nk\n;j\n(\u0015\n(k\n)\n)\n\u0000c\nk\n;j\n(\u0016)\n;\nas\nin\nthe\npro\nof\nof\nProp\nosition\n(\u0001.\u0001\u0002).\nDe\fne\np\nL[n\u0000\u0002]\n=\nn\u0000\u0002\nY\nk\n=\u0001\nY\nj\n\u0002fs;`;0g\np\nk\n;j\n(\u0015\n(k\n)\n):\n(\u0003)\nIf\nM\n=\n(\u0016\n(0)\n!\n\u0001\n\u0001\n\u0001\n!\n\u0016\n(n)\n)\nis\nanother\nstandard\ntableau\nof\nshap\ne\n(\u000b;\n\f\n)\nthen\np\nL[n\u0000\u0002]\nv\nM\n=\n\u001a\nv\nM\n;\nif\n\u0016\n(k\n)\n=\n\u0015\n(k\n)\n,\nfor\n\u0001\n\u0014\nk\n\u0014\nn\n\u0000\u0002,\n0;\notherwise.\nNote\nthat\nsince\n\u0015\n(n\u0000\u0002)\nand\n\u0015\n(n)\n=\n(\u000b;\n\f\n)\nonly\ndi\u000ber\nb\ny\nt\nw\no\nb\no\nxes\nthere\nare",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-033",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 33",
+      "pageStart": 33,
+      "pageEnd": 33,
+      "target": "../sections/page-033.md",
+      "narrative": null,
+      "content": "Seminormal\nrepresent\na\ntions\n\u0003\u0003\nStep\n\u0003.\nConsider\nthe\nequation\ns\n\u0002\nn\n=\n\u0001.\nLet\nb\noth\nsides\nact\non\nv\nL\nand\ntak\ne\nthe\nco\ne\u000ecien\nt\nof\nv\nL\nin\nthe\nresult.\nW\ne\nget\nthe\nequation\n(s\nn\n)\n\u0002\nLL\n+\n(s\nn\n)\nLM\n(s\nn\n)\nM\nL\n=\n\u0001;\nwhere\nM\n=\ns\nn\nL.\nIt\nfollo\nws\nthat\n(s\nn\n)\nLM\n(s\nn\n)\nM\nL\n=\n(\u0001\n+\n(s\nn\n)\nLL\n)(\u0001\n\u0000(s\nn\n)\nLL\n):\n(\u0004:\u0001\u0007)\nBy\nProp\nosition\n(\u0001.\u0001\u0002)(b),\nthe\nv\nalues\nof\n(s\nn\n)\nLM\nand\n(s\nn\n)\nM\nL\nare\ndetermined\nonly\nup\nto\na\nconstan\nt\nand\nw\ne\nma\ny\nc\nho\nose\nthem\nto\nb\ne\nan\nything\nsuc\nh\nthat\nthe\nequation\nin\n(\u0004.\u0001\u0007)\nholds.\nNote\nthat\nthis\nis\nconsisten\nt\nwith\nthe\nde\fnition\nof\nthe\naction\nin\nthe\nstatemen\nt\nof\nthe\ntheorem\nsince\n\u0001",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-034",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 34",
+      "pageStart": 34,
+      "pageEnd": 34,
+      "target": "../sections/page-034.md",
+      "narrative": null,
+      "content": "\u0003\u0004\nAr\nun\nRam\nA\nnalo\ngues\nof\nJucys-Murphy\nelements\nF\nor\neac\nh\n\u0001\n\u0014\nk\n\u0014\nn,\nde\fne\nM\nk\n=\nT\nk\n\u0001\n\u0001\n\u0001\nT\n\u0002\nT\n\u0001\nT\n\u0002\n\u0001\n\u0001\n\u0001\nT\nk\n:\n(\u0004:\u00020)\nThe\nlongest\nelemen\nt\nw\nk\n;0\nin\nthe\nW\neyl\ngroup\nW\nB\nk\nacts\nb\ny\n\u0000\u0001\nin\nthe\nre\nection\nrepresen\ntation.\nF\nollo\nwing\n(\u0001.\b)\nand\nProp\nosition\n(\u0002.\u0004),\nw\ne\nde\fne\nsets\nZ\nk\n=\nfz\nk\ng,\n\u0001\n\u0014\nk\n\u0014\nn,\nwhere\nz\nk\nis\nthe\ncen\ntral\nelemen\nt\nof\nH\nB\nk\n(p\n\u0002\n;\nq\n\u0002\n)\ngiv\nen\nb\ny\nz\nk\n=\nT\nw\nk;0\n=\nM\nk\nM\nk\n\u0000\u0001\n\u0001\n\u0001\n\u0001\nM\n\u0002\nM\n\u0001\n:\n(\u0004:\u0002\u0001)\nSince\nthe\nelemen\nts\nz\nk\n,\n\u0001\n\u0014\nk\n\u0014\nn,\nall\ncomm\nute\nin\nH\nB\nn\n(p\n\u0002\n;\nq\n\u0002\n)\nit\nfollo\nws\nthat\nthe\nelemen\nts\nM\nk\n,\n\u0001\n\u0014\nk\n\u0014\nn\nall\ncomm\nute\nwith\neac\nh\nother.\nR\nemark\n\u0004.\u0002\u0002.\nThe\nelemen\nt",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-035",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 35",
+      "pageStart": 35,
+      "pageEnd": 35,
+      "target": "../sections/page-035.md",
+      "narrative": null,
+      "content": "Seminormal\nrepresent\na\ntions\n\u0003\u0005\nif\nL\n=\n(\u0015\n(\u0001)\n!\n\u0001\n\u0001\n\u0001\n!\n\u0015\n(n)\n)\nis\na\nstandard\ntableau.\nF\nor\neac\nh\n\u0002\n\u0014\nk\n\u0014\nn\nand\neac\nh\nstandard\ntableau\nL\nof\nsize\nn,\nde\fne\n(T\nk\n)\nLL\n=\nq\n\u0000q\n\u0000\u0001\n\u0001\n\u0000CT\n(L(k\n\u0000\u0001))\nCT\n(L(k\n))\nwhere\nCT(b)\n=\nsgn\n(L(k\n))p\nsgn\n(L(k\n))\nq\n\u0002ct\n(L(k\n))\n;\n(\u0004:\u0002\u0005)\nif\nb\nis\na\nb\no\nx\nin\na\nshap\ne\n\u0015\n=\n(\u000b;\n\f\n).\nTheorem\n\u0004.\u0002\u0006.\nLet\n(\u000b;\n\f\n)\nb\ne\na\ndouble\npartition\nsuc\nh\nthat\nj\u000bj\n+\nj\f\nj\n=\nn.\nDe\fne\nan\naction\nof\neac\nh\ngenerator\nT\n\u0001\n;\n:\n:\n:\n;\nT\nn\nof\nH\nB\nn\n(p\n\u0002\n;\nq\n\u0002\n)\non\nV\n(\u000b;\f\n)\nb\ny\nde\fning\nT\n\u0001\nv\nL\n=\nCT(L(\u0001))v\nL\n;\nT\ni\nv\nL\n=\n(T\ni\n)\nLL\nv\nL\n+\n(q\n\u0000\u0001\n+\n(T\ni\n)\nLL\n)v\ns\ni\nL\n;\n\u0002\n\u0014\ni\n\u0014\nn;\n(\u0004:\u0002\u0007)\nwhere\ns\ni\nL\nis\nthe\nsame",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-036",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 36",
+      "pageStart": 36,
+      "pageEnd": 36,
+      "target": "../sections/page-036.md",
+      "narrative": null,
+      "content": "\u0003\u0006\nAr\nun\nRam\n\u0005.\nType\nD\nn\n;\nn\n\u0015\n\u0004\nThe\nWeyl\ngr\noup\nThe\nW\neyl\ngroup\nW\nD\nn\nof\nt\nyp\ne\nD\nn\nis\nthe\ngroup\nof\nsigned\np\nerm\nutations\nof\nf\u0001;\n\u0002;\n:\n:\n:\n;\nng\nwith\nan\nev\nen\nn\num\nb\ner\nof\nsigns.\nMore\nsp\neci\fcally\n,\nW\nD\nn\nconsists\nof\nall\np\nerm\nutations\n\u0019\nof\nf\u0000n;\n:\n:\n:\n;\n\u0000\u0001;\n\u0001;\n:\n:\n:\n;\nng\nsuc\nh\nthat\n\u0019\n(\u0000k\n)\n=\n\u0000\u0019\n(k\n)\nfor\nall\n\u0001\n\u0014\nk\n\u0014\nn,\nand\nan\nev\nen\nn\num\nb\ner\nof\nthe\nelemen\nts\nof\nf\u0019\n(\u0001);\n\u0019\n(\u0002);\n:\n:\n:\n;\n\u0019\n(n)g\nare\nnegativ\ne.\nW\ne\nrepresen\nt\nelemen\nts\nof\nW\nD\nn\nin\ncycle\nnotation\nas\np\nerm\nuta-\ntions\nof\nf\u0000n;\n:\n:\n:\n;\n\u0000\u0001;\n\u0001;\n:\n:\n:\n;\nng.\nThe\nelemen\nts\n~\ns\n\u0001\n=\n(\u0001;\n\u0000\u0002)(\u0002;\n\u0000\u0001);\nand\n~\ns\ni\n=\n(i\n\u0000\u0001;\ni)(\u0000(i\n\u0000\u0001);\n\u0000i);\n\u0002\n\u0014\ni\n\u0014\nn;\ng",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-037",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 37",
+      "pageStart": 37,
+      "pageEnd": 37,
+      "target": "../sections/page-037.md",
+      "narrative": null,
+      "content": "Seminormal\nrepresent\na\ntions\n\u0003\u0007\nOne\n\fnds\nthat\nit\nis\nmore\nnatural\nto\nuse\nthe\nrepresen\ntation\ntheory\nof\nthe\nW\neyl\ngroups\nW\nB\nn\nand\nthe\nfact\nthat\nW\nD\nn\nis\na\nnormal\nsubgroup\nof\nindex\n\u0002\nin\nW\nB\nn\nrather\nthan\nto\ntry\nto\nc\nho\nose\nan\nappropriate\nc\nhain\nof\nro\not\nsystems\nleading\nup\nto\nD\nn\n.\nThe\nreason\nfor\nthis\nis\nthat\none\nw\nan\nts\nto\nha\nv\ne\nan\napproac\nh\nthat\ntreats\nall\nof\nthe\ngroups\nW\nD\nn\n,\nn\n\u0015\n\u0004,\nuniformly\n.\nOtherwise\none\nm\nust\ndistinguish\nthe\ncases\nwhen\nn\nis\nev\nen\nand\nwhen\nn\nis\no\ndd.\nIn\nthe\nend\nw\ne\nshall\n\fnd\na\nset\nof\ncomm\nuting\nelemen\nts\nin\nthe\ngroup\nalgebra\nof\nW\nD\nn\n,\nanalogues\nof\nthe\nJucys-Murph\ny\nelem",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-038",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 38",
+      "pageStart": 38,
+      "pageEnd": 38,
+      "target": "../sections/page-038.md",
+      "narrative": null,
+      "content": "\u0003\b\nAr\nun\nRam\nProp\nosition\n\u0005.\b.\n(a)\nF\nor\neac\nh\npair\nof\npartitions\n(\u000b;\n\f\n)\nsuc\nh\nthat\nj\u000bj\n+\nj\f\nj\n=\nn,\nV\n(\u000b;\f\n)\nand\nV\n(\f\n;\u000b)\nare\nisomorphic\nW\nD\nn\n-mo\ndules.\n(b)\nF\nor\neac\nh\npartition\n\u000b\nsuc\nh\nthat\n\u0002j\u000bj\n=\nn,\nthe\nsubspaces\nV\n(\u000b;\u000b)\n\u0006\nare\nW\nD\nn\n-submo\ndules\nof\nV\n(\u000b;\u000b)\n,\nand\nV\n(\u000b;\u000b)\n\u0018\n=\nV\n(\u000b;\u000b)\n+\n\b\nV\n(\u000b;\u000b)\n\u0000;\nas\nW\nD\nn\n-mo\ndules.\nTheorem\n\u0005.\t.\n(Y\noung\n[Y])\nThe\nmo\ndules\nV\n(\u000b;\f\n)\n,\nwhere\n(\u000b;\n\f\n)\nruns\no\nv\ner\nall\nunordered\npairs\nof\npartitions\nsuc\nh\nthat\n\u000b\n\u0006=\n\f\nand\nj\u000bj\n+\nj\f\nj\n=\nn\nand,\nwhen\nn\nis\nev\nen,\nthe\nmo\ndules\nV\n(\u000b;\u000b)\n+\nand\nV\n(\u000b;\u000b)\n\u0000,\nwhere\n\u000b\nruns\no\nv\ner\nall\npartitions\nsuc\nh\nthat\n\u0002j\u000bj\n=\nn,\nform\na\ncomplete",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-039",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 39",
+      "pageStart": 39,
+      "pageEnd": 39,
+      "target": "../sections/page-039.md",
+      "narrative": null,
+      "content": "Seminormal\nrepresent\na\ntions\n\u0003\t\nwhere\nelemen\nts\nof\nW\nD\nn\nare\nwritten\nin\ncycle\nnotation\nas\np\nerm\nutations\nof\nf\u0000n;\n:\n:\n:\n;\n\u0000\u0001;\n\u0001;\n:\n:\n:\n;\nng.\nThen\nthe\nelemen\nts\n~\nm\nk\n;\u0001\nand\n~\nm\nk\n;\u0002\nall\ncomm\nute\nwith\neac\nh\nother\nin\nC\nW\nD\nn\nand\nthey\nact\nin\nthe\nrepresen\ntations\nV\n(\u000b;\f\n)\nand\nV\n(\u000b;\u000b)\n\u0006\nfrom\n(\u0005.\u0006)\nand\n(\u0005.\u0007)\nb\ny\n~\nm\nk\n;\u0001\nv\nL\n=\nsgn\n(L(\u0001))sgn\n(L(k\n))v\nL\n;\nfor\nall\nstandard\ntableaux\nL,\nand\n~\nm\nk\n;\u0001\nv\n\u0006\nL\n=\nsgn\n(L(\u0001))sgn\n(L(k\n))v\n\u0006\nL\n;\nfor\nall\nstandard\ntableaux\nL\nof\nshap\ne\n(\u000b;\n\u000b),\n~\nm\nk\n;\u0002\nv\nL\n=\nct\n(L(k\n))v\nL\n;\nfor\nall\nstandard\ntableaux\nL,\nand\n~\nm\nk\n;\u0002\nv\n\u0006\nL\n=\nct\n(L(k\n))v\n\u0006\nL\n;\nfor\nall\nstandard\ntableaux\nL",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-040",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 40",
+      "pageStart": 40,
+      "pageEnd": 40,
+      "target": "../sections/page-040.md",
+      "narrative": null,
+      "content": "\u00040\nAr\nun\nRam\nLet\nq\nb\ne\nan\nindeterminate.\nThe\nIw\nahori-Hec\nk\ne\nalgebra\nH\nD\nn\n(q\n\u0002\n)\nof\nt\nyp\ne\nD\nn\nis\nthe\nasso\nciativ\ne\nalgebra\nwith\n\u0001\no\nv\ner\nthe\n\feld\nC\n(q\n)\ngiv\nen\nb\ny\ngenerators\n~\nT\n\u0001\n;\n~\nT\n\u0002\n;\n:\n:\n:\n;\n~\nT\nn\nand\nrelations\n~\nT\ni\n~\nT\nj\n=\n~\nT\nj\n~\nT\ni\n;\nji\n\u0000j\nj\n>\n\u0001;\ni;\nj\n>\n\u0001;\n~\nT\n\u0001\n~\nT\nj\n=\n~\nT\nj\n~\nT\n\u0001\n;\nif\nj\n\u0006=\n\u0003;\n~\nT\n\u0001\n~\nT\n\u0003\n~\nT\n\u0001\n=\n~\nT\n\u0003\n~\nT\n\u0001\n~\nT\n\u0003\n;\n~\nT\ni\n~\nT\ni+\u0001\n~\nT\ni\n=\n~\nT\ni+\u0001\n~\nT\ni\n~\nT\ni+\u0001\n;\n\u0002\n\u0014\ni\n\u0014\nn\n\u0000\u0001;\n~\nT\n\u0002\ni\n=\n(q\n\u0000q\n\u0000\u0001\n)\n~\nT\ni\n+\n\u0001;\n\u0001\n\u0014\ni\n\u0014\nn:\n(\u0005:\u0001\u0004)\nLet\nH\nB\nn\n(\u0001;\nq\n\u0002\n)\nb\ne\nthe\nalgebra\no\nv\ner\nC\n(q\n)\nde\fned\nb\ny\ngenerators\nT\n\u0001\n;\n:\n:\n:\n;\nT\nn\nand\nrelations\nas\nin\n(\u0004.\u0001\t)\nexcept\nwith\np\n=\n\u0001.\nDe",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-041",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 41",
+      "pageStart": 41,
+      "pageEnd": 41,
+      "target": "../sections/page-041.md",
+      "narrative": null,
+      "content": "Seminormal\nrepresent\na\ntions\n\u0004\u0001\nIf\nn\nis\nev\nen,\nand\n\u000b\nis\na\npartition\nsuc\nh\nthat\n\u0002j\u000bj\n=\nn,\nde\fne\nV\n(\u000b;\u000b)\n\u0006\nas\nin\n(\u0005.\u0007)\nexcept\no\nv\ner\nthe\n\feld\nC\n(\nq\n).\nThe\nfollo\nwing\nresults\ncan\nb\ne\npro\nv\ned\nb\ny\n\\setting\nq\n=\n\u0001\"\nand\nthen\nusing\nProp\nosition\n(\u0005.\b)\nand\nTheorem\n(\u0005.\t).\nProp\nosition\n\u0005.\u0001\b.\n(Ho\nefsmit\n[H],\nLemmas\n\u0002.\u0003.\u0003\nand\n\u0002.\u0003.\u0005)\n(a)\nF\nor\neac\nh\npair\nof\npartitions\n(\u000b;\n\f\n)\nsuc\nh\nthat\nj\u000bj\n+\nj\f\nj\n=\nn,\nV\n(\u000b;\f\n)\nand\nV\n(\f\n;\u000b)\nare\nisomorphic\nH\nD\nn\n(q\n\u0002\n)-mo\ndules.\n(b)\nF\nor\neac\nh\npartition\n\u000b\nsuc\nh\nthat\n\u0002j\u000bj\n=\nn,\nthe\nsubspaces\nV\n(\u000b;\u000b)\n\u0006\nare\nH\nD\nn\n(q\n\u0002\n)-submo\ndules\nof\nV\n(\u000b;\u000b)\n,\nand\nV\n(\u000b;\u000b)\n\u0018\n=\nV\n(\u000b;\u000b)\n+\n\b\nV\n(\u000b;\u000b)",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-042",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 42",
+      "pageStart": 42,
+      "pageEnd": 42,
+      "target": "../sections/page-042.md",
+      "narrative": null,
+      "content": "\u0004\u0002\nAr\nun\nRam\nC\nT\n(L(\u0001))\n=\n\u0006\u0001.\nF\nor\nk\n=\n\u0002,\nobserv\ne\nthat\n~\nM\n\u0002\n=\n~\nT\ns\n\u0002\n~\nT\ns\n\u0001\n=\nT\ns\n\u0002\nT\ns\n\u0001\nT\ns\n\u0002\nT\ns\n\u0001\n=\nM\n\u0002\nM\n\u0001\n.\nF\nor\n\u0003\n\u0014\nk\n\u0014\nn,\nnote\nthat\nT\ns\n\u0001\ncomm\nutes\nwith\nT\ns\n\u0003\n;\nT\ns\n\u0004\n;\n:\n:\n:\nin\nH\nB\nn\n(\u0001;\nq\n\u0002\n),\nand\nth\nus\n~\nM\nk\n=\n~\nT\ns\nk\n~\nT\ns\nk\u0000\u0001\n\u0001\n\u0001\n\u0001\n~\nT\ns\n\u0003\n~\nT\ns\n\u0002\n~\nT\ns\n\u0001\n~\nT\ns\n\u0003\n~\nT\ns\n\u0004\n\u0001\n\u0001\n\u0001\n~\nT\ns\nk\u0000\u0001\n~\nT\ns\nk\n=\nT\ns\nk\nT\ns\nk\u0000\u0001\n\u0001\n\u0001\n\u0001\nT\ns\n\u0003\nT\ns\n\u0002\n(T\ns\n\u0001\nT\ns\n\u0002\nT\ns\n\u0001\n)T\ns\n\u0003\nT\ns\n\u0004\n\u0001\n\u0001\n\u0001\nT\ns\nk\u0000\u0001\nT\ns\nk\n=\nT\ns\nk\nT\ns\nk\u0000\u0001\n\u0001\n\u0001\n\u0001\nT\ns\n\u0003\nT\ns\n\u0002\nT\ns\n\u0001\nT\ns\n\u0002\nT\ns\n\u0003\nT\ns\n\u0004\n\u0001\n\u0001\n\u0001\nT\ns\nk\u0000\u0001\nT\ns\nk\nT\ns\n\u0001\n=\nM\nk\nM\n\u0001\n:\nThe\nresult\nno\nw\nfollo\nws\nfrom\nthe\nde\fnition\nof\nthe\naction\nof\nH\nB\nn\n(\u0001;\nq\n\u0002\n)\nand\nof\nH\nD\nn\n(q\n\u0002\n)\non\nirred",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-043",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 43",
+      "pageStart": 43,
+      "pageEnd": 43,
+      "target": "../sections/page-043.md",
+      "narrative": null,
+      "content": "Seminormal\nrepresent\na\ntions\n\u0004\u0003\n\u0006.\nType\nG\n\u0002\nThe\nchain\nA\n0\n\u0012\nA\n\u0001\n\u0012\nG\n\u0002\nThe\nW\neyl\ngroup\nW\nG\n\u0002\nis\nthe\ndihedral\ngroup\nof\norder\n\u0001\u0002.\nThe\ngroup\nW\nG\n\u0002\ncan\nb\ne\npresen\nted\nb\ny\ngenerators\ns\n\u0001\n;\ns\n\u0002\nand\nrelations\ns\n\u0001\ns\n\u0002\ns\n\u0001\ns\n\u0002\ns\n\u0001\ns\n\u0002\n=\ns\n\u0002\ns\n\u0001\ns\n\u0002\ns\n\u0001\ns\n\u0002\ns\n\u0001\n;\nand\ns\n\u0002\ni\n=\n\u0001;\nfor\ni\n=\n\u0001;\n\u0002.\nThe\nirreducible\nrepresen\ntations\nof\nthe\ndihedral\ngroup\nW\nG\n\u0002\ncan\nb\ne\nindexed\nb\ny\nthe\nlab\nels\n^\nG\n\u0002\n=\nf\u001e\n\u0001;0\n;\n\u001e\n\u0001;\u0006\n;\n\u001e\n0\n\u0001;\u0003\n;\n\u001e\n00\n\u0001;\u0003\n;\n\u001e\n\u0002;\u0001\n;\n\u001e\n\u0002;\u0002\ng\nand\nthe\nc\nharacter\ntable\nof\nthe\ngroup\nW\nG\n\u0002\nis\ngiv\nen\nb\ny\n\u0001\ns\n\u0001\ns\n\u0002\ns\n\u0001\ns\n\u0002\ns\n\u0001\ns\n\u0002\ns\n\u0001\ns\n\u0002\ns\n\u0001\ns\n\u0002\ns\n\u0001\ns\n\u0002\ns\n\u0001\ns\n\u0002\n\u001e\n\u0001;0\n\u0001\n\u0001\n\u0001\n\u0001\n\u0001\n\u0001\n\u001e\n\u0001;\u0006\n\u0001\n\u0000\u0001\n\u0000\u0001\n\u0001\n\u0001\n\u0001\n\u001e\n0\n\u0001;\u0003\n\u0001",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-044",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 44",
+      "pageStart": 44,
+      "pageEnd": 44,
+      "target": "../sections/page-044.md",
+      "narrative": null,
+      "content": "\u0004\u0004\nAr\nun\nRam\nA\nnalo\ngues\nof\nJucys-Murphy\nelements\nF\nollo\nwing\n(\u0001.\b)\nand\n(\u0002.\u0001),\nlet\nus\ncompute\nthe\nsets\nZ\nk\nfor\nthis\ncase.\nIn\nthe\nro\not\nsystem\nA\n\u0001\nall\nro\nots\nare\nthe\nsame\nlength\nand\nthe\nlongest\nelemen\nt\nw\n\u0001;0\nin\nthe\nW\neyl\ngroup\nS\n\u0002\nacts\nb\ny\n\u0000\u0001\nin\nthe\nre\nection\nrepresen\ntation.\nIn\nthe\nro\not\nsystem\nG\n\u0002\nw\ne\nha\nv\ne\nb\noth\nlong\nand\nshort\nro\nots\nand\nthe\nlongest\nelemen\nt\nw\n\u0002;0\n=\ns\n\u0001\ns\n\u0002\ns\n\u0001\ns\n\u0002\ns\n\u0001\ns\n\u0002\nof\nthe\nW\neyl\ngroup\nW\nG\n\u0002\nacts\nb\ny\n\u0000\u0001\nin\nthe\nre\nection\nrepresen\ntation.\nLet\nZ\n\u0001\n=\nfz\n\u0001;0\ng;\nand\nZ\n\u0002\n=\nfz\n\u0002;s\n;\nz\n\u0002;`\n;\nz\n\u0002;0\ng;\nwhere\nz\n\u0001;0\n=\nw\n\u0001;0\n=\ns\n\u0001\n;\nz\n\u0002;s\n=\nX\n\u000b\u0002(G\n\u0002\n)\n+\ns\ns\n\u000b\n=\ns\n\u0001\n+\ns\n\u0002\ns\n\u0001\ns\n\u0002\n+",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-045",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 45",
+      "pageStart": 45,
+      "pageEnd": 45,
+      "target": "../sections/page-045.md",
+      "narrative": null,
+      "content": "Seminormal\nrepresent\na\ntions\n\u0004\u0005\nso\nthat\nc\nk\n;j\n(\u0016)\n=\n\u001f\n\u0016\n(z\nk\n;j\n)=\u001f\n\u0016\n(\u0001)\nwhere\n\u001f\n\u0016\ndenotes\nthe\nirreducible\nc\nharacter\nlab\neled\nb\ny\n\u0016.\nThe\nweight\nof\na\npath\nL\n=\n(\n!\n\u0015\n(\u0001)\n!\n\u0015\n(\u0002)\n)\nin\nthe\ngraph\n\u0000is\nwt\n(L)\n=\n\u0000c\n\u0001;0\n(\u0015\n(\u0001)\n);\nc\n\u0002;s\n(\u0015\n(\u0002)\n);\nc\n\u0002;`\n(\u0015\n(\u0002)\n);\nc\n\u0002;0\n(\u0015\n(\u0002)\n)\n\u0001\n:\n(\u0006:\u0003)\nProp\nosition\n\u0006.\u0004.\nEac\nh\npath\nL\n=\n(\n!\n\u0015\n(\u0001)\n!\n\u0015\n(\u0002)\n)\nin\n\u0000is\ndistinguished\nb\ny\nits\nw\neigh\nt,\ni.e.,\nif\nL\nand\nM\nare\npaths\nin\n\u0000and\nL\n\u0006=\nM\nthen\nwt(L)\n\u0006=\nwt\n(M\n).\nPr\no\nof.\nThis\nfollo\nws\neasily\nb\ny\na\ndirect\nc\nhec\nk.\nProp\nosition\n(\u0001.\u0001\u0002)\nand\nProp\nosition\n(\u0006.\u0004)\ntogether\nsho\nw\nthat\nthe\nsemi-\nnormal\nrepresen\ntations\nof\nW\nG\n\u0002\ncorr",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-046",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 46",
+      "pageStart": 46,
+      "pageEnd": 46,
+      "target": "../sections/page-046.md",
+      "narrative": null,
+      "content": "\u0004\u0006\nAr\nun\nRam\n\u001e\n\u0002;\u0001\n(s\n\u0001\n)\n=\n\u0012\n\u0001\n0\n0\n\u0000\u0001\n\u0013\n\u001e\n\u0002;\u0001\n(s\n\u0002\n)\n=\n0\n@\n\u0001\n\u0002\n\u0001\n\u0002\n\u0003\n\u0002\n\u0000\u0001\n\u0002\n\u0001\nA\n\u001e\n\u0002;\u0002\n(s\n\u0001\n)\n=\n\u0012\n\u0001\n0\n0\n\u0000\u0001\n\u0013\n\u001e\n\u0002;\u0002\n(s\n\u0002\n)\n=\n0\n@\n\u0000\u0001\n\u0002\n\u0003\n\u0002\n\u0001\n\u0002\n\u0001\n\u0002\n\u0001\nA\n:\nPr\no\nof.\nF\nor\nan\ny\nt\nw\no\npaths\nM\nand\nL\nin\nthe\ngraph\n\u0000whic\nh\nend\nat\nthe\nsame\nlab\nel\n\u0015.\nLet\n(s\nk\n)\nM\nL\ndenote\nthe\nco\ne\u000ecien\nt\nof\nv\nM\nin\ns\nk\nv\nL\n.\nThe\nconstan\nt\n(s\nk\n)\nM\nL\nis\na\nmatrix\nen\ntry\nin\nthe\nmatrix\nfor\ns\nk\nin\nthe\nirreducible\nrepresen\ntation\nlab\neled\nb\ny\n\u0015.\nIt\nfollo\nws\nfrom\nProp\nosition\n(\u0001.\u0001\u0002)(a)\nand\nProp\nosition\n(\u0006.\u0004)\nthat\nthe\ndiagonal\nen\ntries\nof\nthese\nmatrices\nm\nust\nb\ne\ndetermined\nb\ny\nthe\nequations\nin\n(\u0006.\u0006)\nand\nthat\nthe\no\u000b\ndiagonal\nen\ntrie",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-047",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 47",
+      "pageStart": 47,
+      "pageEnd": 47,
+      "target": "../sections/page-047.md",
+      "narrative": null,
+      "content": "Seminormal\nrepresent\na\ntions\n\u0004\u0007\nThe\nIw\nahori-Hec\nk\ne\nalgebra\nH\nG\n\u0002\n(p\n\u0002\n;\nq\n\u0002\n)\nLet\np;\nq\nb\ne\nindeterminates.\nThe\nIw\nahori-Hec\nk\ne\nalgebra\nH\nG\n\u0002\n(p\n\u0002\n;\nq\n\u0002\n)\nof\nt\nyp\ne\nG\n\u0002\nis\nthe\nasso\nciativ\ne\nalgebra\nwith\n\u0001\no\nv\ner\nthe\n\feld\nC\n(\np;\nq\n)\ngiv\nen\nb\ny\ngenerators\nT\n\u0001\n;\nT\n\u0002\nand\nrelations\nT\n\u0001\nT\n\u0002\nT\n\u0001\nT\n\u0002\nT\n\u0001\nT\n\u0002\n=\nT\n\u0002\nT\n\u0001\nT\n\u0002\nT\n\u0001\nT\n\u0002\nT\n\u0001\n;\nT\n\u0002\n\u0001\n=\n(p\n\u0000p\n\u0000\u0001\n)T\n\u0001\n+\n\u0001;\nand\nT\n\u0002\n\u0002\n=\n(q\n\u0000q\n\u0000\u0001\n)T\n\u0002\n+\n\u0001:\n(\u0006:\b)\nA\nnalo\ngues\nof\nJucys-Murphy\nelements\nIf\nw\n\u0001;0\nis\nthe\nlongest\nelemen\nt\nof\nthe\nW\neyl\ngroup\nS\n\u0002\n=\nW\nA\n\u0001\nand\nw\n\u0002;0\nis\nthe\nlongest\nelemen\nt\nof\nthe\nW\neyl\ngroup\nW\nG\n\u0002\n,\nthen\nthe\ncorresp\nonding\nelemen\nts\nin\nthe\nI",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-048",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 48",
+      "pageStart": 48,
+      "pageEnd": 48,
+      "target": "../sections/page-048.md",
+      "narrative": null,
+      "content": "\u0004\b\nAr\nun\nRam\nare\ngiv\nen\nexplicitly\nb\ny\n\u001e\n\u0001;0\n(T\n\u0001\n)\n=\n(p);\n\u001e\n\u0001;\u0006\n(T\n\u0001\n)\n=\n(\u0000p\n\u0000\u0001\n);\n\u001e\n0\n\u0001;\u0003\n(T\n\u0001\n)\n=\n(p);\n\u001e\n00\n\u0001;\u0003\n(T\n\u0001\n)\n=\n(\u0000p\n\u0000\u0001\n);\n\u001e\n\u0002;\u0001\n(T\n\u0001\n)\n=\n\u0012\np\n0\n0\n\u0000p\n\u0000\u0001\n\u0013\n\u001e\n\u0002;\u0002\n(T\n\u0001\n)\n=\n\u0012\np\n0\n0\n\u0000p\n\u0000\u0001\n\u0013\n\u001e\n\u0001;0\n(T\n\u0002\n)\n=\n(q\n);\n\u001e\n\u0001;\u0006\n(T\n\u0002\n)\n=\n(\u0000q\n\u0000\u0001\n);\n\u001e\n0\n\u0001;\u0003\n(T\n\u0002\n)\n=\n(\u0000q\n\u0000\u0001\n);\n\u001e\n00\n\u0001;\u0003\n(T\n\u0002\n)\n=\n(q\n);\n\u001e\n\u0002;\u0001\n(T\n\u0002\n)\n=\n\u0012\na\nb\nc\nd\n\u0013\n\u001e\n\u0002;\u0002\n(T\n\u0002\n)\n=\n\u0012\nx\ny\nz\nw\n\u0013\nwhere\na\n=\n\u0001\n+\np\n\u0000\u0001\n(q\n\u0000q\n\u0000\u0001\n)\np\n+\np\n\u0000\u0001\n;\nb\n=\nq\n\u0000a;\nc\n=\nq\n\u0000\u0001\n+\na;\nd\n=\n(q\n\u0000q\n\u0000\u0001\n)\n\u0000a;\nand\nx\n=\n\u0000\u0001\n+\np\n\u0000\u0001\n(q\n\u0000q\n\u0000\u0001\n)\np\n+\np\n\u0000\u0001\n;\ny\n=\nq\n\u0000x;\nz\n=\nq\n\u0000\u0001\n+\nx;\nw\n=\n(q\n\u0000q\n\u0000\u0001\n)\n\u0000x:\nPr\no\nof.\nThe\npro\nof\nis\nen\ntirely\nsimilar\nto\nthe\npro\nof\nof\nTheorem\n(\u0006.\u0007).\nLet\nus\nonly\ne",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-049",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 49",
+      "pageStart": 49,
+      "pageEnd": 49,
+      "target": "../sections/page-049.md",
+      "narrative": null,
+      "content": "Seminormal\nrepresent\na\ntions\n\u0004\t\nSince\nthese\nrepresen\ntations\nare\nirreducible\nit\nfollo\nws\nthat\n(T\n\u0002\n)\nLM\n\u0006=\n0.\nDi-\nviding\nb\ny\n(T\n\u0002\n)\nLM\nand\nusing\nthe\nfact\nthat\n(T\n\u0001\n)\nLL\n=\np\nand\n(T\n\u0001\n)\nM\nM\n=\n\u0000p\n\u0000\u0001\n,\nw\ne\nget\nthe\nequation\n\u0000c\n\u0002;0\n(\u0015)\n=\np(T\n\u0002\n)\nLL\n\u0000p\n\u0000\u0001\n(T\n\u0002\n)\nM\nM\n:\n(i)\nNo\nw,\nthe\nequation\nT\n\u0002\n\u0002\n=\n(q\n\u0000q\n\u0000\u0001\n)T\n\u0002\n+\n\u0001\nforces\nthat\nthe\ntrace\nof\nthe\nmatrix\nof\nT\n\u0002\nis\nq\n\u0000q\n\u0000\u0001\n,\nand\nso\n(T\n\u0002\n)\nLL\n+\n(T\n\u0002\n)\nM\nM\n=\nq\n\u0000q\n\u0000\u0001\n:\n(ii)\nThe\nv\nalues\nfor\nx\nand\na\nin\nthe\nstatemen\nt\nof\nthe\ntheorem\nno\nw\nfollo\nw\neasily\nfrom\n(i)\nand\n(ii).\nThe\nv\nalues\nof\nthe\no\u000b\ndiagonal\nen\ntries\nare\ndetermined\n(up\nto\na\nconstan\nt,\nsee\nProp\nositio",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-050",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 50",
+      "pageStart": 50,
+      "pageEnd": 50,
+      "target": "../sections/page-050.md",
+      "narrative": null,
+      "content": "\u00050\nAr\nun\nRam\n\u0006.\nReferences\n[Ar]\nS.\nAriki,\nRepresen\ntation\ntheory\nof\na\nHec\nk\ne\nalgebra\nof\nG(r\n;\np;\nn),\nJ.\nof\nA\nlgebr\na\n\u0001\u0007\u0007\n(\u0001\t\t\u0005),\n\u0001\u0006\u0004-\u0001\b\u0005.\n[AK]\nS.\nAriki\nand\nK.\nKoik\ne,\nA\nHec\nk\ne\nalgebra\nof\n(Z\n=r\nZ\n)\no\nS\nn\nand\nconstruction\nof\nits\nirreducible\nrepresen\ntations,\nA\ndv.\nin\nMath.\n\u00010\u0006\n(\u0001\t\t\u0004),\n\u0002\u0001\u0006-\u0002\u0004\u0003.\n[Bou]\nN.\nBourbaki,\nGr\noup\nes\net\nalg\n\u0012\nebr\nes\nde\nLie,\nChap.\nIV,\nV,\nVI,\nHermann,\nP\naris,\n\u0001\t\u0006\b.\n[BM]\nM.\nBrou\n\u0013\ne\nand\nG.\nMalle,\nZyklotomisc\nhe\nHec\nk\nealgebren,\nAst\n\u0013\nerisque\n\u0002\u0001\u0002\n(\u0001\t\t\u0003),\n\u0001\u0001\t-\u0001\b\t.\n[BS]\nE.\nBriesk\norn\nand\nK.\nSaito,\nArtin-grupp\nen\nund\nCo\nxeter-grupp\nen,\nInvent.\nMath.\n\u0001\u0007,\n\u0002\u0004\u0005-\u0002\u0007\u0001\n(\u0001\t\u0007\u0002).\n[Ch]\nI.\nC",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9511223v1/blocks/prose-page-051",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 51",
+      "pageStart": 51,
+      "pageEnd": 51,
+      "target": "../sections/page-051.md",
+      "narrative": null,
+      "content": "Seminormal\nrepresent\na\ntions\n\u0005\u0001\n[JK]\nG.\nJames\nand\nA.\nKerb\ner,\nThe\nr\nepr\nesentation\nthe\nory\nof\nthe\nsymmetric\ngr\noup,\nEncyclop\nedia\nof\nMathematics\nand\nit\nApplications\n\u0001\u0006,\nAddison\nW\nesley\n,\nReading,\nMass.\n\u0001\t\b\u0001.\n[Ju\u0001]\nA.A.\nJucys,\nOn\nthe\nY\noung\nop\nerators\nof\nsymmetric\ngroups,\nLithuanian\nPhysics\nJournal\n\u0006\n(\u0001\t\u0006\u0006),\n\u0001\u0006\u0003-\u0001\b0.\n[Ju\u0002]\nA.A.\nJucys,\nF\nactorisation\nof\nY\noung's\npro\njection\nop\nerators\nof\nsymmetric\ngroups,\nLithuanian\nPhysics\nJournal\n\u0001\u0001\n(\u0001\t\u0007\u0001),\n\u0001-\u00010.\n[Ju\u0003]\nA.A.\nJucys,\nSymmetric\np\nolynomials\nand\nthe\ncen\nter\nof\nthe\nsymmetric\ngroup\nring,\nR\nep\norts\non\nMath.\nPhysics\n\u0005\n(\u0001\t\u0007\u0004),\n\u00010\u0007-\u0001\u0001\u0002.\n[Ki]\nR.\nKilmo\ny\ne",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

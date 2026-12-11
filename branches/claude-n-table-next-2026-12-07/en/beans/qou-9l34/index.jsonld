@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9l34",
+  "dcterms:title": "nonexact-compute audit is blind to linprog: LP solves never counted",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T16:40:00Z",
+  "dcterms:modified": "2026-12-11T16:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-sdx0/",
+    "dcterms:identifier": "qou-sdx0",
+    "dcterms:title": "Milestone: exact forms everywhere — strangle non-exact saddle locations and all non-exact compute"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9l34--nonexact-compute-audit-is-blind-to-linprog-lp-sol.md"
+  },
+  "dcterms:description": "Found 2026-12-11 by thread 'Drain the strangulation milestones' (session_01VQDpPg2RGjqg4fd6gi7hFe) while working qou-ysqm.\n\n`scripts/nonexact-compute-audit.py` has no LP or MILP names in any cluster (`fit` = minimize, curve_fit, lstsq, nnls, ...). A float64 `scipy.optimize.linprog` or `milp` solve is therefore invisible: the three qou-ysqm producers (`benzene_assembly_spine`, `co_bond_order_active_set`, `rho_k_h3a_lp_dual`) had 10 `linprog` calls between them and zero ratchet hits.\n\nFix: add `linprog` and `milp` (and float-returning cvxpy / Clarabel solves, if any) to a cluster, re-measure, and admit the widened detector's new counts with a `Strangler-admit: nonexact-compute <n> — detector widened` line (the strangler-guard designed admit). Measure the blast radius first and put it on a card: it is a tooling change, but it moves a strict ratchet.\n\nDone when: a float64 `linprog` in `computations/` counts as a hit and the baseline carries the measured counts."
+}

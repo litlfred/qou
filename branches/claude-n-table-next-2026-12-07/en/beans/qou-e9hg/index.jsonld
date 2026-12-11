@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-e9hg",
+  "dcterms:title": "GAP: base-ring and transcendental-boundary audits red on main (grew past baseline)",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-01T09:02:31Z",
+  "dcterms:modified": "2026-12-03T14:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-trd0/",
+    "dcterms:identifier": "qou-trd0",
+    "dcterms:title": "Witness, probe and QA-gate integrity"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-e9hg--gap-base-ring-and-transcendental-boundary-audits-r.md"
+  },
+  "dcterms:description": "Post-merge QA, 2026-12-01 ~03:40Z, on main f8e0a142da8:\n- scripts/base-ring-audit.py --check: exit 1. Algebraic side 1597 files (baseline 1253); grew 514, stale 11. Totals field-class 3151, field-tactic 3695.\n- scripts/transcendental-boundary-audit.py --check: exit 1. 371 outside the boundary (baseline 303); 68 new, 0 gone. Examples: QOU/Observations/QCltMarkovJones{Positivity,Root}.lean and QCltMarkovSpectralMeasure.lean.\nBoth were ALREADY red before the 2026-11-30 merge batch: at 87c387e208e, base-ring grew 469 and transcendental 56 new. The day's merges (M_tower batch, ν_q, ASEP) added about +45 and +12.\nNext: triage each NEW file (a genuine archimedean need, so move it behind the boundary or add it to the baseline with a reason; or a gratuitous ℝ/field, so fix it per AGENTS.md §7c), then run --shrink for the 11 stale entries. Do not widen a baseline to get green without the per-file reason.\nFound by coordinator session_01EucfRmMzrEARLFNgZfhwsQ.\n\n\n## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)\n\nParent `(none)` -> `qou-trd0`. It was an orphan; it records two audits red on main, which is QA-gate integrity (`qou-trd0`). Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change."
+}

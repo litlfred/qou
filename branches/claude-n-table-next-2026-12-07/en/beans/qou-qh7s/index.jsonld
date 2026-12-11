@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qh7s",
+  "dcterms:title": "E (MECHANICAL): land MarkovTrace general-n instance via Ocneanu cyclicity bricks (#4126/#4110) — unblock TauFunctorReduction F-laws",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T16:54:56Z",
+  "dcterms:modified": "2026-07-24T16:54:56Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-6ufi/",
+    "dcterms:identifier": "qou-6ufi",
+    "dcterms:title": "Α_EM B2 τ-identification attack (loop weight = Markov Gram at q₀)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qh7s--e-mechanical-land-markovtrace-general-n-instance-v.md"
+  },
+  "dcterms:description": ""
+}

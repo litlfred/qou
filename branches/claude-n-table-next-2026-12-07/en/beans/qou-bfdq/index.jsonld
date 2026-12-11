@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bfdq",
+  "dcterms:title": "T4: weight-value transport (3/4,1/4) — corpus y-family + forced q=1 anchor + Lean (milestone qou-a46k)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T01:23:30Z",
+  "dcterms:modified": "2026-07-19T01:28:44Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bfdq--t4-weight-value-transport-3414-corpus-y-family-for.md"
+  },
+  "dcterms:description": ""
+}

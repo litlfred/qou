@@ -1,0 +1,1442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean: exchange/Matsumoto general-rank braid relation (qou-06h7)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-06h7",
+  "dcterms:title": "Lean: exchange/Matsumoto general-rank braid relation",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T02:57:13Z",
+  "dcterms:modified": "2026-09-06T10:49:09Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-06h7--lean-exchangematsumoto-general-rank-braid-relation.md"
+  },
+  "dcterms:description": "## Measured 2026-09-05 (branch claude/hecke-cyclicity-markov-2026-09-05, PR #6845)\n\nRe-measured against the pinned Mathlib (v4.24.0, the toolchain in\n`lean-toolchain`), because an earlier claim of mine — \"zero occurrences of\n`exchange`/`deletion` in `Mathlib/GroupTheory/Coxeter/`\" — was true but weaker\nthan what is actually there.\n\n`Mathlib/GroupTheory/Coxeter/` is four files: `Basic.lean`, `Length.lean`,\n`Inversion.lean`, `Matrix.lean`. Grepping all four case-insensitively for\n`exchange|matsumoto|deletion` returns **exactly one line**, and it is\n`Basic.lean:78`, inside Mathlib's own TODO list:\n\n    * State and prove Matsumoto's theorem.\n\nSo the status is not \"Mathlib might have it under another name\" — Mathlib\nstates, in its own file header, that it does not. There is no exchange\nproperty, no deletion condition, no geometric representation, and nothing in\nthe tree imports `Inversion.lean`.\n\n## What is and is not blocked by this\n\nThe *algebra* half of Matsumoto is already proved in this corpus and is not\nwaiting on anything:\n`QOU/IwahoriHecke/BraidWordInvariance.lean` has `heckeWord_eq_of_braidMove`,\nits closure `heckeWord_eq_of_braidEquiv`, and `exists_Tw_of_braidEquiv` — the\nconditional theorem that produces a well-defined `T_w` **given** the group\nhalf as a named hypothesis. That is the honest form of the deferral.\n\nThe *group* half — any two reduced expressions for `w ∈ W` are related by a\nchain of braid moves — is what is open, and it is a fact about the Coxeter\ngroup, not about the Hecke algebra. Proving it is Mathlib-scale work\n(exchange property → deletion condition → Matsumoto), not a session's task,\nand it should be done as a Mathlib contribution rather than in `QOU/`.\n\n**Do NOT reach for this to fix injectivity of the R-matrix action.** At the\n`Fin 2` fibre that action is non-injective *by theorem* for `n ≥ 3` (kernel\n`ker(H_n ↠ TL_n)`, dimension `n! − Catalan(n)` = 1, 10, 78, 588, 4611, 38890 at\nn = 3…8), so no amount of basis machinery makes it injective. Matsumoto buys\nthe **rank** of `H_n(q)`, which is worth having for its own sake. Recorded in\n`QOU/IwahoriHecke/TensorEmbedding.lean` §\"What `heckeActionN` does NOT say\".\n\n\n## 🛑 CORRECTION 2026-09-05, same day, same session — I measured Mathlib and concluded about AVAILABILITY\n\nThe entry above says the group half of Matsumoto is *\"Mathlib-scale work\n(exchange property → deletion condition → Matsumoto)\"*. **The first and hardest\nof those three is already proved in this corpus, sorry-free, for every Coxeter\nsystem.** I ran the Mathlib half of the check and skipped corpus-grep path 2\n(`grep -rln <topic> content/`) entirely — the exact failure the checklist exists\nto prevent, made in the very entry where I was correcting a *different*\nmeasurement error.\n\nMeasured, on `main`:\n\n* [`QOU/Machinery/CoxeterReflectionCocycle.lean:469`](../content/quantum-observable-universe/lean/QOU/Machinery/CoxeterReflectionCocycle.lean)\n  — `theorem rightExchange : RightExchangeProp cs`, whose docstring reads *\"The\n  right exchange property holds in every Coxeter system … This closes the\n  audited Mathlib gap.\"*\n* `:459` — `theorem strong_exchange` (Björner–Brenti Thm 1.4.3): if `t` is a\n  right inversion of `π ω` — **any** reflection, **any** word, reducedness not\n  required — then `π ω · t` is `π (ω.eraseIdx j)` for some `j`.\n* `RightExchangeProp` itself is at `QOU/Machinery/CoxeterParabolicCoset.lean:63`.\n\nBoth are **sorry-free**: the three `sorry` string-matches across those two files\nare all prose (*\"sorry-free\"*, *\"never as … a `sorry`\"*), not tactics. The file's\nown header carries `HONESTY (STRICT): sorry-free; no axiom, no class instance,\nno True.`\n\n### What that changes\n\nThe remaining chain from this corpus's actual starting point is **deletion →\nMatsumoto**, not exchange → deletion → Matsumoto. That is a materially smaller\njob than \"Mathlib-scale\", and it is the kind of thing a session could plausibly\ncarry. It does **not** make Matsumoto proved, and it does not change the other\nfinding recorded above — Matsumoto is still not the obstruction to injectivity\nof the R-matrix action, which is false at the `Fin 2` fibre for `n ≥ 3` by\ntheorem.\n\n### Where this came from\n\nA sibling landed `qou-phir` on `main` the same afternoon — `d500c443211` (the\nBruhat/subword order, Mathlib has none) and `ef8826f663d` (`T_w^{-1}` lies in the\nBruhat interval `[e, w^{-1}]`, sorry-free). `d500c443211`'s message names the\nsame fact: *\"Each needs the exchange condition. This repo HAS that —\n`CoxeterParabolic.rightExchange`, sorry-free for every Coxeter system — so these\nare unfinished, not blocked.\"* I found it while checking whether my own\n\"Mathlib has no braid group\" claim shared the defect the sibling's other commit\n(`2aa451659bf`, *\"my 'Mathlib has no Bruhat order' grep was measuring my own\ncheckout\"*) had retracted. Mine survived that check; this one did not.\n\n\n## 2026-09-06 — the deletion condition is PROVED (PR #6894)\n\nActing on the retraction above. `QOU/Machinery/CoxeterDeletion.lean`:\n\n* **`exists_deletion`** — the deletion condition (Björner–Brenti Thm 1.4.4):\n  a non-reduced word has two positions `a < b` whose deletion leaves the\n  product unchanged. One induction along the word from the right, off\n  `strong_exchange`. No case analysis on the Coxeter matrix, no rank\n  restriction.\n* **`exists_reduced_sublist`** — every word contains a **reduced subword**\n  with the same product. Strictly stronger than Mathlib's\n  `exists_reduced_word'`, which gives *some* reduced word for the element;\n  this one is a `List.Sublist` of the word you started with.\n\nBoth sorry-free, `[propext, Classical.choice, Quot.sound]`.\n\n**So the chain is now exchange ✓ → deletion ✓ → Matsumoto ✗.** Matsumoto\nitself remains open and remains the named hypothesis of\n`BraidWordInvariance.exists_Tw_of_braidEquiv`. This bean is NOT closed.\n\n**Cross-arc consumer.** `QOU.Machinery.CoxeterBruhat` (sibling `qou-phir`,\nmerged to `main` 2026-09-05) defines `u ≤ w` by the subword criterion and\nrecords that transitivity, antisymmetry, the subword property and the lifting\nproperty are unproved there because \"each needs the exchange condition\".\n`exists_reduced_sublist` is the first of those inputs in the shape they\nconsume.\n\n**Also fixed on `main` in the same PR:** `Tw.lean` and\n`BraidWordInvariance.lean` both asserted that *this corpus* has no exchange\nproperty. Both docstrings corrected.\n\n\n## 🛑 2026-09-06 — `exists_Tw_of_braidEquiv` is VACUOUS at the case it was written for\n\nFound while assessing what Matsumoto would actually buy. The conditional that\nthis corpus has been offering as \"the honest form of the deferral\" **cannot be\ndischarged**, so it reduces nothing.\n\n`BraidWordInvariance.exists_Tw_of_braidEquiv` takes as hypothesis\n`∀ u v : List B, π u = π v → BraidEquiv M u v` — over **all** words. Its own\ndocstring flagged that as \"stronger than Matsumoto\" and offered the strength as\na feature: *\"what a total `Tw : W → H` needs\"*.\n\n**It is not merely stronger; at `π := cs.wordProd` it is false.** A braid move\nswaps an alternating block of length `M i j` for one of length `M j i`, and a\nCoxeter matrix is symmetric, so braid-equivalence **preserves word length**. But\n`s_i² = 1` gives `π [i,i] = π []` with lengths `2` and `0`. Proved in\n`QOU/IwahoriHecke/TwFromMatsumoto.lean`:\n\n* `braidEquiv_length_eq` — braid-equivalence preserves length (given symmetry);\n* **`not_braidEquiv_hypothesis`** — the all-words hypothesis is false for any\n  Coxeter system with at least one generator.\n\nThe theorem itself is fine as a statement about an abstract `π : List B → W`;\nwhat was wrong is the claim that it made the remaining gap exact. It made a gap\nnothing can fill.\n\n### The replacement, same file\n\n* **`exists_Tw_of_matsumoto`** — hypothesis = Matsumoto verbatim (two\n  **reduced** words with the same image are braid-equivalent); conclusion = a\n  `Tw : W → H(M,q)` agreeing with the word product on every **reduced** word.\n  Satisfiable, and it is what a `T_w` basis actually means — a basis is indexed\n  through reduced expressions, not arbitrary words. Uses Mathlib's\n  `exists_reduced_word'` for the choice (`redWord`).\n* `Tw_one_of_matsumoto` — `T_1 = 1`.\n\nBoth sorry-free; `braidEquiv_length_eq` needs only `[propext]`.\n\n`BraidWordInvariance.lean`'s two misleading passages are corrected in the same\nPR (#6894). **Matsumoto itself is still open** — this changes which conditional\nthe corpus offers, not whether the input exists.\n\n\n## 2026-09-06 — antisymmetry of the Bruhat order closes (same PR #6894)\n\n`QOU/Machinery/CoxeterBruhatOrder.lean` spends the deletion consequence on the\nsibling's deferred list. `CoxeterBruhat` names four things it does not prove —\ntransitivity, antisymmetry, the subword property, lifting — saying \"each needs\nthe exchange condition\". **One of the four now closes.**\n\n* `bruhatLe_reduced_witness` — the witnessing subword may always be taken\n  **reduced** (a subword of a reduced word need not be). This is where\n  `exists_reduced_sublist'` is spent.\n* `eq_of_bruhatLe_of_length_le` — `u ≤ w` with `ℓ(w) ≤ ℓ(u)` forces `u = w`,\n  by a length squeeze: `ℓ(u) ≤ |ω'| ≤ |ω| = ℓ(w) ≤ ℓ(u)`, so the sublist has\n  full length and `List.Sublist.eq_of_length` makes it the host.\n* **`bruhatLe_antisymm`** — antisymmetry.\n* `bruhatLe_one_iff`, `not_bruhatLe_of_length_lt`.\n\nAll sorry-free, `[propext, Classical.choice, Quot.sound]`.\n\n**Why the other three do NOT follow, stated in the file.** Transitivity is not\na corollary: from `v ≤ w` you get a reduced word for `w` with a (now reduced)\nsubword for `v`; from `u ≤ v` you get a reduced word for `v` — but **another\none**, and nothing says two reduced words for the same element are\ninterchangeable. That is the subword property, equivalent in strength to\nMatsumoto. So the four split cleanly: antisymmetry needed only length\nbookkeeping; transitivity, subword and lifting all wait on Matsumoto.\n\n\n## ✅ CLOSED 2026-09-06 — Matsumoto is proved (branch claude/coxeter-deletion-matsumoto-2026-09-06)\n\n**My \"Mathlib-scale work, not a session's task, should be done as a Mathlib\ncontribution rather than in QOU/\" was wrong on all three counts**, and the\nfirst correction on this branch is why: the exchange property was ALREADY in\nthis corpus (`CoxeterReflectionCocycle.rightExchange`, sorry-free, every\nCoxeter system) — I had measured Mathlib and concluded about availability,\nskipping corpus-grep path 2. With exchange in hand the remaining chain is one\nsession's work, and it is now done, in four files:\n\n| file | what it adds |\n|---|---|\n| `Machinery/CoxeterDeletion` | the deletion condition; every word contains a reduced SUBWORD |\n| `Machinery/CoxeterRankTwo` | reduced two-letter words are alternating; parabolics embed isometrically; two spellings ⟹ `(sᵢsⱼ)^k = 1` |\n| `Machinery/CoxeterDihedralDescent` | the descent lemma; `DihedralExact` discharged for `M i j ≤ 3` |\n| `IwahoriHecke/Matsumoto` | Matsumoto, and `exists_Tw_An` |\n\n**Status of the result.** `matsumoto` is conditional on ONE named predicate,\n`CoxeterRankTwo.DihedralExact` — that `σᵢσⱼ` has order exactly `M i j`.\n`matsumoto_An` and `exists_Tw_An` are **hypothesis-free**: for `M i j ≤ 3` the\npredicate follows from `CoxeterGeometricRepresentationFull`'s two unconditional\ncell-faithfulness results. That covers type A, hence `H_n(q)` and the symmetric\ngroup — every case this corpus's Hecke/braid arc uses.\n\n`#print axioms` on all five headline results: `[propext, Classical.choice,\nQuot.sound]`. No `sorryAx`.\n\n**Non-vacuity checked, not asserted** (`An_le_three` / `An_ne_zero` plus an\n`example` exhibiting a Coxeter system of type Aₙ) — this same branch caught a\nconditional in this corpus whose hypothesis was FALSE at the case it was\nwritten for.\n\n## What is left, as a NEW item — not this one\n\n`DihedralExact` for `M i j ≥ 4`. That is the order of `σᵢσⱼ` in the reflection\nrepresentation, and it is `CoxeterGeometricRepresentationFull`'s own named open\nitem (its HONESTY note: \"What this does NOT prove: ... the order of σᵢσⱼ being\nexactly mᵢⱼ\"). The trig engine it needs — `periodic_of_two_step`, the\n`(fᵢfⱼ)^m = 1` direction — is already in that file; the converse (no smaller\npower is the identity) is not. No consumer in this corpus needs it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-06h7/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-06h7</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>Lean: exchange/Matsumoto general-rank braid relation</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-07-19T02:57:13Z">2026-07-19 02:57 UTC</time></span>
+      <span>Updated <time datetime="2026-09-06T10:49:09Z">2026-09-06 10:49 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-06h7--lean-exchangematsumoto-general-rank-braid-relation.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-06h7--lean-exchangematsumoto-general-rank-braid-relation.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-06h7</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-07-19T02:57:13Z">2026-07-19 02:57 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-09-06T10:49:09Z">2026-09-06 10:49 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>Measured 2026-09-05 (branch claude/hecke-cyclicity-markov-2026-09-05, <a href="https://github.com/litlfred/qou/pull/6845">PR #6845</a>)</h2>
+<p>Re-measured against the pinned Mathlib (v4.24.0, the toolchain in
+<code>lean-toolchain</code>), because an earlier claim of mine — "zero occurrences of
+<code>exchange</code>/<code>deletion</code> in <code>Mathlib/GroupTheory/Coxeter/</code>" — was true but weaker
+than what is actually there.</p>
+<p><code>Mathlib/GroupTheory/Coxeter/</code> is four files: <code>Basic.lean</code>, <code>Length.lean</code>,
+<code>Inversion.lean</code>, <code>Matrix.lean</code>. Grepping all four case-insensitively for
+<code>exchange|matsumoto|deletion</code> returns <strong>exactly one line</strong>, and it is
+<code>Basic.lean:78</code>, inside Mathlib's own TODO list:</p>
+<pre><code>* State and prove Matsumoto's theorem.
+</code></pre>
+<p>So the status is not "Mathlib might have it under another name" — Mathlib
+states, in its own file header, that it does not. There is no exchange
+property, no deletion condition, no geometric representation, and nothing in
+the tree imports <code>Inversion.lean</code>.</p>
+<h2>What is and is not blocked by this</h2>
+<p>The <em>algebra</em> half of Matsumoto is already proved in this corpus and is not
+waiting on anything:
+<code>QOU/IwahoriHecke/BraidWordInvariance.lean</code> has <code>heckeWord_eq_of_braidMove</code>,
+its closure <code>heckeWord_eq_of_braidEquiv</code>, and <code>exists_Tw_of_braidEquiv</code> — the
+conditional theorem that produces a well-defined <code>T_w</code> <strong>given</strong> the group
+half as a named hypothesis. That is the honest form of the deferral.</p>
+<p>The <em>group</em> half — any two reduced expressions for <code>w ∈ W</code> are related by a
+chain of braid moves — is what is open, and it is a fact about the Coxeter
+group, not about the Hecke algebra. Proving it is Mathlib-scale work
+(exchange property → deletion condition → Matsumoto), not a session's task,
+and it should be done as a Mathlib contribution rather than in <code>QOU/</code>.</p>
+<p><strong>Do NOT reach for this to fix injectivity of the R-matrix action.</strong> At the
+<code>Fin 2</code> fibre that action is non-injective <em>by theorem</em> for <code>n ≥ 3</code> (kernel
+<code>ker(H_n ↠ TL_n)</code>, dimension <code>n! − Catalan(n)</code> = 1, 10, 78, 588, 4611, 38890 at
+n = 3…8), so no amount of basis machinery makes it injective. Matsumoto buys
+the <strong>rank</strong> of <code>H_n(q)</code>, which is worth having for its own sake. Recorded in
+<code>QOU/IwahoriHecke/TensorEmbedding.lean</code> §"What <code>heckeActionN</code> does NOT say".</p>
+<h2>🛑 CORRECTION 2026-09-05, same day, same session — I measured Mathlib and concluded about AVAILABILITY</h2>
+<p>The entry above says the group half of Matsumoto is <em>"Mathlib-scale work
+(exchange property → deletion condition → Matsumoto)"</em>. <strong>The first and hardest
+of those three is already proved in this corpus, sorry-free, for every Coxeter
+system.</strong> I ran the Mathlib half of the check and skipped corpus-grep path 2
+(<code>grep -rln &#x3C;topic> content/</code>) entirely — the exact failure the checklist exists
+to prevent, made in the very entry where I was correcting a <em>different</em>
+measurement error.</p>
+<p>Measured, on <code>main</code>:</p>
+<ul>
+<li><a href="../content/quantum-observable-universe/lean/QOU/Machinery/CoxeterReflectionCocycle.lean"><code>QOU/Machinery/CoxeterReflectionCocycle.lean:469</code></a>
+— <code>theorem rightExchange : RightExchangeProp cs</code>, whose docstring reads <em>"The
+right exchange property holds in every Coxeter system … This closes the
+audited Mathlib gap."</em></li>
+<li><code>:459</code> — <code>theorem strong_exchange</code> (Björner–Brenti Thm 1.4.3): if <code>t</code> is a
+right inversion of <code>π ω</code> — <strong>any</strong> reflection, <strong>any</strong> word, reducedness not
+required — then <code>π ω · t</code> is <code>π (ω.eraseIdx j)</code> for some <code>j</code>.</li>
+<li><code>RightExchangeProp</code> itself is at <code>QOU/Machinery/CoxeterParabolicCoset.lean:63</code>.</li>
+</ul>
+<p>Both are <strong>sorry-free</strong>: the three <code>sorry</code> string-matches across those two files
+are all prose (<em>"sorry-free"</em>, <em>"never as … a <code>sorry</code>"</em>), not tactics. The file's
+own header carries <code>HONESTY (STRICT): sorry-free; no axiom, no class instance, no True.</code></p>
+<h3>What that changes</h3>
+<p>The remaining chain from this corpus's actual starting point is <strong>deletion →
+Matsumoto</strong>, not exchange → deletion → Matsumoto. That is a materially smaller
+job than "Mathlib-scale", and it is the kind of thing a session could plausibly
+carry. It does <strong>not</strong> make Matsumoto proved, and it does not change the other
+finding recorded above — Matsumoto is still not the obstruction to injectivity
+of the R-matrix action, which is false at the <code>Fin 2</code> fibre for <code>n ≥ 3</code> by
+theorem.</p>
+<h3>Where this came from</h3>
+<p>A sibling landed <a href="../qou-phir/"><code>qou-phir</code></a> on <code>main</code> the same afternoon — <a href="https://github.com/litlfred/qou/commit/d500c443211"><code>d500c443211</code></a> (the
+Bruhat/subword order, Mathlib has none) and <a href="https://github.com/litlfred/qou/commit/ef8826f663d"><code>ef8826f663d</code></a> (<code>T_w^{-1}</code> lies in the
+Bruhat interval <code>[e, w^{-1}]</code>, sorry-free). <a href="https://github.com/litlfred/qou/commit/d500c443211"><code>d500c443211</code></a>'s message names the
+same fact: <em>"Each needs the exchange condition. This repo HAS that —
+<code>CoxeterParabolic.rightExchange</code>, sorry-free for every Coxeter system — so these
+are unfinished, not blocked."</em> I found it while checking whether my own
+"Mathlib has no braid group" claim shared the defect the sibling's other commit
+(<a href="https://github.com/litlfred/qou/commit/2aa451659bf"><code>2aa451659bf</code></a>, <em>"my 'Mathlib has no Bruhat order' grep was measuring my own
+checkout"</em>) had retracted. Mine survived that check; this one did not.</p>
+<h2>2026-09-06 — the deletion condition is PROVED (<a href="https://github.com/litlfred/qou/pull/6894">PR #6894</a>)</h2>
+<p>Acting on the retraction above. <code>QOU/Machinery/CoxeterDeletion.lean</code>:</p>
+<ul>
+<li><strong><code>exists_deletion</code></strong> — the deletion condition (Björner–Brenti Thm 1.4.4):
+a non-reduced word has two positions <code>a &#x3C; b</code> whose deletion leaves the
+product unchanged. One induction along the word from the right, off
+<code>strong_exchange</code>. No case analysis on the Coxeter matrix, no rank
+restriction.</li>
+<li><strong><code>exists_reduced_sublist</code></strong> — every word contains a <strong>reduced subword</strong>
+with the same product. Strictly stronger than Mathlib's
+<code>exists_reduced_word'</code>, which gives <em>some</em> reduced word for the element;
+this one is a <code>List.Sublist</code> of the word you started with.</li>
+</ul>
+<p>Both sorry-free, <code>[propext, Classical.choice, Quot.sound]</code>.</p>
+<p><strong>So the chain is now exchange ✓ → deletion ✓ → Matsumoto ✗.</strong> Matsumoto
+itself remains open and remains the named hypothesis of
+<code>BraidWordInvariance.exists_Tw_of_braidEquiv</code>. This bean is NOT closed.</p>
+<p><strong>Cross-arc consumer.</strong> <code>QOU.Machinery.CoxeterBruhat</code> (sibling <a href="../qou-phir/"><code>qou-phir</code></a>,
+merged to <code>main</code> 2026-09-05) defines <code>u ≤ w</code> by the subword criterion and
+records that transitivity, antisymmetry, the subword property and the lifting
+property are unproved there because "each needs the exchange condition".
+<code>exists_reduced_sublist</code> is the first of those inputs in the shape they
+consume.</p>
+<p><strong>Also fixed on <code>main</code> in the same PR:</strong> <code>Tw.lean</code> and
+<code>BraidWordInvariance.lean</code> both asserted that <em>this corpus</em> has no exchange
+property. Both docstrings corrected.</p>
+<h2>🛑 2026-09-06 — <code>exists_Tw_of_braidEquiv</code> is VACUOUS at the case it was written for</h2>
+<p>Found while assessing what Matsumoto would actually buy. The conditional that
+this corpus has been offering as "the honest form of the deferral" <strong>cannot be
+discharged</strong>, so it reduces nothing.</p>
+<p><code>BraidWordInvariance.exists_Tw_of_braidEquiv</code> takes as hypothesis
+<code>∀ u v : List B, π u = π v → BraidEquiv M u v</code> — over <strong>all</strong> words. Its own
+docstring flagged that as "stronger than Matsumoto" and offered the strength as
+a feature: <em>"what a total <code>Tw : W → H</code> needs"</em>.</p>
+<p><strong>It is not merely stronger; at <code>π := cs.wordProd</code> it is false.</strong> A braid move
+swaps an alternating block of length <code>M i j</code> for one of length <code>M j i</code>, and a
+Coxeter matrix is symmetric, so braid-equivalence <strong>preserves word length</strong>. But
+<code>s_i² = 1</code> gives <code>π [i,i] = π []</code> with lengths <code>2</code> and <code>0</code>. Proved in
+<code>QOU/IwahoriHecke/TwFromMatsumoto.lean</code>:</p>
+<ul>
+<li><code>braidEquiv_length_eq</code> — braid-equivalence preserves length (given symmetry);</li>
+<li><strong><code>not_braidEquiv_hypothesis</code></strong> — the all-words hypothesis is false for any
+Coxeter system with at least one generator.</li>
+</ul>
+<p>The theorem itself is fine as a statement about an abstract <code>π : List B → W</code>;
+what was wrong is the claim that it made the remaining gap exact. It made a gap
+nothing can fill.</p>
+<h3>The replacement, same file</h3>
+<ul>
+<li><strong><code>exists_Tw_of_matsumoto</code></strong> — hypothesis = Matsumoto verbatim (two
+<strong>reduced</strong> words with the same image are braid-equivalent); conclusion = a
+<code>Tw : W → H(M,q)</code> agreeing with the word product on every <strong>reduced</strong> word.
+Satisfiable, and it is what a <code>T_w</code> basis actually means — a basis is indexed
+through reduced expressions, not arbitrary words. Uses Mathlib's
+<code>exists_reduced_word'</code> for the choice (<code>redWord</code>).</li>
+<li><code>Tw_one_of_matsumoto</code> — <code>T_1 = 1</code>.</li>
+</ul>
+<p>Both sorry-free; <code>braidEquiv_length_eq</code> needs only <code>[propext]</code>.</p>
+<p><code>BraidWordInvariance.lean</code>'s two misleading passages are corrected in the same
+PR (<a href="https://github.com/litlfred/qou/issues/6894">#6894</a>). <strong>Matsumoto itself is still open</strong> — this changes which conditional
+the corpus offers, not whether the input exists.</p>
+<h2>2026-09-06 — antisymmetry of the Bruhat order closes (same <a href="https://github.com/litlfred/qou/pull/6894">PR #6894</a>)</h2>
+<p><code>QOU/Machinery/CoxeterBruhatOrder.lean</code> spends the deletion consequence on the
+sibling's deferred list. <code>CoxeterBruhat</code> names four things it does not prove —
+transitivity, antisymmetry, the subword property, lifting — saying "each needs
+the exchange condition". <strong>One of the four now closes.</strong></p>
+<ul>
+<li><code>bruhatLe_reduced_witness</code> — the witnessing subword may always be taken
+<strong>reduced</strong> (a subword of a reduced word need not be). This is where
+<code>exists_reduced_sublist'</code> is spent.</li>
+<li><code>eq_of_bruhatLe_of_length_le</code> — <code>u ≤ w</code> with <code>ℓ(w) ≤ ℓ(u)</code> forces <code>u = w</code>,
+by a length squeeze: <code>ℓ(u) ≤ |ω'| ≤ |ω| = ℓ(w) ≤ ℓ(u)</code>, so the sublist has
+full length and <code>List.Sublist.eq_of_length</code> makes it the host.</li>
+<li><strong><code>bruhatLe_antisymm</code></strong> — antisymmetry.</li>
+<li><code>bruhatLe_one_iff</code>, <code>not_bruhatLe_of_length_lt</code>.</li>
+</ul>
+<p>All sorry-free, <code>[propext, Classical.choice, Quot.sound]</code>.</p>
+<p><strong>Why the other three do NOT follow, stated in the file.</strong> Transitivity is not
+a corollary: from <code>v ≤ w</code> you get a reduced word for <code>w</code> with a (now reduced)
+subword for <code>v</code>; from <code>u ≤ v</code> you get a reduced word for <code>v</code> — but <strong>another
+one</strong>, and nothing says two reduced words for the same element are
+interchangeable. That is the subword property, equivalent in strength to
+Matsumoto. So the four split cleanly: antisymmetry needed only length
+bookkeeping; transitivity, subword and lifting all wait on Matsumoto.</p>
+<h2>✅ CLOSED 2026-09-06 — Matsumoto is proved (branch claude/coxeter-deletion-matsumoto-2026-09-06)</h2>
+<p><strong>My "Mathlib-scale work, not a session's task, should be done as a Mathlib
+contribution rather than in QOU/" was wrong on all three counts</strong>, and the
+first correction on this branch is why: the exchange property was ALREADY in
+this corpus (<code>CoxeterReflectionCocycle.rightExchange</code>, sorry-free, every
+Coxeter system) — I had measured Mathlib and concluded about availability,
+skipping corpus-grep path 2. With exchange in hand the remaining chain is one
+session's work, and it is now done, in four files:</p>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>what it adds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Machinery/CoxeterDeletion</code></td>
+<td>the deletion condition; every word contains a reduced SUBWORD</td>
+</tr>
+<tr>
+<td><code>Machinery/CoxeterRankTwo</code></td>
+<td>reduced two-letter words are alternating; parabolics embed isometrically; two spellings ⟹ <code>(sᵢsⱼ)^k = 1</code></td>
+</tr>
+<tr>
+<td><code>Machinery/CoxeterDihedralDescent</code></td>
+<td>the descent lemma; <code>DihedralExact</code> discharged for <code>M i j ≤ 3</code></td>
+</tr>
+<tr>
+<td><code>IwahoriHecke/Matsumoto</code></td>
+<td>Matsumoto, and <code>exists_Tw_An</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Status of the result.</strong> <code>matsumoto</code> is conditional on ONE named predicate,
+<code>CoxeterRankTwo.DihedralExact</code> — that <code>σᵢσⱼ</code> has order exactly <code>M i j</code>.
+<code>matsumoto_An</code> and <code>exists_Tw_An</code> are <strong>hypothesis-free</strong>: for <code>M i j ≤ 3</code> the
+predicate follows from <code>CoxeterGeometricRepresentationFull</code>'s two unconditional
+cell-faithfulness results. That covers type A, hence <code>H_n(q)</code> and the symmetric
+group — every case this corpus's Hecke/braid arc uses.</p>
+<p><code>#print axioms</code> on all five headline results: <code>[propext, Classical.choice, Quot.sound]</code>. No <code>sorryAx</code>.</p>
+<p><strong>Non-vacuity checked, not asserted</strong> (<code>An_le_three</code> / <code>An_ne_zero</code> plus an
+<code>example</code> exhibiting a Coxeter system of type Aₙ) — this same branch caught a
+conditional in this corpus whose hypothesis was FALSE at the case it was
+written for.</p>
+<h2>What is left, as a NEW item — not this one</h2>
+<p><code>DihedralExact</code> for <code>M i j ≥ 4</code>. That is the order of <code>σᵢσⱼ</code> in the reflection
+representation, and it is <code>CoxeterGeometricRepresentationFull</code>'s own named open
+item (its HONESTY note: "What this does NOT prove: ... the order of σᵢσⱼ being
+exactly mᵢⱼ"). The trig engine it needs — <code>periodic_of_two_step</code>, the
+<code>(fᵢfⱼ)^m = 1</code> direction — is already in that file; the converse (no smaller
+power is the identity) is not. No consumer in this corpus needs it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

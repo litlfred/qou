@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-87ms",
+  "dcterms:title": "check-sidecars.sh reads only the working tree — a clean run on a committed branch proves nothing",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T21:20:58Z",
+  "dcterms:modified": "2026-11-24T11:20:35Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-87ms--check-sidecarssh-reads-only-the-working-tree-a-cle.md"
+  },
+  "dcterms:description": "## The gap\n\n`scripts/check-sidecars.sh` builds its file list from the **working tree only**:\n\n```bash\nmapfile -t files < <( { git diff --name-only HEAD; git diff --cached --name-only; } | sort -u )\n[ \"${#files[@]}\" -eq 0 ] && { echo \"check-sidecars: no changed files.\"; exit 0; }\n```\n\nRun as a **pre-commit** preflight (its documented role) this is correct. But it is\nalso being used, and quoted in PR descriptions, as a **branch-level verification\ngate** — and there it is vacuous: once the work is committed the working tree is\nclean, so it prints *\"no changed files\"* and exits 0 without ever looking at the\ndiff. A green line reading \"check-sidecars: clean\" is then evidence about the\nworking tree, not about the branch.\n\nThis matters more than usual right now because AGENTS.md §Phase-4 makes the\nagent's own verification the merge gate (CI auto-triggers are disabled\nrepo-wide), and `check-sidecars` is one of the three legs named there.\n\n## Observed instance\n\nPR #4791 (`qou-qint`) reported `check-sidecars.sh` → *clean* in its description.\nChecking the sidecars directly instead showed **4 of 4** affected content-block\nsidecars were stale — `source_hashes.lean` still recorded main's hashes, and the\nsame hashes were verifiably *fresh* on `origin/main`, so the branch really had\nstaled them. Fixed there in `1f671248`; the checker had not been wrong, it had\nsimply never been asked about those files.\n\n## Suggested fix\n\nGive the script an explicit range mode so it can gate a branch, e.g.\n\n```bash\nscripts/check-sidecars.sh --since origin/main     # git diff --name-only origin/main...HEAD\n```\n\nkeeping the current working-tree default for the pre-commit path. Then update\nthe AGENTS.md §Phase-4 verification wording to name the range form, so a PR that\nsays \"sidecars clean\" means it.\n\n## Related\n\nSame structural pattern — *a checker scoped to changed files never establishes\nthat anything else complies*:\n\n- `qou-q7cm` — §7c mixing in `GaugeFieldFluidDynamics` / `MassComputationChainRoadmap`,\n  pre-existing but only surfaced when the files were touched.\n- `qou-orph` / `qou-k448` — orphan library Lean modules nothing checks\n  (e.g. `braids-and-knots/chi-std-pernucleon-closed-form.lean`, red on main).\n\n- **Round 97 (`litlfred/qou#8432`)**: Advanced in `feat/round97-monotone-multbound-ncpart-nonuniform-onebody-43c1` (Commit 1 `e883e42fdde30a6d22e385b72041c6f52899312f`, Commit 2 `56d66b28962228fdc58ad152218bdd3754f7c059`, probe sha256 `e41a92695f7287bc24947a7f23e2cb1aff6e02fcb3b0e34fb76f50f0c076b259`).\n\nVerified on origin/main (8ec51e68547): scripts/check-sidecars.sh (via scripts/lib/changed-files.sh, 5731038f3bc & #5495) unions merge-base diff origin/main...HEAD with working-tree diffs and reports explicit scope."
+}

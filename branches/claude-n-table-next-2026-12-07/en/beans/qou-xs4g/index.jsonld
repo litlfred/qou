@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xs4g",
+  "dcterms:title": "Koide's relation in QOU: state the CV and power-mean forms in Lean; record the Z3-orbit vs reflection result",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-11-29T16:44:49Z",
+  "dcterms:modified": "2026-11-29T16:44:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xs4g--koides-relation-in-qou-state-the-cv-and-power-mean.md"
+  },
+  "dcterms:description": "First pass (pre-registered). The angle/equipartition/circulant forms are already proved over a CommRing; the CV and power-mean forms are one-line corollaries not yet stated. In the Hecke (2,1) block the e→μ connector is a rotation but every step into τ is a reflection, so the ruled words do not form Brannen's Z3 orbit without a chosen axis (a selection, not a derivation).\n\nSource: /mnt/project-files/koide-2026-11-29/report.md (filed 2026-11-29 by the thread \"File today's explorations under milestones\")."
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-yb5s",
+  "dcterms:title": "Scope doc: Reeb x tetraplectic -> closed 3-form -> CS/Im-Vol identification + m(q*)=1 consistency check",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T10:09:03Z",
+  "dcterms:modified": "2026-08-01T10:19:41Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yb5s--scope-doc-reeb-x-tetraplectic-closed-3-form-csim-v.md"
+  },
+  "dcterms:description": ""
+}

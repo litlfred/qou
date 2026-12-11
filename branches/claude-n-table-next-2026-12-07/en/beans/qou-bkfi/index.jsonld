@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bkfi",
+  "dcterms:title": "Gravity A: honest-scope rewrite — G_q is a defined q-rational quantity, Einstein equation postulated",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-11-29T16:44:43Z",
+  "dcterms:modified": "2026-11-29T16:44:43Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-e5dy/",
+    "dcterms:identifier": "qou-e5dy",
+    "dcterms:title": "EPIC: where Newton's constant enters QOU, and the gravitational-coupling routes A–E (2026-11-29)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bkfi--gravity-a-honest-scope-rewrite-g-q-is-a-defined-q.md"
+  },
+  "dcterms:description": "Done in #10363 (merged 2026-11-29): 13 blocks rewritten so the paper says plainly that G_q is not identified with Newton's G.\n\nSource: /mnt/project-files/gravity-newton-g-2026-11-29/report.md (filed 2026-11-29 by the thread \"File today's explorations under milestones\")."
+}

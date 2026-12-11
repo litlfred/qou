@@ -1,0 +1,1611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: 56 self-fulfilling MEASURED assertions, hidden by a positional-only detector (qou-3e5m)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3e5m",
+  "dcterms:title": "GAP: 56 self-fulfilling MEASURED assertions, hidden by a positional-only detector",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T03:40:10Z",
+  "dcterms:modified": "2026-11-23T20:54:19Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-trd0/",
+    "dcterms:identifier": "qou-trd0",
+    "dcterms:title": "Witness, probe and QA-gate integrity"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3e5m--gap-56-self-fulfilling-measured-assertions-hidden.md"
+  },
+  "dcterms:description": "Surfaced while draining `qou-p77d`. The detector\n`computations/audits/self_fulfilling_assertion_audit.py` read only the\nPOSITIONAL calling form of `add_assertion`, and positional is the minority:\n\n    add_assertion calls    487 positional    3300 KEYWORD\n\nSo it scanned 13% of the corpus and its headline read **\"MEASURED (cannot\nreport a regression): 0\"**. With both forms read the figures are **MEASURED 56,\nLITERAL 187**. The detector is fixed (this PR); the 56 findings are not, and\nthey are a triage job rather than a sweep.\n\n## Why the MEASURED ones matter and the LITERAL ones mostly do not\n\nThe audit's own framing: a LITERAL self-comparison (`probe_completed = True`\nagainst itself) is a documentary flag — it records that a step ran and was\nnever going to fail. The 187 of those are noise unless one is masquerading.\n\nA **MEASURED** self-comparison is different: it computes something, compares it\nto itself, and is recorded as a passing assertion. It looks like a check and\ncannot fail. The sharpest instance:\n\n    computations/habiro/habiro_exact_qbeta.py:197\n      habiro_tr_M_proton_matches_direct\n        computed = tr_M_p / tr_M_p_direct ...   expected = the same expression\n\nThe NAME asserts a cross-check between two routes. The code compares one route\nto itself. Anything reading this witness sees `passed: true` for a\ncross-validation that never happened.\n\n## The originating instance\n\n    computations/m_p_m_e_li2q.py:134\n      codata_mp_me_loaded   computed=1836.152  expected=1836.152  tol=1e-10\n\nNamed as though it verifies the CODATA value LOADED; no variable is read.\nNote also that CODATA 2022 m_p/m_e is 1836.152673426 — 1836.152 is a truncation,\nso even a real check against the loaded constant would need the fuller value.\n\n## Work order (suggested, not measured)\n\n1. Take the 56 MEASURED first; ignore the 187 LITERAL unless one is named like\n   a check.\n2. For each, find the INTENDED second value. Usually one of: an independent\n   route (the habiro case), a published/CODATA reference, or a prior witness.\n3. Where no independent value exists, the honest fix is to demote it — record\n   the quantity with `add_data` instead of dressing it as an assertion.\n4. Do NOT delete the assertion to make the count go down.\n\n## Trap worth carrying\n\nThe selftest did not catch this and its docstring claimed it would — \"guards\nagainst a future narrowing quietly reporting a clean tree\". It exercised only\npositional calls, so it validated the one branch that worked and never touched\nthe branch that did not exist. **A selftest built from the same assumption as\nthe code tests the assumption's consequences, not the assumption.** This is a\nnew row for the detector-blindness taxonomy\n(`docs/audits/2026-08-15-detector-blindness-taxonomy.md`): calling-form\nblindness, where the detector is correct on the shape it reads and simply does\nnot read the shape the corpus uses.\n\n\n## First one fixed: habiro_tr_M_proton_matches_direct (56 -> 55)\n\n`computations/habiro/habiro_exact_qbeta.py:197`. `expected` repeated the\n`computed` expression verbatim, so the ratio was compared to itself. Now\n`expected=\"1\"` — the target the NAME states — and it passes:\n\n    computed 1.000000000000001672503680645958090545156   expected 1   tol 0.01\n\nThe guard `float(tr_M_p_direct) != 0` is also now exact (`tr_M_p_direct != 0`):\nan mpf underflowing a double would have read as zero and silently substituted\n0 for the ratio.\n\n### An observation the fix exposes, NOT a claim about its cause\n\nThe two routes agree to **1.7e-15** against a tolerance of **1e-2** — the check\nis ~13 orders of magnitude looser than the agreement it certifies. A tolerance\nthat loose is only marginally better than the self-comparison it replaced: the\nroutes could diverge by 1% and it would still pass.\n\nI did NOT tighten it. Picking the right tolerance is a claim about what the two\nroutes are supposed to guarantee, and I could not establish that. If the Habiro\nseries genuinely TERMINATES at M=8 (as the producer's own `method` field says),\ntwo exact routes should agree at compute precision, ~1e-40, not 1e-15. Either\nM=8 is a truncation rather than a termination, or something else limits one\nroute. Worth someone's attention; not settled here.\n\n### Correcting a hypothesis of mine mid-investigation\n\nI first proposed the 1.7e-15 was float64 ingress via the upstream, on the\nstrength of sibling witnesses — `habiro-coefficients-boron-12` and\n`-beryllium-9` DO store `tr_M_at_q0` as 16-digit JSON floats. **Wrong for this\nproducer.** The upstream it actually reads,\n`habiro/habiro-coefficients-atomic.witness.json`, stores the proton value as a\n**29-significant-digit STRING**. So the disagreement is real arithmetic, not a\nserialization artifact, which makes it more interesting rather than less.\n\nGeneralising from sibling witnesses of other isotopes was the error. Read the\nupstream the producer names.\n\n### Work-order note for the remaining 55\n\nThis one was unusually clean: the assertion's NAME stated the target (\"matches\ndirect\" -> ratio should be 1), so the intended second value was recoverable\nfrom the name alone. Expect that to be the exception. Where the name does not\nstate a target, the honest fallback is demotion to `add_data`, not invention of\nan expected value.\n\n\n## Second fixed, and the two together give the whole disposition rule (56 -> 54)\n\n    habiro_tr_M_proton_matches_direct   TWO routes exist -> supply expected=1\n    S-at-q0-matches-sdp-witness         ONE source only  -> demote to add_data\n\n**The discriminator is NOT the name.** Both names promise a comparison\n(\"matches X\"). Only one producer has two things to compare. `S_at_q0` IS the\nSDP witness's `tau_M_at_q0`, loaded 40 lines above the assertion, so no\nexpected value can be supplied honestly — demoted, with the value already\npresent in `add_data` (0.186893667721512196644439995907, 30 digits) and\nverified still in the regenerated witness.\n\nSo: read what the producer HAS, not what the assertion is called.\n\n## Classification of the remaining 54 (name-based, so approximate)\n\n     10  A. name states a target -> may be recoverable\n     22  B. documentary count dressed as an assertion\n     25  C. ambiguous — the source must be read\n\n(Buckets sum past 54 because the classifier also scans `tools/`; see the count\nnote below.)\n\n**Bucket B is the big mechanical one** and it is a demotion batch, not a fix\nbatch: `deuteron_scan_completed = len(candidates)` against itself,\n`h4_plancherel_scan_completed`, `alt_geometry_scan_completed`, and ~19 more of\nexactly that shape. A count of what a scan found is data, not a check. Note\n`add_assertion` cannot express `len(candidates) > 0` — it compares with a\ntolerance — which is plausibly WHY these were written as self-comparisons in\nthe first place. Demote each to `add_data` and confirm the value survives.\n\n**Bucket A is smaller than it looks.** Several are \"finite\"/\"nonzero\" claims —\n`shift_neutron_h3_finite`, `c_8_extracted_finite`,\n`v-leading-eps-coefficient-nonzero`. `add_assertion` cannot express those\neither. The honest form is to compute the predicate and assert it equals 1, or\ndemote. Do NOT fabricate a numeric expected for a predicate.\n\n**A structural observation worth carrying upstream:** three separate shapes\nhere (a count, a finiteness claim, a nonzero claim) are all things\n`add_assertion` has no way to say. That is a gap in the WitnessBuilder API, and\nthe self-comparison is the workaround authors reached for. Fixing the 54 one at\na time treats the symptom; an `add_check(name, predicate, source)` would remove\nthe incentive. Not proposed as work here — recorded so the next agent sees the\npattern rather than 54 unrelated bugs.\n\n## Count note — reconciled, quote the detector\n\nMy ad-hoc classifier reported 57 where the committed detector reports 55 (now\n54). Neither is wrong: `self_fulfilling_assertion_audit.py` has\n`ROOTS = (\"computations\",)` and does not scan `tools/`; my script did. Quote\nthe detector for `computations/`, and note `tools/` is outside its scope —\n3 further self-comparisons live there, all LITERAL.\n\n\n## Batch 1 of bucket B: 4 landed (54 -> 50), 2 held. The 2 are the finding.\n\nLanded, each verified after re-run (key present in `data`, gone from\n`assertions`, `allPassed` unchanged, producer keeps other real assertions):\n\n    qbeta_5two_stokes_population_bridge_probe   assembly_scan_completed\n    qbeta_5two_gk_bilinear_pairing_probe        confrontation_completed\n    qbeta_5two_masbaum_cyclo_level_probe        scan_completed\n    qbeta_5two_masbaum_block_row_probe          solve_family_completed\n\n### 🛑 A STATIC COUNT OF `add_assertion` CALLS OVERCOUNTS — failure branches\n\n`binding_per_bond_decomposition` was classified \"safe\" because the file has\n**2** `add_assertion` calls and only 1 was a hit. The other is inside\n`if not HAVE_INFRA:` — a failure path that never fires — so at RUNTIME the\nwitness carries exactly **1** assertion and demoting it leaves ZERO. Reverted.\n\n**Consequence for the open decision: the zero-assertion set is >= 17, not 16,\nand the source scan cannot get it right.** Establishing the true count needs a\nRUN per producer, comparing `len(witness[\"assertions\"])` against the number of\nhits, not a source count. Do that before quoting a figure.\n\n### `fr_pullback_borromean_h3a_test` — reverted, NOT verifiable here\n\nTwo independent reasons, either sufficient:\n\n  * Its witness `fr-pullback-borromean-h3a-test.witness.json` is **not\n    committed anywhere** — not at HEAD, not on disk. So there is no artifact to\n    verify a demotion against. (Note this means the self-fulfilling-assertion\n    detector legitimately flags producers whose output is untracked: it scans\n    SOURCE. The defect is real; only the verification path is missing.)\n  * It is slow — killed at >159 s having emitted 17 progress lines.\n\n**And a measurement trap of my own, worth carrying:** the first batch recorded\n`fr_pullback ... exit=0` after 2.2 s. That was FALSE. The process had been\nkilled by an earlier `pkill -f fr_pullback_borromean` of mine, and the runner\ncaptured `$?` after a redirect, so a killed producer was recorded as a clean\nsuccess. **A recorded exit code is only trustworthy if nothing else could have\nkilled the process.** Cross-check a suspiciously fast exit-0 against whether the\nproducer actually wrote its artifact — that is what caught this.\n\n### The `source=` prose nearly went missing\n\nThe first version of the demotion transform replaced `add_assertion(...)` with\n`add_data(name, value)` and dropped `source=` — e.g. \"all 21 pre-registered\nexact solves completed and recorded\", the only place that description exists.\nApplied to six files and re-runs started before I noticed. It now emits\n`{'value': ..., 'source': ...}`. **A demotion must carry the prose, or it is a\ndeletion wearing a demotion's commit message.**\n\n\n## 2026-08-30 — 26 of 56 resolved; the other 30 triaged, not applied\n\n**Attribution re-measured after rebasing onto `a917f3da1e`** (925 incoming\ncommits). The only comparison that means anything is **this branch's fixed\ndetector run against main's tree**, because main still carries the blind\ndetector and reports 0 there:\n\n| tree | MEASURED | LITERAL | files |\n|---|---|---|---|\n| `origin/main` (fixed detector applied to it) | 56 | 189 | 183 |\n| this branch | **30** | 187 | 159 |\n\nSo the 26 resolutions are this branch's and none was duplicated by the 925.\n\n**Triage of the remaining 30 is written up in full:**\n`docs/audits/2026-08-30-self-fulfilling-assertion-triage-of-the-remaining-30.md`.\nPartition is total and disjoint — 1 + 12 + 9 + 8 = 30.\n\n- **1 misnamed claim.** `audits/brundan_kleshchev_audit.py:189` asserts\n  `dim_centre_eq_pn_{n}` by computing `p(n)` and comparing it to `p(n)`. It\n  never computes a centre dimension and has no route to one. Five passing\n  assertions per run for a theorem that was not tested. **Author decision**;\n  recommendation is rename-and-demote.\n- **12 repairable** — the falsifiable claim is already in the assertion's own\n  name or `source`; only `expected` is wrong. `shift_from_nf_basis.py:256,262`\n  are outright deletable: lines 271-278 already check the same two shifts\n  against `expected=20` / `expected=16`.\n- **9 author-documented recordings** — the source says \"recorded\", \"informational\",\n  or, at `qbeta_singularity_cross_anchor_probe.py:303`, literally *\"it does not\n  assert it\"*, attached to an `add_assertion` call.\n- **8 counts and labels** — same shape as the 17 already demoted.\n  `hadron_knot_table.py` is the expensive one (>50 min per bound atom).\n\n**Not applied, and the reason is code-read rather than assumed.** The container\nwas replaced mid-session and is strictly weaker than what the witnesses record\n(python 3.11.15 vs 3.13.12, mpmath 1.3.0 vs 1.4.1, `clarabel` absent). `save()`\nguards the environment only on the *preserve* path, gated on\n`_witnesses_substantively_equal` — and every disposition above changes the\n`assertions` array, so none is substantively equal, all take the rewrite path,\nand the weaker block lands under a warn-only check. The guard fires exactly\nwhen there was nothing to protect. **Do this work in a matching container.**\n\n**The API gap is the deeper fix.** 16 of 30 exist because nothing in\n`WitnessBuilder` says \"measured result, not a check\", nor expresses is-nonzero /\nis-finite / exceeds-threshold. Class R hand-rolls all three as 1/0 flags. Until\na constructor exists this population regrows.\n\nAlso landed: taxonomy **row 18 — calling-form blindness**\n(`docs/audits/2026-08-15-detector-blindness-taxonomy.md`), the first row in that\nfile from outside the convention-C arc.\n\n\n## 🛑 2026-08-30, LATER — superseded by `qou-26f2`; the real marginal number is 6, not 26\n\nCorrects the entry above, which was written before rebasing onto a `main` that\nhad moved 990 commits.\n\n**A sibling ran bean `qou-26f2` as a multi-batch campaign over the same 56\nsites** and got there first. Re-measured with the same detector against both\ntrees: `main` 56 -> **17**; this branch on top of it -> **11**. So the branch's\nmarginal contribution is **6**, not the 26 recorded above.\n\n**In every case where our dispositions differ, theirs is better.** Not close:\n\n- `brundan_kleshchev_audit.py` — my headline \"theorem name over a tautology\",\n  which I flagged as needing an author decision. They renamed it\n  `partition_count_p_{n}` with `expected=KNOWN_P_N[n]` (an independent table)\n  and wrote the scope distinction into the source. That KEEPS a falsifiable\n  check; my recommendation was rename-and-demote, which removes one.\n- `qbeta_5two_stokes_population_bridge_probe` — I demoted the count. They\n  derive `expected=_n_channels * len(weights_x) * len(cand)`, so the scan now\n  fails if it misses combinations.\n- `qbeta_decay_sdp_extended_ck` — I wrote three copy-pasted finiteness flags\n  plus a hand-rolled `_is_finite`, then argued int-vs-string with Copilot. They\n  write one loop over `mp.isfinite` with `expected=True`; the question is moot.\n- `mn_flavor_split_h4_plancherel` — I thought they missed this one. Batch 3\n  covered it.\n\nAll superseded files taken from `main` wholesale in the rebase.\n\n**Adopt their rule, which is sharper than mine:** assert `> 0` when finding\nnothing is the outcome the name exists to exclude; demote ONLY when finding\nnothing is a legitimate result. By it, my `alpha_em_4pi_q_hyperbolic_b3_pslq`\ndemotion is right (`pslq_executed…` — no relation IS the answer) and my\n`mn_flavor_split_h4_plancherel` demotion was wrong.\n\n**What survives is worth more than the count.** Two agents partitioned the same\npopulation independently and converged on compatible dispositions, including on\nthe one case I singled out as needing human judgement. The four classes in\n`docs/audits/2026-08-30-self-fulfilling-assertion-triage-of-the-remaining-30.md`\nare therefore a second independent derivation, not one agent's taxonomy.\n\n**Live remainder: 11** — 7 class R, 3 class D, 1 class C. Named in that doc.\n\n**Coordination lesson for this bean:** `qou-3e5m` and `qou-26f2` are the same\nwork under two names. This is mechanical drain, not open research, so per\nAGENTS.md it has ONE owner — and neither of us posted intent. Check `.beans/`\nfor an existing bean on the same population before opening one.\n\n\n---\n\n## REGRESSION 2026-08-31: MEASURED 2 -> 9, and this gate has been RED the whole time\n\nMeasured on `main` `e8f5a64a81`:\n\n    MEASURED (cannot report a regression):   9\n    LITERAL  (documentary flag):           119\n    exit code:                               1\n\nThis bean drove MEASURED 56 -> 2 (its own campaign plus sibling `qou-26f2`).\nIt is now **9**, and none of the seven new ones came from the `qou-srvu` drain\nthat landed today — checked, not assumed: none of the five drain merges\n(`500a4df1a291`, `4a58860b7308`, `7e9b622eb00f`, `d27cfd2c782d`,\n`2ea086408b20`) touches any flagged file.\n\n| file | hits | note |\n|---|---:|---|\n| `probes/gs_filtration_jet_shape_magic_probe.py` | 5 | |\n| `probes/symbolic_nf_q_degree_magic_probe.py` | 1 | |\n| `probes/tower_walk_magic_replication_probe.py` | 1 | |\n| `fr_pullback_borromean_h3a_test.py` | 1 | `float(best_bor)` |\n| `lambda_scale_all_c_i_family_a.py` | 1 | `str(value)` |\n\n## The new sub-shape: a string-formatted RATIO as an assertion value\n\nFive of the nine — and every hit in the three `*_magic_probe.py` files — have\nthis form:\n\n    f\"{v['n_magic']}/{v['n_non_magic']}\"\n    f\"{len(sweep_seen)}/{len(sweep_rows)}\"\n    f\"{MAX_GRADE + 1} vs {comb(4, 2) + 1}\"\n\nThat is a **rendered string**, not a number, being handed to `add_assertion`\nas the computed value. It is worse than the positional-argument blindness this\nbean was opened for, because the defect is not that the detector misses it —\nthe detector caught it — but that the assertion *cannot fail informatively*\neven when it fires: comparing `\"3/7\"` to `\"3/7\"` tells a reader nothing about\nwhich side moved, and comparing it to a literal freezes a formatting choice\nas if it were a result. Two of the three probes assert the identical\n`n_magic/n_non_magic` shape, so this is a copied idiom spreading, not three\nindependent slips.\n\n## THE PART THAT IS MY FAULT, and it is the reason this went unnoticed\n\n`self_fulfilling_assertion_audit.py:228` is `return 1 if measured else 0` —\n**no `--strict` needed, any nonzero MEASURED is a non-zero exit.** So this\ngate has been RED continuously for this entire session, at MEASURED 2, before\nany of today's regressions.\n\nI ran it five times while verifying the `qou-srvu` slices and reported\n*\"MEASURED 2, unchanged\"* each time, treating **unchanged** as **clean**. It\nwas neither. A count that is stable at 2 on a gate whose pass condition is 0\nis a red gate holding still, and I read the stability instead of the\nthreshold. That is the same class of error as reading `all([]) == True` as a\npass — which is the entire subject of the sibling bean `qou-srvu` I was\nverifying at the time.\n\n## Disposition\n\nThe five `*_magic_probe` hits want one owner and one fix (assert the two counts\nseparately as numbers, drop the rendered ratio). `fr_pullback_borromean_h3a_test`\nand `lambda_scale_all_c_i_family_a` are separate and unrelated.\n\nDo NOT read the 2 -> 9 as this bean's campaign regressing. The campaign held;\nnew probes arrived carrying a new spelling of the same defect. That is the\n`qou-mnrd` revolving-door shape in a second gate, and it is the third time\ntoday a \"known, stable\" audit number turned out to be masking a substitution.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-31 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n## Round 47 Execution Update (2026-11-16, PR #8152)\n\n- **PR:** https://github.com/litlfred/qou/pull/8152 (`d0d9e522bf023310f599b4d6724b0703e39ccbd4`)\n- **Action taken:**\n  - Added `--self-test` alongside `--selftest` in `computations/audits/self_fulfilling_assertion_audit.py`.\n  - Replaced all 15 remaining live `MEASURED` self-comparisons across 9 probes in `computations/probes/` (`cyclic_square_does_not_reopen_milnor_probe.py`, `frobenius_admissibility_net_row_probe.py`, `gs_filtration_jet_shape_magic_probe.py`, `milnor_mubar_vanishes_on_every_triple_probe.py`, `milnor_one_separated_component_and_the_chain_residual_probe.py`, `milnor_vanishing_is_generic_for_monotone_probe.py`, `nf_bond_count_injectivity_probe.py`, `symbolic_nf_q_degree_magic_probe.py`, `tower_walk_magic_replication_probe.py`) with genuine boolean/expected assertions.\n  - Verified `python3 computations/audits/self_fulfilling_assertion_audit.py` now reports `MEASURED (cannot report a regression): 0` and exits `0`.\n- **Status:** Kept `in-progress` pending PR #8152 merge and owner review.\n\n\n## Resolution Verified on origin/main (2026-11-23)\n\nVerified resolved on `origin/main` via commit `bc6e912e5ee` (port #8152): All remaining self-fulfilling `MEASURED` assertions replaced across 9 probes; `self_fulfilling_assertion_audit.py` reports `MEASURED: 0` (`--self-test` exits 0)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-3e5m/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-3e5m</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>GAP: 56 self-fulfilling MEASURED assertions, hidden by a positional-only detector</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-30T03:40:10Z">2026-08-30 03:40 UTC</time></span>
+      <span>Updated <time datetime="2026-11-23T20:54:19Z">2026-11-23 20:54 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3e5m--gap-56-self-fulfilling-measured-assertions-hidden.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-3e5m--gap-56-self-fulfilling-measured-assertions-hidden.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-3e5m</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-30T03:40:10Z">2026-08-30 03:40 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-23T20:54:19Z">2026-11-23 20:54 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Surfaced while draining <a href="../qou-p77d/"><code>qou-p77d</code></a>. The detector
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/self_fulfilling_assertion_audit.py"><code>computations/audits/self_fulfilling_assertion_audit.py</code></a> read only the
+POSITIONAL calling form of <code>add_assertion</code>, and positional is the minority:</p>
+<pre><code>add_assertion calls    487 positional    3300 KEYWORD
+</code></pre>
+<p>So it scanned 13% of the corpus and its headline read <strong>"MEASURED (cannot
+report a regression): 0"</strong>. With both forms read the figures are <strong>MEASURED 56,
+LITERAL 187</strong>. The detector is fixed (this PR); the 56 findings are not, and
+they are a triage job rather than a sweep.</p>
+<h2>Why the MEASURED ones matter and the LITERAL ones mostly do not</h2>
+<p>The audit's own framing: a LITERAL self-comparison (<code>probe_completed = True</code>
+against itself) is a documentary flag — it records that a step ran and was
+never going to fail. The 187 of those are noise unless one is masquerading.</p>
+<p>A <strong>MEASURED</strong> self-comparison is different: it computes something, compares it
+to itself, and is recorded as a passing assertion. It looks like a check and
+cannot fail. The sharpest instance:</p>
+<pre><code>computations/habiro/habiro_exact_qbeta.py:197
+  habiro_tr_M_proton_matches_direct
+    computed = tr_M_p / tr_M_p_direct ...   expected = the same expression
+</code></pre>
+<p>The NAME asserts a cross-check between two routes. The code compares one route
+to itself. Anything reading this witness sees <code>passed: true</code> for a
+cross-validation that never happened.</p>
+<h2>The originating instance</h2>
+<pre><code>computations/m_p_m_e_li2q.py:134
+  codata_mp_me_loaded   computed=1836.152  expected=1836.152  tol=1e-10
+</code></pre>
+<p>Named as though it verifies the CODATA value LOADED; no variable is read.
+Note also that CODATA 2022 m_p/m_e is 1836.152673426 — 1836.152 is a truncation,
+so even a real check against the loaded constant would need the fuller value.</p>
+<h2>Work order (suggested, not measured)</h2>
+<ol>
+<li>Take the 56 MEASURED first; ignore the 187 LITERAL unless one is named like
+a check.</li>
+<li>For each, find the INTENDED second value. Usually one of: an independent
+route (the habiro case), a published/CODATA reference, or a prior witness.</li>
+<li>Where no independent value exists, the honest fix is to demote it — record
+the quantity with <code>add_data</code> instead of dressing it as an assertion.</li>
+<li>Do NOT delete the assertion to make the count go down.</li>
+</ol>
+<h2>Trap worth carrying</h2>
+<p>The selftest did not catch this and its docstring claimed it would — "guards
+against a future narrowing quietly reporting a clean tree". It exercised only
+positional calls, so it validated the one branch that worked and never touched
+the branch that did not exist. <strong>A selftest built from the same assumption as
+the code tests the assumption's consequences, not the assumption.</strong> This is a
+new row for the detector-blindness taxonomy
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a>): calling-form
+blindness, where the detector is correct on the shape it reads and simply does
+not read the shape the corpus uses.</p>
+<h2>First one fixed: habiro_tr_M_proton_matches_direct (56 -> 55)</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro_exact_qbeta.py#L197"><code>computations/habiro/habiro_exact_qbeta.py:197</code></a>. <code>expected</code> repeated the
+<code>computed</code> expression verbatim, so the ratio was compared to itself. Now
+<code>expected="1"</code> — the target the NAME states — and it passes:</p>
+<pre><code>computed 1.000000000000001672503680645958090545156   expected 1   tol 0.01
+</code></pre>
+<p>The guard <code>float(tr_M_p_direct) != 0</code> is also now exact (<code>tr_M_p_direct != 0</code>):
+an mpf underflowing a double would have read as zero and silently substituted
+0 for the ratio.</p>
+<h3>An observation the fix exposes, NOT a claim about its cause</h3>
+<p>The two routes agree to <strong>1.7e-15</strong> against a tolerance of <strong>1e-2</strong> — the check
+is ~13 orders of magnitude looser than the agreement it certifies. A tolerance
+that loose is only marginally better than the self-comparison it replaced: the
+routes could diverge by 1% and it would still pass.</p>
+<p>I did NOT tighten it. Picking the right tolerance is a claim about what the two
+routes are supposed to guarantee, and I could not establish that. If the Habiro
+series genuinely TERMINATES at M=8 (as the producer's own <code>method</code> field says),
+two exact routes should agree at compute precision, ~1e-40, not 1e-15. Either
+M=8 is a truncation rather than a termination, or something else limits one
+route. Worth someone's attention; not settled here.</p>
+<h3>Correcting a hypothesis of mine mid-investigation</h3>
+<p>I first proposed the 1.7e-15 was float64 ingress via the upstream, on the
+strength of sibling witnesses — <code>habiro-coefficients-boron-12</code> and
+<code>-beryllium-9</code> DO store <code>tr_M_at_q0</code> as 16-digit JSON floats. <strong>Wrong for this
+producer.</strong> The upstream it actually reads,
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro-coefficients-atomic.witness.json"><code>habiro/habiro-coefficients-atomic.witness.json</code></a>, stores the proton value as a
+<strong>29-significant-digit STRING</strong>. So the disagreement is real arithmetic, not a
+serialization artifact, which makes it more interesting rather than less.</p>
+<p>Generalising from sibling witnesses of other isotopes was the error. Read the
+upstream the producer names.</p>
+<h3>Work-order note for the remaining 55</h3>
+<p>This one was unusually clean: the assertion's NAME stated the target ("matches
+direct" -> ratio should be 1), so the intended second value was recoverable
+from the name alone. Expect that to be the exception. Where the name does not
+state a target, the honest fallback is demotion to <code>add_data</code>, not invention of
+an expected value.</p>
+<h2>Second fixed, and the two together give the whole disposition rule (56 -> 54)</h2>
+<pre><code>habiro_tr_M_proton_matches_direct   TWO routes exist -> supply expected=1
+S-at-q0-matches-sdp-witness         ONE source only  -> demote to add_data
+</code></pre>
+<p><strong>The discriminator is NOT the name.</strong> Both names promise a comparison
+("matches X"). Only one producer has two things to compare. <code>S_at_q0</code> IS the
+SDP witness's <code>tau_M_at_q0</code>, loaded 40 lines above the assertion, so no
+expected value can be supplied honestly — demoted, with the value already
+present in <code>add_data</code> (0.186893667721512196644439995907, 30 digits) and
+verified still in the regenerated witness.</p>
+<p>So: read what the producer HAS, not what the assertion is called.</p>
+<h2>Classification of the remaining 54 (name-based, so approximate)</h2>
+<pre><code> 10  A. name states a target -> may be recoverable
+ 22  B. documentary count dressed as an assertion
+ 25  C. ambiguous — the source must be read
+</code></pre>
+<p>(Buckets sum past 54 because the classifier also scans <code>tools/</code>; see the count
+note below.)</p>
+<p><strong>Bucket B is the big mechanical one</strong> and it is a demotion batch, not a fix
+batch: <code>deuteron_scan_completed = len(candidates)</code> against itself,
+<code>h4_plancherel_scan_completed</code>, <code>alt_geometry_scan_completed</code>, and ~19 more of
+exactly that shape. A count of what a scan found is data, not a check. Note
+<code>add_assertion</code> cannot express <code>len(candidates) > 0</code> — it compares with a
+tolerance — which is plausibly WHY these were written as self-comparisons in
+the first place. Demote each to <code>add_data</code> and confirm the value survives.</p>
+<p><strong>Bucket A is smaller than it looks.</strong> Several are "finite"/"nonzero" claims —
+<code>shift_neutron_h3_finite</code>, <code>c_8_extracted_finite</code>,
+<code>v-leading-eps-coefficient-nonzero</code>. <code>add_assertion</code> cannot express those
+either. The honest form is to compute the predicate and assert it equals 1, or
+demote. Do NOT fabricate a numeric expected for a predicate.</p>
+<p><strong>A structural observation worth carrying upstream:</strong> three separate shapes
+here (a count, a finiteness claim, a nonzero claim) are all things
+<code>add_assertion</code> has no way to say. That is a gap in the WitnessBuilder API, and
+the self-comparison is the workaround authors reached for. Fixing the 54 one at
+a time treats the symptom; an <code>add_check(name, predicate, source)</code> would remove
+the incentive. Not proposed as work here — recorded so the next agent sees the
+pattern rather than 54 unrelated bugs.</p>
+<h2>Count note — reconciled, quote the detector</h2>
+<p>My ad-hoc classifier reported 57 where the committed detector reports 55 (now
+54). Neither is wrong: <code>self_fulfilling_assertion_audit.py</code> has
+<code>ROOTS = ("computations",)</code> and does not scan <code>tools/</code>; my script did. Quote
+the detector for <code>computations/</code>, and note <code>tools/</code> is outside its scope —
+3 further self-comparisons live there, all LITERAL.</p>
+<h2>Batch 1 of bucket B: 4 landed (54 -> 50), 2 held. The 2 are the finding.</h2>
+<p>Landed, each verified after re-run (key present in <code>data</code>, gone from
+<code>assertions</code>, <code>allPassed</code> unchanged, producer keeps other real assertions):</p>
+<pre><code>qbeta_5two_stokes_population_bridge_probe   assembly_scan_completed
+qbeta_5two_gk_bilinear_pairing_probe        confrontation_completed
+qbeta_5two_masbaum_cyclo_level_probe        scan_completed
+qbeta_5two_masbaum_block_row_probe          solve_family_completed
+</code></pre>
+<h3>🛑 A STATIC COUNT OF <code>add_assertion</code> CALLS OVERCOUNTS — failure branches</h3>
+<p><code>binding_per_bond_decomposition</code> was classified "safe" because the file has
+<strong>2</strong> <code>add_assertion</code> calls and only 1 was a hit. The other is inside
+<code>if not HAVE_INFRA:</code> — a failure path that never fires — so at RUNTIME the
+witness carries exactly <strong>1</strong> assertion and demoting it leaves ZERO. Reverted.</p>
+<p><strong>Consequence for the open decision: the zero-assertion set is >= 17, not 16,
+and the source scan cannot get it right.</strong> Establishing the true count needs a
+RUN per producer, comparing <code>len(witness["assertions"])</code> against the number of
+hits, not a source count. Do that before quoting a figure.</p>
+<h3><code>fr_pullback_borromean_h3a_test</code> — reverted, NOT verifiable here</h3>
+<p>Two independent reasons, either sufficient:</p>
+<ul>
+<li>Its witness <code>fr-pullback-borromean-h3a-test.witness.json</code> is <strong>not
+committed anywhere</strong> — not at HEAD, not on disk. So there is no artifact to
+verify a demotion against. (Note this means the self-fulfilling-assertion
+detector legitimately flags producers whose output is untracked: it scans
+SOURCE. The defect is real; only the verification path is missing.)</li>
+<li>It is slow — killed at >159 s having emitted 17 progress lines.</li>
+</ul>
+<p><strong>And a measurement trap of my own, worth carrying:</strong> the first batch recorded
+<code>fr_pullback ... exit=0</code> after 2.2 s. That was FALSE. The process had been
+killed by an earlier <code>pkill -f fr_pullback_borromean</code> of mine, and the runner
+captured <code>$?</code> after a redirect, so a killed producer was recorded as a clean
+success. <strong>A recorded exit code is only trustworthy if nothing else could have
+killed the process.</strong> Cross-check a suspiciously fast exit-0 against whether the
+producer actually wrote its artifact — that is what caught this.</p>
+<h3>The <code>source=</code> prose nearly went missing</h3>
+<p>The first version of the demotion transform replaced <code>add_assertion(...)</code> with
+<code>add_data(name, value)</code> and dropped <code>source=</code> — e.g. "all 21 pre-registered
+exact solves completed and recorded", the only place that description exists.
+Applied to six files and re-runs started before I noticed. It now emits
+<code>{'value': ..., 'source': ...}</code>. <strong>A demotion must carry the prose, or it is a
+deletion wearing a demotion's commit message.</strong></p>
+<h2>2026-08-30 — 26 of 56 resolved; the other 30 triaged, not applied</h2>
+<p><strong>Attribution re-measured after rebasing onto <a href="https://github.com/litlfred/qou/commit/a917f3da1e"><code>a917f3da1e</code></a></strong> (925 incoming
+commits). The only comparison that means anything is <strong>this branch's fixed
+detector run against main's tree</strong>, because main still carries the blind
+detector and reports 0 there:</p>
+<table>
+<thead>
+<tr>
+<th>tree</th>
+<th>MEASURED</th>
+<th>LITERAL</th>
+<th>files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>origin/main</code> (fixed detector applied to it)</td>
+<td>56</td>
+<td>189</td>
+<td>183</td>
+</tr>
+<tr>
+<td>this branch</td>
+<td><strong>30</strong></td>
+<td>187</td>
+<td>159</td>
+</tr>
+</tbody>
+</table>
+<p>So the 26 resolutions are this branch's and none was duplicated by the 925.</p>
+<p><strong>Triage of the remaining 30 is written up in full:</strong>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-self-fulfilling-assertion-triage-of-the-remaining-30.md"><code>docs/audits/2026-08-30-self-fulfilling-assertion-triage-of-the-remaining-30.md</code></a>.
+Partition is total and disjoint — 1 + 12 + 9 + 8 = 30.</p>
+<ul>
+<li><strong>1 misnamed claim.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/brundan_kleshchev_audit.py#L189"><code>audits/brundan_kleshchev_audit.py:189</code></a> asserts
+<code>dim_centre_eq_pn_{n}</code> by computing <code>p(n)</code> and comparing it to <code>p(n)</code>. It
+never computes a centre dimension and has no route to one. Five passing
+assertions per run for a theorem that was not tested. <strong>Author decision</strong>;
+recommendation is rename-and-demote.</li>
+<li><strong>12 repairable</strong> — the falsifiable claim is already in the assertion's own
+name or <code>source</code>; only <code>expected</code> is wrong. <code>shift_from_nf_basis.py:256,262</code>
+are outright deletable: lines 271-278 already check the same two shifts
+against <code>expected=20</code> / <code>expected=16</code>.</li>
+<li><strong>9 author-documented recordings</strong> — the source says "recorded", "informational",
+or, at <code>qbeta_singularity_cross_anchor_probe.py:303</code>, literally <em>"it does not
+assert it"</em>, attached to an <code>add_assertion</code> call.</li>
+<li><strong>8 counts and labels</strong> — same shape as the 17 already demoted.
+<code>hadron_knot_table.py</code> is the expensive one (>50 min per bound atom).</li>
+</ul>
+<p><strong>Not applied, and the reason is code-read rather than assumed.</strong> The container
+was replaced mid-session and is strictly weaker than what the witnesses record
+(python 3.11.15 vs 3.13.12, mpmath 1.3.0 vs 1.4.1, <code>clarabel</code> absent). <code>save()</code>
+guards the environment only on the <em>preserve</em> path, gated on
+<code>_witnesses_substantively_equal</code> — and every disposition above changes the
+<code>assertions</code> array, so none is substantively equal, all take the rewrite path,
+and the weaker block lands under a warn-only check. The guard fires exactly
+when there was nothing to protect. <strong>Do this work in a matching container.</strong></p>
+<p><strong>The API gap is the deeper fix.</strong> 16 of 30 exist because nothing in
+<code>WitnessBuilder</code> says "measured result, not a check", nor expresses is-nonzero /
+is-finite / exceeds-threshold. Class R hand-rolls all three as 1/0 flags. Until
+a constructor exists this population regrows.</p>
+<p>Also landed: taxonomy <strong>row 18 — calling-form blindness</strong>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a>), the first row in that
+file from outside the convention-C arc.</p>
+<h2>🛑 2026-08-30, LATER — superseded by <a href="../qou-26f2/"><code>qou-26f2</code></a>; the real marginal number is 6, not 26</h2>
+<p>Corrects the entry above, which was written before rebasing onto a <code>main</code> that
+had moved 990 commits.</p>
+<p><strong>A sibling ran bean <a href="../qou-26f2/"><code>qou-26f2</code></a> as a multi-batch campaign over the same 56
+sites</strong> and got there first. Re-measured with the same detector against both
+trees: <code>main</code> 56 -> <strong>17</strong>; this branch on top of it -> <strong>11</strong>. So the branch's
+marginal contribution is <strong>6</strong>, not the 26 recorded above.</p>
+<p><strong>In every case where our dispositions differ, theirs is better.</strong> Not close:</p>
+<ul>
+<li><code>brundan_kleshchev_audit.py</code> — my headline "theorem name over a tautology",
+which I flagged as needing an author decision. They renamed it
+<code>partition_count_p_{n}</code> with <code>expected=KNOWN_P_N[n]</code> (an independent table)
+and wrote the scope distinction into the source. That KEEPS a falsifiable
+check; my recommendation was rename-and-demote, which removes one.</li>
+<li><code>qbeta_5two_stokes_population_bridge_probe</code> — I demoted the count. They
+derive <code>expected=_n_channels * len(weights_x) * len(cand)</code>, so the scan now
+fails if it misses combinations.</li>
+<li><code>qbeta_decay_sdp_extended_ck</code> — I wrote three copy-pasted finiteness flags
+plus a hand-rolled <code>_is_finite</code>, then argued int-vs-string with Copilot. They
+write one loop over <code>mp.isfinite</code> with <code>expected=True</code>; the question is moot.</li>
+<li><code>mn_flavor_split_h4_plancherel</code> — I thought they missed this one. Batch 3
+covered it.</li>
+</ul>
+<p>All superseded files taken from <code>main</code> wholesale in the rebase.</p>
+<p><strong>Adopt their rule, which is sharper than mine:</strong> assert <code>> 0</code> when finding
+nothing is the outcome the name exists to exclude; demote ONLY when finding
+nothing is a legitimate result. By it, my <code>alpha_em_4pi_q_hyperbolic_b3_pslq</code>
+demotion is right (<code>pslq_executed…</code> — no relation IS the answer) and my
+<code>mn_flavor_split_h4_plancherel</code> demotion was wrong.</p>
+<p><strong>What survives is worth more than the count.</strong> Two agents partitioned the same
+population independently and converged on compatible dispositions, including on
+the one case I singled out as needing human judgement. The four classes in
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-self-fulfilling-assertion-triage-of-the-remaining-30.md"><code>docs/audits/2026-08-30-self-fulfilling-assertion-triage-of-the-remaining-30.md</code></a>
+are therefore a second independent derivation, not one agent's taxonomy.</p>
+<p><strong>Live remainder: 11</strong> — 7 class R, 3 class D, 1 class C. Named in that doc.</p>
+<p><strong>Coordination lesson for this bean:</strong> <a href="./"><code>qou-3e5m</code></a> and <a href="../qou-26f2/"><code>qou-26f2</code></a> are the same
+work under two names. This is mechanical drain, not open research, so per
+AGENTS.md it has ONE owner — and neither of us posted intent. Check <code>.beans/</code>
+for an existing bean on the same population before opening one.</p>
+<hr>
+<h2>REGRESSION 2026-08-31: MEASURED 2 -> 9, and this gate has been RED the whole time</h2>
+<p>Measured on <code>main</code> <a href="https://github.com/litlfred/qou/commit/e8f5a64a81"><code>e8f5a64a81</code></a>:</p>
+<pre><code>MEASURED (cannot report a regression):   9
+LITERAL  (documentary flag):           119
+exit code:                               1
+</code></pre>
+<p>This bean drove MEASURED 56 -> 2 (its own campaign plus sibling <a href="../qou-26f2/"><code>qou-26f2</code></a>).
+It is now <strong>9</strong>, and none of the seven new ones came from the <a href="../qou-srvu/"><code>qou-srvu</code></a> drain
+that landed today — checked, not assumed: none of the five drain merges
+(<a href="https://github.com/litlfred/qou/commit/500a4df1a291"><code>500a4df1a291</code></a>, <a href="https://github.com/litlfred/qou/commit/4a58860b7308"><code>4a58860b7308</code></a>, <a href="https://github.com/litlfred/qou/commit/7e9b622eb00f"><code>7e9b622eb00f</code></a>, <a href="https://github.com/litlfred/qou/commit/d27cfd2c782d"><code>d27cfd2c782d</code></a>,
+<a href="https://github.com/litlfred/qou/commit/2ea086408b20"><code>2ea086408b20</code></a>) touches any flagged file.</p>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th align="right">hits</th>
+<th>note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/gs_filtration_jet_shape_magic_probe.py"><code>probes/gs_filtration_jet_shape_magic_probe.py</code></a></td>
+<td align="right">5</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/symbolic_nf_q_degree_magic_probe.py"><code>probes/symbolic_nf_q_degree_magic_probe.py</code></a></td>
+<td align="right">1</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/tower_walk_magic_replication_probe.py"><code>probes/tower_walk_magic_replication_probe.py</code></a></td>
+<td align="right">1</td>
+<td></td>
+</tr>
+<tr>
+<td><code>fr_pullback_borromean_h3a_test.py</code></td>
+<td align="right">1</td>
+<td><code>float(best_bor)</code></td>
+</tr>
+<tr>
+<td><code>lambda_scale_all_c_i_family_a.py</code></td>
+<td align="right">1</td>
+<td><code>str(value)</code></td>
+</tr>
+</tbody>
+</table>
+<h2>The new sub-shape: a string-formatted RATIO as an assertion value</h2>
+<p>Five of the nine — and every hit in the three <code>*_magic_probe.py</code> files — have
+this form:</p>
+<pre><code>f"{v['n_magic']}/{v['n_non_magic']}"
+f"{len(sweep_seen)}/{len(sweep_rows)}"
+f"{MAX_GRADE + 1} vs {comb(4, 2) + 1}"
+</code></pre>
+<p>That is a <strong>rendered string</strong>, not a number, being handed to <code>add_assertion</code>
+as the computed value. It is worse than the positional-argument blindness this
+bean was opened for, because the defect is not that the detector misses it —
+the detector caught it — but that the assertion <em>cannot fail informatively</em>
+even when it fires: comparing <code>"3/7"</code> to <code>"3/7"</code> tells a reader nothing about
+which side moved, and comparing it to a literal freezes a formatting choice
+as if it were a result. Two of the three probes assert the identical
+<code>n_magic/n_non_magic</code> shape, so this is a copied idiom spreading, not three
+independent slips.</p>
+<h2>THE PART THAT IS MY FAULT, and it is the reason this went unnoticed</h2>
+<p><code>self_fulfilling_assertion_audit.py:228</code> is <code>return 1 if measured else 0</code> —
+<strong>no <code>--strict</code> needed, any nonzero MEASURED is a non-zero exit.</strong> So this
+gate has been RED continuously for this entire session, at MEASURED 2, before
+any of today's regressions.</p>
+<p>I ran it five times while verifying the <a href="../qou-srvu/"><code>qou-srvu</code></a> slices and reported
+<em>"MEASURED 2, unchanged"</em> each time, treating <strong>unchanged</strong> as <strong>clean</strong>. It
+was neither. A count that is stable at 2 on a gate whose pass condition is 0
+is a red gate holding still, and I read the stability instead of the
+threshold. That is the same class of error as reading <code>all([]) == True</code> as a
+pass — which is the entire subject of the sibling bean <a href="../qou-srvu/"><code>qou-srvu</code></a> I was
+verifying at the time.</p>
+<h2>Disposition</h2>
+<p>The five <code>*_magic_probe</code> hits want one owner and one fix (assert the two counts
+separately as numbers, drop the rendered ratio). <code>fr_pullback_borromean_h3a_test</code>
+and <code>lambda_scale_all_c_i_family_a</code> are separate and unrelated.</p>
+<p>Do NOT read the 2 -> 9 as this bean's campaign regressing. The campaign held;
+new probes arrived carrying a new spelling of the same defect. That is the
+<a href="../qou-mnrd/"><code>qou-mnrd</code></a> revolving-door shape in a second gate, and it is the third time
+today a "known, stable" audit number turned out to be masking a substitution.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-08-31 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>Round 47 Execution Update (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8152">PR #8152</a>)</h2>
+<ul>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8152">https://github.com/litlfred/qou/pull/8152</a> (<a href="https://github.com/litlfred/qou/commit/d0d9e522bf023310f599b4d6724b0703e39ccbd4"><code>d0d9e522bf023310f599b4d6724b0703e39ccbd4</code></a>)</li>
+<li><strong>Action taken:</strong>
+<ul>
+<li>Added <code>--self-test</code> alongside <code>--selftest</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/self_fulfilling_assertion_audit.py"><code>computations/audits/self_fulfilling_assertion_audit.py</code></a>.</li>
+<li>Replaced all 15 remaining live <code>MEASURED</code> self-comparisons across 9 probes in <a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes"><code>computations/probes/</code></a> (<code>cyclic_square_does_not_reopen_milnor_probe.py</code>, <code>frobenius_admissibility_net_row_probe.py</code>, <code>gs_filtration_jet_shape_magic_probe.py</code>, <code>milnor_mubar_vanishes_on_every_triple_probe.py</code>, <code>milnor_one_separated_component_and_the_chain_residual_probe.py</code>, <code>milnor_vanishing_is_generic_for_monotone_probe.py</code>, <code>nf_bond_count_injectivity_probe.py</code>, <code>symbolic_nf_q_degree_magic_probe.py</code>, <code>tower_walk_magic_replication_probe.py</code>) with genuine boolean/expected assertions.</li>
+<li>Verified <code>python3 computations/audits/self_fulfilling_assertion_audit.py</code> now reports <code>MEASURED (cannot report a regression): 0</code> and exits <code>0</code>.</li>
+</ul>
+</li>
+<li><strong>Status:</strong> Kept <code>in-progress</code> pending <a href="https://github.com/litlfred/qou/pull/8152">PR #8152</a> merge and owner review.</li>
+</ul>
+<h2>Resolution Verified on origin/main (2026-11-23)</h2>
+<p>Verified resolved on <code>origin/main</code> via commit <a href="https://github.com/litlfred/qou/commit/bc6e912e5ee"><code>bc6e912e5ee</code></a> (port <a href="https://github.com/litlfred/qou/issues/8152">#8152</a>): All remaining self-fulfilling <code>MEASURED</code> assertions replaced across 9 probes; <code>self_fulfilling_assertion_audit.py</code> reports <code>MEASURED: 0</code> (<code>--self-test</code> exits 0).</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

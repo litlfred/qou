@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:volume-from-rigidity</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-volume-from-rigidity",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:volume-from-rigidity",
+  "kind": "proof",
+  "title": "Proof of Volume form from rigidity and symplectic self-duality",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-volume-from-rigidity",
+    "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality",
+    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth"
+  ],
+  "text": "volume-from-rigidity-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-volume-from-rigidity/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:volume-from-rigidity</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-volume-from-rigidity</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:volume-from-rigidity">en/quantum-observable-universe/#prf:volume-from-rigidity</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Volume form from rigidity and symplectic self-duality.</strong> <em>Proof.</em> The lemma has two parts. The first builds the volume form <code class="language-math math-inline">\epsilon</code> out of the duality data: rigidity supplies a pairing of <code class="language-math math-inline">V</code> with its dual, the self-duality <code class="language-math math-inline">\phi</code> turns it into a pairing of <code class="language-math math-inline">V</code> with itself, and the sign <code class="language-math math-inline">\phi^{\vee} = -\phi</code> makes that pairing alternating, which is exactly what is needed for it to pass through <code class="language-math math-inline">\Lambda^2 V</code>. The second part asks what the extra condition <code class="language-math math-inline">\Lambda^2 V \cong \mathbf{1}</code> says about the rank of <code class="language-math math-inline">V</code>, and there the answer depends on how the rank of <code class="language-math math-inline">\Lambda^2 V</code> is counted.</p>
+<p><em>Construction of <code class="language-math math-inline">\epsilon</code>.</em> Let <code class="language-math math-inline">B = \mathrm{ev}_V \circ (\mathrm{id} \otimes \phi) \colon V \otimes V \to \mathbf{1}</code>. Transposing <code class="language-math math-inline">B</code> means composing with the symmetry <code class="language-math math-inline">\tau_{V,V}</code>, and under transposition <code class="language-math math-inline">\phi</code> is replaced by <code class="language-math math-inline">\phi^{\vee}</code>. So the condition <code class="language-math math-inline">\phi^{\vee} = -\phi</code> says <code class="language-math math-inline">B \circ \tau_{V,V} = -B</code>: the pairing is alternating. An alternating pairing vanishes on symmetric tensors, because there <code class="language-math math-inline">\tau_{V,V}</code> acts as the identity and <code class="language-math math-inline">B = -B</code> forces <code class="language-math math-inline">B = 0</code>, since <code class="language-math math-inline">2</code> is invertible in <code class="language-math math-inline">R</code> by hypothesis. Hence <code class="language-math math-inline">B</code> factors through the quotient <code class="language-math math-inline">\pi \colon V \otimes V \twoheadrightarrow \Lambda^2 V</code>, as <code class="language-math math-inline">B = \epsilon \circ \pi</code>, which is the square in the diagram of the statement. For a braiding in place of the symmetry, <code class="language-math math-inline">\Lambda^2 V</code> is the antisymmetric spectral channel and the same factorisation applies to the part of <code class="language-math math-inline">B</code> supported there. The map <code class="language-math math-inline">\epsilon</code> is non-zero because <code class="language-math math-inline">B</code> is: <code class="language-math math-inline">\mathrm{ev}_V</code> is non-zero by rigidity and <code class="language-math math-inline">\mathrm{id} \otimes \phi</code> is an isomorphism. A non-zero map onto the simple unit object is an epimorphism, so <code class="language-math math-inline">\epsilon</code> is an epimorphism. Because <code class="language-math math-inline">\epsilon</code> is built from <code class="language-math math-inline">\mathrm{ev}_V</code> and <code class="language-math math-inline">\phi</code> alone, it is compatible with the rigid dualities of <code class="language-math math-inline">\mathbf{C}</code> by the snake identities <code class="language-math math-inline">(\mathrm{ev}_V \otimes \mathrm{id}) \circ (\mathrm{id} \otimes \mathrm{coev}_V) = \mathrm{id}_V</code>.</p>
+<p><em>Why the alternating condition does not fix the rank.</em> Nothing in the construction refers to the rank of <code class="language-math math-inline">V</code>. For example, the defining representation <code class="language-math math-inline">\mathbb{C}^4</code> of <code class="language-math math-inline">\mathrm{Sp}(4)</code> is simple and symplectically self-dual, and its <code class="language-math math-inline">\epsilon</code> is an epimorphism from <code class="language-math math-inline">\Lambda^2 \mathbb{C}^4</code>, which has dimension <code class="language-math math-inline">6</code>. To fix the rank one needs the stronger hypothesis that <code class="language-math math-inline">\epsilon</code> is an isomorphism.</p>
+<p><em>The rank under <code class="language-math math-inline">\Lambda^2 V \cong \mathbf{1}</code>.</em> If <code class="language-math math-inline">\epsilon</code> is an isomorphism, <code class="language-math math-inline">\Lambda^2 V</code> has rank one. When the braiding on the fibre is the symmetry, the antisymmetric square of an <code class="language-math math-inline">n</code>-dimensional space has dimension <code class="language-math math-inline">\binom{n}{2}</code>, and <code class="language-math math-inline">\binom{n}{2} = 1</code> has the single solution <code class="language-math math-inline">n = 2</code>. The same count holds for a braiding that deforms the symmetry flatly, which is the rank-naturality condition of <a href="../../../../../en/quantum-observable-universe/#conj:fibre-rank-naturality"><code>conj:fibre-rank-naturality</code></a>: the channel ranks are those of the flip, so the antisymmetric rank is <code class="language-math math-inline">n(n-1)/2</code> and rank one forces <code class="language-math math-inline">n = 2</code>. Without that condition the count can fail. For <code class="language-math math-inline">q \neq 1</code> the self-dual two-channel Temperley–Lieb category has fibres of every dimension <code class="language-math math-inline">n \geq 2</code> with a rank-one antisymmetric channel, and then <code class="language-math math-inline">\Lambda^2 V \cong \mathbf{1}</code> fixes only the categorical dimension <code class="language-math math-inline">|\dim V| = q + q^{-1}</code>, not <code class="language-math math-inline">n</code>. So the conclusion <code class="language-math math-inline">\mathrm{rank}(V) = 2</code> is conditional on rank-naturality, which named choice <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-named-choice-n46">N46</a> implies; given N46 the rank is two by growth alone, and <code class="language-math math-inline">\Lambda^2 V \cong \mathbf{1}</code> is consistent with it.</p>
+<p><em>What is proved.</em> Item 1 of the statement is the step inside the construction of <code class="language-math math-inline">\epsilon</code>: with <code class="language-math math-inline">2</code> invertible, <code class="language-math math-inline">B(v, v) = -B(v, v)</code> gives <code class="language-math math-inline">2B(v, v) = 0</code> and hence <code class="language-math math-inline">B(v, v) = 0</code>. Item 2 is the count in the last paragraph: from <code class="language-math math-inline">s + r = n^2</code> and <code class="language-math math-inline">s - r = n</code> one gets <code class="language-math math-inline">2r = n(n - 1)</code>, and <code class="language-math math-inline">r = 1</code> gives <code class="language-math math-inline">(n - 2)(n + 1) = 0</code>, so <code class="language-math math-inline">n = 2</code>. The factorisation through <code class="language-math math-inline">\Lambda^2 V</code> in the rigid category, the epimorphism property of <code class="language-math math-inline">\epsilon</code>, and the identification of <code class="language-math math-inline">n</code> with the rank of <code class="language-math math-inline">V</code> are the content of the remark after the statement; they explain how the two items fit together but are not part of what the lemma proves. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/volume-from-rigidity-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/volume-from-rigidity-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:volume-from-rigidity</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of Volume form from rigidity and symplectic self-duality</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/lem-volume-from-rigidity</li><li>papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality</li><li>papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth</li></ul></dd>
+<dt>text</dt><dd>volume-from-rigidity-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

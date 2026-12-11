@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:plancherel-term-7-formulation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-plancherel-term-7-formulation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:plancherel-term-7-formulation",
+  "kind": "proposition",
+  "title": "Universal residue at curvature-rank $k \\geq 4$ (Molien-weighted log functional)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-spectral-sequence-collapse"
+  ],
+  "leanRef": "qou:QOU.WedderburnMass.plancherel_term_7",
+  "text": "plancherel-term-7-formulation.md",
+  "leanSource": "plancherel-term-7-formulation.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-plancherel-term-7-formulation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:plancherel-term-7-formulation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-plancherel-term-7-formulation</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:plancherel-term-7-formulation">en/quantum-observable-universe/#prop:plancherel-term-7-formulation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Universal residue at curvature-rank <code class="language-math math-inline">k \geq 4</code> (Molien-weighted log functional).</strong> <em>Define the curvature-rank-<code class="language-math math-inline">k</code> residue functional using the Molien (fake-degree) weight</em></p>
+<pre><code class="language-math math-display">  w_\lambda(q) \;=\; \frac{f^\lambda \, q^{-\kappa_\lambda} \, \dim_q V_\lambda}{[n]_q!},
+  \qquad
+  \kappa_\lambda \;=\; \sum_{\square \in \lambda} c(\square)
+  \;=\; n(\lambda') - n(\lambda),</code></pre>
+<p><em>where <code class="language-math math-inline">f^\lambda</code> is the number of standard Young tableaux (the classical Wedderburn block dimension), <code class="language-math math-inline">c(\square) = j - i</code> is the content of the box in row <code class="language-math math-inline">i</code>, column <code class="language-math math-inline">j</code>, and <code class="language-math math-inline">\lambda'</code> is the conjugate partition:</em></p>
+<pre><code class="language-math math-display">  \Phi_k(\mathcal{K}, \mathcal{T})
+  \;:=\; \sum_{\substack{\lambda \,\vdash\, n \\ \mathrm{depth}(\lambda) = k}}
+  w_\lambda(q) \cdot \log\Bigl|\!\int_{A_\lambda}\! \rho(\beta_\mathcal{K}) \cdot \mathcal{T}\Bigr|.</code></pre>
+<p><em>The universal residue extracts the high-tower contribution as:</em></p>
+<pre><code class="language-math math-display">  \mathfrak{m}^{\geq 4}_{q,\mathcal{K}}(\mathcal{T})
+  \;=\; \alpha \cdot \!\!\sum_{k \geq 4}\!\Phi_k(\mathcal{K}, \mathcal{T}),
+  \qquad \alpha \;=\; m_e \cdot 8G.</code></pre>
+<p>At low strata (<code class="language-math math-inline">k \leq 3</code>), the restricted Frobenius integral routes through distinct hyperbolic-knot ideals. At deep strata (<code class="language-math math-inline">k \geq 4</code>), specific knot identities evaporate. The surviving residue isolates the universal Frobenius co-Casimir tail, dependent solely on the block weight topology.</p>
+<p><strong>On the choice of weight family.</strong> The functional was formerly defined against <code class="language-math math-inline">\dim_q^2 V_\lambda/[n]_q!</code>. The replacement is not a change of normalisation: the two weights differ by up to a factor <code class="language-math math-inline">1831</code> per partition at <code class="language-math math-inline">n = 9</code>, which is <code class="language-math math-inline">A = 3</code>. Three properties distinguish the Molien weight.</p>
+<p><strong>Three distinct objects carry the name "Molien", and only the first two enter here.</strong> (i) The <em>fake-degree identity</em> <code class="language-math math-inline">\sum_\lambda f^\lambda q^{-\kappa_\lambda}\dim_q(\lambda) = [n]_q!</code>. (ii) The <em>Molien weight</em> <code class="language-math math-inline">f^\lambda q^{-\kappa_\lambda}\dim_q(\lambda)/[n]_q!</code>, the measure that identity normalises. (iii) The two-variable <em>Molien series</em> <code class="language-math math-inline">M_\nu(u,t)</code> attached to the Jones–Markov traces at <code class="language-math math-inline">n = 3</code> and <code class="language-math math-inline">n = 4</code>, a generating function and not a weight on partitions.</p>
+<ol>
+<li><strong>It is the weight of the symmetrising trace.</strong> Every Markov trace on <code class="language-math math-inline">H_n(q)</code> yields weights with <code class="language-math math-inline">\sum_\lambda f^\lambda y_\lambda(z) = 1</code> (proved directly at <code class="language-math math-inline">n = 4</code>), so being normalised does not single the Molien weight out. What does is that it is the weight of the <code class="language-math math-inline">z = 0</code> trace, the symmetrising trace <code class="language-math math-inline">\tau(T_w) = \delta_{w,1}</code>: the Ocneanu weight at <code class="language-math math-inline">z = 0</code> coincides with the Molien weight, and its normalisation is <code class="language-math math-inline">\tau(1) = 1</code>. Classically, <code class="language-math math-inline">q^{-\kappa_\lambda}\dim_q(\lambda) = q^{-n(n-1)/2}R_\lambda(q^2)</code> with <code class="language-math math-inline">R_\lambda</code> the fake degree, so the identity (i) is Steinberg's theorem on the graded coinvariant algebra of <code class="language-math math-inline">S_n</code> <span class="cite" data-keys="steinberg1964">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/steinberg1964/">Steinberg 1964</a>]</span>. The alternative <code class="language-math math-inline">\dim_q^2/D^2</code> is normalised by dividing by <code class="language-math math-inline">D^2 = \sum_\mu \dim_q^2</code>, i.e. by construction.</li>
+<li><strong>The exponent <code class="language-math math-inline">\kappa_\lambda</code> is forced, not chosen.</strong> In the family <code class="language-math math-inline">f^\lambda q^{c\kappa_\lambda}\dim_q/[n]_q!</code> with <code class="language-math math-inline">c</code> real, normalisation already at <code class="language-math math-inline">n = 2</code> reads <code class="language-math math-inline">(q^c + q^{-c})/(q + q^{-1}) = 1</code>, which for <code class="language-math math-inline">q > 1</code> forces <code class="language-math math-inline">c = \pm 1</code>. The two signs are one measure read on transposed diagrams: conjugation fixes <code class="language-math math-inline">f^\lambda</code> and the hook multiset and negates <code class="language-math math-inline">\kappa</code>.</li>
+<li><strong>It is the literature's <code class="language-math math-inline">q</code>-Plancherel measure.</strong> <code class="language-math math-inline">f^\lambda q^{-\kappa_\lambda}\dim_q(\lambda)/[n]_q! = \mathbb{M}_{n,q^2}(\lambda)</code> for every <code class="language-math math-inline">n</code>, every partition and every <code class="language-math math-inline">q</code>: substituting <code class="language-math math-inline">Q = q^2</code> into <code class="language-math math-inline">\mathbb{M}_{n,Q}(\lambda) = Q^{n(\lambda)}f^\lambda/\prod_x\{h(x)\}_Q</code> and using <code class="language-math math-inline">\sum_x h(x) = n(\lambda) + n(\lambda') + n</code> gives the left side exactly. So the Féray–Méliot asymptotics apply to this weight and to none of the alternative partition weights. See <a href="../../../../../en/observations/q-plancherel-asymptotic-skeleton.md">Asymptotic skeleton of the q-Plancherel measure <code class="language-math math-inline">\mathbb{M}_{n,q}</code></a>.</li>
+</ol>
+<p><strong>Molien within the Wenzl family.</strong> The <code class="language-math math-inline">z = q^3/(q^2+1)</code> Markov trace and the colour trace are the Wenzl levels <code class="language-math math-inline">r = 2</code> and <code class="language-math math-inline">r = 3</code>; the Molien weight is the <code class="language-math math-inline">z = 0</code> member of the same Ocneanu family, its <code class="language-math math-inline">r \to \infty</code> end. A finite level carries a row cap, and <code class="language-math math-inline">\Phi_k</code> for <code class="language-math math-inline">k \geq 3</code> is non-zero only at the Molien end. The choice of Molien therefore rests on its being the uncapped member of the family, not on the <code class="language-math math-inline">+21.4\%</code> gain reported below.</p>
+<p><strong>The former weight is <code class="language-math math-inline">n</code>-dependent, and <code class="language-math math-inline">n = 3A</code>.</strong> <code class="language-math math-inline">c_n = \sum_\lambda \dim_q^2/[n]_q!</code> is <code class="language-math math-inline">0.9874 / 0.9911 / 1.1109 / 1.5171</code> at <code class="language-math math-inline">n = 3/6/9/12</code> at the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> <code class="language-math math-inline">q_0</code>, and the defect is structural rather than a <code class="language-math math-inline">q</code>-integer-convention artifact — the <code class="language-math math-inline">q</code>-deformation breaks Burnside's <code class="language-math math-inline">\sum_\lambda (f^\lambda)^2 = n!</code>, and no convention restores it. Because <code class="language-math math-inline">\Phi_k</code> is <em>linear</em> in <code class="language-math math-inline">w_\lambda</code>, a <code class="language-math math-inline">\lambda</code>-independent rescaling cancels from a ratio of two <code class="language-math math-inline">w</code>-weighted sums <strong>at the same <code class="language-math math-inline">n</code></strong> and from nothing else. Two ways that fails, both of which occurred in production:</p>
+<ol>
+<li><strong>Across <code class="language-math math-inline">n</code>.</strong> Any quantity comparing different <code class="language-math math-inline">n</code> — equivalently different mass number <code class="language-math math-inline">A</code> — is distorted by the spread of <code class="language-math math-inline">c_n</code>.</li>
+<li><strong>At fixed <code class="language-math math-inline">n</code>, against a non-<code class="language-math math-inline">w</code>-weighted quantity.</strong> A <code class="language-math math-inline">w</code>-weighted number compared to an experimental magnitude, a closed-form scalar, or a <code class="language-math math-inline">y_\lambda</code>-weighted object does not cancel, because only one side carries <code class="language-math math-inline">c_n</code>. Instances of this failure were measured in the deuteron <code class="language-math math-inline">f_{pn}</code> weighting and in the Yekutieli volume join.</li>
+</ol>
+<p><strong>A same-<code class="language-math math-inline">n</code> ratio is necessary for cancellation but not sufficient — the numerators must match too.</strong> This is the trap in the present migration and it is easy to get backwards. The six candidates of the <code class="language-math math-inline">n = 6</code> Wedderburn comparison are all ratios of <code class="language-math math-inline">w</code>-weighted sums at fixed <code class="language-math math-inline">n = 6</code>, so they are exactly invariant under <code class="language-math math-inline">\dim_q^2/[n]_q! \to \dim_q^2/D^2</code> — same numerator, <code class="language-math math-inline">\lambda</code>-independent constant. They are <strong>not</strong> invariant under the move to Molien, whose numerator is <code class="language-math math-inline">\lambda</code>-dependent relative to <code class="language-math math-inline">\dim_q^2</code>.</p>
+<p><strong>The second arm is retained and labelled.</strong> The requirement set does not separate Molien from <code class="language-math math-inline">\dim_q^2/D^2</code> — it asks only that the normaliser be <code class="language-math math-inline">n</code>-independent, and both satisfy that; both are legitimate probability measures. So <strong>both arms</strong> are computed and reported, Molien primary. They disagree: Molien ranks <code class="language-math math-inline">5_2</code> best (<code class="language-math math-inline">+21.4\%</code> against its own baseline, with <code class="language-math math-inline">6_1</code> <em>worse</em> than baseline), while <code class="language-math math-inline">\dim_q^2/D^2</code> ranks <code class="language-math math-inline">6_1</code> best (<code class="language-math math-inline">+1.7\%</code>). Quoting one number would conceal that. Note that the structural <code class="language-math math-inline">6_1</code> assignment comes from the GB-filtration route, which carries no weight family at all and is untouched by either arm.</p>
+<p><strong>Two further measures exist and are not arms here.</strong> The <code class="language-math math-inline">V^{\otimes n}</code> Schur–Weyl share <code class="language-math math-inline">f^\lambda \prod[N+c]_q/[h]_q</code> lives on partitions with at most <code class="language-math math-inline">N</code> rows and is normalised by <code class="language-math math-inline">[N]_q^n</code> — a different index set <em>and</em> normaliser, so not a rescaling of anything above; at <code class="language-math math-inline">N = 2</code> the <code class="language-math math-inline">\mathrm{SU}(N)</code> row cap zeroes it on every partition with more than two rows, exactly as it zeroes <code class="language-math math-inline">y_\lambda</code>. The classical <code class="language-math math-inline">(f^\lambda)^2/n!</code> reached via <code class="language-math math-inline">\mathrm{End}(V^{\otimes n})</code> is Burnside-normalised at every <code class="language-math math-inline">n</code> but is <strong><code class="language-math math-inline">q</code>-independent</strong>, so it could carry no aether dependence into <code class="language-math math-inline">\Phi_k</code> at all.</p>
+<p><strong>Two candidates are excluded outright</strong>, independently of the choice between the two that remain. The Markov weights <code class="language-math math-inline">y_\lambda</code> of the canonical <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-frobenius-pairing">Frobenius pairing</a> are structurally excluded: the <code class="language-math math-inline">\mathrm{SU}(N)</code> row cap sets <code class="language-math math-inline">y_\lambda = 0</code> on every stratum of depth <code class="language-math math-inline">\geq N</code>, so <code class="language-math math-inline">\Phi_3</code> vanishes identically and all three candidate knots reproduce the no-FR baseline to the last digit. The historical <code class="language-math math-inline">\dim_q^2/[n]_q!</code> is structurally excluded <em>for cross-nucleus use</em> by the <code class="language-math math-inline">n</code>-dependence above; it remains valid within a single <code class="language-math math-inline">n</code>, where the normaliser cancels from any ratio of <code class="language-math math-inline">w</code>-weighted sums.</p>
+<p><strong>One caution on citing the identity.</strong> The identity (i) is <code class="language-math math-inline">\sum_\lambda f^\lambda q^{-\kappa_\lambda} \dim_q(\lambda) = [n]_q!</code> — the <code class="language-math math-inline">q^{-\kappa_\lambda}</code> is part of it. A "Molien weight" written as <code class="language-math math-inline">f^\lambda\dim_q(\lambda)</code> without that factor is a different object and is <strong>not</strong> normalised: with <code class="language-math math-inline">\dim_q</code> in the balanced convention it sums to <code class="language-math math-inline">\approx 0.922</code> at <code class="language-math math-inline">n = 6</code> at <code class="language-math math-inline">q_0</code>, and <code class="language-math math-inline">\approx 0.061</code> at <code class="language-math math-inline">q = 2</code>, rather than <code class="language-math math-inline">1</code>. (In the fake-degree convention the power of <code class="language-math math-inline">q</code> already sits inside <code class="language-math math-inline">\dim_q</code>, and the plain sum is exactly <code class="language-math math-inline">1</code>: it is the same identity.)</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/plancherel-term-7-formulation.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/plancherel-term-7-formulation.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:plancherel-term-7-formulation</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Universal residue at curvature-rank $k \geq 4$ (Molien-weighted log functional)</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-spectral-sequence-collapse</dd>
+<dt>leanRef</dt><dd>qou:QOU.WedderburnMass.plancherel_term_7</dd>
+<dt>text</dt><dd>plancherel-term-7-formulation.md</dd>
+<dt>leanSource</dt><dd>plancherel-term-7-formulation.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

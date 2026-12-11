@@ -1,0 +1,1608 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lever 1 [FOCUS]: derive/test fibre q-difference kernel R(q,x) for binding genfun; kill-switch = magic-A ⁴He +5.87% (z2bn)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "z2bn",
+  "dcterms:title": "Lever 1 [FOCUS]: derive/test fibre q-difference kernel R(q,x) for binding genfun; kill-switch = magic-A ⁴He +5.87%",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-23T14:19:27Z",
+  "dcterms:modified": "2026-12-07T07:50:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/z2bn--lever-1-focus-derivetest-fibre-q-difference-kernel.md"
+  },
+  "dcterms:description": "## Coordination breadcrumb (2026-06-24) — ⁴He binding falsification thread\n\nEmpirical input for the R(q,x) derivation + the magic-A ⁴He kill-switch, from the\nmerged binding thread (PRs #2630/#2681/#2703):\n\n- **B_joint^model (|χ| joint trace) is nearly A-INDEPENDENT**: ³H 3.25 → ³He 3.47 →\n  ⁴He 3.80 MeV, while B_AME explodes (8.48 / 7.72 / 28.30). ⁴He captures only **13%**\n  of its binding. The multiplicative deficit `1−∏f` **saturates**\n  (`productModel_3body_nonpos`).\n- **Implication for R(q,x):** its solution **must grow with A** (the `Iν` q-Bessel\n  growth regime). A saturating/intensive trace object cannot source the extensive\n  binding — that is the dominant gap, bigger than any phase/sign correction.\n- The q-Reeb phase `|Δθ_λ|` is only a **directional** correlate (the constant-scale\n  `0.206 MeV/rad` relation was falsified at ⁴He, +69%), not the magnitude source.\n\nWitnesses: `he4-qreeb-phase-falsification.witness.json`,\n`yardstick-free-phase-binding.witness.json`.\nAudit: `docs/audits/2026-06-24-he4-qreeb-phase-falsification.md`.\n\n## Deliverable (2026-06-24, PR #2718) — spectral bridge: the kernel IS extensive\n\nThe depth-2 kernel `R=x²−τx+1` (τ(q₀)=2.6424 from the selection-rule anchors,\n#2612) has characteristic roots **λ₊=2.1846, λ₋=0.4577** (product 1, det=1). The\ndominant root **λ₊>1 is the extensive-growth eigenvalue** the saturating `|χ|`\ntrace (λ_eff≈1, the degenerate τ=2 boundary) lacks — so the *existing* kernel\nalready supplies the extensive (A-scaling) binding PR #2703 found missing. The\n`a_D⁽ⁿ⁾` body-order sequence grows with ratio → λ₊.\n\nFormalized sorry-free: `QOU/Mass/BindingRecurrenceSpectral.lean`\n(`lambdaPlus_gt_one`: τ>2 ⇒ λ₊>1). Probe:\n`binding_recurrence_spectral_bridge_probe.py`. Non-overlapping with the geometric\nmonodromy derivation of τ (sibling `lever1-trB`, owner-gated DG). Does NOT close\nthe magic-A ⁴He +5.87% (finite-truncation residual).\n## Frontier (2026-06-24, post #2674 / #2701 / #2704) — reduced to ONE owner-gated number\n\nThe lever-1 binding kernel `R(q,x)` is the depth-2, `det = 1` recurrence `R = x² − τx + 1`.\nEverything reduces to the single trace `τ = tr B`:\n\n- **Selection rule confirmed** at c=1 (muon `lw(1)=1`) + c=3 (proton `lw(3)=Family-A`, bit-for-bit\n  production `linking_weight_family_a`). `a_D^(n) = lw(n−1)`, `lw(c) = (1/(c+1))·Σ_{λ⊢c+1} dim_q`.\n- **Whole identification = one checkable number:**\n  `τ = (a_D^(2)+a_D^(4))/a_D^(3) = 3(3q⁴+8q²+3)/(4q(q+1)²) = 2.6424 at q₀`\n  (algebra: num `(3q⁴+8q²+3)/(4q²)` ÷ `(q+1)²/(3q)`; cross-checked this session).\n- **Torus shortcut REFUTED (#2701):** `τ_torus = 2cosh(2η₀) = 2.0437 ≠ 2.6424`. The binding W-plane is a\n  genuinely separate genus-4 Bring object, not the substrate torus.\n\n## The decisive step is OWNER-GATED (sharp reframing, #2701)\n\n`tr B` is a q-FAMILY Gauss–Manin **monodromy** trace, not a fixed-curve period — a single fixed curve\nhas no monodromy. So the Sage fixed-curve period work (done) cannot supply it; `tr B(q₀)` needs the\n**q-family matrix M = the s5-so3 keystone (owner-gated, residual i)**. Fixed-curve facts settled exactly\n(Sage + character theory): `H^{1,0}(Bring)` is the standard 4-dim S₅ irrep, A₅-irreducible ⇒\n`H¹(Bring)=2W` is NOT an A₅-form-subspace; `W` must be a **CM/isogeny factor of `Jac(Bring)`**\n(Riera–Rodríguez), at the de Rham level.\n\n## Three sub-directions (none a quick win; pick with owner)\n\n| # | direction | gating |\n|---|-----------|--------|\n| A | q-family Gauss–Manin monodromy `M` on the W-plane (supplies `tr B`) | **owner-gated** (keystone residual i; the decisive step) |\n| B | Riera–Rodríguez CM/isogeny decomposition of `Jac(Bring)` → exhibit the rank-2 `W` | tool-gated (Sage, fixed-curve; deep, NOT owner-gated) |\n| C | non-circular c=2 mass-consumer to TEST `lw(2)=(q+1)²/(3q)≈1.337` | research-grade, circularity-gated (Hopf link non-hyperbolic → no Kashaev/Vol route) |\n\nRefs: `docs/audits/2026-06-24-lever1-trB-geometric-target.md`,\n`2026-06-24-lw2-c2-prediction-untested-status.md`, `2026-06-23-delta-lambda-three-lever-status.md`.\nKill-switch (magic-A ⁴He +5.87%) unchanged. No fit; nothing wired. Owner closes (§4a).\n\n## Progress 2026-06-24 (PR #2708) — A/B sharpened, C clean (a)-negative\n\nOwner picked all three (B, A, C). Disciplined increments (formalize-first; Sage unavailable in\nthis container ⇒ analytical/corpus synthesis, not compute):\n\n- **A + B — binding monodromy is HYPERBOLIC, not compact SU(2).** Corpus-grep surfaced the\n  un-cross-referenced **2026-06-06 M-workplan**: `H¹(Bring)=W⊗ℂ²` (Riera–Rodríguez; `W`=irred\n  4-dim S₅ rep), `M=id_W⊗B`, `B∈SL₂`, `det=1` (Lean `sl2_prolongation_recurrence`). So the rank-2\n  `W` is the **S₅-Hodge multiplicity space = candidate H¹(color elliptic E_z)** (B largely\n  resolved). Probe: `τ_binding=2.6424>2` ⇒ `B` hyperbolic; the color `E_z` monodromy = trefoil\n  holonomy is **compact SU(2)** (`(H₁H₂)³=id`, `tr=−1`, `|tr|≤2`) ⇒ `B` **structurally excluded\n  from compact SU(2)** ((b), trace invariant) — it's the non-compact `SU_q(2)→E_q(2)`\n  continuation, the **same arena the keystone reached from the W_λ side** (independent\n  convergence). Refines the torus refutation: torus is *also* hyperbolic (2.044), so binding≠torus\n  is a *rapidity* mismatch (`θ_b/θ_t=3.74`), not compact-vs-noncompact. Next (tractable, NOT\n  genus-4): compute the color `E_z` (genus-1) Picard–Fuchs rapidity, test `=θ_binding=0.7815`.\n  Probe `lever1_binding_monodromy_hyperbolicity.py` (8/8); audit\n  `2026-06-24-lever1-binding-monodromy-hyperbolicity.md`. Hygiene flag: M-workplan's 3 `.py`\n  scripts are NOT in the tree (only Lean+props back it).\n- **C — lw(2) still circularity-gated (clean (a)-negative).** Independent Hopf-link `T(2,2)`\n  Markov trace `tr_M(σ₁²)=1+(q−1)/√q ≈ 1.1044` (no selection-rule input) ≠ `lw(2)≈1.337`. Reason:\n  `lw(c)` is a **mean quantum dimension** (rep count), NOT a single-link trace — wrong *kind* of\n  object. (a)-scope: constrains the identification, not lw(2)'s validity. Still needs a\n  non-circular c=2 mass-consumer. Probe `lw2_c2_independent_hopf_test_attempt.py` (4/4); audit\n  `2026-06-24-lw2-c2-independent-test-attempt.md`.\n\nNet: B resolved to the color-`E_z` rank-2 factor; A sharpened to a tractable genus-1 Picard–Fuchs\nrapidity test + keystone-arena convergence; C confirmed circularity-gated. No closure; no fit;\nnothing wired. Owner closes (§4a).\n\n## Option 2 (2026-06-24, PR #2708) — color `E_q` confirmed; `tr B` non-integer reframes the test\n\nRan the genus-1 color `E_q` step (Sage unavailable ⇒ analytical):\n- **Color `E_q` = descartes `E_q` CONFIRMED** by the invariant `j`: `j(q₀)=129.86` (descartes 129.9),\n  `j(1)=128`, `p(1)=2/3`, `r(1)=20/27` exact. Direction-B curve half **closed** (single identified curve,\n  not genus-4).\n- **Decisive reframing:** `tr B = 2.6424 ∉ ℤ`, but the **topological** Gauss–Manin monodromy of an\n  elliptic family is in `SL₂(ℤ)` (integer trace). So `B` is **NOT** the topological monodromy — it is the\n  **abelianised `λ_SW` Cartan-connection holonomy** (real/hyperbolic, `τ=2cosh θ`), per the M-workplan\n  abelianisation. The literal option-2 goal (genus-1 Picard–Fuchs *topological* monodromy) computes the\n  wrong (integer-trace) object. `τ_torus=2.0437` also non-integer ⇒ same connection-holonomy nature.\n- **Still open (keystone):** the explicit abelianised-connection holonomy `=θ_binding=0.7815` at q₀.\nProbe `lever1_color_eq_monodromy_integrality.py` (7/7); audit\n`2026-06-24-lever1-color-eq-monodromy-integrality.md`. No fit; nothing wired. Owner closes (§4a).\n\n## Option 3 (2026-06-24, PR #2708) — depth-2 recurrence FALSIFIED beyond seed; θ_binding is a fit\n\nTried to derive `θ_binding` as the rate of the `a_D=lw` depth-2 recurrence. **It fails.** `τ` fit to\nthe n=2,3,4 seed (=2.6424, the closed form) **does not satisfy the n=5 check**: `lw(4) − (τ·lw(3)−lw(2))\n= 0.0205` (0.4%), n=6 1.887 (14%), n=7 6.91 (18%). The **windowed kernel drifts** 2.6424 → 2.6505 →\n2.9933; `lw(c)` ratios 1.34→2.76 *increase* (super-geometric, like involution numbers) ⇒ not `Aλᶜ+Bλ⁻ᶜ`\nfor fixed `λ`. So `lw(n−1) ≠ φ(Mⁿv₀)` for any fixed 2×2 `M` (Cayley–Hamilton) — **(b)-exclusion** of the\nconst-coeff depth-2 model (invariant: window-independent kernel). **`θ_binding=0.7815` is a 3-point\nseed-fit artifact, not a derived rate.** Does NOT refute the `Jac(Bring)~E⁴` isogeny (sibling\n`mass-open-keystone-w-l2-root`) or the 2×2 `M`'s existence — only that the `lw` values ARE its prolonged\nperiods beyond the seed. Convention validated (lw(2), lw(3)=Family-A match corpus). Cross-link: the\nsibling's open `j(E)` is answered by the color `j(q₀)=129.86`. Probe\n`lever1_lw_depth2_recurrence_test.py` (7/7); audit `2026-06-24-lever1-lw-depth2-recurrence-falsified.md`.\nNo fit; nothing wired. Owner closes (§4a).\n\n## Continuation (a) (2026-06-24, PR #2708) — NO shortcut; golden τ=3 refuted; residual is owner-gated\n\nChecked for a topological/integer/golden shortcut to `τ=2.6424` before the deep `λ_SW` integration.\nThe seed `τ` is **forced** by the three wired anchors (`a_D²=1`, `a_D³=lw(2)`, `a_D⁴=Family-A` = the\nproduction proton multiplier), is non-integer, strictly in (2,3). **No integer `τ` reproduces the wired\nFamily-A**: τ=2 misses 34%, the icosahedral **golden τ=3 (`λ=φ²`) misses 19%**, τ=4 misses 72%. So `B`\nis not any topological `SL₂(ℤ)` monodromy and the golden hypothesis is **refuted by the seed**\n(numerology guard held — tested, not forced). The genuine `2.6424`-object is the **owner-gated\nabelianised `λ_SW` real connection holonomy** on the color `E_q` (`SL₂(ℝ)`, hyperbolic, θ=0.7815).\nConcrete owner-gated next step: integrate `λ_SW = x dz` on `E_q` + its Gauss–Manin prolongation (genus-1\nperiod integration; sandbox Sage blocked; sibling `mass-open-keystone-w-l2-root` holds the curve side).\nProbe `lever1_lambda_sw_no_shortcut.py` (4/4); audit `2026-06-24-lever1-lambda-sw-no-shortcut.md`.\n\n**Lever-1 frontier now fully mapped:** curve = color/descartes `E_q` (j confirmed); `B` = abelianised\n`λ_SW` real holonomy (not compact SU(2), not topological `SL₂(ℤ)`, not an `lw`-recurrence rate, no\ninteger/golden shortcut); the explicit holonomy = θ_binding is the owner-gated keystone `M` on the\nelliptic factor. No fit; nothing wired. Owner closes (§4a).\n\n## Progress 2026-06-25 — depth-2 (b)-exclusion Lean-formalized; τ-derivation OWNER-AUTHORIZED\n\n- **(b)-exclusion now Lean-backed (PR #2764):** `QOU/Mass/Lever1Depth2Exclusion.lean` (sorry-free,\n  lean-direct exit 0) proves `∀ τ, ¬(lw₃=τ·lw₂−lw₁ ∧ lw₄=τ·lw₃−lw₂)` at the classical limit q=1\n  (lw=(1,4/3,5/2,26/5); seed forces τ=21/8, c=4 needs 26/5=251/48, residual −7/240). Substrate-free\n  (pure ℚ); the q=1 residual ≠ 0 ⇒ the q-rational residual is not identically zero ⇒ q-general\n  failure. Dims computed via hook-length (decide, dodge-proof). Backs the audit \"θ_binding is a\n  seed-fit artifact\". (b)-scope: const-coeff model only; variable-τ monodromy B untouched.\n- **Owner LIFTED the gate (2026-06-25):** authorized the gated τ-derivation (abelianised λ_SW\n  holonomy on color E_q) AND confirmed Sage is gettable. Tooling now present in-container\n  (mpmath 1.3.0 + sympy 1.14.0 pip-installed; full Sage may not be needed — numerical\n  elliptic-period integration suffices). Coordinated with sibling #2722 (geometric tr B side) to\n  avoid double-work. **Next focused step (formalize-first):** locate the color/descartes E_q curve\n  eqn in corpus, set up λ_SW = x dz period/Gauss-Manin holonomy, derive τ WITHOUT fitting to 2.6424\n  (numerology guard). NOT yet started — deep effort, pending owner go / #2722 coordination.\n\n## Algebraic half FORMALIZED sorry-free (2026-06-25, PR #2755)\n\nRather than chase the owner-gated `λ_SW` holonomy (the obvious period probe is\nalready refuted — topological PF monodromy is integer-trace `SL₂(ℤ)`, but\n`τ=2.6424∉ℤ`, per `2026-06-24-lever1-color-eq-monodromy-integrality.md`),\nformalized the **algebraic** lever-1 skeleton in Lean\n(`QOU/Mass/BindingTauAnchorClosure.lean`, sorry-free + axiom-free, lean-direct\nexit 0, v4.24.0):\n\n- `tauAnchor_closed_form`: the three wired anchors `a_D^(2,3,4)=lw(1,2,3)` force\n  `τ = 3(3q⁴+8q²+3)/(4q(q+1)²)` (`field_simp; ring`);\n- `tauAnchor_gt_two`: `0<q → 2<τ` for the whole substrate regime (SOS\n  `504·(τ·den−2·den)=56(9q²−4q)²+(56q−36)²+3240>0`, `nlinarith`);\n- `binding_extensive_at_substrate`: composes with `lambdaPlus_gt_one` ⇒ `λ₊>1`\n  (extensive) given the anchors.\n\nDischarges the spectral bridge's `2<τ` hypothesis at the substrate; the lever-1\nskeleton is now machine-checked, so the ONLY open thing is sharply the geometric\n`a_D^(n)=∮λ_SW^(n)=lw(n−1)` identification (owner-gated keystone `M`). MBA\nstep-09b appendix synced. Non-overlapping with sibling #2524 (W_λ facet). No fit;\nnothing wired. Owner closes (§4a).\n\n## Owner reversal — binding-τ keystone geometry GREEN-LIT (2026-06-25)\n\nOwner (chat, this session) **extended the narrow Subgoal-2 reversal to the\nbinding-τ side**: authorized attempting the `λ_SW`-holonomy / SW-residue\nderivation of `a_D^(n) = ∮_{S_c} λ_SW^(n) = lw(n−1)` on color `E_q`. (The prior\nnarrow reversal, 2026-06-19 / AGENTS.md §Subgoal-2, covered ONLY the `W_λ` side —\n#2503/#2524.) **AGENTS.md §Subgoal-2 + the s5-so3 ledger should be updated to\nrecord this binding-τ extension** (flagged to owner; STRICT-rule edit deferred to\nexplicit confirm).\n\n**Scoping verdict (PR #2755 Explore agent, formalize-first preflight):**\n- Curve explicit: color `E_q` = descartes `y²=x³+p(q)x+r(q)` (`s=√q`), j(q₀)=129.86.\n- `λ_SW^(0) = X dz` explicit; `λ_SW^(1) = dX` (implicit deriv of color cubic).\n- **GAP located:** `λ_SW^(n≥2)` is \"higher jets follow by induction\" —\n  abstract, NOT a closed-form/computable rule. Residue framework\n  (`sw-period-residue-sum`) *interprets* each residue as a per-block `dim_q`\n  weight (= `lw`), but that identity is **asserted, not computed**.\n- ⇒ Option 2 is a **CONSTRUCTION** (make the prolongation explicit), not a\n  turn-crank compute. Falsifiable first step: low-jet residue (n=0,1) vs lw(1).\n\n## Construction Step 1 EXECUTED (2026-06-25, PR #2755) — residue gap rigorously located\n\nProbe `computations/substrate/lever1_color_sigma_geometry_probe.py` (6/6, pure\nsympy+mpmath, **no Sage**): color spectral curve Σ: X³+(z+1)X²+(z²+z+1)X+(z³+z²+z+1)=0\nover the z-line, λ_SW=X dz (Liouville form on T*ℙ¹). Verified:\n- **six singular fibres** (deg Δ=6, Δ palindromic ⇒ z↔1/z bar symmetry), squarefree;\n- **genus 1** (Riemann–Hurwitz 2g−2=3(−2)+6=0) = color/descartes E_q;\n- branch locus = 3 bar-symmetric pairs at |z|≈{1.000,0.943,1.060} (reciprocal);\n- **CRUX: Res(X dz)=0 at every finite branch point** (Puiseux slope finite ⇒ no 1/t\n  pole); only z=∞ carries residue {0,±5i/16}, sheet-sum 0.\n\n**Finding:** the asserted a_D^(n)=2πiΣRes structure is EMPTY at finite branch points\nfor the bare n=0 differential — so a_D^(n)=lw(n−1) (n≥2) must come from the\nprolongation λ_SW^(n) (n≥1). Gap rigorously located (not asserted): the explicit\njet-prolongation map, nothing upstream. First decidable lw(1)=1 check unreachable\nuntil λ_SW^(2) is explicit. Consistent with merged sibling #2764 ((b)-exclusion of\nconstant-τ depth-2: my aD5(q=1)=251/48 ≠ lw(4)=26/5, residual 7/240; τ(q=1)=21/8 = their seed).\n## Progress 2026-06-25 cont. (PRs #2767, #2768) — converges with Step 1; operator NARROWED to q-difference\n\nParallel to the #2755 Step-1 probe above (same color Σ, same `λ_SW=X dz`). My two probes:\n- **Probe 1 (PR #2767, merged):** τ closed form `(a_D²+a_D⁴)/a_D³ = 3(3q⁴+8q²+3)/(4q(q+1)²)`\n  Lean-proved sorry-free (`Lever1TauClosedForm.lean`; #2755 deduped against it, commit 8558da53); color\n  `E_q` confirmed (`j(q₀)=129.86`, `j(1)=128`; flagged a −16 bug in `descartes-elliptic-curve.lean::j_invariant`).\n- **Probe 2 (PR #2768):** sorry-free `color_power_sums` (color cubic + classical d/dz jets + power sums all\n  q-FREE) ⇒ **(b)-EXCLUSION of the classical-jet identification** (q-indep periods ≠ q-dep anchor `(q+1)²/(3q)`).\n  **Increment over #2755 Step 1:** Step 1 showed `Res(X dz)=0` at finite branch points (residues only at z=∞);\n  Probe 2 adds *why a classical prolongation can't rescue it* — the operator **must be q-DIFFERENCE** (`R(q,x)`).\n- **Convergent target (both probes + Step 1):** construct the explicit q-difference `R(q,x)` whose `∮λ_SW^(n)`\n  residues reproduce `1, (q+1)²/(3q), Family-A`. Owner-gated keystone; coordinate with the #2755 sibling +\n  #2722 (geometric `tr B`) before constructing. No fit; nothing wired.\n## Calibration (2026-06-25, PR #2752) — spectral-bridge `→λ₊` is tautological; physical `lw` is super-geometric\n\nReconciled the two same-day, same-lever results that were in direct tension (no cross-ref between them):\n- **#2718 spectral bridge** tabulates `aD_sequence` = the ITERATED fixed-τ recurrence (→λ₊ by\n  construction) and asserted it \"Empirical (non-tautological) / tests the actual a_D^(n) sequence\".\n- **#2708** shows the PHYSICAL `a_D^(n)=lw(n−1)` grow **super-geometrically** (ratios 1.34→2.76, past\n  λ₊=2.185), diverging from the iterated seq by **≤32% (n=7)**. `5.356 = τ·2.533−1.337` proves the\n  bridge seq is the recurrence's own output, not the physical lw.\n\nIndependent **float64 q-hook recompute reproduces BOTH probes exactly** (validated vs corpus closed\nforms lw(2)=(q+1)²/(3q), lw(3)=Family-A). **(a)-scope re-calibration, NOT a refutation:** qualitative\n\"extensive not saturating\" CONFIRMED + reinforced (super-geometric > geometric); quantitative \"λ₊ is\nthe binding growth rate\" is a **seed artifact** — λ₊>1 witnesses only the SEED kernel's extensivity.\nLean `lambdaPlus_gt_one` (τ>2⇒λ₊>1) is a correct **conditional**, unchanged.\n\nSource re-scoped (e748e062): producer comment/caveat/description + Lean docstring; also dropped the\nalready-retracted magic-A finite-truncation over-claim from the witness caveat. Deferred (full-env,\nmpmath absent — same constraint as ct80/#2747): witness JSON regen + producer enhancement to emit lw\nbeside the iterated seq (reference q-hook algorithm in the audit). Audit:\n`docs/audits/2026-06-25-spectral-bridge-tautology-recurrence-vs-lw.md`. No fit; nothing wired; no tier\nchange. Owner closes (§4a).\n## Probe 3 (PR #2774) — PF-monodromy SL₂ synthesis; τ is bar-even in [2]_q\n\nSynthesises #2755 (M=Bring PF operator), #2768 (M must be q-difference), 2026-06-24 integer-trace audit.\nDerived, no fit; Lean `QOU/Mass/TauQuantumIntegerForm.lean` sorry-free:\n- **M∈SL₂**: transfer `!![τ,−1;1,0]` has det=1 (`transfer_det_one`); λ_± ×=1, +=τ.\n- **NEW: τ = 3(3[2]²+2)/(4([2]+2)), [2]=q+q⁻¹** — rational in the quantum integer ALONE ⇒ **bar-even**\n  (`tau_quantum_integer_form`, `tau_bar_even`). The Hecke/q-difference fingerprint (a classical-jet trace\n  wouldn't collapse onto [2]_q) — falsifiable constraint any candidate `R(q,x)` must satisfy.\n- **τ>2 ∀q** (min 21/8 at q=1; [2]≥2 & 9[2]²−8[2]−10>0) ⇒ M hyperbolic, λ₊(q₀)=2.185. **Per the #2752\n  calibration above, λ₊ is the SEED kernel's extensivity rate (λ₊>1), NOT the full physical binding rate\n  — the physical lw grows super-geometrically PAST λ₊.** Topological PF monodromy at the I₁ fibres\n  (squarefree Δ, #2755) is parabolic trace 2.\n- **(b)**: τ∉ℤ ⇒ M∉SL₂(ℤ) ⇒ M is NOT the topological monodromy (formalises the 2026-06-24 audit via the\n  SL₂ trace). **Indicated:** real/q-difference SL₂(ℝ) operator with bar-even trace τ([2]_q). Construction\n  of M still genuine multi-session math — NOT faked. Three probes done; operator now sharply characterised.\n\n\n\n**Update 2026-06-27 (PR #2899):** formalize-first probe on the fibre kernel. Tested parameter-free q-involution recurrence S(m)=S(m-1)+[m-1]_q·S(m-2) for S(m)=Σ_{λ⊢m}dim_q(λ) (lw(c)=S(c+1)/(c+1)). q=1 limit IS the involution numbers (skeleton correct). Bare ansatz exact at seed m=2,3, drifts beyond. KEY FINDING: correction D(m) carries a universal (q-1)² prefactor (O(h²), pure fibre effect) and factors cyclotomically (D4 carries Φ3; D7 Φ3²Φ5; D8 Φ3Φ5Φ7) — the Habiro-ring signature. So the lever-1 kernel = q-involution operator dressed by a cyclotomic/Habiro correction = the SAME object class kehn's c_k/Q_β closure needs. Scope: refutes the bare ansatz (a) only, not the q-holonomic class; the D(m) cyclotomic tower is the derived parameter-free constraint. Next: fit D(m) to a single Habiro element, verify held-out m. Audit: docs/audits/2026-06-27-lever1-qinvolution-cyclotomic-kernel.md\n\n**Update 2026-06-28 (Stage 6) — the correction tower is NOT a single low-order q-hypergeometric element.** Executed the 2026-06-27 stated next step. Tested whether either the additive correction D(m) (nonzero m=4..10) or the q-EGF log-tower L_m (m=1..10) is q-hypergeometric — i.e. its ratio T(m+1)/T(m) is a FIXED rational R(q,q^m) — by order-1 guess-and-verify with held-out-m falsification (the Stages 3-4 methodology, on the correction towers), plus the literal contiguity template r_k=−q^k/[(1−q^{k+1})(1−a q^k)] (one param a). RESULT (negative, sharp): empty train nullspace at every strongly over-determined bidegree up to (q±3,X≤3) for both towers; the one near-square nullspace (L_m, 56u/65c, dim 3) is killed by held-out; the literal template fails held-out for both. So the binding correction tower is NOT a single low-order ₂φ₁ element — sharpens Stages 3-4 (S(m) not q-holonomic) to \"even its Habiro correction isn't a single low-order element\". (a)-scoped; Habiro class NOT refuted (no proved invariant) — constrains order/shape. Next decidable: cyclotomic-basis (q;q)_n expansion of D(m)/C(z) directly, not a finite q-difference operator (Stages 3-6 show none exists at low order). No fit; nothing wired; no tier change. Probe: computations/substrate/lever1_binding_habiro_single_element_test.py; witness: …-single-element-test.witness.json; audit: docs/audits/2026-06-28-lever1-binding-correction-not-single-qhypergeometric.md\n\n**Update 2026-06-28 (Stage 7) — exact cyclotomic structure of D(m): universal (q−1)² + Φ_d tower + GROWING non-cyclotomic core.** Direct cyclotomic factorization of the correction tower D(m) (clears to a Laurent poly; exact poly-division over ℚ) through m=11. Findings: (1) (q−1)² prefactor universal through m=11 (Stage-1 had m≤8); (2) Φ_d first-appearance rule, clean for odd d: Φ_d first divides D(d+1) (Φ3→m4, Φ5→m6, Φ7→m8, Φ9→m10); (3) NON-CYCLOTOMIC CORE GROWS monotone: deg 0,0,8,10,14,28,34,46 for m=4..11 ⇒ D(m) is NOT a finite cyclotomic object, its essential growing core is the genuine Habiro-ring content (consistent with Stages 3-6: no finite low-order operator). m=4..8 factorizations reproduce the merged 2026-06-27 audit exactly (cross-check). Scope: (q−1)²/Φ_d-rule/core-growth are positive derived facts; \"core unbounded\" is a bounded-MMAX observation, NOT a proved (b)-exclusion; Habiro class not refuted. Methodology: first classifier silently dropped the core (reported D(6) core 0 vs prior audit's deg-8); caught via corpus cross-check (D4,D5 matched but D6 didn't), fixed to exact poly-division. Next: characterize the growing core R_m (degree law, palindromy). Probe: computations/substrate/lever1_binding_correction_cyclotomic_structure.py; witness: …-cyclotomic-structure.witness.json; audit: docs/audits/2026-06-28-lever1-binding-correction-cyclotomic-core-growth.md\n\n**Update 2026-06-28 (Stage 8) — the core R_m is a tower of pairwise-coprime, irreducible, bar-symmetric, substrate-positive polynomials.** Characterized the non-cyclotomic cores R_m (read from Stage-7 witness; exact in q). Findings on m=6..11: (1) ALL R_m palindromic (bar-symmetric q↔1/q) — extends 2026-06-27's single D(7) observation to all m; binding residue is bar-even; (2) each R_m IRREDUCIBLE over ℚ; (3) cores PAIRWISE COPRIME (no nesting, no fixed growing factor — each order brings a genuinely new irreducible core); (4) R_m(1)>0 and R_m(q0)>0 (the (q−1)² carries all q=1 vanishing). Degree seq 8,10,14,28,34,46 and R(1) seq 28,16,34,1232,1328,9024 — no simple closed form. Net Stages 1-8 picture: S(m)=q-involution skeleton + D(m) = (q−1)²·[Φ_d cyclotomic tower, odd-d rule Φ_d|D(d+1)]·[tower of pairwise-coprime irreducible bar-symmetric substrate-positive cores R_m] — the genuine cyclotomic-completion (Habiro) residue. Scope: palindromy/irreducible/coprime/positive are exact derived facts; \"grows unboundedly/not a single finite element\" is bounded-MMAX, not proved (b); Habiro class not refuted. Next: (i) identify R_m(1) seq combinatorially; (ii) root distribution on/off unit circle. Probe: computations/substrate/lever1_binding_core_characterization.py; witness: …-core-characterization.witness.json; audit: docs/audits/2026-06-28-lever1-binding-core-bar-symmetric-irreducible.md\n\n**Update 2026-06-28 (Stage 9) — cores are GENERIC bar-symmetric residues; algebraic-characterization line CONCLUDED.** Exact on/off-unit-circle root split (Dickson y=q+1/q reduction + Sturm count_roots, no numerics) + R_m(1) factorization. Findings m=6..11: (1) MIXED root distribution — on-circle 4/8,6/10,6/14,14/28,24/34,32/46 (43–71%), substantial off-circle z↔1/z pairs ⇒ cores are NOT cyclotomic-type, NOT Salem, NOT a recognizable q-special-function; generic bar-even residues; (2) R_m(1)=28,16,34,1232,1328,9024 = 2²·7,2⁴,2·17,2⁴·7·11,2⁴·83,2⁶·3·47 — no combinatorial law. NET (Stages 6-9): the real-q algebraic structure of the binding correction is fully mapped — D(m)=(q−1)²·[Φ_d tower, odd-d rule]·[pairwise-coprime irreducible bar-symmetric generic cores], genuine Habiro/cyclotomic-completion content, NO finite special-function closed form. Further algebraic probing has diminishing returns. The genuine DERIVATION (not description) is the OWNER-GATED λ_SW-holonomy keystone on color E_q (tr B side, #2722) — the algebraic side has now handed it a complete exact parameter-free TARGET. Scope: exact derived facts m=6..11; \"no finite closed form\" is (a)-cumulative, not proved (b). Probe: computations/substrate/lever1_binding_core_root_distribution.py; witness: …-core-root-distribution.witness.json; audit: docs/audits/2026-06-28-lever1-binding-core-root-distribution.md\n\n## Update 2026-07-12 — headline is STALE: fork RESOLVED; open piece is the super-exp kernel, not \"derive τ\"\n\nThe bean's \"frontier = derive τ = tr B geometrically\" headline is superseded. `sw_period_growth_probe.py`\n(audit) + `prop:sw-period-residue-sum` (Lean `sw_period_eq_residue_sum`) + `Lever1Depth2Exclusion.lean`\nalready RESOLVE the SW-period prolongation fork: the explicit jet rule `λ_SW^(n)=X^(n)(z)dz` gives a\nsuper-exponential period = lw/#1765 (= Σ_λ dim_q residue sum), so the depth-2 τ-recurrence is an n≤4\nEFFECTIVE FIT (Lean (b)-excluded). τ is settled — NOT the live object.\n\nRefined this session (`lever1_sw_period_lw_rate_refine.py`, mpmath-only, audit\n`docs/audits/2026-07-12-lever1-sw-period-lw-rate-refine.md`): fork reproduced in-container (lw ratio\n1.34→3.10 super-exp vs depth-2 → λ₊≈2.184 constant, split n≥5); NEW quantitative finding — the naive\nsingle-branch rate (n−½)/R OVERSHOOTS the true lw ratio ~2.6× at n=8. The color cubic has 6 branch\npoints (3 pairs |z|≈0.943/1.0/1.061); the exact rate is the FULL multi-branch residue sum, and lw\ntracks the involution-class ~√n (q→1 telephone limit).\n\n**Live open object (sharpened):** the exact super-exponential `a_D^(n)` kernel — the q-Bessel-class /\nmulti-branch residue sum — NOT the τ derivation (τ is its n≤4 shadow). Coordinated with active keystone\nsibling #3662 (W_λ side).\n\n## Update 2026-07-12 (b) — EXACT classical kernel DERIVED + Lean-proved (τ is NOT a fit)\n\nAnswering \"τ is settled — n≤4 is a fit?\": τ is NOT a fit — it is an exact q-rational of the DERIVED\nanchors a_D^(n)=lw(n−1) (Lean tauAnchor_closed_form). Only the FIXED-τ depth-2 as an all-n model is\nn≤4-effective. The EXACT kernel is now derived at q=1:\n- q→1: S(n)=Σf^λ=I(n) (RSK/Burnside = Identity I; telephone A000085), verified exact.\n- a_D^(n)=I(n)/n satisfies the EXACT variable-coefficient kernel a_D(n)=((n−1)/n)a_D(n−1)+\n  ((n−1)(n−2)/n)a_D(n−2) — Lean-proved sorry-free from the telephone recurrence\n  (`QOU/Mass/BindingClassicalKernel.lean`, `aDClassical_variable_coeff`, lean-direct exit 0).\n  Super-exp; the fixed-τ depth-2 is its n≤4 shadow.\n- q-deformation: S(n)=S(n−1)+[n−1]_q S(n−2)+D(n), c_3=[2]_q exact, Habiro tail grows.\n\nCloses the classical-kernel gap MODULO Identity I (Σf^λ=I(n)) — the SAME keystone P1–P5 RSK input.\nSo binding + keystone share ONE open input; classical binding kernel otherwise proved. Probe\n`lever1_binding_classical_kernel_derive.py`; audit `docs/audits/2026-07-12-lever1-sw-period-lw-rate-refine.md`.\n\n## Update 2026-07-12 (c) — alien-calculus review distilled: Gevrey-1/2 Lean-proved; Borel(1/2) singularity ξ=1/√2; q₀ class change to q-Gevrey; Habiro-basis expansion (PR #3694)\n\nOwner-approved distillation of an external alien-calculus/resurgence dialog into utility\n(branch claude/alien-calculus-resurgence-nvvezn). The dialog's Gevrey-1/standard-Borel premise\nis REFUTED-and-corrected: (W1) the classical period a_D^(n)=I(n)/n is GEVREY-1/2 — Lean-proved\ntwo-sided sandwich n! ≤ 4ⁿ·I(n)² ≤ 8ⁿ·n! (QOU/Mass/BindingGevreyHalf.lean, sorry-free,\nlean-direct exit 0) ⇒ the level-1 Borel plane is entire (no alien derivatives there); level-1/2\nis canonical. (W2) Level-1/2 Borel–Padé (n≤60): dominant singularity at ξ = 1/√2 on the positive\nreal axis, NON-POLAR (accumulating Padé poles — mixed-level transseries signature); at q₀ the\nroot test rises without plateau under the exact q^{n(n−1)/2} envelope ⇒ the q-deformation CHANGES\nthe class to q-GEVREY — the alien-calculus geometry at q₀ is an Écalle acceleration chain, not\none Borel plane. The (ρ=1/√2, positive axis, non-polar) datum is the derived analytic TARGET the\nopen multi-branch super-exp kernel must reproduce (complements the concluded algebraic line,\nStages 6–9 + #3686 not-Salem). (W3) Stage-6 queued next step executed: exact Habiro\n(q;q)_k-basis expansion of D(4..9) — round-trip exact, c₀=0 universal, depth k_max ≈ n−1 growing,\nheight ×8–9/step (basis-side face of no-finite-closed-form). NOT done deliberately: Bridge-eq\nStokes multipliers (no proved resurgence for a non-q-holonomic series), OP/spectral-network\nconstruction (already pruned). Probes: lever1_gevrey_order_pin.py,\nlever1_borel_half_singularity_probe.py, lever1_habiro_tail_habiro_basis_expansion.py (+3\nwitnesses). Audit: docs/audits/2026-07-12-alien-calculus-review-binding-gevrey-half.md.\nNo fit; nothing wired; scope-(a) + Lean-proved core. Owner closes (§4a).\n\n## Update 2026-07-12 (d) — KERNEL IDENTIFIED at the statistic level: S^bal is the involution\n## statistic 2·maj + content∘RSK (exact, n≤8); kernel = insertion recursion, not q-difference\n\nOwner steer \"try find kernel\". EXACT identification (PR #3694, probe\nlever1_kernel_maj_involution_identification.py, all n≤8 bit-exact):\nS^bal(n)·q^{n(n−1)/2} = Σ_{w∈Inv(Sₙ)} q^{2·maj(w)+content(λ(w))} — derived from Stanley's\nq-hook-maj + RSK/Schützenberger (both verified shape-refined in-container) + the balanced\ntwist dim_q^bal = q^{content−n(n−1)/2}·fakedeg(q²). DIFFERENT statistic from the pruned\nq-Hermite crossing id (2026-06-26). Kernel consequence: fixed-point-insertion weight ratio\nis NON-monomial with growing spread (2,4,6,10,15,22 terms, n=3..8) ⇒ maj not Markovian\nunder RSK insertion ⇒ the kernel is an INSERTION RECURSION at statistic level, not a finite\nq-difference operator — explains the (re-verified) non-q-holonomicity + the Habiro tail\ncombinatorially. Next: statistic-level transfer operator (descent-set refinement under\ninsertion); promote identity to content block + Lean. No fit; nothing wired.\n\n## Update 2026-07-12 (e) — Habiro cofactors NOT Salem/Lehmer (mpmath cross-check of Stage 9)\n\nIndependent mpmath cross-check of Stage 9 (2026-06-28): the n≥6 non-cyclotomic cofactors of the\nHabiro tail D(n) are NOT Salem/Lehmer numbers — each has ≥2 off-circle reciprocal pairs (off-pairs\n2,2,4,7), not the single pair a Salem polynomial requires. Generic bar-even non-cyclotomic; the n=6\nboundary is the onset of non-q-holonomic content, not a distinguished arithmetic class. REPRODUCES\nStage 9 (Dickson/Sturm) via a different method (numerical root isolation), agrees. Magnitudes not\ninterpreted (numerology guard). Probe `lever1_habiro_cofactor_root_classification.py`; audit\n`docs/audits/2026-07-12-lever1-habiro-tail-closed-form.md` (cofactor-roots section).\n\n## Update 2026-07-12 (f) — conj:cyclotomic-boundary-at-keystone (NEW, non-duplicate) + McKay mechanism\n\nBeyond the Stage 7-9 arithmetic (cross-checked by (e)): the NEW content is that the cyclotomic-pure\nregime of the Habiro tail is EXACTLY n≤5 = the framework's {calibration orders c=1,2,3 → n=2,3,4} ∪\n{S₅ keystone n=5}; first non-cyclotomic content at n=6 = first order beyond cal+keystone.\nMECHANISM (ties to merged #3685): at the keystone n=5 the four bwS0 classes of S₅ carry dim_q = the\nE₈ McKay marks [1]_q,[4]_q,[5]_q,[5]_q+1 (McKay 2I↔Ê₈, exact no-fit); A₅ = icosahedral = the LAST\nMcKay-ADE alternating group (A₄↔Ê₆, A₅↔Ê₈, A₆ not binary polyhedral). At n=6 the McKay-mark\nstructure exits (4/11 single-[m]_q vs 7/7 at n=5) and D(6) leaves the cyclotomic ring. Conjecture\n(correlation, causation OPEN): D(n) cyclotomic ⟺ n≤5=keystone order. Two dovetailing candidate\ncauses: (a) A₅ = last McKay-ADE alt. group (keystone dims = E₈ marks); (b) n=6 = the UNIQUE S_n with\na nontrivial outer automorphism (S₆). Ties binding arithmetic to s5-so3 keystone + Identity-I\n(S(n)=Σdim_q=ΣW_λ). Probe `lever1_cyclotomic_boundary_keystone_conjecture.py`; audit\n`docs/audits/2026-07-12-lever1-cyclotomic-boundary-keystone-conjecture.md`. Content block:\n`conj:cyclotomic-boundary-at-keystone` (mass-theory).\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-06-28 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n### Progress (Round 72 — PR litlfred/qou#8311)\n- Formalized in PR `litlfred/qou#8311` (`feat/round72-su4gate-markovzd-interface-vassiliev-lever1-43c1`, Commit 1 `120f8595e20646e98de0e5ba129245b973aa1574`, Head `be2282b84c903a928b1e78fc59abcd496c8ceea5`, `scriptHash: 3cfc48bf2b24`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it.\n\n## 2026-12-07 — applicability review after the q-Borel no-gos (thread \"Close the resurgence and answered beans\")\n\nVerdict: **RESCOPE (owner card).** #12768 proves the derived binding period `a_D^{(n)} = S^bal(n;q)/n` solves no linear q-difference equation of any order (D1, proof) and no recurrence with coefficients of degree ≤ 2 in q^n (D3). So a fibre q-difference kernel R(q,x) for the derived period does not exist. A kernel R(q,x) can exist only for a chosen q-holonomic period (`f_n/[n]_q` or `f_n/n`, `docs/audits/2026-12-07-qborel-derived-period.md` §What remains), which needs the owner's named choice."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/z2bn/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">z2bn</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>Lever 1 [FOCUS]: derive/test fibre q-difference kernel R(q,x) for binding genfun; kill-switch = magic-A ⁴He +5.87%</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-06-23T14:19:27Z">2026-06-23 14:19 UTC</time></span>
+      <span>Updated <time datetime="2026-12-07T07:50:00Z">2026-12-07 07:50 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/z2bn--lever-1-focus-derivetest-fibre-q-difference-kernel.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/z2bn--lever-1-focus-derivetest-fibre-q-difference-kernel.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>z2bn</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-06-23T14:19:27Z">2026-06-23 14:19 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-07T07:50:00Z">2026-12-07 07:50 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>Coordination breadcrumb (2026-06-24) — ⁴He binding falsification thread</h2>
+<p>Empirical input for the R(q,x) derivation + the magic-A ⁴He kill-switch, from the
+merged binding thread (<a href="https://github.com/litlfred/qou/pull/2630">PRs #2630</a>/#2681/#2703):</p>
+<ul>
+<li><strong>B_joint^model (|χ| joint trace) is nearly A-INDEPENDENT</strong>: ³H 3.25 → ³He 3.47 →
+⁴He 3.80 MeV, while B_AME explodes (8.48 / 7.72 / 28.30). ⁴He captures only <strong>13%</strong>
+of its binding. The multiplicative deficit <code>1−∏f</code> <strong>saturates</strong>
+(<code>productModel_3body_nonpos</code>).</li>
+<li><strong>Implication for R(q,x):</strong> its solution <strong>must grow with A</strong> (the <code>Iν</code> q-Bessel
+growth regime). A saturating/intensive trace object cannot source the extensive
+binding — that is the dominant gap, bigger than any phase/sign correction.</li>
+<li>The q-Reeb phase <code>|Δθ_λ|</code> is only a <strong>directional</strong> correlate (the constant-scale
+<code>0.206 MeV/rad</code> relation was falsified at ⁴He, +69%), not the magnitude source.</li>
+</ul>
+<p>Witnesses: <code>he4-qreeb-phase-falsification.witness.json</code>,
+<code>yardstick-free-phase-binding.witness.json</code>.
+Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-24-he4-qreeb-phase-falsification.md"><code>docs/audits/2026-06-24-he4-qreeb-phase-falsification.md</code></a>.</p>
+<h2>Deliverable (2026-06-24, <a href="https://github.com/litlfred/qou/pull/2718">PR #2718</a>) — spectral bridge: the kernel IS extensive</h2>
+<p>The depth-2 kernel <code>R=x²−τx+1</code> (τ(q₀)=2.6424 from the selection-rule anchors,
+<a href="https://github.com/litlfred/qou/issues/2612">#2612</a>) has characteristic roots <strong>λ₊=2.1846, λ₋=0.4577</strong> (product 1, det=1). The
+dominant root <strong>λ₊>1 is the extensive-growth eigenvalue</strong> the saturating <code>|χ|</code>
+trace (λ_eff≈1, the degenerate τ=2 boundary) lacks — so the <em>existing</em> kernel
+already supplies the extensive (A-scaling) binding <a href="https://github.com/litlfred/qou/pull/2703">PR #2703</a> found missing. The
+<code>a_D⁽ⁿ⁾</code> body-order sequence grows with ratio → λ₊.</p>
+<p>Formalized sorry-free: <code>QOU/Mass/BindingRecurrenceSpectral.lean</code>
+(<code>lambdaPlus_gt_one</code>: τ>2 ⇒ λ₊>1). Probe:
+<code>binding_recurrence_spectral_bridge_probe.py</code>. Non-overlapping with the geometric
+monodromy derivation of τ (sibling <code>lever1-trB</code>, owner-gated DG). Does NOT close
+the magic-A ⁴He +5.87% (finite-truncation residual).</p>
+<h2>Frontier (2026-06-24, post <a href="https://github.com/litlfred/qou/issues/2674">#2674</a> / <a href="https://github.com/litlfred/qou/issues/2701">#2701</a> / <a href="https://github.com/litlfred/qou/issues/2704">#2704</a>) — reduced to ONE owner-gated number</h2>
+<p>The lever-1 binding kernel <code>R(q,x)</code> is the depth-2, <code>det = 1</code> recurrence <code>R = x² − τx + 1</code>.
+Everything reduces to the single trace <code>τ = tr B</code>:</p>
+<ul>
+<li><strong>Selection rule confirmed</strong> at c=1 (muon <code>lw(1)=1</code>) + c=3 (proton <code>lw(3)=Family-A</code>, bit-for-bit
+production <code>linking_weight_family_a</code>). <code>a_D^(n) = lw(n−1)</code>, <code>lw(c) = (1/(c+1))·Σ_{λ⊢c+1} dim_q</code>.</li>
+<li><strong>Whole identification = one checkable number:</strong>
+<code>τ = (a_D^(2)+a_D^(4))/a_D^(3) = 3(3q⁴+8q²+3)/(4q(q+1)²) = 2.6424 at q₀</code>
+(algebra: num <code>(3q⁴+8q²+3)/(4q²)</code> ÷ <code>(q+1)²/(3q)</code>; cross-checked this session).</li>
+<li><strong>Torus shortcut REFUTED (<a href="https://github.com/litlfred/qou/issues/2701">#2701</a>):</strong> <code>τ_torus = 2cosh(2η₀) = 2.0437 ≠ 2.6424</code>. The binding W-plane is a
+genuinely separate genus-4 Bring object, not the substrate torus.</li>
+</ul>
+<h2>The decisive step is OWNER-GATED (sharp reframing, <a href="https://github.com/litlfred/qou/issues/2701">#2701</a>)</h2>
+<p><code>tr B</code> is a q-FAMILY Gauss–Manin <strong>monodromy</strong> trace, not a fixed-curve period — a single fixed curve
+has no monodromy. So the Sage fixed-curve period work (done) cannot supply it; <code>tr B(q₀)</code> needs the
+<strong>q-family matrix M = the s5-so3 keystone (owner-gated, residual i)</strong>. Fixed-curve facts settled exactly
+(Sage + character theory): <code>H^{1,0}(Bring)</code> is the standard 4-dim S₅ irrep, A₅-irreducible ⇒
+<code>H¹(Bring)=2W</code> is NOT an A₅-form-subspace; <code>W</code> must be a <strong>CM/isogeny factor of <code>Jac(Bring)</code></strong>
+(Riera–Rodríguez), at the de Rham level.</p>
+<h2>Three sub-directions (none a quick win; pick with owner)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>direction</th>
+<th>gating</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>q-family Gauss–Manin monodromy <code>M</code> on the W-plane (supplies <code>tr B</code>)</td>
+<td><strong>owner-gated</strong> (keystone residual i; the decisive step)</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Riera–Rodríguez CM/isogeny decomposition of <code>Jac(Bring)</code> → exhibit the rank-2 <code>W</code></td>
+<td>tool-gated (Sage, fixed-curve; deep, NOT owner-gated)</td>
+</tr>
+<tr>
+<td>C</td>
+<td>non-circular c=2 mass-consumer to TEST <code>lw(2)=(q+1)²/(3q)≈1.337</code></td>
+<td>research-grade, circularity-gated (Hopf link non-hyperbolic → no Kashaev/Vol route)</td>
+</tr>
+</tbody>
+</table>
+<p>Refs: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-24-lever1-trB-geometric-target.md"><code>docs/audits/2026-06-24-lever1-trB-geometric-target.md</code></a>,
+<code>2026-06-24-lw2-c2-prediction-untested-status.md</code>, <code>2026-06-23-delta-lambda-three-lever-status.md</code>.
+Kill-switch (magic-A ⁴He +5.87%) unchanged. No fit; nothing wired. Owner closes (§4a).</p>
+<h2>Progress 2026-06-24 (<a href="https://github.com/litlfred/qou/pull/2708">PR #2708</a>) — A/B sharpened, C clean (a)-negative</h2>
+<p>Owner picked all three (B, A, C). Disciplined increments (formalize-first; Sage unavailable in
+this container ⇒ analytical/corpus synthesis, not compute):</p>
+<ul>
+<li><strong>A + B — binding monodromy is HYPERBOLIC, not compact SU(2).</strong> Corpus-grep surfaced the
+un-cross-referenced <strong>2026-06-06 M-workplan</strong>: <code>H¹(Bring)=W⊗ℂ²</code> (Riera–Rodríguez; <code>W</code>=irred
+4-dim S₅ rep), <code>M=id_W⊗B</code>, <code>B∈SL₂</code>, <code>det=1</code> (Lean <code>sl2_prolongation_recurrence</code>). So the rank-2
+<code>W</code> is the <strong>S₅-Hodge multiplicity space = candidate H¹(color elliptic E_z)</strong> (B largely
+resolved). Probe: <code>τ_binding=2.6424>2</code> ⇒ <code>B</code> hyperbolic; the color <code>E_z</code> monodromy = trefoil
+holonomy is <strong>compact SU(2)</strong> (<code>(H₁H₂)³=id</code>, <code>tr=−1</code>, <code>|tr|≤2</code>) ⇒ <code>B</code> <strong>structurally excluded
+from compact SU(2)</strong> ((b), trace invariant) — it's the non-compact <code>SU_q(2)→E_q(2)</code>
+continuation, the <strong>same arena the keystone reached from the W_λ side</strong> (independent
+convergence). Refines the torus refutation: torus is <em>also</em> hyperbolic (2.044), so binding≠torus
+is a <em>rapidity</em> mismatch (<code>θ_b/θ_t=3.74</code>), not compact-vs-noncompact. Next (tractable, NOT
+genus-4): compute the color <code>E_z</code> (genus-1) Picard–Fuchs rapidity, test <code>=θ_binding=0.7815</code>.
+Probe <code>lever1_binding_monodromy_hyperbolicity.py</code> (8/8); audit
+<code>2026-06-24-lever1-binding-monodromy-hyperbolicity.md</code>. Hygiene flag: M-workplan's 3 <code>.py</code>
+scripts are NOT in the tree (only Lean+props back it).</li>
+<li><strong>C — lw(2) still circularity-gated (clean (a)-negative).</strong> Independent Hopf-link <code>T(2,2)</code>
+Markov trace <code>tr_M(σ₁²)=1+(q−1)/√q ≈ 1.1044</code> (no selection-rule input) ≠ <code>lw(2)≈1.337</code>. Reason:
+<code>lw(c)</code> is a <strong>mean quantum dimension</strong> (rep count), NOT a single-link trace — wrong <em>kind</em> of
+object. (a)-scope: constrains the identification, not lw(2)'s validity. Still needs a
+non-circular c=2 mass-consumer. Probe <code>lw2_c2_independent_hopf_test_attempt.py</code> (4/4); audit
+<code>2026-06-24-lw2-c2-independent-test-attempt.md</code>.</li>
+</ul>
+<p>Net: B resolved to the color-<code>E_z</code> rank-2 factor; A sharpened to a tractable genus-1 Picard–Fuchs
+rapidity test + keystone-arena convergence; C confirmed circularity-gated. No closure; no fit;
+nothing wired. Owner closes (§4a).</p>
+<h2>Option 2 (2026-06-24, <a href="https://github.com/litlfred/qou/pull/2708">PR #2708</a>) — color <code>E_q</code> confirmed; <code>tr B</code> non-integer reframes the test</h2>
+<p>Ran the genus-1 color <code>E_q</code> step (Sage unavailable ⇒ analytical):</p>
+<ul>
+<li><strong>Color <code>E_q</code> = descartes <code>E_q</code> CONFIRMED</strong> by the invariant <code>j</code>: <code>j(q₀)=129.86</code> (descartes 129.9),
+<code>j(1)=128</code>, <code>p(1)=2/3</code>, <code>r(1)=20/27</code> exact. Direction-B curve half <strong>closed</strong> (single identified curve,
+not genus-4).</li>
+<li><strong>Decisive reframing:</strong> <code>tr B = 2.6424 ∉ ℤ</code>, but the <strong>topological</strong> Gauss–Manin monodromy of an
+elliptic family is in <code>SL₂(ℤ)</code> (integer trace). So <code>B</code> is <strong>NOT</strong> the topological monodromy — it is the
+<strong>abelianised <code>λ_SW</code> Cartan-connection holonomy</strong> (real/hyperbolic, <code>τ=2cosh θ</code>), per the M-workplan
+abelianisation. The literal option-2 goal (genus-1 Picard–Fuchs <em>topological</em> monodromy) computes the
+wrong (integer-trace) object. <code>τ_torus=2.0437</code> also non-integer ⇒ same connection-holonomy nature.</li>
+<li><strong>Still open (keystone):</strong> the explicit abelianised-connection holonomy <code>=θ_binding=0.7815</code> at q₀.
+Probe <code>lever1_color_eq_monodromy_integrality.py</code> (7/7); audit
+<code>2026-06-24-lever1-color-eq-monodromy-integrality.md</code>. No fit; nothing wired. Owner closes (§4a).</li>
+</ul>
+<h2>Option 3 (2026-06-24, <a href="https://github.com/litlfred/qou/pull/2708">PR #2708</a>) — depth-2 recurrence FALSIFIED beyond seed; θ_binding is a fit</h2>
+<p>Tried to derive <code>θ_binding</code> as the rate of the <code>a_D=lw</code> depth-2 recurrence. <strong>It fails.</strong> <code>τ</code> fit to
+the n=2,3,4 seed (=2.6424, the closed form) <strong>does not satisfy the n=5 check</strong>: <code>lw(4) − (τ·lw(3)−lw(2)) = 0.0205</code> (0.4%), n=6 1.887 (14%), n=7 6.91 (18%). The <strong>windowed kernel drifts</strong> 2.6424 → 2.6505 →
+2.9933; <code>lw(c)</code> ratios 1.34→2.76 <em>increase</em> (super-geometric, like involution numbers) ⇒ not <code>Aλᶜ+Bλ⁻ᶜ</code>
+for fixed <code>λ</code>. So <code>lw(n−1) ≠ φ(Mⁿv₀)</code> for any fixed 2×2 <code>M</code> (Cayley–Hamilton) — <strong>(b)-exclusion</strong> of the
+const-coeff depth-2 model (invariant: window-independent kernel). <strong><code>θ_binding=0.7815</code> is a 3-point
+seed-fit artifact, not a derived rate.</strong> Does NOT refute the <code>Jac(Bring)~E⁴</code> isogeny (sibling
+<code>mass-open-keystone-w-l2-root</code>) or the 2×2 <code>M</code>'s existence — only that the <code>lw</code> values ARE its prolonged
+periods beyond the seed. Convention validated (lw(2), lw(3)=Family-A match corpus). Cross-link: the
+sibling's open <code>j(E)</code> is answered by the color <code>j(q₀)=129.86</code>. Probe
+<code>lever1_lw_depth2_recurrence_test.py</code> (7/7); audit <code>2026-06-24-lever1-lw-depth2-recurrence-falsified.md</code>.
+No fit; nothing wired. Owner closes (§4a).</p>
+<h2>Continuation (a) (2026-06-24, <a href="https://github.com/litlfred/qou/pull/2708">PR #2708</a>) — NO shortcut; golden τ=3 refuted; residual is owner-gated</h2>
+<p>Checked for a topological/integer/golden shortcut to <code>τ=2.6424</code> before the deep <code>λ_SW</code> integration.
+The seed <code>τ</code> is <strong>forced</strong> by the three wired anchors (<code>a_D²=1</code>, <code>a_D³=lw(2)</code>, <code>a_D⁴=Family-A</code> = the
+production proton multiplier), is non-integer, strictly in (2,3). <strong>No integer <code>τ</code> reproduces the wired
+Family-A</strong>: τ=2 misses 34%, the icosahedral <strong>golden τ=3 (<code>λ=φ²</code>) misses 19%</strong>, τ=4 misses 72%. So <code>B</code>
+is not any topological <code>SL₂(ℤ)</code> monodromy and the golden hypothesis is <strong>refuted by the seed</strong>
+(numerology guard held — tested, not forced). The genuine <code>2.6424</code>-object is the <strong>owner-gated
+abelianised <code>λ_SW</code> real connection holonomy</strong> on the color <code>E_q</code> (<code>SL₂(ℝ)</code>, hyperbolic, θ=0.7815).
+Concrete owner-gated next step: integrate <code>λ_SW = x dz</code> on <code>E_q</code> + its Gauss–Manin prolongation (genus-1
+period integration; sandbox Sage blocked; sibling <code>mass-open-keystone-w-l2-root</code> holds the curve side).
+Probe <code>lever1_lambda_sw_no_shortcut.py</code> (4/4); audit <code>2026-06-24-lever1-lambda-sw-no-shortcut.md</code>.</p>
+<p><strong>Lever-1 frontier now fully mapped:</strong> curve = color/descartes <code>E_q</code> (j confirmed); <code>B</code> = abelianised
+<code>λ_SW</code> real holonomy (not compact SU(2), not topological <code>SL₂(ℤ)</code>, not an <code>lw</code>-recurrence rate, no
+integer/golden shortcut); the explicit holonomy = θ_binding is the owner-gated keystone <code>M</code> on the
+elliptic factor. No fit; nothing wired. Owner closes (§4a).</p>
+<h2>Progress 2026-06-25 — depth-2 (b)-exclusion Lean-formalized; τ-derivation OWNER-AUTHORIZED</h2>
+<ul>
+<li><strong>(b)-exclusion now Lean-backed (<a href="https://github.com/litlfred/qou/pull/2764">PR #2764</a>):</strong> <code>QOU/Mass/Lever1Depth2Exclusion.lean</code> (sorry-free,
+lean-direct exit 0) proves <code>∀ τ, ¬(lw₃=τ·lw₂−lw₁ ∧ lw₄=τ·lw₃−lw₂)</code> at the classical limit q=1
+(lw=(1,4/3,5/2,26/5); seed forces τ=21/8, c=4 needs 26/5=251/48, residual −7/240). Substrate-free
+(pure ℚ); the q=1 residual ≠ 0 ⇒ the q-rational residual is not identically zero ⇒ q-general
+failure. Dims computed via hook-length (decide, dodge-proof). Backs the audit "θ_binding is a
+seed-fit artifact". (b)-scope: const-coeff model only; variable-τ monodromy B untouched.</li>
+<li><strong>Owner LIFTED the gate (2026-06-25):</strong> authorized the gated τ-derivation (abelianised λ_SW
+holonomy on color E_q) AND confirmed Sage is gettable. Tooling now present in-container
+(mpmath 1.3.0 + sympy 1.14.0 pip-installed; full Sage may not be needed — numerical
+elliptic-period integration suffices). Coordinated with sibling <a href="https://github.com/litlfred/qou/issues/2722">#2722</a> (geometric tr B side) to
+avoid double-work. <strong>Next focused step (formalize-first):</strong> locate the color/descartes E_q curve
+eqn in corpus, set up λ_SW = x dz period/Gauss-Manin holonomy, derive τ WITHOUT fitting to 2.6424
+(numerology guard). NOT yet started — deep effort, pending owner go / <a href="https://github.com/litlfred/qou/issues/2722">#2722</a> coordination.</li>
+</ul>
+<h2>Algebraic half FORMALIZED sorry-free (2026-06-25, <a href="https://github.com/litlfred/qou/pull/2755">PR #2755</a>)</h2>
+<p>Rather than chase the owner-gated <code>λ_SW</code> holonomy (the obvious period probe is
+already refuted — topological PF monodromy is integer-trace <code>SL₂(ℤ)</code>, but
+<code>τ=2.6424∉ℤ</code>, per <code>2026-06-24-lever1-color-eq-monodromy-integrality.md</code>),
+formalized the <strong>algebraic</strong> lever-1 skeleton in Lean
+(<code>QOU/Mass/BindingTauAnchorClosure.lean</code>, sorry-free + axiom-free, lean-direct
+exit 0, v4.24.0):</p>
+<ul>
+<li><code>tauAnchor_closed_form</code>: the three wired anchors <code>a_D^(2,3,4)=lw(1,2,3)</code> force
+<code>τ = 3(3q⁴+8q²+3)/(4q(q+1)²)</code> (<code>field_simp; ring</code>);</li>
+<li><code>tauAnchor_gt_two</code>: <code>0&#x3C;q → 2&#x3C;τ</code> for the whole substrate regime (SOS
+<code>504·(τ·den−2·den)=56(9q²−4q)²+(56q−36)²+3240>0</code>, <code>nlinarith</code>);</li>
+<li><code>binding_extensive_at_substrate</code>: composes with <code>lambdaPlus_gt_one</code> ⇒ <code>λ₊>1</code>
+(extensive) given the anchors.</li>
+</ul>
+<p>Discharges the spectral bridge's <code>2&#x3C;τ</code> hypothesis at the substrate; the lever-1
+skeleton is now machine-checked, so the ONLY open thing is sharply the geometric
+<code>a_D^(n)=∮λ_SW^(n)=lw(n−1)</code> identification (owner-gated keystone <code>M</code>). MBA
+step-09b appendix synced. Non-overlapping with sibling <a href="https://github.com/litlfred/qou/issues/2524">#2524</a> (W_λ facet). No fit;
+nothing wired. Owner closes (§4a).</p>
+<h2>Owner reversal — binding-τ keystone geometry GREEN-LIT (2026-06-25)</h2>
+<p>Owner (chat, this session) <strong>extended the narrow Subgoal-2 reversal to the
+binding-τ side</strong>: authorized attempting the <code>λ_SW</code>-holonomy / SW-residue
+derivation of <code>a_D^(n) = ∮_{S_c} λ_SW^(n) = lw(n−1)</code> on color <code>E_q</code>. (The prior
+narrow reversal, 2026-06-19 / AGENTS.md §Subgoal-2, covered ONLY the <code>W_λ</code> side —
+<a href="https://github.com/litlfred/qou/issues/2503">#2503</a>/#2524.) <strong>AGENTS.md §Subgoal-2 + the s5-so3 ledger should be updated to
+record this binding-τ extension</strong> (flagged to owner; STRICT-rule edit deferred to
+explicit confirm).</p>
+<p><strong>Scoping verdict (<a href="https://github.com/litlfred/qou/pull/2755">PR #2755</a> Explore agent, formalize-first preflight):</strong></p>
+<ul>
+<li>Curve explicit: color <code>E_q</code> = descartes <code>y²=x³+p(q)x+r(q)</code> (<code>s=√q</code>), j(q₀)=129.86.</li>
+<li><code>λ_SW^(0) = X dz</code> explicit; <code>λ_SW^(1) = dX</code> (implicit deriv of color cubic).</li>
+<li><strong>GAP located:</strong> <code>λ_SW^(n≥2)</code> is "higher jets follow by induction" —
+abstract, NOT a closed-form/computable rule. Residue framework
+(<code>sw-period-residue-sum</code>) <em>interprets</em> each residue as a per-block <code>dim_q</code>
+weight (= <code>lw</code>), but that identity is <strong>asserted, not computed</strong>.</li>
+<li>⇒ Option 2 is a <strong>CONSTRUCTION</strong> (make the prolongation explicit), not a
+turn-crank compute. Falsifiable first step: low-jet residue (n=0,1) vs lw(1).</li>
+</ul>
+<h2>Construction Step 1 EXECUTED (2026-06-25, <a href="https://github.com/litlfred/qou/pull/2755">PR #2755</a>) — residue gap rigorously located</h2>
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/lever1_color_sigma_geometry_probe.py"><code>computations/substrate/lever1_color_sigma_geometry_probe.py</code></a> (6/6, pure
+sympy+mpmath, <strong>no Sage</strong>): color spectral curve Σ: X³+(z+1)X²+(z²+z+1)X+(z³+z²+z+1)=0
+over the z-line, λ_SW=X dz (Liouville form on T*ℙ¹). Verified:</p>
+<ul>
+<li><strong>six singular fibres</strong> (deg Δ=6, Δ palindromic ⇒ z↔1/z bar symmetry), squarefree;</li>
+<li><strong>genus 1</strong> (Riemann–Hurwitz 2g−2=3(−2)+6=0) = color/descartes E_q;</li>
+<li>branch locus = 3 bar-symmetric pairs at |z|≈{1.000,0.943,1.060} (reciprocal);</li>
+<li><strong>CRUX: Res(X dz)=0 at every finite branch point</strong> (Puiseux slope finite ⇒ no 1/t
+pole); only z=∞ carries residue {0,±5i/16}, sheet-sum 0.</li>
+</ul>
+<p><strong>Finding:</strong> the asserted a_D^(n)=2πiΣRes structure is EMPTY at finite branch points
+for the bare n=0 differential — so a_D^(n)=lw(n−1) (n≥2) must come from the
+prolongation λ_SW^(n) (n≥1). Gap rigorously located (not asserted): the explicit
+jet-prolongation map, nothing upstream. First decidable lw(1)=1 check unreachable
+until λ_SW^(2) is explicit. Consistent with merged sibling <a href="https://github.com/litlfred/qou/issues/2764">#2764</a> ((b)-exclusion of
+constant-τ depth-2: my aD5(q=1)=251/48 ≠ lw(4)=26/5, residual 7/240; τ(q=1)=21/8 = their seed).</p>
+<h2>Progress 2026-06-25 cont. (<a href="https://github.com/litlfred/qou/pull/2767">PRs #2767</a>, <a href="https://github.com/litlfred/qou/issues/2768">#2768</a>) — converges with Step 1; operator NARROWED to q-difference</h2>
+<p>Parallel to the <a href="https://github.com/litlfred/qou/issues/2755">#2755</a> Step-1 probe above (same color Σ, same <code>λ_SW=X dz</code>). My two probes:</p>
+<ul>
+<li><strong>Probe 1 (<a href="https://github.com/litlfred/qou/pull/2767">PR #2767</a>, merged):</strong> τ closed form <code>(a_D²+a_D⁴)/a_D³ = 3(3q⁴+8q²+3)/(4q(q+1)²)</code>
+Lean-proved sorry-free (<code>Lever1TauClosedForm.lean</code>; <a href="https://github.com/litlfred/qou/issues/2755">#2755</a> deduped against it, commit 8558da53); color
+<code>E_q</code> confirmed (<code>j(q₀)=129.86</code>, <code>j(1)=128</code>; flagged a −16 bug in <code>descartes-elliptic-curve.lean::j_invariant</code>).</li>
+<li><strong>Probe 2 (<a href="https://github.com/litlfred/qou/pull/2768">PR #2768</a>):</strong> sorry-free <code>color_power_sums</code> (color cubic + classical d/dz jets + power sums all
+q-FREE) ⇒ <strong>(b)-EXCLUSION of the classical-jet identification</strong> (q-indep periods ≠ q-dep anchor <code>(q+1)²/(3q)</code>).
+<strong>Increment over <a href="https://github.com/litlfred/qou/issues/2755">#2755</a> Step 1:</strong> Step 1 showed <code>Res(X dz)=0</code> at finite branch points (residues only at z=∞);
+Probe 2 adds <em>why a classical prolongation can't rescue it</em> — the operator <strong>must be q-DIFFERENCE</strong> (<code>R(q,x)</code>).</li>
+<li><strong>Convergent target (both probes + Step 1):</strong> construct the explicit q-difference <code>R(q,x)</code> whose <code>∮λ_SW^(n)</code>
+residues reproduce <code>1, (q+1)²/(3q), Family-A</code>. Owner-gated keystone; coordinate with the <a href="https://github.com/litlfred/qou/issues/2755">#2755</a> sibling +
+<a href="https://github.com/litlfred/qou/issues/2722">#2722</a> (geometric <code>tr B</code>) before constructing. No fit; nothing wired.</li>
+</ul>
+<h2>Calibration (2026-06-25, <a href="https://github.com/litlfred/qou/pull/2752">PR #2752</a>) — spectral-bridge <code>→λ₊</code> is tautological; physical <code>lw</code> is super-geometric</h2>
+<p>Reconciled the two same-day, same-lever results that were in direct tension (no cross-ref between them):</p>
+<ul>
+<li><strong><a href="https://github.com/litlfred/qou/issues/2718">#2718</a> spectral bridge</strong> tabulates <code>aD_sequence</code> = the ITERATED fixed-τ recurrence (→λ₊ by
+construction) and asserted it "Empirical (non-tautological) / tests the actual a_D^(n) sequence".</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/2708">#2708</a></strong> shows the PHYSICAL <code>a_D^(n)=lw(n−1)</code> grow <strong>super-geometrically</strong> (ratios 1.34→2.76, past
+λ₊=2.185), diverging from the iterated seq by <strong>≤32% (n=7)</strong>. <code>5.356 = τ·2.533−1.337</code> proves the
+bridge seq is the recurrence's own output, not the physical lw.</li>
+</ul>
+<p>Independent <strong>float64 q-hook recompute reproduces BOTH probes exactly</strong> (validated vs corpus closed
+forms lw(2)=(q+1)²/(3q), lw(3)=Family-A). <strong>(a)-scope re-calibration, NOT a refutation:</strong> qualitative
+"extensive not saturating" CONFIRMED + reinforced (super-geometric > geometric); quantitative "λ₊ is
+the binding growth rate" is a <strong>seed artifact</strong> — λ₊>1 witnesses only the SEED kernel's extensivity.
+Lean <code>lambdaPlus_gt_one</code> (τ>2⇒λ₊>1) is a correct <strong>conditional</strong>, unchanged.</p>
+<p>Source re-scoped (e748e062): producer comment/caveat/description + Lean docstring; also dropped the
+already-retracted magic-A finite-truncation over-claim from the witness caveat. Deferred (full-env,
+mpmath absent — same constraint as ct80/#2747): witness JSON regen + producer enhancement to emit lw
+beside the iterated seq (reference q-hook algorithm in the audit). Audit:
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-25-spectral-bridge-tautology-recurrence-vs-lw.md"><code>docs/audits/2026-06-25-spectral-bridge-tautology-recurrence-vs-lw.md</code></a>. No fit; nothing wired; no tier
+change. Owner closes (§4a).</p>
+<h2>Probe 3 (<a href="https://github.com/litlfred/qou/pull/2774">PR #2774</a>) — PF-monodromy SL₂ synthesis; τ is bar-even in [2]_q</h2>
+<p>Synthesises <a href="https://github.com/litlfred/qou/issues/2755">#2755</a> (M=Bring PF operator), <a href="https://github.com/litlfred/qou/issues/2768">#2768</a> (M must be q-difference), 2026-06-24 integer-trace audit.
+Derived, no fit; Lean <code>QOU/Mass/TauQuantumIntegerForm.lean</code> sorry-free:</p>
+<ul>
+<li><strong>M∈SL₂</strong>: transfer <code>!![τ,−1;1,0]</code> has det=1 (<code>transfer_det_one</code>); λ_± ×=1, +=τ.</li>
+<li><strong>NEW: τ = 3(3[2]²+2)/(4([2]+2)), [2]=q+q⁻¹</strong> — rational in the quantum integer ALONE ⇒ <strong>bar-even</strong>
+(<code>tau_quantum_integer_form</code>, <code>tau_bar_even</code>). The Hecke/q-difference fingerprint (a classical-jet trace
+wouldn't collapse onto [2]_q) — falsifiable constraint any candidate <code>R(q,x)</code> must satisfy.</li>
+<li><strong>τ>2 ∀q</strong> (min 21/8 at q=1; [2]≥2 &#x26; 9[2]²−8[2]−10>0) ⇒ M hyperbolic, λ₊(q₀)=2.185. <strong>Per the <a href="https://github.com/litlfred/qou/issues/2752">#2752</a>
+calibration above, λ₊ is the SEED kernel's extensivity rate (λ₊>1), NOT the full physical binding rate
+— the physical lw grows super-geometrically PAST λ₊.</strong> Topological PF monodromy at the I₁ fibres
+(squarefree Δ, <a href="https://github.com/litlfred/qou/issues/2755">#2755</a>) is parabolic trace 2.</li>
+<li><strong>(b)</strong>: τ∉ℤ ⇒ M∉SL₂(ℤ) ⇒ M is NOT the topological monodromy (formalises the 2026-06-24 audit via the
+SL₂ trace). <strong>Indicated:</strong> real/q-difference SL₂(ℝ) operator with bar-even trace τ([2]_q). Construction
+of M still genuine multi-session math — NOT faked. Three probes done; operator now sharply characterised.</li>
+</ul>
+<p><strong>Update 2026-06-27 (<a href="https://github.com/litlfred/qou/pull/2899">PR #2899</a>):</strong> formalize-first probe on the fibre kernel. Tested parameter-free q-involution recurrence S(m)=S(m-1)+[m-1]<em>q·S(m-2) for S(m)=Σ</em>{λ⊢m}dim_q(λ) (lw(c)=S(c+1)/(c+1)). q=1 limit IS the involution numbers (skeleton correct). Bare ansatz exact at seed m=2,3, drifts beyond. KEY FINDING: correction D(m) carries a universal (q-1)² prefactor (O(h²), pure fibre effect) and factors cyclotomically (D4 carries Φ3; D7 Φ3²Φ5; D8 Φ3Φ5Φ7) — the Habiro-ring signature. So the lever-1 kernel = q-involution operator dressed by a cyclotomic/Habiro correction = the SAME object class kehn's c_k/Q_β closure needs. Scope: refutes the bare ansatz (a) only, not the q-holonomic class; the D(m) cyclotomic tower is the derived parameter-free constraint. Next: fit D(m) to a single Habiro element, verify held-out m. Audit: docs/audits/2026-06-27-lever1-qinvolution-cyclotomic-kernel.md</p>
+<p><strong>Update 2026-06-28 (Stage 6) — the correction tower is NOT a single low-order q-hypergeometric element.</strong> Executed the 2026-06-27 stated next step. Tested whether either the additive correction D(m) (nonzero m=4..10) or the q-EGF log-tower L_m (m=1..10) is q-hypergeometric — i.e. its ratio T(m+1)/T(m) is a FIXED rational R(q,q^m) — by order-1 guess-and-verify with held-out-m falsification (the Stages 3-4 methodology, on the correction towers), plus the literal contiguity template r_k=−q^k/[(1−q^{k+1})(1−a q^k)] (one param a). RESULT (negative, sharp): empty train nullspace at every strongly over-determined bidegree up to (q±3,X≤3) for both towers; the one near-square nullspace (L_m, 56u/65c, dim 3) is killed by held-out; the literal template fails held-out for both. So the binding correction tower is NOT a single low-order ₂φ₁ element — sharpens Stages 3-4 (S(m) not q-holonomic) to "even its Habiro correction isn't a single low-order element". (a)-scoped; Habiro class NOT refuted (no proved invariant) — constrains order/shape. Next decidable: cyclotomic-basis (q;q)_n expansion of D(m)/C(z) directly, not a finite q-difference operator (Stages 3-6 show none exists at low order). No fit; nothing wired; no tier change. Probe: computations/substrate/lever1_binding_habiro_single_element_test.py; witness: …-single-element-test.witness.json; audit: docs/audits/2026-06-28-lever1-binding-correction-not-single-qhypergeometric.md</p>
+<p><strong>Update 2026-06-28 (Stage 7) — exact cyclotomic structure of D(m): universal (q−1)² + Φ_d tower + GROWING non-cyclotomic core.</strong> Direct cyclotomic factorization of the correction tower D(m) (clears to a Laurent poly; exact poly-division over ℚ) through m=11. Findings: (1) (q−1)² prefactor universal through m=11 (Stage-1 had m≤8); (2) Φ_d first-appearance rule, clean for odd d: Φ_d first divides D(d+1) (Φ3→m4, Φ5→m6, Φ7→m8, Φ9→m10); (3) NON-CYCLOTOMIC CORE GROWS monotone: deg 0,0,8,10,14,28,34,46 for m=4..11 ⇒ D(m) is NOT a finite cyclotomic object, its essential growing core is the genuine Habiro-ring content (consistent with Stages 3-6: no finite low-order operator). m=4..8 factorizations reproduce the merged 2026-06-27 audit exactly (cross-check). Scope: (q−1)²/Φ_d-rule/core-growth are positive derived facts; "core unbounded" is a bounded-MMAX observation, NOT a proved (b)-exclusion; Habiro class not refuted. Methodology: first classifier silently dropped the core (reported D(6) core 0 vs prior audit's deg-8); caught via corpus cross-check (D4,D5 matched but D6 didn't), fixed to exact poly-division. Next: characterize the growing core R_m (degree law, palindromy). Probe: computations/substrate/lever1_binding_correction_cyclotomic_structure.py; witness: …-cyclotomic-structure.witness.json; audit: docs/audits/2026-06-28-lever1-binding-correction-cyclotomic-core-growth.md</p>
+<p><strong>Update 2026-06-28 (Stage 8) — the core R_m is a tower of pairwise-coprime, irreducible, bar-symmetric, substrate-positive polynomials.</strong> Characterized the non-cyclotomic cores R_m (read from Stage-7 witness; exact in q). Findings on m=6..11: (1) ALL R_m palindromic (bar-symmetric q↔1/q) — extends 2026-06-27's single D(7) observation to all m; binding residue is bar-even; (2) each R_m IRREDUCIBLE over ℚ; (3) cores PAIRWISE COPRIME (no nesting, no fixed growing factor — each order brings a genuinely new irreducible core); (4) R_m(1)>0 and R_m(q0)>0 (the (q−1)² carries all q=1 vanishing). Degree seq 8,10,14,28,34,46 and R(1) seq 28,16,34,1232,1328,9024 — no simple closed form. Net Stages 1-8 picture: S(m)=q-involution skeleton + D(m) = (q−1)²·[Φ_d cyclotomic tower, odd-d rule Φ_d|D(d+1)]·[tower of pairwise-coprime irreducible bar-symmetric substrate-positive cores R_m] — the genuine cyclotomic-completion (Habiro) residue. Scope: palindromy/irreducible/coprime/positive are exact derived facts; "grows unboundedly/not a single finite element" is bounded-MMAX, not proved (b); Habiro class not refuted. Next: (i) identify R_m(1) seq combinatorially; (ii) root distribution on/off unit circle. Probe: computations/substrate/lever1_binding_core_characterization.py; witness: …-core-characterization.witness.json; audit: docs/audits/2026-06-28-lever1-binding-core-bar-symmetric-irreducible.md</p>
+<p><strong>Update 2026-06-28 (Stage 9) — cores are GENERIC bar-symmetric residues; algebraic-characterization line CONCLUDED.</strong> Exact on/off-unit-circle root split (Dickson y=q+1/q reduction + Sturm count_roots, no numerics) + R_m(1) factorization. Findings m=6..11: (1) MIXED root distribution — on-circle 4/8,6/10,6/14,14/28,24/34,32/46 (43–71%), substantial off-circle z↔1/z pairs ⇒ cores are NOT cyclotomic-type, NOT Salem, NOT a recognizable q-special-function; generic bar-even residues; (2) R_m(1)=28,16,34,1232,1328,9024 = 2²·7,2⁴,2·17,2⁴·7·11,2⁴·83,2⁶·3·47 — no combinatorial law. NET (Stages 6-9): the real-q algebraic structure of the binding correction is fully mapped — D(m)=(q−1)²·[Φ_d tower, odd-d rule]·[pairwise-coprime irreducible bar-symmetric generic cores], genuine Habiro/cyclotomic-completion content, NO finite special-function closed form. Further algebraic probing has diminishing returns. The genuine DERIVATION (not description) is the OWNER-GATED λ_SW-holonomy keystone on color E_q (tr B side, <a href="https://github.com/litlfred/qou/issues/2722">#2722</a>) — the algebraic side has now handed it a complete exact parameter-free TARGET. Scope: exact derived facts m=6..11; "no finite closed form" is (a)-cumulative, not proved (b). Probe: computations/substrate/lever1_binding_core_root_distribution.py; witness: …-core-root-distribution.witness.json; audit: docs/audits/2026-06-28-lever1-binding-core-root-distribution.md</p>
+<h2>Update 2026-07-12 — headline is STALE: fork RESOLVED; open piece is the super-exp kernel, not "derive τ"</h2>
+<p>The bean's "frontier = derive τ = tr B geometrically" headline is superseded. <code>sw_period_growth_probe.py</code>
+(audit) + <code>prop:sw-period-residue-sum</code> (Lean <code>sw_period_eq_residue_sum</code>) + <code>Lever1Depth2Exclusion.lean</code>
+already RESOLVE the SW-period prolongation fork: the explicit jet rule <code>λ_SW^(n)=X^(n)(z)dz</code> gives a
+super-exponential period = lw/#1765 (= Σ_λ dim_q residue sum), so the depth-2 τ-recurrence is an n≤4
+EFFECTIVE FIT (Lean (b)-excluded). τ is settled — NOT the live object.</p>
+<p>Refined this session (<code>lever1_sw_period_lw_rate_refine.py</code>, mpmath-only, audit
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-12-lever1-sw-period-lw-rate-refine.md"><code>docs/audits/2026-07-12-lever1-sw-period-lw-rate-refine.md</code></a>): fork reproduced in-container (lw ratio
+1.34→3.10 super-exp vs depth-2 → λ₊≈2.184 constant, split n≥5); NEW quantitative finding — the naive
+single-branch rate (n−½)/R OVERSHOOTS the true lw ratio ~2.6× at n=8. The color cubic has 6 branch
+points (3 pairs |z|≈0.943/1.0/1.061); the exact rate is the FULL multi-branch residue sum, and lw
+tracks the involution-class ~√n (q→1 telephone limit).</p>
+<p><strong>Live open object (sharpened):</strong> the exact super-exponential <code>a_D^(n)</code> kernel — the q-Bessel-class /
+multi-branch residue sum — NOT the τ derivation (τ is its n≤4 shadow). Coordinated with active keystone
+sibling <a href="https://github.com/litlfred/qou/issues/3662">#3662</a> (W_λ side).</p>
+<h2>Update 2026-07-12 (b) — EXACT classical kernel DERIVED + Lean-proved (τ is NOT a fit)</h2>
+<p>Answering "τ is settled — n≤4 is a fit?": τ is NOT a fit — it is an exact q-rational of the DERIVED
+anchors a_D^(n)=lw(n−1) (Lean tauAnchor_closed_form). Only the FIXED-τ depth-2 as an all-n model is
+n≤4-effective. The EXACT kernel is now derived at q=1:</p>
+<ul>
+<li>q→1: S(n)=Σf^λ=I(n) (RSK/Burnside = Identity I; telephone A000085), verified exact.</li>
+<li>a_D^(n)=I(n)/n satisfies the EXACT variable-coefficient kernel a_D(n)=((n−1)/n)a_D(n−1)+
+((n−1)(n−2)/n)a_D(n−2) — Lean-proved sorry-free from the telephone recurrence
+(<code>QOU/Mass/BindingClassicalKernel.lean</code>, <code>aDClassical_variable_coeff</code>, lean-direct exit 0).
+Super-exp; the fixed-τ depth-2 is its n≤4 shadow.</li>
+<li>q-deformation: S(n)=S(n−1)+[n−1]_q S(n−2)+D(n), c_3=[2]_q exact, Habiro tail grows.</li>
+</ul>
+<p>Closes the classical-kernel gap MODULO Identity I (Σf^λ=I(n)) — the SAME keystone P1–P5 RSK input.
+So binding + keystone share ONE open input; classical binding kernel otherwise proved. Probe
+<code>lever1_binding_classical_kernel_derive.py</code>; audit <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-12-lever1-sw-period-lw-rate-refine.md"><code>docs/audits/2026-07-12-lever1-sw-period-lw-rate-refine.md</code></a>.</p>
+<h2>Update 2026-07-12 (c) — alien-calculus review distilled: Gevrey-1/2 Lean-proved; Borel(1/2) singularity ξ=1/√2; q₀ class change to q-Gevrey; Habiro-basis expansion (<a href="https://github.com/litlfred/qou/pull/3694">PR #3694</a>)</h2>
+<p>Owner-approved distillation of an external alien-calculus/resurgence dialog into utility
+(branch claude/alien-calculus-resurgence-nvvezn). The dialog's Gevrey-1/standard-Borel premise
+is REFUTED-and-corrected: (W1) the classical period a_D^(n)=I(n)/n is GEVREY-1/2 — Lean-proved
+two-sided sandwich n! ≤ 4ⁿ·I(n)² ≤ 8ⁿ·n! (QOU/Mass/BindingGevreyHalf.lean, sorry-free,
+lean-direct exit 0) ⇒ the level-1 Borel plane is entire (no alien derivatives there); level-1/2
+is canonical. (W2) Level-1/2 Borel–Padé (n≤60): dominant singularity at ξ = 1/√2 on the positive
+real axis, NON-POLAR (accumulating Padé poles — mixed-level transseries signature); at q₀ the
+root test rises without plateau under the exact q^{n(n−1)/2} envelope ⇒ the q-deformation CHANGES
+the class to q-GEVREY — the alien-calculus geometry at q₀ is an Écalle acceleration chain, not
+one Borel plane. The (ρ=1/√2, positive axis, non-polar) datum is the derived analytic TARGET the
+open multi-branch super-exp kernel must reproduce (complements the concluded algebraic line,
+Stages 6–9 + <a href="https://github.com/litlfred/qou/issues/3686">#3686</a> not-Salem). (W3) Stage-6 queued next step executed: exact Habiro
+(q;q)_k-basis expansion of D(4..9) — round-trip exact, c₀=0 universal, depth k_max ≈ n−1 growing,
+height ×8–9/step (basis-side face of no-finite-closed-form). NOT done deliberately: Bridge-eq
+Stokes multipliers (no proved resurgence for a non-q-holonomic series), OP/spectral-network
+construction (already pruned). Probes: lever1_gevrey_order_pin.py,
+lever1_borel_half_singularity_probe.py, lever1_habiro_tail_habiro_basis_expansion.py (+3
+witnesses). Audit: docs/audits/2026-07-12-alien-calculus-review-binding-gevrey-half.md.
+No fit; nothing wired; scope-(a) + Lean-proved core. Owner closes (§4a).</p>
+<h2>Update 2026-07-12 (d) — KERNEL IDENTIFIED at the statistic level: S^bal is the involution</h2>
+<h2>statistic 2·maj + content∘RSK (exact, n≤8); kernel = insertion recursion, not q-difference</h2>
+<p>Owner steer "try find kernel". EXACT identification (<a href="https://github.com/litlfred/qou/pull/3694">PR #3694</a>, probe
+lever1_kernel_maj_involution_identification.py, all n≤8 bit-exact):
+S^bal(n)·q^{n(n−1)/2} = Σ_{w∈Inv(Sₙ)} q^{2·maj(w)+content(λ(w))} — derived from Stanley's
+q-hook-maj + RSK/Schützenberger (both verified shape-refined in-container) + the balanced
+twist dim_q^bal = q^{content−n(n−1)/2}·fakedeg(q²). DIFFERENT statistic from the pruned
+q-Hermite crossing id (2026-06-26). Kernel consequence: fixed-point-insertion weight ratio
+is NON-monomial with growing spread (2,4,6,10,15,22 terms, n=3..8) ⇒ maj not Markovian
+under RSK insertion ⇒ the kernel is an INSERTION RECURSION at statistic level, not a finite
+q-difference operator — explains the (re-verified) non-q-holonomicity + the Habiro tail
+combinatorially. Next: statistic-level transfer operator (descent-set refinement under
+insertion); promote identity to content block + Lean. No fit; nothing wired.</p>
+<h2>Update 2026-07-12 (e) — Habiro cofactors NOT Salem/Lehmer (mpmath cross-check of Stage 9)</h2>
+<p>Independent mpmath cross-check of Stage 9 (2026-06-28): the n≥6 non-cyclotomic cofactors of the
+Habiro tail D(n) are NOT Salem/Lehmer numbers — each has ≥2 off-circle reciprocal pairs (off-pairs
+2,2,4,7), not the single pair a Salem polynomial requires. Generic bar-even non-cyclotomic; the n=6
+boundary is the onset of non-q-holonomic content, not a distinguished arithmetic class. REPRODUCES
+Stage 9 (Dickson/Sturm) via a different method (numerical root isolation), agrees. Magnitudes not
+interpreted (numerology guard). Probe <code>lever1_habiro_cofactor_root_classification.py</code>; audit
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-12-lever1-habiro-tail-closed-form.md"><code>docs/audits/2026-07-12-lever1-habiro-tail-closed-form.md</code></a> (cofactor-roots section).</p>
+<h2>Update 2026-07-12 (f) — conj:cyclotomic-boundary-at-keystone (NEW, non-duplicate) + McKay mechanism</h2>
+<p>Beyond the Stage 7-9 arithmetic (cross-checked by (e)): the NEW content is that the cyclotomic-pure
+regime of the Habiro tail is EXACTLY n≤5 = the framework's {calibration orders c=1,2,3 → n=2,3,4} ∪
+{S₅ keystone n=5}; first non-cyclotomic content at n=6 = first order beyond cal+keystone.
+MECHANISM (ties to merged <a href="https://github.com/litlfred/qou/issues/3685">#3685</a>): at the keystone n=5 the four bwS0 classes of S₅ carry dim_q = the
+E₈ McKay marks [1]_q,[4]_q,[5]_q,[5]_q+1 (McKay 2I↔Ê₈, exact no-fit); A₅ = icosahedral = the LAST
+McKay-ADE alternating group (A₄↔Ê₆, A₅↔Ê₈, A₆ not binary polyhedral). At n=6 the McKay-mark
+structure exits (4/11 single-[m]_q vs 7/7 at n=5) and D(6) leaves the cyclotomic ring. Conjecture
+(correlation, causation OPEN): D(n) cyclotomic ⟺ n≤5=keystone order. Two dovetailing candidate
+causes: (a) A₅ = last McKay-ADE alt. group (keystone dims = E₈ marks); (b) n=6 = the UNIQUE S_n with
+a nontrivial outer automorphism (S₆). Ties binding arithmetic to s5-so3 keystone + Identity-I
+(S(n)=Σdim_q=ΣW_λ). Probe <code>lever1_cyclotomic_boundary_keystone_conjecture.py</code>; audit
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-12-lever1-cyclotomic-boundary-keystone-conjecture.md"><code>docs/audits/2026-07-12-lever1-cyclotomic-boundary-keystone-conjecture.md</code></a>. Content block:
+<code>conj:cyclotomic-boundary-at-keystone</code> (mass-theory).</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-06-28 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h3>Progress (Round 72 — PR <a href="https://github.com/litlfred/qou/issues/8311">litlfred/qou#8311</a>)</h3>
+<ul>
+<li>Formalized in PR <a href="https://github.com/litlfred/qou/issues/8311"><code>litlfred/qou#8311</code></a> (<code>feat/round72-su4gate-markovzd-interface-vassiliev-lever1-43c1</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/120f8595e20646e98de0e5ba129245b973aa1574"><code>120f8595e20646e98de0e5ba129245b973aa1574</code></a>, Head <a href="https://github.com/litlfred/qou/commit/be2282b84c903a928b1e78fc59abcd496c8ceea5"><code>be2282b84c903a928b1e78fc59abcd496c8ceea5</code></a>, <code>scriptHash: 3cfc48bf2b24</code>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+<h2>2026-12-07 — applicability review after the q-Borel no-gos (thread "Close the resurgence and answered beans")</h2>
+<p>Verdict: <strong>RESCOPE (owner card).</strong> <a href="https://github.com/litlfred/qou/issues/12768">#12768</a> proves the derived binding period <code>a_D^{(n)} = S^bal(n;q)/n</code> solves no linear q-difference equation of any order (D1, proof) and no recurrence with coefficients of degree ≤ 2 in q^n (D3). So a fibre q-difference kernel R(q,x) for the derived period does not exist. A kernel R(q,x) can exist only for a chosen q-holonomic period (<code>f_n/[n]_q</code> or <code>f_n/n</code>, <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-12-07-qborel-derived-period.md"><code>docs/audits/2026-12-07-qborel-derived-period.md</code></a> §What remains), which needs the owner's named choice.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["cable","catalan","closure_loops","compose","decode","encode","jw_diagram_coeffs","mul_u","reduced_words"],"struct":["JpEvaluator","QCtx","TlEngine","Transfer"]};

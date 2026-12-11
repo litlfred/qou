@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qokl",
+  "dcterms:title": "Ch9 uses[] pass: which blocks actually depend on prop:pairwise-interaction-decomposition",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-14T20:49:44Z",
+  "dcterms:modified": "2026-08-14T20:53:33Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qokl--ch9-uses-pass-which-blocks-actually-depend-on-prop.md"
+  },
+  "dcterms:description": ""
+}

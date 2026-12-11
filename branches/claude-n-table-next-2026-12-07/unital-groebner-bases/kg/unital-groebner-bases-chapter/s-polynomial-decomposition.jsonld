@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/unital-groebner-bases/blocks/prop-s-polynomial-decomposition",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:s-polynomial-decomposition",
+  "kind": "proposition",
+  "title": "Proposition 7",
+  "uses": [
+    "papers/unital-groebner-bases/blocks/def-admissible-system",
+    "papers/unital-groebner-bases/blocks/def-leading-term-data",
+    "papers/unital-groebner-bases/blocks/def-s-polynomial"
+  ],
+  "proofs": [
+    "papers/unital-groebner-bases/blocks/prf-s-polynomial-decomposition"
+  ],
+  "tags": [
+    "groebner-basis",
+    "s-polynomial",
+    "cancellation"
+  ],
+  "text": "s-polynomial-decomposition.md",
+  "meta": {
+    "paperNumber": "7",
+    "paperLocation": "§2, p. 7",
+    "formalStatus": "none"
+  },
+  "provenance": "authored"
+}

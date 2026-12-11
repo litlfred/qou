@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:alpha-em-specht-exclusion-and-two-loop-monotone</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-alpha-em-specht-exclusion-and-two-loop-monotone",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:alpha-em-specht-exclusion-and-two-loop-monotone",
+  "kind": "proof",
+  "title": "Proof of irreducible Specht hook-length exclusion, $[110/100, 112/100]$ Form-B monotonicity, and algebraic two-loop Bloch-$B_3$ reduction",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-alpha-em-specht-exclusion-and-two-loop-monotone",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-em-coupling-projection",
+    "papers/quantum-observable-universe/blocks/prop-em-coupling-bring-zero-mode",
+    "papers/quantum-observable-universe/blocks/prop-photon-ir-zero-mode-bring"
+  ],
+  "leanRef": "qou:QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop.alpha_em_specht_and_two_loop_monotone_package",
+  "text": "alpha-em-specht-exclusion-and-two-loop-monotone-proof.md",
+  "leanSource": "alpha-em-specht-exclusion-and-two-loop-monotone-proof.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-alpha-em-specht-exclusion-and-two-loop-monotone/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:alpha-em-specht-exclusion-and-two-loop-monotone</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-alpha-em-specht-exclusion-and-two-loop-monotone</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:alpha-em-specht-exclusion-and-two-loop-monotone">en/quantum-observable-universe/#prf:alpha-em-specht-exclusion-and-two-loop-monotone</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of irreducible Specht hook-length exclusion, <code class="language-math math-inline">[110/100, 112/100]</code> Form-B monotonicity, and algebraic two-loop Bloch-<code class="language-math math-inline">B_3</code> reduction.</strong> <em>Item 1.</em> Structural recursion on <code>(rem, bound)</code> enumerates every non-increasing positive integer partition <code class="language-math math-inline">\lambda \vdash n</code>, verified by exact hook divisibility <code class="language-math math-inline">\prod_{c \in \lambda} h_\lambda(c)\cdot f^\lambda = n!</code> and the Plancherel sum <code class="language-math math-inline">\sum_{\lambda \vdash n} (f^\lambda)^2 = n!</code> at <code class="language-math math-inline">n = 9</code> (<code class="language-math math-inline">30</code> partitions, sum <code class="language-math math-inline">362{,}880</code>) and <code class="language-math math-inline">n = 10</code> (<code class="language-math math-inline">42</code> partitions, sum <code class="language-math math-inline">3{,}628{,}800</code>). Direct evaluation across all <code class="language-math math-inline">30</code> partitions of <code class="language-math math-inline">9</code> gives <code class="language-math math-inline">f^\lambda \neq 90</code> throughout, and across all <code class="language-math math-inline">42</code> partitions of <code class="language-math math-inline">10</code> isolates <code class="language-math math-inline">(6, 4)</code> (hooks <code class="language-math math-inline">7, 6, 5, 4, 2, 1</code> and <code class="language-math math-inline">4, 3, 2, 1</code>, product <code class="language-math math-inline">40{,}320 = 10!/90</code>) and <code class="language-math math-inline">(2^4, 1^2)</code> (hooks <code class="language-math math-inline">7, 4; 6, 3; 5, 2; 4, 1; 2, 1</code>). Since multiplication in <code class="language-math math-inline">R</code> is commutative, both diagrams have identical quantum hook product <code class="language-math math-inline">[7]_q[6]_q[5]_q[4]_q^2[3]_q[2]_q^2</code>. Multiplying <code class="language-math math-inline">[8]_q = [4]_q(q^4 + q^{-4})</code> and <code class="language-math math-inline">[2]_q = q + q^{-1}</code> into <code class="language-math math-inline">[10]_q! - ([9]_q[10]_q)\prod_{c \in (6,4)} [h(c)]_q</code> factors out <code class="language-math math-inline">[9]_q[10]_q[7]_q[6]_q[5]_q[4]_q^2[3]_q[2]_q</code> times <code class="language-math math-inline">(q^4 + q^{-4}) - (q + q^{-1})</code>. For <code class="language-math math-inline">1 &#x3C; q</code> in any strict ordered commutative ring <code class="language-math math-inline">S</code>, every <code class="language-math math-inline">[k]_q > 0</code> (<code class="language-math math-inline">k \ge 1</code>) and <code class="language-math math-inline">q^4\bigl((q^4 + q^{-4}) - (q + q^{-1})\bigr) = (q^5 - 1)(q^3 - 1) > 0</code>, forcing strict positivity of the defect. Evaluating at <code class="language-math math-inline">q = 1 \in \mathbb{Z}^\times</code> excludes all <code class="language-math math-inline">30</code> partitions of <code class="language-math math-inline">9</code> and <code class="language-math math-inline">40</code> of <code class="language-math math-inline">10</code>, while <code class="language-math math-inline">q = 2 \in \mathbb{Q}^\times</code> excludes <code class="language-math math-inline">(6, 4)</code> and <code class="language-math math-inline">(2^4, 1^2)</code>. By definition <code class="language-math math-inline">[10]_q! = [8]_q!\,[9]_q[10]_q</code>, and clearing <code class="language-math math-inline">q^9</code> from <code class="language-math math-inline">[10]_q = [2]_q(q^8 + q^4 + 1 + q^{-4} + q^{-8})</code> gives <code class="language-math math-inline">[2]_q\tilde{B}_{10}(q) = [9]_q[10]_q</code>.</p>
+<p><em>Item 2.</em> Multiplying both sides of <code class="language-math math-inline">[9]_q[10]_q = \sum_{r=0}^8 (9 - r)(q^{2r+1} + q^{-(2r+1)})</code> by the unit <code class="language-math math-inline">q^{17}</code> rewrites the left-hand side as <code class="language-math math-inline">(q^8[9]_q)(q^9[10]_q)</code> and each right-hand chord <code class="language-math math-inline">q^{17}c_{2r+1}(q)</code> as <code class="language-math math-inline">q^{18+2r} + q^{16-2r}</code>, which agree as polynomials in <code class="language-math math-inline">q</code>. Over any strict ordered commutative ring <code class="language-math math-inline">S</code> with <code class="language-math math-inline">1 \le q_1 &#x3C; q_2</code> and <code class="language-math math-inline">m \ge 1</code>, <code class="language-math math-inline">q_1^m(c_m(q_1) - 2) = (q_1^m - 1)^2 \ge 0</code> gives <code class="language-math math-inline">c_m(q_1) \ge 2</code>, while <code class="language-math math-inline">c_m(q_2) - c_m(q_1) = (q_2^m - q_1^m)(1 - q_1^{-m}q_2^{-m}) > 0</code>. In <code class="language-math math-inline">D_q(q[9]_q[10]_q)</code>, each factor <code class="language-math math-inline">(2r + 2)q^{2r+1} - 2r\,q^{-(2r+1)} = 2q^{2r+1} + 2r(q^{2r+1} - q^{-(2r+1)}) \ge 2</code> for <code class="language-math math-inline">q \ge 1</code>, so summing <code class="language-math math-inline">(9 - r)\cdot 2</code> over <code class="language-math math-inline">0 \le r \le 8</code> yields <code class="language-math math-inline">D_q \ge 90 > 0</code>, with rational evaluation giving <code class="language-math math-inline">D_q(11/10) > 748</code> and <code class="language-math math-inline">843 &#x3C; D_q(111/100) &#x3C; 844</code>. Writing <code class="language-math math-inline">q_2[9]_{q_2}[10]_{q_2} - q_1[9]_{q_1}[10]_{q_1} = (q_2 - q_1)[9]_{q_2}[10]_{q_2} + q_1\bigl([9]_{q_2}[10]_{q_2} - [9]_{q_1}[10]_{q_1}\bigr)</code> and using <code class="language-math math-inline">[9]_{q_2}[10]_{q_2} > [9]_{q_1}[10]_{q_1} \ge 90</code> gives the secant bound.</p>
+<p><em>Item 3.</em> From <code class="language-math math-inline">[2]_q^2 - h^2 = (q + q^{-1})^2 - (q - q^{-1})^2 = 4</code>, one obtains <code class="language-math math-inline">[2]_q(A - h^2) = [2]_q(A + 4 - [2]_q^2) = (A + 4)[2]_q - [2]_q^3</code>. When <code class="language-math math-inline">T_0 \le 147</code>, <code class="language-math math-inline">H \le 1</code>, and <code class="language-math math-inline">A \ge 125</code>, <code class="language-math math-inline">3A - 2T_0 \ge 375 - 294 = 81</code>, so <code class="language-math math-inline">3A^2 - 2T_0 A - H = A(3A - 2T_0) - H \ge 125 \cdot 81 - 1 = 10{,}124 > 0</code>. Moreover, for <code class="language-math math-inline">125 \le A_1 &#x3C; A_2</code>,</p>
+<pre><code class="language-math math-display">4\bigl(A_2^2 + A_1 A_2 + A_1^2 - T_0(A_2 + A_1)\bigr) = (A_2 - A_1)^2 + (A_2 + A_1)\bigl(3(A_2 + A_1) - 4T_0\bigr) > 4,</code></pre>
+<p>whence <code class="language-math math-inline">F(T_0, H, K; A_2) - F(T_0, H, K; A_1) > 0</code> and roots <code class="language-math math-inline">A \ge 125</code> are unique. On <code class="language-math math-inline">q \in [110/100, 112/100]</code>, monotonicity of <code class="language-math math-inline">q[9]_q[10]_q</code> between <code class="language-math math-inline">11/10</code> and <code class="language-math math-inline">28/25</code> gives <code class="language-math math-inline">128 &#x3C; q[9]_q[10]_q &#x3C; 146</code> and <code class="language-math math-inline">[2]_q \le 3</code>. For <code class="language-math math-inline">110/100 \le q_1 &#x3C; q_2 \le 112/100</code> and <code class="language-math math-inline">A_1 \ge 125</code>, <code class="language-math math-inline">[2]_{q_2}^2 + [2]_{q_2}[2]_{q_1} + [2]_{q_1}^2 \le 27 &#x3C; 129 \le A_1 + 4</code>, so <code class="language-math math-inline">\mu_1\bigl([2]_{q_2}(A_1 - h_2^2) - [2]_{q_1}(A_1 - h_1^2)\bigr) \ge 0</code> while <code class="language-math math-inline">(q_2[9]_{q_2}[10]_{q_2} - q_1[9]_{q_1}[10]_{q_1})A_1^2 > 0</code>. Thus <code class="language-math math-inline">F_B(q_2; A_1) &#x3C; F_B(q_1; A_1) = 0 = F_B(q_2; A_2)</code>, which by strict <code class="language-math math-inline">A</code>-monotonicity forces <code class="language-math math-inline">A_1 &#x3C; A_2</code>.</p>
+<p><em>Item 4.</em> Expanding <code class="language-math math-inline">A^3 - T_0 A^2 - q_2\mu_1 A + q_2\mu_1(h^2 - \mu_1\delta) = \bigl(A^3 - T_0 A^2 - q_2\mu_1 A + q_2\mu_1 h^2\bigr) - q_2\mu_1^2\delta</code> immediately yields the equivalence <code class="language-math math-inline">F_{\mathrm{two\text{-}loop}} = 0 \iff q_2\mu_1^2\delta = F_{\mathrm{FormB}}(A)</code>. Over <code class="language-math math-inline">\mathbb{Q}</code> with <code class="language-math math-inline">q_2\mu_1^2 > 0</code> and <code class="language-math math-inline">F_{\mathrm{FormB}}(A_B) = 0</code>, strict <code class="language-math math-inline">A</code>-monotonicity of <code class="language-math math-inline">F_{\mathrm{FormB}}</code> above <code class="language-math math-inline">125</code> gives <code class="language-math math-inline">F_{\mathrm{FormB}}(A) \ge 0 \iff A \ge A_B</code> (with equality if and only if <code class="language-math math-inline">A = A_B</code>), establishing the half-line equivalence via <code class="language-math math-inline">\delta = F_{\mathrm{FormB}}(A)/(q_2\mu_1^2)</code>. Finally, any Convention-D Hecke generator satisfies <code class="language-math math-inline">\sigma - \sigma^{-1} = h</code>, so the signed four-topology sum <code class="language-math math-inline">-(\sigma - \sigma^{-1})(\tau - \tau^{-1}) = -h^2</code> contributes <code class="language-math math-inline">\delta_{\mathrm{skein}} = 0</code>, while writing a two-loop coefficient <code class="language-math math-inline">\theta\mu_2 = \theta\mu_1^2 + \theta(\mu_2 - \mu_1^2)</code> shows that <code class="language-math math-inline">\theta\mu_2 \notin S_0</code> with <code class="language-math math-inline">\theta, \mu_1 \in S_0</code> forces <code class="language-math math-inline">\mu_2 \neq \mu_1^2</code>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/alpha-em-specht-exclusion-and-two-loop-monotone-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/alpha-em-specht-exclusion-and-two-loop-monotone-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:alpha-em-specht-exclusion-and-two-loop-monotone</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of irreducible Specht hook-length exclusion, $[110/100, 112/100]$ Form-B monotonicity, and algebraic two-loop Bloch-$B_3$ reduction</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-alpha-em-specht-exclusion-and-two-loop-monotone</li><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/prop-em-coupling-projection</li><li>papers/quantum-observable-universe/blocks/prop-em-coupling-bring-zero-mode</li><li>papers/quantum-observable-universe/blocks/prop-photon-ir-zero-mode-bring</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop.alpha_em_specht_and_two_loop_monotone_package</dd>
+<dt>text</dt><dd>alpha-em-specht-exclusion-and-two-loop-monotone-proof.md</dd>
+<dt>leanSource</dt><dd>alpha-em-specht-exclusion-and-two-loop-monotone-proof.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-59l1",
+  "dcterms:title": "Sorry: qNumberSym_classical_limit (q→1 limit)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-04T01:49:54Z",
+  "dcterms:modified": "2026-10-04T15:24:32Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-59l1--sorry-qnumbersym-classical-limit-q1-limit.md"
+  },
+  "dcterms:description": "braids-and-knots/q-casimir-classical-limit.lean: Tendsto proof for (q^n-q^{-n})/(q-q^{-1}) → n as q→1. Needs Mathlib filter calculus / L'Hopital. Provable but needs ~30 lines of real analysis.\n\n\n\n## Summary of Changes\n\nClosed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] qNumberSym_classical_limit: target file has 0 real sorry on main 2026-10-03 (comment/string-stripped scan); decl present. Check signature for a new class binder before closing"
+}

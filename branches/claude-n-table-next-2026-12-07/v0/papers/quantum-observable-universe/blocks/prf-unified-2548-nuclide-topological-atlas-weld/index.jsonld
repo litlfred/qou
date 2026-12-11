@@ -1,0 +1,17 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-unified-2548-nuclide-topological-atlas-weld",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:unified-2548-nuclide-topological-atlas-weld",
+  "kind": "proof",
+  "text": "unified-2548-nuclide-topological-atlas-weld-proof.md",
+  "provenance": "authored"
+}

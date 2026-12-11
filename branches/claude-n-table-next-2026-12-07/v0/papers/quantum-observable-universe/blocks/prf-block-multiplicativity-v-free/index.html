@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:block-multiplicativity-v-free</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-block-multiplicativity-v-free",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:block-multiplicativity-v-free",
+  "kind": "proof",
+  "title": "Proof of block-multiplicativity of per-generator $\\hat{V}$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-block-multiplicativity-v-free",
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
+    "papers/quantum-observable-universe/blocks/prop-connected-sum-multiplicativity"
+  ],
+  "text": "block-multiplicativity-v-free-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-block-multiplicativity-v-free/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:block-multiplicativity-v-free</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-block-multiplicativity-v-free</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:block-multiplicativity-v-free">en/quantum-observable-universe/#prf:block-multiplicativity-v-free</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of block-multiplicativity of per-generator <code class="language-math math-inline">\hat{V}</code>.</strong> The idea is that the <a href="../../../../../en/quantum-observable-universe/#thm:markov-trace-ring-level">Markov trace</a> sees a generator only through the single number <code class="language-math math-inline">z = \mathrm{tr}(\sigma_g)</code>, and it sees a product of words on disjoint strand windows only through the trace of each word. The first fact gives <code class="language-math math-inline">\hat V_g</code>; the second, applied once inside a block and then once per block, gives the vacuum. Throughout, <code class="language-math math-inline">R</code> is a generic commutative ring, the generators satisfy the Hecke quadratic relation <code class="language-math math-inline">\sigma_g^2 = h\,\sigma_g + 1</code> (with <code class="language-math math-inline">h = q - q^{-1}</code>), far commutativity and the braid relation, and <code class="language-math math-inline">H_m</code> denotes the subalgebra generated by <code class="language-math math-inline">\sigma_0, \ldots, \sigma_{m-1}</code>.</p>
+<p><strong>Step 1: the per-generator value.</strong> The Markov property says <code class="language-math math-inline">\mathrm{tr}(x\,\sigma_g) = z\,\mathrm{tr}(x)</code> for <code class="language-math math-inline">x \in H_g</code>. Taking <code class="language-math math-inline">x = 1</code> and using <code class="language-math math-inline">\mathrm{tr}(1) = 1</code> gives <code class="language-math math-inline">\mathrm{tr}(\sigma_g) = z</code> for every <code class="language-math math-inline">g</code>. By linearity,</p>
+<pre><code class="language-math math-display">  \hat V_g = \mathrm{tr}(\alpha_g\sigma_g + \beta_g) = \alpha_g z + \beta_g .</code></pre>
+<p>Only <code class="language-math math-inline">z</code> enters, and <code class="language-math math-inline">z</code> is one number for the whole tower. So <code class="language-math math-inline">\hat V_g</code> depends neither on <code class="language-math math-inline">g</code>, nor on the strand count <code class="language-math math-inline">3A</code>, nor on what the other blocks contain.</p>
+<p><strong>Step 2: one ascending block.</strong> Put <code class="language-math math-inline">X = W_0 = \alpha_0\sigma_0 + \beta_0</code>. It lies in <code class="language-math math-inline">H_1</code>, so the Markov property applies to <code class="language-math math-inline">X\sigma_1</code>:</p>
+<pre><code class="language-math math-display">  \mathrm{tr}(W_0W_1) = \beta_1\,\mathrm{tr}(X) + \alpha_1\,\mathrm{tr}(X\sigma_1)
+  = (\beta_1 + \alpha_1 z)\,\mathrm{tr}(X) = \hat V_0\,\hat V_1 .</code></pre>
+<p>The order matters here: the Markov property absorbs a generator only when it stands to the right of everything below it. This is why the statement asks for the ascending word.</p>
+<p><strong>Step 3: shift invariance.</strong> Block <code class="language-math math-inline">k</code> sits on generators <code class="language-math math-inline">3k, 3k+1</code>. Its trace is the same as the trace of the same word written on <code class="language-math math-inline">\sigma_0, \sigma_1</code>. To see this, let <code class="language-math math-inline">c = \sigma_{s}\sigma_{s+1}\cdots\sigma_{s+m-1}</code>. The braid relation and far commutativity give <code class="language-math math-inline">c\,\sigma_t = \sigma_{t+1}\,c</code> whenever <code class="language-math math-inline">s \le t</code> and <code class="language-math math-inline">t + 1 &#x3C; s + m</code>. So conjugating by <code class="language-math math-inline">c</code> moves a word up by one strand, and cyclicity, <code class="language-math math-inline">\mathrm{tr}(c\,w\,c^{-1}) = \mathrm{tr}(w)</code>, shows that the trace does not change. Repeating this <code class="language-math math-inline">3k</code> times brings block <code class="language-math math-inline">k</code> down to offset <code class="language-math math-inline">0</code>.</p>
+<p><strong>Step 4: disjoint blocks.</strong> The disjoint-block law says <code class="language-math math-inline">\mathrm{tr}(a\,b) = \mathrm{tr}(a)\,\mathrm{tr}(b)</code> for <code class="language-math math-inline">a \in H_m</code> and <code class="language-math math-inline">b</code> in the subalgebra generated by <code class="language-math math-inline">\sigma_t^{\pm1}</code> with <code class="language-math math-inline">t \ge m</code>. It is the algebraic form of the multiplicativity of link invariants under <a href="../../../../../en/quantum-observable-universe/#prop:connected-sum-multiplicativity">connected sum</a>. The proof rests on a structural fact about the tower: an element of <code class="language-math math-inline">H_{M+1}</code> can be written as <code class="language-math math-inline">u + \sum_i v_i\,\sigma_M\,w_i</code> with <code class="language-math math-inline">u, v_i, w_i \in H_M</code>. This follows from the three Hecke relations alone. The quadratic relation collapses <code class="language-math math-inline">\sigma_{M+1}\,u\,\sigma_{M+1} = u\,\sigma_{M+1}^2</code>, and the braid relation turns <code class="language-math math-inline">\sigma_{M+1}\sigma_M\sigma_{M+1}</code> into <code class="language-math math-inline">\sigma_M\sigma_{M+1}\sigma_M</code>. Given this decomposition, every generator of <code class="language-math math-inline">b</code> can be peeled off by the two-sided Markov property <code class="language-math math-inline">\mathrm{tr}(x\,\sigma_m\,y) = z\,\mathrm{tr}(xy)</code> for <code class="language-math math-inline">x, y \in H_m</code>. That property is itself a consequence of the one-sided one, because cyclicity gives <code class="language-math math-inline">\mathrm{tr}(x\sigma_m y) = \mathrm{tr}((yx)\sigma_m)</code> and <code class="language-math math-inline">yx \in H_m</code>.</p>
+<p>Blocks <code class="language-math math-inline">0, \ldots, k-1</code> multiply to an element of <code class="language-math math-inline">H_{3k}</code>, and block <code class="language-math math-inline">k</code> lies in the subalgebra generated by the <code class="language-math math-inline">\sigma_t</code> with <code class="language-math math-inline">t \ge 3k</code>. Induction on the number of blocks therefore gives</p>
+<pre><code class="language-math math-display">  \mathrm{tr}\bigl(\mathcal B_K^{\mathrm{vac}}\bigr) = \prod_{k} \mathrm{tr}(\text{block } k) .</code></pre>
+<p>By Step 3, each factor equals the trace of its word read at offset <code class="language-math math-inline">0</code>. By Step 2, that trace is <code class="language-math math-inline">v_p = \hat V^p_0\hat V^p_1</code> for a proton block and <code class="language-math math-inline">v_n = \hat V^n_0\hat V^n_1</code> for a neutron block. Collecting the factors gives <code class="language-math math-inline">v_p^Z v_n^N</code>, whatever the arrangement of the blocks.</p>
+<p><strong>The scope examples.</strong> Steps 3 and 4 never look inside a block, so for an interleaved block word <code class="language-math math-inline">w</code> they still give <code class="language-math math-inline">\mathrm{tr}(w_p)^Z\,\mathrm{tr}(w_n)^N</code>. Only Step 2 needs the ascending order. The first example in the scope note shows what is lost without it. The braid relation gives <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0\sigma_1 = \sigma_1\sigma_0\sigma_1^2</code>, and cyclicity then gives <code class="language-math math-inline">\mathrm{tr}(\sigma_0\sigma_1^3)</code>. Since <code class="language-math math-inline">\sigma_1^3 = (h^2+1)\sigma_1 + h</code>, Step 2 gives <code class="language-math math-inline">(h^2+1)z^2 + hz</code>. The grouped word <code class="language-math math-inline">\sigma_0^2\sigma_1^2 = (1 + h\sigma_0)(1 + h\sigma_1)</code> has trace <code class="language-math math-inline">(1+hz)^2</code>. The difference is <code class="language-math math-inline">z^2 - hz - 1</code>. At <code class="language-math math-inline">z = q^3/(q^2+1)</code>, multiplying by <code class="language-math math-inline">(q^2+1)^2</code> gives <code class="language-math math-inline">q^6 - (q^6 - q^2) - (q^2+1)^2 = -(q^4+q^2+1)</code>. For the six-letter core, <code class="language-math math-inline">\sigma_1^{-1} = \sigma_1 - h</code> and the same reductions give</p>
+<pre><code class="language-math math-display">  \mathrm{tr}\bigl((\sigma_0\sigma_1^{-1})^3\bigr) = h^4z^2 - h^5z - h^4 + 1,
+  \qquad
+  \mathrm{tr}(\sigma_0^3\sigma_1^{-3}) = \bigl(h + (h^2+1)z\bigr)\bigl((h^2+1)z - h^3 - 2h\bigr),</code></pre>
+<p>and expanding the difference gives <code class="language-math math-inline">-(2h^2+1)(z^2 - hz - 1)</code>. ∎</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/block-multiplicativity-v-free-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/block-multiplicativity-v-free-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:block-multiplicativity-v-free</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of block-multiplicativity of per-generator $\hat{V}$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-block-multiplicativity-v-free</li><li>papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level</li><li>papers/quantum-observable-universe/blocks/prop-connected-sum-multiplicativity</li></ul></dd>
+<dt>text</dt><dd>block-multiplicativity-v-free-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

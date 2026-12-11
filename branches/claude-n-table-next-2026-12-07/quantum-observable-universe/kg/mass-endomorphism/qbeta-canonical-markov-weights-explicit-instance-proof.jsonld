@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-qbeta-canonical-markov-weights-explicit-instance",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:qbeta-canonical-markov-weights-explicit-instance",
+  "kind": "proof",
+  "title": "Proof of Explicit $\\sqrt q$-bearing instance of $\\mathbf{CanonicalMarkovWeightsH3}$ (class is inhabitable)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-qbeta-canonical-markov-weights-explicit-instance"
+  ],
+  "text": "qbeta-canonical-markov-weights-explicit-instance-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-colour-relabel-singlet",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:colour-relabel-singlet",
+  "kind": "proposition",
+  "title": "Swapping two colours preserves the quantum singlet only at q squared equal to one",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-colour-singlet-flavour-generator"
+  ],
+  "tags": [
+    "colour",
+    "quantum-group",
+    "braid-group"
+  ],
+  "leanRef": "qou:QOU.Braiding.ColourRelabel.swap01_eps_proportional_iff",
+  "text": "colour-relabel-singlet.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,51 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/"
+  },
+  "@id": "https://litlfred.github.io/qou/branches/claude-n-table-next-2026-12-07/en/cat-harness/harness/folio-assistant-core/",
+  "url": "https://litlfred.github.io/qou/branches/claude-n-table-next-2026-12-07/en/cat-harness/harness/folio-assistant-core/",
+  "@type": "WebPage",
+  "name": "Folio Assistant Core on Quantum Observable Universe",
+  "about": {
+    "@id": "https://litlfred.github.io/folio-assistant-core/",
+    "@type": "SoftwareSourceCode",
+    "identifier": "folio-assistant-core",
+    "name": "Folio Assistant Core",
+    "description": "What a folio IS — the content-object model, the block kinds, the adapters, and the `folio` graph typology itself.",
+    "version": "0.1.0",
+    "codeRepository": "https://github.com/litlfred/folio-assistant-core",
+    "isBasedOn": [
+      {
+        "@id": "https://litlfred.github.io/cat-harness/"
+      },
+      {
+        "identifier": "cat-harness-tools"
+      }
+    ],
+    "additionalProperty": {
+      "@type": "PropertyValue",
+      "name": "pinnedCommit",
+      "value": "7b40fdc2d98dc18faf2f610c0ab9c8b8af7258da"
+    },
+    "keywords": [
+      "document"
+    ],
+    "subjectOf": {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/folio-assistant-core.jsonld",
+      "@type": "Dataset",
+      "name": "Folio Assistant Core knowledge graph",
+      "encodingFormat": "application/ld+json"
+    }
+  },
+  "isPartOf": {
+    "@id": "https://litlfred.github.io/qou/branches/claude-n-table-next-2026-12-07/",
+    "name": "Quantum Observable Universe"
+  },
+  "significantLink": [
+    "https://litlfred.github.io/folio-assistant/folio-assistant-core/folio-assistant-core.jsonld",
+    "https://litlfred.github.io/folio-assistant/folio-assistant-core/",
+    "https://github.com/litlfred/folio-assistant-core/tree/7b40fdc2d98dc18faf2f610c0ab9c8b8af7258da",
+    "https://github.com/litlfred/folio-assistant-core/blob/7b40fdc2d98dc18faf2f610c0ab9c8b8af7258da/README.md",
+    "https://github.com/litlfred/folio-assistant-core/blob/7b40fdc2d98dc18faf2f610c0ab9c8b8af7258da/AGENTS.md"
+  ]
+}

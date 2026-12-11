@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8a1h",
+  "dcterms:title": "PR #3948 WIP (blocked): octonion rank6 finrank su3=8 — unverified, stacked on #3860",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T23:14:01Z",
+  "dcterms:modified": "2026-07-25T02:10:12Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-w1z0/",
+    "dcterms:identifier": "qou-w1z0",
+    "dcterms:title": "Session: stalled-PR triage (4012/4009/4010/4006/3948/3683/3671) + follow-up work beans"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8a1h--pr-3948-wip-blocked-octonion-rank6-finrank-su38-un.md"
+  },
+  "dcterms:description": "Base is claude/octonion-su3-stabilizer-lean-2026-07-17 (#3860), NOT main. Explicitly NOT machine-verified — build was in flight; lemma names unconfirmed. Blocked on: (a) #3860 merging, (b) compiler-confirming basisOfLinearIndependentOfCardEqFinrank / Submodule.map_span / Set.range_comp, (c) finishing finrank(range)=6 → su3=8. Math certified by merged probe #3856. Resume once oleans restored."
+}

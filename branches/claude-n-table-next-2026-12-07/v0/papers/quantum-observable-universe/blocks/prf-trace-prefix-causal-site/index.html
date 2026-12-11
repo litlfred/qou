@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:trace-prefix-causal-site</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-trace-prefix-causal-site",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:trace-prefix-causal-site",
+  "kind": "proof",
+  "title": "Proof that prefixes of traces form a causal site",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-trace-prefix-causal-site"
+  ],
+  "cites": [
+    "references/cartier-foata1969",
+    "references/diekert1990",
+    "references/diekert-rozenberg1995",
+    "references/birkhoff1937",
+    "references/nielsen-plotkin-winskel1981"
+  ],
+  "text": "trace-prefix-causal-site-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-trace-prefix-causal-site/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:trace-prefix-causal-site</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-trace-prefix-causal-site</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:trace-prefix-causal-site">en/quantum-observable-universe/#prf:trace-prefix-causal-site</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that prefixes of traces form a causal site.</strong> The idea is that a trace is a finite partial order of events, and its prefixes are the down-closed sets of events. Down-closed sets form a distributive lattice, and distributivity is exactly what lets a covering family be cut down to any smaller prefix. That gives the topology. The sheaf condition then reduces to two pieces at a time, because the overlap of one new piece with a join of old pieces is itself a join of smaller overlaps, and the old pieces already glue there.</p>
+<p><em>Part 1 (cited).</em> Cancellativity on both sides is the basic combinatorics of partially commutative monoids <span class="cite" data-keys="cartier-foata1969 diekert1990">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/cartier-foata1969/">Cartier and Foata 1969</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/diekert1990/">Diekert 1990</a>]</span>. The length of a trace is a homomorphism to <code class="language-math math-inline">(\mathbb{N}, +)</code>, so <code class="language-math math-inline">uv = 1</code> forces <code class="language-math math-inline">u = v = 1</code>. The prefix relation is reflexive (<code class="language-math math-inline">v = 1</code>) and transitive. It is antisymmetric: if <code class="language-math math-inline">uv = w</code> and <code class="language-math math-inline">wv' = u</code>, then <code class="language-math math-inline">uvv' = u</code>, so <code class="language-math math-inline">vv' = 1</code> by left cancellation, hence <code class="language-math math-inline">v = 1</code>. Greatest common prefixes exist in every trace monoid <span class="cite" data-keys="diekert1990 diekert-rozenberg1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/diekert1990/">Diekert 1990</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/diekert-rozenberg1995/">Diekert and Rozenberg 1995</a>]</span>.</p>
+<p><em>Part 2 (cited).</em> A trace <code class="language-math math-inline">w</code> is determined by its dependence poset, and its prefixes correspond exactly to the order ideals of that poset: a prefix is a set of occurrences closed under "must happen before" <span class="cite" data-keys="diekert-rozenberg1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/diekert-rozenberg1995/">Diekert and Rozenberg 1995</a>]</span>. This is the configuration lattice of a conflict-free event structure <span class="cite" data-keys="nielsen-plotkin-winskel1981">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/nielsen-plotkin-winskel1981/">Nielsen et al. 1981</a>]</span>. The order ideals of a finite poset, under intersection and union, form a finite distributive lattice, and by Birkhoff's representation theorem every finite distributive lattice arises this way <span class="cite" data-keys="birkhoff1937">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/birkhoff1937/">Birkhoff 1937</a>]</span>. Intersection of ideals is the greatest common prefix, and union is the join in <code class="language-math math-inline">\downarrow w</code>.</p>
+<p>Two facts about these lattices are used below. First, for <code class="language-math math-inline">v \leq w</code>, the set <code class="language-math math-inline">\downarrow v</code> is a down-closed subset of <code class="language-math math-inline">\downarrow w</code>. A join in <code class="language-math math-inline">\downarrow w</code> of prefixes of <code class="language-math math-inline">v</code> is the union of ideals inside the ideal of <code class="language-math math-inline">v</code>, so it is again a prefix of <code class="language-math math-inline">v</code>. Joins computed in <code class="language-math math-inline">\downarrow v</code> therefore agree with those computed in <code class="language-math math-inline">\downarrow w</code>, and meets are greatest common prefixes in both. So "<code class="language-math math-inline">\bigvee u_i = w</code>" means the same thing in every <code class="language-math math-inline">\downarrow w'</code> that contains the <code class="language-math math-inline">u_i</code> and <code class="language-math math-inline">w</code>. Second, all the arguments below take place inside a single <code class="language-math math-inline">\downarrow w</code>. The Lean core works in an arbitrary distributive lattice with a least element and applies to each <code class="language-math math-inline">\downarrow w</code>.</p>
+<p><em>Part 3: the three axioms.</em> A sieve on <code class="language-math math-inline">w</code> lies inside the distributive lattice <code class="language-math math-inline">\downarrow w</code>, so it is enough to check the axioms there.</p>
+<ul>
+<li><em>Maximal sieve.</em> All of <code class="language-math math-inline">\downarrow w</code> contains <code class="language-math math-inline">w</code>, and the one-element family <code class="language-math math-inline">\{w\}</code> has join <code class="language-math math-inline">w</code> (<code>covers_top</code>).</li>
+<li><em>Stability under pullback.</em> Let <code class="language-math math-inline">S</code> contain <code class="language-math math-inline">u_1, \dots, u_p</code> with <code class="language-math math-inline">\bigvee u_i = w</code>, and let <code class="language-math math-inline">v \leq w</code>. The pulled-back sieve is <code class="language-math math-inline">S \cap \downarrow v</code>. It contains each <code class="language-math math-inline">u_i \wedge v</code>, since <code class="language-math math-inline">S</code> is down-closed. Distributivity gives
+<pre><code class="language-math math-display">\bigvee_i (u_i \wedge v) = \Big(\bigvee_i u_i\Big) \wedge v = w \wedge v = v,</code></pre>
+so the pullback covers <code class="language-math math-inline">v</code> (<code>covers_pullback</code>). This is the only place distributivity enters the topology. Without it the meets of a cover need not cover; the remark below gives an example.</li>
+<li><em>Local character.</em> Let <code class="language-math math-inline">S</code> cover <code class="language-math math-inline">w</code> through <code class="language-math math-inline">u_1, \dots, u_p</code>, and let <code class="language-math math-inline">R</code> be a sieve whose pullback to each <code class="language-math math-inline">u_i</code> covers <code class="language-math math-inline">u_i</code>, through finitely many <code class="language-math math-inline">u_{i1}, \dots, u_{iq_i} \in R</code> with join <code class="language-math math-inline">u_i</code>. All the <code class="language-math math-inline">u_{ij}</code> together are finitely many members of <code class="language-math math-inline">R</code>, and their join is <code class="language-math math-inline">\bigvee_i u_i = w</code>. So <code class="language-math math-inline">R</code> covers <code class="language-math math-inline">w</code> (<code>covers_trans</code>; the Lean proof collects the families by induction on the cover, with no choice of witnesses).</li>
+</ul>
+<p>For <code class="language-math math-inline">w = 1</code> the empty family has join <code class="language-math math-inline">1</code>, the least element, so the empty sieve covers <code class="language-math math-inline">1</code>.</p>
+<p><em>Part 4: the sheaf condition.</em> Since <code class="language-math math-inline">\mathcal{B}_+</code> is a poset, a matching family for a sieve generated by <code class="language-math math-inline">u_1, \dots, u_p</code> is the same as a choice of <code class="language-math math-inline">x_i \in F(u_i)</code> that agree on every overlap, <code class="language-math math-inline">x_i|_{u_i \wedge u_j} = x_j|_{u_i \wedge u_j}</code>. Any common lower bound of <code class="language-math math-inline">u_i</code> and <code class="language-math math-inline">u_j</code> factors through <code class="language-math math-inline">u_i \wedge u_j</code>.</p>
+<p><em>Finite families suffice.</em> Suppose <code class="language-math math-inline">F</code> glues uniquely along every finite family with join <code class="language-math math-inline">w</code>, and let <code class="language-math math-inline">S</code> cover <code class="language-math math-inline">w</code> through <code class="language-math math-inline">u_1, \dots, u_p</code>. A matching family <code class="language-math math-inline">(s_v)_{v \in S}</code> restricts to a compatible family on the <code class="language-math math-inline">u_i</code>, which glues to a unique <code class="language-math math-inline">x \in F(w)</code>. For any <code class="language-math math-inline">v \in S</code>, the traces <code class="language-math math-inline">v \wedge u_i</code> lie in <code class="language-math math-inline">S</code> and have join <code class="language-math math-inline">v</code> (pullback stability). Both <code class="language-math math-inline">x|_v</code> and <code class="language-math math-inline">s_v</code> restrict to <code class="language-math math-inline">s_{v \wedge u_i}</code> on each of them. By uniqueness of gluing on <code class="language-math math-inline">v</code> they are equal. So <code class="language-math math-inline">F</code> is a sheaf. The converse is immediate, because a finite family with join <code class="language-math math-inline">w</code> generates a covering sieve.</p>
+<p><em>Necessity.</em> The empty family covers <code class="language-math math-inline">1</code>, and the empty family has exactly one matching family. Unique gluing for it says <code class="language-math math-inline">F(1)</code> has exactly one element. For two prefixes <code class="language-math math-inline">u_1, u_2</code> of a common <code class="language-math math-inline">w</code>, the family <code class="language-math math-inline">\{u_1, u_2\}</code> covers <code class="language-math math-inline">u_1 \vee u_2</code>, and gluing for it is the stated bijection (<code>uniqueInitial_of_isJoinSheaf</code>, <code>binaryGluing_of_isJoinSheaf</code>).</p>
+<p><em>Sufficiency, by induction on the number <code class="language-math math-inline">p</code> of pieces.</em> Assume <code class="language-math math-inline">F(1)</code> is a point and binary gluing holds. We show that for every <code class="language-math math-inline">p</code>, every trace <code class="language-math math-inline">w</code> and every compatible family on <code class="language-math math-inline">u_1, \dots, u_p</code> with <code class="language-math math-inline">\bigvee u_i = w</code> there is exactly one amalgamation in <code class="language-math math-inline">F(w)</code>.</p>
+<ul>
+<li><code class="language-math math-inline">p = 0</code>: then <code class="language-math math-inline">w = 1</code>, and the unique element of <code class="language-math math-inline">F(1)</code> is the unique amalgamation of the empty family.</li>
+<li><code class="language-math math-inline">p \geq 1</code>: put <code class="language-math math-inline">a = u_1 \vee \dots \vee u_{p-1}</code> and <code class="language-math math-inline">b = u_p</code>, so <code class="language-math math-inline">w = a \vee b</code>. By the induction hypothesis the first <code class="language-math math-inline">p - 1</code> sections glue to a unique <code class="language-math math-inline">x_a \in F(a)</code>. To glue <code class="language-math math-inline">x_a</code> with <code class="language-math math-inline">x_p</code> by binary gluing, they must agree on <code class="language-math math-inline">a \wedge b</code>. Distributivity gives
+<pre><code class="language-math math-display">a \wedge u_p = \bigvee_{i &#x3C; p} (u_i \wedge u_p),</code></pre>
+a join of <code class="language-math math-inline">p - 1</code> pieces. On each piece <code class="language-math math-inline">u_i \wedge u_p</code>, <code class="language-math math-inline">x_a</code> restricts to <code class="language-math math-inline">x_i</code> and then to <code class="language-math math-inline">x_i|_{u_i \wedge u_p}</code>, which equals <code class="language-math math-inline">x_p|_{u_i \wedge u_p}</code> by compatibility. The two sections <code class="language-math math-inline">x_a|_{a \wedge b}</code> and <code class="language-math math-inline">x_p|_{a \wedge b}</code> therefore have the same restrictions to a cover of <code class="language-math math-inline">a \wedge b</code> by <code class="language-math math-inline">p - 1</code> pieces. By the uniqueness half of the induction hypothesis, applied at <code class="language-math math-inline">a \wedge b</code>, they are equal. Binary gluing now gives a unique <code class="language-math math-inline">y \in F(w)</code> restricting to <code class="language-math math-inline">x_a</code> and <code class="language-math math-inline">x_p</code>. It restricts to every <code class="language-math math-inline">x_i</code>, through <code class="language-math math-inline">x_a</code>. Any other amalgamation <code class="language-math math-inline">z</code> restricts on <code class="language-math math-inline">a</code> to an amalgamation of the first <code class="language-math math-inline">p - 1</code> sections, so <code class="language-math math-inline">z|_a = x_a</code> by uniqueness at <code class="language-math math-inline">a</code>. Binary uniqueness then gives <code class="language-math math-inline">z = y</code>.</li>
+</ul>
+<p>The induction uses the hypothesis twice: at the join <code class="language-math math-inline">a</code> of the old pieces, and at their overlap <code class="language-math math-inline">a \wedge u_p</code> with the new one. This is why binary gluing is needed for all pairs of prefixes, not only for single letters. The overlap <code class="language-math math-inline">a \wedge u_p</code> is in general not a letter. The Lean statement <code>isJoinSheaf_iff</code> proves this equivalence for presheaves of types on any distributive lattice with a least element. Its induction runs over finite index sets and adds one piece at a time, using the same distributive identity <code>Finset.sup_inf_distrib_left</code>. Applied to <code class="language-math math-inline">\downarrow w</code>, with Part 2 supplying the lattice, it gives Part 4. The unique initial state is the case <code class="language-math math-inline">p = 0</code>. <code class="language-math math-inline">\blacksquare</code></p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/trace-prefix-causal-site-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/trace-prefix-causal-site-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:trace-prefix-causal-site</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that prefixes of traces form a causal site</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-trace-prefix-causal-site</dd>
+<dt>cites</dt><dd><ul><li>references/cartier-foata1969</li><li>references/diekert1990</li><li>references/diekert-rozenberg1995</li><li>references/birkhoff1937</li><li>references/nielsen-plotkin-winskel1981</li></ul></dd>
+<dt>text</dt><dd>trace-prefix-causal-site-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

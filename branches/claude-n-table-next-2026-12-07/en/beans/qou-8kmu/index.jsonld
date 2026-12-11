@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8kmu",
+  "dcterms:title": "T3c: audit every SU(3) claim in the corpus for what it acts on",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-03T23:54:32Z",
+  "dcterms:modified": "2026-08-04T10:09:39Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8kmu--t3c-audit-every-su3-claim-in-the-corpus-for-what-i.md"
+  },
+  "dcterms:description": "Homonym failure mode hit TWICE in one session on the same symbol: (i) 1803.04009's SU(3) is an accidental flavour symmetry of a 3d N=2 SCFT from the 6d A_1 theory; (ii) prop:shell-schur-weyl-self-duality's SU(3) is ELLIOTT's SU(3) (nuclear shell model, 3 spatial oscillator directions), not u/d/s flavour. Sweep the corpus and require every SU(3) mention to state what it acts on."
+}

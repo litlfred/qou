@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:mass-table-z1-20</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-mass-table-z1-20",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:mass-table-z1-20",
+  "kind": "remark",
+  "title": "Predicted vs observed masses, $Z = 1$--$20$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-kashaev-volume-density",
+    "papers/quantum-observable-universe/blocks/rem-wedderburn-functional-atomic-reading"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/rem-wedderburn-functional-atomic-reading",
+  "text": "mass-table-z1-20.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-mass-table-z1-20/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:mass-table-z1-20</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-mass-table-z1-20</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:mass-table-z1-20">en/quantum-observable-universe/#rem:mass-table-z1-20</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Predicted vs observed masses, <code class="language-math math-inline">Z = 1</code>--<code class="language-math math-inline">20</code>.</strong></p>
+<h3>Computation path (algebraic)</h3>
+<p>Each row is produced by purely algebraic steps, under the Kashaev
+volume--density reading
+(<a href="../../../../../en/quantum-observable-universe/#rem:kashaev-volume-density">Kashaev volume--density</a>):</p>
+<ol>
+<li><em>Extract the braid <code class="language-math math-inline">\beta_{Z, N}</code></em> from the knot--particle dictionary
+(independent of <code class="language-math math-inline">q</code>).</li>
+<li><em>Compute three Laurent polynomials</em>
+<code class="language-math math-inline">\mathrm{Vol}_{q}^{(i)}(\beta_{Z, N}) \in \mathbb{Z}[q^{1/2},
+q^{-1/2}]</code>, <code class="language-math math-inline">i = 1, 2, 3</code>, via the Markov trace product
+(<a href="../../../../../en/quantum-observable-universe/#thm:markov-trace-product">Markov trace product</a>) on the
+transfer-matrix chain at each Wedderburn branch
+(<a href="../../../../../en/quantum-observable-universe/#def:algebraic-quantum-volume">algebraic quantum volume</a>).</li>
+<li><em>Evaluate at</em> <code class="language-math math-inline">q = q_{0}</code> <em>and take</em> <code class="language-math math-inline">\ln\lvert\cdot\rvert</code>.</li>
+</ol>
+<p>The prediction column is the substitution of step 3 into the
+three-invariant atomic mass
+(<a href="../../../../../en/quantum-observable-universe/#rem:wedderburn-functional-atomic-reading">Wedderburn functional read as an atomic mass</a>).  No
+continuous integration, no dilogarithm evaluation; the dependence on
+<code class="language-math math-inline">q_{0}</code> is confined to step 3 alone.</p>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:mass-table-z1-20-table-data">Table</a>.</p>
+<p>The row values tabulated here evaluate the
+formula above at the proton-pin <code class="language-math math-inline">q_{0}</code> with zero fitted parameters: the
+three coefficients are fixed by <code class="language-math math-inline">m_{e}</code>, Catalan's constant and <code class="language-math math-inline">q_{0}</code>
+through the formula's own definitions.</p>
+<p>These values supersede an earlier table computed with a third coefficient
+of <code class="language-math math-inline">0.0499</code> in place of <code class="language-math math-inline">h_{\mathrm{A}}^{2}</code>. That coefficient has no
+algebraic derivation, and it is inconsistent with the same table's
+second coefficient: since
+<code class="language-math math-inline">[3]_{q} - 3 = q^{2} - 2 + q^{-2} = h_{\mathrm{A}}^{2}</code>, the two are locked
+as <code class="language-math math-inline">-2[3]_{q} = -6 - 2h_{\mathrm{A}}^{2}</code>, and the recorded
+<code class="language-math math-inline">-2[3]_{q} = -6.087415</code> agrees with <code class="language-math math-inline">h_{\mathrm{A}}^{2} = 0.0437</code>, not with
+<code class="language-math math-inline">0.0499</code>. Every row moved, by at most <code class="language-math math-inline">1.206\;\mathrm{MeV}</code>; agreement with
+AME2020 <span class="cite" data-keys="ame2020">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span> is materially unchanged (mean <code class="language-math math-inline">0.075\%</code>, max <code class="language-math math-inline">0.191\%</code>, against
+<code class="language-math math-inline">0.074\%</code> and <code class="language-math math-inline">0.192\%</code>), because <code class="language-math math-inline">\Phi_{3}</code> enters roughly fifty times more
+weakly than <code class="language-math math-inline">\Phi_{1}</code>. The correction is one of provenance, not of fit.</p>
+<h3>Two-row Markov parameter, and what it costs</h3>
+<p>The table above is evaluated at the canonical two-row Markov parameter
+<code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code>, which is fixed structurally by Temperley–Lieb factorisation rather than fitted to composite nuclear masses.</p>
+<p><strong>Agreement with AME2020.</strong> Across <code class="language-math math-inline">Z = 1..20</code>, the mean relative discrepancy
+<code class="language-math math-inline">\lvert\Delta\rvert/\mathfrak{m}</code> is <code class="language-math math-inline">0.1827\%</code> and
+the maximum is <code class="language-math math-inline">0.3214\%</code> (compared with <code class="language-math math-inline">0.1787\%</code> mean before replacing legacy recorded nucleon base masses with CODATA 2022 <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span> values, and <code class="language-math math-inline">0.0746\%</code> mean / <code class="language-math math-inline">0.1909\%</code> maximum on an earlier baseline evaluated at the half-argument weight <code class="language-math math-inline">\sqrt{q}/(q+1)</code>). Replacing the legacy recorded nucleon base masses with the exact CODATA values makes agreement slightly <strong>worse</strong> (<code class="language-math math-inline">0.1787\% \to 0.1827\%</code>), indicating that the earlier input offset had absorbed a small part of the residual.</p>
+<h3>What is derived, and what is not</h3>
+<p>The invariants <code class="language-math math-inline">\Phi_{2}</code> and <code class="language-math math-inline">\Phi_{3}</code> are derived directly from the strand content and the per-crossing
+values,</p>
+<pre><code class="language-math math-display">  \Phi_{2} = Z N \ln\left(1 + h_{\mathrm{A}}^{2}/4\right),
+  \qquad
+  \Phi_{3} = -\left(2Z + N(N-1)\right)\ln q ,</code></pre>
+<p>and neither involves the Markov
+parameter <code class="language-math math-inline">z</code>. Both reproduce all nineteen
+non-hydrogen values of the benchmark table identically, and the per-crossing
+determinants and ratios they rest on are proved.</p>
+<p>The invariant <code class="language-math math-inline">\Phi_{1}</code> is the only one that depends on <code class="language-math math-inline">z</code>, and it is computed directly from the transfer-matrix Markov trace at <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code>.</p>
+<p><strong>Scope boundary.</strong> The ground-state ordering minimises <code class="language-math math-inline">\Phi_{1}</code>
+over arrangements, which grows exponentially in <code class="language-math math-inline">A</code>; the search is exhaustive
+where feasible (five nuclides, where the minimum is global) and local-search
+beyond, cross-checked against exhaustive search wherever exhaustive
+search terminates, with CODATA constituent nucleon masses fixing the rest-mass baseline.</p>
+<p>Across <code class="language-math math-inline">2{,}542</code> measured nuclides, the zero-fit one-dimensional Hecke-chain mass table reproduces nuclear rest masses to <code class="language-math math-inline">\approx 0.57\%</code> on average from constituent <code class="language-math math-inline">(m_{\mathfrak{p}}, m_{\mathfrak{n}})</code> while under-predicting nuclear binding across <code class="language-math math-inline">A \ge 5</code> by <code class="language-math math-inline">\approx 69\%</code>. By contrast, hyperbolic-census knot assignments on light nuclei and phenomenological <code class="language-math math-inline">\alpha</code>-cluster rules (<code class="language-math math-inline">+5</code>–<code class="language-math math-inline">20\%</code> on <code class="language-math math-inline">A \ge 4</code>, e.g. <code class="language-math math-inline">{}^{40}\mathrm{Ca}</code> at <code class="language-math math-inline">+19.5\%</code>) select carrier links against target bindings and do not satisfy the zero-fit calibration discipline; a derived canonical binding table across <code class="language-math math-inline">A \ge 5</code> requires closing the three-dimensional cluster and shell saturation problem without census selection.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/mass-table-z1-20.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/mass-table-z1-20.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:mass-table-z1-20</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Predicted vs observed masses, $Z = 1$--$20$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-kashaev-volume-density</li><li>papers/quantum-observable-universe/blocks/rem-wedderburn-functional-atomic-reading</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/rem-wedderburn-functional-atomic-reading</dd>
+<dt>text</dt><dd>mass-table-z1-20.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

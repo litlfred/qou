@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:skein-shell-correction</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-skein-shell-correction",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:skein-shell-correction",
+  "kind": "remark",
+  "title": "Shell corrections from Skein polynomial factorization of the multi-nucleon link",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-elliptic-stability-locus"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-skein-binding-lagrangian",
+  "tags": [
+    "shell-correction",
+    "skein-polynomial",
+    "factorization",
+    "stability-pairs",
+    "closed-sublink",
+    "binding-energy"
+  ],
+  "leanRef": "qou:QOU.SkeinShellCorrection.SkeinShellCorrection",
+  "text": "skein-shell-correction.md",
+  "leanSource": "skein-shell-correction.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-skein-shell-correction/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:skein-shell-correction</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-skein-shell-correction</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:skein-shell-correction">en/quantum-observable-universe/#rem:skein-shell-correction</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Shell corrections from Skein polynomial factorization of the multi-nucleon link.</strong> The Skein binding Lagrangian (<a href="../../../../../en/quantum-observable-universe/#def:skein-binding-lagrangian">Skein binding Lagrangian</a>) derives the smooth, liquid-drop nuclear binding energy directly from the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-action">categorical action</a>. This derivation predicts that <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a> excess grows with <code class="language-math math-inline">p</code>. However, it misses the shell structure. Nuclei exhibit anomalously high binding at the stability pairs <code class="language-math math-inline">\{2, 8, 20, 28, 50, 82, 126\}</code>. Shell corrections demand a discrete term in the binding energy. This escapes the smooth continuous formula.</p>
+<p><strong>The gap in the derivation.</strong></p>
+<p>The chain from the R-matrix to nuclear binding proceeds as:</p>
+<pre><code class="language-math math-display">  \mathcal{R} \xrightarrow{\text{Yang--Baxter}}
+  \check{R} \xrightarrow{\text{crossing asymmetry}}
+  \mathfrak{E}_{\mathrm{cross}} \xrightarrow{\text{Skein binding}}
+  \mathcal{L}_{\mathrm{bind}} \xrightarrow{\partial/\partial p}
+  p^*(A).</code></pre>
+<p>The final beta-stability step yields the smooth curve. The missing step is a discrete correction <code class="language-math math-inline">\delta E_{\mathrm{shell}}(p, n)</code>. This is nonzero only when the multi-nucleon link <code class="language-math math-inline">\mathcal{N}(Z, N)</code> (<a href="../../../../../en/quantum-observable-universe/#def:stable-nucleus">stable nucleus</a>) possesses a specific topological structure.</p>
+<p><strong>Conjecture: shell correction from closed sub-links.</strong></p>
+<p><em>Let <code class="language-math math-inline">\mathcal{N}(Z, N) = Z\mathfrak{p} \oplus N\mathfrak{n}</code> be a multi-nucleon link. The Skein polynomial <code class="language-math math-inline">J_{\mathcal{N}}(q)</code> factors into a product of Skein polynomials of closed sub-links at specific <code class="language-math math-inline">(p, n)</code> values. The shell correction is:</em></p>
+<pre><code class="language-math math-display">  \delta E_{\mathrm{shell}}(p, n)
+  = 
+  -\lambda_{\mathrm{shell}} \cdot
+  \sum_{\text{closed sub-links } L_i \subset \mathcal{N}}
+  \frac{|J_{L_i}(q)|}{|J_{\mathcal{N}}(q)|}.</code></pre>
+<p><em>The sum runs over maximal closed unlinked sub-links <code class="language-math math-inline">L_i</code> of <code class="language-math math-inline">\mathcal{N}</code>. The shell energy scale is <code class="language-math math-inline">\lambda_{\mathrm{shell}}</code>.</em></p>
+<p><strong>Closed sub-links of <code class="language-math math-inline">\mathcal{N}(Z, N)</code>.</strong></p>
+<p>A closed sub-link of <code class="language-math math-inline">\mathcal{N}(Z, N)</code> is a subset <code class="language-math math-inline">S \subset \{1, \ldots, p+n\}</code> of nucleons satisfying two conditions:</p>
+<ol>
+<li>The restriction <code class="language-math math-inline">\mathcal{N}|_S</code> of the Hopf link to <code class="language-math math-inline">S</code> forms a split link. It can be isotoped into a ball disjoint from all remaining nucleons.</li>
+<li>The Skein polynomial of <code class="language-math math-inline">\mathcal{N}|_S</code> divides <code class="language-math math-inline">J_{\mathcal{N}}</code>. Then <code class="language-math math-inline">J_{\mathcal{N}} = J_{\mathcal{N}|_S} \cdot J_{\mathcal{N}|_{S^c}} \cdot (\text{linking factor})</code>.</li>
+</ol>
+<p>When these hold, the link factorizes. The nucleons in <code class="language-math math-inline">S</code> form an internally bound cluster. They contribute extra binding energy beyond the liquid-drop prediction.</p>
+<p><strong>Predicted factorizations.</strong></p>
+<p>For the Descartes universe (<code class="language-math math-inline">\chi = -6</code>), the predicted factorizations are:</p>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:skein-shell-correction-table-data">Table</a>.</p>
+<p>The <code class="language-math math-inline">\alpha</code> particle <code class="language-math math-inline">\mathcal{N}(2,2)</code> acts as the fundamental closed sub-link. Its Skein polynomial factorizes completely. Stability pair nuclei are precisely those where the maximum possible number of <code class="language-math math-inline">\alpha</code> clusters form. They saturate all available Hopf junctions.</p>
+<p><strong>The <code class="language-math math-inline">\alpha</code>-cluster hypothesis.</strong></p>
+<p>The closed sub-link structure predicts the shell correction is largest when <code class="language-math math-inline">(p, n)</code> admits the exact factorization:</p>
+<pre><code class="language-math math-display">  \mathcal{N}(Z, N) = 
+  k \times \mathcal{N}(2, 2)  \oplus 
+  (p - 2k)\mathfrak{p}  \oplus 
+  (n - 2k)\mathfrak{n},</code></pre>
+<p>where <code class="language-math math-inline">k = \min(\lfloor p/2 \rfloor, \lfloor n/2 \rfloor)</code>. The shell energy becomes:</p>
+<pre><code class="language-math math-display">  \delta E_{\mathrm{shell}}
+  = 
+  -\lambda_{\mathrm{shell}} \cdot k
+  = 
+  -\lambda_{\mathrm{shell}} \cdot
+  \min\!\left(\left\lfloor \frac{p}{2} \right\rfloor,
+  \left\lfloor \frac{n}{2} \right\rfloor\right).</code></pre>
+<p>This quantity is maximised when both <code class="language-math math-inline">p</code> and <code class="language-math math-inline">n</code> are even. Even-even nuclei host the most <code class="language-math math-inline">\alpha</code> clusters. It is locally maximised at the stability pairs, where the factorization is complete.</p>
+<p><strong>Remaining obligations.</strong></p>
+<ol>
+<li><strong>Skein factorization</strong>: It remains to prove that the Skein polynomial <code class="language-math math-inline">J_{\mathcal{N}(Z, N)}(q)</code> factors when <code class="language-math math-inline">(p, n)</code> admits an <code class="language-math math-inline">\alpha</code>-cluster decomposition. This requires a direct computation in the Skein algebra of the Hopf link.</li>
+<li><strong>Shell energy scale</strong>: It remains to derive <code class="language-math math-inline">\lambda_{\mathrm{shell}}</code> directly from the categorical action. It is expected to be expressible in terms of <code class="language-math math-inline">q</code>, <code class="language-math math-inline">a_V</code>, and the Skein polynomial of <code class="language-math math-inline">\mathcal{N}(2,2)</code>.</li>
+<li><strong>Corrected stability formula</strong>: It remains to show that the total binding energy <code class="language-math math-inline">\mathcal{L}_{\mathrm{bind}} + \delta E_{\mathrm{shell}}</code> reproduces all observed stable <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-isotope-knot">isotopes</a> to within <code class="language-math math-inline">|\Delta n| \leq 1</code> for all <code class="language-math math-inline">p \leq 103</code>.</li>
+<li><strong>Genus lift</strong>: It remains to show that including <code class="language-math math-inline">\delta E_{\mathrm{shell}}</code> lifts the stability cubic from genus <code class="language-math math-inline">0</code> to genus <code class="language-math math-inline">1</code>.</li>
+</ol>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/skein-shell-correction.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/skein-shell-correction.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:skein-shell-correction</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Shell corrections from Skein polynomial factorization of the multi-nucleon link</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-elliptic-stability-locus</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-skein-binding-lagrangian</dd>
+<dt>tags</dt><dd><ul><li>shell-correction</li><li>skein-polynomial</li><li>factorization</li><li>stability-pairs</li><li>closed-sublink</li><li>binding-energy</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.SkeinShellCorrection.SkeinShellCorrection</dd>
+<dt>text</dt><dd>skein-shell-correction.md</dd>
+<dt>leanSource</dt><dd>skein-shell-correction.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

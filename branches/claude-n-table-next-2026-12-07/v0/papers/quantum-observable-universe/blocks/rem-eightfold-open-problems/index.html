@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:eightfold-open-problems</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-eightfold-open-problems",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:eightfold-open-problems",
+  "kind": "remark",
+  "title": "Open problems",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-a2-from-three-strands",
+    "papers/quantum-observable-universe/blocks/prop-color-su3-from-g2",
+    "papers/quantum-observable-universe/blocks/prop-schur-weyl-eightfold",
+    "papers/quantum-observable-universe/blocks/rem-flavor-charge-assignments",
+    "papers/quantum-observable-universe/blocks/prop-quantum-weight-multiplicities",
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality",
+    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-schur-weyl-eightfold",
+  "cites": [
+    "references/jimbo1986",
+    "references/bichon2003",
+    "references/baez2002",
+    "references/kleinkreisler1996",
+    "references/muger2000-galois"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.HyperbolicMesonClaspAndDiquarkSplit.quantum_cube_3x3x3_and_decuplet_10",
+  "text": "eightfold-open-problems.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-eightfold-open-problems/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:eightfold-open-problems</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-eightfold-open-problems</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:eightfold-open-problems">en/quantum-observable-universe/#rem:eightfold-open-problems</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Open problems.</strong> This section collects the open problems identified during the
+construction of this chapter, each stated with a falsifiable test.</p>
+<p><strong>Consolidated ledger.</strong>
+Every structural ingredient the chapter uses, with its tier
+(<a href="../../../../../en/quantum-observable-universe/#sec:a2-root-system">the root-system section</a>).  Items marked <em>open</em>
+name the missing object precisely.  The "Where" column points to the
+numbered items below by <em>name</em> rather than by number, so that reordering
+the list cannot silently break the pointers.</p>
+<table>
+<thead>
+<tr>
+<th>Ingredient</th>
+<th>Status</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">H_3(q)</code> has Coxeter type <code class="language-math math-inline">A_2</code>; <code class="language-math math-inline">W(A_2) \cong S_3</code></td>
+<td>standard, and true by construction (<code class="language-math math-inline">B_n</code> has type <code class="language-math math-inline">A_{n-1}</code>)</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:a2-from-three-strands"><code class="language-math math-inline">A_2</code> from three strands</a></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">A_2</code> Cartan datum is independent of <code class="language-math math-inline">q</code> under Drinfeld--Jimbo quantisation</td>
+<td><strong>standard</strong> (<a href="../../../../../en/quantum-observable-universe/#prop:quantum-weight-multiplicities">deformation theorem</a>)</td>
+<td><a href="../../../../../en/quantum-observable-universe/#rem:q-deformation-weight-lattice"><code class="language-math math-inline">q</code>-deformation</a></td>
+</tr>
+<tr>
+<td>Serre exponent; root-angle ratio; the "two <code class="language-math math-inline">2</code>s" separation (the Serre coefficient <code class="language-math math-inline">[2]_q</code> <em>moves</em> with <code class="language-math math-inline">q</code> while the Cartan datum does not)</td>
+<td>proved</td>
+<td><a href="../../../../../en/quantum-observable-universe/#rem:q-deformation-weight-lattice"><code class="language-math math-inline">q</code>-deformation</a></td>
+</tr>
+<tr>
+<td>Root/weight lattices, Weyl group, Kazhdan–Lusztig multiplicities are <code class="language-math math-inline">q</code>-independent</td>
+<td>standard (<a href="../../../../../en/quantum-observable-universe/#prop:quantum-weight-multiplicities">deformation theorem</a>)</td>
+<td><a href="../../../../../en/quantum-observable-universe/#rem:q-deformation-weight-lattice"><code class="language-math math-inline">q</code>-deformation</a></td>
+</tr>
+<tr>
+<td>Quantum Schur–Weyl duality <code class="language-math math-inline">\mathcal{U}_q(\mathfrak{gl}_N) \leftrightarrow H_n(q)</code></td>
+<td>standard, <a href="../../../../../en/quantum-observable-universe/#prop:quantum-schur-weyl-duality">Jimbo's theorem</a> <span class="cite" data-keys="jimbo1986">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jimbo1986/">Jimbo 1986</a>]</span>; at generic <code class="language-math math-inline">q</code> over a field the trace side is <strong>proved</strong>: the Markov trace of the Jimbo action is the level-<code class="language-math math-inline">N</code> Wenzl sum <code class="language-math math-inline">\sum_\lambda w_\lambda \chi_\lambda</code> (<code>JimboGL.jimboTrace_eq_wenzl</code>), its kernel is the trace radical (<code>ker_jimbo_eq_traceRadicalIdeal</code>), and each multiplicity space has trace <code class="language-math math-inline">s_\lambda(1, q^2, \dots, q^{2(N-1)})</code>, the <code class="language-math math-inline">q</code>-Weyl character (<code>JimboGLWeyl.qtr_jimbo_blockIdempotent</code>). The double centraliser is <strong>proved</strong> in both halves: over a linearly ordered field, for every <code class="language-math math-inline">q</code> that is not a root of unity (<code>QuantumGLCommutant.range_jimbo_eq_commutant</code>, <code>QuantumGLGenericField.commutant_strandBraid_eq_adjoin_gens_ordered</code>), and over any field of characteristic zero for <code class="language-math math-inline">q</code> transcendental over <code class="language-math math-inline">\mathbb{Q}</code> (<code>QuantumGLGenericField.range_jimbo_eq_commutant_generic</code>, <code>QuantumGLGenericField.commutant_strandBraid_eq_adjoin_gens_generic</code>). Open: algebraic <code class="language-math math-inline">q</code> off the real line that is not a root of unity</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:schur-weyl-eightfold">Schur–Weyl</a></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\mathbf{3} \otimes \bar{\mathbf{3}} = \mathbf{8} \oplus \mathbf{1}</code>; <code class="language-math math-inline">\dim \mathrm{Sym}^3(W_3^*) = \binom{5}{3} = 10</code>; quantum <code class="language-math math-inline">[3]_q^3 = (q^2 + q^{-2})[5]_q + 2[2]_q[4]_q + 1</code>; weight tables</td>
+<td>traceless/scalar vector-space split, polynomial-module dimension <code class="language-math math-inline">10 \neq 4</code>, and generic-<code class="language-math math-inline">q</code> quantum dimension balance <strong>proved</strong>; the decuplet weight is the Markov trace of the three-strand cable symmetriser at the <code class="language-math math-inline">\mathfrak{sl}_3</code> parameter, <code class="language-math math-inline">[3]^3 \operatorname{tr}(P_{(3)}) = [4][5]/[2]</code> (the hook-content dimension, <code class="language-math math-inline">10</code> at <code class="language-math math-inline">q = 1</code>) (<code>ColourWeightFromTrace.tr_sym_hook_content</code>, <code class="language-math math-inline">N = 3</code>, <code class="language-math math-inline">k = 2</code>), and the colour singlet <code class="language-math math-inline">(1,1,1)</code> has <code class="language-math math-inline">\operatorname{tr}(P_{(1^3)}) = 1/[3]^3</code> (<code>tr_singlet</code>); <code class="language-math math-inline">\mathrm{SU}(3)_{\mathrm{f}}</code> equivariance and applicability <strong>conditional on <code class="language-math math-inline">N = 3</code></strong></td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:meson-octet-decomposition">meson octet</a>, <a href="../../../../../en/quantum-observable-universe/#prop:borromean-decuplet">decuplet</a></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">N = 2</code> cannot host the eightfold-way decomposition</td>
+<td><strong>standard</strong>, with a proved <em>arithmetic</em> instance: <code class="language-math math-inline">\dim V_{(1^3)}</code> is taken to be <code class="language-math math-inline">\binom{N}{3}</code>, and <code class="language-math math-inline">\binom{N}{3} = 0 \iff N &#x3C; 3</code> is proved. For the singlet channel the row cap is now <strong>proved on the actual module</strong>: the alternating part of <code class="language-math math-inline">(\mathbb{Q}^N)^{\otimes 3}</code> is zero if and only if <code class="language-math math-inline">N &#x3C; 3</code> (pigeonhole one way, a determinant witness the other), with no hook-content formula. The general row cap <code class="language-math math-inline">\ell(\lambda) \le N</code> is <strong>proved</strong> for the Jimbo action at generic <code class="language-math math-inline">q</code> (<code>JimboGL.jimbo_eq_zero_iff_rowCap_blocks_vanish</code>) and for the Wenzl weights (<code>wenzlWeight_eq_zero_iff</code>), and from the Markov rule alone for the antisymmetriser: at <code class="language-math math-inline">[N] z = q^N</code> the antisymmetriser on <code class="language-math math-inline">N+1</code> or more strands has trace <code class="language-math math-inline">0</code> (<code>ColourWeightFromTrace.tr_alt_rowCap</code>). The quantum dimensions are the principal specialisations <code class="language-math math-inline">s_\lambda(1, q^2, \dots)</code> (<code>qtr_jimbo_blockIdempotent</code>); for the one-row shapes the hook-content form is derived from the Markov trace of the cable symmetriser (<code>ColourWeightFromTrace.tr_sym_hook_content</code>)</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:schur-weyl-eightfold">Schur–Weyl</a></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\dim V = N = 3</code> for the rank-three fundamental <code class="language-math math-inline">W</code> (colour triple since the 2026-12-05 ruling)</td>
+<td><strong>postulated</strong>: the framework supplies <code class="language-math math-inline">\dim V = 2</code> (given <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-named-choice-n46">N46</a>) and no <code class="language-math math-inline">q</code> raises the row cap, so <code class="language-math math-inline">N = 3</code> enters as the axiom datum <code class="language-math math-inline">W</code> of <a href="../../../../../en/quantum-observable-universe/#def:flavoured-quantum-observable-universe">the flavoured definition</a> (<code class="language-math math-inline">\Lambda^3 W \cong \mathbf{1}</code>, <code class="language-math math-inline">W</code> not self-dual). The <em>obstruction</em> is proved; a <em>construction</em> of <code class="language-math math-inline">W</code> from the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> is still missing</td>
+<td>item <em>The <code class="language-math math-inline">N = 3</code> problem</em></td>
+</tr>
+<tr>
+<td>No object of the single-fibre category reaches <code class="language-math math-inline">\dim W = 3</code> through the <code class="language-math math-inline">\mathrm{Sym}^2</code> gate</td>
+<td><strong>proved</strong>, and at <em>object</em> level rather than only for irreducible summands: the Frobenius--Schur count forces a passing <code class="language-math math-inline">W</code> to be a sum of pairwise <em>distinct</em> even-dimensional irreps, so <code class="language-math math-inline">\dim W</code> is even, and <code class="language-math math-inline">3</code> is odd</td>
+<td>item <em>The <code class="language-math math-inline">N = 3</code> problem</em></td>
+</tr>
+<tr>
+<td>Inequivalent fibre functors of the single-fibre category</td>
+<td><strong>standard</strong> <span class="cite" data-keys="bichon2003">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bichon2003/">Bichon 2003</a>]</span>: they exist at every dimension <code class="language-math math-inline">n \ge 2</code> and are real at <code class="language-math math-inline">q_0</code>; and <strong>proved</strong> that none of them supplies a one-dimensional summand of <code class="language-math math-inline">V^{\otimes 3}</code> --- the spin-<code class="language-math math-inline">0</code> object is absent by Clebsch--Gordan parity, so the fusion rules, which every fibre functor preserves, exclude <code class="language-math math-inline">\mathbf{10} \oplus \mathbf{8} \oplus \mathbf{8} \oplus \mathbf{1}</code> at every <code class="language-math math-inline">n</code></td>
+<td>item <em>The <code class="language-math math-inline">N = 3</code> problem</em></td>
+</tr>
+<tr>
+<td>Writhe-to-isospin map <code class="language-math math-inline">w \mapsto I_3</code> on the nucleon doublet</td>
+<td>derived, scale-free, no fitted parameters, for the writhe of the inter-nucleon arc; the nucleon braid word has writhe <code class="language-math math-inline">0</code> for both nucleons</td>
+<td><a href="../../../../../en/quantum-observable-universe/#rem:flavor-charge-assignments">flavour charges</a></td>
+</tr>
+<tr>
+<td>Hypercharge <code class="language-math math-inline">Y</code> and split-bundle <code class="language-math math-inline">F = V_2 \oplus W_3^*</code> coupling</td>
+<td><strong>conditionally coupled</strong> to <code class="language-math math-inline">N = 3</code>: single-fibre writhe map falsified (<code class="language-math math-inline">p</code>, <code class="language-math math-inline">n</code> share <code class="language-math math-inline">Y = +1</code>); on <code class="language-math math-inline">F = V_2 \oplus W_3^*</code> (<code class="language-math math-inline">z_3 = q^3/[3]_q</code>), tracelessness <code class="language-math math-inline">2y_2 + 3y_3 = 0 \iff y_3 = -\tfrac{2}{3}y_2</code> is <strong>proved</strong> (fixing doublet <code class="language-math math-inline">y_2 + y_3 = +\tfrac{1}{3}</code>, Killing Weinberg ratio <code class="language-math math-inline">3/8</code>, and separating <code class="language-math math-inline">\bar u = -\tfrac{2}{3}</code> from <code class="language-math math-inline">d = -\tfrac{1}{3}</code>); and, given the postulated <code class="language-math math-inline">W</code> of <a href="../../../../../en/quantum-observable-universe/#def:flavoured-quantum-observable-universe">the flavoured definition</a>, the hypercharge generator is <strong>unique up to scale</strong>: a traceless operator on <code class="language-math math-inline">V \oplus W^*</code> commuting with <code class="language-math math-inline">\mathfrak{sl}(V)</code> and <code class="language-math math-inline">\mathfrak{sl}(W^*)</code> is a multiple of <code class="language-math math-inline">\mathrm{diag}(3,3,-2,-2,-2)</code>, tracelessness coming from <code class="language-math math-inline">\Lambda^5 F \cong \Lambda^2 V \otimes \Lambda^3 W^* \cong \mathbf{1}</code>; <strong>open</strong>: categorical construction of <code class="language-math math-inline">W_3</code>, the scale, and the crossing-invariant route</td>
+<td><a href="../../../../../en/quantum-observable-universe/#rem:flavor-charge-assignments">flavour charges</a>, item <em>Hypercharge <code class="language-math math-inline">Y</code></em></td>
+</tr>
+<tr>
+<td>Baryon octet weight degeneracy and <code class="language-math math-inline">H_3(q)</code> <code class="language-math math-inline">S^{(2,1)}</code> diquark split</td>
+<td><strong>proved</strong> (exclusion + operator split), <strong>open</strong> (scale): weight-only formulas give <code class="language-math math-inline">m_\Lambda = m_{\Sigma^0}</code> (excluded at <code class="language-math math-inline">77\;\mathrm{MeV}</code>), while internal <code class="language-math math-inline">S^{(2,1)}</code> diquark projectors <code class="language-math math-inline">P_\Lambda, P_{\Sigma^0}</code> give <code class="language-math math-inline">\mathrm{tr}(P_\Lambda V^3) - \mathrm{tr}(P_{\Sigma^0} V^3) = (q - q^{-1})^3(q^2 + q^{-2})[3]_q/[2]_q \neq 0</code> (<code class="language-math math-inline">31.5\;\mathrm{MeV}</code> at <code class="language-math math-inline">q_0</code> vs empirical <code class="language-math math-inline">77.0\;\mathrm{MeV}</code>)</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:baryon-octet-decomposition">baryon octet</a></td>
+</tr>
+<tr>
+<td>Ordered 3-strand gluon clasp <code class="language-math math-inline">\beta_{\mathrm{clasp}}(n_1, n_2)</code> on neutral mesons</td>
+<td><strong>proved</strong> (invariants), <strong>open</strong> (absolute mass scale): <code class="language-math math-inline">\mathrm{SL}_2(\mathbb{Z})</code> trace <code class="language-math math-inline">2n_1n_2 + n_1 + n_2 + 3 \ge 27 > 2</code> across <code class="language-math math-inline">\{3,5,7\}^2</code>, separating <code class="language-math math-inline">\bar D^0 = (-5,+3)</code> from <code class="language-math math-inline">K^0 = (+3,-5)</code> in both <code class="language-math math-inline">z_2</code> and <code class="language-math math-inline">z_3</code> Markov traces</td>
+<td><a href="../../../../../en/quantum-observable-universe/#rem:meson-mass-splitting">meson mass splitting</a>, <a href="../../../../../en/quantum-observable-universe/#rem:dictionary-flavor-layer">dictionary supplement</a></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\mathrm{PSL}(2,7) \cong \mathrm{GL}(3,\mathbb{F}_2)</code>, order <code class="language-math math-inline">168</code>, irreps <code class="language-math math-inline">\{1,3,\bar 3,6,7,8\}</code></td>
+<td>standard; machine-verified numerically</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:color-su3-from-g2">colour from <code class="language-math math-inline">G_2</code></a></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">S_4</code> bridge: transitive on local Fano lines</td>
+<td>verified numerically</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:color-su3-from-g2">colour from <code class="language-math math-inline">G_2</code></a></td>
+</tr>
+<tr>
+<td>The <code class="language-math math-inline">S_4</code> bridge selects the Klein quartic</td>
+<td><strong>refuted</strong> (verified by exact computation), and not narrowly: the <code class="language-math math-inline">S_4</code>-invariant quartics form a pencil, so <em>infinitely many</em> pairwise non-isomorphic genus-3 curves admit <code class="language-math math-inline">S_4</code> (Fermat is the member <code class="language-math math-inline">t = 0</code> of the pencil, <code class="language-math math-inline">t</code> being the pencil parameter, not a partition). The datum has essentially no separating power</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:color-su3-from-g2">colour from <code class="language-math math-inline">G_2</code></a></td>
+</tr>
+<tr>
+<td>Bring <code class="language-math math-inline">\to</code> Klein-quartic genus degeneration</td>
+<td><strong>excluded</strong> under its own three premises (scope-(b)): the pinch supplies an <code class="language-math math-inline">S_4</code>-stable pair of marked points, and <code class="language-math math-inline">S_4</code> has <em>no orbit of size <code class="language-math math-inline">\le 2</code></em> on <code class="language-math math-inline">\mathbb{P}^2</code>, since the <code class="language-math math-inline">3</code>-dimensional representation and its restriction to <code class="language-math math-inline">A_4</code> are both absolutely irreducible. No smooth plane quartic carries such a pair, and Klein is not <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-hyperelliptic-quintic">hyperelliptic</a>. Rescue requires explicitly dropping one premise: hyperelliptic target, multi-node/separating pinch, or non-faithful <code class="language-math math-inline">S_4</code></td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:color-su3-from-g2">colour from <code class="language-math math-inline">G_2</code></a></td>
+</tr>
+<tr>
+<td>Octonionic <code class="language-math math-inline">\mathbf{3}</code> passes the <code class="language-math math-inline">\mathrm{Sym}^2</code> gate</td>
+<td><strong>proved</strong>: at dimension three, passing the gate forces a complex-type summand, and the Günaydin--Gürsey triple is complex type --- every <code class="language-math math-inline">J_6</code>-compatible <code class="language-math math-inline">\mathfrak{su}(3)</code>-invariant bilinear form on the colour triplet vanishes, so <code class="language-math math-inline">\mathrm{Sym}^2(\mathbf{3})</code> has no singlet and <code class="language-math math-inline">\mathbf{3} \not\cong \bar{\mathbf{3}}</code></td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:schur-weyl-eightfold">Schur–Weyl</a></td>
+</tr>
+<tr>
+<td>The octonion algebra <code class="language-math math-inline">\mathbb{O}</code> and <code class="language-math math-inline">G_2 = \mathrm{Aut}(\mathbb{O})</code></td>
+<td><strong>established</strong>: <a href="../../../../../en/quantum-observable-universe/#def:octonion-algebra">definition</a> in <a href="../../../../../en/quantum-observable-universe/#sec:color-algebra">the colour-algebra section</a>, with <code class="language-math math-inline">\mathrm{Der}(\mathbb{O}) = \mathfrak{g}_2</code> (<span class="cite" data-keys="baez2002">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/baez2002/">Baez 2002</a>]</span>) and the Baez-convention multiplication</td>
+<td><a href="../../../../../en/quantum-observable-universe/#def:octonion-algebra">definition</a></td>
+</tr>
+<tr>
+<td>Continuous <code class="language-math math-inline">G_2</code> completion (<code class="language-math math-inline">S^6 = G_2/\mathrm{SU}(3)_{\mathrm{c}}</code>)</td>
+<td>Lie-algebra level <strong>proved</strong>: <code class="language-math math-inline">\dim \mathrm{Der}(\mathbb{O}) = 14</code> and the stabilizer of a unit imaginary has <code class="language-math math-inline">\dim = 8</code>, so <code class="language-math math-inline">\dim \mathfrak{g}_2 - \dim \mathfrak{su}(3) = 6 = \dim S^6</code>. <strong>Open</strong>: the continuous Lie group <code class="language-math math-inline">G_2</code> and the coset <code class="language-math math-inline">S^6</code> themselves — an infrastructure gap, not a structural one</td>
+<td>item <em>Continuous <code class="language-math math-inline">G_2</code> completion</em></td>
+</tr>
+<tr>
+<td>Flavour vs. colour (<code class="language-math math-inline">\mathrm{SU}(3)_{\mathrm{f}}</code> vs. <code class="language-math math-inline">\mathrm{SU}(3)_{\mathrm{c}}</code>)</td>
+<td><strong>shared</strong>: one <code class="language-math math-inline">W</code> serves both roles; <code class="language-math math-inline">\mathrm{SU}(3)_{\mathrm{f}}</code> is approximate and an exact flavour object is Open <span class="cite" data-keys="greenberg1964">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/greenberg1964/">Greenberg 1964</a>]</span></td>
+<td>item <em>Flavour versus colour separation</em></td>
+</tr>
+<tr>
+<td>Gell-Mann–Okubo has no discriminating power</td>
+<td><strong>proved</strong>: <code class="language-math math-inline">4m_K^2 - 3m_\eta^2 - m_\pi^2 = 0</code> identically for <em>any</em> first-order octet breaking</td>
+<td><a href="../../../../../en/quantum-observable-universe/#rem:meson-mass-splitting">meson mass splitting</a></td>
+</tr>
+<tr>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-meson">Meson</a> mass splitting; the GMO <strong>deviation</strong></td>
+<td><strong>partially resolved</strong> (sign), <strong>open</strong> (magnitude): rational quantum Casimir gives <code class="language-math math-inline">(4M_K - 3M_\eta - M_\pi)/(M_\pi - M_\eta) = -((q-1)/(q+1))^2</code> (<strong>proved</strong>, matching both meson <code class="language-math math-inline">+</code> and baryon <code class="language-math math-inline">-</code> signs at <code class="language-math math-inline">q_0</code>), but accounts for only <code class="language-math math-inline">1.21\%</code> of the <code class="language-math math-inline">6.43\%</code> meson deviation; <code class="language-math math-inline">\eta</code>--<code class="language-math math-inline">\eta'</code> mixing remains open</td>
+<td><a href="../../../../../en/quantum-observable-universe/#rem:meson-mass-splitting">meson mass splitting</a>, item <em>The Gell-Mann--Okubo deviation</em></td>
+</tr>
+<tr>
+<td>Spin–flavour–colour selection of the Young symmetriser</td>
+<td><strong>reduced to two labelled inputs</strong>: given Fermi statistics and a colour singlet, the spin <code class="language-math math-inline">\otimes</code> flavour factor is forced symmetric, and at <code class="language-math math-inline">N_c = 3</code> the colour singlet is unique up to scale (<strong>proved</strong>). <strong>Open</strong>: deriving either input from the braid structure; the Cauchy pairing of spin <code class="language-math math-inline">3/2</code> with the decuplet stays cited</td>
+<td>item <em>Spin--flavour--colour selection rule</em></td>
+</tr>
+<tr>
+<td>Truncation ("freeze-out") mechanism</td>
+<td><strong>open</strong>: heuristic, no derivation; the Müger-centre reading is excluded at generic <code class="language-math math-inline">q</code> and gives only <code class="language-math math-inline">\mathrm{SU}(2)</code> at <code class="language-math math-inline">q \to 1</code></td>
+<td>item <em>Truncation mechanism</em></td>
+</tr>
+<tr>
+<td>Three generations</td>
+<td><strong>superseded as the generation assignment</strong> (<a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">named choice</a> N5): the charged leptons are the even ladder <code class="language-math math-inline">T(2,2g)</code>, <code class="language-math math-inline">g = 1,2,3</code>, and the count of three is <a href="../../../../../en/quantum-observable-universe/#prop:three-generations-even-ladder">proved on that ladder</a> (<em>Conditional</em> on null-homologous components). The odd-winding filter <code class="language-math math-inline">n \in \{3,5,7\}</code> from an essential Seifert boundary (former N39, retired) is kept below as a record of the earlier route; it feeds nothing current</td>
+<td>item <em>Three generations</em></td>
+</tr>
+</tbody>
+</table>
+<p>The chapter cannot do without <strong><code class="language-math math-inline">N = 3</code></strong>: the meson octet, the baryon
+multiplets, and every quark row of the dictionary are conditional on a
+three-dimensional partner, which is unavailable from a single fibre.  As
+shown in the Standard Model appendix and in
+<a href="../../../../../en/quantum-observable-universe/#rem:flavor-charge-assignments">the flavour-charges remark</a>,
+<strong>hypercharge</strong> is coupled to that same missing partner: on the split
+bundle <code class="language-math math-inline">F = V_2 \oplus W_3^*</code> (<code class="language-math math-inline">z_3 = q^3/[3]_q</code>), tracelessness forces
+<code class="language-math math-inline">y_3 = -\tfrac{2}{3}y_2</code> with no free parameter, whereas without <code class="language-math math-inline">W_3^*</code>
+the chapter reproduces <code class="language-math math-inline">I_3</code> alone and cannot close the
+Gell-Mann--Nishijima relation.</p>
+<ol>
+<li>
+<p><strong>The <code class="language-math math-inline">N = 3</code> problem.</strong>
+Schur--Weyl duality <span class="cite" data-keys="jimbo1986">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jimbo1986/">Jimbo 1986</a>]</span>
+(<a href="../../../../../en/quantum-observable-universe/#prop:schur-weyl-eightfold">Proposition</a>)
+requires the fundamental representation to be <code class="language-math math-inline">3</code>-dimensional.  The
+single-fibre tower has <code class="language-math math-inline">\dim V = 2</code> (the standard single-fibre
+construction; the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-archimedean-condition">Descartes condition</a> <code class="language-math math-inline">\chi(\mathcal{A}) = -6</code> is
+compatible with but does not uniquely force <code class="language-math math-inline">N = 2</code>).  That <code class="language-math math-inline">N = 2</code>
+<em>cannot</em> host the decomposition is now proved
+(the alternating channel
+<code class="language-math math-inline">\binom{N}{3}</code> vanishes iff <code class="language-math math-inline">N &#x3C; 3</code>, and the decuplet dimension forces
+<code class="language-math math-inline">N = 3</code>) --- so the obstruction is settled and only the construction is
+missing.  In <a href="../../../../../en/quantum-observable-universe/#def:flavoured-quantum-observable-universe">the flavoured definition</a>, the rank-three fundamental is
+<em>postulated</em> as the axiom datum <code class="language-math math-inline">W</code> (read as the colour triple since 2026-12-05; flavour is derived) of
+<a href="../../../../../en/quantum-observable-universe/#def:flavoured-quantum-observable-universe">the flavoured definition</a>, with
+condition (iii) kept for <code class="language-math math-inline">V</code>; results that use <code class="language-math math-inline">W</code> are consequences of the
+extended axioms, not derivations from the original ones.  <em>Open:</em> construct a
+three-dimensional object <code class="language-math math-inline">W</code> in the multi-fibre groupoid whose
+symmetric square <code class="language-math math-inline">\mathrm{Sym}^2(W)</code> is irreducible (no singlet).
+The octonion <code class="language-math math-inline">G_2</code> route supplies a colour <code class="language-math math-inline">\mathrm{SU}(3)_{\mathrm{c}}</code> candidate
+that <strong>passes</strong> the gate: the singlet count <code class="language-math math-inline">0</code> of
+<code class="language-math math-inline">\mathrm{Sym}^2(\mathbf{3})</code> is proved over <code class="language-math math-inline">\mathbb{Q}</code>, together with
+<code class="language-math math-inline">\mathbf{3} \not\cong \bar{\mathbf{3}}</code> (see the ledger).  Whether it yields <em>flavour</em>
+<code class="language-math math-inline">\mathrm{SU}(3)_{\mathrm{f}}</code> is untested.</p>
+<p><strong>What such a construction must supply is now a theorem, and it is one
+property rather than a list.</strong>  Putting the two halves
+together: a three-dimensional object
+passing the gate must contain a complex-type irrep
+, and a category all of whose irreps
+are self-dual contains none — which is precisely the single-fibre case,
+since every <code class="language-math math-inline">\mathrm{SU}(2)</code> irrep is self-dual.  So <em>the property a
+groupoid construction must exhibit is exactly the property one fibre
+lacks</em>: <strong>non-self-duality</strong>.  This yields a screening test
+: a candidate whose three-dimensional
+object is isomorphic to its own dual is dead, and can be discarded
+before its <code class="language-math math-inline">\mathrm{Sym}^2</code> decomposition is computed.  It does not
+construct anything — Route A stays open — but it replaces "more
+structure" with a single checkable condition.</p>
+<p><strong>The same condition is reachable from the row cap, independently.</strong>
+The Descartes characteristic <code class="language-math math-inline">\chi_{\mathrm{eu}}(M_0) = -6</code> forces <code class="language-math math-inline">\mathrm{SU}(2)</code>,
+hence <code class="language-math math-inline">\dim V = 2</code>, hence partitions of at most two rows, so the
+<code class="language-math math-inline">(1^3)</code> block drops at <code class="language-math math-inline">n = 3</code> and a three-dimensional object cannot
+be a tensor power of the single fibre.  That argument reaches
+non-self-duality without the <code class="language-math math-inline">\mathrm{Sym}^2</code> gate and without the
+Frobenius--Schur trichotomy, as the gate-and-trichotomy argument
+reaches it without the Euler characteristic and without Schur--Weyl.
+A third route reaches the same negative from a different direction
+again: <code class="language-math math-inline">N \neq 3</code> follows from the rank of the fibre (<code class="language-math math-inline">N = 2</code> given
+<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-named-choice-n46">N46</a>, consistent with <code class="language-math math-inline">\Lambda^2 V \cong \mathbf{1}</code>), without the
+<code class="language-math math-inline">\mathrm{Sym}^2</code> gate, the row cap or the Euler characteristic.</p>
+<p>The three are not three votes on one proposition, and the difference
+is what matters here.  The row-cap and volume-form arguments bound the
+<strong>fibre</strong>: they say <code class="language-math math-inline">N = 2</code>, so one fibre cannot supply a
+three-dimensional object.  The gate-and-trichotomy argument bounds any
+<strong>candidate</strong>: it says which property a candidate must have, and so
+yields a test that can be applied to an object nobody has built yet.
+The negative is now over-determined; the screen is what is additive.</p>
+<p><em>That the search is confined to the groupoid level is now a theorem,
+not an extrapolation.</em>  The parity criterion
+decides the <code class="language-math math-inline">\mathrm{Sym}^2</code> gate for a single
+<strong>irreducible</strong> summand, and a three-dimensional <code class="language-math math-inline">W</code> need not be
+irreducible --- <code class="language-math math-inline">W = V_{1/2} \oplus V_0</code> has dimension <code class="language-math math-inline">3</code>, sits in the
+tensor category generated by the fibre, and is not an irrep, so that
+criterion does not reach it.  The multiplicity form
+closes the case: counting
+singlets by Frobenius--Schur type, a passing <code class="language-math math-inline">W</code> must be a sum of
+pairwise <em>distinct</em> even-dimensional irreps, hence <code class="language-math math-inline">\dim W</code> is even.
+Since <code class="language-math math-inline">3</code> is odd, <strong>no</strong> three-dimensional object of the single-fibre
+category passes the gate, reducible or not.  Any <code class="language-math math-inline">N = 3</code> must therefore
+come from genuinely multi-fibre structure --- which is what the route
+above asserts, now with a proved invariant behind it (a scope-(b)
+exclusion, the invariant being the Frobenius--Schur indicator
+<code class="language-math math-inline">(-1)^{2j}</code>).  Even dimension is <em>necessary, not sufficient</em>:
+<code class="language-math math-inline">V_{1/2}^{\oplus 2}</code> has dimension <code class="language-math math-inline">4</code> and fails the gate too, so the
+parity invariant prunes candidates rather than characterising them.
+The octonionic candidate is no counterexample to this: it is not an
+object of the single-fibre category at all, arising instead from
+<code class="language-math math-inline">G_2 = \mathrm{Aut}(\mathbb{O})</code>, which is precisely why the parity
+exclusion leaves it standing.</p>
+<p>The mechanism behind that escape is now proved rather than asserted, and
+it is worth stating because it bounds how far the exclusion reaches.
+The parity argument runs through self-duality: every <code class="language-math math-inline">\mathrm{SU}(2)</code>
+irrep satisfies <code class="language-math math-inline">V^* \cong V</code>, so the cross terms <code class="language-math math-inline">V_i \otimes V_j</code>
+contribute no singlet and the survivors are forced to be distinct
+even-dimensional irreps.  A <strong>complex-type</strong> representation
+(<code class="language-math math-inline">\mathrm{FS} = 0</code>, <code class="language-math math-inline">\mathbf{3} \not\cong \bar{\mathbf{3}}</code>) pairs to a
+singlet only against its conjugate, so one whose conjugate is <em>absent</em>
+from the object passes the gate at any dimension, odd included ---
+and such an object is exhibited at
+dimension exactly <code class="language-math math-inline">3</code>.  So the even-dimension exclusion above is a scope-(b)
+exclusion <strong>within the self-dual sector</strong> and is silent, not negative,
+outside it.  This is the same non-self-duality that
+<a href="../../../../../en/quantum-observable-universe/#prop:color-su3-from-g2">the colour construction</a> already identifies as
+what the <code class="language-math math-inline">\mathrm{Sym}^2</code> gate consumes.</p>
+<p><strong>Nor is the fibre functor the missing knob.</strong>  The single-fibre category
+admits fibre functors of every dimension <code class="language-math math-inline">n \ge 2</code> <span class="cite" data-keys="bichon2003">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bichon2003/">Bichon 2003</a>]</span>: for
+<code class="language-math math-inline">E \in \mathrm{GL}_n</code> with <code class="language-math math-inline">\mathrm{tr}(E^{-1}E^{t}) = -q - q^{-1}</code> the
+comodule category of the bilinear-form <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-su2">quantum group</a> <code class="language-math math-inline">B(E)</code> is monoidally
+equivalent to that of <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SL}_2)</code>, and such <code class="language-math math-inline">E</code> exist
+over <code class="language-math math-inline">\mathbb{R}</code> at <code class="language-math math-inline">q_0</code> for every <code class="language-math math-inline">n \ge 3</code>.  So a three-dimensional
+image of <code class="language-math math-inline">V</code> is available.  It does not help, because a fibre functor is
+monoidal and therefore preserves the Clebsch--Gordan rule: under a
+three-dimensional fibre functor <code class="language-math math-inline">V^{\otimes 3} \cong V_{3/2} \oplus
+V_{1/2} \oplus V_{1/2}</code> has dimensions <code class="language-math math-inline">21 + 3 + 3</code>, and under a fibre
+functor of any dimension the spin-<code class="language-math math-inline">0</code> summand the decomposition
+<code class="language-math math-inline">\mathbf{10} \oplus \mathbf{8} \oplus \mathbf{8} \oplus \mathbf{1}</code>
+requires is absent from <code class="language-math math-inline">V^{\otimes 3}</code> by parity
+.  Dimension is a
+property of the fibre functor; the multiplet structure is a property of
+the category.  This closes the single-fibre reading of Route A --- the
+question <em>does the category admit inequivalent fibre functors?</em> is
+answered affirmatively and turns out not to bear on <code class="language-math math-inline">N = 3</code> --- and
+relocates the missing object to the category itself: an object <code class="language-math math-inline">W</code> with
+<code class="language-math math-inline">\Lambda^3 W \neq 0</code>, which the categorical volume constraint
+(<a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">Definition</a>, condition 5) forbids for
+the fundamental.</p>
+</li>
+<li>
+<p><strong>Hypercharge <code class="language-math math-inline">Y</code>.</strong>
+The writhe-to-isospin map <code class="language-math math-inline">w \mapsto I_3</code> is derived.  The
+hypercharge <code class="language-math math-inline">Y</code> is not: the writhe map is falsified as a <code class="language-math math-inline">Y</code>
+assignment (<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a> and <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a> share <code class="language-math math-inline">Y = +1</code> while their writhes
+differ).  <em>Open:</em> identify a second crossing invariant
+independent of the writhe.
+Combinatorial count: of <code class="language-math math-inline">10{,}000</code> helon-style
+assignments, <code class="language-math math-inline">4</code> survive
+--- but that ratio
+carries <em>no</em> corroboration, and is not a <code class="language-math math-inline">2500\!:\!1</code> filter.
+It is proved that the spectrum
+battery is exactly <code class="language-math math-inline">T = 3Q</code> (the <code class="language-math math-inline">-2I_3</code> common to candidate and
+target cancels, leaving the defining equation of
+<code class="language-math math-inline">Q_{\mathrm{twist}}</code>, not a test of it); the nucleon check is
+entailed by charge additivity and states one condition twice; and
+the <code class="language-math math-inline">\mathbb{Z}_6</code> condition never sees the assignment, so it
+filters nothing.  Each flavour is thus filtered independently by
+one linear equation, and <code class="language-math math-inline">4 = 1 \times 2 \times 2 \times 1</code> counts
+multisets with totals <code class="language-math math-inline">3Q = (2,-1,0,-3)</code> --- the "uniquely
+determined" <code class="language-math math-inline">u</code> and <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-electron-knot">electron</a> multisets being the two totals that
+admit a single multiset.
+A parameter-free repair using the <em>canonical</em> ribbon twist
+(<code class="language-math math-inline">Q = c(\lambda)/3</code>, <code class="language-math math-inline">c</code> the content sum) was tested and fails: at
+<code class="language-math math-inline">n = 3</code> it gives the integer charges <code class="language-math math-inline">\{+1,0,-1\}</code>, and no
+<code class="language-math math-inline">n \le 8</code> yields both quark charges
+; scope-(a) for
+that reading only.
+The derivation gap is therefore the entire content: whether the
+twist multisets are forced by the categorical braid words (not
+just consistent with them) is the open content of the hypercharge
+conjecture, and nothing else in the battery constrains anything.
+In the split-bundle framing <code class="language-math math-inline">F = V_2 \oplus W_3^*</code> (<code class="language-math math-inline">z_3 = q^3/[3]_q</code>)
+of the Standard Model appendix and
+<a href="../../../../../en/quantum-observable-universe/#rem:flavor-charge-assignments">the flavour-charges remark</a>,
+tracelessness of <code class="language-math math-inline">\mathrm{diag}(y_2, y_2, y_3, y_3, y_3)</code> forces
+<code class="language-math math-inline">y_3 = -\tfrac{2}{3}y_2</code>, pinning the exterior-pair doublet hypercharge
+<code class="language-math math-inline">y_2 + y_3 = +\tfrac{1}{3}</code> at <code class="language-math math-inline">y_2 = 1</code> with Killing Weinberg ratio
+<code class="language-math math-inline">3/8</code>, and separating <code class="language-math math-inline">\bar u</code> (<code class="language-math math-inline">-\tfrac{2}{3}</code>) from <code class="language-math math-inline">d</code> (<code class="language-math math-inline">-\tfrac{1}{3}</code>)
+despite their shared crossing sign <code class="language-math math-inline">-1</code>.  Hypercharge is thus reduced
+conditionally to the same missing object as item 1: constructing <code class="language-math math-inline">W_3</code>
+in the multi-fibre groupoid.</p>
+</li>
+<li>
+<p><strong>Continuous <code class="language-math math-inline">G_2</code> completion.</strong>
+The discrete skeleton of <code class="language-math math-inline">\mathrm{SU}(3)_{\mathrm{c}} \subset G_2 =
+\mathrm{Aut}(\mathbb{O})</code> is verified
+(<code class="language-math math-inline">\mathrm{GL}(3, \mathbb{F}_2) \cong \mathrm{PSL}(2,7)</code> Fano
+symmetry of the associator), and so is the Lie-algebra level:
+<code class="language-math math-inline">\mathrm{Der}(\mathbb{O})</code> has dimension <code class="language-math math-inline">14</code> and the stabilizer of
+<code class="language-math math-inline">e_1</code> has dimension <code class="language-math math-inline">8</code>, matching <code class="language-math math-inline">\dim S^6 = 14 - 8</code>.  The continuous Lie-group completion
+--- specifically the coset <code class="language-math math-inline">S^6 = G_2/\mathrm{SU}(3)_{\mathrm{c}}</code> --- not
+constructed here: the continuous Lie group <code class="language-math math-inline">G_2</code> is not available.
+This is an infrastructure obstruction, not a structural one.</p>
+</li>
+<li>
+<p><strong>Flavour versus colour separation.</strong>
+<em>Ruled (owner, 2026-12-05).</em> The two are distinct. One object <code class="language-math math-inline">W</code>
+gives only the one-dimensional <code class="language-math math-inline">\Lambda^3 W</code>, while a totally
+antisymmetric three-quark state needs the colour singlet
+<code class="language-math math-inline">\Lambda^3 C</code> tensored with the symmetric flavour part
+<code class="language-math math-inline">\mathrm{Sym}^3 F</code> <span class="cite" data-keys="greenberg1964">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/greenberg1964/">Greenberg 1964</a>]</span>. The axiom datum <code class="language-math math-inline">W</code> is
+therefore read as the colour triple, and the flavour triple <code class="language-math math-inline">u, d, s</code>
+is derived (the two weights of <code class="language-math math-inline">V</code> and the generation-two down
+strand), so flavour <code class="language-math math-inline">\mathrm{SU}(3)</code> is approximate. The discussion
+below records why the <code class="language-math math-inline">\mathrm{Sym}^2</code> gate alone could not decide it.</p>
+<p>The octonionic <code class="language-math math-inline">\mathrm{SU}(3)_{\mathrm{c}}</code> is colour.  The eightfold-way
+classification requires flavour <code class="language-math math-inline">\mathrm{SU}(3)_{\mathrm{f}}</code>.  Whether these
+are the same, different, or related by a groupoid-level duality
+is open, and <strong>the <code class="language-math math-inline">\mathrm{Sym}^2</code> gate cannot settle it.</strong></p>
+<p>In particular the gate does not show that the two <em>cannot</em> both
+come from the same construction. That it excludes the icosahedral
+triple <code class="language-math math-inline">T_1</code> while the <code class="language-math math-inline">G_2</code> route passes compares <strong>two different
+objects</strong> and establishes only that those two differ, not that one
+construction cannot supply both roles. (The <code class="language-math math-inline">T_1</code> comparison is in
+<a href="../../../../../en/quantum-observable-universe/#prop:schur-weyl-eightfold">the Schur--Weyl proposition</a>, where it
+is now stated as a proved pass: the octonionic triple is complex type.)</p>
+<p>The failure is structural, not a repairable gap in the inference.
+It is proved that
+at dimension three, passing the gate is equivalent to carrying a
+complex-type irrep.  Any two three-dimensional objects that both
+pass are therefore both complex type, and the gate has returned the
+same verdict for each --- two distinct such objects are
+exhibited.  A flavour triple and a colour
+triple that each pass are, to this gate, indistinguishable.</p>
+<p>What the gate <em>does</em> establish is a class exclusion: no real or
+quaternionic construction reaches dimension three through it, so
+<code class="language-math math-inline">T_1</code>'s failure is a consequence of its Frobenius--Schur type and
+not a fact about the icosahedron.  Whatever separates flavour from
+colour lies elsewhere --- as it does for the <code class="language-math math-inline">\mathbb{Z}/3</code> grading,
+which
+is likewise shown to be blind to the identification.</p>
+<p><strong>The two blindnesses are one blindness.</strong>  Both gates read only
+<em>object-level</em> data --- a dimension, a Frobenius--Schur type, a
+triality class --- and on that data the two triples coincide: the
+colour triple is the <code class="language-math math-inline">\mathbb{C}^3</code> of
+<code class="language-math math-inline">\mathrm{Im}(\mathbb{O}) = \mathbb{R}\oplus\mathbb{C}^3</code>, of complex
+dimension <code class="language-math math-inline">(7-1)/2 = 3</code>; the flavour triple is the fundamental with
+Dynkin label <code class="language-math math-inline">(1,0)</code>, of Weyl dimension <code class="language-math math-inline">2\cdot 1\cdot 3/2 = 3</code>;
+both are complex type with triality <code class="language-math math-inline">1</code>.
+This is a class exclusion, and a proved
+one --- <strong>no</strong> gate reading only object data separates
+them, so there is no third such gate to look for.  This is scope-(b),
+with the invariant named: equal data, equal verdict.</p>
+<p><strong>Where a discriminator can live is item 7 below, not a further
+invariant of the object.</strong>  The obstruction lifts as soon as a gate
+may also read <em>which Young-symmetry channel of <code class="language-math math-inline">V^{\otimes 3}</code> carries
+the physical state</em>: colour occupies the totally antisymmetric channel
+<code class="language-math math-inline">\lambda = (1^3)</code>, flavour the symmetric <code class="language-math math-inline">\lambda = (3)</code> for the
+decuplet and the mixed <code class="language-math math-inline">\lambda = (2,1)</code> for the octet.  These are
+distinct <code class="language-math math-inline">S_3</code>-irreps, and
+a gate is exhibited that tells them apart.  Item 7 already names this data, in the
+form <em>"colour antisymmetric and spin symmetric force flavour
+symmetric"</em>; items 4 and 7 are the same question seen from two sides.</p>
+<p>This locates the discriminator; it does not establish one.  The
+channel assignment is an <strong>input</strong>, and item 7 records that the
+chapter derives neither the spin factor nor the colour antisymmetry
+that would supply it.  What is settled is the negative half --- and
+the negative half is what redirects the search.</p>
+</li>
+<li>
+<p><strong>Truncation mechanism.</strong>
+Why does the observable-scale symmetry reduce to a finite-dimensional
+Lie group rather than the full groupoid symmetry?  Root-of-unity
+truncation is a candidate (T4), but no derivation of the specific
+root of unity from QOU axioms exists.
+The Müger-centre reading has been tested on the subcategory generated
+by <code class="language-math math-inline">V</code> <span class="cite" data-keys="muger2000-galois">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/muger2000-galois/">Müger 2000</a>]</span>: the transparent objects are only the
+unit at generic <code class="language-math math-inline">q</code> and at every root of unity up to level <code class="language-math math-inline">24</code> (where
+the largest symmetric piece is <code class="language-math math-inline">\langle V_0, V_k\rangle</code>, giving at most
+<code class="language-math math-inline">\mathbb{Z}/2</code>), and they are everything only at <code class="language-math math-inline">q \to 1</code>, where the
+reconstructed group is <code class="language-math math-inline">\mathrm{SU}(2)</code>. So neither root-of-unity
+truncation nor de-equivariantisation by the Müger centre produces a
+larger Lie group from <code class="language-math math-inline">V</code> alone.</p>
+</li>
+<li>
+<p><strong>Three generations.</strong>
+<em>Superseded as the generation assignment by the even lepton ladder
+<code class="language-math math-inline">T(2,2g)</code> (named choice N5); the odd-winding
+reduction below is kept as the record of the earlier route, and former
+N39 (essential boundary) is retired.</em>
+The <code class="language-math math-inline">A_2</code> root system and eightfold-way classification are
+generation-independent.  Why there are exactly three generations
+of fermions is a separate open problem (T6), not addressed here.</p>
+<p><strong>Reduction to one premise.</strong>  The Seifert-genus filter
+<code class="language-math math-inline">g(T(2,n)) = (n-1)/2 \le g(\Sigma_4) = 4</code> admits <code class="language-math math-inline">n \in \{3,5,7,9\}</code>.
+Refine its own premise rather than adding a filter: the minimal Seifert
+surface <code class="language-math math-inline">F</code> of the lepton sits in the aether surface <code class="language-math math-inline">\Sigma_4</code>, so
+<code class="language-math math-inline">\partial F</code> is a separating curve with sides of genus <code class="language-math math-inline">k = g(K)</code> and
+<code class="language-math math-inline">4 - k</code>.  <em>Premise (labelled, not derived):</em> a lepton is stable on the
+aether only if <code class="language-math math-inline">\partial F</code> is essential (not null-homotopic).  By the
+cited classification (a separating curve is null-homotopic iff it bounds a
+disk; Epstein 1966, Farb--Margalit §1.3), this means <code class="language-math math-inline">0 &#x3C; k &#x3C; 4</code>, so
+<code class="language-math math-inline">n \in \{3, 5, 7\}</code>, and for a genus-<code class="language-math math-inline">g</code> aether there are exactly <code class="language-math math-inline">g - 1</code>
+generations.  The single criterion removes both ends: <code class="language-math math-inline">n = 1</code> (the
+Seifert side is a disk) and <code class="language-math math-inline">n = 9</code> (the complement is a disk).  Among all
+torus knots the essential ones are <code class="language-math math-inline">T(2,3), T(2,5), T(2,7), T(3,4)</code>.
+All of this is proved, with no empirical input.</p>
+<p><em>What stays open.</em>  (i) The essentiality premise itself.  (ii) The count
+is of curves with a chosen side; the complement involution <code class="language-math math-inline">k \mapsto 4-k</code>
+pairs <code class="language-math math-inline">n = 3 \leftrightarrow 7</code> and fixes <code class="language-math math-inline">n = 5</code>, so up to that
+involution there are only <code class="language-math math-inline">2</code> curve types.  Whether the electron and the
+tau are distinct or complementary views of one curve type is not settled,
+and this is the same three-versus-two tension that the <code class="language-math math-inline">S_5</code>-equivariant
+filter exhibits.  (iii) Why leptons are the two-strand
+ladder is the dictionary's premise; <code class="language-math math-inline">T(3,4)</code> also passes.</p>
+</li>
+<li>
+<p><strong>Spin--flavour--colour selection rule.</strong>
+The identification <code class="language-math math-inline">\lambda = (3) \leftrightarrow</code> decuplet,
+<code class="language-math math-inline">\lambda = (2,1) \leftrightarrow</code> octet
+(<a href="../../../../../en/quantum-observable-universe/#prop:borromean-decuplet">Proposition</a>) currently matches
+dimensions and weights only.  What physically forces the symmetric
+flavour channel for the spin-<code class="language-math math-inline">3/2</code> decuplet is antisymmetry of the
+total wavefunction once colour is included --- colour antisymmetric
+and spin symmetric force flavour symmetric.  This chapter derives
+neither the spin factor nor the colour antisymmetry.  <em>Open:</em>
+produce the spin degree of freedom and the colour-antisymmetry
+constraint from the braid structure, and show that together they
+determine the Young symmetriser.  Compatibility with it is what the
+chapter currently establishes.</p>
+<p><strong>The step between the inputs and the conclusion is now proved.</strong>  If the
+three-quark wavefunction <code class="language-math math-inline">\chi(c)\,\varphi(r)</code> is alternating under
+simultaneous permutation (Fermi statistics) and the colour factor <code class="language-math math-inline">\chi</code> is
+a nonzero colour singlet, then <code class="language-math math-inline">\varphi</code> is symmetric;
+at <code class="language-math math-inline">N_c = 3</code> the colour-singlet
+channel is one-dimensional, spanned by the determinant.  What remains open is exactly the two
+inputs --- Fermi statistics and colour antisymmetry are not derived from the
+braid structure --- together with the cited Cauchy decomposition that pairs
+spin <code class="language-math math-inline">3/2</code> with the decuplet (<code class="language-math math-inline">4 \cdot 10 + 2 \cdot 8 + 0 \cdot 1 = 56</code>).</p>
+<p><strong>This item is where item 4's discriminator lives.</strong>  Item 4 asks
+what separates flavour from colour and shows that no invariant of
+the <em>object</em> can; the Young-symmetry channel named here is data
+about the <em>role</em>, and
+a gate is exhibited that reads it and does separate them.  So deriving the
+colour-antisymmetry constraint would settle more than the
+selection rule --- it would supply the one input item 4 is missing.</p>
+</li>
+<li>
+<p><strong>The Gell-Mann--Okubo deviation.</strong>
+The relation <code class="language-math math-inline">4m_K^2 = 3m_\eta^2 + m_\pi^2</code> is <em>not</em> a target
+for derivation: it holds identically for any first-order octet
+breaking, whatever the mechanism, as proved in
+<a href="../../../../../en/quantum-observable-universe/#rem:meson-mass-splitting">the meson mass-splitting remark</a>.  Reproducing it would therefore
+be no evidence for the framework.  An unconstrained second-order
+polynomial in <code class="language-math math-inline">(I(I+1), Y)</code> surjects onto every scalar residual and
+likewise carries no separating power.  Replacing the classical Casimir
+by the parameter-free rational quantum Casimir
+<code class="language-math math-inline">d_q(I, Y) = [I]_q[I+1]_q - [Y/2]_q^2</code> <span class="cite" data-keys="kleinkreisler1996">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kleinkreisler1996/">Klein-Kreisler and Ruiz-Altaba</a>]</span> yields
+the <code class="language-math math-inline">(a,b,c)</code>-free bar-even ratio
+<code class="language-math math-inline">(4M_K - 3M_\eta - M_\pi)/(M_\pi - M_\eta) = -((q - 1)/(q + 1))^2</code>,
+equal to <code class="language-math math-inline">-2.7168 \times 10^{-3}</code> at <code class="language-math math-inline">q_0</code>.  This predicts the observed
+signs on <em>both</em> the pseudoscalar meson octet (<code class="language-math math-inline">+</code>) and the baryon octet
+(<code class="language-math math-inline">-</code>) without free parameters, while accounting for only <code class="language-math math-inline">1.21\%</code> of
+the <code class="language-math math-inline">6.43\%</code> isospin-averaged meson deviation and <code class="language-math math-inline">0.82\%</code> of the
+<code class="language-math math-inline">-0.57\%</code> baryon deviation.  <em>Open:</em> the remaining <code class="language-math math-inline">\approx 6.3\%</code>
+meson residual, dominated by <code class="language-math math-inline">\eta</code>--<code class="language-math math-inline">\eta'</code> singlet mixing and
+higher-order <code class="language-math math-inline">\mathrm{SU}(3)_{\mathrm{f}}</code> breaking.  The former <code class="language-math math-inline">\approx 3.3\%</code>
+comparison against <code class="language-math math-inline">\dim_q(\text{adjoint})</code> remains withdrawn as a
+category error (a dimension is not a mass splitting).</p>
+</li>
+<li>
+<p><strong>Ocneanu/Markov trace parameter.</strong>
+The Markov trace <code class="language-math math-inline">\tau</code> on <code class="language-math math-inline">H_n(q)</code> involves a second parameter
+<code class="language-math math-inline">z</code> (the trace parameter).  In QOU, <code class="language-math math-inline">q</code> is the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a>
+(observed at the point of observation as <code class="language-math math-inline">q_0</code>, not derived from Bring topology).
+Along the Wenzl family <code class="language-math math-inline">z_r = q^r/[r]_q</code>, a fibre of quantum dimension
+<code class="language-math math-inline">[r]_q</code> pins <code class="language-math math-inline">z = z_r</code> with nothing left to choose: <code class="language-math math-inline">V_2</code> fixes
+<code class="language-math math-inline">z_2 = q^3/(q^2+1)</code> and a rank-<code class="language-math math-inline">3</code> partner <code class="language-math math-inline">W_3^*</code> fixes
+<code class="language-math math-inline">z_3 = q^3/[3]_q = q^5/(q^4+q^2+1)</code>.  The two parameters satisfy
+<code class="language-math math-inline">z_2(q) - z_3(q) = q^3 / ((q^2+1)(q^4+q^2+1)) \neq 0</code> (<code class="language-math math-inline">0.1634</code> at
+<code class="language-math math-inline">q_0</code>) and induce non-proportional Ocneanu weight vectors on <code class="language-math math-inline">H_3(q)</code>
+(<code class="language-math math-inline">w_{(1^3)}(q, z_2) = 0</code> whereas <code class="language-math math-inline">w_{(1^3)}(q, z_3) = [3]_q^{-3} \neq
+0</code>).  These are the Markov ratios of one braiding on two modules, so they do
+not conflict.  On <code class="language-math math-inline">V^{\otimes n}</code> the ratio is <code class="language-math math-inline">z_2</code>, also when <code class="language-math math-inline">V^{\otimes n}</code>
+is read inside <code class="language-math math-inline">W^{\otimes n}</code> for the Levi object <code class="language-math math-inline">W = V \oplus \det^{-1}</code>
+(the <code class="language-math math-inline">z_3</code> pivotal restricts to convention D there).  On <code class="language-math math-inline">W^{\otimes n}</code>, with
+the <code class="language-math math-inline">\mathfrak{gl}_3</code> braiding datum <code>LeviColourGl3Braiding</code>, the ratio is <code class="language-math math-inline">z_3</code>.
+The weight <code class="language-math math-inline">w_{(1^3)}</code> is the column cap at <code class="language-math math-inline">z_2</code> (<code>tr_alt_rowCap</code>, <code class="language-math math-inline">N = 2</code>)
+and the colour singlet at <code class="language-math math-inline">z_3</code> (<code>tr_singlet</code>); the difference
+<code class="language-math math-inline">z_2 - z_3</code> is <code>z2_sub_z3</code>.  An exact check at <code class="language-math math-inline">q = 3/2</code> confirms all three for
+<code class="language-math math-inline">n \le 4</code> (<a href="https://github.com/litlfred/qou/blob/main/docs/audits/2026-12-07-colour-antisymmetriser-n30-factor.md">audit</a>).
+<em>Open:</em> an instance of <code>LeviColourGl3Braiding</code> inside the aether, which is
+what constructing the rank-<code class="language-math math-inline">3</code> object <code class="language-math math-inline">W_3</code> at the <code class="language-math math-inline">r = 3</code> level (T3f) now
+means.</p>
+</li>
+</ol>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/eightfold-open-problems.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/eightfold-open-problems.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:eightfold-open-problems</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Open problems</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-a2-from-three-strands</li><li>papers/quantum-observable-universe/blocks/prop-color-su3-from-g2</li><li>papers/quantum-observable-universe/blocks/prop-schur-weyl-eightfold</li><li>papers/quantum-observable-universe/blocks/rem-flavor-charge-assignments</li><li>papers/quantum-observable-universe/blocks/prop-quantum-weight-multiplicities</li><li>papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality</li><li>papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-schur-weyl-eightfold</dd>
+<dt>cites</dt><dd><ul><li>references/jimbo1986</li><li>references/bichon2003</li><li>references/baez2002</li><li>references/kleinkreisler1996</li><li>references/muger2000-galois</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.HyperbolicMesonClaspAndDiquarkSplit.quantum_cube_3x3x3_and_decuplet_10</dd>
+<dt>text</dt><dd>eightfold-open-problems.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

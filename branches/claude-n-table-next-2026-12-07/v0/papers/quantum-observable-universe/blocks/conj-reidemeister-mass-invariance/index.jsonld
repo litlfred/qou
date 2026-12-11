@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-reidemeister-mass-invariance",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:reidemeister-mass-invariance",
+  "kind": "conjecture",
+  "title": "Reidemeister invariance of mass and binding energy",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-borromean-quark"
+  ],
+  "tags": [
+    "reidemeister",
+    "mass",
+    "binding-energy",
+    "knot-invariant",
+    "embedding",
+    "shell-transition",
+    "writhe"
+  ],
+  "leanRef": "qou:identity_preserved_by_shell_transition",
+  "text": "reidemeister-mass-invariance.md",
+  "leanSource": "reidemeister-mass-invariance.lean",
+  "provenance": "authored"
+}

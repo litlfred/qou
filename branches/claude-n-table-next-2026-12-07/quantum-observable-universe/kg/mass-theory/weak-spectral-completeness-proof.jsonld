@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-weak-spectral-completeness",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:weak-spectral-completeness",
+  "kind": "proof",
+  "title": "Proof of spectral completeness and exhaustion for the EW carrier algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-weak-spectral-completeness",
+    "papers/quantum-observable-universe/blocks/thm-em-spectral-completeness",
+    "papers/quantum-observable-universe/blocks/thm-hoefsmit-ew-cell-content"
+  ],
+  "text": "weak-spectral-completeness-proof.md",
+  "provenance": "authored"
+}

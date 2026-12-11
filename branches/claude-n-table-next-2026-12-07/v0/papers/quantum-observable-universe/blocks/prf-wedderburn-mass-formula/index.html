@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:wedderburn-mass-formula</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-wedderburn-mass-formula",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:wedderburn-mass-formula",
+  "kind": "proof",
+  "title": "Proof of Three-invariant Wedderburn functional of a transfer chain",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula"
+  ],
+  "text": "wedderburn-mass-formula-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-wedderburn-mass-formula/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:wedderburn-mass-formula</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-wedderburn-mass-formula</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:wedderburn-mass-formula">en/quantum-observable-universe/#prf:wedderburn-mass-formula</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Three-invariant Wedderburn functional of a transfer chain.</strong> The idea is that a chain of crossings never leaves the two-dimensional algebra <code class="language-math math-inline">A</code> generated by a single Hecke crossing. Every <code class="language-math math-inline">2 \times 2</code> crossing matrix is the matrix of multiplication by an element of <code class="language-math math-inline">A</code>, so a product of crossing matrices is again such a matrix. <code class="language-math math-inline">A</code> has exactly two characters, the restrictions of the symmetric and alternating representations, and they diagonalise multiplication. So the determinant, the trace and the eigenvalue ratio of a chained matrix are read off from those two characters, and the Markov trace is read off from the matrix entries. The logarithm turns these products and ratios into the sums <code class="language-math math-inline">\Phi_2</code> and <code class="language-math math-inline">\Phi_3</code>. Steps 1–4 prove items 1–3 over the ring <code class="language-math math-inline">R</code>; Step 5 passes to the log readouts; Step 6 proves the weight relation; Step 7 places the three extremal blocks among all blocks.</p>
+<p><strong>Step 1 — the crossing algebra and its two characters.</strong> The Hecke relation <code class="language-math math-inline">(\sigma - q)(\sigma + q^{-1}) = 0</code> expands to <code class="language-math math-inline">\sigma^2 = h_{\mathrm{A}}\sigma + 1</code>, so <code class="language-math math-inline">A</code> is free over <code class="language-math math-inline">R</code> on <code class="language-math math-inline">(\sigma, 1)</code>, and two elements multiply as</p>
+<pre><code class="language-math math-display">(c\sigma + d)(c'\sigma + d') = (cc'h_{\mathrm{A}} + cd' + c'd)\,\sigma + (cc' + dd') .</code></pre>
+<p>A map <code class="language-math math-inline">A \to R</code> that is <code class="language-math math-inline">R</code>-linear with <code class="language-math math-inline">1 \mapsto 1</code> is a character exactly when it sends <code class="language-math math-inline">\sigma</code> to a root of <code class="language-math math-inline">x^2 - h_{\mathrm{A}}x - 1</code>, and the two roots are <code class="language-math math-inline">q</code> and <code class="language-math math-inline">-q^{-1}</code>. This gives <code class="language-math math-inline">\varepsilon^{\mathrm{sym}}(c\sigma + d) = cq + d</code> and <code class="language-math math-inline">\varepsilon^{\mathrm{alt}}(c\sigma + d) = d - cq^{-1}</code>. In the product formula the only term that needs care is <code class="language-math math-inline">cc'</code>, and it matches because <code class="language-math math-inline">h_{\mathrm{A}}q + 1 = q^2</code> and <code class="language-math math-inline">-h_{\mathrm{A}}q^{-1} + 1 = q^{-2}</code>, both of which use only <code class="language-math math-inline">qq^{-1} = 1</code>. The scalar assignments <code class="language-math math-inline">\sigma_k \mapsto q</code> and <code class="language-math math-inline">\sigma_k \mapsto -q^{-1}</code> for all <code class="language-math math-inline">k</code> satisfy the Hecke relation and, being scalars, the braid relations. They are therefore the one-dimensional representations <code class="language-math math-inline">(n)</code> and <code class="language-math math-inline">(1^n)</code> of <code class="language-math math-inline">H_n(R, q)</code>, and <code class="language-math math-inline">\varepsilon^{\mathrm{sym}}</code>, <code class="language-math math-inline">\varepsilon^{\mathrm{alt}}</code> are their restrictions to each <code class="language-math math-inline">R[\sigma_k]</code>. Formal check: <code>epsSym_mul</code>, <code>epsAlt_mul</code>.</p>
+<p><strong>Step 2 — the transfer matrix is the regular representation of <code class="language-math math-inline">A</code>.</strong> For <code class="language-math math-inline">X = c\sigma + d</code>, left multiplication gives <code class="language-math math-inline">X\sigma = c\sigma^2 + d\sigma = (ch_{\mathrm{A}} + d)\sigma + c</code> and <code class="language-math math-inline">X \cdot 1 = c\sigma + d</code>. In the basis <code class="language-math math-inline">(\sigma, 1)</code> the matrix of <code class="language-math math-inline">Y \mapsto XY</code> is therefore exactly <code class="language-math math-inline">T(X)</code>. Left multiplication turns products into composites by associativity, so <code class="language-math math-inline">T(XY) = T(X)\,T(Y)</code>, and <code class="language-math math-inline">T(1)</code> is the identity. Induction along the word gives <code class="language-math math-inline">M_i = \prod_{j > i} T(X_j) = T(X_{(i)})</code>. In particular, if <code class="language-math math-inline">X_{(i)} = c_{(i)}\sigma + d_{(i)}</code>, then <code class="language-math math-inline">(M_i)_{12} = c_{(i)}</code> and <code class="language-math math-inline">(M_i)_{22} = d_{(i)}</code>. By Step 1 the characters are multiplicative too, so <code class="language-math math-inline">\lambda_i^{\mathrm{sym}} = \prod_{j > i}\varepsilon^{\mathrm{sym}}(X_j)</code>, and likewise for alt. This proves item 1. The product is formed in <code class="language-math math-inline">A</code>, one abstract crossing at a time. Products <code class="language-math math-inline">\sigma_k\sigma_l</code> of distinct generators of <code class="language-math math-inline">H_n</code> never occur, and the link to <code class="language-math math-inline">H_n</code> is only through the restrictions of Step 1. Formal check: <code>transfer_mul</code>, <code>transfer_chain</code>, <code>epsSym_chain</code>, <code>epsAlt_chain</code>.</p>
+<p><strong>Step 3 — the eigenvalues are the two characters.</strong> Directly,</p>
+<pre><code class="language-math math-display">\det T(X) = (ch_{\mathrm{A}} + d)\,d - c^2 = (cq + d)(d - cq^{-1}),
+\qquad
+\operatorname{tr} T(X) = ch_{\mathrm{A}} + 2d = (cq + d) + (d - cq^{-1}).</code></pre>
+<p>The first identity expands the right side, where <code class="language-math math-inline">-c^2 qq^{-1} = -c^2</code> and the two cross terms give <code class="language-math math-inline">cd\,h_{\mathrm{A}}</code>. A <code class="language-math math-inline">2 \times 2</code> matrix with trace <code class="language-math math-inline">s + t</code> and determinant <code class="language-math math-inline">st</code> has characteristic polynomial <code class="language-math math-inline">(x - s)(x - t)</code>. Applied to <code class="language-math math-inline">M_i = T(X_{(i)})</code>, this proves item 2: the eigenvalues of <code class="language-math math-inline">M_i</code> are <code class="language-math math-inline">\lambda_i^{\mathrm{sym}}</code> and <code class="language-math math-inline">\lambda_i^{\mathrm{alt}}</code>. Formal check: <code>det_transfer</code>, <code>trace_transfer</code>.</p>
+<p><strong>Step 4 — the Markov readout.</strong> A Markov trace is <code class="language-math math-inline">R</code>-linear with <code class="language-math math-inline">\mathrm{tr}(1) = 1</code> and <code class="language-math math-inline">\mathrm{tr}(\sigma_k) = z</code>, so on <code class="language-math math-inline">R[\sigma_k]</code> it is <code class="language-math math-inline">\tau_z(c\sigma + d) = cz + d</code>. With the entries found in Step 2, <code class="language-math math-inline">\tau_z(X_{(i)}) = z\,(M_i)_{12} + (M_i)_{22}</code>, which is item 3. The headline formal statement <code>three_invariant_readouts</code> bundles items 1–3 at every position <code class="language-math math-inline">i</code>.</p>
+<p><strong>Step 5 — the log readouts.</strong> At a real point, <code class="language-math math-inline">\ln\lvert\cdot\rvert</code> turns products of nonzero numbers into sums. By Step 4, the summand of <code class="language-math math-inline">\Phi_1</code> is <code class="language-math math-inline">\ln\lvert\tau_z(X_{(i)})\rvert</code>. By Step 3, <code class="language-math math-inline">\ln\lvert\det M_i\rvert = \ln\lvert\lambda_i^{\mathrm{sym}}\rvert + \ln\lvert\lambda_i^{\mathrm{alt}}\rvert</code>, which gives <code class="language-math math-inline">\Phi_2</code>. By definition, the summand of <code class="language-math math-inline">\Phi_3</code> is <code class="language-math math-inline">\ln\lvert\lambda_i^{\mathrm{sym}}\rvert - \ln\lvert\lambda_i^{\mathrm{alt}}\rvert</code>. Adding and subtracting gives <code class="language-math math-inline">\Phi_2 \pm \Phi_3</code> as twice the sum of the symmetric, respectively alternating, readouts. The formal statements are proved for any readout map <code class="language-math math-inline">L</code> into an additive group that sends products of nonzero elements to sums; <code class="language-math math-inline">\ln\lvert\cdot\rvert</code> is one such map. Formal check: <code>phi1_eq</code>, <code>phi2_eq</code>, <code>phi2_add_phi3</code>.</p>
+<p><strong>Step 6 — the weights.</strong> Expanding, <code class="language-math math-inline">(q^2 + 1 + q^{-2})(q - q^{-1}) = q^3 - q^{-3}</code>, because the middle terms cancel in pairs once <code class="language-math math-inline">qq^{-1} = 1</code>. This is the defining property of <code class="language-math math-inline">[3]_q</code> as a quotient, stated without division. Squaring the Hecke parameter gives <code class="language-math math-inline">h_{\mathrm{A}}^2 = q^2 - 2 + q^{-2}</code>, which differs from <code class="language-math math-inline">[3]_q</code> by exactly <code class="language-math math-inline">3</code>. Hence <code class="language-math math-inline">2\beta_3 + \beta_2 + 6 = 2[3]_q - 6 - 2[3]_q + 6 = 0</code>. The weights themselves are the choice (W), so nothing further is claimed about them. Formal check: <code>qInt3_mul_h</code>, <code>hecke_sq</code>, <code>weights_relation</code>, <code>wedderburnFunctional_eq</code>.</p>
+<p><strong>Step 7 — extremal and further blocks.</strong> For <code class="language-math math-inline">n = 3</code> the three-parameter decomposition <code class="language-math math-inline">H_3(q) \cong M_1 \oplus M_2 \oplus M_1</code> has exactly the blocks <code class="language-math math-inline">(3)</code>, <code class="language-math math-inline">(2,1)</code>, <code class="language-math math-inline">(1,1,1)</code>. For <code class="language-math math-inline">n \ge 4</code>, <code class="language-math math-inline">(n-2, 2)</code> is a partition of <code class="language-math math-inline">n</code> because <code class="language-math math-inline">n - 2 \ge 2</code>. It is not <code class="language-math math-inline">(n)</code>, since it has two parts. It is not <code class="language-math math-inline">(n-1, 1)</code>, since its second part is <code class="language-math math-inline">2</code>. It is not <code class="language-math math-inline">(1^n)</code>, since it has <code class="language-math math-inline">2 &#x3C; n</code> parts. Likewise <code class="language-math math-inline">(n-2, 1, 1)</code> has <code class="language-math math-inline">3 &#x3C; n</code> parts and differs from <code class="language-math math-inline">(n)</code> and <code class="language-math math-inline">(n-1, 1)</code> in length. At generic <code class="language-math math-inline">q</code>, <code class="language-math math-inline">H_n(q)</code> is split semisimple with one Wedderburn block for each partition of <code class="language-math math-inline">n</code> <span class="cite" data-keys="geckpfeiffer2000">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/geckpfeiffer2000/">Geck and Pfeiffer 2000</a>, Ch. 7–8]</span>, so both give further blocks. Formal check: <code>extra_partitions_of_four_le</code> (the partition facts; the block–partition correspondence is cited). <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/wedderburn-mass-formula-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/wedderburn-mass-formula-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:wedderburn-mass-formula</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of Three-invariant Wedderburn functional of a transfer chain</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula</dd>
+<dt>text</dt><dd>wedderburn-mass-formula-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

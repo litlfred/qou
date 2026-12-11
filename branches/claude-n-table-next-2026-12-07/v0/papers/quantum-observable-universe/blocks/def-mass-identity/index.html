@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>def:mass-identity</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/def-mass-identity",
+  "@type": [
+    "folio-assistant-sci:Definition",
+    "doco:Section"
+  ],
+  "label": "def:mass-identity",
+  "kind": "definition",
+  "title": "Mass (Frobenius form of the mass integrand)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-recursive-brane-tower"
+  ],
+  "examples": [
+    "papers/quantum-observable-universe/blocks/ex-mass-identity-su2"
+  ],
+  "tags": [
+    "mass",
+    "categorical-trace",
+    "frobenius-hopf"
+  ],
+  "defines": [
+    "mass-identity"
+  ],
+  "leanRef": "qou:QOU.Torsion.MassTraceIdentity.massIntegrand",
+  "text": "mass-identity.md",
+  "leanSource": "mass-identity.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/def-mass-identity/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>def:mass-identity</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-mass-identity</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:mass-identity">en/quantum-observable-universe/#def:mass-identity</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Definition</span> <strong>Mass (Frobenius form of the mass integrand).</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a quantum observable universe (<a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">quantum observable universe</a>) and let <code class="language-math math-inline">\{A_n\}_{n \geq 0}</code> be its recursive brane tower (<a href="../../../../../en/quantum-observable-universe/#def:recursive-brane-tower">recursive brane tower</a>). Let <code class="language-math math-inline">\mu</code>, <code class="language-math math-inline">\eta</code> be the multiplication and unit of the Frobenius--Hopf object <code class="language-math math-inline">A</code>, let <code class="language-math math-inline">\Delta \colon A \to A \otimes A</code> be the comultiplication and let <code class="language-math math-inline">\int_A \colon A \to \mathbf{1}</code> be the Frobenius form. The <strong><dfn class="defterm" id="term-mass-identity">mass integrand</dfn></strong> is the endomorphism</p>
+<pre><code class="language-math math-display">  \Psi = (\textstyle\int_A \otimes \mathrm{id}) \circ \Delta \colon A \to A .</code></pre>
+<p>The <strong>inertial mass</strong> of a morphism <code class="language-math math-inline">\varrho \colon \mathbf{1} \to A</code> (a "closed cycle" in the Frobenius--Hopf object) is the composite <code class="language-math math-inline">\mathbf{1} \xrightarrow{\varrho} A \xrightarrow{\Psi} A \xrightarrow{\int_A} \mathbf{1}</code>, read as an element of <code class="language-math math-inline">\mathrm{End}(\mathbf{1}) = R</code>:</p>
+<pre><code class="language-math math-display">  \mathfrak{m}(\varrho)
+  = 
+  \textstyle\int_A \circ\, \Psi \circ \varrho
+  \;\in\; R .</code></pre>
+<p>The mass is valued in the ground ring: for the Hecke and Temperley--Lieb models it is an element of <code class="language-math math-inline">\mathbb{Q}(q)</code>, or of a Laurent or <code class="language-math math-inline">h</code>-adic completion of it. No norm, absolute value or logarithm is applied. The mass measures the resistance of the Frobenius--Hopf structure to transporting the cycle <code class="language-math math-inline">\varrho</code> through the comultiplication.</p>
+<p>No trace is applied to the composite. Two facts fix its value. First, <code class="language-math math-inline">\Psi</code> is left multiplication by the fixed element <code class="language-math math-inline">u = \Psi \circ \eta</code>, so <code class="language-math math-inline">\mathfrak{m}(\varrho) = \int_A (u \cdot \varrho)</code>. Second, when the Frobenius form is the counit <code class="language-math math-inline">\varepsilon</code>, as it is for the coalgebra a Frobenius form induces, <code class="language-math math-inline">u = \eta</code> and <code class="language-math math-inline">\Psi = \mathrm{id}_A</code>, so <code class="language-math math-inline">\mathfrak{m}(\varrho) = \int_A \varrho</code>.</p>
+<p>The categorical trace of the endomorphism <code class="language-math math-inline">L_\varrho \circ \Psi</code>, where <code class="language-math math-inline">L_\varrho</code> is left multiplication by <code class="language-math math-inline">\varrho</code>, is a different quantity. It equals <code class="language-math math-inline">\int_A (u \cdot \varrho \cdot c)</code>, with <code class="language-math math-inline">c = \mu \circ \mathrm{coev}</code> the Casimir element of the self-duality of <code class="language-math math-inline">A</code>. Under a fibre functor to free <code class="language-math math-inline">R</code>-modules this is the regular trace of <code class="language-math math-inline">A</code>, which is not a Markov trace.</p>
+<p><strong>Non-abelian holonomy and Temperley–Lieb state sum.</strong> For a word <code class="language-math math-inline">w = [g_1, \dots, g_k]</code> of segment transports <code class="language-math math-inline">g_i \colon \mathbf{1} \to A</code>, the cycle is the non-abelian multiplicative integral <code class="language-math math-inline">\varrho = \mathrm{hol}(w) = g_1 * \cdots * g_k</code> in the convolution monoid <code class="language-math math-inline">(\mathrm{Hom}(\mathbf{1}, A), *, \eta)</code>, satisfying <code class="language-math math-inline">\mathrm{hol}(w_1 \mathbin{+\!+} w_2) = \mathrm{hol}(w_1) * \mathrm{hol}(w_2)</code>. Multiplication takes place in <code class="language-math math-inline">\mathrm{Hom}(\mathbf{1}, A)</code> before applying the linear functional <code class="language-math math-inline">\int_A \circ \Psi</code> (giving <code class="language-math math-inline">\int_A (u \cdot \mathrm{hol}(w))</code>) or the categorical trace <code class="language-math math-inline">\mathrm{tr}(L_{\mathrm{hol}(w)} \circ \Psi) = \int_A (u \cdot \mathrm{hol}(w) \cdot c)</code>. When <code class="language-math math-inline">A</code> acts on <code class="language-math math-inline">V^{\otimes n}</code> (<code class="language-math math-inline">V = R^2</code>) via Jimbo's R-matrix <code class="language-math math-inline">\check R</code>, each signed crossing transport <code class="language-math math-inline">T(\sigma_a^{\pm 1})</code> decomposes over <code class="language-math math-inline">R</code> into the identity channel and the Temperley–Lieb cup-cap generator <code class="language-math math-inline">e_a = q \cdot 1 - \check R_a</code> (<code class="language-math math-inline">e_a^2 = (q + q^{-1}) e_a</code>): <code class="language-math math-inline">T(\sigma_a) = q \cdot 1 - e_a</code> and <code class="language-math math-inline">T(\sigma_a^{-1}) = q^{-1} \cdot 1 - e_a</code>. Expanding the ordered holonomy product <code class="language-math math-inline">\mathrm{Hol}(\ell_1 \cdots \ell_k) = T(\ell_1) \cdots T(\ell_k)</code> over binary states <code class="language-math math-inline">s \in \{0, 1\}^k</code> expresses the Markov trace on <code class="language-math math-inline">B_n</code> as the state sum</p>
+<pre><code class="language-math math-display">  \textstyle\int_A \rho(\beta_\ell)
+  = \sum_{s \in \{0, 1\}^k} w_{\mathrm{TL}}(\ell, s) \, \textstyle\int_A \mathrm{TL}(\ell, s),</code></pre>
+<p>where <code class="language-math math-inline">w_{\mathrm{TL}}(\ell, s) = \bigl(\prod_{j : s_j = 0} c(\ell_j)\bigr) (-1)^{|s|}</code> (<code class="language-math math-inline">c(\sigma_a) = q</code>, <code class="language-math math-inline">c(\sigma_a^{-1}) = q^{-1}</code>) and <code class="language-math math-inline">\mathrm{TL}(\ell, s) = \prod_{j : s_j = 1}^{\longrightarrow} e_{a_j}</code>. The all-zero state <code class="language-math math-inline">s \equiv 0</code> contributes the per-crossing scalar product <code class="language-math math-inline">\prod_{j=1}^k c(\ell_j)</code>, while the states <code class="language-math math-inline">s \neq 0</code> collect the Temperley–Lieb loop contractions.</p>
+<p><strong>Braid classes.</strong> When the cycle is the image <code class="language-math math-inline">\varrho = \rho(\beta)</code> of a braid <code class="language-math math-inline">\beta</code> on <code class="language-math math-inline">n</code> strands and <code class="language-math math-inline">\int_A</code> is the Jones–Markov trace, the mass is read on braid classes: braids on any number of strands modulo conjugation and positive or negative stabilisation. The trace is cyclic and is multiplied by fixed units under the two stabilisations, so its framing-corrected form</p>
+<pre><code class="language-math math-display">  (1 + q^2)^{n} \, q^{-n - 2 w(\beta)} \textstyle\int_A \rho(\beta),</code></pre>
+<p>with <code class="language-math math-inline">w(\beta)</code> the writhe of <code class="language-math math-inline">\beta</code>, is constant on each class. This form, not the raw trace, defines the mass of a braid class. That braid classes correspond to isotopy classes of oriented links is the theorem of Alexander and Markov <span class="cite" data-keys="alexander1923 markov1936">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/alexander1923/">Alexander 1923</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/markov1936/">Markov 1936</a>]</span>, which names the classes and enters no statement here.</p>
+<p><strong>Comparison with measurement.</strong> The mass is a ring element, so it carries no absolute value and no sign convention. A comparison with a measured value is a separate step that comes after the definition. One applies a ring homomorphism <code class="language-math math-inline">\varphi \colon R \to K</code>, such as evaluation of <code class="language-math math-inline">\mathbb{Q}(q)</code> at a point or an embedding into an ordered field, and then a map that needs an order on <code class="language-math math-inline">K</code>, such as <code class="language-math math-inline">x \mapsto |\varphi(x)|</code> for a mass or <code class="language-math math-inline">b \mapsto -\alpha \log |\varphi(b)|</code> for a binding factor. The braid-class mass commutes with every ring homomorphism: <code class="language-math math-inline">\varphi(\mathfrak{m}_R([\beta])) = \mathfrak{m}_K([\beta])</code>, where the right side is built from <code class="language-math math-inline">\varphi(q)</code>. So the mass is computed once, in <code class="language-math math-inline">R</code>, and each comparison only evaluates it. The absolute value and the logarithm belong to the comparison and enter no definition or proof before it. The logarithm turns a product of binding factors in <code class="language-math math-inline">R</code> into a sum of compared binding energies, so additivity of binding energy is a property of the comparison map and not a separate postulate.</p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/mass-identity.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/mass-identity.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Definition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>def:mass-identity</dd>
+<dt>kind</dt><dd>definition</dd>
+<dt>title</dt><dd>Mass (Frobenius form of the mass integrand)</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-recursive-brane-tower</dd>
+<dt>examples</dt><dd>papers/quantum-observable-universe/blocks/ex-mass-identity-su2</dd>
+<dt>tags</dt><dd><ul><li>mass</li><li>categorical-trace</li><li>frobenius-hopf</li></ul></dd>
+<dt>defines</dt><dd>mass-identity</dd>
+<dt>leanRef</dt><dd>qou:QOU.Torsion.MassTraceIdentity.massIntegrand</dd>
+<dt>text</dt><dd>mass-identity.md</dd>
+<dt>leanSource</dt><dd>mass-identity.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

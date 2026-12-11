@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:radial-star-self-consistent-qalpha-and-prolate-wkb</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:radial-star-self-consistent-qalpha-and-prolate-wkb",
+  "kind": "theorem",
+  "title": "Self-consistent radial-star $Q_\\alpha^\\star$ step cancellation, Kramers pairing invariance, $\\Lambda_{\\mathrm{FCC}}$ inertia quadrupole, and Fr\\\"oman--Jensen prolate barrier thinning",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-seniority-alpha-preformation-and-qalpha-split",
+    "papers/quantum-observable-universe/blocks/thm-equatorial-polar-kinetic-and-simplicial-hodge",
+    "papers/quantum-observable-universe/blocks/conj-star-homogenized-one-cell-kinetic-binding"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-radial-star-self-consistent-qalpha-and-prolate-wkb"
+  ],
+  "cites": [
+    "references/gamow1928",
+    "references/mayer1949",
+    "references/nilsson1955",
+    "references/rasmussen-segall1956",
+    "references/froman1957"
+  ],
+  "tags": [
+    "alpha-decay",
+    "q-value",
+    "radial-star",
+    "pairing",
+    "quadrupole",
+    "wkb",
+    "prolate-deformation",
+    "actinides"
+  ],
+  "leanRef": "qou:QOU.Nuclear.RadialStarSelfConsistentQAlphaAndProlateWkb.radial_star_qalpha_and_prolate_wkb_package",
+  "text": "radial-star-self-consistent-qalpha-and-prolate-wkb.md",
+  "leanSource": "radial-star-self-consistent-qalpha-and-prolate-wkb.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:radial-star-self-consistent-qalpha-and-prolate-wkb</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:radial-star-self-consistent-qalpha-and-prolate-wkb">en/quantum-observable-universe/#thm:radial-star-self-consistent-qalpha-and-prolate-wkb</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem</span> <strong>Self-consistent radial-star <code class="language-math math-inline">Q_\alpha^\star</code> step cancellation, Kramers pairing invariance, <code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> inertia quadrupole, and Fr"oman--Jensen prolate barrier thinning.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring. For natural proton and neutron counts <code class="language-math math-inline">(Z, N) \in \mathbb{N}^2</code>, define the unpaired nucleon count <code class="language-math math-inline">u(Z, N) = (Z \bmod 2) + (N \bmod 2) \in \{0, 1, 2\}</code> and the Kramers pairing sign <code class="language-math math-inline">\varepsilon_{\mathrm{pair}}(Z, N) \in R</code> equal to <code class="language-math math-inline">1</code> when <code class="language-math math-inline">u(Z, N) = 0</code>, <code class="language-math math-inline">-1</code> when <code class="language-math math-inline">u(Z, N) = 2</code>, and <code class="language-math math-inline">0</code> otherwise. For any binding law <code class="language-math math-inline">B : \mathbb{Z} \times \mathbb{Z} \to R</code>, write <code class="language-math math-inline">Q_\alpha^{\mathrm{self}}(B; Z, N) = B(Z - 2, N - 2) + B(2, 2) - B(Z, N)</code> for the self-consistent four-nucleon <code class="language-math math-inline">\alpha</code>-decay energy release.</p>
+<ol>
+<li>
+<p>(Kramers pairing invariance and smooth mass-envelope factorization along the <code class="language-math math-inline">\alpha</code>-line.) <em>For every <code class="language-math math-inline">(Z, N) \in \mathbb{N}^2</code>, <code class="language-math math-inline">u(Z + 2, N + 2) = u(Z, N)</code> and <code class="language-math math-inline">\varepsilon_{\mathrm{pair}}(Z + 2, N + 2) = \varepsilon_{\mathrm{pair}}(Z, N)</code>, so a constant-gap pairing term cancels identically along <code class="language-math math-inline">(Z + 2, N + 2) \to (Z, N)</code>,</em></p>
+<pre><code class="language-math math-display">  \varepsilon_{\mathrm{pair}}(Z + 2, N + 2)\,\delta - \varepsilon_{\mathrm{pair}}(Z, N)\,\delta = 0,</code></pre>
+<p><em>while mass-dependent pairing scales <code class="language-math math-inline">(\delta_{\mathrm{p}}, \delta_{\mathrm{d}})</code> factor as <code class="language-math math-inline">\varepsilon_{\mathrm{pair}}(Z + 2, N + 2)\,\delta_{\mathrm{p}} - \varepsilon_{\mathrm{pair}}(Z, N)\,\delta_{\mathrm{d}} = \varepsilon_{\mathrm{pair}}(Z, N)(\delta_{\mathrm{p}} - \delta_{\mathrm{d}})</code> without odd--even staggering (whereas an even-<code class="language-math math-inline">A</code> <code class="language-math math-inline">\beta^-</code> step <code class="language-math math-inline">(2k + 1, 2m + 1) \to (2k + 2, 2m)</code> shifts by <code class="language-math math-inline">+2\delta</code>).</em></p>
+</li>
+<li>
+<p>(Degree-<code class="language-math math-inline">4</code> radial-star valence telescoping, discrete step-artifact cancellation, and post-magic equatorial-hoop kink.) <em>For the cleared degree-<code class="language-math math-inline">4</code> radial-star strong-binding polynomial <code class="language-math math-inline">P_{\mathrm{cl}}(g, c, u) = g^4 c_0 + g^3 c_1 u + g^2 c_2 u^2 + g c_3 u^3 + c_4 u^4</code> of star multiplicity <code class="language-math math-inline">g</code> and intra-star occupancy <code class="language-math math-inline">u</code>, advancing <code class="language-math math-inline">u \mapsto u + 2</code> yields the smooth cubic polynomial</em></p>
+<pre><code class="language-math math-display">  P_{\mathrm{cl}}(g, c, u + 2) - P_{\mathrm{cl}}(g, c, u)
+  = 2 g^3 c_1 + 4(u + 1) g^2 c_2 + 2(3 u^2 + 6 u + 4) g c_3 + 4(u + 1)(2 u^2 + 4 u + 4) c_4.</code></pre>
+<p><em>Whenever a discrete site-ordered table <code class="language-math math-inline">B_{\mathrm{disc}}(Z, N) = B^\star(Z, N) + \eta_{\mathrm{step}}(Z, N)</code> agrees with the radial-star homogenized law <code class="language-math math-inline">B^\star</code> on the closed four-site central <code class="language-math math-inline">K_4</code> <code class="language-math math-inline">{}^4\mathrm{He}</code> star (<code class="language-math math-inline">\eta_{\mathrm{step}}(2, 2) = 0</code>),</em></p>
+<pre><code class="language-math math-display">  Q_\alpha^{\mathrm{self}}(B^\star; Z, N) - Q_\alpha^{\mathrm{self}}(B_{\mathrm{disc}}; Z, N)
+  = \eta_{\mathrm{step}}(Z, N) - \eta_{\mathrm{step}}(Z - 2, N - 2).</code></pre>
+<p><em>For cleared Pauli kinetic symmetry energies <code class="language-math math-inline">A\,E_{\mathrm{kin,d}} = a_{\mathrm{kin}}(N - Z)^2</code> and <code class="language-math math-inline">(A + 4)\,E_{\mathrm{kin,p}} = a_{\mathrm{kin}}\bigl((N + 2) - (Z + 2)\bigr)^2</code>, neutron excess satisfies <code class="language-math math-inline">(N + 2) - (Z + 2) = N - Z</code> and <code class="language-math math-inline">A(A + 4)(E_{\mathrm{kin,d}} - E_{\mathrm{kin,p}}) = 4 a_{\mathrm{kin}}(N - Z)^2</code>, which is strictly positive over a strict linearly ordered commutative ring whenever <code class="language-math math-inline">a_{\mathrm{kin}} > 0</code> and <code class="language-math math-inline">N \neq Z</code> in <code class="language-math math-inline">R</code>; moreover, adding an equatorial-hoop lock <code class="language-math math-inline">B_{\mathrm{hoop}}</code> with <code class="language-math math-inline">B_{\mathrm{hoop}}(Z^\star, N^\star) = \Delta B_{\mathrm{hoop}} > 0</code> and <code class="language-math math-inline">B_{\mathrm{hoop}}(Z^\star \pm 2, N^\star \pm 2) = B_{\mathrm{hoop}}(2, 2) = 0</code> [@mayer1949] shifts closed-core <code class="language-math math-inline">Q_\alpha^{\mathrm{self}}</code> at <code class="language-math math-inline">(Z^\star, N^\star)</code> by <code class="language-math math-inline">-\Delta B_{\mathrm{hoop}} &#x3C; 0</code>, raises post-closure <code class="language-math math-inline">Q_\alpha^{\mathrm{self}}</code> at <code class="language-math math-inline">(Z^\star + 2, N^\star + 2)</code> by <code class="language-math math-inline">+\Delta B_{\mathrm{hoop}} > 0</code>, and creates a magic-crossing jump of <code class="language-math math-inline">2\Delta B_{\mathrm{hoop}} > 0</code>.</em></p>
+</li>
+<li>
+<p>(<code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> cluster inertia--quadrupole identity and polar-cap prolate elongation.) <em>For centred cluster second moments <code class="language-math math-inline">(M_x, M_y, M_z) \in R^3</code>, the principal moments of inertia <code class="language-math math-inline">I_x = M_y + M_z</code>, <code class="language-math math-inline">I_y = M_x + M_z</code>, and <code class="language-math math-inline">I_z = M_x + M_y</code> and axial mass quadrupole <code class="language-math math-inline">Q_{20} = 2 M_z - M_x - M_y</code> satisfy</em></p>
+<pre><code class="language-math math-display">  (I_x + I_y) - 2 I_z = Q_{20}
+  \qquad\text{and}\qquad
+  I_z + (I_x + I_y) = 2(M_x + M_y + M_z),</code></pre>
+<p><em>giving <code class="language-math math-inline">Q_{20} = 0</code> and <code class="language-math math-inline">(I_x, I_y, I_z) = (8, 8, 8)</code> on the central <code class="language-math math-inline">K_4</code> <code class="language-math math-inline">{}^4\mathrm{He}</code> vertices <code class="language-math math-inline">\{(-1, -1, -1), (1, 1, -1), (1, -1, 1), (-1, 1, 1)\}</code>, whereas adding a polar valence pair [@nilsson1955] with <code class="language-math math-inline">x_v^2 + y_v^2 &#x3C; 2 z_v^2</code> onto an isotropic core <code class="language-math math-inline">M_x = M_y = M_z = M_0</code> over a strict linearly ordered commutative ring gives <code class="language-math math-inline">Q_{20} > 0</code> and <code class="language-math math-inline">2 I_z &#x3C; I_x + I_y</code>.</em></p>
+</li>
+<li>
+<p>(Fr"oman--Jensen three-dimensional <code class="language-math math-inline">P_2(\cos\theta)</code> solid-angle positivity and resolution of spherical seniority excess.) <em>Assume <code class="language-math math-inline">R</code> carries a strict linear order. For the three-dimensional quadrupole solid-angle weights (<code class="language-math math-inline">1</code> polar weight at <code class="language-math math-inline">u_0 + 2 b_2</code> where <code class="language-math math-inline">P_2(\pm 1) = 1</code> and <code class="language-math math-inline">2</code> equatorial weights at <code class="language-math math-inline">u_0 - b_2</code> where <code class="language-math math-inline">P_2(0) = -\tfrac{1}{2}</code>, with first-order sum <code class="language-math math-inline">(u_0 + 2 b_2) + 2(u_0 - b_2) = 3 u_0</code>), the cleared quadratic and quartic exponential transmission jets <code class="language-math math-inline">\mathcal{J}_2(u) = 2 + 2 u + u^2</code> and <code class="language-math math-inline">\mathcal{J}_4(u) = 24 + 24 u + 12 u^2 + 4 u^3 + u^4</code> satisfy <code class="language-math math-inline">\mathcal{J}_2(u_0) > 0</code>, <code class="language-math math-inline">\mathcal{J}_4(u_0) > 0</code>, and, for every <code class="language-math math-inline">u_0 \in R</code> and every <code class="language-math math-inline">b_2 \neq 0</code> [@rasmussen-segall1956; @froman1957],</em></p>
+<pre><code class="language-math math-display">  \mathcal{J}_2(u_0 + 2 b_2) + 2\mathcal{J}_2(u_0 - b_2) - 3\mathcal{J}_2(u_0) = 6 b_2^2 > 0,</code></pre>
+<pre><code class="language-math math-display">  3\bigl(\mathcal{J}_4(u_0 + 2 b_2) + 2\mathcal{J}_4(u_0 - b_2) - 3\mathcal{J}_4(u_0)\bigr)
+  = 6 b_2^2\bigl(2(3 u_0 + b_2 + 3)^2 + 7 b_2^2 + 18\bigr) > 0.</code></pre>
+<p><em>Consequently, whenever spherical and prolate barrier transmissions satisfy <code class="language-math math-inline">\mathcal{T}_{\mathrm{sph}} > 0</code>, <code class="language-math math-inline">3\mathcal{T}_{\mathrm{sph}} &#x3C; \mathcal{T}_{\mathrm{pole}} + 2\mathcal{T}_{\mathrm{eq}}</code>, <code class="language-math math-inline">T_{1/2}^{\mathrm{sph}}\,\mathcal{T}_{\mathrm{sph}} = C_0</code>, and <code class="language-math math-inline">T_{1/2}^{\mathrm{prol}}(\mathcal{T}_{\mathrm{pole}} + 2\mathcal{T}_{\mathrm{eq}}) = 3 C_0</code> with <code class="language-math math-inline">T_{1/2}^{\mathrm{sph}}, T_{1/2}^{\mathrm{prol}} > 0</code> [@gamow1928], the prolate half-life obeys <code class="language-math math-inline">T_{1/2}^{\mathrm{prol}} &#x3C; T_{1/2}^{\mathrm{sph}}</code>; in the barrier-excess regime <code class="language-math math-inline">T_{\mathrm{ref}} &#x3C; T_{1/2}^{\mathrm{sph}}</code>, every unit preformation <code class="language-math math-inline">0 &#x3C; S_\alpha \le 1</code> satisfies <code class="language-math math-inline">T_{\mathrm{ref}} &#x3C; T_{1/2}^{\mathrm{sph}} S_\alpha^{-1}</code>, whereas whenever <code class="language-math math-inline">T_{1/2}^{\mathrm{prol}} \le T_{\mathrm{ref}}</code> with <code class="language-math math-inline">T_{1/2}^{\mathrm{prol}}, T_{\mathrm{ref}} \in R^\times</code>, the required preformation <code class="language-math math-inline">S_{\mathrm{req}} = T_{1/2}^{\mathrm{prol}} T_{\mathrm{ref}}^{-1}</code> satisfies <code class="language-math math-inline">0 &#x3C; S_{\mathrm{req}} \le 1</code> and <code class="language-math math-inline">T_{1/2}^{\mathrm{prol}} S_{\mathrm{req}}^{-1} = T_{\mathrm{ref}}</code>.</em></p>
+</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/radial-star-self-consistent-qalpha-and-prolate-wkb.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/radial-star-self-consistent-qalpha-and-prolate-wkb.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:radial-star-self-consistent-qalpha-and-prolate-wkb</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Self-consistent radial-star $Q_\alpha^\star$ step cancellation, Kramers pairing invariance, $\Lambda_{\mathrm{FCC}}$ inertia quadrupole, and Fr\&quot;oman--Jensen prolate barrier thinning</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-seniority-alpha-preformation-and-qalpha-split</li><li>papers/quantum-observable-universe/blocks/thm-equatorial-polar-kinetic-and-simplicial-hodge</li><li>papers/quantum-observable-universe/blocks/conj-star-homogenized-one-cell-kinetic-binding</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-radial-star-self-consistent-qalpha-and-prolate-wkb</dd>
+<dt>cites</dt><dd><ul><li>references/gamow1928</li><li>references/mayer1949</li><li>references/nilsson1955</li><li>references/rasmussen-segall1956</li><li>references/froman1957</li></ul></dd>
+<dt>tags</dt><dd><ul><li>alpha-decay</li><li>q-value</li><li>radial-star</li><li>pairing</li><li>quadrupole</li><li>wkb</li><li>prolate-deformation</li><li>actinides</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.RadialStarSelfConsistentQAlphaAndProlateWkb.radial_star_qalpha_and_prolate_wkb_package</dd>
+<dt>text</dt><dd>radial-star-self-consistent-qalpha-and-prolate-wkb.md</dd>
+<dt>leanSource</dt><dd>radial-star-self-consistent-qalpha-and-prolate-wkb.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

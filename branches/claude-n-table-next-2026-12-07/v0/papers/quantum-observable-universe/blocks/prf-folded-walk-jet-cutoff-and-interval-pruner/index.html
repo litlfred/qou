@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:folded-walk-jet-cutoff-and-interval-pruner</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-folded-walk-jet-cutoff-and-interval-pruner",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:folded-walk-jet-cutoff-and-interval-pruner",
+  "kind": "proof",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-folded-walk-jet-cutoff-and-interval-pruner"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.FoldedWalkJetCutoff.folded_walk_jet_cutoff_and_interval_pruner",
+  "text": "folded-walk-jet-cutoff-and-interval-pruner-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-folded-walk-jet-cutoff-and-interval-pruner/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:folded-walk-jet-cutoff-and-interval-pruner</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-folded-walk-jet-cutoff-and-interval-pruner</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:folded-walk-jet-cutoff-and-interval-pruner">en/quantum-observable-universe/#prf:folded-walk-jet-cutoff-and-interval-pruner</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Clause 1.</strong> Suppose <code class="language-math math-inline">\ell(s_i w) &#x3C; \ell(w)</code>, and set <code class="language-math math-inline">u := s_i w</code>. Since <code class="language-math math-inline">s_i(u) = s_i(s_i w) = w</code>, <code class="language-math math-inline">\ell(u) &#x3C; \ell(s_i u)</code>, so the lengthening hypothesis gives <code class="language-math math-inline">\sigma_i T_u = T_w</code>. Multiplying on the left by <code class="language-math math-inline">\sigma_i</code> and applying <code class="language-math math-inline">\sigma_i^2 = h_A \sigma_i + 1</code> yields</p>
+<pre><code class="language-math math-display">  \sigma_i T_w
+  = \sigma_i^2 T_u
+  = (h_A \sigma_i + 1) T_u
+  = h_A (\sigma_i T_u) + T_u
+  = T_{s_i w} + h_A T_w.</code></pre>
+<p>Substituting <code class="language-math math-inline">\sigma_i^{-1} = \sigma_i - h_A</code> then gives <code class="language-math math-inline">\sigma_i^{-1} T_w = (T_{s_i w} + h_A T_w) - h_A T_w = T_{s_i w}</code> when <code class="language-math math-inline">\ell(s_i w) &#x3C; \ell(w)</code>, and <code class="language-math math-inline">\sigma_i^{-1} T_w = \sigma_i T_w - h_A T_w = T_{s_i w} - h_A T_w</code> when <code class="language-math math-inline">\ell(w) &#x3C; \ell(s_i w)</code>.</p>
+<p><strong>Clause 2.</strong> Proceed by induction on the length <code class="language-math math-inline">L</code> of a positive word <code class="language-math math-inline">W_+</code>. For <code class="language-math math-inline">L = 0</code>, the initial trajectory <code class="language-math math-inline">(e, 0)</code> with coefficient <code class="language-math math-inline">1 \ge 0</code> satisfies <code class="language-math math-inline">\ell(e) + 0 = 0 \le 0</code>. Assuming every trajectory <code class="language-math math-inline">(w, m)</code> of a length-<code class="language-math math-inline">k</code> positive word has <code class="language-math math-inline">c \ge 0</code>, <code class="language-math math-inline">\ell(w) + m \le k</code>, and <code class="language-math math-inline">(m \ge 1 \implies m + 1 \le k)</code>, applying a positive generator <code class="language-math math-inline">\sigma_i</code> either lengthens <code class="language-math math-inline">\ell(s_i w) = \ell(w) + 1</code> to <code class="language-math math-inline">(s_i w, m)</code> with coefficient <code class="language-math math-inline">c \ge 0</code> and <code class="language-math math-inline">\ell(s_i w) + m = \ell(w) + m + 1 \le k + 1</code>, or shortens <code class="language-math math-inline">\ell(w) = \ell(s_i w) + 1</code> (so <code class="language-math math-inline">\ell(w) \ge 1</code>) into <code class="language-math math-inline">(s_i w, m)</code> and <code class="language-math math-inline">(w, m + 1)</code>, both with coefficient <code class="language-math math-inline">c \ge 0</code>, satisfying <code class="language-math math-inline">\ell(s_i w) + m &#x3C; k + 1</code>, <code class="language-math math-inline">\ell(w) + (m + 1) \le k + 1</code>, and <code class="language-math math-inline">(m + 1) + 1 \le \ell(w) + m + 1 \le k + 1</code>.</p>
+<p><strong>Clause 3.</strong> Because <code class="language-math math-inline">q \cdot q^{-1} = 1</code>, <code class="language-math math-inline">(q - 1)(1 + q^{-1}) = q + q \cdot q^{-1} - 1 - q^{-1} = q - q^{-1} = h_A</code>. Raising to the power <code class="language-math math-inline">N + 1</code> in the commutative ring <code class="language-math math-inline">R</code> gives <code class="language-math math-inline">h_A^{N+1} = (q - 1)^{N+1} (1 + q^{-1})^{N+1} = 0</code>, hence <code class="language-math math-inline">h_A^m = h_A^{N+1} h_A^{m - N - 1} = 0</code> for every <code class="language-math math-inline">m \ge N + 1</code>. Since each single-crossing step never decreases the fold count (<code class="language-math math-inline">m \le m'</code>), discarding branches with <code class="language-math math-inline">m' > N</code> at every step leaves the exact subset of full trajectories with <code class="language-math math-inline">m \le N</code>, while every omitted trajectory has <code class="language-math math-inline">m \ge N + 1</code> and contributes <code class="language-math math-inline">c \cdot h_A^m T_w = 0</code> in <code class="language-math math-inline">A</code>.</p>
+<p><strong>Clause 4.</strong> Using <code class="language-math math-inline">q \cdot q^{-1} = 1</code> and <code class="language-math math-inline">h_A = q - q^{-1}</code> directly in <code class="language-math math-inline">R</code>,</p>
+<pre><code class="language-math math-display">  h_A \cdot q^{-1} = (q - q^{-1}) q^{-1} = q \cdot q^{-1} - (q^{-1})^2 = 1 - (q^{-1})^2,</code></pre>
+<p>and similarly <code class="language-math math-inline">q\bigl(1 - (q^{-1})^2\bigr) = q - (q \cdot q^{-1}) q^{-1} = q - q^{-1} = h_A</code>. For <code class="language-math math-inline">m \le L</code>, writing <code class="language-math math-inline">L = (L - m) + m</code> gives</p>
+<pre><code class="language-math math-display">  q^L \bigl(1 - (q^{-1})^2\bigr)^m
+  = q^{L - m} q^m \bigl(1 - (q^{-1})^2\bigr)^m
+  = q^{L - m} \Bigl(q\bigl(1 - (q^{-1})^2\bigr)\Bigr)^m
+  = q^{L - m} h_A^m.</code></pre>
+<p><strong>Clause 5.</strong> Partitioning <code class="language-math math-inline">\{0, \dots, L_{\mathrm{fold}}\}</code> at <code class="language-math math-inline">N</code> leaves <code class="language-math math-inline">T - T_{\le N} = \sum_{m = N + 1}^{L_{\mathrm{fold}}} S_m h_A^m</code>. By the triangle inequality in the ordered ring <code class="language-math math-inline">R</code>, non-negativity <code class="language-math math-inline">h_A^m \ge 0</code>, the slice hypothesis <code class="language-math math-inline">|S_m| \le \binom{L_{\mathrm{fold}}}{m} q^{L - m}</code>, and Clause 4 applied for each <code class="language-math math-inline">m \le L_{\mathrm{fold}} \le L</code>,</p>
+<pre><code class="language-math math-display">  \bigl|T - T_{\le N}\bigr|
+  \le \sum_{m = N + 1}^{L_{\mathrm{fold}}} |S_m| h_A^m
+  \le \sum_{m = N + 1}^{L_{\mathrm{fold}}} \binom{L_{\mathrm{fold}}}{m} q^{L - m} h_A^m
+  = q^L \sum_{m = N + 1}^{L_{\mathrm{fold}}} \binom{L_{\mathrm{fold}}}{m} \bigl(1 - (q^{-1})^2\bigr)^m.</code></pre>
+<p>At <code class="language-math math-inline">n = 12</code> and <code class="language-math math-inline">q = 11/10</code>, clearing the common denominator <code class="language-math math-inline">10^{78} \cdot 11^{12}</code> across <code class="language-math math-inline">Z_{12}(q) = \sum_{k=0}^6 \bigl(\binom{12}{k} - \binom{12}{k-1}\bigr)[13 - 2k]_q</code> and <code class="language-math math-inline">[13]_q q^{66}</code> yields an exact integer inequality <code class="language-math math-inline">2 Z_{12}(11/10) &#x3C; [13]_{11/10} (11/10)^{66}</code>. Finally, if a non-negative multiplicity function vanishes outside the integer-linear Weyl-chamber cone, failure of the decidable integer conjunction contradicts positive multiplicity and forces the multiplicity to equal zero.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/folded-walk-jet-cutoff-and-interval-pruner-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/folded-walk-jet-cutoff-and-interval-pruner-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:folded-walk-jet-cutoff-and-interval-pruner</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-folded-walk-jet-cutoff-and-interval-pruner</dd>
+<dt>leanRef</dt><dd>qou:QOU.PreTranscription.FoldedWalkJetCutoff.folded_walk_jet_cutoff_and_interval_pruner</dd>
+<dt>text</dt><dd>folded-walk-jet-cutoff-and-interval-pruner-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

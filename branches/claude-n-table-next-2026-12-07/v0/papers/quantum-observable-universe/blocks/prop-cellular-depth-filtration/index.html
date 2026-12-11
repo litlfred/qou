@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:cellular-depth-filtration</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-cellular-depth-filtration",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:cellular-depth-filtration",
+  "kind": "proposition",
+  "title": "Cell-depth filtration of $Z(H_n(q))$: GB-depth as Lusztig's $a$-function, a filtration by ideals that the Goldman involution carries to the $n(\\lambda)$-filtration; conditional parity transfer",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-shell-schur-weyl-self-duality"
+  ],
+  "cites": [
+    "references/kazhdan-lusztig1979",
+    "references/mathas1999",
+    "references/dipper-james1986",
+    "references/macdonald1995"
+  ],
+  "tags": [
+    "two-filtration",
+    "gb-depth",
+    "a-function",
+    "kazhdan-lusztig",
+    "centre",
+    "goldman-involution"
+  ],
+  "leanRef": "qou:QOU.MassCore.CellularDepth.map_mem_F_comp",
+  "text": "cellular-depth-filtration.md",
+  "leanSource": "cellular-depth-filtration.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-cellular-depth-filtration/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:cellular-depth-filtration</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-cellular-depth-filtration</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:cellular-depth-filtration">en/quantum-observable-universe/#prop:cellular-depth-filtration</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Cell-depth filtration of <code class="language-math math-inline">Z(H_n(q))</code>: GB-depth as Lusztig's <code class="language-math math-inline">a</code>-function, a filtration by ideals that the Goldman involution carries to the <code class="language-math math-inline">n(\lambda)</code>-filtration; conditional parity transfer.</strong> <em>Let <code class="language-math math-inline">K</code> be a field and <code class="language-math math-inline">q\in K^\times</code> such that <code class="language-math math-inline">H_n=H_n(K,q)</code> is split semisimple, let <code class="language-math math-inline">\{e_\lambda\}_{\lambda\vdash n}</code> be its central primitive idempotents, and let <code class="language-math math-inline">Z=Z(H_n)</code>. For a function <code class="language-math math-inline">\delta</code> from partitions of <code class="language-math math-inline">n</code> to <code class="language-math math-inline">\mathbb N</code>, the cellular <code class="language-math math-inline">\delta</code>-filtration of <code class="language-math math-inline">Z</code> is</em></p>
+<pre><code class="language-math math-display">F^\delta_k := \mathrm{span}_K\{e_\lambda : \delta(\lambda)\le k\},\qquad k\in\mathbb N.</code></pre>
+<p><em>The</em> GB-depth <em>of <code class="language-math math-inline">\lambda</code> is Lusztig's <code class="language-math math-inline">a</code>-function of the two-sided Kazhdan–Lusztig cell of shape <code class="language-math math-inline">\lambda</code>, which in the labelling where <code class="language-math math-inline">(n)</code> is the index representation is</em></p>
+<pre><code class="language-math math-display">a(\lambda)=\sum_i\binom{\lambda_i}{2}.</code></pre>
+<p><em>Write <code class="language-math math-inline">n(\lambda)=\sum_i(i-1)\lambda_i</code>, so that <code class="language-math math-inline">a(\lambda')=n(\lambda)</code>. Let <code class="language-math math-inline">\#</code> be the Goldman involution <code class="language-math math-inline">\sigma_i\mapsto-\sigma_i^{-1}</code>, which satisfies <code class="language-math math-inline">\#(e_\lambda)=e_{\lambda'}</code> (<a href="../../../../../en/quantum-observable-universe/#prop:shell-schur-weyl-self-duality">Schur-Weyl justification of shell-operator self-duality</a>). Then:</em></p>
+<ol>
+<li><em>(Filtration by ideals.) For every <code class="language-math math-inline">\delta</code>: <code class="language-math math-inline">F^\delta_j\subseteq F^\delta_k</code> for <code class="language-math math-inline">j\le k</code>; <code class="language-math math-inline">F^\delta_j\cdot F^\delta_k\subseteq F^\delta_{\min(j,k)}</code>, so each <code class="language-math math-inline">F^\delta_k</code> is an ideal of <code class="language-math math-inline">Z</code>; and <code class="language-math math-inline">1\in F^\delta_k</code> if and only if <code class="language-math math-inline">k\ge\max_\lambda\delta(\lambda)</code>. So if <code class="language-math math-inline">\delta>0</code> somewhere, <code class="language-math math-inline">F^\delta</code> is not a unital algebra filtration.</em></li>
+<li><em>(Transport by <code class="language-math math-inline">\#</code>.) <code class="language-math math-inline">\#(F^\delta_k)=F^{\delta\circ t}_k</code>, where <code class="language-math math-inline">t(\lambda)=\lambda'</code>. For the GB-depth this reads <code class="language-math math-inline">\#(F^a_k)=F^{n}_k</code>. For <code class="language-math math-inline">n\ge2</code> the GB-depth filtration is not <code class="language-math math-inline">\#</code>-stable: <code class="language-math math-inline">F^a_0=Ke_{(1^n)}</code> and <code class="language-math math-inline">\#(F^a_0)=Ke_{(n)}</code>. A depth <code class="language-math math-inline">\delta</code> gives a <code class="language-math math-inline">\#</code>-stable filtration if and only if <code class="language-math math-inline">\delta(\lambda')=\delta(\lambda)</code> for all <code class="language-math math-inline">\lambda</code>; examples are the symmetrised depth <code class="language-math math-inline">a(\lambda)+a(\lambda')</code> and the max-hook depth <code class="language-math math-inline">\lambda_1+\lambda'_1-1</code>.</em></li>
+<li><em>(Eigenvectors.) <code class="language-math math-inline">e_\lambda</code> is <code class="language-math math-inline">\#</code>-fixed if and only if <code class="language-math math-inline">\lambda=\lambda'</code>. For <code class="language-math math-inline">\lambda\ne\lambda'</code>, <code class="language-math math-inline">e_\lambda+e_{\lambda'}</code> and <code class="language-math math-inline">e_\lambda-e_{\lambda'}</code> are <code class="language-math math-inline">(+1)</code>- and <code class="language-math math-inline">(-1)</code>-eigenvectors. If <code class="language-math math-inline">\mathrm{char}\,K\ne2</code>, then <code class="language-math math-inline">Z=Z^+\oplus Z^-</code>, the sum of the <code class="language-math math-inline">(+1)</code>- and <code class="language-math math-inline">(-1)</code>-eigenspaces of <code class="language-math math-inline">\#</code>.</em> Counting the eigenvectors listed above gives <code class="language-math math-inline">\dim Z^\pm=\tfrac12\bigl(p(n)\pm sc(n)\bigr)</code>, where <code class="language-math math-inline">sc(n)</code> is the number of self-conjugate partitions of <code class="language-math math-inline">n</code>: each self-conjugate <code class="language-math math-inline">\lambda</code> gives one <code class="language-math math-inline">(+1)</code>-eigenvector, and each pair <code class="language-math math-inline">\{\lambda,\lambda'\}</code> with <code class="language-math math-inline">\lambda\ne\lambda'</code> gives one of each sign.</li>
+<li><em>(Conditional parity transfer.) Let <code class="language-math math-inline">P</code> be a <code class="language-math math-inline">K</code>-vector space with a linear involution <code class="language-math math-inline">\iota</code> and projections <code class="language-math math-inline">\pi_d</code>, let <code class="language-math math-inline">\Phi:Z\to P</code> be linear, and assume <code class="language-math math-inline">\mathrm{char}\,K\ne2</code> together with the hypotheses</em> (H-match) <code class="language-math math-inline">\Phi\circ\#=\iota\circ\Phi</code> <em>and</em> (H-parity) <code class="language-math math-inline">\pi_d\circ\iota=(-1)^d\pi_d</code>. <em>Then <code class="language-math math-inline">\pi_d\Phi(e_\lambda)=0</code> for odd <code class="language-math math-inline">d</code> when <code class="language-math math-inline">\lambda=\lambda'</code>; <code class="language-math math-inline">\pi_d\Phi(e_{\lambda'})=(-1)^d\pi_d\Phi(e_\lambda)</code> for all <code class="language-math math-inline">\lambda</code>; and for odd <code class="language-math math-inline">d</code>, <code class="language-math math-inline">\pi_d\Phi(e_\lambda)\ne0</code> if and only if <code class="language-math math-inline">\pi_d\Phi(e_\lambda)\ne\pi_d\Phi(e_{\lambda'})</code>.</em></li>
+</ol>
+<p>Item 4 does not depend on the depth filtration at all: it is a statement about the idempotents <code class="language-math math-inline">e_\lambda</code>. Neither (H-match) nor (H-parity) is established in the corpus. Item 2 shows that the GB-depth filtration and the transposition <code class="language-math math-inline">\lambda\mapsto\lambda'</code> are not compatible, so the parity picture cannot be phrased as "<code class="language-math math-inline">\#</code> preserves GB-depth".</p>
+<p>The statistic <code class="language-math math-inline">\lambda_1+\lambda'_1-1</code> (the maximal hook length of <code class="language-math math-inline">\lambda</code>) is referred to here as the max-hook depth, distinguishing it from Lusztig's <code class="language-math math-inline">a</code>-function <code class="language-math math-inline">a(\lambda)</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/cellular-depth-filtration.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/cellular-depth-filtration.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:cellular-depth-filtration</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Cell-depth filtration of $Z(H_n(q))$: GB-depth as Lusztig's $a$-function, a filtration by ideals that the Goldman involution carries to the $n(\lambda)$-filtration; conditional parity transfer</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-shell-schur-weyl-self-duality</dd>
+<dt>cites</dt><dd><ul><li>references/kazhdan-lusztig1979</li><li>references/mathas1999</li><li>references/dipper-james1986</li><li>references/macdonald1995</li></ul></dd>
+<dt>tags</dt><dd><ul><li>two-filtration</li><li>gb-depth</li><li>a-function</li><li>kazhdan-lusztig</li><li>centre</li><li>goldman-involution</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MassCore.CellularDepth.map_mem_F_comp</dd>
+<dt>text</dt><dd>cellular-depth-filtration.md</dd>
+<dt>leanSource</dt><dd>cellular-depth-filtration.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

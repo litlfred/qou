@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:baryon-octet-decomposition</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-baryon-octet-decomposition",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:baryon-octet-decomposition",
+  "kind": "proposition",
+  "title": "The baryon octet and the degeneracy of its weight diagram",
+  "cites": [
+    "references/gellmann1962",
+    "references/jimbo1986"
+  ],
+  "leanRef": "qou:QOU.Eightfold.OctetWeightDegeneracy.weight_function_cannot_separate_lambda_sigma0",
+  "text": "baryon-octet-decomposition.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-baryon-octet-decomposition/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:baryon-octet-decomposition</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-baryon-octet-decomposition</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:baryon-octet-decomposition">en/quantum-observable-universe/#prop:baryon-octet-decomposition</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The baryon octet and the degeneracy of its weight diagram.</strong> <em>The mixed channel <code class="language-math math-inline">\lambda = (2,1)</code> of <code class="language-math math-inline">V^{\otimes 3}</code> carries the baryon
+octet.  Unlike the decuplet, its weight diagram is degenerate --- and that
+degeneracy is the one piece of eightfold-way structure in this chapter which
+constrains rather than describes.</em></p>
+<p>Conditional on <code class="language-math math-inline">N = 3</code> (<a href="../../../../../en/quantum-observable-universe/#prop:schur-weyl-eightfold">Proposition</a>), the
+three-fold product decomposes as</p>
+<pre><code class="language-math math-display">  \mathbf{3} \otimes \mathbf{3} \otimes \mathbf{3}
+  \;=\;
+  \mathbf{10} \oplus \mathbf{8} \oplus \mathbf{8} \oplus \mathbf{1},
+  \qquad
+  27 = 10 \cdot 1 + 8 \cdot 2 + 1 \cdot 1 .</code></pre>
+<blockquote>
+<p><strong>Scope.</strong> The decomposition is quantum Schur--Weyl duality at <code class="language-math math-inline">N = 3</code>
+(<a href="../../../../../en/quantum-observable-universe/#prop:schur-weyl-eightfold">Proposition</a>), cited <span class="cite" data-keys="jimbo1986">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jimbo1986/">Jimbo 1986</a>]</span>, and the
+weight table below follows from it by the subtraction count in the proof.
+What is machine-checked about the weights starts from that table: the eight
+octet weights have exactly one collision, at the origin, while the ten
+decuplet weights are distinct; any function of the weight therefore takes
+equal values on <code class="language-math math-inline">\Lambda</code> and <code class="language-math math-inline">\Sigma^0</code>; and isospin is not a function of
+the weight. The diquark-projector identities of the last section are
+machine-checked separately, on an explicit two-dimensional model of
+<code class="language-math math-inline">S^{(2,1)}</code>.</p>
+</blockquote>
+<p>The two octets are one flavour irrep counted with the multiplicity
+<code class="language-math math-inline">\dim S^{(2,1)} = 2</code> of its Hecke partner, not two different multiplets.  The
+octet is the subject here.</p>
+<h2>The eight states</h2>
+<p>Writing the weight as <code class="language-math math-inline">(2I_3, Y)</code> keeps every entry an integer.</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Content</th>
+<th><code class="language-math math-inline">2I_3</code></th>
+<th><code class="language-math math-inline">Y</code></th>
+<th><code class="language-math math-inline">I</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">\mathfrak{p}</code></td>
+<td><code class="language-math math-inline">uud</code></td>
+<td><code class="language-math math-inline">+1</code></td>
+<td><code class="language-math math-inline">+1</code></td>
+<td><code class="language-math math-inline">1/2</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\mathfrak{n}</code></td>
+<td><code class="language-math math-inline">udd</code></td>
+<td><code class="language-math math-inline">-1</code></td>
+<td><code class="language-math math-inline">+1</code></td>
+<td><code class="language-math math-inline">1/2</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\Sigma^{+}</code></td>
+<td><code class="language-math math-inline">uus</code></td>
+<td><code class="language-math math-inline">+2</code></td>
+<td><code class="language-math math-inline">0</code></td>
+<td><code class="language-math math-inline">1</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\Sigma^{0}</code></td>
+<td><code class="language-math math-inline">uds</code></td>
+<td><code class="language-math math-inline">0</code></td>
+<td><code class="language-math math-inline">0</code></td>
+<td><code class="language-math math-inline">1</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\Lambda</code></td>
+<td><code class="language-math math-inline">uds</code></td>
+<td><code class="language-math math-inline">0</code></td>
+<td><code class="language-math math-inline">0</code></td>
+<td><code class="language-math math-inline">0</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\Sigma^{-}</code></td>
+<td><code class="language-math math-inline">dds</code></td>
+<td><code class="language-math math-inline">-2</code></td>
+<td><code class="language-math math-inline">0</code></td>
+<td><code class="language-math math-inline">1</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\Xi^{0}</code></td>
+<td><code class="language-math math-inline">uss</code></td>
+<td><code class="language-math math-inline">+1</code></td>
+<td><code class="language-math math-inline">-1</code></td>
+<td><code class="language-math math-inline">1/2</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\Xi^{-}</code></td>
+<td><code class="language-math math-inline">dss</code></td>
+<td><code class="language-math math-inline">-1</code></td>
+<td><code class="language-math math-inline">-1</code></td>
+<td><code class="language-math math-inline">1/2</code></td>
+</tr>
+</tbody>
+</table>
+<p><code class="language-math math-inline">\Sigma^0</code> and <code class="language-math math-inline">\Lambda</code> share both the quark content <code class="language-math math-inline">uds</code> and the weight
+<code class="language-math math-inline">(0,0)</code>.  They are separated only by isospin, <code class="language-math math-inline">I = 1</code> against <code class="language-math math-inline">I = 0</code>.  The
+octet's eight states therefore occupy seven lattice points: six on the hexagon
+and two stacked at the centre.</p>
+<h2>The degeneracy is a constraint</h2>
+<p>Every other eightfold relation this chapter examines --- <a href="../../../../../en/quantum-observable-universe/#rem:meson-mass-splitting">Gell-Mann--Okubo</a>,
+<a href="../../../../../en/quantum-observable-universe/#rem:decuplet-equal-spacing">the decuplet equal-spacing rule</a> and
+<a href="../../../../../en/quantum-observable-universe/#rem:u-spin-coleman-glashow">Coleman--Glashow</a> --- turns out to be an identity
+of its first-order ansatz, true for all parameter values and therefore evidence
+for no mechanism.  This one is different, and the difference is proved:</p>
+<ul>
+<li>The decuplet's ten weights are pairwise distinct
+; the octet's eight are not
+, with exactly one collision, at the origin
+.</li>
+<li>Hence <strong>no</strong> function of the weight alone can separate <code class="language-math math-inline">\Lambda</code> from
+<code class="language-math math-inline">\Sigma^0</code>.  The statement holds for an arbitrary target, not for
+real-valued masses alone
+.  Any mass formula built
+from <code class="language-math math-inline">(2I_3, Y)</code> predicts <code class="language-math math-inline">\mathfrak{m}_\Lambda = \mathfrak{m}_{\Sigma^0}</code>.</li>
+</ul>
+<p>Experiment gives <code class="language-math math-inline">\mathfrak{m}_\Lambda \approx 1115.7</code> MeV against
+<code class="language-math math-inline">\mathfrak{m}_{\Sigma^0} \approx 1192.6</code> MeV --- a <code class="language-math math-inline">77</code> MeV gap, about <code class="language-math math-inline">7\%</code>,
+about nine times the <code class="language-math math-inline">0.8\%</code> Coleman--Glashow residual.
+The class is excluded outright.</p>
+<p>This is a scope-(b) structural exclusion, and the invariant justifying it is
+proved rather than asserted: non-injectivity of the weight map on the octet.
+The obligation it creates falls on every framework, this one included --- a
+label beyond <code class="language-math math-inline">(2I_3, Y)</code> must be supplied.  Physically that label is isospin,
+which is demonstrably not a function of the weight
+.  The decuplet incurs no such obligation
+, which is precisely why its
+equal-spacing rule runs on <code class="language-math math-inline">Y</code> alone while Gell-Mann--Okubo needs the isospin
+Casimir as well.</p>
+<h2>Two twos, kept apart, and the diquark projector split</h2>
+<p>The multiplicity <code class="language-math math-inline">\dim S^{(2,1)} = 2</code> and the <code class="language-math math-inline">\Lambda</code>/<code class="language-math math-inline">\Sigma^0</code> degeneracy
+are distinct phenomena: the first counts copies of the eight-dimensional
+flavour irrep inside <code class="language-math math-inline">V^{\otimes 3}</code>, whereas the second counts two states over
+the <code class="language-math math-inline">(0,0)</code> weight inside <em>one</em> copy.  Within the two-dimensional mixed-symmetry
+Hecke module <code class="language-math math-inline">S^{(2,1)}</code> itself, however, the <code class="language-math math-inline">(1,2)</code> diquark exchange <code class="language-math math-inline">\sigma_1</code>
+has distinct eigenvalues <code class="language-math math-inline">-q^{-1}</code> (<code class="language-math math-inline">I = 0</code>, antisymmetric <code class="language-math math-inline">ud</code> diquark for
+<code class="language-math math-inline">\Lambda</code>) and <code class="language-math math-inline">+q</code> (<code class="language-math math-inline">I = 1</code>, symmetric <code class="language-math math-inline">ud</code> diquark for <code class="language-math math-inline">\Sigma^0</code>), supplying
+two mutually orthogonal rank-<code class="language-math math-inline">1</code> idempotents</p>
+<pre><code class="language-math math-display">  P_\Lambda = [2]_q^{-1}(q - \sigma_1),
+  \qquad
+  P_{\Sigma^0} = [2]_q^{-1}(\sigma_1 + q^{-1}),
+  \qquad
+  P_\Lambda + P_{\Sigma^0} = 1_{S^{(2,1)}},</code></pre>
+<p>whose traces match the <code class="language-math math-inline">3 \times 3</code> baryon weight-space sub-projectors on
+<code class="language-math math-inline">\sigma_1</code> and <code class="language-math math-inline">\sigma_2</code>.  On the
+commuting Jucys--Murphy twists <code class="language-math math-inline">J_2 = \sigma_1^2</code> and <code class="language-math math-inline">J_3 = \sigma_2\sigma_1^2
+\sigma_2</code> (<code class="language-math math-inline">[J_2, J_3] = 0</code>), <code class="language-math math-inline">\mathrm{tr}(P_{\Sigma^0} J_2) = q^2</code> and
+<code class="language-math math-inline">\mathrm{tr}(P_\Lambda J_2) = q^{-2}</code>; on a single Borromean step,
+<code class="language-math math-inline">\mathrm{tr}(P_{\Sigma^0} V) = q^6\,\mathrm{tr}(P_\Lambda V)</code>; and on the full
+Borromean baryon braid <code class="language-math math-inline">V^3 = (\sigma_1\sigma_2^{-1})^3</code>, the zero-parameter
+diquark splitting is</p>
+<pre><code class="language-math math-display">  \mathrm{tr}(P_\Lambda V^3) - \mathrm{tr}(P_{\Sigma^0} V^3)
+  \;=\;
+  \frac{(q - q^{-1})^3 (q^2 + q^{-2}) [3]_q}{[2]_q}.</code></pre>
+<p>At <code class="language-math math-inline">q_0</code>, this cubic-in-<code class="language-math math-inline">h_0</code> Borromean trace difference equals <code class="language-math math-inline">+0.028265</code>
+(<code class="language-math math-inline">|\mathrm{tr}(P_\Lambda V^3)| / |\mathrm{tr}(P_{\Sigma^0} V^3)| = 1.02876</code>),
+lifting the weight-only degeneracy without fitted parameters while
+under-predicting the observed <code class="language-math math-inline">76.959\;\mathrm{MeV}</code> (<code class="language-math math-inline">6.90\%</code>) gap at
+<code class="language-math math-inline">31.53\;\mathrm{MeV}</code> (<code class="language-math math-inline">-59.0\%</code>), whereas the single-crossing ratio <code class="language-math math-inline">q_0 =
+1.10998</code> over-predicts at <code class="language-math math-inline">122.70\;\mathrm{MeV}</code> (<code class="language-math math-inline">+59.4\%</code>).</p>
+<h2>What the framework supplies</h2>
+<p>The decomposition above, and everything drawn from it, is conditional on
+<code class="language-math math-inline">N = 3</code>.  The framework's single-fibre construction gives <code class="language-math math-inline">\dim V = 2</code>, at
+which the Schur--Weyl row cap removes the singlet entirely and there is no
+octet to carry a weight diagram --- a proved obstruction, not an approximation
+(<a href="../../../../../en/quantum-observable-universe/#prop:schur-weyl-eightfold">Proposition</a>).  No construction here supplies
+<code class="language-math math-inline">N = 3</code>, and no parameter is fitted to the empirical hadron masses: what is
+established is that weight-only formulas are excluded structurally, while the
+internal <code class="language-math math-inline">H_3(q_0)</code> diquark sub-projectors split <code class="language-math math-inline">\Lambda</code> from <code class="language-math math-inline">\Sigma^0</code> at
+order <code class="language-math math-inline">(q_0 - q_0^{-1})^3</code> without closing the quantitative <code class="language-math math-inline">77\;\mathrm{MeV}</code>
+scale.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/baryon-octet-decomposition.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/baryon-octet-decomposition.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:baryon-octet-decomposition</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The baryon octet and the degeneracy of its weight diagram</dd>
+<dt>cites</dt><dd><ul><li>references/gellmann1962</li><li>references/jimbo1986</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Eightfold.OctetWeightDegeneracy.weight_function_cannot_separate_lambda_sigma0</dd>
+<dt>text</dt><dd>baryon-octet-decomposition.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

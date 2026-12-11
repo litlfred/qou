@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:markov-trace-hecke-functional</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-markov-trace-hecke-functional",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:markov-trace-hecke-functional",
+  "kind": "proof",
+  "title": "Proof that the Markov trace is a linear functional on $H_n(q)$, and of the connected-sum rule",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-hecke-functional",
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-recursive-reducer"
+  ],
+  "cites": [
+    "references/jones1987",
+    "references/geckpfeiffer2000"
+  ],
+  "text": "markov-trace-hecke-functional-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-markov-trace-hecke-functional/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:markov-trace-hecke-functional</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-markov-trace-hecke-functional</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:markov-trace-hecke-functional">en/quantum-observable-universe/#prf:markov-trace-hecke-functional</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that the Markov trace is a linear functional on <code class="language-math math-inline">H_n(q)</code>, and of the connected-sum rule.</strong> <strong>Proof.</strong> The word trace of the <a href="../../../../../en/quantum-observable-universe/#prop:markov-trace-recursive-reducer">recursive reducer</a> is already the restriction of a linear trace on the tower, so the work is to see that each rule for words passes to linear combinations. The rules for <code class="language-math math-inline">H_n(q)</code> then follow by rescaling the generators, and the knot factor comes from the non-degeneracy of the symmetrizing trace.</p>
+<p><em>The functional.</em> Ocneanu's trace <span class="cite" data-keys="jones1987">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span> exists on the tower over the polynomial ring <code class="language-math math-inline">\mathbb{Z}[z, h]</code>, where the Hecke algebras are free with the standard basis, and so by base change over any commutative ring <code class="language-math math-inline">R</code> with chosen <code class="language-math math-inline">z, h</code>. It satisfies normalisation, cyclicity, the Markov axiom and stability. By the uniqueness half of the reducer, any functional with these properties agrees with the word trace on every positive word. So the word trace, extended linearly to the free algebra, vanishes on the two-sided ideal of the defining relations and descends to an <code class="language-math math-inline">R</code>-linear map <code class="language-math math-inline">\mathrm{tr}_M : H_\infty \to R</code>. Positive words span <code class="language-math math-inline">H_\infty</code>, because <code class="language-math math-inline">\sigma_i^{-1} = \sigma_i - h</code>, so <span class="fa-cite" id="cite-195">(<a href="../../../../../en/quantum-observable-universe/#ref-1">1</a>)</span> follows from normalisation and from cyclicity on words by linearity in each argument.</p>
+<p><em>Rules <span class="fa-cite" id="cite-196">(<a href="../../../../../en/quantum-observable-universe/#ref-2">2</a>)</span> and <span class="fa-cite" id="cite-197">(<a href="../../../../../en/quantum-observable-universe/#ref-3">3</a>)</span>.</em> Every element of <code class="language-math math-inline">H_m</code> is a linear combination of positive words in <code class="language-math math-inline">\sigma_0, \ldots, \sigma_{m-1}</code>. The Markov axiom on such words, extended linearly, is <span class="fa-cite" id="cite-198">(<a href="../../../../../en/quantum-observable-universe/#ref-2">2</a>)</span>. The reducer's shared-strand law states <code class="language-math math-inline">\mathrm{tr}_M(x\,y^{\uparrow m}) = \mathrm{tr}_M(x)\,\mathrm{tr}_M(y)</code> for positive words <code class="language-math math-inline">x</code> in the first <code class="language-math math-inline">m</code> generators and any positive word <code class="language-math math-inline">y</code>; both sides are linear in <code class="language-math math-inline">x</code> and in <code class="language-math math-inline">y</code>, which gives <span class="fa-cite" id="cite-199">(<a href="../../../../../en/quantum-observable-universe/#ref-3">3</a>)</span>. Taking <code class="language-math math-inline">x = 1</code> gives shift invariance, and applying <span class="fa-cite" id="cite-200">(<a href="../../../../../en/quantum-observable-universe/#ref-3">3</a>)</span> at level <code class="language-math math-inline">m + 1</code> to <code class="language-math math-inline">x \in H_m \subset H_{m+1}</code> gives the split form.</p>
+<p><em>Rules <span class="fa-cite" id="cite-201">(<a href="../../../../../en/quantum-observable-universe/#ref-4">4</a>)</span> and <span class="fa-cite" id="cite-202">(<a href="../../../../../en/quantum-observable-universe/#ref-5">5</a>)</span>.</em> The element <code class="language-math math-inline">x\,\sigma_m</code> lies in <code class="language-math math-inline">H_{m+1}</code>, so <span class="fa-cite" id="cite-203">(<a href="../../../../../en/quantum-observable-universe/#ref-3">3</a>)</span> at level <code class="language-math math-inline">m + 1</code> gives <code class="language-math math-inline">\mathrm{tr}_M(x\,\sigma_m\,y^{\uparrow(m+1)}) = \mathrm{tr}_M(x\,\sigma_m)\,\mathrm{tr}_M(y)</code>, and (2) replaces <code class="language-math math-inline">\mathrm{tr}_M(x\,\sigma_m)</code> by <code class="language-math math-inline">z\,\mathrm{tr}_M(x)</code>. For <span class="fa-cite" id="cite-204">(<a href="../../../../../en/quantum-observable-universe/#ref-5">5</a>)</span>, expand the interface letter: the term <code class="language-math math-inline">a\,x\,y^{\uparrow(m+1)}</code> contributes <code class="language-math math-inline">a\,\mathrm{tr}_M(x)\,\mathrm{tr}_M(y)</code> by the split form, and the term <code class="language-math math-inline">b\,x\,\sigma_m\,y^{\uparrow(m+1)}</code> contributes <code class="language-math math-inline">bz\,\mathrm{tr}_M(x)\,\mathrm{tr}_M(y)</code> by <span class="fa-cite" id="cite-205">(<a href="../../../../../en/quantum-observable-universe/#ref-4">4</a>)</span>.</p>
+<p><em>The finite algebras.</em> To map <code class="language-math math-inline">H_n(q)</code> into the tower it suffices to check that the images <code class="language-math math-inline">s\,\sigma_i</code> satisfy the defining relations of <code class="language-math math-inline">H_n(q)</code>. For the quadratic relation,</p>
+<pre><code class="language-math math-display">  (s\sigma_i)^2 = q\,(h\,\sigma_i + 1) = (qh)\,\sigma_i + q = (q - 1)(s\sigma_i) + q ,</code></pre>
+<p>where the key cancellation is <code class="language-math math-inline">qh = s\,(sh) = s\,(q - 1)</code>. The braid relation has three letters on each side and far commutation has two, so rescaling every generator by <code class="language-math math-inline">s</code> multiplies both sides by the same power of <code class="language-math math-inline">s</code>. The composite of this algebra map with <code class="language-math math-inline">\mathrm{tr}_M</code> is linear and cyclic, and sends <code class="language-math math-inline">\sigma_i</code> to <code class="language-math math-inline">s\,\mathrm{tr}_M(\sigma_i) = s z</code>.</p>
+<p><em>The knot factor.</em> Let <code class="language-math math-inline">\tau</code> be the standard symmetrizing trace, <code class="language-math math-inline">\tau(T_w) = \delta_{w,1}</code> on the basis <code class="language-math math-inline">\{T_w\}_{w \in S_n}</code>. It satisfies <code class="language-math math-inline">\tau(T_w T_{w'}) = q^{\ell(w)}\,\delta_{w', w^{-1}}</code> <span class="cite" data-keys="geckpfeiffer2000">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/geckpfeiffer2000/">Geck and Pfeiffer 2000</a>]</span>, so for <code class="language-math math-inline">q \neq 0</code> the bilinear form <code class="language-math math-inline">(x, y) \mapsto \tau(xy)</code> is non-degenerate and symmetric. Every linear functional <code class="language-math math-inline">t</code> is therefore <code class="language-math math-inline">t(x) = \tau(x\kappa)</code> for a unique <code class="language-math math-inline">\kappa</code>. If <code class="language-math math-inline">t</code> is cyclic, then for all <code class="language-math math-inline">x, y</code>,</p>
+<pre><code class="language-math math-display">  \tau\bigl(x\,(y\kappa - \kappa y)\bigr) = t(xy) - \tau(y\,x\kappa) = t(xy) - t(yx) = 0 ,</code></pre>
+<p>using the symmetry of <code class="language-math math-inline">\tau</code> to move <code class="language-math math-inline">y</code> to the front; non-degeneracy gives <code class="language-math math-inline">y\kappa = \kappa y</code>, so <code class="language-math math-inline">\kappa</code> is central. Applied to the trace just constructed this gives the knot factor. The argument does not use the splitting into matrix blocks; a splitting only gives a way to write <code class="language-math math-inline">\kappa</code> down block by block. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/markov-trace-hecke-functional-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/markov-trace-hecke-functional-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:markov-trace-hecke-functional</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the Markov trace is a linear functional on $H_n(q)$, and of the connected-sum rule</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-markov-trace-hecke-functional</li><li>papers/quantum-observable-universe/blocks/prop-markov-trace-recursive-reducer</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/jones1987</li><li>references/geckpfeiffer2000</li></ul></dd>
+<dt>text</dt><dd>markov-trace-hecke-functional-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

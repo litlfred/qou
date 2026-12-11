@@ -1,0 +1,76 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2505.00799v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-2505.00799v2#corollary:1.6",
+   "kind": "corollary",
+   "number": "1.6",
+   "rung": "stated",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.MassTheory.McSpiritRolenModularResurgence.McSpiritRolenCor16",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/McSpiritRolenModularResurgence.lean",
+      "line": 279
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MassTheory.McSpiritRolenModularResurgence",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.McSpiritRolenModularResurgence/QOU.MassTheory.McSpiritRolenModularResurgence.McSpiritRolenCor16",
+     "description": {
+      "layer": "L2",
+      "text": "**McSpirit–Rolen, Corollary 1.6** (named hypothesis): (a), (b) and (c)."
+     },
+     "usedBy": [
+      {
+       "label": "conj:c1-ggm-bar-parity-faces",
+       "title": "The binding q-lift module and the resurgent Stokes carrier are bar-parity ",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-theory/c1-ggm-bar-parity-faces.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#conj:c1-ggm-bar-parity-faces"
+      }
+     ]
+    }
+   ],
+   "pages": "7-7",
+   "section": "Resurgence",
+   "sectionFile": "sections/sec-002-21-resurgence.md",
+   "block": "cor-sec-002-01",
+   "excerpt": {
+    "text": "The asymptotic series of Eichler integrals of half-integral weight cusp forms, periodic functions of Maass waveforms with s = 1/2, and the periodic function of the real- analytic Eisenstein series with s = 1/2 are modular resurgent series. Moreover, the median resummation of each of these series recovers the original function, which is a holomorphic quantum modular form. The paper is organized as ",
+    "truncated": true,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-2505.00799v2/corollary-1-6.png",
+    "page": 7,
+    "width": 1033,
+    "height": 728,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
+   }
+  }
+ ],
+ "source": {
+  "title": "Quantum Modular Forms and Resurgence",
+  "reference": "mcspirit-rolen2025",
+  "authors": [
+   "Eleanor McSpirit",
+   "Larry Rolen"
+  ],
+  "issued": "2025",
+  "container": "arXiv preprint",
+  "url": "https://arxiv.org/abs/2505.00799"
+ }
+}

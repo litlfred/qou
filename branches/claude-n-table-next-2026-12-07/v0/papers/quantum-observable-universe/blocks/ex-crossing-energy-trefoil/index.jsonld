@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/ex-crossing-energy-trefoil",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:crossing-energy-trefoil",
+  "kind": "example",
+  "title": "Crossing energy and binding in the trefoil",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-crossing-energy",
+    "papers/quantum-observable-universe/blocks/ex-topological-mass-trefoil",
+    "papers/quantum-observable-universe/blocks/rem-borromean-topological-confinement",
+    "papers/quantum-observable-universe/blocks/def-mass-identity"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-crossing-energy",
+  "tags": [
+    "crossing-energy",
+    "trefoil",
+    "example"
+  ],
+  "text": "crossing-energy-trefoil.md",
+  "provenance": "authored"
+}

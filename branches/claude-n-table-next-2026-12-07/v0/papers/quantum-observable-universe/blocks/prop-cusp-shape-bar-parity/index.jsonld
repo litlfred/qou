@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-cusp-shape-bar-parity",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:cusp-shape-bar-parity",
+  "kind": "proposition",
+  "title": "Cusp-shape bar-parity: the figure-eight modulus splits as $\\mathfrak{V} = \\mathrm{Vol} + i\\,\\mathrm{CS}$",
+  "cites": [
+    "references/dang-purcell",
+    "references/dubois2007"
+  ],
+  "tags": [
+    "figure-eight",
+    "cusp-shape",
+    "complex-volume",
+    "chern-simons",
+    "bar-parity",
+    "cyclotomic",
+    "exceptional-divisor"
+  ],
+  "leanRef": "qou:QOU.Knot.CuspShapeBarParity.cusp_barParity_split",
+  "text": "cusp-shape-bar-parity.md",
+  "provenance": "authored"
+}

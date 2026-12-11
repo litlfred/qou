@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-f9wl",
+  "dcterms:title": "P≠NP-in-QOU weaker/achievable results (restrict-model + counting LB + surreal grade + GCT)",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T10:28:35Z",
+  "dcterms:modified": "2026-11-22T21:58:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-b1je/",
+    "dcterms:identifier": "qou-b1je",
+    "dcterms:title": "EPIC: P≠NP-in-QOU — conditional reframing + chip gaps to paper standard"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-f9wl--epic-pnp-in-qou-weakerachievable-results-restrict.md"
+  },
+  "dcterms:description": "Former title (before 2026-10-04, when this became a story under a programme epic): EPIC: P≠NP-in-QOU weaker/achievable results (restrict-model + counting LB + surreal grade + GCT)\n\n## 2026-11-22T21:58:00Z: applicability review — APPLIES\n\nOwner instruction 2026-11-22 (\"reviewed for applicability ... critical analysis\"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. Achievable P!=NP-in-QOU results; no retired premise."
+}

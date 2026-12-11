@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-r64l",
+  "dcterms:title": "PI-3: consume PI-1+PI-2 → prove Φ₁/Φ₂ is entire (zeros of two FaddeevPhi solutions coincide) ⇒ discharge PentagonRigidity.uniqueUpToScalar (currently §3b-cond open); the Faddeev-Kashaev growth/Hadamard selection of phiBProd",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-20T05:12:52Z",
+  "dcterms:modified": "2026-10-04T15:22:04Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r64l--pi-3-consume-pi-1pi-2-prove-%CF%86%CF%86-is-entire-zeros-o.md"
+  },
+  "dcterms:description": "## Reasons for Scrapping\n\nDuplicate of `qou-cons` (work-plan reorganisation 2026-10-04). Evidence: both: prove Φ₁/Φ₂ entire [title]\nContent is untouched; only this work item is closed."
+}

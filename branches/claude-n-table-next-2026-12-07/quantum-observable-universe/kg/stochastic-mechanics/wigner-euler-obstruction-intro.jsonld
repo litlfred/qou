@@ -1,0 +1,20 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-wigner-euler-obstruction-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:wigner-euler-obstruction-intro",
+  "kind": "prose",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-classical-limit-obstruction"
+  ],
+  "text": "wigner-euler-obstruction-intro.md",
+  "provenance": "authored"
+}

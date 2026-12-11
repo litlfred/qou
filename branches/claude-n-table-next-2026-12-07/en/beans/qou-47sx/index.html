@@ -1,0 +1,1586 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convention-D atom.py caller sweep: measure the true blast radius, regenerate only what is cheap and verifiable (qou-47sx)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-47sx",
+  "dcterms:title": "Convention-D atom.py caller sweep: measure the true blast radius, regenerate only what is cheap and verifiable",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-16T12:34:42Z",
+  "dcterms:modified": "2026-11-29T10:24:58Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-47sx--convention-d-atompy-caller-sweep-measure-the-true.md"
+  },
+  "dcterms:description": "## The caller count: \"31\" is refuted — the true live figure is 20 modules, 15 of them producers\n\n`grep -rln atom_per_generator_volumes --include=*.py` returns 79 files and the\ncommit message for b846d3767 says \"31 callers\". Both count **docstring and\ncomment mentions**. Measured with an AST taint pass (function-level: a function\nis tainted iff it calls a name resolving to the seed; modules propagate through\n`from <mod> import <tainted_fn>`):\n\n| set | count |\n|---|---|\n| definition sites | 1 live (`tools/pyhecke/python/pyhecke/atom.py`) |\n| **live modules reaching the symbol** | **20** |\n| — of which library/dispatch | 2 (`atom.py`, `gram.py`) |\n| — of which tests | 2 (`test_gram_values.py`, `test_native.py`) |\n| — of which stray root scratch file | 1 (`test_pb.py`, hardcodes `/Users/litlfred/...`) |\n| — **computation modules** | **15** |\n| — of those, **owning a committed witness** | **12** (17 witness files, 5 are duplicate copies under `qou-mass/`) |\n| `_deprecated/` modules | 30 (excluded by policy) |\n\nModules the grep hits but that never call it (docstring-only): `canonical_tower.py`,\n`wedderburn_pair_volumes.py`, `mass_at_3A_proper.py`, `canonical_brane_tower_decomposition.py`,\n`vhat_per_crossing_chain.py`, `probes/brane_tower_{full_channel_trace_audit,two_avenues_probe}.py`.\nTwo more **import but never call** it — `pn_alpha_lp_dual.py` (dead import,\n`from pyhecke.gram import atom_per_generator_volumes`) and\n`mass_formula_6term_mpfr_50dps.py`.\n\nAttribute-form calls (`hecke_core.atom_per_generator_volumes(...)`) were checked\nseparately, since my first resolver would have missed them: the only sites are the\n`gram.py` dispatcher and the two test files. No gap.\n\nOne caller is reachable **only transitively**: `r5_full_canonical_knot_solver.py`\n→ `mass_formula_6term.term_23_brane_tower` → seed.\n\n## Both existing queues miss almost all of it\n\n| | |\n|---|---|\n| witness-owning callers in `.work/convention-d-blast-radius.json` | **2 / 12** (`mass_table_comprehensive`, `paper_six_term_isotope_sweep`) |\n| witness-owning callers in the qou-lt8x complement `.work/convention-c-complement.json` | **0 / 12** |\n| **in neither queue** | **10 / 12** |\n\nThis is qou-lt8x's defect one level further out. The blast radius asks *which\nproducers READ a moved witness*; the complement asks *which witnesses ARE\nstructurally C*. A producer whose numbers move because a **library function**\nchanged satisfies neither predicate — it reads nothing that moved and its\nwitness contains no √q fingerprint. Third detector, third question it does not answer.\n\n## Environment note: the native wheel is pre-convention-D and is being refused\n\n`pyhecke_native` 0.9.0 is installed in this container and **fails** the\nconvention-D self-check in `gram._verify_native_convergence`, so `_native_ok()`\nreturns False and every run takes the pure-Python (D) path. Verified directly\n(`has_native()=True`, `_native_ok()=False`). The refusal is loud and correct —\nbut it means every producer run here emits a RuntimeWarning, and any host with a\n*rebuilt* wheel would exercise a different code path than these measurements did.\n\n## Measured: convention shift isolated from drift\n\nRegenerating against the committed witness conflates four things — convention\nC→D, interpreter/library drift (this container is python 3.11.15 / mpmath 1.4.1;\nthe witnesses were written under 3.13.12 / mpmath 1.3.0), a CODATA `m_p` update,\nand timestamps. So each producer was run **twice in the same environment**, once\nwith `atom.py` at origin/main (C) and once at HEAD (D), and only the C-vs-D delta\nis reported below.\n\n| producer | s (per leg) | fields moved by convention alone | headline |\n|---|---|---|---|\n| `catalan_binding.py` | 0.5 | **73** | `formula_2_tower_per_block[2].err_pct` 4.4298 % → **16.8864 %**; `formula_1_wedderburn_log[2].err_pct` 12.9977 % → **−8.3265 %** |\n| `entanglement_orders.py` | 19.3 | **46** | `particles[4].orders.5.contribution` 186.403 → **3641.807** (18.5×); `particles[2].orders.3.contribution` 6116.15 → **33372.13** |\n| `rho_k_graded_atomic_mass.py` | 0.8 | **55** | `table[2].err_pct` 0.04572 % → **0.17374 %**; `table[0].err_pct` −0.016109 % → **+0.0090388 %** |\n| `per_atom_hyperbolic_volume_witness.py` | 10.4 | **7** | `Vol_p` **flips sign**: −0.0404102 → **+0.0226378**; `Vol_4He` −4.60965 → −3.52907 |\n| `multi_level_jet_sum.py` | 0.5 | **4 numeric** | `results[0].B_pred_MeV` −0.0236284 → **−0.0563776** |\n| `li2q_fbor_expansion_probe.py` | 1.5 | **0** | convention-invariant |\n| `r5_full_canonical_knot_solver.py` | 13.2 | **0** | convention-invariant |\n\n## Refuted hypotheses — recorded so nobody re-runs them\n\n1. **\"Every caller's witness is stale in convention.\"** False. `li2q_fbor_expansion_probe`\n   and `r5_full_canonical_knot_solver` call the function (r5 transitively) and produce\n   **byte-identical** output under C and D. Calling it is necessary, not sufficient:\n   both consume only convention-insensitive projections. 2 of 7 runnable cheap\n   producers, i.e. **29 % of the cheap front is a false positive**.\n2. **\"A dirty diff after regeneration measures the convention shift.\"** False, and\n   badly so. `li2q`'s regeneration flips `allPassed` **true → false** — with a\n   *zero* convention delta. Cause measured, not inferred: CODATA `m_p` moved\n   938.27208816 → 938.27208943, a relative shift of **1.3536 ppb**, and the\n   witness's `err_full_ppb` moved 0.000404 → **1.3507**, i.e. a shift of 1.3503 ppb.\n   Agreement to 0.25 %. Nothing to do with convention C.\n3. **\"The regression I caused was the convention's fault.\"** False. Regenerating\n   `catalan_binding` moved the raw-float64 ratchet **35 → 47** on that witness.\n   The 12 added fields are all `B_AME` under `formula_1_wedderburn_log[]` and\n   `formula_2_tower_per_block[]` — the *producer* gained that output since the\n   witness was committed (2026-07-07), independent of convention.\n\n## What I did NOT do, and why\n\n`catalan-binding.witness.json` was **reverted**, not committed and not baselined.\nThe obvious \"fix at the producer\" is a `_str` shadow companion, but\n`_is_full_precision_shadow` only accepts a companion carrying **more than f64\nsignificant digits**, and `B_AME` are experimental AME binding energies with ~7 —\na conforming shadow would have to *fabricate* precision. That is a worse defect\nthan the one it silences, and the right fix (source `B_AME` from the AME registry\nas mpf) belongs to the raw-float64 drain, not to a convention sweep. So the\nconvention-D number for catalan-binding is recorded in the table above and the\nfile is left stale, deliberately.\n\n`li2q` and `r5` were reverted as **measured-invariant**: committing them would\nhave been pure churn. r5's diff is 1199 substantive lines of braid-word change\n(`2,2,2` → `−2,1,−2`) belonging to the NO-FLOAT64 braid-word fix, not to this work.\n\n\n\n**Branch:** `claude/conv-d-atom-callers-sweep-wt` (authoritative), worktree `/tmp/qou-agent`. Claimed 2026-08-16.\n\n\n## Expensive producers: all three exceed 900 s (measured, not inferred)\n\nRun serially under `timeout 900`, each in its own process group, witnesses\nrestored by `git checkout --` on kill so no half-written file could land:\n\n| producer | witnesses | measured |\n|---|---|---|\n| `pyhecke_h3_vs_h3a_impact_comparison.py` | 1 | **timeout at 900.1 s** — cost is a lower bound, not a value |\n| `sweeps/paper_six_term_isotope_sweep.py` | 1 | **timeout at 900.1 s** |\n| `probes/adjacent_vs_full_probe.py` | 4 | **timeout at 900.1 s** |\n\nAll three restored cleanly (`changed=0`). Note these need **2×** their cost to\nget an isolated convention delta, since that requires a C leg and a D leg, so\neach is a ≥30-minute measurement before any verification is possible.\n\n*Measurement caveat, stated because it affects reproducibility:* this container\nsuspends between tool calls, so wall-clock-vs-elapsed diverges for background\nwork. Every number above and in the cheap table was taken from `time.time()`\ninside the runner around a single `subprocess.communicate`, so they are process\nelapsed time and unaffected — but a naive `date`-difference around a background\njob here would not be.\n\n## Gates — honest state\n\n`bash scripts/precision-gates.sh` on the final tree: **RED on the raw-float64\nratchet.** Exactly one entry, and it is not mine:\n\n```\nNEW dirty witnesses            : 0\nREGRESSED (count increased)    : 1\n       3 -> 4       computations/rho-k-co-casimir-extended.witness.json\n```\n\nThat is the known pre-existing qou-mnrd failure (needs a ≥24 GiB host). **Zero\nNEW dirty witnesses and zero regressions attributable to this work** — the one I\ndid cause (catalan-binding 35→47) was reverted rather than baselined.\n\nAlso still red/advisory and pre-existing, named so this is not read as a green run:\nthe no-free-parameter cert has 1 UNTRACEABLE literal (`qbeta_t4_stokes3_crux_probe.py:60`,\n`A_omega = 3`), and the advisory audits-tree scan has 6 dirty witnesses under\n`docs/audits/scripts/` — none touched here.\n\n## Two audit self-outputs committed because COUNTS moved\n\nThe gate run regenerates its own witnesses and asks for the count to be named:\n\n* `q0-value-drift-audit.witness.json` — `STALE` **314 → 313**, `proton-pin`\n  **801 → 802**. The witness that moved class is\n  `computations/multi-level-jet-sum.witness.json`, whose q0 went from the stale\n  `1.1099785955541805` to the canonical `1.1099785827513808`. Regenerating it\n  drained a STALE q0 anchor — a side benefit of the convention work, measured, not hoped for.\n* `witness-raw-float64-audit.witness.json` — `total_fields` **533,831 → 533,812**\n  (−19), `drained_files` **30 → 31**.\n\n## Final tally\n\n4 of 12 witness-owning callers regenerated (`entanglement-orders`,\n`rho-k-graded-atomic-mass`, `per-atom-hyperbolic-volume`, `multi-level-jet-sum`).\nOf the other 8: 1 blocked on a raw-float64 conflict (catalan-binding), 1 blocked\non a pre-existing producer crash (brane-tower-isospin-diagnosis, 3 witness\ncopies), 3 exceed 900 s, 1 parked by owner decision (mass-table-comprehensive,\nqou-53p1), and 2 measured convention-invariant and deliberately not regenerated\n(li2q-fbor-expansion-probe, r5-full-canonical-knot-solver).\n\n\n## 2026-09-06 — the \"pre-existing producer crash\" is the LEAST of that producer's problems\n\nRe-measured while descending `scripts/bean-staleness-triage.py` (13th of 291\nartifact beans). The final tally above lists `brane-tower-isospin-diagnosis`\n(3 witness copies) as *\"blocked on a pre-existing producer crash\"*. It still\ncrashes, and the crash is real — but **fixing it would be the wrong move**, so\nrecording the verdict rather than the patch.\n\n### The crash, and it is a genuine defect not a guard\n\n    computations/brane_tower_isospin_diagnosis.py:180\n    phi_vals = [float(Phi_q(v)) for v in vols]\n    TypeError: unhashable type: 'dict'\n\n`atom_per_generator_volumes` returns dicts; `Phi_q` is memoised. The file\n**already contains the fix** — `abs_mpf(v)` at line 168 does\n`x = v[\"full\"] if isinstance(v, dict) else v`, and the line immediately above\nthe crash uses it. One of two sibling call sites was updated and the other was\nnot. `TypeError` is a builtin, not a corpus-defined domain exception, so by\nAGENTS.md's own discriminator this is a crash and not a refusal.\n\n### But the producer sits on a function documented as WRONG for exactly its inputs\n\n`pyhecke.atom.atom_per_generator_volumes` opens with\n\n> ⚠️ KNOWN BUG (audit 2026-05-25, PR #1238): This function uses HARDCODED H_3\n> Wedderburn weights regardless of atom size A. For A > 1 (deuteron, ⁴He, ⁶Li,\n> …), the braid lives in H_{3A}(q), not H_3(q), and the H_3 weights are\n> systematically wrong. The CANONICAL replacement is\n> `computations/mass_at_3A_proper.per_generator_V_hat_3A(Z, N)`.\n\n`main()` diagnoses **proton, neutron, deuteron, tritium, helium-3, helium-4** —\n**five of six at A ≥ 2**, i.e. precisely the regime the banner excludes. Its\nwhole headline (the T-vs-³He isospin asymmetry, converted to MeV through a\nhardcoded `E_0 = 7.947423e-04`) is computed from those weights.\n\n### And its kernel is float64 with an mpf twin sitting beside it\n\n`mass_endomorphism.Phi_q` computes in `float` (`product = 1.0`, `1e-300`\nunderflow guard, `1e-15` break). `Phi_q_mp` is defined **in the same file** at\nline 280, carrying `mpf`, with the f64 thresholds re-expressed as mp-scaled\nones. So the non-crashing path violates §PROBES-ARE-NOT-EXEMPT item 1 while the\ncorrect routine is one import away.\n\n### Verdict: do NOT resurrect it\n\nRepairing line 180 would take a producer that (a) uses weights its own upstream\ndocuments as systematically wrong for five of its six subjects and (b) computes\nin float64 where an mpf twin exists, and make it emit a witness again. That is\nstrictly worse than leaving it crashed — a crash is visible; a green witness\ncarrying known-wrong weights is not.\n\nThe committed `brane-tower-isospin-diagnosis.witness.json` is dated\n**2026-05-03**, `auditOnly: true`, `allPassed: null` — so the numbers on disk\npredate the dict change and carry the H_3 weights. Nothing downstream should\nread them.\n\n**Two honest dispositions, neither of them \"fix the TypeError\":**\n\n1. **Port it** — `per_generator_V_hat_3A(Z, N)` for the volumes, `Phi_q_mp` for\n   the kernel — and re-derive. That is a real piece of work and changes every\n   number it prints.\n2. **Retire it**, with the witness marked superseded.\n\nThe wider H_3-vs-H_3A question already has a carrier in **`qou-2tuv`** (*\"the\nproper sum is infeasible past A=12\"*), so this is not a new front; **27 live\nnon-deprecated modules** still reach `atom_per_generator_volumes`, and this one\nis simply the instance this bean's tally happened to name.\n\n## 2026-09-08: canonical ledger for the convention-C excision family is qou-wgta (the P0 excision tracker; owner-ruling milestone qou-cdx1, S2 science blocker qou-cds2); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 2 / §7.3 C3. Nine trackers, previously linked only cds2↔8iru and htsi→t9r1, now all point there.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n## 2026-10-10 — pointer\n\nTracked under carrier M7 (qou-g16t) of epic `qou-d8c7` \"Mass endomorphism\" (issue litlfred/qou#7547). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.\n\n\n## 2026-10-10 re-audit verdict: **REPARENT** (bean `qou-am5t`)\n\n`atom_per_generator_volumes` caller sweep is its own migration (a shape\nchange), reached via the convention work but not a convention-C site. Keep\nopen, re-home.\n\nFull 41-bean triage table and the method behind it: [`docs/coordination/convention-d-migration-status.md`](../../docs/coordination/convention-d-migration-status.md) §9.\n\n## Progress Update (2026-11-16, PR #8190)\n- [x] Formalized in `folio/quantum-observable-universe/lean/QOU/MassTheory/Float64EngineReachabilityAndGramInverse.lean` (wired into `QOU.lean`, `0` `sorry`, `0` vacuity advisories across all 7 static audits).\n- [x] Paired with 50-dps `mpmath` + `sympy` verification probe `computations/probes/float64_engine_reachability_and_gram_inverse_probe.py` and stamped witness `computations/probes/float64-engine-reachability-and-gram-inverse.witness.json` (`allPassed: true`, `0` raw `float64` fields, `scriptCommitSha: 2ed61761fb447e7b912df4f3ef73e8603236969a`).\n- [ ] Awaiting merge of PR [`litlfred/qou#8190`](https://github.com/litlfred/qou/pull/8190) (`345a3f9ff4ba913bb465b8884e861bfccde997ca`).\n\n\n## 2026-11-20 — W2: #8521 measured blast radius of the convention-D volume switch\nOwner ruled D for the per-generator volumes on 2026-11-18 (#8520). PR #8521 switched the Python. I added the same switch to the Rust crate (`hecke-engine/src/gram.rs`, `051d0c5a4d`). Before that, the native wheel silently returned the retired mixture through `pyhecke.gram`'s dispatch, and 6 pyhecke tests failed once the wheel was built.\nMethod: 31 direct consumers that have witnesses, each run on main and on the branch with `QOU_DISABLE_NATIVE=1` on both, normalised witness diff. **6 witnesses move because of the PR**: brane-tower-isospin-diagnosis, catalan-binding, iterative-knot-builder, per-atom-hyperbolic-volume, tower-vhat-markov-parameter, vhat-per-crossing-chain. All 6 were re-run on #8521. **1 moves but was not refreshed**: sweeps/paper-six-term-isotope-sweep, whose assertion `non_proton_max_err_finite` fails under D (t2 = -2.43e15 MeV); that one is an owner decision. 5 consumers crash on main and on the branch alike: the mpf `__format__` TypeError in alpha_blend_tower, entanglement_orders, mass_table_comprehensive and adjacent_vs_full_probe, and the li2q divergence in mass_formula_6term_mpfr_50dps. Not run: pyhecke_h3_vs_h3a_impact_comparison (its seminormal cache filled the disk, >7 GB) and ground_state_ordering_a3_probe (hecke-engine error on main too). (session_01VQDpPfkCTEiKEWdANj7rYB)\n\n## 2026-11-20 — PR #8590: the W2 crash list was an mpmath-version defect\nThe five `mpf __format__` crashes are mpmath 1.3 vs 1.4 (`mpf.__format__` arrived in 1.4; qou-substrate and qou-mass declare `mpmath>=1.3,<1.5`). Fixed in #8590: mass_formula_6term (Q0 -> Q_MP, FROB_N3 and the Sigma_(3A) table built after set_compute_dps(); the table had been cut to 53 bits), entanglement_orders, alpha_blend_tower, adjacent_vs_full_probe, mass_table_comprehensive (its witness serialiser _fmt6 now Decimal-quantizes the full nstr). Witnesses: mass-formula-6term, entanglement-orders and adjacent-vs-full-probe refreshed. three-term-wedderburn and mass-table-comprehensive were NOT, because a regen here downgrades the recorded mpmath 1.4.1 -> 1.3.0; re-run them in a 1.4 environment. paper-six-term-isotope-sweep still needs an owner decision (Phi_q pole under D, qou-2tuv).\n\n## 2026-11-20 — #8590 follow-up: 1.4 re-runs done; entanglement_orders calibrates on the target\n\n- **Correction to the commit messages bd65f2785c and 5ec0b686e9** (not rewritten): they say the producers \"crash on main\" and that the committed witness \"predates the crash and is stale\". Both are wrong. The crash is `mpf.__format__`, which mpmath 1.3 lacks and 1.4 has, while the packages declare `mpmath>=1.3,<1.5`. On a 1.4.1 environment, where these witnesses were written, nothing crashes. The witnesses were stale for ordinary upstream reasons (the #8521 D volumes and earlier drift), and the crash only stopped this container from noticing. The entry above states the cause correctly.\n- **1.4 re-runs:** three-term-wedderburn (alpha_blend_tower) refreshed under mpmath 1.4.1 in a scratch venv (commit 529cd21520). The five E₀ witnesses that 68cf6abfe6 had written under 1.3.0 were re-run under 1.4.1. Their payloads are byte-identical, so the version does not move them. mass-table-comprehensive: see the PR body.\n- **Target calibration, flagged and not changed:** `entanglement_orders.py:143-145` sets `E_0 = m_p_CODATA / proton_total_cat`, which calibrates the MeV scale on the proton mass it then \"predicts\". So its proton row is a round-trip, and every other row is a ratio to the proton dressed in MeV. Under §NO FITTING this counts as a fit, and only CAL-1/2/3 may calibrate. Changing it is an owner call. It also carries `total` and `calib` as float64 (`'total': float(total)`). Not touched.\n\n## 2026-11-20 — W2 cross-workstream briefing (owner: \"make sure they know\")\nFull briefing: PR #8526 comment 7047864732 and docs/coordination/2026-11-20-w2-qbeta-ud-briefing.md. Record: docs/audits/2026-11-20-qbeta-epsilon-is-ruled-not-derived.md sections 1-11.\nKey points: Q_beta = (h[2]/2)*y3*E0 and sees only the isospin-3/2 block. The ruled epsilon (z_D, -43%) = label-A round trip = whole-space quantum trace. Label B (J4, strand-4 gamma-gamma) gives +0.33% and is NOT adopted (it labels isospin multiplicity, not n<->p). Label C gives 1/3, 0 and 0.202, none close. The owner made no label ruling (\"3 2\"). u/d are separate lines of the (3,1) rep of H4, not orientation-only (def:up/down-quark are stale). Convention-D volumes lie past the Phi_q pole. The six-term -2.43e15 was a truncated divergent series (fixed). The +0.17% / ~1 ppm Q_beta values and the April BW run are superseded or circular.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-47sx/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-47sx</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>Convention-D atom.py caller sweep: measure the true blast radius, regenerate only what is cheap and verifiable</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-16T12:34:42Z">2026-08-16 12:34 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:24:58Z">2026-11-29 10:24 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-47sx--convention-d-atompy-caller-sweep-measure-the-true.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-47sx--convention-d-atompy-caller-sweep-measure-the-true.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-47sx</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-16T12:34:42Z">2026-08-16 12:34 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:58Z">2026-11-29 10:24 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>The caller count: "31" is refuted — the true live figure is 20 modules, 15 of them producers</h2>
+<p><code>grep -rln atom_per_generator_volumes --include=*.py</code> returns 79 files and the
+commit message for b846d3767 says "31 callers". Both count <strong>docstring and
+comment mentions</strong>. Measured with an AST taint pass (function-level: a function
+is tainted iff it calls a name resolving to the seed; modules propagate through
+<code>from &#x3C;mod> import &#x3C;tainted_fn></code>):</p>
+<table>
+<thead>
+<tr>
+<th>set</th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>definition sites</td>
+<td>1 live (<a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/atom.py"><code>tools/pyhecke/python/pyhecke/atom.py</code></a>)</td>
+</tr>
+<tr>
+<td><strong>live modules reaching the symbol</strong></td>
+<td><strong>20</strong></td>
+</tr>
+<tr>
+<td>— of which library/dispatch</td>
+<td>2 (<code>atom.py</code>, <code>gram.py</code>)</td>
+</tr>
+<tr>
+<td>— of which tests</td>
+<td>2 (<code>test_gram_values.py</code>, <code>test_native.py</code>)</td>
+</tr>
+<tr>
+<td>— of which stray root scratch file</td>
+<td>1 (<code>test_pb.py</code>, hardcodes <code>/Users/litlfred/...</code>)</td>
+</tr>
+<tr>
+<td>— <strong>computation modules</strong></td>
+<td><strong>15</strong></td>
+</tr>
+<tr>
+<td>— of those, <strong>owning a committed witness</strong></td>
+<td><strong>12</strong> (17 witness files, 5 are duplicate copies under <code>qou-mass/</code>)</td>
+</tr>
+<tr>
+<td><code>_deprecated/</code> modules</td>
+<td>30 (excluded by policy)</td>
+</tr>
+</tbody>
+</table>
+<p>Modules the grep hits but that never call it (docstring-only): <code>canonical_tower.py</code>,
+<code>wedderburn_pair_volumes.py</code>, <code>mass_at_3A_proper.py</code>, <code>canonical_brane_tower_decomposition.py</code>,
+<code>vhat_per_crossing_chain.py</code>, <code>probes/brane_tower_{full_channel_trace_audit,two_avenues_probe}.py</code>.
+Two more <strong>import but never call</strong> it — <code>pn_alpha_lp_dual.py</code> (dead import,
+<code>from pyhecke.gram import atom_per_generator_volumes</code>) and
+<code>mass_formula_6term_mpfr_50dps.py</code>.</p>
+<p>Attribute-form calls (<code>hecke_core.atom_per_generator_volumes(...)</code>) were checked
+separately, since my first resolver would have missed them: the only sites are the
+<code>gram.py</code> dispatcher and the two test files. No gap.</p>
+<p>One caller is reachable <strong>only transitively</strong>: <code>r5_full_canonical_knot_solver.py</code>
+→ <code>mass_formula_6term.term_23_brane_tower</code> → seed.</p>
+<h2>Both existing queues miss almost all of it</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>witness-owning callers in <code>.work/convention-d-blast-radius.json</code></td>
+<td><strong>2 / 12</strong> (<code>mass_table_comprehensive</code>, <code>paper_six_term_isotope_sweep</code>)</td>
+</tr>
+<tr>
+<td>witness-owning callers in the <a href="../qou-lt8x/">qou-lt8x</a> complement <code>.work/convention-c-complement.json</code></td>
+<td><strong>0 / 12</strong></td>
+</tr>
+<tr>
+<td><strong>in neither queue</strong></td>
+<td><strong>10 / 12</strong></td>
+</tr>
+</tbody>
+</table>
+<p>This is <a href="../qou-lt8x/">qou-lt8x</a>'s defect one level further out. The blast radius asks <em>which
+producers READ a moved witness</em>; the complement asks <em>which witnesses ARE
+structurally C</em>. A producer whose numbers move because a <strong>library function</strong>
+changed satisfies neither predicate — it reads nothing that moved and its
+witness contains no √q fingerprint. Third detector, third question it does not answer.</p>
+<h2>Environment note: the native wheel is pre-convention-D and is being refused</h2>
+<p><code>pyhecke_native</code> 0.9.0 is installed in this container and <strong>fails</strong> the
+convention-D self-check in <code>gram._verify_native_convergence</code>, so <code>_native_ok()</code>
+returns False and every run takes the pure-Python (D) path. Verified directly
+(<code>has_native()=True</code>, <code>_native_ok()=False</code>). The refusal is loud and correct —
+but it means every producer run here emits a RuntimeWarning, and any host with a
+<em>rebuilt</em> wheel would exercise a different code path than these measurements did.</p>
+<h2>Measured: convention shift isolated from drift</h2>
+<p>Regenerating against the committed witness conflates four things — convention
+C→D, interpreter/library drift (this container is python 3.11.15 / mpmath 1.4.1;
+the witnesses were written under 3.13.12 / mpmath 1.3.0), a CODATA <code>m_p</code> update,
+and timestamps. So each producer was run <strong>twice in the same environment</strong>, once
+with <code>atom.py</code> at origin/main (C) and once at HEAD (D), and only the C-vs-D delta
+is reported below.</p>
+<table>
+<thead>
+<tr>
+<th>producer</th>
+<th>s (per leg)</th>
+<th>fields moved by convention alone</th>
+<th>headline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>catalan_binding.py</code></td>
+<td>0.5</td>
+<td><strong>73</strong></td>
+<td><code>formula_2_tower_per_block[2].err_pct</code> 4.4298 % → <strong>16.8864 %</strong>; <code>formula_1_wedderburn_log[2].err_pct</code> 12.9977 % → <strong>−8.3265 %</strong></td>
+</tr>
+<tr>
+<td><code>entanglement_orders.py</code></td>
+<td>19.3</td>
+<td><strong>46</strong></td>
+<td><code>particles[4].orders.5.contribution</code> 186.403 → <strong>3641.807</strong> (18.5×); <code>particles[2].orders.3.contribution</code> 6116.15 → <strong>33372.13</strong></td>
+</tr>
+<tr>
+<td><code>rho_k_graded_atomic_mass.py</code></td>
+<td>0.8</td>
+<td><strong>55</strong></td>
+<td><code>table[2].err_pct</code> 0.04572 % → <strong>0.17374 %</strong>; <code>table[0].err_pct</code> −0.016109 % → <strong>+0.0090388 %</strong></td>
+</tr>
+<tr>
+<td><code>per_atom_hyperbolic_volume_witness.py</code></td>
+<td>10.4</td>
+<td><strong>7</strong></td>
+<td><code>Vol_p</code> <strong>flips sign</strong>: −0.0404102 → <strong>+0.0226378</strong>; <code>Vol_4He</code> −4.60965 → −3.52907</td>
+</tr>
+<tr>
+<td><code>multi_level_jet_sum.py</code></td>
+<td>0.5</td>
+<td><strong>4 numeric</strong></td>
+<td><code>results[0].B_pred_MeV</code> −0.0236284 → <strong>−0.0563776</strong></td>
+</tr>
+<tr>
+<td><code>li2q_fbor_expansion_probe.py</code></td>
+<td>1.5</td>
+<td><strong>0</strong></td>
+<td>convention-invariant</td>
+</tr>
+<tr>
+<td><code>r5_full_canonical_knot_solver.py</code></td>
+<td>13.2</td>
+<td><strong>0</strong></td>
+<td>convention-invariant</td>
+</tr>
+</tbody>
+</table>
+<h2>Refuted hypotheses — recorded so nobody re-runs them</h2>
+<ol>
+<li><strong>"Every caller's witness is stale in convention."</strong> False. <code>li2q_fbor_expansion_probe</code>
+and <code>r5_full_canonical_knot_solver</code> call the function (r5 transitively) and produce
+<strong>byte-identical</strong> output under C and D. Calling it is necessary, not sufficient:
+both consume only convention-insensitive projections. 2 of 7 runnable cheap
+producers, i.e. <strong>29 % of the cheap front is a false positive</strong>.</li>
+<li><strong>"A dirty diff after regeneration measures the convention shift."</strong> False, and
+badly so. <code>li2q</code>'s regeneration flips <code>allPassed</code> <strong>true → false</strong> — with a
+<em>zero</em> convention delta. Cause measured, not inferred: CODATA <code>m_p</code> moved
+938.27208816 → 938.27208943, a relative shift of <strong>1.3536 ppb</strong>, and the
+witness's <code>err_full_ppb</code> moved 0.000404 → <strong>1.3507</strong>, i.e. a shift of 1.3503 ppb.
+Agreement to 0.25 %. Nothing to do with convention C.</li>
+<li><strong>"The regression I caused was the convention's fault."</strong> False. Regenerating
+<code>catalan_binding</code> moved the raw-float64 ratchet <strong>35 → 47</strong> on that witness.
+The 12 added fields are all <code>B_AME</code> under <code>formula_1_wedderburn_log[]</code> and
+<code>formula_2_tower_per_block[]</code> — the <em>producer</em> gained that output since the
+witness was committed (2026-07-07), independent of convention.</li>
+</ol>
+<h2>What I did NOT do, and why</h2>
+<p><code>catalan-binding.witness.json</code> was <strong>reverted</strong>, not committed and not baselined.
+The obvious "fix at the producer" is a <code>_str</code> shadow companion, but
+<code>_is_full_precision_shadow</code> only accepts a companion carrying <strong>more than f64
+significant digits</strong>, and <code>B_AME</code> are experimental AME binding energies with ~7 —
+a conforming shadow would have to <em>fabricate</em> precision. That is a worse defect
+than the one it silences, and the right fix (source <code>B_AME</code> from the AME registry
+as mpf) belongs to the raw-float64 drain, not to a convention sweep. So the
+convention-D number for catalan-binding is recorded in the table above and the
+file is left stale, deliberately.</p>
+<p><code>li2q</code> and <code>r5</code> were reverted as <strong>measured-invariant</strong>: committing them would
+have been pure churn. r5's diff is 1199 substantive lines of braid-word change
+(<code>2,2,2</code> → <code>−2,1,−2</code>) belonging to the NO-FLOAT64 braid-word fix, not to this work.</p>
+<p><strong>Branch:</strong> <code>claude/conv-d-atom-callers-sweep-wt</code> (authoritative), worktree <code>/tmp/qou-agent</code>. Claimed 2026-08-16.</p>
+<h2>Expensive producers: all three exceed 900 s (measured, not inferred)</h2>
+<p>Run serially under <code>timeout 900</code>, each in its own process group, witnesses
+restored by <code>git checkout --</code> on kill so no half-written file could land:</p>
+<table>
+<thead>
+<tr>
+<th>producer</th>
+<th>witnesses</th>
+<th>measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pyhecke_h3_vs_h3a_impact_comparison.py</code></td>
+<td>1</td>
+<td><strong>timeout at 900.1 s</strong> — cost is a lower bound, not a value</td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/sweeps/paper_six_term_isotope_sweep.py"><code>sweeps/paper_six_term_isotope_sweep.py</code></a></td>
+<td>1</td>
+<td><strong>timeout at 900.1 s</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/adjacent_vs_full_probe.py"><code>probes/adjacent_vs_full_probe.py</code></a></td>
+<td>4</td>
+<td><strong>timeout at 900.1 s</strong></td>
+</tr>
+</tbody>
+</table>
+<p>All three restored cleanly (<code>changed=0</code>). Note these need <strong>2×</strong> their cost to
+get an isolated convention delta, since that requires a C leg and a D leg, so
+each is a ≥30-minute measurement before any verification is possible.</p>
+<p><em>Measurement caveat, stated because it affects reproducibility:</em> this container
+suspends between tool calls, so wall-clock-vs-elapsed diverges for background
+work. Every number above and in the cheap table was taken from <code>time.time()</code>
+inside the runner around a single <code>subprocess.communicate</code>, so they are process
+elapsed time and unaffected — but a naive <code>date</code>-difference around a background
+job here would not be.</p>
+<h2>Gates — honest state</h2>
+<p><code>bash scripts/precision-gates.sh</code> on the final tree: <strong>RED on the raw-float64
+ratchet.</strong> Exactly one entry, and it is not mine:</p>
+<pre><code>NEW dirty witnesses            : 0
+REGRESSED (count increased)    : 1
+       3 -> 4       computations/rho-k-co-casimir-extended.witness.json
+</code></pre>
+<p>That is the known pre-existing <a href="../qou-mnrd/">qou-mnrd</a> failure (needs a ≥24 GiB host). <strong>Zero
+NEW dirty witnesses and zero regressions attributable to this work</strong> — the one I
+did cause (catalan-binding 35→47) was reverted rather than baselined.</p>
+<p>Also still red/advisory and pre-existing, named so this is not read as a green run:
+the no-free-parameter cert has 1 UNTRACEABLE literal (<code>qbeta_t4_stokes3_crux_probe.py:60</code>,
+<code>A_omega = 3</code>), and the advisory audits-tree scan has 6 dirty witnesses under
+<a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits/scripts"><code>docs/audits/scripts/</code></a> — none touched here.</p>
+<h2>Two audit self-outputs committed because COUNTS moved</h2>
+<p>The gate run regenerates its own witnesses and asks for the count to be named:</p>
+<ul>
+<li><code>q0-value-drift-audit.witness.json</code> — <code>STALE</code> <strong>314 → 313</strong>, <code>proton-pin</code>
+<strong>801 → 802</strong>. The witness that moved class is
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/multi-level-jet-sum.witness.json"><code>computations/multi-level-jet-sum.witness.json</code></a>, whose q0 went from the stale
+<code>1.1099785955541805</code> to the canonical <code>1.1099785827513808</code>. Regenerating it
+drained a STALE q0 anchor — a side benefit of the convention work, measured, not hoped for.</li>
+<li><code>witness-raw-float64-audit.witness.json</code> — <code>total_fields</code> <strong>533,831 → 533,812</strong>
+(−19), <code>drained_files</code> <strong>30 → 31</strong>.</li>
+</ul>
+<h2>Final tally</h2>
+<p>4 of 12 witness-owning callers regenerated (<code>entanglement-orders</code>,
+<code>rho-k-graded-atomic-mass</code>, <code>per-atom-hyperbolic-volume</code>, <code>multi-level-jet-sum</code>).
+Of the other 8: 1 blocked on a raw-float64 conflict (catalan-binding), 1 blocked
+on a pre-existing producer crash (brane-tower-isospin-diagnosis, 3 witness
+copies), 3 exceed 900 s, 1 parked by owner decision (mass-table-comprehensive,
+<a href="../qou-53p1/">qou-53p1</a>), and 2 measured convention-invariant and deliberately not regenerated
+(li2q-fbor-expansion-probe, r5-full-canonical-knot-solver).</p>
+<h2>2026-09-06 — the "pre-existing producer crash" is the LEAST of that producer's problems</h2>
+<p>Re-measured while descending <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-staleness-triage.py"><code>scripts/bean-staleness-triage.py</code></a> (13th of 291
+artifact beans). The final tally above lists <code>brane-tower-isospin-diagnosis</code>
+(3 witness copies) as <em>"blocked on a pre-existing producer crash"</em>. It still
+crashes, and the crash is real — but <strong>fixing it would be the wrong move</strong>, so
+recording the verdict rather than the patch.</p>
+<h3>The crash, and it is a genuine defect not a guard</h3>
+<pre><code>computations/brane_tower_isospin_diagnosis.py:180
+phi_vals = [float(Phi_q(v)) for v in vols]
+TypeError: unhashable type: 'dict'
+</code></pre>
+<p><code>atom_per_generator_volumes</code> returns dicts; <code>Phi_q</code> is memoised. The file
+<strong>already contains the fix</strong> — <code>abs_mpf(v)</code> at line 168 does
+<code>x = v["full"] if isinstance(v, dict) else v</code>, and the line immediately above
+the crash uses it. One of two sibling call sites was updated and the other was
+not. <code>TypeError</code> is a builtin, not a corpus-defined domain exception, so by
+AGENTS.md's own discriminator this is a crash and not a refusal.</p>
+<h3>But the producer sits on a function documented as WRONG for exactly its inputs</h3>
+<p><code>pyhecke.atom.atom_per_generator_volumes</code> opens with</p>
+<blockquote>
+<p>⚠️ KNOWN BUG (audit 2026-05-25, <a href="https://github.com/litlfred/qou/pull/1238">PR #1238</a>): This function uses HARDCODED H_3
+Wedderburn weights regardless of atom size A. For A > 1 (deuteron, ⁴He, ⁶Li,
+…), the braid lives in H_{3A}(q), not H_3(q), and the H_3 weights are
+systematically wrong. The CANONICAL replacement is
+<code>computations/mass_at_3A_proper.per_generator_V_hat_3A(Z, N)</code>.</p>
+</blockquote>
+<p><code>main()</code> diagnoses <strong>proton, neutron, deuteron, tritium, helium-3, helium-4</strong> —
+<strong>five of six at A ≥ 2</strong>, i.e. precisely the regime the banner excludes. Its
+whole headline (the T-vs-³He isospin asymmetry, converted to MeV through a
+hardcoded <code>E_0 = 7.947423e-04</code>) is computed from those weights.</p>
+<h3>And its kernel is float64 with an mpf twin sitting beside it</h3>
+<p><code>mass_endomorphism.Phi_q</code> computes in <code>float</code> (<code>product = 1.0</code>, <code>1e-300</code>
+underflow guard, <code>1e-15</code> break). <code>Phi_q_mp</code> is defined <strong>in the same file</strong> at
+line 280, carrying <code>mpf</code>, with the f64 thresholds re-expressed as mp-scaled
+ones. So the non-crashing path violates §PROBES-ARE-NOT-EXEMPT item 1 while the
+correct routine is one import away.</p>
+<h3>Verdict: do NOT resurrect it</h3>
+<p>Repairing line 180 would take a producer that (a) uses weights its own upstream
+documents as systematically wrong for five of its six subjects and (b) computes
+in float64 where an mpf twin exists, and make it emit a witness again. That is
+strictly worse than leaving it crashed — a crash is visible; a green witness
+carrying known-wrong weights is not.</p>
+<p>The committed <code>brane-tower-isospin-diagnosis.witness.json</code> is dated
+<strong>2026-05-03</strong>, <code>auditOnly: true</code>, <code>allPassed: null</code> — so the numbers on disk
+predate the dict change and carry the H_3 weights. Nothing downstream should
+read them.</p>
+<p><strong>Two honest dispositions, neither of them "fix the TypeError":</strong></p>
+<ol>
+<li><strong>Port it</strong> — <code>per_generator_V_hat_3A(Z, N)</code> for the volumes, <code>Phi_q_mp</code> for
+the kernel — and re-derive. That is a real piece of work and changes every
+number it prints.</li>
+<li><strong>Retire it</strong>, with the witness marked superseded.</li>
+</ol>
+<p>The wider H_3-vs-H_3A question already has a carrier in <strong><a href="../qou-2tuv/"><code>qou-2tuv</code></a></strong> (<em>"the
+proper sum is infeasible past A=12"</em>), so this is not a new front; <strong>27 live
+non-deprecated modules</strong> still reach <code>atom_per_generator_volumes</code>, and this one
+is simply the instance this bean's tally happened to name.</p>
+<h2>2026-09-08: canonical ledger for the convention-C excision family is <a href="../qou-wgta/">qou-wgta</a> (the P0 excision tracker; owner-ruling milestone <a href="../qou-cdx1/">qou-cdx1</a>, S2 science blocker <a href="../qou-cds2/">qou-cds2</a>); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 2 / §7.3 C3. Nine trackers, previously linked only cds2↔8iru and htsi→t9r1, now all point there.</h2>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-10-10 — pointer</h2>
+<p>Tracked under carrier M7 (<a href="../qou-g16t/">qou-g16t</a>) of epic <a href="../qou-d8c7/"><code>qou-d8c7</code></a> "Mass endomorphism" (issue <a href="https://github.com/litlfred/qou/issues/7547">litlfred/qou#7547</a>). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
+<h2>2026-10-10 re-audit verdict: <strong>REPARENT</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
+<p><code>atom_per_generator_volumes</code> caller sweep is its own migration (a shape
+change), reached via the convention work but not a convention-C site. Keep
+open, re-home.</p>
+<p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
+<h2>Progress Update (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8190">PR #8190</a>)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Formalized in <code>folio/quantum-observable-universe/lean/QOU/MassTheory/Float64EngineReachabilityAndGramInverse.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> vacuity advisories across all 7 static audits).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Paired with 50-dps <code>mpmath</code> + <code>sympy</code> verification probe <code>computations/probes/float64_engine_reachability_and_gram_inverse_probe.py</code> and stamped witness <code>computations/probes/float64-engine-reachability-and-gram-inverse.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code> fields, <code>scriptCommitSha: 2ed61761fb447e7b912df4f3ef73e8603236969a</code>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting merge of PR <a href="https://github.com/litlfred/qou/pull/8190"><code>litlfred/qou#8190</code></a> (<a href="https://github.com/litlfred/qou/commit/345a3f9ff4ba913bb465b8884e861bfccde997ca"><code>345a3f9ff4ba913bb465b8884e861bfccde997ca</code></a>).</li>
+</ul>
+<h2>2026-11-20 — W2: <a href="https://github.com/litlfred/qou/issues/8521">#8521</a> measured blast radius of the convention-D volume switch</h2>
+<p>Owner ruled D for the per-generator volumes on 2026-11-18 (<a href="https://github.com/litlfred/qou/issues/8520">#8520</a>). <a href="https://github.com/litlfred/qou/pull/8521">PR #8521</a> switched the Python. I added the same switch to the Rust crate (<a href="https://github.com/litlfred/qou/blob/HEAD/crates/hecke-engine/src/gram.rs"><code>hecke-engine/src/gram.rs</code></a>, <a href="https://github.com/litlfred/qou/commit/051d0c5a4d"><code>051d0c5a4d</code></a>). Before that, the native wheel silently returned the retired mixture through <code>pyhecke.gram</code>'s dispatch, and 6 pyhecke tests failed once the wheel was built.
+Method: 31 direct consumers that have witnesses, each run on main and on the branch with <code>QOU_DISABLE_NATIVE=1</code> on both, normalised witness diff. <strong>6 witnesses move because of the PR</strong>: brane-tower-isospin-diagnosis, catalan-binding, iterative-knot-builder, per-atom-hyperbolic-volume, tower-vhat-markov-parameter, vhat-per-crossing-chain. All 6 were re-run on <a href="https://github.com/litlfred/qou/issues/8521">#8521</a>. <strong>1 moves but was not refreshed</strong>: sweeps/paper-six-term-isotope-sweep, whose assertion <code>non_proton_max_err_finite</code> fails under D (t2 = -2.43e15 MeV); that one is an owner decision. 5 consumers crash on main and on the branch alike: the mpf <code>__format__</code> TypeError in alpha_blend_tower, entanglement_orders, mass_table_comprehensive and adjacent_vs_full_probe, and the li2q divergence in mass_formula_6term_mpfr_50dps. Not run: pyhecke_h3_vs_h3a_impact_comparison (its seminormal cache filled the disk, >7 GB) and ground_state_ordering_a3_probe (hecke-engine error on main too). (session_01VQDpPfkCTEiKEWdANj7rYB)</p>
+<h2>2026-11-20 — <a href="https://github.com/litlfred/qou/pull/8590">PR #8590</a>: the W2 crash list was an mpmath-version defect</h2>
+<p>The five <code>mpf __format__</code> crashes are mpmath 1.3 vs 1.4 (<code>mpf.__format__</code> arrived in 1.4; qou-substrate and <a href="../qou-mass/">qou-mass</a> declare <code>mpmath>=1.3,&#x3C;1.5</code>). Fixed in <a href="https://github.com/litlfred/qou/issues/8590">#8590</a>: mass_formula_6term (Q0 -> Q_MP, FROB_N3 and the Sigma_(3A) table built after set_compute_dps(); the table had been cut to 53 bits), entanglement_orders, alpha_blend_tower, adjacent_vs_full_probe, mass_table_comprehensive (its witness serialiser _fmt6 now Decimal-quantizes the full nstr). Witnesses: mass-formula-6term, entanglement-orders and adjacent-vs-full-probe refreshed. three-term-wedderburn and mass-table-comprehensive were NOT, because a regen here downgrades the recorded mpmath 1.4.1 -> 1.3.0; re-run them in a 1.4 environment. paper-six-term-isotope-sweep still needs an owner decision (Phi_q pole under D, <a href="../qou-2tuv/">qou-2tuv</a>).</p>
+<h2>2026-11-20 — <a href="https://github.com/litlfred/qou/issues/8590">#8590</a> follow-up: 1.4 re-runs done; entanglement_orders calibrates on the target</h2>
+<ul>
+<li><strong>Correction to the commit messages bd65f2785c and 5ec0b686e9</strong> (not rewritten): they say the producers "crash on main" and that the committed witness "predates the crash and is stale". Both are wrong. The crash is <code>mpf.__format__</code>, which mpmath 1.3 lacks and 1.4 has, while the packages declare <code>mpmath>=1.3,&#x3C;1.5</code>. On a 1.4.1 environment, where these witnesses were written, nothing crashes. The witnesses were stale for ordinary upstream reasons (the <a href="https://github.com/litlfred/qou/issues/8521">#8521</a> D volumes and earlier drift), and the crash only stopped this container from noticing. The entry above states the cause correctly.</li>
+<li><strong>1.4 re-runs:</strong> three-term-wedderburn (alpha_blend_tower) refreshed under mpmath 1.4.1 in a scratch venv (commit 529cd21520). The five E₀ witnesses that 68cf6abfe6 had written under 1.3.0 were re-run under 1.4.1. Their payloads are byte-identical, so the version does not move them. mass-table-comprehensive: see the PR body.</li>
+<li><strong>Target calibration, flagged and not changed:</strong> <code>entanglement_orders.py:143-145</code> sets <code>E_0 = m_p_CODATA / proton_total_cat</code>, which calibrates the MeV scale on the proton mass it then "predicts". So its proton row is a round-trip, and every other row is a ratio to the proton dressed in MeV. Under §NO FITTING this counts as a fit, and only CAL-1/2/3 may calibrate. Changing it is an owner call. It also carries <code>total</code> and <code>calib</code> as float64 (<code>'total': float(total)</code>). Not touched.</li>
+</ul>
+<h2>2026-11-20 — W2 cross-workstream briefing (owner: "make sure they know")</h2>
+<p>Full briefing: <a href="https://github.com/litlfred/qou/pull/8526">PR #8526</a> comment 7047864732 and docs/coordination/2026-11-20-w2-qbeta-ud-briefing.md. Record: docs/audits/2026-11-20-qbeta-epsilon-is-ruled-not-derived.md sections 1-11.
+Key points: Q_beta = (h[2]/2)<em>y3</em>E0 and sees only the isospin-3/2 block. The ruled epsilon (z_D, -43%) = label-A round trip = whole-space quantum trace. Label B (J4, strand-4 gamma-gamma) gives +0.33% and is NOT adopted (it labels isospin multiplicity, not n&#x3C;->p). Label C gives 1/3, 0 and 0.202, none close. The owner made no label ruling ("3 2"). u/d are separate lines of the (3,1) rep of H4, not orientation-only (def:up/down-quark are stale). Convention-D volumes lie past the Phi_q pole. The six-term -2.43e15 was a truncated divergent series (fixed). The +0.17% / ~1 ppm Q_beta values and the April BW run are superseded or circular.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

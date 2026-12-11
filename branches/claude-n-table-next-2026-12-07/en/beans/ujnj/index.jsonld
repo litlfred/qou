@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "ujnj",
+  "dcterms:title": "T1: bar-parity prune over recorded Delta_lambda ansatze (audit-only)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-06T22:56:21Z",
+  "dcterms:modified": "2026-07-06T23:10:52Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/ujnj--t1-bar-parity-prune-over-recorded-delta-lambda-ans.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-categorical-dirac-operator-unique",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:categorical-dirac-operator-unique",
+  "kind": "conjecture",
+  "title": "Uniqueness of the categorical Dirac operator",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-categorical-dirac-operator-exists",
+    "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator"
+  ],
+  "tags": [
+    "uniqueness",
+    "dirac-operator"
+  ],
+  "text": "categorical-dirac-operator-unique.md",
+  "leanSource": "categorical-dirac-operator-unique.lean",
+  "provenance": "authored"
+}

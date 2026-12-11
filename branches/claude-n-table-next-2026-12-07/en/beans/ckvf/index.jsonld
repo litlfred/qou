@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "ckvf",
+  "dcterms:title": "D2: zero-point candidate (forced -1/2) through the predicted-first gate",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-07T03:46:32Z",
+  "dcterms:modified": "2026-07-07T11:26:03Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/ckvf--d2-zero-point-candidate-forced-12-through-the-pred.md"
+  },
+  "dcterms:description": ""
+}

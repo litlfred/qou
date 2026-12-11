@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "90jg",
+  "dcterms:title": "Rewrite atom-knot-unique-proof to be strictly categorical",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-29T11:56:48Z",
+  "dcterms:modified": "2026-06-29T11:58:53Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/90jg--rewrite-atom-knot-unique-proof-to-be-strictly-cate.md"
+  },
+  "dcterms:description": ""
+}

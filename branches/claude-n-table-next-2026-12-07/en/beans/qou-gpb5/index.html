@@ -1,0 +1,1538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implement the multi-level character ratio: quark and nuclear-jet levels are unbuilt (qou-gpb5)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gpb5",
+  "dcterms:title": "Implement the multi-level character ratio: quark and nuclear-jet levels are unbuilt",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-05T06:49:42Z",
+  "dcterms:modified": "2026-11-29T10:24:34Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-qqlr/",
+      "dcterms:identifier": "qou-qqlr",
+      "dcterms:title": "W4 Many-Body 6q-12q Colour-Reconnection Nuclear Carrier & Delta_lambda Stokes A_omega=3"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gpb5--implement-the-multi-level-character-ratio-quark-an.md"
+  },
+  "dcterms:description": "Opened 2026-09-05. The **nucleon level is now implemented**\n(`the_character_ratio_derivation_path_is_the_bond_model_probe`, 3/3); this bean\nis the two levels that are not.\n\n## What the specification says\n\n`prf:confined-knot-binding`: \"the character ratio measures the volume departure\nfrom the free constituents. The total knot factor multiplies these strict,\nempirically-independent character ratios **across all levels**.\" It names three:\n**quark, nucleon, and nuclear jet**.\n\n`hecke_core_legacy.knot_factor` concedes it does not run this: \"the per-level\ncharacter ratio (nucleus/free-nucleon product) and confined-state accumulation\nprovide the categorical derivation path. **Currently using the product formula\nfor A<=4 and generic for A>=5.**\"\n\n## What implementing the nucleon level established\n\nThe character ratio `R = tr_M(nucleus)/tr_M(free constituents)` on the canonical\nword, exact at 200 bits, **equals `exp(-L)` to the working floor**. So the\nspecified path and the bond model are the same object, and retiring the\nknot-selection routes leaves no second unfitted channel in reserve.\n\n| atom | R | B = -alpha log R | B_AME | error |\n|---|---|---|---|---|\n| 2H | 0.508229789377 | 2.8332 | 2.224566 | +27.36 % |\n| 3H | 0.205135640449 | 6.6309 | 8.481796 | -21.82 % |\n| 3He | 0.311386312073 | 4.8839 | 7.718041 | -36.72 % |\n| 4He | 0.125684152895 | 8.6817 | 28.295662 | -69.32 % |\n\nAnd the hardcoded factor is **not an approximation** to it: `1 - h^2 = 0.9563`\nagainst a true ratio of `0.2051` / `0.3114`, and `(1-h^2)^2 = 0.9145` against\n`0.1257` — off by 4.7x, 3.1x and 7.3x.\n\n## Why the missing levels matter\n\nEvery character ratio is `< 1`, so multiplying in further levels drives `R`\n**down** and `B = -alpha log R` **up**. The nucleon level alone leaves `4He` at\n`-69 %`, i.e. short. So the missing levels move it in the right direction. That\nis a direction and not a prediction, and nothing measured estimates their size —\nthis bean exists to find out, not to assume.\n\n- [ ] Establish whether the quark level has a computable word at all. The\n      substrate has quark-level structure (three strands per nucleon), so the\n      \"free constituents\" at that level may be the three free quark strands and\n      the \"nucleus\" the intra-nucleon word. If so it is the SAME engine with\n      `include_inter=False` at one level down, and is cheap.\n- [ ] Same question for the nuclear-jet level.\n- [ ] If both are computable, multiply the three ratios and report. Do NOT tune\n      anything: if the product overshoots or undershoots, that is the answer.\n- [ ] If they are not computable, say so plainly and close. The specification\n      would then name levels the framework cannot evaluate, which is itself the\n      finding.\n\n## Discipline\n\nNo fitting. This is the only unfitted binding route left after the 2026-09-05\nruling, and its value is precisely that it is unfitted — a number obtained by\ncomputing beats a better number obtained by selecting. If the three-level\nproduct misses, record the miss.\n\n## Worked 2026-09-05 — the quark level HAS a word, but not a unique one\n\nOwner: \"It should be by definition almost. It goes through Gamma Gamma\nproduction starting from photons to get to a quark.\"\n\n### The word exists, and the corpus already derives it\n\n`quark-antiquark-production-reduction` gives it step by step. Two coloured\nphotons `gamma = 1 + phi_0 sigma_0 + phi_1 sigma_1 + phi_01 sigma_0 sigma_1`\ncollide; their product in `H_3(q)` yields Hopf terms `L_+`, `L_-` from\ncross-colour products; and\n\n    NF(L_+ . e^-) = sigma_1 + h L_+ + h L_- + h^2 e^-\n\nwhose dominant output `sigma_1` is \"the hadronic crossing that becomes the up\nquark\". Three independent productions give three quarks, \"confined by the\nBorromean braid `B_3`\".\n\nSo per nucleon the quark-level word is the **intra word on generators\n`(3k, 3k+1)`**, i.e. `H_3`, and the free constituents are the bare three\nstrands. That is exactly the owner's \"by definition almost\".\n\n### Two checks that make the level well-posed\n\n- `tr_M(1) = 1` on every `H_n` (verified `n = 2, 3, 6, 9, 12`), so \"free\n  constituents = identity\" needs no normalisation and `R_quark = tr_M(intra)`.\n- The split union factors **exactly**: `tr_M(p on H_3) * tr_M(n on H_3)` equals\n  `tr_M(p ⊔ n on H_6)` to the working floor (`0.629328402203 *\n  0.475133517156 = 0.299015017185`). So free constituents compose correctly.\n\n### The blocker: the intra ordering is not unique, and two live paths disagree\n\nThe same 22-letter multiset per nucleon pair appears in two orders:\n\n    A) atom_braid_word_3A / atom_canonical_crossings : GROUPED     [0,0,0,0,0,0,0,1,1,1,1,...]\n    B) atom_gen_chains / E.nucleon_word              : INTERLEAVED [0,1,0,1,0,1,0,0,1,0,0,...]\n\nGenerators 0 and 1 are **adjacent**, so they do not commute, and the traces\ndiffer:\n\n    atom    tr(intra) A      tr(intra) B      ratio\n    2H      1.131716904322   0.299015017185   3.785\n    3H      1.117846228978   0.142072056797   7.868\n    3He     1.296675612245   0.188178642999   6.891\n    4He     1.280783151529   0.089409980502   14.325\n\nThis is `qou-bygw`'s ordering ambiguity again, one level down, and it is worse:\nit moves **every absolute trace in the corpus**, not just the all-pairs ones.\n\n### What survives, and it is the important part\n\n**The character RATIO is invariant under the intra ordering.** For `2H`,\n`0.575172/1.131717 = 0.151968/0.299015 = 0.508230` exactly. The numerator and\ndenominator both move by the same factor, so `R_nucleon = tr(full)/tr(intra)`\ndoes not. The bond model `L = -log R` is therefore safe; the individual levels\nare not.\n\n**But the multi-level product is not invariant.** It telescopes to\n`R_quark * R_nucleon = tr_M(full)/1 = tr_M(full)`, which IS ordering-dependent.\nSo the three-level character ratio the specification calls for is not well\ndefined until the intra ordering is fixed.\n\n### Correction to this bean's own earlier claim\n\nIt asserted \"every character ratio is `< 1`, so the missing levels push `B` up\".\nWrong on the numbers: `R_quark` is `0.6293` (proton) and `0.4751` (neutron) per\nnucleon, but the multi-nucleon `tr(intra)` under ordering A exceeds 1\n(`1.1317` at `2H`), so the direction depends on the ordering too. The\nthree-level `B` under ordering A: `2H +4.07 %`, `3H -27.32 %`, `3He -50.81 %`,\n`4He -72.98 %` — i.e. worse than nucleon-level alone at `A >= 3`, not better.\nThe hand-waving direction argument was wrong and is withdrawn.\n\n- [x] Establish whether the quark level has a computable word — **yes**, via\n      gamma-gamma production, and it is the intra `H_3` word.\n- [ ] **NEW BLOCKER, and it is prior to everything else:** fix the intra-word\n      ordering. Two live production paths disagree by up to 14x on `tr(intra)`.\n      Until that is settled no absolute trace in the corpus is well defined, and\n      the multi-level product cannot be evaluated. Ratios are unaffected.\n- [ ] The nuclear-jet level, untouched.\n\n## BLOCKER CLEARED (2026-09-05), and the multi-level product is now MEASURED\n\nThe intra-ordering blocker is settled by `qou-hu1f`: the **interleaved**\n`(σ₀σ₁⁻¹)³` *is* `β_Bor`, matched against the Lean closed form\n`(4+h²−3h⁴−h⁶)/(h²+4)` to `5e-60`; the grouped `σ₀³σ₁⁻³` that\n`atom_braid_word_3A` actually builds is `82 %` away. That is a measurement, not\nan authoring call, and it agrees with the derivation this bean was opened on —\n`quark-antiquark-production-reduction` says the three quarks are \"confined by\nthe Borromean braid `B₃`\", so the quark level's word is forced.\n\nProbe: `the_intra_ordering_moves_absolute_traces_not_the_bond_model_probe.py`\n(9/9). Its grouped rebuild reproduces `atom_braid_word_3A`'s own trace to\n`1e-60`, so every figure below is against production rather than a model of it.\n\n### This bean's invariance claim is CORRECT, and now holds at every A\n\nIt asserted \"the character RATIO is invariant under the intra ordering\" from\n`2H` alone. On the canonical chain it holds at `A = 2, 3, 4` to `~1e-60`:\n\n    atom   R_nucleon (both orderings)   |diff|\n    2H     0.508229789376739            1.2e-60\n    3H     0.205135640448650            9.3e-61\n    3He    0.311386312072596            6.2e-61\n    4He    0.125684152895266            4.7e-61\n\nand equals `∏ᵢ(z + dᵢ)` under **both**. The mechanism is connected-sum\nmultiplicativity, which is blind to letter order inside a summand. So `L`, the\nthree bond constants and every log-ratio binding number **cannot** move.\n\nCaveat on scope: this is the CHAIN. The bean's earlier table was computed on the\nall-pairs word, which is a different object and retired as ill-posed\n(`qou-bygw`); its ratios are not invariant and are not re-tested.\n\n### THE ANSWER — two-level character ratio, unfitted\n\n`R_quark · R_nucleon` telescopes to `tr_M(W_atom)`, so `B = −α log tr_M(W_atom)`:\n\n    atom   B interleaved (correct)   B grouped (live)   B_AME\n    2H      7.8867  (+254.53 %)      2.3152  (+4.07 %)   2.224566\n    3H     14.7996  ( +74.49 %)      6.1646 (−27.32 %)   8.481796\n    3He    11.8760  ( +53.87 %)      3.7963 (−50.81 %)   7.718041\n    4He    18.7888  ( −33.60 %)      7.6457 (−72.98 %)  28.295662\n\n**It does not work.** It overshoots `2H` by `3.5×` and is worse than the grouped\nword at every `A < 4`. Recorded as the answer, not repaired — the grouped\ncolumn's `+4.07 %` at `2H` is agreement produced by a word that is not `β_Bor`,\nwhich is exactly what the 2026-09-05 no-fitting directive rates below an honest\nmiss. Nothing here was tuned.\n\n### The direction argument this bean already withdrew stays withdrawn\n\nBoth `R_quark` values are `< 1` per nucleon under the correct ordering\n(`0.299` at `2H` … `0.089` at `4He`), so the second level does push `B` **up** —\nand that is precisely why it now overshoots at low `A`. \"Up\" was never the\nuseful question.\n\n- [x] Quark level has a computable word — **yes**, and it is `β_Bor`.\n- [x] Intra-ordering blocker — **cleared** (`qou-hu1f`, Lean-verified).\n- [x] Multiply the ratios and report — **done, above. It misses.**\n- [ ] The nuclear-jet level, still unbuilt. Two of the three levels the\n      specification names are now computed; the third has no word, and if it\n      turns out to have none, \"the specification names a level the framework\n      cannot evaluate\" is the finding.\n\n## THE NUCLEAR-JET LEVEL: ANSWERED (2026-09-05). All three levels are now accounted for.\n\nProbe: `the_nuclear_jet_level_is_the_retired_all_pairs_object_probe.py`, 8/8.\n\n### It HAS a word — and I nearly filed \"it has none\"\n\nGrepping the corpus for \"nuclear jet\" returns exactly **one** sentence, the one\nin `confined-knot-binding` that names the three levels. On that evidence the\nfinding this bean predicted — \"the specification names a level the framework\ncannot evaluate\" — looked confirmed.\n\nIt is defined, in two blocks sitting **immediately after** `confined-knot-binding`\nin the same section, under a name the phrase does not contain:\n\n- `conj:jet-filtered-knot-factor` gives the **word**: `a(Z,N)` is the Jones\n  polynomial of the *nuclear quotient braid*, which \"tracks exclusively the\n  `A(A-1)/2` inter-nucleon crossings, suppressing internal nucleon structure\".\n- `conj:jet-convergence-classical-limit` gives the **weights**:\n  `W_λ = d_q(λ)²/[3]_q!`, exact at `k = 3`.\n\nOne more grep spelling and I would have published the wrong finding. Recording\nthat because it is the same blind-spelling failure `qou-5pgl` warns about, and\nthe search that found it was structural (read the section's block list) rather\nthan lexical.\n\n### Obstruction 1 — the word is the retired all-pairs object\n\n`A(A-1)/2` crossings is a **multiset**; a link needs a **word**, and\nnon-adjacent pairs need bands that do not commute with what they span.\nEnumerated on the quotient braid itself (`A` strands, not the `3A`-strand word),\nover every pair ordering and both resolutions of the averaged `pn` letter:\n\n    3H    A=3    12 orderings  ->   4 distinct Jones polynomials\n    3He   A=3    12 orderings  ->   4 distinct\n    4He   A=4  1440 orderings  ->  30 distinct\n\nSo `a(Z,N) = J_β̄(q)` is **not a function of `(Z,N)`**. This is `qou-bygw`\nexactly, arriving as the *definition* of the third level.\n\n### Obstruction 2 — the weights are a different family from the other two levels\n\nQuark and nucleon are Markov traces: `y_λ`, convention D, `≤ 2` rows only. The\njet blocks specify `w̃_λ = d_q(λ)²/[n]_q!` over **all** partitions. On `H_3`:\n\n    λ           y_λ (D)                w̃_λ\n    (3)         0.505404226503931      0.163383228056257\n    (2,1)       0.247297886748035      0.660673773661173\n    (1,1,1)     0                      0.163383228056257\n\n`Σ dim·y = 1` exactly; `Σ w̃ = 0.98744`. The `(1,1,1)` row is structural —\nconvention D is the `sl₂` point of the Ocneanu family, so `y_λ = 0` beyond two\nrows, while `w̃` is a ratio of positive quantum integers. **The jet measure\ncharges a block the Markov trace annihilates.**\n\nCorroborated by the corpus, not just by me: `prop:wedderburn-weight-canonical`\ntabulates `y^D(q₀) = 0.24729789` against `w̃(q₀) = 0.66067377` at `(2,1)` — the\nsame two numbers — and states they are distinct families on every stratum.\n\n### And they disagree qualitatively about the pn bond\n\n    tr_M(σ + d_pn) under y   = 0.508229789376738963   (= z + d_pn)\n    the same letter under w̃  = 0.000071511999728866   — 7107x smaller\n\n`w̃` weights the two `H_2` blocks equally and `d_pn` is their midpoint up to `δ`,\nso the `pn` letter is `w̃`'s **near-null vector**: `w̃·(h + 2d_pn) = w̃·h·δ/2`.\nThe `pn` bond is the one the binding arc turns on, and the two families do not\nagree on whether it is `0.51` or `0.00007`.\n\n### Where the level IS evaluable, it contributes 1\n\nAt `A = 2`, `A(A-1)/2 = A-1 = 1`: one crossing on two strands, no ordering to\nchoose. Its closure is the **unknot**, `J = 1`, for every bond type and both\naveraged resolutions. So the jet level multiplies the deuteron's knot factor by\nexactly `1`.\n\n- [x] The nuclear-jet level. **It has a word; the three-level product is not\n      evaluable as specified.** Two independent obstructions, either sufficient.\n\n### What this closes, and what it does not\n\n`prf:confined-knot-binding`'s multi-level product is closed as a *derivation*:\nit cannot be evaluated as written. Combined with the earlier result that the\ntwo-level product misses badly (`2H +254.53 %`, `4He −33.60 %`), the\ncharacter-ratio route does not produce binding.\n\nNot retracted: both jet blocks are **Conjectures**, and a conjecture may be\nreformulated on a well-posed word in a stated convention. This bean now says\nprecisely what such a reformulation must supply — a rule fixing the word rather\nthan its crossing content, and one trace family across all three levels. Caveats\nadded to `conj:jet-filtered-knot-factor` and `prop:confined-knot-binding`.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-05 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n## 2026-11-15 — γγ-built nucleon (PR #7741, `h2_gg_atom/`, `h2_gg_electron/`; owner decision C)\n\nOn three strands every γγ word is a power of V = σ₀σ₁⁻¹, so a γγ-built nucleon is V^m. Pre-registered and measured: only V³ and V⁶ pass reading 3 at every level (m = 3…7); proton and neutron are then the same word, so there is no flavour on three strands. With a γγ electron (V³ or V⁶) H₂ passes every level and the only passing bond is V³. Every γγ word has χ_(1³) = 1 (#7896). Scope (a). Bearing on this bean: every-level reading 3 (closing strands from the top) is now implemented in h2_one_rule_probe.level_chars; it is a positivity test per level, not the character ratio R this bean asks for.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8345, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n**Review before closing:** a main commit subject names this bean with a closing word (2026-09-05: \"merge: intra-word ordering — beta_Bor confinement core, the invariance proved in Lean, and the 5.045e-4 residual retract\"). The work may be partly or fully done. Read the bean before you close it.\n\nClaimed by claude/w4-colour-reconn-stokes-aomega-20261123 (Worker 16, 2026-11-23)\n\nClaimed 2026-11-23 by claude/w4-colour-reconn-stokes-aomega-20261123 (Worker 16, session ): formalizing ColourReconnectionStokesAssembly.lean + 80-dps probe w4_colour_reconn_stokes_aomega.\n\n\n## W4 Progress 2026-11-23 (Worker 16 — PR litlfred/qou#9221, Issue litlfred/qou#9220, head cc9bf82aa8b)\n- Built the quark-to-nuclear $3A$-quark $\\mathcal{U}_q(\\mathfrak{sl}_3)$-singlet basis level ($A \\in \\{1,2,3,4\\}$, $\\dim S^{[A,A,A]} = 1, 5, 42, 462$) in Lean (`QOU/Nuclear/ColourReconnectionStokesAssembly.lean`, `0 sorry`, `0 custom axioms`) and at 80 dps (`computations/probes/w4_colour_reconn_stokes_aomega/w4_colour_reconn_stokes_aomega_probe.witness.json`, Hoefsmit $H_{3A}(q_0)$ matrices certified to $\\le 2.02 \\times 10^{-80}$).\n- Demonstrates algebraically (`sixQuark_R23_overlap`: $\\langle \\varepsilon_q^{\\otimes 2} \\mid \\check{R}_{2,3}(q) \\mid \\varepsilon_q^{\\otimes 2} \\rangle / \\|\\varepsilon_q\\|^4 = q^3/[3]_q$, hidden-colour leakage $v_q^2 = [2]_q[4]_q/[3]_q^2 > 0$) and numerically why factorized nucleon-level character products fail (wrong-sign $\\gamma\\gamma$-chain unbinding when projected onto $|\\mathbf{1}^A\\rangle$ alone) while retaining the $(4, 41, 461)$ inter-nucleon hidden-colour channels in $S^{[A,A,A]}(q_0)$ strictly lowers the ground state ($E_- < 0$ across all 6 pre-registered Hamiltonians).\n- Remaining open: coupling $S^{[A,A,A]}_{\\mathrm{col}}$ to the nuclear-jet / $\\mathrm{SU}(4)$ spin-isospin Wigner supermultiplet character sector and W6 absolute energy scale.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-gpb5/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-gpb5</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>Implement the multi-level character ratio: quark and nuclear-jet levels are unbuilt</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-09-05T06:49:42Z">2026-09-05 06:49 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:24:34Z">2026-11-29 10:24 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gpb5--implement-the-multi-level-character-ratio-quark-an.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-gpb5--implement-the-multi-level-character-ratio-quark-an.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-gpb5</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-09-05T06:49:42Z">2026-09-05 06:49 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:34Z">2026-11-29 10:24 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-qqlr/">W4 Many-Body 6q-12q Colour-Reconnection Nuclear Carrier &amp; Delta_lambda Stokes A_omega=3</a> <a href="../qou-qqlr/"><code>qou-qqlr</code></a></li></ul></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Opened 2026-09-05. The <strong>nucleon level is now implemented</strong>
+(<code>the_character_ratio_derivation_path_is_the_bond_model_probe</code>, 3/3); this bean
+is the two levels that are not.</p>
+<h2>What the specification says</h2>
+<p><code>prf:confined-knot-binding</code>: "the character ratio measures the volume departure
+from the free constituents. The total knot factor multiplies these strict,
+empirically-independent character ratios <strong>across all levels</strong>." It names three:
+<strong>quark, nucleon, and nuclear jet</strong>.</p>
+<p><code>hecke_core_legacy.knot_factor</code> concedes it does not run this: "the per-level
+character ratio (nucleus/free-nucleon product) and confined-state accumulation
+provide the categorical derivation path. <strong>Currently using the product formula
+for A&#x3C;=4 and generic for A>=5.</strong>"</p>
+<h2>What implementing the nucleon level established</h2>
+<p>The character ratio <code>R = tr_M(nucleus)/tr_M(free constituents)</code> on the canonical
+word, exact at 200 bits, <strong>equals <code>exp(-L)</code> to the working floor</strong>. So the
+specified path and the bond model are the same object, and retiring the
+knot-selection routes leaves no second unfitted channel in reserve.</p>
+<table>
+<thead>
+<tr>
+<th>atom</th>
+<th>R</th>
+<th>B = -alpha log R</th>
+<th>B_AME</th>
+<th>error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2H</td>
+<td>0.508229789377</td>
+<td>2.8332</td>
+<td>2.224566</td>
+<td>+27.36 %</td>
+</tr>
+<tr>
+<td>3H</td>
+<td>0.205135640449</td>
+<td>6.6309</td>
+<td>8.481796</td>
+<td>-21.82 %</td>
+</tr>
+<tr>
+<td>3He</td>
+<td>0.311386312073</td>
+<td>4.8839</td>
+<td>7.718041</td>
+<td>-36.72 %</td>
+</tr>
+<tr>
+<td>4He</td>
+<td>0.125684152895</td>
+<td>8.6817</td>
+<td>28.295662</td>
+<td>-69.32 %</td>
+</tr>
+</tbody>
+</table>
+<p>And the hardcoded factor is <strong>not an approximation</strong> to it: <code>1 - h^2 = 0.9563</code>
+against a true ratio of <code>0.2051</code> / <code>0.3114</code>, and <code>(1-h^2)^2 = 0.9145</code> against
+<code>0.1257</code> — off by 4.7x, 3.1x and 7.3x.</p>
+<h2>Why the missing levels matter</h2>
+<p>Every character ratio is <code>&#x3C; 1</code>, so multiplying in further levels drives <code>R</code>
+<strong>down</strong> and <code>B = -alpha log R</code> <strong>up</strong>. The nucleon level alone leaves <code>4He</code> at
+<code>-69 %</code>, i.e. short. So the missing levels move it in the right direction. That
+is a direction and not a prediction, and nothing measured estimates their size —
+this bean exists to find out, not to assume.</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Establish whether the quark level has a computable word at all. The
+substrate has quark-level structure (three strands per nucleon), so the
+"free constituents" at that level may be the three free quark strands and
+the "nucleus" the intra-nucleon word. If so it is the SAME engine with
+<code>include_inter=False</code> at one level down, and is cheap.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Same question for the nuclear-jet level.</li>
+<li class="task-list-item"><input type="checkbox" disabled> If both are computable, multiply the three ratios and report. Do NOT tune
+anything: if the product overshoots or undershoots, that is the answer.</li>
+<li class="task-list-item"><input type="checkbox" disabled> If they are not computable, say so plainly and close. The specification
+would then name levels the framework cannot evaluate, which is itself the
+finding.</li>
+</ul>
+<h2>Discipline</h2>
+<p>No fitting. This is the only unfitted binding route left after the 2026-09-05
+ruling, and its value is precisely that it is unfitted — a number obtained by
+computing beats a better number obtained by selecting. If the three-level
+product misses, record the miss.</p>
+<h2>Worked 2026-09-05 — the quark level HAS a word, but not a unique one</h2>
+<p>Owner: "It should be by definition almost. It goes through Gamma Gamma
+production starting from photons to get to a quark."</p>
+<h3>The word exists, and the corpus already derives it</h3>
+<p><code>quark-antiquark-production-reduction</code> gives it step by step. Two coloured
+photons <code>gamma = 1 + phi_0 sigma_0 + phi_1 sigma_1 + phi_01 sigma_0 sigma_1</code>
+collide; their product in <code>H_3(q)</code> yields Hopf terms <code>L_+</code>, <code>L_-</code> from
+cross-colour products; and</p>
+<pre><code>NF(L_+ . e^-) = sigma_1 + h L_+ + h L_- + h^2 e^-
+</code></pre>
+<p>whose dominant output <code>sigma_1</code> is "the hadronic crossing that becomes the up
+quark". Three independent productions give three quarks, "confined by the
+Borromean braid <code>B_3</code>".</p>
+<p>So per nucleon the quark-level word is the <strong>intra word on generators
+<code>(3k, 3k+1)</code></strong>, i.e. <code>H_3</code>, and the free constituents are the bare three
+strands. That is exactly the owner's "by definition almost".</p>
+<h3>Two checks that make the level well-posed</h3>
+<ul>
+<li><code>tr_M(1) = 1</code> on every <code>H_n</code> (verified <code>n = 2, 3, 6, 9, 12</code>), so "free
+constituents = identity" needs no normalisation and <code>R_quark = tr_M(intra)</code>.</li>
+<li>The split union factors <strong>exactly</strong>: <code>tr_M(p on H_3) * tr_M(n on H_3)</code> equals
+<code>tr_M(p ⊔ n on H_6)</code> to the working floor (<code>0.629328402203 * 0.475133517156 = 0.299015017185</code>). So free constituents compose correctly.</li>
+</ul>
+<h3>The blocker: the intra ordering is not unique, and two live paths disagree</h3>
+<p>The same 22-letter multiset per nucleon pair appears in two orders:</p>
+<pre><code>A) atom_braid_word_3A / atom_canonical_crossings : GROUPED     [0,0,0,0,0,0,0,1,1,1,1,...]
+B) atom_gen_chains / E.nucleon_word              : INTERLEAVED [0,1,0,1,0,1,0,0,1,0,0,...]
+</code></pre>
+<p>Generators 0 and 1 are <strong>adjacent</strong>, so they do not commute, and the traces
+differ:</p>
+<pre><code>atom    tr(intra) A      tr(intra) B      ratio
+2H      1.131716904322   0.299015017185   3.785
+3H      1.117846228978   0.142072056797   7.868
+3He     1.296675612245   0.188178642999   6.891
+4He     1.280783151529   0.089409980502   14.325
+</code></pre>
+<p>This is <a href="../qou-bygw/"><code>qou-bygw</code></a>'s ordering ambiguity again, one level down, and it is worse:
+it moves <strong>every absolute trace in the corpus</strong>, not just the all-pairs ones.</p>
+<h3>What survives, and it is the important part</h3>
+<p><strong>The character RATIO is invariant under the intra ordering.</strong> For <code>2H</code>,
+<code>0.575172/1.131717 = 0.151968/0.299015 = 0.508230</code> exactly. The numerator and
+denominator both move by the same factor, so <code>R_nucleon = tr(full)/tr(intra)</code>
+does not. The bond model <code>L = -log R</code> is therefore safe; the individual levels
+are not.</p>
+<p><strong>But the multi-level product is not invariant.</strong> It telescopes to
+<code>R_quark * R_nucleon = tr_M(full)/1 = tr_M(full)</code>, which IS ordering-dependent.
+So the three-level character ratio the specification calls for is not well
+defined until the intra ordering is fixed.</p>
+<h3>Correction to this bean's own earlier claim</h3>
+<p>It asserted "every character ratio is <code>&#x3C; 1</code>, so the missing levels push <code>B</code> up".
+Wrong on the numbers: <code>R_quark</code> is <code>0.6293</code> (proton) and <code>0.4751</code> (neutron) per
+nucleon, but the multi-nucleon <code>tr(intra)</code> under ordering A exceeds 1
+(<code>1.1317</code> at <code>2H</code>), so the direction depends on the ordering too. The
+three-level <code>B</code> under ordering A: <code>2H +4.07 %</code>, <code>3H -27.32 %</code>, <code>3He -50.81 %</code>,
+<code>4He -72.98 %</code> — i.e. worse than nucleon-level alone at <code>A >= 3</code>, not better.
+The hand-waving direction argument was wrong and is withdrawn.</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Establish whether the quark level has a computable word — <strong>yes</strong>, via
+gamma-gamma production, and it is the intra <code>H_3</code> word.</li>
+<li class="task-list-item"><input type="checkbox" disabled> <strong>NEW BLOCKER, and it is prior to everything else:</strong> fix the intra-word
+ordering. Two live production paths disagree by up to 14x on <code>tr(intra)</code>.
+Until that is settled no absolute trace in the corpus is well defined, and
+the multi-level product cannot be evaluated. Ratios are unaffected.</li>
+<li class="task-list-item"><input type="checkbox" disabled> The nuclear-jet level, untouched.</li>
+</ul>
+<h2>BLOCKER CLEARED (2026-09-05), and the multi-level product is now MEASURED</h2>
+<p>The intra-ordering blocker is settled by <a href="../qou-hu1f/"><code>qou-hu1f</code></a>: the <strong>interleaved</strong>
+<code>(σ₀σ₁⁻¹)³</code> <em>is</em> <code>β_Bor</code>, matched against the Lean closed form
+<code>(4+h²−3h⁴−h⁶)/(h²+4)</code> to <code>5e-60</code>; the grouped <code>σ₀³σ₁⁻³</code> that
+<code>atom_braid_word_3A</code> actually builds is <code>82 %</code> away. That is a measurement, not
+an authoring call, and it agrees with the derivation this bean was opened on —
+<code>quark-antiquark-production-reduction</code> says the three quarks are "confined by
+the Borromean braid <code>B₃</code>", so the quark level's word is forced.</p>
+<p>Probe: <code>the_intra_ordering_moves_absolute_traces_not_the_bond_model_probe.py</code>
+(9/9). Its grouped rebuild reproduces <code>atom_braid_word_3A</code>'s own trace to
+<code>1e-60</code>, so every figure below is against production rather than a model of it.</p>
+<h3>This bean's invariance claim is CORRECT, and now holds at every A</h3>
+<p>It asserted "the character RATIO is invariant under the intra ordering" from
+<code>2H</code> alone. On the canonical chain it holds at <code>A = 2, 3, 4</code> to <code>~1e-60</code>:</p>
+<pre><code>atom   R_nucleon (both orderings)   |diff|
+2H     0.508229789376739            1.2e-60
+3H     0.205135640448650            9.3e-61
+3He    0.311386312072596            6.2e-61
+4He    0.125684152895266            4.7e-61
+</code></pre>
+<p>and equals <code>∏ᵢ(z + dᵢ)</code> under <strong>both</strong>. The mechanism is connected-sum
+multiplicativity, which is blind to letter order inside a summand. So <code>L</code>, the
+three bond constants and every log-ratio binding number <strong>cannot</strong> move.</p>
+<p>Caveat on scope: this is the CHAIN. The bean's earlier table was computed on the
+all-pairs word, which is a different object and retired as ill-posed
+(<a href="../qou-bygw/"><code>qou-bygw</code></a>); its ratios are not invariant and are not re-tested.</p>
+<h3>THE ANSWER — two-level character ratio, unfitted</h3>
+<p><code>R_quark · R_nucleon</code> telescopes to <code>tr_M(W_atom)</code>, so <code>B = −α log tr_M(W_atom)</code>:</p>
+<pre><code>atom   B interleaved (correct)   B grouped (live)   B_AME
+2H      7.8867  (+254.53 %)      2.3152  (+4.07 %)   2.224566
+3H     14.7996  ( +74.49 %)      6.1646 (−27.32 %)   8.481796
+3He    11.8760  ( +53.87 %)      3.7963 (−50.81 %)   7.718041
+4He    18.7888  ( −33.60 %)      7.6457 (−72.98 %)  28.295662
+</code></pre>
+<p><strong>It does not work.</strong> It overshoots <code>2H</code> by <code>3.5×</code> and is worse than the grouped
+word at every <code>A &#x3C; 4</code>. Recorded as the answer, not repaired — the grouped
+column's <code>+4.07 %</code> at <code>2H</code> is agreement produced by a word that is not <code>β_Bor</code>,
+which is exactly what the 2026-09-05 no-fitting directive rates below an honest
+miss. Nothing here was tuned.</p>
+<h3>The direction argument this bean already withdrew stays withdrawn</h3>
+<p>Both <code>R_quark</code> values are <code>&#x3C; 1</code> per nucleon under the correct ordering
+(<code>0.299</code> at <code>2H</code> … <code>0.089</code> at <code>4He</code>), so the second level does push <code>B</code> <strong>up</strong> —
+and that is precisely why it now overshoots at low <code>A</code>. "Up" was never the
+useful question.</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Quark level has a computable word — <strong>yes</strong>, and it is <code>β_Bor</code>.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Intra-ordering blocker — <strong>cleared</strong> (<a href="../qou-hu1f/"><code>qou-hu1f</code></a>, Lean-verified).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Multiply the ratios and report — <strong>done, above. It misses.</strong></li>
+<li class="task-list-item"><input type="checkbox" disabled> The nuclear-jet level, still unbuilt. Two of the three levels the
+specification names are now computed; the third has no word, and if it
+turns out to have none, "the specification names a level the framework
+cannot evaluate" is the finding.</li>
+</ul>
+<h2>THE NUCLEAR-JET LEVEL: ANSWERED (2026-09-05). All three levels are now accounted for.</h2>
+<p>Probe: <code>the_nuclear_jet_level_is_the_retired_all_pairs_object_probe.py</code>, 8/8.</p>
+<h3>It HAS a word — and I nearly filed "it has none"</h3>
+<p>Grepping the corpus for "nuclear jet" returns exactly <strong>one</strong> sentence, the one
+in <code>confined-knot-binding</code> that names the three levels. On that evidence the
+finding this bean predicted — "the specification names a level the framework
+cannot evaluate" — looked confirmed.</p>
+<p>It is defined, in two blocks sitting <strong>immediately after</strong> <code>confined-knot-binding</code>
+in the same section, under a name the phrase does not contain:</p>
+<ul>
+<li><code>conj:jet-filtered-knot-factor</code> gives the <strong>word</strong>: <code>a(Z,N)</code> is the Jones
+polynomial of the <em>nuclear quotient braid</em>, which "tracks exclusively the
+<code>A(A-1)/2</code> inter-nucleon crossings, suppressing internal nucleon structure".</li>
+<li><code>conj:jet-convergence-classical-limit</code> gives the <strong>weights</strong>:
+<code>W_λ = d_q(λ)²/[3]_q!</code>, exact at <code>k = 3</code>.</li>
+</ul>
+<p>One more grep spelling and I would have published the wrong finding. Recording
+that because it is the same blind-spelling failure <a href="../qou-5pgl/"><code>qou-5pgl</code></a> warns about, and
+the search that found it was structural (read the section's block list) rather
+than lexical.</p>
+<h3>Obstruction 1 — the word is the retired all-pairs object</h3>
+<p><code>A(A-1)/2</code> crossings is a <strong>multiset</strong>; a link needs a <strong>word</strong>, and
+non-adjacent pairs need bands that do not commute with what they span.
+Enumerated on the quotient braid itself (<code>A</code> strands, not the <code>3A</code>-strand word),
+over every pair ordering and both resolutions of the averaged <code>pn</code> letter:</p>
+<pre><code>3H    A=3    12 orderings  ->   4 distinct Jones polynomials
+3He   A=3    12 orderings  ->   4 distinct
+4He   A=4  1440 orderings  ->  30 distinct
+</code></pre>
+<p>So <code>a(Z,N) = J_β̄(q)</code> is <strong>not a function of <code>(Z,N)</code></strong>. This is <a href="../qou-bygw/"><code>qou-bygw</code></a>
+exactly, arriving as the <em>definition</em> of the third level.</p>
+<h3>Obstruction 2 — the weights are a different family from the other two levels</h3>
+<p>Quark and nucleon are Markov traces: <code>y_λ</code>, convention D, <code>≤ 2</code> rows only. The
+jet blocks specify <code>w̃_λ = d_q(λ)²/[n]_q!</code> over <strong>all</strong> partitions. On <code>H_3</code>:</p>
+<pre><code>λ           y_λ (D)                w̃_λ
+(3)         0.505404226503931      0.163383228056257
+(2,1)       0.247297886748035      0.660673773661173
+(1,1,1)     0                      0.163383228056257
+</code></pre>
+<p><code>Σ dim·y = 1</code> exactly; <code>Σ w̃ = 0.98744</code>. The <code>(1,1,1)</code> row is structural —
+convention D is the <code>sl₂</code> point of the Ocneanu family, so <code>y_λ = 0</code> beyond two
+rows, while <code>w̃</code> is a ratio of positive quantum integers. <strong>The jet measure
+charges a block the Markov trace annihilates.</strong></p>
+<p>Corroborated by the corpus, not just by me: <code>prop:wedderburn-weight-canonical</code>
+tabulates <code>y^D(q₀) = 0.24729789</code> against <code>w̃(q₀) = 0.66067377</code> at <code>(2,1)</code> — the
+same two numbers — and states they are distinct families on every stratum.</p>
+<h3>And they disagree qualitatively about the pn bond</h3>
+<pre><code>tr_M(σ + d_pn) under y   = 0.508229789376738963   (= z + d_pn)
+the same letter under w̃  = 0.000071511999728866   — 7107x smaller
+</code></pre>
+<p><code>w̃</code> weights the two <code>H_2</code> blocks equally and <code>d_pn</code> is their midpoint up to <code>δ</code>,
+so the <code>pn</code> letter is <code>w̃</code>'s <strong>near-null vector</strong>: <code>w̃·(h + 2d_pn) = w̃·h·δ/2</code>.
+The <code>pn</code> bond is the one the binding arc turns on, and the two families do not
+agree on whether it is <code>0.51</code> or <code>0.00007</code>.</p>
+<h3>Where the level IS evaluable, it contributes 1</h3>
+<p>At <code>A = 2</code>, <code>A(A-1)/2 = A-1 = 1</code>: one crossing on two strands, no ordering to
+choose. Its closure is the <strong>unknot</strong>, <code>J = 1</code>, for every bond type and both
+averaged resolutions. So the jet level multiplies the deuteron's knot factor by
+exactly <code>1</code>.</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> The nuclear-jet level. <strong>It has a word; the three-level product is not
+evaluable as specified.</strong> Two independent obstructions, either sufficient.</li>
+</ul>
+<h3>What this closes, and what it does not</h3>
+<p><code>prf:confined-knot-binding</code>'s multi-level product is closed as a <em>derivation</em>:
+it cannot be evaluated as written. Combined with the earlier result that the
+two-level product misses badly (<code>2H +254.53 %</code>, <code>4He −33.60 %</code>), the
+character-ratio route does not produce binding.</p>
+<p>Not retracted: both jet blocks are <strong>Conjectures</strong>, and a conjecture may be
+reformulated on a well-posed word in a stated convention. This bean now says
+precisely what such a reformulation must supply — a rule fixing the word rather
+than its crossing content, and one trace family across all three levels. Caveats
+added to <code>conj:jet-filtered-knot-factor</code> and <code>prop:confined-knot-binding</code>.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-05 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-11-15 — γγ-built nucleon (<a href="https://github.com/litlfred/qou/pull/7741">PR #7741</a>, <code>h2_gg_atom/</code>, <code>h2_gg_electron/</code>; owner decision C)</h2>
+<p>On three strands every γγ word is a power of V = σ₀σ₁⁻¹, so a γγ-built nucleon is V^m. Pre-registered and measured: only V³ and V⁶ pass reading 3 at every level (m = 3…7); proton and neutron are then the same word, so there is no flavour on three strands. With a γγ electron (V³ or V⁶) H₂ passes every level and the only passing bond is V³. Every γγ word has χ_(1³) = 1 (<a href="https://github.com/litlfred/qou/issues/7896">#7896</a>). Scope (a). Bearing on this bean: every-level reading 3 (closing strands from the top) is now implemented in h2_one_rule_probe.level_chars; it is a positivity test per level, not the character ratio R this bean asks for.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8345">#8345</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-05: "merge: intra-word ordering — beta_Bor confinement core, the invariance proved in Lean, and the 5.045e-4 residual retract"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Claimed by claude/w4-colour-reconn-stokes-aomega-20261123 (Worker 16, 2026-11-23)</p>
+<p>Claimed 2026-11-23 by claude/w4-colour-reconn-stokes-aomega-20261123 (Worker 16, session ): formalizing ColourReconnectionStokesAssembly.lean + 80-dps probe w4_colour_reconn_stokes_aomega.</p>
+<h2>W4 Progress 2026-11-23 (Worker 16 — PR <a href="https://github.com/litlfred/qou/issues/9221">litlfred/qou#9221</a>, Issue <a href="https://github.com/litlfred/qou/issues/9220">litlfred/qou#9220</a>, head cc9bf82aa8b)</h2>
+<ul>
+<li>Built the quark-to-nuclear $3A$-quark $\mathcal{U}_q(\mathfrak{sl}<em>3)$-singlet basis level ($A \in {1,2,3,4}$, $\dim S^{[A,A,A]} = 1, 5, 42, 462$) in Lean (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Nuclear/ColourReconnectionStokesAssembly.lean"><code>QOU/Nuclear/ColourReconnectionStokesAssembly.lean</code></a>, <code>0 sorry</code>, <code>0 custom axioms</code>) and at 80 dps (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/w4_colour_reconn_stokes_aomega/w4_colour_reconn_stokes_aomega_probe.witness.json"><code>computations/probes/w4_colour_reconn_stokes_aomega/w4_colour_reconn_stokes_aomega_probe.witness.json</code></a>, Hoefsmit $H</em>{3A}(q_0)$ matrices certified to $\le 2.02 \times 10^{-80}$).</li>
+<li>Demonstrates algebraically (<code>sixQuark_R23_overlap</code>: $\langle \varepsilon_q^{\otimes 2} \mid \check{R}_{2,3}(q) \mid \varepsilon_q^{\otimes 2} \rangle / |\varepsilon_q|^4 = q^3/[3]_q$, hidden-colour leakage $v_q^2 = [2]_q[4]_q/[3]<em>q^2 > 0$) and numerically why factorized nucleon-level character products fail (wrong-sign $\gamma\gamma$-chain unbinding when projected onto $|\mathbf{1}^A\rangle$ alone) while retaining the $(4, 41, 461)$ inter-nucleon hidden-colour channels in $S^{[A,A,A]}(q_0)$ strictly lowers the ground state ($E</em>- &#x3C; 0$ across all 6 pre-registered Hamiltonians).</li>
+<li>Remaining open: coupling $S^{[A,A,A]}_{\mathrm{col}}$ to the nuclear-jet / $\mathrm{SU}(4)$ spin-isospin Wigner supermultiplet character sector and W6 absolute energy scale.</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

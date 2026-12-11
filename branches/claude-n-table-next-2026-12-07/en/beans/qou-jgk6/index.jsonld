@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jgk6",
+  "dcterms:title": "PROVE(lean): knot_operator_selection — theorem knot_operator_selection [ctx : KnotOperatorSelectionContext] : ctx.tr_Phi = (Finse [cited manuscript,wenzl1990]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T23:31:01Z",
+  "dcterms:modified": "2026-11-29T10:26:34Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-l2vh/",
+    "dcterms:identifier": "qou-l2vh",
+    "dcterms:title": "PROVE(lean) queue (P1)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jgk6--provelean-knot-operator-selection-theorem-knot-ope.md"
+  },
+  "dcterms:description": "**File:** `QOU/Archimedean/knot_operator_selection.lean` (QOU)  ·  1 cited sorry(s)\n**GitHub:** https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/folio/quantum-observable-universe/lean/QOU/Archimedean/knot_operator_selection.lean\n\n### `knot_operator_selection`  —  line 85  ·  tier **P** (repo-infra-dependent)\n- **Proposition:** `theorem knot_operator_selection [ctx : KnotOperatorSelectionContext] : ctx.tr_Phi = (Finset.range ctx.n_partitions).sum (fun l => ctx.tr_Phi_lambda l) ∧ ctx.action_pair = ctx.channel_sum ∧ ctx.pairing_kernel_dim = 0 ∧ (∀ Φ_alt : ctx.CategoricalObj → ctx.CategoricalObj, ctx.is_on_shell Φ_alt → ctx.ac`\n- **Cited:** `[wenzl1990]`, `[manuscript]`, `[wenzl1990]`\n  - [wenzl1990] Wenzl (1990), *Quantum groups and subfactors of type B, C, and D* — https://doi.org/10.1007/BF02097372\n  - [manuscript] quantum-observable-universe/predicted-spectra/knot-operator-selection.md\n- **Tractability:** Operator-selection LP identity over a context class (trace = block sum, kernel dim 0); repo compute/LP wiring, no pure Mathlib gap.\n- **Next step:** Blocked on in-repo scaffolding (not Mathlib). Complete/route the named repo infra, then discharge; do NOT weaken the statement.\n\n## Round 83 Progress (PR #8392)\n- Branch: `feat/round83-lambdasum-taupos-pairenergy-c1eval-nobranch-43c1`\n- Commit 1 (code + probe): `e226ba66ce53cea91430549ce1efc48cd1eeef24`\n- Commit 2 (witness): `17c21a76b062fd76e16d4f84b23687e02fc0050c` (`scriptSha256 = 0635fcc96bfd3bd66e7452f9553ce1314e6829b0b1a6b7202ea86d48b4b232a6`)\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

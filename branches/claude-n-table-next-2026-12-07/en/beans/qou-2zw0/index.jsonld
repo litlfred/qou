@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-2zw0",
+  "dcterms:title": "q_muon_at(50) no longer reproduces the frozen canonical muon pin",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-26T07:29:21Z",
+  "dcterms:modified": "2026-10-04T15:22:55Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2zw0--q-muon-at50-no-longer-reproduces-the-frozen-canoni.md"
+  },
+  "dcterms:description": "## The fact\n\nA committed witness's muon row is not reproducible with today's import cone.\n\n`qbeta-barodd-d-ladder-ord17.witness.json` records\n`numeric_diagnostic_h_D_vs_S/muon/h = 0.20906032199`, which is exactly\n`h(1.1099785955573347...)` — the **frozen canonical muon pin**, i.e.\n`derived_50_digit.q` from `q-pinning-50-digit.witness.json`.\n\nThe producer computes that row from `qou_substrate.constants.q_muon_at(50)`,\nwhich today returns `1.109978595642739046681795`. That is the **CODATA-2022\nlepton-tower derivation**, the third of the three values AGENTS.md warns are\nall called \"the muon q₀\". `q_muon_at` derives from live `MASS_RATIO_MU_E_STR`\nvia `q = 1/(1 − √(Vol(4₁)/(m_μ/m_e)))`, so it **cannot** produce the frozen\npin, at any dps.\n\nRe-running the producer therefore moves the row by 7.69e-11 in q (7.65e-10 in\nh). That is ~100× **smaller** than the 11.5 ppb μ–p separation, which is what\ndistinguishes it from a pin change and is how it was caught.\n\n## It is import-cone drift, not producer staleness\n\nChecked for all 11 producers in the PR #5823 batch: every witness's recorded\n`scriptHash` equals the sha256 prefix of its producer at HEAD. The producers\ndid not change. Something in their cone did — the case AGENTS.md describes as\n*\"a producer's own source can be byte-stable while the module it calls\nchanged\"*.\n\n## Cause UNDETERMINED — and the obvious next step does not work\n\nThe natural check is `git log <baseline commitSha>..HEAD -- constants.py`.\nThe baseline `commitSha` is `544ef706b8f0983009862b4390b4bf56723b7e47` and\n**does not resolve** (`fatal: bad object`) — the `rewritten` class, ~49 % of\nthe backlog per AGENTS.md, and a direct `git fetch origin <sha>` is refused by\nGitHub regardless of whether the object exists.\n\nSo do **not** state that `q_muon_at` changed, or that CODATA moved. What is\nestablished is only: *the committed value is not reproducible today, and\n`q_muon_at` is not the function that produced it.*\n\n## Why this is worth more than one witness\n\n`q_muon_at` is THE muon-anchor accessor. If it derives rather than reading the\nfrozen pin, then every producer using it is on the derived muon value while\nevery producer reading `q-pinning-50-digit.witness.json` is on the frozen one.\nThose two populations disagree at the 11th digit and both call themselves\n\"muon\". That is a second-order version of the same layer-straddle problem\n`qou-1c4y` exists to remove, one level down.\n\n**Not measured here:** how many producers call `q_muon_at` vs read the pin\nfile, and whether any single quantity mixes them. That is the actual scoping\nquestion and it is the next step.\n\n## Surfaced by\n\nPR #5823 (bean `qou-aj91`), as the control run that separated pin-effect from\nenvironment-effect. Not caused by that change and deliberately not fixed\nthere.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-tekx` (work-plan reorganisation 2026-10-04). Evidence: one defect seen four ways: two muon pins (CODATA-2018 A vs 2022 C) in circulation; 1 main commits\nContent is untouched; only this work item is closed."
+}

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:annular-blob-coulomb-and-sylvester-decay</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-annular-blob-coulomb-and-sylvester-decay",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:annular-blob-coulomb-and-sylvester-decay",
+  "kind": "conjecture",
+  "title": "Annular blob Coulomb holonomy and Sylvester rank-$r$ boundary transition factorization",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-skein-coulomb-enhancement",
+    "papers/quantum-observable-universe/blocks/def-hadron-half-life"
+  ],
+  "cites": [
+    "references/martin-saleur1994",
+    "references/morrison-walker2012"
+  ],
+  "tags": [
+    "annular-blob",
+    "coulomb-holonomy",
+    "sylvester-determinant",
+    "beta-decay",
+    "alpha-decay",
+    "conditional-on-class"
+  ],
+  "leanRef": "qou:QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay.SylvesterBoundaryDecayClass",
+  "text": "annular-blob-coulomb-and-sylvester-decay.md",
+  "leanSource": "annular-blob-coulomb-and-sylvester-decay.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-annular-blob-coulomb-and-sylvester-decay/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>conj:annular-blob-coulomb-and-sylvester-decay</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-annular-blob-coulomb-and-sylvester-decay</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:annular-blob-coulomb-and-sylvester-decay">en/quantum-observable-universe/#conj:annular-blob-coulomb-and-sylvester-decay</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture</span> <strong>Annular blob Coulomb holonomy and Sylvester rank-<code class="language-math math-inline">r</code> boundary transition factorization.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring, let <code class="language-math math-inline">q \in R^\times</code> be an invertible parameter with quantum integers <code class="language-math math-inline">[2]_q = q + q^{-1}</code> and <code class="language-math math-inline">[3]_q = q^2 + 1 + q^{-2}</code>, and let <code class="language-math math-inline">\mathcal{B}_{n,1}(\delta, \kappa_{\mathrm{blob}})</code> denote an annular blob algebra over <code class="language-math math-inline">R</code> <span class="cite" data-keys="martin-saleur1994 morrison-walker2012">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/martin-saleur1994/">Martin and Saleur 1994</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/morrison-walker2012/">Morrison and Walker 2012</a>]</span> with loop scalar <code class="language-math math-inline">\delta \in R</code>, strand-<code class="language-math math-inline">1</code> boundary idempotent <code class="language-math math-inline">b^2 = b</code>, Temperley--Lieb cup-cap generators <code class="language-math math-inline">e_1, \dots, e_{n-1}</code> satisfying <code class="language-math math-inline">e_i^2 = \delta e_i</code> and <code class="language-math math-inline">e_1 b e_1 = \kappa_{\mathrm{blob}} e_1</code>, spectator locality <code class="language-math math-inline">b e_i = e_i b</code> for <code class="language-math math-inline">i \ge 2</code>, and cyclic <code class="language-math math-inline">R</code>-linear trace <code class="language-math math-inline">\mathrm{tr}_{\mathrm{ann}}</code> (<a href="../../../../../en/quantum-observable-universe/#rem:skein-coulomb-enhancement">Skein-Coulomb enhancement</a>).</p>
+<p><strong>Discrete face-centred cubic Poisson Green relation and annular blob holonomy.</strong> Let <code class="language-math math-inline">\mathcal{N}_{12} \subset \Lambda_{\mathrm{FCC}}</code> denote the twelve nearest-neighbour lattice vectors of squared Euclidean norm <code class="language-math math-inline">2</code>, and let <code class="language-math math-inline">(\Delta_{\mathrm{FCC}} G)(\mathbf{x}) = 12 G(\mathbf{x}) - \sum_{\mathbf{e} \in \mathcal{N}_{12}} G(\mathbf{x} + \mathbf{e})</code> denote the twelve-neighbour discrete Laplacian over <code class="language-math math-inline">R</code>. Every lattice function <code class="language-math math-inline">G : \mathbb{Z}^3 \to R</code> satisfying the point-source equation <code class="language-math math-inline">(\Delta_{\mathrm{FCC}} G)(\mathbf{0}) = 1</code> and octahedral nearest-neighbour symmetry <code class="language-math math-inline">G(\mathbf{e}) = G(1, 1, 0)</code> for all <code class="language-math math-inline">\mathbf{e} \in \mathcal{N}_{12}</code> obeys</p>
+<pre><code class="language-math math-display">12\,\bigl(G(\mathbf{0}) - G(1, 1, 0)\bigr) = 1.</code></pre>
+<p>On the pion Compton lattice <code class="language-math math-inline">a_{\mathrm{grid}} = \bar\lambda_\pi = \hbar c / m_{\pi^\pm}</code> with Wigner--Seitz radius <code class="language-math math-inline">r_0 = (3/(2\pi))^{1/3}\bar\lambda_\pi</code>, the discrete Coulomb potential <code class="language-math math-inline">V_C(\mathbf{x}) = 8\pi\,\alpha_{\mathrm{EM}}(q_0)\,m_{\pi^\pm}\,G_{\mathrm{FCC}}(\mathbf{x})</code> built from the Watson Green function <code class="language-math math-inline">G_{\mathrm{FCC}}(\mathbf{0}) = \frac{\sqrt{3}}{4\pi^2} K(k_3^2)^2</code> at modulus <code class="language-math math-inline">k_3^2 = (2 - \sqrt{3})/4</code> satisfies <code class="language-math math-inline">12\bigl(V_C(\mathbf{0}) - V_C(1, 1, 0)\bigr) = 8\pi\,\alpha_{\mathrm{EM}}(q_0)\,m_{\pi^\pm}</code> and <code class="language-math math-inline">8\pi |\mathbf{x}| G_{\mathrm{FCC}}(\mathbf{x}) \to 1</code> as <code class="language-math math-inline">|\mathbf{x}| \to \infty</code>. In <code class="language-math math-inline">\mathcal{B}_{9,1}(\delta, \kappa_{\mathrm{blob}})</code>, positive boundary winding powers collapse via <code class="language-math math-inline">e_1 b^{k+1} e_1 = \kappa_{\mathrm{blob}} e_1</code> for all <code class="language-math math-inline">k \ge 0</code>, while <code class="language-math math-inline">[2]_q^2 - 1 = [3]_q</code> and <code class="language-math math-inline">[2]_q^2 q^{-2} - [3]_q = q^{-4}(1 + q^2 - q^6)</code>; under the strand-<code class="language-math math-inline">1</code> Borromean holonomy identification on the <code class="language-math math-inline">A = 3</code> mirror pair, the annular factor <code class="language-math math-inline">q_0^{-2}</code> scales the bare Coulomb scale <code class="language-math math-inline">E_C^{\mathrm{bare}} = \alpha_{\mathrm{EM}}(q_0)\,m_p / (8 G_q)</code> as <code class="language-math math-inline">\Delta E_C^{\mathrm{blob}}({}^3\mathrm{He}\text{--}{}^3\mathrm{H}) = q_0^{-2} E_C^{\mathrm{bare}}</code>.</p>
+<p><strong>Rank-<code class="language-math math-inline">2</code> Fermi-hop Sylvester factorization and nuclear port transitions.</strong> For every <code class="language-math math-inline">A \times A</code> operator <code class="language-math math-inline">1 + K_A</code> over <code class="language-math math-inline">R</code> with invertible determinant <code class="language-math math-inline">\det(1 + K_A) \in R^\times</code> and every rank-<code class="language-math math-inline">r</code> port factorization <code class="language-math math-inline">U \in R^{A \times r}</code>, <code class="language-math math-inline">V \in R^{r \times A}</code> (<a href="../../../../../en/quantum-observable-universe/#def:hadron-half-life">hadron half-life</a>),</p>
+<pre><code class="language-math math-display">\det(1_A + U V) = \det(1_r + V U), \qquad \det(1_A + K_A + U V) = \det(1_A + K_A)\,\det\!\bigl(1_r + V (1_A + K_A)^{-1} U\bigr).</code></pre>
+<p>For an isobaric <code class="language-math math-inline">\beta^-</code> Fermi hop <code class="language-math math-inline">(Z, N) \to (Z + 1, N - 1)</code> on <code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> that adjoins proton orbital <code class="language-math math-inline">(u_P, v_P)</code> and deletes neutron orbital <code class="language-math math-inline">(u_N, v_N)</code> via <code class="language-math math-inline">U_2 = [u_P \mid u_N] \in R^{A \times 2}</code> and <code class="language-math math-inline">V_2 = [v_P ; -v_N] \in R^{2 \times A}</code>, the <code class="language-math math-inline">2 \times 2</code> Schur determinant factorizes as</p>
+<pre><code class="language-math math-display">\det\!\bigl(1_2 + V_2 (1_A + K_A)^{-1} U_2\bigr) = (1 + g_{PP})(1 - g_{NN}) + g_{PN} g_{NP},</code></pre>
+<p>where <code class="language-math math-inline">g_{\alpha\beta} = v_\alpha^\top (1_A + K_A)^{-1} u_\beta</code> are the dressed single-site resolvent matrix elements. Combined with Kramers time-reversal pairing <code class="language-math math-inline">\Delta_{\mathrm{pair}}</code> on doubly occupied orbitals and the cuboctahedral shell surface deficit <code class="language-math math-inline">12 N_{\mathrm{bulk}}(R_{\mathrm{sh}}) - E_{\mathrm{tot}}(R_{\mathrm{sh}}) = 12(3 R_{\mathrm{sh}}^2 + 3 R_{\mathrm{sh}} + 1)</code> at shell radius <code class="language-math math-inline">R_{\mathrm{sh}}</code>, the isobaric transition carries pairing step <code class="language-math math-inline">+2\Delta_{\mathrm{pair}}</code> from odd--odd to even--even isobars, <code class="language-math math-inline">-2\Delta_{\mathrm{pair}}</code> from even--even to odd--odd isobars, and <code class="language-math math-inline">0</code> across odd-<code class="language-math math-inline">A</code> isobars, while subtracting the single-proton vacuum electromagnetic self-energy <code class="language-math math-inline">Z R_{\mathrm{EM}}^{\mathrm{free}}</code> enforces <code class="language-math math-inline">B(1, 0) = 0</code> at fixed substrate parameter <code class="language-math math-inline">q_0</code>. For <code class="language-math math-inline">\alpha</code>-emission <code class="language-math math-inline">(Z, N) \to (Z - 2, N - 2)</code> peeling a tetrahedral quartet on <code class="language-math math-inline">A = A_{\mathrm{core}} + 4</code> strands with invertible core block <code class="language-math math-inline">M_{\mathrm{core}} \in R^{A_{\mathrm{core}} \times A_{\mathrm{core}}}</code>, the block determinant reduces to <code class="language-math math-inline">\det M_{\mathrm{core}} \cdot \det(M_\alpha - C_{\mathrm{cpl}} M_{\mathrm{core}}^{-1} B_{\mathrm{cpl}})</code> on the <code class="language-math math-inline">4 \times 4</code> boundary Schur complement.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/annular-blob-coulomb-and-sylvester-decay.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/annular-blob-coulomb-and-sylvester-decay.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>conj:annular-blob-coulomb-and-sylvester-decay</dd>
+<dt>kind</dt><dd>conjecture</dd>
+<dt>title</dt><dd>Annular blob Coulomb holonomy and Sylvester rank-$r$ boundary transition factorization</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-skein-coulomb-enhancement</li><li>papers/quantum-observable-universe/blocks/def-hadron-half-life</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/martin-saleur1994</li><li>references/morrison-walker2012</li></ul></dd>
+<dt>tags</dt><dd><ul><li>annular-blob</li><li>coulomb-holonomy</li><li>sylvester-determinant</li><li>beta-decay</li><li>alpha-decay</li><li>conditional-on-class</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay.SylvesterBoundaryDecayClass</dd>
+<dt>text</dt><dd>annular-blob-coulomb-and-sylvester-decay.md</dd>
+<dt>leanSource</dt><dd>annular-blob-coulomb-and-sylvester-decay.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

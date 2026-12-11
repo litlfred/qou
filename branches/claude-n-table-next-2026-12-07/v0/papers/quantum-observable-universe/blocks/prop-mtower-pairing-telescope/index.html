@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:mtower-pairing-telescope</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-mtower-pairing-telescope",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:mtower-pairing-telescope",
+  "kind": "proposition",
+  "title": "Telescoping, piece locality and the sign of the slot ratios",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-mtower-slot-ratio"
+  ],
+  "tags": [
+    "mass-tower",
+    "markov-trace"
+  ],
+  "leanRef": "qou:QOU.MTowerF3e.MarkovTower.Z_eq",
+  "text": "mtower-pairing-telescope.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-mtower-pairing-telescope/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:mtower-pairing-telescope</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-mtower-pairing-telescope</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:mtower-pairing-telescope">en/quantum-observable-universe/#prop:mtower-pairing-telescope</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Telescoping, piece locality and the sign of the slot ratios.</strong> <em>In the setting of <a href="../../../../../en/quantum-observable-universe/#def:mtower-slot-ratio">the slot-ratio definition</a>:</em></p>
+<ol>
+<li><em>(Telescoping.) If <code class="language-math math-inline">N(E_k x) \ne 0</code> for <code class="language-math math-inline">k \le n</code>, then <code class="language-math math-inline">\prod_{k&#x3C;n} R_k(x) = N(x)/\tau(x)^2</code>, so</em></li>
+</ol>
+<pre><code class="language-math math-display">  Z(x) = \frac{\tau(x)^2}{\tau(x^\dagger x)} .</code></pre>
+<ol start="2">
+<li><em>(Angle.) If the trace form is nondegenerate on <code class="language-math math-inline">S_k</code>, then <code class="language-math math-inline">R_k(x)^{-1} = \cos^2\theta_k</code>, where <code class="language-math math-inline">\cos\theta_k = \langle E_k x, E_{k+1}x\rangle / \sqrt{N(E_k x)\,N(E_{k+1}x)}</code>.</em></li>
+<li><em>(Piece locality.) If <code class="language-math math-inline">a \in S_m</code> and <code class="language-math math-inline">b</code> lies in a <code class="language-math math-inline">*</code>-closed subalgebra <code class="language-math math-inline">B</code> on which <code class="language-math math-inline">\tau</code> factorises against <code class="language-math math-inline">S_m</code> and which the <code class="language-math math-inline">E_k</code> (<code class="language-math math-inline">k \ge m</code>) map into itself, with <code class="language-math math-inline">\tau(b) \ne 0 \ne N(a)</code>, then <code class="language-math math-inline">R_k(ab) = R_k(a)\,R_k(b)</code> for every <code class="language-math math-inline">k</code>, and <code class="language-math math-inline">Z(ab) = Z(a)\,Z(b)</code>.</em></li>
+<li><em>(Sign.) If the trace form is positive definite, <code class="language-math math-inline">\langle\cdot,\cdot\rangle</code> is an inner product and <code class="language-math math-inline">E_k</code> the orthogonal projection onto <code class="language-math math-inline">S_k</code>; then <code class="language-math math-inline">R_k(x) \ge 1</code>. Hence, for every monotone <code class="language-math math-inline">g</code>, replacing a ratio <code class="language-math math-inline">R \ge 1</code> by <code class="language-math math-inline">1</code> can only lower <code class="language-math math-inline">\sum_k g(R_k)</code>: a binding defined as <code class="language-math math-inline">\sum g(R_k^{\mathrm{free}}) - \sum g(R_k^{\mathrm{bound}})</code> under the upward reading is <code class="language-math math-inline">\le 0</code>.</em></li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/mtower-pairing-telescope.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/mtower-pairing-telescope.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:mtower-pairing-telescope</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Telescoping, piece locality and the sign of the slot ratios</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-mtower-slot-ratio</dd>
+<dt>tags</dt><dd><ul><li>mass-tower</li><li>markov-trace</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MTowerF3e.MarkovTower.Z_eq</dd>
+<dt>text</dt><dd>mtower-pairing-telescope.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-evxz",
+  "dcterms:title": "[CONTENT C2] Shim conformance",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-04T16:35:55Z",
+  "dcterms:modified": "2026-10-04T16:40:58Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n4r9/",
+    "dcterms:identifier": "qou-n4r9",
+    "dcterms:title": "EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-evxz--content-c2-2-c2-shim-conformance-s-s2-route-9-simu.md"
+  },
+  "dcterms:description": "From the CONTENT migration analysis (2026-10-04), story C2. Full report: docs/audits/2026-10-04-workplan-and-migration/CONTENT_report.md.\n\n2. C2: Shim conformance (S; S2). - Route 9 simulator imports through `../../schema/builders` (one import line each). - Add `figure` to the shim. - Done when: `grep \"folio-assistant/\" folio//*.ts` hits only the shim and `pipeline/`; P-C holds with an exception for line 1 of those 9 files only.\n\nOwner hard rule: no math or physics content is changed. Done-when must include the content-parity check.\n\n\n\n## Summary of Changes\n\nDone 2026-10-04 (commit 3d64c59ae): line 1 of 9 simulator blocks now imports ../../schema/builders; the shim re-exports figure. The shim is the only folio/ file (outside folio/pipeline) naming the platform path. run-validate issue lines unchanged."
+}

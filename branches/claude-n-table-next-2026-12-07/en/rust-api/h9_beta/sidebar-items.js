@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["main","print_nf_sorted","word_label"],"struct":["HeckeElement","HeckeEngine","PriWord"],"type":["Word"]};

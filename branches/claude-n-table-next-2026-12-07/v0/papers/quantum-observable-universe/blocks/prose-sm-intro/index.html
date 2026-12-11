@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:sm-intro</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-sm-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:sm-intro",
+  "kind": "prose",
+  "title": "Scope and epistemic status",
+  "tags": [
+    "appendix",
+    "standard-model",
+    "gauge-theory",
+    "epistemic-status"
+  ],
+  "text": "sm-intro.md",
+  "meta": {
+    "position": "opening"
+  },
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prose-sm-intro/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:sm-intro</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prose-sm-intro</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prose:sm-intro">en/quantum-observable-universe/#prose:sm-intro</a>.</p>
+<section class="fa-node-text">
+<p><strong>Scope and epistemic status.</strong></p>
+<p>The Standard Model organises the observable interactions around the gauge group <code class="language-math math-inline">\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1)</code> acting on point-like fields. The present framework is built instead on extended objects — knots, braids, and topological states — whose natural symmetries are not group actions on points but <em>categorical</em>: the gauge transformations are the reversible deformations, braiding operations, and cobordism moves connecting one topological state to another, and these organise into a groupoid rather than a group. This appendix assembles the framework's route from that categorical gauge symmetry to the Standard Model gauge sector.</p>
+<p>The route has four stages. First, the gauge symmetry itself is defined as an <em>action groupoid</em>: a groupoid of topological states equipped with an action functional, additive under composition, that records the cost mandated by the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-lagrangian">categorical Lagrangian</a> (<a href="../../../../../en/quantum-observable-universe/#sec:sm-gauge-symmetry">Section on the categorical gauge symmetry</a>). Second, this symmetry is conjectured to realise faithfully inside the Hecke algebra <code class="language-math math-inline">H_n(q)</code>, so that the algebraic engine of the derivation chain and the gauge structure are two presentations of the same object (<a href="../../../../../en/quantum-observable-universe/#sec:sm-hecke-realization">Hecke realization</a>). Third, the archimedean truncation of the gauge symmetry — its image at observable scales under the fibre functor <code class="language-math math-inline">\tau</code> — is conjectured to contain <code class="language-math math-inline">\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1)</code> (<a href="../../../../../en/quantum-observable-universe/#sec:sm-truncation">Archimedean truncation</a>). Fourth, the action functional acts as a selection rule, and the conservation laws of the Standard Model appear as invariants constant on gauge orbits.</p>
+<p><strong>Calibration convention.</strong> Wherever this appendix requires a dimensional scale, it uses the ideal <em>mathematical</em> calibration triple of the framework: the leptonic mass scale <code class="language-math math-inline">m_e</code> (the dimensional unit), the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a> <code class="language-math math-inline">\beta</code>-sector bar-skew channel <code class="language-math math-inline">P_{\mathrm{skew}}^{\beta}</code> (whose numerical proxy <code class="language-math math-inline">m_\mu/m_e \approx \mathrm{Vol}(4_1)/\hbar_q^2</code> pins the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> modulus <code class="language-math math-inline">q_0</code>), and the pion-sector bar-even channel <code class="language-math math-inline">P_{\mathrm{avg}}^{\pi}</code> (proxy <code class="language-math math-inline">m_\pi</code>). The proton-anchor precision substitution belongs to the physical-observations layer and is not adopted here; it is referenced only where a precision statement must quote the <code class="language-math math-inline">\mu</code>–<code class="language-math math-inline">p</code> aether tension. All scale-bearing statements in the parameter sections below are to be read against this triple.</p>
+<p>The epistemic status of each stage is stated where it appears, and the appendix closes with a consolidated ledger of open problems (<a href="../../../../../en/quantum-observable-universe/#sec:sm-open-problems">Open problems</a>). The tiers used are: <em>proved</em> (with complete proof), <em>derived</em> (obtained from framework structure without fitted parameters, machine-verified numerically), <em>conjectural</em> (stated precisely as a hypothesis, with no proof), and <em>open</em> (a precisely identified missing object). In particular: the groupoid formalism and its basic lemmas are proved; the fibre gauge group <code class="language-math math-inline">\mathrm{SU}(2)</code> is an established theorem of the framework; the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-coulomb-charge">Coulomb charge</a> <code class="language-math math-inline">Q = w/2</code> and the writhe-to-isospin map are derived; the Hecke realization, the Standard-Model truncation, and the electroweak torus-link identifications are conjectural; the hypercharge assignment and the <code class="language-math math-inline">\mathrm{SU}(3)</code> colour factor are open. No stage of this appendix is a derivation of the Standard Model; the appendix records how far the derivation currently reaches and exactly what is missing.</p>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/sm-intro.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/sm-intro.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:sm-intro</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>Scope and epistemic status</dd>
+<dt>tags</dt><dd><ul><li>appendix</li><li>standard-model</li><li>gauge-theory</li><li>epistemic-status</li></ul></dd>
+<dt>text</dt><dd>sm-intro.md</dd>
+<dt>meta</dt><dd><code>{&quot;position&quot;:&quot;opening&quot;}</code></dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

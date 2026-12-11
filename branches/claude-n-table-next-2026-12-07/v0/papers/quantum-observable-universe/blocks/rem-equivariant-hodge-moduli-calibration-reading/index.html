@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:equivariant-hodge-moduli-calibration-reading</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-equivariant-hodge-moduli-calibration-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:equivariant-hodge-moduli-calibration-reading",
+  "kind": "remark",
+  "title": "The three-parameter count and the calibrations",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-equivariant-hodge-moduli-three-parameters",
+    "papers/quantum-observable-universe/blocks/conj-calibration-cohomology-alignment"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-equivariant-hodge-moduli-three-parameters",
+  "text": "equivariant-hodge-moduli-calibration-reading.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-equivariant-hodge-moduli-calibration-reading/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:equivariant-hodge-moduli-calibration-reading</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-equivariant-hodge-moduli-calibration-reading</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:equivariant-hodge-moduli-calibration-reading">en/quantum-observable-universe/#rem:equivariant-hodge-moduli-calibration-reading</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>The three-parameter count and the calibrations.</strong> The count in <a href="../../../../../en/quantum-observable-universe/#thm:equivariant-hodge-moduli-three-parameters">Equivariant polarised Hodge data on 2W and on 2(W ⊗ sgn) form a three-parameter family</a> is three, which matches the number of calibrations in <a href="../../../../../en/quantum-observable-universe/#conj:calibration-cohomology-alignment">CAL-1 and CAL-2 are the scale and period of the Hodge data on H¹(Bring)</a>. The parameters are not the ones that block originally listed. They are a scale and the two real coordinates of one period <code class="language-math math-inline">\tau</code>; nothing in the cohomology of Bring's curve supplies a separate meson scale. So the theorem supports matching CAL-1 with the scale and CAL-2 with the period, but it does not place CAL-3 in the first cohomology. Fixing the real structure leaves two parameters, scale and <code class="language-math math-inline">\operatorname{Im} \tau</code>.</p>
+<p>The theorem applies to Bring's curve through its sign-twisted case. The first real cohomology of Bring's curve, with its <code class="language-math math-inline">S_5</code> action, is <code class="language-math math-inline">2(W \otimes \mathrm{sgn})</code>, not <code class="language-math math-inline">2W</code>: its character on the classes <code class="language-math math-inline">1, (12), (12)(34), (123), (123)(45), (1234), (12345)</code> is <code class="language-math math-inline">8, -4, 0, 2, 2, 0, -2</code>, which is <code class="language-math math-inline">2\chi_{W \otimes \mathrm{sgn}}</code> and differs from <code class="language-math math-inline">2\chi_W</code> at <code class="language-math math-inline">(12)</code> and <code class="language-math math-inline">(123)(45)</code>. This is proved from the cellular cochain complex of the curve's <code class="language-math math-inline">S_5</code>-invariant cell structure. The count is the same for both modules, so the three-parameter conclusion holds for Bring's curve. <a href="../../../../../en/quantum-observable-universe/#conj:calibration-cohomology-alignment">CAL-1 and CAL-2 are the scale and period of the Hodge data on H¹(Bring)</a> and the blocks that follow it write the module as <code class="language-math math-inline">2W</code>; as a real <code class="language-math math-inline">S_5</code>-module it is <code class="language-math math-inline">2(W \otimes \mathrm{sgn})</code>.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/equivariant-hodge-moduli-calibration-reading.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/equivariant-hodge-moduli-calibration-reading.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:equivariant-hodge-moduli-calibration-reading</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>The three-parameter count and the calibrations</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-equivariant-hodge-moduli-three-parameters</li><li>papers/quantum-observable-universe/blocks/conj-calibration-cohomology-alignment</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/thm-equivariant-hodge-moduli-three-parameters</dd>
+<dt>text</dt><dd>equivariant-hodge-moduli-calibration-reading.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

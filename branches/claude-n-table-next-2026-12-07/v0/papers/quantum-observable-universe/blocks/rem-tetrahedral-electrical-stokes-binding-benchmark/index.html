@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:tetrahedral-electrical-stokes-binding-benchmark</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-tetrahedral-electrical-stokes-binding-benchmark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:tetrahedral-electrical-stokes-binding-benchmark",
+  "kind": "remark",
+  "title": "Simplicial $\\mathrm{FCC}$ electrical--Stokes functional and empirical comparison across $A = 2 \\dots 270$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/prop-tetrahedral-simplicial-network-saturation",
+    "papers/quantum-observable-universe/blocks/prop-electrical-collision-rewrite-bridge",
+    "papers/quantum-observable-universe/blocks/prop-spectral-loop-current-scale-bridge"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-tetrahedral-simplicial-network-saturation",
+  "cites": [
+    "references/wigner1937",
+    "references/gamow1928",
+    "references/kenyon2002",
+    "references/turaev-viro1992"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "simplicial-complex",
+    "fcc-lattice",
+    "ame2020-comparison",
+    "alpha-decay",
+    "fusion"
+  ],
+  "leanRef": "qou:QOU.Nuclear.ThreeDimTetrahedralVsOneDimChainSaturation.oneDimSortedChain_linear_deficit",
+  "text": "tetrahedral-electrical-stokes-binding-benchmark.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-tetrahedral-electrical-stokes-binding-benchmark/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:tetrahedral-electrical-stokes-binding-benchmark</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-tetrahedral-electrical-stokes-binding-benchmark</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:tetrahedral-electrical-stokes-binding-benchmark">en/quantum-observable-universe/#rem:tetrahedral-electrical-stokes-binding-benchmark</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark II.2.26</span> <strong>Simplicial <code class="language-math math-inline">\mathrm{FCC}</code> electrical--Stokes functional and empirical comparison across <code class="language-math math-inline">A = 2 \dots 270</code>.</strong> Evaluating <a href="../../../../../en/quantum-observable-universe/#prop:tetrahedral-simplicial-network-saturation">the simplicial saturation proposition</a> inside the proton-anchored <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">quantum observable universe</a> at <code class="language-math math-inline">q_0 = 1.10997864\dots</code> (<code class="language-math math-inline">\hbar_{q_0} = 1 - q_0^{-1} = 0.09908176\dots</code>) defines a finite simplicial functional <code class="language-math math-inline">B_{3\mathrm{D}}(Z, N)</code> on <code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> for every nuclide <code class="language-math math-inline">(Z, N)</code> with <code class="language-math math-inline">A = Z + N \ge 2</code>:</p>
+<ol>
+<li><strong>Simplicial complex and <code class="language-math math-inline">(\mathbb{Z}/2\mathbb{Z})^2</code> sublattice assignment.</strong> Ordering <code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> sites by squared Euclidean distance from the unit-cube centroid <code class="language-math math-inline">(\tfrac{1}{2}, \tfrac{1}{2}, \tfrac{1}{2})</code> generates a nested family of finite clique complexes <code class="language-math math-inline">\mathcal{K}_A = (V_A, E_A, F_A, T_A, H_A)</code> reducing to <code class="language-math math-inline">K_2</code> at <code class="language-math math-inline">A = 2</code>, <code class="language-math math-inline">K_3</code> at <code class="language-math math-inline">A = 3</code>, and <code class="language-math math-inline">K_4</code> at <code class="language-math math-inline">A = 4</code>, and growing to <code class="language-math math-inline">(E, F, T, H, \beta_1) = (1123, 1326, 302, 737, 886)</code> at <code class="language-math math-inline">A = 238</code>. Assigning the <code class="language-math math-inline">Z</code> protons first to the two even-<code class="language-math math-inline">z</code> cosets <code class="language-math math-inline">\{(0,0,0), (1,1,0)\} \pmod 2</code> of the Wigner <code class="language-math math-inline">\mathrm{SU}(4)</code> coloring [@wigner1937] places one site of each spin--isospin state on every balanced unit-cube tetrahedron before populating like-nucleon pairs.</li>
+<li><strong>Substrate couplings from <code class="language-math math-inline">(m_e, q_0)</code>.</strong> Combining the linear activated cubic-pole multiplier <code class="language-math math-inline">q_0\mathcal{M}_1(q_0^{-1}) = (1 + q_0)/\hbar_{q_0}^3 = 2169.1895\dots</code> of <a href="../../../../../en/quantum-observable-universe/#prop:spectral-loop-current-scale-bridge">the spectral loop-current scale bridge</a> with the single-bond quantum-<code class="language-math math-inline">6j</code> Markov expectation <code class="language-math math-inline">B_1^{\mathrm{Markov}}(K_2; q_0) = 0.00205537\dots</code> fixes the proton--neutron pair unit <code class="language-math math-inline">b_{\mathrm{pair}} = m_e \, q_0\mathcal{M}_1(q_0^{-1}) B_1^{\mathrm{Markov}}(K_2; q_0) = 2.2783\;\mathrm{MeV}</code> and the <code class="language-math math-inline">T_z = \pm 1</code> like-pair ratio <code class="language-math math-inline">w_{\mathrm{like}}/w_{pn} = 0.7881</code>. Mixed-isospin <code class="language-math math-inline">2</code>-facets carry the Kenyon angle factor <code class="language-math math-inline">\rho(q_0) = \sqrt{[2]_{q_0}[3]_{q_0}/[4]_{q_0}} = 1.2204</code> [@kenyon2002] (<code class="language-math math-inline">w_2 = \rho(q_0)\,b_{\mathrm{pair}}</code>), <code class="language-math math-inline">2p + 2n</code> <code class="language-math math-inline">\alpha</code>-tetrahedra carry <code class="language-math math-inline">w_3 = \rho(q_0)^2 b_{\mathrm{pair}}</code>, and pairs of <code class="language-math math-inline">2p + 2n</code> tetrahedra sharing a <code class="language-math math-inline">2</code>-vertex hinge carry the Turaev--Viro gluing factor <code class="language-math math-inline">\eta_{\mathrm{TV}}(q_0) = [2]_{q_0}^2/([3]_{q_0}^2[4]_{q_0}) = 0.1062</code> [@turaev-viro1992] (<code class="language-math math-inline">w_h = \eta_{\mathrm{TV}}(q_0)\,w_3</code>), weighted at each cell by the geometric mean of the <code class="language-math math-inline">3</code>-strand vertex port caps <code class="language-math math-inline">\mathrm{cap}(v) = \min(1, 3/\deg_{\mathcal{K}_A}(v))</code>. Subtracting the <code class="language-math math-inline">3\mathrm{D}</code> <code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> inverse-distance Coulomb sum <code class="language-math math-inline">\sum_{p &#x3C; p'} e_{\mathrm{Coul}}\, d_{\mathrm{NN}}/r_{pp'}</code> from <a href="../../../../../en/quantum-observable-universe/#prop:electrical-collision-rewrite-bridge">the electrical collision-rewrite bridge</a> (<code class="language-math math-inline">e_{\mathrm{Coul}}^{(\beta)} = 0.1552\;\mathrm{MeV}</code> at the <code class="language-math math-inline">\beta</code>-gap radius <code class="language-math math-inline">D_\beta</code>; <code class="language-math math-inline">e_{\mathrm{Coul}}^{(\mathrm{cas})} = 0.0669\;\mathrm{MeV}</code> at the Casimir radius <code class="language-math math-inline">D_{\mathrm{cas}}</code>) completes <code class="language-math math-inline">B_{3\mathrm{D}}(Z, N)</code>.</li>
+</ol>
+<p><strong>Empirical comparison (<code>AME2020</code>, <code>85</code>-dps evaluation).</strong> At the comparison boundary against <code>AME2020</code>, Clause 1 accounts for the uniform <code>68.62%</code> mean (<code>68.93%</code> median) deficit of the sorted <code class="language-math math-inline">1\mathrm{D}</code> chain across the <code>2,542</code> non-estimated <code class="language-math math-inline">A \ge 2</code> nuclides in the comprehensive mass table (<code>2 / 2,542</code> within <code class="language-math math-inline">10\%</code>). On the same <code>2,542</code>-nuclide cohort, <code class="language-math math-inline">B_{3\mathrm{D}}</code> yields <code>6.12%</code> mean and <code>5.88%</code> median relative residual under the <code class="language-math math-inline">\beta</code>-gap Coulomb arm (<code>2,119 / 2,542</code>, or <code>83.36%</code>, within <code class="language-math math-inline">10\%</code>; <code>2,490 / 2,542</code>, or <code>97.95%</code>, within <code class="language-math math-inline">15\%</code>), and <code>5.51%</code> mean / <code>4.79%</code> median under the Casimir-Coulomb arm (<code>2,311 / 2,542</code>, or <code>90.91%</code>, within <code class="language-math math-inline">10\%</code>). Across all <code>2,548</code> non-estimated <code>AME2020</code> <code class="language-math math-inline">A \ge 2</code> nuclides (including <code class="language-math math-inline">{}^3\mathrm{He}</code> and <code class="language-math math-inline">{}^4\mathrm{He}</code>), the <code class="language-math math-inline">\beta</code>-gap arm gives <code>6.59%</code> mean / <code>5.90%</code> median (<code>2,120 / 2,548</code> within <code class="language-math math-inline">10\%</code>) and the Casimir arm gives <code>5.98%</code> mean / <code>4.79%</code> median (<code>2,312 / 2,548</code>, or <code>90.74%</code>, within <code class="language-math math-inline">10\%</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Nuclide</th>
+<th><code class="language-math math-inline">(Z, N, A)</code></th>
+<th><code class="language-math math-inline">(E, F, T, H, \beta_1)</code></th>
+<th align="right"><code class="language-math math-inline">B_{1\mathrm{D}} / B_{\mathrm{AME}}</code></th>
+<th align="right"><code class="language-math math-inline">B_{3\mathrm{D}}^{(\beta)} / B_{\mathrm{AME}}</code></th>
+<th align="right"><code class="language-math math-inline">B_{3\mathrm{D}}^{(\beta)} / B_{3\mathrm{D}}^{(\beta)}({}^2\mathrm{H})</code></th>
+<th align="right"><code class="language-math math-inline">B_{\mathrm{AME}} / B_{\mathrm{AME}}({}^2\mathrm{H})</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">{}^2\mathrm{H}</code></td>
+<td><code class="language-math math-inline">(1, 1, 2)</code></td>
+<td><code class="language-math math-inline">(1, 0, 0, 0, 0)</code></td>
+<td align="right"><code>0.9310</code> (<code>-6.90%</code>)</td>
+<td align="right"><code>1.0241</code> (<code>+2.41%</code>)</td>
+<td align="right"><code>1.000</code></td>
+<td align="right"><code>1.000</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^3\mathrm{H}</code></td>
+<td><code class="language-math math-inline">(1, 2, 3)</code></td>
+<td><code class="language-math math-inline">(3, 1, 0, 0, 1)</code></td>
+<td align="right"><code>0.6501</code> (<code>-34.99%</code>)</td>
+<td align="right"><code>1.0767</code> (<code>+7.67%</code>)</td>
+<td align="right"><code>4.008</code></td>
+<td align="right"><code>3.813</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^4\mathrm{He}</code></td>
+<td><code class="language-math math-inline">(2, 2, 4)</code></td>
+<td><code class="language-math math-inline">(6, 4, 1, 0, 3)</code></td>
+<td align="right"><code>0.2196</code> (<code>-78.04%</code>)</td>
+<td align="right"><code>0.9565</code> (<code>-4.35%</code>)</td>
+<td align="right"><code>11.879</code></td>
+<td align="right"><code>12.720</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{12}\mathrm{C}</code></td>
+<td><code class="language-math math-inline">(6, 6, 12)</code></td>
+<td><code class="language-math math-inline">(32, 27, 4, 3, 21)</code></td>
+<td align="right"><code>0.2812</code> (<code>-71.88%</code>)</td>
+<td align="right"><code>0.8943</code> (<code>-10.57%</code>)</td>
+<td align="right"><code>36.176</code></td>
+<td align="right"><code>41.429</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{16}\mathrm{O}</code></td>
+<td><code class="language-math math-inline">(8, 8, 16)</code></td>
+<td><code class="language-math math-inline">(48, 44, 7, 6, 33)</code></td>
+<td align="right"><code>0.2778</code> (<code>-72.22%</code>)</td>
+<td align="right"><code>0.8977</code> (<code>-10.23%</code>)</td>
+<td align="right"><code>50.286</code></td>
+<td align="right"><code>57.368</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{40}\mathrm{Ca}</code></td>
+<td><code class="language-math math-inline">(20, 20, 40)</code></td>
+<td><code class="language-math math-inline">(150, 156, 29, 48, 111)</code></td>
+<td align="right"><code>0.2709</code> (<code>-72.91%</code>)</td>
+<td align="right"><code>0.9073</code> (<code>-9.27%</code>)</td>
+<td align="right"><code>136.222</code></td>
+<td align="right"><code>153.761</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{56}\mathrm{Fe}</code></td>
+<td><code class="language-math math-inline">(26, 30, 56)</code></td>
+<td><code class="language-math math-inline">(222, 240, 51, 102, 167)</code></td>
+<td align="right"><code>0.2744</code> (<code>-72.56%</code>)</td>
+<td align="right"><code>0.8832</code> (<code>-11.68%</code>)</td>
+<td align="right"><code>190.827</code></td>
+<td align="right"><code>221.284</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{120}\mathrm{Sn}</code></td>
+<td><code class="language-math math-inline">(50, 70, 120)</code></td>
+<td><code class="language-math math-inline">(532, 608, 135, 302, 413)</code></td>
+<td align="right"><code>0.2985</code> (<code>-70.15%</code>)</td>
+<td align="right"><code>0.9151</code> (<code>-8.49%</code>)</td>
+<td align="right"><code>409.905</code></td>
+<td align="right"><code>458.758</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{208}\mathrm{Pb}</code></td>
+<td><code class="language-math math-inline">(82, 126, 208)</code></td>
+<td><code class="language-math math-inline">(961, 1122, 257, 624, 754)</code></td>
+<td align="right"><code>0.3299</code> (<code>-67.01%</code>)</td>
+<td align="right"><code>0.9627</code> (<code>-3.73%</code>)</td>
+<td align="right"><code>691.476</code></td>
+<td align="right"><code>735.618</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{238}\mathrm{U}</code></td>
+<td><code class="language-math math-inline">(92, 146, 238)</code></td>
+<td><code class="language-math math-inline">(1123, 1326, 302, 737, 886)</code></td>
+<td align="right"><code>0.3452</code> (<code>-65.48%</code>)</td>
+<td align="right"><code>0.9993</code> (<code>-0.07%</code>)</td>
+<td align="right"><code>790.276</code></td>
+<td align="right"><code>809.906</code></td>
+</tr>
+</tbody>
+</table>
+<p>Propagating <code class="language-math math-inline">B_{3\mathrm{D}}^{(\beta)}</code> into reaction and decay differences tests finite differences <code class="language-math math-inline">\Delta B</code> directly [@gamow1928]: across the <code>12</code> standard light-ion fusion reactions, <code class="language-math math-inline">B_{3\mathrm{D}}^{(\beta)}</code> predicts <code>11 / 12</code> exothermic reactions with <code>25.8%</code> median <code class="language-math math-inline">|\Delta Q|/Q_{\mathrm{AME}}</code> (<code>d + d -> 4He + gamma</code> at <code>22.51</code> vs <code>23.85 MeV</code>, <code>-5.6%</code>; <code>d + t -> 4He + n</code> at <code>15.65</code> vs <code>17.59 MeV</code>, <code>-11.0%</code>; <code>d + 3He -> 4He + p</code> at <code>15.81</code> vs <code>18.35 MeV</code>, <code>-13.9%</code>), resolving two of the three discrete <code class="language-math math-inline">3</code>-coloring <code class="language-math math-inline">Q = 0</code> ties (<code class="language-math math-inline">t + t</code> at <code>8.80</code> vs <code>11.33 MeV</code>; <code class="language-math math-inline">{}^3\mathrm{He} + {}^3\mathrm{He}</code> at <code>9.11</code> vs <code>12.86 MeV</code>) while compact octahedral packing overbinds halo <code class="language-math math-inline">{}^6\mathrm{Li}</code> (<code class="language-math math-inline">S_d = 11.55</code> vs <code>1.47 MeV</code>). Across the <code>1,009</code> composite <code class="language-math math-inline">\beta^-</code> transitions, median <code class="language-math math-inline">|\Delta Q_{\beta^-}|/Q_{\mathrm{AME}}</code> drops from <code>92.7%</code> (<code class="language-math math-inline">1\mathrm{D}</code> chain) to <code>59.9%</code> (<code>1,002 / 1,009</code> exothermic).</p>
+<p><strong>Locked equatorial belt hoops (<code class="language-math math-inline">28, 50, 82, 126</code>) versus loose <code class="language-math math-inline">\alpha</code>-corners in heavy <code class="language-math math-inline">Q_\alpha</code>.</strong> Under smooth local <code class="language-math math-inline">2</code>-tetrahedron hinges alone, self-consistent exothermic <code class="language-math math-inline">\alpha</code>-emitters rise from <code>0 / 1,051</code> (<code class="language-math math-inline">1\mathrm{D}</code> chain) to <code>251 / 1,051</code>, yet the doubly-magic <code class="language-math math-inline">(82, 126)</code> shell kink is inverted (<code class="language-math math-inline">Q_\alpha({}^{212}\mathrm{Po}) = -1.04\;\mathrm{MeV} &#x3C; Q_\alpha({}^{208}\mathrm{Pb}) = +4.62\;\mathrm{MeV}</code> versus <code>AME2020</code> <code>8.95</code> versus <code>0.52 MeV</code>, kink <code>+8.44 MeV</code>). Clause 5 of <a href="../../../../../en/quantum-observable-universe/#prop:tetrahedral-simplicial-network-saturation">the simplicial saturation proposition</a> identifies the missing topological operator: at <code class="language-math math-inline">N \ge 3</code> (<code class="language-math math-inline">N(N + 1) > 6</code>), closing major shell <code class="language-math math-inline">K</code> locks an equatorial belt of <code class="language-math math-inline">m_K = 2(K + 1)</code> perimeter tetrahedra (<code>12</code> proton hinges at <code class="language-math math-inline">Z^\star = 82</code> and <code>14</code> neutron hinges at <code class="language-math math-inline">N^\star = 126</code>, giving <code class="language-math math-inline">(12 + 14)w_h = +9.37\;\mathrm{MeV}</code> on <code class="language-math math-inline">{}^{208}\mathrm{Pb}</code>), whereas the <code class="language-math math-inline">2</code> valence protons and <code class="language-math math-inline">2</code> valence neutrons of <code class="language-math math-inline">{}^{212}\mathrm{Po} = {}^{208}\mathrm{Pb} + \alpha</code> form an incomplete <code class="language-math math-inline">2</code>-fermion corner arc (<code class="language-math math-inline">\beta_1 = 0</code>, <code class="language-math math-inline">v = 2 &#x3C; m_K</code>) that cannot close the next equatorial hoop. Evaluating this parameter-free closed-hoop lock raises <code class="language-math math-inline">Q_\alpha({}^{212}\mathrm{Po})</code> from <code>-1.04 MeV</code> to <strong><code>+8.33 MeV</code></strong> (<code>-6.9%</code> versus <code>AME2020</code> <code>8.95 MeV</code>), stabilizes <code class="language-math math-inline">{}^{208}\mathrm{Pb}</code> to <code>-4.75 MeV</code>, restores the positive <code class="language-math math-inline">(82, 126)</code> shell kink (<code>+13.09 MeV</code> sharp hoop; <code>+16.09 MeV</code> port-occlusion), lifts self-consistent exothermic <code class="language-math math-inline">\alpha</code>-emitters to <code>274 / 1,051</code>, and tightens bulk <code>2,542</code>-nuclide accuracy further from <code>6.12%</code> mean / <code>5.88%</code> median (<code>2,119 / 2,542</code> within <code class="language-math math-inline">10\%</code>) to <strong><code>5.88%</code> mean / <code>5.64%</code> median</strong> (<code>2,179 / 2,542</code>, or <code>85.7%</code>, within <code class="language-math math-inline">10\%</code>). Deriving the <code class="language-math math-inline">3</code>-strand vertex port cap, the linear spectral measure <code class="language-math math-inline">q_0\mathcal{M}_1(q_0^{-1})</code>, and open-shell multi-tetrahedron torus-knot folding across mid-shell actinides directly from the <code class="language-math math-inline">3A</code>-strand <code class="language-math math-inline">M_{\mathrm{tower}}</code> state sum remains open.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-networks-and-entanglement/tetrahedral-electrical-stokes-binding-benchmark.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-networks-and-entanglement/tetrahedral-electrical-stokes-binding-benchmark.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:tetrahedral-electrical-stokes-binding-benchmark</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Simplicial $\mathrm{FCC}$ electrical--Stokes functional and empirical comparison across $A = 2 \dots 270$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/prop-tetrahedral-simplicial-network-saturation</li><li>papers/quantum-observable-universe/blocks/prop-electrical-collision-rewrite-bridge</li><li>papers/quantum-observable-universe/blocks/prop-spectral-loop-current-scale-bridge</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-tetrahedral-simplicial-network-saturation</dd>
+<dt>cites</dt><dd><ul><li>references/wigner1937</li><li>references/gamow1928</li><li>references/kenyon2002</li><li>references/turaev-viro1992</li></ul></dd>
+<dt>tags</dt><dd><ul><li>nuclear-binding</li><li>simplicial-complex</li><li>fcc-lattice</li><li>ame2020-comparison</li><li>alpha-decay</li><li>fusion</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.ThreeDimTetrahedralVsOneDimChainSaturation.oneDimSortedChain_linear_deficit</dd>
+<dt>text</dt><dd>tetrahedral-electrical-stokes-binding-benchmark.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

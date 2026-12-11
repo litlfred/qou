@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:surface-symmetry-skin-and-alpha-quartet</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-surface-symmetry-skin-and-alpha-quartet",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:surface-symmetry-skin-and-alpha-quartet",
+  "kind": "theorem",
+  "title": "Two-channel symmetry-skin isobaric steps, self-interaction-free Fock--Slater and neutron-skin balance, Strutinsky $k \\in \\{1, 2\\}$ polynomial orthogonality, and four-body $K_4$ quartet peel laws",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-borromean-baryon"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-surface-symmetry-skin-and-alpha-quartet"
+  ],
+  "cites": [
+    "references/wigner1937",
+    "references/myers-swiatecki1969",
+    "references/danielewicz2003",
+    "references/nolen-schiffer1969",
+    "references/strutinsky1967",
+    "references/bardeen-cooper-schrieffer1957",
+    "references/mayer1949"
+  ],
+  "tags": [
+    "nuclear-physics",
+    "symmetry-energy",
+    "neutron-skin",
+    "coulomb-exchange",
+    "strutinsky",
+    "alpha-decay",
+    "beta-decay"
+  ],
+  "leanRef": "qou:QOU.Nuclear.SurfaceSymmetrySkinAndAlphaQuartet.surface_symmetry_skin_and_alpha_quartet_package",
+  "text": "surface-symmetry-skin-and-alpha-quartet.md",
+  "leanSource": "surface-symmetry-skin-and-alpha-quartet.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-surface-symmetry-skin-and-alpha-quartet/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:surface-symmetry-skin-and-alpha-quartet</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-surface-symmetry-skin-and-alpha-quartet</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:surface-symmetry-skin-and-alpha-quartet">en/quantum-observable-universe/#thm:surface-symmetry-skin-and-alpha-quartet</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem</span> <strong>Two-channel symmetry-skin isobaric steps, self-interaction-free Fock--Slater and neutron-skin balance, Strutinsky <code class="language-math math-inline">k \in \{1, 2\}</code> polynomial orthogonality, and four-body <code class="language-math math-inline">K_4</code> quartet peel laws.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring (an algebraic system with associative addition and commutative multiplication). Write <code class="language-math math-inline">K_{\mathrm{kin}}(D) = D^2</code> for the Fermi-gas kinetic symmetry numerator and <code class="language-math math-inline">W_{\mathrm{pot}}(D) = D(D + 2)</code> for the Wigner supermultiplet potential numerator <span class="cite" data-keys="wigner1937">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wigner1937/">Wigner 1937</a>]</span>, with <code class="language-math math-inline">L_{\mathrm{lump}}(D) = 2 W_{\mathrm{pot}}(D)</code> and <code class="language-math math-inline">L_{\mathrm{2ch}}(D) = K_{\mathrm{kin}}(D) + W_{\mathrm{pot}}(D) = 2 D^2 + 2 D</code>. Write <code class="language-math math-inline">\mathcal{F}_{\mathrm{FS}}(z) = z^4 - z^3</code> for the cleared Fermi-hole exchange excess, <code class="language-math math-inline">E_{\mathrm{def}}(S, C, b_{\mathrm{eq}}, b) = S + 2 C b_{\mathrm{eq}} b - C b^2</code> for the quadratic deformation functional, and <code class="language-math math-inline">u(f) = 4 f(1 - f)</code> for the open-subshell pair-condensation envelope <span class="cite" data-keys="bardeen-cooper-schrieffer1957 mayer1949">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bardeen-cooper-schrieffer1957/">Bardeen et al. 1957</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/mayer1949/">Mayer 1949</a>]</span>. Finally, write <code class="language-math math-inline">P_1(f) = 1 - 6 f(1 - f)</code> and <code class="language-math math-inline">P_2(f) = -4 f(1 - f)(1 - 2 f)</code> for the first two Strutinsky polynomials <span class="cite" data-keys="strutinsky1967">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/strutinsky1967/">Strutinsky 1967</a>]</span>, with antiderivatives <code class="language-math math-inline">F_1(f) = f - 3 f^2 + 2 f^3</code>, <code class="language-math math-inline">F_2(f) = -2 f^2 + 4 f^3 - 2 f^4</code>, and <code class="language-math math-inline">F_{12}(f) = -2 f^2 + 12 f^3 - 26 f^4 + 24 f^5 - 8 f^6</code>.</p>
+<ol>
+<li><strong>Two-component isobaric steps and Danielewicz <code class="language-math math-inline">\alpha</code>-peel skin softening.</strong> For every <code class="language-math math-inline">D \in R</code>, stepping <code class="language-math math-inline">D \mapsto D - 2</code> satisfies
+<pre><code class="language-math math-display">  K_{\mathrm{kin}}(D) - K_{\mathrm{kin}}(D - 2) = 4 D - 4,
+  \qquad
+  W_{\mathrm{pot}}(D) - W_{\mathrm{pot}}(D - 2) = 4 D,</code></pre>
+<pre><code class="language-math math-display">  \bigl(L_{\mathrm{lump}}(D) - L_{\mathrm{lump}}(D - 2)\bigr)
+  - \bigl(L_{\mathrm{2ch}}(D) - L_{\mathrm{2ch}}(D - 2)\bigr) = 4,
+  \qquad
+  K_{\mathrm{kin}}(1) - K_{\mathrm{kin}}(-1) = 0.</code></pre>
+For every <code class="language-math math-inline">(Z, N) \in \mathbb{Z}^2</code>, the integer difference satisfies <code class="language-math math-inline">(N - 2) - (Z - 2) = N - Z</code>. If <code class="language-math math-inline">R</code> is a strict linearly ordered commutative ring (equipped with a translation- and positive-product-preserving total order) and <code class="language-math math-inline">0 &#x3C; S_{\mathrm{prev}} &#x3C; S_{\mathrm{curr}}</code> with <code class="language-math math-inline">0 &#x3C; C_{\mathrm{sym}}</code> <span class="cite" data-keys="myers-swiatecki1969 danielewicz2003">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/myers-swiatecki1969/">Myers and Swiatecki 1969</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/danielewicz2003/">Danielewicz 2003</a>]</span>, then
+<pre><code class="language-math math-display">  4 &#x3C; (A + S_{\mathrm{curr}}) - \bigl((A - 4) + S_{\mathrm{prev}}\bigr) = 4 + (S_{\mathrm{curr}} - S_{\mathrm{prev}}),
+  \qquad
+  4 C_{\mathrm{sym}} &#x3C; \Bigl[(A + S_{\mathrm{curr}}) - \bigl((A - 4) + S_{\mathrm{prev}}\bigr)\Bigr] C_{\mathrm{sym}}.</code></pre>
+</li>
+<li><strong>Self-interaction-free Fock--Slater excess and Myers--Swiatecki neutron-skin volume balance.</strong> The exchange excess satisfies <code class="language-math math-inline">\mathcal{F}_{\mathrm{FS}}(0) = \mathcal{F}_{\mathrm{FS}}(1) = 0</code> and <code class="language-math math-inline">\mathcal{F}_{\mathrm{FS}}(z) = z^3(z - 1)</code>, with <code class="language-math math-inline">0 &#x3C; \mathcal{F}_{\mathrm{FS}}(z)</code> for all <code class="language-math math-inline">z \ge 2</code> <span class="cite" data-keys="nolen-schiffer1969">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/nolen-schiffer1969/">Nolen and Schiffer 1969</a>]</span>. For any <code class="language-math math-inline">A, D, R_0, \delta_{\mathrm{skin}} \in R</code> with <code class="language-math math-inline">0 &#x3C; D &#x3C; A</code> and <code class="language-math math-inline">0 &#x3C; \delta_{\mathrm{skin}}</code>,
+<pre><code class="language-math math-display">  (A - D)\bigl(R_0 - (A + D)\delta_{\mathrm{skin}}\bigr)
+  + (A + D)\bigl(R_0 + (A - D)\delta_{\mathrm{skin}}\bigr)
+  = 2 A R_0,
+  \qquad
+  R_0 - (A + D) D\,\delta_{\mathrm{skin}} &#x3C; R_0.</code></pre>
+</li>
+<li><strong>Orthogonal <code class="language-math math-inline">k \in \{1, 2\}</code> Strutinsky polynomials and discrete Hellmann--Feynman midpoint cancellation.</strong> The endpoint values satisfy <code class="language-math math-inline">P_1(0) = P_1(1) = 1</code> and <code class="language-math math-inline">P_2(0) = P_2(1) = 0</code>. The Taylor remainders satisfy <code class="language-math math-inline">F_1(f + h) - F_1(f) \equiv h\,P_1(f) \pmod{h^2}</code>, <code class="language-math math-inline">F_2(f + h) - F_2(f) \equiv h\,P_2(f) \pmod{h^2}</code>, and <code class="language-math math-inline">F_{12}(f + h) - F_{12}(f) \equiv h\,P_1(f)P_2(f) \pmod{h^2}</code>, with
+<pre><code class="language-math math-display">  F_1(1) - F_1(0) = 0,
+  \qquad
+  F_2(1) - F_2(0) = 0,
+  \qquad
+  F_{12}(1) - F_{12}(0) = 0.</code></pre>
+Furthermore, <code class="language-math math-inline">E_{\mathrm{def}}(S_i, C_i, b_{\mathrm{eq}}, b_{\mathrm{eq}}) - E_{\mathrm{def}}(S_i, C_i, b_{\mathrm{eq}}, b) = C_i(b - b_{\mathrm{eq}})^2</code>, and for <code class="language-math math-inline">b_i = b_{\mathrm{mid}} - \delta</code>, <code class="language-math math-inline">b_f = b_{\mathrm{mid}} + \delta</code>,
+<pre><code class="language-math math-display">  \bigl[E_{\mathrm{def}}(S_f, C_f, b_f, b_f) - E_{\mathrm{def}}(S_i, C_i, b_i, b_i)\bigr]
+  - \bigl[E_{\mathrm{def}}(S_f, C_f, b_f, b_{\mathrm{mid}}) - E_{\mathrm{def}}(S_i, C_i, b_i, b_{\mathrm{mid}})\bigr]
+  = (C_f - C_i)\,\delta^2.</code></pre>
+</li>
+<li><strong>Surface <code class="language-math math-inline">K_4</code> quartet closure vanishing and pre-lead vs.\ post-lead peel dichotomy.</strong> The envelope <code class="language-math math-inline">u(f) = 4 f(1 - f)</code> satisfies <code class="language-math math-inline">u(0) = u(1) = 0</code>, <code class="language-math math-inline">u(1 - f) = u(f)</code>, <code class="language-math math-inline">1 - u(f) = (1 - 2 f)^2</code>, and <code class="language-math math-inline">u(f') - u(f) = 4(f - f')(f + f' - 1)</code>. For <code class="language-math math-inline">0 \le f \le 1</code>, the bounds <code class="language-math math-inline">0 \le u(f) \le 1</code> hold; moreover, <code class="language-math math-inline">f' &#x3C; f</code> gives <code class="language-math math-inline">0 &#x3C; u(f') - u(f)</code> when <code class="language-math math-inline">1 &#x3C; f + f'</code> and <code class="language-math math-inline">u(f') - u(f) &#x3C; 0</code> when <code class="language-math math-inline">f + f' &#x3C; 1</code>.</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/surface-symmetry-skin-and-alpha-quartet.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/surface-symmetry-skin-and-alpha-quartet.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:surface-symmetry-skin-and-alpha-quartet</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Two-channel symmetry-skin isobaric steps, self-interaction-free Fock--Slater and neutron-skin balance, Strutinsky $k \in \{1, 2\}$ polynomial orthogonality, and four-body $K_4$ quartet peel laws</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/def-borromean-baryon</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-surface-symmetry-skin-and-alpha-quartet</dd>
+<dt>cites</dt><dd><ul><li>references/wigner1937</li><li>references/myers-swiatecki1969</li><li>references/danielewicz2003</li><li>references/nolen-schiffer1969</li><li>references/strutinsky1967</li><li>references/bardeen-cooper-schrieffer1957</li><li>references/mayer1949</li></ul></dd>
+<dt>tags</dt><dd><ul><li>nuclear-physics</li><li>symmetry-energy</li><li>neutron-skin</li><li>coulomb-exchange</li><li>strutinsky</li><li>alpha-decay</li><li>beta-decay</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.SurfaceSymmetrySkinAndAlphaQuartet.surface_symmetry_skin_and_alpha_quartet_package</dd>
+<dt>text</dt><dd>surface-symmetry-skin-and-alpha-quartet.md</dd>
+<dt>leanSource</dt><dd>surface-symmetry-skin-and-alpha-quartet.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

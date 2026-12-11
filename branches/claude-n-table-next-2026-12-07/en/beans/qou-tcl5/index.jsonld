@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tcl5",
+  "dcterms:title": "Spanning theorem: Jones normal forms are a basis of TL_n(δ) over any R; then blocks + Ext¹/HH² vanishing",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-27T21:05:00Z",
+  "dcterms:modified": "2026-11-29T10:23:23Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-tcl0/",
+    "dcterms:identifier": "qou-tcl0",
+    "dcterms:title": "Term completeness: block × rank × channel ledger for mass/binding/decay"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tcl5--tl-normal-forms-basis-over-any-ring.md"
+  },
+  "dcterms:description": "Owner (Carl, 2026-11-27, thread \"Prove when mass and binding terms are complete\"):\npicked \"Spanning theorem in Lean\" and \"A and B\" (also Ext¹ / HH² vanishing), and\n\"we need to show we have a basis set over any R\".\n\n## State of the corpus (measured on main 58947a16b)\n\nProved, any commutative ring: normal forms span (`TemperleyLiebNormalFormSpanning.span_range_elt_eq_top`),\n`card NormalIdx m = catalan (m+1)` (`TemperleyLiebNormalIdxCatalan`), `Σ ballot² = catalan`\n(`BallotNumbers.ballot_sq_sum_catalan`), trace nondegenerate iff `[k] ≠ 0`, `3 ≤ k ≤ n+2`\n(`TemperleyLiebMarkovNondegenerate.nondegenerate_iff`), Wedderburn at n = 2, 3.\nOPEN, named in `TemperleyLiebNormalFormSpanning` §\"What is NOT proved\": linear independence\nof the normal forms for general n.\n\n## Route\n\n1. Independence at δ = 2 over ℚ via the q = 1 spin chain `e = |s⟩⟨s|`, `s = |01⟩ − |10⟩`\n   on `(ℚ²)^{⊗N}`. Measured (exact integer arithmetic, scratch probe): for N ≤ 7 the images\n   of all Catalan(N) normal forms are independent, and their lexicographically least nonzero\n   entries `(out, in)` are pairwise distinct with value ±1 (echelon ⇒ independent).\n   The pivot words read as parenthesis words (0 = \"(\", 1 = \")\") recover the diagram.\n2. Lift to `ℤ[δ]` by the (δ − 2)-adic specialisation argument, then to any R by base change\n   of the presentation (`RingQuot` of the free algebra commutes with `R ⊗ –`).\n3. With every `[k]` (k ≤ n+1) a unit: Wedderburn blocks of sizes `ballot(n,k)`, and Ext¹ = 0 /\n   HH² = 0. Note: trace nondegeneracy alone does NOT give semisimplicity (`K[x]/(x²)` has a\n   nondegenerate trace) — use the JW projectors + the dimension count from 1–2.\n\n## 2026-11-27 update\n\n- Step 1 merged: #9700, `HeckeTemperleyLieb/TemperleyLiebSpinChainTwo.lean` (spinRep, TL(2) over any R).\n- Owner choice (via coordinator): use the O_q(SU(2)) PBW basis (#9731,\n  `CompactQuantumMetrics/OqSU2PBW.lean`, basis over any commutative R with q a unit) for\n  the rank-side dimension counts. Plan: the degree-≤N part of O_q(SU(2)) has rank\n  Σ_{2T≤N} (2T+1)², i.e. the matrix-coefficient count behind `multiplet_rank_count`,\n  now as a basis statement over any R rather than a sum identity. The TL pivot lemma\n  covers the block side.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

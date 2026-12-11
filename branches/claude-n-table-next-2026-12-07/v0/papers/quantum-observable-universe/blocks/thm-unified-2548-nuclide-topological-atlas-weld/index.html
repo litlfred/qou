@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:unified-2548-nuclide-topological-atlas-weld</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-unified-2548-nuclide-topological-atlas-weld",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:unified-2548-nuclide-topological-atlas-weld",
+  "kind": "theorem",
+  "title": "Exhaustive three-regime simplicial interior-cell partition, unique $(0s)^4$ $K_4$ Pauli closure, cross-boundary light-cluster $Q_\\alpha$ dispatch, ${}^8\\mathrm{Be} / A = 5$ resonance signs, and isobaric $Q_{\\beta^-}$ regime conservation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-alpha-cluster-dumbbell-and-halo-geometry",
+    "papers/quantum-observable-universe/blocks/prop-simplicial-jm4-topological-regime-boundary",
+    "papers/quantum-observable-universe/blocks/thm-droplet-isobaric-and-davies-nix-slope-laws",
+    "papers/quantum-observable-universe/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb",
+    "papers/quantum-observable-universe/blocks/prop-cottingham-np-split",
+    "papers/quantum-observable-universe/blocks/prop-tritium-qvalue-symbolic"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-unified-2548-nuclide-topological-atlas-weld"
+  ],
+  "cites": [
+    "references/wigner1937",
+    "references/ikeda-takigawa-horiuchi1968",
+    "references/saito1969",
+    "references/murphy1992",
+    "references/cottingham1963"
+  ],
+  "tags": [
+    "simplicial-homology",
+    "nuclear-binding",
+    "alpha-clustering",
+    "alpha-decay",
+    "beta-decay",
+    "beryllium-8",
+    "tritium",
+    "wigner-su4"
+  ],
+  "leanRef": "qou:QOU.Nuclear.UnifiedTopologicalAtlasWeld.unified_topological_atlas_weld_package",
+  "text": "unified-2548-nuclide-topological-atlas-weld.md",
+  "leanSource": "unified-2548-nuclide-topological-atlas-weld.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-unified-2548-nuclide-topological-atlas-weld/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:unified-2548-nuclide-topological-atlas-weld</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-unified-2548-nuclide-topological-atlas-weld</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:unified-2548-nuclide-topological-atlas-weld">en/quantum-observable-universe/#thm:unified-2548-nuclide-topological-atlas-weld</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem</span> <strong>Exhaustive three-regime simplicial interior-cell partition, unique <code class="language-math math-inline">(0s)^4</code> <code class="language-math math-inline">K_4</code> Pauli closure, cross-boundary light-cluster <code class="language-math math-inline">Q_\alpha</code> dispatch, <code class="language-math math-inline">{}^8\mathrm{Be} / A = 5</code> resonance signs, and isobaric <code class="language-math math-inline">Q_{\beta^-}</code> regime conservation.</strong> Let <code class="language-math math-inline">R</code> be a strict linearly ordered commutative ring, let <code class="language-math math-inline">B_{\mathrm{sub}}, B_{K_4}, B_{\mathrm{multi}} : \mathbb{N} \to \mathbb{N} \to R</code> and <code class="language-math math-inline">B_e : \mathbb{N} \to R</code> be arbitrary maps, let <code class="language-math math-inline">Z_a, N_a \in \mathbb{N}</code> satisfy <code class="language-math math-inline">2 \le Z_a</code>, <code class="language-math math-inline">2 \le N_a</code>, and <code class="language-math math-inline">6 \le Z_a + N_a</code>, let <code class="language-math math-inline">B_{{}^4\mathrm{He}}, V_{\mathrm{coul}}, B_{{}^8\mathrm{Be}}, \Delta B_{\mathrm{val}}, \Delta E_{\mathrm{Pauli}} \in R</code> satisfy <code class="language-math math-inline">0 &#x3C; B_{{}^4\mathrm{He}}</code>, <code class="language-math math-inline">0 &#x3C; V_{\mathrm{coul}} &#x3C; 2 B_{{}^4\mathrm{He}}</code>, and <code class="language-math math-inline">B_{{}^8\mathrm{Be}} = 2 B_{{}^4\mathrm{He}} - V_{\mathrm{coul}}</code>, and let <code class="language-math math-inline">Q_n, B_{{}^3\mathrm{H}}, \Delta E_C \in R</code> and <code class="language-math math-inline">Z_b, N_b \in \mathbb{N}</code> satisfy <code class="language-math math-inline">1 \le Z_b</code>, <code class="language-math math-inline">1 \le N_b</code>, <code class="language-math math-inline">3 \le Z_b + N_b</code>, <code class="language-math math-inline">B_{\mathrm{sub}}(1, 2) = B_{{}^3\mathrm{H}}</code>, <code class="language-math math-inline">B_{\mathrm{sub}}(2, 1) = B_{{}^3\mathrm{H}} - \Delta E_C</code>, and <code class="language-math math-inline">\Delta E_C &#x3C; Q_n + (B_e(2) - B_e(1))</code> (<a href="../../../../../en/quantum-observable-universe/#prop:simplicial-jm4-topological-regime-boundary">simplicial <code class="language-math math-inline">K_4</code> cavity and four-row Jucys--Murphy regime-boundary proposition</a>, <a href="../../../../../en/quantum-observable-universe/#prop:alpha-cluster-dumbbell-and-halo-geometry">few-body <code class="language-math math-inline">\alpha</code>-cluster and halo geometry proposition</a>):</p>
+<ol>
+<li>
+<p><em>Exhaustive three-regime simplicial interior-cell partition of <code class="language-math math-inline">A \ge 2</code> and unique <code class="language-math math-inline">(0s)^4</code> <code class="language-math math-inline">K_4</code> Pauli closure.</em> For <code class="language-math math-inline">Z, N \in \mathbb{N}</code> with mass number <code class="language-math math-inline">A := Z + N \ge 2</code>, let <code class="language-math math-inline">24 T(K_A) := A(A - 1)(A - 2)(A - 3)</code> denote twenty-four times the <code class="language-math math-inline">3</code>-simplex count of the complete <code class="language-math math-inline">A</code>-vertex skeleton <code class="language-math math-inline">K_A</code>, let <code class="language-math math-inline">S_{K_4}(A) := 24 T(K_A)\cdot \max(0,\, 24 T(K_A) - 24)</code> denote the cleared ordered tetrahedral-pair index, and define the interior-cell regime classifier <code class="language-math math-inline">\Psi : \mathbb{N} \times \mathbb{N} \to \{\mathsf{SubTet},\, \mathsf{SingleK4},\, \mathsf{MultiSimplex}\}</code> by assigning <code class="language-math math-inline">\mathsf{SubTet}</code> when <code class="language-math math-inline">24 T(K_A) = 0</code>, <code class="language-math math-inline">\mathsf{SingleK4}</code> when <code class="language-math math-inline">24 T(K_A) = 24</code>, and <code class="language-math math-inline">\mathsf{MultiSimplex}</code> otherwise <span class="cite" data-keys="ikeda-takigawa-horiuchi1968 wigner1937">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ikeda-takigawa-horiuchi1968/">Ikeda et al. 1968</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wigner1937/">Wigner 1937</a>]</span>. Then for every <code class="language-math math-inline">(Z, N)</code> with <code class="language-math math-inline">2 \le Z + N</code>:</p>
+<pre><code class="language-math math-display">  \Psi(Z, N) = \mathsf{SubTet} \iff Z + N \in \{2, 3\}, \qquad
+  \Psi(Z, N) = \mathsf{SingleK4} \iff Z + N = 4, \qquad
+  \Psi(Z, N) = \mathsf{MultiSimplex} \iff 5 \le Z + N,</code></pre>
+<p>together with <code class="language-math math-inline">S_{K_4}(4) = 0</code> (a single interior <code class="language-math math-inline">3</code>-cell with zero shared inter-tetrahedral faces) and, whenever <code class="language-math math-inline">Z + N = 4</code>, the <code class="language-math math-inline">(0s)^4</code> Kramers spin-quartet uniqueness equivalence <code class="language-math math-inline">(Z \le 2 \land N \le 2) \iff (Z = 2 \land N = 2)</code>.</p>
+</li>
+<li>
+<p><em>Cross-boundary light-cluster <code class="language-math math-inline">Q_\alpha</code> well-typedness and regime dispatch.</em> Define the unified piecewise binding map <code class="language-math math-inline">B_{\mathrm{uni}}(Z, N) \in R</code> equal to <code class="language-math math-inline">B_{\mathrm{sub}}(Z, N)</code> on <code class="language-math math-inline">\mathsf{SubTet}</code>, <code class="language-math math-inline">B_{K_4}(Z, N)</code> on <code class="language-math math-inline">\mathsf{SingleK4}</code>, and <code class="language-math math-inline">B_{\mathrm{multi}}(Z, N)</code> on <code class="language-math math-inline">\mathsf{MultiSimplex}</code>, and define the internal four-nucleon <code class="language-math math-inline">\alpha</code>-release operator <code class="language-math math-inline">Q_\alpha^{\mathrm{uni}}(B; Z, N) := B(Z - 2, N - 2) + B(2, 2) - B(Z, N) \in R</code> (<a href="../../../../../en/quantum-observable-universe/#thm:radial-star-self-consistent-qalpha-and-prolate-wkb">self-consistent radial-star <code class="language-math math-inline">Q_\alpha^\star</code> and prolate WKB theorem</a>). Then <code class="language-math math-inline">2 \le (Z_a - 2) + (N_a - 2)</code> and <code class="language-math math-inline">((Z_a - 2) + (N_a - 2)) + 4 = Z_a + N_a</code>, so daughter coordinates remain inside <code class="language-math math-inline">A \ge 2</code>, and <code class="language-math math-inline">Q_\alpha^{\mathrm{uni}}(B_{\mathrm{uni}}; \cdot, \cdot)</code> dispatches cleanly across the light-cluster peel boundary:</p>
+<pre><code class="language-math math-display">\begin{aligned}
+  Z_a + N_a \in \{6, 7\} &#x26;\implies Q_\alpha^{\mathrm{uni}}(B_{\mathrm{uni}}; Z_a, N_a) = B_{\mathrm{sub}}(Z_a - 2, N_a - 2) + B_{K_4}(2, 2) - B_{\mathrm{multi}}(Z_a, N_a), \\
+  Q_\alpha^{\mathrm{uni}}(B_{\mathrm{uni}}; 4, 4) &#x26;= 2 B_{K_4}(2, 2) - B_{\mathrm{multi}}(4, 4), \\
+  9 \le Z_a + N_a &#x26;\implies Q_\alpha^{\mathrm{uni}}(B_{\mathrm{uni}}; Z_a, N_a) = B_{\mathrm{multi}}(Z_a - 2, N_a - 2) + B_{K_4}(2, 2) - B_{\mathrm{multi}}(Z_a, N_a).
+\end{aligned}</code></pre>
+</li>
+<li>
+<p><em><code class="language-math math-inline">{}^8\mathrm{Be} \to {}^4\mathrm{He} + {}^4\mathrm{He}</code> unbound resonance sign and <code class="language-math math-inline">A = 5</code> single-nucleon drip-line instability criterion.</em> Under the zero-hinge touching-two-tetrahedra balance <code class="language-math math-inline">B_{{}^8\mathrm{Be}} = 2 B_{{}^4\mathrm{He}} - V_{\mathrm{coul}}</code> with <code class="language-math math-inline">0 &#x3C; V_{\mathrm{coul}} &#x3C; 2 B_{{}^4\mathrm{He}}</code> <span class="cite" data-keys="ikeda-takigawa-horiuchi1968 saito1969">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ikeda-takigawa-horiuchi1968/">Ikeda et al. 1968</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/saito1969/">Saito 1969</a>]</span>, both <code class="language-math math-inline">{}^4\mathrm{He}</code> and <code class="language-math math-inline">{}^8\mathrm{Be}</code> have strictly positive total binding while two-cluster breakup is strictly exothermic, and adding one <code class="language-math math-inline">0p</code>-shell nucleon of attraction <code class="language-math math-inline">\Delta B_{\mathrm{val}}</code> and Pauli promotion cost <code class="language-math math-inline">\Delta E_{\mathrm{Pauli}}</code> yields negative single-nucleon separation energy if and only if Pauli promotion exceeds valence attraction:</p>
+<pre><code class="language-math math-display">  0 &#x3C; B_{{}^4\mathrm{He}}, \qquad
+  0 &#x3C; B_{{}^8\mathrm{Be}}, \qquad
+  2 B_{{}^4\mathrm{He}} - B_{{}^8\mathrm{Be}} = V_{\mathrm{coul}} > 0, \qquad
+  \bigl((B_{{}^4\mathrm{He}} + \Delta B_{\mathrm{val}} - \Delta E_{\mathrm{Pauli}}) - B_{{}^4\mathrm{He}} &#x3C; 0 \iff \Delta B_{\mathrm{val}} &#x3C; \Delta E_{\mathrm{Pauli}}\bigr).</code></pre>
+</li>
+<li>
+<p><em>Isobaric <code class="language-math math-inline">Q_{\beta^-}</code> regime conservation across all <code class="language-math math-inline">A \ge 3</code> and <code class="language-math math-inline">{}^3\mathrm{H} \to {}^3\mathrm{He}</code> mirror exothermicity.</em> Define the neutral-atom <code class="language-math math-inline">\beta^-</code> release operator <code class="language-math math-inline">Q_{\beta^-}^{\mathrm{uni}}(Q_n, B, B_e; Z, N) := Q_n + (B(Z + 1, N - 1) - B(Z, N)) + (B_e(Z + 1) - B_e(Z)) \in R</code> (<a href="../../../../../en/quantum-observable-universe/#prop:cottingham-np-split">Euclidean Cottingham neutron--proton splitting proposition</a>, <a href="../../../../../en/quantum-observable-universe/#prop:tritium-qvalue-symbolic">symbolic tritium <code class="language-math math-inline">\beta</code>-decay proposition</a>) <span class="cite" data-keys="cottingham1963">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/cottingham1963/">Cottingham 1963</a>]</span>. Along every <code class="language-math math-inline">\beta^-</code> transition <code class="language-math math-inline">(Z_b, N_b) \to (Z_b + 1, N_b - 1)</code> with <code class="language-math math-inline">1 \le Z_b</code>, <code class="language-math math-inline">1 \le N_b</code>, and <code class="language-math math-inline">3 \le Z_b + N_b</code>, mass number and both topological classifiers <code class="language-math math-inline">\Psi</code> and <code class="language-math math-inline">\Phi</code> are conserved identically, while the <code class="language-math math-inline">A = 3</code> mirror transition <code class="language-math math-inline">(1, 2) \to (2, 1)</code> evaluates entirely inside <code class="language-math math-inline">\mathsf{SubTet}</code> and is strictly exothermic:</p>
+<pre><code class="language-math math-display">  (Z_b + 1) + (N_b - 1) = Z_b + N_b, \qquad
+  \Psi(Z_b + 1, N_b - 1) = \Psi(Z_b, N_b), \qquad
+  \Phi(Z_b + 1, N_b - 1) = \Phi(Z_b, N_b),</code></pre>
+<pre><code class="language-math math-display">  Q_{\beta^-}^{\mathrm{uni}}(Q_n, B_{\mathrm{uni}}, B_e; 1, 2) = Q_n - \Delta E_C + (B_e(2) - B_e(1)) > 0.</code></pre>
+</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/unified-2548-nuclide-topological-atlas-weld.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/unified-2548-nuclide-topological-atlas-weld.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:unified-2548-nuclide-topological-atlas-weld</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Exhaustive three-regime simplicial interior-cell partition, unique $(0s)^4$ $K_4$ Pauli closure, cross-boundary light-cluster $Q_\alpha$ dispatch, ${}^8\mathrm{Be} / A = 5$ resonance signs, and isobaric $Q_{\beta^-}$ regime conservation</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-alpha-cluster-dumbbell-and-halo-geometry</li><li>papers/quantum-observable-universe/blocks/prop-simplicial-jm4-topological-regime-boundary</li><li>papers/quantum-observable-universe/blocks/thm-droplet-isobaric-and-davies-nix-slope-laws</li><li>papers/quantum-observable-universe/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb</li><li>papers/quantum-observable-universe/blocks/prop-cottingham-np-split</li><li>papers/quantum-observable-universe/blocks/prop-tritium-qvalue-symbolic</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-unified-2548-nuclide-topological-atlas-weld</dd>
+<dt>cites</dt><dd><ul><li>references/wigner1937</li><li>references/ikeda-takigawa-horiuchi1968</li><li>references/saito1969</li><li>references/murphy1992</li><li>references/cottingham1963</li></ul></dd>
+<dt>tags</dt><dd><ul><li>simplicial-homology</li><li>nuclear-binding</li><li>alpha-clustering</li><li>alpha-decay</li><li>beta-decay</li><li>beryllium-8</li><li>tritium</li><li>wigner-su4</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.UnifiedTopologicalAtlasWeld.unified_topological_atlas_weld_package</dd>
+<dt>text</dt><dd>unified-2548-nuclide-topological-atlas-weld.md</dd>
+<dt>leanSource</dt><dd>unified-2548-nuclide-topological-atlas-weld.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:borromean-word-minimal</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-borromean-word-minimal",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:borromean-word-minimal",
+  "kind": "theorem",
+  "title": "The Borromean word is the shortest non-trivial pure zero-linking three-braid",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-f-bor-borromean-observable"
+  ],
+  "tags": [
+    "borromean",
+    "brunnian",
+    "braid-word",
+    "lean-proved"
+  ],
+  "leanRef": "qou:QOU.Mass.BorromeanWordForcing.minimal_pure_zeroLinking",
+  "text": "borromean-word-minimal.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-borromean-word-minimal/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:borromean-word-minimal</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-borromean-word-minimal</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:borromean-word-minimal">en/quantum-observable-universe/#thm:borromean-word-minimal</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem</span> <strong>The Borromean word is the shortest non-trivial pure zero-linking three-braid.</strong> <em>Let <code class="language-math math-inline">\beta_{\mathrm{Bor}} = (\sigma_0\sigma_1^{-1})^3 \in B_3</code>. Call a word in
+<code class="language-math math-inline">\sigma_0^{\pm 1}, \sigma_1^{\pm 1}</code> pure zero-linking if its permutation is the
+identity and each of its three pairwise linking numbers is <code class="language-math math-inline">0</code>. Among freely reduced
+pure zero-linking words:</em></p>
+<ol>
+<li><em>every word of length at most <code class="language-math math-inline">5</code> is empty;</em></li>
+<li><em>every word of length <code class="language-math math-inline">6</code> is either the identity of <code class="language-math math-inline">B_3</code> or conjugate in <code class="language-math math-inline">B_3</code> to
+<code class="language-math math-inline">\beta_{\mathrm{Bor}}</code>;</em></li>
+<li><em><code class="language-math math-inline">\beta_{\mathrm{Bor}} \neq 1</code> in <code class="language-math math-inline">B_3</code>.</em></li>
+</ol>
+<p><em>Proof.</em> The two conditions are strong together. A trivial permutation means each pair of strands crosses an even number of times, and zero linking means those crossings cancel in sign. A non-trivial word therefore needs several cancelling crossings on each pair, and the question is how short it can be. Only finitely many reduced words have a given length, so this can be settled by listing them, and the list shows why the answer is what it is: at length <code class="language-math math-inline">6</code> every candidate is either a disguised identity or the Borromean word. Items 1 and 2 are a finite check over all reduced words of length at most <code class="language-math math-inline">6</code>. At
+length <code class="language-math math-inline">6</code> there are <code class="language-math math-inline">16</code> such words. Four of them are <code class="language-math math-inline">\beta_{\mathrm{Bor}}</code>, its
+cyclic rotation, its mirror and the mirror's rotation; these are conjugate, because
+exchanging <code class="language-math math-inline">\sigma_0 \leftrightarrow \sigma_1</code> is conjugation by
+<code class="language-math math-inline">\Delta = \sigma_0\sigma_1\sigma_0</code>. The other twelve are rotations of
+<code class="language-math math-inline">\Delta\,\Delta'^{-1}</code> with <code class="language-math math-inline">\Delta' = \sigma_1\sigma_0\sigma_1</code>, which is the identity
+by the braid relation. For item 3, the Burau representation at <code class="language-math math-inline">t = -1</code> sends
+<code class="language-math math-inline">\beta_{\mathrm{Bor}}</code> to the matrix with rows <code class="language-math math-inline">(13, 8)</code> and <code class="language-math math-inline">(8, 5)</code>. This is not the identity matrix, and a representation sends the identity braid to the identity, so <code class="language-math math-inline">\beta_{\mathrm{Bor}} \neq 1</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/borromean-word-minimal.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/borromean-word-minimal.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:borromean-word-minimal</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>The Borromean word is the shortest non-trivial pure zero-linking three-braid</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-f-bor-borromean-observable</dd>
+<dt>tags</dt><dd><ul><li>borromean</li><li>brunnian</li><li>braid-word</li><li>lean-proved</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Mass.BorromeanWordForcing.minimal_pure_zeroLinking</dd>
+<dt>text</dt><dd>borromean-word-minimal.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

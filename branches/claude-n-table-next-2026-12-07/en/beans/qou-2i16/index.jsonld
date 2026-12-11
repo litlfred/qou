@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-2i16",
+  "dcterms:title": "Cite 1906.12122v2.pdf at rem:feynman-qou-comparison",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:35:53Z",
+  "dcterms:modified": "2026-11-15T14:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-19m0/",
+    "dcterms:identifier": "qou-19m0",
+    "dcterms:title": "Cite queue (P5.EXPO)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2i16--cite-190612122v2pdf-at-remfeynman-qou-comparison.md"
+  },
+  "dcterms:description": "rem:feynman-qou-comparison contrasts the folio's zero-fitted-parameter formula with the five-coefficient SEMF; a modern EFT benchmark belongs in that comparison, and its absence is the kind of gap a referee flags first.\n\n**From the source**\n- Abstract — The nuclear landscape is organised as a sequence of effective field theories (Chiral, Pionless, Halo/Cluster) connected to the Standard Model by symmetries and lattice QCD, each with its own scales and range of applicability in energy and nucleon number.\n  Use here: Gives the comparison blocks a modern benchmark rather than only the semi-empirical mass formula and the shell model, and states the applicability ranges against which the folio's light-nuclei-only reach should be positioned.\n\nSource: `library/arxiv-1906.12122v2/1906.12122v2.pdf` — no `references.ts` entry yet\nRelevance: **supporting** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\nSTALE LINE 2026-08-21 (bean qou-kqbk, PR #5384). The body above says 'no `references.ts` entry yet'. There is one:\n\n  library/arxiv-1906.12122v2/  ->  [hammer2019]\n  Nuclear effective field theory: status and perspectives\n\nThe library registration backlog is drained to zero. NOT closing this bean — the entry existing is necessary for the task in the title and not sufficient. Use [hammer2019] as the citation key when you do it.\n\nDONE 2026-11-15 on branch claude/exposition-cite-queue-2026-11-15 (thread \"Polish the paper's exposition\"). Citation added with a locator checked against the held library text; wording scoped to what the source proves."
+}

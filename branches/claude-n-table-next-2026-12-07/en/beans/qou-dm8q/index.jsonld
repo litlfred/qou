@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dm8q",
+  "dcterms:title": "EPIC: N = 3: derive the flavour fundamental's dimension",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-04T15:55:00Z",
+  "dcterms:modified": "2026-12-04T15:55:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dm8q--epic-n-3-derive-the-flavour-fundamental-s-dimensio.md"
+  },
+  "dcterms:description": "Open item from the SM / eightfold-way hub thread \"Run the stability epic on SM and 8-fold gaps\" (Carl, 2026-12-04: \"make sure each is epic under milestone and siblings attacking\").\n\n**Owner thread:** S1 Derive eightfold flavour SU(3) and GMO.\n\nDerive N = 3 instead of postulating it. Routes: docs/coordination/eightfold-n3-surface.md, qou-8pl3, atomicity chain qou-atsd T2–T6 (T2 wired in PR #11307, conditional on hEmbed, hRankSp). Name the cheapest premise and discharge it in Lean.\n\n**Related beans:** qou-8pl3, qou-atsd-t2, qou-atsd-t3, qou-atsd-t4.\n\nRules: no empirical values in formal proofs; no fitting; literature first; axiom / core-definition / master-parameter changes need Carl's own tap. Cross-front map: project file stability-sm-8fold-2026-12-04/gap-map.md."
+}

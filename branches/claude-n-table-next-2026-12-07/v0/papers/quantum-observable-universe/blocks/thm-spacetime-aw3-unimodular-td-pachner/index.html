@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:spacetime-aw3-unimodular-td-pachner</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-spacetime-aw3-unimodular-td-pachner",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:spacetime-aw3-unimodular-td-pachner",
+  "kind": "theorem",
+  "title": "Askey--Wilson $q$-Heun accessory bijection on $(2, 1)$ kite heads, unimodular $T_d$ cometric cancellation of linear anisotropy drift, and the shaped $2 \\leftrightarrow 3$ Pachner Regge cocycle",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-reeb",
+    "papers/quantum-observable-universe/blocks/def-categorical-q-reeb-flow",
+    "papers/quantum-observable-universe/blocks/thm-reeb-hodge-continuum-maxwell-limit",
+    "papers/quantum-observable-universe/blocks/prop-q-cell-fcc-deficit-closed-form",
+    "papers/quantum-observable-universe/blocks/prop-huygens-q-geodesic-caustic-and-belt-folding"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-spacetime-aw3-unimodular-td-pachner"
+  ],
+  "cites": [
+    "references/zhedanov1991",
+    "references/takemura2018",
+    "references/baseilhac-tsujimoto-vinet-zhedanov2019",
+    "references/kashaev-luo-vartanov2016",
+    "references/pachner1991",
+    "references/regge1961",
+    "references/bring1786"
+  ],
+  "tags": [
+    "askey-wilson-algebra",
+    "q-heun-equation",
+    "temperley-lieb",
+    "reeb-metric",
+    "tetrahedral-homogenization",
+    "pachner-moves",
+    "regge-calculus"
+  ],
+  "leanRef": "qou:QOU.Spacetime.OpenInterfaceClosures.spacetime_open_interface_closures_package",
+  "text": "spacetime-aw3-unimodular-td-pachner.md",
+  "leanSource": "spacetime-aw3-unimodular-td-pachner.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-spacetime-aw3-unimodular-td-pachner/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:spacetime-aw3-unimodular-td-pachner</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-spacetime-aw3-unimodular-td-pachner</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:spacetime-aw3-unimodular-td-pachner">en/quantum-observable-universe/#thm:spacetime-aw3-unimodular-td-pachner</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem II.2.23</span> <strong>Askey--Wilson <code class="language-math math-inline">q</code>-Heun accessory bijection on <code class="language-math math-inline">(2, 1)</code> kite heads, unimodular <code class="language-math math-inline">T_d</code> cometric cancellation of linear anisotropy drift, and the shaped <code class="language-math math-inline">2 \leftrightarrow 3</code> Pachner Regge cocycle.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring, and let <code class="language-math math-inline">q, q^{-1} \in R</code> satisfy <code class="language-math math-inline">q\,q^{-1} = 1</code> with quantum-two parameter <code class="language-math math-inline">\delta := q + q^{-1}</code>. Denote by <code class="language-math math-inline">\mathrm{Mat}_2(R)</code> the four-coordinate associative <code class="language-math math-inline">R</code>-algebra of <code class="language-math math-inline">2 \times 2</code> arrays over <code class="language-math math-inline">R</code> with trace <code class="language-math math-inline">\operatorname{Tr}\bigl(\begin{smallmatrix} a &#x26; b \\ c &#x26; d \end{smallmatrix}\bigr) := a + d</code> and identity <code class="language-math math-inline">I := \bigl(\begin{smallmatrix} 1 &#x26; 0 \\ 0 &#x26; 1 \end{smallmatrix}\bigr)</code>.</p>
+<ol>
+<li>
+<p><em>Radical-free <code class="language-math math-inline">(2, 1)</code> representation of <code class="language-math math-inline">\mathrm{TL}_3(R, q)</code> and <code class="language-math math-inline">H_3(R, q)</code>, and Zhedanov <code class="language-math math-inline">\mathrm{AW}(3)</code> closure.</em> Define the elements</p>
+<pre><code class="language-math math-display">E_1 := \begin{pmatrix} -\delta &#x26; 1 \\ 0 &#x26; 0 \end{pmatrix}, \qquad
+E_2 := \begin{pmatrix} 0 &#x26; 0 \\ 1 &#x26; -\delta \end{pmatrix}, \qquad
+\sigma_1 := q I + E_1 = \begin{pmatrix} -q^{-1} &#x26; 1 \\ 0 &#x26; q \end{pmatrix}, \qquad
+\sigma_2 := q I + E_2 = \begin{pmatrix} q &#x26; 0 \\ 1 &#x26; -q^{-1} \end{pmatrix}</code></pre>
+<p>in <code class="language-math math-inline">\mathrm{Mat}_2(R)</code>. Without requiring <code class="language-math math-inline">q\,q^{-1} = 1</code>, the generators <code class="language-math math-inline">E_1, E_2</code> satisfy the Temperley--Lieb relations <code class="language-math math-inline">E_1^2 = -\delta E_1</code>, <code class="language-math math-inline">E_2^2 = -\delta E_2</code>, <code class="language-math math-inline">E_1 E_2 E_1 = E_1</code>, <code class="language-math math-inline">E_2 E_1 E_2 = E_2</code>, and <code class="language-math math-inline">\operatorname{Tr}(E_1 E_2) = 1</code>. Under <code class="language-math math-inline">q\,q^{-1} = 1</code>, the shifted elements <code class="language-math math-inline">\sigma_1, \sigma_2</code> satisfy the balanced Iwahori--Hecke skein relations <code class="language-math math-inline">\sigma_i^2 = (q - q^{-1})\sigma_i + I</code> (<code class="language-math math-inline">i = 1, 2</code>), the unit determinant laws <code class="language-math math-inline">\det(\sigma_1) = \det(\sigma_2) = -1</code>, and the Artin braid relation <code class="language-math math-inline">\sigma_1 \sigma_2 \sigma_1 = \sigma_2 \sigma_1 \sigma_2</code>. Setting <code class="language-math math-inline">K_1 := E_1</code>, <code class="language-math math-inline">K_2 := E_2</code>, and <code class="language-math math-inline">K_3 := q K_1 K_2 - q^{-1} K_2 K_1</code>, the Zhedanov <code class="language-math math-inline">q</code>-commutators [@zhedanov1991] close linearly onto <code class="language-math math-inline">\{K_1, K_2, I\}</code>:</p>
+<pre><code class="language-math math-display">q K_2 K_3 - q^{-1} K_3 K_2 = -\delta^2 K_1 - 2 K_2 - \delta(\delta^2 - 1) I, \qquad
+q K_3 K_1 - q^{-1} K_1 K_3 = -2 K_1 - \delta^2 K_2 - \delta(\delta^2 - 1) I.</code></pre>
+</li>
+<li>
+<p><em>Joukowski <code class="language-math math-inline">2 + 4 \to 4</code> bar-folding and Takemura <code class="language-math math-inline">q</code>-Heun accessory bijection.</em> Under the cleared Joukowski sum <code class="language-math math-inline">J(u, u') := u + u'</code>, every reciprocal pair <code class="language-math math-inline">(z_k, z_k^{-1})</code> satisfies <code class="language-math math-inline">J(z_k, z_k^{-1}) = J(z_k^{-1}, z_k)</code>, whereas the bar-fixed points <code class="language-math math-inline">(1, 1)</code> and <code class="language-math math-inline">(-1, -1)</code> satisfy <code class="language-math math-inline">J(1, 1) = 2</code>, <code class="language-math math-inline">J(-1, -1) = -2</code>, and <code class="language-math math-inline">J(1, 1) - J(-1, -1) = 4</code>, folding six reciprocal-symmetric branch points [@bring1786] onto four marked singularities. For any three-term degree-two multiplicative <code class="language-math math-inline">q</code>-Heun operator [@takemura2018]</p>
+<pre><code class="language-math math-display">\mathcal{H}_q(\beta_1)[f](z) := (\alpha_2 z^2 + \alpha_1 z + \alpha_0)\,f(q z) - (\beta_2 z^2 + \beta_1 z + \beta_0)\,f(z) + (\gamma_2 z^2 + \gamma_1 z + \gamma_0)\,f(q^{-1} z)</code></pre>
+<p>with flat accessory parameter <code class="language-math math-inline">\beta_1^{\mathrm{flat}} \in R</code>, coupling a <code class="language-math math-inline">(2, 1)</code> kite-head holonomy <code class="language-math math-inline">H_v = I + c_1 E_1 + c_2 E_2</code> (<code class="language-math math-inline">c_1, c_2 \in R</code>) via the Heun--Askey--Wilson trace pairing [@baseilhac-tsujimoto-vinet-zhedanov2019] <code class="language-math math-inline">\beta_1(H_v) := \beta_1^{\mathrm{flat}} + \operatorname{Tr}(E_1 H_v E_2) - \operatorname{Tr}(E_1 E_2)</code> leaves all eight boundary-exponent coefficients <code class="language-math math-inline">(\alpha_m, \beta_2, \beta_0, \gamma_m)</code> invariant and shifts the accessory parameter and operator evaluation by</p>
+<pre><code class="language-math math-display">\Delta\beta_1(c_1, c_2) := \beta_1(H_v) - \beta_1^{\mathrm{flat}} = -\delta\,(c_1 + c_2), \qquad
+\mathcal{H}_q\bigl(\beta_1(H_v)\bigr)[f](z) - \mathcal{H}_q\bigl(\beta_1^{\mathrm{flat}}\bigr)[f](z) = \delta\,(c_1 + c_2)\,z\,f(z).</code></pre>
+<p>Whenever <code class="language-math math-inline">\delta</code> admits a multiplicative inverse <code class="language-math math-inline">\delta^{-1} \in R</code> (<code class="language-math math-inline">\delta\,\delta^{-1} = 1</code>), the chiral slice <code class="language-math math-inline">c \mapsto \Delta\beta_1(c, 0) = -\delta c</code> is bijective with exact two-sided inverse <code class="language-math math-inline">\Delta\beta_1 \mapsto -\delta^{-1}\Delta\beta_1</code>.</p>
+</li>
+<li>
+<p><em>Unimodular <code class="language-math math-inline">T_d</code> cometric cancellation of first-order drift, Fefferman light-cone diagonalization, and root-free quantum stress.</em> Let <code class="language-math math-inline">\{v_a\}_{a=0}^3 \subset \mathbb{Z}^3</code> be the four vertices <code class="language-math math-inline">(1, 1, 1)</code>, <code class="language-math math-inline">(1, -1, -1)</code>, <code class="language-math math-inline">(-1, 1, -1)</code>, <code class="language-math math-inline">(-1, -1, 1)</code> of the regular tetrahedral <code class="language-math math-inline">K_4</code> star, and for <code class="language-math math-inline">u \in R</code> define the cleared second-order unimodular cometric jets <code class="language-math math-inline">g_\perp(u) := 9 - 6 u + 2 u^2</code> and <code class="language-math math-inline">g_\parallel(u) := 9 + 12 u + 8 u^2</code> (<a href="../../../../../en/quantum-observable-universe/#thm:reeb-hodge-continuum-maxwell-limit">Reeb--Hodge continuum limit</a>). For all <code class="language-math math-inline">i, j \in \{0, 1, 2\}</code>,</p>
+<pre><code class="language-math math-display">\sum_{a=0}^{3} \Bigl(3 g_\perp(u)\,\delta_{ij} + \bigl(g_\parallel(u) - g_\perp(u)\bigr)\,v_{a,i}\,v_{a,j}\Bigr) = (108 + 48 u^2)\,\delta_{ij}, \qquad 2 g_\perp(u) + g_\parallel(u) - 27 = 12 u^2,</code></pre>
+<p>cancelling the linear <code class="language-math math-inline">O(u)</code> term and all off-diagonal components identically (with exact determinant <code class="language-math math-inline">(q_{1/3}^{-2})^2\,q_{1/3}^4 = 1</code> whenever <code class="language-math math-inline">q_{1/3}\,q_{1/3}^{-1} = 1</code>), whereas the unnormalized cometric trace satisfies <code class="language-math math-inline">\bigl(2 + (1 + h)^2\bigr) - 3 = 2 h + h^2</code> for every <code class="language-math math-inline">h \in R</code>. Moreover, for any <code class="language-math math-inline">c_q, d\tau, dz' \in R</code>, the Fefferman light-cone factors <code class="language-math math-inline">dz_\parallel := dz' + q c_q\,d\tau</code> and <code class="language-math math-inline">2\,d\sigma := q^{-2} dz' - q^{-1} c_q\,d\tau</code> (<a href="../../../../../en/quantum-observable-universe/#def:categorical-reeb">categorical Reeb vector</a>; <a href="../../../../../en/quantum-observable-universe/#def:categorical-q-reeb-flow"><code class="language-math math-inline">q</code>-Reeb flow</a>) diagonalize identically to <code class="language-math math-inline">(dz_\parallel)(2\,d\sigma) = -c_q^2\,d\tau^2 + q^{-2}(dz')^2</code>, and for any <code class="language-math math-inline">\psi, \bar\psi, D\psi, D\bar\psi, D^2\psi, D^2\bar\psi \in R</code> with <code class="language-math math-inline">\rho := \bar\psi\psi</code>, <code class="language-math math-inline">D\rho := (D\bar\psi)\psi + \bar\psi(D\psi)</code>, <code class="language-math math-inline">D^2\rho := (D^2\bar\psi)\psi + 2(D\bar\psi)(D\psi) + \bar\psi(D^2\psi)</code>, <code class="language-math math-inline">\tilde J := \bar\psi(D\psi) - \psi(D\bar\psi)</code>, and <code class="language-math math-inline">\tilde T := -\bigl(\bar\psi(D^2\psi) + \psi(D^2\bar\psi) - 2(D\bar\psi)(D\psi)\bigr)</code>, the root-free quantum-stress separation <code class="language-math math-inline">\rho\,\tilde T + \tilde J^2 = (D\rho)^2 - \rho(D^2\rho)</code> holds identically.</p>
+</li>
+<li>
+<p><em>Kashaev--Luo--Vartanov shaped <code class="language-math math-inline">2 \leftrightarrow 3</code> bistellar Pachner dihedral cocycle and Regge defect law.</em> Consider a five-vertex triangular bipyramid with equatorial vertices <code class="language-math math-inline">\{1, 2, 3\}</code>, apices <code class="language-math math-inline">\{4, 5\}</code>, and ten edge lengths <code class="language-math math-inline">(\ell_{12}, \ell_{23}, \ell_{31}, \ell_{14}, \ell_{24}, \ell_{34}, \ell_{15}, \ell_{25}, \ell_{35}, \ell_{45}) \in R^{10}</code> [@pachner1991; @regge1961]. Given <code class="language-math math-inline">\pi_R, \varphi \in R</code> and two face-sharing shaped tetrahedra <code class="language-math math-inline">T_N = (a_N, b_N, c_N)</code> and <code class="language-math math-inline">T_S = (a_S, b_S, c_S)</code> satisfying <code class="language-math math-inline">a_N + b_N + c_N = \pi_R</code> and <code class="language-math math-inline">a_S + b_S + c_S = \pi_R</code> [@kashaev-luo-vartanov2016], define three axial edge-sharing tetrahedra around interior edge <code class="language-math math-inline">e_{45}</code> by</p>
+<pre><code class="language-math math-display">T_{12} := (a_N + a_S,\, b_N - \varphi,\, c_N - a_S + \varphi), \qquad
+T_{23} := (b_N + b_S,\, a_S - \varphi,\, c_S - b_N + \varphi), \qquad
+T_{31} := (c_N + c_S,\, a_N + b_N - c_S - \varphi,\, \varphi).</code></pre>
+<p>Then each <code class="language-math math-inline">T_k \in \{T_{12}, T_{23}, T_{31}\}</code> satisfies <code class="language-math math-inline">a_k + b_k + c_k = \pi_R</code>, all nine exterior boundary dihedral sums coincide between <code class="language-math math-inline">\{T_N, T_S\}</code> and <code class="language-math math-inline">\{T_{12}, T_{23}, T_{31}\}</code>, the interior axial dihedral sum satisfies <code class="language-math math-inline">a_{12} + a_{23} + a_{31} = 2\pi_R</code>, and the bipyramid Regge sums satisfy <code class="language-math math-inline">S_{\mathrm{Regge}}^{(3)}(\pi_R; T_{12}, T_{23}, T_{31}) = S_{\mathrm{Regge}}^{(2)}(T_N, T_S)</code>. More generally, for any five angle triples matching on all nine boundary edges without imposing <code class="language-math math-inline">a + b + c = \pi_R</code> (<a href="../../../../../en/quantum-observable-universe/#prop:q-cell-fcc-deficit-closed-form">closed-form FCC <code class="language-math math-inline">q</code>-cell deficit</a>; <a href="../../../../../en/quantum-observable-universe/#prop:huygens-q-geodesic-caustic-and-belt-folding">Huygens <code class="language-math math-inline">q</code>-geodesics and belt folding</a>), the Regge action jump isolates onto the single interior axial deficit:</p>
+<pre><code class="language-math math-display">S_{\mathrm{Regge}}^{(2)}(T_N, T_S) - S_{\mathrm{Regge}}^{(3)}(\pi_R; T_{12}, T_{23}, T_{31}) = \ell_{45}\,\bigl(2\pi_R - (a_{12} + a_{23} + a_{31})\bigr).</code></pre>
+</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-networks-and-entanglement/spacetime-aw3-unimodular-td-pachner.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-networks-and-entanglement/spacetime-aw3-unimodular-td-pachner.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:spacetime-aw3-unimodular-td-pachner</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Askey--Wilson $q$-Heun accessory bijection on $(2, 1)$ kite heads, unimodular $T_d$ cometric cancellation of linear anisotropy drift, and the shaped $2 \leftrightarrow 3$ Pachner Regge cocycle</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-reeb</li><li>papers/quantum-observable-universe/blocks/def-categorical-q-reeb-flow</li><li>papers/quantum-observable-universe/blocks/thm-reeb-hodge-continuum-maxwell-limit</li><li>papers/quantum-observable-universe/blocks/prop-q-cell-fcc-deficit-closed-form</li><li>papers/quantum-observable-universe/blocks/prop-huygens-q-geodesic-caustic-and-belt-folding</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-spacetime-aw3-unimodular-td-pachner</dd>
+<dt>cites</dt><dd><ul><li>references/zhedanov1991</li><li>references/takemura2018</li><li>references/baseilhac-tsujimoto-vinet-zhedanov2019</li><li>references/kashaev-luo-vartanov2016</li><li>references/pachner1991</li><li>references/regge1961</li><li>references/bring1786</li></ul></dd>
+<dt>tags</dt><dd><ul><li>askey-wilson-algebra</li><li>q-heun-equation</li><li>temperley-lieb</li><li>reeb-metric</li><li>tetrahedral-homogenization</li><li>pachner-moves</li><li>regge-calculus</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Spacetime.OpenInterfaceClosures.spacetime_open_interface_closures_package</dd>
+<dt>text</dt><dd>spacetime-aw3-unimodular-td-pachner.md</dd>
+<dt>leanSource</dt><dd>spacetime-aw3-unimodular-td-pachner.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

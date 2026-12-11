@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-mtower-pairing-telescope",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:mtower-pairing-telescope",
+  "kind": "proof",
+  "title": "Proof of the telescoping, locality and sign properties",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-mtower-pairing-telescope"
+  ],
+  "text": "mtower-pairing-telescope-proof.md",
+  "provenance": "authored"
+}

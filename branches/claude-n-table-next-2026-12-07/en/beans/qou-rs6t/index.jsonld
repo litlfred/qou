@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rs6t",
+  "dcterms:title": "Correction: survey §7g claimed no resurgent tower series in the corpus — the Hecke n-tower period is Gevrey-1/2 with a level-1/2 Borel singularity at 1/√2 (qou-hok7 open)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-06T06:45:50Z",
+  "dcterms:modified": "2026-09-06T06:47:18Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-2akx/",
+    "dcterms:identifier": "qou-2akx",
+    "dcterms:title": "Session: binding-gap groupoid / derived-category research survey (full tower)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rs6t--correction-survey-7g-claimed-no-resurgent-tower-se.md"
+  },
+  "dcterms:description": "2026-09-06: §7g resurgence paragraph replaced. What I asserted: no resurgent series in the corpus, and the Gevrey results cited to AlgebraicSubstrate/{KernelGrowthBound,DominationTowers,PolyhedralDomination}. What is true: the Hecke n-tower period a_D^(n)=S(n)/n is Gevrey-1/2 (QOU/Mass/BindingGevreyHalf.lean, sorry-free), level-1/2 Borel singularity at ξ=1/√2 real positive non-polar (2026-07-12 alien-calculus review §3), q-Gevrey ~q₀^{n²} at the pin, q-Borel radius ≈0.955, deuteron-wall resummation reopened qou-hok7. Also contaminated: PR #6903 body (merged, one sentence), issue #6902 thread (comment posted), and my chat answer of 2026-09-06 — all corrected by this note; the 2026-09-05 dialog-assessment doc was RIGHT and was contradicted by §7g. Measured by the corpus-grepper agent, six paths, 2026-09-06."
+}

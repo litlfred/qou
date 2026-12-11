@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:surface-symmetry-skin-and-alpha-quartet-comparison</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-surface-symmetry-skin-and-alpha-quartet-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:surface-symmetry-skin-and-alpha-quartet-comparison",
+  "kind": "remark",
+  "title": "Empirical comparison: seven-arm zero-fit ablation across $2{,}548$ bindings, $1{,}013$ $Q_{\\beta^-}$ transitions, $1{,}051$ $Q_\\alpha$ emitters, and $37$ $T = 1/2$ mirror doublets",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-surface-symmetry-skin-and-alpha-quartet",
+    "papers/quantum-observable-universe/blocks/conj-surface-symmetry-skin-and-alpha-quartet-hypothesis",
+    "papers/quantum-observable-universe/blocks/rem-alpha-decay-gamow-tunneling",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-surface-symmetry-skin-and-alpha-quartet",
+  "cites": [
+    "references/ame2020",
+    "references/myers-swiatecki1969",
+    "references/danielewicz2003",
+    "references/nolen-schiffer1969",
+    "references/strutinsky1967",
+    "references/froman1957"
+  ],
+  "tags": [
+    "nuclear-physics",
+    "symmetry-energy",
+    "nolen-schiffer",
+    "strutinsky",
+    "alpha-decay",
+    "beta-decay",
+    "benchmarks"
+  ],
+  "text": "surface-symmetry-skin-and-alpha-quartet-comparison.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-surface-symmetry-skin-and-alpha-quartet-comparison/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:surface-symmetry-skin-and-alpha-quartet-comparison</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-surface-symmetry-skin-and-alpha-quartet-comparison</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:surface-symmetry-skin-and-alpha-quartet-comparison">en/quantum-observable-universe/#rem:surface-symmetry-skin-and-alpha-quartet-comparison</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Empirical comparison: seven-arm zero-fit ablation across <code class="language-math math-inline">2{,}548</code> bindings, <code class="language-math math-inline">1{,}013</code> <code class="language-math math-inline">Q_{\beta^-}</code> transitions, <code class="language-math math-inline">1{,}051</code> <code class="language-math math-inline">Q_\alpha</code> emitters, and <code class="language-math math-inline">37</code> <code class="language-math math-inline">T = 1/2</code> mirror doublets.</strong> Evaluating <a href="../../../../../en/quantum-observable-universe/#thm:surface-symmetry-skin-and-alpha-quartet">the surface symmetry-skin and quartet theorem</a> and <a href="../../../../../en/quantum-observable-universe/#conj:surface-symmetry-skin-and-alpha-quartet-hypothesis">the nuclear-droplet and quartet realization hypotheses</a> at the proton-pinned <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">deformation parameter</a> <code class="language-math math-inline">q_0 \approx 1.10997858</code> fixes <code class="language-math math-inline">\kappa_{S/V}(q_0) \approx 2.027066</code>, <code class="language-math math-inline">c_{\mathrm{FS}} \approx 0.764204</code>, and <code class="language-math math-inline">3 w_{\mathrm{tet}}(q_0) \approx 10.179177\;\mathrm{MeV}</code> with zero fitted nuclear parameters. Seven unadjusted ablation arms test these mechanisms against AME2020 <span class="cite" data-keys="ame2020">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span> across <code class="language-math math-inline">2{,}548</code> bindings, <code class="language-math math-inline">1{,}013</code> <code class="language-math math-inline">Q_{\beta^-}</code> transitions, <code class="language-math math-inline">1{,}051</code> <code class="language-math math-inline">Q_\alpha</code> emitters (<code class="language-math math-inline">544</code> mid-mass <code class="language-math math-inline">150 \le A &#x3C; 210</code>, <code class="language-math math-inline">337</code> heavy <code class="language-math math-inline">A \ge 210</code>), six WKB half-lives <span class="cite" data-keys="froman1957">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/froman1957/">Fröman 1957</a>]</span>, and <code class="language-math math-inline">37</code> <code class="language-math math-inline">T = 1/2</code> mirror doublets:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Zero-fit ablation arm</th>
+<th align="right"><code class="language-math math-inline">2{,}548</code> <code class="language-math math-inline">B</code> med.\ (%)</th>
+<th align="right"><code class="language-math math-inline">1{,}013</code> <code class="language-math math-inline">Q_{\beta^-}</code> med.\ (%)</th>
+<th align="right"><code class="language-math math-inline">Q_{\beta^-}</code> <code class="language-math math-inline">17 \le A &#x3C; 60</code> bias (MeV)</th>
+<th align="right"><code class="language-math math-inline">1{,}051</code> <code class="language-math math-inline">Q_\alpha</code> med.\ (%)</th>
+<th align="right"><code class="language-math math-inline">544</code> mid-<code class="language-math math-inline">A</code> <code class="language-math math-inline">Q_\alpha</code> med.\ (%)</th>
+<th align="right"><code class="language-math math-inline">337</code> <code class="language-math math-inline">A \ge 210</code> <code class="language-math math-inline">Q_\alpha</code> med.\ (%)</th>
+<th align="right"><code class="language-math math-inline">6</code>-emitter WKB (dex)</th>
+<th align="right"><code class="language-math math-inline">37</code> mirror med.\ <code class="language-math math-inline">\vert \Delta\vert </code> (MeV)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Unified topological baseline</td>
+<td align="right"><code class="language-math math-inline">0.5604</code></td>
+<td align="right"><code class="language-math math-inline">9.7454</code></td>
+<td align="right"><code class="language-math math-inline">+0.3581</code></td>
+<td align="right"><code class="language-math math-inline">18.7701</code></td>
+<td align="right"><code class="language-math math-inline">24.9571</code></td>
+<td align="right"><code class="language-math math-inline">8.7475</code></td>
+<td align="right"><code class="language-math math-inline">1.9781</code></td>
+<td align="right"><code class="language-math math-inline">0.6029</code></td>
+</tr>
+<tr>
+<td align="left">Kinetic Wigner scrub (M1a)</td>
+<td align="right"><code class="language-math math-inline">0.8631</code></td>
+<td align="right"><code class="language-math math-inline">12.4293</code></td>
+<td align="right"><code class="language-math math-inline">-0.5288</code></td>
+<td align="right"><code class="language-math math-inline">18.0519</code></td>
+<td align="right"><code class="language-math math-inline">23.9658</code></td>
+<td align="right"><code class="language-math math-inline">9.1426</code></td>
+<td align="right"><code class="language-math math-inline">1.9443</code></td>
+<td align="right"><code class="language-math math-inline">0.6029</code></td>
+</tr>
+<tr>
+<td align="left">M1a + Fock--Slater &#x26; skin (M2)</td>
+<td align="right"><code class="language-math math-inline">1.7228</code></td>
+<td align="right"><code class="language-math math-inline">12.7436</code></td>
+<td align="right"><code class="language-math math-inline">-0.0287</code></td>
+<td align="right"><code class="language-math math-inline">24.1224</code></td>
+<td align="right"><code class="language-math math-inline">31.5554</code></td>
+<td align="right"><code class="language-math math-inline">7.4764</code></td>
+<td align="right"><code class="language-math math-inline">1.1569</code></td>
+<td align="right"><code class="language-math math-inline">1.3079</code></td>
+</tr>
+<tr>
+<td align="left">Unscreened kinetic (M1b) + M2</td>
+<td align="right"><code class="language-math math-inline">1.7524</code></td>
+<td align="right"><code class="language-math math-inline">10.8966</code></td>
+<td align="right"><code class="language-math math-inline">+0.4330</code></td>
+<td align="right"><code class="language-math math-inline">24.0601</code></td>
+<td align="right"><code class="language-math math-inline">31.8563</code></td>
+<td align="right"><code class="language-math math-inline">7.7198</code></td>
+<td align="right"><code class="language-math math-inline">1.3367</code></td>
+<td align="right"><code class="language-math math-inline">1.3079</code></td>
+</tr>
+<tr>
+<td align="left">Strutinsky <code class="language-math math-inline">k^2 = 4</code> table + <code class="language-math math-inline">K_4</code> quartet (M3a + M4)</td>
+<td align="right"><code class="language-math math-inline">0.7538</code></td>
+<td align="right"><code class="language-math math-inline">10.3711</code></td>
+<td align="right"><code class="language-math math-inline">+0.2200</code></td>
+<td align="right"><code class="language-math math-inline">15.5912</code></td>
+<td align="right"><code class="language-math math-inline">19.4510</code></td>
+<td align="right"><code class="language-math math-inline">9.6832</code></td>
+<td align="right"><code class="language-math math-inline">2.2096</code></td>
+<td align="right"><code class="language-math math-inline">0.6029</code></td>
+</tr>
+<tr>
+<td align="left">M1a + M2 + frozen-midpoint <code class="language-math math-inline">2\mathrm{h}</code> + M4</td>
+<td align="right"><code class="language-math math-inline">1.8577</code></td>
+<td align="right"><code class="language-math math-inline">13.0995</code></td>
+<td align="right"><code class="language-math math-inline">-0.1732</code></td>
+<td align="right"><code class="language-math math-inline">22.4253</code></td>
+<td align="right"><code class="language-math math-inline">26.2852</code></td>
+<td align="right"><code class="language-math math-inline">8.4277</code></td>
+<td align="right"><code class="language-math math-inline">1.3819</code></td>
+<td align="right"><code class="language-math math-inline">1.3079</code></td>
+</tr>
+<tr>
+<td align="left">M1b + M2 + frozen-midpoint <code class="language-math math-inline">2\mathrm{h}</code> + M4</td>
+<td align="right"><code class="language-math math-inline">1.9583</code></td>
+<td align="right"><code class="language-math math-inline">11.3362</code></td>
+<td align="right"><code class="language-math math-inline">+0.3999</code></td>
+<td align="right"><code class="language-math math-inline">22.8060</code></td>
+<td align="right"><code class="language-math math-inline">26.5197</code></td>
+<td align="right"><code class="language-math math-inline">8.3069</code></td>
+<td align="right"><code class="language-math math-inline">1.3570</code></td>
+<td align="right"><code class="language-math math-inline">1.3079</code></td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><strong>Mid-mass <code class="language-math math-inline">Q_\alpha</code> gain from <code class="language-math math-inline">k^2 = 4</code> damping and the surface <code class="language-math math-inline">K_4</code> quartet.</strong> Damping <code class="language-math math-inline">P_2(f)</code> at <code class="language-math math-inline">\exp(-4\theta_2^2)</code> <span class="cite" data-keys="strutinsky1967">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/strutinsky1967/">Strutinsky 1967</a>]</span> with the surface quartet <code class="language-math math-inline">3 w_{\mathrm{tet}}(q_0) A^{-1/3} u(f_p) u(f_n)</code> lowers <code class="language-math math-inline">1{,}051</code>-emitter <code class="language-math math-inline">Q_\alpha</code> median error from <code class="language-math math-inline">18.7701\%</code> to <code class="language-math math-inline">15.5912\%</code>. Across the <code class="language-math math-inline">544</code> mid-mass emitters (<code class="language-math math-inline">150 \le A &#x3C; 210</code>), median error drops from <code class="language-math math-inline">24.9571\%</code> to <code class="language-math math-inline">19.4510\%</code> (<code class="language-math math-inline">21.3903\% \to 16.2653\%</code> for <code class="language-math math-inline">150 \le A &#x3C; 180</code>; <code class="language-math math-inline">34.1387\% \to 25.8595\%</code> for <code class="language-math math-inline">180 \le A &#x3C; 210</code>). Closed-shell <code class="language-math math-inline">{}^{208}\mathrm{Pb}</code> stays <code class="language-math math-inline">\alpha</code>-stable (<code class="language-math math-inline">Q_\alpha^{\mathrm{der}} = -0.2397\;\mathrm{MeV} &#x3C; 0</code>), and bulk <code class="language-math math-inline">\operatorname{corr}(\Delta Q_{\beta^-}, 1/A)</code> drops from <code class="language-math math-inline">+0.2764</code> to <code class="language-math math-inline">+0.2323</code>.</li>
+<li><strong>Falsification of frozen-midpoint <code class="language-math math-inline">\theta_2^2</code> across <code class="language-math math-inline">\Delta A = 4</code> peels.</strong> Freezing <code class="language-math math-inline">\theta_2^2</code> at its parent--daughter midpoint raises <code class="language-math math-inline">1{,}051</code>-emitter <code class="language-math math-inline">Q_\alpha</code> error from <code class="language-math math-inline">15.5912\%</code> to <code class="language-math math-inline">22.4253\%</code> (<code class="language-math math-inline">16.2653\% \to 24.2584\%</code> across <code class="language-math math-inline">150 \le A &#x3C; 180</code>). Post-magic quadrupole-quenching release (<code class="language-math math-inline">N = 86 \to 84 \to 82</code>, <code class="language-math math-inline">\theta_{2,\mathrm{par}}^2 > \theta_{2,\mathrm{dau}}^2</code>) is therefore a physical restoring force, whereas spherical <code class="language-math math-inline">{}^{210}\mathrm{Po} \to {}^{206}\mathrm{Pb}</code> agrees between both prescriptions to <code class="language-math math-inline">1.47 \times 10^{-93}\;\mathrm{MeV}</code>.</li>
+<li><strong>Nolen--Schiffer mirror-doublet diagnosis of Fock--Slater exchange.</strong> Combining kinetic Wigner-cusp removal with Fock--Slater exchange and neutron-skin compression <span class="cite" data-keys="myers-swiatecki1969 danielewicz2003">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/myers-swiatecki1969/">Myers and Swiatecki 1969</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/danielewicz2003/">Danielewicz 2003</a>]</span> cuts the light-mass (<code class="language-math math-inline">17 \le A &#x3C; 60</code>) <code class="language-math math-inline">Q_{\beta^-}</code> bias from <code class="language-math math-inline">+0.3581\;\mathrm{MeV}</code> to <code class="language-math math-inline">-0.0287\;\mathrm{MeV}</code> and raises exothermic (energy-releasing, <code class="language-math math-inline">Q_{\beta^-} > 0</code>) coverage from <code class="language-math math-inline">1{,}006 / 1{,}013</code> to <code class="language-math math-inline">1{,}012 / 1{,}013</code>. On heavy actinides (<code class="language-math math-inline">A \ge 210</code>), <code class="language-math math-inline">Q_\alpha</code> median error drops from <code class="language-math math-inline">8.7475\%</code> to <code class="language-math math-inline">7.4764\%</code> and six-emitter WKB half-life error drops from <code class="language-math math-inline">1.9781\;\mathrm{dex}</code> to <code class="language-math math-inline">1.1569\;\mathrm{dex}</code>. Because the single-Yukawa monopole integral already sits <code class="language-math math-inline">0.6029\;\mathrm{MeV}</code> below measured <code class="language-math math-inline">T = 1/2</code> mirror splittings, subtracting <code class="language-math math-inline">-c_{\mathrm{FS}}(Z^{4/3} - Z)</code> without short-range charge-symmetry-breaking attraction widens the <code class="language-math math-inline">37</code>-doublet Nolen--Schiffer gap <span class="cite" data-keys="nolen-schiffer1969">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/nolen-schiffer1969/">Nolen and Schiffer 1969</a>]</span> to <code class="language-math math-inline">1.3079\;\mathrm{MeV}</code>.</li>
+</ol>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/surface-symmetry-skin-and-alpha-quartet-comparison.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/surface-symmetry-skin-and-alpha-quartet-comparison.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:surface-symmetry-skin-and-alpha-quartet-comparison</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Empirical comparison: seven-arm zero-fit ablation across $2{,}548$ bindings, $1{,}013$ $Q_{\beta^-}$ transitions, $1{,}051$ $Q_\alpha$ emitters, and $37$ $T = 1/2$ mirror doublets</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-surface-symmetry-skin-and-alpha-quartet</li><li>papers/quantum-observable-universe/blocks/conj-surface-symmetry-skin-and-alpha-quartet-hypothesis</li><li>papers/quantum-observable-universe/blocks/rem-alpha-decay-gamow-tunneling</li><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/thm-surface-symmetry-skin-and-alpha-quartet</dd>
+<dt>cites</dt><dd><ul><li>references/ame2020</li><li>references/myers-swiatecki1969</li><li>references/danielewicz2003</li><li>references/nolen-schiffer1969</li><li>references/strutinsky1967</li><li>references/froman1957</li></ul></dd>
+<dt>tags</dt><dd><ul><li>nuclear-physics</li><li>symmetry-energy</li><li>nolen-schiffer</li><li>strutinsky</li><li>alpha-decay</li><li>beta-decay</li><li>benchmarks</li></ul></dd>
+<dt>text</dt><dd>surface-symmetry-skin-and-alpha-quartet-comparison.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

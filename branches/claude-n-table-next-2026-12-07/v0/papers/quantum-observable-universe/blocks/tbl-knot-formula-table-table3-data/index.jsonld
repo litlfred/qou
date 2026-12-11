@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/tbl-knot-formula-table-table3-data",
+  "@type": [
+    "folio-assistant-core:Table",
+    "doco:Table"
+  ],
+  "label": "tbl:knot-formula-table-table3-data",
+  "kind": "table",
+  "title": "Torus-link and figure-eight assignments for strong, electroweak, and Higgs bosons",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-knot-formula-table"
+  ],
+  "tags": [
+    "extracted-table"
+  ],
+  "text": "knot-formula-table-table3-data.md",
+  "provenance": "authored"
+}

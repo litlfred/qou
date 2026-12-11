@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-su2-clebsch-gordan",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:su2-clebsch-gordan",
+  "kind": "proposition",
+  "title": "The Clebsch--Gordan decomposition for $\\mathrm{SU}(2)$ and its symmetric and alternating parts",
+  "cites": [
+    "references/fulton-harris1991"
+  ],
+  "tags": [
+    "clebsch-gordan",
+    "su2",
+    "symmetric-square",
+    "classical",
+    "spin"
+  ],
+  "text": "su2-clebsch-gordan.md",
+  "provenance": "authored"
+}

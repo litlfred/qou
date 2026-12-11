@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-transfer-matrix-difference-equation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:transfer-matrix-difference-equation",
+  "kind": "proposition",
+  "title": "A transfer matrix solves a second-order linear difference equation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-transfer-matrix-operator"
+  ],
+  "cites": [
+    "references/iwahori1964"
+  ],
+  "tags": [
+    "transfer-matrix",
+    "hecke-algebra",
+    "difference-equation",
+    "cayley-hamilton"
+  ],
+  "leanRef": "qou:QOU.TransferMatrixLie.transfer_pow_recurrence",
+  "text": "transfer-matrix-difference-equation.md",
+  "provenance": "authored"
+}

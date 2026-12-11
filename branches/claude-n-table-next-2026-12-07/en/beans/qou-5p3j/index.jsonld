@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5p3j",
+  "dcterms:title": "Package P3 — Jucys-Murphy [k^4] A=16 exact zero-crossing, general 4-row nuclide trace & q-Wigner SU(4) supermultiplet cusp + Coester floor (0 post-hoc 2H midpoint, 0 tuned k_sat)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-08T20:30:00Z",
+  "dcterms:modified": "2026-12-08T21:48:48Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-spz0/",
+    "dcterms:identifier": "qou-spz0"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5p3j--package-p3-jucys-murphy-k4-a16-exact-zero-crossing-4-row.md"
+  },
+  "dcterms:description": "Owner-approved Package P3 under `qou-spz0`: formalize Jucys-Murphy `[k^4]` `A=16` exact zero-crossing, general 4-row nuclide trace, and `q`-Wigner `SU(4)` supermultiplet cusp + Coester floor (`0` post-hoc `2H` midpoint, `0` tuned `k_sat`).\n\n- 2026-12-08T21:48Z (merge-steward): Completed (QOU/Nuclear/JucysMurphyFourRowWigner.lean [CommRing R] 4-row [k^4] A=16 exact zero-crossing, general 4-row nuclide trace & q-Wigner SU(4) supermultiplet cusp + Coester floor + One-Voice blocks + CrossRef/zbMATH references, 11/11 strangler ratchets clean) and landed on origin/main via PR #13265 (4e7afd495a5156a8d95970d6755984c05bc264a3 -> b4dd7019aecf1a2653360d1488c4cd024dfee1b1)."
+}

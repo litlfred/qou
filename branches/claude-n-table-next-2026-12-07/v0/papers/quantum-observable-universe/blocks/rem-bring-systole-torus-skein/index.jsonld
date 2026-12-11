@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-bring-systole-torus-skein",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:bring-systole-torus-skein",
+  "kind": "remark",
+  "title": "The skein algebra of Bring's systole torus and the equatorial Podleś sphere",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-brings-surface"
+  ],
+  "cites": [
+    "references/chekhov-fock1999",
+    "references/bonahon-wong2011",
+    "references/bullock-przytycki2000",
+    "references/koornwinder2007aw3",
+    "references/koornwinder1993",
+    "references/podles1987"
+  ],
+  "tags": [
+    "brings-surface",
+    "quantum-teichmuller",
+    "skein-algebra",
+    "podles-sphere",
+    "askey-wilson"
+  ],
+  "leanRef": "qou:QOU.BringSystoleSkein.casimir",
+  "text": "bring-systole-torus-skein.md",
+  "provenance": "authored"
+}

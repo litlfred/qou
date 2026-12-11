@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tbl:gg-hadron-datum-table-data</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/tbl-gg-hadron-datum-table-data",
+  "@type": [
+    "folio-assistant-core:Table",
+    "doco:Table"
+  ],
+  "label": "tbl:gg-hadron-datum-table-data",
+  "kind": "table",
+  "title": "Table K.2: Proper $\\gamma\\gamma$ photonic, single-hadron ($A = 1$), light-nuclei ($A = 2\\ldots 4$), and exploratory multi-strand datum tables (80-digit proton-anchored evaluation)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-gg-hadron-datum-table"
+  ],
+  "cites": [
+    "references/codata2022",
+    "references/ame2020"
+  ],
+  "tags": [
+    "archimedean-bridge",
+    "hecke",
+    "gamma-gamma",
+    "hadrons",
+    "nuclides",
+    "extracted-table"
+  ],
+  "text": "gg-hadron-datum-table-data.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/tbl-gg-hadron-datum-table-data/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>tbl:gg-hadron-datum-table-data</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/tbl-gg-hadron-datum-table-data</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#tbl:gg-hadron-datum-table-data">en/quantum-observable-universe/#tbl:gg-hadron-datum-table-data</a>.</p>
+<section class="fa-node-text">
+<div class="fa-numbered fa-numbered-table" markdown="1">
+<p><strong>Table 370.</strong> <em>Table K.2: Proper <code class="language-math math-inline">\gamma\gamma</code> photonic, single-hadron (<code class="language-math math-inline">A = 1</code>), light-nuclei (<code class="language-math math-inline">A = 2\ldots 4</code>), and exploratory multi-strand datum tables (80-digit proton-anchored evaluation)</em> <a href="../../../../../en/quantum-observable-universe/#tbl:gg-hadron-datum-table-data" class="block-anchor" aria-label="Link to Table 370" title="Link to Table 370"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a></p>
+<p><strong>(a) Photonic, four-photon, and <code class="language-math math-inline">A = 1</code> single-hadron <code class="language-math math-inline">H_3(q_0)</code> normal forms and LP-dual shadow invariants</strong> (all rows carry full-Wedderburn radical shadow coordinate <code class="language-math math-inline">u_{(1,1,1)}^* = \text{null}</code> on <code class="language-math math-inline">[0, +\infty)</code> and <code class="language-math math-inline">6 \times 6</code> NF-Gram net shadow price <code class="language-math math-inline">y_0^{*,\mathrm{NF}} = 0</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Channel / State</th>
+<th><code class="language-math math-inline">H_3(q_0)</code> Normal Form <code class="language-math math-inline">[c_{\mathbf{1}}, c_{\sigma_0}, c_{\sigma_1}, c_{L_+}, c_{L_-}, c_{e^-}]</code></th>
+<th align="right"><code class="language-math math-inline">\operatorname{tr}_M(W)</code></th>
+<th align="right"><code class="language-math math-inline">\operatorname{net}(W)</code></th>
+<th><code class="language-math math-inline">U(1)</code> Neutral</th>
+<th align="right"><code class="language-math math-inline">\min_{\lambda \vdash_2 3} \frac{\chi^\lambda}{\dim\lambda}</code></th>
+<th>Reading 3 (<code class="language-math math-inline">m = 1..3</code>)</th>
+<th align="right"><code class="language-math math-inline">y_0^{*,\mathrm{quot}}</code></th>
+<th><code class="language-math math-inline">(u_{(3)}^{*,\mathrm{quot}}, u_{(2,1)}^{*,\mathrm{quot}})</code></th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">\gamma(0,0,0) = \mathbf{1}</code></td>
+<td><code>[1, 0, 0, 0, 0, 0]</code></td>
+<td align="right"><code>1.000000000000</code></td>
+<td align="right"><code>1.000000000000</code></td>
+<td>Yes (<code>3</code>-unlink)</td>
+<td align="right"><code>+1.000000000</code></td>
+<td>Pass</td>
+<td align="right"><code>0.494595773</code></td>
+<td><code>(0.021386, 0)</code></td>
+<td>Theorem</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\gamma_+ = \gamma(0,0,q_0 h_{\mathrm{A}})</code></td>
+<td><code>[1, -0.04851296, 0, +0.23205245, 0, 0]</code></td>
+<td align="right"><code>1.057386081530</code></td>
+<td align="right"><code>1.183539498762</code></td>
+<td>Yes (termwise)</td>
+<td align="right"><code>+0.878902706</code></td>
+<td>Pass</td>
+<td align="right"><code>0.434701564</code></td>
+<td><code>(0.301891, 0)</code></td>
+<td>Theorem</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\gamma_- = \gamma(0,0,-q_0^{-1}h_{\mathrm{A}})</code></td>
+<td><code>[1, +0.03937572, 0, -0.18834625, 0, 0]</code></td>
+<td align="right"><code>0.953422371478</code></td>
+<td align="right"><code>0.851029476755</code></td>
+<td>Yes (termwise)</td>
+<td align="right"><code>+0.811653754</code></td>
+<td>Pass</td>
+<td align="right"><code>0.410213238</code></td>
+<td><code>(0, 0.244834)</code></td>
+<td>Theorem</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">V = \sigma_0\sigma_1^{-1}</code></td>
+<td><code>[0, -0.20906030, 0, +1, 0, 0]</code></td>
+<td align="right"><code>0.247297886748</code></td>
+<td align="right"><code>0.790939701204</code></td>
+<td>Yes (<code class="language-math math-inline">0_1</code> knot)</td>
+<td align="right"><code>-0.521853104</code></td>
+<td>Fail</td>
+<td align="right"><code>0.258106340</code></td>
+<td><code>(0.489307, 0)</code></td>
+<td>Theorem</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">V^2 = (\sigma_0\sigma_1^{-1})^2</code></td>
+<td><code>[+0.04370621, +0.00913723, -0.20906030, -0.04370621, +1, 0]</code></td>
+<td align="right"><code>0.280195642273</code></td>
+<td align="right"><code>0.800076934219</code></td>
+<td>Yes (<code class="language-math math-inline">4_1</code> knot)</td>
+<td align="right"><code>-0.455338675</code></td>
+<td>Fail</td>
+<td align="right"><code>0.225208584</code></td>
+<td><code>(0.554399, 0)</code></td>
+<td>Theorem</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\beta_{\mathrm{Bor}} = V^3 = \gamma_+\gamma_-</code></td>
+<td><code>[+0.99808977, -0.00953659, +0.00913723, +0.04561644, -0.04370621, 0]</code></td>
+<td align="right"><code>0.998562163837</code></td>
+<td align="right"><code>0.999600646188</code></td>
+<td>Yes (<code class="language-math math-inline">\operatorname{lk}=0</code>)</td>
+<td align="right"><code>+0.997092906</code></td>
+<td>Pass</td>
+<td align="right"><code>0.493157937</code></td>
+<td><code>(0.024231, 0)</code></td>
+<td>Theorem</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">(\gamma_+\gamma_-)^2 = V^6</code></td>
+<td><code>[+0.99237018, -0.01941708, +0.01782199, +0.09287789, -0.08524807, 0]</code></td>
+<td align="right"><code>0.994257015196</code></td>
+<td align="right"><code>0.998404906671</code></td>
+<td>Yes (<code class="language-math math-inline">\operatorname{lk}=0</code>)</td>
+<td align="right"><code>+0.988388528</code></td>
+<td>Pass</td>
+<td align="right"><code>0.488852789</code></td>
+<td><code>(0.032749, 0)</code></td>
+<td>Theorem</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\gamma_+^4 = (1 + q_0 h_{\mathrm{A}} V)^4</code></td>
+<td><code>[+1.0638872, -0.19218017, -0.06711625, +0.91925713, +0.32103777, 0]</code></td>
+<td align="right"><code>1.370609477795</code></td>
+<td align="right"><code>2.044885646647</code></td>
+<td>Yes (termwise)</td>
+<td align="right"><code>+0.416635428</code></td>
+<td>Pass</td>
+<td align="right"><code>0.206066122</code></td>
+<td><code>(0.823050, 0)</code></td>
+<td>Theorem</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\gamma_-^4 = (1 - q_0^{-1} h_{\mathrm{A}} V)^4</code></td>
+<td><code>[+0.98257543, +0.15944052, -0.04475382, -0.76265329, +0.21407134, 0]</code></td>
+<td align="right"><code>0.846912276958</code></td>
+<td align="right"><code>0.548680189182</code></td>
+<td>Yes (termwise)</td>
+<td align="right"><code>+0.433993482</code></td>
+<td>Pass</td>
+<td align="right"><code>0.219342140</code></td>
+<td><code>(0, 0.650490)</code></td>
+<td>Theorem</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\pi^\pm = \sigma_0^2</code></td>
+<td><code>[1, +0.20906030, 0, 0, 0, 0]</code></td>
+<td align="right"><code>1.128088744114</code></td>
+<td align="right"><code>1.209060298796</code></td>
+<td>No (<code class="language-math math-inline">\operatorname{lk}=+1</code>)</td>
+<td align="right"><code>+1.021853104</code></td>
+<td>Pass</td>
+<td align="right"><code>0.505404227</code></td>
+<td><code>(0.188346, 0)</code></td>
+<td>Conditional</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\mathfrak{p}</code> (<code>uud</code>, 11-letter)</td>
+<td><code>[-0.09218805, +0.01645655, +0.99952244, +0.09032074, +0.21829737, -0.02432530]</code></td>
+<td align="right"><code>0.629328402203</code></td>
+<td align="right"><code>1.208083750892</code></td>
+<td>No (skein)</td>
+<td align="right"><code>-0.140296675</code></td>
+<td>Fail</td>
+<td align="right"><code>0.069390143</code></td>
+<td><code>(0.900689, 0)</code></td>
+<td>Conditional</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\mathfrak{n}</code> (<code>udd</code>, 11-letter)</td>
+<td><code>[-0.19164167, +0.00806571, +1.0109266, -0.01887786, +0.22058168, -0.04813038]</code></td>
+<td align="right"><code>0.475133517156</code></td>
+<td align="right"><code>0.980924039127</code></td>
+<td>No (skein)</td>
+<td align="right"><code>-0.185978162</code></td>
+<td>Fail</td>
+<td align="right"><code>0.091984013</code></td>
+<td><code>(0.837804, 0)</code></td>
+<td>Conditional</td>
+</tr>
+</tbody>
+</table>
+<p><strong>(b) Full-strand <code class="language-math math-inline">A = 2 \ldots 4</code> (<code class="language-math math-inline">6, 9, 12</code>-strand) colour-valence <code class="language-math math-inline">\gamma\gamma</code>-bonded nuclear braids</strong> (<code class="language-math math-inline">M_{\mathrm{T3}}(A) = 3\lfloor A/2 \rfloor</code>; unfitted log-trace energy <code class="language-math math-inline">B_A = -E_0^{\mathrm{tower}} \ln r_A</code> at <code class="language-math math-inline">E_0^{\mathrm{tower}} = 4.227483355629\;\mathrm{MeV}</code>, <em>Conditional</em>):</p>
+<table>
+<thead>
+<tr>
+<th>Nuclide (<code class="language-math math-inline">3A</code> strands)</th>
+<th>Nucleon Cell</th>
+<th>Bond Graph &#x26; Transport</th>
+<th align="right">Bonds <code class="language-math math-inline">M</code></th>
+<th align="right"><code class="language-math math-inline">r_A = \frac{\operatorname{tr}_M(\text{bound})}{\operatorname{tr}_M(\text{free})}</code></th>
+<th>Reading 3 (<code class="language-math math-inline">m = 1..3A</code>)</th>
+<th align="right"><code class="language-math math-inline">B_A^{\mathrm{tower}}</code> (keV)</th>
+<th align="right"><code class="language-math math-inline">B_{\mathrm{AME}}</code> (MeV)</th>
+<th align="right">Rel. Error</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">{}^2\mathrm{H}</code> (<code class="language-math math-inline">6</code>)</td>
+<td>Bare <code class="language-math math-inline">\gamma\gamma</code> <code class="language-math math-inline">V^3</code></td>
+<td><code class="language-math math-inline">K_2</code> pair <code>(0,1)</code></td>
+<td align="right"><code>1</code></td>
+<td align="right"><code>0.998497160633</code></td>
+<td>Pass (<code>+0.9915</code>)</td>
+<td align="right"><code>+6.358</code></td>
+<td align="right"><code>2.22457</code></td>
+<td align="right"><code>-99.71%</code></td>
+<td>Conditional</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^2\mathrm{H}</code> (<code class="language-math math-inline">6</code>)</td>
+<td>Typed <code>pn</code></td>
+<td><code class="language-math math-inline">K_2</code> pair <code>(0,1)</code></td>
+<td align="right"><code>1</code></td>
+<td align="right"><code>1.000611191407</code></td>
+<td>Fail (<code class="language-math math-inline">m=3,4</code>)</td>
+<td align="right"><code>-2.583</code></td>
+<td align="right"><code>2.22457</code></td>
+<td align="right"><code>-100.12%</code></td>
+<td>Conditional</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^3\mathrm{H}</code> (<code class="language-math math-inline">9</code>)</td>
+<td>Bare <code class="language-math math-inline">\gamma\gamma</code> <code class="language-math math-inline">V^3</code></td>
+<td><code class="language-math math-inline">K_3</code> all-pairs (<code>over</code> = <code>under</code>)</td>
+<td align="right"><code>3</code></td>
+<td align="right"><code>0.995581770818</code></td>
+<td>Pass (<code>+0.9866</code>)</td>
+<td align="right"><code>+18.719</code></td>
+<td align="right"><code>8.48180</code></td>
+<td align="right"><code>-99.78%</code></td>
+<td>Conditional</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^3\mathrm{He}</code> (<code class="language-math math-inline">9</code>)</td>
+<td>Bare <code class="language-math math-inline">\gamma\gamma</code> <code class="language-math math-inline">V^3</code></td>
+<td><code class="language-math math-inline">K_3</code> all-pairs (<code>over</code> = <code>under</code>)</td>
+<td align="right"><code>3</code></td>
+<td align="right"><code>0.995581770818</code></td>
+<td>Pass (<code>+0.9866</code>)</td>
+<td align="right"><code>+18.719</code></td>
+<td align="right"><code>7.71804</code></td>
+<td align="right"><code>-99.76%</code></td>
+<td>Conditional</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^3\mathrm{H}</code> (<code class="language-math math-inline">9</code>)</td>
+<td>Typed <code>pnn</code></td>
+<td><code class="language-math math-inline">K_3</code> all-pairs (<code>over</code> / <code>under</code>)</td>
+<td align="right"><code>3</code></td>
+<td align="right"><code>1.001859942930</code></td>
+<td>Fail (<code class="language-math math-inline">m=3,4</code>)</td>
+<td align="right"><code>-7.856</code></td>
+<td align="right"><code>8.48180</code></td>
+<td align="right"><code>-100.09%</code></td>
+<td>Conditional</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^3\mathrm{He}</code> (<code class="language-math math-inline">9</code>)</td>
+<td>Typed <code>ppn</code></td>
+<td><code class="language-math math-inline">K_3</code> all-pairs (<code>over</code> / <code>under</code>)</td>
+<td align="right"><code>3</code></td>
+<td align="right"><code>1.002320256701</code></td>
+<td>Fail (<code class="language-math math-inline">m=3,4</code>)</td>
+<td align="right"><code>-9.797</code></td>
+<td align="right"><code>7.71804</code></td>
+<td align="right"><code>-100.13%</code></td>
+<td>Conditional</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^4\mathrm{He}</code> (<code class="language-math math-inline">12</code>)</td>
+<td>Bare <code class="language-math math-inline">\gamma\gamma</code> <code class="language-math math-inline">V^3</code></td>
+<td><code class="language-math math-inline">K_4</code> <code>D+D</code> / <code>3H+p</code> / <code>3He+n</code> (<code>over</code>)</td>
+<td align="right"><code>6</code></td>
+<td align="right"><code>0.991352791820</code></td>
+<td>Pass (<code>+0.9792</code>)</td>
+<td align="right"><code>+36.715</code></td>
+<td align="right"><code>28.29567</code></td>
+<td align="right"><code>-99.87%</code></td>
+<td>Conditional</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^4\mathrm{He}</code> (<code class="language-math math-inline">12</code>)</td>
+<td>Bare <code class="language-math math-inline">\gamma\gamma</code> <code class="language-math math-inline">V^3</code></td>
+<td><code class="language-math math-inline">K_4</code> <code>D+D</code> / <code>3H+p</code> / <code>3He+n</code> (<code>under</code>)</td>
+<td align="right"><code>6</code></td>
+<td align="right"><code>0.991350330312</code></td>
+<td>Pass (<code>+0.9794</code>)</td>
+<td align="right"><code>+36.725</code></td>
+<td align="right"><code>28.29567</code></td>
+<td align="right"><code>-99.87%</code></td>
+<td>Conditional</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^4\mathrm{He}</code> (<code class="language-math math-inline">12</code>)</td>
+<td>Bare <code class="language-math math-inline">\gamma\gamma</code> <code class="language-math math-inline">V^3</code></td>
+<td><code class="language-math math-inline">K_4</code> Tait 3-edge-coloured (<code>over</code>)</td>
+<td align="right"><code>6</code></td>
+<td align="right"><code>0.991516901932</code></td>
+<td>Pass (<code>+0.9802</code>)</td>
+<td align="right"><code>+36.015</code></td>
+<td align="right"><code>28.29567</code></td>
+<td align="right"><code>-99.87%</code></td>
+<td>Conditional</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^4\mathrm{He}</code> (<code class="language-math math-inline">12</code>)</td>
+<td>Typed <code>ppnn</code></td>
+<td><code class="language-math math-inline">K_4</code> <code>D+D</code> pairing a (<code>over</code>)</td>
+<td align="right"><code>6</code></td>
+<td align="right"><code>1.004251409825</code></td>
+<td>Fail (<code class="language-math math-inline">m=3,4</code>)</td>
+<td align="right"><code>-17.935</code></td>
+<td align="right"><code>28.29567</code></td>
+<td align="right"><code>-100.06%</code></td>
+<td>Conditional</td>
+</tr>
+</tbody>
+</table>
+<p><strong>(c) Exploratory multi-strand <code class="language-math math-inline">\gamma\gamma</code> channels</strong> (<em>Exploratory / Unselected</em> — reported without target selection):</p>
+<table>
+<thead>
+<tr>
+<th>Exploratory Channel</th>
+<th>Strand &#x26; Vertex Census</th>
+<th>Passing Words / Pairs</th>
+<th>Representative Word &#x26; Algebraic Reduction</th>
+<th><code class="language-math math-inline">\operatorname{tr}_M(W)</code> or <code class="language-math math-inline">r_A</code> Range</th>
+<th>Reading 3 Verdict</th>
+<th>Unfitted Observable Range</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">H_4(q_0)</code> flavoured nucleon census</td>
+<td><code class="language-math math-inline">n = 4</code>, <code class="language-math math-inline">L \le 6</code> in <code class="language-math math-inline">\{V_0, V_1\}</code> (<code>126</code> words)</td>
+<td><code>12</code> single-nucleon words</td>
+<td><code class="language-math math-inline">V_0^3</code>, <code class="language-math math-inline">V_1^3</code> (<code class="language-math math-inline">L=3</code>); <code class="language-math math-inline">V_0 V_1 V_0 V_1</code>, <code class="language-math math-inline">V_1 V_0 V_1 V_0</code> (<code class="language-math math-inline">L=4</code>); <code>8</code> words at <code class="language-math math-inline">L=6</code></td>
+<td><code class="language-math math-inline">\operatorname{tr}_M \in [0.994257, 1.032898]</code>; <code class="language-math math-inline">E_{4\to 3}(z)</code> <code class="language-math math-inline">\operatorname{net} \in [0.988547, 1.107037]</code></td>
+<td><code>12 / 126</code> pass (<code class="language-math math-inline">m = 1..4</code>)</td>
+<td>Production targets <code class="language-math math-inline">\operatorname{net}(\mathfrak{p}) = 0.895470</code>, <code class="language-math math-inline">\operatorname{net}(\mathfrak{n}) = 0.708263</code></td>
+<td>Exploratory / Unselected</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">H_8(q_0)</code> flavoured deuteron pairs</td>
+<td><code class="language-math math-inline">n = 8</code>, <code class="language-math math-inline">12^2</code> pairs <code class="language-math math-inline">\times</code> <code class="language-math math-inline">6</code> bonds <code class="language-math math-inline">V(3)^k, V(2)^k</code></td>
+<td><code>288 / 864</code> (<code>144</code> with <code class="language-math math-inline">V(3)^3</code>, <code>282</code> bound)</td>
+<td><code class="language-math math-inline">(V_0^3, V_0^3) \cdot V(3)^3</code> (<code class="language-math math-inline">r = 0.998497160633</code>) to <code class="language-math math-inline">(V_0^3, V_0^6) \cdot V(3)^3</code></td>
+<td><code class="language-math math-inline">r \in [0.998419657, 1.000000000]</code></td>
+<td><code>288 / 864</code> pass (<code class="language-math math-inline">m = 1..8</code>)</td>
+<td><code class="language-math math-inline">B^{\mathrm{tower}} \in [-7.9 \times 10^{-93},\, +6.686]\;\mathrm{keV}</code></td>
+<td>Exploratory / Unselected</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">H_6(q_0)</code> neutral lepton-pair words</td>
+<td><code class="language-math math-inline">n = 6</code>, <code class="language-math math-inline">L \le 5</code> in <code class="language-math math-inline">\{V_0..V_3\}</code> (<code>1,364</code> words)</td>
+<td><code>60</code> <code class="language-math math-inline">e^-\bar\nu_e \sqcup 0_1^2</code> (<code>25</code> no-idle) + <code>60</code> <code class="language-math math-inline">e^+\nu_e \sqcup 0_1^2</code></td>
+<td><code class="language-math math-inline">V_0 V_1 V_2 V_0 V_3 = \sigma_0^2 \sigma_1^{-1} \sigma_4^{-1} = h_{\mathrm{A}}^2 \gamma_0(0, -h_{\mathrm{A}}^{-1}, -1)\,\gamma_3(0, -h_{\mathrm{A}}^{-1}, 0)</code></td>
+<td><code class="language-math math-inline">\operatorname{tr}_M = 0.183782973894</code> (all <code>60</code>); <code class="language-math math-inline">f_L = 0.022775205</code> (<code class="language-math math-inline">V_0 V_1 V_2 V_0 V_3</code>)</td>
+<td><code>4 / 60</code> pass (<code class="language-math math-inline">m = 1..6</code>); canonical min char <code>-0.172453</code></td>
+<td>Framed link invariant <code class="language-math math-inline">J_{\mathrm{framed}}/[2]_{q_0}^4 = 0.743164353</code></td>
+<td>Exploratory / Unselected</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-knot-periodic-table/gg-hadron-datum-table-data.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-knot-periodic-table/gg-hadron-datum-table-data.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Table</code> <code>doco:Table</code></p>
+<dl>
+<dt>label</dt><dd>tbl:gg-hadron-datum-table-data</dd>
+<dt>kind</dt><dd>table</dd>
+<dt>title</dt><dd>Table K.2: Proper $\gamma\gamma$ photonic, single-hadron ($A = 1$), light-nuclei ($A = 2\ldots 4$), and exploratory multi-strand datum tables (80-digit proton-anchored evaluation)</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-gg-hadron-datum-table</dd>
+<dt>cites</dt><dd><ul><li>references/codata2022</li><li>references/ame2020</li></ul></dd>
+<dt>tags</dt><dd><ul><li>archimedean-bridge</li><li>hecke</li><li>gamma-gamma</li><li>hadrons</li><li>nuclides</li><li>extracted-table</li></ul></dd>
+<dt>text</dt><dd>gg-hadron-datum-table-data.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-qbeta-delta-tau-surrogate-taylor-coefficients-formal-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:qbeta-delta-tau-surrogate-taylor-coefficients-formal-scope",
+  "kind": "remark",
+  "title": "Scope of the surrogate Taylor-coefficient identities for $\\mathfrak{Q}_\\beta$ and $\\Delta\\tau$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-qbeta-delta-tau-surrogate-taylor-coefficients"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-qbeta-delta-tau-surrogate-taylor-coefficients",
+  "tags": [
+    "qbeta",
+    "delta-tau",
+    "taylor-coefficients",
+    "lean-scope"
+  ],
+  "text": "qbeta-delta-tau-surrogate-taylor-coefficients-formal-scope.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3g5m",
+  "dcterms:title": "q-NS T5: assess Levi-degeneracy dichotomy exhaustiveness — intermediate C_L~κ^β, 0<β<1 not excluded",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T18:17:29Z",
+  "dcterms:modified": "2026-07-18T20:00:33Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3g5m--q-ns-t5-assess-levi-degeneracy-dichotomy-exhaustiv.md"
+  },
+  "dcterms:description": "Trichotomy caveat landed on levi-degeneracy-conjecture.ts authorNotes. Remaining: restate .md dichotomy as β-trichotomy + extend Lean LeviDegeneracy class to carry the growth rate — deferred to reviewed edit."
+}

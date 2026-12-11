@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:subset-cumulant-recursion</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-subset-cumulant-recursion",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:subset-cumulant-recursion",
+  "kind": "proposition",
+  "title": "Subset cumulants of the bond model: reconstruction, the $c_k$-only recursion, and vanishing across a split",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-atomic-braid",
+    "papers/quantum-observable-universe/blocks/def-canonical-braid-interface-composition"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-subset-cumulant-recursion"
+  ],
+  "tags": [
+    "mass-theory",
+    "binding",
+    "cumulants",
+    "mobius-inversion",
+    "many-body",
+    "lean-formalised",
+    "draft"
+  ],
+  "leanRef": "qou:QOU.MassTheory.Backing.SubsetCumulantRecursionBundle.subset_cumulant_recursion",
+  "sorryFree": true,
+  "text": "subset-cumulant-recursion.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-subset-cumulant-recursion/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:subset-cumulant-recursion</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-subset-cumulant-recursion</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:subset-cumulant-recursion">en/quantum-observable-universe/#prop:subset-cumulant-recursion</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Subset cumulants of the bond model: reconstruction, the <code class="language-math math-inline">c_k</code>-only recursion, and vanishing across a split.</strong> <em>Let <code class="language-math math-inline">L</code> be a function on subsets <code class="language-math math-inline">S</code> of the <code class="language-math math-inline">A</code> nucleons of an
+<a href="../../../../../en/quantum-observable-universe/#def:atomic-braid">atomic braid</a> with <code class="language-math math-inline">L(\varnothing) = 0</code>, and define its
+<strong>Möbius cumulants</strong> over the Boolean lattice by the recursion</em></p>
+<pre><code class="language-math math-display">  \mathrm{cum}(S) \;=\; L(S) \;-\; \sum_{T \subsetneq S} \mathrm{cum}(T).</code></pre>
+<p><em>Then, with no further hypothesis on <code class="language-math math-inline">L</code>:</em></p>
+<ol>
+<li><em>(Reconstruction.) <code class="language-math math-inline">\displaystyle \sum_{T \subseteq S} \mathrm{cum}(T) = L(S)</code> for every <code class="language-math math-inline">S</code>.</em></li>
+<li><em>(The <code class="language-math math-inline">c_k</code>-only recursion.) If <code class="language-math math-inline">L(S)</code> depends only on <code class="language-math math-inline">|S|</code>, say
+<code class="language-math math-inline">L(S) = f(|S|)</code>, then <code class="language-math math-inline">\mathrm{cum}(S) = c_{|S|}</code> where</em>
+<pre><code class="language-math math-display">  c_k \;=\; f(k) \;-\; \sum_{j&#x3C;k} \binom{k}{j}\, c_j .</code></pre>
+</li>
+<li><em>(Mixed cumulants vanish across an additive split.) If the nucleons split
+as <code class="language-math math-inline">\mathcal{A} \sqcup \mathcal{B}</code> and <code class="language-math math-inline">L(S) = L(S \cap \mathcal{A}) +
+L(S \cap \mathcal{B})</code> for every <code class="language-math math-inline">S</code>, then <code class="language-math math-inline">\mathrm{cum}(S) = 0</code> whenever
+<code class="language-math math-inline">S</code> meets both <code class="language-math math-inline">\mathcal{A}</code> and <code class="language-math math-inline">\mathcal{B}</code>.</em></li>
+</ol>
+<h2>What it is for</h2>
+<p>The bond model of binding reads the many-body content of a nucleus off the
+Markov trace: with bonds placed among the nucleons in <code class="language-math math-inline">S</code>, in the interleaved
+order the <a href="../../../../../en/quantum-observable-universe/#def:canonical-braid-interface-composition">canonical interface composition</a>
+fixes, one sets <code class="language-math math-inline">L(S) = \log\bigl(\mathrm{tr}_{\mathrm{free}} / \mathrm{tr}_S\bigr)</code>
+and reads the genuine <code class="language-math math-inline">k</code>-body term as the order-<code class="language-math math-inline">k</code> cumulant. Item 1 is what
+makes the cumulants a decomposition of the full <code class="language-math math-inline">L</code> rather than a rearrangement
+of it; item 3 is what makes them <em>cumulants</em> in the standard sense --
+independence kills every mixed one -- and it is the property that turns the
+Markov trace's multiplicativity on split links (an unbonded nucleon is a
+separate component, contributing equally to numerator and denominator) into
+additivity of <code class="language-math math-inline">L</code> on disjoint bonded parts.</p>
+<p>Item 2 is the working tool. For an exchangeable system -- every nucleon the
+same, so <code class="language-math math-inline">L(S)</code> sees only <code class="language-math math-inline">|S|</code> -- the <code class="language-math math-inline">2^A - A - 1</code> subset traces at <code class="language-math math-inline">3A</code>
+strands collapse to <code class="language-math math-inline">A - 1</code> scalar inputs <code class="language-math math-inline">f(k) = L_k</code>, each of which can be
+computed in its own minimal system of <code class="language-math math-inline">3k</code> strands because <code class="language-math math-inline">L(S)</code> does not see
+nucleons outside <code class="language-math math-inline">S</code>. At <code class="language-math math-inline">A = 6</code> that is five trace pairs, one of them at
+<code class="language-math math-inline">n = 18</code>, in place of fifty-seven traces at <code class="language-math math-inline">n = 18</code>; it is the difference
+between an order-six cumulant existing and not.</p>
+<h2>What is a theorem and what is a measurement</h2>
+<p>The three items are algebra, true for every set function on every commutative
+ring, and are proved. The two
+facts that make the bond model an instance -- that the homonuclear <code class="language-math math-inline">L(S)</code>
+depends only on <code class="language-math math-inline">|S|</code>, and that it does not see nucleons outside <code class="language-math math-inline">S</code> -- are
+properties of this particular trace. They are established at 200-bit precision
+(residuals at the working floor, <code class="language-math math-inline">\sim 10^{-59}</code>, at <code class="language-math math-inline">A = 3, 4, 5</code>), and
+they are <strong>not</strong> proved: the Markov-trace properties available are cyclicity
+and single-generator conjugation, not the split-link tensor rule, and the band
+routing of a far bond sits between other letters where conjugation invariance
+does not reach.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/subset-cumulant-recursion.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/subset-cumulant-recursion.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:subset-cumulant-recursion</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Subset cumulants of the bond model: reconstruction, the $c_k$-only recursion, and vanishing across a split</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-atomic-braid</li><li>papers/quantum-observable-universe/blocks/def-canonical-braid-interface-composition</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-subset-cumulant-recursion</dd>
+<dt>tags</dt><dd><ul><li>mass-theory</li><li>binding</li><li>cumulants</li><li>mobius-inversion</li><li>many-body</li><li>lean-formalised</li><li>draft</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.Backing.SubsetCumulantRecursionBundle.subset_cumulant_recursion</dd>
+<dt>sorryFree</dt><dd>true</dd>
+<dt>text</dt><dd>subset-cumulant-recursion.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

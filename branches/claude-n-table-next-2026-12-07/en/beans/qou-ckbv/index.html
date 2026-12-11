@@ -1,0 +1,1704 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEFECT: 26 hyperbolic-volume literals wrong or over-claiming precision (corpus-wide) (qou-ckbv)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ckbv",
+  "dcterms:title": "DEFECT: 26 hyperbolic-volume literals wrong or over-claiming precision (corpus-wide)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-21T21:33:05Z",
+  "dcterms:modified": "2026-11-29T10:24:02Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ckbv--defect-26-hyperbolic-volume-literals-wrong-or-over.md"
+  },
+  "dcterms:description": "## Measured, not estimated\n\n`computations/hyperbolic_volume_literal_audit.py` (added in PR #5407) checks\nevery hand-typed hyperbolic volume against SnapPy. First run, 2026-08-21, on\n114 literals:\n\n    WRONG          2   disagree within the digits they print\n    OVER_CLAIMED  24   print materially more digits than are correct\n    OK            50\n    UNRECOGNISED  38   not matched to a census manifold -- NOT a pass\n\n### WRONG (2) -- fix first\n\n`VOL_6_2 = 4.40083298054544839393`, annotated \"SnapPy census\", in\n\n  - computations/vol_density_deuteron_perknot_probe.py:39\n  - computations/per_knot_density_deuteron_perknot_probe.py:39\n\nTrue value `4.40083251612304610144`. Wrong at digit 9 (1.06e-7 relative),\nwhile printing 21. The corpus already holds the CORRECT 6_2 value at\n`probes/gap_a4_T2_per_knot_vol_probe.py:72`, so this is a transcription, not\na disagreement about the manifold. Both are deuteron per-knot density probes,\nso the wrong value is upstream of a per-knot density number.\n\n### OVER_CLAIMED (24) -- one bad string, copy-pasted\n\nEight files carry the SAME Vol(4_1) literal, printing 53 digits and correct\nto 20:\n\n    lit    2.0298832128193072500 115978049904475264466050157561096\n    exact  2.0298832128193072500 42405108549040571883378615060599584\n\n33 fabricated digits. Sites: canonical_lepton_braid_words.py:201,\nq_beta_complex_q_test1_phaseA{,_v2}.py, t6_lepton_h3_3channel_convention.py:46,\nxi_ell_phi_q_probe.py:158, f_ell_derivation_via_per_braid_mass_tower.py:64,\nlepton_tower_probe_1_cinquefoil_muon.py:54, t6_three_halves_factor_probes.py:43,\nper_generator_V_hat_general.py:162 (+ truncations of the same string in\nwhitehead_kashaev_volume.py:72, figure_eight_kashaev_volume.py:38,\nwhitehead_c0_mpmath.py:38).\n\nA second cluster of five in `computations/qbeta/qbeta_c3_*` prints 36, correct\nto 17.\n\n**Vol(4_1) needs no literal at all** -- it is `2*Cl_2(pi/3)`, i.e.\n`2*mp.clsin(2, mp.pi/3)`, which `qou_substrate.constants.vol_4_1_at()` already\ncomputes. The drain for this cluster is deletion, not re-transcription.\n\n### Why SnapPy is the reference\n\nMeasured: `snappy.Manifold(\"4_1\").volume(bits_prec=500)` agrees with\n`2*mp.clsin(2, mp.pi/3)` to 55 digits, relative error exactly 0. So\n\"correct to N digits\" above is a statement about the literal, not about\nSnapPy's resolution.\n\n## Scope note -- why this was NOT drained in PR #5407\n\nThat PR fixed the three files it was already touching (the qou-substrate\nconstant, the rd4 search table, the 6_1 kappa-series constant) and added the\naudit. The remaining 26 sites are spread across probes whose CONCLUSIONS may\nmove when the constant changes -- e.g. the two 6_2 sites feed a per-knot\ndensity. Each needs its producer re-run and its witness regenerated, and a\nfew are long-compute. That is a separate, careful pass, not an idle-drain.\n\n## Suggested order\n\n1. The 2 WRONG 6_2 sites (real error at 1e-7, feeds a density).\n2. The 8-file Vol(4_1) cluster -- replace with the closed form, one commit.\n3. The 5 qbeta_c3_* sites -- same closed form.\n4. The remaining singletons.\n5. Triage the 38 UNRECOGNISED (VOL_PHASE4_Z1/Z2 = 12.776/12.554,\n   VOL_HYP_D, PRE_REGISTERED_VOL4 = 8.048, VOL_7_SQ_1, VOL_BRINGS): decide\n   per name whether it is a census volume that the audit should learn, or a\n   derived quantity that should be excluded by name.\n\nGate: `python3 computations/hyperbolic_volume_literal_audit.py --strict`\nexits 1 while any WRONG or OVER_CLAIMED remains. Requires snappy\n(`pip install snappy`); exits 77 without it, deliberately NOT 0.\n\n\n---\n\n## Update 2026-08-21 — the 2 WRONG are FIXED (PR #5407); 24 OVER_CLAIMED remain\n\n`VOL_6_2 = 4.40083298054544839393` corrected to the census value in both\ndeuteron per-knot density probes. Audit now reports **WRONG 0**. The\nremaining scope of this bean is the 24 OVER_CLAIMED plus the 38\nUNRECOGNISED triage.\n\n## Two adjacent findings, opened by this work\n\n### A. Half-applied rename broke 4 modules (FIXED in #5407)\n\n`a4d9906659` migrated \"VolDensity\" -> \"PerKnotDensity\" across callers but\nnever renamed the functions in `_li_2_q_util`. Measured by AST over every\n`from _li_2_q_util import` in the tree: 4 modules raised ImportError at\nimport time on main, from 2 missing names.\n\nRepaired by aliasing (`per_knot_density_per_block = vol_density_per_block`,\nsame for `_borromean`) rather than renaming -- 71 sites still use the\n`vol_density_*` spelling, so flipping the canonical name risks a second\npartial pass. **Open question for the owner, NOT decided:** which spelling\nshould ultimately be canonical? AGENTS.md's mass-formula banner says\n`vol_density_per_block` \"stays valid for binding ratios only\", which reads\nlike the migration was intentional and unfinished.\n\n### B. An unanchored witness, not committed\n\n`probes/per_knot_density_borromean_q_locality_probe.py` had not run since\nthat rename landed -- its witness has NEVER existed in the repo. With the\naliases in place it runs and emits, but the emitted witness is hand-rolled\nrather than built by `WitnessBuilder`: no `q0Anchor`, no `q0Value`, no\n`assertions`. It was deliberately NOT committed, because adding an\nunanchored witness is the class of defect this arc drains.\n\nFollow-up: port that probe to `WitnessBuilder`, declare it in\n`q0_anchor_manifest.json`, then commit its witness. Check whether the other\nthree repaired modules have the same shape before committing anything they\nemit.\n\n\n---\n\n## `--n12`: unrecorded parameter provenance, demonstrated a second time\n\nRegenerating `whitehead-c0-mpmath.witness.json` after the Vol(4_1) fix\nproduced a diff FAR larger than a digit-21 correction, and one part of it was\na **lost data point**:\n\n    committed   \"10\": 7062.35924065477,  \"12\": 29287.27767465885\n    fresh run   \"10\": 7062.35924065477\n    factor      1.9678009716166576  ->  1.8973391741766672\n\nThe producer gates N=12 behind an opt-in flag:\n\n    EXTEND_N12 = \"--n12\" in sys.argv        # line 47\n\nThe committed witness contains N=12, so it was generated WITH `--n12` -- and\nnothing in the witness records that. A plain re-run silently drops the point\nand moves the headline `factor` by 3.6%. The verdict survives (\"nearest\nprediction: FACTOR 2; excludes factor 1 & 4: YES\"), but only by luck.\n\nThis is exactly the class `tools/hecke-engine/src/provenance.rs` documents --\n*\"The parameters were not recorded at all ... none of them wrote it down\"* --\nnow demonstrated on a Python producer as well as the Rust ones. Worth\ngeneralising: **before regenerating any witness, check whether its producer\nhas argv-gated behaviour, because the witness will not tell you.**\n\nRe-running with `--n12` to produce a comparable artifact.\n\nOther pre-existing drift in the same diff (field renames\n`whitehead_c0_run` -> `whitehead_c0_mpmath`,\n`figure_eight_reference_c0_Nge8` -> `_c0_2term`, a dropped\n`whitehead_c0_fits` block) confirms the committed witness predates a\nsubstantial producer rewrite, independently of the flag.\n\n## Method note: a monitoring bug I reported from\n\nI watched that compute with a background waiter:\n\n    until ! pgrep -f whitehead_c0_mpmath; do sleep 10; done\n\n`pgrep -f` matches full command lines, so **the waiter matched itself** and\ncould never terminate. It reported \"[still running]\" indefinitely, and I\nrepeated that in a status update after the process had in fact exited. Caught\nby `ps -eo pid,etime,args`, which showed no such process at all.\n\nUse a pattern that cannot match the watcher (a pidfile, `$!`, or\n`pgrep -f \"script.py --flag\"` checked with `ps`), and prefer confirming\n\"finished\" from the artifact or the log's own completion line rather than\nfrom process absence.\n\n---\n\n## 2026-08-30 — the audit was reporting a clean corpus because it could not see\n\nClaimed this bean and re-ran its own gate. It said **WRONG 0, OVER_CLAIMED 0**.\nThat was false, and the reason is the interesting part.\n\n### Why the gate was green\n\n`hyperbolic_volume_literal_audit.py` asked three questions in a row, every one\nof them answered by the variable's **name**:\n\n1. `grep -E '= *(mp\\.)?mpf\\(\"[0-9]'` — the literal had to sit inside a literal\n   `mpf(` call;\n2. `if \"VOL\" not in name.upper(): continue`;\n3. `resolve()` then needed a known knot key inside that name.\n\nSo it only ever checked constants that already followed the naming convention.\nEverything named `v_6_2` or `_SNAPPY_HP_50` was invisible — not correct,\n**unexamined**. A detector whose recall depends on the author having named\nthings well cannot find what a careless author wrote.\n\nIt also read line by line, so implicit string concatenation\n(`mpf(\"4.4008…\" \"5458…\")`) showed it only the first fragment, understating\nevery printed width in the PSLQ basis.\n\n### What was actually wrong\n\n| site | what it held | good digits |\n|---|---|---|\n| `substrate/knot_volumes.py` `_vol_8_11` | 20 real digits + **30 fabricated zeros**, in a variable named `_SNAPPY_HP_50` | 20 / 50 claimed |\n| `tier_1_hyperbolic_3braid_pslq.py` | **all eight** basis volumes | 2–13 of 32–96 printed |\n| `tier_2_hyperbolic_bridge3_pslq.py` | same eight, copied | 2–13 |\n| `tier_2` `TIER2_LITERATURE` | six \"KnotInfo ~15 dps\" values | **0–6**; four wrong at digit 1 |\n| `m_tau_knot_prediction.py` `KNOT_VOL_TABLE` | 21 of 25 hyperbolic entries, under \"All values verified to 8+ dps\" | 1–11 of 20 |\n\nSix of the eight PSLQ literals match **no manifold in SnapPy's censuses**\n(searched 200,067), so they were corrupted numbers, not correct volumes under\nwrong labels. Two entries in the m_tau table *were* mislabels: `L5a1` held\nVol(9_42) while the same table's `Whitehead` entry — the same manifold — was\ncorrect; and `9_46` held Vol(9_42) under the comment \"cosmetic surgery with\n9_42\", which is false (4.0569 vs 4.7517). That comment is what made a wrong\nentry look deliberate.\n\n### The consequence that matters most\n\nPSLQ searches for an integer relation among its basis. Fed noise past digit\n2–13 at `mp.dps = 100`, it reports a relation among wrong numbers. Both Tier-1\nand Tier-2 publish a **negative** (\"no small relation\"), and a negative is what\na corrupted basis produces whether or not the true basis has one — the finding\ncould not have failed for the reason it claimed.\n\nRe-run after correction: **both negatives survive**, with no assertion flips.\nSo the conclusions stand — but they now mean something, which they did not\nbefore.\n\n`TIER2_LITERATURE` is the fallback taken exactly when SnapPy is *absent*, i.e.\nin the pipeline image it exists to serve. Wrong at the first digit, it did not\ndegrade gracefully; it silently substituted noise. Both paths now agree to\n50 dps, so the result no longer depends on whether SnapPy happens to be\ninstalled — which it previously did, at the first significant digit.\n\n### Fixed\n\n- `_vol_8_11` → SnapPy 50-dps. f64 view is **bit-identical**, so f64 consumers\n  are unaffected and only mpf consumers move — which is where the error was\n  real. Vendor mirror re-synced.\n- Both PSLQ bases → 100-dps values matching `mp.dps`, each confirmed against a\n  **randomized re-triangulation** of the same manifold (volume is a topological\n  invariant, so that is a genuine second route, not a re-read). Method\n  controlled on the two volumes with closed forms: SnapPy agrees with\n  2·Cl₂(π/3) to 4.5e-64 and 8·G to 2.6e-65.\n- `KNOT_VOL_TABLE` → 21 entries corrected, each printing only the digits it is\n  good for; the false \"cosmetic surgery\" comment removed.\n- The audit rewritten to identify by **name OR value**, parsing with `ast` so\n  concatenation and non-`mpf(` idioms are caught. Both routes are needed:\n  `v_7_4` was off at the second digit (7.6e-3), which no value-matcher can\n  recognise — only the name knows; `_SNAPPY_HP_50` is a precision tag, not a\n  knot — only the value knows. New `MISLABELLED` verdict for name/value\n  disagreement, and `--strict` now fails on it.\n\nAudit on the same corpus: **0 → 14 WRONG** surfaced, then **14 → 4** after the\nfixes above.\n\n### Still open\n\n- 4 WRONG (`binding_ladder_catalog.py` ×2, `tau_amphichiral_sdp_probe.py`,\n  `fivetwo_stokes_matrix_zq.py`) — all \"prints 15, good 9–11\", f64-grade\n  values in probe tables. Small, but they print more than they have.\n- 12 OVER_CLAIMED, incl. six `VOL_4_1_STR` sites at 29 printed / 19 good — the\n  qou-f8lit 20-digit carrier again, and `Vol(4_1)` needs no literal at all\n  (`2*clsin(2, pi/3)`).\n- 38 UNRECOGNISED triage (item 5 of the original suggested order) — untouched.\n- `m_tau_knot_prediction` witness not regenerated in this pass.\n\n### Environment note\n\nsnappy is **not** in this container by default; `pip install snappy` was needed\nand did not survive a mid-session container restart. The gate exits 77 without\nit, so in CI this audit is skipped, not passed — worth confirming the pipeline\nimage actually carries it, or this hardening buys nothing there.\n\n---\n\n## 2026-08-30 (later) — excised rather than re-transcribed; audit now reads 0/0/0 honestly\n\nOwner directive: *\"excise all f64\"*. Every remaining flagged literal is gone,\nreplaced by a call to `knot_volumes.vol_at`, not by a better decimal.\n\n### Why the registry had to grow first\n\n`knot_volumes.py` calls itself \"the SINGLE SOURCE OF TRUTH for knot volumes\"\nand stocked seven manifolds. Every probe needing 6_1, 6_3, 7_4, an 8-crossing\namphichiral knot or a 10-crossing one had **no accessor to call**, so it typed\na literal. The duplication was an unmet need, not carelessness. Added at\nverified 50 dps (snappy 3.3.2, `bits_prec=2000`, each cross-checked against a\nrandomized re-triangulation): 6_1, 6_3, 7_4, 8_3, 8_9, 8_12, 8_17, 8_18,\n10_17, 10_33, 10_37, 10_43, 10_45, plus an `L7a6` alias for `7^2_1`.\n\n### Excised\n\n| file | was | good digits |\n|---|---|---|\n| `binding_ladder_catalog.py` | 5 literals | 9, 6, 10, 15, **1** |\n| `tau_amphichiral_sdp_probe.py` | 12-row table | 10 rows wrong, worst **25 %** out |\n| `binding_wn_link_volume_probe.py` | `8_11` | 7 |\n| `fivetwo_stokes_matrix_zq.py` | `ReV` | 11 of 15 |\n| `alpha_em_lean_vs_compute_divergence_probe.py` | 9-row list | 12 of 15 |\n| `probe_topological_mass_formula.py` | 3 rows | 15 of 18 |\n| `mass_sweep_bar_sym_h2_coefficient_hunt.py` | `VOL_7_SQ_1` | 11 of 14 |\n| `dt_crossknot_snappy_slope_hardening_probe.py` | `VOL_CORPUS` ×3 | 34, 50, 21 of 46 |\n| `mmu_*.py` ×6 | `VOL_4_1_STR` | 19 of 29 |\n\nThe six `mmu_*` sites are deleted outright, not corrected: `Vol(4_1)` is\n`2*Cl_2(pi/3)`, so any literal is a truncation of something the machine\ncomputes exactly. That closes one rung of qou-f8lit.\n\n`dt_crossknot`'s comment called its values \"50-digit corpus constants\ntruncated to float64-safe comparison width\". Two of the three were good to 34\nand 21 of 46 printed — not truncations of the corpus constants, different\nnumbers.\n\n### A conclusion moved — the only one\n\n`tau_amphichiral_sdp_probe` searches for the tau knot among amphichiral\ncandidates. With the volumes corrected its best matches **changed**:\n\n    before:  10_37 with \"3 (pure)\"        at -0.41 %\n             10_43 with [5]_q[3]_q/[6]_q\n    after:   10_33 with \"3 (pure)\"        at +1.38 %\n             10_45 with [5]_q[3]_q/[6]_q  at -0.06 %\n\nSo the previously-reported tau candidates were artifacts of wrong volumes.\nNo assertion flipped (4 -> 4, all passing) — because the probe does not\nassert *which* knot matched. Its actual finding is unguarded; worth a bean of\nits own.\n\nIts \"10_33\" row had held 8_12's volume under the comment \"commensurable w/\n8_12\" (11.5357 vs 8.9359 — false), the same false-reason pattern as the\n`9_46` \"cosmetic surgery with 9_42\" entry. Both are cases where a stated\nreason made a wrong number look deliberate.\n\nEvery other regenerated witness: **no assertion added, removed or flipped**\n(14 witnesses checked).\n\n### Two more recall bugs found in the audit itself\n\n1. **Table rows were labelled by the enclosing variable.** The `Assign` pass\n   claimed every line for `VOLS`/`amphichiral_knots` before the `Dict` pass\n   could attach the real key, so rows carried no knot token and only the\n   nearly-right ones were caught by value. That hid an `8_11` wrong at digit 8\n   and a `7_4` wrong at digit 2. Passes now run innermost-first: dict keys,\n   then `(name, value)` pairs, then the assignment name.\n2. **The census stopped at 9 crossings**, so five 10-crossing rows — every one\n   wrong at digit 0-1 — were never checked. Widened to 10.\n\nAlso added two advisory, non-gating verdicts so recall does not come at the\ncost of false alarms:\n\n* `LABEL_ONLY` — the label names a knot but the value is nowhere near its\n  volume. Catches `SHAPES[\"6_1\"]` (tetrahedra shape parameters),\n  `THETA_T4[\"muon (4_1)\"]` (an angle), `\"-Vol(4_1)/(2pi)\"` (a derived\n  expression). Threshold 0.35 relative: real transcription defects stayed\n  within 25 %, these sit at 50-97 %. A heuristic, so it reports rather than\n  drops.\n* `F64_EXACT` — the literal is the exact decimal expansion of a double.\n  `witness_regen_classify.py` carries one as a **test fixture** for the\n  classifier that detects f64 padding; flagging it would ask an author to\n  corrupt a fixture to quiet a gate.\n\n### State\n\n`hyperbolic_volume_literal_audit.py --strict` → **WRONG 0, MISLABELLED 0,\nOVER_CLAIMED 0**, exit 0, over 193 literals (was 93 scanned / 0 found). This\nzero is a measurement; the previous one was an absence of looking.\n\nRemaining on this bean: the 2 UNRECOGNISED, and the original item-5 triage of\nnames the audit cannot map. The `.lean`/`.md`/`.json` carriers are still out\nof scope — this audit reads `.py` only, and qou-f8lit still owns the two Lean\ncarriers at 14 and 20 digits.\n\n---\n\n## 2026-08-30 — two VC instances upgraded from open to proven, from papers already in `library/`\n\nChased the two candidate upgrades. Both land, and one is load-bearing.\n\n| Knot | was | now |\n|---|---|---|\n| 5₂ | \"partial — Ohtsuki (numerical, not full proof)\" | **proven** `[ohtsuki2016-52]` |\n| 6₁ | \"partial / numerical only\" | **proven** `[ohtsuki-yokota-6crossings]` §3 |\n| 6₂ | **open** | **proven**, same paper §4 |\n| 6₃ | **open** | **proven**, same paper §5 |\n\n**6₂ is the canonical ²H (deuteron) closure** in `substrate/knot_volumes.py`, so\na load-bearing instance moved off open ground.\n\n### It was a reading gap, not a literature gap\n\nBoth papers were in `library/` the whole time (`104171-qt-83` + `ki52`;\n`ki6c`), and `ki6c` was **already cited** by\n`QOU/QBeta/GZThirdKnotRankGrading.lean` — for its saddle-point data and gluing\nquartic, by an agent who used the machinery without noticing the headline\nresult. The old status was not stale, it was inverted: Ohtsuki–Yokota's abstract\nsays \"we show the volume conjecture for these knots\", and §§3–5 are each headed\n\"Proof of Theorem 1.1 for the 6ₓ knot\". Saddle point + Poisson summation —\ntheorems, not numerics.\n\n`check-citation-keys.py` and the no-fabricated-citation rule both police\ncitations that are missing or wrong. Neither detects one that is present, filed,\ncorrect and **unread**. That is the gap this found.\n\n### Not upgraded, deliberately\n\nThe seven-crossing sequel (*Internat. J. Math.* **28**(13), 2017) is real —\nweb-verified — but is **not in `library/`** and sources disagree on authorship\n(Ohtsuki alone vs Ohtsuki–Yokota). Under the corpus's own discipline a status\nchange should rest on a filed, read paper, so 7ₓ stays open. **Follow-up: file\nit.** It would cover 7₂, 7₃, 7₄ and the rest — several of which sit in the\nTier-1 PSLQ basis.\n\n**8₁₁ is untouched** and remains the load-bearing open instance; the 2026-07-17\naudit stands, including its second open leg (the 8₁₁ = ³H assignment).\n\n### A distinction that had to be kept\n\nThe chiral hyperbolic rows are still conditional — but now for a *different*\nreason. Their VC leg is discharged; the open leg is the **depth-3 Chern–Simons\npartner** (`prop:b1-figure-8-row-theorem`). Discharging VC does not promote\nthose rows to theorems, and the status table now names which leg is which\nrather than saying \"open knot-by-knot\".\n\n### Scope correction to the KVC discharge survey\n\n\"8₁₁ is the one genuinely open case\" holds for the four load-bearing\nmass/binding instances. It does **not** hold for the Tier-1/Tier-2 PSLQ basis,\nwhich also carries 8₅, 8₁₀, 8₁₅, 8₁₆, 8₁₇, 8₁₈ — all open. Post-change the\nbasis splits cleanly: everything through 6 crossings plus Borromean/Whitehead\nis proven; every 8-crossing member is open.\n\n### Landed\n\n- `references.bib`: two entries, each with a `note` recording exactly how much\n  was read (abstract + section structure, not line by line) and which fields\n  were web-verified vs taken from the library filename. Both keys resolve;\n  corpus unresolved-key count unchanged at 21.\n- `b1-hyperbolic-rows-theorem-table2-data` and `b1-current-status-table1-data`\n  updated and cited by key.\n- Audit: `docs/audits/2026-08-30-vc-discharge-5-2-and-6-crossing.md`.\n\nFirst draft of the table carried a bean id and a dated revision note **inside a\ncontent block**; the `voice-branch-jargon` / `voice-time-stamped-notes` QA axes\nexist precisely to stop that, so the narrative moved to the audit and this bean\nand the block kept only citations. Mechanical QA axes on both blocks: all pass\nor n/a. The `da-*` deep-audit axes remain `needs-agent` — as they are for 6,293\nblocks corpus-wide, so this is the standing state rather than a new debt.\n\n## Round 63 Update (PR #8257)\n- Formalized in PR https://github.com/litlfred/qou/pull/8257 (head `18cf0bc120a9baf3be0677bec0817855b4de7a7a`, Commit 1 `2b12359f227b0dc628cdd0df3e8f7f2f6ff6c5ca`, `scriptHash: 1bf530249a70`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ckbv/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-ckbv</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>DEFECT: 26 hyperbolic-volume literals wrong or over-claiming precision (corpus-wide)</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-21T21:33:05Z">2026-08-21 21:33 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:24:02Z">2026-11-29 10:24 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ckbv--defect-26-hyperbolic-volume-literals-wrong-or-over.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ckbv--defect-26-hyperbolic-volume-literals-wrong-or-over.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-ckbv</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-21T21:33:05Z">2026-08-21 21:33 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:02Z">2026-11-29 10:24 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>Measured, not estimated</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/hyperbolic_volume_literal_audit.py"><code>computations/hyperbolic_volume_literal_audit.py</code></a> (added in <a href="https://github.com/litlfred/qou/pull/5407">PR #5407</a>) checks
+every hand-typed hyperbolic volume against SnapPy. First run, 2026-08-21, on
+114 literals:</p>
+<pre><code>WRONG          2   disagree within the digits they print
+OVER_CLAIMED  24   print materially more digits than are correct
+OK            50
+UNRECOGNISED  38   not matched to a census manifold -- NOT a pass
+</code></pre>
+<h3>WRONG (2) -- fix first</h3>
+<p><code>VOL_6_2 = 4.40083298054544839393</code>, annotated "SnapPy census", in</p>
+<ul>
+<li>computations/vol_density_deuteron_perknot_probe.py:39</li>
+<li>computations/per_knot_density_deuteron_perknot_probe.py:39</li>
+</ul>
+<p>True value <code>4.40083251612304610144</code>. Wrong at digit 9 (1.06e-7 relative),
+while printing 21. The corpus already holds the CORRECT 6_2 value at
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/gap_a4_T2_per_knot_vol_probe.py#L72"><code>probes/gap_a4_T2_per_knot_vol_probe.py:72</code></a>, so this is a transcription, not
+a disagreement about the manifold. Both are deuteron per-knot density probes,
+so the wrong value is upstream of a per-knot density number.</p>
+<h3>OVER_CLAIMED (24) -- one bad string, copy-pasted</h3>
+<p>Eight files carry the SAME Vol(4_1) literal, printing 53 digits and correct
+to 20:</p>
+<pre><code>lit    2.0298832128193072500 115978049904475264466050157561096
+exact  2.0298832128193072500 42405108549040571883378615060599584
+</code></pre>
+<p>33 fabricated digits. Sites: canonical_lepton_braid_words.py:201,
+q_beta_complex_q_test1_phaseA{,_v2}.py, t6_lepton_h3_3channel_convention.py:46,
+xi_ell_phi_q_probe.py:158, f_ell_derivation_via_per_braid_mass_tower.py:64,
+lepton_tower_probe_1_cinquefoil_muon.py:54, t6_three_halves_factor_probes.py:43,
+per_generator_V_hat_general.py:162 (+ truncations of the same string in
+whitehead_kashaev_volume.py:72, figure_eight_kashaev_volume.py:38,
+whitehead_c0_mpmath.py:38).</p>
+<p>A second cluster of five in <code>computations/qbeta/qbeta_c3_*</code> prints 36, correct
+to 17.</p>
+<p><strong>Vol(4_1) needs no literal at all</strong> -- it is <code>2*Cl_2(pi/3)</code>, i.e.
+<code>2*mp.clsin(2, mp.pi/3)</code>, which <code>qou_substrate.constants.vol_4_1_at()</code> already
+computes. The drain for this cluster is deletion, not re-transcription.</p>
+<h3>Why SnapPy is the reference</h3>
+<p>Measured: <code>snappy.Manifold("4_1").volume(bits_prec=500)</code> agrees with
+<code>2*mp.clsin(2, mp.pi/3)</code> to 55 digits, relative error exactly 0. So
+"correct to N digits" above is a statement about the literal, not about
+SnapPy's resolution.</p>
+<h2>Scope note -- why this was NOT drained in <a href="https://github.com/litlfred/qou/pull/5407">PR #5407</a></h2>
+<p>That PR fixed the three files it was already touching (the qou-substrate
+constant, the rd4 search table, the 6_1 kappa-series constant) and added the
+audit. The remaining 26 sites are spread across probes whose CONCLUSIONS may
+move when the constant changes -- e.g. the two 6_2 sites feed a per-knot
+density. Each needs its producer re-run and its witness regenerated, and a
+few are long-compute. That is a separate, careful pass, not an idle-drain.</p>
+<h2>Suggested order</h2>
+<ol>
+<li>The 2 WRONG 6_2 sites (real error at 1e-7, feeds a density).</li>
+<li>The 8-file Vol(4_1) cluster -- replace with the closed form, one commit.</li>
+<li>The 5 qbeta_c3_* sites -- same closed form.</li>
+<li>The remaining singletons.</li>
+<li>Triage the 38 UNRECOGNISED (VOL_PHASE4_Z1/Z2 = 12.776/12.554,
+VOL_HYP_D, PRE_REGISTERED_VOL4 = 8.048, VOL_7_SQ_1, VOL_BRINGS): decide
+per name whether it is a census volume that the audit should learn, or a
+derived quantity that should be excluded by name.</li>
+</ol>
+<p>Gate: <code>python3 computations/hyperbolic_volume_literal_audit.py --strict</code>
+exits 1 while any WRONG or OVER_CLAIMED remains. Requires snappy
+(<code>pip install snappy</code>); exits 77 without it, deliberately NOT 0.</p>
+<hr>
+<h2>Update 2026-08-21 — the 2 WRONG are FIXED (<a href="https://github.com/litlfred/qou/pull/5407">PR #5407</a>); 24 OVER_CLAIMED remain</h2>
+<p><code>VOL_6_2 = 4.40083298054544839393</code> corrected to the census value in both
+deuteron per-knot density probes. Audit now reports <strong>WRONG 0</strong>. The
+remaining scope of this bean is the 24 OVER_CLAIMED plus the 38
+UNRECOGNISED triage.</p>
+<h2>Two adjacent findings, opened by this work</h2>
+<h3>A. Half-applied rename broke 4 modules (FIXED in <a href="https://github.com/litlfred/qou/issues/5407">#5407</a>)</h3>
+<p><a href="https://github.com/litlfred/qou/commit/a4d9906659"><code>a4d9906659</code></a> migrated "VolDensity" -> "PerKnotDensity" across callers but
+never renamed the functions in <code>_li_2_q_util</code>. Measured by AST over every
+<code>from _li_2_q_util import</code> in the tree: 4 modules raised ImportError at
+import time on main, from 2 missing names.</p>
+<p>Repaired by aliasing (<code>per_knot_density_per_block = vol_density_per_block</code>,
+same for <code>_borromean</code>) rather than renaming -- 71 sites still use the
+<code>vol_density_*</code> spelling, so flipping the canonical name risks a second
+partial pass. <strong>Open question for the owner, NOT decided:</strong> which spelling
+should ultimately be canonical? AGENTS.md's mass-formula banner says
+<code>vol_density_per_block</code> "stays valid for binding ratios only", which reads
+like the migration was intentional and unfinished.</p>
+<h3>B. An unanchored witness, not committed</h3>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/per_knot_density_borromean_q_locality_probe.py"><code>probes/per_knot_density_borromean_q_locality_probe.py</code></a> had not run since
+that rename landed -- its witness has NEVER existed in the repo. With the
+aliases in place it runs and emits, but the emitted witness is hand-rolled
+rather than built by <code>WitnessBuilder</code>: no <code>q0Anchor</code>, no <code>q0Value</code>, no
+<code>assertions</code>. It was deliberately NOT committed, because adding an
+unanchored witness is the class of defect this arc drains.</p>
+<p>Follow-up: port that probe to <code>WitnessBuilder</code>, declare it in
+<code>q0_anchor_manifest.json</code>, then commit its witness. Check whether the other
+three repaired modules have the same shape before committing anything they
+emit.</p>
+<hr>
+<h2><code>--n12</code>: unrecorded parameter provenance, demonstrated a second time</h2>
+<p>Regenerating <code>whitehead-c0-mpmath.witness.json</code> after the Vol(4_1) fix
+produced a diff FAR larger than a digit-21 correction, and one part of it was
+a <strong>lost data point</strong>:</p>
+<pre><code>committed   "10": 7062.35924065477,  "12": 29287.27767465885
+fresh run   "10": 7062.35924065477
+factor      1.9678009716166576  ->  1.8973391741766672
+</code></pre>
+<p>The producer gates N=12 behind an opt-in flag:</p>
+<pre><code>EXTEND_N12 = "--n12" in sys.argv        # line 47
+</code></pre>
+<p>The committed witness contains N=12, so it was generated WITH <code>--n12</code> -- and
+nothing in the witness records that. A plain re-run silently drops the point
+and moves the headline <code>factor</code> by 3.6%. The verdict survives ("nearest
+prediction: FACTOR 2; excludes factor 1 &#x26; 4: YES"), but only by luck.</p>
+<p>This is exactly the class <code>tools/hecke-engine/src/provenance.rs</code> documents --
+<em>"The parameters were not recorded at all ... none of them wrote it down"</em> --
+now demonstrated on a Python producer as well as the Rust ones. Worth
+generalising: <strong>before regenerating any witness, check whether its producer
+has argv-gated behaviour, because the witness will not tell you.</strong></p>
+<p>Re-running with <code>--n12</code> to produce a comparable artifact.</p>
+<p>Other pre-existing drift in the same diff (field renames
+<code>whitehead_c0_run</code> -> <code>whitehead_c0_mpmath</code>,
+<code>figure_eight_reference_c0_Nge8</code> -> <code>_c0_2term</code>, a dropped
+<code>whitehead_c0_fits</code> block) confirms the committed witness predates a
+substantial producer rewrite, independently of the flag.</p>
+<h2>Method note: a monitoring bug I reported from</h2>
+<p>I watched that compute with a background waiter:</p>
+<pre><code>until ! pgrep -f whitehead_c0_mpmath; do sleep 10; done
+</code></pre>
+<p><code>pgrep -f</code> matches full command lines, so <strong>the waiter matched itself</strong> and
+could never terminate. It reported "[still running]" indefinitely, and I
+repeated that in a status update after the process had in fact exited. Caught
+by <code>ps -eo pid,etime,args</code>, which showed no such process at all.</p>
+<p>Use a pattern that cannot match the watcher (a pidfile, <code>$!</code>, or
+<code>pgrep -f "script.py --flag"</code> checked with <code>ps</code>), and prefer confirming
+"finished" from the artifact or the log's own completion line rather than
+from process absence.</p>
+<hr>
+<h2>2026-08-30 — the audit was reporting a clean corpus because it could not see</h2>
+<p>Claimed this bean and re-ran its own gate. It said <strong>WRONG 0, OVER_CLAIMED 0</strong>.
+That was false, and the reason is the interesting part.</p>
+<h3>Why the gate was green</h3>
+<p><code>hyperbolic_volume_literal_audit.py</code> asked three questions in a row, every one
+of them answered by the variable's <strong>name</strong>:</p>
+<ol>
+<li><code>grep -E '= *(mp\.)?mpf\("[0-9]'</code> — the literal had to sit inside a literal
+<code>mpf(</code> call;</li>
+<li><code>if "VOL" not in name.upper(): continue</code>;</li>
+<li><code>resolve()</code> then needed a known knot key inside that name.</li>
+</ol>
+<p>So it only ever checked constants that already followed the naming convention.
+Everything named <code>v_6_2</code> or <code>_SNAPPY_HP_50</code> was invisible — not correct,
+<strong>unexamined</strong>. A detector whose recall depends on the author having named
+things well cannot find what a careless author wrote.</p>
+<p>It also read line by line, so implicit string concatenation
+(<code>mpf("4.4008…" "5458…")</code>) showed it only the first fragment, understating
+every printed width in the PSLQ basis.</p>
+<h3>What was actually wrong</h3>
+<table>
+<thead>
+<tr>
+<th>site</th>
+<th>what it held</th>
+<th>good digits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/knot_volumes.py"><code>substrate/knot_volumes.py</code></a> <code>_vol_8_11</code></td>
+<td>20 real digits + <strong>30 fabricated zeros</strong>, in a variable named <code>_SNAPPY_HP_50</code></td>
+<td>20 / 50 claimed</td>
+</tr>
+<tr>
+<td><code>tier_1_hyperbolic_3braid_pslq.py</code></td>
+<td><strong>all eight</strong> basis volumes</td>
+<td>2–13 of 32–96 printed</td>
+</tr>
+<tr>
+<td><code>tier_2_hyperbolic_bridge3_pslq.py</code></td>
+<td>same eight, copied</td>
+<td>2–13</td>
+</tr>
+<tr>
+<td><code>tier_2</code> <code>TIER2_LITERATURE</code></td>
+<td>six "KnotInfo ~15 dps" values</td>
+<td><strong>0–6</strong>; four wrong at digit 1</td>
+</tr>
+<tr>
+<td><code>m_tau_knot_prediction.py</code> <code>KNOT_VOL_TABLE</code></td>
+<td>21 of 25 hyperbolic entries, under "All values verified to 8+ dps"</td>
+<td>1–11 of 20</td>
+</tr>
+</tbody>
+</table>
+<p>Six of the eight PSLQ literals match <strong>no manifold in SnapPy's censuses</strong>
+(searched 200,067), so they were corrupted numbers, not correct volumes under
+wrong labels. Two entries in the m_tau table <em>were</em> mislabels: <code>L5a1</code> held
+Vol(9_42) while the same table's <code>Whitehead</code> entry — the same manifold — was
+correct; and <code>9_46</code> held Vol(9_42) under the comment "cosmetic surgery with
+9_42", which is false (4.0569 vs 4.7517). That comment is what made a wrong
+entry look deliberate.</p>
+<h3>The consequence that matters most</h3>
+<p>PSLQ searches for an integer relation among its basis. Fed noise past digit
+2–13 at <code>mp.dps = 100</code>, it reports a relation among wrong numbers. Both Tier-1
+and Tier-2 publish a <strong>negative</strong> ("no small relation"), and a negative is what
+a corrupted basis produces whether or not the true basis has one — the finding
+could not have failed for the reason it claimed.</p>
+<p>Re-run after correction: <strong>both negatives survive</strong>, with no assertion flips.
+So the conclusions stand — but they now mean something, which they did not
+before.</p>
+<p><code>TIER2_LITERATURE</code> is the fallback taken exactly when SnapPy is <em>absent</em>, i.e.
+in the pipeline image it exists to serve. Wrong at the first digit, it did not
+degrade gracefully; it silently substituted noise. Both paths now agree to
+50 dps, so the result no longer depends on whether SnapPy happens to be
+installed — which it previously did, at the first significant digit.</p>
+<h3>Fixed</h3>
+<ul>
+<li><code>_vol_8_11</code> → SnapPy 50-dps. f64 view is <strong>bit-identical</strong>, so f64 consumers
+are unaffected and only mpf consumers move — which is where the error was
+real. Vendor mirror re-synced.</li>
+<li>Both PSLQ bases → 100-dps values matching <code>mp.dps</code>, each confirmed against a
+<strong>randomized re-triangulation</strong> of the same manifold (volume is a topological
+invariant, so that is a genuine second route, not a re-read). Method
+controlled on the two volumes with closed forms: SnapPy agrees with
+2·Cl₂(π/3) to 4.5e-64 and 8·G to 2.6e-65.</li>
+<li><code>KNOT_VOL_TABLE</code> → 21 entries corrected, each printing only the digits it is
+good for; the false "cosmetic surgery" comment removed.</li>
+<li>The audit rewritten to identify by <strong>name OR value</strong>, parsing with <code>ast</code> so
+concatenation and non-<code>mpf(</code> idioms are caught. Both routes are needed:
+<code>v_7_4</code> was off at the second digit (7.6e-3), which no value-matcher can
+recognise — only the name knows; <code>_SNAPPY_HP_50</code> is a precision tag, not a
+knot — only the value knows. New <code>MISLABELLED</code> verdict for name/value
+disagreement, and <code>--strict</code> now fails on it.</li>
+</ul>
+<p>Audit on the same corpus: <strong>0 → 14 WRONG</strong> surfaced, then <strong>14 → 4</strong> after the
+fixes above.</p>
+<h3>Still open</h3>
+<ul>
+<li>4 WRONG (<code>binding_ladder_catalog.py</code> ×2, <code>tau_amphichiral_sdp_probe.py</code>,
+<code>fivetwo_stokes_matrix_zq.py</code>) — all "prints 15, good 9–11", f64-grade
+values in probe tables. Small, but they print more than they have.</li>
+<li>12 OVER_CLAIMED, incl. six <code>VOL_4_1_STR</code> sites at 29 printed / 19 good — the
+<a href="../qou-f8lit/">qou-f8lit</a> 20-digit carrier again, and <code>Vol(4_1)</code> needs no literal at all
+(<code>2*clsin(2, pi/3)</code>).</li>
+<li>38 UNRECOGNISED triage (item 5 of the original suggested order) — untouched.</li>
+<li><code>m_tau_knot_prediction</code> witness not regenerated in this pass.</li>
+</ul>
+<h3>Environment note</h3>
+<p>snappy is <strong>not</strong> in this container by default; <code>pip install snappy</code> was needed
+and did not survive a mid-session container restart. The gate exits 77 without
+it, so in CI this audit is skipped, not passed — worth confirming the pipeline
+image actually carries it, or this hardening buys nothing there.</p>
+<hr>
+<h2>2026-08-30 (later) — excised rather than re-transcribed; audit now reads 0/0/0 honestly</h2>
+<p>Owner directive: <em>"excise all f64"</em>. Every remaining flagged literal is gone,
+replaced by a call to <code>knot_volumes.vol_at</code>, not by a better decimal.</p>
+<h3>Why the registry had to grow first</h3>
+<p><code>knot_volumes.py</code> calls itself "the SINGLE SOURCE OF TRUTH for knot volumes"
+and stocked seven manifolds. Every probe needing 6_1, 6_3, 7_4, an 8-crossing
+amphichiral knot or a 10-crossing one had <strong>no accessor to call</strong>, so it typed
+a literal. The duplication was an unmet need, not carelessness. Added at
+verified 50 dps (snappy 3.3.2, <code>bits_prec=2000</code>, each cross-checked against a
+randomized re-triangulation): 6_1, 6_3, 7_4, 8_3, 8_9, 8_12, 8_17, 8_18,
+10_17, 10_33, 10_37, 10_43, 10_45, plus an <code>L7a6</code> alias for <code>7^2_1</code>.</p>
+<h3>Excised</h3>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>was</th>
+<th>good digits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>binding_ladder_catalog.py</code></td>
+<td>5 literals</td>
+<td>9, 6, 10, 15, <strong>1</strong></td>
+</tr>
+<tr>
+<td><code>tau_amphichiral_sdp_probe.py</code></td>
+<td>12-row table</td>
+<td>10 rows wrong, worst <strong>25 %</strong> out</td>
+</tr>
+<tr>
+<td><code>binding_wn_link_volume_probe.py</code></td>
+<td><code>8_11</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td><code>fivetwo_stokes_matrix_zq.py</code></td>
+<td><code>ReV</code></td>
+<td>11 of 15</td>
+</tr>
+<tr>
+<td><code>alpha_em_lean_vs_compute_divergence_probe.py</code></td>
+<td>9-row list</td>
+<td>12 of 15</td>
+</tr>
+<tr>
+<td><code>probe_topological_mass_formula.py</code></td>
+<td>3 rows</td>
+<td>15 of 18</td>
+</tr>
+<tr>
+<td><code>mass_sweep_bar_sym_h2_coefficient_hunt.py</code></td>
+<td><code>VOL_7_SQ_1</code></td>
+<td>11 of 14</td>
+</tr>
+<tr>
+<td><code>dt_crossknot_snappy_slope_hardening_probe.py</code></td>
+<td><code>VOL_CORPUS</code> ×3</td>
+<td>34, 50, 21 of 46</td>
+</tr>
+<tr>
+<td><code>mmu_*.py</code> ×6</td>
+<td><code>VOL_4_1_STR</code></td>
+<td>19 of 29</td>
+</tr>
+</tbody>
+</table>
+<p>The six <code>mmu_*</code> sites are deleted outright, not corrected: <code>Vol(4_1)</code> is
+<code>2*Cl_2(pi/3)</code>, so any literal is a truncation of something the machine
+computes exactly. That closes one rung of <a href="../qou-f8lit/">qou-f8lit</a>.</p>
+<p><code>dt_crossknot</code>'s comment called its values "50-digit corpus constants
+truncated to float64-safe comparison width". Two of the three were good to 34
+and 21 of 46 printed — not truncations of the corpus constants, different
+numbers.</p>
+<h3>A conclusion moved — the only one</h3>
+<p><code>tau_amphichiral_sdp_probe</code> searches for the tau knot among amphichiral
+candidates. With the volumes corrected its best matches <strong>changed</strong>:</p>
+<pre><code>before:  10_37 with "3 (pure)"        at -0.41 %
+         10_43 with [5]_q[3]_q/[6]_q
+after:   10_33 with "3 (pure)"        at +1.38 %
+         10_45 with [5]_q[3]_q/[6]_q  at -0.06 %
+</code></pre>
+<p>So the previously-reported tau candidates were artifacts of wrong volumes.
+No assertion flipped (4 -> 4, all passing) — because the probe does not
+assert <em>which</em> knot matched. Its actual finding is unguarded; worth a bean of
+its own.</p>
+<p>Its "10_33" row had held 8_12's volume under the comment "commensurable w/
+8_12" (11.5357 vs 8.9359 — false), the same false-reason pattern as the
+<code>9_46</code> "cosmetic surgery with 9_42" entry. Both are cases where a stated
+reason made a wrong number look deliberate.</p>
+<p>Every other regenerated witness: <strong>no assertion added, removed or flipped</strong>
+(14 witnesses checked).</p>
+<h3>Two more recall bugs found in the audit itself</h3>
+<ol>
+<li><strong>Table rows were labelled by the enclosing variable.</strong> The <code>Assign</code> pass
+claimed every line for <code>VOLS</code>/<code>amphichiral_knots</code> before the <code>Dict</code> pass
+could attach the real key, so rows carried no knot token and only the
+nearly-right ones were caught by value. That hid an <code>8_11</code> wrong at digit 8
+and a <code>7_4</code> wrong at digit 2. Passes now run innermost-first: dict keys,
+then <code>(name, value)</code> pairs, then the assignment name.</li>
+<li><strong>The census stopped at 9 crossings</strong>, so five 10-crossing rows — every one
+wrong at digit 0-1 — were never checked. Widened to 10.</li>
+</ol>
+<p>Also added two advisory, non-gating verdicts so recall does not come at the
+cost of false alarms:</p>
+<ul>
+<li><code>LABEL_ONLY</code> — the label names a knot but the value is nowhere near its
+volume. Catches <code>SHAPES["6_1"]</code> (tetrahedra shape parameters),
+<code>THETA_T4["muon (4_1)"]</code> (an angle), <code>"-Vol(4_1)/(2pi)"</code> (a derived
+expression). Threshold 0.35 relative: real transcription defects stayed
+within 25 %, these sit at 50-97 %. A heuristic, so it reports rather than
+drops.</li>
+<li><code>F64_EXACT</code> — the literal is the exact decimal expansion of a double.
+<code>witness_regen_classify.py</code> carries one as a <strong>test fixture</strong> for the
+classifier that detects f64 padding; flagging it would ask an author to
+corrupt a fixture to quiet a gate.</li>
+</ul>
+<h3>State</h3>
+<p><code>hyperbolic_volume_literal_audit.py --strict</code> → <strong>WRONG 0, MISLABELLED 0,
+OVER_CLAIMED 0</strong>, exit 0, over 193 literals (was 93 scanned / 0 found). This
+zero is a measurement; the previous one was an absence of looking.</p>
+<p>Remaining on this bean: the 2 UNRECOGNISED, and the original item-5 triage of
+names the audit cannot map. The <code>.lean</code>/<code>.md</code>/<code>.json</code> carriers are still out
+of scope — this audit reads <code>.py</code> only, and <a href="../qou-f8lit/">qou-f8lit</a> still owns the two Lean
+carriers at 14 and 20 digits.</p>
+<hr>
+<h2>2026-08-30 — two VC instances upgraded from open to proven, from papers already in <code>library/</code></h2>
+<p>Chased the two candidate upgrades. Both land, and one is load-bearing.</p>
+<table>
+<thead>
+<tr>
+<th>Knot</th>
+<th>was</th>
+<th>now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5₂</td>
+<td>"partial — Ohtsuki (numerical, not full proof)"</td>
+<td><strong>proven</strong> <code>[ohtsuki2016-52]</code></td>
+</tr>
+<tr>
+<td>6₁</td>
+<td>"partial / numerical only"</td>
+<td><strong>proven</strong> <code>[ohtsuki-yokota-6crossings]</code> §3</td>
+</tr>
+<tr>
+<td>6₂</td>
+<td><strong>open</strong></td>
+<td><strong>proven</strong>, same paper §4</td>
+</tr>
+<tr>
+<td>6₃</td>
+<td><strong>open</strong></td>
+<td><strong>proven</strong>, same paper §5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>6₂ is the canonical ²H (deuteron) closure</strong> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/knot_volumes.py"><code>substrate/knot_volumes.py</code></a>, so
+a load-bearing instance moved off open ground.</p>
+<h3>It was a reading gap, not a literature gap</h3>
+<p>Both papers were in <code>library/</code> the whole time (<code>104171-qt-83</code> + <code>ki52</code>;
+<code>ki6c</code>), and <code>ki6c</code> was <strong>already cited</strong> by
+<code>QOU/QBeta/GZThirdKnotRankGrading.lean</code> — for its saddle-point data and gluing
+quartic, by an agent who used the machinery without noticing the headline
+result. The old status was not stale, it was inverted: Ohtsuki–Yokota's abstract
+says "we show the volume conjecture for these knots", and §§3–5 are each headed
+"Proof of Theorem 1.1 for the 6ₓ knot". Saddle point + Poisson summation —
+theorems, not numerics.</p>
+<p><code>check-citation-keys.py</code> and the no-fabricated-citation rule both police
+citations that are missing or wrong. Neither detects one that is present, filed,
+correct and <strong>unread</strong>. That is the gap this found.</p>
+<h3>Not upgraded, deliberately</h3>
+<p>The seven-crossing sequel (<em>Internat. J. Math.</em> <strong>28</strong>(13), 2017) is real —
+web-verified — but is <strong>not in <code>library/</code></strong> and sources disagree on authorship
+(Ohtsuki alone vs Ohtsuki–Yokota). Under the corpus's own discipline a status
+change should rest on a filed, read paper, so 7ₓ stays open. <strong>Follow-up: file
+it.</strong> It would cover 7₂, 7₃, 7₄ and the rest — several of which sit in the
+Tier-1 PSLQ basis.</p>
+<p><strong>8₁₁ is untouched</strong> and remains the load-bearing open instance; the 2026-07-17
+audit stands, including its second open leg (the 8₁₁ = ³H assignment).</p>
+<h3>A distinction that had to be kept</h3>
+<p>The chiral hyperbolic rows are still conditional — but now for a <em>different</em>
+reason. Their VC leg is discharged; the open leg is the <strong>depth-3 Chern–Simons
+partner</strong> (<code>prop:b1-figure-8-row-theorem</code>). Discharging VC does not promote
+those rows to theorems, and the status table now names which leg is which
+rather than saying "open knot-by-knot".</p>
+<h3>Scope correction to the KVC discharge survey</h3>
+<p>"8₁₁ is the one genuinely open case" holds for the four load-bearing
+mass/binding instances. It does <strong>not</strong> hold for the Tier-1/Tier-2 PSLQ basis,
+which also carries 8₅, 8₁₀, 8₁₅, 8₁₆, 8₁₇, 8₁₈ — all open. Post-change the
+basis splits cleanly: everything through 6 crossings plus Borromean/Whitehead
+is proven; every 8-crossing member is open.</p>
+<h3>Landed</h3>
+<ul>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/references.bib"><code>references.bib</code></a>: two entries, each with a <code>note</code> recording exactly how much
+was read (abstract + section structure, not line by line) and which fields
+were web-verified vs taken from the library filename. Both keys resolve;
+corpus unresolved-key count unchanged at 21.</li>
+<li><code>b1-hyperbolic-rows-theorem-table2-data</code> and <code>b1-current-status-table1-data</code>
+updated and cited by key.</li>
+<li>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-vc-discharge-5-2-and-6-crossing.md"><code>docs/audits/2026-08-30-vc-discharge-5-2-and-6-crossing.md</code></a>.</li>
+</ul>
+<p>First draft of the table carried a bean id and a dated revision note <strong>inside a
+content block</strong>; the <code>voice-branch-jargon</code> / <code>voice-time-stamped-notes</code> QA axes
+exist precisely to stop that, so the narrative moved to the audit and this bean
+and the block kept only citations. Mechanical QA axes on both blocks: all pass
+or n/a. The <code>da-*</code> deep-audit axes remain <code>needs-agent</code> — as they are for 6,293
+blocks corpus-wide, so this is the standing state rather than a new debt.</p>
+<h2>Round 63 Update (<a href="https://github.com/litlfred/qou/pull/8257">PR #8257</a>)</h2>
+<ul>
+<li>Formalized in PR <a href="https://github.com/litlfred/qou/pull/8257">https://github.com/litlfred/qou/pull/8257</a> (head <a href="https://github.com/litlfred/qou/commit/18cf0bc120a9baf3be0677bec0817855b4de7a7a"><code>18cf0bc120a9baf3be0677bec0817855b4de7a7a</code></a>, Commit 1 <a href="https://github.com/litlfred/qou/commit/2b12359f227b0dc628cdd0df3e8f7f2f6ff6c5ca"><code>2b12359f227b0dc628cdd0df3e8f7f2f6ff6c5ca</code></a>, <code>scriptHash: 1bf530249a70</code>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

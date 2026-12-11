@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-usxh",
+  "dcterms:title": "GAP: quark-flavour extraction from the gamma-gamma NF is unformalised; chain at phi=0 yields no quark",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-11-15T08:17:21Z",
+  "dcterms:modified": "2026-11-15T08:17:21Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qs0e/",
+    "dcterms:identifier": "qou-qs0e",
+    "dcterms:title": "Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-qs2u/",
+      "dcterms:identifier": "qou-qs2u",
+      "dcterms:title": "Test: chirality unit u in S^2 is the photon polarization point [v1:v2]"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-usxh--gap-quark-flavour-extraction-from-the-gamma-gamma.md"
+  },
+  "dcterms:description": "From qou-qs2u, PR #7825, QOU/Interactions/GammaGammaPairChannels.lean. The gamma-gamma product is the vacuum at phi = psi = 0 (pair_vacuum_at_zero), so the derivation chain produces no quark at the reference point of prop:confinement-universality. The up-quark channel sigma_0 depends on phi (sigma0_channel_nonconstant). Universality can hold only on the set of photon states that yield the nucleon flavours. OPEN: define the extraction map (pair NF -> quark type) and characterise that set. Until it exists the conjecture is either definitional (flavours supplied from outside) or unstated.\n\n\n2026-11-15: handed to sibling 6a, which owns the quark-state definition (coordinator). Reading (b) of prop:confinement-universality reduces to non-emptiness/geometry of the fibre F^-1(nucleon flavours); see docs/audits/2026-11-15-confinement-universality-readings-and-polarization-real-structure.md.\n\n\n## 2026-11-15 — γγ-built nucleon (PR #7741, `h2_gg_atom/`, `h2_gg_electron/`; owner decision C)\n\nOn three strands every γγ word is a power of V = σ₀σ₁⁻¹, so a γγ-built nucleon is V^m. Pre-registered and measured: only V³ and V⁶ pass reading 3 at every level (m = 3…7); proton and neutron are then the same word, so there is no flavour on three strands. With a γγ electron (V³ or V⁶) H₂ passes every level and the only passing bond is V³. Every γγ word has χ_(1³) = 1 (#7896). Scope (a). Bearing on this bean: flavour extraction from a three-strand γγ nucleon is empty (p = n)."
+}

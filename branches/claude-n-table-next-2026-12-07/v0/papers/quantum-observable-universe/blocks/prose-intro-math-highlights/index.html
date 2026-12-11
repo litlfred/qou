@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:intro-math-highlights</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-intro-math-highlights",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:intro-math-highlights",
+  "kind": "prose",
+  "title": "Results for mathematicians",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth"
+  ],
+  "text": "intro-math-highlights.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prose-intro-math-highlights/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:intro-math-highlights</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prose-intro-math-highlights</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prose:intro-math-highlights">en/quantum-observable-universe/#prose:intro-math-highlights</a>.</p>
+<section class="fa-node-text">
+<p><strong>Results for mathematicians.</strong></p>
+<p>The two tables below list mathematical results that stand independently of the physical comparisons in later chapters. The first collects known classical theorems proved here by shorter, finite-combinatorial, or division-free commutative-ring arguments; the second collects new results and constructive counterexamples. Every row is proved in full without gaps and links directly to its statement in the monograph.</p>
+<h3>Classical results with shorter, elementary, or commutative-ring proofs</h3>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Result</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Knots and volume</td>
+<td><a href="../../../../../en/quantum-observable-universe/#thm:volume-conjecture-figure-eight-borromean">Volume conjecture for <code class="language-math math-inline">4_1</code> and the Borromean rings</a>: algebraic reduction through the Habiro ring followed by one elementary Riemann-sum limit</td>
+<td>elementary Habiro-ring proof</td>
+</tr>
+<tr>
+<td>Knots and volume</td>
+<td><a href="../../../../../en/quantum-observable-universe/#thm:garoufalidis-zagier-torsion-denominators">Torsion denominators of the <code class="language-math math-inline">4_1</code> saddle cumulants</a>: the powers of <code class="language-math math-inline">3</code> and <code class="language-math math-inline">24</code> come from the saddle normalisation rather than from the asymptotic expansion</td>
+<td>elementary structural proof</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">q</code>-series</td>
+<td><a href="../../../../../en/quantum-observable-universe/#thm:mtower-jacobi-triple-product-rothe">Jacobi triple product from finite bilateral Rothe identities</a>, over any commutative ring</td>
+<td>division-free commutative-ring proof</td>
+</tr>
+<tr>
+<td>Networks and Gröbner bases</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:kron-groebner-elimination">Kron reduction and Schur complementation as division-free Buchberger elimination</a>, over any commutative ring</td>
+<td>division-free commutative-ring proof</td>
+</tr>
+<tr>
+<td>Simplicial cohomology</td>
+<td><a href="../../../../../en/quantum-observable-universe/#thm:equatorial-polar-kinetic-and-simplicial-hodge">Garland–Oppenheim simplicial Hodge link sum-of-squares localisation</a>, over any commutative ring without real inner-product completions</td>
+<td>division-free commutative-ring proof</td>
+</tr>
+<tr>
+<td>Algebraic curves and maps</td>
+<td><a href="../../../../../en/quantum-observable-universe/#lem:bring-map-euler-characteristic">Bring's curve genus <code class="language-math math-inline">g = 4</code> (<code class="language-math math-inline">\chi = -6</code>)</a> and <a href="../../../../../en/quantum-observable-universe/#prop:bring-orbifold-signatures">Fuchsian cone orders</a> from finite <code class="language-math math-inline">S_5</code> dart combinatorics without analytic period matrices</td>
+<td>finite combinatorial proof</td>
+</tr>
+<tr>
+<td>Flavour and supermultiplet symmetries</td>
+<td><a href="../../../../../en/quantum-observable-universe/#rem:meson-mass-splitting">Gell-Mann–Okubo octet identity</a>, <a href="../../../../../en/quantum-observable-universe/#prop:cabibbo-flavor-breaking-and-exchange-moment">Ademollo–Gatto <code class="language-math math-inline">\mathcal{O}(\epsilon^2)</code> non-renormalisation</a>, and <a href="../../../../../en/quantum-observable-universe/#prop:jucys-murphy-four-row-wigner-cusp">Wigner <code class="language-math math-inline">\mathrm{SU}(4)</code> quadratic Casimir and linear cusp</a> as polynomial identities over any commutative ring</td>
+<td>division-free commutative-ring proof</td>
+</tr>
+<tr>
+<td>Hecke and Temperley–Lieb algebras</td>
+<td><a href="../../../../../en/quantum-observable-universe/#lem:feynman-markov-identification">Wenzl–Ocneanu two-row Markov trace collapse</a> with <a href="../../../../../en/quantum-observable-universe/#prop:h3-markov-wenzl-weights">closed <code class="language-math math-inline">H_3</code> Frobenius weights</a> and <a href="../../../../../en/quantum-observable-universe/#thm:hoefsmit-ew-cell-content">rational Hoefsmit projectors</a> without square-root extensions</td>
+<td>rational / commutative-ring proof</td>
+</tr>
+<tr>
+<td>Involutive <code class="language-math math-inline">*</code>-algebras and positivity</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:markov-gram-star-positive">Markov–Gram star-positivity from non-negative Wedderburn weights</a> and <a href="../../../../../en/quantum-observable-universe/#thm:bar-involution-cosymmetry-folding">involutive bar-cosymmetry block folding</a> via the algebraic Hecke involution <code class="language-math math-inline">T_w^* = T_{w^{-1}}</code> without continuum path measures</td>
+<td>algebraic <code class="language-math math-inline">*</code>-positivity proof</td>
+</tr>
+</tbody>
+</table>
+<h3>New mathematical results and constructive counterexamples</h3>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Result</th>
+<th>Kind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hecke traces and path integrals</td>
+<td><a href="../../../../../en/quantum-observable-universe/#thm:feynman-history-vs-spectral-collapse">Folded-walk history sum, two-row Schur–Weyl sector collapse, and Gelfand–Tsetlin eigenbasis dichotomy</a>, over any commutative ring</td>
+<td>new</td>
+</tr>
+<tr>
+<td>Knots and volume</td>
+<td><a href="../../../../../en/quantum-observable-universe/#thm:all-orders-saddle-and-knot-cut-separation">All-orders saddle jets over <code class="language-math math-inline">\mathbb{Q}</code> and separation of five knots by their cuts</a></td>
+<td>new</td>
+</tr>
+<tr>
+<td>Hecke algebras</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:transcription-fibre-rank-two">Classical specialisation forces fibre rank two</a>, with rational unitarity and no square roots</td>
+<td>new</td>
+</tr>
+<tr>
+<td>Cuts and surreals</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:stern-brocot-lawvere-cuts">Continued fractions as Stern–Brocot words and located Lawvere cuts</a>, with no field of fractions</td>
+<td>new</td>
+</tr>
+<tr>
+<td>Cuts and surreals</td>
+<td><a href="../../../../../en/quantum-observable-universe/#thm:staged-surreal-lawvere-cuts">Staged rational Lawvere cuts</a>: what survives when the continuum projection is withheld</td>
+<td>new</td>
+</tr>
+<tr>
+<td>Collatz</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:q-syracuse-lift">Evaluation at <code class="language-math math-inline">q = 1</code> projects <code class="language-math math-inline">\mathcal{C}_q</code>-orbits to Syracuse trajectories</a>, and <a href="../../../../../en/quantum-observable-universe/#prop:laurent-bounded-window">bounded-support orbits enter a finite cycle</a></td>
+<td>new</td>
+</tr>
+<tr>
+<td>Arithmetic</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:braid-prime-tests-are-frobenius-tests">Braid prime tests are Frobenius tests</a>, with explicit pseudoprimes</td>
+<td>new (negative)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Instances of external conjectures.</strong> The first row of the classical table proves two cases of the <a href="../../../../../en/quantum-observable-universe/#conj:kashaev-volume-conjecture">Kashaev–Murakami–Murakami volume conjecture</a>. Both cases were already known; the proof given here keeps the algebra over the Habiro ring and confines the analysis to one limit.</p>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/introduction/intro-math-highlights.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/introduction/intro-math-highlights.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:intro-math-highlights</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>Results for mathematicians</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth</dd>
+<dt>text</dt><dd>intro-math-highlights.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

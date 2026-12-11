@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "ckkv",
+  "dcterms:title": "T1: JointGaloisBraidAction braid side → wire to IwahoriHecke / BraidLinkTypes",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-25T17:06:53Z",
+  "dcterms:modified": "2026-06-25T20:53:04Z",
+  "dcterms:isPartOf": {
+    "@id": "../08a2/",
+    "dcterms:identifier": "08a2",
+    "dcterms:title": "EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/ckkv--t1-jointgaloisbraidaction-braid-side-wire-to-iwaho.md"
+  },
+  "dcterms:description": "Replace abstract Braid : Type + braidAct with the existing braid/Hecke action infra (IwahoriHecke/Defn, BraidKnot/BraidLinkTypes). Galois side stays abstract (Tier 3).\n\nDone 2026-06-25: JointGalois.Braid → Equiv.Perm (Fin n), workplan-aligned (S_n, not B_n). lean-direct exit 0."
+}

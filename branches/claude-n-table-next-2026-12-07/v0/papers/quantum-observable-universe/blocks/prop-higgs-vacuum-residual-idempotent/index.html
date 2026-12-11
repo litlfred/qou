@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:higgs-vacuum-residual-idempotent</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-higgs-vacuum-residual-idempotent",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:higgs-vacuum-residual-idempotent",
+  "kind": "proposition",
+  "title": "The vacuum idempotent $e = t^{-1}\\varrho\\varrho^{*}$, its residual, and the symmetric split of $\\mathrm{id} - e \\otimes e$",
+  "tags": [
+    "categorical-higgs",
+    "idempotent",
+    "residual",
+    "symmetric-monoidal",
+    "frobenius-hopf-substrate"
+  ],
+  "leanRef": "qou:QOU.QuantumObservableUniverses.PointCopoint.higgs_vacuum_residual_idempotent",
+  "text": "higgs-vacuum-residual-idempotent.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-higgs-vacuum-residual-idempotent/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:higgs-vacuum-residual-idempotent</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-higgs-vacuum-residual-idempotent</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:higgs-vacuum-residual-idempotent">en/quantum-observable-universe/#prop:higgs-vacuum-residual-idempotent</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The vacuum idempotent <code class="language-math math-inline">e = t^{-1}\varrho\varrho^{*}</code>, its residual, and the symmetric split of <code class="language-math math-inline">\mathrm{id} - e \otimes e</code>.</strong> Let <code class="language-math math-inline">\mathbf{C}</code> be a <code class="language-math math-inline">K</code>-linear category over a field <code class="language-math math-inline">K</code>, let <code class="language-math math-inline">U, X</code> be objects, and let</p>
+<pre><code class="language-math math-display">  \varrho \colon U \to X, \qquad \varrho^{*} \colon X \to U, \qquad
+  \varrho^{*} \circ \varrho \;=\; t \cdot \mathrm{id}_U, \quad t \in K^{\times}</code></pre>
+<p>be a point / copoint pair with invertible pairing. Define</p>
+<pre><code class="language-math math-display">  e \;:=\; t^{-1}\, \varrho \circ \varrho^{*} \colon X \to X,
+  \qquad
+  r \;:=\; \mathrm{id}_X - e .</code></pre>
+<p><strong>(a) Vacuum idempotent and residual.</strong></p>
+<ol>
+<li><code class="language-math math-inline">e \circ e = e</code>, <code class="language-math math-inline">\;e \circ \varrho = \varrho</code>, <code class="language-math math-inline">\;\varrho^{*} \circ e = \varrho^{*}</code>.</li>
+<li><code class="language-math math-inline">r \circ r = r</code>, <code class="language-math math-inline">\;e \circ r = r \circ e = 0</code>, <code class="language-math math-inline">\;e + r = \mathrm{id}_X</code>.</li>
+<li><code class="language-math math-inline">r \circ \varrho = 0</code> and <code class="language-math math-inline">\varrho^{*} \circ r = 0</code>: the residual annihilates the vacuum.</li>
+</ol>
+<p><strong>(b) Symmetric / antisymmetric split of the two-vacuum residual.</strong> Let <code class="language-math math-inline">\sigma \colon Y \to Y</code> satisfy <code class="language-math math-inline">\sigma \circ \sigma = \mathrm{id}_Y</code> and let <code class="language-math math-inline">c \in K</code> with <code class="language-math math-inline">c + c = 1</code> (so <code class="language-math math-inline">\operatorname{char} K \neq 2</code> and <code class="language-math math-inline">c = \tfrac12</code>). Put <code class="language-math math-inline">P_{+} = c\,(\mathrm{id}_Y + \sigma)</code> and <code class="language-math math-inline">P_{-} = c\,(\mathrm{id}_Y - \sigma)</code>. Then <code class="language-math math-inline">P_\pm</code> are idempotent, <code class="language-math math-inline">P_{+} + P_{-} = \mathrm{id}_Y</code>, <code class="language-math math-inline">P_{-} \circ P_{+} = 0</code>, <code class="language-math math-inline">\sigma \circ P_{+} = P_{+}</code>, <code class="language-math math-inline">\sigma \circ P_{-} = -P_{-}</code>, and <code class="language-math math-inline">P_\pm</code> commute with every endomorphism that commutes with <code class="language-math math-inline">\sigma</code>.</p>
+<p>Now let <code class="language-math math-inline">\mathbf{C}</code> be symmetric monoidal and monoidal-preadditive, <code class="language-math math-inline">Y = X \otimes X</code>, <code class="language-math math-inline">\sigma = \beta_{X,X}</code>, and let <code class="language-math math-inline">R := \mathrm{id}_{X \otimes X} - e \otimes e</code> be the residual of the two-vacuum idempotent. Then:</p>
+<ol start="4">
+<li><code class="language-math math-inline">e \otimes e</code> and <code class="language-math math-inline">R</code> are idempotent, and both commute with <code class="language-math math-inline">P_{\pm}</code> (naturality of <code class="language-math math-inline">\beta</code>).</li>
+<li><code class="language-math math-inline">R = P_{+} \circ R + P_{-} \circ R</code>, where <code class="language-math math-inline">P_{\pm} \circ R</code> are idempotents and <code class="language-math math-inline">(P_{-} \circ R) \circ (P_{+} \circ R) = 0</code>.</li>
+<li><code class="language-math math-inline">R = r \otimes e + e \otimes r + r \otimes r</code>.</li>
+<li><code class="language-math math-inline">P_{+} \circ (r \otimes r)</code> is an idempotent: the symmetric square of the residual.</li>
+</ol>
+<p><strong>(c) Traces.</strong> Let <code class="language-math math-inline">\mathrm{tr}</code> assign to each endomorphism a scalar in <code class="language-math math-inline">K</code>, additively, <code class="language-math math-inline">K</code>-homogeneously and cyclically: <code class="language-math math-inline">\mathrm{tr}(g \circ f) = \mathrm{tr}(f \circ g)</code> for <code class="language-math math-inline">f \colon Y \to Z</code>, <code class="language-math math-inline">g \colon Z \to Y</code>. Then</p>
+<ol start="8">
+<li><code class="language-math math-inline">\mathrm{tr}(e) = \mathrm{tr}(\mathrm{id}_U)</code> and <code class="language-math math-inline">\mathrm{tr}(r) = \mathrm{tr}(\mathrm{id}_X) - \mathrm{tr}(\mathrm{id}_U)</code>. In particular, for <code class="language-math math-inline">U = \mathbf{1}</code> and <code class="language-math math-inline">\mathrm{tr}(\mathrm{id}_{\mathbf{1}}) = 1</code>, <code class="language-math math-inline">\mathrm{tr}(e) = 1</code>, whatever <code class="language-math math-inline">X</code> is.</li>
+</ol>
+<p>Items 1–7 use no rigidity, trace or pivotal structure. Item 8 takes the trace as a hypothesis with the three stated properties; it does not construct the pivotal trace of a particular category. In a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-rigid-category">rigid category</a> <code class="language-math math-inline">\varrho^{*}</code> would come from <code class="language-math math-inline">\varrho</code> through a self-duality of <code class="language-math math-inline">X</code>; the statements above need only the scalar identity <code class="language-math math-inline">\varrho^{*} \circ \varrho = t \cdot \mathrm{id}_U</code>.</p>
+<p><em>Proof.</em> Two identities carry everything: the scalar pairing <code class="language-math math-inline">\varrho^{*} \circ \varrho = t \cdot \mathrm{id}_U</code> and the involution <code class="language-math math-inline">\sigma \circ \sigma = \mathrm{id}_Y</code>. The factor <code class="language-math math-inline">t^{-1}</code> in <code class="language-math math-inline">e</code> is chosen so that the loop <code class="language-math math-inline">\varrho^{*}\varrho</code> that appears whenever <code class="language-math math-inline">\varrho\varrho^{*}</code> meets itself contributes exactly <code class="language-math math-inline">t</code> and cancels; the factor <code class="language-math math-inline">c</code> in <code class="language-math math-inline">P_{\pm}</code> plays the same role for <code class="language-math math-inline">\sigma</code>. Every item is one of these two cancellations, or bilinearity, or the fact that two commuting idempotents compose to an idempotent.</p>
+<p><em>(a)</em> The loop gives <code class="language-math math-inline">e \circ e = t^{-2}\,\varrho\,(\varrho^{*}\varrho)\,\varrho^{*} = t^{-1}\varrho\varrho^{*} = e</code>, and in the same way <code class="language-math math-inline">e \circ \varrho = t^{-1}\varrho\,(\varrho^{*}\varrho) = \varrho</code> and <code class="language-math math-inline">\varrho^{*} \circ e = \varrho^{*}</code>: item 1. Since <code class="language-math math-inline">e</code> is idempotent, so is <code class="language-math math-inline">r = \mathrm{id}_X - e</code>, because <code class="language-math math-inline">r \circ r = \mathrm{id}_X - 2e + e \circ e = r</code>; and <code class="language-math math-inline">e \circ r = e - e \circ e = 0 = r \circ e</code>, while <code class="language-math math-inline">e + r = \mathrm{id}_X</code> by definition: item 2. Item 3 is item 1 rewritten: <code class="language-math math-inline">r \circ \varrho = \varrho - e \circ \varrho = 0</code> and <code class="language-math math-inline">\varrho^{*} \circ r = \varrho^{*} - \varrho^{*} \circ e = 0</code>.</p>
+<p><em>(b)</em> From <code class="language-math math-inline">\sigma \circ \sigma = \mathrm{id}_Y</code>, <code class="language-math math-inline">(\mathrm{id}_Y \pm \sigma)^2 = 2(\mathrm{id}_Y \pm \sigma)</code> and <code class="language-math math-inline">(\mathrm{id}_Y - \sigma)(\mathrm{id}_Y + \sigma) = 0</code>. Hence <code class="language-math math-inline">P_{\pm}^2 = c(c + c)(\mathrm{id}_Y \pm \sigma) = P_{\pm}</code>, <code class="language-math math-inline">P_{-} \circ P_{+} = 0</code> and <code class="language-math math-inline">P_{+} + P_{-} = (c + c)\,\mathrm{id}_Y = \mathrm{id}_Y</code>; also <code class="language-math math-inline">\sigma \circ P_{\pm} = c(\sigma \pm \mathrm{id}_Y) = \pm P_{\pm}</code>. An endomorphism that commutes with <code class="language-math math-inline">\sigma</code> commutes with <code class="language-math math-inline">\mathrm{id}_Y \pm \sigma</code>, hence with <code class="language-math math-inline">P_{\pm}</code>.</p>
+<p><em>Items 4–7.</em> The symmetry is an involution, <code class="language-math math-inline">\beta_{X,X} \circ \beta_{X,X} = \mathrm{id}_{X \otimes X}</code>, and by naturality <code class="language-math math-inline">\beta_{X,X} \circ (f \otimes f) = (f \otimes f) \circ \beta_{X,X}</code> for every <code class="language-math math-inline">f \colon X \to X</code>; so (b) applies to <code class="language-math math-inline">\sigma = \beta_{X,X}</code>, and every <code class="language-math math-inline">f \otimes f</code> commutes with <code class="language-math math-inline">P_{\pm}</code>. Item 4: <code class="language-math math-inline">(e \otimes e) \circ (e \otimes e) = (e \circ e) \otimes (e \circ e) = e \otimes e</code>, and <code class="language-math math-inline">R = \mathrm{id} - e \otimes e</code> is then idempotent as <code class="language-math math-inline">r</code> was in (a); both commute with <code class="language-math math-inline">\beta_{X,X}</code>, hence with <code class="language-math math-inline">P_{\pm}</code>. Item 5: <code class="language-math math-inline">R = (P_{+} + P_{-}) \circ R = P_{+} \circ R + P_{-} \circ R</code>; each <code class="language-math math-inline">P_{\pm} \circ R</code> is a composite of two commuting idempotents, hence idempotent, and <code class="language-math math-inline">(P_{-} \circ R) \circ (P_{+} \circ R) = P_{-} \circ P_{+} \circ R \circ R = 0</code> after moving <code class="language-math math-inline">R</code> past <code class="language-math math-inline">P_{+}</code>. Item 6: expand <code class="language-math math-inline">\mathrm{id}_{X \otimes X} = (e + r) \otimes (e + r)</code> by bilinearity of <code class="language-math math-inline">\otimes</code> and subtract <code class="language-math math-inline">e \otimes e</code>. Item 7: <code class="language-math math-inline">r \otimes r</code> is idempotent by item 2 and commutes with <code class="language-math math-inline">P_{+}</code> by naturality, so <code class="language-math math-inline">P_{+} \circ (r \otimes r)</code> is again a composite of commuting idempotents.</p>
+<p><em>(c)</em> Cyclicity lets the trace move <code class="language-math math-inline">\varrho</code> past <code class="language-math math-inline">\varrho^{*}</code>: <code class="language-math math-inline">\mathrm{tr}(e) = t^{-1}\,\mathrm{tr}(\varrho \circ \varrho^{*}) = t^{-1}\,\mathrm{tr}(\varrho^{*} \circ \varrho) = t^{-1}\,\mathrm{tr}(t\,\mathrm{id}_U) = \mathrm{tr}(\mathrm{id}_U)</code>, and additivity gives <code class="language-math math-inline">\mathrm{tr}(r) = \mathrm{tr}(\mathrm{id}_X) - \mathrm{tr}(e)</code>. For <code class="language-math math-inline">U = \mathbf{1}</code> with <code class="language-math math-inline">\mathrm{tr}(\mathrm{id}_{\mathbf{1}}) = 1</code> this is <code class="language-math math-inline">\mathrm{tr}(e) = 1</code>: item 8.</p>
+<p>All eight items, in Mathlib's diagrammatic order (<code class="language-math math-inline">f \circ g</code> is <code>g ≫ f</code>), are checked together in Lean as <code>QOU.QuantumObservableUniverses.PointCopoint.higgs_vacuum_residual_idempotent</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/higgs-vacuum-residual-idempotent.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/higgs-vacuum-residual-idempotent.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:higgs-vacuum-residual-idempotent</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The vacuum idempotent $e = t^{-1}\varrho\varrho^{*}$, its residual, and the symmetric split of $\mathrm{id} - e \otimes e$</dd>
+<dt>tags</dt><dd><ul><li>categorical-higgs</li><li>idempotent</li><li>residual</li><li>symmetric-monoidal</li><li>frobenius-hopf-substrate</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QuantumObservableUniverses.PointCopoint.higgs_vacuum_residual_idempotent</dd>
+<dt>text</dt><dd>higgs-vacuum-residual-idempotent.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

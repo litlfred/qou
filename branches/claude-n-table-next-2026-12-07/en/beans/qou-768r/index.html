@@ -1,0 +1,2106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derived nucleus-&gt;link map: SLq(2) (N,w,r)-&gt;irrep + Milnor/higher-helicity energy bound — held-lit survey and fetch list (qou-768r)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-768r",
+  "dcterms:title": "Derived nucleus->link map: SLq(2) (N,w,r)->irrep + Milnor/higher-helicity energy bound — held-lit survey and fetch list",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-31T03:46:30Z",
+  "dcterms:modified": "2026-11-22T21:54:16Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-768r--derived-nucleus-link-map-slq2-nwr-irrep-milnorhigh.md"
+  },
+  "dcterms:description": "Owner picked routes **1** (SLq(2) `(N,w,r)` -> irrep) and **3** (Milnor /\nhigher helicity) on held material, and will fetch lit themselves. This bean\ncarries the held-coverage survey, the fetch list, and the state of play.\n\n## Held-coverage survey (2026-08-31)\n\n**Route 1 — a derived knot->irrep map is HELD and half-adopted.**\n`library/arxiv-0806.3105v3` (Finkelstein, *Knots and preons*): the kinematic\neigenstates of a quantum knot are matrix elements of `SLq(2)` irreps\n`D^{N/2}_{w/2,(r+1)/2}` with `(N, w, r)` = (crossings, writhe, rotation).\nA dictionary read off topological invariants -- no volume, no census scan,\nnothing fitted. Ten SLq(2)/braid-matter papers held in total, including\nBilson-Thompson's own `arxiv-hep-ph-0503213v2`.\n\n- **`finkelstein2008` is in `content/schema/references.ts:10683` and cited by\n  NO content block.** A registered, unused source.\n- **The corpus already adopts the sibling construction at the LEPTON level**:\n  `breit-wheeler-vertex-literature.md` takes Bilson-Thompson's fermion ->\n  framed-braid-in-B_3 map \"exactly\". Nobody has pushed it up to nuclei.\n\n**Framework already has two of the three inputs:**\n\n| input | status |\n|---|---|\n| `N` crossing number | **= 10A - 2**, proved + merged (PR #6327, `qou-5vhf`) |\n| `w` writhe | computed in ~6 live producers |\n| `r` rotation number | **NOT computed anywhere** -- the concrete gap |\n\n**Route 3 — energy-from-linking, held better than first measured.**\n25 helicity documents; 3 Milnor triple-linking; 2 higher-order helicity;\nMoffatt-Ricca `Lk = Tw + Wr` (96 % in the **ocr/** tier, invisible to the\ndocumented `sections/` grep). \"asymptotic crossing number\" appears in 3 files.\n\n## MEASUREMENT ERROR, corrected in-session\n\nA first pass reported **0** files for `energy<->helicity`, Calugareanu, and\nmu-bar/Milnor. All three were wrong: the pattern used `\\|` for alternation\nunder `grep -E`, where it is a LITERAL pipe. Corrected counts: **7**, **13**,\n**19**. Same detector-blindness class AGENTS.md catalogues; caught before it\nreached the owner as an all-clear. Note also the OCR spells it both\n`Calugareanu` (14x) and `Calugdreanu` (11x) -- an OCR-mangled variant that an\nexact-spelling grep misses.\n\n## NOT held\n\nThe **nuclear** Skyrme model. The two Skyrme papers held are Skyrme-**Faddeev**\n(33x \"Hopf charge\", **0x** \"baryon number\"); `Houghton`: 0 files. Knotted\nsolitons in a sigma model are a different object from the SU(2) chiral field\nwhose rational-map ansatz sends nucleon number to a polyhedral geometry.\nOwner deferred this (option 2 not selected).\n\n## Constraint any fetched result must satisfy\n\n`QOU.Mass.CoordinationSaturation` (merged, sorry-free): observed B/A saturation\nforces **bounded degree**. So an energy-from-linking bound growing\nsuperlinearly in A is ALREADY EXCLUDED -- as is the `C(A,3)` triple-count\nscaling, by C4 of the A>=5 constraint table. Filter fetched results on this\nbefore spending time on them.\n\n\n## RESULT 2026-08-31 — the SLq(2) label admits the atom word at EVEN A only\n\nRoute 1 does not need the fetch to reach its first hard result, and the result\nis a structural exclusion of half the periodic table.\n\n### `r` needed no fetch\n\nFor a coherently-oriented closed braid on `n` strands the rotation number is\n`n`. Finkelstein's own trefoil values confirm it: the trefoil is the closure of\n`sigma_1^3` in `B_2`, and he records `r = +-2`. So `r = 3A`, the framework's own\nstrand count. The \"r is computed nowhere\" gap in the survey above is closed --\nit is not a new computation, it is the strand count already in hand.\n\n### The label is not free\n\n`D^j_{mm'}` needs `j-m` and `j-m'` integral. `j-m = (N-w)/2` is automatic\n(`w = N mod 2`). `j-m' = (N-r-1)/2` is the binding one, and Seifert on a closed\nbraid (`chi = n - c = 2 - 2g - mu`) turns it into\n\n    label consistent  <=>  mu ODD.\n\nFor a knot (`mu = 1`) automatic -- which is why the dictionary is stated for\nknots.\n\n### Measured: mu = A + 1\n\nExactly, over eleven isotopes including asymmetric ones. Branch-INDEPENDENT: a\nsuperposition letter and its `sigma` branch project to the same permutation, so\n`mu` is the one quantity here not depending on which of the `2^(2A+1)` branches\nis taken. Cross-check: the deuteron's `mu = 3` reproduces the 3 components the\n2026-08-25 audit measured independently in SnapPy across all 32 branches.\n\nHence `mu` odd <=> **A even**:\n\n    label consistent : 2H, 4He, 6Li, 8Be, 12C, 16O\n    NO label at all  : 3H, 3He, 5Li, 7Be, 7Li   (every branch)\n\nThe excluded half is not incidental -- it contains the A=3 mirror pair this\narc's convention systematic lives on.\n\n### Lean (sorry-free, lean-direct exit 0, axiom-clean on all four)\n\n`QOU/Mass/SLq2LabelParity.lean` -- `seifert_label_parity` (label <=> mu odd),\n`knot_label_consistent` (knots automatic), `components_odd_iff_even_A`,\n`label_admits_even_A`.\n\n### RETRACTED first attempt, recorded because the error is instructive\n\nMy first pass fed `N = 10A - 2` (genuine braid letters) into the parity test as\nthough it were THE crossing number and concluded the label was valid at `A = 3`\nONLY -- the exact opposite of the corrected answer. The test was ill-posed: the\nword carries `2A+1` superposition letters, so its crossing count is a RANGE over\n`2^(2A+1)` branches and `10A-2` is only the minimum. **A quantity that varies\nacross branches cannot decide a question about the closure.** The corrected test\nroutes through `mu`, which does not.\n\n### What this does to the fetch list\n\nIt ANSWERS item 2 from the framework side, negatively: the dictionary as stated\nis knot-flavoured, because the parity condition IS the knot condition. So the\nfetch should be re-aimed at whether a **link** generalisation of the SLq(2)\nlabelling exists (multi-component, `mu > 1`), not at whether the knot version\nextends to general N. Items 1 and 3 are unaffected; route 3's items 4-7 are\nunaffected.\n\nScope **(a)**: this labelling applied to this word. Does not refute the SLq(2)\nroute -- it locates precisely what a generalisation must supply.\n\n\n## ROUTE 3 RESULT 2026-08-31 — the Milnor leg is partially available, and the COUNT is the problem\n\nAlso needs no fetch. Measured on the canonical atom-word closure.\n\n### The closure is not Brunnian, and its linking graph is a PATH\n\nNonzero linking pairs = `mu - 1 = A`, always the CONSECUTIVE pairs `(i, i+1)`,\nso the linking graph is `P_mu` -- **bounded degree 2**, never the complete\ngraph. Same shape front A found for the inter-nucleon crossing set, now at the\nlevel of linking rather than crossings.\n\nBranch dependence, stated because it matters: an `averaged` letter is\n`sigma_g - (h/2)*1`, the MIDPOINT between the two crossing SIGNS. Both swap, so\n`mu` is branch-independent (the SLq(2) result above is unaffected); `lk` is not.\nResolving all averaged letters to `sigma^-1` gives uniform `lk(i,i+1) = -2`;\nto `sigma` gives a `-1`/`-2` mix.\n\n### The Milnor indeterminacy, per triple\n\n`mubar(ijk)` is defined mod `Delta = gcd(lk ij, lk jk, lk ki)`.\n\n  * **mutually NON-ADJACENT triples have `Delta = 0`** -> `mubar` is a genuine\n    integer. A path admits these iff `mu >= 5`, i.e. **`A >= 4`**.\n  * triples touching a linked pair: `Delta = 2` (one bit survives) or\n    `Delta = 1` (no information).\n\nSo the route is **NOT obstructed** -- partially available, starting exactly at\n`A = 4`. For `A <= 3` no genuine integer `mubar` exists at all, so the deuteron\nand the A=3 mirror pair are outside its reach.\n\n**The problem is the COUNT.** Non-adjacent triples on `P_mu` number\n`C(mu-2,3) = C(A-1,3) ~ A^3`. Summing a per-triple contribution over all of\nthem reproduces exactly the supra-linear scaling **C4** already excludes\narithmetically and `CoordinationSaturation` refutes structurally. A Milnor\nextensive term must be supported on a **bounded-degree subfamily**, and naming\nthat subfamily without fitting it is the open problem -- not computing the\ninvariants.\n\n### What survives with the right scaling\n\n`sum |lk| = 2A` in the uniform branch: **linear in A, bounded per-component\ndegree** -- precisely what saturation demands. A derived, non-volume,\ncorrectly-scaling candidate, which the volume route is not. It supplies no\nmagnitude on its own.\n\n### TWO errors, both caught by the probe rather than by review\n\n1. **Half-integer linking numbers.** A first pass resolved `averaged` to the\n   IDENTITY and produced `lk = -3/2`, totals `7/2`, `11/2`, `21/2`. Impossible\n   -- two closed curves cross an even number of times. Reading\n   `canonical_braid_crossings.py` settled it: `averaged` is a mixture of the two\n   crossing SIGNS, not of crossing and no-crossing. Every value integral after\n   the fix, which is the check that the fix was right rather than different.\n2. **\"No triple has Delta = 0.\"** Asserted outright; the probe refuted it at\n   `A >= 4`. A path with `mu >= 5` has mutually non-adjacent triples whose three\n   linking numbers all vanish. The corrected statement is both weaker (the route\n   is available) and sharper (it is available exactly from A=4, and the count\n   is what kills a naive sum).\n\n\n## A canonical bounded-degree subfamily exists — counting only, no invariant computed\n\n`qou-brng`'s open item, as sharpened by the route-3 result, was: name a\nbounded-degree subfamily of the Milnor-defined triples **without fitting it**.\nThere is a canonical candidate, and it is the obvious one once the linking\ngraph is known to be a path.\n\n**Minimal-span non-adjacent triples `{i, i+2, i+4}`.** All three of their pairs\nare non-adjacent on `P_mu`, so all three linking numbers vanish and\n`Delta = 0` -- these are genuinely Milnor-defined. Counted:\n\n| A | mu | ALL non-adjacent `C(A-1,3)` | min-span `A-3` | max triples per component |\n|--:|--:|--:|--:|--:|\n| 4 | 5 | 1 | 1 | 1 |\n| 8 | 9 | 35 | 5 | 3 |\n| 16 | 17 | 455 | 13 | 3 |\n| 40 | 41 | 9139 | 37 | **3** |\n\n**Linear in A, per-component multiplicity capped at 3 independent of A.** That\nis exactly what `QOU.Mass.CoordinationSaturation` demands and what the full\nfamily (`~A^3`, excluded by C4) violates.\n\n### What this is and is not\n\n**Is:** a family named by a topological minimality criterion -- the tightest\ntriple that is Milnor-defined -- with **no reference to AME**. That is the\nproperty the anti-fit discipline cares about.\n\n**Is NOT** a derivation from the substrate, and **not** a result about binding.\n\"Canonical\" here means *unique minimal span*, which is stronger than arbitrary\nand weaker than derived. **No `mubar` value has been computed** -- this is\ncombinatorics of which triples are defined, not of what they equal. Computing\none needs the Magnus expansion of a longitude in the free group, which is real\nwork and is not done.\n\n### Two consequences worth carrying\n\n1. **It vanishes below A=4** (`A - 3` is 0 at A=3, negative below), so it\n   cannot contribute to the deuteron or the A=3 mirror pair at all -- the same\n   boundary the route-3 availability result found, arrived at independently.\n2. **It switches on at exactly one triple at ⁴He**, which is where the arc's\n   only exact coordinate sits (`QOU.Mass.PairCountMeetsDegreeBoundAtFour`).\n   Suggestive, and precisely the kind of coincidence this corpus has repeatedly\n   found to be generic -- do NOT read it as evidence without a genericity check\n   of the kind `qou-22vu` ran.\n\n\n\n## TAKEOVER 2026-09-04 + ROUTE 2 RESULT — the genus handle is Borromean-only\n\nTaken over: this bean was `in-progress` with `updated_at` 2026-08-31T04:11:30Z\n(four days, past the 3 h staleness threshold) and its backing work is already on\n`main`. Owner opened a tranche on all three routes and asked for held-literature\nlinks. PR #6560, branch `claude/standard-panel-qou-derivation-ixuolx`.\n\n### Held literature, measured across BOTH library tiers\n\nThe survey above searched `sections/` only, which is blind to `procrsoclondona92`\n(Moffatt & Ricca, *Helicity and the Calugareanu invariant*: 19 OCR pages against a\n1-section stub). Re-measured including `ocr/`: route 1 **10** documents, route 2\n**12**, route 3 **9**. Full ledger with per-document links:\n`docs/audits/2026-09-04-carrier-derivation-held-literature-ledger.md`.\n\nAcquisition gaps, stated as such: Freedman-He 1991 itself (does not touch either\neq.-43 correction, Komendarczyk's statement being held); a multi-component SLq(2)\nlabelling (route 1's real gap). **Route 3's gap is CODE, not acquisition** — all\nnine held papers give integral formulas or geometric interpretations, none gives\nthe Magnus expansion of a longitude in the free group.\n\n### ROUTE 2 IS BLOCKED, and the reason inverts the arc's framing\n\nThe corpus's only route to a NUMBER for `ac(L_k, L)` — which is an infimum over\nhomotopies and not directly computable — is the complement-genus lower bound in\nthe sentence after eq. (43). **That sentence is qualified \"for borromean links\",\nand the corpus drops the qualifier**: `qou-a9li` and `qou-b5yi` both quote the\ngenus clause without it, and I repeated the elision from their wording before\nreading the source.\n\nThe qualifier is load-bearing. A compact oriented `S ⊆ R³ \\ L_j` with `∂S = L_k`\nforces `lk(L_k, L_j) = 0`, since `[L_k] = [∂S] = 0` in `H₁(R³ \\ L_j) ≅ Z` and that\nclass IS the linking number. So where some `lk ≠ 0` the minimised-over set is\nEMPTY — the estimate is ill-posed off the Brunnian class, not merely weaker.\n\n**Measured: 0 of 30 components** of the derived carrier have all pairwise linking\nvanishing — every isotope (2H, 3H, 3He, 4He, 6Li, 8Be), BOTH crossing-resolution\nbranches. Checked in both because `lk` is branch-dependent, unlike `mu = A+1`.\n\n**The inversion:** the handle applies exactly on the Brunnian class, which in this\narc means **L6a4** — the A=3 CENSUS assignment, the admitted AME-driven fit that\nowner ruling 2026-08-29 retired. Route 2's only computable handle works on the\ncarrier that was retired, and not on the derived one.\n\n- Lean: `QOU/Mass/FreedmanHeGenusHandleNeedsVanishingLinking.lean`, lean-direct\n  exit 0, sorry-free; `no_component_is_brunnian` covers the ENDPOINT case a\n  \"every vertex has a successor\" argument silently misses; two declarations\n  depend on no axioms at all. The homological step is DELIBERATELY not\n  formalised (Seifert surfaces / H₁ of a link complement are not cheaply\n  available in this Mathlib; asserting them as a class would be the\n  axiomatisation-is-not-a-proof pattern).\n- Probe: `computations/probes/fh_genus_handle_requires_brunnian_probe.py`, 4/4.\n  The qualifier check is a LIVE read of the held source, so a re-ingestion that\n  changed the text fails the assertion rather than leaving a remembered reading.\n\n**SCOPE (b) on the HANDLE**, invariant cited (complement homology). Eq. (43) is\nuntouched and remains a true lower bound. `ac(L_k, L)` itself is untouched —\nnothing here says it is small or zero. A different lower bound on `ac`, not\nrouted through a complement genus, is NOT excluded and is not examined.\n\n### A method error of mine, worth more than the fix\n\nBoth probes were emitting witnesses with no `q0Anchor`, so the q0-anchor refill\nratchet counted them as NEW-unstamped. My #6515 PR body claimed \"the new files\nappear nowhere in the gate log\" — established by grepping the log for the\nfilename. **The ratchet reports a COUNT, not filenames**, and the only line\nnaming the file was `skipped: (new file — no HEAD copy to compare)`, which reads\nlike a clean bill and is not one.\n\n    without the new files             NEW (not in baseline) : 40\n    with them, no q0Anchor            NEW (not in baseline) : 41\n    with both declaring independent   NEW (not in baseline) : 39   (drains one)\n\nFixed at the producer in both (`independent` + a reason; a `q0Value` on an\n`independent` witness is a contradiction the audit flags `Q0_FLIP`). No baseline\ntouched. **Rule: to test whether your files affect a ratchet, REMOVE them and\ndiff the counts.** Grepping a gate log for your own filename cannot detect a gate\nthat counts.\n\n### Still open on this bean\n\nRoutes 1 and 3, unchanged in status by the above. Route 1 needs the link\ngeneralisation of the SLq(2) labelling (`mu > 1`); route 3 needs a first `mubar`\nvalue on the min-span triples `{i, i+2, i+4}`, which needs the Magnus-longitude\nmachinery the corpus does not have.\n\n\n\n## ROUTE 3 RESULT 2026-09-04 — the min-span triples are DEFINED exactly where they VANISH\n\nThis bean's route-3 hand-off says: *\"No `mubar` value has been computed -- this is\ncombinatorics of which triples are defined, not of what they equal. Computing one\nneeds the Magnus expansion of a longitude in the free group, which is real work and\nis not done.\"*\n\n**The computation is unnecessary.** On this carrier every `Delta = 0` triple has\n`mubar = 0`, and the reason is its own defining condition.\n\n### The mechanism, in one step\n\nA monotone braid closure -- one contiguous run per generator, which the canonical\natom word satisfies -- is a connected sum `#_g T(2, e_g)` (verified 32/32 in\nSnapPy, 2026-08-25 audit). Each summand is ONE generator's run, so it touches only\nthe components holding strands `g` and `g+1`. A shared summand **links** two\ncomponents. Contrapositively a triple with `Delta = gcd(lk) = 0` -- exactly the\ncondition for `mubar` to be a genuine integer -- shares **no** summand, so its\nsublink is a 3-component **unlink** and every Milnor invariant vanishes on it.\n\n    the condition that makes mubar DEFINED is the condition that makes it ZERO\n\n### Measured, 4/4\n\n  every generator touches at most                       2 components  (the premise)\n  generators joining two members of a min-span triple    0            (the result)\n  mu = A + 1                                             8 of 8 isotopes\n  min-span family size = A - 3                           8 of 8 isotopes\n\n**Branch-independent**, which is the strongest thing about it: which components a\ngenerator touches is fixed by the induced PERMUTATION, and a superposition letter\n`c*sigma_g + d*1` projects to the same transposition as its `sigma` branch. So\nunlike `lk` this is ONE measurement, not a sampling over `2^(2A+1)` resolutions.\n\n### Lean\n\n`QOU/Mass/MilnorTriplesAreDefinedExactlyWhereTheyVanish.lean`, lean-direct exit 0,\nsorry-free. `separated_of_delta_zero` -- the whole content -- depends on **no\naxioms at all**, and needs no path structure, no minimality and no\n`Delta`-arithmetic: it is the contrapositive of \"a shared summand links\", so it is\nas general as the connected-sum decomposition itself. `chainCarrier` +\n`chainCarrier_joins_consecutive` exhibit a configuration satisfying every\nhypothesis whose `joins` is inhabited, so the separation result cannot be read as\ndescribing an empty relation.\n\nDeliberately NOT formalised: `mubar` itself, the connected-sum decomposition, and\n\"Milnor invariants vanish on an unlink\" -- none cheaply available in this Mathlib,\nand a class asserting them would be the axiomatisation-is-not-a-proof pattern.\n\n### Convergence with sibling PR #6561 (`qou-kru4`)\n\n#6561 proves from the ALGEBRA that a monotone word's Markov trace factorises over\ngenerators, so `tr_M` cannot carry a `mubar` or an `ac`-type cross-component\nquantity. Route 3 here proves from the TOPOLOGY that there is no `mubar` to carry.\n**Both trace back to monotonicity.** So non-monotonicity is the single\ndiscriminating question for the in-algebra cross term (#6513), a hyperbolic\ncarrier, and a nonvanishing Milnor invariant alike -- three frontiers, one\nhypothesis.\n\n### SCOPE (b) on the min-span family, invariant cited\n\nDoes **not** refute route 3 in general: on a genuinely Brunnian carrier like L6a4\nthe summand hypothesis fails and `mubar_123 = 1`. Does **not** touch the\n`Delta = 2` triples, which touch a linked pair and retain ONE BIT -- those are the\nresidual and are not examined.\n\n### Where all three routes now stand\n\n- **Route 1** — capped at even A (`SLq2LabelParity.lean`, on main). Open question\n  is a LINK generalisation (`mu > 1`) of the SLq(2) labelling; the framework half\n  is finished, and this is the one route with a genuine acquisition gap.\n- **Route 2** — BLOCKED. The complement-genus handle is Borromean-only; 0 of 30\n  components qualify.\n- **Route 3** — the min-span family gives `mubar = 0` identically. Residual: the\n  `Delta = 2` one-bit triples.\n\n\n\n## 2026-09-04 — the cyclic square BREAKS route 3's premise and does NOT reopen route 3\n\nAnswers sibling #6561's second result, which lands the one escape route 3's own\npremise leaves open. Tested rather than assumed either way.\n\nRoute 3's argument is **monotone-specific**: each summand touches at most 2\ncomponents, which is what turns `Delta = 0` into separation. #6561 proves\n(sorry-free, `RevisitClassCrossTerm.lean`) that the cyclic square\n`(g_m g_{m+1})^2` is the ONLY non-monotone shape yielding a trace cross term --\nand it spans THREE strands, so it is precisely what could break the premise.\n\n**I guessed local knotting, and was wrong.** `(g_m g_{m+1})^2` closes to `T(3,2)`,\na knot, so the tempting reading is a knotted summand on one component (Milnor-inert).\nMeasured: it spans **3 distinct components in 188 of 694 insertions**. The premise\ngenuinely breaks.\n\n**The conclusion survives, for a different reason than it was proved by.** In ALL\n188 spanning cases at least one pairwise linking number among the three components\nis nonzero, so `Delta != 0` and `mubar` is not a genuine integer there anyway. The\ninsertion that joins three components is the same one that links them.\n\n`cyclic_square_does_not_reopen_milnor_probe.py`, 4/4: premise-breaks = yes;\nreopening triples = **0 of 188**; insertions tested = 694; integrality violations = 0.\n\nTwo method notes, both from getting it wrong first: insertions are SAMPLED ACROSS\nTHE WORD, not appended (braid letters do not commute, and the first pass was\nappend-only, which would have read stronger than it was); and an earlier draft's\nfourth assertion was VACUOUS -- a counter initialised to 0 and never incremented --\nnow a real odd-crossing-sum check, the same bug class as this bean's own earlier\n`lk = -3/2`.\n\n**What this does to the non-monotonicity framing.** #6561 said a trace cross term\nand a hyperbolic carrier \"both require a non-monotone word, so they are the same\ndiscriminating question\". The REQUIREMENT is shared; the two CONSEQUENCES are not,\nand both now have verdicts:\n\n  - trace branch   -- #6561 measured: +0.78/+0.71/+1.00/+0.68 MeV against residuals\n                      1.8/7.8/7.0/27.4. Right sign, shrinks with A. Scope-(a) negative.\n  - closure branch -- measured here: does not reopen mubar on that shape.\n\nSo it is one hypothesis with two testable consequences, both now tested on the one\nshape that admits them. Do NOT compress that back to \"the same question\" -- the\nshared requirement is what made it worth testing twice.\n\nSCOPE (a), narrow: one shape, all-positive inserted crossings, sampled positions,\n4 isotopes. NOT a proof that no non-monotone word reopens route 3 (a mixed-sign\ninsertion could cancel a linking number and is not covered). The `Delta = 2`\none-bit triples remain the stated residual. The Lean is UNCHANGED.\n\n\n\n## 2026-09-04 — LINKS, and a correction to my own held-literature counts\n\nOwner asked for links. Building the list exposed two errors in the counts I put in\nthis bean, the ledger and PR #6560 — both mine, both one cause: I reported\n**keyword hits on files** and called them **held sources on a topic**.\n\n**Files vs works.** Four hits are `duplicate_of` copies of another hit (verified\nfrom section front-matter): `0808.1533v1` of `v3`; `0901.1612v1` of `deturck-…`;\n`symmetry-11-01298` of `1910.09966v1`; `s10052-023-11923-y-a` of `2306.13098v2`.\n\n**The patterns were far too wide.** Route 2's was `asymptotic crossing|Freedman`,\nand \"Freedman\" matches any bibliography containing a person of that name.\n\n                      reported   contains core term        distinct works\n    route 1 SLq(2)       10       2  (`SLq(2)`)                  2 core + 6 milieu\n    route 2 Freedman-He  12       4  (`asymptotic crossing`)     3\n    route 3 Milnor        9       6  (`Milnor|triple linking`)   5 core + 2 adjacent\n\nSo route 2's \"12 held documents\" is **three works**. **Do not quote 10 / 12 / 9.**\n\n**No verdict changes.** Every result rests on core-tier sources; the correction is\nabout how much surrounding literature exists, not about what the primary source\nsays. What changes is what \"held\" is worth as a claim.\n\n**Four held sources have NO resolvable external link** — `khesin2003`,\n`moffatt-ricca-helicity`, `mellor-melvin2003`, `evans-berger1992` carry neither\n`DOI` nor `URL` in `references.ts`, and no arXiv/DOI stamp appears anywhere in\ntheir held text (checked in BOTH tiers). **Two are core route-2 sources** (Khesin;\nMoffatt & Ricca). No identifier is invented. Worth a bibliography pass — not done.\n\nAlso: `arxiv-2106.01332v4` is held but **not registered** in `references.ts`.\n\nPer-work links (arXiv/DOI + held-copy path + the exact section:line for the two\nload-bearing citations) are in the §Links section of\n`docs/audits/2026-09-04-carrier-derivation-held-literature-ledger.md`.\n\n\n## 2026-09-05 — route 3 needs only ONE component separated; the residual is the chain\n\nThe Δ = 2 residual was reopened by the cyclic-square perturbation result (#6679). Going\nback to it produced a strengthening of route 3 and an exact location for what is left.\n\n**Route 3's hypothesis was stronger than its argument.** `μ̄_abc` is the `h_a h_b`\ncoefficient of the Magnus expansion of `λ_c`. If **one** component splits off from the\nother two, that coefficient vanishes — the remaining pair may be linked to each other\narbitrarily. The merged `MilnorTriplesAreDefinedExactlyWhereTheyVanish.lean` asks for\nall three pairwise linking numbers to vanish (`Δ = 0`); only two of the three are used.\n\nNew Lean `QOU/Mass/OneSeparatedComponentSufficesForMilnorVanishing.lean` — sorry-free,\n`lean`-direct exit 0, and `splitsOff_of_unlinked` depends on **no axioms at all**.\n`allSplitOff_of_delta_zero` recovers the merged result three times over, so the\nstrengthening is visibly a strengthening. (Symmetry of `lk` is an explicit hypothesis:\nthe merged theorem pairs hypotheses to conclusions in matching index order and never\nneeds it; `SplitsOff k i j` fixes `k` first and does.)\n\n**Reclassify by SHAPE, not by Δ.** SEPARABLE = some component unlinked from both\nothers; CHAIN = none is. Measured on the carrier, 7 isotopes, **both** branches\n(identical in each):\n\n    SEPARABLE  393   0 nonzero mubar   (of which Delta = 2: 182)\n    CHAIN       31   0 nonzero mubar   (all Delta = 2)\n\nThe merged theorem reaches the **211** that are separable *and* `Δ = 0`. The **182**\nseparable `Δ = 2` triples are reached for the first time: coverage goes `211 → 393` of\n424, i.e. 49.8 % → 92.7 % — **+42.9 percentage points, or +86.3 % relative**. Both are\ngiven because \"43 % more\" reads as the relative figure and is not it. All from deleting\na hypothesis rather than adding an argument.\n\n**The residual is one shape, verified not inferred.** 31 per branch equals\n`Σ (A−1) = 1+2+2+3+5+7+11`, the count of `{i, i+1, i+2}` on a path of `μ = A+1`\ncomponents — but a count match is corroboration, so the probe checks each triple's\nindices: **62/62** across both branches are consecutive. `splitsOff_or_consecutive`\nproves this is forced (separable or consecutive, no third case) and\n`consecutive_has_no_separable_component` proves the trichotomy sharp. So the residual\ncannot be chipped at further with linking-number bookkeeping.\n\n**What would close it:** `μ̄` of length `k` vanishes unless all `k` indices lie in one\nconnected-sum summand. With the measured \"each summand touches at most 2 components\"\nthat closes the chain case *and* subsumes the new file. **Not asserted, not\nformalised** — axiomatising it would be the axiomatisation-is-not-a-proof pattern.\n\n**Empirically the residual vanishes, and generically for monotone words**: 0 over the\ncarrier's 31, 0 over 534 monotone-random chain triples (144 at `Δ = 2`). Non-monotone\ncontrol gives nonzero in both shapes (26 separable, 1 chain), so the null is about\nmonotonicity, not the scanner.\n\n**Side finding — #6679's null is not vacuous.** `Δ = 1` makes `μ̄ = 0` vacuously\n(`ℤ/1`). Monotone arm splits `{Δ0: 319, Δ1: 870, Δ2: 690}` — 46.3 % vacuous, but 1009\nnon-vacuous triples all zero, 690 at exactly `Δ = 2`. The merged null stands.\n\nProbe `computations/probes/milnor_one_separated_component_and_the_chain_residual_probe.py`,\n5/5, idempotent, integer arithmetic throughout.\n\n\n## 2026-09-05 — the chain residual CLOSES, and it needed no connected-sum citation\n\nThe entry above left 31 chain triples open and named as their blocker *\"`μ̄` of length\n`k` vanishes unless all `k` indices lie in one connected-sum summand\"* — a statement no\nheld source in this corpus states. **It is not needed.**\n\n**The mechanism.** On a chain, `lk(x,y) = 0`, so with `u = lk(hub,x)`, `v = lk(hub,y)`\nthe indeterminacy is `Δ = gcd(u,v,0) = gcd(u,v)`. On a **monotone** closure the two far\nmeridians occupy contiguous, **non-interleaved** blocks of the hub's longitude — one run\nper generator is what monotone means — so the degree-2 Magnus coefficient is a product\nof block sums:\n\n    eps_{x,y}(λ_hub) = u·v        eps_{y,x}(λ_hub) = 0\n\nMeasured **596/596** monotone (62 carrier, 534 random); **22/78** and **29/78** off\nmonotone. Then `gcd(u,v) | u | u·v` **unconditionally** ⇒ `μ̄ = 0`. New sorry-free\n`QOU/Mass/ChainTripleMilnorVanishesByGcdDividesProduct.lean`; `chain_mubar_vanishes`\ndepends only on `propext`. **Every triple of the derived carrier is now covered — 393 by\none separated component, 31 by this.**\n\n**Order-dependence is the point, not a defect.** `u·v` one way, `0` the other. That is\nexactly what the mod-`Δ` indeterminacy absorbs: both are divisible by `Δ`, so the\ninvariant is zero either way and nothing rests on a convention.\n\n**The off-monotone control is a REAL counterexample.** Of 78 non-monotone chain triples\nexactly one has `Δ ≥ 2`, and divisibility **fails** on it (77/78). So `eps_eq` is\nload-bearing, not decorative.\n\n### Two of my own errors, both recorded in the probe\n\n1. **I predicted `eps = u·v`, then wrongly recorded it refuted.** The symmetrised sum\n   that `milnor_mubar_vanishes_on_every_triple_probe.py` computes gave an honest integer\n   `0` on 62/62 and 534/534 — because it lands on `eps_{y,x}`, the ordering that *is*\n   zero. A symmetrising scan can turn a general mechanism into what looks like a\n   coincidence; only splitting the sum into its three terms separated them.\n2. **I quoted \"all 71 non-monotone chain triples have `Δ = 1`\"** — i.e. an entirely\n   vacuous control — from a scratch run building a *fresh* seeded RNG per arm. The probe\n   uses **one** RNG consumed sequentially (matching the #6679 genericity probe so the\n   arms stay comparable): 71 → 78, and the counterexample appears. **Same trap as\n   #6679's `251/2080`, three days later.** The probe's numbers are authoritative.\n\nThe stale \"what would close it\" paragraph in\n`OneSeparatedComponentSufficesForMilnorVanishing.lean` is corrected in place.\n\nProbe `computations/probes/chain_triple_magnus_coefficient_is_the_product_probe.py`,\n5/5, idempotent, integer arithmetic throughout.\n\n\n## 2026-09-05 — `eps_eq` derived: eight sharper facts replace one opaque one\n\nThe chain closure rested on `ChainTriple.eps_eq` as a bare measured hypothesis. It is\nnow a **theorem given three braid-word hypotheses**, and the arithmetic that makes\n`gcd u v | u·v` applicable is machine-checked.\n\n**Decomposition, measured 596/596 monotone (62 carrier both branches + 534 random), all\ndegrading off monotone (78):**\n\n*Tier 1 — braid-word facts, still assumed:* each pair crosses at ONE generator (56/78,\n58/78) · the two generators differ (37/78) · `g_x < g_y ⟺ x < y` (36/78) · runs have\neven length (40/78) · run length is exactly `2|lk|` (30/78).\n\n*Tier 2 — consequences, consumed by the Lean:* signed sum of each far component's\nletters in `λ_hub` equals its linking number (51/78, 53/78) · each block contiguous\n(56/78, 67/78) · blocks disjoint with `x` before `y` (18/78).\n\n**Proved** in `QOU/Mass/EpsEqFromMonotonicity.lean` (sorry-free, 0 errors):\n`epsCoeff_append_of_blocks` — a block-split word has `ε_{x,y} = (Σ block A)(Σ block B)`\nand `ε_{y,x} = 0`. That is the whole arithmetic of `eps_eq`, and it is a statement about\n**lists**, no topology. `eps_eq_of_blocks` composes it to `ε = u·v`.\n`carrier_shape_gives_four` depends on **no axioms at all**.\n\n**Still assumed:** tier 1. Deriving it needs the strand-permutation bookkeeping of a\nmonotone word formalised — positions, runs, who passes under whom — a substantially\nlarger object than anything in this arc. Named as borrowed in the hypotheses `hA`, `hB`,\n`hsum` rather than elided.\n\n**Do not overstate the gain.** `eps_eq` was one hypothesis about a Magnus coefficient;\nit is now a theorem given three about a braid word. The part that could have been subtly\nwrong is checked; the combinatorics of which strand is where is not.\n\n**Third instance of the same figure trap.** A scratch run against a *per-arm* RNG gave\n`32/78` for the `2|lk|` row; the probe (one RNG consumed sequentially, matching the\nmerged siblings) gives **30/78**. After #6679's `251/2080` and #6726's \"0 of 71\" this is\nthree; the probe's numbers are authoritative, always.\n\nProbe `computations/probes/eps_eq_decomposition_from_monotonicity_probe.py`, 5/5,\nidempotent, integer arithmetic throughout.\n\n\n## 2026-09-05 — tier 1 is a THEOREM, and the path linking graph comes with it\n\n`EpsEqFromMonotonicity.lean` left tier 1 assumed, saying it needed \"the\nstrand-permutation bookkeeping of a monotone word formalised … a substantially larger\nobject than anything in this arc\". **That was wrong about the size.** It is two one-line\nrecursions.\n\n**The argument.** Generator `g` moves only positions `g`, `g+1`, and a monotone word\nruns them ascending — so when run `R_g` begins, **position `g+1` still holds strand\n`g+1`**, untouched. Every crossing of that run is therefore between one *fixed* strand\npair `(pStart g, g+1)`. An even run restores the pair, an odd run swaps it, so the\nclosure permutation is `∏_{e_g odd} σ_g` and its cycles are the maximal consecutive\nblocks of odd-exponent generators. Hence: an **odd** run crosses two strands of the\n**same** component (self-crossings, invisible to linking); an **even** run crosses\n**adjacent** components.\n\nNew sorry-free `QOU/Mass/MonotoneWordComponentStructure.lean`. Every tier-1 fact is a\nreading of one theorem, `components_differ_iff_even`: even run length is\n`even_of_components_differ`; one generator per component pair is\n`distinct_even_generators_distinct_pairs`; generator order matching component order is\n`compIdx_mono`.\n\n**It also derives what the whole arc assumed.** `linking_only_between_adjacent` proves\nthat only consecutive components can be linked — i.e. the `P_μ` path shape, which\n`PathCarrier` takes as a *hypothesis* and which this arc has carried as a **measurement**\nacross 7 isotopes and both crossing-resolution branches since the carrier was derived.\n\n**Five predictions, measured before the Lean was written: 414/414** (400 random monotone\nwords + the carrier's 14 branch-isotope pairs) — inter-component crossings only at even\nruns · components are strand intervals · linking graph is exactly the path · `μ = 1 +\n#even runs` · every even run is wholly inter-component.\n\n**The honest remainder, one level lower:** that `pStart`/`compIdx` really describe a\nmonotone closure's positions and cycles. That needs braid words and cycle decomposition\nas Lean objects; the probe stands in for it.\n\nBoth sibling docstrings corrected in place — `EpsEqFromMonotonicity`'s \"still assumed\"\nsection and `OneSeparatedComponentSufficesForMilnorVanishing`'s `PathCarrier` note.\n\nProbe `computations/probes/monotone_word_component_structure_probe.py`, 6/6, idempotent.\n\n\n## 2026-09-05 — the `pStart` half of the modelling assumption is PROVED\n\n`MonotoneWordComponentStructure.lean` named its own remainder: that `pStart` and\n`compIdx` really describe a monotone closure's positions and cycles, *\"not attempted\"*.\nThe `pStart` half is now done, in `QOU/Mass/MonotoneWordPositionTracking.lean`\n(sorry-free, 0 errors).\n\n**Model.** `posAfter e g` is the position→strand map after runs `0…g-1`. `e_g` crossings\nof one adjacent pair compose to the identity when `e_g` is even and to a single swap when\nodd — which is why only parity survives and why this is a one-step recursion rather than\nan iteration.\n\n- `posAfter_of_le` — every position `≥ g+1` is untouched after `g` runs. **This is where\n  ascending order is used**: run `h < g` moves only positions `h, h+1 ≤ g`.\n- `posAfter_succ_self` — hence position `g+1` still holds **strand `g+1`** when `R_g`\n  begins, so the pair that run will cross is fixed before it starts.\n- `posAfter_self` — position `g` holds `pStart e g`: the recursion is the right one.\n- `crossing_pair_of_run` — run `g` crosses exactly `(pStart e g, g+1)`. That is the\n  sentence tier 1 was resting on, now a theorem.\n\nNon-vacuity exercises both branches: all-odd carries the left strand to `0` (maximally\nfused, matching `allOdd_compIdx`), all-even leaves position `g` holding strand `g`\n(maximally split, matching `allEven_compIdx`).\n\n**What remains is now exactly one thing:** that `compIdx` counts components — the cycle\ndecomposition of `∏_{e_g odd} σ_g` into maximal consecutive odd blocks. Separate\ncombinatorics, not attempted, and **measured not assumed**: probe P2 (components are\nconsecutive strand intervals) and P4 (`μ = 1 + #even runs`), 414/414.\n\nChain now reads: `pStart` **proved** to model the word · `compIdx` **measured** to model\nthe cycles · everything above them proved from those two.\n\nVerified against the dependency compiled **from source** (`lean -o` into a scratch\nLEAN_PATH), not against a restored olean — this is the first file in the arc to import a\nQOU module, so the per-module cache staleness on main would otherwise reach it.\n\n\n## 2026-09-05 — `compIdx` closed: the chain is proved end to end from the braid word\n\nThe last gap. `MonotoneWordPositionTracking` said `compIdx` counting components was \"not\nattempted\" and would need \"the cycle decomposition of a product of ascending adjacent\ntranspositions\". **It needs no such thing** — the lemmas already proved give it.\n\n**The closed form.** With `π = posAfter e N` the closure permutation, for `i < N`:\n\n| `e i` | `π i` | stays in class because |\n|---|---|---|\n| **odd** | `i + 1` | `compIdx (i+1) = compIdx i` — an odd run adds 0 |\n| **even** | `pStart e i` | `compIdx_pStart`, proved in #6775 |\n\nSo `π` is the **cyclic shift on each `compIdx` class**. Both inclusions drop out:\n`compIdx_posAfter` puts every cycle inside one class; inside a class every step is odd\n(`step_within_class`), so a class is traversed upward and closed by the even step at its\ntop — `pStart e i` being the class minimum (`pStart_le`, `lt_compIdx_of_lt_pStart`).\n**Cycles = classes**, which is what `compIdx` was assumed to compute.\n\nNew sorry-free `QOU/Mass/MonotoneWordCycleStructure.lean`, 9 declarations.\n\n**Five predictions, 414/414** (400 random monotone words + the carrier's 14\nbranch-isotope pairs). The load-bearing one is **E**: the Lean's `posAfter` recursion,\ntranscribed into the probe, reproduces `analyse`'s `perm` array **exactly** — entry for\nentry. That is what stands in for the one step this arc never formalises, and agreeing on\nthe permutation is strictly stronger than agreeing on the component partition, which a\nreimplementation could do by sharing an assumption.\n\n**The chain is now proved end to end from the braid word:**\n`posAfter` models positions → `compIdx` counts components → tier 1 of `eps_eq` → `eps_eq`\n→ `μ̄ = 0` on every triple of the derived carrier.\n\n**The remaining floor, and it is a definition not a gap in an argument:** that `posAfter`\n*is* a monotone braid word's position map and the closure's components *are* its cycles.\n\"Braid word\" and \"closure\" are not Lean objects anywhere in this arc. Named as such in\nevery file of the chain, and measured 414/414.\n\nBoth sibling docstrings corrected in place.\n\n\n## 2026-09-05 — CORRECTION to my own framing: the canonical word is NOT monotone\n\nFound while starting `qou-brng`. **No merged number is wrong; one framing claim is.**\n\n**What happened.** `7db032fb48` (today **07:53Z**, `qou-hu1f`) changed\n`atom_canonical_crossings`' default `intra_order` from `grouped` to `borromean`, so each\nnucleon's confinement core is the alternating `(σ₀σ₁⁻¹)³` and each generator's letters are\n**interleaved**. Measured on the current default:\n\n    2H   23 letters, 19 runs over 5 generators   one_run_per_gen=False  ascending=False\n    4He  47 letters, 39 runs over 11 generators  one_run_per_gen=False  ascending=False\n\nUnder `grouped` both are monotone (5 runs / 5 gens, 11 / 11, ascending).\n\n**So \"the derived carrier is a monotone closure\" is FALSE for the current default word**,\nand I used that sentence to carry the Lean theorems onto the carrier. The theorems are\nabout monotone words and are unaffected; what fails is the *application* to the canonical\nword as it now stands.\n\n**What is NOT affected — measured, both conventions, 14 branch-isotope pairs:**\n\n    grouped    triples 848  SEP 786  CHAIN 62  nonzero mubar 0  path linking 14/14\n    borromean  triples 848  SEP 786  CHAIN 62  nonzero mubar 0  path linking 14/14\n\nIdentical. Every carrier figure in #6560/#6634/#6679/#6726/#6775/#6858/#6872 stands, and\nthe `Δ`-classification and chain/separable split are unchanged.\n\n**Prediction E is passing for a reason other than the one its docstring gives.**\n`monotone_word_cycle_structure_probe.py` calls E the validation that `posAfter`/`compIdx`\nmodel *a monotone closure*. The carrier is not monotone, yet `perm == pi` on **14/14**\ncarrier words. That is not luck — on random *non-monotone* words the same test agrees on\nonly **22/400 (5.5 %)**. So E is measuring something real about the carrier and mislabels\nwhat.\n\n**Hypothesis (not established):** the Borromean core contributes an *even* number of\nletters per generator within each nucleon, so per-generator parity — which is what the\npermutation depends on here — is unchanged, leaving components and linking identical while\ndestroying contiguity. That would explain both the identical table and the 14/14.\n\n**What this costs.** The chain \"proved end to end from the braid word\" reaches *monotone*\nwords; the canonical word is currently outside it, with its structural consequences intact\nby measurement rather than by the theorem. The honest statement is weaker than the one I\nmade this afternoon, and the fix is either to prove the parity hypothesis above (which\nwould restore the application) or to scope every carrier sentence to \"the grouped word\".\n\nNot fixed here — measured and recorded. Follow-up before any further carrier claim.\n\n\n### Same day, hours later — my parity hypothesis is REFUTED; option 1 is dead\n\nThe correction above proposed two fixes and said I expected option 1 (prove the\neven-per-generator parity hypothesis, restoring the application). **Measured, and it does\nnot hold.**\n\n**H1 — TRUE, and stronger than I guessed.** The per-generator *letter counts* are\nidentical between `borromean` and `grouped`. The odd-count generator sets match exactly:\n²H `[0,2,3]`, ³H `[0,2,3,5,6]`, ⁴He `[0,2,3,5,6,8,9]`, ⁶Li `[0,2,3,5,6,8,9,11,12,14,15]`\n— same under both conventions.\n\n**H2 — FALSE.** The permutation is *not* determined by that parity vector. Comparing each\nword's true permutation against the ascending word carrying the same per-generator\nparities: **7/14** carrier words agree (the 7 grouped ones, which are monotone and for\nwhich this is just the monotone reduction), and **70/400 (17.5 %)** random non-monotone.\n\nSo the identical closure structure — 848 triples, 786 separable, 62 chain, 0 nonzero\n`μ̄`, path linking 14/14 under both conventions — is **not** explained by parity\npreservation. My stated mechanism is wrong.\n\n**The surviving candidate, not established:** the two words have *different*\npermutations but the *same orbit partition*. Components are cycles, and two distinct\npermutations can share their orbits — that would give identical components, linking and\ntriples while the permutations differ, which is exactly the pattern measured. Testing it\nmeans comparing the two permutations' orbit partitions directly, not their values.\n\n**Consequence for the correction above:** option 1 is dead as stated. The live options\nare the orbit-partition route (if it holds, it restores the application by a different\nargument) or option 2 — scope every carrier sentence to the grouped word.\n\nRecorded rather than fixed. Noting that I wrote \"the outcome I'd expect\" against option 1\nabout an hour before measuring it to be false.\n\n\n### RESOLVED — same shape, shifted components; and it is the sharper finding\n\nThe orbit-partition candidate is **also refuted**, and resolving why reconciles the two\nmeasurements that looked contradictory.\n\n**Measured, 14 carrier branch-isotope pairs:** permutations identical **0/14**, orbit\npartitions equal **0/14**. Yet the closure table is identical under both conventions\n(848 triples, 786 separable, 62 chain, 0 nonzero `μ̄`, path linking 14/14).\n\n**Not a contradiction — the partitions are SHIFTED BY ONE STRAND:**\n\n    4He grouped     [0,1] [2,3,4] [5,6,7] [8,9,10] [11]\n    4He borromean   [0]   [1,2,3] [4,5,6] [7,8,9]  [10,11]\n\nSame `μ = 5`, same block-size multiset `{1,2,3,3,3}`, different strands. Every count is a\nfunction of `μ` and the path shape, so every count agrees while no component does. The two\nwords are **not the same link**; their linking graphs are **isomorphic**.\n\n**So the correct statement, replacing both my earlier attempts:**\n\n- carrier **counts** are convention-independent — every figure in #6560…#6872 stands under\n  both words, now for a *reason* rather than by coincidence;\n- carrier **component identity** — which strands form which component — is **not**. It\n  shifts by one under the 07:53 default change.\n\n**Why that matters beyond bookkeeping, and it bears on `qou-brng`.** Anything that\n*identifies a component with a nucleon* is convention-dependent. The coordination-graph\nroute to the binding term needs exactly that identification: its vertices are supposed to\nbe nucleons. Measured here, the vertex↔nucleon assignment is not fixed by the framework —\nit moves with an intra-word convention chosen for unrelated reasons (`qou-hu1f`). That is\nan obstruction of the same family as `qou-m07y`'s arrangement-dependence, reached\nindependently and at the level of the *carrier* rather than of a bond ansatz.\n\n**Scope (a)** — 7 isotopes, both crossing-resolution branches, two conventions. Not a\nrefutation of the coordination route; a statement that its vertex labelling is not\ncurrently well-defined.\n\n**Three hypotheses of mine, in order, all refuted by measurement within two hours:** the\neven-per-generator parity route; the shared-orbit-partition route; and before them the\nframing that the carrier is a monotone closure at all. The counts survived all three,\nwhich is why they are worth more than the framings were.\n\n\n### The relabelling is STRAND REVERSAL — and that restores the application, with one measured step\n\nChasing the \"isomorphic linking graphs\" candidate from the entry above.\n\n**Measured, 14/14 carrier branch-isotope pairs:** the borromean closure's component\npartition is *exactly* the grouped one under strand reversal `i ↦ n−1−i`.\n\n    4He grouped              [0,1] [2,3,4] [5,6,7] [8,9,10] [11]\n    4He grouped, reversed    [0]   [1,2,3] [4,5,6] [7,8,9]  [10,11]\n    4He borromean            [0]   [1,2,3] [4,5,6] [7,8,9]  [10,11]\n\n**And the crisper claim I reached for is FALSE — checked before asserting it.** The *words*\nare not related by reversal: identical 0/7, `reverse` 0/7, `reverse + generator flip` 0/7.\n²H grouped is `[0×7, 1×4, 2, 3×7, 4×4]`; borromean is `[0,1,0,1,0,1,0,0,1,0,0,2,…]`. The\nrelation is between the **closures' partitions**, not between the words — a much weaker\nstatement, and worth stating as such since \"the words are reverses\" would have made the\ntransfer a triviality.\n\n**What it buys, and the transfer step is measured not proved.** The **grouped** word *is*\nmonotone, so the whole Lean chain applies to it directly. Every structural conclusion —\npath linking graph, the separable/chain split, `μ̄ = 0` on all triples — then holds for the\nborromean carrier via the reversal relabelling, which is measured on every invariant this\narc computes (848 triples, 786 separable, 62 chain, 0 nonzero `μ̄`, path linking 14/14, all\nmatching).\n\n**So the honest chain today is:** theorems (proved, monotone words) → grouped carrier\n(monotone, so they apply) → borromean carrier (by a *measured* relabelling, 14/14). One\nmeasured link where this afternoon I claimed none. That is materially better than the two\noptions in the correction above — option 1 was refuted, and option 2 (scope everything to\ngrouped) turns out to lose nothing, because the transfer exists.\n\n**Not established:** that the two closures are the *same link*. Same partition under\nreversal plus matching linking data on every invariant computed here is evidence, not a\nproof of link equivalence.\n\n**Four of my hypotheses refuted by measurement in one evening** — carrier-is-monotone,\nparity preservation, shared orbit partition, words-are-reverses. The fifth (partitions\nrelated by reversal) held. The counts survived all five, which is the pattern worth\nkeeping.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-05 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n<!-- ported 2026-11-15 from PR #6359 (branch predates the beans/defs and folio/ moves) -->\n\n## ROUTE 3 CLOSED 2026-08-31 — the DEFINED triples are exactly the TRIVIAL ones\n\nThis supersedes the \"partially available from A=4\" conclusion recorded above,\nand it did not need the Magnus expansion the next-step entry called for.\n\n### The cheap decisive measurement\n\nBetween non-adjacent components the closure has **ZERO crossings** -- not merely\na zero signed sum, which is all the previous probe established. Only the `mu-1`\nconsecutive pairs carry any crossing at all.\n\nStronger, and checked structurally rather than argued from the diagrammatic\n\"no inter-component crossings implies split\":\n\n  * every component occupies a **contiguous block** of strand positions;\n  * for every minimal-span triple `{i, i+2, i+4}`, the three blocks are\n    **pairwise disjoint intervals** and **zero letters act on two members**.\n\nSo the sublink is the closure of a braid on three disjoint, non-interacting\ncontiguous blocks -- each closes in its own annulus. **Split by construction.**\n\n### The collapse\n\n    Delta(ijk) = 0  =>  the triple is split  =>  mubar(ijk) = 0.\n\nCombined with the indeterminacy split: triples touching a linked pair are\nindeterminate (`Delta` 1 or 2), and triples that are well defined are zero.\n**No non-trivial well-defined Milnor triple invariant exists in this closure at\nany A.** The Magnus expansion would return zero on exactly the triples where it\nis meaningful, so it is not worth running.\n\nDefinedness and triviality coincide **because the linking graph is a path**: on\na path, \"not linked\" and \"never interacts\" are one condition. A Brunnian link\nseparates them -- it interacts *without* linking, which is exactly what `L6a4`\ndoes and this word cannot.\n\n### Consequence for any future assignment\n\nThe requirement is now sharp and checkable: a nucleus->link map whose closure\nsupports a nonzero well-defined Milnor invariant must have a pair that\n**interacts without linking**. The path structure of the canonical word forbids\nit, so this is a requirement on the ASSIGNMENT, not on the invariant.\n\n### Lean\n\n`QOU/Mass/MilnorDefinedTriplesVanish.lean` -- sorry-free, lean-direct exit 0,\n`#print axioms` = **[propext]** only on all four. `PathLinkingStructure` carries\nthe two measured facts and the classical \"split implies vanishing\" as\nhypotheses; the theorems derive the collapse (`Delta = 0 -> mubar = 0` is NOT a\nfield). §3b-cond used honestly.\n\n### The minimal-span subfamily entry above is superseded too\n\nIt named `{i, i+2, i+4}` as a canonical bounded-degree family with the right\nscaling. The family is still canonical and still correctly scaling -- and its\ninvariants are all zero. Recorded rather than deleted: the counting was right\nand the conclusion it was heading toward was not.\n\n\n## The path is a CONVENTION, not a derived fact (2026-08-31)\n\nEvery route closed today died on the same structure -- the linking/interaction\ngraph of the atom word is a **path**. Read at the construction rather than\ninferred: `mass_at_3A_proper.atom_braid_word_3A`'s own docstring says\n\n  > for each nucleon k, apply intra g0, intra g1, then (if include_inter) the\n  > appropriate pp/nn/pn crossing at **gen 3k+2**\n\nmatching \"the **chain-walk convention** of\n`hecke_core.atom_per_generator_volumes`\". So the atom is emitted as a LINEAR\nCHAIN of nucleon triples with exactly one interface per consecutive pair. The\npath is the emission loop's shape, named as a convention. It is not derived\nfrom anything, and C6 of the A>=5 constraint table already flagged the sibling\nordering choice the same way.\n\n**Consequence.** Route 1 fails on parity (`mu = A+1` odd only for even A) and\nroute 3 fails because a path cannot be Brunnian. Both failures trace to the\nchain walk, so the open question is no longer \"which invariant\" but **\"is the\nchain walk load-bearing, or a free choice?\"** -- a much smaller question than\nthe one this bean opened with.\n\n## A PRECISION FIX to my own route-3 output, before it was merged\n\n`atom_braid_word_3A` is emphatic that it returns a **Hecke element**, not a\nbraid word; that there is **no single link behind it** (a weighted sum over\n`2^(2A+1)` branches); and that **no topological quantity may be read off it**.\n\nMy probe and Lean said \"the closure\" throughout, implying an object the corpus\nsays does not exist. **The results survive at full strength** -- what is\nmeasured is which strand pairs each letter acts on, and an `averaged` letter\n`sigma_g - (h/2)*1` and both its resolutions project to the SAME transposition,\nso the component partition, the non-interaction, and the strand blocks are\nidentical in every branch. The conclusion is therefore about **every one of the\n`2^(2A+1)` branch closures separately**. Phrasing corrected in the probe, the\nLean docstring and the PR body rather than left to be quoted as a single-link\nclaim. Linking NUMBERS are genuinely branch-dependent (-1 vs -2 per bond) and\nare not load-bearing for the vanishing result.\n\n- **Round 56 Progress (`2026-11-16T21:20:58Z`)**: Opened [`litlfred/qou#8207`](https://github.com/litlfred/qou/pull/8207) (`cfc03c4131df1ea758c17554768f2274e708f38b`, Commit 1 `0a9d3f269d6c23f614dc40aac55d5f0a7b2baafd`). Keeping bean at `status: in-progress` pending owner review.\n\n\n\n## Claim reset 2026-11-22\nIn-progress only through an untouched batch PR / no live branch (applicability review, thread \"Coordinate the L2 1-ppQ derivation plan\"; plan doc /mnt/project-files/l2-1ppq-coordination/). Reset to todo under the stalled-claim policy; nothing in the work was judged. Re-claim if you pick it up."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-768r/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-768r</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>Derived nucleus-&gt;link map: SLq(2) (N,w,r)-&gt;irrep + Milnor/higher-helicity energy bound — held-lit survey and fetch list</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-31T03:46:30Z">2026-08-31 03:46 UTC</time></span>
+      <span>Updated <time datetime="2026-11-22T21:54:16Z">2026-11-22 21:54 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-768r--derived-nucleus-link-map-slq2-nwr-irrep-milnorhigh.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-768r--derived-nucleus-link-map-slq2-nwr-irrep-milnorhigh.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-768r</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-31T03:46:30Z">2026-08-31 03:46 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:54:16Z">2026-11-22 21:54 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Owner picked routes <strong>1</strong> (SLq(2) <code>(N,w,r)</code> -> irrep) and <strong>3</strong> (Milnor /
+higher helicity) on held material, and will fetch lit themselves. This bean
+carries the held-coverage survey, the fetch list, and the state of play.</p>
+<h2>Held-coverage survey (2026-08-31)</h2>
+<p><strong>Route 1 — a derived knot->irrep map is HELD and half-adopted.</strong>
+<a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-0806.3105v3"><code>library/arxiv-0806.3105v3</code></a> (Finkelstein, <em>Knots and preons</em>): the kinematic
+eigenstates of a quantum knot are matrix elements of <code>SLq(2)</code> irreps
+<code>D^{N/2}_{w/2,(r+1)/2}</code> with <code>(N, w, r)</code> = (crossings, writhe, rotation).
+A dictionary read off topological invariants -- no volume, no census scan,
+nothing fitted. Ten SLq(2)/braid-matter papers held in total, including
+Bilson-Thompson's own <code>arxiv-hep-ph-0503213v2</code>.</p>
+<ul>
+<li><strong><code>finkelstein2008</code> is in <code>content/schema/references.ts:10683</code> and cited by
+NO content block.</strong> A registered, unused source.</li>
+<li><strong>The corpus already adopts the sibling construction at the LEPTON level</strong>:
+<code>breit-wheeler-vertex-literature.md</code> takes Bilson-Thompson's fermion ->
+framed-braid-in-B_3 map "exactly". Nobody has pushed it up to nuclei.</li>
+</ul>
+<p><strong>Framework already has two of the three inputs:</strong></p>
+<table>
+<thead>
+<tr>
+<th>input</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>N</code> crossing number</td>
+<td><strong>= 10A - 2</strong>, proved + merged (<a href="https://github.com/litlfred/qou/pull/6327">PR #6327</a>, <a href="../qou-5vhf/"><code>qou-5vhf</code></a>)</td>
+</tr>
+<tr>
+<td><code>w</code> writhe</td>
+<td>computed in ~6 live producers</td>
+</tr>
+<tr>
+<td><code>r</code> rotation number</td>
+<td><strong>NOT computed anywhere</strong> -- the concrete gap</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Route 3 — energy-from-linking, held better than first measured.</strong>
+25 helicity documents; 3 Milnor triple-linking; 2 higher-order helicity;
+Moffatt-Ricca <code>Lk = Tw + Wr</code> (96 % in the <strong>ocr/</strong> tier, invisible to the
+documented <code>sections/</code> grep). "asymptotic crossing number" appears in 3 files.</p>
+<h2>MEASUREMENT ERROR, corrected in-session</h2>
+<p>A first pass reported <strong>0</strong> files for <code>energy&#x3C;->helicity</code>, Calugareanu, and
+mu-bar/Milnor. All three were wrong: the pattern used <code>\|</code> for alternation
+under <code>grep -E</code>, where it is a LITERAL pipe. Corrected counts: <strong>7</strong>, <strong>13</strong>,
+<strong>19</strong>. Same detector-blindness class AGENTS.md catalogues; caught before it
+reached the owner as an all-clear. Note also the OCR spells it both
+<code>Calugareanu</code> (14x) and <code>Calugdreanu</code> (11x) -- an OCR-mangled variant that an
+exact-spelling grep misses.</p>
+<h2>NOT held</h2>
+<p>The <strong>nuclear</strong> Skyrme model. The two Skyrme papers held are Skyrme-<strong>Faddeev</strong>
+(33x "Hopf charge", <strong>0x</strong> "baryon number"); <code>Houghton</code>: 0 files. Knotted
+solitons in a sigma model are a different object from the SU(2) chiral field
+whose rational-map ansatz sends nucleon number to a polyhedral geometry.
+Owner deferred this (option 2 not selected).</p>
+<h2>Constraint any fetched result must satisfy</h2>
+<p><code>QOU.Mass.CoordinationSaturation</code> (merged, sorry-free): observed B/A saturation
+forces <strong>bounded degree</strong>. So an energy-from-linking bound growing
+superlinearly in A is ALREADY EXCLUDED -- as is the <code>C(A,3)</code> triple-count
+scaling, by C4 of the A>=5 constraint table. Filter fetched results on this
+before spending time on them.</p>
+<h2>RESULT 2026-08-31 — the SLq(2) label admits the atom word at EVEN A only</h2>
+<p>Route 1 does not need the fetch to reach its first hard result, and the result
+is a structural exclusion of half the periodic table.</p>
+<h3><code>r</code> needed no fetch</h3>
+<p>For a coherently-oriented closed braid on <code>n</code> strands the rotation number is
+<code>n</code>. Finkelstein's own trefoil values confirm it: the trefoil is the closure of
+<code>sigma_1^3</code> in <code>B_2</code>, and he records <code>r = +-2</code>. So <code>r = 3A</code>, the framework's own
+strand count. The "r is computed nowhere" gap in the survey above is closed --
+it is not a new computation, it is the strand count already in hand.</p>
+<h3>The label is not free</h3>
+<p><code>D^j_{mm'}</code> needs <code>j-m</code> and <code>j-m'</code> integral. <code>j-m = (N-w)/2</code> is automatic
+(<code>w = N mod 2</code>). <code>j-m' = (N-r-1)/2</code> is the binding one, and Seifert on a closed
+braid (<code>chi = n - c = 2 - 2g - mu</code>) turns it into</p>
+<pre><code>label consistent  &#x3C;=>  mu ODD.
+</code></pre>
+<p>For a knot (<code>mu = 1</code>) automatic -- which is why the dictionary is stated for
+knots.</p>
+<h3>Measured: mu = A + 1</h3>
+<p>Exactly, over eleven isotopes including asymmetric ones. Branch-INDEPENDENT: a
+superposition letter and its <code>sigma</code> branch project to the same permutation, so
+<code>mu</code> is the one quantity here not depending on which of the <code>2^(2A+1)</code> branches
+is taken. Cross-check: the deuteron's <code>mu = 3</code> reproduces the 3 components the
+2026-08-25 audit measured independently in SnapPy across all 32 branches.</p>
+<p>Hence <code>mu</code> odd &#x3C;=> <strong>A even</strong>:</p>
+<pre><code>label consistent : 2H, 4He, 6Li, 8Be, 12C, 16O
+NO label at all  : 3H, 3He, 5Li, 7Be, 7Li   (every branch)
+</code></pre>
+<p>The excluded half is not incidental -- it contains the A=3 mirror pair this
+arc's convention systematic lives on.</p>
+<h3>Lean (sorry-free, lean-direct exit 0, axiom-clean on all four)</h3>
+<p><code>QOU/Mass/SLq2LabelParity.lean</code> -- <code>seifert_label_parity</code> (label &#x3C;=> mu odd),
+<code>knot_label_consistent</code> (knots automatic), <code>components_odd_iff_even_A</code>,
+<code>label_admits_even_A</code>.</p>
+<h3>RETRACTED first attempt, recorded because the error is instructive</h3>
+<p>My first pass fed <code>N = 10A - 2</code> (genuine braid letters) into the parity test as
+though it were THE crossing number and concluded the label was valid at <code>A = 3</code>
+ONLY -- the exact opposite of the corrected answer. The test was ill-posed: the
+word carries <code>2A+1</code> superposition letters, so its crossing count is a RANGE over
+<code>2^(2A+1)</code> branches and <code>10A-2</code> is only the minimum. <strong>A quantity that varies
+across branches cannot decide a question about the closure.</strong> The corrected test
+routes through <code>mu</code>, which does not.</p>
+<h3>What this does to the fetch list</h3>
+<p>It ANSWERS item 2 from the framework side, negatively: the dictionary as stated
+is knot-flavoured, because the parity condition IS the knot condition. So the
+fetch should be re-aimed at whether a <strong>link</strong> generalisation of the SLq(2)
+labelling exists (multi-component, <code>mu > 1</code>), not at whether the knot version
+extends to general N. Items 1 and 3 are unaffected; route 3's items 4-7 are
+unaffected.</p>
+<p>Scope <strong>(a)</strong>: this labelling applied to this word. Does not refute the SLq(2)
+route -- it locates precisely what a generalisation must supply.</p>
+<h2>ROUTE 3 RESULT 2026-08-31 — the Milnor leg is partially available, and the COUNT is the problem</h2>
+<p>Also needs no fetch. Measured on the canonical atom-word closure.</p>
+<h3>The closure is not Brunnian, and its linking graph is a PATH</h3>
+<p>Nonzero linking pairs = <code>mu - 1 = A</code>, always the CONSECUTIVE pairs <code>(i, i+1)</code>,
+so the linking graph is <code>P_mu</code> -- <strong>bounded degree 2</strong>, never the complete
+graph. Same shape front A found for the inter-nucleon crossing set, now at the
+level of linking rather than crossings.</p>
+<p>Branch dependence, stated because it matters: an <code>averaged</code> letter is
+<code>sigma_g - (h/2)*1</code>, the MIDPOINT between the two crossing SIGNS. Both swap, so
+<code>mu</code> is branch-independent (the SLq(2) result above is unaffected); <code>lk</code> is not.
+Resolving all averaged letters to <code>sigma^-1</code> gives uniform <code>lk(i,i+1) = -2</code>;
+to <code>sigma</code> gives a <code>-1</code>/<code>-2</code> mix.</p>
+<h3>The Milnor indeterminacy, per triple</h3>
+<p><code>mubar(ijk)</code> is defined mod <code>Delta = gcd(lk ij, lk jk, lk ki)</code>.</p>
+<ul>
+<li><strong>mutually NON-ADJACENT triples have <code>Delta = 0</code></strong> -> <code>mubar</code> is a genuine
+integer. A path admits these iff <code>mu >= 5</code>, i.e. <strong><code>A >= 4</code></strong>.</li>
+<li>triples touching a linked pair: <code>Delta = 2</code> (one bit survives) or
+<code>Delta = 1</code> (no information).</li>
+</ul>
+<p>So the route is <strong>NOT obstructed</strong> -- partially available, starting exactly at
+<code>A = 4</code>. For <code>A &#x3C;= 3</code> no genuine integer <code>mubar</code> exists at all, so the deuteron
+and the A=3 mirror pair are outside its reach.</p>
+<p><strong>The problem is the COUNT.</strong> Non-adjacent triples on <code>P_mu</code> number
+<code>C(mu-2,3) = C(A-1,3) ~ A^3</code>. Summing a per-triple contribution over all of
+them reproduces exactly the supra-linear scaling <strong>C4</strong> already excludes
+arithmetically and <code>CoordinationSaturation</code> refutes structurally. A Milnor
+extensive term must be supported on a <strong>bounded-degree subfamily</strong>, and naming
+that subfamily without fitting it is the open problem -- not computing the
+invariants.</p>
+<h3>What survives with the right scaling</h3>
+<p><code>sum |lk| = 2A</code> in the uniform branch: <strong>linear in A, bounded per-component
+degree</strong> -- precisely what saturation demands. A derived, non-volume,
+correctly-scaling candidate, which the volume route is not. It supplies no
+magnitude on its own.</p>
+<h3>TWO errors, both caught by the probe rather than by review</h3>
+<ol>
+<li><strong>Half-integer linking numbers.</strong> A first pass resolved <code>averaged</code> to the
+IDENTITY and produced <code>lk = -3/2</code>, totals <code>7/2</code>, <code>11/2</code>, <code>21/2</code>. Impossible
+-- two closed curves cross an even number of times. Reading
+<code>canonical_braid_crossings.py</code> settled it: <code>averaged</code> is a mixture of the two
+crossing SIGNS, not of crossing and no-crossing. Every value integral after
+the fix, which is the check that the fix was right rather than different.</li>
+<li><strong>"No triple has Delta = 0."</strong> Asserted outright; the probe refuted it at
+<code>A >= 4</code>. A path with <code>mu >= 5</code> has mutually non-adjacent triples whose three
+linking numbers all vanish. The corrected statement is both weaker (the route
+is available) and sharper (it is available exactly from A=4, and the count
+is what kills a naive sum).</li>
+</ol>
+<h2>A canonical bounded-degree subfamily exists — counting only, no invariant computed</h2>
+<p><a href="../qou-brng/"><code>qou-brng</code></a>'s open item, as sharpened by the route-3 result, was: name a
+bounded-degree subfamily of the Milnor-defined triples <strong>without fitting it</strong>.
+There is a canonical candidate, and it is the obvious one once the linking
+graph is known to be a path.</p>
+<p><strong>Minimal-span non-adjacent triples <code>{i, i+2, i+4}</code>.</strong> All three of their pairs
+are non-adjacent on <code>P_mu</code>, so all three linking numbers vanish and
+<code>Delta = 0</code> -- these are genuinely Milnor-defined. Counted:</p>
+<table>
+<thead>
+<tr>
+<th align="right">A</th>
+<th align="right">mu</th>
+<th align="right">ALL non-adjacent <code>C(A-1,3)</code></th>
+<th align="right">min-span <code>A-3</code></th>
+<th align="right">max triples per component</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="right">4</td>
+<td align="right">5</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td align="right">9</td>
+<td align="right">35</td>
+<td align="right">5</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td align="right">16</td>
+<td align="right">17</td>
+<td align="right">455</td>
+<td align="right">13</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td align="right">40</td>
+<td align="right">41</td>
+<td align="right">9139</td>
+<td align="right">37</td>
+<td align="right"><strong>3</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Linear in A, per-component multiplicity capped at 3 independent of A.</strong> That
+is exactly what <code>QOU.Mass.CoordinationSaturation</code> demands and what the full
+family (<code>~A^3</code>, excluded by C4) violates.</p>
+<h3>What this is and is not</h3>
+<p><strong>Is:</strong> a family named by a topological minimality criterion -- the tightest
+triple that is Milnor-defined -- with <strong>no reference to AME</strong>. That is the
+property the anti-fit discipline cares about.</p>
+<p><strong>Is NOT</strong> a derivation from the substrate, and <strong>not</strong> a result about binding.
+"Canonical" here means <em>unique minimal span</em>, which is stronger than arbitrary
+and weaker than derived. <strong>No <code>mubar</code> value has been computed</strong> -- this is
+combinatorics of which triples are defined, not of what they equal. Computing
+one needs the Magnus expansion of a longitude in the free group, which is real
+work and is not done.</p>
+<h3>Two consequences worth carrying</h3>
+<ol>
+<li><strong>It vanishes below A=4</strong> (<code>A - 3</code> is 0 at A=3, negative below), so it
+cannot contribute to the deuteron or the A=3 mirror pair at all -- the same
+boundary the route-3 availability result found, arrived at independently.</li>
+<li><strong>It switches on at exactly one triple at ⁴He</strong>, which is where the arc's
+only exact coordinate sits (<code>QOU.Mass.PairCountMeetsDegreeBoundAtFour</code>).
+Suggestive, and precisely the kind of coincidence this corpus has repeatedly
+found to be generic -- do NOT read it as evidence without a genericity check
+of the kind <a href="../qou-22vu/"><code>qou-22vu</code></a> ran.</li>
+</ol>
+<h2>TAKEOVER 2026-09-04 + ROUTE 2 RESULT — the genus handle is Borromean-only</h2>
+<p>Taken over: this bean was <code>in-progress</code> with <code>updated_at</code> 2026-08-31T04:11:30Z
+(four days, past the 3 h staleness threshold) and its backing work is already on
+<code>main</code>. Owner opened a tranche on all three routes and asked for held-literature
+links. <a href="https://github.com/litlfred/qou/pull/6560">PR #6560</a>, branch <code>claude/standard-panel-qou-derivation-ixuolx</code>.</p>
+<h3>Held literature, measured across BOTH library tiers</h3>
+<p>The survey above searched <code>sections/</code> only, which is blind to <code>procrsoclondona92</code>
+(Moffatt &#x26; Ricca, <em>Helicity and the Calugareanu invariant</em>: 19 OCR pages against a
+1-section stub). Re-measured including <code>ocr/</code>: route 1 <strong>10</strong> documents, route 2
+<strong>12</strong>, route 3 <strong>9</strong>. Full ledger with per-document links:
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-carrier-derivation-held-literature-ledger.md"><code>docs/audits/2026-09-04-carrier-derivation-held-literature-ledger.md</code></a>.</p>
+<p>Acquisition gaps, stated as such: Freedman-He 1991 itself (does not touch either
+eq.-43 correction, Komendarczyk's statement being held); a multi-component SLq(2)
+labelling (route 1's real gap). <strong>Route 3's gap is CODE, not acquisition</strong> — all
+nine held papers give integral formulas or geometric interpretations, none gives
+the Magnus expansion of a longitude in the free group.</p>
+<h3>ROUTE 2 IS BLOCKED, and the reason inverts the arc's framing</h3>
+<p>The corpus's only route to a NUMBER for <code>ac(L_k, L)</code> — which is an infimum over
+homotopies and not directly computable — is the complement-genus lower bound in
+the sentence after eq. (43). <strong>That sentence is qualified "for borromean links",
+and the corpus drops the qualifier</strong>: <a href="../qou-a9li/"><code>qou-a9li</code></a> and <a href="../qou-b5yi/"><code>qou-b5yi</code></a> both quote the
+genus clause without it, and I repeated the elision from their wording before
+reading the source.</p>
+<p>The qualifier is load-bearing. A compact oriented <code>S ⊆ R³ \ L_j</code> with <code>∂S = L_k</code>
+forces <code>lk(L_k, L_j) = 0</code>, since <code>[L_k] = [∂S] = 0</code> in <code>H₁(R³ \ L_j) ≅ Z</code> and that
+class IS the linking number. So where some <code>lk ≠ 0</code> the minimised-over set is
+EMPTY — the estimate is ill-posed off the Brunnian class, not merely weaker.</p>
+<p><strong>Measured: 0 of 30 components</strong> of the derived carrier have all pairwise linking
+vanishing — every isotope (2H, 3H, 3He, 4He, 6Li, 8Be), BOTH crossing-resolution
+branches. Checked in both because <code>lk</code> is branch-dependent, unlike <code>mu = A+1</code>.</p>
+<p><strong>The inversion:</strong> the handle applies exactly on the Brunnian class, which in this
+arc means <strong>L6a4</strong> — the A=3 CENSUS assignment, the admitted AME-driven fit that
+owner ruling 2026-08-29 retired. Route 2's only computable handle works on the
+carrier that was retired, and not on the derived one.</p>
+<ul>
+<li>Lean: <code>QOU/Mass/FreedmanHeGenusHandleNeedsVanishingLinking.lean</code>, lean-direct
+exit 0, sorry-free; <code>no_component_is_brunnian</code> covers the ENDPOINT case a
+"every vertex has a successor" argument silently misses; two declarations
+depend on no axioms at all. The homological step is DELIBERATELY not
+formalised (Seifert surfaces / H₁ of a link complement are not cheaply
+available in this Mathlib; asserting them as a class would be the
+axiomatisation-is-not-a-proof pattern).</li>
+<li>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/fh_genus_handle_requires_brunnian_probe.py"><code>computations/probes/fh_genus_handle_requires_brunnian_probe.py</code></a>, 4/4.
+The qualifier check is a LIVE read of the held source, so a re-ingestion that
+changed the text fails the assertion rather than leaving a remembered reading.</li>
+</ul>
+<p><strong>SCOPE (b) on the HANDLE</strong>, invariant cited (complement homology). Eq. (43) is
+untouched and remains a true lower bound. <code>ac(L_k, L)</code> itself is untouched —
+nothing here says it is small or zero. A different lower bound on <code>ac</code>, not
+routed through a complement genus, is NOT excluded and is not examined.</p>
+<h3>A method error of mine, worth more than the fix</h3>
+<p>Both probes were emitting witnesses with no <code>q0Anchor</code>, so the q0-anchor refill
+ratchet counted them as NEW-unstamped. My <a href="https://github.com/litlfred/qou/issues/6515">#6515</a> PR body claimed "the new files
+appear nowhere in the gate log" — established by grepping the log for the
+filename. <strong>The ratchet reports a COUNT, not filenames</strong>, and the only line
+naming the file was <code>skipped: (new file — no HEAD copy to compare)</code>, which reads
+like a clean bill and is not one.</p>
+<pre><code>without the new files             NEW (not in baseline) : 40
+with them, no q0Anchor            NEW (not in baseline) : 41
+with both declaring independent   NEW (not in baseline) : 39   (drains one)
+</code></pre>
+<p>Fixed at the producer in both (<code>independent</code> + a reason; a <code>q0Value</code> on an
+<code>independent</code> witness is a contradiction the audit flags <code>Q0_FLIP</code>). No baseline
+touched. <strong>Rule: to test whether your files affect a ratchet, REMOVE them and
+diff the counts.</strong> Grepping a gate log for your own filename cannot detect a gate
+that counts.</p>
+<h3>Still open on this bean</h3>
+<p>Routes 1 and 3, unchanged in status by the above. Route 1 needs the link
+generalisation of the SLq(2) labelling (<code>mu > 1</code>); route 3 needs a first <code>mubar</code>
+value on the min-span triples <code>{i, i+2, i+4}</code>, which needs the Magnus-longitude
+machinery the corpus does not have.</p>
+<h2>ROUTE 3 RESULT 2026-09-04 — the min-span triples are DEFINED exactly where they VANISH</h2>
+<p>This bean's route-3 hand-off says: <em>"No <code>mubar</code> value has been computed -- this is
+combinatorics of which triples are defined, not of what they equal. Computing one
+needs the Magnus expansion of a longitude in the free group, which is real work and
+is not done."</em></p>
+<p><strong>The computation is unnecessary.</strong> On this carrier every <code>Delta = 0</code> triple has
+<code>mubar = 0</code>, and the reason is its own defining condition.</p>
+<h3>The mechanism, in one step</h3>
+<p>A monotone braid closure -- one contiguous run per generator, which the canonical
+atom word satisfies -- is a connected sum <code>#_g T(2, e_g)</code> (verified 32/32 in
+SnapPy, 2026-08-25 audit). Each summand is ONE generator's run, so it touches only
+the components holding strands <code>g</code> and <code>g+1</code>. A shared summand <strong>links</strong> two
+components. Contrapositively a triple with <code>Delta = gcd(lk) = 0</code> -- exactly the
+condition for <code>mubar</code> to be a genuine integer -- shares <strong>no</strong> summand, so its
+sublink is a 3-component <strong>unlink</strong> and every Milnor invariant vanishes on it.</p>
+<pre><code>the condition that makes mubar DEFINED is the condition that makes it ZERO
+</code></pre>
+<h3>Measured, 4/4</h3>
+<p>every generator touches at most                       2 components  (the premise)
+generators joining two members of a min-span triple    0            (the result)
+mu = A + 1                                             8 of 8 isotopes
+min-span family size = A - 3                           8 of 8 isotopes</p>
+<p><strong>Branch-independent</strong>, which is the strongest thing about it: which components a
+generator touches is fixed by the induced PERMUTATION, and a superposition letter
+<code>c*sigma_g + d*1</code> projects to the same transposition as its <code>sigma</code> branch. So
+unlike <code>lk</code> this is ONE measurement, not a sampling over <code>2^(2A+1)</code> resolutions.</p>
+<h3>Lean</h3>
+<p><code>QOU/Mass/MilnorTriplesAreDefinedExactlyWhereTheyVanish.lean</code>, lean-direct exit 0,
+sorry-free. <code>separated_of_delta_zero</code> -- the whole content -- depends on <strong>no
+axioms at all</strong>, and needs no path structure, no minimality and no
+<code>Delta</code>-arithmetic: it is the contrapositive of "a shared summand links", so it is
+as general as the connected-sum decomposition itself. <code>chainCarrier</code> +
+<code>chainCarrier_joins_consecutive</code> exhibit a configuration satisfying every
+hypothesis whose <code>joins</code> is inhabited, so the separation result cannot be read as
+describing an empty relation.</p>
+<p>Deliberately NOT formalised: <code>mubar</code> itself, the connected-sum decomposition, and
+"Milnor invariants vanish on an unlink" -- none cheaply available in this Mathlib,
+and a class asserting them would be the axiomatisation-is-not-a-proof pattern.</p>
+<h3>Convergence with sibling <a href="https://github.com/litlfred/qou/pull/6561">PR #6561</a> (<a href="../qou-kru4/"><code>qou-kru4</code></a>)</h3>
+<p><a href="https://github.com/litlfred/qou/issues/6561">#6561</a> proves from the ALGEBRA that a monotone word's Markov trace factorises over
+generators, so <code>tr_M</code> cannot carry a <code>mubar</code> or an <code>ac</code>-type cross-component
+quantity. Route 3 here proves from the TOPOLOGY that there is no <code>mubar</code> to carry.
+<strong>Both trace back to monotonicity.</strong> So non-monotonicity is the single
+discriminating question for the in-algebra cross term (<a href="https://github.com/litlfred/qou/issues/6513">#6513</a>), a hyperbolic
+carrier, and a nonvanishing Milnor invariant alike -- three frontiers, one
+hypothesis.</p>
+<h3>SCOPE (b) on the min-span family, invariant cited</h3>
+<p>Does <strong>not</strong> refute route 3 in general: on a genuinely Brunnian carrier like L6a4
+the summand hypothesis fails and <code>mubar_123 = 1</code>. Does <strong>not</strong> touch the
+<code>Delta = 2</code> triples, which touch a linked pair and retain ONE BIT -- those are the
+residual and are not examined.</p>
+<h3>Where all three routes now stand</h3>
+<ul>
+<li><strong>Route 1</strong> — capped at even A (<code>SLq2LabelParity.lean</code>, on main). Open question
+is a LINK generalisation (<code>mu > 1</code>) of the SLq(2) labelling; the framework half
+is finished, and this is the one route with a genuine acquisition gap.</li>
+<li><strong>Route 2</strong> — BLOCKED. The complement-genus handle is Borromean-only; 0 of 30
+components qualify.</li>
+<li><strong>Route 3</strong> — the min-span family gives <code>mubar = 0</code> identically. Residual: the
+<code>Delta = 2</code> one-bit triples.</li>
+</ul>
+<h2>2026-09-04 — the cyclic square BREAKS route 3's premise and does NOT reopen route 3</h2>
+<p>Answers sibling <a href="https://github.com/litlfred/qou/issues/6561">#6561</a>'s second result, which lands the one escape route 3's own
+premise leaves open. Tested rather than assumed either way.</p>
+<p>Route 3's argument is <strong>monotone-specific</strong>: each summand touches at most 2
+components, which is what turns <code>Delta = 0</code> into separation. <a href="https://github.com/litlfred/qou/issues/6561">#6561</a> proves
+(sorry-free, <code>RevisitClassCrossTerm.lean</code>) that the cyclic square
+<code>(g_m g_{m+1})^2</code> is the ONLY non-monotone shape yielding a trace cross term --
+and it spans THREE strands, so it is precisely what could break the premise.</p>
+<p><strong>I guessed local knotting, and was wrong.</strong> <code>(g_m g_{m+1})^2</code> closes to <code>T(3,2)</code>,
+a knot, so the tempting reading is a knotted summand on one component (Milnor-inert).
+Measured: it spans <strong>3 distinct components in 188 of 694 insertions</strong>. The premise
+genuinely breaks.</p>
+<p><strong>The conclusion survives, for a different reason than it was proved by.</strong> In ALL
+188 spanning cases at least one pairwise linking number among the three components
+is nonzero, so <code>Delta != 0</code> and <code>mubar</code> is not a genuine integer there anyway. The
+insertion that joins three components is the same one that links them.</p>
+<p><code>cyclic_square_does_not_reopen_milnor_probe.py</code>, 4/4: premise-breaks = yes;
+reopening triples = <strong>0 of 188</strong>; insertions tested = 694; integrality violations = 0.</p>
+<p>Two method notes, both from getting it wrong first: insertions are SAMPLED ACROSS
+THE WORD, not appended (braid letters do not commute, and the first pass was
+append-only, which would have read stronger than it was); and an earlier draft's
+fourth assertion was VACUOUS -- a counter initialised to 0 and never incremented --
+now a real odd-crossing-sum check, the same bug class as this bean's own earlier
+<code>lk = -3/2</code>.</p>
+<p><strong>What this does to the non-monotonicity framing.</strong> <a href="https://github.com/litlfred/qou/issues/6561">#6561</a> said a trace cross term
+and a hyperbolic carrier "both require a non-monotone word, so they are the same
+discriminating question". The REQUIREMENT is shared; the two CONSEQUENCES are not,
+and both now have verdicts:</p>
+<ul>
+<li>trace branch   -- <a href="https://github.com/litlfred/qou/issues/6561">#6561</a> measured: +0.78/+0.71/+1.00/+0.68 MeV against residuals
+1.8/7.8/7.0/27.4. Right sign, shrinks with A. Scope-(a) negative.</li>
+<li>closure branch -- measured here: does not reopen mubar on that shape.</li>
+</ul>
+<p>So it is one hypothesis with two testable consequences, both now tested on the one
+shape that admits them. Do NOT compress that back to "the same question" -- the
+shared requirement is what made it worth testing twice.</p>
+<p>SCOPE (a), narrow: one shape, all-positive inserted crossings, sampled positions,
+4 isotopes. NOT a proof that no non-monotone word reopens route 3 (a mixed-sign
+insertion could cancel a linking number and is not covered). The <code>Delta = 2</code>
+one-bit triples remain the stated residual. The Lean is UNCHANGED.</p>
+<h2>2026-09-04 — LINKS, and a correction to my own held-literature counts</h2>
+<p>Owner asked for links. Building the list exposed two errors in the counts I put in
+this bean, the ledger and <a href="https://github.com/litlfred/qou/pull/6560">PR #6560</a> — both mine, both one cause: I reported
+<strong>keyword hits on files</strong> and called them <strong>held sources on a topic</strong>.</p>
+<p><strong>Files vs works.</strong> Four hits are <code>duplicate_of</code> copies of another hit (verified
+from section front-matter): <code>0808.1533v1</code> of <code>v3</code>; <code>0901.1612v1</code> of <code>deturck-…</code>;
+<code>symmetry-11-01298</code> of <code>1910.09966v1</code>; <code>s10052-023-11923-y-a</code> of <code>2306.13098v2</code>.</p>
+<p><strong>The patterns were far too wide.</strong> Route 2's was <code>asymptotic crossing|Freedman</code>,
+and "Freedman" matches any bibliography containing a person of that name.</p>
+<pre><code>                  reported   contains core term        distinct works
+route 1 SLq(2)       10       2  (`SLq(2)`)                  2 core + 6 milieu
+route 2 Freedman-He  12       4  (`asymptotic crossing`)     3
+route 3 Milnor        9       6  (`Milnor|triple linking`)   5 core + 2 adjacent
+</code></pre>
+<p>So route 2's "12 held documents" is <strong>three works</strong>. <strong>Do not quote 10 / 12 / 9.</strong></p>
+<p><strong>No verdict changes.</strong> Every result rests on core-tier sources; the correction is
+about how much surrounding literature exists, not about what the primary source
+says. What changes is what "held" is worth as a claim.</p>
+<p><strong>Four held sources have NO resolvable external link</strong> — <code>khesin2003</code>,
+<code>moffatt-ricca-helicity</code>, <code>mellor-melvin2003</code>, <code>evans-berger1992</code> carry neither
+<code>DOI</code> nor <code>URL</code> in <code>references.ts</code>, and no arXiv/DOI stamp appears anywhere in
+their held text (checked in BOTH tiers). <strong>Two are core route-2 sources</strong> (Khesin;
+Moffatt &#x26; Ricca). No identifier is invented. Worth a bibliography pass — not done.</p>
+<p>Also: <code>arxiv-2106.01332v4</code> is held but <strong>not registered</strong> in <code>references.ts</code>.</p>
+<p>Per-work links (arXiv/DOI + held-copy path + the exact section:line for the two
+load-bearing citations) are in the §Links section of
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-carrier-derivation-held-literature-ledger.md"><code>docs/audits/2026-09-04-carrier-derivation-held-literature-ledger.md</code></a>.</p>
+<h2>2026-09-05 — route 3 needs only ONE component separated; the residual is the chain</h2>
+<p>The Δ = 2 residual was reopened by the cyclic-square perturbation result (<a href="https://github.com/litlfred/qou/issues/6679">#6679</a>). Going
+back to it produced a strengthening of route 3 and an exact location for what is left.</p>
+<p><strong>Route 3's hypothesis was stronger than its argument.</strong> <code>μ̄_abc</code> is the <code>h_a h_b</code>
+coefficient of the Magnus expansion of <code>λ_c</code>. If <strong>one</strong> component splits off from the
+other two, that coefficient vanishes — the remaining pair may be linked to each other
+arbitrarily. The merged <code>MilnorTriplesAreDefinedExactlyWhereTheyVanish.lean</code> asks for
+all three pairwise linking numbers to vanish (<code>Δ = 0</code>); only two of the three are used.</p>
+<p>New Lean <code>QOU/Mass/OneSeparatedComponentSufficesForMilnorVanishing.lean</code> — sorry-free,
+<code>lean</code>-direct exit 0, and <code>splitsOff_of_unlinked</code> depends on <strong>no axioms at all</strong>.
+<code>allSplitOff_of_delta_zero</code> recovers the merged result three times over, so the
+strengthening is visibly a strengthening. (Symmetry of <code>lk</code> is an explicit hypothesis:
+the merged theorem pairs hypotheses to conclusions in matching index order and never
+needs it; <code>SplitsOff k i j</code> fixes <code>k</code> first and does.)</p>
+<p><strong>Reclassify by SHAPE, not by Δ.</strong> SEPARABLE = some component unlinked from both
+others; CHAIN = none is. Measured on the carrier, 7 isotopes, <strong>both</strong> branches
+(identical in each):</p>
+<pre><code>SEPARABLE  393   0 nonzero mubar   (of which Delta = 2: 182)
+CHAIN       31   0 nonzero mubar   (all Delta = 2)
+</code></pre>
+<p>The merged theorem reaches the <strong>211</strong> that are separable <em>and</em> <code>Δ = 0</code>. The <strong>182</strong>
+separable <code>Δ = 2</code> triples are reached for the first time: coverage goes <code>211 → 393</code> of
+424, i.e. 49.8 % → 92.7 % — <strong>+42.9 percentage points, or +86.3 % relative</strong>. Both are
+given because "43 % more" reads as the relative figure and is not it. All from deleting
+a hypothesis rather than adding an argument.</p>
+<p><strong>The residual is one shape, verified not inferred.</strong> 31 per branch equals
+<code>Σ (A−1) = 1+2+2+3+5+7+11</code>, the count of <code>{i, i+1, i+2}</code> on a path of <code>μ = A+1</code>
+components — but a count match is corroboration, so the probe checks each triple's
+indices: <strong>62/62</strong> across both branches are consecutive. <code>splitsOff_or_consecutive</code>
+proves this is forced (separable or consecutive, no third case) and
+<code>consecutive_has_no_separable_component</code> proves the trichotomy sharp. So the residual
+cannot be chipped at further with linking-number bookkeeping.</p>
+<p><strong>What would close it:</strong> <code>μ̄</code> of length <code>k</code> vanishes unless all <code>k</code> indices lie in one
+connected-sum summand. With the measured "each summand touches at most 2 components"
+that closes the chain case <em>and</em> subsumes the new file. <strong>Not asserted, not
+formalised</strong> — axiomatising it would be the axiomatisation-is-not-a-proof pattern.</p>
+<p><strong>Empirically the residual vanishes, and generically for monotone words</strong>: 0 over the
+carrier's 31, 0 over 534 monotone-random chain triples (144 at <code>Δ = 2</code>). Non-monotone
+control gives nonzero in both shapes (26 separable, 1 chain), so the null is about
+monotonicity, not the scanner.</p>
+<p><strong>Side finding — <a href="https://github.com/litlfred/qou/issues/6679">#6679</a>'s null is not vacuous.</strong> <code>Δ = 1</code> makes <code>μ̄ = 0</code> vacuously
+(<code>ℤ/1</code>). Monotone arm splits <code>{Δ0: 319, Δ1: 870, Δ2: 690}</code> — 46.3 % vacuous, but 1009
+non-vacuous triples all zero, 690 at exactly <code>Δ = 2</code>. The merged null stands.</p>
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/milnor_one_separated_component_and_the_chain_residual_probe.py"><code>computations/probes/milnor_one_separated_component_and_the_chain_residual_probe.py</code></a>,
+5/5, idempotent, integer arithmetic throughout.</p>
+<h2>2026-09-05 — the chain residual CLOSES, and it needed no connected-sum citation</h2>
+<p>The entry above left 31 chain triples open and named as their blocker <em>"<code>μ̄</code> of length
+<code>k</code> vanishes unless all <code>k</code> indices lie in one connected-sum summand"</em> — a statement no
+held source in this corpus states. <strong>It is not needed.</strong></p>
+<p><strong>The mechanism.</strong> On a chain, <code>lk(x,y) = 0</code>, so with <code>u = lk(hub,x)</code>, <code>v = lk(hub,y)</code>
+the indeterminacy is <code>Δ = gcd(u,v,0) = gcd(u,v)</code>. On a <strong>monotone</strong> closure the two far
+meridians occupy contiguous, <strong>non-interleaved</strong> blocks of the hub's longitude — one run
+per generator is what monotone means — so the degree-2 Magnus coefficient is a product
+of block sums:</p>
+<pre><code>eps_{x,y}(λ_hub) = u·v        eps_{y,x}(λ_hub) = 0
+</code></pre>
+<p>Measured <strong>596/596</strong> monotone (62 carrier, 534 random); <strong>22/78</strong> and <strong>29/78</strong> off
+monotone. Then <code>gcd(u,v) | u | u·v</code> <strong>unconditionally</strong> ⇒ <code>μ̄ = 0</code>. New sorry-free
+<code>QOU/Mass/ChainTripleMilnorVanishesByGcdDividesProduct.lean</code>; <code>chain_mubar_vanishes</code>
+depends only on <code>propext</code>. <strong>Every triple of the derived carrier is now covered — 393 by
+one separated component, 31 by this.</strong></p>
+<p><strong>Order-dependence is the point, not a defect.</strong> <code>u·v</code> one way, <code>0</code> the other. That is
+exactly what the mod-<code>Δ</code> indeterminacy absorbs: both are divisible by <code>Δ</code>, so the
+invariant is zero either way and nothing rests on a convention.</p>
+<p><strong>The off-monotone control is a REAL counterexample.</strong> Of 78 non-monotone chain triples
+exactly one has <code>Δ ≥ 2</code>, and divisibility <strong>fails</strong> on it (77/78). So <code>eps_eq</code> is
+load-bearing, not decorative.</p>
+<h3>Two of my own errors, both recorded in the probe</h3>
+<ol>
+<li><strong>I predicted <code>eps = u·v</code>, then wrongly recorded it refuted.</strong> The symmetrised sum
+that <code>milnor_mubar_vanishes_on_every_triple_probe.py</code> computes gave an honest integer
+<code>0</code> on 62/62 and 534/534 — because it lands on <code>eps_{y,x}</code>, the ordering that <em>is</em>
+zero. A symmetrising scan can turn a general mechanism into what looks like a
+coincidence; only splitting the sum into its three terms separated them.</li>
+<li><strong>I quoted "all 71 non-monotone chain triples have <code>Δ = 1</code>"</strong> — i.e. an entirely
+vacuous control — from a scratch run building a <em>fresh</em> seeded RNG per arm. The probe
+uses <strong>one</strong> RNG consumed sequentially (matching the <a href="https://github.com/litlfred/qou/issues/6679">#6679</a> genericity probe so the
+arms stay comparable): 71 → 78, and the counterexample appears. <strong>Same trap as
+<a href="https://github.com/litlfred/qou/issues/6679">#6679</a>'s <code>251/2080</code>, three days later.</strong> The probe's numbers are authoritative.</li>
+</ol>
+<p>The stale "what would close it" paragraph in
+<code>OneSeparatedComponentSufficesForMilnorVanishing.lean</code> is corrected in place.</p>
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/chain_triple_magnus_coefficient_is_the_product_probe.py"><code>computations/probes/chain_triple_magnus_coefficient_is_the_product_probe.py</code></a>,
+5/5, idempotent, integer arithmetic throughout.</p>
+<h2>2026-09-05 — <code>eps_eq</code> derived: eight sharper facts replace one opaque one</h2>
+<p>The chain closure rested on <code>ChainTriple.eps_eq</code> as a bare measured hypothesis. It is
+now a <strong>theorem given three braid-word hypotheses</strong>, and the arithmetic that makes
+<code>gcd u v | u·v</code> applicable is machine-checked.</p>
+<p><strong>Decomposition, measured 596/596 monotone (62 carrier both branches + 534 random), all
+degrading off monotone (78):</strong></p>
+<p><em>Tier 1 — braid-word facts, still assumed:</em> each pair crosses at ONE generator (56/78,
+58/78) · the two generators differ (37/78) · <code>g_x &#x3C; g_y ⟺ x &#x3C; y</code> (36/78) · runs have
+even length (40/78) · run length is exactly <code>2|lk|</code> (30/78).</p>
+<p><em>Tier 2 — consequences, consumed by the Lean:</em> signed sum of each far component's
+letters in <code>λ_hub</code> equals its linking number (51/78, 53/78) · each block contiguous
+(56/78, 67/78) · blocks disjoint with <code>x</code> before <code>y</code> (18/78).</p>
+<p><strong>Proved</strong> in <code>QOU/Mass/EpsEqFromMonotonicity.lean</code> (sorry-free, 0 errors):
+<code>epsCoeff_append_of_blocks</code> — a block-split word has <code>ε_{x,y} = (Σ block A)(Σ block B)</code>
+and <code>ε_{y,x} = 0</code>. That is the whole arithmetic of <code>eps_eq</code>, and it is a statement about
+<strong>lists</strong>, no topology. <code>eps_eq_of_blocks</code> composes it to <code>ε = u·v</code>.
+<code>carrier_shape_gives_four</code> depends on <strong>no axioms at all</strong>.</p>
+<p><strong>Still assumed:</strong> tier 1. Deriving it needs the strand-permutation bookkeeping of a
+monotone word formalised — positions, runs, who passes under whom — a substantially
+larger object than anything in this arc. Named as borrowed in the hypotheses <code>hA</code>, <code>hB</code>,
+<code>hsum</code> rather than elided.</p>
+<p><strong>Do not overstate the gain.</strong> <code>eps_eq</code> was one hypothesis about a Magnus coefficient;
+it is now a theorem given three about a braid word. The part that could have been subtly
+wrong is checked; the combinatorics of which strand is where is not.</p>
+<p><strong>Third instance of the same figure trap.</strong> A scratch run against a <em>per-arm</em> RNG gave
+<code>32/78</code> for the <code>2|lk|</code> row; the probe (one RNG consumed sequentially, matching the
+merged siblings) gives <strong>30/78</strong>. After <a href="https://github.com/litlfred/qou/issues/6679">#6679</a>'s <code>251/2080</code> and <a href="https://github.com/litlfred/qou/issues/6726">#6726</a>'s "0 of 71" this is
+three; the probe's numbers are authoritative, always.</p>
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/eps_eq_decomposition_from_monotonicity_probe.py"><code>computations/probes/eps_eq_decomposition_from_monotonicity_probe.py</code></a>, 5/5,
+idempotent, integer arithmetic throughout.</p>
+<h2>2026-09-05 — tier 1 is a THEOREM, and the path linking graph comes with it</h2>
+<p><code>EpsEqFromMonotonicity.lean</code> left tier 1 assumed, saying it needed "the
+strand-permutation bookkeeping of a monotone word formalised … a substantially larger
+object than anything in this arc". <strong>That was wrong about the size.</strong> It is two one-line
+recursions.</p>
+<p><strong>The argument.</strong> Generator <code>g</code> moves only positions <code>g</code>, <code>g+1</code>, and a monotone word
+runs them ascending — so when run <code>R_g</code> begins, <strong>position <code>g+1</code> still holds strand
+<code>g+1</code></strong>, untouched. Every crossing of that run is therefore between one <em>fixed</em> strand
+pair <code>(pStart g, g+1)</code>. An even run restores the pair, an odd run swaps it, so the
+closure permutation is <code>∏_{e_g odd} σ_g</code> and its cycles are the maximal consecutive
+blocks of odd-exponent generators. Hence: an <strong>odd</strong> run crosses two strands of the
+<strong>same</strong> component (self-crossings, invisible to linking); an <strong>even</strong> run crosses
+<strong>adjacent</strong> components.</p>
+<p>New sorry-free <code>QOU/Mass/MonotoneWordComponentStructure.lean</code>. Every tier-1 fact is a
+reading of one theorem, <code>components_differ_iff_even</code>: even run length is
+<code>even_of_components_differ</code>; one generator per component pair is
+<code>distinct_even_generators_distinct_pairs</code>; generator order matching component order is
+<code>compIdx_mono</code>.</p>
+<p><strong>It also derives what the whole arc assumed.</strong> <code>linking_only_between_adjacent</code> proves
+that only consecutive components can be linked — i.e. the <code>P_μ</code> path shape, which
+<code>PathCarrier</code> takes as a <em>hypothesis</em> and which this arc has carried as a <strong>measurement</strong>
+across 7 isotopes and both crossing-resolution branches since the carrier was derived.</p>
+<p><strong>Five predictions, measured before the Lean was written: 414/414</strong> (400 random monotone
+words + the carrier's 14 branch-isotope pairs) — inter-component crossings only at even
+runs · components are strand intervals · linking graph is exactly the path · <code>μ = 1 + #even runs</code> · every even run is wholly inter-component.</p>
+<p><strong>The honest remainder, one level lower:</strong> that <code>pStart</code>/<code>compIdx</code> really describe a
+monotone closure's positions and cycles. That needs braid words and cycle decomposition
+as Lean objects; the probe stands in for it.</p>
+<p>Both sibling docstrings corrected in place — <code>EpsEqFromMonotonicity</code>'s "still assumed"
+section and <code>OneSeparatedComponentSufficesForMilnorVanishing</code>'s <code>PathCarrier</code> note.</p>
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/monotone_word_component_structure_probe.py"><code>computations/probes/monotone_word_component_structure_probe.py</code></a>, 6/6, idempotent.</p>
+<h2>2026-09-05 — the <code>pStart</code> half of the modelling assumption is PROVED</h2>
+<p><code>MonotoneWordComponentStructure.lean</code> named its own remainder: that <code>pStart</code> and
+<code>compIdx</code> really describe a monotone closure's positions and cycles, <em>"not attempted"</em>.
+The <code>pStart</code> half is now done, in <code>QOU/Mass/MonotoneWordPositionTracking.lean</code>
+(sorry-free, 0 errors).</p>
+<p><strong>Model.</strong> <code>posAfter e g</code> is the position→strand map after runs <code>0…g-1</code>. <code>e_g</code> crossings
+of one adjacent pair compose to the identity when <code>e_g</code> is even and to a single swap when
+odd — which is why only parity survives and why this is a one-step recursion rather than
+an iteration.</p>
+<ul>
+<li><code>posAfter_of_le</code> — every position <code>≥ g+1</code> is untouched after <code>g</code> runs. <strong>This is where
+ascending order is used</strong>: run <code>h &#x3C; g</code> moves only positions <code>h, h+1 ≤ g</code>.</li>
+<li><code>posAfter_succ_self</code> — hence position <code>g+1</code> still holds <strong>strand <code>g+1</code></strong> when <code>R_g</code>
+begins, so the pair that run will cross is fixed before it starts.</li>
+<li><code>posAfter_self</code> — position <code>g</code> holds <code>pStart e g</code>: the recursion is the right one.</li>
+<li><code>crossing_pair_of_run</code> — run <code>g</code> crosses exactly <code>(pStart e g, g+1)</code>. That is the
+sentence tier 1 was resting on, now a theorem.</li>
+</ul>
+<p>Non-vacuity exercises both branches: all-odd carries the left strand to <code>0</code> (maximally
+fused, matching <code>allOdd_compIdx</code>), all-even leaves position <code>g</code> holding strand <code>g</code>
+(maximally split, matching <code>allEven_compIdx</code>).</p>
+<p><strong>What remains is now exactly one thing:</strong> that <code>compIdx</code> counts components — the cycle
+decomposition of <code>∏_{e_g odd} σ_g</code> into maximal consecutive odd blocks. Separate
+combinatorics, not attempted, and <strong>measured not assumed</strong>: probe P2 (components are
+consecutive strand intervals) and P4 (<code>μ = 1 + #even runs</code>), 414/414.</p>
+<p>Chain now reads: <code>pStart</code> <strong>proved</strong> to model the word · <code>compIdx</code> <strong>measured</strong> to model
+the cycles · everything above them proved from those two.</p>
+<p>Verified against the dependency compiled <strong>from source</strong> (<code>lean -o</code> into a scratch
+LEAN_PATH), not against a restored olean — this is the first file in the arc to import a
+QOU module, so the per-module cache staleness on main would otherwise reach it.</p>
+<h2>2026-09-05 — <code>compIdx</code> closed: the chain is proved end to end from the braid word</h2>
+<p>The last gap. <code>MonotoneWordPositionTracking</code> said <code>compIdx</code> counting components was "not
+attempted" and would need "the cycle decomposition of a product of ascending adjacent
+transpositions". <strong>It needs no such thing</strong> — the lemmas already proved give it.</p>
+<p><strong>The closed form.</strong> With <code>π = posAfter e N</code> the closure permutation, for <code>i &#x3C; N</code>:</p>
+<table>
+<thead>
+<tr>
+<th><code>e i</code></th>
+<th><code>π i</code></th>
+<th>stays in class because</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>odd</strong></td>
+<td><code>i + 1</code></td>
+<td><code>compIdx (i+1) = compIdx i</code> — an odd run adds 0</td>
+</tr>
+<tr>
+<td><strong>even</strong></td>
+<td><code>pStart e i</code></td>
+<td><code>compIdx_pStart</code>, proved in <a href="https://github.com/litlfred/qou/issues/6775">#6775</a></td>
+</tr>
+</tbody>
+</table>
+<p>So <code>π</code> is the <strong>cyclic shift on each <code>compIdx</code> class</strong>. Both inclusions drop out:
+<code>compIdx_posAfter</code> puts every cycle inside one class; inside a class every step is odd
+(<code>step_within_class</code>), so a class is traversed upward and closed by the even step at its
+top — <code>pStart e i</code> being the class minimum (<code>pStart_le</code>, <code>lt_compIdx_of_lt_pStart</code>).
+<strong>Cycles = classes</strong>, which is what <code>compIdx</code> was assumed to compute.</p>
+<p>New sorry-free <code>QOU/Mass/MonotoneWordCycleStructure.lean</code>, 9 declarations.</p>
+<p><strong>Five predictions, 414/414</strong> (400 random monotone words + the carrier's 14
+branch-isotope pairs). The load-bearing one is <strong>E</strong>: the Lean's <code>posAfter</code> recursion,
+transcribed into the probe, reproduces <code>analyse</code>'s <code>perm</code> array <strong>exactly</strong> — entry for
+entry. That is what stands in for the one step this arc never formalises, and agreeing on
+the permutation is strictly stronger than agreeing on the component partition, which a
+reimplementation could do by sharing an assumption.</p>
+<p><strong>The chain is now proved end to end from the braid word:</strong>
+<code>posAfter</code> models positions → <code>compIdx</code> counts components → tier 1 of <code>eps_eq</code> → <code>eps_eq</code>
+→ <code>μ̄ = 0</code> on every triple of the derived carrier.</p>
+<p><strong>The remaining floor, and it is a definition not a gap in an argument:</strong> that <code>posAfter</code>
+<em>is</em> a monotone braid word's position map and the closure's components <em>are</em> its cycles.
+"Braid word" and "closure" are not Lean objects anywhere in this arc. Named as such in
+every file of the chain, and measured 414/414.</p>
+<p>Both sibling docstrings corrected in place.</p>
+<h2>2026-09-05 — CORRECTION to my own framing: the canonical word is NOT monotone</h2>
+<p>Found while starting <a href="../qou-brng/"><code>qou-brng</code></a>. <strong>No merged number is wrong; one framing claim is.</strong></p>
+<p><strong>What happened.</strong> <a href="https://github.com/litlfred/qou/commit/7db032fb48"><code>7db032fb48</code></a> (today <strong>07:53Z</strong>, <a href="../qou-hu1f/"><code>qou-hu1f</code></a>) changed
+<code>atom_canonical_crossings</code>' default <code>intra_order</code> from <code>grouped</code> to <code>borromean</code>, so each
+nucleon's confinement core is the alternating <code>(σ₀σ₁⁻¹)³</code> and each generator's letters are
+<strong>interleaved</strong>. Measured on the current default:</p>
+<pre><code>2H   23 letters, 19 runs over 5 generators   one_run_per_gen=False  ascending=False
+4He  47 letters, 39 runs over 11 generators  one_run_per_gen=False  ascending=False
+</code></pre>
+<p>Under <code>grouped</code> both are monotone (5 runs / 5 gens, 11 / 11, ascending).</p>
+<p><strong>So "the derived carrier is a monotone closure" is FALSE for the current default word</strong>,
+and I used that sentence to carry the Lean theorems onto the carrier. The theorems are
+about monotone words and are unaffected; what fails is the <em>application</em> to the canonical
+word as it now stands.</p>
+<p><strong>What is NOT affected — measured, both conventions, 14 branch-isotope pairs:</strong></p>
+<pre><code>grouped    triples 848  SEP 786  CHAIN 62  nonzero mubar 0  path linking 14/14
+borromean  triples 848  SEP 786  CHAIN 62  nonzero mubar 0  path linking 14/14
+</code></pre>
+<p>Identical. Every carrier figure in <a href="https://github.com/litlfred/qou/issues/6560">#6560</a>/#6634/#6679/#6726/#6775/#6858/#6872 stands, and
+the <code>Δ</code>-classification and chain/separable split are unchanged.</p>
+<p><strong>Prediction E is passing for a reason other than the one its docstring gives.</strong>
+<code>monotone_word_cycle_structure_probe.py</code> calls E the validation that <code>posAfter</code>/<code>compIdx</code>
+model <em>a monotone closure</em>. The carrier is not monotone, yet <code>perm == pi</code> on <strong>14/14</strong>
+carrier words. That is not luck — on random <em>non-monotone</em> words the same test agrees on
+only <strong>22/400 (5.5 %)</strong>. So E is measuring something real about the carrier and mislabels
+what.</p>
+<p><strong>Hypothesis (not established):</strong> the Borromean core contributes an <em>even</em> number of
+letters per generator within each nucleon, so per-generator parity — which is what the
+permutation depends on here — is unchanged, leaving components and linking identical while
+destroying contiguity. That would explain both the identical table and the 14/14.</p>
+<p><strong>What this costs.</strong> The chain "proved end to end from the braid word" reaches <em>monotone</em>
+words; the canonical word is currently outside it, with its structural consequences intact
+by measurement rather than by the theorem. The honest statement is weaker than the one I
+made this afternoon, and the fix is either to prove the parity hypothesis above (which
+would restore the application) or to scope every carrier sentence to "the grouped word".</p>
+<p>Not fixed here — measured and recorded. Follow-up before any further carrier claim.</p>
+<h3>Same day, hours later — my parity hypothesis is REFUTED; option 1 is dead</h3>
+<p>The correction above proposed two fixes and said I expected option 1 (prove the
+even-per-generator parity hypothesis, restoring the application). <strong>Measured, and it does
+not hold.</strong></p>
+<p><strong>H1 — TRUE, and stronger than I guessed.</strong> The per-generator <em>letter counts</em> are
+identical between <code>borromean</code> and <code>grouped</code>. The odd-count generator sets match exactly:
+²H <code>[0,2,3]</code>, ³H <code>[0,2,3,5,6]</code>, ⁴He <code>[0,2,3,5,6,8,9]</code>, ⁶Li <code>[0,2,3,5,6,8,9,11,12,14,15]</code>
+— same under both conventions.</p>
+<p><strong>H2 — FALSE.</strong> The permutation is <em>not</em> determined by that parity vector. Comparing each
+word's true permutation against the ascending word carrying the same per-generator
+parities: <strong>7/14</strong> carrier words agree (the 7 grouped ones, which are monotone and for
+which this is just the monotone reduction), and <strong>70/400 (17.5 %)</strong> random non-monotone.</p>
+<p>So the identical closure structure — 848 triples, 786 separable, 62 chain, 0 nonzero
+<code>μ̄</code>, path linking 14/14 under both conventions — is <strong>not</strong> explained by parity
+preservation. My stated mechanism is wrong.</p>
+<p><strong>The surviving candidate, not established:</strong> the two words have <em>different</em>
+permutations but the <em>same orbit partition</em>. Components are cycles, and two distinct
+permutations can share their orbits — that would give identical components, linking and
+triples while the permutations differ, which is exactly the pattern measured. Testing it
+means comparing the two permutations' orbit partitions directly, not their values.</p>
+<p><strong>Consequence for the correction above:</strong> option 1 is dead as stated. The live options
+are the orbit-partition route (if it holds, it restores the application by a different
+argument) or option 2 — scope every carrier sentence to the grouped word.</p>
+<p>Recorded rather than fixed. Noting that I wrote "the outcome I'd expect" against option 1
+about an hour before measuring it to be false.</p>
+<h3>RESOLVED — same shape, shifted components; and it is the sharper finding</h3>
+<p>The orbit-partition candidate is <strong>also refuted</strong>, and resolving why reconciles the two
+measurements that looked contradictory.</p>
+<p><strong>Measured, 14 carrier branch-isotope pairs:</strong> permutations identical <strong>0/14</strong>, orbit
+partitions equal <strong>0/14</strong>. Yet the closure table is identical under both conventions
+(848 triples, 786 separable, 62 chain, 0 nonzero <code>μ̄</code>, path linking 14/14).</p>
+<p><strong>Not a contradiction — the partitions are SHIFTED BY ONE STRAND:</strong></p>
+<pre><code>4He grouped     [0,1] [2,3,4] [5,6,7] [8,9,10] [11]
+4He borromean   [0]   [1,2,3] [4,5,6] [7,8,9]  [10,11]
+</code></pre>
+<p>Same <code>μ = 5</code>, same block-size multiset <code>{1,2,3,3,3}</code>, different strands. Every count is a
+function of <code>μ</code> and the path shape, so every count agrees while no component does. The two
+words are <strong>not the same link</strong>; their linking graphs are <strong>isomorphic</strong>.</p>
+<p><strong>So the correct statement, replacing both my earlier attempts:</strong></p>
+<ul>
+<li>carrier <strong>counts</strong> are convention-independent — every figure in <a href="https://github.com/litlfred/qou/issues/6560">#6560</a>…<a href="https://github.com/litlfred/qou/issues/6872">#6872</a> stands under
+both words, now for a <em>reason</em> rather than by coincidence;</li>
+<li>carrier <strong>component identity</strong> — which strands form which component — is <strong>not</strong>. It
+shifts by one under the 07:53 default change.</li>
+</ul>
+<p><strong>Why that matters beyond bookkeeping, and it bears on <a href="../qou-brng/"><code>qou-brng</code></a>.</strong> Anything that
+<em>identifies a component with a nucleon</em> is convention-dependent. The coordination-graph
+route to the binding term needs exactly that identification: its vertices are supposed to
+be nucleons. Measured here, the vertex↔nucleon assignment is not fixed by the framework —
+it moves with an intra-word convention chosen for unrelated reasons (<a href="../qou-hu1f/"><code>qou-hu1f</code></a>). That is
+an obstruction of the same family as <a href="../qou-m07y/"><code>qou-m07y</code></a>'s arrangement-dependence, reached
+independently and at the level of the <em>carrier</em> rather than of a bond ansatz.</p>
+<p><strong>Scope (a)</strong> — 7 isotopes, both crossing-resolution branches, two conventions. Not a
+refutation of the coordination route; a statement that its vertex labelling is not
+currently well-defined.</p>
+<p><strong>Three hypotheses of mine, in order, all refuted by measurement within two hours:</strong> the
+even-per-generator parity route; the shared-orbit-partition route; and before them the
+framing that the carrier is a monotone closure at all. The counts survived all three,
+which is why they are worth more than the framings were.</p>
+<h3>The relabelling is STRAND REVERSAL — and that restores the application, with one measured step</h3>
+<p>Chasing the "isomorphic linking graphs" candidate from the entry above.</p>
+<p><strong>Measured, 14/14 carrier branch-isotope pairs:</strong> the borromean closure's component
+partition is <em>exactly</em> the grouped one under strand reversal <code>i ↦ n−1−i</code>.</p>
+<pre><code>4He grouped              [0,1] [2,3,4] [5,6,7] [8,9,10] [11]
+4He grouped, reversed    [0]   [1,2,3] [4,5,6] [7,8,9]  [10,11]
+4He borromean            [0]   [1,2,3] [4,5,6] [7,8,9]  [10,11]
+</code></pre>
+<p><strong>And the crisper claim I reached for is FALSE — checked before asserting it.</strong> The <em>words</em>
+are not related by reversal: identical 0/7, <code>reverse</code> 0/7, <code>reverse + generator flip</code> 0/7.
+²H grouped is <code>[0×7, 1×4, 2, 3×7, 4×4]</code>; borromean is <code>[0,1,0,1,0,1,0,0,1,0,0,2,…]</code>. The
+relation is between the <strong>closures' partitions</strong>, not between the words — a much weaker
+statement, and worth stating as such since "the words are reverses" would have made the
+transfer a triviality.</p>
+<p><strong>What it buys, and the transfer step is measured not proved.</strong> The <strong>grouped</strong> word <em>is</em>
+monotone, so the whole Lean chain applies to it directly. Every structural conclusion —
+path linking graph, the separable/chain split, <code>μ̄ = 0</code> on all triples — then holds for the
+borromean carrier via the reversal relabelling, which is measured on every invariant this
+arc computes (848 triples, 786 separable, 62 chain, 0 nonzero <code>μ̄</code>, path linking 14/14, all
+matching).</p>
+<p><strong>So the honest chain today is:</strong> theorems (proved, monotone words) → grouped carrier
+(monotone, so they apply) → borromean carrier (by a <em>measured</em> relabelling, 14/14). One
+measured link where this afternoon I claimed none. That is materially better than the two
+options in the correction above — option 1 was refuted, and option 2 (scope everything to
+grouped) turns out to lose nothing, because the transfer exists.</p>
+<p><strong>Not established:</strong> that the two closures are the <em>same link</em>. Same partition under
+reversal plus matching linking data on every invariant computed here is evidence, not a
+proof of link equivalence.</p>
+<p><strong>Four of my hypotheses refuted by measurement in one evening</strong> — carrier-is-monotone,
+parity preservation, shared orbit partition, words-are-reverses. The fifth (partitions
+related by reversal) held. The counts survived all five, which is the pattern worth
+keeping.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-05 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>ROUTE 3 CLOSED 2026-08-31 — the DEFINED triples are exactly the TRIVIAL ones</h2>
+<p>This supersedes the "partially available from A=4" conclusion recorded above,
+and it did not need the Magnus expansion the next-step entry called for.</p>
+<h3>The cheap decisive measurement</h3>
+<p>Between non-adjacent components the closure has <strong>ZERO crossings</strong> -- not merely
+a zero signed sum, which is all the previous probe established. Only the <code>mu-1</code>
+consecutive pairs carry any crossing at all.</p>
+<p>Stronger, and checked structurally rather than argued from the diagrammatic
+"no inter-component crossings implies split":</p>
+<ul>
+<li>every component occupies a <strong>contiguous block</strong> of strand positions;</li>
+<li>for every minimal-span triple <code>{i, i+2, i+4}</code>, the three blocks are
+<strong>pairwise disjoint intervals</strong> and <strong>zero letters act on two members</strong>.</li>
+</ul>
+<p>So the sublink is the closure of a braid on three disjoint, non-interacting
+contiguous blocks -- each closes in its own annulus. <strong>Split by construction.</strong></p>
+<h3>The collapse</h3>
+<pre><code>Delta(ijk) = 0  =>  the triple is split  =>  mubar(ijk) = 0.
+</code></pre>
+<p>Combined with the indeterminacy split: triples touching a linked pair are
+indeterminate (<code>Delta</code> 1 or 2), and triples that are well defined are zero.
+<strong>No non-trivial well-defined Milnor triple invariant exists in this closure at
+any A.</strong> The Magnus expansion would return zero on exactly the triples where it
+is meaningful, so it is not worth running.</p>
+<p>Definedness and triviality coincide <strong>because the linking graph is a path</strong>: on
+a path, "not linked" and "never interacts" are one condition. A Brunnian link
+separates them -- it interacts <em>without</em> linking, which is exactly what <code>L6a4</code>
+does and this word cannot.</p>
+<h3>Consequence for any future assignment</h3>
+<p>The requirement is now sharp and checkable: a nucleus->link map whose closure
+supports a nonzero well-defined Milnor invariant must have a pair that
+<strong>interacts without linking</strong>. The path structure of the canonical word forbids
+it, so this is a requirement on the ASSIGNMENT, not on the invariant.</p>
+<h3>Lean</h3>
+<p><code>QOU/Mass/MilnorDefinedTriplesVanish.lean</code> -- sorry-free, lean-direct exit 0,
+<code>#print axioms</code> = <strong>[propext]</strong> only on all four. <code>PathLinkingStructure</code> carries
+the two measured facts and the classical "split implies vanishing" as
+hypotheses; the theorems derive the collapse (<code>Delta = 0 -> mubar = 0</code> is NOT a
+field). §3b-cond used honestly.</p>
+<h3>The minimal-span subfamily entry above is superseded too</h3>
+<p>It named <code>{i, i+2, i+4}</code> as a canonical bounded-degree family with the right
+scaling. The family is still canonical and still correctly scaling -- and its
+invariants are all zero. Recorded rather than deleted: the counting was right
+and the conclusion it was heading toward was not.</p>
+<h2>The path is a CONVENTION, not a derived fact (2026-08-31)</h2>
+<p>Every route closed today died on the same structure -- the linking/interaction
+graph of the atom word is a <strong>path</strong>. Read at the construction rather than
+inferred: <code>mass_at_3A_proper.atom_braid_word_3A</code>'s own docstring says</p>
+<blockquote>
+<p>for each nucleon k, apply intra g0, intra g1, then (if include_inter) the
+appropriate pp/nn/pn crossing at <strong>gen 3k+2</strong></p>
+</blockquote>
+<p>matching "the <strong>chain-walk convention</strong> of
+<code>hecke_core.atom_per_generator_volumes</code>". So the atom is emitted as a LINEAR
+CHAIN of nucleon triples with exactly one interface per consecutive pair. The
+path is the emission loop's shape, named as a convention. It is not derived
+from anything, and C6 of the A>=5 constraint table already flagged the sibling
+ordering choice the same way.</p>
+<p><strong>Consequence.</strong> Route 1 fails on parity (<code>mu = A+1</code> odd only for even A) and
+route 3 fails because a path cannot be Brunnian. Both failures trace to the
+chain walk, so the open question is no longer "which invariant" but <strong>"is the
+chain walk load-bearing, or a free choice?"</strong> -- a much smaller question than
+the one this bean opened with.</p>
+<h2>A PRECISION FIX to my own route-3 output, before it was merged</h2>
+<p><code>atom_braid_word_3A</code> is emphatic that it returns a <strong>Hecke element</strong>, not a
+braid word; that there is <strong>no single link behind it</strong> (a weighted sum over
+<code>2^(2A+1)</code> branches); and that <strong>no topological quantity may be read off it</strong>.</p>
+<p>My probe and Lean said "the closure" throughout, implying an object the corpus
+says does not exist. <strong>The results survive at full strength</strong> -- what is
+measured is which strand pairs each letter acts on, and an <code>averaged</code> letter
+<code>sigma_g - (h/2)*1</code> and both its resolutions project to the SAME transposition,
+so the component partition, the non-interaction, and the strand blocks are
+identical in every branch. The conclusion is therefore about <strong>every one of the
+<code>2^(2A+1)</code> branch closures separately</strong>. Phrasing corrected in the probe, the
+Lean docstring and the PR body rather than left to be quoted as a single-link
+claim. Linking NUMBERS are genuinely branch-dependent (-1 vs -2 per bond) and
+are not load-bearing for the vanishing result.</p>
+<ul>
+<li><strong>Round 56 Progress (<code>2026-11-16T21:20:58Z</code>)</strong>: Opened <a href="https://github.com/litlfred/qou/pull/8207"><code>litlfred/qou#8207</code></a> (<a href="https://github.com/litlfred/qou/commit/cfc03c4131df1ea758c17554768f2274e708f38b"><code>cfc03c4131df1ea758c17554768f2274e708f38b</code></a>, Commit 1 <a href="https://github.com/litlfred/qou/commit/0a9d3f269d6c23f614dc40aac55d5f0a7b2baafd"><code>0a9d3f269d6c23f614dc40aac55d5f0a7b2baafd</code></a>). Keeping bean at <code>status: in-progress</code> pending owner review.</li>
+</ul>
+<h2>Claim reset 2026-11-22</h2>
+<p>In-progress only through an untouched batch PR / no live branch (applicability review, thread "Coordinate the L2 1-ppQ derivation plan"; plan doc /mnt/project-files/l2-1ppq-coordination/). Reset to todo under the stalled-claim policy; nothing in the work was judged. Re-claim if you pick it up.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,1424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M3: H_Ad is the dtMin projection (R1 is dtMax) -- not a re-description; but support is ONE data point and rival H_floor survives (qou-m3ad)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-m3ad",
+  "dcterms:title": "M3: H_Ad is the dtMin projection (R1 is dtMax) -- not a re-description; but support is ONE data point and rival H_floor survives",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-18T21:00:00Z",
+  "dcterms:modified": "2026-11-29T10:23:34Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-m3ad--m3-index-set-is-the-target-adjoint-core-hypothesis.md"
+  },
+  "dcterms:description": "## The reframing (the main contribution)\n\nM2 showed the closed-sector BPS spectrum would be ABELIAN — every Borel ray distinct,\ntrivial Davison-Meinhardt plethystic log, dim BPS_d = |Omega_d|, all multiplicities 1.\nCONSEQUENCE: a direct sum of 1-dimensional spaces carries no information beyond WHICH\nRAYS EXIST. So M3's real target is NOT \"build a cohomological Hall algebra\" (the\noriginal Route C framing) but **derive the index set Omega**. That is a materially\nsharper and more tractable goal, and it is what qou-rtec's M3 rung should now read.\n\n## H_Ad — the hypothesis (NOT a derivation; do not upgrade without a proof)\n\nThe knot-INDEPENDENT core of the index set is the weight set of the ADJOINT rep of\nsl_2: for meridian eigenvalues (m,1/m) and x=m^2, Ad has eigenvalues (x,1,1/x), so\nchi_Ad(x) = x + 1 + 1/x = s(x) exactly and chi_Ad(1) = 3 = dim sl_2.\n\nMECHANISM (why not numerology): in complex Chern-Simons the Borel singularities are\ndifferences of complex volumes of flat connections, and the deformation theory of a\nflat connection is governed by H^1(M, Ad rho) — the adjoint local system is the\nCANONICAL coefficient object, not a chosen one. In QOU terms Ad = Sym^2 V = S^(2)(C^2), the SCHUR-WEYL PARTNER of the\npartition-(2) Hecke block (partner, NOT the block -- see Part 3), so it is\nexpressible in Hecke language.\n\n## What was tested (probe: computations/probes/aomega_m3_adjoint_index_set.py, 4/4)\n\n T1 chi_Ad reproduces M2's s(x) exactly — exponents AND multiplicities, no free parameter.\n T2 H_Ad PREDICTS knot-independence; observed (same s(x) governs 5_2, GGM 239/277/307).\n    This is the fact that defeated every knot-specific reading (Driver14's eight + R1).\n T3 ADVERSARIAL: H_Ad FAILS as a scalar — knot-independent gives (3,3) vs certified\n    (3,4), exactly like blockCountH3. So its content is the GRADING, not the count.\n    Recorded so H_Ad cannot be mis-sold as a counting answer.\n T4 ADVERSARIAL: the 3-element palindromic SHAPE is generic ({a,0,-a} for any a), so\n    the shape proves nothing; H_Ad rests entirely on its mechanism + the a=1\n    normalization forced by x=m^2.\n\n## Lean (QOU/QBeta/AdjointIndexSetM3.lean, core Int, lean-direct exit 0, sorry-free)\n\n adjoint_multiplicity_free / adjoint_dim_three / adjoint_palindromic / s_at_one_eq_three\n knot_independent_core_forces_unit_remainder  <- THE LOAD-BEARING ONE: any\n     knot-independent core forces a knot-DEPENDENT remainder differing by exactly 1.\n adjoint_core_pins_remainder  -> under H_Ad the remainder is pinned to (0, 1).\n no_purely_knot_independent_count -> H_Ad alone is PROVABLY incomplete (derived, not\n     conceded).\n\nThis converts the otherwise-unfalsifiable move \"add one more state for 5_2\" into a\nstructural requirement with a definite value.\n\n## Part 2 (2026-08-18): is H_Ad just R1 again? -- answered, both ways\n\nThe adversarial objection was that H_Ad might be a re-description of Route A's\nsurviving reading R1 (DT integer = #boundary-parabolic SL_2(C) flat connections =\nA-polynomial L-degree), since both hand back 3 for 4_1. Settled, using the certified\nchirality-split data (4_1 amphichiral -> (S+,S-)=(3,3); 5_2 chiral -> (4,3)):\n\n NO, IT IS NOT (T5). R1 is the dtMax projection; H_Ad's core is dtMin. Different\n   halves of the same datum. And the PAIR reconstructs the 2-element set {3,4} --\n   which is NOT in tension with no_scalar_matches_chirality_split_datum, because that\n   theorem excludes ONE scalar equalling a 2-set, not two scalars naming it between\n   them. This is the sharpest positive structural statement M3 has produced.\n\n BUT THE EVIDENCE IS ONE DATA POINT (T6). 4_1's amphichirality collapses dtMin onto\n   dtMax, so 4_1 gives NO evidence for H_Ad independent of R1. The entire support for\n   \"the core is knot-independently 3\" is the single observation S-(5_2) = 3.\n\n AND A RIVAL SURVIVES (T7). H_floor: the core is the {0, g, gbar} triple that EVERY\n   hyperbolic knot carries -- i.e. R1's own universal floor, with no sl_2 anywhere.\n   Its core is also 3, so it imposes identical constraints and makes identical\n   predictions; and its Chern-Simons values {0,+V,-V} give a palindromic 3-element\n   grading too, so T4's shape screen cannot arbitrate either. The data CANNOT\n   separate H_Ad from H_floor. Only the grading VARIABLE could (meridian x=m^2 vs\n   Chern-Simons value); GGM's s(x) is written in the meridian variable, which weakly\n   favours H_Ad -- \"weakly\" is the honest word.\n\n SELF-CORRECTIONS made at source (probe + Lean):\n   - T2's note claimed R1 \"fails precisely here\" (knot-independence). WRONG, retracted.\n     R1 hits the dtMax vector (3,4) exactly; its proved failure is single-valuedness\n     against a set-valued datum. Conflating the two failure modes would have hidden T5.\n   - The previously-proposed completion (\"5_2 has one extra flat connection\") IS R1.\n     So that completion composes two imported readings; it derives nothing from Hecke\n     data. Recorded so it is not later mis-sold as a derivation.\n\nLean added (same file, core Int, lean-direct exit 0, sorry-free): dtPlus / dtMinus /\ndtMin / dtMax, r1_is_the_dtmax_projection, h_ad_is_the_dtmin_projection,\nmin_max_pair_reconstructs_datum, two_scalars_name_what_one_cannot,\nfourone_is_a_degenerate_observation, h_ad_and_h_floor_are_indistinguishable,\npalindromic_shape_does_not_arbitrate. Probe now 7/7 (T5/T6/T7 added).\n\n## Part 3 (2026-08-18): route (b) DELIVERED -- the meridian grading is derived\n\nPart 2 left exactly one discriminator between H_Ad and H_floor: the grading VARIABLE\n(H_Ad grades by meridian eigenvalue x = m^2, H_floor by Chern-Simons value). Route\n(b) -- get the meridian grading out of QOU-native Schur-Weyl data -- now lands:\n\n T9 The shape-(2) SEMISTANDARD Young tableaux over {1,2} are {11, 12, 22}, and their\n    m-weights are (2, 0, -2) = exactly TWICE the adjoint x-exponents (1, 0, -1) --\n    i.e. precisely the substitution x = m^2. So s(x) = x + 1 + 1/x is the character\n    of S^(2)(C^2) IN THE MERIDIAN VARIABLE, read off Young-tableau combinatorics with\n    nothing fitted. H_floor (Chern-Simons-graded) has no route to this.\n T10 The three tableaux carry three DISTINCT weights, so M2's sMultiplicities =\n    [1,1,1] is now combinatorial rather than asserted.\n\nSCOPE (a), stated plainly: this gives H_Ad a mechanism H_floor lacks. It does NOT\nexclude H_floor -- \"one hypothesis has a derivation the other lacks\" is weaker and\ndifferent from \"the other is refuted\", and no exclusion is claimed.\n\n SECOND SELF-CORRECTION forced by doing this: Ad is the SCHUR-WEYL PARTNER of the\n   partition-(2) Hecke block, NOT the block. #SYT((2)) = 1 (the H_2(q) block is\n   ONE-dimensional); #SSYT((2)) = 3 (the partner S^(2)(C^2) on the U_q(sl_2) side of\n   V^(x)2 = sum_lam S^lam(V) (x) M_lam). Earlier text in the Lean docstring, the\n   probe docstring and this bean said \"the partition-(2) Wedderburn block of H_2(q)\"\n   -- a conflation of the two sides of Schur-Weyl duality, corrected at all three\n   sources. Both dimensions are now DERIVED in Lean (from the weakly- vs\n   strictly-increasing filling conditions), so the distinction cannot be lost again.\n\nLean added: shapeTwoFillings / ssytShapeTwo / sytShapeTwo, ssyt_from_weakly_increasing,\nsyt_from_strictly_increasing, hecke_block_one_schur_partner_three,\nssyt_meridian_weights_are_twice_adjoint, ssyt_weights_nodup. Probe now 10/10.\n\n## Part 4 (2026-08-18): the remainder is DERIVED -- and it goes AGAINST H_Ad\n\nWent looking for third-knot Stokes data. Found something better and worse: the third\nknot is already in the corpus, and it hands the count to the RIVAL.\n\nGaroufalidis-Zagier (library/arxiv-2111.06645v3/2111.06645v3.pdf S2.1, glyph-verified) tabulate P_K, the\nboundary-parabolic SL_2(C) reps, for three knots:\n\n  K          reduced trace algebra              real  pairs  |P_K|  core  remainder\n  4_1        Q(sqrt(-3)), imag. quadratic         0     1      3      3      0\n  5_2        cubic, disc -23, signature (1,1)     1     1      4      3      1\n  (-2,3,7)   Q(xi) x Q(eta), eta totally real    1+3    1      7      3      4\n\n |P_K| = 3,4,7 reproduces R1's (4_1,5_2)->(3,4) from a source INDEPENDENT of the\n   A-polynomial, and extends it to a third knot.\n The remainder is the count of REAL EMBEDDINGS of the reduced trace algebra. 4_1's\n   trace field is imaginary quadratic -> none -> remainder 0. 5_2's disc -23 cubic has\n   exactly one -- GZ even name it, the root with zero imaginary part -> remainder 1.\n So the \"+1\" that Part 1's Lean could only FORCE (and that I wrote \"any completion\n   must derive independently\") IS NOW DERIVED -- by H_floor, from arithmetic, with no\n   sl_2 anywhere. H_floor explains the number AND the remainder; H_Ad's surviving\n   distinct content is only the Part-3 meridian grading. Scored honestly: this is a\n   point against my own hypothesis.\n\nTHIRD SELF-CORRECTION -- route (a) as I stated it last commit is WRONG, retracted.\nI said a knot with MORE than 3 boundary-parabolic connections would break H_floor. It\nwould not: H_floor's core is the universal FLOOR {s0,g,gbar} = 3 for EVERY hyperbolic\nknot, exactly as H_Ad's is dim sl_2 = 3. No third knot separates them at the core --\nnow PROVED on all three (core_is_three_on_all_three). What a third knot actually buys:\n(i) a second non-degenerate data point against T6's one-observation problem, and\n(ii) a ONE-SIDED falsification test of H_Ad's POLYNOMIAL claim -- if a rank-6 knot's\nStokes entries are not built from x+1+1/x, H_Ad breaks while H_floor cannot.\n\nLITERATURE STATUS (measured, not assumed). All 371 corpus PDFs text-extracted and\nswept; 47 mention \"Stokes\". GGM 2012.00062 and GGMW 2111.04763 treat ONLY 4_1 and 5_2\n-- GGMW S1.4 is literally \"Illustration with the two simplest hyperbolic knots\", and\nevery 6_1/7_2 string in both is a page number. GZ 2111.06645 covers (-2,3,7) but for\nperturbative series / quantum modularity: two occurrences of \"Stokes\", no matrices.\n=> NO q->0 Stokes matrix for a third hyperbolic knot exists in the corpus. The\n(-2,3,7) count 7 is therefore a PREDICTION of R1/H_floor, not a check.\n\nLean added: PKnot, realEmbeddings, complexPairs, pkSize, floorCore, floorRemainder,\npk_sizes_three_four_seven, remainder_is_arithmetic,\nforced_remainder_is_the_real_embedding_count, pretzel_is_a_new_data_point,\ncore_is_three_on_all_three. Probe now 13/13.\n\n## NEXT STEP (the open piece)\n\nThe old route (a) is retracted (see Part 4). What remains:\n1. FALSIFY-OR-KEEP H_Ad's polynomial. Get the q->0 Stokes entries of a rank-6 knot\n   ((-2,3,7) is the natural target, P_K already known). If they are not built from\n   s(x) = x + 1 + 1/x, H_Ad is dead and H_floor is untouched. This is a ONE-SIDED\n   test and it is the only cheap thing left that can move H_Ad. It is a LITERATURE\n   ask that the corpus does NOT answer (see Part 4) -- it needs a source outside the\n   371 uploads, i.e. real outbound search, which this sandbox's proxy currently\n   denies (arxiv export API returns 403 CONNECT).\n2. H_floor now outscores H_Ad on the count. If the aim is the best available account\n   of the DT index set rather than defending H_Ad, the honest move is to develop\n   H_floor's arithmetic rule (remainder = real-embedding count) and test its\n   (-2,3,7) prediction of 7. Second remaining piece, unchanged: the extra 5_2 ray is R1,\nso composing H_Ad with it derives nothing from Hecke data -- a genuine derivation\nstill needs the ray to come out of the Hecke side.\n\nUntil one lands: HYPOTHESIS ONLY, with a NAMED RIVAL that the data cannot exclude,\nand no derivation of the DT spectrum from Hecke data claimed.\n\n## Part 5 (2026-09-07): H_floor's inputs DERIVED for 4_1 and 5_2 (not a discriminator)\n\nPart 4's rule (remainder = real-embedding count of the trace field) ran on GZ's transcribed table. The two fields this corpus derives itself (two_bridge_layered_nz_probe.py, #6985: x^2-x+1 for 4_1 from the Farey word R, theta^3-theta+1 for 5_2 from RL) now supply the signatures by proof: no real root (nlinarith) and exactly one real root (IVT on (-2,-1) + strict monotonicity below -1), QOU/QBeta/FloorRemainderFromDerivedShapeFields.lean, sorry-free; link theorems say AdjointIndexSetM3.realEmbeddings' 4_1/5_2 entries ARE those counts. Probe aomega_m3_floor_remainder_from_derived_shape_fields_probe.py (13/13) adds the Chern-Simons value sets of the Galois-conjugate structures by pushing every shape through every embedding: {+V,-V} for 4_1, {0,+V,-V} for 5_2 with the real embedding at volume exactly 0.\n\nScored honestly: this is PROVENANCE, not discrimination. Core is still 3 under both H_Ad and H_floor; (-2,3,7) is still not derived; nothing Hecke-side. It closes the \"imported\" caveat on Part 4 for the two knots the corpus owns. Audit: 2026-09-06-two-bridge-layering-from-farey-word.md §3c.\n\n## Part 6 (2026-09-07): the THIRD knot's inputs DERIVED — Part 4's \"prediction 7\" is now a check\n\nThe ptolemy DB is still 403, but the (-2,3,7) N=2 ptolemy variety (SnapPy census m016 = K12n242 = Culler K3_1, 3 tets) has two obstruction classes of 3 variables each, and sympy's lex Groebner basis reduces them to c^3-c-1 (disc -23 = the 5_2 field Q(xi), one real root) and c^3+4c^2+3c-1 (disc 49, splits over Q(eta), three real roots). So |P_K| = 7, real embeddings 4, one complex pair, remainder 4 — GZ §2.1 reproduced from a held triangulation + exact algebra; R1's 7 = Culler L-degree 6 + 1 (K3_1 irreducible: one curve carries both fields). Probe aomega_m3_pretzel_remainder_from_ptolemy_probe.py (10/10); Lean PretzelRemainderFromPtolemy.lean (real-root counts proved, linked to realEmbeddings pretzel237 = 4). Audit §3e of 2026-09-06-two-bridge-layering-from-farey-word.md.\n\nNEXT STEP unchanged in substance: item 1 (a rank-6 knot's q->0 Stokes entries) is STILL not held — GZ 2111.06645 §4.2 say they cannot give explicit Habiro formulas for (-2,3,7); GGM 2012.00062 §1.5 note its level is 2 (entries in q^{1/2}), so the s(x) test must be restated at level 2 before it can be run. An external plan claiming GZ print 6x6 Habiro matrices for the pretzel was checked against the held text and is wrong; the pretzel has six non-abelian reps, not five.\n\n## Part 7 (2026-09-07, owner \"2y\"): the pretzel's Stokes data, derived as far as GGM's conjecture allows\n\nGGM 2012.00062 §1.4 (held): S^+(x;q) is the rotated-index matrix (Ind^rot(j-i, q^{(j+i)/2}x; q)) only UP TO GL(r, Z(x,q)) on both sides; S^+_{sigma1 sigma1}(x;q) = Ind^rot(0,x;q) exactly. The corpus GHHR engine on SnapPy's m004/m015/m016 reproduces GGM (102) for 5_2 exactly (gate; convention e = meridian, m = longitude; read two orders below the computed order or the top order lies: 91 vs 90). The pretzel family Ind^rot(m,zeta;q), m=-2..2, is DERIVED to q^3 (probe aomega_m3_rotated_index_three_knots_probe.py, 17/17). In s = zeta+1+1/zeta the m=0 coefficients are: q^1: -(s-1)(s+1) / -s(s+1) / -2(s+1) for 4_1 / 5_2 / (-2,3,7); q^2: -s^2 / s(s^2-2s-2) / s^2-s-3; q^3: s^2(s^2-2s-1) / s^4-2s-1 / 5s^2+2s-1.\n\nCONSEQUENCE FOR ITEM 1: \"are the Stokes entries built from s(x)?\" is a statement about entries in GGM's holomorphic-block basis, which the pretzel lacks in print; the derivable object is the family up to GL(r,Z(x,q)). So item 1 CANNOT BE RUN AS POSED. Replacement (open): a basis-invariant restatement of H_Ad — a property of the Z(x,q)-module generated by the rotated-index family, or of the exact sigma1sigma1 entry — that reduces to s(x) at 4_1/5_2. The (s+1) common factor at order q^1 is recorded, not interpreted (it fails to persist at q^2 for 4_1). Audit §3f.\n\n## Part 8 (2026-09-07): CORRECTION of Part 7's framing, and the tranche that actually answers item 1\n\nPart 7 said item 1 is \"not GL-invariant as posed\" (also PR #7101's title, audit §3f's first draft, and my rtec append). Overstated: S^+(x;q) is canonical once the Borel rays are ordered by volume, so \"are its q->0 entries built from s(x)?\" is well-posed. What is NOT invariant is Conjecture 4's identification index-matrix -> S^+ (up to GL(r,Z(x,q)) both sides); for unipotent S^+ every Fitting invariant is trivial, so the index fixes only the exact sigma1-sigma1 entry. Correct statement: the question is well-posed; the INDEX route cannot answer it; the BLOCK route can — Ind^rot(m,zeta;q) = sum_alpha B^alpha(q^{m/2}zeta;q) B^alpha(q^{m/2}/zeta;1/q) (GGM eq 19), with the blocks from the state integral of the triangulation. For m016 that is a 2-dim state integral at level 2 (GZ §4.2 declined the closed form). Held method: Garoufalidis-Kashaev arxiv-1304.2705 (state integrals -> q-series), arxiv-1411.6062; corpus instance for 4_1: qbeta_m1_rotated_index_from_blocks.py. Audit §3f corrected in place. Contamination list: PR #7101 title/body (merged; cannot edit the commit), issue #7100 (noted), bean qou-rtec (append), this bean's Part 7.\n\nPart 9 (2026-09-08): the sister hypothesis (pretzel = (1,3) member of the GK 1-dim family, q<->q~ swap of 5_2) is REFUTED in the 5_2 configuration by the derived index — the swap is invisible in sigma1-sigma1, so the candidate reproduces 5_2's index, not the pretzel's. Item 1 still needs the pretzel's blocks; the 1-dim shortcut is closed in this configuration. qou-x3iv, audit §3g.\n\nPart 10 (2026-09-13): the pretzel's state integral is one-dimensional with factor vector (1,1,2) (one dilogarithm at doubled argument) — derived from DG 2.7/5.2 + SnapPy; explains Part 9's refutation and GGM's level 2. Route to item 1 is now concrete: reduce, residue-evaluate, certify against the index. qou-x3iv Parts 11-12; audit §3h.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-13 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## Round 57 Progress (PR litlfred/qou#8286)\n- Status updated to `in-progress` (`litlfred/qou#8286`, C1 `6c7a20f3289e7e0671ce65ef402e1a06fd77c443`, C2 `dce9c51d4a6cd8f2253c078180b4b77a6f7c1ed0`).\n\n## Part 11 (2026-11-27) — item 1 at block level: H_Ad is graded by the FUNDAMENTAL character on the doubled blocks\n\nFrom qou-x3iv Part 18 (six certified blocks of the (-2,3,7) pretzel). Meridian eigenvalue mu, x = mu^2.\n- Unit blocks B_U(mu), B_U(1/mu): depend on x only (first order 1 - 2qx).\n- Doubled blocks B_{sigma,eps}: depend on sigma*(mu + 1/mu), the fundamental character chi_V, with chi_V^2 = s(x) + 1 (Lean: fundamental_sq_eq_adjoint_add_one). sigma-even combinations lie in Z[s(x)], sigma-odd ones do not, and the sigma grading is tied to half-integer q powers.\n- Same ring verdict as the operator route (qou-lzzi), now from explicit blocks. Two independent derivations agree.\n- H_floor: every block carries an explicit meridian character, which supports a meridian grading. It does not exclude H_floor (never a statement about blocks), and it does not confirm H_Ad as stated: the pretzel's natural grading is chi_V, with the adjoint only as chi_V^2 - 1.\n- The explicit q->0 integer matrix is still not claimed. Missing input: the four region matrices M_R(x;q) for the six certified blocks.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it.\n\n- 2026-12-05T09:17:55Z: (−2,3,7) block orthogonality found (qou-x3iv Part 19): Hankel, unimodular in ℤ[χ], χ = x+1/x. Branch claude/pretzel-237-orthogonality-2026-12-05."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-m3ad/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-m3ad</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>M3: H_Ad is the dtMin projection (R1 is dtMax) -- not a re-description; but support is ONE data point and rival H_floor survives</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-18T21:00:00Z">2026-08-18 21:00 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:23:34Z">2026-11-29 10:23 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-m3ad--m3-index-set-is-the-target-adjoint-core-hypothesis.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-m3ad--m3-index-set-is-the-target-adjoint-core-hypothesis.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-m3ad</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-18T21:00:00Z">2026-08-18 21:00 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:34Z">2026-11-29 10:23 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>The reframing (the main contribution)</h2>
+<p>M2 showed the closed-sector BPS spectrum would be ABELIAN — every Borel ray distinct,
+trivial Davison-Meinhardt plethystic log, dim BPS_d = |Omega_d|, all multiplicities 1.
+CONSEQUENCE: a direct sum of 1-dimensional spaces carries no information beyond WHICH
+RAYS EXIST. So M3's real target is NOT "build a cohomological Hall algebra" (the
+original Route C framing) but <strong>derive the index set Omega</strong>. That is a materially
+sharper and more tractable goal, and it is what <a href="../qou-rtec/">qou-rtec</a>'s M3 rung should now read.</p>
+<h2>H_Ad — the hypothesis (NOT a derivation; do not upgrade without a proof)</h2>
+<p>The knot-INDEPENDENT core of the index set is the weight set of the ADJOINT rep of
+sl_2: for meridian eigenvalues (m,1/m) and x=m^2, Ad has eigenvalues (x,1,1/x), so
+chi_Ad(x) = x + 1 + 1/x = s(x) exactly and chi_Ad(1) = 3 = dim sl_2.</p>
+<p>MECHANISM (why not numerology): in complex Chern-Simons the Borel singularities are
+differences of complex volumes of flat connections, and the deformation theory of a
+flat connection is governed by H^1(M, Ad rho) — the adjoint local system is the
+CANONICAL coefficient object, not a chosen one. In QOU terms Ad = Sym^2 V = S^(2)(C^2), the SCHUR-WEYL PARTNER of the
+partition-(2) Hecke block (partner, NOT the block -- see Part 3), so it is
+expressible in Hecke language.</p>
+<h2>What was tested (probe: computations/probes/aomega_m3_adjoint_index_set.py, 4/4)</h2>
+<p>T1 chi_Ad reproduces M2's s(x) exactly — exponents AND multiplicities, no free parameter.
+T2 H_Ad PREDICTS knot-independence; observed (same s(x) governs 5_2, GGM 239/277/307).
+This is the fact that defeated every knot-specific reading (Driver14's eight + R1).
+T3 ADVERSARIAL: H_Ad FAILS as a scalar — knot-independent gives (3,3) vs certified
+(3,4), exactly like blockCountH3. So its content is the GRADING, not the count.
+Recorded so H_Ad cannot be mis-sold as a counting answer.
+T4 ADVERSARIAL: the 3-element palindromic SHAPE is generic ({a,0,-a} for any a), so
+the shape proves nothing; H_Ad rests entirely on its mechanism + the a=1
+normalization forced by x=m^2.</p>
+<h2>Lean (QOU/QBeta/AdjointIndexSetM3.lean, core Int, lean-direct exit 0, sorry-free)</h2>
+<p>adjoint_multiplicity_free / adjoint_dim_three / adjoint_palindromic / s_at_one_eq_three
+knot_independent_core_forces_unit_remainder  &#x3C;- THE LOAD-BEARING ONE: any
+knot-independent core forces a knot-DEPENDENT remainder differing by exactly 1.
+adjoint_core_pins_remainder  -> under H_Ad the remainder is pinned to (0, 1).
+no_purely_knot_independent_count -> H_Ad alone is PROVABLY incomplete (derived, not
+conceded).</p>
+<p>This converts the otherwise-unfalsifiable move "add one more state for 5_2" into a
+structural requirement with a definite value.</p>
+<h2>Part 2 (2026-08-18): is H_Ad just R1 again? -- answered, both ways</h2>
+<p>The adversarial objection was that H_Ad might be a re-description of Route A's
+surviving reading R1 (DT integer = #boundary-parabolic SL_2(C) flat connections =
+A-polynomial L-degree), since both hand back 3 for 4_1. Settled, using the certified
+chirality-split data (4_1 amphichiral -> (S+,S-)=(3,3); 5_2 chiral -> (4,3)):</p>
+<p>NO, IT IS NOT (T5). R1 is the dtMax projection; H_Ad's core is dtMin. Different
+halves of the same datum. And the PAIR reconstructs the 2-element set {3,4} --
+which is NOT in tension with no_scalar_matches_chirality_split_datum, because that
+theorem excludes ONE scalar equalling a 2-set, not two scalars naming it between
+them. This is the sharpest positive structural statement M3 has produced.</p>
+<p>BUT THE EVIDENCE IS ONE DATA POINT (T6). 4_1's amphichirality collapses dtMin onto
+dtMax, so 4_1 gives NO evidence for H_Ad independent of R1. The entire support for
+"the core is knot-independently 3" is the single observation S-(5_2) = 3.</p>
+<p>AND A RIVAL SURVIVES (T7). H_floor: the core is the {0, g, gbar} triple that EVERY
+hyperbolic knot carries -- i.e. R1's own universal floor, with no sl_2 anywhere.
+Its core is also 3, so it imposes identical constraints and makes identical
+predictions; and its Chern-Simons values {0,+V,-V} give a palindromic 3-element
+grading too, so T4's shape screen cannot arbitrate either. The data CANNOT
+separate H_Ad from H_floor. Only the grading VARIABLE could (meridian x=m^2 vs
+Chern-Simons value); GGM's s(x) is written in the meridian variable, which weakly
+favours H_Ad -- "weakly" is the honest word.</p>
+<p>SELF-CORRECTIONS made at source (probe + Lean):</p>
+<ul>
+<li>T2's note claimed R1 "fails precisely here" (knot-independence). WRONG, retracted.
+R1 hits the dtMax vector (3,4) exactly; its proved failure is single-valuedness
+against a set-valued datum. Conflating the two failure modes would have hidden T5.</li>
+<li>The previously-proposed completion ("5_2 has one extra flat connection") IS R1.
+So that completion composes two imported readings; it derives nothing from Hecke
+data. Recorded so it is not later mis-sold as a derivation.</li>
+</ul>
+<p>Lean added (same file, core Int, lean-direct exit 0, sorry-free): dtPlus / dtMinus /
+dtMin / dtMax, r1_is_the_dtmax_projection, h_ad_is_the_dtmin_projection,
+min_max_pair_reconstructs_datum, two_scalars_name_what_one_cannot,
+fourone_is_a_degenerate_observation, h_ad_and_h_floor_are_indistinguishable,
+palindromic_shape_does_not_arbitrate. Probe now 7/7 (T5/T6/T7 added).</p>
+<h2>Part 3 (2026-08-18): route (b) DELIVERED -- the meridian grading is derived</h2>
+<p>Part 2 left exactly one discriminator between H_Ad and H_floor: the grading VARIABLE
+(H_Ad grades by meridian eigenvalue x = m^2, H_floor by Chern-Simons value). Route
+(b) -- get the meridian grading out of QOU-native Schur-Weyl data -- now lands:</p>
+<p>T9 The shape-(2) SEMISTANDARD Young tableaux over {1,2} are {11, 12, 22}, and their
+m-weights are (2, 0, -2) = exactly TWICE the adjoint x-exponents (1, 0, -1) --
+i.e. precisely the substitution x = m^2. So s(x) = x + 1 + 1/x is the character
+of S^(2)(C^2) IN THE MERIDIAN VARIABLE, read off Young-tableau combinatorics with
+nothing fitted. H_floor (Chern-Simons-graded) has no route to this.
+T10 The three tableaux carry three DISTINCT weights, so M2's sMultiplicities =
+[1,1,1] is now combinatorial rather than asserted.</p>
+<p>SCOPE (a), stated plainly: this gives H_Ad a mechanism H_floor lacks. It does NOT
+exclude H_floor -- "one hypothesis has a derivation the other lacks" is weaker and
+different from "the other is refuted", and no exclusion is claimed.</p>
+<p>SECOND SELF-CORRECTION forced by doing this: Ad is the SCHUR-WEYL PARTNER of the
+partition-(2) Hecke block, NOT the block. #SYT((2)) = 1 (the H_2(q) block is
+ONE-dimensional); #SSYT((2)) = 3 (the partner S^(2)(C^2) on the U_q(sl_2) side of
+V^(x)2 = sum_lam S^lam(V) (x) M_lam). Earlier text in the Lean docstring, the
+probe docstring and this bean said "the partition-(2) Wedderburn block of H_2(q)"
+-- a conflation of the two sides of Schur-Weyl duality, corrected at all three
+sources. Both dimensions are now DERIVED in Lean (from the weakly- vs
+strictly-increasing filling conditions), so the distinction cannot be lost again.</p>
+<p>Lean added: shapeTwoFillings / ssytShapeTwo / sytShapeTwo, ssyt_from_weakly_increasing,
+syt_from_strictly_increasing, hecke_block_one_schur_partner_three,
+ssyt_meridian_weights_are_twice_adjoint, ssyt_weights_nodup. Probe now 10/10.</p>
+<h2>Part 4 (2026-08-18): the remainder is DERIVED -- and it goes AGAINST H_Ad</h2>
+<p>Went looking for third-knot Stokes data. Found something better and worse: the third
+knot is already in the corpus, and it hands the count to the RIVAL.</p>
+<p>Garoufalidis-Zagier (library/arxiv-2111.06645v3/2111.06645v3.pdf S2.1, glyph-verified) tabulate P_K, the
+boundary-parabolic SL_2(C) reps, for three knots:</p>
+<p>K          reduced trace algebra              real  pairs  |P_K|  core  remainder
+4_1        Q(sqrt(-3)), imag. quadratic         0     1      3      3      0
+5_2        cubic, disc -23, signature (1,1)     1     1      4      3      1
+(-2,3,7)   Q(xi) x Q(eta), eta totally real    1+3    1      7      3      4</p>
+<p>|P_K| = 3,4,7 reproduces R1's (4_1,5_2)->(3,4) from a source INDEPENDENT of the
+A-polynomial, and extends it to a third knot.
+The remainder is the count of REAL EMBEDDINGS of the reduced trace algebra. 4_1's
+trace field is imaginary quadratic -> none -> remainder 0. 5_2's disc -23 cubic has
+exactly one -- GZ even name it, the root with zero imaginary part -> remainder 1.
+So the "+1" that Part 1's Lean could only FORCE (and that I wrote "any completion
+must derive independently") IS NOW DERIVED -- by H_floor, from arithmetic, with no
+sl_2 anywhere. H_floor explains the number AND the remainder; H_Ad's surviving
+distinct content is only the Part-3 meridian grading. Scored honestly: this is a
+point against my own hypothesis.</p>
+<p>THIRD SELF-CORRECTION -- route (a) as I stated it last commit is WRONG, retracted.
+I said a knot with MORE than 3 boundary-parabolic connections would break H_floor. It
+would not: H_floor's core is the universal FLOOR {s0,g,gbar} = 3 for EVERY hyperbolic
+knot, exactly as H_Ad's is dim sl_2 = 3. No third knot separates them at the core --
+now PROVED on all three (core_is_three_on_all_three). What a third knot actually buys:
+(i) a second non-degenerate data point against T6's one-observation problem, and
+(ii) a ONE-SIDED falsification test of H_Ad's POLYNOMIAL claim -- if a rank-6 knot's
+Stokes entries are not built from x+1+1/x, H_Ad breaks while H_floor cannot.</p>
+<p>LITERATURE STATUS (measured, not assumed). All 371 corpus PDFs text-extracted and
+swept; 47 mention "Stokes". GGM 2012.00062 and GGMW 2111.04763 treat ONLY 4_1 and 5_2
+-- GGMW S1.4 is literally "Illustration with the two simplest hyperbolic knots", and
+every 6_1/7_2 string in both is a page number. GZ 2111.06645 covers (-2,3,7) but for
+perturbative series / quantum modularity: two occurrences of "Stokes", no matrices.
+=> NO q->0 Stokes matrix for a third hyperbolic knot exists in the corpus. The
+(-2,3,7) count 7 is therefore a PREDICTION of R1/H_floor, not a check.</p>
+<p>Lean added: PKnot, realEmbeddings, complexPairs, pkSize, floorCore, floorRemainder,
+pk_sizes_three_four_seven, remainder_is_arithmetic,
+forced_remainder_is_the_real_embedding_count, pretzel_is_a_new_data_point,
+core_is_three_on_all_three. Probe now 13/13.</p>
+<h2>NEXT STEP (the open piece)</h2>
+<p>The old route (a) is retracted (see Part 4). What remains:</p>
+<ol>
+<li>FALSIFY-OR-KEEP H_Ad's polynomial. Get the q->0 Stokes entries of a rank-6 knot
+((-2,3,7) is the natural target, P_K already known). If they are not built from
+s(x) = x + 1 + 1/x, H_Ad is dead and H_floor is untouched. This is a ONE-SIDED
+test and it is the only cheap thing left that can move H_Ad. It is a LITERATURE
+ask that the corpus does NOT answer (see Part 4) -- it needs a source outside the
+371 uploads, i.e. real outbound search, which this sandbox's proxy currently
+denies (arxiv export API returns 403 CONNECT).</li>
+<li>H_floor now outscores H_Ad on the count. If the aim is the best available account
+of the DT index set rather than defending H_Ad, the honest move is to develop
+H_floor's arithmetic rule (remainder = real-embedding count) and test its
+(-2,3,7) prediction of 7. Second remaining piece, unchanged: the extra 5_2 ray is R1,
+so composing H_Ad with it derives nothing from Hecke data -- a genuine derivation
+still needs the ray to come out of the Hecke side.</li>
+</ol>
+<p>Until one lands: HYPOTHESIS ONLY, with a NAMED RIVAL that the data cannot exclude,
+and no derivation of the DT spectrum from Hecke data claimed.</p>
+<h2>Part 5 (2026-09-07): H_floor's inputs DERIVED for 4_1 and 5_2 (not a discriminator)</h2>
+<p>Part 4's rule (remainder = real-embedding count of the trace field) ran on GZ's transcribed table. The two fields this corpus derives itself (two_bridge_layered_nz_probe.py, <a href="https://github.com/litlfred/qou/issues/6985">#6985</a>: x^2-x+1 for 4_1 from the Farey word R, theta^3-theta+1 for 5_2 from RL) now supply the signatures by proof: no real root (nlinarith) and exactly one real root (IVT on (-2,-1) + strict monotonicity below -1), QOU/QBeta/FloorRemainderFromDerivedShapeFields.lean, sorry-free; link theorems say AdjointIndexSetM3.realEmbeddings' 4_1/5_2 entries ARE those counts. Probe aomega_m3_floor_remainder_from_derived_shape_fields_probe.py (13/13) adds the Chern-Simons value sets of the Galois-conjugate structures by pushing every shape through every embedding: {+V,-V} for 4_1, {0,+V,-V} for 5_2 with the real embedding at volume exactly 0.</p>
+<p>Scored honestly: this is PROVENANCE, not discrimination. Core is still 3 under both H_Ad and H_floor; (-2,3,7) is still not derived; nothing Hecke-side. It closes the "imported" caveat on Part 4 for the two knots the corpus owns. Audit: 2026-09-06-two-bridge-layering-from-farey-word.md §3c.</p>
+<h2>Part 6 (2026-09-07): the THIRD knot's inputs DERIVED — Part 4's "prediction 7" is now a check</h2>
+<p>The ptolemy DB is still 403, but the (-2,3,7) N=2 ptolemy variety (SnapPy census m016 = K12n242 = Culler K3_1, 3 tets) has two obstruction classes of 3 variables each, and sympy's lex Groebner basis reduces them to c^3-c-1 (disc -23 = the 5_2 field Q(xi), one real root) and c^3+4c^2+3c-1 (disc 49, splits over Q(eta), three real roots). So |P_K| = 7, real embeddings 4, one complex pair, remainder 4 — GZ §2.1 reproduced from a held triangulation + exact algebra; R1's 7 = Culler L-degree 6 + 1 (K3_1 irreducible: one curve carries both fields). Probe aomega_m3_pretzel_remainder_from_ptolemy_probe.py (10/10); Lean PretzelRemainderFromPtolemy.lean (real-root counts proved, linked to realEmbeddings pretzel237 = 4). Audit §3e of 2026-09-06-two-bridge-layering-from-farey-word.md.</p>
+<p>NEXT STEP unchanged in substance: item 1 (a rank-6 knot's q->0 Stokes entries) is STILL not held — GZ 2111.06645 §4.2 say they cannot give explicit Habiro formulas for (-2,3,7); GGM 2012.00062 §1.5 note its level is 2 (entries in q^{1/2}), so the s(x) test must be restated at level 2 before it can be run. An external plan claiming GZ print 6x6 Habiro matrices for the pretzel was checked against the held text and is wrong; the pretzel has six non-abelian reps, not five.</p>
+<h2>Part 7 (2026-09-07, owner "2y"): the pretzel's Stokes data, derived as far as GGM's conjecture allows</h2>
+<p>GGM 2012.00062 §1.4 (held): S^+(x;q) is the rotated-index matrix (Ind^rot(j-i, q^{(j+i)/2}x; q)) only UP TO GL(r, Z(x,q)) on both sides; S^+_{sigma1 sigma1}(x;q) = Ind^rot(0,x;q) exactly. The corpus GHHR engine on SnapPy's m004/m015/m016 reproduces GGM (102) for 5_2 exactly (gate; convention e = meridian, m = longitude; read two orders below the computed order or the top order lies: 91 vs 90). The pretzel family Ind^rot(m,zeta;q), m=-2..2, is DERIVED to q^3 (probe aomega_m3_rotated_index_three_knots_probe.py, 17/17). In s = zeta+1+1/zeta the m=0 coefficients are: q^1: -(s-1)(s+1) / -s(s+1) / -2(s+1) for 4_1 / 5_2 / (-2,3,7); q^2: -s^2 / s(s^2-2s-2) / s^2-s-3; q^3: s^2(s^2-2s-1) / s^4-2s-1 / 5s^2+2s-1.</p>
+<p>CONSEQUENCE FOR ITEM 1: "are the Stokes entries built from s(x)?" is a statement about entries in GGM's holomorphic-block basis, which the pretzel lacks in print; the derivable object is the family up to GL(r,Z(x,q)). So item 1 CANNOT BE RUN AS POSED. Replacement (open): a basis-invariant restatement of H_Ad — a property of the Z(x,q)-module generated by the rotated-index family, or of the exact sigma1sigma1 entry — that reduces to s(x) at 4_1/5_2. The (s+1) common factor at order q^1 is recorded, not interpreted (it fails to persist at q^2 for 4_1). Audit §3f.</p>
+<h2>Part 8 (2026-09-07): CORRECTION of Part 7's framing, and the tranche that actually answers item 1</h2>
+<p>Part 7 said item 1 is "not GL-invariant as posed" (also <a href="https://github.com/litlfred/qou/pull/7101">PR #7101</a>'s title, audit §3f's first draft, and my rtec append). Overstated: S^+(x;q) is canonical once the Borel rays are ordered by volume, so "are its q->0 entries built from s(x)?" is well-posed. What is NOT invariant is Conjecture 4's identification index-matrix -> S^+ (up to GL(r,Z(x,q)) both sides); for unipotent S^+ every Fitting invariant is trivial, so the index fixes only the exact sigma1-sigma1 entry. Correct statement: the question is well-posed; the INDEX route cannot answer it; the BLOCK route can — Ind^rot(m,zeta;q) = sum_alpha B^alpha(q^{m/2}zeta;q) B^alpha(q^{m/2}/zeta;1/q) (GGM eq 19), with the blocks from the state integral of the triangulation. For m016 that is a 2-dim state integral at level 2 (GZ §4.2 declined the closed form). Held method: Garoufalidis-Kashaev arxiv-1304.2705 (state integrals -> q-series), arxiv-1411.6062; corpus instance for 4_1: qbeta_m1_rotated_index_from_blocks.py. Audit §3f corrected in place. Contamination list: <a href="https://github.com/litlfred/qou/pull/7101">PR #7101</a> title/body (merged; cannot edit the commit), <a href="https://github.com/litlfred/qou/issues/7100">issue #7100</a> (noted), bean <a href="../qou-rtec/">qou-rtec</a> (append), this bean's Part 7.</p>
+<p>Part 9 (2026-09-08): the sister hypothesis (pretzel = (1,3) member of the GK 1-dim family, q&#x3C;->q~ swap of 5_2) is REFUTED in the 5_2 configuration by the derived index — the swap is invisible in sigma1-sigma1, so the candidate reproduces 5_2's index, not the pretzel's. Item 1 still needs the pretzel's blocks; the 1-dim shortcut is closed in this configuration. <a href="../qou-x3iv/">qou-x3iv</a>, audit §3g.</p>
+<p>Part 10 (2026-09-13): the pretzel's state integral is one-dimensional with factor vector (1,1,2) (one dilogarithm at doubled argument) — derived from DG 2.7/5.2 + SnapPy; explains Part 9's refutation and GGM's level 2. Route to item 1 is now concrete: reduce, residue-evaluate, certify against the index. <a href="../qou-x3iv/">qou-x3iv</a> Parts 11-12; audit §3h.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-13 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>Round 57 Progress (PR <a href="https://github.com/litlfred/qou/issues/8286">litlfred/qou#8286</a>)</h2>
+<ul>
+<li>Status updated to <code>in-progress</code> (<a href="https://github.com/litlfred/qou/issues/8286"><code>litlfred/qou#8286</code></a>, C1 <a href="https://github.com/litlfred/qou/commit/6c7a20f3289e7e0671ce65ef402e1a06fd77c443"><code>6c7a20f3289e7e0671ce65ef402e1a06fd77c443</code></a>, C2 <a href="https://github.com/litlfred/qou/commit/dce9c51d4a6cd8f2253c078180b4b77a6f7c1ed0"><code>dce9c51d4a6cd8f2253c078180b4b77a6f7c1ed0</code></a>).</li>
+</ul>
+<h2>Part 11 (2026-11-27) — item 1 at block level: H_Ad is graded by the FUNDAMENTAL character on the doubled blocks</h2>
+<p>From <a href="../qou-x3iv/">qou-x3iv</a> Part 18 (six certified blocks of the (-2,3,7) pretzel). Meridian eigenvalue mu, x = mu^2.</p>
+<ul>
+<li>Unit blocks B_U(mu), B_U(1/mu): depend on x only (first order 1 - 2qx).</li>
+<li>Doubled blocks B_{sigma,eps}: depend on sigma*(mu + 1/mu), the fundamental character chi_V, with chi_V^2 = s(x) + 1 (Lean: fundamental_sq_eq_adjoint_add_one). sigma-even combinations lie in Z[s(x)], sigma-odd ones do not, and the sigma grading is tied to half-integer q powers.</li>
+<li>Same ring verdict as the operator route (<a href="../qou-lzzi/">qou-lzzi</a>), now from explicit blocks. Two independent derivations agree.</li>
+<li>H_floor: every block carries an explicit meridian character, which supports a meridian grading. It does not exclude H_floor (never a statement about blocks), and it does not confirm H_Ad as stated: the pretzel's natural grading is chi_V, with the adjoint only as chi_V^2 - 1.</li>
+<li>The explicit q->0 integer matrix is still not claimed. Missing input: the four region matrices M_R(x;q) for the six certified blocks.</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+<ul>
+<li>2026-12-05T09:17:55Z: (−2,3,7) block orthogonality found (<a href="../qou-x3iv/">qou-x3iv</a> Part 19): Hankel, unimodular in ℤ[χ], χ = x+1/x. Branch claude/pretzel-237-orthogonality-2026-12-05.</li>
+</ul>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

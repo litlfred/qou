@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-transseries-instanton-beyond-all-orders",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:transseries-instanton-beyond-all-orders",
+  "kind": "proposition",
+  "title": "An instanton term is smaller than every perturbative term",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-depth-one-transseries"
+  ],
+  "cites": [
+    "references/ecalle1981",
+    "references/costin2020"
+  ],
+  "tags": [
+    "resurgence",
+    "transseries",
+    "instanton",
+    "beyond-all-orders"
+  ],
+  "leanRef": "qou:QOU.Observations.TransseriesDepthOne.abs_instanton_lt",
+  "text": "transseries-instanton-beyond-all-orders.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-55w2",
+  "dcterms:title": "Audit: proof-gap-axis opportunities (bridge equation / alien derivative)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-12T11:47:42Z",
+  "dcterms:modified": "2026-07-12T11:57:07Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-55w2--audit-proof-gap-axis-opportunities-bridge-equation.md"
+  },
+  "dcterms:description": ""
+}

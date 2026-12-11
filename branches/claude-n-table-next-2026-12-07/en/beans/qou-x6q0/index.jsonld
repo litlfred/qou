@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-x6q0",
+  "dcterms:title": "IwahoriHeckeAPI.lean:414 example:True:=trivial — remove or give content",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-07-11T18:41:39Z",
+  "dcterms:modified": "2026-11-22T21:31:34Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-6qbv/",
+    "dcterms:identifier": "qou-6qbv",
+    "dcterms:title": "De-vacuify Lean :True carriers — replace with real statements"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-x6q0--iwahoriheckeapilean414-exampletruetrivial-remove-o.md"
+  },
+  "dcterms:description": "Cosmetic smoke-test example concluding True; delete or replace with a real API-usage example.\n\n## 2026-11-22 — wave-2 drain (lean-devacuify), closed on main evidence\nSession https://claude.ai/code/session_01Qmmkt5vgAD2YAm4VcqJgrF, main 3c4c98fcc.\nDone on main: `lean/QOU/BraidKnot/IwahoriHeckeAPI.lean` has no `example` left; the former `: True := trivial` projection is now `wedderburn_decomposition_generic` (a named Prop: complete family of orthogonal central idempotents summing to 1, ~line 252). Nothing left to do.\n\n## 2026-11-22 — applicability review (owner instruction 2026-11-22, retroactive)\nSession https://claude.ai/code/session_01Qmmkt5vgAD2YAm4VcqJgrF. Checked against docs/coordination/owner-rulings.md on origin/main.\n\nVerdict: ALREADY-DONE (evidence in the closing note above). Premises checked: the bean and the fixed Lean name no retired object (no σ₀σ₁ photon, trefoil electron, convention C, z = 1 Q_β base, census selection, absolute mass, muon pin A, virtual photon or SM-adopted quark charge). The fix is structural Lean hygiene, so it is independent of the physics rulings."
+}

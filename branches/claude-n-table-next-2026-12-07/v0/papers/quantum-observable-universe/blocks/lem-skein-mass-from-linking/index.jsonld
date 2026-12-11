@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-skein-mass-from-linking",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:skein-mass-from-linking",
+  "kind": "lemma",
+  "title": "Mass functional on a Skein resolution: linking-energy plus constituent volume",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-hadron"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-skein-mass-from-linking"
+  ],
+  "tags": [
+    "skein-resolution",
+    "binding-energy",
+    "torus-knot",
+    "hopf-link"
+  ],
+  "leanRef": "qou:QOU.BraidsKnots.skein_mass_from_linking_of_resolution",
+  "text": "skein-mass-from-linking.md",
+  "provenance": "authored"
+}

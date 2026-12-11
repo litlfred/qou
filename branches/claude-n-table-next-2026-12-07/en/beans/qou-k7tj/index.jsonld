@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-k7tj",
+  "dcterms:title": "RC drain: r-matrix-braiding-structure (agreement stale)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-07T23:47:47Z",
+  "dcterms:modified": "2026-12-08T01:12:29Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-kmab/",
+    "dcterms:identifier": "qou-kmab",
+    "dcterms:title": "Drain braids-and-knots result-completeness (48 items)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k7tj--rc-drain-r-matrix-braiding-structure-agreement-sta.md"
+  },
+  "dcterms:description": "folio/quantum-observable-universe/braids-and-knots/r-matrix-braiding-structure.ts — result-completeness finding `agreement|stale` on main dff81ab26. Claimed by thread \"Drain braids-and-knots proofs\".\n\n## Done when\nThe block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking bean, a provedIn citation, or an owner-approved restatement.\n\n\nReview 2026-12-08: FAIL (vacuous), recorded in r-matrix-braiding-structure.qa.json. lean.ref module is intentionally empty; sibling is an unproved Prop. Fix: construct R and prove YBE and braid relations, or provedIn. Math fix: ask the owner on a card first.\n\n\n2026-12-08: fixed on branch claude/braids-knots-cheap-fixes-2026-12-08 (owner card 'Yes, cheap fixes first'); closes on merge.\n\n\n2026-12-08: merged (#13204 / #13214)."
+}

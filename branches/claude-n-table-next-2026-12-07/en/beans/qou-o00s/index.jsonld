@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-o00s",
+  "dcterms:title": "Session: ch1+ch2 audit, ribbon fix, merge, downstream mass/binding analysis",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-17T01:45:48Z",
+  "dcterms:modified": "2026-10-04T15:11:24Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-o00s--session-ch1ch2-audit-ribbon-fix-merge-downstream-m.md"
+  },
+  "dcterms:description": "## 2026-08-17 — status corrected after eight check-in passes reported \"nothing changed\"\n\nAll five beans of this session sat at `todo` while two of them were finished and\nmerged. Corrected:\n\n| bean | was | now | why |\n|---|---|---|---|\n| `qou-pkf3` wire the twist | todo | **completed** | merged in #5194 (`19e29994`) |\n| `qou-m7zl` prepare-merge + merge | todo | **completed** | #5194 merged, pipeline run in full |\n| `qou-gzs0` downstream mass/binding | todo | **in-progress** | first pass landed as #5262; `hSpherical` open |\n| `qou-n4jv` ch1+ch2 audit | todo | **todo** | correct — genuinely untouched |\n| `qou-o00s` session milestone | todo | **in-progress** | two of four children done |\n\n**The failure this records.** §3 of the work-plan policy asks the agent to say\nwhich bean it is on every turn, and I did — in prose. What I did not do was\n*update the record*. For eight consecutive check-ins the durable plan said no\nwork had started on any of it, while merged commits said otherwise. Anyone\nreading `.beans/` cold would have concluded this session did nothing.\n\nProse reporting is not bean maintenance. The chat is ephemeral; `.beans/` is\nwhat a cold session reads. That is the whole premise of the policy and I ran\npast it while quoting it.\n\n**Related, same shape, same session:** the #5262 body drifted to claiming\n\"beans-only, no Lean changed\" after Lean had landed (fixed on pass seven).\nTwice now the stale artifact was *mine*, found only once I started checking my\nown outputs rather than watching for someone else's.\n\n\n\n## Summary of Changes\n\nSession log closed 2026-10-04 (owner decision 2): open children were reparented to programme epics and prose follow-ups extracted as their own beans. Kept as a record, not deleted."
+}

@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "xao5",
+  "dcterms:title": "Verify proof using scripts/lean-verify.sh",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-24T03:57:20Z",
+  "dcterms:modified": "2026-06-24T04:05:31Z",
+  "dcterms:isPartOf": {
+    "@id": "../cl0y/",
+    "dcterms:identifier": "cl0y",
+    "dcterms:title": "Session: Prove PhiQConvergence sorry stub"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../5lcn/",
+      "dcterms:identifier": "5lcn",
+      "dcterms:title": "Replace sorry with proof in PhiQConvergence.lean"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/xao5--verify-proof-using-scriptslean-verifysh.md"
+  },
+  "dcterms:description": ""
+}

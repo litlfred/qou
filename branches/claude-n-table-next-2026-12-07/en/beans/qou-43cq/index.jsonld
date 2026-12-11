@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-43cq",
+  "dcterms:title": "RC drain: transcription-fibre-rank-two (agreement unreviewed)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-07T23:43:01Z",
+  "dcterms:modified": "2026-12-07T23:43:01Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qx5g/",
+    "dcterms:identifier": "qou-qx5g",
+    "dcterms:title": "Drain quantum-observable-universes result-completeness, blocks n–z"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-43cq--rc-drain-transcription-fibre-rank-two-agreement-un.md"
+  },
+  "dcterms:description": "folio/quantum-observable-universe/quantum-observable-universes/transcription-fibre-rank-two.ts — result-completeness finding `agreement|unreviewed` on main dff81ab26. Claimed by thread \"Drain observable-universes proofs, second half\".\n\n## Done when\nThe block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking bean, a provedIn citation, or an owner-approved restatement."
+}

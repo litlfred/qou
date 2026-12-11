@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-glossary-bialgebra",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:glossary-bialgebra",
+  "kind": "remark",
+  "title": "Bialgebra",
+  "tags": [
+    "glossary",
+    "algebra"
+  ],
+  "defines": [
+    "bialgebra"
+  ],
+  "text": "glossary-bialgebra.md",
+  "provenance": "authored"
+}

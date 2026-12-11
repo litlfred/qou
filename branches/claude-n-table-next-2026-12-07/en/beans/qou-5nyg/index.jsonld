@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5nyg",
+  "dcterms:title": "qbeta-habiro-element-probe: committed witness is convention-C, live data is D",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T09:01:49Z",
+  "dcterms:modified": "2026-10-10T08:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5nyg--qbeta-habiro-element-probe-committed-witness-is-co.md"
+  },
+  "dcterms:description": "## What the committed witness says vs what the data says\n\n`qbeta_habiro_element_probe` has been dead on `main` since the upstream\n`habiro-coefficients-atomic.witness.json` was respelled `check_q` -> `u`\n(the crash is `TypeError: 'NoneType' object is not subscriptable`, from\nCPython falling back to `__builtins__[\"u\"]` when `__builtins__` is `None`).\nFixed on the branch for `qou-geqa` by binding both spellings, the established\n`term6_full_pole_sum` fix.\n\nWith it running, the committed witness turns out to be **convention-C\nthroughout**, while the data it reads is **convention D** — canonical since\nthe 2026-08-15 owner ruling R1:\n\n| field | committed (C) | fresh run (D) |\n|---|---|---|\n| `p_denom` | `4*check_q**21 + 4*check_q**19` = 4u¹⁹(u²+1) | `4*u**26 + 8*u**22 + 4*u**18` = 4u¹⁸(u⁴+1)² |\n| `n_denom` | same as p | `4*u**18` |\n| `shared` | `true` | `false` |\n| `p_a_0` / `n_a_0` | `4` / `4` | `8` / `2` |\n| A: `tr_M_habiro` (p) | 1.06530614… | 1.14575969… |\n| A: `rel_ppm` (p) | 0.079187 | **0.000000** (5.3e-17) |\n| C6 `diff_a_m` | computed, in `check_q` | **refused** |\n\nTwo things worth separating. The **stale-witness** part is the mechanism\nAGENTS.md §4 already documents — a producer that cannot run has a permanently\nfrozen witness. The part that is *not* in that text: this frozen witness is\nnot merely stale provenance, it carries **convention-C conclusions asserted as\ncurrent findings**, including a `shared denominator` claim that is false under\nthe canonical convention. A reader had no signal; the file looks fine.\n\nNote the reconstruction also got *better*, not worse: sub-task A goes from\n0.079 ppm to 5.3e-17, i.e. exact to the arithmetic. The C-frame 8e-8 residual\nwas the mismatch, not a limit of the method.\n\n## Why the witness is NOT committed with the fix\n\nTwo reasons, either sufficient:\n\n1. **Environment downgrade.** `witness_base`'s own guard fires: this container\n   records python 3.11.15 / numpy 2.4.6 / scipy 1.17.1 against the witness's\n   3.13.12 / 2.5.0 / 1.18.0. The interpreter cannot be changed here, so the\n   guidance (\"install it and re-run rather than committing the weaker record\")\n   is unsatisfiable in this session.\n2. **Scope.** Flipping a witness from the C frame to the D frame is a\n   *convention migration*, tracked under the `qou-cds1` tranche — not a crash\n   fix. Landing it inside a \"fix crashing producers\" PR would bury a migration\n   in an unrelated change. Same call, same reason, as holding the pentagon\n   float64 drain (`qou-5mao`) off that PR.\n\n## Next step\n\nRe-run on a container matching the recorded environment and commit the D-frame\nwitness as part of the convention-D tranche, citing this bean. The script fix\nis already landed and is a precondition — before it, the producer could not\nproduce *any* witness, C or D.\n\n\n## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: DONE.** The D-frame witness the bean asked for is committed (2026-09-07), matching the bean's \"fresh run (D)\" column. Close.\n\nEvidence: `computations/probes/qbeta-habiro-element-probe.witness.json` (computedAt 2026-09-07) now carries the D-frame values: p_denom `4*u**26 + 8*u**22 + 4*u**18`, n_denom `4*u**18`, `shared: false`, p rel_ppm 0.000000. No `check_q` remains.\n\nStatus: `todo` → `completed`.\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims."
+}

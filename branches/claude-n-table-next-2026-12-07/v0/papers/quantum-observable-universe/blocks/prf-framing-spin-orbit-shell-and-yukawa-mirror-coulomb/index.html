@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:framing-spin-orbit-shell-and-yukawa-mirror-coulomb</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-framing-spin-orbit-shell-and-yukawa-mirror-coulomb",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:framing-spin-orbit-shell-and-yukawa-mirror-coulomb",
+  "kind": "proof",
+  "title": "Proof of the pre-fibre strand-framing Thomas--Dirac spin--orbit magic-shell closure potential, charge-symmetric mirror placement, and single-Yukawa surface-diffuseness site-pair Coulomb",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-shell-and-yukawa-mirror-coulomb",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-belt-scale",
+    "papers/quantum-observable-universe/blocks/conj-strong-charge-symmetric",
+    "papers/quantum-observable-universe/blocks/conj-site-packed-charge"
+  ],
+  "leanRef": "qou:QOU.Nuclear.FramingSpinOrbitShellAndYukawaMirrorCoulomb.framing_spin_orbit_shell_and_yukawa_mirror_coulomb_package",
+  "text": "framing-spin-orbit-shell-and-yukawa-mirror-coulomb-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-framing-spin-orbit-shell-and-yukawa-mirror-coulomb/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:framing-spin-orbit-shell-and-yukawa-mirror-coulomb</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-framing-spin-orbit-shell-and-yukawa-mirror-coulomb</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:framing-spin-orbit-shell-and-yukawa-mirror-coulomb">en/quantum-observable-universe/#prf:framing-spin-orbit-shell-and-yukawa-mirror-coulomb</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the pre-fibre strand-framing Thomas--Dirac spin--orbit magic-shell closure potential, charge-symmetric mirror placement, and single-Yukawa surface-diffuseness site-pair Coulomb.</strong> The three claims connect through division-free denominator clearing over <code class="language-math math-inline">R</code>: clearing the half-integer spin--orbit eigenvalues by <code class="language-math math-inline">4</code> exposes an exact polynomial cancellation <code class="language-math math-inline">(2\ell + 2)(2\ell) + (2\ell)(-2\ell - 2) = 0</code> across every closed spin--orbit partner doublet while isolating <code class="language-math math-inline">4\ell(\ell + 1)</code> on unpaired high-<code class="language-math math-inline">j</code> intruder shells; symmetrizing strong placement via <code class="language-math math-inline">\min(Z, N)</code> removes strong and shared-well asymmetry from isospin-mirror differences; and combining the two-strand Yukawa range <code class="language-math math-inline">2a = \bar\lambda_\pi</code> with packed-site spacing <code class="language-math math-inline">2d = 3\bar\lambda_\pi</code> locks the dimensionless nearest-neighbour screening exponent to <code class="language-math math-inline">\mu d = 3</code> while placing single-Yukawa convolution strictly between double-folded and bare point-charge repulsion.</p>
+<p><em>Item 1.</em> Because <code class="language-math math-inline">q \in R^\times</code> satisfies <code class="language-math math-inline">q\,q^{-1} = 1</code>, expanding <code class="language-math math-inline">[2]_q^2 - \hbar_q^2 = (q + q^{-1})^2 - (q - q^{-1})^2 = 4\,q\,q^{-1}</code> gives <code class="language-math math-inline">4</code> in <code class="language-math math-inline">R</code>. Writing <code class="language-math math-inline">2j \in \mathbb{N}</code> for doubled total angular momentum, clearing <code class="language-math math-inline">j(j + 1) - \ell(\ell + 1) - \tfrac{3}{4}</code> by <code class="language-math math-inline">4</code> yields <code class="language-math math-inline">(2j)(2j + 2) - 4\ell(\ell + 1) - 3</code>. At <code class="language-math math-inline">\ell = 0</code> and <code class="language-math math-inline">2j = 1</code>, this gives <code class="language-math math-inline">1\cdot 3 - 0 - 3 = 0 = 2\,L_4(N, 0, +)</code>. For <code class="language-math math-inline">\ell \ge 1</code>, substituting <code class="language-math math-inline">2j_+ = 2\ell + 1</code> gives <code class="language-math math-inline">(2\ell + 1)(2\ell + 3) - 4\ell(\ell + 1) - 3 = 4\ell^2 + 8\ell + 3 - 4\ell^2 - 4\ell - 3 = 4\ell = 2\,L_4(N, \ell, +)</code> with <code class="language-math math-inline">L_4(N, \ell, +) = 2\ell</code>, while substituting <code class="language-math math-inline">2j_- = 2\ell - 1</code> (<code class="language-math math-inline">\ell = k + 1</code>) gives <code class="language-math math-inline">(2k + 1)(2k + 3) - 4(k + 1)(k + 2) - 3 = -4(k + 2) = -4(\ell + 1) = 2\,L_4(N, \ell, -)</code> with <code class="language-math math-inline">L_4(N, \ell, -) = -2(\ell + 1)</code>. Subtracting the two values yields <code class="language-math math-inline">2\ell - \bigl(-2(\ell + 1)\bigr) = 4\ell + 2 = 2(2\ell + 1)</code>, matching twice the exponent <code class="language-math math-inline">2\ell + 1</code> of the <a href="../../../../../en/quantum-observable-universe/#prop:framing-spin-orbit-belt-scale">Jones--Wenzl ribbon-twist ratio</a>. Weighting by the subshell degeneracies <code class="language-math math-inline">g_+ = 2j_+ + 1 = 2\ell + 2</code> and <code class="language-math math-inline">g_- = 2j_- + 1 = 2\ell</code> gives</p>
+<pre><code class="language-math math-display">(2\ell + 2)(2\ell) + (2\ell)\bigl(-2(\ell + 1)\bigr) = 4\ell(\ell + 1) - 4\ell(\ell + 1) = 0.</code></pre>
+<p>Finally, regrouping <code class="language-math math-inline">2\,\mathfrak{m}_N^2\,\bar\lambda_\pi^2\,\eta_{\mathrm{TD}} = \hbar_q^2\,\hbar_c^2</code> as <code class="language-math math-inline">2\,\mathfrak{m}_N\,\bar\lambda_\pi^2\,(\mathfrak{m}_N\,\eta_{\mathrm{TD}}) = \hbar_q^2\,\hbar_c^2</code> establishes the <code class="language-math math-inline">E_{\mathrm{TD}}</code> identity, and substituting <code class="language-math math-inline">\hbar_c = \mathfrak{m}_\pi\,\bar\lambda_\pi</code> on the right-hand side yields <code class="language-math math-inline">\hbar_q^2\,\mathfrak{m}_\pi^2\,\bar\lambda_\pi^2</code>.</p>
+<p><em>Item 2.</em> The subshells of harmonic-oscillator shell <code class="language-math math-inline">N</code> are generated recursively by two-step parity descent <code class="language-math math-inline">m \mapsto m - 2</code> down to <code class="language-math math-inline">m = 0</code> (even <code class="language-math math-inline">N</code>, single <code class="language-math math-inline">s_{1/2}</code> subshell with <code class="language-math math-inline">2\cdot 0 = 0</code>) or <code class="language-math math-inline">m = 1</code> (odd <code class="language-math math-inline">N</code>, <code class="language-math math-inline">(p_{3/2}, p_{1/2})</code> doublet with <code class="language-math math-inline">4\cdot 2 + 2\cdot(-4) = 0</code>); at each step <code class="language-math math-inline">m = k + 2 \ge 2</code>, the pair of spin--orbit partners <code class="language-math math-inline">(j_+, j_-)</code> contributes <code class="language-math math-inline">(2m + 2)(2m) + (2m)(-2m - 2) = 0</code> in <code class="language-math math-inline">\mathbb{Z}</code>, so induction on the descent parameter shows that the total cleared Landé sum of oscillator shell <code class="language-math math-inline">N</code> vanishes in <code class="language-math math-inline">\mathbb{Z}</code> and hence, by ring homomorphism <code class="language-math math-inline">\mathbb{Z} \to R</code>, in every commutative ring <code class="language-math math-inline">R</code> for all <code class="language-math math-inline">N \in \mathbb{N}</code>. Finite evaluation of the sequential fermion-filling accumulator <code class="language-math math-inline">\Sigma_{\mathrm{SO},4}(n)</code> along the <code class="language-math math-inline">30</code>-subshell Mayer--Jensen ladder verifies <code class="language-math math-inline">\Sigma_{\mathrm{SO},4}(n) = 0</code> at each closed harmonic-oscillator occupancy <code class="language-math math-inline">n \in \{0, 2, 8, 20, 40, 70\}</code>, where every occupied <code class="language-math math-inline">(j_+, j_-)</code> partner pair is complete, and verifies <code class="language-math math-inline">\Sigma_{\mathrm{SO},4}(M) = (2\ell + 2)(2\ell) = 4\ell(\ell + 1) \in \{48, 80, 120, 168, 224\}</code> at the five intruder magic closures <code class="language-math math-inline">M \in \{28, 50, 82, 126, 184\}</code> (<code class="language-math math-inline">\ell \in \{3, 4, 5, 6, 7\}</code>), where all lower harmonic shells are closed and a single aligned intruder <code class="language-math math-inline">j_+ = \ell + \tfrac{1}{2}</code> sits below the magic gap. On the open hexagonal zero-false-positive chamber, global gap dominance ensures that every magic step gap <code class="language-math math-inline">\Delta_k</code> (<code class="language-math math-inline">k \in \{0, 2, 5, 6, 10, 15, 21\}</code>, occupancies <code class="language-math math-inline">2, 8, 20, 28, 50, 82, 126</code>) satisfies <code class="language-math math-inline">\Delta_k > 0</code>, whence <code class="language-math math-inline">\Phi_k(P, \delta) - \Phi_k(P, \delta + 1) = \bigl(P - \delta\Delta_k\bigr) - \bigl(P - (\delta + 1)\Delta_k\bigr) = \Delta_k > 0</code>.</p>
+<p><em>Item 3.</em> By definition, the mirror-symmetrized strong functional <code class="language-math math-inline">S_{\mathrm{mir}}(Z, N) := S\bigl(\min(Z, N), \max(Z, N)\bigr)</code> (<code>mirrorSym S Z N</code>, equal to <code class="language-math math-inline">S(Z, N)</code> when <code class="language-math math-inline">Z \le N</code> and <code class="language-math math-inline">S(N, Z)</code> otherwise) satisfies <code class="language-math math-inline">S_{\mathrm{mir}}(Z, N) = S_{\mathrm{mir}}(N, Z)</code> by three-way comparison on <code class="language-math math-inline">Z \le N</code> and <code class="language-math math-inline">N \le Z</code>, while <code class="language-math math-inline">Z + N = N + Z</code> makes <code class="language-math math-inline">\varepsilon_{\mathrm{sh}}(Z + N, Z) + \varepsilon_{\mathrm{sh}}(Z + N, N)</code> symmetric under <code class="language-math math-inline">Z \leftrightarrow N</code>. Subtracting <code class="language-math math-inline">B_{\mathrm{mir}}(N, Z)</code> from <code class="language-math math-inline">B_{\mathrm{mir}}(Z, N)</code> therefore cancels both <code class="language-math math-inline">S_{\mathrm{mir}}</code> and <code class="language-math math-inline">\varepsilon_{\mathrm{sh}}</code> to leave <code class="language-math math-inline">E_C(N, Z + N) - E_C(Z, Z + N)</code>. Next, multiplying <code class="language-math math-inline">2a = \bar\lambda_\pi</code> by <code class="language-math math-inline">\mu</code> and using <code class="language-math math-inline">\mu a = 1</code> gives <code class="language-math math-inline">\mu\bar\lambda_\pi = \mu(2a) = 2(\mu a) = 2</code>. Multiplying <code class="language-math math-inline">2d = 3\bar\lambda_\pi</code> by <code class="language-math math-inline">\mu</code> then gives <code class="language-math math-inline">2(\mu d - 3) = \mu(2d) - 6 = 3(\mu\bar\lambda_\pi) - 6 = 3\cdot 2 - 6 = 0</code>; in the strict linearly ordered ring <code class="language-math math-inline">R</code>, <code class="language-math math-inline">2 > 0</code> has no zero divisors, forcing <code class="language-math math-inline">\mu d = 3</code>. Finally, for <code class="language-math math-inline">0 &#x3C; e_{\mu r} &#x3C; 1</code> and <code class="language-math math-inline">0 &#x3C; u</code>, positivity of <code class="language-math math-inline">e_{\mu r}</code> gives <code class="language-math math-inline">F_{\mathrm{Y1}}(e_{\mu r}) = 1 - e_{\mu r} &#x3C; 1</code>, while positivity of the product <code class="language-math math-inline">u\,e_{\mu r} > 0</code> gives <code class="language-math math-inline">2\,F_{\mathrm{Y1}}(e_{\mu r}) - F_{\mathrm{YY},2}(e_{\mu r}, u) = 2(1 - e_{\mu r}) - \bigl(2(1 - e_{\mu r}) - u\,e_{\mu r}\bigr) = u\,e_{\mu r} > 0</code>, establishing <code class="language-math math-inline">F_{\mathrm{YY},2}(e_{\mu r}, u) &#x3C; 2\,F_{\mathrm{Y1}}(e_{\mu r}) &#x3C; 2</code>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/framing-spin-orbit-shell-and-yukawa-mirror-coulomb-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/framing-spin-orbit-shell-and-yukawa-mirror-coulomb-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:framing-spin-orbit-shell-and-yukawa-mirror-coulomb</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the pre-fibre strand-framing Thomas--Dirac spin--orbit magic-shell closure potential, charge-symmetric mirror placement, and single-Yukawa surface-diffuseness site-pair Coulomb</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-shell-and-yukawa-mirror-coulomb</li><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-belt-scale</li><li>papers/quantum-observable-universe/blocks/conj-strong-charge-symmetric</li><li>papers/quantum-observable-universe/blocks/conj-site-packed-charge</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.FramingSpinOrbitShellAndYukawaMirrorCoulomb.framing_spin_orbit_shell_and_yukawa_mirror_coulomb_package</dd>
+<dt>text</dt><dd>framing-spin-orbit-shell-and-yukawa-mirror-coulomb-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:q-beta-gamma-gamma-canonical-derivation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-q-beta-gamma-gamma-canonical-derivation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:q-beta-gamma-gamma-canonical-derivation",
+  "kind": "remark",
+  "title": "The categorical-chain reading of the $\\mathfrak{Q}_\\beta$ precision ladder, traced through cat-action → Frobenius → Wedderburn → Wenzl bridge on canonical typed-$B_3$ braids; the $c_3 = -2$ Hopf-Jones identification is empirically observable at 112× residual reduction vs CODATA $\\mathfrak{Q}_\\beta$ floor",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-kashiwara-jones-alternation-interpretation"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/rem-q-beta-categorical-precision-ladder",
+  "cites": [
+    "references/wenzl1988",
+    "references/jones1985",
+    "references/hoefsmit1974",
+    "references/codata2022"
+  ],
+  "tags": [
+    "gamma-gamma",
+    "categorical-derivation",
+    "story-A-vs-B",
+    "wenzl-bridge",
+    "story-B-canonical",
+    "1ppb-roadmap"
+  ],
+  "text": "q-beta-gamma-gamma-canonical-derivation.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-q-beta-gamma-gamma-canonical-derivation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:q-beta-gamma-gamma-canonical-derivation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-q-beta-gamma-gamma-canonical-derivation</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:q-beta-gamma-gamma-canonical-derivation">en/quantum-observable-universe/#rem:q-beta-gamma-gamma-canonical-derivation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>The categorical-chain reading of the <code class="language-math math-inline">\mathfrak{Q}_\beta</code> precision ladder, traced through cat-action → Frobenius → Wedderburn → Wenzl bridge on canonical typed-<code class="language-math math-inline">B_3</code> braids; the <code class="language-math math-inline">c_3 = -2</code> Hopf-Jones identification is empirically observable at 112× residual reduction vs CODATA <code class="language-math math-inline">\mathfrak{Q}_\beta</code> floor.</strong> <strong><code class="language-math math-inline">\mathfrak{Q}_\beta</code> γγ canonical derivation: the categorical-chain reading, selected by the cat-action / Frobenius / Wenzl chain.</strong></p>
+<p>The <code class="language-math math-inline">\mathfrak{Q}_\beta</code> precision-ladder coefficients <code class="language-math math-inline">c_k</code> admit two readings: one in which <code class="language-math math-inline">c_2</code> is fitted, and one in which it is derived from the categorical chain. The ambiguity, left open by the high-precision extraction of the <code class="language-math math-inline">c_k</code>, is settled here in favour of the second.</p>
+<h2>The chain</h2>
+<p>The canonical <code class="language-math math-inline">c_k</code> values are determined by tracing through:</p>
+<pre><code class="language-math math-display">\text{cat-action} \;\to\; \text{Frobenius pairing} \;\to\;
+\text{Wedderburn} \;\to\; \text{Wenzl bridge} \;\to\;
+\mathrm{tr}_M(\text{typed }\beta) \;\to\; \mathfrak{Q}_\beta^{\text{cat}}</code></pre>
+<h3>Step 1 — Cat action (Hoefsmit seminormal)</h3>
+<p><code class="language-math math-inline">H_3(q)</code> acts on the three irreps <code class="language-math math-inline">V_{(3)}, V_{(2,1)}, V_{(1,1,1)}</code> via the Hoefsmit seminormal representation.</p>
+<h3>Step 2 — Frobenius pairing</h3>
+<p>Per <a href="../../../../../en/quantum-observable-universe/#prop:markov-trace-frobenius-selection">Markov-trace selection on H_n(R, q) — the row cap, not non-degeneracy</a>, the unique non-degenerate Markov trace on <code class="language-math math-inline">H_n(R, q)</code> is the Jones-Markov <code class="language-math math-inline">\mathrm{tr}_M</code>. The non-degeneracy is forced by the Frobenius co-Casimir construction.</p>
+<h3>Step 3 — Wedderburn decomposition</h3>
+<p><code class="language-math math-inline">H_3(q) \cong V_{(3)} \oplus V_{(2,1)} \oplus V_{(1,1,1)}</code>. So <code class="language-math math-inline">\mathrm{tr}_M(\beta) = y_{(3)} \chi_{(3)}(\beta) + y_{(2,1)} \chi_{(2,1)}(\beta) + y_{(1,1,1)} \chi_{(1,1,1)}(\beta)</code>.</p>
+<h3>Step 4 — Wenzl bridge</h3>
+<p>The <code class="language-math math-inline">y_\lambda</code> weights solve the Markov-axiom system on <code class="language-math math-inline">H_3</code>.</p>
+<h3>Step 5 — Canonical typed braids</h3>
+<p>From <a href="../../../../../en/quantum-observable-universe/#def:categorical-proton">Proton (categorical)</a> and <a href="../../../../../en/quantum-observable-universe/#def:categorical-neutron">Neutron (categorical)</a>, <code class="language-math math-inline">\mathcal{B}_p</code> and <code class="language-math math-inline">\mathcal{B}_n</code> have 11 typed crossings each.</p>
+<h3>Step 6 — <code class="language-math math-inline">\mathrm{tr}_M</code> values</h3>
+<p>At <code class="language-math math-inline">q_0</code>, <code class="language-math math-inline">\Delta\mathrm{tr}_M(n{-}p) = +0.0445860283</code>.</p>
+<h3>Step 7-9 — Precision-ladder identifications</h3>
+<p>Categorical-chain reading of the <code class="language-math math-inline">c_k</code> coefficients from <a href="../../../../../en/quantum-observable-universe/#rem:q-beta-categorical-precision-ladder"><code class="language-math math-inline">\mathfrak{Q}_\beta</code> categorical-derivation precision ladder</a>:</p>
+<table>
+<thead>
+<tr>
+<th align="center"><code class="language-math math-inline">k</code></th>
+<th align="left"><code class="language-math math-inline">c_k</code></th>
+<th align="left">categorical source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">1</td>
+<td align="left"><code class="language-math math-inline">b</code></td>
+<td align="left">Hoefsmit off-diagonal coupling on <code class="language-math math-inline">V_{(2,1)}</code> — Kashiwara <code class="language-math math-inline">\tilde f_1</code></td>
+</tr>
+<tr>
+<td align="center">2</td>
+<td align="left"><code class="language-math math-inline">b^2</code></td>
+<td align="left">Kashiwara <code class="language-math math-inline">\tilde f_1^\dagger \tilde f_1</code> return amplitude</td>
+</tr>
+<tr>
+<td align="center">3</td>
+<td align="left"><code class="language-math math-inline">-2 = J_{\text{Hopf}}(q{=}1)</code></td>
+<td align="left">classical-limit Jones polynomial of the Hopf-link substructure</td>
+</tr>
+<tr>
+<td align="center">4</td>
+<td align="left"><code class="language-math math-inline">c_3 \cdot b^4 = -2b^4</code></td>
+<td align="left">multiplicative Jones <code class="language-math math-inline">\times</code> Kashiwara mixing</td>
+</tr>
+</tbody>
+</table>
+<h2>Resolving the ambiguity: fitted versus categorical reading</h2>
+<p>An end-to-end computation of the categorical-derivation chain shows the following. The N=2 <code class="language-math math-inline">\to</code> N=3 transition reduces the residual against CODATA <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span> by 112<code class="language-math math-inline">\times</code>. This reduction is observable above CODATA's 0.4 ppm measurement floor. The categorical identification <code class="language-math math-inline">c_3 = J_{\text{Hopf}}(q{=}1) = -2</code> is empirically validated, not just an empirical fit.</p>
+<p>The fitted reading, in which <code class="language-math math-inline">c_2</code> is chosen to match the data, provides no structural derivation of the 1.7% deviation. The categorical reading — Kashiwara <code class="language-math math-inline">c_2 = b^2</code> together with Hopf <code class="language-math math-inline">c_3 = -2</code> — provides structural content: each rung's coefficient is derived from aether-only data via the categorical chain.</p>
+<p>Selection rule: when two readings match the data equally, the categorical-chain reading is canonical because it traces back to aether principles.</p>
+<h2>Open question: a rigorous <code class="language-math math-inline">c_3 = -2</code></h2>
+<p>Can the <code class="language-math math-inline">c_3 = -2</code> Hopf assignment be proved rigorously? A rigorous proof requires establishing the 3-fold Markov closure <code class="language-math math-inline">\to</code> Hopf-link substructure identification at the categorical level.</p>
+<h2>Open question: higher orders</h2>
+<p>Once the structural identification is settled, the construction extends to higher orders where the simple Kashiwara + Jones alternation breaks down. The empirical <code class="language-math math-inline">c_5, c_6</code> remain unidentified pending a refined mathematical framing.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/stochastic-mechanics/q-beta-gamma-gamma-canonical-derivation.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/stochastic-mechanics/q-beta-gamma-gamma-canonical-derivation.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:q-beta-gamma-gamma-canonical-derivation</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>The categorical-chain reading of the $\mathfrak{Q}_\beta$ precision ladder, traced through cat-action → Frobenius → Wedderburn → Wenzl bridge on canonical typed-$B_3$ braids; the $c_3 = -2$ Hopf-Jones identification is empirically observable at 112× residual reduction vs CODATA $\mathfrak{Q}_\beta$ floor</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-kashiwara-jones-alternation-interpretation</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/rem-q-beta-categorical-precision-ladder</dd>
+<dt>cites</dt><dd><ul><li>references/wenzl1988</li><li>references/jones1985</li><li>references/hoefsmit1974</li><li>references/codata2022</li></ul></dd>
+<dt>tags</dt><dd><ul><li>gamma-gamma</li><li>categorical-derivation</li><li>story-A-vs-B</li><li>wenzl-bridge</li><li>story-B-canonical</li><li>1ppb-roadmap</li></ul></dd>
+<dt>text</dt><dd>q-beta-gamma-gamma-canonical-derivation.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

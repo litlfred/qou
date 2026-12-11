@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:adiabatic-boundary-observational-uncertainty</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-adiabatic-boundary-observational-uncertainty",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:adiabatic-boundary-observational-uncertainty",
+  "kind": "proof",
+  "title": "Proof of Adiabatic switching boundary cancellation, finite-tick window saturation, and the dynamical--Berry observational uncertainty split",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-adiabatic-boundary-observational-uncertainty",
+    "papers/quantum-observable-universe/blocks/def-observation"
+  ],
+  "leanRef": "qou:QOU.InformationTheory.AdiabaticBoundaryObservationalUncertainty.observational_uncertainty_decomposition",
+  "text": "adiabatic-boundary-observational-uncertainty-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-adiabatic-boundary-observational-uncertainty/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:adiabatic-boundary-observational-uncertainty</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-adiabatic-boundary-observational-uncertainty</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:adiabatic-boundary-observational-uncertainty">en/quantum-observable-universe/#prf:adiabatic-boundary-observational-uncertainty</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Adiabatic switching boundary cancellation, finite-tick window saturation, and the dynamical--Berry observational uncertainty split.</strong> The four parts follow in order, keeping every ring identity free of denominators so that the statements hold prior to passing to fraction fields.</p>
+<p><strong>(1) Discrete Abel--Kato telescoping.</strong> For <code class="language-math math-inline">k = 0</code>, substituting <code class="language-math math-inline">\lambda u_t = u_{t+1} - u_t</code> into each summand gives the discrete product identity</p>
+<pre><code class="language-math math-display">  V_t\,\lambda u_t \;=\; V_t(u_{t+1} - u_t) \;=\;
+  \bigl(V_{t+1} u_{t+1} - V_t u_t\bigr) \;-\; (V_{t+1} - V_t) u_{t+1}.</code></pre>
+<p>Summing over <code class="language-math math-inline">0 \le t &#x3C; N</code> telescopes the first bracket to <code class="language-math math-inline">V_N u_N - V_0 u_0</code> and leaves <code class="language-math math-inline">-\sum_{t=0}^{N-1} (\Delta V)_t u_{t+1}</code>, establishing the <code class="language-math math-inline">k = 0</code> formula (and yielding <code class="language-math math-inline">c(u_N - u_0)</code> when <code class="language-math math-inline">V_t \equiv c</code>). Suppose the identity holds for <code class="language-math math-inline">k = m</code>. Multiplying both sides by <code class="language-math math-inline">\lambda</code> promotes <code class="language-math math-inline">\lambda^{m-r}</code> to <code class="language-math math-inline">\lambda^{m+1-r}</code> in the boundary sum for <code class="language-math math-inline">0 \le r \le m</code>, while on the bulk remainder the shifted sequence <code class="language-math math-inline">\tilde{u}_t = u_{t+m+1}</code> satisfies the same phase-step relation <code class="language-math math-inline">\tilde{u}_{t+1} - \tilde{u}_t = \lambda \tilde{u}_t</code>. Applying the <code class="language-math math-inline">k = 0</code> identity to <code class="language-math math-inline">W = \Delta^{m+1} V</code> and <code class="language-math math-inline">\tilde{u}</code> extracts <code class="language-math math-inline">(-1)^{m+1}(\Delta^{m+1} V_N\, u_{N+m+1} - \Delta^{m+1} V_0\, u_{m+1})</code> as the <code class="language-math math-inline">r = m + 1</code> boundary term and leaves <code class="language-math math-inline">(-1)^{m+2}\sum_{t=0}^{N-1} (\Delta^{m+2} V)_t u_{t+m+2}</code>. When <code class="language-math math-inline">\Delta^r V_0 = \Delta^r V_N = 0</code> for all <code class="language-math math-inline">0 \le r \le k</code>, every summand in the boundary defect sum is zero.</p>
+<p><strong>(2) Window saturation and the binomial envelope.</strong> For any base index <code class="language-math math-inline">a \in \mathbb{N}</code>, induction on <code class="language-math math-inline">k</code> shows that <code class="language-math math-inline">\Delta^r V_a = 0</code> for all <code class="language-math math-inline">0 \le r \le k</code> if and only if <code class="language-math math-inline">V_{a+s} = 0</code> for all <code class="language-math math-inline">0 \le s \le k</code>: the base <code class="language-math math-inline">k = 0</code> is immediate, and for <code class="language-math math-inline">k = m + 1</code> the identity <code class="language-math math-inline">\Delta^{r+1} V_a = \Delta^r V_{a+1} - \Delta^r V_a</code> transfers vanishing from <code class="language-math math-inline">a</code> to <code class="language-math math-inline">a + 1</code>. Setting <code class="language-math math-inline">a = 0</code> gives <code class="language-math math-inline">(\forall r \le k,\; \Delta^r V_0 = 0) \iff (\forall t \le k,\; V_t = 0)</code>. Similarly, for <code class="language-math math-inline">k \le N</code>, induction on <code class="language-math math-inline">k</code> proves <code class="language-math math-inline">(\forall r \le k,\; \Delta^r V_{N-r} = 0) \iff (\forall s \le k,\; V_{N-s} = 0)</code>: once <code class="language-math math-inline">V_{N-s} = 0</code> holds for <code class="language-math math-inline">0 \le s \le m</code>, all interior points of <code class="language-math math-inline">\{N - m - 1, \dots, N\}</code> except the left endpoint vanish, so <code class="language-math math-inline">\Delta^{m+1} V_{N-m-1} = (-1)^{m+1} V_{N-m-1}</code>; multiplying by <code class="language-math math-inline">(-1)^{m+1}</code> forces <code class="language-math math-inline">V_{N-m-1} = 0</code>.</p>
+<p>Now suppose <code class="language-math math-inline">2(k + 1) > N</code> and both endpoint conditions hold. Take any <code class="language-math math-inline">0 \le t \le N</code>. If <code class="language-math math-inline">t \le k</code>, the initial condition gives <code class="language-math math-inline">V_t = 0</code>. If <code class="language-math math-inline">t \ge k + 1</code>, then <code class="language-math math-inline">k &#x3C; t \le N</code> implies <code class="language-math math-inline">k \le N</code> and <code class="language-math math-inline">s := N - t \le (2k + 1) - (k + 1) = k</code>, so <code class="language-math math-inline">V_t = V_{N-s} = 0</code> by the terminal condition. Conversely, when <code class="language-math math-inline">2(k + 1) \le N</code>, the binomial pulse <code class="language-math math-inline">V_{N,k}(t) = \binom{t}{k+1}\binom{N-t}{k+1}</code> vanishes for <code class="language-math math-inline">t \le k</code> because <code class="language-math math-inline">\binom{t}{k+1} = 0</code>, vanishes for <code class="language-math math-inline">N - k \le t \le N</code> because <code class="language-math math-inline">\binom{N-t}{k+1} = 0</code>, and vanishes for <code class="language-math math-inline">t > N</code> by definition. At <code class="language-math math-inline">t = k + 1 &#x3C; 2(k + 1) \le N</code>, the factors satisfy <code class="language-math math-inline">\binom{k+1}{k+1} = 1</code> and <code class="language-math math-inline">N - (k + 1) \ge k + 1</code>, so <code class="language-math math-inline">\binom{N - k - 1}{k+1} \ge 1 > 0</code>, with equality at <code class="language-math math-inline">N = 2(k + 1)</code>.</p>
+<p><strong>(3) Optimal truncation.</strong> For <code class="language-math math-inline">k + 1 \le M</code>, writing <code class="language-math math-inline">M - k = (M - k - 1) + 1</code> factors consecutive terms as</p>
+<pre><code class="language-math math-display">  T_{\Lambda,M}(k) \;=\; \bigl(k!\,\Lambda^{M-k-1}\bigr)\,\Lambda, \qquad
+  T_{\Lambda,M}(k + 1) \;=\; \bigl(k!\,\Lambda^{M-k-1}\bigr)\,(k + 1).</code></pre>
+<p>Since <code class="language-math math-inline">k!\,\Lambda^{M-k-1} > 0</code> for <code class="language-math math-inline">\Lambda > 0</code>, comparing the right-hand factors <code class="language-math math-inline">\Lambda</code> and <code class="language-math math-inline">k + 1</code> yields <code class="language-math math-inline">T_{\Lambda,M}(k + 1) &#x3C; T_{\Lambda,M}(k)</code> for <code class="language-math math-inline">k + 1 &#x3C; \Lambda</code>, <code class="language-math math-inline">T_{\Lambda,M}(\Lambda) = T_{\Lambda,M}(\Lambda - 1)</code> at <code class="language-math math-inline">k = \Lambda - 1</code>, and <code class="language-math math-inline">T_{\Lambda,M}(k) &#x3C; T_{\Lambda,M}(k + 1)</code> for <code class="language-math math-inline">k + 1 > \Lambda</code>. Descending from <code class="language-math math-inline">\Lambda - 1</code> and ascending from <code class="language-math math-inline">\Lambda</code> establishes <code class="language-math math-inline">0 &#x3C; T_{\Lambda,M}(\Lambda - 1) \le T_{\Lambda,M}(k)</code> for every <code class="language-math math-inline">0 \le k \le M</code>.</p>
+<p><strong>(4) Parallelogram holonomy and uncertainty decomposition.</strong> In <code class="language-math math-inline">A[\varepsilon]/(\varepsilon^3)</code>, expanding the product gives</p>
+<pre><code class="language-math math-display">  E_+(X_1)E_+(X_2) \;=\; 4 + 4(X_1 + X_2)\varepsilon + \bigl(2X_1^2 + 4X_1 X_2 + 2X_2^2\bigr)\varepsilon^2,</code></pre>
+<p>and <code class="language-math math-inline">E_-(X_1)E_-(X_2)</code> differs only by negating the coefficient of <code class="language-math math-inline">\varepsilon</code>. Multiplying the two expressions cancels the linear term <code class="language-math math-inline">16(X_1 + X_2) - 16(X_1 + X_2) = 0</code> and leaves the quadratic coefficient</p>
+<pre><code class="language-math math-display">  8\bigl(2X_1^2 + 4X_1 X_2 + 2X_2^2\bigr) \;-\; 16(X_1 + X_2)^2 \;=\; 16(X_1 X_2 - X_2 X_1).</code></pre>
+<p>Setting <code class="language-math math-inline">X_2 = 0</code> (or multiplying <code class="language-math math-inline">E_+(X)E_-(X)</code> directly) gives <code class="language-math math-inline">E_+(X)E_-(X) = 4</code>. On <code class="language-math math-inline">2 \times 2</code> matrices, bilinearity gives <code class="language-math math-inline">[hM_1, hM_2] = h^2[M_1, M_2]</code>, and <code class="language-math math-inline">[E_{00}, E_{01}] = E_{01}</code> has <code class="language-math math-inline">(0,1)</code>-entry <code class="language-math math-inline">h^2</code>, which vanishes over an integral domain if and only if <code class="language-math math-inline">h = 0</code>.</p>
+<p>For the two-dimensional standard representation of <code class="language-math math-inline">H_3(q)</code> (<a href="../../../../../en/quantum-observable-universe/#def:observation">observation</a>),</p>
+<pre><code class="language-math math-display">  \rho(\sigma_0) \;=\;
+  \begin{pmatrix} q &#x26; 0 \\ 0 &#x26; -q^{-1} \end{pmatrix}, \qquad
+  \rho(\sigma_1) \;=\; \frac{1}{q + q^{-1}}
+  \begin{pmatrix} -q^{-2} &#x26; \beta \\ \beta &#x26; q^2 \end{pmatrix}, \qquad
+  \beta^2 \;=\; q^2 + 1 + q^{-2},</code></pre>
+<p>computing the commutator cancels the denominator <code class="language-math math-inline">q + q^{-1}</code> identically:</p>
+<pre><code class="language-math math-display">  [\rho(\sigma_0), \rho(\sigma_1)] \;=\;
+  \begin{pmatrix} 0 &#x26; \beta \\ -\beta &#x26; 0 \end{pmatrix}, \qquad
+  \bigl\|[h\rho(\sigma_0),\, h\rho(\sigma_1)]\bigr\|_F^2 \;=\;
+  2(q - q^{-1})^4\bigl(q^2 + 1 + q^{-2}\bigr).</code></pre>
+<p>When <code class="language-math math-inline">1 &#x3C; q</code>, the inverse satisfies <code class="language-math math-inline">q^{-1} &#x3C; 1 &#x3C; q</code>, so <code class="language-math math-inline">q - q^{-1} > 0</code> and <code class="language-math math-inline">q^2 + 1 + q^{-2} > 0</code>, making the Berry curvature floor strictly positive. Finally, adding the constant <code class="language-math math-inline">\mathcal{B}(q) \ge 0</code> to <code class="language-math math-inline">\mathcal{E}_{\mathrm{dyn}}(N) \ge 0</code> preserves monotonicity in <code class="language-math math-inline">N</code>, enforces <code class="language-math math-inline">\mathcal{U}(N) \ge \mathcal{B}(q)</code>, and gives equality if and only if <code class="language-math math-inline">\mathcal{E}_{\mathrm{dyn}}(N) = 0</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/measurement-observation/adiabatic-boundary-observational-uncertainty-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/measurement-observation/adiabatic-boundary-observational-uncertainty-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:adiabatic-boundary-observational-uncertainty</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of Adiabatic switching boundary cancellation, finite-tick window saturation, and the dynamical--Berry observational uncertainty split</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-adiabatic-boundary-observational-uncertainty</li><li>papers/quantum-observable-universe/blocks/def-observation</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.InformationTheory.AdiabaticBoundaryObservationalUncertainty.observational_uncertainty_decomposition</dd>
+<dt>text</dt><dd>adiabatic-boundary-observational-uncertainty-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

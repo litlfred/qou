@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:shell-eigenvalue-properties</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-shell-eigenvalue-properties",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:shell-eigenvalue-properties",
+  "kind": "remark",
+  "title": "Shell eigenvalue properties, sub-shells, and the Skein extraction algorithm",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-shell-structure-eigenvalues"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-shell-structure-eigenvalues",
+  "tags": [
+    "shell",
+    "eigenvalue",
+    "sub-shell",
+    "rydberg",
+    "numerical",
+    "tensor-product",
+    "skein"
+  ],
+  "text": "shell-eigenvalue-properties.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-shell-eigenvalue-properties/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:shell-eigenvalue-properties</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-shell-eigenvalue-properties</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:shell-eigenvalue-properties">en/quantum-observable-universe/#rem:shell-eigenvalue-properties</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Shell eigenvalue properties, sub-shells, and the Skein extraction algorithm.</strong> <strong>Eigenvalue properties:</strong></p>
+<ul>
+<li><code class="language-math math-inline">\lambda_+ \cdot \lambda_- = \det T_{\gamma e} = -1</code> (thus <code class="language-math math-inline">\lambda_- = -1/\lambda_+</code>)</li>
+<li><code class="language-math math-inline">\lambda_+ + \lambda_- = \mathrm{tr} T_{\gamma e} = q - q^{-1}</code></li>
+<li><code class="language-math math-inline">\lambda_+ > 1 > |\lambda_-|</code> for all <code class="language-math math-inline">q > 1</code></li>
+<li>At <code class="language-math math-inline">q = 1</code>: <code class="language-math math-inline">\lambda_+ = 1</code>, <code class="language-math math-inline">\lambda_- = -1</code> (degenerate)</li>
+</ul>
+<h2>Numerical shell energies</h2>
+<table>
+<thead>
+<tr>
+<th align="center"><code class="language-math math-inline">n</code></th>
+<th align="center"><code class="language-math math-inline">\lambda_+^n</code></th>
+<th align="center"><code class="language-math math-inline">\hat{V}(n)</code></th>
+<th align="center"><code class="language-math math-inline">E_n / E_1</code></th>
+<th align="center">Rydberg <code class="language-math math-inline">1/n^2</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">1</td>
+<td align="center">1.107</td>
+<td align="center">1.052</td>
+<td align="center">1.000</td>
+<td align="center">1.000</td>
+</tr>
+<tr>
+<td align="center">2</td>
+<td align="center">1.226</td>
+<td align="center">1.117</td>
+<td align="center">1.062</td>
+<td align="center">0.250</td>
+</tr>
+<tr>
+<td align="center">3</td>
+<td align="center">1.358</td>
+<td align="center">1.197</td>
+<td align="center">1.138</td>
+<td align="center">0.111</td>
+</tr>
+<tr>
+<td align="center">4</td>
+<td align="center">1.504</td>
+<td align="center">1.296</td>
+<td align="center">1.232</td>
+<td align="center">0.063</td>
+</tr>
+<tr>
+<td align="center">5</td>
+<td align="center">1.665</td>
+<td align="center">1.418</td>
+<td align="center">1.348</td>
+<td align="center">0.040</td>
+</tr>
+</tbody>
+</table>
+<p>The binding energy <code class="language-math math-inline">\mathfrak{E}_{\mathrm{bind}}(n) = E_\infty - E_n \propto 1/\lambda_+^n</code> gives a geometric ladder in <code class="language-math math-inline">n</code>. The last two columns show that it does not reproduce the Rydberg ratios <code class="language-math math-inline">1/n^2</code>; a derived <code class="language-math math-inline">1/n^2</code> ladder is open.</p>
+<h2>Sub-shell structure from multi-electron tensor products</h2>
+<p>For atoms with <code class="language-math math-inline">Z</code> electrons, the transfer matrix at each electron-nucleus generator is a <strong>tensor product</strong>:</p>
+<pre><code class="language-math math-display">  T_{\mathrm{total}}^{(i)}
+  = 
+  \bigotimes_{e=1}^{Z} T_{\gamma e}^{(e, i)}</code></pre>
+<p>The eigenvalues of the tensor product are <strong>products</strong> of individual eigenvalues: <code class="language-math math-inline">\lambda_{\pm}^{(1)} \cdot \lambda_{\pm}^{(2)} \cdots</code>. The degeneracy structure of these products determines the sub-shells:</p>
+<ul>
+<li><strong><code class="language-math math-inline">s</code> orbital</strong> (<code class="language-math math-inline">\ell = 0</code>): Both electrons occupy the same eigenstate <code class="language-math math-inline">\lambda_+^n</code> (no angular node). Capacity: <code class="language-math math-inline">2</code> (spin up/down).</li>
+<li><strong><code class="language-math math-inline">p</code> orbital</strong> (<code class="language-math math-inline">\ell = 1</code>): One electron occupies <code class="language-math math-inline">\lambda_+</code>, one occupies <code class="language-math math-inline">\lambda_-</code> (one angular node from the alternating eigenvalue). Capacity: <code class="language-math math-inline">6</code> (<code class="language-math math-inline">m = -1, 0, +1</code> times spin).</li>
+<li><strong><code class="language-math math-inline">d</code> orbital</strong> (<code class="language-math math-inline">\ell = 2</code>): Two alternating eigenvalues (two angular nodes). Capacity: <code class="language-math math-inline">10</code>.</li>
+</ul>
+<p>The angular momentum quantum number <code class="language-math math-inline">\ell</code> counts how many electrons at shell <code class="language-math math-inline">n</code> occupy the <strong>sub-dominant</strong> eigenvalue <code class="language-math math-inline">\lambda_-</code>. The magnetic quantum number <code class="language-math math-inline">m</code> projects the eigenvalue pattern onto the Reeb axis.</p>
+<p>The capacity per sub-shell is <code class="language-math math-inline">2(2\ell + 1)</code>. The capacity per shell is <code class="language-math math-inline">\sum_{\ell=0}^{n-1} 2(2\ell+1) = 2n^2</code>.</p>
+<h2>Determining shells from an arbitrary Skein polynomial</h2>
+<p>Given a Skein polynomial <code class="language-math math-inline">P(q) = \prod_i \hat{V}_i(q)</code> (<a href="../../../../../en/quantum-observable-universe/#prop:skein-polynomial-transfer-matrix">Skein polynomial</a>), extract the orbital shell structure via:</p>
+<ol>
+<li><strong>Identify the electron-nucleus generators.</strong> These are the generators <code class="language-math math-inline">\sigma_i</code> where electron strands cross nuclear strands.</li>
+<li><strong>Extract the transfer matrix</strong> <code class="language-math math-inline">M_i(q)</code> at each such generator from the chain reduction.</li>
+<li><strong>Diagonalize</strong> <code class="language-math math-inline">M_i = S \Lambda S^{-1}</code> to find the eigenvalues <code class="language-math math-inline">\lambda_{\pm}^{(i)}</code>.</li>
+<li><strong>Shell <code class="language-math math-inline">n</code></strong> at generator <code class="language-math math-inline">i</code> is the <code class="language-math math-inline">n</code>-th power: <code class="language-math math-inline">\hat{V}_i(n) = z(S\Lambda^n S^{-1})_{11} + (S\Lambda^n S^{-1})_{21}</code>.</li>
+<li><strong>Sub-shells</strong> emerge from the tensor product eigenvalue degeneracies for multi-electron atoms.</li>
+<li><strong>Transition energies</strong> follow from <code class="language-math math-inline">\hat{V}(n+1) - \hat{V}(n)</code> via the Chebyshev recurrence.</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/shell-eigenvalue-properties.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/shell-eigenvalue-properties.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:shell-eigenvalue-properties</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Shell eigenvalue properties, sub-shells, and the Skein extraction algorithm</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-shell-structure-eigenvalues</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-shell-structure-eigenvalues</dd>
+<dt>tags</dt><dd><ul><li>shell</li><li>eigenvalue</li><li>sub-shell</li><li>rydberg</li><li>numerical</li><li>tensor-product</li><li>skein</li></ul></dd>
+<dt>text</dt><dd>shell-eigenvalue-properties.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

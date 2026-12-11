@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gl33",
+  "dcterms:title": "G3.3: highest-weight spaces HW_μ = V_μ ∩ ⋂_i ker E_i (the d=2 Wmod); ρ(H) acts on them",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-15T10:10:00Z",
+  "dcterms:modified": "2026-11-29T10:25:04Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qs0e/",
+    "dcterms:identifier": "qou-qs0e",
+    "dcterms:title": "Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gl33--uq-gld-highest-weight-vectors.md"
+  },
+  "dcterms:description": "Generalises Archimedean/SchurWeylTrace W_{r,j} = ker E ∩ V_{r−j} to gl_d. ρ(H) preserves HW_μ because it commutes with E_i (G3.1) and preserves weights (G3.2). Target: HW_μ = 0 unless μ is dominant; the H-module HW_λ ≅ S_λ for λ ⊢ n with ℓ(λ) ≤ d. Field.\n\nOwner ruling 2026-11-15 (\"G3: add infra\"): build the highest-weight theory that Mathlib lacks, in PR-sized pieces.\n\n## 2026-11-15: partly proved (QuantumGLWeights.lean)\n\nhwSpace μ = V_μ ∩ ⋂ ker E_i is a submodule, and jimbo_mem_hwSpace shows ρ(H) preserves it, so each hwSpace μ is an\nH-module. Still open (this is where G3.4 starts): hwSpace μ = 0 unless μ is dominant, and hwSpace λ ≅ S_λ.\n\n## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)\n\nParent set to `qou-qs0e`: old parent `qou-gld3` is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

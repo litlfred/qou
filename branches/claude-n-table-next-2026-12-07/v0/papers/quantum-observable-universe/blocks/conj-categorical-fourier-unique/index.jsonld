@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-categorical-fourier-unique",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:categorical-fourier-unique",
+  "kind": "conjecture",
+  "title": "Uniqueness of the categorical Fourier transform",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-categorical-fourier-exists",
+    "papers/quantum-observable-universe/blocks/conj-categorical-laplace-unique",
+    "papers/quantum-observable-universe/blocks/conj-categorical-laplace-monoidal"
+  ],
+  "tags": [
+    "uniqueness",
+    "fourier",
+    "conditional"
+  ],
+  "text": "categorical-fourier-transform-unique.md",
+  "leanSource": "categorical-fourier-transform-unique.lean",
+  "provenance": "authored"
+}

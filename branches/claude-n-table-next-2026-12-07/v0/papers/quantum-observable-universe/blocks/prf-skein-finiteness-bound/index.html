@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:skein-finiteness-bound</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-skein-finiteness-bound",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:skein-finiteness-bound",
+  "kind": "proof",
+  "title": "Proof of the Skein finiteness bound",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-skein-finiteness-bound",
+    "papers/quantum-observable-universe/blocks/prop-skein-polynomial-transfer-matrix",
+    "papers/quantum-observable-universe/blocks/prop-shell-closure-normal-form"
+  ],
+  "text": "skein-finiteness-bound-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-skein-finiteness-bound/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:skein-finiteness-bound</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-skein-finiteness-bound</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:skein-finiteness-bound">en/quantum-observable-universe/#prf:skein-finiteness-bound</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the Skein finiteness bound.</strong> The proposition contains two different claims, and only one of them is a theorem. The first is the boxed inequality <code class="language-math math-inline">[A-1]_q! > [2]_q^{A-1}</code>, a statement about quantum integers that we prove exactly: it holds precisely when <code class="language-math math-inline">A \geq 5</code>, for every <code class="language-math math-inline">q > 1</code>. The second is the reading of that inequality as the point where the Markov trace of the nuclear normal form changes sign. That link is a heuristic comparison, supported by the sequential build, and we say below where the argument stops being a proof. Throughout, <code class="language-math math-inline">q > 1</code> and <code class="language-math math-inline">[k]_q = (q^k - q^{-k})/(q - q^{-1})</code>.</p>
+<h2>Positivity of the product</h2>
+<p>The Skein polynomial is the product of the traced volumes, <code class="language-math math-inline">P = \prod_{i=0}^{A-2}\hat{V}_i</code> (<a href="../../../../../en/quantum-observable-universe/#prop:skein-polynomial-transfer-matrix">transfer matrix</a>). A product of positive reals is positive, so if every <code class="language-math math-inline">\hat{V}_i > 0</code> then <code class="language-math math-inline">P > 0</code>. The converse fails: two negative factors also give a positive product. So positivity of all generator volumes is sufficient for <code class="language-math math-inline">P > 0</code>, not equivalent to it.</p>
+<p>Each <code class="language-math math-inline">\hat{V}_i</code> is a sum of two eigenvalue powers, <code class="language-math math-inline">\hat{V}_i = c_+\lambda_+^{k_i} + c_-\lambda_-^{k_i}</code> with <code class="language-math math-inline">k_i = A - 1 - i</code>. The crossing matrices have negative determinant, so <code class="language-math math-inline">\lambda_+ > 0 > \lambda_-</code>, and <code class="language-math math-inline">|\lambda_+/\lambda_-|</code> is <code class="language-math math-inline">q^2</code> or <code class="language-math math-inline">q^4</code> (<a href="../../../../../en/quantum-observable-universe/#tbl:skein-finiteness-bound-table1-data">Table 1</a>). For large <code class="language-math math-inline">k_i</code> the first term dominates, so <code class="language-math math-inline">\hat{V}_i</code> has the sign of <code class="language-math math-inline">c_+^{(i)}</code>. For small <code class="language-math math-inline">k_i</code> the alternating second term can win, so positivity of every <code class="language-math math-inline">\hat{V}_i</code> is a condition on the coefficients and is not automatic. The build of <a href="../../../../../en/quantum-observable-universe/#tbl:skein-finiteness-bound-table2-data">Table 2</a> finds every <code class="language-math math-inline">\hat{V}_i</code> positive up to <code class="language-math math-inline">A = 6</code>.</p>
+<h2>The boxed inequality</h2>
+<p>We compare <code class="language-math math-inline">[A-1]_q!</code> with <code class="language-math math-inline">[2]_q^{A-1}</code> one value of <code class="language-math math-inline">A</code> at a time, using the Clebsch--Gordan rule <code class="language-math math-inline">[m]_q[n]_q = \sum_{j=0}^{\min(m,n)-1}[m+n-1-2j]_q</code>. Its first case, <code class="language-math math-inline">[2]_q^2 = [3]_q + 1</code>, is what makes the small cases fail.</p>
+<ul>
+<li><code class="language-math math-inline">A = 2</code>: the inequality reads <code class="language-math math-inline">1 > [2]_q</code>, false since <code class="language-math math-inline">[2]_q = q + q^{-1} > 2</code>.</li>
+<li><code class="language-math math-inline">A = 3</code>: it reads <code class="language-math math-inline">[2]_q > [2]_q^2</code>, false.</li>
+<li><code class="language-math math-inline">A = 4</code>: dividing by <code class="language-math math-inline">[2]_q</code>, it reads <code class="language-math math-inline">[3]_q > [2]_q^2 = [3]_q + 1</code>, false.</li>
+<li><code class="language-math math-inline">A = 5</code>: dividing by <code class="language-math math-inline">[2]_q</code>, it reads <code class="language-math math-inline">[3]_q[4]_q > [2]_q^3</code>. The rule gives <code class="language-math math-inline">[3]_q[4]_q = [6]_q + [4]_q + [2]_q</code> and <code class="language-math math-inline">[2]_q^3 = [2]_q([3]_q + 1) = [4]_q + 2[2]_q</code>, so the inequality is <code class="language-math math-inline">[6]_q > [2]_q</code>, true for <code class="language-math math-inline">q > 1</code> because <code class="language-math math-inline">[k]_q</code> increases with <code class="language-math math-inline">k</code>.</li>
+</ul>
+<p>For the step from <code class="language-math math-inline">A</code> to <code class="language-math math-inline">A + 1</code> the left side gains the factor <code class="language-math math-inline">[A]_q</code> and the right side the factor <code class="language-math math-inline">[2]_q</code>. Since <code class="language-math math-inline">[A]_q > [2]_q</code> for <code class="language-math math-inline">A \geq 3</code>, the inequality, once true, stays true. Hence</p>
+<pre><code class="language-math math-display">  [A-1]_q! > [2]_q^{A-1} \iff A \geq 5 \qquad (q > 1).</code></pre>
+<p>The threshold does not move with <code class="language-math math-inline">q</code>. At <code class="language-math math-inline">q = 1</code> the comparison becomes <code class="language-math math-inline">(A-1)! > 2^{A-1}</code>, which also first holds at <code class="language-math math-inline">A = 5</code>; the deformation changes the sizes of both sides but not where they cross. This is the content of <a href="../../../../../en/quantum-observable-universe/#tbl:skein-finiteness-bound-table4-data">Table 4</a>.</p>
+<h2>Why the inequality is compared with the sign flip</h2>
+<p>The heuristic is a count of terms against a weight. The Hecke normal form of the nucleus has up to <code class="language-math math-inline">A!</code> terms (<a href="../../../../../en/quantum-observable-universe/#prop:shell-closure-normal-form">shell closure</a>), and as nucleons are added the Yang--Baxter reductions spread the coefficient of the dominant word over many reduced words of mixed sign. <a href="../../../../../en/quantum-observable-universe/#tbl:skein-finiteness-bound-table3-data">Table 3</a> records this as the fraction of <code class="language-math math-inline">\sum_w |c_w|</code> lost to cancellation in the trace. When the number of competing words grows factorially and the weight of the dominant word grows only geometrically, cancellation eventually overturns the dominant term and the trace changes sign.</p>
+<p>Made literal, this count compares <code class="language-math math-inline">(A-1)!</code> with the inverse Markov weight <code class="language-math math-inline">z^{-(A-1)}</code>, and at <code class="language-math math-inline">z = q^3/(q^2+1)</code> that is <code class="language-math math-inline">\bigl([2]_q\,q^{-2}\bigr)^{A-1}</code>. The boxed inequality is a different comparison: it is the <code class="language-math math-inline">q</code>-deformation of <code class="language-math math-inline">(A-1)! > 2^{A-1}</code>, obtained by replacing each integer by its quantum integer. We do not derive the boxed form from the trace estimate. That replacement is the gap, and it is why the proposition presents the inequality as a heuristic comparison.</p>
+<p>Two further points keep the claims apart. First, the sign change in Table 2 at <code class="language-math math-inline">A = 6</code> is a sign change of the trace of the full nuclear normal form, a sum over reduced words, and not of the product <code class="language-math math-inline">\prod_i\hat{V}_i</code>, which is positive whenever its factors are. Second, the sign change one step after the threshold <code class="language-math math-inline">A = 5</code>, and the re-stabilisation at shell closures, are results of the sequential build with the alternating proton--neutron filling. They are numerical observations and are not consequences of the inequality proved above. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/skein-finiteness-bound-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/skein-finiteness-bound-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:skein-finiteness-bound</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the Skein finiteness bound</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-skein-finiteness-bound</li><li>papers/quantum-observable-universe/blocks/prop-skein-polynomial-transfer-matrix</li><li>papers/quantum-observable-universe/blocks/prop-shell-closure-normal-form</li></ul></dd>
+<dt>text</dt><dd>skein-finiteness-bound-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

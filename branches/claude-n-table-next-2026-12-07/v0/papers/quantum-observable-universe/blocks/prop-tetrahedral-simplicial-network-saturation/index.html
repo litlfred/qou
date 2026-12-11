@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:tetrahedral-simplicial-network-saturation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-tetrahedral-simplicial-network-saturation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:tetrahedral-simplicial-network-saturation",
+  "kind": "proposition",
+  "title": "Tree saturation bound, unit-cube FCC $q$-tetrahedral hinges, three-dimensional simplicial saturation laws, and Kirchhoff resolvent ceiling",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-electrical-network",
+    "papers/quantum-observable-universe/blocks/prop-kron-reduction",
+    "papers/quantum-observable-universe/blocks/prop-electrical-collision-rewrite-bridge",
+    "papers/quantum-observable-universe/blocks/prop-spectral-loop-current-scale-bridge"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-tetrahedral-simplicial-network-saturation"
+  ],
+  "cites": [
+    "references/weyl1923",
+    "references/lyons-peres2016",
+    "references/wigner1937",
+    "references/kenyon2002",
+    "references/turaev-viro1992"
+  ],
+  "tags": [
+    "electrical-network",
+    "simplicial-complex",
+    "nuclear-binding",
+    "fcc-lattice",
+    "turaev-viro",
+    "wigner-su4"
+  ],
+  "leanRef": "qou:QOU.QuantumNetworks.tetrahedral_simplicial_network_saturation",
+  "text": "tetrahedral-simplicial-network-saturation.md",
+  "leanSource": "tetrahedral-simplicial-network-saturation.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-tetrahedral-simplicial-network-saturation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:tetrahedral-simplicial-network-saturation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-tetrahedral-simplicial-network-saturation</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:tetrahedral-simplicial-network-saturation">en/quantum-observable-universe/#prop:tetrahedral-simplicial-network-saturation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.2.16</span> <strong>Tree saturation bound, unit-cube FCC <code class="language-math math-inline">q</code>-tetrahedral hinges, three-dimensional simplicial saturation laws, and Kirchhoff resolvent ceiling.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">quantum observable universe</a> over an ordered field <code class="language-math math-inline">K</code>, and equip finite multi-baryon contact graphs with the grounded <a href="../../../../../en/quantum-observable-universe/#def:electrical-network">electrical network</a> structure, <a href="../../../../../en/quantum-observable-universe/#prop:kron-reduction">Kron reduction</a>, <a href="../../../../../en/quantum-observable-universe/#prop:electrical-collision-rewrite-bridge">electrical collision-rewrite bridge</a>, and <a href="../../../../../en/quantum-observable-universe/#prop:spectral-loop-current-scale-bridge">spectral loop-current scale bridge</a>. The simplex counts of the explicit complexes below (paths, tetrahedral stacks, FCC shells, belt hoops and arcs) are read off those complexes and enter as the stated formulas; what the proposition proves are the identities and inequalities those counts satisfy.</p>
+<ol>
+<li>
+<p><strong>Sorted-chain and spanning-tree saturation bound.</strong> On the sorted one-dimensional path <code class="language-math math-inline">p_1 \cdots p_Z n_1 \cdots n_N</code> (<code class="language-math math-inline">Z, N \ge 1</code>, <code class="language-math math-inline">A = Z + N</code>), the bond counts <code class="language-math math-inline">n_{pp} = Z - 1</code>, <code class="language-math math-inline">n_{nn} = N - 1</code>, <code class="language-math math-inline">n_{pn} = 1</code> and the edge count <code class="language-math math-inline">E = A - 1</code> satisfy <code class="language-math math-inline">n_{pp} + n_{nn} + n_{pn} = E</code> and <code class="language-math math-inline">E + 1 - A = 0</code>, so the path has cycle rank <code class="language-math math-inline">\beta_1 = 0</code>; it has no plaquettes or tetrahedra (<code class="language-math math-inline">F = T = 0</code>). For every <code class="language-math math-inline">\varepsilon > 0</code> with <code class="language-math math-inline">A > \varepsilon^{-1}</code>, the proton--neutron bond density satisfies <code class="language-math math-inline">n_{pn}/A = 1/A &#x3C; \varepsilon</code>, the additive chain energy <code class="language-math math-inline">(Z + N - 2)b_{\mathrm{like}} + B_2</code> takes the same value at every isobar <code class="language-math math-inline">(Z_1, A - Z_1)</code> and <code class="language-math math-inline">(Z_2, A - Z_2)</code>, and every spanning-tree functional satisfying <code class="language-math math-inline">B_{\mathrm{tree}} \le (A - 1)B_2</code> (<code class="language-math math-inline">0 \le b_{\mathrm{like}} \le B_2</code>, <code class="language-math math-inline">B_2 > 0</code>) obeys</p>
+<pre><code class="language-math math-display">\frac{B_{\mathrm{tree}}}{A} &#x3C; B_2,
+\qquad
+\frac{B_{\mathrm{sat}} - B_{\mathrm{tree}}/A}{B_{\mathrm{sat}}} > \frac{68}{100}
+\quad \text{whenever } B_{\mathrm{sat}} \ge \frac{19}{5}\,B_2.</code></pre>
+</li>
+<li>
+<p><strong>Unit-cube <code class="language-math math-inline">\mathrm{FCC}</code> tetrahedra, Wigner <code class="language-math math-inline">\mathrm{SU}(4)</code> coloring, and hinge incidence.</strong> The complete <code class="language-math math-inline">4</code>-simplex <code class="language-math math-inline">K_4</code> on <code class="language-math math-inline">(p_\uparrow, p_\downarrow, n_\uparrow, n_\downarrow)</code>, with <code class="language-math math-inline">(V, E, F, T, \beta_1, n_{pn}) = (4, 6, 4, 1, 3, 4)</code>, has Euler characteristic <code class="language-math math-inline">V - E + F - T = 1</code>. A face-glued stack of <code class="language-math math-inline">T \ge 1</code> tetrahedra has <code class="language-math math-inline">V = T + 3</code>, <code class="language-math math-inline">E = 3T + 3</code>, <code class="language-math math-inline">F_{\mathrm{int}} = T - 1</code> interior and <code class="language-math math-inline">F_{\mathrm{bdry}} = 2T + 2</code> boundary facets; these counts satisfy <code class="language-math math-inline">E = 3V - 6</code>, <code class="language-math math-inline">\beta_1 = E + 1 - V = 2T + 1</code>, and <code class="language-math math-inline">2F_{\mathrm{int}} + F_{\mathrm{bdry}} = 4T</code>. On the face-centered cubic sublattice <code class="language-math math-inline">\Lambda_{\mathrm{FCC}} = \{(x_1, x_2, x_3) \in \mathbb{Z}^3 : x_1 + x_2 + x_3 \equiv 0 \pmod 2\}</code>, the four even-sum vertices <code class="language-math math-inline">\{(0,0,0), (1,1,0), (1,0,1), (0,1,1)\}</code> of <code class="language-math math-inline">[0,1]^3</code> lie at pairwise squared distance <code class="language-math math-inline">2</code>, map bijectively onto the four spin--isospin cosets of <code class="language-math math-inline">(\mathbb{Z}/2\mathbb{Z})^2</code> [@wigner1937], meet the translated unit-cube tetrahedron of <code class="language-math math-inline">[0,1] \times [0,1] \times [-1,0]</code> in the two-vertex hinge <code class="language-math math-inline">\{(0,0,0), (1,1,0)\}</code>, and admit no <code class="language-math math-inline">5</code>-clique in the <code class="language-math math-inline">12</code>-neighbor coordination shell.</p>
+</li>
+<li>
+<p><strong>Three-dimensional simplicial volume, surface, symmetry, and Coulomb laws.</strong> Under <code class="language-math math-inline">3</code>-strand vertex port sharing (<code class="language-math math-inline">E_{\mathrm{eff}} \le 3A</code>, <code class="language-math math-inline">F_{\mathrm{eff}} \le 4A</code>, <code class="language-math math-inline">T_{\mathrm{eff}} \le A</code>, <code class="language-math math-inline">w_1 > 0</code>, <code class="language-math math-inline">w_2, w_3 \ge 0</code>), the simplicial strong functional <code class="language-math math-inline">B_{\mathrm{strong}} = w_1 E_{\mathrm{eff}} + w_2 F_{\mathrm{eff}} + w_3 T_{\mathrm{eff}}</code> satisfies</p>
+<pre><code class="language-math math-display">\frac{B_{\mathrm{strong}}}{A} \le 3w_1 + 4w_2 + w_3,</code></pre>
+<p>and at <code class="language-math math-inline">A = 4</code> with <code class="language-math math-inline">w_2 = \rho w_1</code>, <code class="language-math math-inline">w_3 = \rho^2 w_1</code> (<code class="language-math math-inline">\rho \ge 6/5</code>),</p>
+<pre><code class="language-math math-display">\frac{B_{\mathrm{strong}}(K_4)}{4} = \frac{6 + 4\rho + \rho^2}{4}\,w_1 \ge \frac{153}{50}\,w_1 > 4 \cdot \Bigl(\frac{3}{4}w_1\Bigr).</code></pre>
+<p>Closed cuboctahedral FCC clusters of radius <code class="language-math math-inline">R \in \mathbb{N}</code>, with <code class="language-math math-inline">3A = 10R^3 + 15R^2 + 11R + 3</code> sites and <code class="language-math math-inline">E = 20R^3 + 12R^2 + 4R</code> bonds, and closed tetrahedral FCC clusters, with <code class="language-math math-inline">6A = (R+1)(R+2)(R+3)</code> sites and <code class="language-math math-inline">E = R(R+1)(R+2)</code> bonds, have missing nearest-neighbor port counts <code class="language-math math-inline">12A - 2E</code> equal to <code class="language-math math-inline">12(3R^2 + 3R + 1)</code> and <code class="language-math math-inline">6(R+1)(R+2)</code>. Quartet packing leaves <code class="language-math math-inline">(Z + N) - 4\min(\lfloor Z/2\rfloor, \lfloor N/2\rfloor) \ge |N - Z|</code> unpaired nucleons with <code class="language-math math-inline">(Z+N)^2 - 4ZN = (N - Z)^2</code>, and <code class="language-math math-inline">3\mathrm{D}</code> inverse-distance weights <code class="language-math math-inline">0 &#x3C; w_p &#x3C; 1</code> on non-adjacent proton pairs satisfy <code class="language-math math-inline">0 &#x3C; \sum_{p=1}^m w_p &#x3C; m = \binom{Z}{2}</code> (<code class="language-math math-inline">Z \ge 5</code>) and place the minimizer of <code class="language-math math-inline">c_{\mathrm{sym}}(A - 2Z)^2 + c_{\mathrm{C}} Z^2</code> (<code class="language-math math-inline">c_{\mathrm{sym}}, c_{\mathrm{C}} > 0</code>), that is, the strict maximizer of the concave isobaric binding <code class="language-math math-inline">B_{\mathrm{iso}}(Z) = a_V A - c_{\mathrm{sym}}(A - 2Z)^2 - c_{\mathrm{C}} Z^2</code>, at <code class="language-math math-inline">0 &#x3C; Z^\star = \frac{2c_{\mathrm{sym}}}{4c_{\mathrm{sym}} + c_{\mathrm{C}}} A &#x3C; \frac{A}{2}</code>.</p>
+</li>
+<li>
+<p><strong>Sherman--Morrison Kirchhoff ceiling and the <code class="language-math math-inline">q</code>-tetrahedral conductance ratio.</strong> For eigenvalues <code class="language-math math-inline">0 = \mu_0 \le \mu_1 \le \cdots \le \mu_{A-1}</code> (<code class="language-math math-inline">A \ge 1</code>, <code class="language-math math-inline">\alpha, \beta > 0</code>),</p>
+<pre><code class="language-math math-display">\sum_{m=0}^{A-1} \frac{\alpha\mu_m}{1 + \beta\mu_m}
+= \frac{\alpha}{\beta}\!\left(A - \sum_{m=0}^{A-1} \frac{1}{1 + \beta\mu_m}\right),
+\qquad
+\frac{1}{A}\sum_{m=0}^{A-1} \frac{\alpha\mu_m}{1 + \beta\mu_m} &#x3C; \frac{\alpha}{\beta}</code></pre>
+<p>[@weyl1923; @lyons-peres2016]. For every <code class="language-math math-inline">q > 0</code> the Kenyon conductance ratio satisfies <code class="language-math math-inline">\rho^2 = \frac{[2]_q[3]_q}{[4]_q} = 1 + (q^2 + q^{-2})^{-1}</code> [@kenyon2002]. <strong>Evaluation at the input <code class="language-math math-inline">q_0</code>.</strong> At the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q_0</code>, an input with no Lean, this gives <code class="language-math math-inline">\rho > \frac{6}{5}</code>, and the Turaev--Viro hinge factor [@turaev-viro1992] satisfies <code class="language-math math-inline">\frac{1}{10} &#x3C; \frac{[2]_{q_0}^2}{[3]_{q_0}^2[4]_{q_0}} &#x3C; \frac{11}{100}</code>; these values are an evaluation, not part of the proposition.</p>
+</li>
+<li>
+<p><strong>Equatorial multi-tetrahedron belt folding (<code class="language-math math-inline">28, 50, 82, 126</code>) and the post-closure <code class="language-math math-inline">Q_\alpha</code> kink.</strong> Smooth local <code class="language-math math-inline">2</code>-tetrahedron hinge layers of capacity <code class="language-math math-inline">(N + 1)(N + 2)</code> close at <code class="language-math math-inline">(2, 8, 20, 40, 70, 112, 168)</code>. Above the <code class="language-math math-inline">B_3</code> Borromean threshold <code class="language-math math-inline">N(N + 1) > |S_3| = 6</code> (<code class="language-math math-inline">N \ge 3</code>), extruding the equatorial perimeter belt of <code class="language-math math-inline">m_N = 2(N + 1)</code> tetrahedra yields major-shell capacities <code class="language-math math-inline">(2, 6, 12, 8, 22, 32, 44)</code> and cumulative magic closures <code class="language-math math-inline">(2, 8, 20, 28, 50, 82, 126)</code> satisfying</p>
+<pre><code class="language-math math-display">\mathrm{Magic}(K) = \sum_{r=0}^{K-1}(r + 1)(r + 2) + 2(K + 1)
+\qquad (\forall K \ge 3).</code></pre>
+<p>The closed equatorial hoop <code class="language-math math-inline">C_{m_N}</code>, with <code class="language-math math-inline">m_N \ge 8</code> vertices and <code class="language-math math-inline">m_N</code> edges, has cycle rank <code class="language-math math-inline">\beta_1(C_{m_N}) = m_N + 1 - m_N = 1</code>, whereas an incomplete <code class="language-math math-inline">v</code>-arc (<code class="language-math math-inline">1 \le v &#x3C; m_N</code>, in particular <code class="language-math math-inline">v = 2 &#x3C; 8 \le m_N</code> for the <code class="language-math math-inline">2</code> protons or <code class="language-math math-inline">2</code> neutrons of an <code class="language-math math-inline">\alpha</code>-tetrahedron perched outside a closed core), with <code class="language-math math-inline">v</code> vertices and <code class="language-math math-inline">v - 1</code> edges, has cycle rank <code class="language-math math-inline">\beta_1(P_v) = (v - 1) + 1 - v = 0</code>, and the arc leaves at least <code class="language-math math-inline">m_N - 2 \ge 6</code> belt hinges missing. Over any strict ordered commutative ring, a closed-hoop roof-lock bonus <code class="language-math math-inline">\beta_p(Z^\star) = \Delta B_p > 0</code>, <code class="language-math math-inline">\beta_n(N^\star) = \Delta B_n > 0</code> (<code class="language-math math-inline">Z^\star, N^\star \ge 2</code>) vanishing on incomplete <code class="language-math math-inline">2</code>-fermion arcs (<code class="language-math math-inline">Z^\star \pm 2</code>, <code class="language-math math-inline">N^\star \pm 2</code>) and at <code class="language-math math-inline">(2, 2)</code> satisfies</p>
+<pre><code class="language-math math-display">Q_\alpha(B + \beta_p + \beta_n,\, Z^\star + 2,\, N^\star + 2) - Q_\alpha(B,\, Z^\star + 2,\, N^\star + 2)
+= \Delta B_p + \Delta B_n > 0,</code></pre>
+<p>suppresses <code class="language-math math-inline">Q_\alpha(Z^\star, N^\star)</code> by <code class="language-math math-inline">-(\Delta B_p + \Delta B_n) &#x3C; 0</code>, and shifts the doubly-magic kink <code class="language-math math-inline">Q_\alpha(Z^\star + 2, N^\star + 2) - Q_\alpha(Z^\star, N^\star)</code> by <code class="language-math math-inline">+2(\Delta B_p + \Delta B_n) > 0</code>.</p>
+</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-networks-and-entanglement/tetrahedral-simplicial-network-saturation.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-networks-and-entanglement/tetrahedral-simplicial-network-saturation.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:tetrahedral-simplicial-network-saturation</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Tree saturation bound, unit-cube FCC $q$-tetrahedral hinges, three-dimensional simplicial saturation laws, and Kirchhoff resolvent ceiling</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/def-electrical-network</li><li>papers/quantum-observable-universe/blocks/prop-kron-reduction</li><li>papers/quantum-observable-universe/blocks/prop-electrical-collision-rewrite-bridge</li><li>papers/quantum-observable-universe/blocks/prop-spectral-loop-current-scale-bridge</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-tetrahedral-simplicial-network-saturation</dd>
+<dt>cites</dt><dd><ul><li>references/weyl1923</li><li>references/lyons-peres2016</li><li>references/wigner1937</li><li>references/kenyon2002</li><li>references/turaev-viro1992</li></ul></dd>
+<dt>tags</dt><dd><ul><li>electrical-network</li><li>simplicial-complex</li><li>nuclear-binding</li><li>fcc-lattice</li><li>turaev-viro</li><li>wigner-su4</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QuantumNetworks.tetrahedral_simplicial_network_saturation</dd>
+<dt>text</dt><dd>tetrahedral-simplicial-network-saturation.md</dd>
+<dt>leanSource</dt><dd>tetrahedral-simplicial-network-saturation.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

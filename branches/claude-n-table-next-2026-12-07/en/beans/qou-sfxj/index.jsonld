@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sfxj",
+  "dcterms:title": "Kirchhoff over a commutative ring R with divided powers (algebraic half)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-11-29T18:40:00Z",
+  "dcterms:modified": "2026-12-03T14:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-tpzf/",
+    "dcterms:identifier": "qou-tpzf",
+    "dcterms:title": "Graph theory on the Bring map: missed connections (2026-11-29)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sfxj--kirchhoff-over-a-commutative-ring-r-with-divi.md"
+  },
+  "dcterms:description": "Owner 2026-11-29: R is the commutative base ring of the category; divided powers allowed. Restate the algebraic half of MathlibExt/Electrical over CommRing R: KCL/KVL, Green identity with gamma_2 (no 1/2), Kron as Schur complement with unit pivots, naturality, Foster given a Green function, solutions affine; replace 'connected' by 'reduced Laplacian is a unit' (= spanning-tree polynomial is a unit, matrix-tree). Positivity results stay over ordered fields.\n## Done when\nA RingKirchhoff.lean over CommRing R with these statements, and the ordered-field versions shown to be instances.\n\n## Progress 2026-11-29\nMerged in #10410 (`RingKirchhoff.lean`): RNetwork over CommRing, kcl, sum_lap, green, green_symm (no 1/2), green_self_order, green_self_dpow (gamma_2 via Mathlib DividedPowers), starMesh_lap (unit pivot), ofNetwork. Remaining: Foster given a Green function, solutions affine / Dirichlet with unit reduced Laplacian, matrix-tree link.\n- 2026-11-29: Merged #10414 (RingFoster: solutions_affine, foster_grounded, foster_of_unit with redLap/greenGround). Remaining: matrix-tree identification det(redLap) = spanning-tree polynomial.\n\n\n## 2026-12-03 — tracker drain (thread \"Drain the bean tracker\", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)\n\nStatus in-progress -> todo. No update since 2026-11-30 or earlier and no live owner in the 2026-12-03 swarm status (/mnt/project-files/swarm-status/status.md, section 4). Not closed: the bean's own open items still stand. Nothing in the body was changed. Re-claim with `beans update <id> --status in-progress` when working it."
+}

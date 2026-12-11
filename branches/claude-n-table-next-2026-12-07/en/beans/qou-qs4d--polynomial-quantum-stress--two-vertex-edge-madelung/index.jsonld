@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qs4d--polynomial-quantum-stress--two-vertex-edge-madelung",
+  "dcterms:title": "Polynomial quantum stress, two-vertex edge Madelung decomposition and uniaxial divergence (fluid-dynamics)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-08T19:02:38Z",
+  "dcterms:modified": "2026-12-08T19:02:38Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-spz0/",
+    "dcterms:identifier": "qou-spz0"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qs4d--polynomial-quantum-stress--two-vertex-edge-madelung.md"
+  },
+  "dcterms:description": "Scrubbed `qspacetime` Block D: formalize `QOU/FluidDynamics/PolynomialQuantumStress.lean` (`[CommRing R]`, `0` units/roots/divisions: `rho * T_tilde + J_tilde^2 = (D rho)^2 - rho * D^2 rho`, edge identity `E_tilde * (2*(rho_i + rho_j) - E_tilde) + J_tilde^2 = (rho_j - rho_i)^2`, uniaxial `diag(1,1,q^2)` divergence cancellation) + `QOU/Transcendental/FluidDynamics/` `O(a_k^2)` mesh Taylor limit (`chow-li-zhou2017`); record open uniaxial `q^2` vs scalar `nu_q` reconciliation."
+}

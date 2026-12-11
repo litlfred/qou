@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zljf",
+  "dcterms:title": "Prove conj:q-heat-kernel-spectral-decomposition (Peter-Weyl decomposition of the q-heat kernel)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-07T19:52:04Z",
+  "dcterms:modified": "2026-12-07T19:52:04Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zljf--prove-conj-q-heat-kernel-spectral-decomposition-pe.md"
+  },
+  "dcterms:description": "Split out of prop:q-heat-kernel-peter-weyl by owner card 2026-12-07 19:18Z (Apply all 18; PR #13096). Missing ingredients named in the statement: the categorical Fourier transform on the Hecke tower, convergence of the Wedderburn sum, and the q-Gaussian identification. Lean: part 2 is QOU.reeb_weight_summand_eq_symInt."
+}

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:pre-transcription-functor-boundary-spine</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-pre-transcription-functor-boundary-spine",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:pre-transcription-functor-boundary-spine",
+  "kind": "theorem",
+  "title": "Pre-transcription functor-boundary spine across stages T0, T1, and T2",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-pre-transcription-functor-boundary-spine"
+  ],
+  "cites": [
+    "references/bruguieres2000",
+    "references/bressler-nest-tsygan2002a",
+    "references/bressler-gorokhovsky-nest-tsygan2007",
+    "references/bruguieres-virelizier2008",
+    "references/bressler-gorokhovsky-nest-tsygan2008",
+    "references/bruguieres-natale2011"
+  ],
+  "tags": [
+    "functor-boundary",
+    "pre-transcription",
+    "braided-category",
+    "gerbe-obstruction",
+    "dirac-operator",
+    "hecke-wedge"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2BraidedPreFibre.pre_transcription_functor_boundary_spine",
+  "text": "pre-transcription-functor-boundary-spine.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-pre-transcription-functor-boundary-spine/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:pre-transcription-functor-boundary-spine</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-pre-transcription-functor-boundary-spine</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:pre-transcription-functor-boundary-spine">en/quantum-observable-universe/#thm:pre-transcription-functor-boundary-spine</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem</span> <strong>Pre-transcription functor-boundary spine across stages T0, T1, and T2.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring, let <code class="language-math math-inline">(\mathbf{C}, \otimes, \mathbb{I}, \beta)</code> be a braided monoidal category equipped with an internal Hopf--Haar coordinate object <code class="language-math math-inline">(\mathcal{A}, \mu, \eta, \Delta, \varepsilon, S, \int_{\mathcal{A}})</code> and a natural frame coaction <code class="language-math math-inline">\delta_X \colon X \to \mathcal{A} \otimes X</code>, let <code class="language-math math-inline">\tau \colon \mathbf{C} \to \mathbf{D}_R</code> be a functor into an <code class="language-math math-inline">R</code>-linear braided monoidal category <code class="language-math math-inline">\mathbf{D}_R</code> possessing binary biproducts, and let <code class="language-math math-inline">\omega \colon \mathbf{D}_R \to \mathbf{E}</code> be a faithful <code class="language-math math-inline">R</code>-linear functor into a symmetric monoidal <code class="language-math math-inline">R</code>-linear category <code class="language-math math-inline">\mathbf{E}</code>. Write diagrammatic composition as <code class="language-math math-inline">u \mathbin{\gg} v := v \circ u</code>, left and right whiskering as <code class="language-math math-inline">\mathcal{A} \mathbin{\triangleleft} f := \mathrm{id}_{\mathcal{A}} \otimes f</code> and <code class="language-math math-inline">g \mathbin{\triangleright} X := g \otimes \mathrm{id}_X</code>, and define on <code class="language-math math-inline">(\mathbf{C}, \mathcal{A})</code> the Haar evaluation pairing <code class="language-math math-inline">\mathrm{ev}_{\mathcal{A}} := \mu \mathbin{\gg} \int_{\mathcal{A}}</code>, left-invariant coalgebra shifts <code class="language-math math-inline">X_\varphi := \Delta \mathbin{\gg} (\mathcal{A} \mathbin{\triangleleft} \varphi) \mathbin{\gg} \rho_{\mathcal{A}}</code>, functional convolution <code class="language-math math-inline">\psi \star \varphi := \Delta \mathbin{\gg} (\psi \otimes \varphi) \mathbin{\gg} \rho_{\mathbb{I}}</code>, adjoint costate sections <code class="language-math math-inline">\psi^* := \lambda_{\mathcal{A}}^{-1} \mathbin{\gg} \bigl((\psi \mathbin{\gg} S) \mathbin{\triangleright} \mathcal{A}\bigr) \mathbin{\gg} \mu \mathbin{\gg} \int_{\mathcal{A}}</code>, and Haar-dual convolution actions <code class="language-math math-inline">\triangleright_X := (\mathcal{A} \mathbin{\triangleleft} \delta_X) \mathbin{\gg} \alpha_{\mathcal{A},\mathcal{A},X}^{-1} \mathbin{\gg} (\mathrm{ev}_{\mathcal{A}} \mathbin{\triangleright} X) \mathbin{\gg} \lambda_X</code>. Then:</em></p>
+<ol>
+<li>
+<p><strong>Stage <code class="language-math math-inline">T_0</code> ring-free coalgebra transport and convolution naturality.</strong> <em>For all functionals <code class="language-math math-inline">\varphi, \psi \colon \mathcal{A} \to \mathbb{I}</code> and every morphism <code class="language-math math-inline">f_0 \colon X_0 \to Y_0</code> in <code class="language-math math-inline">\mathbf{C}</code>,</em></p>
+<pre><code class="language-math math-display">  X_\varepsilon = \mathrm{id}_{\mathcal{A}}, \qquad
+  X_\varphi \mathbin{\gg} X_\psi = X_{\psi \star \varphi}, \qquad
+  \eta^* = \int_{\mathcal{A}}, \qquad
+  (\mathcal{A} \mathbin{\triangleleft} f_0) \mathbin{\gg} \triangleright_{Y_0} = \triangleright_{X_0} \mathbin{\gg} f_0.</code></pre>
+</li>
+<li>
+<p><strong>Stage <code class="language-math math-inline">T_1</code> observable quotient factorization and transparent modularization.</strong> <em>Let <code class="language-math math-inline">\mathbf{C}_\tau</code> be the hom-set quotient category of <code class="language-math math-inline">\mathbf{C}</code> by <code class="language-math math-inline">f \sim_\tau g \iff \tau(f) = \tau(g)</code> with canonical projection <code class="language-math math-inline">\pi_\tau \colon \mathbf{C} \twoheadrightarrow \mathbf{C}_\tau</code> and induced faithful functor <code class="language-math math-inline">\bar{\tau} \colon \mathbf{C}_\tau \hookrightarrow \mathbf{D}_R</code>, and let <code class="language-math math-inline">\mathcal{K}</code> be any monoidal tensor congruence on <code class="language-math math-inline">\mathbf{C}</code> with quotient projection <code class="language-math math-inline">Q_{\mathcal{K}} \colon \mathbf{C} \to \mathbf{C}/\mathcal{K}</code> following Bruguières <span class="cite" data-keys="bruguieres2000">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bruguieres2000/">Bruguières 2000</a>]</span>, Bruguières and Virelizier <span class="cite" data-keys="bruguieres-virelizier2008">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bruguieres-virelizier2008/">Bruguières and Virelizier</a>]</span>, and Bruguières and Natale <span class="cite" data-keys="bruguieres-natale2011">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bruguieres-natale2011/">Bruguières and Natale 2011</a>]</span>. Whenever an object <code class="language-math math-inline">T \in \mathbf{C}</code> has <code class="language-math math-inline">\mathcal{K}</code>-transparent double braiding <code class="language-math math-inline">(\beta_{T, X_0} \mathbin{\gg} \beta_{X_0, T}) \sim_{\mathcal{K}} \mathrm{id}_{T \otimes X_0}</code>,</em></p>
+<pre><code class="language-math math-display">  \pi_\tau \mathbin{\gg} \bar{\tau} = \tau
+  \qquad\text{and}\qquad
+  Q_{\mathcal{K}}(\beta_{T, X_0} \mathbin{\gg} \beta_{X_0, T}) = \mathrm{id}_{Q_{\mathcal{K}}(T \otimes X_0)}.</code></pre>
+</li>
+<li>
+<p><strong>Stage <code class="language-math math-inline">T_2</code> pre-fibre chiral gerbe obstruction and categorical Dirac--Hecke identities.</strong> <em>Suppose <code class="language-math math-inline">V, V_0, V_1, \Omega_1 \in \mathbf{D}_R</code> satisfy the chiral self-braiding condition <code class="language-math math-inline">\beta_{V,V} \mathbin{\gg} \beta_{V,V} \neq \mathrm{id}_{V \otimes V}</code>, let <code class="language-math math-inline">q, q^{-1}, [2]_q^{-1} \in R</code> satisfy <code class="language-math math-inline">q \cdot q^{-1} = 1</code> and <code class="language-math math-inline">(q + q^{-1}) \cdot [2]_q^{-1} = 1</code> with <code class="language-math math-inline">\hbar_q := 1 - q^{-1}</code>, let <code class="language-math math-inline">g_H, g_V \colon V_0 \to V_1</code> and <code class="language-math math-inline">x_- \colon V_1 \to V_0</code> be morphisms in <code class="language-math math-inline">\mathbf{D}_R</code> defining the odd biproduct Dirac endomorphism <code class="language-math math-inline">D_{\mathrm{odd}} := \pi_2 \mathbin{\gg} x_- \mathbin{\gg} \iota_1 + \pi_1 \mathbin{\gg} g_H \mathbin{\gg} \iota_2</code> on <code class="language-math math-inline">V_0 \oplus V_1</code>, and suppose <code class="language-math math-inline">\beta_{\Omega_1, \Omega_1}</code> obeys the Hecke relation <code class="language-math math-inline">\beta_{\Omega_1,\Omega_1} \mathbin{\gg} \beta_{\Omega_1,\Omega_1} = (q - q^{-1}) \cdot \beta_{\Omega_1,\Omega_1} + \mathrm{id}_{\Omega_1 \otimes \Omega_1}</code> with <code class="language-math math-inline">P_{\wedge_q} := [2]_q^{-1} \cdot (q \cdot \mathrm{id}_{\Omega_1 \otimes \Omega_1} - \beta_{\Omega_1, \Omega_1})</code>. Then:</em></p>
+<ul>
+<li><em>for every family of natural tensor-comparison isomorphisms <code class="language-math math-inline">\mu_{X,Y} \colon \omega(X) \otimes \omega(Y) \xrightarrow{\sim} \omega(X \otimes Y)</code> in <code class="language-math math-inline">\mathbf{E}</code>, <code class="language-math math-inline">\omega</code> cannot intertwine the braiding of <code class="language-math math-inline">\mathbf{D}_R</code> with the symmetric braiding of <code class="language-math math-inline">\mathbf{E}</code> (realizing the chiral gerbe fibre obstruction of Bressler, Nest, and Tsygan <span class="cite" data-keys="bressler-nest-tsygan2002a">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bressler-nest-tsygan2002a/">Bressler et al. 2002</a>]</span> and Bressler, Gorokhovsky, Nest, and Tsygan <span class="cite" data-keys="bressler-gorokhovsky-nest-tsygan2007 bressler-gorokhovsky-nest-tsygan2008">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bressler-gorokhovsky-nest-tsygan2007/">Bressler et al. 2007</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bressler-gorokhovsky-nest-tsygan2008/">Bressler et al. 2011</a>]</span>); and</em></li>
+<li><em>directly inside the morphism spaces of <code class="language-math math-inline">\mathbf{D}_R</code>,</em>
+<pre><code class="language-math math-display">  q^{-1} \cdot (g_H + g_V) + \hbar_q \cdot g_V = q^{-1} \cdot g_H + g_V, \qquad
+  D_{\mathrm{odd}} \mathbin{\gg} D_{\mathrm{odd}} = (g_H \mathbin{\gg} x_-) \oplus (x_- \mathbin{\gg} g_H),</code></pre>
+<pre><code class="language-math math-display">  P_{\wedge_q} \mathbin{\gg} P_{\wedge_q} = P_{\wedge_q}, \qquad
+  \beta_{\Omega_1, \Omega_1} \mathbin{\gg} P_{\wedge_q} = (-q^{-1}) \cdot P_{\wedge_q}.</code></pre>
+</li>
+</ul>
+</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/introduction/pre-transcription-functor-boundary-spine.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/introduction/pre-transcription-functor-boundary-spine.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:pre-transcription-functor-boundary-spine</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Pre-transcription functor-boundary spine across stages T0, T1, and T2</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-pre-transcription-functor-boundary-spine</dd>
+<dt>cites</dt><dd><ul><li>references/bruguieres2000</li><li>references/bressler-nest-tsygan2002a</li><li>references/bressler-gorokhovsky-nest-tsygan2007</li><li>references/bruguieres-virelizier2008</li><li>references/bressler-gorokhovsky-nest-tsygan2008</li><li>references/bruguieres-natale2011</li></ul></dd>
+<dt>tags</dt><dd><ul><li>functor-boundary</li><li>pre-transcription</li><li>braided-category</li><li>gerbe-obstruction</li><li>dirac-operator</li><li>hecke-wedge</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.PreTranscription.T2BraidedPreFibre.pre_transcription_functor_boundary_spine</dd>
+<dt>text</dt><dd>pre-transcription-functor-boundary-spine.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

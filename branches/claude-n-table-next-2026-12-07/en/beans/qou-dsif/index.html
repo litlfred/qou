@@ -1,0 +1,1543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: (P), the Pieri step of the Macdonald telescope — the induction over addable corners (qou-dsif)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dsif",
+  "dcterms:title": "GAP: (P), the Pieri step of the Macdonald telescope — the induction over addable corners",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-27T05:35:38Z",
+  "dcterms:modified": "2026-08-30T07:29:12Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dsif--gap-p-the-pieri-step-of-the-macdonald-telescope-th.md"
+  },
+  "dcterms:description": "Successor to `qou-6a7w`, which is completed (PR #5857 merged `6f4d0d2a3a`).\nLive on PR #5871.\n\n## The goal\n\n`QOU.MathlibExt.MacdonaldTelescope.PieriStep Q X lam`, i.e.\n\n    Σ_{μ ∈ addableCorners λ}  s_μ(Q,X)  =  ((1 − X)/(1 − Q)) · s_λ(Q,X)\n\nfor general `λ`. Everything it needs to be *stated* exists; the induction is\nwhat is missing.\n\n## What is already in Lean (all on main or #5871, all sorry-free)\n\n- `hookLength_addBoxRow_of_ne_corner` — the per-cell update rule, every cell\n  but the new box. The corner is excluded because its hook is `1` only under\n  weak decrease, which the bare `List ℕ` carrier does not carry.\n- `schurElement_eq_prod` — `schurElement` as a product over rows, not a fold.\n  Nothing cell-by-cell can be said about a fold.\n- All three row-factor cases: `_row_below` (equal), `_same_row`\n  (`List.range_succ` split), `_row_above` (+ `_short`) via product surgery at\n  one interior index (`Finset.mul_prod_erase`), stated division-free.\n- `nLambda_addBoxRow` (`n(λ)+r`) and `nLambda_addBoxNewRow` (`n(λ)+ℓ(λ)`).\n- `addBoxNewRow` and its kit, plus `addBoxRow_at_length` recording that\n  `addBoxRow` is a no-op out of range.\n- `addableCorners` with four `decide` checks, including the negative `(2,2)`.\n- `pieriStep_one` and `pieriStep_two_one` — (P) proved at two shapes and shown\n  to be instances of the general proposition.\n\n## What is measured, and where\n\n`computations/y_lambda_pieri_step_probe.py` (exact sympy, no floats, no\nwitness) establishes three things, each of which I had previously asserted\nwrongly from memory:\n\n1. (P) holds with `X` FREE at eight shapes, up to `(3,2,1)`.\n2. The per-shape ratio has a closed form and needs no collapse:\n   `s_{λ+□(r)}/s_λ = Q^r · (1 − X·Q^{λ_r−r})/(1 − Q^{h_μ(r,λ_r)}) ·\n   ∏_{h ∈ arm ∪ leg} (1−Q^h)/(1−Q^{h+1})`.\n3. **The shift product does NOT collapse** — `(Q²+Q+1)/((Q+1)³(Q²+1))` at\n   `(3,2,1), r=1`. Genuine rational function. What telescopes is the SUM over\n   corners, never the summand. Do not go looking for a hook-walk collapse in\n   the summand; there isn't one, and I wasted a turn claiming there was.\n\n## What the induction actually has to do\n\nSum the per-shape ratio over the corners and get `(1−X)/(1−Q)`. Every summand\nis a different rational function; the cancellation is across them. Note the\ndenominators `1 − Q^h` may vanish, so the division-free discipline used\nthroughout should carry into the sum rather than being dropped for\nconvenience.\n\nOpen question worth settling first, cheaply, in the probe: is there a partial-\nfraction identity over the corners that makes the sum term-by-term, or does it\ngenuinely need all corners at once? Measure before formalising — that is what\nthe three corrections above cost.\n\n\n### THE REDUCTION — measured 2026-08-27, PR #5871\n\nThe open question this bean posed (\"is there a partial-fraction identity that\nmakes the sum term-by-term, or does it need all corners at once?\") is answered,\nand better than expected. Exact sympy, eleven shapes up to `(4,3,1,1)`.\n\n**(P) splits into TWO identities in `Q` alone.** The ratio is linear in `X`, and\nstructurally so: one box adds one cell, hence exactly one numerator factor\n`(1 − X·Q^c)`; everything else is hook lengths, which carry no `X`. So\n`R_r = K_r·(1 − X·Q^{c_r})` with `K_r` X-free, and matching coefficients gives\n\n    (P1)  Σ_r K_r            = 1/(1 − Q)\n    (P2)  Σ_r K_r · Q^{c_r}  = 1/(1 − Q)\n\nequivalently `Σ_r K_r·(1 − Q^{c_r}) = 0`.\n\n**The new box's hook is always 1**, at every addable corner including the new\nbottom row. Substituting that clears the only denominator outside the product,\nand both identities become:\n\n    (P1)   Σ_r  Q^{r}     · ∏_{h ∈ arm ∪ leg(r)} (1 − Q^h)/(1 − Q^{h+1})  =  1\n    (P2)   Σ_r  Q^{λ_r}   · ∏_{h ∈ arm ∪ leg(r)} (1 − Q^h)/(1 − Q^{h+1})  =  1\n\nSame product, two weightings — the **row index** and the **row length**, both\n`0` for the new bottom row — each summing to exactly `1`.\n\n**AIM THE LEAN PROOF AT THESE, not at (P).** One variable, no outer\ndenominator, right-hand side a literal `1`. (P) then follows by X-linearity,\nwhich is itself a short argument: the ratio has one X-bearing factor.\n\nNote the two are NOT obviously the same identity, and I have not tested whether\none implies the other (e.g. by conjugation `λ ↦ λ'`, which negates contents, or\nby `Q ↦ 1/Q`). That is the next cheap measurement, and it would halve the work\nagain if it lands. Measure it; do not assume it.\n\nStill true and still worth not re-deriving: the shift product itself does NOT\ncollapse — `(Q²+Q+1)/((Q+1)³(Q²+1))` at `(3,2,1), r=1`. The cancellation is\nacross the sum, never inside a summand.\n\n\n### AND (P2) IS (P1) AT THE CONJUGATE — the step is ONE identity\n\nThe \"next cheap measurement\" above landed. Transposing sends the corner in row\n`r` at `(r, λ_r)` to the corner in row `λ_r` at `(λ_r, r)`, so **row index** and\n**row length** swap; hook lengths are transposition-invariant\n(`h_λ(i,j) = h_{λ'}(j,i)`), so the product is unchanged. Hence\n`(P2)[λ] = (P1)[λ']`.\n\n**THE WHOLE PIERI STEP IS NOW ONE IDENTITY IN ONE VARIABLE:**\n\n    Σ_r  Q^{r} · ∏_{h ∈ arm ∪ leg(r)} (1 − Q^h)/(1 − Q^{h+1})  =  1\n\n(P2) follows by conjugation; (P) follows from the two by X-linearity. No outer\ndenominator, right-hand side a literal `1`.\n\n**PROVE THIS. Do not attack (P) directly.**\n\nEvidence caveat, and the probe enforces it: the self-conjugate shapes\n`(1)`, `(2,1)`, `(2,2)`, `(3,2,1)`, `(3,3,2)` satisfy fact 7 **trivially**\n(`λ' = λ`) and are not evidence. `main()` labels each shape and reports the\ninformative count — currently 6 of 11. Run it; do not quote a count.\n\n### What a Lean attack now needs\n\n1. `Partition.conjugate` already exists in `QPartitionCombinatorics`. Needed:\n   that it is an involution on the shapes in play, that it bijects addable\n   corners with addable corners, and that it preserves hook lengths\n   transposed. That is the conjugation half.\n2. The X-linearity half: `schurElement` at `μ = λ + □` has exactly one more\n   content factor than at `λ`. Should be short from `schurElement_eq_prod`\n   plus the row-factor cases already proved.\n3. The one identity itself. Still open, still the hard part — but now a\n   single-variable statement about a sum of products of `(1−Q^h)/(1−Q^{h+1})`\n   over the corners, equal to `1`.\n\nNothing above is proved in Lean yet. All of it is measured exact-symbolically.\n\n\n### MEASURED NEGATIVE — partial sums in row order do NOT telescope\n\nTested on `(2,1)`, `(3,1)`, `(3,2,1)`, `(4,2,1)`: form the tail sums\n`S_{≥k} = Σ_{corners in rows ≥ k} Q^r · P_r` and look for structure. There is\nnone. `S_{≥0} = 1` as it must, but every proper tail is an ugly rational\nfunction with no pattern — e.g. at `(4,2,1)`,\n\n    S_{≥2} = Q²·(Q¹¹ + 3Q¹⁰ + 5Q⁹ + 8Q⁸ + 10Q⁷ + 11Q⁶ + 11Q⁵ + 9Q⁴ + 7Q³\n              + 5Q² + 2Q + 1) / ((Q+1)(Q²+1)(Q⁴+Q³+Q²+Q+1)(Q⁶+…+1))\n\nand the denominators are not the natural product denominators either. **The\ncancellation is global across all corners, not sequential.** Consistent with\nthe earlier finding that no summand collapses on its own.\n\n**Scope (a), not (b):** this rules out *partial sums in row order* as a route,\nmeasured on four shapes. It is not a proved exclusion of every sequential or\nrecursive structure — I have no invariant forbidding those, and did not look\nfor one. Do not upgrade this to \"no induction exists\".\n\nWhat it does say: do not spend time looking for a telescoping in row order, and\ndo not expect a two-term recursion in the number of rows to fall out. A route\nthat works will have to move all corners at once — inclusion–exclusion over the\ncorner's hook, in the shape of the Greene–Nijenhuis–Wilf hook-walk argument,\nis the obvious candidate and is a research-scale build in Lean, not a brick.\n\n\n### (P) AND (F) ARE ONE STATEMENT — and the corpus already had q=1 (2026-08-27)\n\nPR #5876. Audit: `docs/audits/2026-08-27-pieri-and-branching-are-one-statement.md`.\n\n**Framing correction.** #5857 §4 and #5871 both said the telescope follows from\n**two** elementary statements, (P) and (F). It does not. (F) is the `q → 1`\nshadow of (P): each factor `(1−Q^h)/(1−Q^{h+1}) → h/(h+1)`, the update rule\ngives `∏_{c∈μ} h_μ = ∏_{c∈λ} h_λ · ∏ (h+1)/h`, and FRT turns that into\n`f_μ/f_λ = (n+1)·∏ h/(h+1)`. So the `q=1` identity holds **iff** (F) does.\nVerified by two independent routes on eleven shapes.\n\n**Corpus find — I built alongside existing work.** The topic grep I ran only\nafter the reductions landed turns up:\n\n- `numStandardYoungTableaux_mul_hookLengthProduct` — **FRT, sorry-free**,\n  `QOU/Mathlib/HookLengthFormula.lean:171`\n- `QOU/Mathlib/QHookProduct.lean` — a q-hook product on **Mathlib's\n  `YoungDiagram`** with the `q=1` specialisation proved, **sorry-free\n  throughout**\n\nThe Pieri tower here is a **parallel development on a bare `List ℕ`**. `sp09`\n(completed) already sizes the bridge: ~40 lines per-cell hook agreement,\n~120–150 for the SYT-count encoding bridge. **Not done, and not recommended\nnow** — recorded so the choice is deliberate. **Any further Pieri work must\ncheck `QOU/Mathlib/` first.**\n\n### Revised sizing — this is not a brick\n\nOnly the **q-deformation** is open; the `q=1` case is reachable from corpus\nmaterial plus the update rule already proved. But `sp09` records that (F) — the\n`q=1` case — was believed to need Greene–Nijenhuis–Wilf or\nNovelli–Pak–Stoyanovskii, and is \"multi-week, a plausible Mathlib contribution\nin its own right\". **The q-deformation is at least that hard.** Treat this as a\nmulti-week build needing owner sign-off on scope, not a next brick.\n\n### Hazard for the cyclotomic route\n\nCount poles and zeros **per root of unity**, not per exponent. At `(4,2,1) r=0`\nthe pole exponents are `{3,5,7}` and zeros `{1,4,6}`: the `(1−Q³)` pole dies\nagainst the `(1−Q⁶)` zero, both vanishing at a primitive cube root. Exponent\nmatching reports a spurious pole.\n\n\n## 2026-08-30 — the node-level identity is PROVED, and my sizing was wrong\n\nPR #6098. `QOU.Mathlib.sum_prod_qratio_corner`, sorry-free, axiom-clean, generic `[Field F]`:\n\n    Sum_{i in s} (prod_{j != i} (Q v_i - v_j)/(v_i - v_j)) * (Q-1)/(Q v_i - v_b) = 1   (v_b = 1)\n\nThat is (P1) after the coordinate change `b_i = q^{beta_i}`. It mentions no partition.\n\n### Three corrections to what this bean said on 2026-08-27\n\n1. **\"Multi-week\" was wrong, and wrong in an instructive direction.** I reasoned that\n   the q=1 case needs GNW/NPS and the q-deformation is \"at least that hard\". The\n   q-dependence lives entirely in the coefficients c_1..c_{|s|-1} of\n   `prod_{j != b}(Q X - v_j)`, and the Lagrange vanishing annihilates all of them; only\n   the Q-free c_0 survives. The q-statement is NO HARDER than its q=1 shadow.\n2. **GNW is already proved in this corpus** (`SYTHookGNW.gnwHookIdentity`, sorry-free),\n   so the premise of the estimate was false as well as the inference.\n3. **The Lagrange keystone existed and I nearly rebuilt it.**\n   `QOU/Mathlib/LagrangeCoeffSum.lean` landed on main while this branch sat idle three\n   days: sorry-free, generic-field, carrying `sum_eval_div_prod_eq_coeff` plus two\n   siblings of this very identity. Found only by re-running the corpus grep after the\n   gap. The proof here is that file's divX residue argument.\n\n### The substrate question is settled by measurement\n\nOption C (`QOU/MathlibExt/QPartitionCombinatorics.lean`, my own tower) is ruled out\nSTRUCTURALLY, not by preference: `abbrev Partition := List N` carries no\nweakly-decreasing invariant (`grep -c Sorted` = 0 across all three of my files), so the\nbeta-numbers need not be distinct and the Lagrange step is false as stated on that type.\nSeparately `qou-j7ln` (completed) proved my hook-update rule on YoungDiagram, cleaner\n(\"one `if`, not two cases\"). That tower is superseded.\n\nOption B (YoungDiagram) is the partition layer: q-hook product, addable corners, FRT,\nhook-under-addCell, all sorry-free. Option A (the sorted-list layer) is the beta home.\n\n### What remains — one bridge, which the corpus names itself\n\n`sum_eq_bracket_mul_of_qratio_scaling`'s docstring calls out its own open input: the\nq-analogue of Frame-Robinson-Thrall. Measured today over 13 shapes x 3 paddings,\nk-independent, sign-free and power-free:\n\n    prod_{c in lam} (1 - q^h(c)) = prod_i (q;q)_{beta_i} / prod_{j<l} (1 - q^{beta_j - beta_l})\n\nClassical shadow `prodHooks_mul_betaProdGap` already proved on the list layer, so this is\na q-deformation of an existing proof. NOT giving a schedule: the last one I gave was\nwrong by a large factor and I am not replacing it with a confident number the other way.\n\nProbe: `computations/pieri_corner_node_identity_probe.py` (6 facts, exact sympy).\nAudit: `docs/audits/2026-08-30-pieri-corner-identity-and-the-substrate-question.md`.\n\n\n## 2026-08-30 (later) — RETRACTION: the q-FRT bridge was never open\n\nMy entry above named the q-analogue of Frame-Robinson-Thrall as the one open piece. **It is proved,\nsorry-free, on main, and was before I wrote that.** Chain:\n\n  SYTHookFormulaBetaMonoid.rowHookProdF_mul_betaGapProdF   per-row FRT, ANY commutative monoid,\n                                                           arbitrary f : N -> M\n  SYTHookFormulaBetaProdMonoid.prodHooksF_mul_betaGapProdF whole-diagram assembly, same generality\n  SYTBetaGapVandermonde.prodHooksF_one_sub_pow_pair        the q-case, f n = 1 - Q^n\n\nMachine-checked: prodHooksF_one_sub_pow_pair is [propext, Classical.choice, Quot.sound], and all\nfive files in that chain have ZERO sorry tokens.\n\n### Why I got it wrong, and the pattern\n\nI trusted `LagrangeCoeffSum`'s docstring, which names the q-FRT identity as its own open input and\npoints at bean qou-j7ln. That docstring is stale -- qou-j7ln is completed and the identity landed\nafter it was written. AGENTS.md's rule that a source file's `## Status` note is not authoritative\napplies to docstrings verbatim; I suspended it for a file whose Lean I had just read closely. Same\nfailure mode as trusting a sibling's bean, one artifact type over.\n\nTHREE TIMES this session the corpus already held what I was about to build: sum_eval_div_prod_eq_coeff,\nthe hook-update rule (qou-j7ln), and the whole q-FRT chain. Common cause: my grep ran on TOPIC words\n(Pieri, telescope, Macdonald) while these files are named for their METHOD (SYTBetaGapVandermonde,\nLagrangeCoeffSum). None surfaces on a topic grep; all three surface on the SHAPE of the statement.\n\n### Landed this turn\n\n`QOU/Mathlib/QHookVandermonde.lean` (sorry-free, generic [CommRing R]): converts the pair-product\nform to a genuine Vandermonde in x_i = Q^{beta_i}, via the termwise\n    x_i - x_j = (-x_j)(1 - Q^{beta_i - beta_j})     (beta_j <= beta_i)\nThe monomial/sign correction is left as the product prod_{i<j}(-x_j), NOT evaluated to\n(-1)^C(k,2) Q^{sum_j j beta_j}: the evaluated form is where sign errors live and no consumer needs\nit, since it cancels on both sides of any ratio. Also corrects the stale LagrangeCoeffSum docstring\nand the two artifacts of mine that repeated the false claim.\n\n### What is actually left\n\nWIRING, not identity-proving: discharge the `hw` hypothesis of sum_eq_one_of_corner_ratio_scaling\nby feeding it the box-addition ratio, which is a quotient of two instances of\nprodHooksF_one_sub_pow_vandermonde. No schedule -- my last two estimates on this front were both\nwrong, in opposite directions.\n\n### Literature\n\nNot needed and not available. The library (544 docs) has no Macdonald and no symmetric-functions\ntext; `hdr` (Hecke algebras) has Schur elements but no hook products. Irrelevant anyway: a citation\ndoes not discharge a Lean goal, and the identity is proved in-corpus over a generality no textbook\nstates (arbitrary f over a commutative monoid). Lit would only serve paper attribution, and would\nneed ingesting first.\n\n\n## 2026-08-30 (later still) — CLOSED. The goal is proved, by the other route.\n\n`QOU.MathlibExt.MacdonaldTelescopeGeneralX.telescope_generalX` is the goal of this bean:\n\n    sum_{|nu|=n} f^nu * schurElement Q X0 nu.rowLens  =  ((1 - X0)/(1 - Q))^n\n\nfor ARBITRARY X0, over Q > 1 not a root of unity. VERIFIED axiom-clean this turn:\n[propext, Classical.choice, Quot.sound], no sorryAx.\n\nIt does NOT go through the Pieri step. It goes through the polynomial-identity route: both\nsides are eval X of polynomials of degree <= n; they agree at every X = Q^r by the proved\nprincipal specialisation; {Q^r} is infinite for Q > 1; Polynomial.eq_of_infinite_eval_eq.\n\nThe Pieri route is proved too, and separately:\n  SchurWeyl.sum_schurPrincipal_addCellOrSelf  : sum_a s_{mu + box at a} = [r]_Q * s_mu\n  SchurWeyl.sum_wenzlWeight_addCellOrSelf     : sum_a w_{mu + box at a} = w_mu\nboth axiom-clean, both assembled from sum_eq_bracket_mul_of_qratio_scaling with\nschurPrincipal_addCell_eq as the `hw` I twice named as the open remainder.\n\n## Why \"sorry-free\" was not enough, and the fix that made the check possible\n\ntelescope_generalX had ZERO sorry tokens and was NOT VERIFIABLE. Its import cone was RED on\nmain: QOU/Mass/QIntegerBarParity.lean:53 does `open QOU.Mass.QHookDimension (qIntPoly)` and\nthat namespace HAS NEVER EXISTED -- QHookDimension.lean declares `QOU.Mass` only. Measured\nacross history: the file was red on the day it landed (PR #5745), and QHookDimension has\nsince dropped its own `def qIntPoly` as well, breaking QIntegerCanonical:117 the same way.\n\nOne error blocked SIX modules: QIntegerCanonical, QPartitionCombinatorics, WenzlSchurElement,\nWenzlSchurElementBridge, WenzlJonesMarkovNormalisation, MacdonaldTelescopeGeneralX. Both\nconsumers now point at QOU.Mass.QHookDimensionBalanced.qIntPoly -- the identical geometric\n`sum_{i<n} q^i`, in a file both already imported. Cone: 104 modules, ok, 0 error, 0 blocked.\n\n`grep -c sorry` is a screen; the proof term is the verdict. Here the screen said 0 and the\nverdict could not be taken at all.\n\n## Six duplications in one session\n\nsum_eval_div_prod_eq_coeff; the hook-update rule (qou-j7ln); the whole q-FRT chain;\nbetaR_addCell (same name I chose, in QRatioBetaFactors); schurPrincipal_addCell_eq (the `hw`);\nand finally the telescope itself. My grep ran on TOPIC words -- Pieri, telescope, Macdonald --\nwhile these files are named for their METHOD: SYTBetaGapVandermonde, LagrangeCoeffSum,\nQRatioBetaFactors, VandermondeUpdateRatio, BranchingGenericity. Not one surfaces on a topic\ngrep. Grep the SHAPE of the statement, and grep it BEFORE writing, not after compiling.\n\n## What my two PRs are worth now\n\n#6098's sum_prod_qratio_corner and #6108's QHookVandermonde are a PARALLEL route, not the\ncritical path. They are new statements (nothing else sums the corner q-ratio to 1, and nothing\nelse converts the pair product to a genuine Vandermonde), and AGENTS.md explicitly permits\nmeasured research overlap. But they do not close anything this bean needed, and the bean's\ngoal was met before they were written.\n\n\n## 2026-08-30 — CORRECTION to my own entry above, and the measured answer\n\n**I claimed the `QOU.Mass.QHookDimension` namespace \"has never existed\" and that\nQIntegerBarParity \"was red on the day it landed\". BOTH WRONG.** At fed69b1c4d the file\ndeclared\n\n    namespace QOU.Mass\n    namespace QHookDimension\n\nso the namespace existed, NESTED. I grepped only `namespace QOU.Mass.QHookDimension` --\nthe fully-qualified spelling -- got 0, and read that as absence. One spelling of a\ntwo-spelling construct: the detector blind spot this corpus has a taxonomy for. The file\nbroke at 1646b5d6d3, which removed both the nested namespace and the def. A sibling\n(5479e2141a9) got this right while I was working and fixed the first consumer; my branch\nnow carries only the second (QIntegerCanonical:117) and defers to theirs on the first.\n\n## The measurement: 179\n\nWhole-corpus lean-direct on origin/main bf08fd156f9, keep-going so `error` and `blocked`\nseparate:\n\n    up-to-date 1718    ok 379    blocked 210    error 1\n\nONE error -- QOU.MathlibExt.QIntegerCanonical -- and ALL 210 blocked modules trace to it.\nSingle point of failure. Of those 210, **179 carry zero sorry tokens**: they read as\nsorry-free on main while `#print axioms` cannot run on any declaration in them. 31 carry\na sorry and are honestly marked.\n\nThe 179 include QOU.Torsion, QOU.ArchimedeanMassFormula, QOU.AlgebraicSubstrate, the whole\nQOU.Archimedean.PauliWitness family (20 isotope witnesses), and\nMacdonaldTelescopeGeneralX -- which carries telescope_generalX, this bean's goal, verified\naxiom-clean only after the cone was unblocked.\n\n**`grep -c sorry` is a screen; the proof term is the verdict.** A blocked cone makes the\nverdict unavailable while leaving the screen green, and nothing in the repo currently\ndistinguishes the two: lean-axiom-guard covers only its registry, and the sorry-count\naudits read files, not proof terms. That gap is a candidate bean, not a continuation of\nthis one."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-dsif/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-dsif</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>GAP: (P), the Pieri step of the Macdonald telescope — the induction over addable corners</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-27T05:35:38Z">2026-08-27 05:35 UTC</time></span>
+      <span>Updated <time datetime="2026-08-30T07:29:12Z">2026-08-30 07:29 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dsif--gap-p-the-pieri-step-of-the-macdonald-telescope-th.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-dsif--gap-p-the-pieri-step-of-the-macdonald-telescope-th.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-dsif</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-27T05:35:38Z">2026-08-27 05:35 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-08-30T07:29:12Z">2026-08-30 07:29 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Successor to <a href="../qou-6a7w/"><code>qou-6a7w</code></a>, which is completed (<a href="https://github.com/litlfred/qou/pull/5857">PR #5857</a> merged <a href="https://github.com/litlfred/qou/commit/6f4d0d2a3a"><code>6f4d0d2a3a</code></a>).
+Live on <a href="https://github.com/litlfred/qou/pull/5871">PR #5871</a>.</p>
+<h2>The goal</h2>
+<p><code>QOU.MathlibExt.MacdonaldTelescope.PieriStep Q X lam</code>, i.e.</p>
+<pre><code>Σ_{μ ∈ addableCorners λ}  s_μ(Q,X)  =  ((1 − X)/(1 − Q)) · s_λ(Q,X)
+</code></pre>
+<p>for general <code>λ</code>. Everything it needs to be <em>stated</em> exists; the induction is
+what is missing.</p>
+<h2>What is already in Lean (all on main or <a href="https://github.com/litlfred/qou/issues/5871">#5871</a>, all sorry-free)</h2>
+<ul>
+<li><code>hookLength_addBoxRow_of_ne_corner</code> — the per-cell update rule, every cell
+but the new box. The corner is excluded because its hook is <code>1</code> only under
+weak decrease, which the bare <code>List ℕ</code> carrier does not carry.</li>
+<li><code>schurElement_eq_prod</code> — <code>schurElement</code> as a product over rows, not a fold.
+Nothing cell-by-cell can be said about a fold.</li>
+<li>All three row-factor cases: <code>_row_below</code> (equal), <code>_same_row</code>
+(<code>List.range_succ</code> split), <code>_row_above</code> (+ <code>_short</code>) via product surgery at
+one interior index (<code>Finset.mul_prod_erase</code>), stated division-free.</li>
+<li><code>nLambda_addBoxRow</code> (<code>n(λ)+r</code>) and <code>nLambda_addBoxNewRow</code> (<code>n(λ)+ℓ(λ)</code>).</li>
+<li><code>addBoxNewRow</code> and its kit, plus <code>addBoxRow_at_length</code> recording that
+<code>addBoxRow</code> is a no-op out of range.</li>
+<li><code>addableCorners</code> with four <code>decide</code> checks, including the negative <code>(2,2)</code>.</li>
+<li><code>pieriStep_one</code> and <code>pieriStep_two_one</code> — (P) proved at two shapes and shown
+to be instances of the general proposition.</li>
+</ul>
+<h2>What is measured, and where</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/y_lambda_pieri_step_probe.py"><code>computations/y_lambda_pieri_step_probe.py</code></a> (exact sympy, no floats, no
+witness) establishes three things, each of which I had previously asserted
+wrongly from memory:</p>
+<ol>
+<li>(P) holds with <code>X</code> FREE at eight shapes, up to <code>(3,2,1)</code>.</li>
+<li>The per-shape ratio has a closed form and needs no collapse:
+<code>s_{λ+□(r)}/s_λ = Q^r · (1 − X·Q^{λ_r−r})/(1 − Q^{h_μ(r,λ_r)}) · ∏_{h ∈ arm ∪ leg} (1−Q^h)/(1−Q^{h+1})</code>.</li>
+<li><strong>The shift product does NOT collapse</strong> — <code>(Q²+Q+1)/((Q+1)³(Q²+1))</code> at
+<code>(3,2,1), r=1</code>. Genuine rational function. What telescopes is the SUM over
+corners, never the summand. Do not go looking for a hook-walk collapse in
+the summand; there isn't one, and I wasted a turn claiming there was.</li>
+</ol>
+<h2>What the induction actually has to do</h2>
+<p>Sum the per-shape ratio over the corners and get <code>(1−X)/(1−Q)</code>. Every summand
+is a different rational function; the cancellation is across them. Note the
+denominators <code>1 − Q^h</code> may vanish, so the division-free discipline used
+throughout should carry into the sum rather than being dropped for
+convenience.</p>
+<p>Open question worth settling first, cheaply, in the probe: is there a partial-
+fraction identity over the corners that makes the sum term-by-term, or does it
+genuinely need all corners at once? Measure before formalising — that is what
+the three corrections above cost.</p>
+<h3>THE REDUCTION — measured 2026-08-27, <a href="https://github.com/litlfred/qou/pull/5871">PR #5871</a></h3>
+<p>The open question this bean posed ("is there a partial-fraction identity that
+makes the sum term-by-term, or does it need all corners at once?") is answered,
+and better than expected. Exact sympy, eleven shapes up to <code>(4,3,1,1)</code>.</p>
+<p><strong>(P) splits into TWO identities in <code>Q</code> alone.</strong> The ratio is linear in <code>X</code>, and
+structurally so: one box adds one cell, hence exactly one numerator factor
+<code>(1 − X·Q^c)</code>; everything else is hook lengths, which carry no <code>X</code>. So
+<code>R_r = K_r·(1 − X·Q^{c_r})</code> with <code>K_r</code> X-free, and matching coefficients gives</p>
+<pre><code>(P1)  Σ_r K_r            = 1/(1 − Q)
+(P2)  Σ_r K_r · Q^{c_r}  = 1/(1 − Q)
+</code></pre>
+<p>equivalently <code>Σ_r K_r·(1 − Q^{c_r}) = 0</code>.</p>
+<p><strong>The new box's hook is always 1</strong>, at every addable corner including the new
+bottom row. Substituting that clears the only denominator outside the product,
+and both identities become:</p>
+<pre><code>(P1)   Σ_r  Q^{r}     · ∏_{h ∈ arm ∪ leg(r)} (1 − Q^h)/(1 − Q^{h+1})  =  1
+(P2)   Σ_r  Q^{λ_r}   · ∏_{h ∈ arm ∪ leg(r)} (1 − Q^h)/(1 − Q^{h+1})  =  1
+</code></pre>
+<p>Same product, two weightings — the <strong>row index</strong> and the <strong>row length</strong>, both
+<code>0</code> for the new bottom row — each summing to exactly <code>1</code>.</p>
+<p><strong>AIM THE LEAN PROOF AT THESE, not at (P).</strong> One variable, no outer
+denominator, right-hand side a literal <code>1</code>. (P) then follows by X-linearity,
+which is itself a short argument: the ratio has one X-bearing factor.</p>
+<p>Note the two are NOT obviously the same identity, and I have not tested whether
+one implies the other (e.g. by conjugation <code>λ ↦ λ'</code>, which negates contents, or
+by <code>Q ↦ 1/Q</code>). That is the next cheap measurement, and it would halve the work
+again if it lands. Measure it; do not assume it.</p>
+<p>Still true and still worth not re-deriving: the shift product itself does NOT
+collapse — <code>(Q²+Q+1)/((Q+1)³(Q²+1))</code> at <code>(3,2,1), r=1</code>. The cancellation is
+across the sum, never inside a summand.</p>
+<h3>AND (P2) IS (P1) AT THE CONJUGATE — the step is ONE identity</h3>
+<p>The "next cheap measurement" above landed. Transposing sends the corner in row
+<code>r</code> at <code>(r, λ_r)</code> to the corner in row <code>λ_r</code> at <code>(λ_r, r)</code>, so <strong>row index</strong> and
+<strong>row length</strong> swap; hook lengths are transposition-invariant
+(<code>h_λ(i,j) = h_{λ'}(j,i)</code>), so the product is unchanged. Hence
+<code>(P2)[λ] = (P1)[λ']</code>.</p>
+<p><strong>THE WHOLE PIERI STEP IS NOW ONE IDENTITY IN ONE VARIABLE:</strong></p>
+<pre><code>Σ_r  Q^{r} · ∏_{h ∈ arm ∪ leg(r)} (1 − Q^h)/(1 − Q^{h+1})  =  1
+</code></pre>
+<p>(P2) follows by conjugation; (P) follows from the two by X-linearity. No outer
+denominator, right-hand side a literal <code>1</code>.</p>
+<p><strong>PROVE THIS. Do not attack (P) directly.</strong></p>
+<p>Evidence caveat, and the probe enforces it: the self-conjugate shapes
+<code>(1)</code>, <code>(2,1)</code>, <code>(2,2)</code>, <code>(3,2,1)</code>, <code>(3,3,2)</code> satisfy fact 7 <strong>trivially</strong>
+(<code>λ' = λ</code>) and are not evidence. <code>main()</code> labels each shape and reports the
+informative count — currently 6 of 11. Run it; do not quote a count.</p>
+<h3>What a Lean attack now needs</h3>
+<ol>
+<li><code>Partition.conjugate</code> already exists in <code>QPartitionCombinatorics</code>. Needed:
+that it is an involution on the shapes in play, that it bijects addable
+corners with addable corners, and that it preserves hook lengths
+transposed. That is the conjugation half.</li>
+<li>The X-linearity half: <code>schurElement</code> at <code>μ = λ + □</code> has exactly one more
+content factor than at <code>λ</code>. Should be short from <code>schurElement_eq_prod</code>
+plus the row-factor cases already proved.</li>
+<li>The one identity itself. Still open, still the hard part — but now a
+single-variable statement about a sum of products of <code>(1−Q^h)/(1−Q^{h+1})</code>
+over the corners, equal to <code>1</code>.</li>
+</ol>
+<p>Nothing above is proved in Lean yet. All of it is measured exact-symbolically.</p>
+<h3>MEASURED NEGATIVE — partial sums in row order do NOT telescope</h3>
+<p>Tested on <code>(2,1)</code>, <code>(3,1)</code>, <code>(3,2,1)</code>, <code>(4,2,1)</code>: form the tail sums
+<code>S_{≥k} = Σ_{corners in rows ≥ k} Q^r · P_r</code> and look for structure. There is
+none. <code>S_{≥0} = 1</code> as it must, but every proper tail is an ugly rational
+function with no pattern — e.g. at <code>(4,2,1)</code>,</p>
+<pre><code>S_{≥2} = Q²·(Q¹¹ + 3Q¹⁰ + 5Q⁹ + 8Q⁸ + 10Q⁷ + 11Q⁶ + 11Q⁵ + 9Q⁴ + 7Q³
+          + 5Q² + 2Q + 1) / ((Q+1)(Q²+1)(Q⁴+Q³+Q²+Q+1)(Q⁶+…+1))
+</code></pre>
+<p>and the denominators are not the natural product denominators either. <strong>The
+cancellation is global across all corners, not sequential.</strong> Consistent with
+the earlier finding that no summand collapses on its own.</p>
+<p><strong>Scope (a), not (b):</strong> this rules out <em>partial sums in row order</em> as a route,
+measured on four shapes. It is not a proved exclusion of every sequential or
+recursive structure — I have no invariant forbidding those, and did not look
+for one. Do not upgrade this to "no induction exists".</p>
+<p>What it does say: do not spend time looking for a telescoping in row order, and
+do not expect a two-term recursion in the number of rows to fall out. A route
+that works will have to move all corners at once — inclusion–exclusion over the
+corner's hook, in the shape of the Greene–Nijenhuis–Wilf hook-walk argument,
+is the obvious candidate and is a research-scale build in Lean, not a brick.</p>
+<h3>(P) AND (F) ARE ONE STATEMENT — and the corpus already had q=1 (2026-08-27)</h3>
+<p><a href="https://github.com/litlfred/qou/pull/5876">PR #5876</a>. Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-27-pieri-and-branching-are-one-statement.md"><code>docs/audits/2026-08-27-pieri-and-branching-are-one-statement.md</code></a>.</p>
+<p><strong>Framing correction.</strong> <a href="https://github.com/litlfred/qou/issues/5857">#5857</a> §4 and <a href="https://github.com/litlfred/qou/issues/5871">#5871</a> both said the telescope follows from
+<strong>two</strong> elementary statements, (P) and (F). It does not. (F) is the <code>q → 1</code>
+shadow of (P): each factor <code>(1−Q^h)/(1−Q^{h+1}) → h/(h+1)</code>, the update rule
+gives <code>∏_{c∈μ} h_μ = ∏_{c∈λ} h_λ · ∏ (h+1)/h</code>, and FRT turns that into
+<code>f_μ/f_λ = (n+1)·∏ h/(h+1)</code>. So the <code>q=1</code> identity holds <strong>iff</strong> (F) does.
+Verified by two independent routes on eleven shapes.</p>
+<p><strong>Corpus find — I built alongside existing work.</strong> The topic grep I ran only
+after the reductions landed turns up:</p>
+<ul>
+<li><code>numStandardYoungTableaux_mul_hookLengthProduct</code> — <strong>FRT, sorry-free</strong>,
+<code>QOU/Mathlib/HookLengthFormula.lean:171</code></li>
+<li><code>QOU/Mathlib/QHookProduct.lean</code> — a q-hook product on <strong>Mathlib's
+<code>YoungDiagram</code></strong> with the <code>q=1</code> specialisation proved, <strong>sorry-free
+throughout</strong></li>
+</ul>
+<p>The Pieri tower here is a <strong>parallel development on a bare <code>List ℕ</code></strong>. <a href="../sp09/"><code>sp09</code></a>
+(completed) already sizes the bridge: ~40 lines per-cell hook agreement,
+~120–150 for the SYT-count encoding bridge. <strong>Not done, and not recommended
+now</strong> — recorded so the choice is deliberate. <strong>Any further Pieri work must
+check <code>QOU/Mathlib/</code> first.</strong></p>
+<h3>Revised sizing — this is not a brick</h3>
+<p>Only the <strong>q-deformation</strong> is open; the <code>q=1</code> case is reachable from corpus
+material plus the update rule already proved. But <a href="../sp09/"><code>sp09</code></a> records that (F) — the
+<code>q=1</code> case — was believed to need Greene–Nijenhuis–Wilf or
+Novelli–Pak–Stoyanovskii, and is "multi-week, a plausible Mathlib contribution
+in its own right". <strong>The q-deformation is at least that hard.</strong> Treat this as a
+multi-week build needing owner sign-off on scope, not a next brick.</p>
+<h3>Hazard for the cyclotomic route</h3>
+<p>Count poles and zeros <strong>per root of unity</strong>, not per exponent. At <code>(4,2,1) r=0</code>
+the pole exponents are <code>{3,5,7}</code> and zeros <code>{1,4,6}</code>: the <code>(1−Q³)</code> pole dies
+against the <code>(1−Q⁶)</code> zero, both vanishing at a primitive cube root. Exponent
+matching reports a spurious pole.</p>
+<h2>2026-08-30 — the node-level identity is PROVED, and my sizing was wrong</h2>
+<p><a href="https://github.com/litlfred/qou/pull/6098">PR #6098</a>. <code>QOU.Mathlib.sum_prod_qratio_corner</code>, sorry-free, axiom-clean, generic <code>[Field F]</code>:</p>
+<pre><code>Sum_{i in s} (prod_{j != i} (Q v_i - v_j)/(v_i - v_j)) * (Q-1)/(Q v_i - v_b) = 1   (v_b = 1)
+</code></pre>
+<p>That is (P1) after the coordinate change <code>b_i = q^{beta_i}</code>. It mentions no partition.</p>
+<h3>Three corrections to what this bean said on 2026-08-27</h3>
+<ol>
+<li><strong>"Multi-week" was wrong, and wrong in an instructive direction.</strong> I reasoned that
+the q=1 case needs GNW/NPS and the q-deformation is "at least that hard". The
+q-dependence lives entirely in the coefficients c_1..c_{|s|-1} of
+<code>prod_{j != b}(Q X - v_j)</code>, and the Lagrange vanishing annihilates all of them; only
+the Q-free c_0 survives. The q-statement is NO HARDER than its q=1 shadow.</li>
+<li><strong>GNW is already proved in this corpus</strong> (<code>SYTHookGNW.gnwHookIdentity</code>, sorry-free),
+so the premise of the estimate was false as well as the inference.</li>
+<li><strong>The Lagrange keystone existed and I nearly rebuilt it.</strong>
+<code>QOU/Mathlib/LagrangeCoeffSum.lean</code> landed on main while this branch sat idle three
+days: sorry-free, generic-field, carrying <code>sum_eval_div_prod_eq_coeff</code> plus two
+siblings of this very identity. Found only by re-running the corpus grep after the
+gap. The proof here is that file's divX residue argument.</li>
+</ol>
+<h3>The substrate question is settled by measurement</h3>
+<p>Option C (<code>QOU/MathlibExt/QPartitionCombinatorics.lean</code>, my own tower) is ruled out
+STRUCTURALLY, not by preference: <code>abbrev Partition := List N</code> carries no
+weakly-decreasing invariant (<code>grep -c Sorted</code> = 0 across all three of my files), so the
+beta-numbers need not be distinct and the Lagrange step is false as stated on that type.
+Separately <a href="../qou-j7ln/"><code>qou-j7ln</code></a> (completed) proved my hook-update rule on YoungDiagram, cleaner
+("one <code>if</code>, not two cases"). That tower is superseded.</p>
+<p>Option B (YoungDiagram) is the partition layer: q-hook product, addable corners, FRT,
+hook-under-addCell, all sorry-free. Option A (the sorted-list layer) is the beta home.</p>
+<h3>What remains — one bridge, which the corpus names itself</h3>
+<p><code>sum_eq_bracket_mul_of_qratio_scaling</code>'s docstring calls out its own open input: the
+q-analogue of Frame-Robinson-Thrall. Measured today over 13 shapes x 3 paddings,
+k-independent, sign-free and power-free:</p>
+<pre><code>prod_{c in lam} (1 - q^h(c)) = prod_i (q;q)_{beta_i} / prod_{j&#x3C;l} (1 - q^{beta_j - beta_l})
+</code></pre>
+<p>Classical shadow <code>prodHooks_mul_betaProdGap</code> already proved on the list layer, so this is
+a q-deformation of an existing proof. NOT giving a schedule: the last one I gave was
+wrong by a large factor and I am not replacing it with a confident number the other way.</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/pieri_corner_node_identity_probe.py"><code>computations/pieri_corner_node_identity_probe.py</code></a> (6 facts, exact sympy).
+Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-pieri-corner-identity-and-the-substrate-question.md"><code>docs/audits/2026-08-30-pieri-corner-identity-and-the-substrate-question.md</code></a>.</p>
+<h2>2026-08-30 (later) — RETRACTION: the q-FRT bridge was never open</h2>
+<p>My entry above named the q-analogue of Frame-Robinson-Thrall as the one open piece. <strong>It is proved,
+sorry-free, on main, and was before I wrote that.</strong> Chain:</p>
+<p>SYTHookFormulaBetaMonoid.rowHookProdF_mul_betaGapProdF   per-row FRT, ANY commutative monoid,
+arbitrary f : N -> M
+SYTHookFormulaBetaProdMonoid.prodHooksF_mul_betaGapProdF whole-diagram assembly, same generality
+SYTBetaGapVandermonde.prodHooksF_one_sub_pow_pair        the q-case, f n = 1 - Q^n</p>
+<p>Machine-checked: prodHooksF_one_sub_pow_pair is [propext, Classical.choice, Quot.sound], and all
+five files in that chain have ZERO sorry tokens.</p>
+<h3>Why I got it wrong, and the pattern</h3>
+<p>I trusted <code>LagrangeCoeffSum</code>'s docstring, which names the q-FRT identity as its own open input and
+points at bean <a href="../qou-j7ln/">qou-j7ln</a>. That docstring is stale -- <a href="../qou-j7ln/">qou-j7ln</a> is completed and the identity landed
+after it was written. AGENTS.md's rule that a source file's <code>## Status</code> note is not authoritative
+applies to docstrings verbatim; I suspended it for a file whose Lean I had just read closely. Same
+failure mode as trusting a sibling's bean, one artifact type over.</p>
+<p>THREE TIMES this session the corpus already held what I was about to build: sum_eval_div_prod_eq_coeff,
+the hook-update rule (<a href="../qou-j7ln/">qou-j7ln</a>), and the whole q-FRT chain. Common cause: my grep ran on TOPIC words
+(Pieri, telescope, Macdonald) while these files are named for their METHOD (SYTBetaGapVandermonde,
+LagrangeCoeffSum). None surfaces on a topic grep; all three surface on the SHAPE of the statement.</p>
+<h3>Landed this turn</h3>
+<p><code>QOU/Mathlib/QHookVandermonde.lean</code> (sorry-free, generic [CommRing R]): converts the pair-product
+form to a genuine Vandermonde in x_i = Q^{beta_i}, via the termwise
+x_i - x_j = (-x_j)(1 - Q^{beta_i - beta_j})     (beta_j &#x3C;= beta_i)
+The monomial/sign correction is left as the product prod_{i&#x3C;j}(-x_j), NOT evaluated to
+(-1)^C(k,2) Q^{sum_j j beta_j}: the evaluated form is where sign errors live and no consumer needs
+it, since it cancels on both sides of any ratio. Also corrects the stale LagrangeCoeffSum docstring
+and the two artifacts of mine that repeated the false claim.</p>
+<h3>What is actually left</h3>
+<p>WIRING, not identity-proving: discharge the <code>hw</code> hypothesis of sum_eq_one_of_corner_ratio_scaling
+by feeding it the box-addition ratio, which is a quotient of two instances of
+prodHooksF_one_sub_pow_vandermonde. No schedule -- my last two estimates on this front were both
+wrong, in opposite directions.</p>
+<h3>Literature</h3>
+<p>Not needed and not available. The library (544 docs) has no Macdonald and no symmetric-functions
+text; <code>hdr</code> (Hecke algebras) has Schur elements but no hook products. Irrelevant anyway: a citation
+does not discharge a Lean goal, and the identity is proved in-corpus over a generality no textbook
+states (arbitrary f over a commutative monoid). Lit would only serve paper attribution, and would
+need ingesting first.</p>
+<h2>2026-08-30 (later still) — CLOSED. The goal is proved, by the other route.</h2>
+<p><code>QOU.MathlibExt.MacdonaldTelescopeGeneralX.telescope_generalX</code> is the goal of this bean:</p>
+<pre><code>sum_{|nu|=n} f^nu * schurElement Q X0 nu.rowLens  =  ((1 - X0)/(1 - Q))^n
+</code></pre>
+<p>for ARBITRARY X0, over Q > 1 not a root of unity. VERIFIED axiom-clean this turn:
+[propext, Classical.choice, Quot.sound], no sorryAx.</p>
+<p>It does NOT go through the Pieri step. It goes through the polynomial-identity route: both
+sides are eval X of polynomials of degree &#x3C;= n; they agree at every X = Q^r by the proved
+principal specialisation; {Q^r} is infinite for Q > 1; Polynomial.eq_of_infinite_eval_eq.</p>
+<p>The Pieri route is proved too, and separately:
+SchurWeyl.sum_schurPrincipal_addCellOrSelf  : sum_a s_{mu + box at a} = [r]<em>Q * s_mu
+SchurWeyl.sum_wenzlWeight_addCellOrSelf     : sum_a w</em>{mu + box at a} = w_mu
+both axiom-clean, both assembled from sum_eq_bracket_mul_of_qratio_scaling with
+schurPrincipal_addCell_eq as the <code>hw</code> I twice named as the open remainder.</p>
+<h2>Why "sorry-free" was not enough, and the fix that made the check possible</h2>
+<p>telescope_generalX had ZERO sorry tokens and was NOT VERIFIABLE. Its import cone was RED on
+main: QOU/Mass/QIntegerBarParity.lean:53 does <code>open QOU.Mass.QHookDimension (qIntPoly)</code> and
+that namespace HAS NEVER EXISTED -- QHookDimension.lean declares <code>QOU.Mass</code> only. Measured
+across history: the file was red on the day it landed (<a href="https://github.com/litlfred/qou/pull/5745">PR #5745</a>), and QHookDimension has
+since dropped its own <code>def qIntPoly</code> as well, breaking QIntegerCanonical:117 the same way.</p>
+<p>One error blocked SIX modules: QIntegerCanonical, QPartitionCombinatorics, WenzlSchurElement,
+WenzlSchurElementBridge, WenzlJonesMarkovNormalisation, MacdonaldTelescopeGeneralX. Both
+consumers now point at QOU.Mass.QHookDimensionBalanced.qIntPoly -- the identical geometric
+<code>sum_{i&#x3C;n} q^i</code>, in a file both already imported. Cone: 104 modules, ok, 0 error, 0 blocked.</p>
+<p><code>grep -c sorry</code> is a screen; the proof term is the verdict. Here the screen said 0 and the
+verdict could not be taken at all.</p>
+<h2>Six duplications in one session</h2>
+<p>sum_eval_div_prod_eq_coeff; the hook-update rule (<a href="../qou-j7ln/">qou-j7ln</a>); the whole q-FRT chain;
+betaR_addCell (same name I chose, in QRatioBetaFactors); schurPrincipal_addCell_eq (the <code>hw</code>);
+and finally the telescope itself. My grep ran on TOPIC words -- Pieri, telescope, Macdonald --
+while these files are named for their METHOD: SYTBetaGapVandermonde, LagrangeCoeffSum,
+QRatioBetaFactors, VandermondeUpdateRatio, BranchingGenericity. Not one surfaces on a topic
+grep. Grep the SHAPE of the statement, and grep it BEFORE writing, not after compiling.</p>
+<h2>What my two PRs are worth now</h2>
+<p><a href="https://github.com/litlfred/qou/issues/6098">#6098</a>'s sum_prod_qratio_corner and <a href="https://github.com/litlfred/qou/issues/6108">#6108</a>'s QHookVandermonde are a PARALLEL route, not the
+critical path. They are new statements (nothing else sums the corner q-ratio to 1, and nothing
+else converts the pair product to a genuine Vandermonde), and AGENTS.md explicitly permits
+measured research overlap. But they do not close anything this bean needed, and the bean's
+goal was met before they were written.</p>
+<h2>2026-08-30 — CORRECTION to my own entry above, and the measured answer</h2>
+<p><strong>I claimed the <code>QOU.Mass.QHookDimension</code> namespace "has never existed" and that
+QIntegerBarParity "was red on the day it landed". BOTH WRONG.</strong> At fed69b1c4d the file
+declared</p>
+<pre><code>namespace QOU.Mass
+namespace QHookDimension
+</code></pre>
+<p>so the namespace existed, NESTED. I grepped only <code>namespace QOU.Mass.QHookDimension</code> --
+the fully-qualified spelling -- got 0, and read that as absence. One spelling of a
+two-spelling construct: the detector blind spot this corpus has a taxonomy for. The file
+broke at 1646b5d6d3, which removed both the nested namespace and the def. A sibling
+(5479e2141a9) got this right while I was working and fixed the first consumer; my branch
+now carries only the second (QIntegerCanonical:117) and defers to theirs on the first.</p>
+<h2>The measurement: 179</h2>
+<p>Whole-corpus lean-direct on origin/main bf08fd156f9, keep-going so <code>error</code> and <code>blocked</code>
+separate:</p>
+<pre><code>up-to-date 1718    ok 379    blocked 210    error 1
+</code></pre>
+<p>ONE error -- QOU.MathlibExt.QIntegerCanonical -- and ALL 210 blocked modules trace to it.
+Single point of failure. Of those 210, <strong>179 carry zero sorry tokens</strong>: they read as
+sorry-free on main while <code>#print axioms</code> cannot run on any declaration in them. 31 carry
+a sorry and are honestly marked.</p>
+<p>The 179 include QOU.Torsion, QOU.ArchimedeanMassFormula, QOU.AlgebraicSubstrate, the whole
+QOU.Archimedean.PauliWitness family (20 isotope witnesses), and
+MacdonaldTelescopeGeneralX -- which carries telescope_generalX, this bean's goal, verified
+axiom-clean only after the cone was unblocked.</p>
+<p><strong><code>grep -c sorry</code> is a screen; the proof term is the verdict.</strong> A blocked cone makes the
+verdict unavailable while leaving the screen green, and nothing in the repo currently
+distinguishes the two: lean-axiom-guard covers only its registry, and the sorry-count
+audits read files, not proof terms. That gap is a candidate bean, not a continuation of
+this one.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

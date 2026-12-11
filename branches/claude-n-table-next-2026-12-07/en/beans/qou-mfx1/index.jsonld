@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mfx1",
+  "dcterms:title": "Fix the mass formula",
+  "schema:additionalType": "milestone",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:critical",
+  "dcterms:created": "2026-11-30T12:45:00Z",
+  "dcterms:modified": "2026-11-30T12:45:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mfx1--milestone-fix-the-mass-formula.md"
+  },
+  "dcterms:description": "Owner, 2026-11-30, verbatim: \"make this an epic under a miletone - to fix mass formulat.\"\n\nGoal: replace the M_tower formula (prop:mass-endomorphism-tower) with one derived from def:mass-identity (the categorical Markov tower, the Frobenius pairing and the Wedderburn blocks), with every exponential and polylog accounted for, and satisfying the owner's rulings: Markov-move invariance; connectedness; no fitting except CAL-1/2/3.\n\nEpics:\n- qou-mtwr: probes P1–P3, A1–A5 and Track B (the M_tower research swarm).\n- qou-mfx2: the def → polylog derivation (links 1–4, sign of Σf(R_k), conjugation invariance)."
+}

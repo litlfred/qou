@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:polynomial-bar-involution</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-polynomial-bar-involution",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:polynomial-bar-involution",
+  "kind": "proof",
+  "title": "Proof of Polynomial bar-involution on $R[X]$ via $X \\mapsto -X$ with bar-symmetric subring $R[X^2]$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-polynomial-bar-involution"
+  ],
+  "text": "polynomial-bar-involution-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-polynomial-bar-involution/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:polynomial-bar-involution</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-polynomial-bar-involution</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:polynomial-bar-involution">en/quantum-observable-universe/#prf:polynomial-bar-involution</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Polynomial bar-involution on <code class="language-math math-inline">R[X]</code> via <code class="language-math math-inline">X \mapsto -X</code> with bar-symmetric subring <code class="language-math math-inline">R[X^2]</code>.</strong> By definition <code class="language-math math-inline">\overline p := p(-X)</code>; for <code class="language-math math-inline">p = X</code> this gives <code class="language-math math-inline">\overline X = -X</code>. <code class="language-math math-inline">\square</code></p>
+<p><strong>Proposition.</strong> <code class="language-math math-inline">\overline{-X} = X</code>.
+<em>Proof.</em> Substituting <code class="language-math math-inline">-X</code> for <code class="language-math math-inline">X</code> in <code class="language-math math-inline">-X</code> gives <code class="language-math math-inline">-(-X) = X</code>. <code class="language-math math-inline">\square</code></p>
+<p><strong>Proposition.</strong> <code class="language-math math-inline">\overline{c} = c</code> for every constant <code class="language-math math-inline">c \in R</code>.
+<em>Proof.</em> Substitution does not affect constants. <code class="language-math math-inline">\square</code></p>
+<p><strong>Proposition.</strong> <code class="language-math math-inline">\overline{p+q} = \overline p + \overline q</code>.
+<em>Proof.</em> Substitution distributes over addition: <code class="language-math math-inline">(p+q)(r) = p(r) + q(r)</code>. <code class="language-math math-inline">\square</code></p>
+<p><strong>Proposition.</strong> <code class="language-math math-inline">\overline{p \cdot q} = \overline p \cdot \overline q</code>.
+<em>Proof.</em> Substitution distributes over multiplication: <code class="language-math math-inline">(p q)(r) = p(r) \cdot q(r)</code>. <code class="language-math math-inline">\square</code></p>
+<p><strong>Proposition.</strong> <code class="language-math math-inline">\overline 1 = 1</code> and <code class="language-math math-inline">\overline 0 = 0</code>.
+<em>Proof.</em> The constants <code class="language-math math-inline">1</code> and <code class="language-math math-inline">0</code> are unchanged by substitution. <code class="language-math math-inline">\square</code></p>
+<p><strong>Proposition.</strong> <code class="language-math math-inline">\overline{\overline p} = p</code>.
+<em>Proof.</em> <code class="language-math math-inline">\overline{\overline p} = p\bigl(-(-X)\bigr) = p(X) = p</code>, since substituting <code class="language-math math-inline">-X</code> twice amounts to substituting <code class="language-math math-inline">-(-X) = X</code>. <code class="language-math math-inline">\square</code></p>
+<h3>Power identities</h3>
+<p><strong>Proposition.</strong> <code class="language-math math-inline">\overline{X^2} = X^2</code>.
+<em>Proof.</em> <code class="language-math math-inline">X^2 = X \cdot X</code>, so <code class="language-math math-inline">\overline{X^2} = \overline X \cdot \overline X = (-X)(-X) = X^2</code>. <code class="language-math math-inline">\square</code></p>
+<p><strong>Proposition.</strong> <code class="language-math math-inline">\overline{X^n} = (-1)^n \cdot X^n</code>.
+<em>Proof.</em> Induction on <code class="language-math math-inline">n</code>. Base (<code class="language-math math-inline">n=0</code>): <code class="language-math math-inline">\overline 1 = 1</code>. Step: <code class="language-math math-inline">\overline{X^{k+1}} = \overline{X \cdot X^k} = (-X) \cdot (-1)^k X^k = (-1)^{k+1} X^{k+1}</code>. <code class="language-math math-inline">\square</code></p>
+<p><strong>Proposition.</strong> <code class="language-math math-inline">\overline{X^{2n}} = X^{2n}</code>.
+<em>Proof.</em> From the power identity <code class="language-math math-inline">\overline{X^n} = (-1)^n X^n</code>: coefficient is <code class="language-math math-inline">(-1)^{2n} = ((-1)^2)^n = 1</code>. <code class="language-math math-inline">\square</code></p>
+<p><strong>Proposition.</strong> <code class="language-math math-inline">\overline{X^{2n+1}} = -X^{2n+1}</code>.
+<em>Proof.</em> From the power identity <code class="language-math math-inline">\overline{X^n} = (-1)^n X^n</code>: coefficient is <code class="language-math math-inline">(-1)^{2n+1} = -1</code>. <code class="language-math math-inline">\square</code></p>
+<h3>Scalar identities</h3>
+<p><strong>Proposition.</strong> Every natural-number scalar is bar-fixed in <code class="language-math math-inline">R[X]</code>.
+<em>Proof.</em> Induction on <code class="language-math math-inline">n</code>. Base: <code class="language-math math-inline">\overline 0 = 0</code>. Step: <code class="language-math math-inline">\overline{k+1} = \overline k + \overline 1 = k + 1</code>. <code class="language-math math-inline">\square</code></p>
+<p><strong>Proposition.</strong> <code class="language-math math-inline">\overline{p - q} = \overline p - \overline q</code>.
+<em>Proof.</em> <code class="language-math math-inline">p - q = p + (-1) \cdot q</code>; bar commutes with <code class="language-math math-inline">+</code> and <code class="language-math math-inline">\cdot</code>, and <code class="language-math math-inline">\overline{-1} = -1</code> (substitution commutes with negation and fixes <code class="language-math math-inline">1</code>). <code class="language-math math-inline">\square</code></p>
+<p><strong>Proposition.</strong> <code class="language-math math-inline">\overline{-p} = -\overline p</code>.
+<em>Proof.</em> Take <code class="language-math math-inline">p = 0</code> in the subtraction identity: <code class="language-math math-inline">\overline{-q} = \overline{0 - q} = 0 - \overline q = -\overline q</code>. <code class="language-math math-inline">\square</code></p>
+<h3>Concrete bar-symmetric polynomials</h3>
+<p><strong>Proposition.</strong> <code class="language-math math-inline">\overline{4 + X^2} = 4 + X^2</code>.
+<em>Proof.</em> <code class="language-math math-inline">\overline 4 = 4</code> since natural-number scalars are bar-fixed; <code class="language-math math-inline">\overline{X^2} = X^2</code>; combine by additivity. <code class="language-math math-inline">\square</code></p>
+<p><strong>Proposition.</strong> The polynomial <code class="language-math math-inline">c_5^{[6]}(X) := -\tfrac{5}{4} - \tfrac{X^2}{16} + \tfrac{X^4}{64} - \tfrac{X^6}{256}</code> is bar-symmetric.
+<em>Proof.</em> Every term has the form <code class="language-math math-inline">c \cdot X^{2k}</code> with <code class="language-math math-inline">c \in \mathbb{R}</code> and <code class="language-math math-inline">k \in \{0,1,2,3\}</code>. Constants are bar-fixed; even powers are bar-fixed. Sum and difference of bar-symmetric is bar-symmetric. <code class="language-math math-inline">\square</code></p>
+<p><strong>Proposition.</strong> <code class="language-math math-inline">\cos^{[6]}(X) := 1 - X^2/2 + X^4/24 - X^6/720</code> and <code class="language-math math-inline">\cosh^{[6]}(X) := 1 + X^2/2 + X^4/24 + X^6/720</code> are bar-symmetric.
+<em>Proof.</em> Same structure as the previous proposition for <code class="language-math math-inline">c_5^{[6]}</code>: each term <code class="language-math math-inline">c \cdot X^{2k}</code> with bar-fixed coefficient and bar-fixed even power. <code class="language-math math-inline">\square</code></p>
+<p><strong>Theorem.</strong> All three layer truncations — series <code class="language-math math-inline">c_5^{[6]}</code>, phase <code class="language-math math-inline">\cos^{[6]}</code>, gain <code class="language-math math-inline">\cosh^{[6]}</code> — are bar-symmetric in the <strong>same</strong> polynomial ring <code class="language-math math-inline">\mathbb{R}[X]</code> under the <strong>same</strong> bar-involution <code class="language-math math-inline">X \mapsto -X</code>.
+<em>Proof.</em> Conjunction of the three propositions above. The three layer avatars live in the same ambient ring with the same bar — this is the <strong>categorical-derivation unification at the truncated-polynomial level</strong>. <code class="language-math math-inline">\square</code></p>
+<h3>Pre-archimedean generic versions</h3>
+<p><strong>Proposition.</strong> Over any commutative ring <code class="language-math math-inline">R</code> (no field needed), the polynomial <code class="language-math math-inline">c_0 + c_1 X^2 + c_2 X^4 + c_3 X^6</code> is bar-symmetric for arbitrary <code class="language-math math-inline">c_0, c_1, c_2, c_3 \in R</code>.
+<em>Proof.</em> Per-term: <code class="language-math math-inline">c_i</code> is bar-fixed as a constant; <code class="language-math math-inline">X^{2k}</code> is bar-fixed as an even power. The sum is bar-symmetric by additivity. <strong>No archimedean structure invoked.</strong> <code class="language-math math-inline">\square</code></p>
+<p><strong>Theorem.</strong> For any <code class="language-math math-inline">n \in \mathbb{N}</code> and any <code class="language-math math-inline">c : \mathbb{N} \to R</code>, the polynomial <code class="language-math math-inline">P_n(X) := \sum_{k=0}^{n-1} c_k X^{2k}</code> is bar-symmetric.
+<em>Proof.</em> Induction on <code class="language-math math-inline">n</code>. Base: empty sum <code class="language-math math-inline">= 0</code> bar-symmetric. Step: <code class="language-math math-inline">P_{k+1} = P_k + c_k X^{2k}</code>; IH gives <code class="language-math math-inline">P_k</code> bar-symmetric, per-term argument gives <code class="language-math math-inline">c_k X^{2k}</code> bar-symmetric; sum bar-symmetric. <strong>Holds for arbitrary truncation degree over any commutative ring.</strong> <code class="language-math math-inline">\square</code></p>
+<p><strong>Theorem.</strong> Sums of odd-power monomials with arbitrary <code class="language-math math-inline">R</code>-coefficients are bar-anti-symmetric.
+<em>Proof.</em> Induction analogous to even case, using <code class="language-math math-inline">\overline{X^{2n+1}} = -X^{2n+1}</code> to flip sign on each term. <code class="language-math math-inline">\square</code></p>
+<h3>Evaluations</h3>
+<p><strong>Proposition.</strong> <code class="language-math math-inline">c_5^{[6]}(0) = -5/4</code>.
+<em>Proof.</em> All positive-degree terms vanish at <code class="language-math math-inline">X = 0</code>; constant term is <code class="language-math math-inline">-5/4</code>. <code class="language-math math-inline">\square</code></p>
+<p><strong>Proposition.</strong> <code class="language-math math-inline">c_5^{[6]}(1) = -333/256</code>.
+<em>Proof.</em> <code class="language-math math-inline">-5/4 - 1/16 + 1/64 - 1/256 = -320/256 - 16/256 + 4/256 - 1/256 = -333/256</code>. Approximates exact <code class="language-math math-inline">c_5(1) = -13/10 = -332.8/256</code> with relative error <code class="language-math math-inline">\approx 0.06\%</code> (consistent with <code class="language-math math-inline">O(X^8 / 4^4)</code> Taylor truncation at <code class="language-math math-inline">X = 1</code>). <code class="language-math math-inline">\square</code></p>
+<h3>The bar-symmetric subring</h3>
+<p><strong>Proposition.</strong> The bar-symmetric subring contains <code class="language-math math-inline">R[X^2]</code>, and equals it when <code class="language-math math-inline">2</code> is not a zero divisor in <code class="language-math math-inline">R</code>. Over <code class="language-math math-inline">\mathbb{F}_2</code> the inclusion is strict.
+<em>Proof.</em> Write <code class="language-math math-inline">p = \sum_k a_k X^k</code>. By additivity and the power identity, <code class="language-math math-inline">\overline p = \sum_k (-1)^k a_k X^k</code>, so <code class="language-math math-inline">\overline p = p</code> if and only if <code class="language-math math-inline">2a_k = 0</code> for every odd <code class="language-math math-inline">k</code>. Every element of <code class="language-math math-inline">R[X^2]</code> has <code class="language-math math-inline">a_k = 0</code> for odd <code class="language-math math-inline">k</code>, hence is bar-symmetric. If <code class="language-math math-inline">2</code> is not a zero divisor, <code class="language-math math-inline">2a_k = 0</code> forces <code class="language-math math-inline">a_k = 0</code> for odd <code class="language-math math-inline">k</code>, so every bar-symmetric <code class="language-math math-inline">p</code> lies in <code class="language-math math-inline">R[X^2]</code>. Over <code class="language-math math-inline">\mathbb{F}_2</code> one has <code class="language-math math-inline">-1 = 1</code>, so <code class="language-math math-inline">\overline X = X</code> while <code class="language-math math-inline">X \notin \mathbb{F}_2[X^2]</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/stochastic-mechanics/polynomial-bar-involution-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/stochastic-mechanics/polynomial-bar-involution-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:polynomial-bar-involution</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of Polynomial bar-involution on $R[X]$ via $X \mapsto -X$ with bar-symmetric subring $R[X^2]$</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-polynomial-bar-involution</dd>
+<dt>text</dt><dd>polynomial-bar-involution-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

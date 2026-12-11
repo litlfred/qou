@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:strange-fusion-pair-selection-and-dashen-shift-comparison</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-strange-fusion-pair-selection-and-dashen-shift-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:strange-fusion-pair-selection-and-dashen-shift-comparison",
+  "kind": "remark",
+  "title": "Exhaustive fifteen-pair ladder audit, Dashen sign-reversal evaluation, and parameter-free comparison with $m_{K^\\pm}/m_{\\pi^\\pm}$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-strange-fusion-pair-selection-and-dashen-shift",
+    "papers/quantum-observable-universe/blocks/rem-meson-mass-splitting"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-strange-fusion-pair-selection-and-dashen-shift",
+  "cites": [
+    "references/dashen1969",
+    "references/pdg2024",
+    "references/flag2024"
+  ],
+  "tags": [
+    "eightfold-way",
+    "kaon-pion-ratio",
+    "dashen-theorem",
+    "comparison-boundary"
+  ],
+  "text": "strange-fusion-pair-selection-and-dashen-shift-comparison.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-strange-fusion-pair-selection-and-dashen-shift-comparison/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:strange-fusion-pair-selection-and-dashen-shift-comparison</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-strange-fusion-pair-selection-and-dashen-shift-comparison</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:strange-fusion-pair-selection-and-dashen-shift-comparison">en/quantum-observable-universe/#rem:strange-fusion-pair-selection-and-dashen-shift-comparison</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Exhaustive fifteen-pair ladder audit, Dashen sign-reversal evaluation, and parameter-free comparison with <code class="language-math math-inline">m_{K^\pm}/m_{\pi^\pm}</code>.</strong> <a href="../../../../../en/quantum-observable-universe/#thm:strange-fusion-pair-selection-and-dashen-shift">The strange <code class="language-math math-inline">(3, 4)</code> fusion characterization and Dashen shift theorem</a> separates what is algebraically forced in the charged kaon-to-pion mass ratio <code class="language-math math-inline">m_{K^\pm}/m_{\pi^\pm}</code> from the two structural choices that distinguish a candidate selection from an unconditional derivation on <a href="../../../../../en/quantum-observable-universe/#rem:meson-mass-splitting">the meson mass-splitting landscape</a>:</p>
+<ol>
+<li>
+<p><strong>Exhaustive fifteen-pair two-row ladder evaluation without target filtering.</strong> Across all <code class="language-math math-inline">\binom{6}{2} = 15</code> non-trivial ordered pairs <code class="language-math math-inline">1 \le a &#x3C; b \le 6</code> in the six-strand two-row Temperley--Lieb ladder evaluated at the proton-anchored modulus <code class="language-math math-inline">q_0 \approx 1.1099785828</code> (<code class="language-math math-inline">t_0 = q_0 + q_0^{-1} \approx 2.0108914397</code>, <code class="language-math math-inline">\hbar_{q_0} = 1 - q_0^{-1} \approx 0.0990817159</code>), the bare strong ratio <code class="language-math math-inline">\sqrt{[a]_{q_0}[b]_{q_0}}</code> spans from <code class="language-math math-inline">\sqrt{[1]_{q_0}[2]_{q_0}} \approx 1.41805904</code> up to <code class="language-math math-inline">\sqrt{[5]_{q_0}[6]_{q_0}} \approx 6.08538641</code>. By Item 2 of <a href="../../../../../en/quantum-observable-universe/#thm:strange-fusion-pair-selection-and-dashen-shift">the strange fusion theorem</a>, <code class="language-math math-inline">(a, b) = (3, 4)</code> is the unique pair satisfying both the fundamental lowest Clebsch--Gordan channel (<code class="language-math math-inline">b - a + 1 = 2</code>) and the six-crossing pion top channel (<code class="language-math math-inline">a + b - 1 = 6</code>), giving <code class="language-math math-inline">\sqrt{[3]_{q_0}[4]_{q_0}} \approx 3.5367592327</code>, which sits <code class="language-math math-inline">-101.55\;\mathrm{ppm}</code> (<code class="language-math math-inline">-101{,}553.35\;\mathrm{ppb}</code>, or <code class="language-math math-inline">-0.0102\%</code>) below the empirical Particle Data Group ratio <code class="language-math math-inline">m_{K^\pm}^{\mathrm{exp}} / m_{\pi^\pm}^{\mathrm{exp}} = 493.677 / 139.57039 \approx 3.5371184389</code> <span class="cite" data-keys="pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span>. The nearest runner-up among all fifteen pairs is <code class="language-math math-inline">(2, 6)</code>, whose Clebsch--Gordan decomposition <code class="language-math math-inline">[2]_t[6]_t = [5]_t + [7]_t</code> violates both channel boundaries and sits <code class="language-math math-inline">-1{,}173.40\;\mathrm{ppm}</code> below the empirical ratio.</p>
+</li>
+<li>
+<p><strong>Coincidence of the two ladder rules at <code class="language-math math-inline">h = 4</code>.</strong> By Item 3 of <a href="../../../../../en/quantum-observable-universe/#thm:strange-fusion-pair-selection-and-dashen-shift">the strange fusion theorem</a>, the kaon half-sum <code class="language-math math-inline">h = 4</code> is the unique index <code class="language-math math-inline">h \ge 2</code> at which the pion-anchored fusion rule <code class="language-math math-inline">(3, h) \mapsto [3]_q[h]_q</code> and the adjacent predecessor rule <code class="language-math math-inline">(h - 1, h) \mapsto [h - 1]_q[h]_q</code> yield the same product <code class="language-math math-inline">[3]_q[4]_q</code>. At the next half-sum <code class="language-math math-inline">h = 5</code>, the two rules separate by <code class="language-math math-inline">[5]_{q_0}([4]_{q_0} - [3]_{q_0}) \approx 5.7131637743</code> (<code class="language-math math-inline">20</code> versus <code class="language-math math-inline">15</code> at the undeformed specialization <code class="language-math math-inline">q = 1</code>). A single <code class="language-math math-inline">(K, \pi)</code> ratio therefore cannot distinguish between those two ladder extensions without an independent observable at <code class="language-math math-inline">h = 5</code>.</p>
+</li>
+<li>
+<p><strong>Dashen sign reversal versus short-distance radiative dressing across six zero-fit arms.</strong> Evaluating six parameter-free electromagnetic arms on the <code class="language-math math-inline">(3, 4)</code> strong core with derived fine-structure coupling <code class="language-math math-inline">\alpha_{\mathrm{EM}}(q_0)^{-1} \approx 137.0359350940</code> (<code class="language-math math-inline">\alpha_{\mathrm{EM}}(q_0)/\pi \approx 2.3228718193 \times 10^{-3}</code>) and zero fitted parameters exposes the sign dichotomy of Item 4 <span class="cite" data-keys="dashen1969 flag2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/dashen1969/">Dashen 1969</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/flag2024/">Flavour Lattice Averaging Group (FLAG) 2024</a>]</span>:</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th align="left">Arm</th>
+<th align="left">Squared-ratio expression <code class="language-math math-inline">R^2(q_0)</code></th>
+<th align="right">Predicted <code class="language-math math-inline">R(q_0)</code></th>
+<th align="right">Deviation vs.\ PDG <code class="language-math math-inline">m_{K^\pm}/m_{\pi^\pm}</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Bare strong core</td>
+<td align="left"><code class="language-math math-inline">[3]_{q_0}[4]_{q_0}</code></td>
+<td align="right"><code class="language-math math-inline">3.5367592327</code></td>
+<td align="right"><code class="language-math math-inline">-101{,}553.35\;\mathrm{ppb}</code> (<code class="language-math math-inline">-101.55\;\mathrm{ppm}</code>)</td>
+</tr>
+<tr>
+<td align="left">Chiral-limit Dashen equal shift</td>
+<td align="left"><code class="language-math math-inline">\bigl([3]_{q_0}[4]_{q_0} + \alpha_{\mathrm{EM}}/\pi\bigr)/\bigl(1 + \alpha_{\mathrm{EM}}/\pi\bigr)</code></td>
+<td align="right"><code class="language-math math-inline">3.5329867330</code></td>
+<td align="right"><code class="language-math math-inline">-1{,}168{,}099.43\;\mathrm{ppb}</code> (<code class="language-math math-inline">-1{,}168.10\;\mathrm{ppm}</code>)</td>
+</tr>
+<tr>
+<td align="left">Short-distance leading order</td>
+<td align="left"><code class="language-math math-inline">[3]_{q_0}[4]_{q_0} + \alpha_{\mathrm{EM}}/\pi</code></td>
+<td align="right"><code class="language-math math-inline">3.5370876001</code></td>
+<td align="right"><code class="language-math math-inline">-8{,}718.64\;\mathrm{ppb}</code> (<code class="language-math math-inline">-8.72\;\mathrm{ppm}</code>)</td>
+</tr>
+<tr>
+<td align="left">Short-distance logarithmic factor</td>
+<td align="left"><code class="language-math math-inline">[3]_{q_0}[4]_{q_0} + (\alpha_{\mathrm{EM}}/\pi)\bigl(1 + \ln(1 + \hbar_{q_0})\bigr)</code></td>
+<td align="right"><code class="language-math math-inline">3.5371186210</code></td>
+<td align="right"><code class="language-math math-inline">+51.48\;\mathrm{ppb}</code> (<code class="language-math math-inline">+0.051\;\mathrm{ppm}</code>)</td>
+</tr>
+<tr>
+<td align="left">Short-distance square-root factor</td>
+<td align="left"><code class="language-math math-inline">[3]_{q_0}[4]_{q_0} + (\alpha_{\mathrm{EM}}/\pi)\sqrt{1 + 2\hbar_{q_0}}</code></td>
+<td align="right"><code class="language-math math-inline">3.5371186642</code></td>
+<td align="right"><code class="language-math math-inline">+63.68\;\mathrm{ppb}</code> (<code class="language-math math-inline">+0.064\;\mathrm{ppm}</code>)</td>
+</tr>
+<tr>
+<td align="left">Short-distance <code class="language-math math-inline">[1/1]</code> Padé factor</td>
+<td align="left"><code class="language-math math-inline">[3]_{q_0}[4]_{q_0} + (\alpha_{\mathrm{EM}}/\pi)\bigl(1 + \hbar_{q_0}/(1 + \hbar_{q_0}/2)\bigr)</code></td>
+<td align="right"><code class="language-math math-inline">3.5371185980</code></td>
+<td align="right"><code class="language-math math-inline">+44.96\;\mathrm{ppb}</code> (<code class="language-math math-inline">+0.045\;\mathrm{ppm}</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Because <code class="language-math math-inline">[3]_{q_0}[4]_{q_0} \approx 12.50866587 > 1</code>, an equal chiral-limit electromagnetic shift <code class="language-math math-inline">\Delta_K = \Delta_\pi > 0</code> dilutes the numerator relative to the denominator and lowers <code class="language-math math-inline">m_K^2/m_\pi^2</code> strictly (to <code class="language-math math-inline">-1{,}168.10\;\mathrm{ppm}</code>, and likewise gives a negative cleared shift <code class="language-math math-inline">-1.55825 \times 10^{11}\;\mathrm{MeV}^4</code> when tested with the empirical pion splitting <code class="language-math math-inline">m_{\pi^\pm}^2 - m_{\pi^0}^2</code> <span class="cite" data-keys="dashen1969 pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/dashen1969/">Dashen 1969</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span>). Closing the positive <code class="language-math math-inline">+101.55\;\mathrm{ppm}</code> gap above the bare <code class="language-math math-inline">[3]_{q_0}[4]_{q_0}</code> core requires <code class="language-math math-inline">m_{K,0}^2 \Delta_\pi &#x3C; m_{\pi,0}^2 \Delta_K</code>, realized in the last three rows by an unsubtracted strange-sector short-distance radiative counterterm <code class="language-math math-inline">+(\alpha_{\mathrm{EM}}/\pi)f(\hbar_{q_0})</code> whose order-<code class="language-math math-inline">2</code> jet family spans only <code class="language-math math-inline">18.72\;\mathrm{ppb}</code> across the logarithmic, square-root, and <code class="language-math math-inline">[1/1]</code> Padé realizations of Item 5. Because neither the <code class="language-math math-inline">h = 5</code> ladder discrimination nor the unsubtracted strange-sector short-distance counterterm is derived from the braided Frobenius action alone, no arm is selected by numerical proximity and the ratio <code class="language-math math-inline">m_K/m_\pi</code> carries the classification <em>Selected</em> rather than <em>Derived</em>.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/strange-fusion-pair-selection-and-dashen-shift-comparison.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/strange-fusion-pair-selection-and-dashen-shift-comparison.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:strange-fusion-pair-selection-and-dashen-shift-comparison</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Exhaustive fifteen-pair ladder audit, Dashen sign-reversal evaluation, and parameter-free comparison with $m_{K^\pm}/m_{\pi^\pm}$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-strange-fusion-pair-selection-and-dashen-shift</li><li>papers/quantum-observable-universe/blocks/rem-meson-mass-splitting</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/thm-strange-fusion-pair-selection-and-dashen-shift</dd>
+<dt>cites</dt><dd><ul><li>references/dashen1969</li><li>references/pdg2024</li><li>references/flag2024</li></ul></dd>
+<dt>tags</dt><dd><ul><li>eightfold-way</li><li>kaon-pion-ratio</li><li>dashen-theorem</li><li>comparison-boundary</li></ul></dd>
+<dt>text</dt><dd>strange-fusion-pair-selection-and-dashen-shift-comparison.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

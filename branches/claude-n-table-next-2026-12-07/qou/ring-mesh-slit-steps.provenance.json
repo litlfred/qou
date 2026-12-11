@@ -1,0 +1,65 @@
+{
+  "$schema": "qou-figure-provenance/v1",
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "schema": "https://schema.org/",
+    "qou": "https://litlfred.github.io/qou/vocab#",
+    "id": "@id",
+    "type": "@type",
+    "title": "schema:name",
+    "output": "prov:value",
+    "generator": "prov:wasAttributedTo",
+    "params": "qou:parameters",
+    "seed": "qou:seed",
+    "lean": "qou:leanDeclaration",
+    "uses": "prov:wasDerivedFrom",
+    "generatedAt": {
+      "@id": "prov:generatedAtTime",
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "generatedBy": "prov:wasGeneratedBy"
+  },
+  "id": "fig:ring-mesh-slit-steps",
+  "type": "prov:Entity",
+  "title": "Double slit in the integers mod 101 after 60 pressure steps (a reading)",
+  "generator": {
+    "kind": "simulator",
+    "ref": "sim:ring-mesh-stepper",
+    "title": "Ring Mesh Stepper",
+    "path": "simulators/qou_ring_mesh.html",
+    "commit": "6ea08542d5bfe531fc8e2f5dd9d20c88035c0027",
+    "uncommittedChanges": [],
+    "files": {
+      "simulators/lib/figure-provenance.js": "4ffa34f951ba9dbb27e54028a8216696f8fa604e821281c438037e9f6840f679",
+      "simulators/lib/qou-sim.js": "a2f4da286832fd356b65a1d160f5d182da4d50ba2591bc1dc99931600d1b0410",
+      "simulators/pkg-mesh/qou_mesh_wasm.js": "573a39aa007aad1b9233e933b23f714274d4cf6869374da7959684b0dc37601e",
+      "simulators/pkg-mesh/qou_mesh_wasm_bg.wasm": "fb1eee9d3a34e73d378e0f8ce417b179a553078d8243107c4aa37ccb50c0c7a0",
+      "simulators/qou_ring_mesh.html": "8a433583c19d86f4296d06a0791278950d75f2596bf714acf0f282b97a9cfc7e"
+    },
+    "engine": "qou-mesh 0.1.0"
+  },
+  "view": "slit-60-steps",
+  "params": {
+    "scene": "slit",
+    "model": "step",
+    "mod": 101,
+    "q": 3,
+    "rule": "pressure",
+    "steps": 60
+  },
+  "seed": null,
+  "select": "#cv",
+  "theme": "light",
+  "lean": [],
+  "uses": [],
+  "empiricalInputs": false,
+  "output": {
+    "path": "figures/ring-mesh-slit-steps.png",
+    "mime": "image/png",
+    "sha256": "f61e2805e489ba635f7bb585ae7de11d9a863f7de19a953e4498426f52c7b3c6"
+  },
+  "sceneUrl": "simulators/qou_ring_mesh.html?mod=101&model=step&q=3&rule=pressure&scene=slit&steps=60",
+  "generatedAt": "2026-12-07T22:33:32Z",
+  "generatedBy": "scripts/figure-from-simulator.mjs (Playwright, Chromium 158.0.8127.88)",
+  "generatedWith": "Generated with: Ring Mesh Stepper (sim:ring-mesh-stepper), view slit-60-steps, mod = 101, model = step, q = 3, rule = pressure, scene = slit, steps = 60; simulators/qou_ring_mesh.html at 6ea0854 (qou-mesh 0.1.0); no random seed; output sha256 f61e2805e489; 2026-12-07."
+}

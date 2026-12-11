@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/visualizer/blocks/sim-ring-mesh-stepper",
+  "@type": [
+    "folio-assistant-core:Simulator"
+  ],
+  "label": "sim:ring-mesh-stepper",
+  "kind": "simulator",
+  "title": "Ring Mesh Stepper",
+  "uses": [
+    "papers/visualizer/blocks/prop-kron-reduction"
+  ],
+  "tags": [
+    "visualizer",
+    "ring-mesh",
+    "electrical-network",
+    "finite-ring",
+    "simulation"
+  ],
+  "text": "ring-mesh-stepper-sim.md",
+  "provenance": "authored"
+}

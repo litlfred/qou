@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:first-step-causal-glide-and-spiroid-opening</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-first-step-causal-glide-and-spiroid-opening",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:first-step-causal-glide-and-spiroid-opening",
+  "kind": "proof",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-first-step-causal-glide-and-spiroid-opening",
+    "papers/quantum-observable-universe/blocks/prop-aether-parameter-formal-group",
+    "papers/quantum-observable-universe/blocks/def-quantum-planck-constant"
+  ],
+  "leanRef": "qou:QOU.Core.CausalGlideAndSpiroidOpening.universal_first_step_causal_glide_and_spiroid_opening",
+  "text": "first-step-causal-glide-and-spiroid-opening-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-first-step-causal-glide-and-spiroid-opening/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:first-step-causal-glide-and-spiroid-opening</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-first-step-causal-glide-and-spiroid-opening</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:first-step-causal-glide-and-spiroid-opening">en/quantum-observable-universe/#prf:first-step-causal-glide-and-spiroid-opening</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> For clause <span class="fa-cite" id="cite-31">(<a href="../../../../../en/quantum-observable-universe/#ref-1">1</a>)</span>, expanding <code class="language-math math-inline">(1 - s)(1 - \varepsilon) = 1 - s - \varepsilon + s\varepsilon = 1 - F(s, \varepsilon)</code> and <code class="language-math math-inline">F(s, \varepsilon) - s = \varepsilon - s\varepsilon = \varepsilon(1 - s)</code> establishes the complement and increment factorizations in <code class="language-math math-inline">R</code>, with <code class="language-math math-inline">F(0, 0) = 0</code> and <code class="language-math math-inline">F(0, \varepsilon) = \varepsilon</code> immediate by substitution. If <code class="language-math math-inline">(1 - \varepsilon) q_1 = 1</code>, rearranging <code class="language-math math-inline">q_1 - q_1 \varepsilon = 1</code> yields <code class="language-math math-inline">q_1 - 1 = q_1 \varepsilon</code>; in an integral domain, <code class="language-math math-inline">(1 - \varepsilon) q_1 = 1</code> forces <code class="language-math math-inline">q_1 \neq 0</code>, so <code class="language-math math-inline">\varepsilon \neq 0</code> implies <code class="language-math math-inline">q_1 - 1 = q_1 \varepsilon \neq 0</code>. Induction on <code class="language-math math-inline">n \in \mathbb{N}</code> gives <code class="language-math math-inline">1 - s_0 = 1</code> and <code class="language-math math-inline">1 - s_{m+1} = 1 - F(s_m, \varepsilon_m) = (1 - s_m)(1 - \varepsilon_m) = \prod_{k=0}^m (1 - \varepsilon_k)</code>.</p>
+<p>For clause <span class="fa-cite" id="cite-32">(<a href="../../../../../en/quantum-observable-universe/#ref-2">2</a>)</span>, <code class="language-math math-inline">B_2(q)^{-1} = \begin{pmatrix} 1 &#x26; 0 \\ 1 &#x26; -q^{-1} \end{pmatrix}</code> satisfies <code class="language-math math-inline">B_2(q) B_2(q)^{-1} = I_2</code> because <code class="language-math math-inline">q \cdot q^{-1} = 1</code>, giving <code class="language-math math-inline">V(q, q^{-1}) = \begin{pmatrix} 1 - q &#x26; -q^{-1} \\ 1 &#x26; -q^{-1} \end{pmatrix}</code> with <code class="language-math math-inline">\det V(q, q^{-1}) = -(1 - q) q^{-1} + q^{-1} = q \cdot q^{-1} = 1</code> and <code class="language-math math-inline">\operatorname{tr} V(q, q^{-1}) = 1 - (q + q^{-1}) = Q_{\mathrm{bulk}}(q, q^{-1}) - 1</code>, where <code class="language-math math-inline">2 - (q + q^{-1}) + q(1 - q^{-1})^2 = (q^{-1} - 2)(q \cdot q^{-1} - 1) = 0</code>. By the <code class="language-math math-inline">2 \times 2</code> Cayley--Hamilton relation <code class="language-math math-inline">V^2 = \tau V - I_2</code> with <code class="language-math math-inline">\tau := Q_{\mathrm{bulk}} - 1</code>,</p>
+<pre><code class="language-math math-display">  V^3 - I_2 \;=\; (\tau V - I_2)V - I_2 \;=\; \tau(\tau V - I_2) - V - I_2 \;=\; (\tau^2 - 1)V - (\tau + 1)I_2.</code></pre>
+<p>Substituting <code class="language-math math-inline">\tau + 1 = Q_{\mathrm{bulk}}</code> and <code class="language-math math-inline">\tau^2 - 1 = (Q_{\mathrm{bulk}} - 1)^2 - 1 = Q_{\mathrm{bulk}}(Q_{\mathrm{bulk}} - 2)</code> yields <code class="language-math math-inline">V^3 - I_2 = Q_{\mathrm{bulk}}\bigl((Q_{\mathrm{bulk}} - 2)V - I_2\bigr)</code>. Since <code class="language-math math-inline">V_{1, 0} = 1</code> and <code class="language-math math-inline">(I_2)_{1, 0} = 0</code>, evaluating the <code class="language-math math-inline">(1, 0)</code> entry gives</p>
+<pre><code class="language-math math-display">  \bigl(V(q, q^{-1})^3 - I_2\bigr)_{1, 0} \;=\; Q_{\mathrm{bulk}}(Q_{\mathrm{bulk}} - 2) \;=\; \bigl(-q(1 - q^{-1})^2\bigr)\bigl(-(q + q^{-1})\bigr) \;=\; (1 - q^{-1})^2(q^2 + q \cdot q^{-1}) \;=\; (1 - q^{-1})^2(q^2 + 1).</code></pre>
+<p>Over an integral domain with <code class="language-math math-inline">q^2 + 1 \neq 0</code>, <code class="language-math math-inline">V(q, q^{-1})^3 = I_2</code> forces <code class="language-math math-inline">(1 - q^{-1})^2(q^2 + 1) = 0</code>, hence <code class="language-math math-inline">1 - q^{-1} = 0</code>, and multiplying <code class="language-math math-inline">q^{-1} = 1</code> by <code class="language-math math-inline">q</code> via <code class="language-math math-inline">q \cdot q^{-1} = 1</code> yields <code class="language-math math-inline">q = 1</code>. Conversely, <code class="language-math math-inline">q = 1</code> forces <code class="language-math math-inline">q^{-1} = 1 \cdot q^{-1} = q \cdot q^{-1} = 1</code>, so <code class="language-math math-inline">Q_{\mathrm{bulk}}(1, 1) = 0</code> and <code class="language-math math-inline">V(1, 1)^3 - I_2 = 0</code>.</p>
+<p>For clause <span class="fa-cite" id="cite-33">(<a href="../../../../../en/quantum-observable-universe/#ref-3">3</a>)</span>, <code class="language-math math-inline">(\omega - (q - 1)u)(\omega + (q - 1)u) = \omega^2 - (q - 1)^2 u^2</code> is a polynomial identity in <code class="language-math math-inline">R</code>, and <code class="language-math math-inline">q - 1 = q - q \cdot q^{-1} = q(1 - q^{-1})</code> gives <code class="language-math math-inline">\mathcal{C}_q(\omega, u) = \omega^2 - (q(1 - q^{-1}))^2 u^2</code>, collapsing to <code class="language-math math-inline">\omega^2</code> at <code class="language-math math-inline">q = 1</code>. When <code class="language-math math-inline">(1 - \varepsilon) q_1 = 1</code>, <code class="language-math math-inline">q_1 - 1 = q_1 \varepsilon</code> implies <code class="language-math math-inline">(\omega + (q_1 - 1)u) - (\omega - (q_1 - 1)u) = 2(q_1 - 1)u = 2 q_1 \varepsilon u</code>, so the two linear branches are distinct whenever <code class="language-math math-inline">2 q_1 \varepsilon u \neq 0</code>.</p>
+<p>For clause <span class="fa-cite" id="cite-34">(<a href="../../../../../en/quantum-observable-universe/#ref-4">4</a>)</span>, in a strictly ordered commutative ring <code class="language-math math-inline">L</code>, <code class="language-math math-inline">s &#x3C; 1</code> and <code class="language-math math-inline">\varepsilon > 0</code> imply <code class="language-math math-inline">F(s, \varepsilon) - s = \varepsilon(1 - s) > 0</code>, whence <code class="language-math math-inline">0 \le s &#x3C; F(s, \varepsilon)</code>, while <code class="language-math math-inline">s &#x3C; 1</code> and <code class="language-math math-inline">\varepsilon &#x3C; 1</code> imply <code class="language-math math-inline">1 - F(s, \varepsilon) = (1 - s)(1 - \varepsilon) > 0</code>, whence <code class="language-math math-inline">F(s, \varepsilon) &#x3C; 1</code>. Because <code class="language-math math-inline">q^2 \ge 0</code> implies <code class="language-math math-inline">q^2 + 1 > 0</code>, the equivalence <code class="language-math math-inline">V(q, q^{-1})^3 = I_2 \iff q = 1</code> holds unconditionally in <code class="language-math math-inline">L</code>. Expanding <code class="language-math math-inline">\bigl(1 - (q + q^{-1})\bigr)^2 - 4 = (q + q^{-1} + 1)(q + q^{-1} - 3)</code>, the inequalities <code class="language-math math-inline">2 &#x3C; q + q^{-1} &#x3C; 3</code> force <code class="language-math math-inline">q + q^{-1} + 1 > 3 > 0</code> and <code class="language-math math-inline">q + q^{-1} - 3 &#x3C; 0</code>, so <code class="language-math math-inline">(\operatorname{tr} V(q, q^{-1}))^2 - 4 &#x3C; 0</code>; moreover <code class="language-math math-inline">V(q, q^{-1})^3 \neq I_2</code> because <code class="language-math math-inline">q = 1</code> would force <code class="language-math math-inline">q^{-1} = 1</code> and <code class="language-math math-inline">q + q^{-1} = 2</code>, contradicting <code class="language-math math-inline">2 &#x3C; q + q^{-1}</code>.</p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/first-step-causal-glide-and-spiroid-opening-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/first-step-causal-glide-and-spiroid-opening-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:first-step-causal-glide-and-spiroid-opening</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-first-step-causal-glide-and-spiroid-opening</li><li>papers/quantum-observable-universe/blocks/prop-aether-parameter-formal-group</li><li>papers/quantum-observable-universe/blocks/def-quantum-planck-constant</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Core.CausalGlideAndSpiroidOpening.universal_first_step_causal_glide_and_spiroid_opening</dd>
+<dt>text</dt><dd>first-step-causal-glide-and-spiroid-opening-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
