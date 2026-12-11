@@ -896,13 +896,20 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
             "|---|---|---|---|---|---|\n"
         )
 
-        def _pred_cell(val_name: str, o_key: str, pin_unit: str = "") -> str:
+        def _pred_cell(val_name: str, o_key: str, pin_unit: str = "", split_sigma: bool = False) -> str:
+            # split_sigma: value and sigma_pred as two :val directives (the
+            # molecule rows; keeps the PDF cell narrow, see a151049a91).
             d_pin = obs[o_key]["_mpf"]["delta_mu_pin"]
             u_str = f"\\;\\mathrm{{{pin_unit}}}" if pin_unit else ""
+            val_str = (
+                f":val[{val_name}]{{units=none}} $\\pm$ :val[{val_name}_sigma_pred]{{format=scientific}}"
+                if split_sigma
+                else f":val[{val_name}]{{format=measured}}"
+            )
             if d_pin == 0:
-                return f":val[{val_name}]{{format=measured}} ($[\\Delta_{{\\mu\\text{{-pin}}}} = 0]$)"
+                return f"{val_str} ($[\\Delta_{{\\mu\\text{{-pin}}}} = 0]$)"
             return (
-                f":val[{val_name}]{{format=measured}} "
+                f"{val_str} "
                 f"($[\\Delta_{{\\mu\\text{{-pin}}}} = {_sci_tex(d_pin, 3)}{u_str}]$)"
             )
 
@@ -927,7 +934,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
         # ── Table A.1: Elementary Particles & Gauge Couplings ──
         t1_rows = [
             (
-                "$\\gamma$ (photon, $\\mathcal{L}_0$)",
+                "$\\gamma$ (:refterm[photon]{#photon}, $\\mathcal{L}_0$)",
                 "$1 + \\phi_0\\sigma_0 + \\phi_1\\sigma_1 + \\phi_{01}\\sigma_0\\sigma_1^{-1} \\in H_3(q_0)$",
                 "$\\mathfrak{m}_\\gamma = 0$; *Proved*",
                 "$0 \\pm 0\\;\\mathrm{MeV}$ ($[\\Delta_{\\mu\\text{-pin}} = 0]$)",
@@ -935,7 +942,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
                 "$0$ (*Exact gauge invariance*)",
             ),
             (
-                "$\\nu_e$ (neutrino, $\\mathcal{L}_0$)",
+                "$\\nu_e$ (:refterm[neutrino]{#neutrino-knot}, $\\mathcal{L}_0$)",
                 "Closed single-strand unknot $0_1$",
                 "$\\mathfrak{m}_\\nu$: topological twist floor; *Open*",
                 "*Open*",
@@ -943,16 +950,16 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
                 "*Open* (see [Annex C](#sec:sm-parameters))",
             ),
             (
-                "$e^-$ (electron, $\\mathcal{L}_1$)",
+                "$e^-$ (:refterm[electron]{#electron-knot}, $\\mathcal{L}_1$)",
                 "$\\sigma_0\\sigma_1\\sigma_0 \\in B_3$, Hopf closure $T(2,2)$",
-                "$m_e$: leptonic mass unit ($2W$ scale); *Calibration Pin*",
+                "$m_e$: leptonic mass unit ($2(W \\otimes \\mathrm{sgn})$ scale); *Calibration Pin*",
                 _pred_cell("atlas_m_e_MeV", "m_e_MeV", "MeV"),
                 "$0.51099895069 \\pm 1.6 \\times 10^{-10}\\;\\mathrm{MeV}$ ([codata2022](#cite:codata2022))",
                 _pull_cell("m_e_MeV"),
             ),
             (
                 "$\\mu^-$ (muon, $\\mathcal{L}_1$)",
-                "Cinquefoil $T(2,5)$ carrier, $4_1$ period coupling",
+                "$\\sigma_0^4\\sigma_1^{-1} \\in B_3$, Solomon closure $T(2,4)$ ($4_1$ period coupling; alt. $T(2,5)$)",
                 "$m_e\\,\\mathrm{Vol}(4_1)/\\hbar_{q_0}^2$; *Derived*",
                 _pred_cell("atlas_m_mu_MeV", "m_mu_MeV", "MeV"),
                 "$105.6583755 \\pm 2.3 \\times 10^{-6}\\;\\mathrm{MeV}$ ([codata2022](#cite:codata2022))",
@@ -960,11 +967,13 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
             ),
             (
                 "$\\tau^-$ (tau lepton, $\\mathcal{L}_1$)",
-                "Hyperbolic $3$-braid resolvent candidate ($\\le 8$ crossings)",
-                "Inhomogeneous hyperbolic period resolvent; *Open*",
-                "*Open*",
-                "$1776.86 \\pm 0.12\\;\\mathrm{MeV}$ ([pdg2024](#cite:pdg2024))",
-                "*Open* (see [Annex C](#sec:sm-parameters))",
+                "$\\sigma_0^2\\sigma_1^{-1}\\sigma_0\\sigma_1^{-1} \\in B_3$, Whitehead closure $5^2_1$ (alt. $T(2,7)$)",
+                # Koide row: static text ported from the hand-edited table
+                # (prop:koide-fibre-generation-weight); not produced by this compute.
+                "Koide $Q = 2/3$ resolvent $m_\\tau/m_e$; *[Derived (post-$\\tau$ module trace $\\operatorname{tr}_R$, $\\dim\\tau(V) = 2$)](#prop:koide-fibre-generation-weight)*",
+                "$m_\\tau/m_e = 3477.442306$ ($1776.97\\;\\mathrm{MeV}$)",
+                "$3477.23 \\pm 0.23$ ([codata2022](#cite:codata2022)); $1776.93 \\pm 0.09\\;\\mathrm{MeV}$ ([pdg2024](#cite:pdg2024))",
+                "$+0.212$, $+61.06\\;\\mathrm{ppm}$, $(+0.92\\,\\sigma_{\\mathrm{exp}})$ CODATA ($+22.16\\;\\mathrm{ppm}$, $+0.44\\,\\sigma_{\\mathrm{exp}}$ PDG)",
             ),
             (
                 "$\\alpha_{\\mathrm{EM}}^{-1}$ (Form B cubic, $\\mathcal{L}_1/\\mathcal{L}_3$)",
@@ -992,7 +1001,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
             ),
         ]
         t1_md = (
-            "**Archimedean specialisation.** Evaluated at the proton-ratio substrate pin "
+            "**Archimedean specialisation.** Evaluated at the proton-ratio :refterm[aether]{#aether} pin "
             "$q_0^{(p)}$ ($95$ working decimal digits, serialized at $80$ decimal digits) with exact Fréchet--Jacobian "
             "propagation from $(m_e, \\mathfrak{D}_\\beta, m_{\\pi^\\pm})$ and bracketed muon-anchor "
             "shift $[\\Delta_{\\mu\\text{-pin}} = O(q_0^{(\\mu)}) - O(q_0^{(p)})]$.\n\n"
@@ -1005,7 +1014,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
         t2_rows = [
             (
                 "$\\pi^\\pm$ (charged pion, $\\mathcal{L}_1$)",
-                "Orthogonal $\\mathrm{Vol}=0$ Hopf meson $\\sigma_0^2 \\in B_2$",
+                "Orthogonal $\\mathrm{Vol}=0$ Hopf :refterm[meson]{#categorical-meson} $\\sigma_0^2 \\in B_2$",
                 "$m_{\\pi^\\pm}$: orthogonal meson class; *Calibration Pin*",
                 _pred_cell("atlas_m_pi_pm_MeV", "m_pi_pm_MeV", "MeV"),
                 "$139.57039 \\pm 0.00018\\;\\mathrm{MeV}$ ([pdg2024](#cite:pdg2024))",
@@ -1022,7 +1031,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
             (
                 "$m_{K^\\pm}/m_{\\pi^\\pm}$ (strange/non-strange meson ratio, $\\mathcal{L}_1$)",
                 "$q$-Clebsch--Gordan $(3,4)$ fusion + $\\sinh$-channel EM",
-                "$\\sqrt{[3]_{q_0}[4]_{q_0} + (\\alpha_{\\mathrm{EM}}/\\pi)(1 + \\ln(1+\\hbar_{q_0}))}$; *Conditional (Witten-$\\kappa$, $(3,4)$ pair)*",
+                "$\\sqrt{[3]_{q_0}[4]_{q_0} + (\\alpha_{\\mathrm{EM}}/\\pi)(1 + \\ln(1+\\hbar_{q_0}))}$; *Selected ($(3,4)$ fusion pair scan-selected)*",
                 _pred_cell("atlas_mk_over_mpi", "mk_over_mpi"),
                 "$3.53711844 \\pm 9.33 \\times 10^{-5}$ ([pdg2024](#cite:pdg2024))",
                 _pull_cell("mk_over_mpi", "ppb"),
@@ -1030,13 +1039,13 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
             (
                 "$K^\\pm$ (charged kaon, $\\mathcal{L}_1$)",
                 "Strange meson scaled by $m_{\\pi^\\pm}$",
-                "$m_{\\pi^\\pm}\\cdot(m_{K^\\pm}/m_{\\pi^\\pm})_{\\mathrm{pred}}$; *Conditional*",
+                "$m_{\\pi^\\pm}\\cdot(m_{K^\\pm}/m_{\\pi^\\pm})_{\\mathrm{pred}}$; *Selected (inherits $m_{K^\\pm}/m_{\\pi^\\pm}$)*",
                 _pred_cell("atlas_m_k_pm_MeV", "m_k_pm_MeV", "MeV"),
                 "$493.677 \\pm 0.013\\;\\mathrm{MeV}$ ([pdg2024](#cite:pdg2024))",
                 _pull_cell("m_k_pm_MeV", "ppb"),
             ),
             (
-                "$\\mathfrak{p}$ (proton, $\\mathcal{L}_1$)",
+                "$\\mathfrak{p}$ (:refterm[proton]{#categorical-proton}, $\\mathcal{L}_1$)",
                 "Borromean $(\\sigma_0\\sigma_1^{-1})^3 \\in B_3$ ($\\mathrm{uud}$)",
                 "$m_e\\bigl[2(\\mathrm{Vol}(4_1)/\\hbar_{q_0}^2)F_{\\mathrm{Bor}}(q_0) - 12\\bigr]$; *Calibration Pin (Arm P); offset $12$ fitted*",
                 _pred_cell("atlas_m_p_MeV", "m_p_MeV", "MeV"),
@@ -1044,7 +1053,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
                 _pull_cell("m_p_MeV"),
             ),
             (
-                "$\\mathfrak{n}$ (neutron, $\\mathcal{L}_1$)",
+                "$\\mathfrak{n}$ (:refterm[neutron]{#categorical-neutron}, $\\mathcal{L}_1$)",
                 "Borromean $(\\sigma_0\\sigma_1^{-1})^3 \\in B_3$ ($\\mathrm{udd}$)",
                 "$m_{\\mathfrak{p}} + m_e + \\mathfrak{Q}_\\beta^{\\mathrm{base}}$; *Conditional (C1--C3, base only)* Calibration cross-check, fails $\\times 2.404$ ([calibration inputs](#rem:calibration-inputs)).",
                 _pred_cell("atlas_m_n_MeV", "m_n_MeV", "MeV"),
@@ -1065,11 +1074,11 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
                 "Gell-Mann--Okubo linear/quadratic relations proved; strange mass scale; *Open*",
                 "*Open*",
                 "$m_\\Lambda = 1115.683 \\pm 0.006\\;\\mathrm{MeV}$ ([pdg2024](#cite:pdg2024))",
-                "*Open* (see [Chapter 8](#chap:eightfold-way))",
+                "*Open* (see [The Eightfold Way and Flavor Structure](#chap:eightfold-way))",
             ),
         ]
         t2_md = (
-            "**Archimedean specialisation.** Hadron and Eightfold multiplet observables at "
+            "**Archimedean specialisation.** :refterm[Hadron]{#hadron} and Eightfold multiplet observables at "
             "$q_0^{(p)}$ ($80$-digit precision) with exact $(m_e, \\mathfrak{D}_\\beta, m_{\\pi^\\pm})$ "
             "Fréchet--Jacobian uncertainties $\\sigma_{\\mathrm{pred}}$. Notice that $m_{K^\\pm}/m_{\\pi^\\pm}$ "
             "is dimensionless ($\\partial/\\partial m_{\\pi^\\pm} = 0$, $\\sigma_{\\mathrm{pred}} \\sim 10^{-11}$), "
@@ -1179,7 +1188,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
                 "$\\mathrm{CH}_4$ $\\angle\\mathrm{HCH}$ ($\\mathcal{L}_4$)",
                 "$\\mathrm{AX}_4\\mathrm{E}_0$, $4 \\times \\sigma$ ($q_0$), base $\\{s,p\\}$ ($T_d$)",
                 "$\\arccos(-1/3)$; *Derived (exact symmetry)*",
-                _pred_cell("atlas_theta_ch4_deg", "theta_ch4_deg", "deg"),
+                _pred_cell("atlas_theta_ch4_deg", "theta_ch4_deg", "deg", split_sigma=True),
                 "$109.47122 \\pm 0.01^\\circ$ (NIST CCCBDB)",
                 _pull_cell("theta_ch4_deg", "ppm"),
             ),
@@ -1187,7 +1196,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
                 "$\\mathrm{NH}_3$ $\\angle\\mathrm{HNH}$ ($\\mathcal{L}_4$)",
                 "$\\mathrm{AX}_3\\mathrm{E}_1$, $3\\times\\sigma(q_0) + 1\\times e^-(q_0^3)$, base $\\{s,p\\}$ ($C_{3v}$)",
                 "Weighted $S^2$ Coulomb minimum (weight $q_0^\\ell$); *Derived*",
-                _pred_cell("atlas_theta_nh3_deg", "theta_nh3_deg", "deg"),
+                _pred_cell("atlas_theta_nh3_deg", "theta_nh3_deg", "deg", split_sigma=True),
                 "$106.67 \\pm 0.05^\\circ$ (NIST CCCBDB)",
                 _pull_cell("theta_nh3_deg", "pct"),
             ),
@@ -1195,7 +1204,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
                 "$\\mathrm{H}_2\\mathrm{O}$ $\\angle\\mathrm{HOH}$ ($\\mathcal{L}_4$)",
                 "$\\mathrm{AX}_2\\mathrm{E}_2$, $2\\times\\sigma(q_0) + 2\\times e^-(q_0^3)$, base $\\{s,p\\}$ ($C_{2v}$)",
                 "Weighted $S^2$ Coulomb minimum (weight $q_0^\\ell$); *Derived*",
-                _pred_cell("atlas_theta_h2o_deg", "theta_h2o_deg", "deg"),
+                _pred_cell("atlas_theta_h2o_deg", "theta_h2o_deg", "deg", split_sigma=True),
                 "$104.4776 \\pm 0.01^\\circ$ (NIST CCCBDB)",
                 _pull_cell("theta_h2o_deg", "pct"),
             ),
@@ -1203,7 +1212,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
                 "$\\mathrm{C}_2\\mathrm{H}_4$ $\\angle\\mathrm{HCH}$ ($\\mathcal{L}_4$)",
                 "$\\mathrm{AX}_3$ planar, $1\\times\\sigma^2(q_0^2) + 2\\times\\sigma(q_0)$, base $\\{s,p\\}$ ($C_{2v}$)",
                 "Planar $S^1$ domain equilibrium; *Derived*",
-                _pred_cell("atlas_theta_c2h4_deg", "theta_c2h4_deg", "deg"),
+                _pred_cell("atlas_theta_c2h4_deg", "theta_c2h4_deg", "deg", split_sigma=True),
                 "$116.60 \\pm 0.10^\\circ$ (NIST CCCBDB)",
                 _pull_cell("theta_c2h4_deg", "pct"),
             ),
@@ -1211,7 +1220,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
                 "$\\mathrm{CO}_2$ $\\angle\\mathrm{OCO}$ ($\\mathcal{L}_4$)",
                 "$\\mathrm{AX}_2$ linear, $2\\times\\sigma^2(q_0^2)$, base $\\{s,p\\}$ ($D_{\\infty h}$)",
                 "$180^\\circ$ antipodal equilibrium; *Derived*",
-                _pred_cell("atlas_theta_co2_deg", "theta_co2_deg", "deg"),
+                _pred_cell("atlas_theta_co2_deg", "theta_co2_deg", "deg", split_sigma=True),
                 "$180.00 \\pm 0.01^\\circ$ (NIST CCCBDB)",
                 _pull_cell("theta_co2_deg", "ppm"),
             ),
@@ -1219,7 +1228,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
                 "$\\mathrm{H}_2\\mathrm{S}$ $\\angle\\mathrm{HSH}$ ($\\mathcal{L}_4$)",
                 "$\\mathrm{AX}_2\\mathrm{E}_2$, $2\\times\\sigma(q_0) + 2\\times e^-(q_0^3)$, pure-$p$ base $\\{p\\}$",
                 "Orthogonal $p$-channel base ($90^\\circ$, prior to $1/\\sqrt{5}$ Bring dressing); *Conditional*",
-                _pred_cell("atlas_theta_h2s_deg", "theta_h2s_deg", "deg"),
+                _pred_cell("atlas_theta_h2s_deg", "theta_h2s_deg", "deg", split_sigma=True),
                 "$92.11 \\pm 0.05^\\circ$ (NIST CCCBDB)",
                 _pull_cell("theta_h2s_deg", "pct"),
             ),
