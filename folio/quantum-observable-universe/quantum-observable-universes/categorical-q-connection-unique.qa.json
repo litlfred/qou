@@ -1297,6 +1297,22 @@
         "reviewed_sha": "cfc1c8ecbfb0f4b9db9da179f30ae9e3c5b370c8",
         "severity": "minor",
         "notes": "Compared the .md scaling-law statement (iff, unique solution, item 1 equality of q-connections, item 2 definition obeys the law) with categorical-q-connection-unique.lean: scaling_iff (L39-57, general CommRing R, genuine cancellation of the unit q both directions), CategoricalQConnection.unique (L96-115: N1=N2 and the closed formula; every Core CategoricalQConnection satisfies q•(nabla_q-Θ)=nabla-Θ, derived from nabla_q_formula via scaling_iff, not a field restating the law) and CategoricalQConnectionScaling.nabla_q_eq (L120-133, structure equality). No sorry/axiom. Minor: the lean.ref theorem itself is specialised to Archimedean.R_q and adds an unused [BraidedCategory C]; the general-R iff lives in scaling_iff. Proof .md explains the argument (multiplication by a unit is a bijection) and tracks the Lean steps."
+      },
+      {
+        "field_hash": {
+          "md": "81bdf5523e86",
+          "ts": "fb34be507e46",
+          "lean": "b48ac3fe6534"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-pretranscription-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:24:00.634Z",
+        "reviewed_sha": "4c3f6a3fc0af68358b4a626fa544e4e135012cdb",
+        "evidence": "lean.ref QOU.CategoricalQConnection.unique (co-located .lean, compiled clean). The headline iff (scaling law ⇔ N = q⁻¹∇ + (1-q⁻¹)Θ) over any CommRing R and R-linear preadditive category is CategoricalQConnection.scaling_iff; conjunct 1 of unique (two solutions are equal and equal the formula) backs item 1, CategoricalQConnectionScaling.nabla_q_eq backs the structure-equality part of item 1, and conjunct 2 (every CategoricalQConnection obeys the scaling law) backs item 2. Caveat: unique itself is stated over R_q (the ring of CategoricalQConnection), while item 1 is stated over any R; the general-R content is scaling_iff. The commit only renamed Θ from 'Reeb-flow term' to 'vertical term' (Lean docstring still says Reeb-flow term, cosmetic)."
       }
     ],
     "proof-rater-strategy-clarity": [

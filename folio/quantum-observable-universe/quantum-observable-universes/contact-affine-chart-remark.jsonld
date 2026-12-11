@@ -14,7 +14,9 @@
   "kind": "remark",
   "title": "The contact affine chart as an intrinsic stereographic projection",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-contact-affine-chart"
+    "papers/quantum-observable-universe/blocks/def-contact-affine-chart",
+    "papers/quantum-observable-universe/blocks/def-projective-line-object",
+    "papers/quantum-observable-universe/blocks/def-categorical-reeb"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-contact-affine-chart",
   "tags": [

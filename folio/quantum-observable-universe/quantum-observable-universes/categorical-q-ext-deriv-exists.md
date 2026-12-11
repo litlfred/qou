@@ -10,8 +10,7 @@ satisfies:
 2. $\pi_V \circ d_q = \pi_V \circ d$: the vertical part of $d_q$ is the vertical part of $d$.
 
 In particular, for a [quantum observable universe](#def:quantum-observable-universe) $(\mathbf{C}, A, \tau)$ with
-:refterm[aether parameter]{#aether-parameter} $q$, whenever the :refterm[contact projection]{#contact-projection}
-$\pi_V = \varTheta_A \wedge \iota_\xi$ is idempotent on $\Omega^{k+1}(A)$, the
+:refterm[aether parameter]{#aether-parameter} $q$ and any vertical projection $\pi_V$ on $\Omega^{k+1}(A)$, the
 [$q$-deformed exterior derivative](#def:categorical-q-ext-deriv)
 $d_q \colon \Omega^k(A) \to \Omega^{k+1}(A)$ rescales the horizontal part of the de Rham differential by $q^{-1}$ and
 leaves its vertical part unchanged.

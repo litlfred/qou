@@ -15,8 +15,7 @@
   "title": "Categorical $q$-deformed connection",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-step",
-    "papers/quantum-observable-universe/blocks/def-categorical-connection",
-    "papers/quantum-observable-universe/blocks/def-categorical-reeb"
+    "papers/quantum-observable-universe/blocks/def-categorical-connection"
   ],
   "tags": [
     "connection",

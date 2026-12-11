@@ -15,8 +15,7 @@
   "title": "Uniqueness of the categorical $q$-exterior derivative",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-categorical-q-ext-deriv-exists",
-    "papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv",
-    "papers/quantum-observable-universe/blocks/def-categorical-reeb"
+    "papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-categorical-q-ext-deriv-unique"

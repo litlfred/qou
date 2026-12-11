@@ -9,7 +9,7 @@ export default definition({
     validation: "not_checked",
   },
   uses: [
-    "rem:adjoint-trace",
-    "def:q-heat-equation",
+    "def:q-exponential",
+    "def:categorical-trace",
   ],
 });

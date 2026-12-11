@@ -8,8 +8,5 @@ export default definition({
   lean: { ref: "qou:QOU.ContactAffineChart",
     validation: "not_checked",
   },
-  uses: [
-    "def:projective-line-object",
-    "def:categorical-reeb",
-  ],
+  uses: [],
 });

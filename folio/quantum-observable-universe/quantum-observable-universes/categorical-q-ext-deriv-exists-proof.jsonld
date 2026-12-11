@@ -14,8 +14,7 @@
   "kind": "proof",
   "title": "Proof of existence of the categorical $q$-exterior derivative",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-q-ext-deriv-exists",
-    "papers/quantum-observable-universe/blocks/def-categorical-reeb"
+    "papers/quantum-observable-universe/blocks/prop-categorical-q-ext-deriv-exists"
   ],
   "text": "categorical-q-ext-deriv-exists-proof.md",
   "provenance": "authored"

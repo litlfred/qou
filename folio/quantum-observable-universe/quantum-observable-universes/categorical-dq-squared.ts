@@ -10,7 +10,7 @@ export default proposition({
   },
   title: "The square of $d_q$ and its vanishing cases",
   tags: ["exterior-derivative", "deformation"],
-  uses: ["def:categorical-q-ext-deriv", "def:categorical-reeb"],
+  uses: ["def:categorical-q-ext-deriv"],
   proofs: ["prf:categorical-dq-squared"],
   rendered: [
     { mime: "image/svg+xml", url: "rendered/categorical-dq-squared-0.svg", blockIndex: 0, hash: "fdcf22bc0345" },

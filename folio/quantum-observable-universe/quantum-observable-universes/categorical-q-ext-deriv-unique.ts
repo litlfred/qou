@@ -9,7 +9,7 @@ export default proposition({
   lean: { ref: "qou:QOU.QExtDeriv.existsUnique_dq",
     validation: "not_checked",
   },
-  uses: ["prop:categorical-q-ext-deriv-exists", "def:categorical-q-ext-deriv", "def:categorical-reeb"],
+  uses: ["prop:categorical-q-ext-deriv-exists", "def:categorical-q-ext-deriv"],
   proofs: ["prf:categorical-q-ext-deriv-unique"],
   tags: ["uniqueness", "q-ext-deriv"],
 });

@@ -10,6 +10,5 @@ export default definition({
   },
   uses: ["def:q-step", 
     "def:categorical-connection",
-    "def:categorical-reeb",
   ],
 });

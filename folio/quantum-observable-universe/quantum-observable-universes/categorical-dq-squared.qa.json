@@ -1300,6 +1300,38 @@
         "reviewed_at": "2026-12-08T00:35:18.246Z",
         "reviewed_sha": "47c818485d6209e4532f9f3f50969759a344f290",
         "notes": "Compared .md d_q²α = (1−q⁻¹)(q⁻¹dβ + (1−q⁻¹)π_V dβ), β = π_V dα, for d² = 0, π_V arbitrary, q ∈ R^× with categorical_dq_squared (Module.End, hd : d*d = 0, q : Rˣ) and the vanishing corollary; same generality and conclusion. Lean expands via dq_sq; narrative explains the four-term expansion, removal of the d² terms and the two vanishing cases, matching the Lean."
+      },
+      {
+        "field_hash": {
+          "md": "51a1b1995e6a",
+          "ts": "6c56d32d7c0d",
+          "lean": "780c4a0a2bb4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-pretranscription-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:24:00.634Z",
+        "reviewed_sha": "4c3f6a3fc0af68358b4a626fa544e4e135012cdb",
+        "evidence": "lean.ref QOU.CategoricalDqSquared.categorical_dq_squared (co-located .lean, compiled clean): for CommRing R, R-module M, d πV ∈ End_R M with d*d=0, arbitrary πV, q : Rˣ and α, dq(dq α) = (1-q⁻¹)•(q⁻¹•d(πV(dα)) + (1-q⁻¹)•πV(d(πV(dα)))), exactly the boxed identity with β = πV dα; categorical_dq_squared_vanishes gives the two vanishing cases (q=1 or πV dα=0). The commit changed only the instance wording (vertical projection instead of contact projection), which the Lean never used."
+      },
+      {
+        "field_hash": {
+          "md": "51b6076346fb",
+          "ts": "6c56d32d7c0d",
+          "lean": "780c4a0a2bb4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-pretranscription-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:26:33.084Z",
+        "reviewed_sha": "4c3f6a3fc0af68358b4a626fa544e4e135012cdb+worktree",
+        "evidence": "lean.ref QOU.CategoricalDqSquared.categorical_dq_squared (co-located .lean): for CommRing R, R-module M, d πV ∈ End_R M with d*d=0, πV arbitrary, q : Rˣ, α : M, dq(dq α) = (1−q⁻¹)•(q⁻¹•d(πV(dα)) + (1−q⁻¹)•πV(d(πV(dα)))), the boxed identity with β = πV dα; the proof's four-term expansion and removal of the d² terms is dq_sq; categorical_dq_squared_vanishes gives both vanishing cases (q=1 or πV dα=0). The reworded instance sentences (contact projection πV = Θ_A ∧ ι_ξ of a Reeb derivation, an idempotent since ι_ξΘ_A=1 and ι_ξ²=0) sit outside the formal statement and are routed to the horizontal-form and curvature conjectures; the Lean, which takes πV arbitrary, covers them as a specialisation. Lean file unchanged versus HEAD; not rebuilt in this re-review."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -1352,6 +1352,38 @@
         "reviewed_sha": "cfc1c8ecbfb0f4b9db9da179f30ae9e3c5b370c8",
         "severity": "minor",
         "notes": "Compared .md items 1-3 (q unit with inverse q-a, spectrum = {q,-q^-1}, Hecke relation) and the ring-generality paragraph with BraidingHecke.braiding_hecke_extraction (braiding-eigenvalue-extraction.lean L337-368: Field R, finrank A = 2, non-scalar beta, Hecke normalisation, q in spectrum R beta => exists qinv, q*qinv=1, beta^2=(q-qinv)•beta+1, spectrum = {q,-qinv}, (beta-q)(beta+qinv)=0), built on the proved exists_quadratic_of_finrank_eq_two (Core/BraidingQuadraticOfFinrankTwo.lean) and the CommRing-layer lemmas root_mul_sub, hecke_of_quadratic, root_mem_spectrum, spectrum_not_isUnit. Substantive, no sorry/axiom. Minor: .md asserts the coefficients a,b are unique, which Lean does not prove (hnorm quantifies over all a,b instead); beta is an abstract element of a 2-dim algebra, the identification with c_{V,V} is deferred to the conjecture as the .md says; the .ts authorNote 'archimedean specialisation over R' is stale (Lean is over a generic field). Proof .md explains the argument."
+      },
+      {
+        "field_hash": {
+          "md": "ea18db0dadbc",
+          "ts": "555df2cc2459",
+          "lean": "518cd865d94f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-pretranscription-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:24:00.634Z",
+        "reviewed_sha": "4c3f6a3fc0af68358b4a626fa544e4e135012cdb",
+        "evidence": "lean.ref QOU.PreTranscription.T2BraidingEigenvalue.braiding_eigenvalue_extraction (lean/QOU/PreTranscription/T2BraidingEigenvalue.lean, compiled clean, axioms propext/Quot.sound only), over CommRing R and an R-algebra E with hβ: β²=aβ+1, hq: q²=aq+1. Conjunct 1 q*(q-a)=1 and conjunct 2 β²=(q-(q-a))β+1 back item 1; conjunct 3 (β-q)(β+(q-a))=0 backs item 2; conjunct 4 (IsUnit(l²-al-1) → IsUnit(β-l)) backs the invertibility half of item 3, whose factorisation identity and commutation are the sibling lemmas sub_mul_factor and factor_mul_sub; conjuncts 5-6 (β+(q-a)≠0 → ¬IsUnit(β-q), β-q≠0 → ¬IsUnit(β+(q-a))) back item 4 in the stated direction; root_cases [IsDomain R] gives l=q ∨ l=a-q for item 5 (the converse, that q and a-q are roots, is the hypothesis hq and a one-line ring identity, not stated in Lean). The field paragraph is QOU.BraidingHecke.braiding_hecke_extraction in the co-located file (spectrum R β = {q,-qinv} for finrank 2, non-scalar β, b=1). Minor: the .ts authorNote names QOU.Core.BraidingQuadraticOfFinrankTwo.exists_quadratic_of_finrank_eq_two; the namespace is QOU.Core.BraidingQuadratic."
+      },
+      {
+        "field_hash": {
+          "md": "f43be88e4ab2",
+          "ts": "d7becb426c27",
+          "lean": "518cd865d94f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-pretranscription-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:26:33.049Z",
+        "reviewed_sha": "4c3f6a3fc0af68358b4a626fa544e4e135012cdb+worktree",
+        "evidence": "lean.ref QOU.PreTranscription.T2BraidingEigenvalue.braiding_eigenvalue_extraction (lean/QOU/PreTranscription/T2BraidingEigenvalue.lean; CommRing R, R-algebra E, hβ: β²=aβ+1, hq: q²=aq+1). Conjunct 1 q*(q-a)=1 and conjunct 2 β²=(q-(q-a))β+1 back item 1; conjunct 3 (β-q)(β+(q-a))=0 backs item 2; conjunct 4 (IsUnit(l²-al-1) → IsUnit(β-l)) backs the invertibility of item 3, whose factorisation and commutation are sub_mul_factor / factor_mul_sub in the same file; conjuncts 5-6 (β+(q-a)≠0 → ¬IsUnit(β-q); β-q≠0 → ¬IsUnit(β+(q-a))) back item 4; root_cases [IsDomain R] (l=q ∨ l=a-q) backs item 5, the converse (−q⁻¹=a−q is a root) being hq plus a ring identity. The new 'other root' sentence holds: with q' = a−q, q'⁻¹ = −q, so the hypotheses are symmetric under q ↦ −q⁻¹. The field paragraph is QOU.BraidingHecke.braiding_hecke_extraction (co-located .lean; spectrum = {q, −qinv}, Hecke relation) with the quadratic relation from QOU.Core.BraidingQuadratic.exists_quadratic_of_finrank_eq_two (name now correct in the .ts note); uniqueness of (a,b) follows from linearIndependent_one_of_not_scalar. Object rename X→W is notational (Lean docstring still says X; cosmetic). Lean files unchanged versus HEAD; not rebuilt in this re-review."
       }
     ],
     "proof-rater-strategy-clarity": [

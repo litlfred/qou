@@ -9,7 +9,7 @@ export default proposition({
   lean: { ref: "qou:QOU.QExtDeriv.dq_conditions",
     validation: "not_checked",
   },
-  uses: ["def:categorical-q-ext-deriv", "def:categorical-reeb"],
+  uses: ["def:categorical-q-ext-deriv"],
   proofs: ["prf:categorical-q-ext-deriv-exists"],
   tags: ["existence", "q-ext-deriv", "q-deformed"],
 });
