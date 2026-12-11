@@ -52,7 +52,6 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 import numpy as np
-from scipy.optimize import linprog
 
 sys.path.insert(0, str(Path(__file__).parent))
 from q_parameter import Q as q0, Q_INV as qi0
@@ -307,8 +306,8 @@ def tower_sdp_dual_at_alpha(alpha: float) -> dict:
     Variables V̂_i ≥ 0 for each generator, bounded by the Φ_q
     singularity (V̂_i < q₀ − 0.05).  Per-generator V̂_i is FIXED to
     the tower value at this α (not free) — we still construct a
-    2×2 PSD block per adjacent pair and ask cvxpy for shadow prices
-    on the PSD constraint.  A non-zero shadow price means that pair
+    2×2 PSD block per adjacent pair and read the dual matrices Z_i
+    of the PSD constraints (closed form, `exact_lp.psd2_pair_coupling_max`).  A non-zero shadow price means that pair
     is tight; how the shadow prices MOVE with α is the tower-level
     LP-dual signal.
 
@@ -318,54 +317,38 @@ def tower_sdp_dual_at_alpha(alpha: float) -> dict:
         s.t.  [[V̂_i, x_i], [x_i, V̂_{i+1}]] ⪰ 0  (auxiliary x_i ≥ 0)
               x_i ≤ (V̂_i + V̂_{i+1})/2
 
-    Returns per-pair x_i values + SDP dual norms (coarse proxy).
+    Returns per-pair x_i values + the certified dual Z_i.
     """
-    try:
-        import cvxpy as cp
-    except ImportError:
-        return {"alpha": alpha, "status": "no_cvxpy"}
+    # Exact closed form (bean qou-lpdr): the SDP is separable into 2x2
+    # blocks and x_i = sqrt(V_i V_{i+1}) with an explicit dual Z_i whose
+    # certificate is checked in `exact_lp.psd2_pair_coupling_max`. This was a
+    # cvxpy/SCS float solve with a 1e-4 tightness test; the committed witness
+    # never ran it ("no_cvxpy").
+    from exact_lp import psd2_pair_coupling_max
+    from _precision import fmt
 
     va = atom_per_gen_vols_alpha(1, 1, pn_alpha=alpha)
     V_hat = [v["full"] for v in va]
     n = len(V_hat)
     if n < 2:
         return {"alpha": alpha, "status": "trivial"}
-    # Auxiliary pair variables
-    x = cp.Variable(n - 1, nonneg=True)
-    constraints = []
-    for i in range(n - 1):
-        block = cp.bmat([
-            [cp.Constant(V_hat[i]), x[i]],
-            [x[i], cp.Constant(V_hat[i + 1])],
-        ])
-        constraints.append(block >> 0)
-        constraints.append(
-            x[i] <= (V_hat[i] + V_hat[i + 1]) / 2)
-    # Maximize pair couplings x_i (probes adjacent-pair PSD tightness)
-    objective = cp.Maximize(cp.sum(x))
-    prob = cp.Problem(objective, constraints)
-    try:
-        prob.solve(solver=cp.SCS, verbose=False)
-        if prob.status in [cp.OPTIMAL, cp.OPTIMAL_INACCURATE]:
-            x_vals = x.value if x.value is not None else np.zeros(n - 1)
-            # Pair tightness: x_i = √(V̂_i V̂_{i+1})?  If so, PSD is
-            # marginal (det = 0).  x_i < √(V̂_i V̂_{i+1}) → slack.
-            sqrt_geom = [(V_hat[i] * V_hat[i + 1]) ** 0.5
-                          for i in range(n - 1)]
-            tight = [bool(abs(x_vals[i] - sqrt_geom[i]) < 1e-4)
-                      for i in range(n - 1)]
-            return {
-                "alpha": alpha,
-                "status": "solved",
-                "V_hat": V_hat,
-                "x_pair": list(x_vals),
-                "sqrt_geom": sqrt_geom,
-                "tight_pairs": tight,
-                "objective": float(prob.value),
-            }
-        return {"alpha": alpha, "status": prob.status}
-    except Exception as e:
-        return {"alpha": alpha, "status": f"error:{e}"}
+    r = psd2_pair_coupling_max(V_hat)
+    return {
+        "alpha": alpha,
+        "status": "solved",
+        "V_hat": V_hat,
+        "x_pair": [fmt(v) for v in r["x_star"]],
+        "sqrt_geom": [fmt(v) for v in r["x_star"]],
+        # det = V_i V_{i+1} - x_i^2 = 0 in the closed form: every pair tight.
+        "tight_pairs": [True] * (n - 1),
+        "objective": fmt(r["primal_obj"]),
+        "dual_Z": [[fmt(z) for z in zi] for zi in r["Z_star"]],
+        "primal_obj": fmt(r["primal_obj"]),
+        "dual_obj": fmt(r["dual_obj"]),
+        "duality_gap": fmt(r["duality_gap"]),
+        "certificate": r["certificate"],
+        "method": r["method"],
+    }
 
 
 def lp_dual_at_alpha(alpha: float, G: np.ndarray) -> dict:
@@ -377,27 +360,34 @@ def lp_dual_at_alpha(alpha: float, G: np.ndarray) -> dict:
     pn_vec = pn_element_vec(alpha)
     target_net = float(pn_vec.sum())
 
+    # Exact rational simplex with a verified KKT certificate (bean qou-lpdr):
+    # the float64 inputs below are taken at their exact binary values, so the
+    # LP solved is exactly the one posed. Was scipy `linprog(method="highs")`.
+    from exact_lp import simplex_lp, frac_str
+
     c = TR_M_BASIS.copy()
-    A_eq = np.ones((1, 6))
-    b_eq = np.array([target_net])
-    A_ub = -G
-    b_ub = np.zeros(6)
-    bounds = [(-10, 10)] * 6
-    res = linprog(c, A_ub=A_ub, b_ub=b_ub, A_eq=A_eq, b_eq=b_eq,
-                   bounds=bounds, method='highs')
+    res = simplex_lp(c, A_ub=-G, b_ub=[0] * 6, A_eq=[[1] * 6], b_eq=[target_net],
+                     bounds=[(-10, 10)] * 6)
     out = {
         "alpha": alpha,
         "target_net": target_net,
-        "status": res.message,
-        "success": bool(res.success),
+        "status": res["status"],
+        "success": bool(res["success"]),
     }
-    if res.success:
-        out["primal_obj"] = float(res.fun)
-        out["x_opt"] = res.x.tolist()
-        Gx = G @ res.x
-        out["tight_constraints"] = [NF_NAMES[i]
-                                      for i in range(6)
-                                      if abs(Gx[i]) < 1e-6]
+    if res["success"]:
+        out["x_opt"] = [frac_str(v) for v in res["x"]]
+        # Exact: G x = 0 on these rows (was |Gx| < 1e-6 on a float solve).
+        out["tight_constraints"] = [NF_NAMES[i] for i in res["active_ub"]]
+        out["box_lp_certificate"] = res["certificate"]
+        out["box_lp_duals"] = {
+            "eqlin": [frac_str(v) for v in res["eqlin"]],
+            "ineqlin": [frac_str(v) for v in res["ineqlin"]],
+            "lower": [frac_str(v) for v in res["lower"]],
+            "upper": [frac_str(v) for v in res["upper"]],
+            "primal_obj": frac_str(res["fun"]),
+            "dual_obj": frac_str(res["dual_obj"]),
+            "duality_gap": frac_str(res["duality_gap"]),
+        }
         # Canonical LP-dual record (AGENTS.md §"LP / SDP duals — first-
         # class infra"). Lifted from the in-script eqlin/ineqlin to the
         # standardized field names that lp_dual_witness_validator
@@ -419,7 +409,9 @@ def lp_dual_at_alpha(alpha: float, G: np.ndarray) -> dict:
         out["dual_obj"] = canon["dual_obj"]
         out["duality_gap"] = canon["duality_gap"]
 
-        # `primal_obj` above came from the INLINE scipy solve, whose box is
+        # `primal_obj` is the CANONICAL solve's (the inline box LP's own exact
+        # optimum is `box_lp_duals.primal_obj`). History: it used to come
+        # from the INLINE scipy solve, whose box is
         # x ∈ [-10, 10] rather than the canonical x ≥ -M_bound. Measured
         # 2026-08-23 across all 41 rows: the two LPs agree on the OPTIMUM
         # (max absolute difference 3.55e-15) and disagree only on which
@@ -547,8 +539,8 @@ if __name__ == "__main__":
             xs = r["x_pair"]
             tight_str = ",".join(f"{i}" for i, t in enumerate(r["tight_pairs"]) if t)
             print(f"{a:>7.3f} {float(r['objective']):>9.4f} "
-                  f"{xs[0]:>7.4f} {xs[1]:>7.4f} "
-                  f"{xs[2]:>7.4f} {xs[3]:>7.4f}  {tight_str}")
+                  f"{float(xs[0]):>7.4f} {float(xs[1]):>7.4f} "
+                  f"{float(xs[2]):>7.4f} {float(xs[3]):>7.4f}  {tight_str}")
 
     # Where do tight constraints change?
     transitions = []
