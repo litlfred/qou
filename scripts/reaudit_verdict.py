@@ -47,10 +47,12 @@ def field_hash(qa: str, lean_file: str | None = None) -> dict:
         h = file_hash(f"{base}.{ext}")
         if h:
             out[ext] = h
-    if "lean" not in out and lean_file:
+    if lean_file and os.path.abspath(lean_file) != os.path.abspath(f"{base}.lean"):
         h = file_hash(lean_file)
         if h:
-            out["lean"] = h
+            # the library file the lean.ref names; with a sibling .lean present
+            # it is recorded beside it, so an edit to either expires the verdict
+            out["lean_ref" if "lean" in out else "lean"] = h
             out["lean_path"] = os.path.relpath(lean_file)
     return out
 

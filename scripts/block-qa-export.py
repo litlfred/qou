@@ -88,11 +88,11 @@ def _h(path) -> str | None:
 def is_fresh(e: dict, base: Path | None = None) -> bool:
     """A verdict is fresh when it carries a `field_hash`, is not `[EXPIRED-...]`
     and, for an agent or human verdict, the hashes it recorded still match the
-    files on disk: the `.md`, the sibling `.lean` when there is one, else the
-    library file named by `lean_path`. Script verdicts are recomputed by
-    qa-sweep, so only the first two conditions apply to them. Before
-    2026-12-11 the hash comparison was missing, so a verdict on an edited block
-    read as fresh."""
+    files on disk: the `.md`; the sibling `.lean` when there is one, else the
+    library file named by `lean_path`; and, when both were recorded, the
+    library file as `lean_ref`. Script verdicts are recomputed by qa-sweep, so
+    only the first two conditions apply to them. Before 2026-12-11 the hash
+    comparison was missing, so a verdict on an edited block read as fresh."""
     fh = e.get("field_hash")
     if not fh or str(e.get("notes", "")).startswith("[EXPIRED"):
         return False
@@ -102,9 +102,16 @@ def is_fresh(e: dict, base: Path | None = None) -> bool:
         return False
     sib = Path(f"{base}.lean")
     if fh.get("lean"):
-        live = _h(sib) if sib.exists() else (_h(ROOT / fh["lean_path"]) if fh.get("lean_path") else fh["lean"])
+        if sib.exists():
+            live = _h(sib)
+        elif fh.get("lean_path"):
+            live = _h(ROOT / fh["lean_path"])
+        else:
+            live = fh["lean"]
         if fh["lean"] != live:
             return False
+    if fh.get("lean_ref") and fh.get("lean_path") and fh["lean_ref"] != _h(ROOT / fh["lean_path"]):
+        return False
     return True
 
 
