@@ -1,37 +1,69 @@
-"""5₂ boundary values as strange functions (exploratory probe, not production).
+"""5₂ boundary values as strange functions (exploratory probe, exact arithmetic).
 
-Checks, with mpmath at 80 digits, for N = 2..40 and ζ = e^{2πi/N}:
+Checks exactly in Z[ζ] = Z[x]/Φ_N(x), for N = 2..40:
   (BOPR)  Σ_{n<N} ζ^{n+1} (ζ;ζ)_n² = Σ_{n<N} (ζ⁻¹;ζ⁻¹)_n
   (Fine)  Σ_{n<N} (ζ;ζ)_n² = Σ_{n<N} Ψ_n (ζ⁻¹;ζ⁻¹)_n,  Ψ_n = Σ_{c≤n} (−1)^c ζ^{c(c+1)/2}
-Both are proved in Lean (QOU/BraidsAndKnots/StrangeFineRootOfUnity.lean). This probe
-only cross-checks the statements and prints the measured size of Σ(ζ;ζ)_n² / N².
+Both are proved in Lean (QOU/BraidsAndKnots/StrangeFineRootOfUnity.lean); this probe only
+cross-checks the statements. Integer coefficients only; ζ⁻¹ = ζ^{N−1}.
 """
-import mpmath as mp
+from sympy import cyclotomic_poly, Poly, symbols
 
-mp.mp.dps = 80
+X = symbols("x")
+
+
+class Cyc:
+    """Arithmetic in Z[x]/Φ_N(x) with integer coefficient lists (Φ_N is monic)."""
+
+    def __init__(self, N):
+        self.N = N
+        self.phi = [int(c) for c in Poly(cyclotomic_poly(N, X), X).all_coeffs()][::-1]
+        self.d = len(self.phi) - 1
+
+    def red(self, a):
+        a = list(a)
+        for k in range(len(a) - 1, self.d - 1, -1):
+            c = a[k]
+            if c:
+                for i in range(self.d + 1):
+                    a[k - self.d + i] -= c * self.phi[i]
+        a = a[: self.d] + [0] * max(0, self.d - len(a))
+        return a
+
+    def mul(self, a, b):
+        r = [0] * (len(a) + len(b) - 1)
+        for i, x in enumerate(a):
+            if x:
+                for j, y in enumerate(b):
+                    r[i + j] += x * y
+        return self.red(r)
+
+    def add(self, a, b):
+        return [x + y for x, y in zip(a, b)]
+
+    def mono(self, k, c=1):
+        r = [0] * (k % self.N + 1)
+        r[k % self.N] = c
+        return self.red(r)
 
 
 def check(N):
-    z = mp.exp(2j * mp.pi / N)
-    a, b = [mp.mpc(1)], [mp.mpc(1)]
-    for k in range(1, N):
-        a.append(a[-1] * (1 - z**k))
-        b.append(b[-1] * (1 - z**(-k)))
-    S = sum(x * x for x in a)
-    U = sum(z**(n + 1) * a[n]**2 for n in range(N))
-    w, R = 0, 0
+    C = Cyc(N)
+    one = C.mono(0)
+    zero = [0] * C.d
+    a, b = one, one
+    S = U = Bs = R = Psi = zero
     for n in range(N):
-        w += (-1)**n * z**(n * (n + 1) // 2)
-        R += w * b[n]
-    return abs(U - sum(b)) / abs(U), abs(S - R) / abs(S), S / N**2
+        Psi = C.add(Psi, C.mono(n * (n + 1) // 2, (-1) ** n))
+        a2 = C.mul(a, a)
+        S = C.add(S, a2)
+        U = C.add(U, C.mul(C.mono(n + 1), a2))
+        Bs = C.add(Bs, b)
+        R = C.add(R, C.mul(Psi, b))
+        a = C.mul(a, C.add(one, C.mono(n + 1, -1)))
+        b = C.mul(b, C.add(one, C.mono(N - n - 1, -1)))
+    return U == Bs, S == R
 
 
 if __name__ == "__main__":
-    worst_b = worst_f = 0
-    for N in range(2, 41):
-        eb, ef, s = check(N)
-        worst_b, worst_f = max(worst_b, eb), max(worst_f, ef)
-    print("BOPR max rel err", mp.nstr(worst_b, 3))
-    print("Fine max rel err", mp.nstr(worst_f, 3))
-    for N in (40, 80, 160):
-        print(N, "S/N^2 =", mp.nstr(check(N)[2], 8))
+    bad = [N for N in range(2, 41) if check(N) != (True, True)]
+    print("BOPR and Fine identities exact for N = 2..40:", "all hold" if not bad else f"FAIL at {bad}")
