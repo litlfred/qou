@@ -1767,9 +1767,26 @@
         "reviewed_at": "2026-12-08T00:03:08.104Z",
         "reviewed_sha": "d492e6a3e46898bc2ecdfe13c7f96cf13f371a08",
         "notes": "Re-review after statement scoping. The headline (.md:1-8) is now scoped: im c ⊕ ker e, irreducibility cited (fulton-harris1991). The Scope (.md:10-14) names what is proved: the idempotent algebra in any k-linear category, [3]_q ≠ 0 for real q, and the count 9 = 8 + 1, which is a defined N*N - 1 and is described as a count. It also marks dim ker e = 8 and the weight table as narrative. meson_octet_splitting (:62-74) gives proj and coproj idempotent and complementary, c ≫ proj = c, c ≫ coproj = 0 and coproj ≫ e = 0; e∘p = e follows from these. The weight table checks in quark-count coordinates: u s̄ = (2,1) -> (1/2, 1), s d̄ = (-"
+      },
+      {
+        "field_hash": {
+          "md": "2c1194d233bf",
+          "ts": "d01ad8aca403",
+          "lean": "e0ea8aa362c3",
+          "lean_statement": "d1a90b8f3980"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T23:33:23.127Z",
+        "reviewed_sha": "f15f660ded7fd5d814343ebf69925f2782300a07",
+        "notes": "Re-review after SM-0 cut (#13372): 'the meson octet' -> 'the octet' with 8 = (dim V)^2 - 1 at dim V = 3; the naming moved to rem:meson-octet-naming. Scoped statement (im c + ker e, irreducibility cited) and meson_octet_splitting unchanged; agreement holds."
       }
     ]
   },
-  "updated_at": "2026-12-08T00:03:08.104Z",
+  "updated_at": "2026-12-10T23:33:23.127Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

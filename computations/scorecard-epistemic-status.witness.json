@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-11T00:00:33.462271+00:00",
-  "commitSha": "ae7708bec49248cb0f62d239ff4b9d7129de5d2e",
+  "computedAt": "2026-12-11T00:20:25.549384+00:00",
+  "commitSha": "9f4dacb2361474201815ecc2de28f79594a27b03",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "b4bd65af6ebd",
-  "scriptCommitSha": "ae7708bec49248cb0f62d239ff4b9d7129de5d2e",
+  "scriptHash": "3665fbca87fe",
+  "scriptCommitSha": "9f4dacb2361474201815ecc2de28f79594a27b03",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -2109,9 +2109,9 @@
           "status": "Open. Open PR #12786: the bond reading is exact at first order in every isospin sector and fails at full order (`sector_cut_defect`); G5 stays open (owner card 2026-12-07 07:34Z)."
         },
         "A9": {
-          "item": "`UqSU4CasimirOfYoungShape`: Casimir difference = 2 × JM content difference",
-          "where": "`QOU/Nuclear/UqSU4CasimirOfYoungShape.lean`",
-          "status": "Open. Open PR #12786 shows the class is vacuous as stated (`uqSU4_instance_twice_jm`); not yet restated."
+          "item": "`UqSU4CasimirOfFullTwist`: the U_q(su4) Casimir is pinned to the full-twist eigenvalue",
+          "where": "`QOU/Nuclear/UqSU4CasimirFromFullTwist.lean`",
+          "status": "Restated (owner card 2026-12-11, PR #13400): ⟨λ, λ+2ρ⟩ is proved to be the only instance, and the full-twist eigenvalue q^(2c(λ)) on every Hecke block is proved (`seminormalRep_gamma_pow`). Open: identifying the Hecke full twist with the U_q(gl₄) ribbon twist on V^⊗n is cited (Jimbo; Drinfeld), not proved. The old class `UqSU4CasimirOfYoungShape` (vacuous) is in fsh-guts."
         },
         "A10": {
           "item": "`StrongChargeSymmetric`: strong part evaluated with min(Z, N) (mirror placement)",
@@ -2160,8 +2160,8 @@
         },
         "B4": {
           "item": "Jones–Wenzl sorted-word rule τ_k = [k+1]/[2]ᵏ used as an input",
-          "where": "`QOU/MassTheory/MTower/ColourWeightFromTrace.lean`, `QOU/MassTheory/MTower/TauJWSl2.lean`; `docs/audits/2026-12-07-colour-weight-from-trace.md`",
-          "status": "Closed (derived). Hecke side: [2]^(k+1)·tr(Sym_k) = [k+2]·c_k with Sym_k² = c_k·Sym_k, so the normalised projector has tr = τ_(k+1), equal to the sorted-word sum (`tr_sym_conventionD`, `sym_mul_sym`, `tr_sym_sorted_words`; instance on the built Laurent tower `laurent_tr_sym`). Temperley–Lieb side: [2]ᵏ·tr(p_k) = [k+1] for the Jones–Wenzl object of Karoubi(TL) under every Markov trace with δε = 1 (`tau_jw_sl2`, `tau_jw_sorted_words`; instance: the Jimbo trace at q = 2). Not on a scored row."
+          "where": "`docs/audits/2026-12-07-mass-tower-colour-walk-and-cabled-cut.md`",
+          "status": "Open. Not on a scored row."
         },
         "B5": {
           "item": "E_Z not invariant under Markov stabilisation (M5)",
