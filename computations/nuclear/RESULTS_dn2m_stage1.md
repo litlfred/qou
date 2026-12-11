@@ -286,3 +286,32 @@ The Lean is `folio/quantum-observable-universe/lean/QOU/Nuclear/BethUhlenbeckBox
 - **The one ordered step.** Turning an index into a count of states needs order. The states with index at most θ are n = 1, …, ⌊θ⌋₊ (`mem_states_iff`, `card_states`). Two counts whose phases differ by d differ by d up to an error of less than one (`count_shift_close`). This holds in any linearly ordered commutative ring with floor, such as ℤ or ℚ.
 
 Levinson's theorem (the E = 0 count) and the Birman–Krein continuum form are cited, not formalised: Beth & Uhlenbeck, Physica 4 (1937) 915; Birman & Krein, Sov. Math. Dokl. 3 (1962) 740.
+
+## Stage 6‴: unbound levels from the phase shift
+
+**Preregistration:** `PREREGISTRATION_dn2m_stage6third_phase_shift_levels.md`. **Probe:** `dn2m_stage6third_phase_shift_levels_probe.py`. **Result:** `dn2m-stage6third-phase-shift-levels.result.json`.
+
+Each entry gives D_F and how the Fermi shell's levels are found: b = bound eigenvalue, r = phase-shift resonance, m = missing.
+
+| nuclide | protons | neutrons |
+|---|---|---|
+| ⁴⁸Ca | 0.0274 (b b) | 0.0040 (b b) |
+| ⁶⁰Ni | 0.0199 (r r) | 0.0153 (b b) |
+| ¹²⁰Sn | 0.0309 (r r b) | 0.0279 (b b b) |
+| ¹⁷⁰Yb | 0.0392 (b b b) | 0.0258 (b b b) |
+| ²⁰⁸Pb | 0.0358 (r r b) | **undefined**: 3s m, 2d r (1.07 MeV, Γ 1.17), 1g r (1.05 MeV, Γ 0.009), 1i b |
+| ²³⁸U | 0.0380 (r r b) | **0.0251** (b b b b) |
+
+Bold marks the value inside the chamber (0.020137, 0.025560).
+
+- **Resonance positions.** They agree with stage 6′'s box eigenvalues to within 0.03 MeV, so the D_F values of stage 6′ stand, now with a derived meaning. The r_m-shift check gave 0.000 MeV everywhere.
+- **Widths.** Several proton resonances are far narrower than the 0.1 keV refinement step, so their printed Γ is unresolved and is information only. Their positions are not affected.
+- **W1‴ fails only at ²⁰⁸Pb neutrons.** Its 3s level has no resonance at all. An s-wave neutron has no barrier, so in this 47 MeV well that state is a virtual state, not a level.
+- **W2 fails.** Only ²³⁸U N is inside the chamber; ¹⁷⁰Yb N (0.0258) is just above it.
+
+**Finding.** The l² strength read from the corpus well:
+- neutrons: D_F ≈ 0.025–0.028 for A ≥ 120, at the chamber's top edge;
+- protons: D_F ≈ 0.031–0.039, above the chamber, made stronger by the Coulomb potential flattening the interior;
+- lighter nuclides: D_F is lower.
+
+Nothing is scored or adopted.
