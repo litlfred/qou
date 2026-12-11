@@ -73,12 +73,13 @@ def twoStrandTrace (q d : K) : K := wPlus q * (q + d) + wMinus q * (-q⁻¹ + d)
 
 lemma qint3_eq (q : K) (hq : q ≠ 0) : qint3 q = (q ^ 4 + q ^ 2 + 1) / q ^ 2 := by
   unfold qint3
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-(q^2 + 1)*(q*q⁻¹ + 1)) * (mul_inv_cancel₀ hq)
 
 lemma qint3_add_one (q : K) (hq : q ≠ 0) : qint3 q + 1 = (q ^ 2 + 1) ^ 2 / q ^ 2 := by
   unfold qint3
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-(q^2 + 2)*(q*q⁻¹ + 1)) * (mul_inv_cancel₀ hq)
 
 end RationalDefs
 
@@ -90,20 +91,23 @@ theorem wPlus_eq (q : K) (hq : q ≠ 0) : wPlus q = (q ^ 4 + q ^ 2 + 1) / (q ^ 2
   unfold wPlus
   rw [qint3_add_one q hq, qint3_eq q hq]
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((q ^ 2 + 1)⁻¹^2*(q*q⁻¹ + 1)*(q^2 - q + 1)*(q^2 + q
+      + 1)) * (mul_inv_cancel₀ hq)
 
 theorem wMinus_eq (q : K) (hq : q ≠ 0) : wMinus q = q ^ 2 / (q ^ 2 + 1) ^ 2 := by
   unfold wMinus
   rw [qint3_add_one q hq]
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-- The two weights sum to one. -/
 theorem wPlus_add_wMinus (q : K) (hq : q ≠ 0) : wPlus q + wMinus q = 1 := by
   rw [wPlus_eq q hq, wMinus_eq q hq]
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹ + 1) * (mul_inv_cancel₀ h1)
 
 /-- **The affine law.** `tr₂(σ + d) = z + d`. This is the factor every interface
 generator of the canonical word contributes (`rem:canonical-trace-factorises-over-chain`). -/
@@ -111,8 +115,11 @@ theorem twoStrandTrace_eq (q d : K) (hq : q ≠ 0) : twoStrandTrace q d = markov
   unfold twoStrandTrace markovZ
   rw [wPlus_eq q hq, wMinus_eq q hq]
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^5*(q ^ 2 + 1)⁻¹^2 - q^4*d*(q ^ 2 + 1)⁻¹^2 - q^3*(q ^ 2 + 1)⁻¹^2
+      + q^3*(q ^ 2 + 1)⁻¹ - 2*q^2*d*(q ^ 2 + 1)⁻¹^2 - q*(q ^ 2 + 1)⁻¹^2 - d*(q ^ 2 + 1)⁻¹^2
+      + d) * (mul_inv_cancel₀ hq) + (q*q⁻¹*(q^3*(q ^ 2 + 1)⁻¹ + q^2*d*(q ^ 2 + 1)⁻¹ + d*(q ^ 2
+      + 1)⁻¹ + d)) * (mul_inv_cancel₀ h1)
 
 /-- `tr₂(σ) = z`. -/
 theorem twoStrandTrace_zero (q : K) (hq : q ≠ 0) : twoStrandTrace q 0 = markovZ q := by
@@ -123,8 +130,9 @@ theorem markovZ_sub_heckeH (q : K) (hq : q ≠ 0) :
     markovZ q - heckeH q = 1 / (q * (q ^ 2 + 1)) := by
   unfold markovZ heckeH QStep.stepTwo
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^3*(q ^ 2 + 1)⁻¹ + q^2*q⁻¹*(q ^ 2 + 1)⁻¹ + q + q⁻¹*(q ^ 2
+      + 1)⁻¹ - q⁻¹) * (mul_inv_cancel₀ hq) + (q*q⁻¹*(q - q⁻¹)) * (mul_inv_cancel₀ h1)
 
 /-- `tr₂(σ) · tr₂(σ⁻¹) = 1 / [2]_q²`, with `[2]_q = q + q⁻¹`. -/
 theorem markovZ_mul_mirror (q : K) (hq : q ≠ 0) :
@@ -146,7 +154,8 @@ theorem heckeH_nonneg {q : K} (hq : 1 ≤ q) : 0 ≤ heckeH q := by
   unfold heckeH QStep.stepTwo
   have hq0 : 0 < q := lt_of_lt_of_le zero_lt_one hq
   have : q - q⁻¹ = (q ^ 2 - 1) / q := by
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-q) * (mul_inv_cancel₀ hq0.ne')
   rw [this]
   apply div_nonneg _ hq0.le
   nlinarith
