@@ -415,7 +415,7 @@ theorem jet_blind_at_N_resolved_at_succ {R : Type*} [CommRing R] (N : ℕ)
     rw [Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton] at hzero
     rcases hzero with ⟨Q, hQ⟩
     have hcoeff := congrArg (fun f : Polynomial R => f.coeff (N + 1)) hQ
-    dsimp only at hcoeff
+    (try dsimp only at hcoeff)
     rw [Polynomial.coeff_C_mul, Polynomial.coeff_X_pow_self, mul_one, mul_comm,
       Polynomial.coeff_mul_X_pow'] at hcoeff
     simp only [Nat.not_succ_le_self, ↓reduceIte] at hcoeff
@@ -474,7 +474,7 @@ theorem habiro_unknot_and_fourOne_jet_thresholds :
     rw [Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton] at hz
     rcases hz with ⟨Q, hQ⟩
     have hcoeff := congrArg (fun f : Polynomial ℤ => f.coeff 2) hQ
-    dsimp only at hcoeff
+    (try dsimp only at hcoeff)
     rw [Polynomial.coeff_add, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow_self,
       Polynomial.coeff_X_pow, if_neg (by decide : (2 : ℕ) ≠ 3), mul_one, add_zero,
       mul_comm, Polynomial.coeff_mul_X_pow'] at hcoeff
@@ -705,12 +705,13 @@ theorem intervalsSeparatedAt_mono (S₁ S₂ : StagedCut) {M N : ℕ} (hMN : M �
   have b2 := h2hi (S₂.hi N) (S₂.hi_mem N)
   rcases hsepN with hlt | hgt <;> linarith
 
+universe wTower in
 /-- **Certified Observable Tower (`ObservableAccuracyTower`):**
 Couples a `ConstructiveCountingTower` `T` directly to stagewise `StagedCut` rational brackets in a
 manner invariant under stage-`N` observational indistinguishability, unifying ring-theoretic
 observable separation with monotonic `LawvereCut` interval accuracy. -/
 structure ObservableAccuracyTower {A U : Type*} [CommRing U] (P : AetherProcess A U) where
-  tower : ConstructiveCountingTower P
+  tower : ConstructiveCountingTower.{_, _, wTower} P
   stagedCut : A → StagedCut
   cut_respects_indistinguishability :
     ∀ (N : ℕ) {x y : A}, IndistinguishableIn P (tower.spec N) x y →

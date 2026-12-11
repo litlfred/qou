@@ -148,11 +148,12 @@ theorem hasDerivAt_cLiTwoExt_exp {θ : ℝ} (h0 : 0 < θ) (h2 : θ < 2 * π) :
       (Complex.I * Complex.exp ((θ : ℂ) * Complex.I)) θ := by
     have hlin : HasDerivAt (fun s : ℝ => ((s : ℂ) * Complex.I)) Complex.I θ := by
       simpa using (Complex.ofRealCLM.hasDerivAt (x := θ)).mul_const Complex.I
-    simpa [mul_comm] using (Complex.hasDerivAt_exp _).scomp θ hlin
+    exact ((Complex.hasDerivAt_exp _).scomp θ hlin).congr_deriv (smul_eq_mul _ _)
   have hout := QOU.MathlibExt.hasDerivAt_cLiTwoExt' hmem hz
   have := hout.scomp θ hinner
   -- `-(log(1-z)/z) * (I*z) = -(I * log(1-z))`
   convert this using 1
+  (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
   rw [smul_eq_mul]
   field_simp
 
@@ -164,8 +165,8 @@ theorem hasDerivAt_im_cLiTwoExt_exp {θ : ℝ} (h0 : 0 < θ) (h2 : θ < 2 * π) 
   have h : HasDerivAt
       (fun s : ℝ => (QOU.MathlibExt.cLiTwoExt (Complex.exp ((s : ℂ) * Complex.I))).im)
       ((-(Complex.I * Complex.log (1 - Complex.exp ((θ : ℂ) * Complex.I)))).im) θ := by
-    simpa [Function.comp] using
-      Complex.imCLM.hasFDerivAt.comp_hasDerivAt θ (hasDerivAt_cLiTwoExt_exp h0 h2)
+    exact (Complex.imCLM.hasFDerivAt.comp_hasDerivAt θ
+      (hasDerivAt_cLiTwoExt_exp h0 h2)).congr_deriv rfl
   -- `Im (-(I * log w)) = -Re (log w) = -log ‖w‖`
   have hre : (-(Complex.I * Complex.log (1 - Complex.exp ((θ : ℂ) * Complex.I)))).im
       = -Real.log ‖1 - Complex.exp ((θ : ℂ) * Complex.I)‖ := by
@@ -195,7 +196,7 @@ theorem im_cLiTwoExt_exp {θ : ℝ} (h0 : 0 < θ) (h2 : θ < 2 * π) :
     intro s hs
     have h1 := hasDerivAt_im_cLiTwoExt_exp hs.1 hs.2
     have h2' := QOU.Knot.hasDerivAt_Cl_2_series hs.1 hs.2
-    simpa using h1.sub h2'
+    exact (h1.sub h2').congr_deriv (sub_self _)
   have hpi : (π : ℝ) ∈ Set.Ioo (0 : ℝ) (2 * π) :=
     ⟨Real.pi_pos, by linarith [Real.pi_pos]⟩
   have hθ : θ ∈ Set.Ioo (0 : ℝ) (2 * π) := ⟨h0, h2⟩
