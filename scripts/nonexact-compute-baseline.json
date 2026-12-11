@@ -442,9 +442,6 @@
 "computations/binding_is_not_a_link_invariant_probe.py": {
 "precision": 1
 },
-"computations/binding_log_free_energy.py": {
-"precision": 1
-},
 "computations/binding_n3_forcing_probe.py": {
 "precision": 1
 },
@@ -468,7 +465,7 @@
 "precision": 1
 },
 "computations/borromean_binding_recompute.py": {
-"precision": 2
+"precision": 1
 },
 "computations/borromean_chi_independent_crosscheck.py": {
 "precision": 1
@@ -2190,9 +2187,6 @@
 "precision": 1
 },
 "computations/per_basis_row_invariants_probe.py": {
-"precision": 1
-},
-"computations/per_braid_tower.py": {
 "precision": 1
 },
 "computations/per_observable_100x_status.py": {
@@ -7234,9 +7228,6 @@
 },
 "computations/two_term_qed_isotope_and_nucleon_compute.py": {
 "precision": 3
-},
-"computations/two_term_qtrace_weighting.py": {
-"precision": 1
 },
 "computations/unified-mass-molecular.py": {
 "literal": 1
