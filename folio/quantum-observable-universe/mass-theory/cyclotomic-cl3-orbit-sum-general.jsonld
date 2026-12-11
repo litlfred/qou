@@ -32,7 +32,7 @@
     "graded-mikusinski",
     "theorem-level"
   ],
-  "leanRef": "qou:QOU.BraidKnot.CyclotomicCl3OrbitSum.cl3_orbit_sum",
+  "leanRef": "qou:QOU.Transcendental.BraidKnotOctonion.CyclotomicCl3OrbitSumReal.cl3_orbit_sum_real",
   "text": "cyclotomic-cl3-orbit-sum-general.md",
   "provenance": "authored"
 }

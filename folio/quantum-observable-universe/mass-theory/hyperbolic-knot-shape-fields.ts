@@ -21,7 +21,7 @@ export default proposition({
     "number-field",
   ],
   lean: {
-    ref: "qou:QOU.Knot.GeneratedGluing.K61.edge_0",
+    ref: "qou:QOU.MassTheory.Backing.HyperbolicKnotShapeFields.hyperbolic_knot_shape_fields_edges",
     validation: "leanok",
   },
   uses: ["prop:thurston-volume-additivity"],
