@@ -435,6 +435,23 @@ amphichiral `lk = 0` two-component class up to 14 crossings on three strands and
 a bound, self-conjugate, two-component Higgs word must be long or wide, if it exists. In this range
 the pattern of §7e holds: an amphichiral knot plus a free strand with a word-level bond.
 
+### 7g. Five and six strands (Carl, "keep going", 2026-12-11)
+
+`computations/probes/higgs_lk0_tl_search_resumable.py` runs the §7e probe in parallel, one task per
+3-letter prefix, with a checkpoint file per task so a killed run resumes. It only builds
+rotation-minimal words (every letter `≥` the first), and it reproduces the four-strand classes at
+length 8. Only lengths with `(−1)^length = (−1)^n` can close to two components on `n` strands,
+because the permutation sign is `(−1)^(n − c)`. So five strands need odd lengths and six strands even.
+
+Complete runs: five strands at lengths 9 and 11, six strands at length 8 (outputs
+`higgs_lk0_tl_search.n5l9.txt`, `.n5l11.txt`, `.n6l8.txt`). At five strands, length 11, there are
+443 two-component `lk = 0` Jones classes, and 312 of them are certainly non-split. All 9 symmetric
+classes are divisible by `d`. Seven repeat §7e/§7f (the unlink, `4₁`, the square knot, `6₃` and the
+length-10 knots, each `⊔ ○`). One is new: `−A¹⁴ − A⁻¹⁴`, which has a single-strand component,
+Alexander polynomial `0`, mutual crossings `n₊ = n₋ = 1`, and a knot part with Jones
+`t³ − t² + t − 1 + t⁻¹ − t⁻² + t⁻³` (not identified). **Still no non-split amphichiral `lk = 0`
+two-component class.** Six strands at length 10 is running (checkpointed).
+
 ## 8a. Lepton-slot grading against the jet tower (#9945)
 
 The jet-tower level weight (`LevelWeightEnergy.lean`: `U(ℏ_q^k m) = U(m) − k/(q − 1)`) acts by
