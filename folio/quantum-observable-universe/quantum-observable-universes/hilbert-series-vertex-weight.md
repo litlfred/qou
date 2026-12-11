@@ -18,6 +18,4 @@ The following are proved over $K$ and do not depend on the conjecture.
 4. *Two forms agree.* A series has coefficients $(-1)^n[n+1]_q$ if and only if it is the inverse of $(1 + q\,o)(1 + o/q)$.
 5. *Decoy.* The classical coefficients $n+1$ are not the quantum ones: over $\mathbb{Q}$, $[3]_2 = 21/4 \ne 3$.
 
-The Lean statement of the conjecture is the class `HilbertSeriesVertexWeight`, whose field `coeff_weight` asserts the coefficient formula for each $n$. The conditional theorems derive the closed form $w = (1 + [2]\,o + o^2)^{-1}$ and the product form under that hypothesis; no instance of the class is asserted.
-
 **Proof of the unconditional items.** Item 1 is the three-term recursion for $[n]_q$ read coefficient by coefficient; item 2 expands the product and uses $q\,q^{-1} = 1$; item 3 specialises item 1 and $[n]_1 = n$; item 4 follows from item 1 and cancellation of the nonzero series $(1+qo)(1+o/q)$. $\square$

@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "penrose1971",
+  "type": "chapter",
+  "title": "Applications of negative dimensional tensors",
+  "author": [
+    {
+      "family": "Penrose",
+      "given": "Roger"
+    }
+  ],
+  "editor": [
+    {
+      "family": "Welsh",
+      "given": "D. J. A."
+    }
+  ],
+  "container-title": "Combinatorial Mathematics and its Applications",
+  "publisher": "Academic Press",
+  "publisher-place": "London",
+  "issued": {
+    "date-parts": [
+      [
+        1971
+      ]
+    ]
+  },
+  "page": "221-244",
+  "ISBN": "978-0-12-743350-9"
+}

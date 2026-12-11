@@ -1,0 +1,853 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-09T01:05:16.001662+00:00",
+  "commitSha": "17512756514167e9821596b6258d2fde843b5e85",
+  "assertions": [
+    {
+      "name": "skein_quadratic_identity_two_q_sq_minus_hq_sq_eq_4",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.000000000e-75",
+      "source": "QOU.Nuclear.FramingSpinOrbitShellAndYukawaMirrorCoulomb.qTwoUnit_sq_sub_hSkeinUnit_sq"
+    },
+    {
+      "name": "thomas_dirac_cleared_scale_relation_residual",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.000000000e-75",
+      "source": "QOU.Nuclear.FramingSpinOrbitShellAndYukawaMirrorCoulomb.framingThomasDirac_scale_and_partner_cancellation"
+    },
+    {
+      "name": "lande_multiplet_traces_vanish_and_closed_ho_shells_zero_drift",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.Nuclear.FramingSpinOrbitShellAndYukawaMirrorCoulomb.oscillatorShell_totalLande4_eq_zero"
+    },
+    {
+      "name": "magic_intruder_peaks_match_4_ell_ell_plus_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.Nuclear.FramingSpinOrbitShellAndYukawaMirrorCoulomb.cumSpinOrbitCleared4_zero_drift_and_magic_peaks"
+    },
+    {
+      "name": "yukawa_nearest_neighbor_screening_mu_mul_d_eq_3",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.000000000e-75",
+      "source": "QOU.Nuclear.FramingSpinOrbitShellAndYukawaMirrorCoulomb.yukawa_nearest_neighbor_arg_eq_three"
+    },
+    {
+      "name": "a10_mirror_placement_cures_40Ar_40Ti_strong_asymmetry",
+      "computed": "4.79403658720481e-94",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.000000000e-5",
+      "source": "QOU.Nuclear.FramingSpinOrbitShellAndYukawaMirrorCoulomb.mirrorPlacedBinding_cancels_strong_and_isolates_siteCoulomb"
+    },
+    {
+      "name": "single_yukawa_36_mirror_flattens_spearman_below_0p4_and_beats_production",
+      "computed": "0.298796791443850",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0.4000000000",
+      "source": "QOU.Nuclear.FramingSpinOrbitShellAndYukawaMirrorCoulomb.yukawaSingle_strictly_brackets_double_and_bare_and_regularizes"
+    },
+    {
+      "name": "thomas_dirac_spin_orbit_improves_2542_binding_and_magic_slope",
+      "computed": "3.85275321000362",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "4.000000000",
+      "source": "QOU.Nuclear.FramingSpinOrbitShellAndYukawaMirrorCoulomb.framing_spin_orbit_shell_and_yukawa_mirror_coulomb_package"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 12,
+  "computation": "spin-orbit-magic-shell-and-yukawa-mirror-coulomb-probe",
+  "scriptFile": "spin_orbit_magic_shell_and_yukawa_mirror_coulomb_probe.py",
+  "scriptHash": "3ccf8555e314",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/spin_orbit_magic_shell_and_yukawa_mirror_coulomb_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/spin_orbit_magic_shell_and_yukawa_mirror_coulomb_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit probe for Stage-T2 strand-framing Thomas-Dirac spin-orbit magic-shell closures ([2, 8, 20, 28, 50, 82, 126], E_TD = 0.45370 MeV, 2,542-nuclide mean 5.84% -> 4.53% / median 5.41% -> 3.85%, magic slope -0.76 -> -0.50 MeV/step), A10 StrongChargeSymmetric mirror placement, and OneDensity single-Yukawa surface-diffuseness site-pair Coulomb across all 36 A>=5 mirror pairs + 3H/3He (23.2% -> 2.51% / 1.78% median, Spearman rho +0.57 -> +0.30 < 0.4).",
+  "contentBlock": "prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736"
+  },
+  "data": {
+    "calibration_inputs": {
+      "q0_anchor": "proton",
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "hbar_q_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "q_two_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "m_e_MeV_cal1": "0.510998950690000000000000000000",
+      "m_p_pred_MeV_cal2": "938.2720894273242473639400000000000000000000000000000000000000000000000000000000000000",
+      "m_n_pred_MeV": "939.5481788631634971547335000000000000000000000000000000000000000000000000000000000000",
+      "m_pi_pm_MeV_cal3": "139.570390000000000000000000000",
+      "hbar_c_MeV_fm": "197.326980415200000000000000000",
+      "lambda_bar_pi_fm_85dps": "1.413816930763036486463926911718166009280335177110273891188525015943567974265186418006",
+      "alpha_em_inv_form_b_85dps": "137.0359991269509124201727004964200067399556755057180457937517215464555527580229474112"
+    },
+    "framing_thomas_dirac_spin_orbit": {
+      "eta_TD_dimensionless_85dps": "0.0004835508228385583851628354770675600009132642270458342943160022276558554540981709434726",
+      "E_TD_energy_carrier_MeV_85dps": "0.4537022408890360772269010992006006975086735231608129769424877933677360350554613200075",
+      "closed_ho_shells_cleared4": {
+        "0": 0,
+        "2": 0,
+        "8": 0,
+        "20": 0,
+        "40": 0,
+        "70": 0
+      },
+      "magic_closures_cleared4": {
+        "2": 0,
+        "8": 0,
+        "20": 0,
+        "28": 48,
+        "50": 80,
+        "82": 120,
+        "126": 168,
+        "184": 224
+      },
+      "magic_closure_peaks_per_species_MeV_85dps": {
+        "2": "0.0",
+        "8": "0.0",
+        "20": "0.0",
+        "28": "5.444426890668432926722813190407208370104082277929755723309853520412832420665535840091",
+        "50": "9.074044817780721544538021984012013950173470463216259538849755867354720701109226400151",
+        "82": "13.61106722667108231680703297601802092526020569482438930827463380103208105166383960023",
+        "126": "19.05549411733951524352984616642522929536428797275414503158448732144491347232937544032",
+        "184": "25.40732548978602032470646155523363906048571729700552670877931642859321796310583392042"
+      },
+      "pb208_doubly_magic_spin_orbit_bonus_MeV_85dps": "32.66656134401059756033687914244325022062449366757853433985912112247699452399321504054",
+      "doublet_splitting_and_trace_table": [
+        {
+          "ell": 1,
+          "cleared_lande4_aligned": 2,
+          "cleared_lande4_antialigned": -4,
+          "cleared_split_2_2l_plus_1": 6,
+          "degeneracy_aligned": 4,
+          "degeneracy_antialigned": 2,
+          "weighted_multiplet_trace": 0,
+          "thomas_dirac_doublet_split_MeV": "0.680553361333554115840351648801"
+        },
+        {
+          "ell": 2,
+          "cleared_lande4_aligned": 4,
+          "cleared_lande4_antialigned": -6,
+          "cleared_split_2_2l_plus_1": 10,
+          "degeneracy_aligned": 6,
+          "degeneracy_antialigned": 4,
+          "weighted_multiplet_trace": 0,
+          "thomas_dirac_doublet_split_MeV": "1.13425560222259019306725274800"
+        },
+        {
+          "ell": 3,
+          "cleared_lande4_aligned": 6,
+          "cleared_lande4_antialigned": -8,
+          "cleared_split_2_2l_plus_1": 14,
+          "degeneracy_aligned": 8,
+          "degeneracy_antialigned": 6,
+          "weighted_multiplet_trace": 0,
+          "thomas_dirac_doublet_split_MeV": "1.58795784311162627029415384720"
+        },
+        {
+          "ell": 4,
+          "cleared_lande4_aligned": 8,
+          "cleared_lande4_antialigned": -10,
+          "cleared_split_2_2l_plus_1": 18,
+          "degeneracy_aligned": 10,
+          "degeneracy_antialigned": 8,
+          "weighted_multiplet_trace": 0,
+          "thomas_dirac_doublet_split_MeV": "2.04166008400066234752105494640"
+        },
+        {
+          "ell": 5,
+          "cleared_lande4_aligned": 10,
+          "cleared_lande4_antialigned": -12,
+          "cleared_split_2_2l_plus_1": 22,
+          "degeneracy_aligned": 12,
+          "degeneracy_antialigned": 10,
+          "weighted_multiplet_trace": 0,
+          "thomas_dirac_doublet_split_MeV": "2.49536232488969842474795604560"
+        },
+        {
+          "ell": 6,
+          "cleared_lande4_aligned": 12,
+          "cleared_lande4_antialigned": -14,
+          "cleared_split_2_2l_plus_1": 26,
+          "degeneracy_aligned": 14,
+          "degeneracy_antialigned": 12,
+          "weighted_multiplet_trace": 0,
+          "thomas_dirac_doublet_split_MeV": "2.94906456577873450197485714480"
+        },
+        {
+          "ell": 7,
+          "cleared_lande4_aligned": 14,
+          "cleared_lande4_antialigned": -16,
+          "cleared_split_2_2l_plus_1": 30,
+          "degeneracy_aligned": 16,
+          "degeneracy_antialigned": 14,
+          "weighted_multiplet_trace": 0,
+          "thomas_dirac_doublet_split_MeV": "3.40276680666777057920175824400"
+        }
+      ]
+    },
+    "mirror_coulomb_36_plus_3H_audit": {
+      "a_two_strand_range_fm_85dps": "0.7069084653815182432319634558590830046401675885551369455942625079717839871325932090031",
+      "mu_yukawa_inv_fm_85dps": "1.414610305254019502343425631036413155432071467695922405606435659189675502450453513509",
+      "d_fcc_spacing_fm_85dps": "2.120725396144554729695890367577249013920502765665410836782787523915351961397779627009",
+      "d_t0_unknot_holonomy_fm_85dps": "1.741896619289120865109271917271127814109465002540310221118066999669011917864239101779",
+      "mu_mul_lambda_bar_pi_exact": "2",
+      "mu_mul_d_fcc_exact": "3",
+      "n_pairs_all_A3_to_75": 37,
+      "n_pairs_A5_to_75": 36,
+      "n_pairs_A7_to_75": 35,
+      "median_abs_err_pct_A5_to_75": {
+        "production_c_q0sq": "23.1557372290001",
+        "bare_point_site_sum": "4.19067599574423",
+        "double_yukawa_site_sum": "1.82506825343719",
+        "single_yukawa_one_density": "2.50935580295155"
+      },
+      "median_abs_err_pct_A7_to_75": {
+        "production_c_q0sq": "23.1655883039006",
+        "double_yukawa_site_sum": "1.78319497408847",
+        "single_yukawa_one_density": "2.65586032789529"
+      },
+      "median_abs_err_pct_all37_t0_holonomy_plus_fcc": "2.36285127800781",
+      "spearman_rho_err_vs_A_A11_plus": {
+        "production_c_q0sq": "-0.848262032085561",
+        "double_yukawa_site_sum_fails_0p4_gate": "0.566176470588235",
+        "single_yukawa_one_density_passes_0p4_gate": "0.298796791443850"
+      },
+      "spearman_rho_err_vs_A_all37": {
+        "double_yukawa_site_sum": "0.542911332385017",
+        "single_yukawa_one_density": "0.246562351825510"
+      },
+      "tritium_helion_A3_comparison": {
+        "ame_split_MeV": "0.76375488000000000000",
+        "double_yukawa_d_fcc_err_pct": "-22.1630963648",
+        "single_yukawa_d_fcc_err_pct": "-15.5238134152",
+        "single_yukawa_t0_holonomy_pred_MeV": "0.75632801413587746014",
+        "single_yukawa_t0_holonomy_err_pct": "-0.972414849136"
+      },
+      "pairs": [
+        {
+          "A": 3,
+          "Z_low": 1,
+          "Z_high": 2,
+          "ame_split_MeV": "0.76375488000000000000",
+          "pred_prod_MeV": "0.76958349339170549397",
+          "pred_double_yukawa_MeV": "0.59448314995510120213",
+          "pred_single_yukawa_MeV": "0.64519099747932749306",
+          "err_prod_pct": "0.763152360048",
+          "err_bare_site_pct": "-11.0976247822",
+          "err_double_yukawa_pct": "-22.1630963648",
+          "err_single_yukawa_pct": "-15.5238134152"
+        },
+        {
+          "A": 5,
+          "Z_low": 2,
+          "Z_high": 3,
+          "ame_split_MeV": "1.2300000000000000000",
+          "pred_prod_MeV": "1.2761818507373678875",
+          "pred_double_yukawa_MeV": "1.1346083657058505190",
+          "pred_single_yukawa_MeV": "1.2215950626806073282",
+          "err_prod_pct": "3.75462201117",
+          "err_bare_site_pct": "3.93846356713",
+          "err_double_yukawa_pct": "-7.75541742229",
+          "err_single_yukawa_pct": "-0.683328237349"
+        },
+        {
+          "A": 7,
+          "Z_low": 3,
+          "Z_high": 4,
+          "ame_split_MeV": "1.6442398000000000000",
+          "pred_prod_MeV": "1.7050146618166740030",
+          "pred_double_yukawa_MeV": "1.6050512766572876835",
+          "pred_single_yukawa_MeV": "1.7159622651424237827",
+          "err_prod_pct": "3.69622860465",
+          "err_bare_site_pct": "8.72927715926",
+          "err_double_yukawa_pct": "-2.38338248124",
+          "err_single_yukawa_pct": "4.36204409736"
+        },
+        {
+          "A": 9,
+          "Z_low": 4,
+          "Z_high": 5,
+          "ame_split_MeV": "1.8503820000000000000",
+          "pred_prod_MeV": "2.0875060915698872660",
+          "pred_double_yukawa_MeV": "2.0430129610221585896",
+          "pred_single_yukawa_MeV": "2.1710285442156082352",
+          "err_prod_pct": "12.8148723653",
+          "err_bare_site_pct": "21.7514791008",
+          "err_double_yukawa_pct": "10.4103347861",
+          "err_single_yukawa_pct": "17.3286674976"
+        },
+        {
+          "A": 11,
+          "Z_low": 5,
+          "Z_high": 6,
+          "ame_split_MeV": "2.7640360000000000000",
+          "pred_prod_MeV": "2.4385139197520912147",
+          "pred_double_yukawa_MeV": "2.4737817355641502754",
+          "pred_single_yukawa_MeV": "2.6180123783193506755",
+          "err_prod_pct": "-11.7770564583",
+          "err_bare_site_pct": "-1.97413610520",
+          "err_double_yukawa_pct": "-10.5011028958",
+          "err_single_yukawa_pct": "-5.28298552120"
+        },
+        {
+          "A": 13,
+          "Z_low": 6,
+          "Z_high": 7,
+          "ame_split_MeV": "3.0028193000000000000",
+          "pred_prod_MeV": "2.7662564948370031688",
+          "pred_double_yukawa_MeV": "2.9340172663085018565",
+          "pred_single_yukawa_MeV": "3.0995265195086394175",
+          "err_prod_pct": "-7.87802333504",
+          "err_bare_site_pct": "6.69658838552",
+          "err_double_yukawa_pct": "-2.29124788466",
+          "err_single_yukawa_pct": "3.22054742051"
+        },
+        {
+          "A": 15,
+          "Z_low": 7,
+          "Z_high": 8,
+          "ame_split_MeV": "3.5365320000000000000",
+          "pred_prod_MeV": "3.0758370981045977720",
+          "pred_double_yukawa_MeV": "3.3094263728555302500",
+          "pred_single_yukawa_MeV": "3.4857028952593124366",
+          "err_prod_pct": "-13.0267420709",
+          "err_bare_site_pct": "1.69640457469",
+          "err_double_yukawa_pct": "-6.42170428953",
+          "err_single_yukawa_pct": "-1.43725844247"
+        },
+        {
+          "A": 17,
+          "Z_low": 8,
+          "Z_high": 9,
+          "ame_split_MeV": "3.5428119000000000000",
+          "pred_prod_MeV": "3.0863929539746521875",
+          "pred_double_yukawa_MeV": "3.6699273078164175002",
+          "pred_single_yukawa_MeV": "3.8548955119239393708",
+          "err_prod_pct": "-12.8829573488",
+          "err_bare_site_pct": "12.0803933958",
+          "err_double_yukawa_pct": "3.58798071714",
+          "err_single_yukawa_pct": "8.80892411827"
+        },
+        {
+          "A": 19,
+          "Z_low": 9,
+          "Z_high": 10,
+          "ame_split_MeV": "4.0218459000000000000",
+          "pred_prod_MeV": "3.3458169842534729401",
+          "pred_double_yukawa_MeV": "4.0202279148499450207",
+          "pred_single_yukawa_MeV": "4.2124676618454821417",
+          "err_prod_pct": "-16.8089213897",
+          "err_bare_site_pct": "7.72453737732",
+          "err_double_yukawa_pct": "-0.0402299140814",
+          "err_single_yukawa_pct": "4.73965851962"
+        },
+        {
+          "A": 21,
+          "Z_low": 10,
+          "Z_high": 11,
+          "ame_split_MeV": "4.3292655000000000000",
+          "pred_prod_MeV": "3.5955978112915833825",
+          "pred_double_yukawa_MeV": "4.3226809936953577060",
+          "pred_single_yukawa_MeV": "4.5168074518592597139",
+          "err_prod_pct": "-16.9467012062",
+          "err_bare_site_pct": "7.11713333385",
+          "err_double_yukawa_pct": "-0.152092919795",
+          "err_single_yukawa_pct": "4.33195773877"
+        },
+        {
+          "A": 23,
+          "Z_low": 11,
+          "Z_high": 12,
+          "ame_split_MeV": "4.8385261000000000000",
+          "pred_prod_MeV": "3.8370219072962679572",
+          "pred_double_yukawa_MeV": "4.6416396503296835040",
+          "pred_single_yukawa_MeV": "4.8388168653206228300",
+          "err_prod_pct": "-20.6985386046",
+          "err_bare_site_pct": "2.52100918972",
+          "err_double_yukawa_pct": "-4.06914100702",
+          "err_single_yukawa_pct": "0.00600937795133"
+        },
+        {
+          "A": 25,
+          "Z_low": 12,
+          "Z_high": 13,
+          "ame_split_MeV": "5.0591550000000000000",
+          "pred_prod_MeV": "4.0711032359927053428",
+          "pred_double_yukawa_MeV": "4.9689404023086544654",
+          "pred_single_yukawa_MeV": "5.1719438830412108294",
+          "err_prod_pct": "-19.5299761325",
+          "err_bare_site_pct": "4.69855351806",
+          "err_double_yukawa_pct": "-1.78319497409",
+          "err_single_yukawa_pct": "2.22940161037"
+        },
+        {
+          "A": 27,
+          "Z_low": 13,
+          "Z_high": 14,
+          "ame_split_MeV": "5.5947051000000000000",
+          "pred_prod_MeV": "4.2986587497166697905",
+          "pred_double_yukawa_MeV": "5.3060582248426827977",
+          "pred_single_yukawa_MeV": "5.5173388028521441097",
+          "err_prod_pct": "-23.1655883039",
+          "err_bare_site_pct": "0.939829217662",
+          "err_double_yukawa_pct": "-5.15928668264",
+          "err_single_yukawa_pct": "-1.38284852847"
+        },
+        {
+          "A": 29,
+          "Z_low": 14,
+          "Z_high": 15,
+          "ame_split_MeV": "5.7245797000000000000",
+          "pred_prod_MeV": "4.5203588074160524448",
+          "pred_double_yukawa_MeV": "5.6177051440032687034",
+          "pred_single_yukawa_MeV": "5.8336473881900114039",
+          "err_prod_pct": "-21.0359704239",
+          "err_bare_site_pct": "4.21860220149",
+          "err_double_yukawa_pct": "-1.86694153279",
+          "err_single_yukawa_pct": "1.90525233128"
+        },
+        {
+          "A": 31,
+          "Z_low": 15,
+          "Z_high": 16,
+          "ame_split_MeV": "6.1803584000000000000",
+          "pred_prod_MeV": "4.7367620297290709277",
+          "pred_double_yukawa_MeV": "5.9399222643335349072",
+          "pred_single_yukawa_MeV": "6.1628110408172401628",
+          "err_prod_pct": "-23.3578099657",
+          "err_bare_site_pct": "1.92591413580",
+          "err_double_yukawa_pct": "-3.89032674329",
+          "err_single_yukawa_pct": "-0.283921385251"
+        },
+        {
+          "A": 33,
+          "Z_low": 16,
+          "Z_high": 17,
+          "ame_split_MeV": "6.3648651000000000000",
+          "pred_prod_MeV": "4.9483401065282686711",
+          "pred_double_yukawa_MeV": "6.2157818850883328796",
+          "pred_single_yukawa_MeV": "6.4395571979592122723",
+          "err_prod_pct": "-22.2553812409",
+          "err_bare_site_pct": "3.31896636081",
+          "err_double_yukawa_pct": "-2.34228396941",
+          "err_single_yukawa_pct": "1.17350637894"
+        },
+        {
+          "A": 35,
+          "Z_low": 17,
+          "Z_high": 18,
+          "ame_split_MeV": "6.7485915000000000000",
+          "pred_prod_MeV": "5.1554958970623535086",
+          "pred_double_yukawa_MeV": "6.5050936609826520227",
+          "pred_single_yukawa_MeV": "6.7322106922084354146",
+          "err_prod_pct": "-23.6063421966",
+          "err_bare_site_pct": "1.80651343973",
+          "err_double_yukawa_pct": "-3.60812828895",
+          "err_single_yukawa_pct": "-0.242729283460"
+        },
+        {
+          "A": 37,
+          "Z_low": 18,
+          "Z_high": 19,
+          "ame_split_MeV": "6.9298262000000000000",
+          "pred_prod_MeV": "5.3585769222981771544",
+          "pred_double_yukawa_MeV": "6.7796099771128902573",
+          "pred_single_yukawa_MeV": "7.0077685649043592854",
+          "err_prod_pct": "-22.6737183928",
+          "err_bare_site_pct": "3.12182055004",
+          "err_double_yukawa_pct": "-2.16767662784",
+          "err_single_yukawa_pct": "1.12473765799"
+        },
+        {
+          "A": 39,
+          "Z_low": 19,
+          "Z_high": 20,
+          "ame_split_MeV": "7.3068333000000000000",
+          "pred_prod_MeV": "5.5578856122480084542",
+          "pred_double_yukawa_MeV": "7.0663365149964997719",
+          "pred_single_yukawa_MeV": "7.2977241282807441586",
+          "err_prod_pct": "-23.9357819721",
+          "err_bare_site_pct": "1.79217646925",
+          "err_double_yukawa_pct": "-3.29139553524",
+          "err_single_yukawa_pct": "-0.124666477874"
+        },
+        {
+          "A": 41,
+          "Z_low": 20,
+          "Z_high": 21,
+          "ame_split_MeV": "7.2778936000000000000",
+          "pred_prod_MeV": "5.7536872178124927911",
+          "pred_double_yukawa_MeV": "7.3612942933342310968",
+          "pred_single_yukawa_MeV": "7.5975859235308006186",
+          "err_prod_pct": "-20.9429605042",
+          "err_bare_site_pct": "6.35700873524",
+          "err_double_yukawa_pct": "1.14594548805",
+          "err_single_yukawa_pct": "4.39264904245"
+        },
+        {
+          "A": 43,
+          "Z_low": 21,
+          "Z_high": 22,
+          "ame_split_MeV": "7.6549073000000000000",
+          "pred_prod_MeV": "5.9462160091915953669",
+          "pred_double_yukawa_MeV": "7.6657778737923281666",
+          "pred_single_yukawa_MeV": "7.9073154703703768916",
+          "err_prod_pct": "-22.3215151254",
+          "err_bare_site_pct": "5.20405529883",
+          "err_double_yukawa_pct": "0.142007908996",
+          "err_single_yukawa_pct": "3.29733804053"
+        },
+        {
+          "A": 45,
+          "Z_low": 22,
+          "Z_high": 23,
+          "ame_split_MeV": "7.9061715000000000000",
+          "pred_prod_MeV": "6.1356801956089806173",
+          "pred_double_yukawa_MeV": "7.9400153880993742095",
+          "pred_single_yukawa_MeV": "8.1856216314393058264",
+          "err_prod_pct": "-22.3937882500",
+          "err_bare_site_pct": "5.41143874417",
+          "err_double_yukawa_pct": "0.428069238055",
+          "err_single_yukawa_pct": "3.53458221137"
+        },
+        {
+          "A": 47,
+          "Z_low": 23,
+          "Z_high": 24,
+          "ame_split_MeV": "8.2263207000000000000",
+          "pred_prod_MeV": "6.3222658761068742041",
+          "pred_double_yukawa_MeV": "8.2154213494264803671",
+          "pred_single_yukawa_MeV": "8.4648663504069960234",
+          "err_prod_pct": "-23.1458861541",
+          "err_bare_site_pct": "4.73108603898",
+          "err_double_yukawa_pct": "-0.132493625899",
+          "err_single_yukawa_pct": "2.89978544609"
+        },
+        {
+          "A": 49,
+          "Z_low": 24,
+          "Z_high": 25,
+          "ame_split_MeV": "8.4947723000000000000",
+          "pred_prod_MeV": "6.5061402459669007719",
+          "pred_double_yukawa_MeV": "8.4863088398273536920",
+          "pred_single_yukawa_MeV": "8.7393290106808964582",
+          "err_prod_pct": "-23.4100689672",
+          "err_bare_site_pct": "4.67697765514",
+          "err_double_yukawa_pct": "-0.0996313953306",
+          "err_single_yukawa_pct": "2.87890836910"
+        },
+        {
+          "A": 51,
+          "Z_low": 25,
+          "Z_high": 26,
+          "ame_split_MeV": "8.8363875000000000000",
+          "pred_prod_MeV": "6.6874542241083896465",
+          "pred_double_yukawa_MeV": "8.7520107742060860882",
+          "pred_single_yukawa_MeV": "9.0083342020778026810",
+          "err_prod_pct": "-24.3191380628",
+          "err_bare_site_pct": "3.69630276349",
+          "err_double_yukawa_pct": "-0.954878062940",
+          "err_single_yukawa_pct": "1.94589363671"
+        },
+        {
+          "A": 53,
+          "Z_low": 26,
+          "Z_high": 27,
+          "ame_split_MeV": "9.0704571000000000000",
+          "pred_prod_MeV": "6.8663446249574286672",
+          "pred_double_yukawa_MeV": "9.0142676337245936965",
+          "pred_single_yukawa_MeV": "9.2736910394046605557",
+          "err_prod_pct": "-24.2999051839",
+          "err_bare_site_pct": "3.96570501041",
+          "err_double_yukawa_pct": "-0.619477779961",
+          "err_single_yukawa_pct": "2.24061408553"
+        },
+        {
+          "A": 55,
+          "Z_low": 27,
+          "Z_high": 28,
+          "ame_split_MeV": "9.4763845000000000000",
+          "pred_prod_MeV": "7.0429359682158965273",
+          "pred_double_yukawa_MeV": "9.2783943046812281980",
+          "pred_single_yukawa_MeV": "9.5407916861171559497",
+          "err_prod_pct": "-25.6790818459",
+          "err_bare_site_pct": "2.34881732727",
+          "err_double_yukawa_pct": "-2.08930099152",
+          "err_single_yukawa_pct": "0.679659907396"
+        },
+        {
+          "A": 57,
+          "Z_low": 28,
+          "Z_high": 29,
+          "ame_split_MeV": "9.5572926000000000000",
+          "pred_prod_MeV": "7.2173419980541770719",
+          "pred_double_yukawa_MeV": "9.5191425902084390909",
+          "pred_single_yukawa_MeV": "9.7831172103420458073",
+          "err_prod_pct": "-24.4834044523",
+          "err_bare_site_pct": "4.02668283953",
+          "err_double_yukawa_pct": "-0.399171725595",
+          "err_single_yukawa_pct": "2.36285127801"
+        },
+        {
+          "A": 59,
+          "Z_low": 29,
+          "Z_high": 30,
+          "ame_split_MeV": "9.9251275000000000000",
+          "pred_prod_MeV": "7.3896669670787589659",
+          "pred_double_yukawa_MeV": "9.7792662958490364552",
+          "pred_single_yukawa_MeV": "10.046926246967401974",
+          "err_prod_pct": "-25.5458736719",
+          "err_bare_site_pct": "2.85114961426",
+          "err_double_yukawa_pct": "-1.46961541956",
+          "err_single_yukawa_pct": "1.22717564049"
+        },
+        {
+          "A": 61,
+          "Z_low": 30,
+          "Z_high": 31,
+          "ame_split_MeV": "9.9965885000000000000",
+          "pred_prod_MeV": "7.5600067283405815218",
+          "pred_double_yukawa_MeV": "10.016624318823241893",
+          "pred_single_yukawa_MeV": "10.284865485713091504",
+          "err_prod_pct": "-24.3741329521",
+          "err_bare_site_pct": "4.49780074509",
+          "err_double_yukawa_pct": "0.200426563755",
+          "err_single_yukawa_pct": "2.88375364969"
+        },
+        {
+          "A": 63,
+          "Z_low": 31,
+          "Z_high": 32,
+          "ame_split_MeV": "10.408230000000000000",
+          "pred_prod_MeV": "7.7284496695174041723",
+          "pred_double_yukawa_MeV": "10.251172813410900069",
+          "pred_single_yukawa_MeV": "10.519962379647772030",
+          "err_prod_pct": "-25.7467439755",
+          "err_bare_site_pct": "2.62523416441",
+          "err_double_yukawa_pct": "-1.50897113716",
+          "err_single_yukawa_pct": "1.07350029398"
+        },
+        {
+          "A": 65,
+          "Z_low": 32,
+          "Z_high": 33,
+          "ame_split_MeV": "10.323514500000000000",
+          "pred_prod_MeV": "7.8950775164304542093",
+          "pred_double_yukawa_MeV": "10.493962085870405637",
+          "pred_single_yukawa_MeV": "10.764972440103731205",
+          "err_prod_pct": "-23.5233551865",
+          "err_bare_site_pct": "5.85299332053",
+          "err_double_yukawa_pct": "1.65106162122",
+          "err_single_yukawa_pct": "4.27623693563"
+        },
+        {
+          "A": 67,
+          "Z_low": 33,
+          "Z_high": 34,
+          "ame_split_MeV": "10.789284700000000000",
+          "pred_prod_MeV": "8.0599660276800929825",
+          "pred_double_yukawa_MeV": "10.734240968458984724",
+          "pred_single_yukawa_MeV": "11.007198800256141735",
+          "err_prod_pct": "-25.2965673648",
+          "err_bare_site_pct": "3.53875469619",
+          "err_double_yukawa_pct": "-0.510170350227",
+          "err_single_yukawa_pct": "2.01972703766"
+        },
+        {
+          "A": 69,
+          "Z_low": 34,
+          "Z_high": 35,
+          "ame_split_MeV": "10.957586400000000000",
+          "pred_prod_MeV": "8.2231855980040247151",
+          "pred_double_yukawa_MeV": "10.973460916150632096",
+          "pred_single_yukawa_MeV": "11.248604590092450196",
+          "err_prod_pct": "-24.9544078612",
+          "err_bare_site_pct": "4.16274979000",
+          "err_double_yukawa_pct": "0.144872379474",
+          "err_single_yukawa_pct": "2.65586032790"
+        },
+        {
+          "A": 71,
+          "Z_low": 35,
+          "Z_high": 36,
+          "ame_split_MeV": "10.957564900000000000",
+          "pred_prod_MeV": "8.3848017846820552497",
+          "pred_double_yukawa_MeV": "11.210512993105932404",
+          "pred_single_yukawa_MeV": "11.487586565311024060",
+          "err_prod_pct": "-23.4793326692",
+          "err_bare_site_pct": "6.35382754458",
+          "err_double_yukawa_pct": "2.30843344680",
+          "err_single_yukawa_pct": "4.83703879601"
+        },
+        {
+          "A": 73,
+          "Z_low": 36,
+          "Z_high": 37,
+          "ame_split_MeV": "11.322489800000000000",
+          "pred_prod_MeV": "8.5448757687189722446",
+          "pred_double_yukawa_MeV": "11.454765566392732877",
+          "pred_single_yukawa_MeV": "11.735182451471345033",
+          "err_prod_pct": "-24.5318307223",
+          "err_bare_site_pct": "5.13065604091",
+          "err_double_yukawa_pct": "1.16825688280",
+          "err_single_yukawa_pct": "3.64489311769"
+        },
+        {
+          "A": 75,
+          "Z_low": 37,
+          "Z_high": 38,
+          "ame_split_MeV": "11.382345000000000000",
+          "pred_prod_MeV": "8.7034647604727593143",
+          "pred_double_yukawa_MeV": "11.696290426484828582",
+          "pred_single_yukawa_MeV": "11.979875746794971431",
+          "err_prod_pct": "-23.5353983694",
+          "err_bare_site_pct": "6.74440328982",
+          "err_double_yukawa_pct": "2.75817879782",
+          "err_single_yukawa_pct": "5.24962779458"
+        }
+      ]
+    },
+    "nuclide_2542_magic_shell_and_mirror_audit": {
+      "n_nuclides_measured_A_ge_2": 2542,
+      "a10_ar40_ti40_strong_asymmetry_check": {
+        "unmirrored_cap_rule_ar40_strong_MeV": "320.881265000000",
+        "unmirrored_cap_rule_ti40_strong_MeV": "289.854945000000",
+        "unmirrored_asymmetry_gap_MeV": "31.0263200000000",
+        "a10_mirror_ar40_strong_MeV": "353.898337000000",
+        "a10_mirror_ti40_strong_MeV": "353.898337000000",
+        "a10_mirror_asymmetry_gap_MeV": "4.79403658720481e-94"
+      },
+      "cohort_summary": {
+        "unmirrored_capped_no_shell": {
+          "mean_abs_rel_pct": "23.7812724431440",
+          "median_abs_rel_pct": "24.7908356167008",
+          "magic_distance_slope_MeV_per_step": "-0.287657351981901"
+        },
+        "a10_mirror_contact_no_shell": {
+          "mean_abs_rel_pct": "5.68860689914704",
+          "median_abs_rel_pct": "5.08779500983926",
+          "magic_distance_slope_MeV_per_step": "-0.761679434236223"
+        },
+        "production_float64_folded_yukawa_shell": {
+          "mean_abs_rel_pct": "5.84330438087999",
+          "median_abs_rel_pct": "5.41473231488151",
+          "magic_distance_slope_MeV_per_step": "-0.460975493303051"
+        },
+        "a10_mirror_plus_85dps_thomas_dirac_spin_orbit": {
+          "mean_abs_rel_pct": "4.53309572775805",
+          "median_abs_rel_pct": "3.85275321000362",
+          "magic_distance_slope_MeV_per_step": "-0.503846488524458"
+        },
+        "reference_accuracy_md_frontier_slope_MeV_per_step": "-0.58"
+      },
+      "benchmarks_16O_40Ca_56Fe_120Sn_208Pb": {
+        "16O": {
+          "Z": 8,
+          "N": 8,
+          "A": 16,
+          "B_AME_MeV": "127.6193152000000000000000",
+          "B_pre_mirror_no_shell_MeV": "106.5266880000000000000000",
+          "err_pre_pct": "-16.5277702415",
+          "B_prod_fy_shell_MeV": "117.6993050000000000000000",
+          "err_prod_pct": "-7.77312602285",
+          "delta_B_thomas_dirac_SO_MeV": "0.0",
+          "B_thomas_dirac_SO_MeV": "106.5266880000000000000000",
+          "err_thomas_dirac_SO_pct": "-16.5277702415"
+        },
+        "40Ca": {
+          "Z": 20,
+          "N": 20,
+          "A": 40,
+          "B_AME_MeV": "342.0521840000000000000000",
+          "B_pre_mirror_no_shell_MeV": "305.2871940000000000000000",
+          "err_pre_pct": "-10.7483570402",
+          "B_prod_fy_shell_MeV": "315.9032320000000000000000",
+          "err_prod_pct": "-7.64472592872",
+          "delta_B_thomas_dirac_SO_MeV": "0.0",
+          "B_thomas_dirac_SO_MeV": "305.2871940000000000000000",
+          "err_thomas_dirac_SO_pct": "-10.7483570402"
+        },
+        "56Fe": {
+          "Z": 26,
+          "N": 30,
+          "A": 56,
+          "B_AME_MeV": "492.2599527999999700000000",
+          "B_pre_mirror_no_shell_MeV": "437.6164960000000000000000",
+          "err_pre_pct": "-11.1005285905",
+          "B_prod_fy_shell_MeV": "433.1814280000000000000000",
+          "err_prod_pct": "-12.0014891449",
+          "delta_B_thomas_dirac_SO_MeV": "9.981449299558793698991824",
+          "B_thomas_dirac_SO_MeV": "447.5979452995587936989918",
+          "err_thomas_dirac_SO_pct": "-9.07285007574"
+        },
+        "120Sn": {
+          "Z": 50,
+          "N": 70,
+          "A": 120,
+          "B_AME_MeV": "1020.538559999999900000000",
+          "B_pre_mirror_no_shell_MeV": "955.7546620000000000000000",
+          "err_pre_pct": "-6.34801079932",
+          "B_prod_fy_shell_MeV": "957.5538590000000000000000",
+          "err_prod_pct": "-6.17171202233",
+          "delta_B_thomas_dirac_SO_MeV": "9.074044817780721544538022",
+          "B_thomas_dirac_SO_MeV": "964.8287068177807215445380",
+          "err_thomas_dirac_SO_pct": "-5.45886802966"
+        },
+        "208Pb": {
+          "Z": 82,
+          "N": 126,
+          "A": 208,
+          "B_AME_MeV": "1636.430224000000200000000",
+          "B_pre_mirror_no_shell_MeV": "1577.668959000000000000000",
+          "err_pre_pct": "-3.59082007520",
+          "B_prod_fy_shell_MeV": "1588.186978000000000000000",
+          "err_prod_pct": "-2.94807840215",
+          "delta_B_thomas_dirac_SO_MeV": "32.66656134401059756033688",
+          "B_thomas_dirac_SO_MeV": "1610.335520344010597560337",
+          "err_thomas_dirac_SO_pct": "-1.59461144590"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

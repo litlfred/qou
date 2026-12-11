@@ -1,0 +1,62 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6e50f0d562db",
+          "ts": "f369cf6fd241",
+          "lean": "4cd7a9bc0542",
+          "lean_statement": "bcd732cc3d4d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session_01EucfRpNM1Dk25meq51giGy",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T18:36:06.026Z",
+        "reviewed_sha": "13ddc015adf40e22a53436c19a904a57b48ebf44",
+        "evidence": "Author review (not independent). Lean QOU.Li11DepthReduction.Li11Data.dehnSuslin₂_li11_reduction states dehnSuslin₂(gen₂ arg₁ - gen₂ arg₂ - gen₂ arg₃) = li11Symbol + wedgeZ(-1)(1-xy) over a CommRing with units x,y,1-x,1-y,1-xy (Li11Data), arg_i the narrative's f_i with complements; li11Symbol is the narrative's S(x,y) term for term; two_smul_neg_one_wedge_eq_zero is the 2-torsion clause. The analytic identity is explicitly cited (gangl2016-weight4 §3.1), not claimed in Lean; that S is the alternating symbol of Li_{1,1} is the narrative's differential computation. Axioms: propext, Classical.choice, Quot.sound.",
+        "notes": "Analytic identity checked to 60 digits at 9 points in Goncharov's convention and found false in the Borwein convention (coord/dilog-scripts/check_polylog.py); symbol identity cross-checked by coord/dilog-scripts/check_symbol.py."
+      },
+      {
+        "field_hash": {
+          "md": "6e50f0d562db",
+          "ts": "f369cf6fd241",
+          "lean": "4cd7a9bc0542",
+          "lean_statement": "bcd732cc3d4d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T20:55:12.685Z",
+        "reviewed_sha": "465a7c415f038326ad260a22958d625f3997965c",
+        "notes": "Independent review 2026-12-10. Narrative: over a CommRing with x,y,1-x,1-y,1-xy units, delta[y(x-1)/(1-y)]-delta[y/(y-1)]-delta[xy] = S(x,y)+(-1)^(1-xy) in R^x wedge_Z R^x, with the leftover 2-torsion. Lean Li11Data.dehnSuslin₂_li11_reduction states exactly this (arg1..arg3 with the stated complements, li11Symbol = S), plus two_smul_neg_one_wedge_eq_zero for the torsion. Wedge identity re-derived independently in the free abelian group on {-1,x,y,1-x,1-y,1-xy}: equal. The cited analytic identity checked numerically at three points (and fails with arguments swapped, as stated). Compiled on Lean v4.24.0, axioms propext/Classical.choice/Quot.sound only."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "6e50f0d562db",
+          "ts": "f369cf6fd241",
+          "lean": "4cd7a9bc0542",
+          "lean_statement": "bcd732cc3d4d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T20:55:12.785Z",
+        "reviewed_sha": "465a7c415f038326ad260a22958d625f3997965c",
+        "notes": "ExteriorSquareZ is a genuine quotient of the Z-tensor square by the alternating subgroup; the theorem is a nontrivial wedge identity, no True/sorry/axiom."
+      }
+    ]
+  },
+  "updated_at": "2026-12-10T20:55:12.785Z"
+}

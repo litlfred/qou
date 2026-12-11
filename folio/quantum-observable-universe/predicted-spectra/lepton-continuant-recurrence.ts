@@ -15,8 +15,8 @@ export default proposition({
     "muon",
     "tau",
   ],
-  lean: { ref: "qou:QOU.Archimedean.lepton_continuant_recurrence",
-    validation: "leanok",
+  lean: { ref: "qou:QOU.Archimedean.LeptonContinuant.lepton_continuant_recurrence_statement",
+    validation: "not_checked",
   },
   uses: [
     "def:beta-decay-skein",

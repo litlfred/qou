@@ -1,3 +1,9 @@
-*Let $\hat c_k$ be the joint-fit extraction at $u_0 = b(q_0) \cdot \hbar_{q_0}^2$. Let $c_k^{\mathrm{alg}}$ be the algebraic coefficients. If the extraction bias is leading-order linear in $u_0$, the bias-corrected values $\hat c_k^{\mathrm{corr}} := \hat c_k - \hat c_{k+1} \cdot u_0$ satisfy $\hat c_k^{\mathrm{corr}} = c_k^{\mathrm{alg}} + O(u_0^2)$.*
+*Let $R$ be a commutative ring, let $c^{\mathrm{alg}} \colon \mathbb{N} \to R$ be a sequence of algebraic ladder coefficients, and let $u_0 \in R$ (in the joint-fit extraction at the substrate anchor, $u_0 = b(q_0) \cdot \hbar_{q_0}^2$). Under the linear extraction-bias model $\hat c_j := c_j^{\mathrm{alg}} + c_{j+1}^{\mathrm{alg}} \cdot u_0$ for all $j \in \mathbb{N}$, the bias-corrected values $\hat c_k^{\mathrm{corr}} := \hat c_k - \hat c_{k+1} \cdot u_0$ satisfy the exact ring identity*
+
+$$
+  \hat c_k^{\mathrm{corr}} \;=\; c_k^{\mathrm{alg}} - c_{k+2}^{\mathrm{alg}}\,u_0^2
+$$
+
+*for every $k \in \mathbb{N}$ (recovering $c_k^{\mathrm{alg}}$ up to the single quadratic residual $-c_{k+2}^{\mathrm{alg}}\,u_0^2$, and recovering $c_k^{\mathrm{alg}}$ exactly whenever $c_{k+2}^{\mathrm{alg}} = 0$).*
 
 Its application to the coefficients extracted from data is recorded in [the extraction check](#rem:q-beta-c-k-leading-bias-correction-identity-extraction-check).

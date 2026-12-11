@@ -28,7 +28,7 @@
     "muon",
     "tau"
   ],
-  "leanRef": "qou:QOU.Archimedean.lepton_continuant_recurrence",
+  "leanRef": "qou:QOU.Archimedean.LeptonContinuant.lepton_continuant_recurrence_statement",
   "text": "lepton-continuant-recurrence.md",
   "leanSource": "lepton-continuant-recurrence.lean",
   "provenance": "authored"

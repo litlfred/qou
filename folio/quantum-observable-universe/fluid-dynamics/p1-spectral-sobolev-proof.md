@@ -1,4 +1,4 @@
-**Proof.** Everything rests on knowing the spectrum exactly: once $\Delta_q$ is diagonal on the Fourier modes with eigenvalues $[k]_q^2$, compactness, the growth bounds and the Sobolev constant are each a statement about the sequence $[k]_q^2$, which grows like $q^{2k}$.
+*Argument sketch.* Everything rests on knowing the spectrum exactly: once $\Delta_q$ is diagonal on the Fourier modes with eigenvalues $[k]_q^2$, compactness, the growth bounds and the Sobolev constant are each a statement about the sequence $[k]_q^2$, which grows like $q^{2k}$.
 
 **Part (a).**
 
@@ -62,7 +62,7 @@ $$
 and, from $[k]_q \geq q^{k-1}$, $\mu_k^{(q)} \geq q^{2k-2}$ for $k \geq 1$.
 Hence $\mu_k^{(q)} = \Theta(q^{2k})$.
 
-**Proof of (c): Sobolev embedding.**
+**Part (c): Sobolev embedding.**
 
 For $v = \sum_k \hat{v}_kz^k$ with
 $\lVert v \rVert_{H^1_q}^2
@@ -90,4 +90,4 @@ using $[-k]_q = -[k]_q$; it is finite for $q > 1$ since
 $[k]_q^{-2} = O(q^{-2k})$, and it is attained by
 $\hat{v}_k = (1+[k]_q^2)^{-1}$, so no smaller constant serves.
 
-The last sentences of (c), on the divergence of $C_q$ over the three-dimensional state bundle, are pending: they need the multiplicities $(2j+1)^2$ of the three-dimensional spectrum, which the one-dimensional model does not have. $\square$
+The last sentences of (c), on the divergence of $C_q$ over the three-dimensional state bundle, are pending: they need the multiplicities $(2j+1)^2$ of the three-dimensional spectrum, which the one-dimensional model does not have.

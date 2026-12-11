@@ -4,11 +4,11 @@ export default proposition({
   label: "prop:silver-ratio-beta-decay-null",
   proofs: ["prf:silver-ratio-beta-decay-null"],
   lean: {
-    ref: "qou:QOU.ParticleInteractions.beta_decay_null_iff_h_zero_or_two",
-    validation: "not_checked",
+    ref: "qou:QOU.ParticleInteractions.silver_ratio_beta_decay_null_complete",
+    validation: "validated",
   },
   title:
-    "Silver-ratio trace degeneracy: at $q = 1 \\pm \\sqrt{2}$, the Hecke generator $\\sigma$ has eigenvalues = $1 \\pm \\sqrt{2}$ (silver-ratio self-referential fixed point); proton and neutron Markov-traces become categorically indistinguishable",
+    "Silver-ratio trace degeneracy: at $q = 1 + \\sqrt{2}$, the Hecke generator $\\sigma$ has eigenvalues $1 \\pm \\sqrt{2}$ (silver-ratio self-referential fixed point); proton and neutron Markov-traces become categorically indistinguishable",
   uses: ["rem:per-block-hopf-jones-absorption-pattern"],
   cites: [
     "wenzl1988",

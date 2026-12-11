@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:quantum-dilogarithm",
+  tracking: ["qou-eao2", "qou-e4ri"],
   lean: { ref: "qou:QOU.LiftingDescent.quantum_dilogarithm",
     validation: "leanok",
   },

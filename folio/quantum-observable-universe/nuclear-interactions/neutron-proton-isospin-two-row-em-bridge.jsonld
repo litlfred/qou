@@ -39,7 +39,7 @@
     "pion-compton",
     "coulomb"
   ],
-  "leanRef": "qou:QOU.Nuclear.NeutronProtonIsospinTwoRowBridge.neutron_proton_isospin_two_row_and_em_bridge_package",
+  "leanRef": "qou:QOU.Nuclear.NeutronProtonIsospinTwoRowBridge.neutron_proton_isospin_two_row_and_em_bridge_full_package",
   "text": "neutron-proton-isospin-two-row-em-bridge.md",
   "leanSource": "neutron-proton-isospin-two-row-em-bridge.lean",
   "provenance": "authored"

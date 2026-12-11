@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d986614ac172",
+          "ts": "07024567f233",
+          "lean": "31b6ca693cc4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b0",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:39.381Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "evidence": "Items 1-2 of md:3-16 equal lean/QOU/Nuclear/LightNucleiV3BondDeficitClosedForm.lean:620 lightNuclei_v3_bond_deficit_package (trV3Core/trV3TwoBond closed forms over any CommRing, convention-D cleared identities, unconditional 1-r2 closed form) plus :470 v3_bond_deficit_h4_h6_jet for the h^4,h^6 remainder; sorry-free, traces computed by a permutation-basis evaluator, not assumed. Finding: md:22 (statement block) quotes measured-scale values '6.30 keV at E_0(q_0) = 4.186 MeV' and proof.md:18 carries a q0 numeric evaluation; both are marked 'not part of the proposition' and have no Lean, but do not belong in the proposition/proof blocks.",
+        "notes": "Move the q0 evaluation and keV/MeV figures to a remark/evaluation block; add the jet theorem to the package (or cite it in lean.ref)."
+      },
+      {
+        "field_hash": {
+          "md": "d986614ac172",
+          "ts": "07024567f233",
+          "lean": "31b6ca693cc4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-r2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:52:04.898Z",
+        "reviewed_sha": "c61ec1d1366f43874b19102b0aed068eedaaa459",
+        "evidence": "LightNucleiV3BondDeficitClosedForm.lean:621-646 states item 1 (t3,t4 computed as Markov traces lean:276-281, difference, one-row locus) and item 2 (cleared defect -(3+h^2), cleared t3,t4, 1-r2 closed form over field with units, exact h^6 remainder giving 3/4,13/16 jet); q0 enclosure explicitly outside the proposition (md:18)"
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:52:04.898Z",
+  "source_hashes": null
+}

@@ -19,8 +19,25 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "severity": "major",
         "evidence": "lean.ref QOU.MTower.KenyonLambdaDividedPower.lamInt_balanced (KenyonLambdaDividedPower.lean:113) proves only item 3's identity lam^n [n+1]_lam = qInt (lam^2) (n+1). Trace/det (Vmat_trace, Vmat_det), item 1 (lam_mul_mu, hlam_sq), item 2 (lamInt_spec), t=2 (lamInt_two), item 4 (cayley_cleared), item 5 (V_sq_neg_one_iff, zmod13_phi12, phi12_char_three/two), item 6 (phi12_pos) exist in the same file but are outside the ref; md's 'product law given by Gaussian binomials' and 'not a unit of the ground ring' are not formalised. Class B. Fix: add a conjunction theorem of the listed lemmas and repoint lean.ref; narrow the Gaussian-binomial and non-unit sentences or prove them."
+      },
+      {
+        "field_hash": {
+          "md": "39ef2269d45e",
+          "ts": "d49933dd874b",
+          "lean": "5f44fea8c590",
+          "lean_statement": "b2fc961d757b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-R2-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:27:51.195Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "evidence": "kenyon-angle-divided-powers.lean:91-136 covers preamble (sig1*sig2inv = Vmat, Vmat_trace = -(qi^2*phi12 q), -(1+(q-qi)^2) = same, det = 1), item 1 (lam*mu=1, (lam-mu)^2 = t^2-4), item 2 (lamInt_spec), item 3 (lam^n[n+1] = qInt(lam^2)(n+1), lam^triShift n * qFactBal = qFact(lam^2), X.dp 1^n = (lam^triShift n * qFactBal) . X.dp n in every QDividedPowerFamily, lamInt 2 n = n, qBinom 1 = choose), item 4 (cayley_cleared; phi12_not_isUnit_ground proved here via Z/13 at q=2), item 5 (t = 3-(q+qi)^2, V^2+1 = tV, t=0 iff phi12=0 iff V^2=-1, Z/13, char 3, char 2), item 6 (phi12 > 0 over any strict ordered ring, more general than ordered field). Over CommRing, no field; sorry-free. Narrative proof explains each step (recursions, Cramer/Cayley-Hamilton (1,2) entry, unit-preserving map to Z/13)."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:46:52.205Z"
+  "updated_at": "2026-12-08T00:42:58.000Z"
 }

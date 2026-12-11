@@ -12,7 +12,7 @@ which is the [crossing-energy](#def:crossing-energy) decomposition restricted to
 $$
 m q - m q^{-1} = m\,(q - q^{-1}),
 $$
-the count channel alone. For $q > 1$ we have $q^{-1} < 1 < q$, so $q - q^{-1} > 0$; hence the binding energy is strictly positive as soon as $m \geq 1$, and it increases strictly from $m$ to $m+1$ while the signed channel stays at $0$. So on a Brunnian link the two invariants are not two names for one number: one is identically zero, the other grows with the crossing count.
+the count channel alone. For $q > 1$, $q^{-1} < 1 < q$, so $q - q^{-1} > 0$; hence the binding energy is strictly positive as soon as $m \geq 1$, and it increases strictly from $m$ to $m+1$ while the signed channel stays at $0$. So on a Brunnian link the two invariants are not two names for one number: one is identically zero, the other grows with the crossing count.
 
 **Step 3 — when the multiplicities agree.** $n_+ - n_- = n_+ + n_-$ holds iff $2 n_- = 0$, i.e. iff there are no negative crossings. The signed multiplicity vanishes iff $n_+ = n_-$. These two conditions bracket the range: the positive Hopf link ($n_+ = 2$, $n_- = 0$) is all-positive, so both multiplicities equal $2$ ($|\mathrm{lk}| = 1$, one bond), while a Brunnian pair separates them maximally, $0$ against $2m$. A minimal Brunnian bond, $n_+ = n_- = 1$ as in each pair of $\mathrm{L6a4}$, has count channel exactly $q - q^{-1}$: one coordination unit. If all $\binom{A}{2}$ pairs of a cluster are such bonds, the count is $\binom{A}{2} = A(A-1)/2$, i.e. $z = A-1$ per nucleon.
 

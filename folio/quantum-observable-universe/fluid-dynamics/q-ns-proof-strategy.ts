@@ -6,7 +6,7 @@ export default remark({
   title: "Proof strategy: three mechanisms for $q$-deformed regularity",
   uses: [
     "conj:q-ns-nonlinear-uniqueness",
-    "thm:quantum-peter-weyl",
+    "conj:quantum-peter-weyl",
   ],
   tags: ["proof-strategy", "regularity", "enstrophy", "UV-damping"],
 });

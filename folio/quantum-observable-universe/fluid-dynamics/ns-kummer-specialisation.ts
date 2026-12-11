@@ -1,8 +1,9 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:ns-kummer-specialisation",
-  lean: { ref: "qou:QOU.FluidDynamics.ns_kummer_specialisation", validation: "leanok" },
+export default conjecture({
+  label: "conj:ns-kummer-specialisation",
+  renamedFrom: ["prop:ns-kummer-specialisation"],
+  lean: { ref: "qou:QOU.FluidDynamics.ns_kummer_specialisation", validation: "not_checked" },
   title:
     "Kummer specialisation: the NS obstruction survives $q = 1$ for $\\gcd(\\chi(A), n) \\neq n$",
   uses: [
@@ -22,6 +23,7 @@ export default proposition({
     "euler-characteristic",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-08", body: "Open; tracked by bean qou-zsi2 (prove or refute)." },
     { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `rem:three-euler-characteristics` from uses: the remark is cited to contrast the topological Euler characteristic with the categorical trace; it is not an input to the Kummer-tower argument, and it carries `conj:wigner-axiom` into the cone (owner: propagation runs both ways)." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration ns_kummer_specialisation takes the criterion that $\\kappa_0 \\bmod n$ vanishes iff $n \\mid \\chi$ as a field of its context and derives that non-divisors give a non-vanishing class and that infinitely many such levels exist; the Kummer sequence, the identification of $\\chi$ with $\\chi_{\\mathrm{eu}}(\\mathcal{S})$ and the criterion itself are not formalised." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The parameter-genericity statement is [`ObstructionGenericity`](../lean/QOU/Information/ObstructionGenericity.lean). The claim that the shared class transfers nothing between the Millennium legs is ([`ObstructionVerdictCap`](../lean/QOU/Information/ObstructionVerdictCap.lean))." },

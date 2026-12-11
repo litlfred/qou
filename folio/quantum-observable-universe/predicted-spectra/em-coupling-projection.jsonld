@@ -30,7 +30,8 @@
     "descent-decomposition",
     "exceptional-divisor"
   ],
-  "leanRef": "qou:QOU.Archimedean.isEmCoupling_iff",
+  "leanRef": "qou:QOU.Archimedean.EmCouplingProjectionStatement.em_coupling_projection_statement",
   "text": "em-coupling-projection.md",
+  "leanSource": "em-coupling-projection.lean",
   "provenance": "authored"
 }

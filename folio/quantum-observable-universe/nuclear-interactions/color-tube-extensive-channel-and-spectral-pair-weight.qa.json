@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "55deca9b563c",
+          "ts": "3739f82ed71d",
+          "lean": "43d55ffa41e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:slot15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T01:10:43.028Z",
+        "reviewed_sha": "17512756514167e9821596b6258d2fde843b5e85",
+        "notes": "Verified exact 1-to-1 correspondence across all 4 items of thm:color-tube-extensive-channel-and-spectral-pair-weight / prf:color-tube-extensive-channel-and-spectral-pair-weight and colorTube_extensive_and_spectralPairWeight_package in QOU/Nuclear/ColorTubeExtensiveChannelAndSpectralPairWeight.lean (Stage T2, 0 sorry, 0 custom axioms, 0 R/C, 0 [Field], 0 classical, 0 Matrix)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T01:10:43.028Z"
+}

@@ -10,6 +10,11 @@ export default proposition({
   },
   uses: [],
   cites: ["cardona2021", "cardona2023"],
+  provedIn: {
+    cite: "cardona2021",
+    locator:
+      "main theorem (Turing-complete Reeb flow on a closed contact 3-manifold with undecidable trajectory reachability); Riemannian 3-sphere steady-Euler realization in cardona2023",
+  },
   tags: [
     "reeb-flow",
     "euler-flow",

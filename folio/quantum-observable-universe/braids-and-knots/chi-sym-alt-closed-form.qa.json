@@ -1243,8 +1243,26 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "minor",
         "evidence": "chi-sym-alt-closed-form.lean:322 chiPairProductC_eq matches the closed form (-1)^#blind (1+H_A^2/4)^n_ud prod_P f(d), but chiPairPerFactor (line ~44) hard-codes the per-letter values (-1, -1, -(1+H_A^2/4)) instead of deriving them from the two 1-dim Hecke characters, and the atomic-word specialisation (n_ud = 2A, one pn letter) is only existential (n_ud_atom_braid: exists w, nUd w = 2(Z+N)+1 via List.replicate)."
+      },
+      {
+        "field_hash": {
+          "md": "116063b5daa5",
+          "ts": "4776c81f4b2f",
+          "lean": "3f39b78717b3",
+          "lean_statement": "e358c3b5457c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:17.040Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "lean.ref QOU.ChiSymAlt.chiPairProductC_eq (chi-sym-alt-closed-form.lean:323): 'chiPairProductC H_A w = (-1)^nBlind w * (1 + H_A^2/4)^nUdC w * pnProduct H_A w' over ℝ. chiPairProductC is defined as a list product of chiPairPerFactor, whose values are hard-coded (-1, -1, -(1+H_A^2/4)); no Hecke algebra, no χ_sym/χ_alt as characters of a word, so multiplicativity — the mechanism of the narrative proof — is definitional, not proved. The referenced declaration covers only the 'Closed form' paragraph: per-factor product (chiSym_mul_chiAlt_eq), stationarity (four_mul_perFactorOfD), the atomic-word specialisation and δ=0 corollary (canonicalAtomicColourWord_closed_form) are siblings not named by lean.ref, and the specialisation is about a Lean-defined word, not the corpus's atom_braid_word_3A. Fix: define χ_sym, χ_alt as multiplicative maps on words in σ+d·1 over a CommRing with q a unit, prove the word value is the product of f(d), and point lean.ref at a bundled theorem covering per-factor, stationarity, closed form and corollary.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
       }
     ]
   },
-  "updated_at": "2026-11-15T21:27:33.415Z"
+  "updated_at": "2026-12-07T23:52:17.040Z"
 }

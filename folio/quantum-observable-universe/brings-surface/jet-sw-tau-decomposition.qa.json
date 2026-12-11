@@ -1078,6 +1078,24 @@
         "severity": "major",
         "evidence": "vacuous: referenced decl (:61-64) rewrites the structure field tau_additive (:54); the narrative describes jet_sw_tau_linear_residue_expansion (:114), which derives additivity from map_sum. Fix: repoint lean.ref.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "23d1db1684c7",
+          "ts": "daeed3536872",
+          "lean": "adaad5040c6f",
+          "lean_statement": "e73bbbfa9106"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-math-reviewer-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:30:17.782Z",
+        "reviewed_sha": "ec08aef16f4d3fbe233ebc97b3cbf1da2c8cc949",
+        "evidence": "With lean.ref repointed to jet_sw_tau_linear_residue_expansion, the conclusion needs linearity of tau (map_sum) and the Finset.sum_comm interchange; not a field projection (supersedes the 2026-12-07 vacuous verdict on jet_sw_tau_decomposition).",
+        "notes": "Independent reviewer (did not author the change); bean qou-xq9u."
       }
     ],
     "proof-no-conj-propagation-violation": [
@@ -1335,6 +1353,24 @@
         "severity": "major",
         "evidence": "vacuous: referenced decl (:61-64) rewrites the structure field tau_additive (:54); the narrative describes jet_sw_tau_linear_residue_expansion (:114), which derives additivity from map_sum. Fix: repoint lean.ref.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "23d1db1684c7",
+          "ts": "daeed3536872",
+          "lean": "adaad5040c6f",
+          "lean_statement": "e73bbbfa9106"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-math-reviewer-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:25:07.757Z",
+        "reviewed_sha": "834386a47e6f4880fa2dd22b4b1351b227d90ada",
+        "evidence": "QOU.Brings.jet_sw_tau_linear_residue_expansion derives tau(MI) = sum_n 2 pi i sum_p Res and the interchanged form from linearity (map_sum) and Finset.sum_comm; hypothesis 2 enters in residue form, disclosed.",
+        "notes": "Independent reviewer (did not author these changes); thread 'Drain Bring's surface proofs', bean qou-lfe3, branch claude/bring-surface-math-2026-12-08."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2557,6 +2593,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:35:52.522Z",
+  "updated_at": "2026-12-08T00:30:17.782Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

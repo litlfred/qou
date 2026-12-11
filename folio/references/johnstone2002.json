@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "johnstone2002",
+  "type": "book",
+  "title": "Sketches of an Elephant: A Topos Theory Compendium, Volume 2",
+  "author": [
+    {
+      "family": "Johnstone",
+      "given": "Peter T."
+    }
+  ],
+  "publisher": "Oxford University Press",
+  "publisher-place": "Oxford",
+  "collection-title": "Oxford Logic Guides",
+  "collection-number": 44,
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "note": "No DOI. Comparison lemma is Theorem C2.2.3 (Section C2.2, p. 546), locator verified 2026-12-10 via the nLab pages 'dense subsite' and 'comparison lemma', not against the book itself. Cited by rem:trace-monoid-braid-words."
+}

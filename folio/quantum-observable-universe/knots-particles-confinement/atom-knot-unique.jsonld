@@ -22,7 +22,7 @@
     "atom-knot",
     "markov-equivalence"
   ],
-  "leanRef": "qou:QOU.BraidKnot.AtomKnotUnique.markov_trace_eq_of_hecke_image_eq",
+  "leanRef": "qou:QOU.BraidKnot.AtomKnotUnique.atom_knot_unique_markov",
   "text": "atom-knot-unique.md",
   "leanSource": "atom-knot-unique.lean",
   "provenance": "authored"

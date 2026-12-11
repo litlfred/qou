@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2c4757e4b40d",
+          "ts": "747a556de30f",
+          "lean": "96c3a095cb6c",
+          "lean_statement": "0ce727c4a4b4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:slot13-w5e5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T06:00:00.000Z",
+        "reviewed_sha": "7558df31cd8c98a95b1537e493e7e8907d9adacf",
+        "evidence": "Verified 1-to-1 correspondence between Items 1-4 of thm:two-stage-weinberg-chiral-threshold-rg (and prf:two-stage-weinberg-chiral-threshold-rg) and the four conjuncts of QOU.StandardModel.TwoStageWeinbergThresholdRG.two_stage_weinberg_threshold_rg_package over [CommRing R] at Stage T2 (0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat, 0 [Field], 0 R)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T06:00:00.000Z"
+}

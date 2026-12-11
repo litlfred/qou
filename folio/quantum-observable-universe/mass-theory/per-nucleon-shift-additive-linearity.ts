@@ -22,6 +22,7 @@ import { conjecture } from "../../schema/builders";
  */
 export default conjecture({
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Open conjecture; the work to prove, refute or narrow it is tracked by bean qou-ihlj." },
     { kind: "status", date: "2026-12-07", body: "Conjecture: the increments 18 and 21 are checked only for A <= 6 and the inductive step is not derived; the checked cases are the Evidence paragraph." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration per_nucleon_shift_additive_linearity returns the two step increments, which are fields of its context; the increments $18$ and $21$ and the closed form $18Z + 21N + 1$ for the canonical atomic braid are not derived." },
   ],

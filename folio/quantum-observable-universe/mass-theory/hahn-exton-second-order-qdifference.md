@@ -13,4 +13,6 @@ q^{\nu}\, g(q^2 w) \;-\; \bigl(1 + q^{\nu} - w\bigr)\, g(q w) \;+\; g(w) \;=\; 0
 \qquad (\star\star)
 $$
 
-and $(\star\star)$ is equivalent to the first-order coefficient relation $c_k(1-q^k)(1-q^{\nu+k}) = -q^{k-1}c_{k-1}$ for $k \ge 1$. As $q \to 1^-$ the rescaled operator contracts to the classical Bessel operator $w\,g'' + (\nu+1)\,g' + g$.
+and $(\star\star)$ is equivalent to the first-order coefficient relation $c_k(1-q^k)(1-q^{\nu+k}) = -q^{k-1}c_{k-1}$ for $k \ge 1$.
+
+The classical limit is a remark rather than part of the lemma: as $q \to 1^-$ the rescaled operator contracts to the classical Bessel operator $w\,g'' + (\nu+1)\,g' + g$.

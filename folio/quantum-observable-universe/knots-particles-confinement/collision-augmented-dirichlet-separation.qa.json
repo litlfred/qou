@@ -20,8 +20,26 @@
         "severity": "major",
         "evidence": "Item 2 first bullet says 'for every confined state s, H(s) = L(s) for all rho in K' but the referenced conjunction (collision-augmented-dirichlet-separation.lean:96-97) states 'augHeight c χ μ ρ s_conf = linLagr c χ μ s_conf' only under '(_hρ : rhoMinSeparate c χ μ s_conf U < ρ)' (library augHeight_eq_linLagr_of_confined has the all-rho form but is not in the ref). The italic statement paragraph on 108 / 1944 states, rho_min ≈ 192.875, g ≈ 11.088 etc. is not in Lean (ts note: 'backed by the probe witness, not by Lean'). Rest (weak duality + CS ties, lift above g for rho>0, H=c at chi=0, (0,10,0), ripple gap 6 via ripple_gap_eq_six, parallel cut) agrees.",
         "notes": "Add conjunct '∀ ρ s, (∀ j, 0 ≤ χ s j) → augHeight c χ μ ρ s = linLagr c χ μ s' (exact augHeight_eq_linLagr_of_confined); move the numerical 108/1944 paragraph out of the italic statement into a computation-backed remark."
+      },
+      {
+        "field_hash": {
+          "md": "3a41360a006a",
+          "ts": "433d8336a88e",
+          "lean": "ac4e95ee6bbd",
+          "lean_statement": "77b9d135a4aa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-rereview-R3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:38:50.678Z",
+        "reviewed_sha": "4610fb7932719b257d6993713be2a0f0b073f54b",
+        "evidence": "Both earlier fails fixed: all-rho H=L on confined states is now a conjunct (collision-augmented-dirichlet-separation.lean:100-102, augHeight_eq_linLagr_of_confined) and the 108/1944 numerics left the statement. Conjuncts match: weak duality + CS ties for every support state (complementary_slackness_ties_fractional_support), H=c at chi=0, dual < augHeight for unconfined with rho>0, separation above rhoMinSeparate (= max_u max(0, 2(L(s)-L(u))/violSq u), matches rho_min), two-step gap = max formula, (0,10,0) gap 10 > mean 5, ripple gap 6 derived on 5-state path (ripple_gap_eq_six, ripple_reach_ceiling), parallel-cut distributivity. Augheight/violSq defs match the narrative. Proof opens with mechanism.",
+        "notes": "Minor: the clause 'solving the flat-tunnelling obstruction of prop:collision-no-metastability' in item 3 is interpretive and unproved; consider moving it to a remark. Ripple mean/sum inequalities are literal arithmetic in Q, not computed from rippleH."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:45:51.667Z"
+  "updated_at": "2026-12-08T00:38:50.678Z"
 }

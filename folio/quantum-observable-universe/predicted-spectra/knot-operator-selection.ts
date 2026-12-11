@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:knot-operator-selection",
-  lean: { ref: "qou:QOU.MassTheory.knot_operator_selection", validation: "leanok" },
+  lean: { ref: "qou:QOU.Archimedean.KnotOperatorSelection.knot_operator_selection_iii", validation: "not_checked" },
   title: "Knot operator selection via Frobenius dual",
   uses: ["prop:rj-canonical-inner-product", "def:breit-wheeler-pair-production"],
   authorNotes: [

@@ -25,8 +25,8 @@ export default proposition({
     "electron",
     "recurrence",
   ],
-  lean: { ref: "qou:QOU.Archimedean.shell_structure_eigenvalues",
-    validation: "leanok",
+  lean: { ref: "qou:QOU.Archimedean.ShellEigenvaluesRing.shell_structure_eigenvalues_statement",
+    validation: "not_checked",
   },
   uses: [
     // Declared by the .md banner and bound in the Lean (shell_eigenvalues_conditional at :174 binds [inst : BorromeanQuark]),

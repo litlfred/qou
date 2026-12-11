@@ -8,7 +8,7 @@ export default proposition({
     validation: "leanok",
   },
   uses: [
-    "thm:jones-markov-trace",
+    "thm:markov-trace-ring-level",
     "rem:non-commutative-probability-dictionary",
   ],
   tags: [
