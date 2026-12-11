@@ -192,6 +192,7 @@ export default chapter({
         "p3-blowup-yekutieli",
         "weak-equiv-invariance",
         "weak-equiv-invariance-proof",
+        "weak-equiv-gns-vectors",
         "yekutieli-mapping-table",
       ],
     }),
