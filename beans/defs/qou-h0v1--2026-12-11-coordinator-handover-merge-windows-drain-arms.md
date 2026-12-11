@@ -9,7 +9,7 @@ tags:
     - handover
     - swarm
 created_at: 2026-12-11T14:05:00Z
-updated_at: 2026-12-11T14:05:00Z
+updated_at: 2026-12-11T21:45:00Z
 related: [qou-n72n, qou-0wma, qou-dn2m, qou-9t44, qou-w1dk]
 ---
 
@@ -234,3 +234,18 @@ All nine sibling sections are in. Where a section above disagrees with this one,
   - Suspects are the PRs landed between those two builds: #13402, #13421, #13420, **#13377** (it touched `references.ts` and `references.bib`, with a hand-resolved conflict), #13365 and #13380.
   - 1952 undefined citations points to the bibliography step failing as a whole. Bare `_` and `^` in titles and notes is not the cause: 367 earlier entries have them and built fine.
   - Next step: reproduce `build/paper/main.tex` locally at `6e4ccae` and at its parent, read the four real LaTeX or BibTeX errors (the CI log shows only the counts and a linter's false undefined-macro list), and fix forward in a small PR. Do not revert without the owner.
+
+## Coordinator: evening refresh (2026-12-11 ~21:45Z)
+
+Carl asked at 21:36Z: *"start prepping for handover. do site pdf rebuild"*. Everything above this section is the 14:25Z state; this section is newer where they differ.
+
+- **Merge grant:** qou, until 9 AM ET Mon Dec 14 (Carl's tap 14:08Z). Only the merge-management thread lands PRs. Its queue is fed by thread messages ("Ready for the queue: PR N, head SHA, authorizing card"); read the last messages of that thread to rebuild the queue.
+- **Landed since 14:00Z:** 210 PRs (search `is:pr is:merged merged:>=2026-12-11T14:00Z`). Big strands: base-ring phase 3 shards B and C, the Coev drain (located cuts), S1-nuclear QHankel cut chain, sdx10 certified Arb-ball compute, MassTheory baseline shrink, exact H3 Gram / seminormal blocks over Q(q), decimal q₀ copies drained from Lean (#13576, #13583, #13592).
+- **Open PRs at 21:40Z:** 107 (85 ready, 22 drafts). In the queue or just sent to it: #13671, #13672, #13673, #13676, #13677, #13678, #13679, #13680. Blocked: the seminormal-over-a-ring stack #13537 → #13545 → #13555/#13560/#13574/#13581/#13597 (conflict with main in GenericParameter.lean and QJucysMurphyEigen.lean; its thread is merging main in). #13620 needs retargeting to main (its base #13613 merged). Drain stack #13403 → #13408 → #13412 → #13414 → #13417 → #13419 still open; round two is #13646. Nuclear arms #13422–#13426 stay drafts as a record; #13543 (dn2m, converged ΔN=2 shell correction) refutes C1 over the full range, nothing promoted.
+- **Owner cards open (need Carl's own tap):**
+  - Degree-6 pentagon in Lean needs >13.5 GB per row: leaner engine (recommended) / park / bigger machine. Thread "Build rational associator tower forms", card on #13433.
+  - Owner cards listed in `relaunch-2026-12-11` memory and in each thread note under "Waiting on Carl". Never claim a tap without its message id.
+- **Research fronts running now:** producers → exact solutions (qou-n72n); base-ring drain (MassTheory, Core/Bring, Nuclear/Observations, growth); Vol III–VI drain round two (#13646); Lean fill for drain beans; ΔN=2 deformed oscillator (qou-dn2m, #13543); anharmonic vibrational ladder / two-electron H₂ curve R28 (#13600); Lean 4.35 + Verso upgrade (redo of #9400); seminormal rep over a ring; electroweak hypercharge and Higgs; zero-fit molecular benchmarks (beans #13578); Vol 0 and Vol I translations (#13638, #13579, slips #13603); compute speedups spread; strangulation milestones (qou-stm0).
+- **Site and PDF:** rebuild requested by Carl at 21:36Z; thread "Rebuild the site and paper PDF" owns it.
+- **Per-thread notes:** `/mnt/project-files/handover-2026-12-11/<slug>.md` (format `_TEMPLATE.md`, index `README.md`, regenerate with `python3 -I _tools/gen_index.py <dir>`). Threads were asked at ~21:45Z to refresh their notes and push all local branches.
+- **Fresh session:** read this bean, then the index README, then the note of the thread you resume.
