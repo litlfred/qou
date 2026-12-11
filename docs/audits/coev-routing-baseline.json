@@ -172,15 +172,6 @@
    ],
    "fMinus1": [
     "limit-existence"
-   ],
-   "g00": [
-    "limit-existence"
-   ],
-   "g01": [
-    "limit-existence"
-   ],
-   "thetaPrime": [
-    "limit-existence"
    ]
   },
   "QCalculus/GaroufalidisWheelerHypergeometric.lean": {
