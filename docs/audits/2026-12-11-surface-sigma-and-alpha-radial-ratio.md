@@ -92,3 +92,16 @@ Reading: the quasi-spin pair count is the derived content; what remains is a smo
 proton-number trend in the residual, largest for Po (one proton pair in h9/2) and
 gone by Th (four pairs). That trend is a target for a proton–neutron correlation
 derivation; it is not fitted here, and no slope is adopted.
+
+## 5. Diffuse (law H) Coulomb barrier: negative
+
+Preregistered in `PREREGISTRATION-diffuse-barrier.md` (commit 446550a94). Double-folding
+two law-H densities (σ = 0.5879 λ̄_π) into the Coulomb barrier shortens every half-life
+by 0.0012–0.0014 dex, nearly uniformly. The four quasi-spin residuals move by at most
+1e-4 dex (Po −0.2087, Rn −0.1159, Ra −0.0306, Th +0.0261). G0 held (the point-charge
+path reproduces the closed form); **G1 failed** (spread 0.235 dex, unchanged); G2 held.
+So the diffuse edge does not cause the Z trend: scope-(a) negative.
+
+The probe uses mpmath quadrature (Fourier fold), which would add a new non-exact
+compute crossing, so it is kept out of the tree. Code, witness and output are in the
+project files under `handover-2026-12-11/diffuse-barrier/`.
