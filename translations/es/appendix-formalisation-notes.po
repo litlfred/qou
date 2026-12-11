@@ -1,15 +1,15 @@
+#
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
 "Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
-msgctxt "title"
-msgid "Lean 4 Formalization Architecture and Reusable Community Libraries"
-msgstr "Arquitectura de la formalización en Lean 4 y bibliotecas comunitarias reutilizables"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:22
+msgid "(2) Pentagon identity for $\\mathrm{Cl}_2$"
+msgstr "(2) Identidad del pentágono para $\\mathrm{Cl}_2$"
 
 #: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
 msgctxt "title"
@@ -26,17 +26,1621 @@ msgctxt "title"
 msgid "Clausen and Bloch--Wigner dilogarithm infrastructure"
 msgstr "Infraestructura de dilogaritmos de Clausen y de Bloch--Wigner"
 
-#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
-msgctxt "title"
-msgid "Bloch-group quotients, pentagon closure, and crystal combinatorics"
-msgstr "Cocientes del grupo de Bloch, clausura pentagonal y combinatoria cristalina"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:37
+msgid "(3) Faddeev-Kashaev quasi-classical limit"
+msgstr "(3) Límite cuasiclásico de Faddeev-Kashaev"
 
-#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
-msgctxt "title"
-msgid "Categorical jets, divided-power series, motivic periods, spectral sequences, fibrations, and gerbes"
-msgstr "Chorros categóricos, series de potencias divididas, periodos motívicos, sucesiones espectrales, fibraciones y gerbes"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-proof.md:3
+msgid "(A) The dilogarithm. Define $\\mathrm{Li}_2(z) = \\sum_{k \\ge 1} z^k/k^2$ as an unconditional sum over $\\mathbb{N}$. For $|z| \\le 1$ the $k$-th term has modulus at most $1/k^2$, and $\\sum 1/k^2$ converges, so by comparison the series converges absolutely on the closed unit disk and the sum is the classical dilogarithm there \\cite{zagier1986}. Outside the disk the series diverges; in Mathlib an unconditional sum of a non-summable family is assigned the value $0$, so the definition is total but carries the classical meaning only for $|z| \\le 1$. At $z = 0$ every term vanishes, which gives $\\mathrm{Li}_2(0) = 0$."
+msgstr "(A) El dilogaritmo. Defínase $\\mathrm{Li}_2(z) = \\sum_{k \\ge 1} z^k/k^2$ como una suma incondicional sobre $\\mathbb{N}$. Para $|z| \\le 1$, el término $k$-ésimo tiene módulo a lo sumo $1/k^2$, y $\\sum 1/k^2$ converge, de modo que, por comparación, la serie converge absolutamente en el disco unidad cerrado y la suma es allí el dilogaritmo clásico \\cite{zagier1986}. Fuera del disco la serie diverge; en Mathlib, a una suma incondicional de una familia no sumable se le asigna el valor $0$, de modo que la definición es total pero tiene el significado clásico solo para $|z| \\le 1$. En $z = 0$ todos los términos se anulan, lo que da $\\mathrm{Li}_2(0) = 0$."
 
 #: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
 msgctxt "title"
 msgid "Tier-B: Six standalone Lean 4 Reservoir community libraries"
 msgstr "Nivel B: seis bibliotecas comunitarias independientes de Lean 4 en Reservoir"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-proof.md:5
+msgid "(B) The Bloch--Wigner function. Set $D(z) = \\mathrm{Im}\\,\\mathrm{Li}_2(z) + \\log|z| \\cdot \\arg(1 - z)$, using the principal argument. This is the standard formula \\cite{zagier1986, bloch2000}, written with Mathlib's logarithm and argument, so it is a definition rather than a claim. At $z = 0$ the first term is $\\mathrm{Im}\\,\\mathrm{Li}_2(0) = 0$ by (A), and the second term vanishes because Mathlib sets $\\log 0 = 0$; this boundary value is a convention, since the classical $D$ is defined by continuity at $0$, where its limit is also $0$. On the unit circle $\\log|z| = 0$, so $D(e^{i\\theta}) = \\mathrm{Im}\\,\\mathrm{Li}_2(e^{i\\theta}) = \\mathrm{Cl}_2(\\theta)$; this is the bridge that makes (C) a statement about $D$ as well."
+msgstr "(B) La función de Bloch--Wigner. Hágase $D(z) = \\mathrm{Im}\\,\\mathrm{Li}_2(z) + \\log|z| \\cdot \\arg(1 - z)$, usando el argumento principal. Esta es la fórmula estándar \\cite{zagier1986, bloch2000}, escrita con el logaritmo y el argumento de Mathlib, de modo que es una definición y no una afirmación. En $z = 0$ el primer término es $\\mathrm{Im}\\,\\mathrm{Li}_2(0) = 0$ por (A), y el segundo término se anula porque Mathlib fija $\\log 0 = 0$; este valor de frontera es una convención, ya que la $D$ clásica se define por continuidad en $0$, donde su límite es también $0$. Sobre la circunferencia unidad $\\log|z| = 0$, de modo que $D(e^{i\\theta}) = \\mathrm{Im}\\,\\mathrm{Li}_2(e^{i\\theta}) = \\mathrm{Cl}_2(\\theta)$; este es el puente que hace de (C) también un enunciado sobre $D$."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-proof.md:7
+msgid "(C) Oddness of $\\mathrm{Cl}_2$. With $\\mathrm{Cl}_2(\\theta) = \\sum_{k \\ge 1} \\sin(k\\theta)/k^2$, replacing $\\theta$ by $-\\theta$ changes every term to its negative, because $\\sin(-x) = -\\sin x$. The sum of the negated family is the negative of the sum; this holds for unconditional sums whether or not the family is summable (both sides are $0$ in the non-summable case), and here the family is summable anyway by comparison with $\\sum 1/k^2$. Hence $\\mathrm{Cl}_2(-\\theta) = -\\mathrm{Cl}_2(\\theta)$. Taking $\\theta = 0$ gives $\\mathrm{Cl}_2(0) = -\\mathrm{Cl}_2(0)$, so $\\mathrm{Cl}_2(0) = 0$. The same term-by-term method gives $2\\pi$-periodicity, since $\\sin(k(\\theta + 2\\pi)) = \\sin(k\\theta)$ for integer $k$, and combining periodicity with oddness gives $\\mathrm{Cl}_2(2\\pi - \\theta) = -\\mathrm{Cl}_2(\\theta)$."
+msgstr "(C) Imparidad de $\\mathrm{Cl}_2$. Con $\\mathrm{Cl}_2(\\theta) = \\sum_{k \\ge 1} \\sin(k\\theta)/k^2$, sustituir $\\theta$ por $-\\theta$ cambia cada término por su opuesto, porque $\\sin(-x) = -\\sin x$. La suma de la familia negada es la opuesta de la suma; esto se cumple para sumas incondicionales sea o no sumable la familia (ambos lados valen $0$ en el caso no sumable), y aquí la familia es sumable de todos modos por comparación con $\\sum 1/k^2$. Por tanto, $\\mathrm{Cl}_2(-\\theta) = -\\mathrm{Cl}_2(\\theta)$. Tomar $\\theta = 0$ da $\\mathrm{Cl}_2(0) = -\\mathrm{Cl}_2(0)$, de modo que $\\mathrm{Cl}_2(0) = 0$. El mismo método término a término da la $2\\pi$-periodicidad, ya que $\\sin(k(\\theta + 2\\pi)) = \\sin(k\\theta)$ para $k$ entero, y combinar la periodicidad con la imparidad da $\\mathrm{Cl}_2(2\\pi - \\theta) = -\\mathrm{Cl}_2(\\theta)$."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-table1-data.md:6
+#, python-brace-format
+msgid "{code0} (boundary)"
+msgstr "{code0} (frontera)"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-community-libraries-dag.md:32
+#, python-brace-format
+msgid "{code0} (BraidKnot)"
+msgstr "{code0} (BraidKnot)"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-community-libraries-dag.md:28
+#, python-brace-format
+msgid "{code0} (Mathlib, BraidKnot)"
+msgstr "{code0} (Mathlib, BraidKnot)"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-table1-data.md:7
+#, python-brace-format
+msgid "{code0} (oddness)"
+msgstr "{code0} (imparidad)"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-community-libraries-dag.md:33
+#, python-brace-format
+msgid "{code0} (Vassiliev, AlphaShiftTorus)"
+msgstr "{code0} (Vassiliev, AlphaShiftTorus)"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-community-libraries-dag.md:29
+#, python-brace-format
+msgid "{code0} / $\\ast$-ordered ring $R$"
+msgstr "{code0} / anillo $\\ast$-ordenado $R$"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:11
+#, python-brace-format
+msgid "{code0} / normed fields"
+msgstr "{code0} / cuerpos normados"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-community-libraries-dag.md:32
+#, python-brace-format
+msgid "{code0} / ordered rings, $q \\neq 1$"
+msgstr "{code0} / anillos ordenados, $q \\neq 1$"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-community-libraries-dag.md:31
+#, python-brace-format
+msgid "{code0} & ordered fields"
+msgstr "{code0} y cuerpos ordenados"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:5
+#, python-brace-format
+msgid "{code0} and {code1}"
+msgstr "{code0} y {code1}"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:21
+#, python-brace-format
+msgid "{code0} and all six Tier-B {code1} packages carry zero upward imports into {code2}, following a strict topological Lake DAG"
+msgstr "{code0} y los seis paquetes {code1} de nivel B no tienen ninguna importación ascendente hacia {code2}, siguiendo un DAG topológico estricto de Lake"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:17
+#, python-brace-format
+msgid "{code0} axiomatizes the pentagon-relation subgroup."
+msgstr "{code0} axiomatiza el subgrupo de relaciones del pentágono."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:18
+#, python-brace-format
+msgid "{code0} axiomatizes the quotient as an abelian group and asserts the Bloch-Wigner regulator."
+msgstr "{code0} axiomatiza el cociente como grupo abeliano y postula el regulador de Bloch-Wigner."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table2-data.md:4
+#, python-brace-format
+msgid "{code0} for number field $F$"
+msgstr "{code0} para el cuerpo de números $F$"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-table2-data.md:5
+#, python-brace-format
+msgid "{code0} half-period reflection"
+msgstr "reflexión de semiperiodo {code0}"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:15
+#, python-brace-format
+msgid "{code0} is a structure carrying {code1} with {code2} and {code3}. These elements generate the Bloch group."
+msgstr "{code0} es una estructura que porta {code1} con {code2} y {code3}. Estos elementos generan el grupo de Bloch."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:16
+#, python-brace-format
+msgid "{code0} is the free abelian group over the pre-Bloch elements."
+msgstr "{code0} es el grupo abeliano libre sobre los elementos pre-Bloch."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/type-b-folded-crystal-combinatorics-table-data.md:9
+#, python-brace-format
+msgid "{code0} over cells"
+msgstr "{code0} sobre celdas"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction-table-data.md:4
+#, python-brace-format
+msgid "{code0} over valid Rogers pairs"
+msgstr "{code0} sobre pares de Rogers válidos"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-table2-data.md:3
+#, python-brace-format
+msgid "{code0} proof comparing with $1/k^2$ series (requires adapting Mathlib's {code1} analogues)."
+msgstr "Demostración {code0} por comparación con la serie $1/k^2$ (requiere adaptar los análogos {code1} de Mathlib)."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table3-data.md:4 folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:5
+#, python-brace-format
+msgid "{code0} quotient"
+msgstr "cociente {code0}"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:3
+#, python-brace-format
+msgid "{code0} subgraph modules"
+msgstr "módulos de subgrafos {code0}"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:5
+#, python-brace-format
+msgid "{code0}, {code1} (FreeAbelianGroup), {code2}, {code3}"
+msgstr "{code0}, {code1} (FreeAbelianGroup), {code2}, {code3}"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:8
+#, python-brace-format
+msgid "{code0}, {code1}-modules"
+msgstr "{code0}, {code1}-módulos"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-community-libraries-dag.md:28
+#, python-brace-format
+msgid "{code0}, $q \\in R^\\times$ (field for seminormal blocks)"
+msgstr "{code0}, $q \\in R^\\times$ (cuerpo para bloques seminormales)"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:48
+#, python-brace-format
+msgid "{code0}, a boundary theorem holding by definition at $x = 0$."
+msgstr "{code0}, un teorema de frontera que se cumple por definición en $x = 0$."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:35
+#, python-brace-format
+msgid "{code0}, a theorem showing the pentagon holds at the boundary $\\mathrm{Cl}_2(0) = 0$."
+msgstr "{code0}, un teorema que muestra que el pentágono se cumple en la frontera $\\mathrm{Cl}_2(0) = 0$."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:47
+#, python-brace-format
+msgid "{code0}, a typeclass for the upstream {code1} class. It formalizes the limit from Faddeev (1994) and Kashaev (1997)."
+msgstr "{code0}, una clase de tipos para la clase previa {code1}. Formaliza el límite de Faddeev (1994) y Kashaev (1997)."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:34
+#, python-brace-format
+msgid "{code0}, a typeclass with one field asserting the pentagon on that condition. It is inhabited by {code1} ({code2}). That instance restricts the proved five-term relation of the Bloch–Wigner function $D$ to the unit circle, where $D(e^{i\\theta}) = \\mathrm{Cl}_2(\\theta)$."
+msgstr "{code0}, una clase de tipos con un campo que postula el pentágono bajo esa condición. Está habitada por {code1} ({code2}). Esa instancia restringe la relación de cinco términos demostrada de la función de Bloch–Wigner $D$ a la circunferencia unidad, donde $D(e^{i\\theta}) = \\mathrm{Cl}_2(\\theta)$."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:33
+#, python-brace-format
+msgid "{code0}, that closure condition as a definition."
+msgstr "{code0}, esa condición de cierre como definición."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-braid-knot-octonion.md:3
+#, python-brace-format
+msgid "**Artin braid towers, $A$-polynomial annihilators, and $q$-Zeilberger bar parity (AJTrefoil, AJFigureEight, FourOneQZeilbergerBarParity, AlphaShiftTorus.AlphaShiftTorusKnot, jet_convergence_classical_limit).** Formalises inductive Artin braid groups $B_n$, Markov equivalence classes, coloured-Jones inhomogeneous $q$-holonomic recurrences for $3_1$ and $4_1$, amphichiral :refterm[bar-involution]{#bar-involution} parity of $q$-Zeilberger certificates over {code0}, and torus-knot pole-order formulas $\\alpha_{\\mathrm{shift}}(T(p,k)) = k(p-1)$."
+msgstr "**Torres de trenzas de Artin, aniquiladores $A$-polinómicos y paridad barra de $q$-Zeilberger (AJTrefoil, AJFigureEight, FourOneQZeilbergerBarParity, AlphaShiftTorus.AlphaShiftTorusKnot, jet_convergence_classical_limit).** Formaliza los grupos de trenzas de Artin inductivos $B_n$, las clases de equivalencia de Markov, las recurrencias $q$-holonómicas no homogéneas de Jones coloreado para $3_1$ y $4_1$, la paridad anfiquiral por :refterm[involución barra]{#bar-involution} de los certificados de $q$-Zeilberger sobre {code0} y las fórmulas del orden de los polos de los nudos tóricos $\\alpha_{\\mathrm{shift}}(T(p,k)) = k(p-1)$."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-braid-knot-octonion.md:5
+msgid "**Bring's genus-four curve $\\Sigma_4$ and octonionic $G_2 / \\mathrm{SU}(3)$ colour algebra (RiemannHurwitzCellular, A5LeastHyperbolicChi, BondChiralitySixStrand).** Formalises the complete intersection $\\sum_{i=1}^5 z_i = \\sum_{i=1}^5 z_i^2 = \\sum_{i=1}^5 z_i^3 = 0$ in $\\mathbb{P}^4$, its $S_5/A_5$ automorphism action, Riemann--Hurwitz Euler characteristic $\\chi_{\\mathrm{eu}}(\\Sigma_4) = 2 - 2g = -6$ ($g = 4$), and the eight-dimensional Cayley--Dickson :refterm[octonion algebra]{#octonion-algebra} $\\mathbb{O}$ over generic rings with derivation algebra $\\mathfrak{g}_2$ and $\\mathfrak{su}(3)$ imaginary-unit stabilizer."
+msgstr "**La curva de Bring de género cuatro $\\Sigma_4$ y el álgebra de color octoniónica $G_2 / \\mathrm{SU}(3)$ (RiemannHurwitzCellular, A5LeastHyperbolicChi, BondChiralitySixStrand).** Formaliza la intersección completa $\\sum_{i=1}^5 z_i = \\sum_{i=1}^5 z_i^2 = \\sum_{i=1}^5 z_i^3 = 0$ en $\\mathbb{P}^4$, su acción de automorfismos $S_5/A_5$, la característica de Euler de Riemann--Hurwitz $\\chi_{\\mathrm{eu}}(\\Sigma_4) = 2 - 2g = -6$ ($g = 4$) y el :refterm[álgebra de octoniones]{#octonion-algebra} de Cayley--Dickson de dimensión ocho $\\mathbb{O}$ sobre anillos genéricos, con álgebra de derivaciones $\\mathfrak{g}_2$ y estabilizador de la unidad imaginaria $\\mathfrak{su}(3)$."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:5
+#, python-brace-format
+msgid "**Constructive rational cuts without classical real collapse (StagedSurrealLawvereCut).** Over {code0} following Lawvere (<a0>lawvere1973</a0>) and Conway (<a1>conway1976</a1>), {code1} packages resource-graded rational Dedekind brackets {code2} in {code3} together with cyclotomic degree, surreal birthday, and logarithmic house metadata. Cross-stage soundness {code4}, rational Liouville root exclusion, and the non-existence of distortion morphisms from $W_0$ torus-knot cuts ($O(\\ln N)$) into $W_2$ hyperbolic-knot cuts ($O(N)$) ({code5}, {code6}) hold constructively over $\\mathbb{Q}$. Projecting to $\\mathbb{R}$ via classical Dedekind completeness erases both the Conway $\\omega^{\\pm k}$ Laurent pole-jet grading in {code7} and the $(w_N, H_N)$ complexity separation ({code8})."
+msgstr "**Cortes racionales constructivos sin colapso real clásico (StagedSurrealLawvereCut).** Sobre {code0}, siguiendo a Lawvere (<a0>lawvere1973</a0>) y a Conway (<a1>conway1976</a1>), {code1} empaqueta corchetes de Dedekind racionales graduados por recursos {code2} en {code3} junto con metadatos de grado ciclotómico, fecha de nacimiento surreal y casa logarítmica. La corrección entre etapas {code4}, la exclusión de raíces racionales de Liouville y la inexistencia de morfismos de distorsión de los cortes de nudos tóricos $W_0$ ($O(\\ln N)$) en los cortes de nudos hiperbólicos $W_2$ ($O(N)$) ({code5}, {code6}) se cumplen constructivamente sobre $\\mathbb{Q}$. Proyectar a $\\mathbb{R}$ mediante la completitud de Dedekind clásica borra tanto la graduación de jets de polos de Laurent $\\omega^{\\pm k}$ de Conway en {code7} como la separación de complejidad $(w_N, H_N)$ ({code8})."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-compact-quantum-metrics.md:4
+msgid "**Coordinate :refterm[quantum group]{#quantum-su2} $O_q(\\mathrm{SU}(2))$, Haar positivity, and little-$q$-Jacobi basis (OqSU2PBW, OqSU2Coproduct, OqSU2HaarState, OqSU2HaarPositivity, OqSU2HaarHankel, OqSU2LittleQJacobiBasis, OqSU2ModularNakayama, OqSU2WoronowiczCartan).** Constructs the Poincaré--Birkhoff--Witt basis, coassociative coproduct, $\\ast$-involution, unique left/right-invariant Haar state, positive-definite Hankel moment matrices, orthogonal little-$q$-Jacobi matrix coefficients, Woronowicz twisted derivations, and modular Nakayama automorphisms of $O_q(\\mathrm{SU}(2))$."
+msgstr "**:refterm[Grupo cuántico]{#quantum-su2} de coordenadas $O_q(\\mathrm{SU}(2))$, positividad de Haar y base de little-$q$-Jacobi (OqSU2PBW, OqSU2Coproduct, OqSU2HaarState, OqSU2HaarPositivity, OqSU2HaarHankel, OqSU2LittleQJacobiBasis, OqSU2ModularNakayama, OqSU2WoronowiczCartan).** Construye la base de Poincaré--Birkhoff--Witt, el coproducto coasociativo, la $\\ast$-involución, el único estado de Haar invariante por la izquierda/derecha, las matrices de momentos de Hankel definidas positivas, los coeficientes matriciales ortogonales de little-$q$-Jacobi, las derivaciones torcidas de Woronowicz y los automorfismos modulares de Nakayama de $O_q(\\mathrm{SU}(2))$."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:4
+#, python-brace-format
+msgid "**Denominator-free divided-power series (DividedPowerHurwitzRing).** Where formal exponential maps or Kashaev saddle cumulants would introduce $1/n!$ denominators in {code0}, {code1} ($R\\langle\\langle u \\rangle\\rangle$ with basis $\\gamma_n = u^{[n]}$ and binomial product $(f \\star g)_n = \\sum_{i=0}^n \\binom{n}{i} f_i g_{n-i}$) carries the unit exponential {code2} and the integer $4_1$ Kashaev cumulant series over arbitrary {code3}, including positive characteristic, linked to ordinary power series by the factorial ring homomorphism {code4}."
+msgstr "**Series de potencias divididas sin denominadores (DividedPowerHurwitzRing).** Allí donde las aplicaciones exponenciales formales o los cumulantes de punto de silla de Kashaev introducirían denominadores $1/n!$ en {code0}, {code1} ($R\\langle\\langle u \\rangle\\rangle$ con base $\\gamma_n = u^{[n]}$ y producto binomial $(f \\star g)_n = \\sum_{i=0}^n \\binom{n}{i} f_i g_{n-i}$) porta la exponencial unidad {code2} y la serie de cumulantes de Kashaev entera $4_1$ sobre {code3} arbitrario, incluida la característica positiva, vinculada a las series de potencias ordinarias mediante el homomorfismo de anillos factorial {code4}."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-q-calculus.md:5
+msgid "**Faddeev modular-double quantum dilogarithm and cyclic $\\zeta(4)$ bridges (FaddeevModularDouble, FaddeevPhiFullUniqueness, FaddeevStripGrowthFKV, BraidKnot.QuantumDilogarithm, CyclicFaddeevZeta4RingBridge).** Establishes the commuting $(b, b^{-1})$ shift equations, strip-growth uniqueness reductions, five-term pentagon specialization (FiveTwoComplexPentagon), and commutative-ring residue bridges for cyclic quantum dilogarithm products."
+msgstr "**Dilogaritmo cuántico del doble modular de Faddeev y puentes cíclicos $\\zeta(4)$ (FaddeevModularDouble, FaddeevPhiFullUniqueness, FaddeevStripGrowthFKV, BraidKnot.QuantumDilogarithm, CyclicFaddeevZeta4RingBridge).** Establece las ecuaciones de desplazamiento $(b, b^{-1})$ que conmutan, las reducciones de unicidad por crecimiento en bandas, la especialización pentagonal de cinco términos (FiveTwoComplexPentagon) y los puentes de residuos sobre anillos conmutativos para productos cíclicos de dilogaritmos cuánticos."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-compact-quantum-metrics.md:3
+msgid "**Finite Rieffel Lipschitz seminorms and GNS radical quotients (FiniteRieffelQuantumMetric, AlgebraicGnsEmbedding, DerivationRankNullity).** Defines order-unit spaces equipped with a Lipschitz seminorm $L$ whose kernel equals scalar multiples $\\mathbb{F}\\cdot\\mathbf{1}$, proving boundedness of the Monge--Kantorovich state metric $d_L(\\varphi, \\psi)$ when $A / \\mathbb{F}\\mathbf{1}$ has finite radius, and proving that GNS embeddings of degenerate traces factor canonically through $A / \\mathrm{rad}\\,\\tau$."
+msgstr "**Seminormas de Lipschitz de Rieffel finitas y cocientes radicales GNS (FiniteRieffelQuantumMetric, AlgebraicGnsEmbedding, DerivationRankNullity).** Define espacios de unidad de orden dotados de una seminorma de Lipschitz $L$ cuyo núcleo es igual a los múltiplos escalares $\\mathbb{F}\\cdot\\mathbf{1}$, demuestra la acotación de la métrica de estados de Monge--Kantorovich $d_L(\\varphi, \\psi)$ cuando $A / \\mathbb{F}\\mathbf{1}$ tiene radio finito y demuestra que los encajes GNS de trazas degeneradas factorizan canónicamente a través de $A / \\mathrm{rad}\\,\\tau$."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-q-calculus.md:4
+msgid "**Habiro cyclotomic ring homomorphisms and Newton ladders (CyclotomicEvaluation, CyclotomicEvaluationRingHom, HabiroCyclotomicSeries, HabiroNewtonLadder, HabiroBarInvolution, HabiroEvaluationTrichotomy).** Formalises rising $q$-Pochhammer ideals $(q;q)_m$, exact ring-homomorphism specialisation of Habiro series $\\widehat{\\mathbb{Z}[q]} = \\varprojlim \\mathbb{Z}[q]/((q;q)_m)$ at every root of unity via polynomial tail annihilation, Newton interpolation ladders, and :refterm[bar-involution]{#bar-involution} ($q \\leftrightarrow q^{-1}$) parity identities."
+msgstr "**Homomorfismos de anillos ciclotómicos de Habiro y escaleras de Newton (CyclotomicEvaluation, CyclotomicEvaluationRingHom, HabiroCyclotomicSeries, HabiroNewtonLadder, HabiroBarInvolution, HabiroEvaluationTrichotomy).** Formaliza los ideales ascendentes de $q$-Pochhammer $(q;q)_m$, la especialización exacta por homomorfismos de anillos de las series de Habiro $\\widehat{\\mathbb{Z}[q]} = \\varprojlim \\mathbb{Z}[q]/((q;q)_m)$ en toda raíz de la unidad mediante la aniquilación de colas polinómicas, las escaleras de interpolación de Newton y las identidades de paridad de la :refterm[involución barra]{#bar-involution} ($q \\leftrightarrow q^{-1}$)."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-toric-conic-opt.md:4
+#, python-brace-format
+msgid "**Hyperbolic angle-structure polyhedra and vertex rounding (L6a4AngleStructure, M004AngleStructure, RelaxedVertexRounding).** Certifies exact rational feasible points and dual bounds on Casson--Rivin angle-structure polytopes for the figure-eight complement ({code0}) and the Borromean link complement ({code1}), paired with exact integer vertex-rounding bounds."
+msgstr "**Poliedros de estructuras de ángulos hiperbólicas y redondeo de vértices (L6a4AngleStructure, M004AngleStructure, RelaxedVertexRounding).** Certifica puntos factibles racionales exactos y cotas duales sobre los politopos de estructuras de ángulos de Casson--Rivin para el complemento del nudo en forma de ocho ({code0}) y el complemento del enlace borromeo ({code1}), junto con cotas enteras exactas de redondeo de vértices."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-hecke-temperley-lieb.md:5
+#, python-brace-format
+msgid "**Integral Jucys--Murphy symmetric centers, Young--Hoefsmit seminormal matrices, and Schur products (HeckeJucysMurphySymmetricCenter, IntegralSeminormalJucysMurphy, SchurElementQFactorialProduct).** Proves pairwise commutativity and symmetric-polynomial centrality of multiplicative Jucys--Murphy elements over arbitrary {code0}, constructs denominator-cleared integral seminormal representations alongside rational Young--Hoefsmit matrices (<a0>hoefsmit1974</a0>, <a1>ram1991</a1>), and proves hook-content $q$-factorial Schur element product formulas."
+msgstr "**Centros simétricos integrales de Jucys--Murphy, matrices seminormales de Young--Hoefsmit y productos de Schur (HeckeJucysMurphySymmetricCenter, IntegralSeminormalJucysMurphy, SchurElementQFactorialProduct).** Demuestra la conmutatividad dos a dos y la centralidad de los polinomios simétricos de los elementos multiplicativos de Jucys--Murphy sobre {code0} arbitrario, construye representaciones seminormales integrales con denominadores despejados junto con las matrices racionales de Young--Hoefsmit (<a0>hoefsmit1974</a0>, <a1>ram1991</a1>) y demuestra fórmulas de producto de elementos de Schur $q$-factoriales de tipo gancho-contenido."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-hecke-temperley-lieb.md:3
+#, python-brace-format
+msgid "**Kang--Lee--Lee--Oh Gröbner--Shirshov normal forms and Bruhat reflection (Mathlib.HeckeAlgebra, BruhatRankCriterion, BruhatSubword).** Establishes the $n = 4$ confluence counterexample showing that the naive quadratic Hecke and braid relations do not form a Gröbner--Shirshov basis on $B_4^+$, formalises the completed Kang--Lee--Lee--Oh rewriting system (<a0>kangleeleeoh2002</a0>) interfacing with {code0}, and proves Bruhat subword and reflection rank criteria over {code1}."
+msgstr "**Formas normales de Gröbner--Shirshov de Kang--Lee--Lee--Oh y reflexión de Bruhat (Mathlib.HeckeAlgebra, BruhatRankCriterion, BruhatSubword).** Establece el contraejemplo de confluencia $n = 4$ que muestra que las relaciones cuadráticas ingenuas de Hecke y de trenzas no forman una base de Gröbner--Shirshov sobre $B_4^+$, formaliza el sistema de reescritura completado de Kang--Lee--Lee--Oh (<a0>kangleeleeoh2002</a0>) en interfaz con {code0} y demuestra criterios de subpalabras de Bruhat y de rango de reflexiones sobre {code1}."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-hecke-temperley-lieb.md:4
+msgid "**Markov trace radical and Temperley--Lieb Catalan quotient (VortexLinkMarkov, CanonicalKnotIdSDPUniqueness, BeasleyWittenHeckeModularCorroboration).** Constructs the Jones--Ocneanu Markov trace $\\mathrm{tr}_M$ at canonical weight $z = q^3/(q^2+1)$, proves exact vanishing of the three-row Wedderburn weight $w_{(1^3)} = 0$ and Gram determinant $\\det G = 0$ for $n \\ge 3$, and establishes the radical quotient $TL_n(q) \\cong H_n(q)/\\mathrm{rad}\\,\\mathrm{tr}_M$ of Catalan dimension $C_n$."
+msgstr "**Radical de la traza de Markov y cociente de Catalan de Temperley--Lieb (VortexLinkMarkov, CanonicalKnotIdSDPUniqueness, BeasleyWittenHeckeModularCorroboration).** Construye la traza de Markov de Jones--Ocneanu $\\mathrm{tr}_M$ con el peso canónico $z = q^3/(q^2+1)$, demuestra la anulación exacta del peso de Wedderburn de tres filas $w_{(1^3)} = 0$ y del determinante de Gram $\\det G = 0$ para $n \\ge 3$, y establece el cociente radical $TL_n(q) \\cong H_n(q)/\\mathrm{rad}\\,\\mathrm{tr}_M$ de dimensión de Catalan $C_n$."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-twisted-frobenius-hopf.md:3
+#, python-brace-format
+msgid "**Nakayama-twisted ambidextrous Frobenius adjunctions (NakayamaTwist, TwistedAmbidextrousAdjunction, NakayamaGradingObstruction, MirrorFrobeniusFromAntipode).** Defines Frobenius algebras over {code0} equipped with an explicit Nakayama automorphism $\\nu \\in \\mathrm{Aut}(A)$ satisfying $\\langle a, b \\rangle_F = \\langle b, \\nu(a) \\rangle_F$, derives mirror Frobenius pairings from non-involutive antipodes ($S^2 \\neq \\mathrm{id}$), and proves grading obstructions for non-trivial Nakayama twists."
+msgstr "**Adjunciones de Frobenius ambidiestras giradas por Nakayama (NakayamaTwist, TwistedAmbidextrousAdjunction, NakayamaGradingObstruction, MirrorFrobeniusFromAntipode).** Define álgebras de Frobenius sobre {code0} dotadas de un automorfismo de Nakayama explícito $\\nu \\in \\mathrm{Aut}(A)$ que satisface $\\langle a, b \\rangle_F = \\langle b, \\nu(a) \\rangle_F$, deriva emparejamientos de Frobenius especulares a partir de antípodas no involutivas ($S^2 \\neq \\mathrm{id}$) y demuestra obstrucciones de graduación para giros de Nakayama no triviales."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-compact-quantum-metrics.md:5
+#, python-brace-format
+msgid "**Ordered-field block semidefinite duality and Pick-kernel sums of squares (SDP, SDPStrongDuality, SDPRankEquality, SDPRealUniqueness, BlockSDPNondegeneracy, PickKernelSOS).** Establishes trace-zero positive-semidefinite vanishing ({code0}), complementary-slackness rank equality, primal--dual uniqueness, and sum-of-squares certificates for Pick interpolation kernels."
+msgstr "**Dualidad semidefinida por bloques sobre cuerpos ordenados y sumas de cuadrados de núcleos de Pick (SDP, SDPStrongDuality, SDPRankEquality, SDPRealUniqueness, BlockSDPNondegeneracy, PickKernelSOS).** Establece la anulación semidefinida positiva de traza nula ({code0}), la igualdad de rangos por holgura complementaria, la unicidad primal--dual y certificados de sumas de cuadrados para núcleos de interpolación de Pick."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-toric-conic-opt.md:3
+#, python-brace-format
+msgid "**Ordered-field LP/SDP duality and symmetry-reduced certificates (LPWeakDuality, LPStrongDuality, SDPDuality, MatrixFarkasInstance, SymmetryReducedDualCertificate).** Proves Farkas alternatives, weak and zero-gap primal--dual optimality, group-equivariant Reynolds averaging onto Wedderburn central sectors, and strict complementary-slackness uniqueness certificates over generic {code0} with zero floating-point arithmetic."
+msgstr "**Dualidad PL/SDP sobre cuerpos ordenados y certificados reducidos por simetría (LPWeakDuality, LPStrongDuality, SDPDuality, MatrixFarkasInstance, SymmetryReducedDualCertificate).** Demuestra las alternativas de Farkas, la optimalidad primal--dual débil y sin salto, el promediado de Reynolds equivariante por grupos sobre los sectores centrales de Wedderburn y certificados de unicidad por holgura complementaria estricta sobre {code0} genérico, sin aritmética de coma flotante."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-twisted-frobenius-hopf.md:5
+msgid "**Positive $\\ast$-Frobenius Gram cones and variational pairings (frobenius_dagger_positive_definite, frobenius_gram_matrix, FrobeniusPositivityPredicate, PairingVariationalDerivative).** Constructs the sesquilinear $\\ast$-pairing $\\langle X, Y \\rangle_{\\tau,\\ast} = \\tau(X^\\dagger Y)$ over $\\ast$-ordered rings, proving positive-definiteness on the radical quotient $A / \\mathrm{rad}\\,\\tau$ together with scale-free Gram matrix and gauge-fluctuation identities."
+msgstr "**Conos de Gram de $\\ast$-Frobenius positivos y emparejamientos variacionales (frobenius_dagger_positive_definite, frobenius_gram_matrix, FrobeniusPositivityPredicate, PairingVariationalDerivative).** Construye el $\\ast$-emparejamiento sesquilineal $\\langle X, Y \\rangle_{\\tau,\\ast} = \\tau(X^\\dagger Y)$ sobre anillos $\\ast$-ordenados, demostrando su carácter definido positivo sobre el cociente radical $A / \\mathrm{rad}\\,\\tau$, junto con identidades de matrices de Gram invariantes por escala y de fluctuaciones gauge."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:6
+#, python-brace-format
+msgid "**Six-stage pre-transcription functor-boundary spine and Habiro cyclotomic counting tower (QOU.PreTranscription, HabiroPochhammerCountingTower).** Implementing the <a0>six-stage functor-boundary architecture</a0> and <a1>pre-transcription functor-boundary spine</a1>, {code0} isolates three hard pre-fibre boundary zones prior to any {code1} or {code2} coordinates:"
+msgstr "**Columna vertebral de fronteras funtoriales pretranscripción en seis etapas y torre ciclotómica de conteo de Habiro (QOU.PreTranscription, HabiroPochhammerCountingTower).** Al implementar la <a0>arquitectura de fronteras funtoriales en seis etapas</a0> y la <a1>columna vertebral de fronteras funtoriales pretranscripción</a1>, {code0} aísla tres zonas de frontera prefibra estrictas antes de cualquier coordenada {code1} o {code2}:"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-twisted-frobenius-hopf.md:4
+msgid "**Sweedler $H_4$ Frobenius models, jet isomorphisms, and bialgebra obstructions (SweedlerFrobenius, SweedlerJet, SweedlerJetIso, SplayBialgebra, JetNoBialgebra).** Instantiates twisted Frobenius pairings concretely on Sweedler's four-dimensional non-semisimple Hopf algebra $H_4$, proves explicit jet-truncation algebra isomorphisms alongside truncated-jet bialgebra no-go theorems, and formalises Higman trace norm maps (HigmanNormMap)."
+msgstr "**Modelos de Frobenius de Sweedler $H_4$, isomorfismos de jets y obstrucciones de biálgebra (SweedlerFrobenius, SweedlerJet, SweedlerJetIso, SplayBialgebra, JetNoBialgebra).** Instancia concretamente emparejamientos de Frobenius torcidos sobre el álgebra de Hopf no semisimple de dimensión cuatro de Sweedler $H_4$, demuestra isomorfismos explícitos de álgebras de truncamiento de jets junto con teoremas de imposibilidad de biálgebras de jets truncados, y formaliza las aplicaciones de norma de traza de Higman (HigmanNormMap)."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-q-calculus.md:3
+#, python-brace-format
+msgid "**Thomae--Jackson $q$-calculus and Gaussian binomial symmetry (GaussBinomSymm, GaussianBinomial, BindingQGaussianHabiro).** Formalises the Jackson difference operator $D_q f(x) = (f(qx) - f(x))/((q-1)x)$, the Thomae--Jackson definite integral $\\int_0^a f(x)\\,\\mathrm{d}_q x = (1-q)a\\sum_{k=0}^\\infty q^k f(q^k a)$, the $q$-fundamental theorem of calculus, $q$-integration by parts, and Gaussian binomial recurrences over {code0}."
+msgstr "**Cálculo $q$ de Thomae--Jackson y simetría binomial gaussiana (GaussBinomSymm, GaussianBinomial, BindingQGaussianHabiro).** Formaliza el operador de diferencias de Jackson $D_q f(x) = (f(qx) - f(x))/((q-1)x)$, la integral definida de Thomae--Jackson $\\int_0^a f(x)\\,\\mathrm{d}_q x = (1-q)a\\sum_{k=0}^\\infty q^k f(q^k a)$, el $q$-teorema fundamental del cálculo, la $q$-integración por partes y las recurrencias binomiales gaussianas sobre {code0}."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-toric-conic-opt.md:5
+msgid "**Toric binomial and chamber Gröbner bases (NuclearChamberGS, ConfinementLayerTower, TypeBFoldedCrystalCombinatorics).** Formalises confluent binomial rewriting systems over finitely generated exponent monoids $\\mathbb{N}^k$, strict objective-drop certificates across normal-form promotions, and folded type-$B$ crystal partition combinatorics."
+msgstr "**Bases de Gröbner binomiales tóricas y de cámaras (NuclearChamberGS, ConfinementLayerTower, TypeBFoldedCrystalCombinatorics).** Formaliza sistemas de reescritura binomial confluentes sobre monoides de exponentes finitamente generados $\\mathbb{N}^k$, certificados de descenso estricto del objetivo a través de promociones de formas normales y la combinatoria de particiones de cristales plegados de tipo $B$."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:3
+#, python-brace-format
+msgid "**Universal affine ground-ring functoriality (DenominatorFreeCommRingFormulations).** Core algebraic observables are parameterized by {code0}, representing an $R$-point of the affine scheme $\\mathrm{Spec}\\,\\mathbb{Z}[q, q^{-1}, (q-1)^{-1}, (q^2+1)^{-1}]$. Within any such commutative ring $R$, the quantum Planck element $\\hbar_q = 1 - q^{-1} \\in R^\\times$, the bar-symmetric chord $u = q + q^{-1} - 2$, the canonical Markov trace parameter $z = q^3(q^2+1)^{-1}$, the Chebyshev chord polynomials $A_j(u) \\in R[u]$ evaluating to $q^j + q^{-j}$, and the all-orders Habiro series $J(4_1; u) = 1 - u + 4u^2 - 35u^3 + \\cdots \\in R[[u]]$ are defined without denominators and commute with every ring homomorphism $\\varphi \\colon R \\to S$. A single kernel proof therefore specialises simultaneously to $\\mathbb{Z}[q, q^{-1}]$, cyclotomic rings $\\mathbb{Z}[\\zeta_N]^+$, finite fields $\\mathbb{F}_p$, $p$-adic rings $\\mathbb{Z}_p$, Laurent/Conway rings $R[T, T^{-1}]$, and $\\mathbb{R}$."
+msgstr "**Funtorialidad universal del anillo base afín (DenominatorFreeCommRingFormulations).** Los observables algebraicos centrales están parametrizados por {code0}, que representa un $R$-punto del esquema afín $\\mathrm{Spec}\\,\\mathbb{Z}[q, q^{-1}, (q-1)^{-1}, (q^2+1)^{-1}]$. Dentro de cualquier anillo conmutativo de este tipo $R$, el elemento cuántico de Planck $\\hbar_q = 1 - q^{-1} \\in R^\\times$, la cuerda barra-simétrica $u = q + q^{-1} - 2$, el parámetro canónico de la traza de Markov $z = q^3(q^2+1)^{-1}$, los polinomios de cuerdas de Chebyshov $A_j(u) \\in R[u]$ que se evalúan como $q^j + q^{-j}$ y la serie de Habiro a todos los órdenes $J(4_1; u) = 1 - u + 4u^2 - 35u^3 + \\cdots \\in R[[u]]$ se definen sin denominadores y conmutan con todo homomorfismo de anillos $\\varphi \\colon R \\to S$. Una única demostración en el núcleo se especializa, por tanto, simultáneamente a $\\mathbb{Z}[q, q^{-1}]$, a los anillos ciclotómicos $\\mathbb{Z}[\\zeta_N]^+$, a los cuerpos finitos $\\mathbb{F}_p$, a los anillos $p$-ádicos $\\mathbb{Z}_p$, a los anillos de Laurent/Conway $R[T, T^{-1}]$ y a $\\mathbb{R}$."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-braid-knot-octonion.md:4
+#, python-brace-format
+msgid "**Vassiliev finite-type invariants and Bar-Natan four-term ($4T$) chord relations (Vassiliev.ChordDiagram, Vassiliev.FourTermRelation, Vassiliev.FourTermDegreeTwo, Vassiliev.WeightSystem, Vassiliev.FiniteTypeInvariant, MilnorVassilievGrading).** Constructs the free $R$-module {code0} on degree-$n$ chord diagrams over arbitrary {code1}, the framing-independence ($1T$) and endpoint-sliding ($4T$) relation submodules (<a0>barnatan1995</a0>), non-collapse of the degree-$2$ crossed chord class, reduced weight systems $\\mathcal{A}_n^*$, and Milnor $\\bar{\\mu}$ filtration bridges."
+msgstr "**Invariantes de tipo finito de Vassiliev y relaciones de cuerdas de cuatro términos ($4T$) de Bar-Natan (Vassiliev.ChordDiagram, Vassiliev.FourTermRelation, Vassiliev.FourTermDegreeTwo, Vassiliev.WeightSystem, Vassiliev.FiniteTypeInvariant, MilnorVassilievGrading).** Construye el $R$-módulo libre {code0} sobre los diagramas de cuerdas de grado $n$ sobre {code1} arbitrario, los submódulos de relaciones de independencia del enmarcado ($1T$) y de deslizamiento de extremos ($4T$) (<a0>barnatan1995</a0>), el no colapso de la clase de cuerdas cruzadas de grado $2$, los sistemas de pesos reducidos $\\mathcal{A}_n^*$ y los puentes de filtración de Milnor $\\bar{\\mu}$."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/base-ring-normalisation-constraint.md:3
+msgid "$[2] = q + q^{-1} = q^{-1}(q^2+1)$ is a unit, so $[k+1]/[2]^{k}$ (the Markov trace of a Jones–Wenzl projector) is an element of the ground ring."
+msgstr "$[2] = q + q^{-1} = q^{-1}(q^2+1)$ es una unidad, de modo que $[k+1]/[2]^{k}$ (la traza de Markov de un proyector de Jones–Wenzl) es un elemento del anillo base."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/base-ring-normalisation-constraint.md:4
+msgid "$[3] = q^{2} + 1 + q^{-2} = q^{-2}(q^{4}+q^{2}+1)$ is not invertible in general. In $\\mathbb Z/13$ with $q = 4$ (so $q^{-1} = 10$), the elements $q$, $q-1$ and $q^2+1$ are units, while $q^{4} + q^{2} + 1 = 273 = 21 \\cdot 13 = 0$, so $[3] = 0$. By the universal property of $\\mathbb Z[q^{\\pm1}, (q-1)^{-1}, (q^2+1)^{-1}]$, it follows that $1/[3]$ is not an element of that ring, so normalisations by $1/[k+1]$ need a further localisation."
+msgstr "$[3] = q^{2} + 1 + q^{-2} = q^{-2}(q^{4}+q^{2}+1)$ no es invertible en general. En $\\mathbb Z/13$ con $q = 4$ (de modo que $q^{-1} = 10$), los elementos $q$, $q-1$ y $q^2+1$ son unidades, mientras que $q^{4} + q^{2} + 1 = 273 = 21 \\cdot 13 = 0$, de modo que $[3] = 0$. Por la propiedad universal de $\\mathbb Z[q^{\\pm1}, (q-1)^{-1}, (q^2+1)^{-1}]$, se sigue que $1/[3]$ no es un elemento de ese anillo, de modo que las normalizaciones por $1/[k+1]$ requieren una localización adicional."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/q-step-identities.md:3
+msgid "$\\Delta_+ = q\\,\\Delta_-$ and $h = \\Delta_+ + \\Delta_-$;"
+msgstr "$\\Delta_+ = q\\,\\Delta_-$ y $h = \\Delta_+ + \\Delta_-$;"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-table1-data.md:3
+#, python-brace-format
+msgid "$\\sum_{k \\geq 1} z^{k+1}/(k+1)^2$ via {code0}"
+msgstr "$\\sum_{k \\geq 1} z^{k+1}/(k+1)^2$ mediante {code0}"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:3
+#, python-brace-format
+msgid "$\\sum_{k\\geq 1}\\sin(k\\theta)/k^2$ via {code0}"
+msgstr "$\\sum_{k\\geq 1}\\sin(k\\theta)/k^2$ mediante {code0}"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.md:5 folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.md:6
+msgid "$0$ unresolved goals, standard axioms"
+msgstr "$0$ objetivos sin resolver, axiomas estándar"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:6
+msgid "$2\\,\\mathrm{Cl}_2(\\pi/3)$ carrier"
+msgstr "portador $2\\,\\mathrm{Cl}_2(\\pi/3)$"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:7
+msgid "$8\\,\\mathrm{Cl}_2(\\pi/4)$ carrier"
+msgstr "portador $8\\,\\mathrm{Cl}_2(\\pi/4)$"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/li11-depth-reduction-proof.md:13
+msgid "$f_1 = y(x-1)/(1-y) = (-1)\\cdot y\\cdot(1-x)\\cdot(1-y)^{-1}$, and $1 - f_1 = (1-xy)(1-y)^{-1}$, because $1 - y + y - xy = 1 - xy$;"
+msgstr "$f_1 = y(x-1)/(1-y) = (-1)\\cdot y\\cdot(1-x)\\cdot(1-y)^{-1}$, y $1 - f_1 = (1-xy)(1-y)^{-1}$, porque $1 - y + y - xy = 1 - xy$;"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/li11-depth-reduction-proof.md:14
+msgid "$f_2 = y/(y-1) = (-1)\\cdot y\\cdot(1-y)^{-1}$, and $1 - f_2 = (1-y)^{-1}$;"
+msgstr "$f_2 = y/(y-1) = (-1)\\cdot y\\cdot(1-y)^{-1}$, y $1 - f_2 = (1-y)^{-1}$;"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/li11-depth-reduction-proof.md:15
+msgid "$f_3 = xy$, and $1 - f_3 = 1 - xy$."
+msgstr "$f_3 = xy$, y $1 - f_3 = 1 - xy$."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:5
+msgid "$G = \\mathrm{Cl}_2(\\pi/2)$ carrier"
+msgstr "portador $G = \\mathrm{Cl}_2(\\pi/2)$"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:8
+#, python-brace-format
+msgid "$R$-module bigraded pages {code0} with $d_r \\circ d_r = 0$, subquotient page-turning isomorphisms $E_{r+1} \\cong \\ker d_r / \\mathrm{im}\\,d_r$, and stabilization theorem {code1}"
+msgstr "Páginas bigraduadas de $R$-módulos {code0} con $d_r \\circ d_r = 0$, isomorfismos de paso de página por subcocientes $E_{r+1} \\cong \\ker d_r / \\mathrm{im}\\,d_r$ y teorema de estabilización {code1}"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/li11-depth-reduction.md:16
+msgid "$S(x,y)$ is the alternating symbol of $\\mathrm{Li}_{1,1}(x,y)$, and $\\delta[u]$ is the alternating symbol of $\\mathrm{Li}_2(u)$. So the proposition is the symbol-level form of the classical weight-$2$ depth reduction"
+msgstr "$S(x,y)$ es el símbolo alternado de $\\mathrm{Li}_{1,1}(x,y)$, y $\\delta[u]$ es el símbolo alternado de $\\mathrm{Li}_2(u)$. Así, la proposición es la forma a nivel de símbolos de la reducción de profundidad clásica de peso $2$"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-table2-data.md:4
+#, python-brace-format
+msgid "5-term pentagon for {code0}"
+msgstr "Pentágono de 5 términos para {code0}"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.md:35
+#, python-brace-format
+msgid "A {code0} filler constructing the free abelian group quotient by 5-term pentagon relations."
+msgstr "Un relleno {code0} que construye el cociente del grupo abeliano libre por las relaciones del pentágono de 5 términos."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.md:34
+#, python-brace-format
+msgid "A {code0} filler extending {code1} to the complex domain via {code2}."
+msgstr "Un relleno {code0} que extiende {code1} al dominio complejo mediante {code2}."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:9
+#, python-brace-format
+msgid "A synthesis class {code0} collects all three into a single hypothesis. A consistency theorem {code1} shows this synthesis is structurally well-formed."
+msgstr "Una clase de síntesis {code0} reúne las tres en una única hipótesis. Un teorema de consistencia {code1} muestra que esta síntesis está estructuralmente bien formada."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-table2-data.md:3
+#, python-brace-format
+msgid "Absolute convergence of {code0} on $\\lvert z\\rvert \\leq 1$"
+msgstr "Convergencia absoluta de {code0} en $\\lvert z\\rvert \\leq 1$"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/formalisation-coverage.md:5
+#, python-brace-format
+msgid "Across $5{,}416$ Lean 4 modules in the main Lake workspace ($4{,}511$ library modules across eight {code0} targets sharing {code1} plus $905$ content-block sibling modules in {code2}), together with $47$ modules in the companion non-commutative Gröbner--Shirshov package {code3} and $4$ formal-group modules in {code4}, every declaration sits inside a strict four-tier directed acyclic graph so that reusable pure mathematics never imports physical interpretations or numerical constants:"
+msgstr "En los $5{,}416$ módulos de Lean 4 del espacio de trabajo principal de Lake ($4{,}511$ módulos de biblioteca repartidos en ocho objetivos {code0} que comparten {code1}, más $905$ módulos hermanos de bloques de contenido en {code2}), junto con $47$ módulos del paquete complementario de Gröbner--Shirshov no conmutativo {code3} y $4$ módulos de grupos formales en {code4}, cada declaración se sitúa dentro de un grafo acíclico dirigido estricto de cuatro niveles, de modo que las matemáticas puras reutilizables nunca importan interpretaciones físicas ni constantes numéricas:"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:1
+#, python-brace-format
+msgid "Across its $295$ standalone modules ({code0}, compiled with {code1}-only imports and zero dependencies on {code2}), the Tier-A staging library extends the dilogarithm, Laurent-unit, and piecewise-linear link modules above with seven general-purpose algebraic, arithmetic, homological, and geometric subgraphs:"
+msgstr "En sus $295$ módulos independientes ({code0}, compilados solo con importaciones de {code1} y sin ninguna dependencia de {code2}), la biblioteca de preparación de nivel A amplía los módulos de dilogaritmo, unidades de Laurent y enlaces lineales a trozos anteriores con siete subgrafos algebraicos, aritméticos, homológicos y geométricos de propósito general:"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-table1-data.md:1
+msgid "Addition"
+msgstr "Suma"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:8
+msgid "Algebra.Homology.SpectralSequence (<a0>weibel1994</a0>)"
+msgstr "Algebra.Homology.SpectralSequence (<a0>weibel1994</a0>)"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:11
+msgid "AlienDerivation, AlienBridgeEquation, BorelWatsonTransport, CauchyBinet"
+msgstr "AlienDerivation, AlienBridgeEquation, BorelWatsonTransport, CauchyBinet"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:21
+msgid "All $1{,}760$ Tier-A and Tier-B modules compile as pure-mathematics libraries independent of physical model definitions"
+msgstr "Los $1{,}760$ módulos de nivel A y de nivel B compilan como bibliotecas de matemáticas puras independientes de las definiciones del modelo físico"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:45
+msgid "along $q \\to 1$, $n \\to \\infty$, and $n(1-q) \\to \\infty$. The file adds:"
+msgstr "a lo largo de $q \\to 1$, $n \\to \\infty$ y $n(1-q) \\to \\infty$. El archivo añade:"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:59
+#, python-brace-format
+msgid "An explicit {code0} instance for $x \\in (0, 1)$. This requires a uniform Tauberian theorem proof."
+msgstr "Una instancia {code0} explícita para $x \\in (0, 1)$. Esto requiere una demostración de un teorema tauberiano uniforme."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:58
+#, python-brace-format
+msgid "An explicit {code0} instance. This requires the full {code1} quotient construction."
+msgstr "Una instancia {code0} explícita. Esto requiere la construcción completa del cociente {code1}."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-table2-data.md:5
+#, python-brace-format
+msgid "Analogous to {code0}, but using {code1}."
+msgstr "Análogo a {code0}, pero usando {code1}."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:11
+msgid "Analysis.Asymptotics / LinearAlgebra.ExteriorAlgebra"
+msgstr "Analysis.Asymptotics / LinearAlgebra.ExteriorAlgebra"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/li11-depth-reduction.md:14
+msgid "and $2\\cdot\\bigl((-1)\\wedge(1-xy)\\bigr) = 0$, so the identity is exact in $R^\\times \\wedge R^\\times \\otimes \\mathbb{Q}$."
+msgstr "y $2\\cdot\\bigl((-1)\\wedge(1-xy)\\bigr) = 0$, de modo que la identidad es exacta en $R^\\times \\wedge R^\\times \\otimes \\mathbb{Q}$."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/q-step-identities.md:13
+msgid "and the bar image of this ratio is $-q^{3}$ times the ratio. In particular the ratio is not bar-invariant."
+msgstr "y la imagen barra de este cociente es $-q^{3}$ veces el cociente. En particular, el cociente no es invariante por la barra."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:6
+#, python-brace-format
+msgid "Arbitrary {code0} (all characteristics)"
+msgstr "{code0} arbitrario (todas las características)"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:10
+#, python-brace-format
+msgid "Arbitrary site {code0} and presheaf of groups"
+msgstr "Sitio arbitrario {code0} y prehaz de grupos"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction.md:24
+msgid "Archimedean specialisation. The generic $\\mathrm{BlochGroup}[\\mathrm{Field}\\ F]$ construction instantiates the pentagon and Bloch-group relation at $\\mathbb{R}$."
+msgstr "Especialización arquimediana. La construcción genérica $\\mathrm{BlochGroup}[\\mathrm{Field}\\ F]$ instancia el pentágono y la relación del grupo de Bloch en $\\mathbb{R}$."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-community-libraries-dag.md:33
+msgid "Artin braid towers, $A$-polynomial and $q$-Zeilberger bar-parity recurrences, Vassiliev chord diagrams and Bar-Natan four-term ($4T$) weight systems, Bring's genus-$4$ curve $\\Sigma_4$ ($\\chi_{\\mathrm{eu}} = -6$, $S_5/A_5$), octonionic $G_2 / \\mathrm{SU}(3)$ stabilizer algebra"
+msgstr "Torres de trenzas de Artin, recurrencias $A$-polinómicas y de paridad barra de $q$-Zeilberger, diagramas de cuerdas de Vassiliev y sistemas de pesos de cuatro términos ($4T$) de Bar-Natan, la curva de Bring de género $4$ $\\Sigma_4$ ($\\chi_{\\mathrm{eu}} = -6$, $S_5/A_5$), álgebra del estabilizador octoniónico $G_2 / \\mathrm{SU}(3)$"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:20
+#, python-brace-format
+msgid "Automated AST and elaboration checks rejecting {code0} conclusions, impossible premises ({code1}-equivalent hypotheses), conclusion-identical single-field projections, and uninstantiated wrapper classes"
+msgstr "Comprobaciones automatizadas del AST y de la elaboración que rechazan conclusiones {code0}, premisas imposibles (hipótesis equivalentes a {code1}), proyecciones de un solo campo idénticas a la conclusión y clases envoltorio no instanciadas"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:22
+#, python-brace-format
+msgid "Automated stage classification partitions all $6{,}497$ {code0} modules into {code1} ($692$), {code2} ($11$), {code3} ($1{,}278$), {code4} ($255$), {code5} ($1{,}304$), and {code6} ($2{,}957$), enforcing hard ceilings on {code7} and zero upward stage regressions ({code8})"
+msgstr "La clasificación automatizada por etapas reparte los $6{,}497$ módulos {code0} en {code1} ($692$), {code2} ($11$), {code3} ($1{,}278$), {code4} ($255$), {code5} ($1{,}304$) y {code6} ($2{,}957$), imponiendo topes estrictos a {code7} y ninguna regresión ascendente de etapa ({code8})"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:18
+#, python-brace-format
+msgid "Axiom footprint contained in {code0}; zero custom {code1} declarations; zero {code2} kernel reflection ({code3})"
+msgstr "Huella de axiomas contenida en {code0}; ninguna declaración {code1} propia; ninguna reflexión de núcleo {code2} ({code3})"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.md:3
+msgid "Axioms & status"
+msgstr "Axiomas y estado"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:10
+#, python-brace-format
+msgid "Banded Čech 2-cocycles {code0}, central extensions of twisted cochains, and Yekutieli's obstruction 2-cocycle {code1}; Grothendieck-site $(C, J)$ descent {code2}, torsor groupoid theorem {code3}, band equivalence {code4}, and {code5}"
+msgstr "2-cociclos de Čech con banda {code0}, extensiones centrales de cocadenas torcidas y el 2-cociclo de obstrucción de Yekutieli {code1}; descenso en el sitio de Grothendieck $(C, J)$ {code2}, teorema del grupoide de torsores {code3}, equivalencia de bandas {code4} y {code5}"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/intro-lean-community-libraries.md:1
+#, python-brace-format
+msgid "Between {code0} and the monograph's domain chapters sit six standalone Lean 4 community libraries—covering Iwahori--Hecke rewriting, Nakayama-twisted Frobenius--Hopf algebras, ordered-field conic duality, Rieffel compact quantum metrics, Jackson $q$-calculus, and braid-octonion geometry—each packaged with zero dependencies on physics-facing modules."
+msgstr "Entre {code0} y los capítulos temáticos de la monografía se sitúan seis bibliotecas comunitarias independientes de Lean 4 —que abarcan la reescritura de Iwahori--Hecke, las álgebras de Frobenius--Hopf torcidas por Nakayama, la dualidad cónica sobre cuerpos ordenados, las métricas cuánticas compactas de Rieffel, el cálculo $q$ de Jackson y la geometría de trenzas y octoniones—, cada una empaquetada sin ninguna dependencia de los módulos orientados a la física."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.md:1
+msgid "Beyond the dilogarithm, Clausen, and Bloch--Wigner infrastructure catalogued in the preceding remarks, the Tier-A extension layer contains two self-contained algebraic and geometric modules engineered for direct upstreaming into Mathlib4:"
+msgstr "Más allá de la infraestructura del dilogaritmo, de Clausen y de Bloch--Wigner catalogada en las observaciones anteriores, la capa de extensión de nivel A contiene dos módulos algebraicos y geométricos autocontenidos, diseñados para su incorporación directa upstream en Mathlib4:"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table2-data.md:3
+msgid "Bloch-Wigner $D$ on $\\mathbb{C}\\setminus\\{0,1\\}$"
+msgstr "Bloch-Wigner $D$ sobre $\\mathbb{C}\\setminus\\{0,1\\}$"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:7
+#, python-brace-format
+msgid "Borel rational $K$-group rank {code0} for signatures $(r_1, r_2)$ (contrasting $\\mathbb{Q}(\\sqrt{5})$ weight-$2$ rank $0$ against $\\mathbb{Q}(\\sqrt{-3})$, $\\mathbb{Q}(i)$, and cubic $(1,1)$ rank $1$), Jonquière $B_3$ fifth-root evaluations, five-step {code1} filtration, and non-integrality of $50a1/50a2$ elliptic $j$-invariants"
+msgstr "Rango del $K$-grupo racional de Borel {code0} para las signaturas $(r_1, r_2)$ (contrastando el rango $0$ de peso $2$ de $\\mathbb{Q}(\\sqrt{5})$ con $\\mathbb{Q}(\\sqrt{-3})$, $\\mathbb{Q}(i)$ y el rango $1$ de $(1,1)$ cúbico), evaluaciones de Jonquière $B_3$ en raíces quintas, filtración {code1} de cinco pasos y no integralidad de los $j$-invariantes elípticos $50a1/50a2$"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table1-data.md:4
+msgid "Borromean rings $\\mathcal{B}_3$ (per ideal regular octahedron $= 4$ tetrahedra of shape $i$)"
+msgstr "Anillos borromeos $\\mathcal{B}_3$ (por octaedro regular ideal, $= 4$ tetraedros de forma $i$)"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-community-libraries-dag.md:33
+msgid "BraidKnotOctonion"
+msgstr "BraidKnotOctonion"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-braid-knot-octonion.md:1
+#, python-brace-format
+msgid "BraidKnotOctonion ($778$ modules under {code0}) collects the geometric, knot-theoretic, and non-associative algebraic constructions underlying braid closures, finite-type invariants, algebraic curves, and division algebras (<a0>birman1974</a0>, <a1>barnatan1995</a1>, <a2>baez2002</a2>, <a3>bring1786</a3>, <a4>braden-northover-2012</a4>):"
+msgstr "BraidKnotOctonion ($778$ módulos bajo {code0}) reúne las construcciones geométricas, de teoría de nudos y algebraicas no asociativas que subyacen a los cierres de trenzas, los invariantes de tipo finito, las curvas algebraicas y las álgebras de división (<a0>birman1974</a0>, <a1>barnatan1995</a1>, <a2>baez2002</a2>, <a3>bring1786</a3>, <a4>braden-northover-2012</a4>):"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table1-data.md:1
+msgid "BW value"
+msgstr "Valor BW"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction-table-data.md:8
+msgid "canonical additive projection"
+msgstr "proyección aditiva canónica"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:5
+msgid "CategoricalPolyJets, JetModuleSplitting"
+msgstr "CategoricalPolyJets, JetModuleSplitting"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:5
+#, python-brace-format
+msgid "Category {code0} with Frobenius--Euler decimation morphisms $(N, P)$ ({code1}), full subcategories {code2}, {code3}, {code4}, and simultaneous Eisenstein prime obstruction {code5}"
+msgstr "Categoría {code0} con morfismos de decimación de Frobenius--Euler $(N, P)$ ({code1}), subcategorías plenas {code2}, {code3}, {code4} y obstrucción simultánea de primos de Eisenstein {code5}"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:10
+msgid "CategoryTheory.Sites.Gerbes (<a0>yekutieli2008</a0>)"
+msgstr "CategoryTheory.Sites.Gerbes (<a0>yekutieli2008</a0>)"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:10
+msgid "CechGerbe, StackGerbe, CechChernClass, CechColimit"
+msgstr "CechGerbe, StackGerbe, CechChernClass, CechColimit"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.md:5
+msgid "Characterises the unit group of the Laurent polynomial ring over an integral domain $D$: $(D[q, q^{-1}])^\\times \\cong D^\\times \\times \\mathbb{Z}$, specializing to $(\\mathbb{Z}[q, q^{-1}])^\\times = \\{\\pm q^m : m \\in \\mathbb{Z}\\}$ via valuation-degree additivity."
+msgstr "Caracteriza el grupo de unidades del anillo de polinomios de Laurent sobre un dominio de integridad $D$: $(D[q, q^{-1}])^\\times \\cong D^\\times \\times \\mathbb{Z}$, que se especializa en $(\\mathbb{Z}[q, q^{-1}])^\\times = \\{\\pm q^m : m \\in \\mathbb{Z}\\}$ mediante la aditividad del grado de valoración."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:7
+msgid "class hook + boundary theorem"
+msgstr "gancho de clase + teorema de frontera"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:50
+msgid "Closed content"
+msgstr "Contenido cerrado"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-community-libraries-dag.md:31
+msgid "CompactQuantumMetrics"
+msgstr "CompactQuantumMetrics"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-compact-quantum-metrics.md:1
+#, python-brace-format
+msgid "CompactQuantumMetrics ($37$ modules under {code0}) formalises Rieffel's theory of compact quantum metric spaces (<a0>rieffel1999</a0>, <a1>rieffel2004</a1>), Woronowicz's coordinate Hopf $\\ast$-algebra $O_q(\\mathrm{SU}(2))$ (<a2>woronowicz1989</a2>), and GNS spectral-triple obstructions (<a3>connes1994</a3>) over generic commutative rings and ordered fields:"
+msgstr "CompactQuantumMetrics ($37$ módulos bajo {code0}) formaliza la teoría de Rieffel de los espacios métricos cuánticos compactos (<a0>rieffel1999</a0>, <a1>rieffel2004</a1>), la $\\ast$-álgebra de Hopf coordenada de Woronowicz $O_q(\\mathrm{SU}(2))$ (<a2>woronowicz1989</a2>) y las obstrucciones de triples espectrales GNS (<a3>connes1994</a3>) sobre anillos conmutativos y cuerpos ordenados genéricos:"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/confinement-nf-structure-forcing-table-data.md:1
+msgid "compound"
+msgstr "compuesto"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:19
+msgid "Conditional-class hypothesis visibility"
+msgstr "Visibilidad de las hipótesis de clase condicional"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/confinement-nf-structure-forcing-table-data.md:1
+msgid "conf."
+msgstr "conf."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction-table-data.md:3
+msgid "constrained 5-term Suslin--Rogers generator $(x, y, y/x, (1-x^{-1})/(1-y^{-1}), (1-x)/(1-y))$"
+msgstr "generador restringido de Suslin--Rogers de 5 términos $(x, y, y/x, (1-x^{-1})/(1-y^{-1}), (1-x)/(1-y))$"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction-table-data.md:1 folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:1 folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:1 folio/quantum-observable-universe/appendix-formalisation-notes/type-b-folded-crystal-combinatorics-table-data.md:1 folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-table1-data.md:1
+msgid "Content"
+msgstr "Contenido"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.md:3
+msgid "Core formalised result"
+msgstr "Resultado formalizado central"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-community-libraries-dag.md:26
+msgid "Core mathematical scope"
+msgstr "Alcance matemático central"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:1
+msgid "Definition"
+msgstr "Definición"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction-table-data.md:1 folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:1 folio/quantum-observable-universe/appendix-formalisation-notes/type-b-folded-crystal-combinatorics-table-data.md:1
+msgid "Definition / theorem"
+msgstr "Definición / teorema"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:6
+msgid "definition + class + instance (from Bloch–Wigner five-term)"
+msgstr "definición + clase + instancia (a partir de la relación de cinco términos de Bloch–Wigner)"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table2-data.md:5
+#, python-brace-format
+msgid "depends on {code0}"
+msgstr "depende de {code0}"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table3-data.md:5
+#, python-brace-format
+msgid "depends on {code0} + Borel regulator"
+msgstr "depende de {code0} + regulador de Borel"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table2-data.md:6
+msgid "depends on Mathlib's Fourier-series infra (in progress upstream)"
+msgstr "depende de la infraestructura de series de Fourier de Mathlib (en curso upstream)"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:6
+#, python-brace-format
+msgid "Divided-power ring {code0} ($R\\langle\\langle u\\rangle\\rangle$) with binomial Cauchy product, basis law $\\gamma_i \\star \\gamma_j = \\binom{i+j}{i}\\gamma_{i+j}$ ({code1}), Leibniz derivative {code2}, unit exponential {code3}, and factorial map {code4}"
+msgstr "Anillo de potencias divididas {code0} ($R\\langle\\langle u\\rangle\\rangle$) con producto de Cauchy binomial, ley de base $\\gamma_i \\star \\gamma_j = \\binom{i+j}{i}\\gamma_{i+j}$ ({code1}), derivada de Leibniz {code2}, exponencial unitaria {code3} y aplicación factorial {code4}"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:6
+msgid "DividedPowerHurwitzRing"
+msgstr "DividedPowerHurwitzRing"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:13
+msgid "Downstream files require carrier types and class hooks for the Bloch group. The Lean file provides this structural carrier:"
+msgstr "Los archivos posteriores requieren tipos portadores y ganchos de clase para el grupo de Bloch. El archivo Lean proporciona este portador estructural:"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/q-step-identities-proof.md:1
+msgid "Each identity is a polynomial identity in $q$ and $q^{-1}$ modulo $q\\,q^{-1} = 1$. For instance $\\Delta_+\\Delta_- = q - q\\,q^{-1} - 1 + q^{-1} = [2] - 2$, and $([2]+2)([2]-2) = [2]^2 - 4 = q^2 - 2 + q^{-2} = h^2$. The bar laws follow by exchanging $q$ and $q^{-1}$. For the ratio, $1 - q^{-1} = q^{-1}(q-1)$, so $\\Delta_-/\\Delta_+^2 = q^{-1}(q-1)^{-1}$. Its bar image is $q/(q^{-1} - 1)$, and $q^{-1} - 1 = -q^{-1}(q-1)$ gives $q/(q^{-1}-1) = -q^{2}/(q-1) = -q^{3}\\cdot q^{-1}(q-1)^{-1}$. At $q = 2$ over $\\mathbb{Q}$, the ratio equals $1/2$ whereas its bar image equals $-4$, so the ratio is not bar-invariant."
+msgstr "Cada identidad es una identidad polinómica en $q$ y $q^{-1}$ módulo $q\\,q^{-1} = 1$. Por ejemplo, $\\Delta_+\\Delta_- = q - q\\,q^{-1} - 1 + q^{-1} = [2] - 2$, y $([2]+2)([2]-2) = [2]^2 - 4 = q^2 - 2 + q^{-2} = h^2$. Las leyes de barra se siguen intercambiando $q$ y $q^{-1}$. Para el cociente, $1 - q^{-1} = q^{-1}(q-1)$, de modo que $\\Delta_-/\\Delta_+^2 = q^{-1}(q-1)^{-1}$. Su imagen por la barra es $q/(q^{-1} - 1)$, y $q^{-1} - 1 = -q^{-1}(q-1)$ da $q/(q^{-1}-1) = -q^{2}/(q-1) = -q^{3}\\cdot q^{-1}(q-1)^{-1}$. En $q = 2$ sobre $\\mathbb{Q}$, el cociente vale $1/2$ mientras que su imagen por la barra vale $-4$, de modo que el cociente no es invariante por la barra."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.md:32
+#, python-brace-format
+msgid "Each Mathlib gap forms a scoped task. The $\\mathrm{Cl}_2$ filler defines a single function as a {code0}. It provides two unconditional boundary lemmas. Four sketched extensions require Fourier-series infrastructure. This pattern extends to:"
+msgstr "Cada laguna de Mathlib constituye una tarea acotada. El complemento de $\\mathrm{Cl}_2$ define una única función como un {code0}. Proporciona dos lemas de frontera incondicionales. Cuatro extensiones esbozadas requieren infraestructura de series de Fourier. Este patrón se extiende a:"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/li11-depth-reduction-proof.md:9
+msgid "Each term $\\log a \\cdot d\\log b$ contributes $a \\otimes b$ to the symbol. Alternating gives $a \\wedge b$, and the four terms give $S(x,y)$. The same rule applied to $d\\,\\mathrm{Li}_2(u) = -\\log(1-u)\\,d\\log u$ gives $u \\wedge (1-u) = \\delta[u]$, which is why $\\delta$ is the right map to compare against."
+msgstr "Cada término $\\log a \\cdot d\\log b$ aporta $a \\otimes b$ al símbolo. La alternancia da $a \\wedge b$, y los cuatro términos dan $S(x,y)$. La misma regla aplicada a $d\\,\\mathrm{Li}_2(u) = -\\log(1-u)\\,d\\log u$ da $u \\wedge (1-u) = \\delta[u]$, razón por la cual $\\delta$ es la aplicación adecuada con la que comparar."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:11
+msgid "Écalle alien-derivation Leibniz rules, Borel--Watson sectorial Laplace transport bounds, and generic commutative-ring Cauchy--Binet determinant identities"
+msgstr "Reglas de Leibniz de las derivaciones alienígenas de Écalle, cotas de transporte de Laplace sectorial de Borel--Watson e identidades de determinantes de Cauchy--Binet sobre anillos conmutativos genéricos"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:16
+msgid "Enforced Lean / Lake property"
+msgstr "Propiedad de Lean / Lake impuesta"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:14
+msgid "Every closed declaration across Tiers A--C is governed by six automated structural invariants:"
+msgstr "Toda declaración cerrada de los niveles A--C está regida por seis invariantes estructurales automatizados:"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:18
+msgid "Every closed theorem reduces in the Lean 4 kernel to standard ZFC-equivalent classical logic without external oracle trust"
+msgstr "Todo teorema cerrado se reduce en el núcleo de Lean 4 a lógica clásica estándar equivalente a ZFC, sin confianza en oráculos externos"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:19
+msgid "Every downstream conditional theorem exposes its exact assumptions in its type signature and admits explicit refutation lemmas when a gate fails"
+msgstr "Todo teorema condicional posterior expone sus hipótesis exactas en su signatura de tipo y admite lemas de refutación explícitos cuando falla una compuerta"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/formalisation-coverage.md:1
+#, python-brace-format
+msgid "Every proof in this paper possesses a corresponding Lean 4 formalisation, except where explicitly citing external references for large prior results. 777 of 782 (99.4%) provable claims (theorems, lemmas, propositions, corollaries) carry full Lean proofs; the remainder bear the {code0} marker against an explicit bibliographic reference. The paper poses 104 primary open conjectures of its own—famous external open problems it connects to, and conjectures conditional on those primaries, are tallied separately—of which 74 (71.2%) are class-axiomatised in Lean using the conditional-class convention. This allows downstream results to persist as fully verified conditional theorems. The Lean sources reside at <a0>https://github.com/litlfred/qou</a0>."
+msgstr "Toda demostración de este artículo posee una formalización correspondiente en Lean 4, salvo donde se citan explícitamente referencias externas para resultados previos extensos. 777 de 782 (99,4 %) afirmaciones demostrables (teoremas, lemas, proposiciones, corolarios) llevan demostraciones completas en Lean; el resto lleva la marca {code0} frente a una referencia bibliográfica explícita. El artículo plantea 104 conjeturas abiertas primarias propias —los problemas abiertos externos famosos con los que conecta, y las conjeturas condicionales a esas primarias, se cuentan por separado—, de las cuales 74 (71,2 %) están axiomatizadas como clases en Lean mediante la convención de clase condicional. Esto permite que los resultados posteriores persistan como teoremas condicionales totalmente verificados. Las fuentes Lean se encuentran en <a0>https://github.com/litlfred/qou</a0>."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:7
+#, python-brace-format
+msgid "Exact {code0} / {code1} / {code2} arithmetic"
+msgstr "Aritmética exacta de {code0} / {code1} / {code2}"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-community-libraries-dag.md:30
+msgid "Exact Farkas, LP, and SDP weak/strong duality over ordered fields, group-averaged symmetry-reduced dual certificates, hyperbolic angle-structure polytopes, Sturmfels--Thomas toric/chamber Gröbner bases"
+msgstr "Dualidad débil/fuerte exacta de Farkas, PL y SDP sobre cuerpos ordenados, certificados duales reducidos por simetría y promediados sobre el grupo, politopos de estructuras de ángulos hiperbólicas, bases de Gröbner tóricas/de cámaras de Sturmfels--Thomas"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:7
+msgid "Faddeev-Kashaev quasi-classical limit"
+msgstr "Límite cuasiclásico de Faddeev-Kashaev"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-table2-data.md:6
+#, python-brace-format
+msgid "Faddeev-Kashaev uniform Tauberian for {code0}"
+msgstr "Tauberiano uniforme de Faddeev-Kashaev para {code0}"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table1-data.md:3
+msgid "Figure-8 $4_1$ (per ideal regular tetrahedron)"
+msgstr "Ocho $4_1$ (por tetraedro regular ideal)"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-community-libraries-dag.md:31
+msgid "Finite Rieffel compact quantum metric spaces, GNS radical quotients, Woronowicz $O_q(\\mathrm{SU}(2))$ PBW basis, Haar state positivity, Hankel moment kernels, little-$q$-Jacobi orthogonal polynomials, ordered-field SDP rank equality"
+msgstr "Espacios métricos cuánticos compactos de Rieffel finitos, cocientes radicales GNS, base PBW de Woronowicz $O_q(\\mathrm{SU}(2))$, positividad del estado de Haar, núcleos de momentos de Hankel, polinomios ortogonales de little-$q$-Jacobi, igualdad de rango SDP sobre cuerpos ordenados"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:31
+msgid "for $(\\alpha, \\beta, \\gamma, \\delta, \\varepsilon)$ satisfying the pentagon closure relation: the five points $e^{i\\alpha}, \\dots, e^{i\\varepsilon}$ are the five arguments $x,\\ y,\\ y/x,\\ (1-x^{-1})/(1-y^{-1}),\\ (1-x)/(1-y)$ of Suslin's five-term relation. The file provides:"
+msgstr "para $(\\alpha, \\beta, \\gamma, \\delta, \\varepsilon)$ que satisfacen la relación de cierre pentagonal: los cinco puntos $e^{i\\alpha}, \\dots, e^{i\\varepsilon}$ son los cinco argumentos $x,\\ y,\\ y/x,\\ (1-x^{-1})/(1-y^{-1}),\\ (1-x)/(1-y)$ de la relación de cinco términos de Suslin. El archivo proporciona:"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.md:6
+msgid "Formalises finite polygonal embeddings in $\\mathbb{R}^3$, elementary $\\Delta$-moves (triangle Reidemeister ambient isotopy), geometric braid closures and twisted-band annuli, :refterm[affine cone]{#bring-cone-tetraplectic-structure} maps, and Čech nerve degree invariants for genus-$4$ surface covers (<a0>reidemeister1932</a0>, <a1>alexander1923</a1>, <a2>lickorish1997</a2>, <a3>rolfsen</a3>)."
+msgstr "Formaliza incrustaciones poligonales finitas en $\\mathbb{R}^3$, $\\Delta$-movimientos elementales (isotopía ambiente de Reidemeister por triángulos), clausuras geométricas de trenzas y anillos de bandas torcidas, aplicaciones de :refterm[cono afín]{#bring-cone-tetraplectic-structure} e invariantes de grado del nervio de Čech para recubrimientos de superficies de género $4$ (<a0>reidemeister1932</a0>, <a1>alexander1923</a1>, <a2>lickorish1997</a2>, <a3>rolfsen</a3>)."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/formalisation-coverage.md:3
+msgid "Four-tier knowledge-graph directed acyclic graph"
+msgstr "Grafo acíclico dirigido de conocimiento en cuatro niveles"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table2-data.md:6
+msgid "Fourier-series identities for $\\mathrm{Cl}_2$"
+msgstr "Identidades de series de Fourier para $\\mathrm{Cl}_2$"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/confinement-nf-structure-forcing-table-data.md:1
+msgid "gap"
+msgstr "laguna"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:3
+msgid "Gap"
+msgstr "Laguna"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:9
+#, python-brace-format
+msgid "General {code0}"
+msgstr "{code0} general"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/intro-lean-mathlib-upstreaming.md:1
+#, python-brace-format
+msgid "General-purpose definitions and theorems that depend only on {code0}—with zero imports from project-specific physical or phenomenological namespaces—live in the standalone {code1} tier so each subgraph can be upstreamed independently."
+msgstr "Las definiciones y teoremas de propósito general que dependen solo de {code0} —sin ninguna importación de espacios de nombres físicos o fenomenológicos específicos del proyecto— residen en el nivel independiente {code1}, de modo que cada subgrafo pueda incorporarse upstream de forma independiente."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:3
+msgid "Ground-ring / site generality"
+msgstr "Generalidad del anillo base / del sitio"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-community-libraries-dag.md:26
+msgid "Ground-ring generality"
+msgstr "Generalidad del anillo base"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-community-libraries-dag.md:28
+msgid "HeckeTemperleyLieb"
+msgstr "HeckeTemperleyLieb"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-hecke-temperley-lieb.md:1
+#, python-brace-format
+msgid "HeckeTemperleyLieb ($532$ modules under {code0}) packages the algebraic, combinatorial, and representation-theoretic formalisation of type-$A_{n-1}$ Iwahori--Hecke algebras $H_n(q)$ (<a0>jones1987</a0>, <a1>wenzl1988</a1>) and their Temperley--Lieb quotients $TL_n(q)$ as a standalone {code1} extension:"
+msgstr "HeckeTemperleyLieb ($532$ módulos bajo {code0}) reúne la formalización algebraica, combinatoria y de teoría de representaciones de las álgebras de Iwahori--Hecke de tipo $A_{n-1}$ $H_n(q)$ (<a0>jones1987</a0>, <a1>wenzl1988</a1>) y de sus cocientes de Temperley--Lieb $TL_n(q)$ como una extensión independiente de {code1}:"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:9
+msgid "HomotopyLifting, HomotopyGroupFunctor"
+msgstr "HomotopyLifting, HomotopyGroupFunctor"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/intro-lean-mathlib-dilog.md:1
+#, python-brace-format
+msgid "Hyperbolic tetrahedron volumes and Chern--Simons regulators rely on the Clausen function $\\mathrm{Cl}_2$, the complex dilogarithm $\\mathrm{Li}_2$, and the single-valued Bloch--Wigner dilogarithm $D(z)$. Constructing these series together with Laurent-unit and polygonal-link helpers over {code0} analysis primitives isolates the analytic boundary conditions from the algebraic Bloch-group quotient."
+msgstr "Los volúmenes de tetraedros hiperbólicos y los reguladores de Chern--Simons se apoyan en la función de Clausen $\\mathrm{Cl}_2$, el dilogaritmo complejo $\\mathrm{Li}_2$ y el dilogaritmo univaluado de Bloch--Wigner $D(z)$. Construir estas series junto con auxiliares de unidades de Laurent y de enlaces poligonales sobre primitivas de análisis de {code0} aísla las condiciones de frontera analíticas del cociente algebraico del grupo de Bloch."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/q-step-identities.md:9
+msgid "If moreover $q - 1 \\in R^\\times$, as in the ground ring of <a0>the trust-boundary remark</a0>, then"
+msgstr "Si además $q - 1 \\in R^\\times$, como en el anillo base de <a0>la observación sobre la frontera de confianza</a0>, entonces"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction-table-data.md:7
+#, python-brace-format
+msgid "inherited from {code0}"
+msgstr "heredado de {code0}"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/type-b-folded-crystal-combinatorics-table-data.md:6
+msgid "involutive"
+msgstr "involutivo"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:12
+msgid "Kernel trust ceiling and mechanical verification invariants"
+msgstr "Techo de confianza del núcleo e invariantes de verificación mecánica"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:3
+msgid "Key declarations & mathematical content"
+msgstr "Declaraciones clave y contenido matemático"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table1-data.md:1
+msgid "Knot / link"
+msgstr "Nudo / enlace"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.md:5
+msgid "LaurentUnits"
+msgstr "LaurentUnits"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:3
+msgid "Lean piece"
+msgstr "Pieza de Lean"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/q-step-identities.md:1
+msgid "Let $R$ be a commutative ring and $q \\in R^\\times$. Write $\\Delta_+ = q - 1$, $\\Delta_- = 1 - q^{-1}$, $\\Delta_2 = \\Delta_+\\Delta_-$, $h = q - q^{-1}$ and $[2] = q + q^{-1}$. Then"
+msgstr "Sea $R$ un anillo conmutativo y $q \\in R^\\times$. Escríbase $\\Delta_+ = q - 1$, $\\Delta_- = 1 - q^{-1}$, $\\Delta_2 = \\Delta_+\\Delta_-$, $h = q - q^{-1}$ y $[2] = q + q^{-1}$. Entonces"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/base-ring-normalisation-constraint.md:5
+msgid "Likewise $1 - \\hbar_q^{2} = (2q-1)/q^{2}$ with $\\hbar_q = 1 - q^{-1}$, and in $\\mathbb Z/7$ with $q = 4$ the three units are present while $2q - 1 = 7 = 0$. So $1/(2q-1)$, and with it $1/(1-\\hbar_q^{2})$, is not an element of $\\mathbb Z[q^{\\pm1}, (q-1)^{-1}, (q^2+1)^{-1}]$ either."
+msgstr "Análogamente, $1 - \\hbar_q^{2} = (2q-1)/q^{2}$ con $\\hbar_q = 1 - q^{-1}$, y en $\\mathbb Z/7$ con $q = 4$ las tres unidades están presentes mientras que $2q - 1 = 7 = 0$. Así, $1/(2q-1)$, y con él $1/(1-\\hbar_q^{2})$, tampoco es un elemento de $\\mathbb Z[q^{\\pm1}, (q-1)^{-1}, (q^2+1)^{-1}]$."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/type-b-folded-crystal-combinatorics-table-data.md:10
+#, python-brace-format
+msgid "map {code0} over the list"
+msgstr "aplicar {code0} sobre la lista"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:16
+msgid "Mathematical guarantee"
+msgstr "Garantía matemática"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.md:24
+msgid "Mathlib gaps"
+msgstr "Lagunas de Mathlib"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.md:1
+msgid "Mathlib lacks the Clausen function"
+msgstr "Mathlib carece de la función de Clausen"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/confinement-nf-structure-forcing-table-data.md:1
+msgid "max $\\in$ A"
+msgstr "máx. $\\in$ A"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table3-data.md:1 folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table2-data.md:1
+msgid "Missing piece"
+msgstr "Pieza que falta"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-community-libraries-dag.md:26
+msgid "Modules"
+msgstr "Módulos"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:7
+msgid "MotivicPeriodFiltration, PeriodLatticeBasis"
+msgstr "MotivicPeriodFiltration, PeriodLatticeBasis"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-community-libraries-dag.md:29
+msgid "Nakayama-twisted ambidextrous Frobenius adjunctions, Sweedler $H_4$ Frobenius and jet isomorphisms, splay bialgebras, positive $\\ast$-Frobenius Gram cones"
+msgstr "Adjunciones de Frobenius ambidiestras torcidas por Nakayama, isomorfismos de Frobenius y de jets de Sweedler $H_4$, biálgebras de despliegue, conos de Gram $\\ast$-Frobenius positivos"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:20
+msgid "Non-vacuity and projection integrity"
+msgstr "No vacuidad e integridad de la proyección"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:7
+msgid "NumberTheory / AlgebraicGeometry.Motives (<a0>borel1974</a0>, <a1>kontsevich-zagier2001</a1>)"
+msgstr "NumberTheory / AlgebraicGeometry.Motives (<a0>borel1974</a0>, <a1>kontsevich-zagier2001</a1>)"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:8
+msgid "open (Fourier-series infra)"
+msgstr "abierto (infraestructura de series de Fourier)"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:9
+msgid "open (tail bounds)"
+msgstr "abierto (cotas de cola)"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-table2-data.md:1
+msgid "Open content"
+msgstr "Contenido abierto"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:9
+#, python-brace-format
+msgid "Ordinary and stationary relative homotopy lifting ({code0}, {code1}), {code2}, cubical {code3}, and {code4} feeding $\\pi_n$ exact sequences"
+msgstr "Levantamiento de homotopía relativo ordinario y estacionario ({code0}, {code1}), {code2}, {code3} cúbico y {code4}, que alimentan las sucesiones exactas de $\\pi_n$"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:8
+msgid "PagedSpectralSequence, SpectralSequence"
+msgstr "PagedSpectralSequence, SpectralSequence"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table2-data.md:3
+#, python-brace-format
+msgid "partial ({code0} in dilogarithm-archimedean-limit.lean)"
+msgstr "parcial ({code0} en dilogarithm-archimedean-limit.lean)"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/type-b-folded-crystal-combinatorics-table-data.md:11
+#, python-brace-format
+msgid "partition-level cancellation, proved by induction + {code0}"
+msgstr "cancelación a nivel de particiones, demostrada por inducción + {code0}"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.md:30
+msgid "Pattern"
+msgstr "Patrón"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:6
+msgid "Pentagon identity for $\\mathrm{Cl}_2$"
+msgstr "Identidad del pentágono para $\\mathrm{Cl}_2$"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table3-data.md:3
+msgid "Pentagon identity for $D$ on $\\mathbb{C}$"
+msgstr "Identidad del pentágono para $D$ en $\\mathbb{C}$"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.md:6
+msgid "PLPolygonalLink, PLConeMap, Topology.PL, CechGenus4Nerve"
+msgstr "PLPolygonalLink, PLConeMap, Topology.PL, CechGenus4Nerve"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:23
+#, python-brace-format
+msgid "Pre-evaluation {code0} algebra stays rigorously separated from Archimedean limits and CODATA \\cite{codata2022}/PDG \\cite{pdg2024}/AME2020 \\cite{ame2020} comparison points"
+msgstr "El álgebra previa a la evaluación {code0} permanece rigurosamente separada de los límites arquimedianos y de los puntos de comparación de CODATA \\cite{codata2022}/PDG \\cite{pdg2024}/AME2020 \\cite{ame2020}"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:22
+msgid "Pre-transcription functor-boundary ratchet"
+msgstr "Trinquete de la frontera previa al funtor de transcripción"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction-table-data.md:9
+msgid "projection lemmas and vanishing of every Rogers pentagon relation"
+msgstr "lemas de proyección y anulación de toda relación pentagonal de Rogers"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table3-data.md:3
+msgid "proof needs full BlochGroup setup"
+msgstr "la demostración requiere la configuración completa de BlochGroup"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction-proof.md:1
+msgid "Proof. The construction is a presentation by generators and relations, so there are two things to check: that the relations are well-formed elements of the free group, and that the general facts about quotients of abelian groups deliver the structure claimed."
+msgstr "Demostración. La construcción es una presentación por generadores y relaciones, de modo que hay dos cosas que comprobar: que las relaciones son elementos bien formados del grupo libre, y que los hechos generales sobre cocientes de grupos abelianos proporcionan la estructura afirmada."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-proof.md:1
+msgid "Proof. The proposition says that three objects are available without hypotheses: the dilogarithm $\\mathrm{Li}_2$ as a definite complex function, the Bloch--Wigner function $D$ built from it, and the oddness of the Clausen function $\\mathrm{Cl}_2$. Each is either a definition or a short consequence of a definition, so the content of the proof is to say why the definitions are sound and why the identities follow from them term by term."
+msgstr "Demostración. La proposición dice que se dispone de tres objetos sin hipótesis: el dilogaritmo $\\mathrm{Li}_2$ como función compleja definida, la función de Bloch--Wigner $D$ construida a partir de él, y la imparidad de la función de Clausen $\\mathrm{Cl}_2$. Cada uno es o bien una definición o bien una consecuencia breve de una definición, de modo que el contenido de la demostración consiste en explicar por qué las definiciones son correctas y por qué las identidades se siguen de ellas término a término."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:4 folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:7 folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:8 folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:4
+#, python-brace-format
+msgid "proved by {code0}"
+msgstr "demostrado mediante {code0}"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-table1-data.md:7
+#, python-brace-format
+msgid "Proved by {code0}-rearrangement and {code1}."
+msgstr "Demostrado mediante reordenación con {code0} y {code1}."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-table1-data.md:4
+#, python-brace-format
+msgid "Proved by {code0}."
+msgstr "Demostrado mediante {code0}."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-table1-data.md:6
+#, python-brace-format
+msgid "Proved using {code0} Mathlib convention."
+msgstr "Demostrado usando la convención {code0} de Mathlib."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-community-libraries-dag.md:32
+msgid "QCalculus"
+msgstr "QCalculus"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-q-calculus.md:1
+#, python-brace-format
+msgid "QCalculus ($75$ modules under {code0}) packages discrete $q$-analysis (<a0>gasper-rahman-2004</a0>, <a1>andrews1976</a1>), cyclotomic :refterm[Habiro ring]{#habiro-ring} arithmetic (<a2>habiro2004cyclotomic</a2>), and modular-double quantum dilogarithm functional equations with imports restricted to {code1} and {code2}:"
+msgstr "QCalculus ($75$ módulos bajo {code0}) reúne el $q$-análisis discreto (<a0>gasper-rahman-2004</a0>, <a1>andrews1976</a1>), la aritmética ciclotómica del :refterm[anillo de Habiro]{#habiro-ring} (<a2>habiro2004cyclotomic</a2>) y las ecuaciones funcionales del dilogaritmo cuántico del doble modular, con importaciones restringidas a {code1} y {code2}:"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/intro-lean-mathlib-bloch-pentagon.md:1
+#, python-brace-format
+msgid "Quotienting the free abelian group on punctured-line generators $F \\setminus \\{0, 1\\}$ by Suslin's five-term pentagon subgroup produces a concrete pre-Bloch carrier $\\mathcal{P}(F)$ in Lean 4 alongside Type-B folded crystal combinatorics and six self-contained {code0} algebraic and homological subgraphs."
+msgstr "Al cocientar el grupo abeliano libre sobre los generadores de la recta perforada $F \\setminus \\{0, 1\\}$ por el subgrupo pentagonal de cinco términos de Suslin se obtiene un portador pre-Bloch concreto $\\mathcal{P}(F)$ en Lean 4, junto con combinatoria de cristales plegados de tipo B y seis subgrafos algebraicos y homológicos autocontenidos de {code0}."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-table1-data.md:8
+#, python-brace-format
+msgid "Re-derivation of {code0} from oddness"
+msgstr "Nueva derivación de {code0} a partir de la imparidad"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:23
+#, python-brace-format
+msgid "Real, complex, and measure-theoretic analytic limits ({code0}, {code1}, {code2}, {code3}) isolated inside {code4} (legacy outside-boundary count monotonically ratcheted, zero new permitted)"
+msgstr "Los límites analíticos reales, complejos y de teoría de la medida ({code0}, {code1}, {code2}, {code3}) quedan aislados dentro de {code4} (el recuento heredado fuera de la frontera se reduce monótonamente mediante trinquete; no se permite ninguno nuevo)"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table2-data.md:6
+msgid "reflection / functional equation"
+msgstr "reflexión / ecuación funcional"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:54
+msgid "Remaining content"
+msgstr "Contenido restante"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mass-tower-deeper-fillers.md:3
+msgid "Required are finite-type enumeration for height-6 partitions and a Demazure sub-crystal predicate for resonance tracking; the Kazhdan-Lusztig functor mapping elements to the symmetric group; and, finally, the Bloch group formal quotient and the associated 5-term pentagon identity."
+msgstr "Se requieren la enumeración de tipo finito para particiones de altura 6 y un predicado de subcristal de Demazure para el seguimiento de resonancias; el funtor de Kazhdan-Lusztig que envía elementos al grupo simétrico; y, por último, el cociente formal del grupo de Bloch y la identidad pentagonal de 5 términos asociada."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-community-libraries-dag.md:26
+#, python-brace-format
+msgid "Reservoir {code0} target"
+msgstr "Objetivo {code0} de Reservoir"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction.md:14
+#, python-brace-format
+msgid "Restricting from arbitrary five-tuples ({code0}) to {code1} ($(x, y) \\in (F \\setminus \\{0, 1\\})^2$ with $x \\neq y$) enforces Suslin's five-term shape relations:"
+msgstr "Restringir de quíntuplas arbitrarias ({code0}) a {code1} ($(x, y) \\in (F \\setminus \\{0, 1\\})^2$ con $x \\neq y$) impone las relaciones de forma de cinco términos de Suslin:"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:22
+#, python-brace-format
+msgid "Ring-free coalgebra transport ({code0}), observable congruence modularization ({code1}), and {code2} pre-fibre braided algebra ({code3}) never regress into {code4} ({code5}) or coordinate {code6}/{code7} ({code8}) dependencies"
+msgstr "El transporte de coálgebras sin anillo ({code0}), la modularización de congruencias observables ({code1}) y el álgebra trenzada previa a la fibra de {code2} ({code3}) nunca retroceden a dependencias de {code4} ({code5}) ni de {code6}/{code7} coordenados ({code8})"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:6
+msgid "RingTheory.DividedPowers (<a0>grothendieck1966</a0>)"
+msgstr "RingTheory.DividedPowers (<a0>grothendieck1966</a0>)"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.md:5
+msgid "RingTheory.LaurentSeries / AddMonoidAlgebra"
+msgstr "RingTheory.LaurentSeries / AddMonoidAlgebra"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:5
+msgid "RingTheory.PowerSeries / CategoryTheory"
+msgstr "RingTheory.PowerSeries / CategoryTheory"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-community-libraries-dag.md:26
+msgid "Root namespace & key sub-namespaces"
+msgstr "Espacio de nombres raíz y subespacios de nombres clave"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler.md:11 folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.md:20
+msgid "See <a0>Table 1</a0>."
+msgstr "Véase la <a0>Tabla 1</a0>."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler.md:13
+msgid "See <a0>Table 2</a0> for added Lean carriers."
+msgstr "Véase la <a0>Tabla 2</a0> para los portadores de Lean añadidos."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.md:26
+msgid "See <a0>Table 2</a0>."
+msgstr "Véase la <a0>Tabla 2</a0>."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler.md:17
+msgid "See <a0>Table 3</a0> for remaining blocked components."
+msgstr "Véase la <a0>Tabla 3</a0> para los componentes bloqueados restantes."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction.md:12
+msgid "See <a0>Table</a0> for the Lean structure."
+msgstr "Véase la <a0>Tabla</a0> para la estructura en Lean."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/type-b-folded-crystal-combinatorics-table-data.md:12
+msgid "self-dual partitions have content sum zero"
+msgstr "las particiones autoduales tienen suma de contenidos cero"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table1-data.md:1
+msgid "Shape parameter"
+msgstr "Parámetro de forma"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.md:28
+#, python-brace-format
+msgid "Six conditional classes remain as mathematical infrastructure gaps: {code0}, {code1}, {code2}, {code3}, {code4}, and {code5}. Closing these classes requires upstream Mathlib contributions or internal formalization."
+msgstr "Seis clases condicionales permanecen como lagunas de infraestructura matemática: {code0}, {code1}, {code2}, {code3}, {code4} y {code5}. Cerrar estas clases requiere contribuciones upstream a Mathlib o formalización interna."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:8 folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:9
+msgid "sketch ansatz"
+msgstr "ansatz esbozado"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-table2-data.md:4
+msgid "Spence-style identities (approximately 50-100 lines of Lean)."
+msgstr "Identidades de tipo Spence (aproximadamente 50-100 líneas de Lean)."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:9
+#, python-brace-format
+msgid "Stage {code0} ({code1}, {code2}): pre-fibre {code3}-linear braided target {code4} ({code5}, {code6} {code7}/{code8}/{code9}/{code10}), the chiral gerbe obstruction {code11} after Bressler, Nest, and Tsygan \\cite{bressler-nest-tsygan2002a} and Bressler, Gorokhovsky, Nest, and Tsygan \\cite{bressler-gorokhovsky-nest-tsygan2007,bressler-gorokhovsky-nest-tsygan2008} (contrasting with symmetric compact-group reconstruction after Doplicher, Haag, and Roberts \\cite{doplicher-haag-roberts1971} and Doplicher and Roberts \\cite{doplicher-roberts1989,doplicher-roberts1990}), categorical {code12}-level Dirac weight splittings {code13}, biproduct odd Dolbeault--Dirac squares {code14} (algebraic Dirac squares after Parthasarathy \\cite{parthasarathy1972} and Kostant \\cite{kostant1999}), categorical Woronowicz--Hecke $q$-antisymmetrizers {code15}, and {code16} instantiating {code17} on $N \\mapsto R[X]/((X;X)_N)$ after Habiro \\cite{habiro2004cyclotomic,habiro2002}."
+msgstr "Etapa {code0} ({code1}, {code2}): objetivo trenzado {code3}-lineal previo a la fibra {code4} ({code5}, {code6} {code7}/{code8}/{code9}/{code10}), la obstrucción de gerbe quiral {code11} según Bressler, Nest y Tsygan \\cite{bressler-nest-tsygan2002a} y Bressler, Gorokhovsky, Nest y Tsygan \\cite{bressler-gorokhovsky-nest-tsygan2007,bressler-gorokhovsky-nest-tsygan2008} (en contraste con la reconstrucción simétrica de grupos compactos según Doplicher, Haag y Roberts \\cite{doplicher-haag-roberts1971} y Doplicher y Roberts \\cite{doplicher-roberts1989,doplicher-roberts1990}), escisiones categóricas de pesos de Dirac a nivel {code12} {code13}, cuadrados de Dolbeault--Dirac impares de biproducto {code14} (cuadrados de Dirac algebraicos según Parthasarathy \\cite{parthasarathy1972} y Kostant \\cite{kostant1999}), $q$-antisimetrizadores categóricos de Woronowicz--Hecke {code15}, y {code16} que instancia {code17} en $N \\mapsto R[X]/((X;X)_N)$ según Habiro \\cite{habiro2004cyclotomic,habiro2002}."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:7
+#, python-brace-format
+msgid "Stage {code0} ({code1}): pure braided monoidal coalgebra transport {code2}, functional convolution {code3}, costate section {code4}, Peter--Weyl Frobenius truncations, and {code5} ({code6} {code7}, {code8} {code9}, {code10} {code11}, {code12} {code13}, {code14} {code15}), reflecting functorial theories without carrier sets after Lawvere \\cite{lawvere1963}, universal quantum coactions after Manin \\cite{manin1988} and Goswami \\cite{goswami2009}, and combinatorial crystal/path models after Lakshmibai and Seshadri \\cite{lakshmibai-seshadri1991} and Littelmann \\cite{littelmann1995}."
+msgstr "Etapa {code0} ({code1}): transporte de coálgebras monoidales trenzadas puras {code2}, convolución funcional {code3}, sección de coestados {code4}, truncaciones de Frobenius de Peter--Weyl y {code5} ({code6} {code7}, {code8} {code9}, {code10} {code11}, {code12} {code13}, {code14} {code15}), que reflejan las teorías funtoriales sin conjuntos portadores según Lawvere \\cite{lawvere1963}, las cocoacciones cuánticas universales según Manin \\cite{manin1988} y Goswami \\cite{goswami2009}, y los modelos combinatorios de cristales/caminos según Lakshmibai y Seshadri \\cite{lakshmibai-seshadri1991} y Littelmann \\cite{littelmann1995}."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:8
+#, python-brace-format
+msgid "Stage {code0} ({code1}): ring-free observable hom-set quotient factorization {code2} (operational equivalence after Piron \\cite{piron1976}) and tensor-congruence modularization {code3} after Bruguières \\cite{bruguieres2000}, Bruguières and Virelizier \\cite{bruguieres-virelizier2008}, and Bruguières and Natale \\cite{bruguieres-natale2011}."
+msgstr "Etapa {code0} ({code1}): factorización por cociente de hom-conjuntos observables sin anillo {code2} (equivalencia operacional según Piron \\cite{piron1976}) y modularización de congruencias tensoriales {code3} según Bruguières \\cite{bruguieres2000}, Bruguières y Virelizier \\cite{bruguieres-virelizier2008}, y Bruguières y Natale \\cite{bruguieres-natale2011}."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:10
+#, python-brace-format
+msgid "Stages {code0}--{code1} ({code2}, {code3}): {code4} bridges {code5} to basis-free {code6} fibres ({code7}, Tannakian bialgebra reconstruction after Ulbrich \\cite{ulbrich1990} and Schäppi \\cite{schappi2011}), explicit {code8} and bilinear-form fibre normal forms ({code9}, {code10} {code11} tactics, after Bichon \\cite{bichon2003}), and archimedean cut realizations ({code12})."
+msgstr "Etapas {code0}--{code1} ({code2}, {code3}): {code4} tiende puentes desde {code5} hacia fibras {code6} libres de base ({code7}, reconstrucción tannakiana de biálgebras según Ulbrich \\cite{ulbrich1990} y Schäppi \\cite{schappi2011}), formas normales explícitas de fibras {code8} y de formas bilineales ({code9}, tácticas {code10} {code11}, según Bichon \\cite{bichon2003}) y realizaciones de cortes arquimedianos ({code12})."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:18
+msgid "Standard kernel axiom ceiling"
+msgstr "Techo estándar de axiomas del núcleo"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:1 folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:1 folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:3 folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-table1-data.md:1
+msgid "Status"
+msgstr "Estado"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:5
+msgid "structural carrier + class hooks"
+msgstr "portador estructural + ganchos de clase"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/type-b-folded-crystal-combinatorics-table-data.md:3 folio/quantum-observable-universe/appendix-formalisation-notes/type-b-folded-crystal-combinatorics-table-data.md:8
+#, python-brace-format
+msgid "structure {code0}"
+msgstr "estructura {code0}"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table3-data.md:4
+msgid "substantial — free abelian group / 5-term relations"
+msgstr "sustancial — grupo abeliano libre / relaciones de 5 términos"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table2-data.md:4
+msgid "substantial — quotient of free abelian group on $F^\\times \\times F^\\times$ by 5-term pentagon"
+msgstr "sustancial — cociente del grupo abeliano libre sobre $F^\\times \\times F^\\times$ por el pentágono de 5 términos"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-table2-data.md:6
+msgid "Substantial. Requires a Riemann-sum argument with a uniform error bound as $q \\to 1$."
+msgstr "Sustancial. Requiere un argumento de sumas de Riemann con una cota de error uniforme cuando $q \\to 1$."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table3-data.md:1 folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table2-data.md:1 folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-table2-data.md:1
+msgid "Substantive work needed"
+msgstr "Se necesita trabajo sustantivo"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/type-b-folded-crystal-combinatorics-table-data.md:7
+#, python-brace-format
+msgid "summand-by-summand cancellation, by {code0}"
+msgstr "cancelación sumando a sumando, mediante {code0}"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table3-data.md:4
+msgid "Suslin map"
+msgstr "Aplicación de Suslin"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table3-data.md:5 folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table2-data.md:5
+msgid "Suslin map $K_3^{\\mathrm{ind}}(\\mathbb{C}) \\to \\mathbb{R}$"
+msgstr "Aplicación de Suslin $K_3^{\\mathrm{ind}}(\\mathbb{C}) \\to \\mathbb{R}$"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table2-data.md:4
+#, python-brace-format
+msgid "Suslin map, {code0}"
+msgstr "Aplicación de Suslin, {code0}"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/type-b-folded-crystal-combinatorics-table-data.md:5
+#, python-brace-format
+msgid "swap {code0}"
+msgstr "intercambiar {code0}"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:3
+#, python-brace-format
+msgid "Target {code0} domain"
+msgstr "Dominio objetivo {code0}"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.md:3
+msgid "Target Mathlib4 namespace"
+msgstr "Espacio de nombres objetivo de Mathlib4"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mass-side-kernel-formalize-first-gates.md:3
+#, python-brace-format
+msgid "The {code0} typeclass is the parametric Lean class that bundles the mass-theory analogs of three formalize-first gates for a candidate {code1} function $w(q)$: anchor stability, the $q=1$ shadow, and direction sanity. Instantiating {code2} requires clearing these three mass-side gates simultaneously."
+msgstr "La clase de tipos {code0} es la clase paramétrica de Lean que agrupa los análogos, en la teoría de masas, de tres compuertas de formalizar primero para una función candidata {code1} $w(q)$: estabilidad del ancla, la sombra en $q=1$ y la coherencia de dirección. Instanciar {code2} requiere superar simultáneamente estas tres compuertas del lado de la masa."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/q-beta-bar-even-kernel-typeclass.md:3
+#, python-brace-format
+msgid "The {code0} typeclass is the parametric Lean class that bundles three of the four formalize-first gates for a kernel candidate $F(q)$: radius of convergence, the $q=1$ shadow, and direction sanity. Instantiating {code1} is equivalent to clearing these three gates simultaneously."
+msgstr "La clase de tipos {code0} es la clase paramétrica de Lean que agrupa tres de las cuatro compuertas de formalizar primero para un núcleo candidato $F(q)$: radio de convergencia, la sombra en $q=1$ y la coherencia de dirección. Instanciar {code1} equivale a superar simultáneamente estas tres compuertas."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:1
+#, python-brace-format
+msgid "The categorical transcription functor $\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ of <a0>a quantum observable universe</a0> maps morphisms of <a1>a quantum universe</a1> into linear endomorphisms over a commutative ground ring $R$ following Mac Lane (<a2>maclane1971</a2>) and Grothendieck (<a3>grothendieck1966</a3>) prior to any real or complex evaluation. In Lean 4, enforcing {code0}—with zero premature {code1} divisions or real-number imports—realises that mathematical stratification directly in the type system:"
+msgstr "El funtor de transcripción categórico $\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ de <a0>un universo observable cuántico</a0> envía los morfismos de <a1>un universo cuántico</a1> a endomorfismos lineales sobre un anillo base conmutativo $R$, siguiendo a Mac Lane (<a2>maclane1971</a2>) y a Grothendieck (<a3>grothendieck1966</a3>), antes de cualquier evaluación real o compleja. En Lean 4, imponer {code0} —sin ninguna división prematura {code1} ni importación de números reales— realiza esa estratificación matemática directamente en el sistema de tipos:"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:1
+#, python-brace-format
+msgid "The file <a0>{code0}</a0> addresses three Mathlib gaps:"
+msgstr "El archivo <a0>{code0}</a0> aborda tres lagunas de Mathlib:"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions.md:3
+#, python-brace-format
+msgid "The file <a0>{code0}</a0> provides three unconditional additions for Mathlib (see <a1>Table 1</a1>): (A) a concrete {code1}-based complex dilogarithm {code2}, a candidate for {code3} / {code4}; (B) {code5}, built from {code6} and {code7}; and (C) the Clausen reflection identity $\\mathrm{Cl}_2(-\\theta) = -\\mathrm{Cl}_2(\\theta)$, an unconditional Lean theorem."
+msgstr "El archivo <a0>{code0}</a0> proporciona tres adiciones incondicionales para Mathlib (véase la <a1>Tabla 1</a1>): (A) un dilogaritmo complejo concreto basado en {code1}, {code2}, candidato para {code3} / {code4}; (B) {code5}, construido a partir de {code6} y {code7}; y (C) la identidad de reflexión de Clausen $\\mathrm{Cl}_2(-\\theta) = -\\mathrm{Cl}_2(\\theta)$, un teorema incondicional de Lean."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mass-tower-deeper-fillers.md:1
+msgid "The five required Mathlib extensions are consolidated into a single synthesis class."
+msgstr "Las cinco extensiones de Mathlib requeridas se consolidan en una única clase de síntesis."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:24
+msgid "The five-term identity for $\\mathrm{Cl}_2$ is the imaginary-part projection of the standard $\\mathrm{Li}_2$ pentagon:"
+msgstr "La identidad de cinco términos para $\\mathrm{Cl}_2$ es la proyección sobre la parte imaginaria del pentágono estándar de $\\mathrm{Li}_2$:"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction-proof.md:7
+msgid "the five-term relation of Bloch and Suslin \\cite{bloch2000, suslin1991}. For this to be an element of the free group, each of the three derived arguments must be defined and lie outside $\\{0, 1\\}$, and each follows from the three conditions on the pair. The quotient $y/x$ is non-zero because $x$ and $y$ are, and differs from $1$ because $x \\ne y$. In $(1-x)/(1-y)$ the denominator is non-zero because $y \\ne 1$, the numerator because $x \\ne 1$, and the ratio equals $1$ only if $x = y$. In $(1 - x^{-1})/(1 - y^{-1})$ the same argument applies to $x^{-1}$ and $y^{-1}$, which are $\\ne 1$ and distinct. So the hypotheses on a Rogers pair are exactly what is needed for the five-term element to exist, and no degenerate tuple (for instance one with repeated entries that would collapse the relation to a single generator) is admitted."
+msgstr "la relación de cinco términos de Bloch y Suslin \\cite{bloch2000, suslin1991}. Para que esto sea un elemento del grupo libre, cada uno de los tres argumentos derivados debe estar definido y estar fuera de $\\{0, 1\\}$, y cada condición se sigue de las tres condiciones sobre el par. El cociente $y/x$ es no nulo porque $x$ e $y$ lo son, y difiere de $1$ porque $x \\ne y$. En $(1-x)/(1-y)$ el denominador es no nulo porque $y \\ne 1$, el numerador porque $x \\ne 1$, y la razón vale $1$ solo si $x = y$. En $(1 - x^{-1})/(1 - y^{-1})$ el mismo argumento se aplica a $x^{-1}$ e $y^{-1}$, que son $\\ne 1$ y distintos. Así, las hipótesis sobre un par de Rogers son exactamente lo que se necesita para que exista el elemento de cinco términos, y no se admite ninguna tupla degenerada (por ejemplo, una con entradas repetidas que colapsaría la relación a un solo generador)."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/base-ring-normalisation-constraint.md:1
+msgid "The ground ring of <a0>the trust-boundary remark</a0> inverts $q$, $q - 1$ and $q^2 + 1$, and nothing else. A normalisation belongs to it only if its denominators are products of these units."
+msgstr "El anillo base de <a0>la observación sobre la frontera de confianza</a0> invierte $q$, $q - 1$ y $q^2 + 1$, y nada más. Una normalización pertenece a él solo si sus denominadores son productos de estas unidades."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction-proof.md:11
+#, python-brace-format
+msgid "The group obtained this way is Suslin's pre-Bloch group $\\mathcal{P}(F)$, as the statement says; the Bloch group proper is cut out of it as the kernel of $[z] \\mapsto z \\wedge (1 - z)$ and needs no further relations \\cite{suslin1991}. The Lean file for this block proves everything above without {code0}: the validity of the three derived arguments, the abelian quotient, the projection lemmas, the universal property and the vanishing of every five-term element. The declaration named as the result's Lean reference, {code1}, bundles the surjectivity of the projection, the vanishing of every five-term element and the universal property. Coupling the quotient to the Bloch--Wigner regulator over $\\mathbb{R}$ is not part of this proof. $\\square$"
+msgstr "El grupo así obtenido es el grupo pre-Bloch de Suslin $\\mathcal{P}(F)$, como dice el enunciado; el grupo de Bloch propiamente dicho se recorta de él como el núcleo de $[z] \\mapsto z \\wedge (1 - z)$ y no necesita más relaciones \\cite{suslin1991}. El archivo Lean de este bloque demuestra todo lo anterior sin {code0}: la validez de los tres argumentos derivados, el cociente abeliano, los lemas de proyección, la propiedad universal y la anulación de todo elemento de cinco términos. La declaración nombrada como referencia Lean del resultado, {code1}, agrupa la sobreyectividad de la proyección, la anulación de todo elemento de cinco términos y la propiedad universal. El acoplamiento del cociente con el regulador de Bloch--Wigner sobre $\\mathbb{R}$ no forma parte de esta demostración. $\\square$"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler.md:1
+#, python-brace-format
+msgid "The Lean file <a0>{code0}</a0> restricts the Bloch-Wigner dilogarithm to unit-circle shape parameters $z = e^{i\\theta}$:"
+msgstr "El archivo Lean <a0>{code0}</a0> restringe el dilogaritmo de Bloch-Wigner a parámetros de forma en la circunferencia unidad $z = e^{i\\theta}$:"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-proof.md:9
+#, python-brace-format
+msgid "The Lean file contains these definitions and theorems without {code0} and without added hypotheses: {code1}, {code2}, {code3}, {code4}, {code5}, {code6}, together with the comparison lemma for summability on the closed disk. The declaration named for the proposition, {code7}, bundles these statements with the unit-circle identity $D(e^{i\\theta}) = \\mathrm{Cl}_2(\\theta)$. $\\square$"
+msgstr "El archivo Lean contiene estas definiciones y teoremas sin {code0} y sin hipótesis añadidas: {code1}, {code2}, {code3}, {code4}, {code5}, {code6}, junto con el lema de comparación para la sumabilidad en el disco cerrado. La declaración nombrada para la proposición, {code7}, agrupa estos enunciados con la identidad en la circunferencia unidad $D(e^{i\\theta}) = \\mathrm{Cl}_2(\\theta)$. $\\square$"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.md:18
+#, python-brace-format
+msgid "The Lean library file <a0>{code0}</a0> provides the {code1} series definition and the boundary/volume carriers; the integral-side definition, the derivative {code2}, and the series–integral bridge (the classical Zagier identity) are machine-proved in <a1>{code3}</a1> (fundamental theorem of calculus plus an Abel-regularised assembly). Building on this infrastructure, the figure-eight case of the Kashaev–Murakami–Murakami volume conjecture — the limit $(2\\pi/N)\\log\\langle 4_1\\rangle_N \\to 2\\,\\mathrm{Cl}_2(\\pi/3) = \\mathrm{Vol}(4_1)$ — is itself machine-proved, in <a2>{code4}</a2> by a Riemann-sum squeeze of the Kashaev log-sum against the Clausen primitive, with the exact transcendental target $\\mathrm{Vol}(4_1) = 2\\,\\mathrm{Cl}_2(\\pi/3)$."
+msgstr "El archivo de biblioteca Lean <a0>{code0}</a0> proporciona la definición de la serie {code1} y los portadores de frontera/volumen; la definición del lado integral, la derivada {code2} y el puente serie–integral (la identidad clásica de Zagier) están demostrados por máquina en <a1>{code3}</a1> (teorema fundamental del cálculo más un ensamblaje regularizado de Abel). Sobre esta infraestructura, el caso del nudo ocho de la conjetura del volumen de Kashaev–Murakami–Murakami —el límite $(2\\pi/N)\\log\\langle 4_1\\rangle_N \\to 2\\,\\mathrm{Cl}_2(\\pi/3) = \\mathrm{Vol}(4_1)$— está a su vez demostrado por máquina, en <a2>{code4}</a2>, mediante un encaje por sumas de Riemann de la suma logarítmica de Kashaev frente a la primitiva de Clausen, con el objetivo trascendente exacto $\\mathrm{Vol}(4_1) = 2\\,\\mathrm{Cl}_2(\\pi/3)$."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/li11-depth-reduction-proof.md:21
+#, python-brace-format
+msgid "The Lean proof does the same. {code0}, {code1} and {code2} package the three arguments with their complements; their defining equations are the three ring identities, proved by {code3}. {code4} expands bilinearly and cancels with {code5}. {code6} is the torsion step. $\\square$"
+msgstr "La demostración en Lean hace lo mismo. {code0}, {code1} y {code2} empaquetan los tres argumentos con sus complementos; sus ecuaciones definitorias son las tres identidades de anillos, demostradas mediante {code3}. {code4} desarrolla bilinealmente y cancela con {code5}. {code6} es el paso de torsión. $\\square$"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler.md:9
+msgid "The logarithm $\\log|z|$ vanishes on the unit circle. This restriction covers hyperbolic-knot contributions in the framework. Their shape parameters are roots of unity."
+msgstr "El logaritmo $\\log|z|$ se anula en la circunferencia unidad. Esta restricción cubre las contribuciones de nudos hiperbólicos en el marco. Sus parámetros de forma son raíces de la unidad."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:56
+msgid "The open content comprises two tasks:"
+msgstr "El contenido abierto comprende dos tareas:"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction.md:3
+#, python-brace-format
+msgid "The pre-Bloch group $\\mathcal{P}(F)$ of a field {code0}, in Suslin's sense, admits a concrete Lean construction, named {code1} in Lean, as the quotient"
+msgstr "El grupo pre-Bloch $\\mathcal{P}(F)$ de un cuerpo {code0}, en el sentido de Suslin, admite una construcción concreta en Lean, llamada {code1} en Lean, como el cociente"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction-proof.md:9
+msgid "The quotient has the claimed structure. Let $R$ be the subgroup generated by all five-term elements. A subgroup of an abelian group is normal, so $\\mathrm{FreeAbelianGroup}(\\mathrm{PreBlochElement}\\,F)/R$ is an abelian group and the projection $[z] \\mapsto [z] + R$ is an additive homomorphism. Each five-term element lies in $R$, so it projects to $0$; this is the statement that the five-term relation holds in the quotient. The universal property is the standard one for quotients: a homomorphism $f$ to an abelian group $G$ that vanishes on $R$ factors through the projection, and the factorisation is unique because the projection is surjective. Since $R$ is generated by the five-term elements, it is enough that $f$ vanish on those, which is how one checks in practice that a function such as the Bloch--Wigner dilogarithm descends to the quotient. The relations are not vacuous: $(x, y) = (2, 3)$ is a Rogers pair in any field of characteristic zero, with derived arguments $3/2$, $3/4$, $1/2$."
+msgstr "El cociente tiene la estructura afirmada. Sea $R$ el subgrupo generado por todos los elementos de cinco términos. Un subgrupo de un grupo abeliano es normal, de modo que $\\mathrm{FreeAbelianGroup}(\\mathrm{PreBlochElement}\\,F)/R$ es un grupo abeliano y la proyección $[z] \\mapsto [z] + R$ es un homomorfismo aditivo. Cada elemento de cinco términos está en $R$, luego se proyecta en $0$; este es el enunciado de que la relación de cinco términos se cumple en el cociente. La propiedad universal es la habitual para cocientes: un homomorfismo $f$ hacia un grupo abeliano $G$ que se anula sobre $R$ se factoriza a través de la proyección, y la factorización es única porque la proyección es sobreyectiva. Como $R$ está generado por los elementos de cinco términos, basta con que $f$ se anule sobre ellos, que es como se comprueba en la práctica que una función como el dilogaritmo de Bloch--Wigner desciende al cociente. Las relaciones no son vacuas: $(x, y) = (2, 3)$ es un par de Rogers en cualquier cuerpo de característica cero, con argumentos derivados $3/2$, $3/4$, $1/2$."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:39
+msgid "The relation <a0>$(1{-}q)\\,\\log\\Phi_n(x; q) \\to \\mathrm{Li}_2(x)$ under $\\tau_{\\mathrm{arch}}$</a0> specifies the convergence"
+msgstr "La relación <a0>$(1{-}q)\\,\\log\\Phi_n(x; q) \\to \\mathrm{Li}_2(x)$ bajo $\\tau_{\\mathrm{arch}}$</a0> especifica la convergencia"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction-proof.md:3
+msgid "The relations are well-formed. The generators of $\\mathrm{FreeAbelianGroup}(\\mathrm{PreBlochElement}\\,F)$ are symbols $[z]$ with $z \\in F \\setminus \\{0, 1\\}$, the arguments at which the dilogarithm relations are defined. A Rogers pair is $(x, y)$ with $x, y \\in F \\setminus \\{0, 1\\}$ and $x \\ne y$, and its five-term element is"
+msgstr "Las relaciones están bien formadas. Los generadores de $\\mathrm{FreeAbelianGroup}(\\mathrm{PreBlochElement}\\,F)$ son símbolos $[z]$ con $z \\in F \\setminus \\{0, 1\\}$, los argumentos en los que están definidas las relaciones del dilogaritmo. Un par de Rogers es $(x, y)$ con $x, y \\in F \\setminus \\{0, 1\\}$ y $x \\ne y$, y su elemento de cinco términos es"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:61
+msgid "The structural scaffolding for these tasks is complete."
+msgstr "El andamiaje estructural para estas tareas está completo."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/li11-depth-reduction-proof.md:3
+msgid "The symbol of $\\mathrm{Li}_{1,1}$. Differentiate the series term by term. In $y$, $y\\,\\partial_y \\mathrm{Li}_{1,1} = \\sum_n y^n \\sum_{m<n} x^m/m = \\frac{y}{1-y}\\bigl(-\\log(1-xy)\\bigr)$. In $x$, $x\\,\\partial_x \\mathrm{Li}_{1,1} = \\sum_n \\frac{y^n}{n}\\cdot\\frac{x - x^n}{1-x}$. Rewriting both in logarithmic differentials gives"
+msgstr "El símbolo de $\\mathrm{Li}_{1,1}$. Se deriva la serie término a término. En $y$, $y\\,\\partial_y \\mathrm{Li}_{1,1} = \\sum_n y^n \\sum_{m<n} x^m/m = \\frac{y}{1-y}\\bigl(-\\log(1-xy)\\bigr)$. En $x$, $x\\,\\partial_x \\mathrm{Li}_{1,1} = \\sum_n \\frac{y^n}{n}\\cdot\\frac{x - x^n}{1-x}$. Reescribir ambas en diferenciales logarítmicas da"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/li11-depth-reduction-proof.md:11
+msgid "The three arguments as units. The whole computation happens in the free abelian group generated by $x$, $y$, $1-x$, $1-y$, $1-xy$ and $-1$, so first write each argument $f$ and its complement $1-f$ as products of these:"
+msgstr "Los tres argumentos como unidades. Todo el cálculo tiene lugar en el grupo abeliano libre generado por $x$, $y$, $1-x$, $1-y$, $1-xy$ y $-1$, de modo que primero se escribe cada argumento $f$ y su complemento $1-f$ como productos de estos:"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:52
+#, python-brace-format
+msgid "The three class hooks provide named carrier infrastructure. The synthesis class {code0} provides a single hypothesis for downstream results. The consistency theorem confirms the synthesis is well-formed."
+msgstr "Los tres ganchos de clase proporcionan infraestructura de portadores con nombre. La clase de síntesis {code0} proporciona una única hipótesis para los resultados posteriores. El teorema de consistencia confirma que la síntesis está bien formada."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-community-libraries-dag.md:1
+#, python-brace-format
+msgid "The Tier-B pure-mathematics layer decomposes into six standalone {code0} targets ({code1} {code2} modules in {code3}, sharing {code4} alongside {code5} and cross-paper {code6}) engineered for independent publication on the Lean Reservoir index. Every package compiles with {code7}, depends exclusively on {code8} and preceding pure-mathematics targets, and carries zero upward imports into {code9}:"
+msgstr "La capa de matemática pura del nivel B se descompone en seis objetivos {code0} independientes ({code1} módulos {code2} en {code3}, que comparten {code4} junto con {code5} y {code6} entre artículos) diseñados para su publicación independiente en el índice Reservoir de Lean. Cada paquete compila con {code7}, depende exclusivamente de {code8} y de los objetivos de matemática pura precedentes, y no tiene ninguna importación ascendente hacia {code9}:"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler.md:15
+msgid "The unit-circle restriction supports the hyperbolic-knot Bloch-Wigner chain. Every hyperbolic knot embeddable in :refterm[Bring's surface]{#brings-surface} has unit-circle shape parameters. The general extension $D : \\mathbb{C} \\setminus \\{0,1\\} \\to \\mathbb{R}$ remains an open Mathlib gap."
+msgstr "La restricción a la circunferencia unidad sustenta la cadena de Bloch-Wigner de los nudos hiperbólicos. Todo nudo hiperbólico incrustable en la :refterm[superficie de Bring]{#brings-surface} tiene parámetros de forma en la circunferencia unidad. La extensión general $D : \\mathbb{C} \\setminus \\{0,1\\} \\to \\mathbb{R}$ sigue siendo una laguna abierta de Mathlib."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/li11-depth-reduction-proof.md:19
+msgid "The wedge computation. Expand each $\\delta[f_i] = f_i \\wedge (1-f_i)$ bilinearly in the basis above, using $a\\wedge a = 0$ and $b\\wedge a = -a\\wedge b$. Most terms cancel between $\\delta[f_1]$, $-\\delta[f_2]$ and $-\\delta[f_3]$: every term involving $y\\wedge(1-y)$, $y\\wedge(1-xy)$ or $(-1)\\wedge(1-y)$ appears twice with opposite signs. What survives is $S(x,y)$, plus the single term $(-1)\\wedge(1-xy)$ that comes from the sign of $f_1$. That leftover is $2$-torsion: $2\\cdot\\bigl((-1)\\wedge z\\bigr) = (-1)^2 \\wedge z = 1 \\wedge z = 0$."
+msgstr "El cálculo del producto exterior. Se desarrolla cada $\\delta[f_i] = f_i \\wedge (1-f_i)$ bilinealmente en la base anterior, usando $a\\wedge a = 0$ y $b\\wedge a = -a\\wedge b$. La mayoría de los términos se cancelan entre $\\delta[f_1]$, $-\\delta[f_2]$ y $-\\delta[f_3]$: todo término que involucra $y\\wedge(1-y)$, $y\\wedge(1-xy)$ o $(-1)\\wedge(1-y)$ aparece dos veces con signos opuestos. Lo que sobrevive es $S(x,y)$, más el único término $(-1)\\wedge(1-xy)$ que proviene del signo de $f_1$. Ese residuo es de $2$-torsión: $2\\cdot\\bigl((-1)\\wedge z\\bigr) = (-1)^2 \\wedge z = 1 \\wedge z = 0$."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/li11-depth-reduction.md:7
+msgid "Then"
+msgstr "Entonces"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:20
+msgid "Theorems perform genuine algebraic or order-theoretic deduction rather than returning an assumed conclusion verbatim"
+msgstr "Los teoremas realizan una deducción algebraica o de teoría del orden genuina en lugar de devolver literalmente una conclusión supuesta"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/li11-depth-reduction-proof.md:1
+msgid "There are two steps: read off the symbol of $\\mathrm{Li}_{1,1}$, then check that the three dilogarithm symbols add up to it."
+msgstr "Hay dos pasos: leer el símbolo de $\\mathrm{Li}_{1,1}$ y luego comprobar que los tres símbolos de dilogaritmos suman ese símbolo."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/base-ring-normalisation-constraint.md:7
+msgid "These are statements about the ring layer. They do not refute such factors at a real value of $q$; they say which localisation a formula containing them requires."
+msgstr "Estos son enunciados sobre la capa del anillo. No refutan tales factores en un valor real de $q$; dicen qué localización requiere una fórmula que los contenga."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/li11-depth-reduction-proof.md:17
+msgid "These are the only ring identities used, and each is one line of arithmetic with the given units."
+msgstr "Estas son las únicas identidades de anillos utilizadas, y cada una es una línea de aritmética con las unidades dadas."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mass-tower-deeper-fillers.md:5
+msgid "These extensions demand substantial upstream formalisation. The current scaffolding successfully isolates them, allowing the mass-tower derivation to proceed conditionally."
+msgstr "Estas extensiones exigen una formalización upstream sustancial. El andamiaje actual consigue aislarlas, lo que permite que la derivación de la torre de masas proceda de forma condicional."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/q-beta-bar-even-kernel-typeclass.md:5
+#, python-brace-format
+msgid "This bundles the radius-of-convergence, $q=1$ shadow, and direction-sanity checks into a single step for Lean. It operationalises the pre-flight checklist. The $\\S 4(a)$ field encodes the <a0>radius-of-convergence conjecture</a0> as a test condition; the class defines the checklist and does not assert that conjecture. The fourth invariant, bar-evenness, is not a field of the class: it is a structural identity in {code0}, proved separately. The composition theorem lifts the bundle into the individual gate classes."
+msgstr "Esto agrupa las comprobaciones de radio de convergencia, de sombra en $q=1$ y de coherencia de dirección en un único paso para Lean. Hace operativa la lista de verificación previa. El campo $\\S 4(a)$ codifica la <a0>conjetura del radio de convergencia</a0> como condición de prueba; la clase define la lista de verificación y no afirma esa conjetura. El cuarto invariante, la paridad respecto de la barra, no es un campo de la clase: es una identidad estructural en {code0}, demostrada por separado. El teorema de composición eleva el paquete a las clases de compuertas individuales."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:20
+msgid "This construction defers the explicit enumeration of pentagon relations and the proof of the quotient group universal property."
+msgstr "Esta construcción aplaza la enumeración explícita de las relaciones pentagonales y la demostración de la propiedad universal del grupo cociente."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.md:22
+#, python-brace-format
+msgid "This construction makes the Bloch-Wigner values used in the $\\alpha_{\\text{EM}}$ chain explicit: Lean carriers replace opaque references. It does not make the chain unconditional, since the chain runs through the conjectured <a0>additive Bring zero-mode form</a0>. The framework references $\\mathrm{Cl}_2$, $\\mathrm{Vol}(4_1)$, and $\\mathrm{Vol}(\\mathcal{B}_3)$ via these carriers in <a1>{code0}</a1>, <a2>{code1}</a2>, <a3>{code2}</a3>, and <a4>{code3}</a4>."
+msgstr "Esta construcción hace explícitos los valores de Bloch-Wigner usados en la cadena de $\\alpha_{\\text{EM}}$: los portadores de Lean sustituyen a referencias opacas. No hace incondicional la cadena, ya que la cadena pasa por la <a0>forma aditiva de modo cero de Bring</a0>, que es conjetural. El marco hace referencia a $\\mathrm{Cl}_2$, $\\mathrm{Vol}(4_1)$ y $\\mathrm{Vol}(\\mathcal{B}_3)$ mediante estos portadores en <a1>{code0}</a1>, <a2>{code1}</a2>, <a3>{code2}</a3> y <a4>{code3}</a4>."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.md:37
+msgid "This file isolates the $\\mathrm{Cl}_2$ filler to support the $\\alpha_{\\text{EM}}$ and figure-8 chains."
+msgstr "Este archivo aísla el complemento de $\\mathrm{Cl}_2$ para sustentar las cadenas de $\\alpha_{\\text{EM}}$ y del nudo ocho."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler.md:19
+msgid "This filler assigns every Bloch-Wigner value in the $\\alpha_{\\text{EM}}$ chain an explicit Lean carrier. The mathematical hierarchy $\\mathrm{Cl}_2 \\hookrightarrow D \\hookrightarrow \\text{hyperbolic volumes}$ is completely populated. The substantive mathematical content awaits formalization."
+msgstr "Este complemento asigna a cada valor de Bloch-Wigner de la cadena de $\\alpha_{\\text{EM}}$ un portador explícito de Lean. La jerarquía matemática $\\mathrm{Cl}_2 \\hookrightarrow D \\hookrightarrow \\text{hyperbolic volumes}$ está completamente poblada. El contenido matemático sustantivo está pendiente de formalización."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.md:10
+msgid "This function evaluates the imaginary part of the dilogarithm on the unit circle. It dictates standard hyperbolic volume formulas:"
+msgstr "Esta función evalúa la parte imaginaria del dilogaritmo en la circunferencia unidad. Determina las fórmulas estándar de volúmenes hiperbólicos:"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-community-libraries-dag.md:32
+msgid "Thomae--Jackson $q$-derivatives and $q$-integrals, Gaussian binomials, Habiro cyclotomic ring homomorphisms and Newton ladders, Faddeev modular-double quantum dilogarithm uniqueness and cyclic $\\zeta(4)$ ring bridges"
+msgstr "$q$-derivadas y $q$-integrales de Thomae--Jackson, binomiales gaussianos, homomorfismos del anillo ciclotómico de Habiro y escaleras de Newton, unicidad del dilogaritmo cuántico del doble modular de Faddeev y puentes de anillos cíclicos para $\\zeta(4)$"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mass-side-kernel-formalize-first-gates.md:5
+#, python-brace-format
+msgid "Three parametric classes implement the anchor-stable, $q=1$ shadow (open categorical gap), and direction-sanity gates for the mass side; the bar-even invariant is a structural identity proved separately and is not a field of the bundle. The direction-sanity check uses an additive threshold. The $q=1$ shadow uses an {code0} parameter to accommodate hypothetical anchors. This infrastructure evaluates future candidates through a unified Lean class-instance attempt."
+msgstr "Tres clases paramétricas implementan las compuertas de estabilidad del ancla, de sombra en $q=1$ (laguna categórica abierta) y de coherencia de dirección para el lado de la masa; el invariante de paridad respecto de la barra es una identidad estructural demostrada por separado y no es un campo del paquete. La comprobación de coherencia de dirección usa un umbral aditivo. La sombra en $q=1$ usa un parámetro {code0} para dar cabida a anclas hipotéticas. Esta infraestructura evalúa los candidatos futuros mediante un intento unificado de instancia de clase en Lean."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/formalisation-coverage.md:25
+#, python-brace-format
+msgid "Tier 0 — {code0} and {code1} foundation. Commutative algebra, monoidal and rigid categories, representation theory, algebraic topology, measure theory, and analytic special functions imported from {code2}, paired with the standalone package {code3} supplying confluent Gröbner--Shirshov normal forms ({code4})."
+msgstr "Nivel 0 — base {code0} y {code1}. Álgebra conmutativa, categorías monoidales y rígidas, teoría de representaciones, topología algebraica, teoría de la medida y funciones especiales analíticas importadas de {code2}, junto con el paquete independiente {code3}, que proporciona formas normales confluentes de Gröbner--Shirshov ({code4})."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/formalisation-coverage.md:26
+#, python-brace-format
+msgid "Tier A — {code0} core staging library ($295$ modules). Top-level Lake target {code1} containing general-purpose theorems engineered for upstream {code2} namespaces: Laurent polynomial unit groups $\\mathbb{Z}[q,q^{-1}]^\\times = \\{\\pm q^m\\}$, Clausen and Bloch--Wigner dilogarithm identities, piecewise-linear polygonal links, categorical polynomial jets ({code3}), Grothendieck--Berthelot divided-power Hurwitz series ({code4}), Borel $K$-rank and motivic period filtrations ({code5}), $R$-module spectral sequences ({code6}), cubical Serre fibrations ({code7}), and Grothendieck-site torsor gerbes ({code8}, {code9})."
+msgstr "Nivel A — biblioteca de preparación del núcleo {code0} ($295$ módulos). Objetivo Lake de primer nivel {code1} que contiene teoremas de propósito general diseñados para los espacios de nombres upstream de {code2}: grupos de unidades de polinomios de Laurent $\\mathbb{Z}[q,q^{-1}]^\\times = \\{\\pm q^m\\}$, identidades de los dilogaritmos de Clausen y de Bloch--Wigner, enlaces poligonales lineales a trozos, jets polinómicos categóricos ({code3}), series de Hurwitz de potencias divididas de Grothendieck--Berthelot ({code4}), $K$-rango de Borel y filtraciones de periodos motívicos ({code5}), sucesiones espectrales de $R$-módulos ({code6}), fibraciones de Serre cúbicas ({code7}) y gerbes de torsores sobre sitios de Grothendieck ({code8}, {code9})."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/formalisation-coverage.md:27
+#, python-brace-format
+msgid "Tier B — Six standalone Reservoir community libraries ($1{,}465$ modules). Top-level Lake targets {code0} ($75$), {code1} ($24$), {code2} ($19$), {code3} ($37$), {code4} ($532$), and {code5} ($778$), ordered acyclically in {code6} with zero upward imports into {code7}."
+msgstr "Nivel B — seis bibliotecas comunitarias independientes de Reservoir ($1{,}465$ módulos). Objetivos Lake de primer nivel {code0} ($75$), {code1} ($24$), {code2} ($19$), {code3} ($37$), {code4} ($532$) y {code5} ($778$), ordenados acíclicamente en {code6} sin ninguna importación ascendente hacia {code7}."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/formalisation-coverage.md:28
+#, python-brace-format
+msgid "Tier C — {code0} categorical core ($2{,}349$ modules) and {code1} Archimedean comparison boundary ($402$ modules). Pre-evaluation constructions over generic commutative rings {code2} ({code3}, {code4}, {code5}, {code6}, {code7}, {code8}, {code9}, {code10}, {code11}, {code12}, {code13}, {code14}, {code15}) separated from real and complex analytic evaluations ({code16}) by an automated import ratchet capping legacy real-importing modules outside {code17} at $\\le 377$ ($0$ new additions permitted)."
+msgstr "Nivel C — núcleo categórico {code0} ($2{,}349$ módulos) y frontera de comparación arquimediana {code1} ($402$ módulos). Construcciones previas a la evaluación sobre anillos conmutativos genéricos {code2} ({code3}, {code4}, {code5}, {code6}, {code7}, {code8}, {code9}, {code10}, {code11}, {code12}, {code13}, {code14}, {code15}) separadas de las evaluaciones analíticas reales y complejas ({code16}) por un trinquete de importaciones automatizado que limita los módulos heredados que importan números reales fuera de {code17} a $\\le 377$ (se permiten $0$ adiciones nuevas)."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.md:3
+msgid "Tier-A module"
+msgstr "Módulo del nivel A"
+
+#. Title of note block "def:q-beta-bar-even-kernel-typeclass"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/q-beta-bar-even-kernel-typeclass.ts:7
+msgctxt "title"
+msgid "$\\mathfrak{Q}_\\beta$ formalize-first unified typeclass — bundling three §4 gates (radius-of-convergence, $q=1$ shadow, direction sanity) into one parametric Lean typeclass so any future kernel candidate $F(q)$ becomes a single class-instance attempt"
+msgstr "Clase de tipos unificada de formalizar primero $\\mathfrak{Q}_\\beta$: agrupación de tres compuertas del §4 (radio de convergencia, sombra en $q=1$, coherencia de dirección) en una clase de tipos paramétrica de Lean, de modo que cualquier núcleo candidato futuro $F(q)$ se convierta en un único intento de instancia de clase"
+
+#. Title of note block "rem:bloch-wigner-mathlib-filler"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler.ts:8
+msgctxt "title"
+msgid "Bloch-Wigner dilogarithm $D$ on the unit circle — repo-internal Mathlib filler"
+msgstr "Dilogaritmo de Bloch-Wigner $D$ en la circunferencia unidad: complemento de Mathlib interno al repositorio"
+
+#. Title of remark block "rem:clausen-function-mathlib-filler"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.ts:5
+msgctxt "title"
+msgid "Clausen function $\\mathrm{Cl}_2$ as repo-internal Mathlib filler"
+msgstr "La función de Clausen $\\mathrm{Cl}_2$ como complemento de Mathlib interno al repositorio"
+
+#. Title of remark block "rem:lean-lib-hecke-temperley-lieb"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-hecke-temperley-lieb.ts:5
+msgctxt "title"
+msgid "Community Library 1 (HeckeTemperleyLieb): Iwahori--Hecke rewriting, Markov radicals, and Young--Hoefsmit representations"
+msgstr "Biblioteca comunitaria 1 (HeckeTemperleyLieb): reescritura de Iwahori--Hecke, radicales de Markov y representaciones de Young--Hoefsmit"
+
+#. Title of remark block "rem:lean-lib-twisted-frobenius-hopf"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-twisted-frobenius-hopf.ts:5
+msgctxt "title"
+msgid "Community Library 2 (TwistedFrobeniusHopf): Nakayama-twisted Frobenius--Hopf algebras and Woronowicz differential calculi"
+msgstr "Biblioteca comunitaria 2 (TwistedFrobeniusHopf): álgebras de Frobenius--Hopf torcidas por Nakayama y cálculos diferenciales de Woronowicz"
+
+#. Title of remark block "rem:lean-lib-toric-conic-opt"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-toric-conic-opt.ts:5
+msgctxt "title"
+msgid "Community Library 3 (ToricConicOpt): Ordered-field conic duality, symmetry-reduced certificates, and toric Gröbner bases"
+msgstr "Biblioteca comunitaria 3 (ToricConicOpt): dualidad cónica sobre cuerpos ordenados, certificados reducidos por simetría y bases de Gröbner tóricas"
+
+#. Title of remark block "rem:lean-lib-compact-quantum-metrics"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-compact-quantum-metrics.ts:5
+msgctxt "title"
+msgid "Community Library 4 (CompactQuantumMetrics): Ordered-field Rieffel Lipschitz seminorms and Kantorovich duality"
+msgstr "Biblioteca comunitaria 4 (CompactQuantumMetrics): seminormas de Lipschitz de Rieffel sobre cuerpos ordenados y dualidad de Kantorovich"
+
+#. Title of remark block "rem:lean-lib-q-calculus"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-q-calculus.ts:5
+msgctxt "title"
+msgid "Community Library 5 (QCalculus): Thomae--Jackson $q$-integrals, $q$-Pochhammer products, and Habiro expansions"
+msgstr "Biblioteca comunitaria 5 (QCalculus): $q$-integrales de Thomae--Jackson, productos $q$-Pochhammer y desarrollos de Habiro"
+
+#. Title of remark block "rem:lean-lib-braid-knot-octonion"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-braid-knot-octonion.ts:5
+msgctxt "title"
+msgid "Community Library 6 (BraidKnotOctonion): Artin braid towers, Bring's curve $\\Sigma_4$, and octonionic $G_2 / \\mathrm{SU}(3)$ algebra"
+msgstr "Biblioteca comunitaria 6 (BraidKnotOctonion): torres de trenzas de Artin, curva de Bring $\\Sigma_4$ y álgebra octoniónica $G_2 / \\mathrm{SU}(3)$"
+
+#. Title of status block "prop:bloch-group-quotient-construction"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction.ts:5
+msgctxt "title"
+msgid "Concrete construction of the pre-Bloch group $\\mathcal{P}(F)$ as the free abelian quotient by the pentagon subgroup (closes substantive Mathlib gap 1)"
+msgstr "Construcción concreta del grupo pre-Bloch $\\mathcal{P}(F)$ como cociente abeliano libre por el subgrupo pentagonal (cierra la laguna sustantiva 1 de Mathlib)"
+
+#. Title of table block "tbl:confinement-nf-structure-forcing-table-data"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/confinement-nf-structure-forcing-table-data.ts:4
+msgctxt "title"
+msgid "Data table from conj:confinement-nf-structure-forcing"
+msgstr "Tabla de datos de conj:confinement-nf-structure-forcing"
+
+#. Title of table block "tbl:bloch-group-quotient-construction-table-data"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction-table-data.ts:4
+msgctxt "title"
+msgid "Data table from prop:bloch-group-quotient-construction"
+msgstr "Tabla de datos de prop:bloch-group-quotient-construction"
+
+#. Title of table block "tbl:type-b-folded-crystal-combinatorics-table-data"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/type-b-folded-crystal-combinatorics-table-data.ts:4
+msgctxt "title"
+msgid "Data table from prop:type-b-folded-crystal-combinatorics"
+msgstr "Tabla de datos de prop:type-b-folded-crystal-combinatorics"
+
+#. Title of caveat block "rem:mass-tower-deeper-fillers"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mass-tower-deeper-fillers.ts:40
+msgctxt "title"
+msgid "Deeper conditional-class fillers: Term-7 enumeration, Demazure sub-crystals, KL classical limit, BlochGroup carrier, $\\mathrm{Cl}_2$ pentagon"
+msgstr "Complementos más profundos de clases condicionales: enumeración del término 7, subcristales de Demazure, límite clásico de KL, portador BlochGroup, pentágono de $\\mathrm{Cl}_2$"
+
+#. Title of table block "tbl:lean-community-libraries-dag"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-community-libraries-dag.ts:5
+msgctxt "title"
+msgid "Dependency graph and module inventory of the six standalone Lean 4 Reservoir community libraries"
+msgstr "Grafo de dependencias e inventario de módulos de las seis bibliotecas comunitarias independientes de Lean 4 en Reservoir"
+
+#. Title of chapter block "app:formalisation-notes"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts:15
+msgctxt "title"
+msgid "Formal Verification Architecture, MathlibExt, and Reservoir Libraries"
+msgstr "Arquitectura de verificación formal, MathlibExt y bibliotecas de Reservoir"
+
+#. Title of note block "rem:commring-constructivist-trust-boundary"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.ts:5
+#, python-brace-format
+msgctxt "title"
+msgid "Kernel axiom ceiling, non-vacuity invariants, and the {code0} constructivist transcription boundary"
+msgstr "Techo de axiomas del núcleo, invariantes de no vacuidad y la frontera de transcripción constructivista {code0}"
+
+#. Title of caveat block "def:mass-side-kernel-formalize-first-gates"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mass-side-kernel-formalize-first-gates.ts:7
+msgctxt "title"
+msgid "Mass-side $\\S 4$ formalize-first gates as parametric Lean classes — anchor-stability, $q=1$ shadow, and direction sanity for linking-weight candidates $w(q)$"
+msgstr "Compuertas de formalizar primero del $\\S 4$ del lado de la masa como clases paramétricas de Lean: estabilidad del ancla, sombra en $q=1$ y coherencia de dirección para candidatos de peso de enlazamiento $w(q)$"
+
+#. Title of proof block "prf:bloch-group-quotient-construction"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction-proof.ts:6
+msgctxt "title"
+msgid "Proof of the quotient construction of the Bloch group"
+msgstr "Demostración de la construcción por cociente del grupo de Bloch"
+
+#. Title of proof block "prf:q-step-identities"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/q-step-identities-proof.ts:6
+msgctxt "title"
+msgid "Proof of the step identities"
+msgstr "Demostración de las identidades de paso"
+
+#. Title of proof block "prf:li11-depth-reduction"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/li11-depth-reduction-proof.ts:6
+msgctxt "title"
+msgid "Proof of the symbol-level Li_{1,1} reduction"
+msgstr "Demostración de la reducción de Li_{1,1} a nivel del símbolo"
+
+#. Title of proof block "prf:upstream-mathlib-additions"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-proof.ts:6
+msgctxt "title"
+msgid "Proof of the upstream Mathlib additions"
+msgstr "Demostración de las adiciones upstream a Mathlib"
+
+#. Title of status block "prop:q-step-identities"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/q-step-identities.ts:6
+msgctxt "title"
+msgid "Step identities in the ground ring, and the bar image of the bare energy ratio"
+msgstr "Identidades de paso en el anillo base e imagen por la barra del cociente de energías desnudo"
+
+#. Title of table block "tbl:upstream-mathlib-additions-table1-data"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-table1-data.ts:2
+msgctxt "title"
+msgid "Table 1 from prop:upstream-mathlib-additions"
+msgstr "Tabla 1 de prop:upstream-mathlib-additions"
+
+#. Title of table block "tbl:bloch-wigner-mathlib-filler-table1-data"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table1-data.ts:2
+msgctxt "title"
+msgid "Table 1 from rem:bloch-wigner-mathlib-filler"
+msgstr "Tabla 1 de rem:bloch-wigner-mathlib-filler"
+
+#. Title of table block "tbl:clausen-function-mathlib-filler-table1-data"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.ts:2
+msgctxt "title"
+msgid "Table 1 from rem:clausen-function-mathlib-filler"
+msgstr "Tabla 1 de rem:clausen-function-mathlib-filler"
+
+#. Title of table block "tbl:upstream-mathlib-additions-table2-data"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-table2-data.ts:2
+msgctxt "title"
+msgid "Table 2 from prop:upstream-mathlib-additions"
+msgstr "Tabla 2 de prop:upstream-mathlib-additions"
+
+#. Title of table block "tbl:bloch-wigner-mathlib-filler-table2-data"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.ts:2
+msgctxt "title"
+msgid "Table 2 from rem:bloch-wigner-mathlib-filler"
+msgstr "Tabla 2 de rem:bloch-wigner-mathlib-filler"
+
+#. Title of table block "tbl:clausen-function-mathlib-filler-table2-data"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table2-data.ts:2
+msgctxt "title"
+msgid "Table 2 from rem:clausen-function-mathlib-filler"
+msgstr "Tabla 2 de rem:clausen-function-mathlib-filler"
+
+#. Title of table block "tbl:bloch-wigner-mathlib-filler-table3-data"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table3-data.ts:2
+msgctxt "title"
+msgid "Table 3 from rem:bloch-wigner-mathlib-filler"
+msgstr "Tabla 3 de rem:bloch-wigner-mathlib-filler"
+
+#. Title of remark block "rem:three-substantive-mathlib-fillers"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.ts:5
+msgctxt "title"
+msgid "Three substantive Mathlib gaps: BlochGroup quotient, $\\mathrm{Cl}_2$ pentagon, Faddeev-Kashaev limit"
+msgstr "Tres lagunas sustantivas de Mathlib: cociente BlochGroup, pentágono de $\\mathrm{Cl}_2$, límite de Faddeev-Kashaev"
+
+#. Title of note block "rem:mathlib-ext-jets-periods-homotopy-gerbes"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.ts:5
+#, python-brace-format
+msgctxt "title"
+msgid "Tier-A {code0} subgraphs: categorical polynomial jets, divided-power Hurwitz series, motivic periods, spectral sequences, Serre fibrations, and site gerbes"
+msgstr "Subgrafos {code0} del nivel A: jets polinómicos categóricos, series de Hurwitz de potencias divididas, periodos motívicos, sucesiones espectrales, fibraciones de Serre y gerbes sobre sitios"
+
+#. Title of remark block "rem:mathlib-upstreaming-laurent-pl-links"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.ts:5
+msgctxt "title"
+msgid "Tier-A Mathlib4 upstreaming additions: Laurent units and piecewise-linear polygonal links"
+msgstr "Adiciones del nivel A para su incorporación upstream a Mathlib4: unidades de Laurent y enlaces poligonales lineales a trozos"
+
+#. Title of note block "prop:upstream-mathlib-additions"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions.ts:5
+msgctxt "title"
+msgid "Upstream Mathlib additions: complex dilogarithm via tsum + BW formula + $\\mathrm{Cl}_2$ oddness"
+msgstr "Adiciones upstream a Mathlib: dilogaritmo complejo mediante tsum + fórmula de BW + imparidad de $\\mathrm{Cl}_2$"
+
+#. Title of proposition block "prop:li11-depth-reduction"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/li11-depth-reduction.ts:5
+msgctxt "title"
+msgid "Weight-2 depth reduction of $\\mathrm{Li}_{1,1}$ at the level of the symbol"
+msgstr "Reducción de profundidad de peso 2 de $\\mathrm{Li}_{1,1}$ a nivel del símbolo"
+
+#. Title of status block "rem:base-ring-normalisation-constraint"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/base-ring-normalisation-constraint.ts:6
+msgctxt "title"
+msgid "Which normalisations live in the ground ring"
+msgstr "Qué normalizaciones viven en el anillo base"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.md:8
+msgid "Together with the five-term unit-circle restriction (Cl2PentagonFromBlochWigner) and the braided monoidal trace helpers (BraidedQuantumDimension, BraidedSlide, BraidedTensorDual, CauchyBinet), these Tier-A modules depend exclusively on Mathlib4 and carry zero model-specific vocabulary."
+msgstr "Junto con la restricción de cinco términos a la circunferencia unidad (Cl2PentagonFromBlochWigner) y los auxiliares de traza monoidal trenzada (BraidedQuantumDimension, BraidedSlide, BraidedTensorDual, CauchyBinet), estos módulos del nivel A dependen exclusivamente de Mathlib4 y no contienen ningún vocabulario específico del modelo."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:9
+msgid "Topology.Homotopy.Fibration (<a0>serre1977</a0>)"
+msgstr "Topology.Homotopy.Fibration (<a0>serre1977</a0>)"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.md:6
+msgid "Topology.PiecewiseLinear / GeometricTopology"
+msgstr "Topology.PiecewiseLinear / GeometricTopology"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-community-libraries-dag.md:30
+msgid "ToricConicOpt"
+msgstr "ToricConicOpt"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-toric-conic-opt.md:1
+#, python-brace-format
+msgid "ToricConicOpt ($19$ modules under {code0}) provides solver-external linear, semidefinite, and toric integer-programming certification over arbitrary linearly ordered fields in {code1} (<a0>gatermann-parrilo2004</a0>, <a1>conti-traverso1991</a1>, <a2>sturmfels-thomas1997</a2>):"
+msgstr "ToricConicOpt ($19$ módulos bajo {code0}) proporciona certificación, externa al resolvedor, de programación lineal, semidefinida y entera tórica sobre cuerpos linealmente ordenados arbitrarios en {code1} (<a0>gatermann-parrilo2004</a0>, <a1>conti-traverso1991</a1>, <a2>sturmfels-thomas1997</a2>):"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:23
+msgid "Transcendental boundary ratchet"
+msgstr "Trinquete de la frontera trascendente"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-community-libraries-dag.md:29
+msgid "TwistedFrobeniusHopf"
+msgstr "TwistedFrobeniusHopf"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-twisted-frobenius-hopf.md:1
+#, python-brace-format
+msgid "TwistedFrobeniusHopf ($24$ modules under {code0}) formalises non-symmetric Frobenius and Hopf algebra structures where untwisted trace symmetry or antipode involutivity ($S^2 = \\mathrm{id}$) fails (<a0>kock2004</a0>, <a1>woronowicz1989</a1>):"
+msgstr "TwistedFrobeniusHopf ($24$ módulos bajo {code0}) formaliza estructuras de álgebras de Frobenius y de Hopf no simétricas en las que fallan la simetría de la traza sin torcer o la involutividad de la antípoda ($S^2 = \\mathrm{id}$) (<a0>kock2004</a0>, <a1>woronowicz1989</a1>):"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/lean-community-libraries-dag.md:28
+msgid "Type-$A_{n-1}$ Iwahori--Hecke algebras, Kang--Lee--Lee--Oh Gröbner--Shirshov normal forms, Markov trace radical and $TL_n(q)$ Catalan quotient, integral Jucys--Murphy symmetric centers, Young--Hoefsmit seminormal matrices and $q$-factorial Schur products"
+msgstr "Álgebras de Iwahori--Hecke de tipo $A_{n-1}$, formas normales de Gröbner--Shirshov de Kang--Lee--Lee--Oh, radical de la traza de Markov y cociente de Catalan $TL_n(q)$, centros simétricos de Jucys--Murphy enteros, matrices seminormales de Young--Hoefsmit y productos de Schur $q$-factoriales"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:3 folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:5 folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:6 folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:5 folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:6 folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:7
+msgid "unconditional def"
+msgstr "def incondicional"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-table1-data.md:5
+#, python-brace-format
+msgid "Unconditional definition using Mathlib's {code0}, {code1}, {code2}."
+msgstr "Definición incondicional usando {code0}, {code1}, {code2} de Mathlib."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-table1-data.md:3
+msgid "Unconditional definition; convergence on closed unit disk implicit."
+msgstr "Definición incondicional; convergencia en el disco unidad cerrado implícita."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:3
+msgid "unconditional, no longer opaque"
+msgstr "incondicional, ya no opaco"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/q-step-identities.md:7
+msgid "Under the bar involution $q \\mapsto q^{-1}$, $\\Delta_+ \\mapsto -\\Delta_-$, $\\Delta_- \\mapsto -\\Delta_+$, $\\Delta_2 \\mapsto \\Delta_2$ and $h \\mapsto -h$."
+msgstr "Bajo la involución de barra $q \\mapsto q^{-1}$, $\\Delta_+ \\mapsto -\\Delta_-$, $\\Delta_- \\mapsto -\\Delta_+$, $\\Delta_2 \\mapsto \\Delta_2$ y $h \\mapsto -h$."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction-table-data.md:10
+#, python-brace-format
+msgid "unique factorisation via Mathlib's {code0}"
+msgstr "factorización única mediante {code0} de Mathlib"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table3-data.md:5
+msgid "uniqueness up to scalar"
+msgstr "unicidad salvo escalar"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:19
+#, python-brace-format
+msgid "Unproved mathematical or physical hypotheses encoded as explicit {code0} or {code1} binders carrying parameter-quantified equations rather than {code2}-constant placeholders"
+msgstr "Hipótesis matemáticas o físicas no demostradas codificadas como ligaduras explícitas {code0} o {code1} que portan ecuaciones cuantificadas sobre parámetros, en lugar de marcadores de posición constantes {code2}"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/li11-depth-reduction.md:1
+msgid "Use Goncharov's convention $\\mathrm{Li}_{1,1}(x, y) = \\sum_{0 < m < n} x^m y^n/(mn)$, with the first argument on the smaller index. Let $R$ be a commutative ring in which $x$, $y$, $1-x$, $1-y$ and $1-xy$ are units. Write $\\delta[u] = u \\wedge (1-u)$ for the Dehn–Suslin map into $R^\\times \\wedge_{\\mathbb{Z}} R^\\times$, and"
+msgstr "Úsese la convención de Goncharov $\\mathrm{Li}_{1,1}(x, y) = \\sum_{0 < m < n} x^m y^n/(mn)$, con el primer argumento en el índice menor. Sea $R$ un anillo conmutativo en el que $x$, $y$, $1-x$, $1-y$ y $1-xy$ son unidades. Escríbase $\\delta[u] = u \\wedge (1-u)$ para la aplicación de Dehn–Suslin en $R^\\times \\wedge_{\\mathbb{Z}} R^\\times$, y"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table3-data.md:1 folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table2-data.md:1
+msgid "Used by"
+msgstr "Usado por"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:16
+msgid "Verification invariant"
+msgstr "Invariante de verificación"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction.md:10
+#, python-brace-format
+msgid "where {code0} carries the pre-Bloch elements ({code1} and {code2}) and {code3} is the {code4} of the constrained five-term Suslin--Rogers pentagon generators ({code5}). The quotient inherits an {code6} structure from {code7} in Mathlib, carries the canonical additive projection {code8}, satisfies the quotient universal property ({code9}), and annihilates every constrained Rogers generator ({code10}). The Bloch group $B(F)$ proper is the kernel of $\\mathcal{P}(F) \\to \\Lambda^2 F^{\\times}$, $[z] \\mapsto z \\wedge (1 - z)$ \\cite{suslin1991}; this quotient is its ambient group, not $B(F)$ itself."
+msgstr "donde {code0} porta los elementos pre-Bloch ({code1} y {code2}) y {code3} es el {code4} de los generadores pentagonales restringidos de cinco términos de Suslin--Rogers ({code5}). El cociente hereda una estructura {code6} de {code7} en Mathlib, porta la proyección aditiva canónica {code8}, satisface la propiedad universal del cociente ({code9}) y anula todo generador de Rogers restringido ({code10}). El grupo de Bloch $B(F)$ propiamente dicho es el núcleo de $\\mathcal{P}(F) \\to \\Lambda^2 F^{\\times}$, $[z] \\mapsto z \\wedge (1 - z)$ \\cite{suslin1991}; este cociente es su grupo ambiente, no $B(F)$ mismo."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/li11-depth-reduction.md:22
+msgid "which expresses the depth-$2$ function through the classical dilogarithm \\cite[§1.1, §3.1]{gangl2016-weight4}. The convention matters: with the arguments of $\\mathrm{Li}_{1,1}$ in the other order the formula is false. The analytic identity is cited, not formalised. The symbol identity is the part a ring can see. It needs no field, no division beyond the given units, and no analysis."
+msgstr "que expresa la función de profundidad $2$ mediante el dilogaritmo clásico \\cite[§1.1, §3.1]{gangl2016-weight4}. La convención importa: con los argumentos de $\\mathrm{Li}_{1,1}$ en el otro orden, la fórmula es falsa. La identidad analítica se cita, no se formaliza. La identidad del símbolo es la parte que un anillo puede ver. No necesita ningún cuerpo, ninguna división más allá de las unidades dadas, ni análisis alguno."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction.md:22
+#, python-brace-format
+msgid "with domain-validity proofs ({code0}, {code1}, {code2}) establishing $e_i \\notin \\{0, 1\\}$ over every {code3}. Connecting {code4} (that is, $\\mathcal{P}(F)$) to the analytic class {code5} additionally couples {code6} to the Bloch--Wigner regulator homomorphism $D \\colon B(\\mathbb{C}) \\to \\mathbb{R}$ and Borel--Suslin kernel torsion (<a0>borel1974</a0>, <a1>suslin1991</a1>)."
+msgstr "con demostraciones de validez del dominio ({code0}, {code1}, {code2}) que establecen $e_i \\notin \\{0, 1\\}$ sobre todo {code3}. Conectar {code4} (es decir, $\\mathcal{P}(F)$) con la clase analítica {code5} acopla además {code6} con el homomorfismo regulador de Bloch--Wigner $D \\colon B(\\mathbb{C}) \\to \\mathbb{R}$ y con la torsión del núcleo de Borel--Suslin (<a0>borel1974</a0>, <a1>suslin1991</a1>)."
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:21
+msgid "Zero-upward-import Reservoir isolation"
+msgstr "Aislamiento de Reservoir sin importaciones ascendentes"

@@ -5,94 +5,21 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-11-28T16:55:51.240Z\n"
+"POT-Creation-Date: 2026-12-11T20:22:22.158Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
-"Language: \n"
 "Language-Team: \n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#. verbatim quotation q:cantor-1867, do not translate (translations/quotations.json)
 #: folio/quantum-observable-universe/authors-note/authors-note-authoring.md:5
 msgid "— Georg Cantor, doctoral thesis (1867): In re mathematica ars proponendi quaestionem pluris facienda est quam solvendi."
 msgstr ""
 
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:8
-msgid "$-0.37$ ppb ($2.4\\sigma$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:9
-msgid "$-29$ ppb ($0.1\\sigma$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:10
-msgid "$-486$ ppm"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:13
-msgid "$\\beta^-$ decays of nuclei, exothermic"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:5
-msgid "$+211$ ppb ($9.7\\sigma$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:7
-msgid "$+51$ ppb"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:6
-msgid "$+61$ ppm ($0.9\\sigma$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:13
-msgid "$1009$ of $1009$"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:18
-msgid "AME2020"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:18
-msgid "Binding, all $2542$ nuclides with $A \\ge 2$"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:18
-msgid "chain proxy"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:6
-msgid "Conditional"
-msgstr ""
-
 #: folio/quantum-observable-universe/authors-note/authors-note-contributions.md:1
 msgid "Corrections and contributions are welcome through <a0>the repository</a0>. To keep reports checkable, an issue must carry a Lean counterexample, a failing Python test, or a citation that names a theorem or equation and a page; the policy is set out in the repository's <a1>contributing guide</a1>. A contributor whose pull request is merged into the paper's source is listed among its authors."
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:5
-msgid "Derived"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:20
-msgid "Derived means computed from the three inputs with no unproved hypothesis; selected means an object (a pair, a grid cell, a chart) was chosen because it lands near the measured value, which counts as a fit; conditional means the value rests on a stated conjecture or an unproved step; open means the model does not yet reproduce the quantity. Two of the close agreements carry further qualifications: the fine-structure value is conditional on an open step in the Lean formalisation, and the kaon-to-pion ratio rests on a fusion pair chosen from a scan and includes a truncated correction series. The deuteron and helium-4 binding energies are the grid cell nearest the measured deuteron out of several few-body models and energy charts compared in the full scorecard. The ruled trace pipeline (a γγ-selected bond between the two nucleons, the tower energy scale and the logarithmic binding law) is shown beside them: it binds the deuteron by about $6\\;\\mathrm{keV}$, $99.7\\%$ short. Beyond the lightest nuclei the binding energies come from a chain proxy whose saturation is open, and they fall short by a median of $69\\%$. The $\\beta$-decay values and the binding energies are the clearest places where the model, as it stands, does not yet work."
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:14
-msgid "Deuteron binding (MeV)"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:15
-msgid "Deuteron binding, ruled trace pipeline (MeV)"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:3
-msgid "Difference"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:9
-msgid "Electroweak scale (GeV)"
 msgstr ""
 
 #: folio/quantum-observable-universe/authors-note/authors-note-authoring.md:9
@@ -108,89 +35,20 @@ msgstr ""
 msgid "Expensive results are cached in the repository. Numerical witnesses are committed alongside the scripts that produce them, and prebuilt Lean libraries are kept on dedicated branches of the repository, so that the formalisation can be checked without rebuilding its dependencies from source."
 msgstr ""
 
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:3
-msgid "Experiment"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:16
-msgid "Helium-4 binding (MeV)"
-msgstr ""
-
 #: folio/quantum-observable-universe/authors-note/authors-note-authoring.md:3
 msgid "In mathematics the art of proposing a question must be held of higher value than solving it."
 msgstr ""
 
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:8
-msgid "Inverse fine-structure constant"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:17
-msgid "Iron-56 binding (MeV)"
-msgstr ""
-
-#. verbatim quotation q:pascal-1657, do not translate (translations/quotations.json)
 #: folio/quantum-observable-universe/authors-note/authors-note-verification.md:7
 msgid "Je n'ai fait celle-ci plus longue que parce que je n'ai pas eu le loisir de la faire plus courte. — Blaise Pascal, Lettres provinciales (XVI, 1657)"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:7
-msgid "Kaon-to-pion mass ratio"
 msgstr ""
 
 #: folio/quantum-observable-universe/authors-note/authors-note-verification.md:5
 msgid "Large language models assisted the drafting and the formal verification, necessitated by a physical disability preventing sustained typing. Human adjudication remains incomplete."
 msgstr ""
 
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:18
-msgid "median $69\\%$ low"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:13
-msgid "median $93\\%$ in $Q$"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:3
-msgid "Model"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:5
-msgid "Muon mass (MeV)"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:12
-msgid "Neutron $\\beta$-decay $Q$-value (MeV)"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:10
-msgid "Neutron mass (MeV)"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:11
-msgid "Neutron–proton mass difference (MeV)"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:13
-msgid "Open"
-msgstr ""
-
 #: folio/quantum-observable-universe/authors-note/authors-note-authoring.md:7
 msgid "Open-access articles and books cited by the paper are ingested into a library that forms part of the same knowledge graph. The library is used to verify that a citation says what the paper claims it says, and to extract the statements of prior results so that they can be formalised in Lean and cross-referenced."
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:3
-msgid "Quantity"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:7
-msgid "Selected"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:3
-msgid "Status"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:6
-msgid "Tau-to-electron mass ratio"
 msgstr ""
 
 #: folio/quantum-observable-universe/authors-note/authors-note-compute.md:1
@@ -199,10 +57,6 @@ msgstr ""
 
 #: folio/quantum-observable-universe/authors-note/authors-note-status.md:5
 msgid "The current comparison with experiment is in the <a0>accuracy dashboard</a0>."
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:1
-msgid "The model takes three measured inputs: the electron mass, the proton-to-electron mass ratio (which fixes $q_0$), and the charged-pion mass. Every other entry below is computed from those three and compared with experiment. The full scorecard, with every observable, its uncertainty and its source, is <a0>ACCURACY.md</a0> in the repository; this table is generated from the same computations and changes when they do."
 msgstr ""
 
 #: folio/quantum-observable-universe/authors-note/authors-note-authoring.md:1
@@ -217,43 +71,12 @@ msgstr ""
 msgid "This monograph is a work in progress. Many of its results are proved, some are conditional on stated conjectures, and several of its comparisons with experiment are far from closed. It is released so that others can check it, correct it and build on it. Meaningful contributions are welcome. The contribution policy is in <a0>Contributions and authorship</a0>."
 msgstr ""
 
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.ts:11
-#. Title of prose block "prose:accuracy-dashboard"
-msgctxt "title"
-msgid "Accuracy dashboard"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/authors-note.ts:10
 #. Title of chapter block "chap:authors-note"
+#: folio/quantum-observable-universe/authors-note/authors-note.ts:16
 msgctxt "title"
-msgid "Authors' Note"
+msgid "Author's Note"
 msgstr ""
 
 #: folio/quantum-observable-universe/authors-note/authors-note-status.md:3
 msgid "Where the gaps are. The open problems are collected where they arise. The two main collections are the <a0>open problems of the mass theory</a0> and the <a1>open problems of the Standard Model appendix</a1>. Each chapter also marks its conjectures as conjectures, and a theorem that depends on one states that dependence in its first line."
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/authors-note.ts
-msgctxt "title"
-msgid "Status: a work in progress"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/authors-note.ts
-msgctxt "title"
-msgid "Verification and source"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/authors-note.ts
-msgctxt "title"
-msgid "Authoring method"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/authors-note.ts
-msgctxt "title"
-msgid "Compute infrastructure"
-msgstr ""
-
-#: folio/quantum-observable-universe/authors-note/authors-note.ts
-msgctxt "title"
-msgid "Contributions and authorship"
 msgstr ""
