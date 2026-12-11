@@ -1,68 +1,52 @@
 **Sketch.**
 
-> **Scope of the asymptotic expansion.** Under the one-site reading stated in the Form B step below ($L_i = R_i = \mathbb{I}$), $V_{\mathrm{pp}}/V_{\mathrm{nn}} = 1 + zh$ holds identically, giving the $h^2$ coefficient $-z^2/2$. That reading sets the left and right products $L_i$, $R_i$ to the identity as a model choice rather than constructing them independently for the free :refterm[neutron]{#categorical-neutron}; the alternative reading of two independent sites gives $-z^2/4$ and a different first-order term. Second, the exponential remainder rests on the conjectured exponential decay of the archimedean truncation remainder, so the remainder bound is conditional. Form A evaluates the $z = 1$ coordinate-sum cell $|h(2-h)/2|$ rather than the Markov-trace base $|h^2/2 - h z|$ at $z = q^3/(q^2+1)$. The $+1.31$ keV residual and the CODATA \cite{codata2022} $7\%$ agreement are empirical comparisons, not proof steps.
+> **Scope.** The one-site reading ($L_i = R_i = \mathbb{I}$) is kept as a stated model choice; the corpus does not construct $L_i$, $R_i$ for the free :refterm[neutron]{#categorical-neutron}. Under it, and with the second-row readout, $V_{\mathrm{pp}}/V_{\mathrm{nn}} = q^4$ holds identically. Form A evaluates the $z = 1$ coordinate-sum cell $|h(2-h)/2|$. The exponential remainder rests on the conjectured exponential decay of the archimedean truncation remainder. Comparisons with measured values are not proof steps.
 
 *Form A side.* The normal form counit reads $\lvert\Delta(\mathrm{net})\rvert = h(2 - h)/2 = h - h^2/2 + O(h^3)$, obtained via direct expansion of the single-wrap symbolic closed form ([the symbolic free-neutron $Q$-value](#prop:neutron-qvalue-symbolic)).
 
-*Form B side.* The Hecke perturbation carries the half-factor $\Delta_\beta(q) = \tfrac{1}{2}(q - q^{-1})\,\mathbb{I} = \tfrac{h}{2}\,\mathbb{I}$ ([the $\beta$-decay transfer-matrix perturbation](#prop:beta-decay-transfer-matrix)). The change in Markov-traced volume per generator incorporates this factor:
+*Form B side (corrected 2026-12-11).* The Hecke perturbation carries the half-factor $\Delta_\beta(q) = \tfrac{1}{2}(q - q^{-1})\,\mathbb{I} = \tfrac{h}{2}\,\mathbb{I}$ ([the $\beta$-decay transfer-matrix perturbation](#prop:beta-decay-transfer-matrix)). The traced volume reads the second row, $\hat V = z\,M_{21} + M_{22}$ ([the transfer-matrix proposition](#prop:skein-polynomial-transfer-matrix)), so the change per generator is
 $$
   \Delta \hat V_i
   \;=\;
-  z\,(\Delta M_i)_{11} + (\Delta M_i)_{21}
+  z\,(\Delta M_i)_{21} + (\Delta M_i)_{22}
   \;=\;
-  \tfrac{z\,h}{2} + O(h^2).
+  \tfrac{h}{2}
 $$
+for $\Delta M_i = \tfrac{h}{2}\mathbb{I}$, with no factor $z$.
 
-At single wrap with $A = 1$, taking the conversion to act at one site with $L_i = R_i = \mathbb{I}$, the crossing passes $T_{nn} \to T_{\mathrm{mix}} \to T_{pp}$, each step adding $\Delta_\beta = \tfrac{h}{2}\mathbb{I}$ ([beta-decay transfer matrix](#prop:beta-decay-transfer-matrix)). With $\hat V = z M_{11} + M_{21}$,
+At single wrap with $A = 1$, taking the conversion to act at one site with $L_i = R_i = \mathbb{I}$, the crossing passes $T_{nn} \to T_{\mathrm{mix}} \to T_{pp}$, each step adding $\Delta_\beta = \tfrac{h}{2}\mathbb{I}$. With $\hat V = z M_{21} + M_{22}$,
 $$
-  \hat V(T_{nn}) = 1,
+  \hat V(T_{nn}) = z - h = \frac{1}{q(q^2+1)},
   \qquad
-  \hat V(T_{\mathrm{mix}}) = 1 + \tfrac{z h}{2},
+  \hat V(T_{\mathrm{mix}}) = z - \tfrac{h}{2},
   \qquad
-  \hat V(T_{pp}) = 1 + z h,
+  \hat V(T_{pp}) = z = \frac{q^4}{q(q^2+1)},
 $$
-so the two steps telescope and
+the Markov traces of $\sigma^{-1}$, $\tfrac12(\sigma + \sigma^{-1})$ and $\sigma$. The two steps telescope and
 $$
   \ln\!\frac{V_{\mathrm{pp}}}{V_{\mathrm{nn}}}
   \;=\;
-  \ln\!\frac{1 + zh/2}{1} + \ln\!\frac{1 + zh}{1 + zh/2}
+  \ln\!\frac{z}{z-h}
   \;=\;
-  \ln(1 + z\,h)
+  \ln q^4
   \;=\;
-  z h - \tfrac{z^2 h^2}{2} + O(h^3)
+  4 \ln q
 $$
-identically, not only to leading order.
+exactly. The first-column readout used before 2026-12-11, $\hat V = z M_{11} + M_{21}$, gave $1$, $1 + zh/2$ and $1 + zh$ instead, and so $\ln(1 + zh)$.
 
-*Ratio.* Form the dimensionless ratio $\mathfrak{Q}_\beta^{\mathrm{A}} / \mathfrak{Q}_\beta^{\mathrm{B}}$ and divide by $E_0$ to cancel $h$ in the leading term:
+*Ratio.* With Form A $= h(2-h)/2$ and Form B $= 4 \ln q / z$ (both in units of $E_0$),
 $$
-\begin{aligned}
-\frac{\mathfrak{Q}_\beta^{\mathrm{A}}}{\mathfrak{Q}_\beta^{\mathrm{B}}}
-&=
-\frac{h - h^2/2 + O(h^3)}
-     {(z h - z^2 h^2 / 2 + O(h^3))\,/\,z} \\
-&=
-\frac{h - h^2/2}{h - z h^2 / 2} \cdot \bigl(1 + O(h)\bigr) \\
-&=
-\frac{1 - h/2}{1 - z h/2} \cdot \bigl(1 + O(h)\bigr) \\
-&= 1 + \tfrac{(z - 1)\,h}{2} + O(h^2).
-\end{aligned}
+  \frac{\mathfrak{Q}_\beta^{\mathrm{A}}}{\mathfrak{Q}_\beta^{\mathrm{B}}}
+  \;=\;
+  \frac{z\,h\,(2-h)}{8 \ln q}.
 $$
+As $q \to 1$: $z \to \tfrac12$ and $h / \ln q \to 2$, so the ratio tends to $\tfrac12 \cdot 2 \cdot 2 / 8 = \tfrac14$. In $t = \ln q$ the expansion is $\tfrac14 + \tfrac14 t - \tfrac1{12} t^2 + O(t^3)$. The conjectured ratio $1 + (z-1)h/2 + O(h^2)$ tends to $1$, so the bridge fails at leading order. The earlier computation reached $1 + (z-1)h/2$ only through the first-column readout. Under that readout the $h^2$ coefficient of $\ln(1 + zh)$ was $-z^2/2$; that expansion no longer describes Form B.
 
-The intermediate identity $\mathfrak{Q}_\beta^{\mathrm{B}}/E_0 \cdot z = z h - (z h)^2/2 + O(h^3)$ isolates the dimensional content of the $1/z$ factor. Form B requires $z$ to normalize the eigenfunction basis to the Markov-traced volume. This does not mean that Form A and Form B measure different observables.
-
-*Exponential remainder.* Both truncations inhabit the spectral decomposition of the q-Hamiltonian along the Gröbner basis filtration of the free-neutron sector $K \subset H_3(q)$ at $q = q_0$. Under the exponential-remainder hypothesis, each finite-depth truncation $\mathfrak{Q}_\beta^{(N)}$ incurs an error bounded by $C(K) \cdot e^{-c(K) N}$, where $C, c > 0$ are structural constants. At $N = 0$, this yields the observed $+1.31$ keV residual. At $N \geq 1$, the bound is sub-keV.
+*Exponential remainder.* Both truncations inhabit the spectral decomposition of the q-Hamiltonian along the Gröbner basis filtration of the free-neutron sector $K \subset H_3(q)$ at $q = q_0$. Under the exponential-remainder hypothesis, each finite-depth truncation $\mathfrak{Q}_\beta^{(N)}$ incurs an error bounded by $C(K) \cdot e^{-c(K) N}$, where $C, c > 0$ are structural constants. This remainder hypothesis does not repair a leading-order mismatch.
 
 ## Reading
 
-The bridge formula:
-$$
-  \mathfrak{Q}_\beta^{\mathrm{A}}
-  \;=\;
-  \mathfrak{Q}_\beta^{\mathrm{B}} \cdot \bigl(1 + \tfrac{(z-1)\,h}{2} + O(h^2)\bigr)
-$$
-demonstrates that Form A and Form B represent a single observable in two bases: the normal form counit basis (where $\Delta(\mathrm{net})$ is discrete) and the transfer-matrix basis (where $\ln V_{\mathrm{pp}}/V_{\mathrm{nn}}$ is the natural eigenfunction). The $1/z$ factor in Form B is the required Markov–Jones normalization mapping the eigenfunction space onto MeV.
-
-The exponential-remainder bound dampens the eigenfunction (by the exponential-remainder hypothesis), so finite-depth truncations converge exponentially fast in depth $N$. Note that Form A evaluates the coordinate sum ($z = 1$), whereas the canonical single-wrap Markov trace at $z = q^3/(q^2+1)$ gives $0.4447$ MeV ($-43.16\%$) with its $c_k$ precision ladder still open.
+Under the corrected readout Form B at single wrap is the logarithm of a monomial: $V_{\mathrm{pp}}/V_{\mathrm{nn}} = q^4$ is the ratio of Markov traces $\mathrm{tr}(\sigma)/\mathrm{tr}(\sigma^{-1})$ with $\mathrm{tr}(1) = 1$. It has one archimedean step, $\ln q$, and the rest is algebraic. Form A and Form B, with the normalisations $E_0$ and $E_0/z$ as stated, are not the same observable: their ratio tends to $\tfrac14$.
 
 ## Numerical evaluation
 
@@ -70,4 +54,4 @@ Checked numerically at 50 decimal places:
 
 See [Table](#tbl:q-beta-spectral-bridge-table-data).
 
-The residual lies within the $O(h^2)$ Taylor bound. The MeV-level difference between $\mathfrak{Q}_\beta^{\mathrm{A}}$ and $\mathfrak{Q}_\beta^{\mathrm{B}}$ matches the next-order term $(z-1)h/2 \approx -0.040$ at $z = q^3/(q^2+1)$, and both forms lie within $7\%$ of the CODATA value $0.7823$ MeV. Form A ([the symbolic free-neutron $Q$-value](#prop:neutron-qvalue-symbolic)) serves here as the $z = 1$ coordinate-sum comparison rather than the canonical $z = q^3/(q^2+1)$ Markov-trace base.
+The actual ratio $0.2748$ lies far outside the $O(h^2)$ band around the conjectured $0.9595$. Form A ([the symbolic free-neutron $Q$-value](#prop:neutron-qvalue-symbolic)) is the $z = 1$ coordinate-sum comparison rather than the canonical $z = q^3/(q^2+1)$ Markov-trace base.
