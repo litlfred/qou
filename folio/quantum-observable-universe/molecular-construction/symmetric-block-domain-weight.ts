@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:symmetric-block-domain-weight",
   title: "Symmetric-block domain weight: lone/bond $= q^2$",
   lean: {
-    ref: "qou:QOU.Molecular.symmetric_block_domain_weight",
+    ref: "qou:QOU.Molecular.symmetric_block_domain_weight_hecke",
     validation: "not_checked",
   },
   computation: {

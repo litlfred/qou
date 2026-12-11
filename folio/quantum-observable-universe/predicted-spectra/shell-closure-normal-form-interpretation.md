@@ -10,5 +10,5 @@ See [Table 5](#tbl:shell-closure-normal-form-table5-data).
 
 **Numerical observations at a fixed $q$.** The following values come from the sequential build at one fixed value of $q$ and fixed crossing coefficients. Nothing in the normal-form argument predicts them, and they are not proved for symbolic $q$.
 
-- *Dominant term.* The coefficient of the dominant term jumps at shell closures, with ratio to the previous step larger at closures ($\times 1.56, \times 2.10, \times 2.95$) than off-closure ($\times 1.25, \times 1.41, \times 1.55$; see [Table 2](#tbl:shell-closure-normal-form-table2-data)).
-- *Shell energy gap.* The Hecke reduction energy $\Delta E_k$ drops at the closure ($0.274 \to 0.095$) and then jumps at the next step ($0.095 \to 1.409$). The ratio $1.409 / 0.095 = 14.8$ is the shell gap in Hecke energy units (see [Table 3](#tbl:shell-closure-normal-form-table3-data)).
+- *Dominant term.* The coefficient of the dominant term jumps at shell closures, with ratio to the previous step larger at closures ($\times 1.56, \times 2.10, \times 2.95$) than off-closure ($\times 1.25, \times 1.41, \times 1.55$; see Table 2).
+- *Shell energy gap.* The Hecke reduction energy $\Delta E_k$ drops at the closure ($0.274 \to 0.095$) and then jumps at the next step ($0.095 \to 1.409$). The ratio $1.409 / 0.095 = 14.8$ is the shell gap in Hecke energy units (see Table 3).

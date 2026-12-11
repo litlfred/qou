@@ -1260,6 +1260,24 @@
         "severity": "major",
         "evidence": "lean.ref fixed_iff_coeff_symm (shell-schur-weyl-self-duality.lean:71) is a generic lemma about an arbitrary 'φ : A →ₐ[k] A' with '(hφ : ∀ i, φ (e i) = e (τ i))' as hypothesis; no Hecke algebra, no #, no partitions appear. The .md asserts (a) # 'extends to an algebra automorphism of H_n(R,q)', (b) #e_λ = e_{λ*}, (c) the iff. Lean has only generator identities hashGen_quadratic/hashGen_braid (l.44,51); the automorphism is never constructed, # ∘ # = id is not proved, and (b) is an assumed hypothesis (cited, per docstring l.29-31). Proof step 1 also gives a non-sequitur reason for # ∘ # = id ('Since τ_i^2 = hτ_i + 1 again'); the real reason is h-(h-σ_i)=σ_i.",
         "notes": "Smallest fix: in Lean build hash : Hecke K q qi n →ₐ[K] Hecke K q qi n with Hecke.lift from hashGen_quadratic/hashGen_braid plus far commutation, prove hash.comp hash = id by Hecke.hom_ext, and repoint lean.ref to a composed theorem 'hash (Σ x_λ e_λ) = Σ x_λ e_λ ↔ ∀ λ, x_λ = x_{λ*}' with the cited #e_λ = e_{λ*} as an explicit named hypothesis; narrow the .md to say (b) is cited input."
+      },
+      {
+        "field_hash": {
+          "md": "b831e19f7a95",
+          "ts": "9f84b4dd1bdc",
+          "lean": "bb337d957ef6",
+          "lean_statement": "d35efac73c59"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-rereview-R2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:38:41.483Z",
+        "reviewed_sha": "4610fb7932719b257d6993713be2a0f0b073f54b",
+        "evidence": "lean.ref shell_schur_weyl_self_duality (shell-schur-weyl-self-duality.lean:149) proves hash sigma_i = (q-qi) - sigma_i, hash.comp hash = id (hash built by Hecke.lift from hashGen_quadratic/braid/commute, l.80; hashEquiv l.99), and for any linearly independent finite family e with involution star and hypothesis '_hcited : forall l, hash (e l) = e (star l)', 'hash (sum x l • e l) = sum x l • e l <-> forall l, x l = x (star l)'. .md now states #(e_lambda)=e_lambda* as a hypothesis and labels it cited; linear independence of orthogonal idempotents is proved (l.109). Lean generalises (any K, any finite index with involution; h-sigma form, equal to -sigma^-1 when q*qi=1, argued in prose). Narrative proof explains. Compiled: pass, sorry-free.",
+        "notes": "Lean does not state h - sigma_i = -sigma_i^{-1}; it is a one-line remark in the proof under q*qi=1."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2481,6 +2499,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:45:37.252Z",
+  "updated_at": "2026-12-08T00:38:41.483Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

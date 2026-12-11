@@ -7,6 +7,12 @@ export default proposition({
   uses: ["rem:colour-tower-ladder", "def:electrical-network", "prop:kron-reduction"],
   cites: ["kenyon2002", "boutillier-detiliere-raschel2017"],
   proofs: ["prf:colour-ladder-massive-kenyon-chain"],
+  computation: {
+    engine: "mpmath",
+    script: "computations/probes/mtower/f3c_h3_massive_chain_probe.py",
+    witness: "computations/probes/mtower/f3c-h3-massive-chain-probe.witness.json",
+    status: "experimental",
+  },
   tags: ["jones-wenzl", "electrical-network", "kenyon", "isoradial", "massive-laplacian", "hyperbolic-geometry"],
   authorNotes: [
     {

@@ -27,7 +27,7 @@
     "determinant",
     "sl2"
   ],
-  "leanRef": "qou:QOU.StandardModel.su2_emergence_volume_determinant",
+  "leanRef": "qou:QOU.StandardModel.su2_emergence_volume_determinant_of_preserves",
   "text": "su2-emergence-volume-determinant.md",
   "provenance": "authored"
 }

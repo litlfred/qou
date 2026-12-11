@@ -8,6 +8,12 @@ export default proposition({
     validation: "not_checked",
   },
   uses: ["prop:confinement-lp", "rem:hecke-algebra-from-braiding"],
+  cites: ["boyd-vandenberghe-2004"],
+  provedIn: {
+    cite: "boyd-vandenberghe-2004",
+    locator:
+      "§5.9 (conic Lagrangian dual, strong duality and complementary slackness for semidefinite programs under Slater's strict-feasibility condition)",
+  },
   tags: [
     "semidefinite-programming",
     "confinement",
@@ -19,6 +25,11 @@ export default proposition({
     "spectral-gap",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-09",
+      body: "General SDP conic duality, Slater strong duality, and matrix complementary slackness are cited (`provedIn`) to Boyd–Vandenberghe §5.9; `QOU.Mathlib.SDPStrongDuality.confinement_strong_duality` machine-checks the strong-duality specialisation over $\\mathbb{R}$.",
+    },
     {
       kind: "note",
       date: "2026-12-07",

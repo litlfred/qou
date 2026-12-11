@@ -97,6 +97,44 @@
         "severity": "major",
         "evidence": "The conclusion is a rewrite with two structure fields (`weitzenbock`, `cartan_and_clifford`), so it is self-assuming. In Step 4 the move q⁻²∇² + … = ∇*∇ is asserted, not derived (∇² = ½F is curvature, not a Laplacian). Sc_q is then defined so that it matches.",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "9d69e637f907",
+          "ts": "751adfdb432c",
+          "lean": "e0380023d064",
+          "lean_statement": "bbc91917e7cb"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:53:45.247Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "severity": "minor",
+        "evidence": "categorical-lichnerowicz.md (final paragraph): 'At q → 1, with the canonical spin^c Clifford action c(v) = √2 (v^{0,1}∧ − ι_{v^{1,0}}) ..., c ∘ ∇ is √2 (∂̄ + ∂̄*). Its square is block-diagonal, and its degree-0 block is 2 ∂̄*∂̄ = Δ_d'. Neither categorical-lichnerowicz-proof.md nor the lean.ref categorical-lichnerowicz.lean (theorem categorical_lichnerowicz [Invertible (4 : R)] (Δ D C Sc : A) (hW : Δ = D * D + C) (hC : C = (⅟4 : R) • Sc) : Δ = D * D + (⅟4 : R) • Sc ∧ (Sc = 0 → Δ = D * D)) addresses these claims; they are in lean/QOU/Lichnerowicz/DolbeaultDiracSquare.lean.",
+        "notes": "The conditional core (hypotheses 1-2 ⇒ Δ = D² + ¼Sc_q, and Δ = D² when Sc_q = 0) matches the Lean exactly, with End as an R-algebra, and the narrative proof explains it well (dirac_sq expansion, why Clifford fails for ι_ξ). Class B: the statement block also asserts the Bring/Dolbeault reading (Sc_q ≠ 0 on the hyperbolic metric; the square of √2(∂̄+∂̄*) has degree-0 block Δ_d), which the proof and the referenced Lean do not cover. Fix (narrow the .md): move the last two paragraphs into a remark, or a separate proposition with lean.ref to QOU.Lichnerowicz.DolbeaultDiracSquare and its own proof. Note: ⅟4 / Invertible (4 : R) is a fraction (ring-first style)."
+      },
+      {
+        "field_hash": {
+          "md": "12f27950f7ae",
+          "ts": "45c124c11b6c",
+          "lean": "e0380023d064",
+          "lean_statement": "bbc91917e7cb"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:35:18.293Z",
+        "reviewed_sha": "47c818485d6209e4532f9f3f50969759a344f290",
+        "severity": "major",
+        "evidence": "categorical-lichnerowicz.lean:25-26 'subst hW hC / exact ⟨rfl, fun h => by rw [h, smul_zero, add_zero]⟩'; .md 'Assume: 1. Δ = 𝔇² + C_∇ ... 2. C_∇ = ¼Sc_q. Then Δ = 𝔇² + ¼Sc_q'",
+        "notes": "Statement and Lean agree but the result is vacuous: the conclusion is the substitution of hypothesis 2 into hypothesis 1, proved by subst + rfl; Δ, D, C, Sc are arbitrary elements of an algebra, with D not tied to the Dirac operator. All mathematical content sits in the hypotheses/conjecture. Narrative is honest and explanatory but proves nothing beyond substitution. Also ⅟4 / Invertible 4 is a fraction (ring-first note). Fix: demote to a remark pointing at the conjecture, or prove the q-Weitzenböck identity for a concrete model."
       }
     ],
     "proof-statement-integrity": [
@@ -2173,6 +2211,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:55:12.863Z",
+  "updated_at": "2026-12-08T00:35:18.293Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

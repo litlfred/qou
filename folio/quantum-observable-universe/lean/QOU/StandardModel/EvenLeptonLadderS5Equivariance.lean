@@ -85,7 +85,7 @@ theorem s5_has_order_two_mul_iff_even (k : ℕ) (hk : 1 ≤ k) :
     (∃ σ : Perm (Fin 5), orderOf σ = 2 * k) ↔ (k = 1 ∨ k = 2 ∨ k = 3) := by
   constructor
   · rintro ⟨σ, hσ⟩
-    have hmem := QOU.RiemannSurface.GermStabiliserCyclic.perm_five_orderOf σ
+    have hmem := GermStabiliserCyclic.perm_five_orderOf σ
     rw [hσ] at hmem
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hmem
     omega

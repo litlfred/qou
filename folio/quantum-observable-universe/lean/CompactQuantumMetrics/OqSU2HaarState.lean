@@ -69,7 +69,7 @@ noncomputable abbrev eb (R : Type*) [CommRing R] (a : ℤ) (b c : ℕ) : MonoMod
   Finsupp.single (a, b, c) 1
 
 /-- `q ^ z` in `R` for an integer `z`. -/
-noncomputable def qz (q : Rˣ) (z : ℤ) : R := ((q ^ z : Rˣ) : R)
+def qz (q : Rˣ) (z : ℤ) : R := ((q ^ z : Rˣ) : R)
 
 @[simp] theorem qz_mul (q : Rˣ) (x y : ℤ) : qz q x * qz q y = qz q (x + y) := by
   simp [qz, zpow_add]

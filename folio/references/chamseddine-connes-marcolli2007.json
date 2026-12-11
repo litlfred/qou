@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chamseddine-connes-marcolli2007",
+  "type": "article-journal",
+  "title": "Gravity and the standard model with neutrino mixing",
+  "author": [
+    {
+      "family": "Chamseddine",
+      "given": "Ali H."
+    },
+    {
+      "family": "Connes",
+      "given": "Alain"
+    },
+    {
+      "family": "Marcolli",
+      "given": "Matilde"
+    }
+  ],
+  "container-title": "Advances in Theoretical and Mathematical Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "volume": "11",
+  "issue": "6",
+  "page": "991-1089",
+  "DOI": "10.4310/ATMP.2007.v11.n6.a3",
+  "URL": "https://doi.org/10.4310/ATMP.2007.v11.n6.a3"
+}

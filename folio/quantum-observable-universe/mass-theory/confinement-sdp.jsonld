@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-confinement-lp",
     "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding"
   ],
+  "cites": [
+    "references/boyd-vandenberghe-2004"
+  ],
   "tags": [
     "semidefinite-programming",
     "confinement",

@@ -1726,9 +1726,26 @@
         "severity": "major",
         "evidence": "[disagree] Headline (.md:1-7): PSL(2,7) arises from G_2 via the Fano plane; the S_4 bridge facts; exclusion of the genus degeneration; PSL(2,7) irreps {1,3,3̄,6,7,8}. The ref proves only: given Passes S fs m dual (defined as sym2Singlets = 0, where 'def sym2Singlets ... | .real => (m i + 1).choose 2 | .quaternionic => (m i).choose 2 | .complex => m i * m (dual i)' (:126-130) is 'the model, cited not derived'), QuaternionicEvenDim (a hypothesis) and dimOf = 3, some summand is complex. That is the Frobenius–Schur singlet-count model, not anything about G_2, Fano, PSL(2,7), S_4 or plane quartics. The ts itself concedes 'the headline ... has no Lean formalisation anywhere in the corpus' and the marked-pair obstruction is Python-only. Cross-block inconsistency: color-su3-from-g2-proof.md:76-77 'That the Günaydin--Gürsey triple is of complex type is the cited input' whereas schur-weyl-eightfold.md:131 says it is 'now proved rather than cited', and QOU/StandardModel/OctonionColourTripletComplexType.lean (colourTriple_sym2_singlet_eq_zero, colourTriple_not_selfConjugate, sorry-free) does prove it. Narrative mathematics checked: point stabiliser of order 24 ≅ S_4, orbit facts, A_4 character norm (9+3)/12 = 1 — correct.",
         "notes": "Proposed fix: Narrow the italic statement to scope the Lean-backed part (the Sym^2 gate at dim 3 forces complex type; GG triple is complex type) and mark the Fano/PSL(2,7)/S_4/degeneration content as exact-arithmetic computation, not Lean. Update the proof to cite OctonionColourTripletComplexType.colourTriple_not_selfConjugate instead of calling GG complex type a cited input. Missing Lean for a pass: S_4 3-dim rep absolutely irreducible / no invariant line (finite check)."
+      },
+      {
+        "field_hash": {
+          "md": "d81acd8156d1",
+          "ts": "596f70ab51fe",
+          "lean": "b199e1485ef4",
+          "lean_statement": "ed51a1df5a1b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-rereview-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:03:08.074Z",
+        "reviewed_sha": "d492e6a3e46898bc2ecdfe13c7f96cf13f371a08",
+        "notes": "Re-review after statement scoping. The Scope note (.md:9-19) names exactly the two machine-checked steps. (1) gate_forces_complex_of_dim_three (:196) in the Frobenius-Schur singlet-count model (:126 sym2Singlets, docstring 'the count is the model', cited), with QuaternionicEvenDim carried as a hypothesis, which the proof states as 'an irreducible symplectic representation has even dimension'. (2) colourTriple_not_selfConjugate and colourTriple_sym2_singlet_eq_zero (StandardModel/OctonionColourTripletComplexType.lean:241, :231). There su3 is the kernel of evaluation at e1 in Der(O) (Core/OctonionSU3Stabilizer.lean:78), and J6-co"
       }
     ]
   },
-  "updated_at": "2026-12-07T23:36:41.581Z",
+  "updated_at": "2026-12-08T00:03:08.074Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

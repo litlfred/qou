@@ -20,8 +20,25 @@
         "severity": "major",
         "evidence": "gamma-gamma-endpoint-selection.lean:25-27 admits 'Not collected here: the non-existence of a scalar two-photon factorisation of a single Δ₃ on all three blocks. The neutral two-photon identities are the library capstone, included as the last conjunct for 1 < q ≤ 23/20'. Statement item 2 asserts that non-existence and Δ3Δ3^-1 = (1+h²)γ(h,0,0)γ(-h/(1+h²),0,0) 'in full H_3(q)'; item 3 asserts the neutral identity 'in every Hecke algebra H_n(q) (n ≥ 2) over K' for all q>0, but :77-78 has it only for 1<q≤23/20 via the capstone in one concrete model. Item 1's normal-form-rewrite and blockwise-conjugation invariance (reading3Confined_conj_iff) are not conjuncts. Remaining conjuncts are substantive and match.",
         "notes": "Add conjuncts: reading3Confined_conj_iff; hopfMeson_neutral_eq_two_photon stated for any ring element s with s^2 = h s + 1 (covers every H_n, every q>0); the Δ3Δ3^-1 two-photon identity in H3. Prove the no-scalar-factorisation clause or drop it from the statement (move to a remark)."
+      },
+      {
+        "field_hash": {
+          "md": "e7c71c81f850",
+          "ts": "cb9fc29766cd",
+          "lean": "8b4b87e9b391",
+          "lean_statement": "3d55b61e57c0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-rereview-R4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:38:54.018Z",
+        "reviewed_sha": "4610fb7932719b257d6993713be2a0f0b073f54b",
+        "evidence": "gamma-gamma-endpoint-selection.lean:174-347 (gamma_gamma_endpoint_selection_full) states every clause at the stated ranges: Reading3Confined = ∀ l, 0<y l → 0 ≤ χ_l (GammaGammaEndpointSelection.lean:83) matches 'block-character confined'; invariance (congr, conj via U_inv*U=1, full twist q>0); Borromean iff (1+h²)²≤3 for unit q; V^k table/islands/endpoint runs/no stepwise path over any ordered comm ring with 0<h², 10h²≤1 (vtx_poly_signs_ring, linarith from 10x^{n+2}≤x^{n+1}) and 1<q≤23/20 as instance; χ_(2,1)(Δ₃^±1)=0 over comm rings; OnZeroBoundary at h3MarkovWeight = y^(3); electron_not_two_photon with photonMat = 1+aσ0+bσ1+cσ0σ1⁻¹ (correct photon), triv l·q³, sign -l/q³; TL factorisation q≠1; neutral pair; two_photon_neutral_ring for any b with (1+h²)b=-h; Hopf meson chars, H2 Markov weights, σ0⁻²σ1 trace h(2+h²), T(2,5) word -(1+h²). Block identities are the statement's own 'in all three blocks' hypotheses. Sorry-free. Only (q²+q⁻²)=2+h² is unstated in Lean (definitional algebra of h)."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:45:30.484Z"
+  "updated_at": "2026-12-08T00:38:54.018Z"
 }

@@ -5,7 +5,8 @@ description: >-
   ratchet baseline, when merging a qou PR, when a lean-qa ratchet goes red on
   main, or when starting or closing a strangler migration (transcendental
   boundary, per-theorem transcendental, generic base ring, MathlibExt namespace,
-  divided powers, Coev routing, local classical use). Runs every strict lean-qa ratchet diff-scoped, so only crossings the
+  divided powers, Coev routing, local classical use, pre-transcription functor
+  boundaries T0..T5). Runs every strict lean-qa ratchet diff-scoped, so only crossings the
   change itself adds are reported, and refuses baseline growth.
 ---
 
@@ -98,6 +99,20 @@ compares against an origin/main that is ahead of HEAD.
   paper. The fix for each finding is in
   [`result-completeness`](result-completeness.md). After a drop, lower the
   baseline with `scripts/result-completeness-ratchet.py --update`.
+- **pre-transcription** (owner 2026-12-08, milestone `qou-5vkl` / `qou-pt00` /
+  `qou-pt01`): enforces the Bruguières–Bressler functor-boundary stratification
+  `T0 -> T1 -> T2 -> T3 -> T4 (-> T5)` across `QOU/`. Files under
+  `QOU/PreTranscription/T0*`, `T1*`, `T2*` must stay at or below their hard stage
+  ceiling (`T0`: zero rings/linearity/modules/matrices; `T1`: ring-free
+  `Setoid`/`Quotient`/`ObservableQuotient`; `T2`: `[CommRing R]` /
+  `[Preadditive D] [Linear R D]` / `[Ring E] [Algebra R E]` with zero
+  `Module`/`LinearMap`/`ModuleCat`/`TensorProduct`/`Matrix`/`[Field]`), and
+  existing tracked modules in `docs/audits/pre-transcription-baseline.json`
+  never regress to a higher stage (`GREW`). Fix a finding by uplifting the new
+  material to `[Preadditive D] [Linear R D]` / `[CommRing R]` (`T2`) or keeping
+  `ModuleCat` (`T3`) and `Matrix`/`[Field]` (`T4`) in post-transcription modules.
+  After uplifting an existing module to a lower stage, lock in the gain with
+  `python3 scripts/pre-transcription-audit.py --shrink`.
 - **baseline grew:** never absorb growth. The only legitimate growth is a
   designed admit (`base-ring-audit.py --shrink` admitting a module that left the
   transcendental baseline, `coev-routing-audit.py --admit-moved` on a git

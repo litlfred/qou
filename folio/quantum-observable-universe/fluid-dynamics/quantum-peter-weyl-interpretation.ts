@@ -1,12 +1,13 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "thm:quantum-peter-weyl",
+  interprets: "conj:quantum-peter-weyl",
   label: "rem:quantum-peter-weyl-interpretation",
   title: "Closing the completeness gap and recovering the Kelvin dispersion",
+  cites: ["woronowicz1987", "klimyk-schmudgen1997"],
   uses: [
-    "thm:quantum-peter-weyl",
-    "prop:q-spectral-sobolev",
+    "conj:quantum-peter-weyl",
+    "conj:q-spectral-sobolev",
     "prop:kelvin-dispersion-derivation",
   ],
 });

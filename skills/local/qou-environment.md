@@ -115,8 +115,14 @@ paper modules (verification, a batch over many files, a noncomputable/strata swe
    claim it as a bean (type task, parent your epic) that names your session, the
    exact command, an **ETA**, and a **failure deadline** ("if this note is not
    updated by T, the claim has failed; take it over"). Then run
-   `scripts/lean-direct-cone.sh --all -k -j<cores>` on main, publish the oleans to a
-   cache branch, record the branch on the bean, and close it.
+   `scripts/lean-direct-cone.sh --all -k -j<cores>` on main, publish the oleans with
+   `scripts/lean-publish-refresh-oleans.sh` (the inverse of
+   `scripts/lean-restore-refresh-oleans.sh`; it stages the parts under GitHub's 2 GB
+   push limit, then moves the refresh branch in one step), record the branch on the
+   bean, and close it. In a cloud session a background command stops after 2 hours,
+   and a detached one about 10 minutes after the thread goes quiet: run the build in
+   2-hour pieces (each resumes where the last stopped), publish after each piece,
+   and move the bean's ETA when the rate changes.
 4. Check for such a claim first: if another agent holds a live one, wait for its
    ETA instead of starting a second build.
 5. Break the dependent work into small pieces (one file, or a few, per commit and
