@@ -32,6 +32,12 @@ instance**: that specific Kleinian groups for `m203` and `4₁` share a subgroup
 used here), and that `M_V` has a fundamental domain is Poincaré's polyhedron theorem, as for
 `4₁`. The class asks for exactly the group-theoretic data the volume argument consumes.
 
+**The sign twist.** The common subgroup is common only in `PSL(2, ℂ)`. With Riley's lift
+`Γ₀ ≤ rileyGroup₄₁` of `π₁(N)` and the explicit normalizing element `τ` (exact data in the
+thread note), `τ² = −w` with `w ∈ Γ₀`, so `⟨Γ₀, τ⟩ ∋ −1` has no fundamental domain. The lift of
+`π₁(M_V)` contains instead a sign twist `Γ₀'` of `Γ₀`; the class therefore asks for `Γ₀ ≤ Γ₁`,
+`Γ₀' ≤ ΓV` with the same image in `PSL(2, ℂ)` and `-1 ∉ Γ₀'`.
+
 Archimedean step: T3 quotientVolume_mappingTorusLetter
 
 -- Ref: [thurston1978] Ch. 4 (figure-eight complement), Ch. 6 (volume of covers)
@@ -48,16 +54,19 @@ open QOU.Archimedean.HyperbolicManifoldVolume
 attribute [local instance] mobiusAction
 
 /-- **Named hypothesis (no instance): `ΓV` is a holonomy group of the letter mapping torus
-`M_V = m203`, with a fundamental domain, sharing with Riley's `4₁` group a subgroup `Γ₀` of
-index `4` in `rileyGroup₄₁` and index `2` in `ΓV`** (the covers `N → S³ ∖ 4₁`, degree `4`, and
-`N → M_V`, degree `2`), given by right-coset representatives. -/
+`M_V = m203`, with a fundamental domain, sharing with Riley's `4₁` group, up to sign, a
+subgroup: `Γ₀` of index `4` in `rileyGroup₄₁` and its sign twist `Γ₀'` of index `2` in `ΓV`**
+(the covers `N → S³ ∖ 4₁`, degree `4`, and `N → M_V`, degree `2`), given by right-coset
+representatives. -/
 class MappingTorusLetterCover (ΓV : Subgroup SL2C) : Prop where
   countable : Countable ΓV
-  cover : ∃ (Γ₀ : Subgroup SL2C) (D : Set (Fin 3 → ℝ))
-    (_ : IsFundamentalDomain ΓV D hypVolume) (_ : Γ₀ ≤ rileyGroup₄₁) (_ : Γ₀ ≤ ΓV)
+  cover : ∃ (Γ₀ Γ₀' : Subgroup SL2C) (D : Set (Fin 3 → ℝ))
+    (_ : IsFundamentalDomain ΓV D hypVolume) (_ : Γ₀ ≤ rileyGroup₄₁) (_ : Γ₀' ≤ ΓV)
+    (_ : ∀ g ∈ Γ₀', g ∈ Γ₀ ∨ -g ∈ Γ₀) (_ : ∀ g ∈ Γ₀, g ∈ Γ₀' ∨ -g ∈ Γ₀')
+    (_ : (-1 : SL2C) ∉ Γ₀')
     (g₁ : Fin 4 → rileyGroup₄₁) (g₂ : Fin 2 → ΓV),
     (∀ γ : rileyGroup₄₁, ∃! i, (γ : SL2C) * ((g₁ i : SL2C))⁻¹ ∈ Γ₀) ∧
-    (∀ γ : ΓV, ∃! i, (γ : SL2C) * ((g₂ i : SL2C))⁻¹ ∈ Γ₀)
+    (∀ γ : ΓV, ∃! i, (γ : SL2C) * ((g₂ i : SL2C))⁻¹ ∈ Γ₀')
 
 /-- **`Vol(M_V) = 2 · Vol(4₁)`, conditional on the named cover data and the named
 fundamental domain of `4₁`.** -/
@@ -65,8 +74,9 @@ theorem quotientVolume_mappingTorusLetter (ΓV : Subgroup SL2C)
     [hF : FigureEightFundamentalDomain] [hC : MappingTorusLetterCover ΓV] :
     quotientVolume ΓV = 2 * ENNReal.ofReal QOU.Knot.FigureEightVolume.VOL_4_1 := by
   haveI := hC.countable
-  obtain ⟨Γ₀, D, hD, h₁, h₂, g₁, g₂, hc₁, hc₂⟩ := hC.cover
+  obtain ⟨Γ₀, Γ₀', D, hD, h₁, h₂, hpm', hpm, hneg, g₁, g₂, hc₁, hc₂⟩ := hC.cover
   rw [← quotientVolume_figureEight]
-  exact quotientVolume_ratio_of_common_subgroup h₁ h₂ hF.isFundamentalDomain hD g₁ hc₁ g₂ hc₂
+  exact quotientVolume_ratio_of_common_subgroup h₁ h₂ hpm' hpm hneg hF.isFundamentalDomain hD
+    g₁ hc₁ g₂ hc₂
 
 end QOU.Archimedean.KnotComplementVolume

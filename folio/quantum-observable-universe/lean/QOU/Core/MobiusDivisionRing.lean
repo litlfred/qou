@@ -154,6 +154,19 @@ theorem mob_diagonal {c c' : D} (h₁ : c * c' = 1) (h₂ : c' * c = 1) (w : D) 
     simpa using this
   simp [mob, num, den, diagonal, hinv]
 
+/-- `Ring.inverse` commutes with negation. -/
+theorem ring_inverse_neg (x : D) : Ring.inverse (-x) = -Ring.inverse x := by
+  by_cases hx : IsUnit x
+  · obtain ⟨u, rfl⟩ := hx
+    rw [← Units.val_neg, Ring.inverse_unit, Ring.inverse_unit, ← Units.val_neg, inv_neg']
+  · have hn : ¬ IsUnit (-x) := fun h => hx (by simpa using h.neg)
+    rw [Ring.inverse_non_unit _ hn, Ring.inverse_non_unit _ hx, neg_zero]
+
+/-- **`-g` and `g` give the same linear fractional map.** -/
+theorem mob_neg (g : Matrix (Fin 2) (Fin 2) D) (w : D) : mob (-g) w = mob g w := by
+  simp only [mob, num, den, Matrix.neg_apply, neg_mul, ← neg_add, ring_inverse_neg,
+    mul_neg, neg_neg]
+
 end Ring
 
 /-! ## Bruhat decomposition over a commutative ring -/
