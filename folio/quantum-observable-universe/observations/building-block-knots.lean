@@ -1,5 +1,7 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 
@@ -161,13 +163,8 @@ theorem unknot_amphichiral (q : ℝ) :
 -- Derived masses from the CODATA substrate parameter q₀
 -- ═══════════════════════════════════════════════════════════════════
 
-/-- The CODATA substrate parameter q₀ ≈ 1.1097, the unique root q > 1
-    of `(1 - q⁻¹)² = Vol(4₁)/(m_μ/m_e)`.
-    See `QOU.Experimental.LocalAetherQ`. -/
-noncomputable def q₀ : ℝ := 1.10998
-
-/-- q₀ > 1. -/
-theorem q₀_gt_one : (1 : ℝ) < q₀ := by unfold q₀; norm_num
+/- No decimal `q₀` here. The former `def q₀ : ℝ := 1.10998` and the lemmas that evaluated
+   at it are retired (owner card 2026-12-11, "Restate symbolic, retire windows"); copies in fsh-guts `retired-lean/q0-decimal-literals-2026-12-11/`. Everything below is symbolic in `q`. -/
 
 /-- The crossing energy at substrate parameter q:
     E_×(q) = (1/2)(q - q⁻¹). -/
@@ -196,71 +193,24 @@ noncomputable def muon_mass (q : ℝ) (μ₀ : ℝ) : ℝ :=
 noncomputable def muon_electron_ratio (q : ℝ) : ℝ :=
   vol_figure_eight / (hbarQ q) ^ 2
 
-/-- At the CODATA substrate parameter q₀, the muon-electron mass
-    ratio matches the experimental value 206.768 to within 0.00448.
+/-- The muon-electron ratio inverts the mass relation: `(m_μ/m_e)(q) · ℏ_q² = Vol(4₁)`
+    for `q ≠ 0, 1`. Symbolic in `q`. Its comparison with the measured `206.768`, and the
+    lemma that the old docstring's `0.001` agreement was false at the decimal `q₀`, are
+    prose now (owner card 2026-12-11, "Restate symbolic, retire windows"; copies in fsh-guts `retired-lean/q0-decimal-literals-2026-12-11/`). -/
+-- Ref: [leitner2026] Ch. 7
+theorem muon_electron_ratio_mul_hbar_sq (q : ℝ) (hq0 : q ≠ 0) (hq1 : q ≠ 1) :
+    muon_electron_ratio q * hbarQ q ^ 2 = vol_figure_eight := by
+  unfold muon_electron_ratio hbarQ
+  have h : 1 - q⁻¹ ≠ 0 := by
+    intro h; apply hq1; field_simp at h; linarith
+  exact div_mul_cancel₀ _ (pow_ne_zero 2 h)
 
-    **Corrected 2026-08-30 (bean `qou-2u39`).**  This docstring claimed
-    "to within 0.001" over a theorem proving only `< 1`.  Both numbers were
-    wrong in opposite directions: the true deviation is `0.0044746`, so
-    `0.001` is FALSE — `¬ (|… − 206.768| < 0.001)` is itself provable here —
-    while `< 1` was 224× looser than what holds.  The bound below is now the
-    measured one, and the prose states exactly what the Lean carries.
-
-    The tightening cost nothing: the tactic is unchanged.  The arithmetic is
-    rational and exact, so `norm_num` is indifferent to the tolerance.
-
-    **Do NOT read `0.00448` as a framework-vs-experiment result.**  Measured at
-    50 dps, the deviation is driven almost entirely by the SIX-DIGIT `q₀` literal
-    above, not by the framework and not by the `Vol(4₁)` truncation:
-
-        q₀ = 1.10998            (this file)      dev = 4.76e-3
-        q₀ = 1.1099785827513808 (proton pin)     dev = 4.34e-5
-        q₀ = 1.109978595642739  (muon, CODATA22) dev = 3.0e-7
-
-    and at every one of those, the 15-digit `vol_figure_eight` and the exact
-    `2·Cl₂(π/3)` give the same ratio to 12 printed digits — so the volume literal
-    contributes nothing at all.  A third truncation is in play too: the comparison
-    target `206.768` is itself `2.83e-4` from the CODATA `206.7682830`.
-
-    **And the tight agreement at the muon pin is not evidence either.**  That pin
-    is DEFINED by inverting this very relation (`m_μ/m_e = Vol(4₁)/ℏ_q²`, AGENTS.md
-    §canonical chain), so `3.0e-7` there is the CAL-2 calibration tautology, not an
-    accuracy win — the same thing AGENTS.md forbids reporting as one for `m_μ`.
-
-    What this theorem honestly states is therefore an *arithmetic* fact about the
-    literals in this file, and nothing more. -/
--- Ref: [jones1987] (Jones 1987, Hecke algebra representations of braid groups); CODATA recommended values, 2018 release; [leitner2026] Ch. 7
-theorem muon_electron_ratio_from_substrate :
-    |muon_electron_ratio q₀ - 206.768| < 0.00448 := by
-  -- muon_electron_ratio q₀ = vol_figure_eight / (hbarQ q₀)²
-  -- = 2.02988321281930 / (1 - 1/1.10998)² = 206.763525398207…
-  -- Clearing denominators yields rational arithmetic that norm_num resolves.
-  simp only [muon_electron_ratio, vol_figure_eight, hbarQ, q₀, abs_lt]
-  constructor <;> norm_num
-
-/-- **The previously-claimed bound is false**, recorded so the correction cannot
-    silently regress.
-
-    The docstring above once asserted agreement "to within 0.001".  The ratio sits
-    `0.0044746` BELOW `206.768`, so that claim fails on the lower side — which is
-    why the proof takes the `left` disjunct.  Writing it with `right` leaves a bare
-    `False` goal and reads like the claim being true. -/
-theorem muon_electron_ratio_not_within_thousandth :
-    ¬ (|muon_electron_ratio q₀ - 206.768| < 0.001) := by
-  simp only [muon_electron_ratio, vol_figure_eight, hbarQ, q₀, abs_lt, not_and_or]
-  left
-  norm_num
-
-/-- The crossing energy at q₀: E_×(q₀) ≈ 0.1045. -/
+/-- The crossing energy in closed form: `E_×(q) = (q² − 1)/(2q)` for `q ≠ 0`. Its value
+    near `0.1045` at the substrate is prose. -/
 -- Ref: [leitner2026] Ch. 7, §Building block knots
-theorem crossing_energy_at_substrate :
-    |crossing_energy q₀ - 0.1045| < 0.001 := by
-  -- crossing_energy q₀ = (1/2) * (1.10998 - 1.10998⁻¹)
-  -- = (1/2) * (55499/50000 - 50000/55499)
-  -- = (55499² - 50000²) / (2 × 50000 × 55499)
-  -- = 580139001 / 5549900000 ≈ 0.10453
-  -- |0.10453 - 0.1045| = 0.00003 < 0.001  ✓
-  simp only [crossing_energy, q₀, abs_lt]
-  constructor <;> norm_num
+theorem crossing_energy_at_substrate (q : ℝ) (hq0 : q ≠ 0) :
+    crossing_energy q = (q ^ 2 - 1) / (2 * q) := by
+  unfold crossing_energy
+  field_simp
 
 end QOU.Archimedean.BuildingBlockKnots
