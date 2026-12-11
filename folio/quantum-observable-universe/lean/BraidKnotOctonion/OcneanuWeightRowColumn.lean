@@ -14,7 +14,8 @@ Wenzl lattice `z = z_r` this weight is Wenzl's level-`r` weight. This file evalu
 the two shapes the cable symmetriser and antisymmetriser see, the one-row diagram `(k)` and its
 transpose `(1^k)`. Preregistered in `docs/audits/2026-12-07-markov-row-weight-prereg.md`.
 
-Notation: `[j] = levelBracket j (q²) = Σ_{i<j} q^{2i}`, `[k]! = Π_{h<k} [h+1]`, `h = q − q⁻¹`.
+Notation: `[j] = levelBracket j (q²) = Σ_{i<j} q^{2i}`, `[k]! = Π_{h<k} [h+1]`, `h = q − qi`
+(`qi = q⁻¹` over a field).
 
 * `ocneanuWeight_row` (T1): `[k]! · w_{(k)}(q, z) = Π_{j<k} (1 + z q [j])`.
 * `ocneanuWeight_col` (T2): `[k]! · w_{(1^k)}(q, z) = Π_{j<k} (1 + (h − z) q [j])`.
@@ -28,8 +29,10 @@ The statements are multiplied out (`[k]! · w = …`), so no division by a `q`-f
 
 ## Base ring (§7c)
 
-Generic `[Field K]`, every `z : K`; no ordering, nothing archimedean, no measured value. The only
-hypothesis is `(q²)^{h} ≠ 1` for `1 ≤ h ≤ k`, which keeps the hook product a unit.
+`ocneanuWeight_row` and `ocneanuWeight_col` are over any `[CommRing K]` (`q · qi = 1` for the column);
+`wenzlWeight_row` stays over a field until `wenzlZ` has a ring form. Every `z : K`; no ordering,
+nothing archimedean, no measured value. The only other hypothesis is that `(q²)^{h} − 1` is a
+unit for `1 ≤ h ≤ k` (`≠ 0` over a field), which keeps the hook product a unit.
 
 -- Ref: [jones1987] V. F. R. Jones, Ann. of Math. 126 (1987) 335–388, §5.
 -- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457
