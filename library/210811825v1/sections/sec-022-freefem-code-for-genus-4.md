@@ -10,7 +10,7 @@ source_sha256: 1c2a4b317d6239c5
 toc_source: outline
 doc_brief: "Properties of Eigenvalues on Riemann Surfaces with Large Symmetry Groups — 26 sections: Front matter; Introduction; Background"
 ---
-> Re-extracted 2026-12-07 from the PDF text layer (pdftotext -layout), replacing an OCR pass that garbled the group presentation and Table E.1. Page snapshots: `../snapshots/page-144.png` … `page-150.png`. Structured extract: `../appendix-e-bring.json`. The FreeFEM code listing keeps pdftotext's letter spacing.
+> Re-extracted 2026-12-07 from the PDF text layer (pdftotext -layout), replacing an OCR pass that garbled the group presentation and Table E.1. Page snapshots: `../ocr/page-144.png` … `page-150.png`. Structured extract: `../ocr/appendix-e-bring.json`. The FreeFEM code listing keeps pdftotext's letter spacing.
 
 Appendix E
 

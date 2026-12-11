@@ -4,7 +4,7 @@ Fix a level $n \in \mathbb{N}$ in the brane tower, with associated
 :refterm[descent]{#descent}-graded jet algebra $A_n = A_{n-1} \otimes \Omega^1(A_{n-1})$
 ([direct-limit algebra construction](#def:direct-limit-algebra)). The
 Białynicki-Birula stratification of $\mathrm{Spec}(A_n)$ under the
-$\mathbb{C}^\times$-action induced by the :refterm[descent]{#descent} involution
+$\mathbb{C}^\times$-action induced by the :refterm[descent projection]{#descent-involution}
 $\hat\tau$ \cite{bialynicki1973} produces a filtration
 
 $$

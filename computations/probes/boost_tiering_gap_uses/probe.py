@@ -4,9 +4,11 @@ q0 = proton pin recorded in computations/probes/edge_share_final_attempt/final-a
 Measured/literature numbers (F_req, errors, fractions) are comparison columns only."""
 import json, itertools
 from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 import mpmath as mp
 set_compute_dps(50)
-q = mp.mpf("1.109978582751380807591669095610768879874")
+from qou_substrate.constants import Q_MP  # noqa: E402  (proton pin, full precision)
+q = Q_MP
 eta = mp.log(q); h = q - 1/q; o = mp.tanh(eta); zD = q**3/(q**2 + 1)
 F_REQ = mp.mpf("0.824946708")
 U = mp.mpf("0.00852")       # corpus ladder step u = b*hbar_q^2 (qbeta_ck_truncation_order_analysis)
@@ -66,7 +68,7 @@ out["U3"] = {"kappa=q-1": mp.nstr(kap, 8), "premise=(q-1)/2": mp.nstr(kap/2, 8),
              "tanh(eta/2)*(q+1)/2": mp.nstr(mp.tanh(eta/2)*(q+1)/2, 8),
              "second_order/premise": mp.nstr(second/(kap/2), 5),
              "tanh_form/premise": mp.nstr(mp.tanh(eta/2)*(q+1)/2/(kap/2), 8),
-             "PW_fractions": [0.50, 0.38, 0.34, 1.06]}
+             "PW_fractions": ["0.50", "0.38", "0.34", "1.06"]}
 # ---- U4 ----
 params = {"u": U, "h": h, "q-1": q - 1, "ln q": eta}
 tgt = mp.mpf("0.0611")
@@ -84,7 +86,7 @@ for band, e in need.items():
 out["U4"] = {"family_x^k_vs_6.11pct": fam, "within_25pct": within, "of": len(fam),
              "chance_level_expected_hits": "about 0.5 per parameter x 12 = see within/of",
              "rungs_needed_from_6.11pct_to_required_binding": rungs}
-print(json.dumps(out, indent=1))
-json.dump({"schema": "witness/v1", "producer": "computations/probes/boost_tiering_gap_uses/probe.py", "audit_only": True,
+print(json.dumps(out, indent=1, default=_mpfj))
+_awj("boost-tiering.witness.json", {"schema": "witness/v1", "producer": "computations/probes/boost_tiering_gap_uses/probe.py", "audit_only": True,
            "free_parameters": 0, "q0Anchor": "proton", "reads_measured_values": "F_req, production binding error, required-binding column only",
-           "result": out}, open("boost-tiering.witness.json", "w"), indent=1)
+           "result": out}, indent=1)

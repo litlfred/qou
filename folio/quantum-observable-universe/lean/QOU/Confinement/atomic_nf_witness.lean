@@ -6,7 +6,7 @@ import Mathlib.Tactic
 # QOU.ParticleInteractions.atomic_nf_witness
 
 **Canonical declaration** for content block
-[`prop:atomic-nf-witness`](../../../nuclear-interactions/atomic-nf-witness.md):
+[`rem:atomic-nf-witness`](../../../nuclear-interactions/atomic-nf-witness.md):
 *Atomic braid normal form witness*.
 
 ## 2026-09-03 — a five-way conjunction carried as one field
@@ -76,7 +76,7 @@ namespace QOU.ParticleInteractions
 
 variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- **The claim of `prop:atomic-nf-witness`**, as a proposition over
+/-- **The claim of `rem:atomic-nf-witness`**, as a proposition over
 caller-supplied data — sub-claims 1–4 of the `.md`:
 
 1. `π*` globally minimises the nucleon-ordering cost `Φ₁`;

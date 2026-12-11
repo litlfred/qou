@@ -5,6 +5,7 @@ export default proposition({
   title: "Bar-invariant p-n interface averagings",
   cites: ["jones1987", "wenzl1988"],
   uses: [],
+  proofs: ["prf:pn-averaging-uniqueness"],
   defines: [],
   tags: ["normalization", "frobenius", "no-fitting", "uniqueness"],
   lean: { ref: "qou:QOU.BraidKnot.pn_averaging_unique" },

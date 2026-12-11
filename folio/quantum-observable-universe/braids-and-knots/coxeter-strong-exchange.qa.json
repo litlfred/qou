@@ -1661,8 +1661,28 @@
         "reviewed_at": "2026-08-15T21:15:41.696Z",
         "reviewed_sha": "0dd491577c9b9461f7ef4574271d009a5b5126e5"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "019ef1ae8dc8",
+          "ts": "01584d2f764c",
+          "lean": "bd8a5af0c9e0",
+          "lean_statement": "851754aefec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:30.879Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "QOU.Machinery.CoxeterParabolic.strong_exchange (lean/HeckeTemperleyLieb/CoxeterReflectionCocycle.lean:467): for any word ω : List B and t with cs.IsRightInversion (π ω) t (= t a reflection and ℓ(π ω · t) < ℓ(π ω)), ∃ j < ω.length, π ω * t = π (ω.eraseIdx j). Same hypotheses (no reducedness), same conclusion as the narrative. Proof via eta_eq_one_of_isRightInversion and exists_eraseIdx_of_eta_eq_one (reflection cocycle, eta_mul, eta_isReflection_self) matching the prf: Steps 1-3; file sorry-free, no axioms or classes.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      }
     ]
   },
-  "updated_at": "2026-08-15T21:15:41.696Z",
+  "updated_at": "2026-12-07T23:52:30.879Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

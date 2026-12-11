@@ -43,6 +43,7 @@ export default chapter({
         "q-local-system-remark",
         "q-flat-connection",
         "q-flat-connection-remark",
+        "bring-factorization-homology-s5-action",
       ],
     }),
 

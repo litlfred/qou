@@ -1,12 +1,12 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-05T09:12:07.958045+00:00",
-  "commitSha": "268997fab5027dbc4699592dd19699faadbf6b44",
+  "computedAt": "2026-12-07T21:08:38.519305+00:00",
+  "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
   "assertions": [
     {
       "name": "m_p_matches_codata_within_1ppm",
-      "computed": "0.00000285178752112888585127099425415549419704629813279175715970824",
+      "computed": "0.00000285178752112888585127099425415549419704629813279175715970843",
       "expected": "0.0",
       "passed": true,
       "tolerance": "1.00000000000000000000000000000000000000000000000000000000000",
@@ -15,12 +15,12 @@
     },
     {
       "name": "m_n_matches_codata_within_10ppb",
-      "computed": "176688.726010025819181784872965440159691241161076789870225325",
+      "computed": "18352.1832901210962869565097130156759391248939822223164936160",
       "expected": "0.0",
       "passed": false,
       "tolerance": "10.0000000000000000000000000000000000000000000000000000000000",
       "unit": "ppb",
-      "source": "m_n via the scored D1 = A Q_β (n→p+e+ν̄) against CODATA m_n at 10 ppb. It FAILS: +177 ppm, because the scored Q_β is +21.2 % (conditional on C1–C3). Kept failing on purpose: the tolerance is the target, not a bound sized to the miss. Before 2026-11-21 it also failed (+501 ppb) on the retired mixed base."
+      "source": "m_n via the scored D1 = A Q_β (n→p+e+ν̄) against CODATA m_n at 10 ppb. It FAILS: −18.4 ppm, because the scored Q_β is −2.20 % (covariant unit m_e·[2]²/m_rw·tower, owner rulings 2026-12-07; conditional on C1–C3). Kept failing on purpose: the tolerance is the target, not a bound sized to the miss. Before 2026-11-21 it also failed (+501 ppb) on the retired mixed base."
     },
     {
       "name": "borromean_v3_e3_plus_e21_equals_full_trace",
@@ -42,11 +42,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 307,
+  "durationMs": 4,
   "computation": "m-p-substrate-identity-50dps",
   "scriptFile": "m_p_substrate_identity_50dps.py",
-  "scriptHash": "9c1dc9e755d3",
-  "scriptCommitSha": "3ae35348fe79327877325592c8aef649feb134e1",
+  "scriptHash": "37d5192ac2ff",
+  "scriptCommitSha": "23789e92db428dacf2968aed88e2dd190c3b919c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -62,7 +62,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "ec613d8db16cfd3d"
+    "pyhecke_native_build": "40f22203f532b1f1"
   },
   "invocation": {
     "argv": [
@@ -89,17 +89,17 @@
     },
     "predictions": {
       "m_p_MeV": "938.27208942732424736394",
-      "m_n_MeV": "939.7314325574056509614698",
-      "M_N_MeV": "939.0017609923649491627049",
-      "Q_beta_MeV": "0.9483441793914035975298278",
-      "Delta_m_pn_MeV": "1.459343130081403597529828"
+      "m_n_MeV": "939.5481788631634971547335",
+      "M_N_MeV": "938.9101341452438722593367",
+      "Q_beta_MeV": "0.7650904851492497907934503",
+      "Delta_m_pn_MeV": "1.27608943583924979079345"
     },
     "predictions_pathC": {
-      "m_n_MeV": "939.7314325574056509614698",
-      "m_n_residual_ppm": "176.68872601",
-      "Delta_m_pn_MeV": "1.459343130081403597529828",
-      "Delta_m_pn_ppb": "128358808.58001752",
-      "Q_beta_N3_MeV": "0.9483441793914035975298278",
+      "m_n_MeV": "939.5481788631634971547335",
+      "m_n_residual_ppm": "-18.3521832901",
+      "Delta_m_pn_MeV": "1.27608943583924979079345",
+      "Delta_m_pn_ppb": "-13332282.322935043",
+      "Q_beta_N3_MeV": "0.7650904851492497907934503",
       "derivation": "m_n = m_p + Q_β(scored D1 = A, |eps_flavour(V^3)|*E0, C1-C3 conditional) + m_e"
     },
     "neutron_diagnostics": {
@@ -118,11 +118,11 @@
       "m_p_codata_MeV": "938.27208943",
       "m_p_residual_ppm": "-2.85178752113e-6",
       "m_n_codata_MeV": "939.56542194",
-      "m_n_residual_ppm": "176.68872601",
+      "m_n_residual_ppm": "-18.3521832901",
       "M_N_codata_MeV": "938.918755685",
-      "M_N_residual_ppm": "88.4052074393",
+      "M_N_residual_ppm": "-9.1824129659",
       "Q_beta_codata_MeV": "0.78233355931",
-      "Q_beta_residual_ppm": "212199.282654"
+      "Q_beta_residual_ppm": "-22040.5656328"
     },
     "lean_uniqueness_ref": {
       "proton": "qou:QOU.BraidKnot.PeriodicTableUniqueness.h_uniqueness_closed",
@@ -147,7 +147,7 @@
       "scored_insertion": "covariant all-pairs (owner 2026-11-20 16:44): connected part 0 on V³; *_derived_* = adjacent (option 1), labelled",
       "M_p_QED_conn_scored_MeV": "0.0",
       "Delta_m_QED_conn_scored_MeV": "0.0",
-      "Q_beta_two_term_derived_adjacent_MeV": "0.9482169550904396953951243",
+      "Q_beta_two_term_derived_adjacent_MeV": "0.7649632608482858886587468",
       "q_two_term_borromean_scored": "1.1099785827513808075916690956107688798744991218736",
       "M_p_QED_conn_derived_MeV": "0.0000901242572668167005355174",
       "Delta_m_QED_conn_derived_MeV": "-0.0001272243009639021347035417",
@@ -155,16 +155,16 @@
       "M_p_QED_conn_Kp_MeV": "0.0002442810826723042242804662",
       "Delta_m_QED_conn_MeV": "-0.0003316960446051788476748025",
       "Delta_m_QED_conn_KnKp_MeV": "-0.000344840456101401187346409",
-      "Q_beta_two_term_plain_MeV": "0.948012483346798418682153",
-      "Q_beta_two_term_MeV": "0.9483441793914035975298278",
-      "Q_beta_two_term_residual_ppm": "212199.282654",
-      "m_n_two_term_MeV": "939.7314325574056509614698",
-      "m_n_two_term_derived_adjacent_MeV": "939.7313053331046870593351",
+      "Q_beta_two_term_plain_MeV": "0.7647587891046446119457755",
+      "Q_beta_two_term_MeV": "0.7650904851492497907934503",
+      "Q_beta_two_term_residual_ppm": "-22040.5656328",
+      "m_n_two_term_MeV": "939.5481788631634971547335",
+      "m_n_two_term_derived_adjacent_MeV": "939.5480516388625332525987",
       "q_two_term_borromean_derived": "1.1099785878291231819349164390040016027877615118272",
       "dq_two_term_derived_vs_muon_ppb": "-7.0394293146",
       "mup_tension_two_term_derived_ppb": "128.01454681",
       "mup_tension_two_term_derived_sigma": "5.75420608795",
-      "m_n_two_term_residual_ppb": "176688.72601",
+      "m_n_two_term_residual_ppb": "-18352.1832901",
       "q_two_term_borromean_plain": "1.1099785951508859990875652035986826212141034805412",
       "q_two_term_borromean_k_weighted": "1.1099785965145670927758217612084780842969279530571",
       "dq_two_term_plain_vs_muon_ppb": "-0.443119398451",

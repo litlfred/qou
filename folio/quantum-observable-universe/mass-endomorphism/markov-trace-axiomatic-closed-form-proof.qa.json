@@ -281,6 +281,23 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: first-person to impersonal voice only. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: (S↔P column of prop:markov-trace-axiomatic-closed-form row) Lean (sibling; ref resolves there) proves only the three coefficient polynomials A,B,C in h (checked: sympy agrees). No trace, no z, no uniqueness, no denominator; the docstring still says `z = 1/(q^{1/2}+q^{-1/2})` (convention C) against the statement's D; `heckePowerA_degree_increasing` is a placeholder (∃ p, natDegree p = k−1, witnessed by X^(k−1)). Algebra checked (sympy): closed form, denominator q⁷(q²+1)², value 1.884319467254975 at q₀, 1836.15267/that = 974.438. Proof Step 3 has a false step (\"Markov axiom to α = σ₂σ₁ ∈ H₃ gives tr(σ₂σ₁σ₂) = z·tr(σ₂σ₁)\" — σ₂ is not the new generator; the \"Hecke-quadratic identity σ₁σ₂σ₁ − σ₂σ₁σ₂ = 0\" is the braid relation) though the final h z² + z is right. Statement carries the empirical anchor ρ_p^CODATA = (m_p/m_e)/ | tr | ≈ 974.44 and a seminormal 14-digit comparison; the proof also carries the CODATA ratio"
+      },
+      {
+        "field_hash": {
+          "md": "1fbb21c54383",
+          "ts": "d6e0e34f6f9d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:15:25.000Z",
+        "reviewed_sha": "ee7a9443e8bd8952fbd2a2537c9dc06c7821f1df",
+        "evidence": "Objection no longer applies: Step 3 now derives tr(σ1σ2σ1) = hz^2+z by cyclicity (σ1σ2σ1 -> σ2σ1^2), the Hecke quadratic, and the Markov axiom with α = σ1 ∈ H_2 (σ2 is the new generator); the braid relation is noted as not needed. Step 5 proves the reduced denominator q^7(q^2+1)^2 by q-adic orders and N(±i) ≠ 0 (checked: a_k(2i) = k i^{k-1}). An opening paragraph now states the reduction-to-basis idea, and the closing paragraph explains why the axioms force the value. No measured value in the proof; the CODATA comparison lives in the interpretation block."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1189,7 +1206,7 @@
           "in_degree": 0,
           "cone_size": 158,
           "depth": 33,
-          "pagerank": 0.000076,
+          "pagerank": 7.6e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1590,6 +1607,23 @@
         "severity": "minor",
         "evidence": "\"This contradicts naive expectations.\" Step 3, immediately after applying the Markov axiom to alpha = sigma_2 sigma_1. The sentence narrates a reader reaction without saying what the expectation was or why it fails, and it is standing in for the actual mathematical point: the Markov axiom requires alpha in H_n, and sigma_2 sigma_1 is not in H_2, so the axiom simply does not apply to that word.",
         "notes": "STRUCTURAL (the replacement must state the H_n membership condition, which is a mathematical addition, not a deletion), not edited. Proposed: \"The Markov axiom does not apply here: it requires alpha in H_2, and sigma_2 sigma_1 is not. The correct derivation uses cyclicity ...\""
+      },
+      {
+        "field_hash": {
+          "md": "1fbb21c54383",
+          "ts": "d6e0e34f6f9d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:15:25.000Z",
+        "reviewed_sha": "ee7a9443e8bd8952fbd2a2537c9dc06c7821f1df",
+        "evidence": "'This contradicts naive expectations' is gone; the Markov step names the correct α = σ1 ∈ H_2."
       }
     ],
     "trap-thesis-restatement": [
@@ -1696,6 +1730,23 @@
         "severity": "major",
         "evidence": "\"The minor discrepancy reflects floating-point roundoff in the seminormal eigenvalue route.\" The discrepancy is between 1.63315357 (axiomatic) and 1.6334 (char_fast), i.e. 1.5e-4 relative - about twelve orders of magnitude above float64 roundoff, which is ~1e-16. Attributing it to roundoff is an unqualified explanation that the numbers refute; something in the two routes genuinely differs. The neighbouring claims are fine as stated: \"matches to 4 significant digits\" is right (1.633), and the parent block's \"better than 0.1%\" is right (0.0153%).",
         "notes": "STRUCTURAL / math-adjacent, not edited. Proposed: \"The two routes differ by 1.5e-4 relative, far above float64 roundoff; the source of the difference is not yet identified.\" Two further items flagged: (1) The numerical anchor tr_M(sigma_1^7 sigma_2^4)(q_0) = 1.63315357 is the CONVENTION-C value - see the detailed derivation recorded on the parent block markov-trace-axiomatic-closed-form.md, which declares convention D. Under D the same recurrence gives 1.88431946725497, and rho_p becomes 974.44 rather than the 1124.3 printed here. (2) Step 3's phrase \"the Hecke-quadratic identity sigma_1 sigma_2 sigma_1 - sigma_2 sigma_1 sigma_2 = 0\" mislabels the braid relation as the Hecke quadratic; the block names the braid relation correctly one sentence earlier. VERIFIED AND CORRECT so a later pass need not re-check: the Step-1 recurrence derivation, the Step-2 expansion, and the Step-3 value tr_M(sigma_1 sigma_2 sigma_1) = h z^2 + z were each re-derived independently."
+      },
+      {
+        "field_hash": {
+          "md": "1fbb21c54383",
+          "ts": "d6e0e34f6f9d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:15:25.000Z",
+        "reviewed_sha": "ee7a9443e8bd8952fbd2a2537c9dc06c7821f1df",
+        "evidence": "Roundoff sentence gone; 'fully axiomatic' replaced by a plain list of what the argument uses."
       }
     ],
     "trap-nonspeakable": [

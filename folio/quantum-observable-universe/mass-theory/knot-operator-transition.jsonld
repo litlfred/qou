@@ -12,18 +12,23 @@
   ],
   "label": "prop:knot-operator-transition",
   "kind": "proposition",
-  "title": "Nucleon-addition operators: Hopf link at $A{=}3$, trefoil at $A{=}4$",
+  "title": "Nucleon-addition operators: unknot at $A{=}3$, Hopf link at $A{=}4$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-per-nucleon-channel-decomposition",
     "papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary",
-    "papers/quantum-observable-universe/blocks/def-atomic-braid"
+    "papers/quantum-observable-universe/blocks/def-atomic-braid",
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-knot-operator-transition"
   ],
   "tags": [
     "knot-operator",
     "hopf-link",
-    "trefoil",
+    "unknot",
     "nucleon-addition",
-    "topology-transition"
+    "topology-transition",
+    "dominant-normal-form"
   ],
   "leanRef": "qou:QOU.BraidsAndKnots.knot_operator_transition",
   "text": "knot-operator-transition.md",

@@ -13,6 +13,9 @@
   "label": "prop:qbeta-c8-c10-silver-rationals",
   "kind": "proposition",
   "title": "$\\mathfrak{Q}_\\beta$ closed-form values of $c_8, c_9, c_{10}$ at the silver ratio $q = 1 + \\sqrt{2}$",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-qbeta-c8-c10-silver-rationals"
+  ],
   "tags": [
     "qbeta",
     "c-k",
@@ -22,7 +25,7 @@
     "closed-form",
     "lean"
   ],
-  "leanRef": "qou:QOU.QBeta.qbeta_c10_at_silver",
+  "leanRef": "qou:QOU.MassTheory.Backing.QBetaC8C10SilverRationals.qbeta_c8_c10_silver_rationals",
   "text": "qbeta-c8-c10-silver-rationals.md",
   "leanSource": "qbeta-c8-c10-silver-rationals.lean",
   "provenance": "authored"

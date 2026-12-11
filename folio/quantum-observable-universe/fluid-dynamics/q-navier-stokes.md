@@ -26,7 +26,7 @@ where:
 - $p \in A$ is the pressure,
 - $\nabla_q$ is the [q-connection](#def:categorical-q-connection),
 - $\mu \colon A \otimes A \to A$ is the multiplication on $A$,
-- $Q_q = -\tfrac{1}{2}(1-q^{-1})^2 \Delta_q(\rho^{1/2}) \cdot \rho^{-1/2} \in A$ represents the :refterm[quantum pressure]{#quantum-pressure},
+- $Q_q = -\tfrac{1}{2}(1-q^{-1})^2 \Delta_q(\rho^{1/2}) \cdot \rho^{-1/2} \in A$ is the [Madelung quantum potential](#rem:madelung-fluid) (not the thermodynamic :refterm[quantum pressure]{#quantum-pressure}),
 - $\boldsymbol{\sigma}_q = (1-q^{-1})\rho \bigl(d_q v + (d_q v)^\dagger - \tfrac{2}{3}(\delta_q v)\mathrm{id}_A\bigr) \in \Omega^2(A)$ supplies the viscous stress,
 - and the dagger $(-)^\dagger$ signals the [Frobenius pairing](#def:frobenius-pairing).
 

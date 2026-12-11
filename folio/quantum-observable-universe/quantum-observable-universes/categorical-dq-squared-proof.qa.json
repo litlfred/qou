@@ -1140,6 +1140,21 @@
         "reviewed_at": "2026-12-07T14:48:54.000Z",
         "reviewed_sha": "1878495ae1a70464ca6dd47cc0e290f515da64ea",
         "notes": "The statement now claims the proved expansion d_q^2 alpha = (1-q^-1)(q^-1 d beta + (1-q^-1) pi_V d beta), beta = pi_V d alpha, the vanishing cases q = 1 and pi_V d alpha = 0, and, under the reading pi_V = Theta wedge iota_xi, the reduction on xi-invariant horizontal forms; the proof derives each. The closed curvature form and non-vanishing moved to conj:categorical-dq-squared-curvature, which the proof does not use."
+      },
+      {
+        "field_hash": {
+          "md": "3ebb1756eb48",
+          "ts": "883789aadae0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T15:45:16.000Z",
+        "reviewed_sha": "9c4af644b5e92d602daee39c1876d677dd467173",
+        "notes": "Only the reading of pi_V changed: it is now the contact projection by definition (owner ruling 2026-12-07) rather than a case taken in the proof. The expansion, both vanishing cases and the xi-invariant horizontal reduction are derived as before; the curvature form stays in the conjecture."
       }
     ],
     "da-lean-narrative-divergence": [

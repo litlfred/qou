@@ -12,7 +12,7 @@ shifts the indices but leaves the factor $q^n$ on the $B_n$ coefficient. This is
 the standard fact that a $q$-holonomic series has $q$-recursive coefficients; it
 fixes every term from $R$ and the first $d$ terms. (Note that the factor $q^n$ makes the recurrence coefficients $r_j/(q^n - r_0)$ depend explicitly on the index $n$, rather than being constant in $n$.)
 
-For item 2, write $R(q,x) = 1 + (q-1)\,\rho(x) + O((q-1)^2)$.
+For the confluent limit described after the statement, write $R(q,x) = 1 + (q-1)\,\rho(x) + O((q-1)^2)$.
 Then
 
 $$
@@ -23,6 +23,6 @@ and in the confluent limit $q \to 1$ the left side tends to $x\,\partial_x G$
 and the right side to $\rho(x)\,G$, giving the linear differential equation
 $x\,\partial_x \widehat{G} = \rho(x)\,\widehat{G}$. At a fixed $q_0 \neq 1$
 the realised equation $\widehat{G}(q_0 x) = R(q_0, x)\,\widehat{G}(x)$ remains a
-$q_0$-difference equation, as item 2 states. Given the depth-$d$ recurrence, with position-dependent
+$q_0$-difference equation. Given the depth-$d$ recurrence, with position-dependent
 coefficients, the term identity follows; the existence of $R$ for the binding
 $G$ is the conjectural input (carried as a hypothesis). $\qquad\blacksquare$

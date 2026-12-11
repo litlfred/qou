@@ -28,16 +28,20 @@ Restructured per §1a honest dispositions:
 - **Derived sorry-free** (`shell_filling_pauli_bound`): the concrete
   occupancy bound `occupancy n ≤ 2n²`, from the Pauli hypothesis and
   the capacity formula — genuine (if small) algebra, not a projection.
-- **Stated with honest `sorry` + citation** (stated, not yet proved):
+- **Hypotheses, not derived** (claims (i) and (ii) close by projecting
+  class fields, so they are assumed, as the statement says):
   - claim (i) `shell_filling_inner_shells` — inner shells `n < n_val`
-    fill completely (needs the `Φ₁`-monotonicity argument: an inner
-    vacancy reduces `Φ₁` more than any valence electron);
+    fill completely, from the field `inner_shells_maximised` (a
+    derivation needs the `Φ₁`-monotonicity argument: an inner vacancy
+    reduces `Φ₁` more than any valence electron);
   - claim (ii) `shell_filling_hund_rule` — the ground state maximises
-    singly-occupied valence sites (needs the `ee`-crossing `Φ₁`
-    comparison for parallel vs antiparallel trefoil pairs);
-  - claim (iii) `shell_filling_lp_strong_duality` — the optimal LP
-    primal objective equals the dual objective `Z·y₀` (LP strong
-    duality for the electron assignment problem).
+    singly-occupied valence sites, from the fields
+    `ground_singly_eq_max` and `singly_le_max` (a derivation needs the
+    `ee`-crossing `Φ₁` comparison for parallel vs antiparallel trefoil
+    pairs).
+- Claim (iii) `shell_filling_lp_strong_duality` is derived (see below):
+  the optimal LP primal objective equals the dual objective `Z·y₀`
+  (LP strong duality for the electron assignment problem).
 
 ## Claim (iii) now derived (2026-11-20, owner ruling on #8526, bean `qou-9h4t`)
 
@@ -112,7 +116,7 @@ theorem shell_filling_pauli_bound [ctx : ShellFillingRuleContext]
   have h := ctx.occupancy_le_capacity n
   rwa [ctx.capacity_def n] at h
 
-/-- **Claim (i), aufbau — stated, not yet proved.**  Inner shells
+/-- **Claim (i), aufbau — from the hypothesis field `inner_shells_maximised`, not derived.**  Inner shells
     (`n < n_val`) fill completely in the ground state: each additional
     electron in a partly filled inner shell reduces `Φ₁` more than any
     valence electron.  The `Φ₁`-monotonicity argument is not yet
@@ -123,7 +127,7 @@ theorem shell_filling_inner_shells [ctx : ShellFillingRuleContext] :
   intro n hn
   exact le_antisymm (ctx.occupancy_le_capacity n) (ctx.inner_shells_maximised n hn)
 
-/-- **Claim (ii), Hund's rule — stated, not yet proved.**  Within the
+/-- **Claim (ii), Hund's rule — from the hypothesis fields `ground_singly_eq_max` and `singly_le_max`, not derived.**  Within the
     valence shell the ground state maximises the number of singly
     occupied sites: parallel electron trefoils have lower `Φ₁` than
     antiparallel pairs, since the repulsive `ee` crossing (`σ`) is
@@ -197,10 +201,9 @@ theorem shell_filling_lp_strong_duality {Z : ℕ} (P : ElectronAssignmentLP Z) :
     shells fill completely, (ii) Hund's rule (the ground state
     maximises singly-occupied valence sites), (iii) at the optimum of the
     electron-assignment LP `P` the primal objective equals `Z·y₀` for a
-    dual-optimal `y₀` (derived from LP strong duality).  Each conjunct is a real statement over
-    the model data; the unproved ones carry honest `sorry`s in their
-    named sub-theorems (see module docstring), not projected
-    conclusion fields. -/
+    dual-optimal `y₀` (derived from LP strong duality).  Claims (i) and (ii) follow from the
+    hypothesis fields of `ShellFillingRuleContext` (see module docstring),
+    so they hold under those hypotheses; claim (iii) is derived. -/
 -- Ref: [leitner2026] quantum-observable-universe/molecular-construction/shell-filling-rule.md
 theorem shell_filling_rule [ctx : ShellFillingRuleContext]
     (P : ElectronAssignmentLP ctx.Z) :

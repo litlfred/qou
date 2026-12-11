@@ -15,7 +15,7 @@
   "title": "Uniqueness of the decay channel off the boundary variety",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-unstable-atom",
-    "papers/quantum-observable-universe/blocks/prop-mass-coefficient-shadow-price",
+    "papers/quantum-observable-universe/blocks/conj-mass-coefficient-shadow-price",
     "papers/quantum-observable-universe/blocks/def-knot-operator-energy"
   ],
   "tags": [
@@ -24,7 +24,7 @@
     "ilp",
     "phase-boundary"
   ],
-  "leanRef": "qou:BraidKnotOctonion.UnstableAtom.decay_channel",
+  "leanRef": "qou:QOU.BraidKnot.UnstableAtom.decay_channel",
   "text": "unstable-atom-decay-channel.md",
   "leanSource": "unstable-atom-decay-channel.lean",
   "provenance": "authored"

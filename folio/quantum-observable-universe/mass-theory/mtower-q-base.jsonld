@@ -14,13 +14,13 @@
   "kind": "proposition",
   "title": "The $q$-base expansion of $\\mathrm{Li}_2^q$, the radial weights and the convention-D Markov parameter",
   "uses": [
-    "papers/quantum-observable-universe/blocks/cor-quantum-dilogarithm"
+    "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm"
   ],
   "tags": [
     "mass-tower",
     "markov-trace"
   ],
-  "leanRef": "qou:QOU.BraidKnot.QDilogCoeffHasSum.hasSum_coeff",
+  "leanRef": "qou:QOU.Transcendental.MassTheory.Backing.MtowerQBase.mtower_q_base",
   "text": "mtower-q-base.md",
   "provenance": "authored"
 }

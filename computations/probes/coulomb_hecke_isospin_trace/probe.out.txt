@@ -1,0 +1,19 @@
+exact checks: {'C1_total_pair_weight': True, 'C2_q1_uniform': True, 'C3_label_swap_is_reversal': True, 'C4_central_idempotent': True}
+A= 5 split=1.23  U: 1.13461 (-7.76%)  H+: 1.13301 (-7.89%)  H-: 1.1366 (-7.59%)  maxdev(Z+1)=0.14
+A= 7 split=1.64424  U: 1.60505 (-2.38%)  H+: 1.59744 (-2.85%)  H-: 1.61346 (-1.87%)  maxdev(Z+1)=0.161
+A= 9 split=1.85038  U: 2.04301 (10.4%)  H+: 2.03365 (9.9%)  H-: 2.05371 (11.0%)  maxdev(Z+1)=0.173
+A=11 split=2.76404  U: 2.47378 (-10.5%)  H+: 2.46565 (-10.8%)  H-: 2.4848 (-10.1%)  maxdev(Z+1)=0.181
+A=13 split=3.00282  U: 2.93402 (-2.29%)  H+: 2.9305 (-2.41%)  H-: 2.94207 (-2.02%)  maxdev(Z+1)=0.187
+median |err| A>=7: {'U': '6.397', 'H+': '6.375', 'H-': '6.063'}
+relative correction |H+/U - 1| by A: ['0.001412', '0.004739', '0.004583', '0.003286', '0.001197']
+{
+ "C1_total_pair_weight": true,
+ "C2_q1_uniform": true,
+ "C3_label_swap_is_reversal": true,
+ "C4_central_idempotent": true,
+ "C1_q0": true,
+ "C4_q0": true,
+ "H1_nonuniform": true,
+ "H2_Hplus_improves": false,
+ "H3_correction_decreases": false
+}

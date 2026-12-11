@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "90c91b47d08a",
+          "ts": "81cf7d1f74b8",
+          "lean": "3ed8a77b52a4",
+          "lean_statement": "10f7fba551ba"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-endo-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:01:00.965Z",
+        "reviewed_sha": "b01730556f1525975cab76be163ffa1dc99b0218",
+        "notes": "lean.ref repointed from coevaluation_contractionAction_massless (two of the three displayed identities) to new QOU.Variational.pairing_gauge_fluctuation_massless (lean/QOU/Variational/PairingGaugeFluctuationMassless.lean), which states all three: S(δ_fλ)=0, δS/δT(δ_fλ)=0, S(T+δ_fλ)=S(T); the braided case is pairing_gauge_fluctuation_massless_braided. The general criterion is QuadraticAction.isInvariantAlong_iff and invariantSubmodule in TwistedFrobeniusHopf/PairingGaugeFluctuation.lean. Generic CommRing, no hypothesis on 2, sorry-free."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T19:01:00.965Z"
+}

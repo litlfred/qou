@@ -4,7 +4,7 @@ Virtual particles mediate forces as off-shell excitations. The Heisenberg relati
 
 The blow-up replaces each :refterm[brane]{#brane} point $p \in M$ with an [exceptional divisor](#def:exceptional-divisor) $\mathcal{S}_p \cong \mathbb{P}^1(\mathbb{C}) \cong S^2$. This sphere parametrizes internal departure directions invisible from the base manifold.
 
-A virtual particle operates within the :refterm[Reeb bundle]{#reeb-bundle} over $\mathcal{S}_p$. This is the Hopf fibration $U(1) \hookrightarrow S^3 \to \mathcal{S}_p$ where braiding occurs ([vertex is the exceptional divisor](#prop:vertex-is-exceptional-divisor)). The excitation originates at the blow-up locus, propagates through the [brane tower](#def:recursive-brane-tower), and is reabsorbed before reaching the base level $A_0$.
+A virtual particle operates within the :refterm[Reeb bundle]{#reeb-bundle} over $\mathcal{S}_p$. This is the Hopf fibration $U(1) \hookrightarrow S^3 \to \mathcal{S}_p$ where braiding occurs ([vertex is the exceptional divisor](#conj:vertex-is-exceptional-divisor)). The excitation originates at the blow-up locus, propagates through the [brane tower](#def:recursive-brane-tower), and is reabsorbed before reaching the base level $A_0$.
 
 **Brane tower levels as virtual depth.**
 

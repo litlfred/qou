@@ -94,5 +94,7 @@
  },
  "stop_rule_triggered": false,
  "jump_factor": "(q - 1)*(2*q**2 + q + 1)/(2*(q**2 + 1))",
- "all_predictions_hold": true
+ "all_predictions_hold": true,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact sympy membership test in Z[q, q^-1][S^-1]; q stays a symbol and no pin is read"
 }

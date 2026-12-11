@@ -15,6 +15,7 @@
   "title": "Categorical Fourier transform",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-laplace",
+    "papers/quantum-observable-universe/blocks/conj-categorical-laplace-monoidal",
     "papers/quantum-observable-universe/blocks/prop-tannaka-krein-reconstruction",
     "papers/quantum-observable-universe/blocks/rem-brings-smoothness"
   ],

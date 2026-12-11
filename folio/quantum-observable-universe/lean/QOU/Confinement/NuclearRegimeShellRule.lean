@@ -4,9 +4,9 @@ import Mathlib.Algebra.BigOperators.Group.List.Defs
 import Mathlib.Algebra.Order.Field.Basic
 
 /-!
-# The Regime-I "shell rule" of `prop:nuclear-operator-regimes`, as a hypothesis class
+# The Regime-I "shell rule" of `rem:nuclear-operator-regimes`, as a hypothesis class
 
-`prop:nuclear-operator-regimes` used to state a rule for Regime I: the
+`rem:nuclear-operator-regimes` used to state a rule for Regime I: the
 inter-nucleon operator selected at a shell-filling step is the torus knot
 `T(2, n_s)`, with `n_s` the shell size. The only operator ever recorded for that
 regime, `Φ = (σ₀σ₁)²σ₀`, was labelled `T(2,5)`, but its closure in `B₃` is a
@@ -41,7 +41,7 @@ Nothing in this file asserts that the rule holds.
 
 ## References
 
-- [prop:nuclear-operator-regimes]
+- [rem:nuclear-operator-regimes]
 - docs/audits/2026-11-21-nuclear-regime-shell-rule.md
 -/
 

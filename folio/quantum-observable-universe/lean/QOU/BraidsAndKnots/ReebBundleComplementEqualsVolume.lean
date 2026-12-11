@@ -5,7 +5,7 @@ import Mathlib.Algebra.Ring.Basic
 # QOU.BraidsKnots.ReebBundleComplementEqualsVolume
 
 **Proposition** ([`prop:reeb-bundle-complement-equals-volume`](../../../mass-theory/reeb-bundle-complement-equals-volume.md)),
-conditional on [`conj:mass-volume-factorization`](../../../mass-theory/mass-volume-factorization.md).
+conditional on `conj:mass-volume-factorization` (retired to fsh-guts 2026-12-07, `retired-blocks/mass-theory/2026-12-07/`).
 
 *Let `𝓡_p ≅ S³` be the Reeb bundle and `K_β` the closure of the colour-tube
 trajectory under `β ∈ B₃`.  The categorical Markov-trace observable equals
@@ -27,7 +27,7 @@ are chosen by the instance).
 
 **The conjecture already has a carrier, and this was a second one under the
 same name.**
-[`QOU.ParticleInteractions.MassVolumeFactorization`](../../../mass-theory/mass-volume-factorization.lean)
+`QOU.ParticleInteractions.MassVolumeFactorization` (retired to fsh-guts 2026-12-07)
 is the real one, and it has the shape §3b-cond actually describes:
 parameterised over the link configuration `K` and strand count `n`, with
 `density`, `volume` and `mass` as **functions on `K`** and
@@ -68,7 +68,6 @@ supplies.  The substantive bridge lives in `QOU.PhiQJSJ.bridge`.
 Bean `qou-z9ws`.
 
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/reeb-bundle-complement-equals-volume.md
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/mass-volume-factorization.md
 -/
 
 namespace QOU.BraidsKnots
@@ -83,7 +82,7 @@ proposition over caller-supplied data:
 
     tr_M(ρ(β)) = Σ_{P_i ∈ hyperbolicPieces} ρ_F(P_i) · V_hyp(P_i).
 
-**Named, not asserted**, and conditional on `conj:mass-volume-factorization`.
+**Named, not asserted**, and conditional on the mass-volume factorization (retired to fsh-guts 2026-12-07).
 The sum is explicit rather than collapsed into one scalar — see the module
 docstring for why that distinction is the proposition's content. -/
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/reeb-bundle-complement-equals-volume.md

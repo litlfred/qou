@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-stokes-dt-bps-bridge"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-aomega-fourone-dt-count"
+  ],
   "cites": [
     "references/garoufalidis-gu-marino2023peacock",
     "references/gukov-pei-putrov-vafa2017"
@@ -29,7 +32,7 @@
     "conditional-on-class",
     "g3-keystone"
   ],
-  "leanRef": "qou:QOU.QBeta.aomega_fourOne_dt_count",
+  "leanRef": "qou:QOU.MassTheory.Backing.AomegaFouroneDtCount.aomega_fourone_dt_count",
   "text": "aomega-fourone-dt-count.md",
   "provenance": "authored"
 }

@@ -629,7 +629,7 @@
           "in_degree": 0,
           "cone_size": 41,
           "depth": 20,
-          "pagerank": 0.000076,
+          "pagerank": 7.6e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1020,6 +1020,40 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "\"The disjointness of the supports ensures that the norm of the sum equals the sum of the norms\" is false. Disjointly supported x = (1,0), y = (0,1) give ‖x+y‖ = √2 ≠ 2, and for scalar traces 1 + (−1) gives | 0 | ≠ 2. \"Kernels are mutually disjoint because each arises from a distinct extension step\" is unargued"
+      },
+      {
+        "field_hash": {
+          "md": "5731736b1884",
+          "ts": "d7d0a667bf90"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:21:38.000Z",
+        "reviewed_sha": "9899cb0834c78e9c78630b47e461a3ed71dc450d",
+        "evidence": "Rewritten so every step that is used is justified: given a direct-sum splitting ker τ̂_n = ⊕ K_i over the blow-up centres, linearity of the trace gives the identity. The unargued 'kernels are disjoint because each arises from a distinct extension step' is removed and the splitting is named as the missing input: def:brane-boundary does not describe how ker τ̂_n distributes over the p_i. Not fixable without that new mathematics; statement should name the splitting as a hypothesis (owner card)."
+      },
+      {
+        "field_hash": {
+          "md": "2ae8d7112c48",
+          "ts": "d7d0a667bf90"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:46:26.000Z",
+        "reviewed_sha": "dbb32b5ee86105680bddc16344700146a56f1233",
+        "evidence": "Statement now assumes (K) ker tau_n = direct sum of the local kernels K_i and defines tr_trans as the trace of the K_i component. Proof shows uniqueness of components from directness, then linearity of the trace; no norm additivity claimed."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1679,6 +1713,23 @@
         "severity": "minor",
         "evidence": "Final sentence: 'The disjointness of the supports ensures that **the norm of the sum equals the sum of the norms**.'",
         "notes": "REPORT ONLY, not fixed (math). Disjoint supports in an orthogonal direct sum give ||sum_i x_i||^2 = sum_i ||x_i||^2 -- Pythagoras -- not ||sum_i x_i|| = sum_i ||x_i||, which is the equality case of the triangle inequality and requires the summands to be non-negatively aligned. The corpus already says this: the sibling lem:topological-mass-cat-eigenspace and its proof both state 'Orthogonal components add in **quadrature**, not linearly ... additivity would require alignment, not orthogonality'. (The DISPLAYED identity in this proof is about the trace, which is linear, and is fine; only this closing sentence about norms is wrong.) Third of three consumers of the corrected eigenspace lemma that still carry the linear form -- the others are topological-mass-conjecture.md and topological-mass-categorical-proof.md. Proposed: 'The disjointness of the supports makes the local traces mutually orthogonal, so their norms add in quadrature.'"
+      },
+      {
+        "field_hash": {
+          "md": "5731736b1884",
+          "ts": "d7d0a667bf90"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:21:38.000Z",
+        "reviewed_sha": "9899cb0834c78e9c78630b47e461a3ed71dc450d",
+        "evidence": "The false 'norm of the sum equals the sum of the norms' sentence is gone; the proof now says trace values add and only the triangle inequality bounds norms."
       }
     ],
     "trap-nonspeakable": [

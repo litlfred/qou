@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-full-pole-structure-mass-trace"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-habiro-residue-sum-equivalence"
+  ],
   "cites": [
     "references/habiro2004",
     "references/jones1987"

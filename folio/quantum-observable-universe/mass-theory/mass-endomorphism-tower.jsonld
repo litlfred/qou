@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/rem-photon-channel-wedderburn-chain",
     "papers/quantum-observable-universe/blocks/def-quantum-bloch-group",
     "papers/quantum-observable-universe/blocks/rem-mass-endomorphism-jet-tower",
-    "papers/quantum-observable-universe/blocks/cor-quantum-dilogarithm"
+    "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm"
   ],
   "leanRef": "qou:QOU.MassEndomorphism.MassEndomorphismTowerConj",
   "text": "mass-endomorphism-tower.md",

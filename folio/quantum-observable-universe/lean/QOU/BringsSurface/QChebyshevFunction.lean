@@ -30,8 +30,6 @@ cut-off. Recorded here so §7c sweeps stop re-flagging the file — it reads as 
 bare `ℝ`-typed algebraic-namespace module unless the reason is written down.
 -/
 
-open Classical
-
 namespace QOU.AlgebraicSubstrate
 
 /-- Data for the q-Chebyshev function `ψ_q`.

@@ -1,7 +1,9 @@
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 import mpmath as mp, random, json
 set_compute_dps()
-q=mp.mpf('1.109978582751380808')
+from qou_substrate.constants import Q_MP  # noqa: E402  (proton pin, full precision)
+q=Q_MP
 n=lambda k:(q**k-q**-k)/(q-1/q)
 two,three=n(2),n(3)
 w1,w0=three/two**2,1/two**2
@@ -24,4 +26,4 @@ p=q/two
 tree=q*n(9)*n(10)
 print('B2 tree=p+*[2][9][10]:',abs(tree-p*two*n(9)*n(10))<mp.mpf(10)**-50,' avg tree = 1/2*[2][9][10]:',abs(((q+1/q)/2)*n(9)*n(10)-two*n(9)*n(10)/2)<mp.mpf(10)**-50)
 print('tr_q(K)=[2]:',abs(q+1/q-two)<mp.mpf(10)**-50)
-json.dump({'null':mp.nstr(null,4),'hits':{n_:len(h) for n_,h in hit.items()}},open('rmatrix_result.json','w'))
+_awj('rmatrix_result.json', {'null':mp.nstr(null,4),'hits':{n_:len(h) for n_,h in hit.items()}})

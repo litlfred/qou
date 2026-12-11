@@ -13,6 +13,7 @@ export default paper({
     "Speculative Formulations of Classical Open Problems in the Quantum Observable Universe",
   authors: ["Frederick Carl Leitner"],
   affiliations: [],
+  emails: ["frederick.leitner@gmail.com"],
   date: "2026-11-28",
   abstract:
     "This companion paper collects the speculative formulations of five classical " +

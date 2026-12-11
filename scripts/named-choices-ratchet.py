@@ -5,7 +5,11 @@ Reads folio/quantum-observable-universe/introduction/intro-named-choices.md,
 collects the active choice IDs (every N-ID in the ID column outside the
 "Retired" group; a condensed row "N16–N21" counts each ID), and checks:
 
-  1. the stated count "There are **K** active choices" equals the rows;
+  1. the stated count "There are **K** active choices" equals the active IDs,
+     counted as the register's own opening sentence counts them: each pair
+     named in "counting N1 and N2, ... each as one row" counts once, and an ID
+     marked "(convention)" in the ID column is not counted (it stays in the
+     baseline, so it still cannot be added silently);
   2. no active ID is missing from the baseline (a new choice needs the
      owner's card and a `Strangler-admit:` line, then --update);
   3. the count never exceeds the baseline.
@@ -40,6 +44,24 @@ def active_ids(text):
     return sorted(set(ids), key=lambda s: int(s[1:]))
 
 
+def counted(text, ids):
+    """The number of active choices as the register counts them."""
+    conventions = set()
+    for line in text.splitlines():
+        if not line.startswith("|") or line.startswith("|---"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) >= 4 and "(convention)" in cells[1]:
+            conventions.update(f"N{n}" for n in re.findall(r"N(\d+)", cells[1]))
+    pairs = []
+    m = re.search(r"counting ((?:N\d+ and N\d+(?:, (?:and )?)?)+) each as one row", text)
+    if m:
+        pairs = re.findall(r"N(\d+) and N(\d+)", m.group(1))
+    active = set(ids) - conventions
+    merged = sum(1 for a, b in pairs if f"N{a}" in active and f"N{b}" in active)
+    return len(active) - merged, sorted(conventions & set(ids), key=lambda s: int(s[1:]))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -53,14 +75,17 @@ def main():
     base = json.loads(BASE.read_text()) if BASE.exists() else {"active": []}
     bset = set(base["active"])
     errs = []
-    if stated != len(ids):
-        errs.append(f"stated count {stated} != {len(ids)} active rows {ids}")
+    count, conv = counted(text, ids)
+    if stated != count:
+        errs.append(f"stated count {stated} != {count} counted choices "
+                    f"({len(ids)} active IDs {ids}; conventions {conv})")
     new = [i for i in ids if i not in bset]
     if new:
         errs.append(f"new active choices not in baseline: {new}")
     if len(ids) > len(bset):
         errs.append(f"active count grew: {len(ids)} > baseline {len(bset)}")
-    print(f"named choices: {len(ids)} active (baseline {len(bset)}): {' '.join(ids)}")
+    print(f"named choices: {count} counted, {len(ids)} active IDs (baseline {len(bset)}): "
+          f"{' '.join(ids)}; conventions {conv}")
     drained = sorted(bset - set(ids), key=lambda s: int(s[1:]))
     if drained:
         print(f"drained since baseline: {drained} (run --update to lower the baseline)")

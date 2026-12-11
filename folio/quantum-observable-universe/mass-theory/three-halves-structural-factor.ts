@@ -9,6 +9,7 @@ export default proposition({
   title:
     "Lepton-tower structural identities: $(3+h^2)/(2+h^2) = [3]_q[2]_q/[4]_q$ and $[6]_q = [2]_q[3]_q(1+h^2)$",
   uses: [],
+  proofs: ["prf:three-halves-structural-factor"],
   cites: ["codata2022"],
   authorNotes: [
     { kind: "note", date: "2026-11-30", body: "Removed `conj:lepton-bring-surface-h3-3channel` (now conj:lepton-bring-surface-h3-3channel) from `uses[]`: the five identities are statements about q-integers, proved in Lean over a generic commutative ring, and do not use the lepton evaluation. That block became a conjecture on 2026-11-30 under the owner's honesty ruling; the edge was a citation, not a premise (qou-lean-rules §3b). Front F9." },

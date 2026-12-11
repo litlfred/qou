@@ -87,7 +87,7 @@ theorem fig8_irrational_iff_rate :
 
 /-! ## 5₂: conditional on Ohtsuki (A) and the triangulation (D) -/
 
-open QOU.Archimedean.FiveTwoOhtsukiBridge
+open QOU.Archimedean.FiveTwoOhtsukiBridge _root_.BlochWignerLobachevsky
 
 /-- **5₂, exact (conditional).** Under Ohtsuki's asymptotic and the triangulation, a relation
 `a + bπ + c·Vol(5₂) = 0` holds iff the `5₂` tower grows at the circle-only rate. -/

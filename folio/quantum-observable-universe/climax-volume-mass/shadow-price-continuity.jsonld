@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-local-shadow-ordering"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-shadow-price-continuity"
+  ],
   "tags": [
     "shadow-price",
     "continuity",

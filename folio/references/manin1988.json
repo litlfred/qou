@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "manin1988",
+  "type": "book",
+  "title": "Quantum Groups and Non-Commutative Geometry",
+  "author": [
+    {
+      "family": "Manin",
+      "given": "Yuri I."
+    }
+  ],
+  "publisher": "Centre de Recherches Mathématiques, Université de Montréal",
+  "publisher-place": "Montréal",
+  "issued": {
+    "date-parts": [
+      [
+        1988
+      ]
+    ]
+  },
+  "ISBN": "978-2-921120-00-5",
+  "note": "CRM Short Courses monograph introducing quantum matrix algebras as universal coacting symmetry bialgebras δ : X → A ⊗ X in noncommutative geometry."
+}

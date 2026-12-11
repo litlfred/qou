@@ -87,7 +87,7 @@ import _path_bridge  # noqa: F401,E402
 
 import importlib.util  # noqa: E402
 
-from canonical_braid_crossings import atom_canonical_crossings  # noqa: E402
+from canonical_braid_crossings import atom_canonical_crossings, sign_for_ctype  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location(
     "tc", HERE / "total_curvature_is_the_computable_half_probe.py")
@@ -116,7 +116,9 @@ def resolve(Z, N, avg):
     log-ratio quantity, is unaffected (bean `qou-hu1f`; proved in
     `QOU.Mass.IntraOrdering.chainRatio_eq_of_intra`).
     """
-    return [(g, 1 if k == "sigma" else (-1 if k == "sigma_inv" else avg))
+    # canonical sign; both averaged kinds (sign 0) resolve to `avg`
+    # (bean qou-odkf: raises on an unknown ctype instead)
+    return [(g, sign_for_ctype(k) or avg)
             for g, k in atom_canonical_crossings(Z, N, intra_order="grouped")]
 
 

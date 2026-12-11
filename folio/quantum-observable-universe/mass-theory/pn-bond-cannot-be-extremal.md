@@ -62,7 +62,7 @@ and would survive into a spin-resolved theory that kept the same letter.
 The corpus's $np$ preference does not live in the bond constants. It lives in
 the self-conjugate $(2,2) \vdash 4$ partition, as the categorical Wigner energy
 $\Delta_{(2,2)} = m_e [3]_q [2]_q^2 = 6.2894$ MeV of
-[$np$ pairing](#prop:wigner-np-pairing). That is a level-four object and there
+[$np$ pairing](#rem:wigner-np-pairing). That is a level-four object and there
 is no $(2,2)$ partition of $2$, so it supplies nothing at $A = 2$. The two
 statements are consistent — which is the difficulty, because it leaves the
 two-body ordering with nothing to rescue it.

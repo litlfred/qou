@@ -5,12 +5,13 @@ export default proposition({
   title:
     "Wedderburn--Bratteli recursion for Jones--Markov weights $y_\\lambda$ at $H_n(R, q)$",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.wedderburn_bratteli_recursion",
+    ref: "qou:QOU.MassTheory.Backing.WedderburnBratteliRecursion.wedderburn_bratteli_recursion_full",
     validation: "not_checked",
   },
   uses: [
     "prop:explicit-alpha-k-h3",
   ],
+  proofs: ["prf:wedderburn-bratteli-recursion"],
   tags: [
     "wedderburn",
     "bratteli",

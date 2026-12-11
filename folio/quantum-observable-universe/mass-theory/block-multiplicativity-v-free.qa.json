@@ -1741,8 +1741,28 @@
         "reviewed_at": "2026-08-15T21:15:41.696Z",
         "reviewed_sha": "0dd491577c9b9461f7ef4574271d009a5b5126e5"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a80be30326c3",
+          "ts": "c4cdfc5228fc",
+          "lean": "a3b0d9bcb8d9",
+          "lean_statement": "04e549512f0e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:37:14.692Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Statement: for ascending block words on disjoint 3-strand windows, tr(vacuum) = v_p^Z v_n^N with v = (β₀+α₀z)(β₁+α₁z), over a generic commutative ring from the trace axioms and the three Hecke relations. Lean block_multiplicativity_v_free [BraidedTower T] (quadratic, far-commutation, braid relations only; class at HeckeSandwichReduces.lean:128) proves tr(blockProd …) = blockFactorProduct((p₀.1+p₀.2 z)(p₁.1+p₁.2 z), (n₀…)(n₁…), #P, #N), the same per-generator value, ascending-word and counting form. The narrative's four steps (tr σ_g = z, Markov absorption in an ascending word, shift invariance, disjoint-block law) are the steps of tr_block_word and tr_blockProd_pn.",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      }
     ]
   },
-  "updated_at": "2026-08-21T15:01:31.722Z",
+  "updated_at": "2026-12-07T23:37:14.692Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

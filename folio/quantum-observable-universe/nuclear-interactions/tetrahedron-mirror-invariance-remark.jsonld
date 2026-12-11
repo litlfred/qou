@@ -12,7 +12,7 @@
   ],
   "label": "rem:tetrahedron-mirror-invariance",
   "kind": "remark",
-  "title": "Where a tetrahedron can hold handed energy",
+  "title": "Handed energy on the tetrahedron",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-tetrahedron-mirror-invariance",
     "papers/quantum-observable-universe/blocks/prop-chiral-holonomy-charge-symmetry"

@@ -55,16 +55,15 @@ import Mathlib.Data.ZMod.Basic
 namespace QOU.Machinery.CoxeterParabolic
 
 open CoxeterSystem List
-open scoped Classical
 
 /-! ## ℤ/2 parity counts -/
 
 section ParityCount
 
-variable {α : Type*}
+variable {α : Type*} [DecidableEq α]
 
 /-- The ℤ/2 parity of the number of occurrences of `t` in `l`. -/
-noncomputable def parityCount (l : List α) (t : α) : ZMod 2 :=
+def parityCount (l : List α) (t : α) : ZMod 2 :=
   (l.map (fun x => if x = t then (1 : ZMod 2) else 0)).sum
 
 @[simp] lemma parityCount_nil (t : α) : parityCount ([] : List α) t = 0 := rfl
@@ -109,7 +108,12 @@ lemma parityCount_eq_zero_of_period {l : List α} {m : ℕ}
         omega
       rw [List.getElem_drop, List.getElem_take]
       exact hper k hk
-  have hxx : ∀ x : ZMod 2, x + x = 0 := by decide
+  -- `decide` here reaches Classical.choice; matching on `Fin 2` does not.
+  have hxx : ∀ x : ZMod 2, x + x = 0 := fun x => by
+    change Fin 2 at x
+    match x with
+    | ⟨0, _⟩ => rfl
+    | ⟨1, _⟩ => rfl
   calc parityCount l t = parityCount (l.take m ++ l.drop m) t := by
         rw [List.take_append_drop]
     _ = parityCount (l.take m) t + parityCount (l.drop m) t :=
@@ -118,6 +122,10 @@ lemma parityCount_eq_zero_of_period {l : List α} {m : ℕ}
     _ = 0 := hxx _
 
 end ParityCount
+
+-- Classical decidability is opened only after the parity counts, which take
+-- `[DecidableEq α]` (owner card 2026-12-05, epic qou-4ljd).
+open scoped Classical
 
 variable {B W : Type*} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W)
 

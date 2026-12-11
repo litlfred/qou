@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "eb709b35a38d",
+          "ts": "4bb04d79418d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:25:37.984Z",
+        "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
+        "notes": "Verified 1-to-1 against QOU.Core.QStepIdentities.q_step_identities and energy_ratio_not_bar_invariant (QOU/Core/QStepIdentities.lean:62-107, sorry-free over [CommRing R]): items 1-3 step_identities, bar_steps, energy_ratio_and_bar when (q-1)*u=1, and q=2 rational non-bar-invariance witness; updated q-step-identities-proof.md to include the q=2 witness."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T23:25:37.984Z"
+}

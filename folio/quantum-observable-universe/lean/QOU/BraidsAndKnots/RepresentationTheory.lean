@@ -144,18 +144,14 @@ def CategoricalHadron.totalTensorPower {C : Type u}
 
 /-! ## §3  Adjoint Trace -/
 
-/-- The **adjoint trace** on endomorphisms of `V`.
+/-- The **adjoint trace**: the quantum trace on the adjoint object `V_1`,
+    `tr_Ad(f) = ev~_{V_1} ∘ (f ⊗ id_{V_1∨}) ∘ coev_{V_1}`, with `tr_Ad(id) = [3]_q`.
 
-    Given a Frobenius–Hopf data `(A, μ, η, Δ, ε, λ)`, the adjoint
-    trace of an endomorphism `f : V → V` is defined as
-    `tr_Ad(f) = λ ∘ μ ∘ (f ⊗ id_{V∨}) ∘ coev_V`.
+    On `H_n(q)` it is the spin-1 channel of the Jones–Markov trace,
+    `[2]_q^n tr_M = tr_Ad + Σ_{j ≠ 1} [2j+1]_q χ_j`, and it vanishes for odd `n`:
+    `QOU.Information.AdjointTraceSpinOne.trM_split`, `trAd_odd`, `trAd_even`.
 
-    Properties:
-    - Cyclicity: `tr_Ad(f ∘ g) = tr_Ad(g ∘ f)`
-    - Non-degeneracy: `⟨f, g⟩_Ad = tr_Ad(f† ∘ g)` is non-degenerate
-
-    In the archimedean realisation with `G = SU(2)`, this recovers the
-    Killing form: `tr_Ad(f) = -2 tr_{ℂ²}(f)`.
+    This structure only records the data a trace is built from; it proves nothing.
 
     LaTeX: `\label{rem:adjoint-trace}` -/
 structure AdjointTrace (C : Type u) [CategoryTheory.Category.{v} C]
@@ -165,8 +161,9 @@ structure AdjointTrace (C : Type u) [CategoryTheory.Category.{v} C]
   /-- The fundamental object `V` on which endomorphisms are traced. -/
   fundamentalObj : C
 
-/-- The Killing form ratio: in SU(2), `tr_Ad = -2 · tr_{ℂ²}`. -/
--- Ref: [leitner2026] §1, Remark: Adjoint trace
+/-- A recorded constant with no proved meaning and no users. The statement it was written for,
+    `tr_Ad = -2 · tr_{ℂ²}` on su(2), is false (the trace of `ad X` is `0`; owner card 2026-12-07,
+    rem:adjoint-trace repaired). -/
 def killingFormRatio : ℤ := -2
 
 /-! ## §4  Pawlowski–Leitner Basis -/

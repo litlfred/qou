@@ -10,7 +10,7 @@ import Mathlib.Tactic
 # QOU.Torsion.topological_mass — Topological decomposition of mass
 
 The mass m(γ) of a closed cycle γ : 𝟙 → A decomposes via the descent
-involution τₙ into descended and transient contributions:
+projection τₙ into descended and transient contributions:
 
   m(γ) = ‖tr_desc(γ)‖ + Σᵢ ‖tr_trans(γ, pᵢ)‖
 

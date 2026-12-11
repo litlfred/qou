@@ -1,4 +1,4 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
 /**
  * Rewritten 2026-08-21 (bean qou-6y28). The original imported `ContentBlock`
@@ -27,8 +27,18 @@ import { proposition } from "../../schema/builders";
  * has never been reviewed, and wiring unreviewed content into the paper is
  * a content decision, not a manifest repair.
  */
-export default proposition({
-  label: "prop:atomic-q-reeb-universal-rho",
+export default conjecture({
+  label: "conj:atomic-q-reeb-universal-rho",
+  renamedFrom: ["prop:atomic-q-reeb-universal-rho"],
+  tracking: ["qou-6y28"],
+  cites: ["ame2020"],
   title: "Universal-ρ normalisation on the atomic q-Reeb object (Lever 3)",
   tags: ["mass-theory", "q-reeb", "binding", "lever-3"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-09",
+      body: "Reclassified from `proposition` to `conjecture` (`tracking: [\"qou-6y28\"]`): the block explicitly states an open proportionality hypothesis $B(K) = \\rho \\cdot S(K)$ with an underdetermined universal scale $\\rho$ and carries no proof or Lean formalisation.",
+    },
+  ],
 });

@@ -1,8 +1,4 @@
-import QOU.Core.IntegerComplementIm
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
-import Mathlib.NumberTheory.ZetaValues
-import Mathlib.Analysis.Normed.Ring.InfiniteSum
-import Mathlib.Analysis.SpecificLimits.Normed
+import QOU.Transcendental.MassTheory.BernoulliInvExpSeries.HasSumZetaNatSucc
 
 /-!
 # `1/(eˣ − 1)` as a partial-fraction sum and as the Bernoulli power series
@@ -25,102 +21,18 @@ The odd Bernoulli numbers past `B₁` do not appear: that is the inversion parit
 
 -- Ref: [euler1735] L. Euler, De summis serierum reciprocarum (1735).
 -- Ref: [dlmf] NIST DLMF §24.2.1, §4.36.3.
--/
 
+The earlier steps of this file are a chain of modules under `BernoulliInvExpSeries/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T2 hasSum_bernoulli_inv_exp_sub_one
+-/
 set_option autoImplicit false
 
 namespace QOU.Archimedean
 namespace BernoulliInvExpSeries
 
 open Real Complex
-
-
-theorem hasSum_coth (y : ℝ) (hy : 0 < y) :
-    HasSum (fun n : ℕ => 2 * y / (y ^ 2 + ((n : ℝ) + 1) ^ 2))
-      (π * Real.cosh (π * y) / Real.sinh (π * y) - 1 / y) := by
-  set z : ℂ := (y : ℂ) * I with hz
-  have hzc : z ∈ integerComplement := mem_integerComplement_of_im z (by simp [hz]; exact hy.ne')
-  have hs := (Summable_cotTerm hzc).hasSum
-  rw [← cot_series_rep' hzc] at hs
-  -- each term
-  have hterm : ∀ n : ℕ, (1 / (z - ((n : ℂ) + 1)) + 1 / (z + ((n : ℂ) + 1))) =
-      -I * ((2 * y / (y ^ 2 + ((n : ℝ) + 1) ^ 2) : ℝ) : ℂ) := by
-    intro n
-    have h1 : z - ((n : ℂ) + 1) ≠ 0 := by
-      intro h; have := congrArg Complex.im h; simp [hz] at this; exact hy.ne' this
-    have h2 : z + ((n : ℂ) + 1) ≠ 0 := by
-      intro h; have := congrArg Complex.im h; simp [hz] at this; exact hy.ne' this
-    have h3 : ((y : ℂ) ^ 2 + ((n : ℂ) + 1) ^ 2) ≠ 0 := by
-      have : (0 : ℝ) < y ^ 2 + ((n : ℝ) + 1) ^ 2 := by positivity
-      exact_mod_cast this.ne'
-    push_cast
-    have e : (z - ((n : ℂ) + 1)) * (z + ((n : ℂ) + 1)) = -((y : ℂ) ^ 2 + ((n : ℂ) + 1) ^ 2) := by
-      simp only [hz]; ring_nf; rw [I_sq]; ring
-    rw [div_add_div _ _ h1 h2, e]
-    field_simp
-    simp only [hz]; ring_nf
-  have hsinh : Real.sinh (π * y) ≠ 0 := by
-    have : 0 < Real.sinh (π * y) := Real.sinh_pos_iff.mpr (by positivity)
-    exact this.ne'
-  have hval : I * ((π : ℂ) * Complex.cot ((π : ℂ) * z) - 1 / z) =
-      ((π * Real.cosh (π * y) / Real.sinh (π * y) - 1 / y : ℝ) : ℂ) := by
-    have e1 : (π : ℂ) * z = ((π * y : ℝ) : ℂ) * I := by simp only [hz]; push_cast; ring
-    rw [e1, Complex.cot_eq_cos_div_sin, Complex.cos_mul_I, Complex.sin_mul_I,
-      ← Complex.ofReal_cosh, ← Complex.ofReal_sinh]
-    have hs' : ((Real.sinh (π * y) : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hsinh
-    have hy' : (y : ℂ) ≠ 0 := by exact_mod_cast hy.ne'
-    simp only [hz]
-    push_cast
-    field_simp
-  have h2 := hs.mul_left I
-  rw [hval] at h2
-  rw [← Complex.hasSum_ofReal]
-  convert h2 using 1
-  funext n
-  rw [cotTerm, hterm]
-  ring_nf; rw [I_sq]; ring
-
-/-- `cosh(x/2)/sinh(x/2) = (eˣ + 1)/(eˣ − 1)`. -/
-theorem coth_half_eq (x : ℝ) (hx : 0 < x) :
-    Real.cosh (x / 2) / Real.sinh (x / 2) = (Real.exp x + 1) / (Real.exp x - 1) := by
-  have he : Real.exp x = Real.exp (x / 2) ^ 2 := by rw [← Real.exp_nat_mul]; congr 1; ring
-  have hp : 0 < Real.exp (x / 2) := Real.exp_pos _
-  have h1 : 1 < Real.exp (x / 2) := by rw [← Real.exp_zero]; exact Real.exp_lt_exp.mpr (by linarith)
-  rw [Real.cosh_eq, Real.sinh_eq, Real.exp_neg, he]
-  have hne : Real.exp (x / 2) ^ 2 - 1 ≠ 0 := by nlinarith
-  have hne2 : Real.exp (x / 2) - (Real.exp (x / 2))⁻¹ ≠ 0 := by
-    have : (Real.exp (x / 2))⁻¹ < 1 := inv_lt_one_of_one_lt₀ h1
-    linarith
-  field_simp
-
-/-- **Partial fractions for `1/(eˣ − 1)`.** For `x > 0`,
-`1/(eˣ − 1) = 1/x − 1/2 + Σ_{n ≥ 1} 2x/(x² + 4π²n²)`. -/
-theorem hasSum_inv_exp_sub_one (x : ℝ) (hx : 0 < x) :
-    HasSum (fun n : ℕ => 2 * x / (x ^ 2 + 4 * π ^ 2 * ((n : ℝ) + 1) ^ 2))
-      (1 / (Real.exp x - 1) - 1 / x + 1 / 2) := by
-  have hpi : 0 < π := Real.pi_pos
-  have h := (hasSum_coth (x / (2 * π)) (by positivity)).mul_left (1 / (2 * π))
-  have e1 : π * (x / (2 * π)) = x / 2 := by field_simp
-  rw [e1, mul_div_assoc, coth_half_eq x hx] at h
-  have hex : 1 < Real.exp x := by rw [← Real.exp_zero]; exact Real.exp_lt_exp.mpr hx
-  have hne : Real.exp x - 1 ≠ 0 := by linarith
-  convert h using 1
-  · funext n
-    have : 0 < x ^ 2 + 4 * π ^ 2 * ((n : ℝ) + 1) ^ 2 := by positivity
-    field_simp
-    ring
-  · field_simp
-    ring
-
-/-- Euler, shifted to `n ≥ 1`: `Σ_{n ≥ 0} 1/(n+1)^{2k} = (−1)^{k+1} 2^{2k−1} π^{2k} B_{2k}/(2k)!`. -/
-theorem hasSum_zeta_nat_succ {k : ℕ} (hk : k ≠ 0) :
-    HasSum (fun n : ℕ => 1 / ((n : ℝ) + 1) ^ (2 * k))
-      ((-1) ^ (k + 1) * 2 ^ (2 * k - 1) * π ^ (2 * k) * bernoulli (2 * k) / (2 * k).factorial) := by
-  have h := (hasSum_nat_add_iff' 1).mpr (hasSum_zeta_nat hk)
-  have hk2 : 2 * k ≠ 0 := by omega
-  simp only [Finset.range_one, Finset.sum_singleton, Nat.cast_zero, zero_pow hk2, div_zero,
-    sub_zero, Nat.cast_add, Nat.cast_one] at h
-  exact h
 
 /-- **The Bernoulli power series of `1/(eˣ − 1)`.** For `0 < x < 2π`,
 `1/(eˣ − 1) − 1/x + 1/2 = Σ_{m ≥ 0} B_{2m+2} x^{2m+1}/(2m+2)!`. -/

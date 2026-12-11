@@ -3,13 +3,17 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:knot-indexed-convolution-grid",
   title:
-    "Placement of paper's existing knot-indexed convolutions in the bi-filtration grid",
+    "Placement of the algebraic knot-indexed convolutions at depth 0 of the bi-filtration grid",
   lean: {
     ref: "qou:QOU.BraidKnot.KnotIndexedConvolutionGrid.placement_depth",
     validation: "not_checked",
   },
   uses: [
+    "def:hq-bi-filtration",
+    "thm:jones-markov-trace",
+    "prop:hoefsmit-seminormal-form",
   ],
+  proofs: ["prf:knot-indexed-convolution-grid"],
   cites: [],
   tags: [
     "bi-filtration",

@@ -1,5 +1,6 @@
 """Exact sympy check of H1, H2 of PREREGISTRATION.md. Scope (a), nothing wired."""
 import os, json, sympy as sp
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 H = os.path.dirname(os.path.abspath(__file__))
 q = sp.symbols("q", positive=True); dl = q + 1 / q; Q = dl**2
 v = {"s": -dl / q, "S": -dl * q}  # s = sigma, S = sigma^-1
@@ -15,4 +16,4 @@ out["ratio_ex1_over_ex2"] = str(sp.simplify(sp.simplify(-q / W("ssS")) / sp.simp
 assert out["H1_ptr_sigma_minus_q2"] == "0" and out["H1_ptr_sigmainv_minus_qm2"] == "0"
 assert out["ex1"]["S_minus_zD"] == "0" and out["ex2"]["S_minus_tau_e"] == "0" and out["ratio_ex1_over_ex2"] == "q**2"
 assert out["ex1"]["closing_residual"] == "0" and out["ex2"]["closing_residual"] == "0"
-print(json.dumps(out, indent=1)); json.dump(out, open(os.path.join(H, "writhe-framing.witness.json"), "w"), indent=1)
+print(json.dumps(out, indent=1, default=_mpfj)); _awj(os.path.join(H, "writhe-framing.witness.json"), q0_stamped(out, "independent", 'exact sympy identities in the symbol q; no pin is read'), indent=1)

@@ -1,0 +1,143 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-09T13:22:24.743289+00:00",
+  "commitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
+  "assertions": [
+    {
+      "name": "exact_rational_type_b_21_reflection_and_h3_borromean_factorization",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.TypeBMuonEquipartitionDischarge (q in {2, 3, 5/3})"
+    },
+    {
+      "name": "stage_t2_85dps_factorization_and_euler_pole_order_2_identities",
+      "computed": "1.72585317139e-92",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "tr(I_2 - T_0^{-1}) * w_{(2,1)} * chi_{(2,1)}(V^3 - 1) == tr_{M,4}(P_1) & (1 - q d/dq)(hbar_q^{-1}) == hbar_q^{-2}"
+    },
+    {
+      "name": "muon_type_b_ppm_error_within_2_ppb_gate",
+      "computed": "0.00102500773309237",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0.002",
+      "source": "qou-w5l6 gate: |ppm_err| < 0.002 (-1.025 ppb, -0.047 sigma vs CODATA-2022 m_mu)"
+    },
+    {
+      "name": "koide_cleared_quadratic_and_R2a_R1_convergence_within_2_ppb",
+      "computed": "0.897873370203758",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "2.0",
+      "source": "Downstream Q = 2/3 Koide m_tau/m_e R2a(Type-B) vs R1(measured m_mu) agrees to -0.898 ppb"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 6,
+  "computation": "muon-type-b-discharge-verify",
+  "scriptFile": "muon_type_b_discharge_verify.py",
+  "scriptHash": "c7d119f1cfc7",
+  "scriptCommitSha": "e4c27f22c5fcd6984341efbc998448fc686472c6",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/muon_type_b_discharge_verify.py"
+    ],
+    "reproduce": "python3 -u computations/probes/muon_type_b_discharge_verify.py"
+  },
+  "description": "85-dps proton-pinned verification witness for qou-w5l6: Stage-T2 unconditional [CommRing R] discharge of the Type-B (2,1) reflection defect trace tr(I_2 - T_0^{-1}) = 1 - q^{-2}, pure-(2,1) H_3(R, q) Borromean factorization of tr_{M,4}((V^3 - 1)(D_1 - 1)), N_c = 3 color-singlet valence equipartition (moving m_mu from +211.21 ppb / +9.70 sigma to -1.025 ppb / -0.047 sigma, 206x reduction), and downstream Q = 2/3 Koide m_tau / m_e consistency.",
+  "contentBlock": "thm:type-b-muon-equipartition-discharge",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736"
+  },
+  "data": {
+    "stage_t2_algebraic_identities": {
+      "rational_exact_at_q_2_3_5over3": true,
+      "type_b_reflection_defect_trace_q0": "0.1883462456342419418677851778582478750814674622034936924473361293119937491618551459700",
+      "annular_blob_gram_gap_q0": "0.4203986998010058731375896913938840599311488851204934939306230554792777786926481943039",
+      "annular_blob_gram_gap_factored_diff": "9.36335270938e-97",
+      "chi21_borromean_V3_sub_1_q0": "-0.005814187020035913271800631981283299910860417488185165317171051503323485757252887259551",
+      "wedderburn_w21_weight_q0": "0.2472978867480345984062206483797638621698244011250953186739718428976752030095187934684",
+      "trM3_borromean_V3_sub_1_q0": "-0.001437836163212734048786864853349797905974119940588920793977554945260875094278109736701",
+      "trM_boundary_D1_sub_1_q0": "0.1280887441143537855931516549992460492834828187552087656361983595111457752638567570753",
+      "trM_boundary_vs_hz_diff": "0.0",
+      "trM4_P1_factored_85dps": "-0.0001841706283881201174412530412678717212013655136612724840090479469860826604370484618459",
+      "trM4_P1_closed_85dps": "-0.0001841706283881201174412530412678717212013655136612724840090479469860826604370484618459",
+      "trM4_P1_factorization_diff": "1.14298739128e-99",
+      "i5p0_linear_li2q_tower_ratio_O1": "0.99878745442488686568",
+      "i5p0_homogeneous_hbar_cancel_diff": "9.36335270938e-97",
+      "euler_jet_pole_order_2_promotion_diff": "3.59552744040e-94"
+    },
+    "proton_pinned_muon_discharge_85dps": {
+      "q0_bare_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "q0_type_b_85dps": "1.109978595702802917592311108081164763982804370202507986291787360452580721878049038023",
+      "dq_shift_ppb": "11.668172982128227024",
+      "pin_inversion_residual": "1.72585317139e-92",
+      "lambda_bor_8G_85dps": "7.327724753417752120436828119459072886193194994253377074131984956974104158210038155835",
+      "delta_k_at_q0_85dps": "0.0004498505574973766487476190683230749344320440680725859625723199625739151012912548073549",
+      "twelve_minus_delta_k_at_q0_85dps": "11.99955014944250262335125238093167692506556795593192741403742768003742608489870874519",
+      "delta_E_pole_keV": "0.2298731628484709799377420",
+      "m_mu_bare_pred_MeV": "105.6583978113418139261706788652251516295752535419977054482899417518861032579397928303",
+      "m_mu_bare_rel_ppb_direct": "211.164914360492",
+      "m_mu_bare_rel_ppb_ratio": "211.205864458677",
+      "m_mu_bare_pull_sigma": "9.70058339736",
+      "m_mu_type_b_ratio_pred_85dps": "206.7682824965280909557990936570018617372649871073829743814798504163444050101697177127",
+      "m_mu_type_b_ratio_sigma_pred": "3.120975742431821706816256e-9",
+      "m_mu_type_b_pred_MeV": "105.6583753916993480465222160291809861191188688823490782609073553321301505858491045300",
+      "m_mu_type_b_sigma_pred_MeV": "3.312134320475672915390491e-8",
+      "m_mu_exp_codata2022_MeV": "105.6583755000000000000000",
+      "m_mu_sigma_exp_codata2022_MeV": "0.000002300000000000000000000000",
+      "m_mu_type_b_ppm_err_direct": "-0.00102500773309237358",
+      "m_mu_type_b_ppb_err_direct": "-1.02500773309237",
+      "m_mu_type_b_ppb_err_ratio": "-0.984057643596229",
+      "m_mu_type_b_pull_sigma_exp": "-0.0470872399798",
+      "m_mu_type_b_pull_sigma_comb": "-0.0470823583380",
+      "error_reduction_factor_bare_over_type_b": "206.012996335"
+    },
+    "downstream_koide_tau_propagation": {
+      "m_tau_over_m_e_bare_q0": "3477.442306415873022549891358914533052682315760341911815690329108284322521503212675735",
+      "m_tau_over_m_e_type_b_85dps": "3477.441633161546385369826745500051148176174140475502674925234150503674075400887189043",
+      "m_tau_over_m_e_type_b_sigma_pred": "4.789176846449270925619294e-8",
+      "m_tau_over_m_e_measured_mu_R1": "3477.441636283848627026876648285161938011888266748704011336563917094296586103142132732",
+      "m_tau_over_m_e_exp_codata2022": "3477.23000000000",
+      "m_tau_over_m_e_sigma_codata2022": "0.230000000000000",
+      "koide_R2a_vs_R1_gap_bare_ppb": "192.708345527161",
+      "koide_R2a_vs_R1_gap_type_b_ppb": "-0.897873370203758",
+      "m_tau_over_m_e_type_b_rel_ppm_codata": "60.8625720893888",
+      "m_tau_over_m_e_type_b_pull_sigma_codata": "0.920144180636",
+      "m_tau_type_b_pred_MeV": "1776.969025631270110181743834537623816059354693041694524537082825109930987519609294696",
+      "m_tau_type_b_sigma_pred_MeV": "0.0000005569286114619271342705129",
+      "m_tau_exp_codata2022_MeV": "1776.86000000000",
+      "m_tau_sigma_codata2022_MeV": "0.120000000000000",
+      "m_tau_type_b_rel_ppm_codata": "61.3585939635707",
+      "m_tau_type_b_pull_sigma_codata": "0.908546927251",
+      "s_tau_positive_root_85dps": "58.96983663841664726517139406829770999417125633380312193108528743214309506955073216818",
+      "cleared_koide_quadratic_max_defect": "1.53409170791e-92"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

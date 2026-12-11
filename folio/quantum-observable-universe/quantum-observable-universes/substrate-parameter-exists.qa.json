@@ -1241,6 +1241,42 @@
         "severity": "major",
         "evidence": "q₀ and its non-root-of-unity property are hypotheses, and nothing is built from C. Three steps are asserted: λ₊λ₋ = −1 (c on V⊗V is 4-dimensional, with det λ₊³λ₋), \"transcendence\" (never established), and q ≥ 1 (the inverse braiding gives q⁻¹ < 1).",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "29d34fd9fd59",
+          "ts": "c248d94134cc",
+          "lean": "c2b4d778cfc1",
+          "lean_statement": "7630002d25f9"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:47:10.417Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "minor",
+        "evidence": "substrate-parameter-exists.lean: aether_parameter_exists takes '(h : (T − λ₊)(T − λ₋) = 0)' as hypothesis (Step 1 'simplicity makes the braiding act by scalars' is the input) and its conclusion omits the archimedean clauses, which are the separate aether_parameter_exists_archimedean; .ts caveat still cites 'ArchimedeanAetherField.ofReebDecomposition'",
+        "notes": "aether_parameter_exists proves the Hecke relation (T−q)(T+q⁻¹)=0 from λ₊λ₋=−1, q²≠1 from c²≠id, and parameter q⁻¹ for c⁻¹ (AetherParameterAlgebra, sorry-free by grep); aether_parameter_exists_archimedean proves the not-a-root-of-unity and q≥1-for-one-braiding clauses. Matches narrative Steps 2–4, but the ref omits the archimedean clauses and Step 1 is assumed, not derived from simplicity of S²V and Λ²V≅1. Proposed fix: bundle both theorems in the ref'd declaration (or point lean.ref at a conjunction), state Step 1 as a named hypothesis in the narrative statement's terms, and replace the stale .ts caveat."
+      },
+      {
+        "field_hash": {
+          "md": "91bf6d97b087",
+          "ts": "f5c26eb60b22",
+          "lean": "f1e531bdd696",
+          "lean_statement": "5b9cfdd14722"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review3-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:42:26.313Z",
+        "reviewed_sha": "bafe5a6303bbbad1885238259c71cb04603a87e8",
+        "notes": "aether_parameter_exists_statement takes exactly the stated hypotheses (invertible braiding with T^2 != 1, quadratic relation, lambda+ lambda- = -1, q = lambda+ a unit) and proves the Hecke relation, q^2 != 1, the Hecke relation of T^-1 at q^-1, and, along an injective map into an ordered field with phi q > 0, not-a-root-of-unity and exactly one of q, q^-1 exceeding 1; no sorry/axiom. The derivation of the quadratic relation is a marked remark and Step 1 of the proof says it is not proved; Steps 2-4 explain the argument."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2402,6 +2438,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:55:13.158Z",
+  "updated_at": "2026-12-08T00:42:26.313Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

@@ -1,12 +1,12 @@
 import { proposition } from "../../schema/builders";
 
 /**
- * LP dual binding for CO: optimal triple bond.
+ * LP dual binding for CO: the covalent active set has size 2.
  */
 export default proposition({
   label: "prop:co-lp-dual-binding",
-  lean: { ref: "qou:QOU.Observations.co_lp_dual_binding", validation: "not_checked" },
-  title: "LP dual for $CO$: covalent active-set $2$ ($+$ dative $=$ triple)",
+  lean: { ref: "qou:QOU.Molecular.co_lp_dual_binding", validation: "not_checked" },
+  title: "LP dual for $CO$: the covalent active set has size $2$",
   computation: {
     engine: "python",
     status: "verified",
@@ -18,7 +18,7 @@ export default proposition({
   uses: [
     "conj:q-integer-mass-formula",
     "def:co-molecular-braid",
-    "prop:h2-lp-dual-binding",
+    "conj:h2-lp-dual-binding",
   ],
   tags: ["CO", "LP-dual", "triple-bond", "optimal"],
 });

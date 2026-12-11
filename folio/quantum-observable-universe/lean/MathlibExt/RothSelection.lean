@@ -36,33 +36,33 @@ namespace MvPolynomial
 
 section Selection
 
-variable {S : Set ℕ}
+variable {S : Set ℕ} [DecidablePred (· ∈ S)]
 
 /-- **The greedy fast-growing selection.**  Each term is chosen from the supply beyond both the
 floor `N₀` and the growth function applied to its predecessor. -/
-noncomputable def growSeq (hS : ∀ N, ∃ q ∈ S, N ≤ q) (f : ℕ → ℕ) (N₀ : ℕ) : ℕ → ℕ
-  | 0 => Classical.choose (hS N₀)
-  | (n + 1) => Classical.choose (hS (max N₀ (f (growSeq hS f N₀ n))))
+def growSeq (hS : ∀ N, ∃ q ∈ S, N ≤ q) (f : ℕ → ℕ) (N₀ : ℕ) : ℕ → ℕ
+  | 0 => Nat.find (hS N₀)
+  | (n + 1) => Nat.find (hS (max N₀ (f (growSeq hS f N₀ n))))
 
 theorem growSeq_mem (hS : ∀ N, ∃ q ∈ S, N ≤ q) (f : ℕ → ℕ) (N₀ : ℕ) :
     ∀ n, growSeq hS f N₀ n ∈ S
-  | 0 => (Classical.choose_spec (hS N₀)).1
-  | (n + 1) => (Classical.choose_spec (hS (max N₀ (f (growSeq hS f N₀ n))))).1
+  | 0 => (Nat.find_spec (hS N₀)).1
+  | (n + 1) => (Nat.find_spec (hS (max N₀ (f (growSeq hS f N₀ n))))).1
 
 /-- The floor is respected at every index — this is what keeps `Γ_m`'s `two_le` clause true past
 the first term. -/
 theorem le_growSeq (hS : ∀ N, ∃ q ∈ S, N ≤ q) (f : ℕ → ℕ) (N₀ : ℕ) :
     ∀ n, N₀ ≤ growSeq hS f N₀ n
-  | 0 => (Classical.choose_spec (hS N₀)).2
+  | 0 => (Nat.find_spec (hS N₀)).2
   | (n + 1) =>
       le_trans (le_max_left N₀ (f (growSeq hS f N₀ n)))
-        (Classical.choose_spec (hS (max N₀ (f (growSeq hS f N₀ n))))).2
+        (Nat.find_spec (hS (max N₀ (f (growSeq hS f N₀ n))))).2
 
 /-- Each term outruns the growth function applied to its predecessor. -/
 theorem growSeq_succ (hS : ∀ N, ∃ q ∈ S, N ≤ q) (f : ℕ → ℕ) (N₀ : ℕ) (n : ℕ) :
     f (growSeq hS f N₀ n) ≤ growSeq hS f N₀ (n + 1) :=
   le_trans (le_max_right N₀ (f (growSeq hS f N₀ n)))
-    (Classical.choose_spec (hS (max N₀ (f (growSeq hS f N₀ n))))).2
+    (Nat.find_spec (hS (max N₀ (f (growSeq hS f N₀ n))))).2
 
 /-- **The greedy sequence is monotone.**  Each term is at least its predecessor's `k`-th power,
 and the floor keeps every term at least `1`, so a `k ≥ 1` growth function cannot decrease.
@@ -90,7 +90,6 @@ theorem exists_heights_growing (hS : ∀ N, ∃ q ∈ S, N ≤ q) (m p q : ℕ) 
     ∃ H : Fin m → ℕ, (∀ h, H h ∈ S) ∧ (∀ h, N₀ ≤ H h) ∧ (∀ h, 2 ≤ H h) ∧
       (∀ j k : Fin m, (j : ℕ) ≤ (k : ℕ) → H j ≤ H k) ∧
       ∀ j k : Fin m, (j : ℕ) + 1 = (k : ℕ) → H j ^ (2 * q) ≤ H k ^ p := by
-  classical
   refine ⟨fun h => growSeq hS (fun x => x ^ (2 * q)) N₀ (h : ℕ),
     fun h => growSeq_mem hS _ N₀ _, fun h => le_growSeq hS _ N₀ _,
     fun h => le_trans hN₀ (le_growSeq hS _ N₀ _),
@@ -218,7 +217,7 @@ heights, then the degrees from both.  Nothing here can be reordered.
 
 /-- **The data, and four of `Γ_m`'s inputs.**  From an unbounded supply of admissible heights:
 `m` of them, a threshold `N`, and the growth, floor, `two_le` and `hlarge` clauses. -/
-theorem exists_heights_and_N {S : Set ℕ} (hS : ∀ N, ∃ q ∈ S, N ≤ q) (m p q F : ℕ)
+theorem exists_heights_and_N {S : Set ℕ} [DecidablePred (· ∈ S)] (hS : ∀ N, ∃ q ∈ S, N ≤ q) (m p q F : ℕ)
     (hp : 0 < p) (hq : 0 < q) (T k : ℕ) (hF : 1 ≤ F) :
     ∃ (H : Fin m → ℕ) (N : ℕ), (∀ h, H h ∈ S) ∧ (∀ h, 2 ≤ H h) ∧ N ≠ 0 ∧ (∀ h, T ≤ H h) ∧
       (∀ j : Fin m, (j : ℕ) = 0 → (2 : ℤ) ^ F ≤ (H j : ℤ)) ∧
@@ -251,7 +250,7 @@ draft, and that version cannot be used: the `b` this is actually applied at is
 `⌈siegelHeight (rothDegrees H N) α μ⌉`, which depends on the `H` and `N` the theorem itself
 produces.  A constant `b` cannot be instantiated with it, so the "honest shape" was still the
 wrong one — honest about `hbound` and wrong about `b`. -/
-theorem exists_rothGammaFull_of_supply {S : Set ℕ} (hS : ∀ N, ∃ q ∈ S, N ≤ q)
+theorem exists_rothGammaFull_of_supply {S : Set ℕ} [DecidablePred (· ∈ S)] (hS : ∀ N, ∃ q ∈ S, N ≤ q)
     (m p q F : ℕ) (bOf : (Fin m → ℕ) → ℕ → ℤ) (hp : 0 < p) (hq : 0 < q) (T k : ℕ) (hF : 1 ≤ F)
     (hfloorExp : q * ((m - 1) * m * (2 * m + 1)) ≤ F * p) :
     ∃ (H : Fin m → ℕ) (N : ℕ), (∀ h, H h ∈ S) ∧ N ≠ 0 ∧ (∀ h, 2 ≤ H h) ∧ (∀ h, T ≤ H h) ∧

@@ -59,7 +59,7 @@ variable {K : Type*} [Field K]
 
 /-- Scalar Lagrange interpolation factor over a finite spectrum `C`, normalized at `target` and
 evaluated at `evalAt`. -/
-noncomputable def lagrangeFactor [DecidableEq K] (C : Finset K) (target evalAt : K) : K :=
+def lagrangeFactor [DecidableEq K] (C : Finset K) (target evalAt : K) : K :=
   ∏ x ∈ C.erase target, (target - x)⁻¹ * (evalAt - x)
 
 theorem lagrangeFactor_self [DecidableEq K] {C : Finset K} {target : K} :
@@ -77,7 +77,7 @@ theorem lagrangeFactor_eq_zero_of_ne [DecidableEq K] {C : Finset K} {target eval
   rw [sub_self, mul_zero]
 
 /-- Joint-eigenvalue scalar Lagrange projector `∏_k lagrangeFactor C (c T k) (c T' k)`. -/
-noncomputable def lagrangeProjScalar [DecidableEq K] {ι κ : Type*} [Fintype κ]
+def lagrangeProjScalar [DecidableEq K] {ι κ : Type*} [Fintype κ]
     (C : Finset K) (c : ι → κ → K) (T T' : ι) : K :=
   ∏ k : κ, lagrangeFactor C (c T k) (c T' k)
 
@@ -112,7 +112,7 @@ theorem lagrangeProjScalar_eq_ite [DecidableEq K] {ι κ : Type*} [DecidableEq �
 
 /-- Single-coordinate operator Lagrange factor in `Module.End K V` over an explicit spectrum list
 `C : List K`. -/
-noncomputable def lagrangeEndFactor [DecidableEq K]
+def lagrangeEndFactor [DecidableEq K]
     {V : Type*} [AddCommGroup V] [Module K V]
     (C : List K) (Jk : Module.End K V) (target : K) : Module.End K V :=
   ((C.filter (fun x => x ≠ target)).map
@@ -120,7 +120,7 @@ noncomputable def lagrangeEndFactor [DecidableEq K]
 
 /-- Multi-variable Lagrange projector in `Module.End K V` built as an ordered product over
 `k : Fin m` of the single-coordinate Lagrange factors of `J k`. -/
-noncomputable def lagrangeEndProj [DecidableEq K]
+def lagrangeEndProj [DecidableEq K]
     {V : Type*} [AddCommGroup V] [Module K V] {ι : Type*} {m : ℕ}
     (C : List K) (J : Fin m → Module.End K V) (c : ι → Fin m → K) (T : ι) :
     Module.End K V :=
@@ -200,7 +200,7 @@ theorem lagrangeEndProj_apply_eigenvector [DecidableEq K]
 
 /-- Shape-summed Murphy–Lagrange operator `e_λ = ∑_{shapeOf T = λ} lagrangeEndProj C J c T`
 in `Module.End K V`. -/
-noncomputable def shapeCentralEnd [DecidableEq K]
+def shapeCentralEnd [DecidableEq K]
     {V : Type*} [AddCommGroup V] [Module K V]
     {ι Λ : Type*} [Fintype ι] [DecidableEq Λ] {m : ℕ}
     (shapeOf : ι → Λ) (C : List K) (J : Fin m → Module.End K V) (c : ι → Fin m → K)
@@ -269,7 +269,7 @@ abbrev MurphySpectrumQuot {ι : Type*} [Fintype ι] (a : ι → K) :=
   Polynomial K ⧸ Ideal.span ({murphyNodalPoly a} : Set (Polynomial K))
 
 /-- Canonical `K`-algebra quotient projection `K[X] →ₐ[K] MurphySpectrumQuot a`. -/
-noncomputable def murphyQuotMk {ι : Type*} [Fintype ι] (a : ι → K) :
+def murphyQuotMk {ι : Type*} [Fintype ι] (a : ι → K) :
     Polynomial K →ₐ[K] MurphySpectrumQuot a :=
   Ideal.Quotient.mkₐ K (Ideal.span ({murphyNodalPoly a} : Set (Polynomial K)))
 
@@ -726,7 +726,7 @@ noncomputable def murphyTabProj (q : K) (n : ℕ) (c : ℕ → ℤ) : Hecke K q 
   ((List.range (n + 1)).map (fun k => murphyMultFactor q n k (c k))).prod
 
 /-- Scalar eigenvalue of `murphyTabProj` on a tableau with content vector `e`. -/
-noncomputable def murphyProjVal (q : K) (n : ℕ) (c e : ℕ → ℤ) : K :=
+def murphyProjVal (q : K) (n : ℕ) (c e : ℕ → ℤ) : K :=
   ((List.range (n + 1)).map (fun k =>
     (((contentWindow n).filter (fun d => d ≠ c k)).map
       (fun d => (q ^ (2 * c k) - q ^ (2 * d))⁻¹ * (q ^ (2 * e k) - q ^ (2 * d)))).prod)).prod
@@ -979,11 +979,11 @@ variable {K : Type*} [Field K]
 
 /-- In `H_2(q)`, with generator `s` satisfying `s * s = (q - q⁻¹) • s + 1`, the `(2)` central
 idempotent is `(q + q⁻¹)⁻¹ • (s + q⁻¹ • 1)`. -/
-noncomputable def h2IdemSym {A : Type*} [Ring A] [Algebra K A] (q : K) (s : A) : A :=
+def h2IdemSym {A : Type*} [Ring A] [Algebra K A] (q : K) (s : A) : A :=
   (q + q⁻¹)⁻¹ • (s + algebraMap K A q⁻¹)
 
 /-- In `H_2(q)`, the `(1, 1)` central idempotent is `(q + q⁻¹)⁻¹ • (-s + q • 1)`. -/
-noncomputable def h2IdemAnti {A : Type*} [Ring A] [Algebra K A] (q : K) (s : A) : A :=
+def h2IdemAnti {A : Type*} [Ring A] [Algebra K A] (q : K) (s : A) : A :=
   (q + q⁻¹)⁻¹ • (-s + algebraMap K A q)
 
 /-- The Murphy–Lagrange formula `(q² - q⁻²)⁻¹ • (J₂ - q⁻²)` with `J₂ = s * s` simplifies to

@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-molecular-bond-binding-from-trefoil-insertion",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:molecular-bond-binding-from-trefoil-insertion",
+  "kind": "proof",
+  "title": "Proof of the $1:2:3$ bond-order scaling of the inverse-trefoil bond energy",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-molecular-bond-binding-from-trefoil-insertion",
+    "papers/quantum-observable-universe/blocks/prop-confined-knot-binding"
+  ],
+  "text": "molecular-bond-binding-from-trefoil-insertion-proof.md",
+  "provenance": "authored"
+}
