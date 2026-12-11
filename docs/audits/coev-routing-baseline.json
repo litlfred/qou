@@ -94,16 +94,6 @@
     "limit-existence"
    ]
   },
-  "MassTheory/MTower/SuqHaarReal.lean": {
-   "IsWoronowiczHaarSpectral": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/MTower/SuqStatesReal.lean": {
-   "stateApply": [
-    "limit-existence"
-   ]
-  },
   "MassTheory/McSpiritRolenModularResurgence.lean": {
    "HalfIntegralCuspForm.eichler": [
     "limit-existence"
