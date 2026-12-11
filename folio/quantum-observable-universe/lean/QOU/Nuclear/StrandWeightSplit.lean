@@ -1,7 +1,8 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # The per-quark split μ_d − μ_u from the strand weight (prereg Addendum 10)
@@ -39,12 +40,6 @@ theorem pairSkein_diff (q μu μd : R) :
   ring
 
 end Generic
-
-/-- Premise (Q): the split is the log-map image of the strand factors `q⁻¹` (d) and `q` (u). -/
-theorem quark_split_eq_cell (c d₁ q : ℝ) :
-    (c * Real.log (q ^ (-1 : ℤ)) + d₁) - (c * Real.log (q ^ (1 : ℤ)) + d₁) = -2 * c * Real.log q := by
-  rw [zpow_neg_one, zpow_one, Real.log_inv]
-  ring
 
 /-- `q² + q⁻² − (q + q⁻¹) = (s − 2)(s + 1)` with `s = q + q⁻¹`. -/
 theorem factor_sub_identity (q : ℝ) (hq : q ≠ 0) :

@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.PSeries
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import Mathlib.Tactic
-import MathlibExt.ClausenFunctionMathlibFiller
+import QOU.Transcendental.MathlibExt.ClausenFunctionMathlibFiller
 import QOU.Transcendental.MassTheory.ClausenDoubleAngleSeries
 
 
@@ -32,6 +32,7 @@ upstream-Mathlib gap).
 -/
 
 namespace QOU.Archimedean.UpstreamAdditions
+open _root_.ClausenFunctionMathlibFiller
 
 open Complex
 
@@ -372,5 +373,24 @@ theorem Cl_2_double_angle_at_pi_half_unconditional :
   -- RHS: π - π/2 = π/2, so RHS = 2·Cl_2(π/2) - 2·Cl_2(π/2) = 0
   rw [show (Real.pi - Real.pi / 2 : ℝ) = Real.pi / 2 by ring]
   ring
+
+/-! ## The proposition, bundled -/
+
+/-- **`prop:upstream-mathlib-additions`, bundled (no hypotheses).** (A) `Li₂(0) = 0` and the
+defining series of `complexLiTwo` is summable on the closed unit disk; (B) `D(0) = 0` and on the
+unit circle `D(e^{iθ}) = Cl₂(θ)`; (C) `Cl₂` is odd, `Cl₂(0) = 0`, `2π`-periodic, and
+`Cl₂(2π − θ) = −Cl₂(θ)`. -/
+theorem upstream_mathlib_additions :
+    complexLiTwo 0 = 0
+      ∧ (∀ z : ℂ, ‖z‖ ≤ 1 → Summable (fun k : ℕ => z ^ (k + 1) / ((↑k + 1 : ℂ)) ^ 2))
+      ∧ blochWigner 0 = 0
+      ∧ (∀ θ : ℝ, blochWigner (Complex.exp (θ * Complex.I)) = Cl_2 θ)
+      ∧ (∀ θ : ℝ, Cl_2 (-θ) = -Cl_2 θ)
+      ∧ Cl_2 0 = 0
+      ∧ (∀ θ : ℝ, Cl_2 (θ + 2 * Real.pi) = Cl_2 θ)
+      ∧ (∀ θ : ℝ, Cl_2 (2 * Real.pi - θ) = -Cl_2 θ) :=
+  ⟨complexLiTwo_zero, fun _ hz => complexLiTwo_summable_on_unit_disk hz, blochWigner_zero,
+    blochWigner_unit_circle_eq_Cl_2, Cl_2_neg, Cl_2_zero_via_oddness, Cl_2_periodic,
+    Cl_2_reflection_2pi⟩
 
 end QOU.Archimedean.UpstreamAdditions

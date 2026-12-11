@@ -50,6 +50,9 @@ and tags it with the suspect formula component.
   with (status, suspect-component, error-jet-order-classification)
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
@@ -102,19 +105,19 @@ AME = [
     ("3H",   1, 2, 3,   float(AME_B_TRITIUM_MEV_VALIDATION)),
     ("3He",  2, 1, 3,   float(AME_B_HE3_MEV_VALIDATION)),
     ("4He",  2, 2, 4,  float(AME_B_HE4_MEV_VALIDATION)),
-    ("5Li",  3, 2, 5,  26.328),
+    ("5Li",  3, 2, 5,  _NI.AME2020_B_Li5_MEV),
     ("6Li",  3, 3, 6,  float(AME_B_LI6_MEV_VALIDATION)),
-    ("7Li",  3, 4, 7,  39.24453),
-    ("8Be",  4, 4, 8,  56.49951),
-    ("9Be",  4, 5, 9,  58.16500),
-    ("11B",  5, 6, 11, 76.20550),
-    ("12C",  6, 6, 12, 92.16175),
-    ("14N",  7, 7, 14, 104.65880),
-    ("16O",  8, 8, 16, 127.61929),
-    ("19F",  9, 10, 19, 147.80140),
-    ("20Ne", 10, 10, 20, 160.64486),
-    ("24Mg", 12, 12, 24, 198.25690),
-    ("40Ca", 20, 20, 40, 342.05210),
+    ("7Li",  3, 4, 7,  _NI.AME2020_B_Li7_MEV),
+    ("8Be",  4, 4, 8,  _NI.AME2020_B_Be8_MEV),
+    ("9Be",  4, 5, 9,  _NI.AME2020_B_Be9_MEV),
+    ("11B",  5, 6, 11, _NI.AME2020_B_B11_MEV),
+    ("12C",  6, 6, 12, _NI.AME2020_B_C12_MEV),
+    ("14N",  7, 7, 14, _NI.AME2020_B_N14_MEV),
+    ("16O",  8, 8, 16, _NI.AME2020_B_O16_MEV),
+    ("19F",  9, 10, 19, _NI.AME2020_B_F19_MEV),
+    ("20Ne", 10, 10, 20, _NI.AME2020_B_Ne20_MEV),
+    ("24Mg", 12, 12, 24, _NI.AME2020_B_Mg24_MEV),
+    ("40Ca", 20, 20, 40, _NI.AME2020_B_Ca40_MEV),
 ]
 
 WIRING = {

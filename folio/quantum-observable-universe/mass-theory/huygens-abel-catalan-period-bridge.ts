@@ -15,7 +15,7 @@ export default theorem({
     "periods",
   ],
   lean: {
-    ref: "qou:QOU.Core.HuygensTautochroneAndAbelCatalanBridge.centralBinomSeries_mul_one_sub_two_X_catalanSeries_eq_one",
+    ref: "qou:QOU.MassTheory.Backing.HuygensAbelCatalanPeriodBridge.huygens_abel_catalan_period_bridge",
     validation: "leanok",
   },
   computation: {
@@ -29,6 +29,7 @@ export default theorem({
     "thm:ideal-tetrahedron-law-of-sines",
     "thm:state-integral-residue-holomorphic-blocks",
   ],
+  proofs: ["prf:huygens-abel-catalan-period-bridge"],
   cites: [
     "huygens1673",
     "abel1823",

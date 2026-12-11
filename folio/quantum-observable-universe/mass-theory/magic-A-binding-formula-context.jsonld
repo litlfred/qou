@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/rem-magic-A-binding-formula-context",
@@ -15,9 +14,9 @@
   "kind": "remark",
   "title": "Regime necessity and the $\\rho_F$ prefactor for the doubly-magic binding formula",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-magic-A-binding-formula"
+    "papers/quantum-observable-universe/blocks/conj-magic-A-binding-formula"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-magic-A-binding-formula",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-magic-A-binding-formula",
   "tags": [
     "binding",
     "doubly-magic",

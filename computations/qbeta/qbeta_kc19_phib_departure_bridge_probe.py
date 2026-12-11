@@ -138,7 +138,7 @@ def main() -> int:
         for a in anchors:
             print(f"        S/{hkey}({a}) = {mp.nstr(ratios[a], 6)}   (O(1) scale, sign varies)")
     s_flip = rows["proton"]["S"] * rows["muon"]["S"] < 0
-    print(f"    S sign-flips between anchors: {s_flip}; handles anchor-blind to ~{mp.nstr(handle_stats['vol_deficit']['rel_spread'],3)}")
+    print(f"    S sign-flips between anchors (live pins): {s_flip}; handles anchor-blind to ~{mp.nstr(handle_stats['vol_deficit']['rel_spread'],3)}")
     print("    ⇒ under KC19 anchor-rigidity an anchor-blind bar-even handle yields an")
     print("      anchor-blind departure: right SCALE, structurally cannot supply the SWING.")
 
@@ -152,13 +152,14 @@ def main() -> int:
     wb.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
     wb.set_description(
         "Bridge probe KC19 x Phi_b: push the two anchor-blind geometric handles of the "
-        "saddle witness (vol_deficit ~0.0094, finite_b t*kappa1 ~0.0578) through the exact "
+        "saddle witness (vol_deficit, finite_b t*kappa1; values in the data block) through the exact "
         "affine crossing-weight departure w(u)-1 = -(h-2)/2 * sum c_k u^k (Lean "
         "ladder_departure; prefactor identity (h-2)/2=(q^2-2q-1)/(2q) verified to 1e-55). "
         "RESULT: |S|/handle is O(1) at both anchors (scale match, quantified per anchor) "
-        "but the handles are anchor-blind (~2e-7 rel) while S sign-flips — under KC19 "
-        "anchor-rigidity a bar-even anchor-blind handle cannot source the swing (scope-(a): "
-        "these two handles alone, at real meridian, do not close S). Named fit-free "
+        "and the handles are anchor-blind (spread in the data block). At the live CODATA 2022 "
+        "pins S has the same sign at both anchors (measured; the old flip was a CODATA-2018 "
+        "artifact), so there is no sign flip to source (scope-(a): these two handles alone, "
+        "at real meridian, do not close S). Named fit-free "
         "pipeline for any future bar-odd geometric S_geo: c3_geo = -Vol(4_1)+S_geo, "
         "dw3_geo = -(h-2)/2*c3_geo*u^3, compare per anchor. Candidates: Q(sqrt-3) odd "
         "channel, kappa1(u) at meridian, deformed rungs (#3691). No c_k wired; no fit."
@@ -178,8 +179,8 @@ def main() -> int:
             "S_over_handle_muon": mp.nstr(st["ratios"]["muon"], 8)})
     wb.add_data("verdict", {
         "scale": "both handles O(1) vs |S| at both anchors (capstone scale-match, quantified)",
-        "swing": "handles anchor-blind + KC19 kernel anchor-rigid => cannot source the S "
-                 "sign-flip; scope-(a) — a bar-odd geometric source at the meridian is required",
+        "swing": "handles anchor-blind + KC19 kernel anchor-rigid => cannot source an anchor-dependent S; "
+                 "at the live pins S shows no sign flip (measured); scope-(a)",
         "pipeline": "any bar-odd S_geo(q0) maps to c3_geo=-Vol(4_1)+S_geo and "
                     "dw3_geo=-(h-2)/2*c3_geo*u^3 with zero free parameters"})
     wb.add_assertion("ladder_departure_prefactor_identity",
@@ -188,11 +189,16 @@ def main() -> int:
     wb.add_assertion("anchors_reproduced_vs_saddle_witness",
                      computed=1.0 if repro else 0.0, expected=1.0, tolerance=0.5,
                      source="S(anchor) from c3_target_at matches the committed saddle witness S_target to 1e-6")
-    wb.add_assertion("handles_anchor_blind_S_sign_flips",
-                     computed=1.0 if (s_flip and float(handle_stats["vol_deficit"]["rel_spread"]) < 1e-5) else 0.0,
+    wb.add_assertion("handles_anchor_blind",
+                     computed=1.0 if float(handle_stats["vol_deficit"]["rel_spread"]) < 1e-5 else 0.0,
                      expected=1.0, tolerance=0.5,
-                     source="vol_deficit rel spread < 1e-5 across anchors while S(p)*S(mu) < 0: "
-                            "even anchor-blind handles cannot source the swing through the anchor-rigid affine bridge")
+                     source="vol_deficit rel spread < 1e-5 across anchors: the geometric handles are anchor-blind")
+    # Measured outcome at the live CODATA 2022 pins (re-derived, not a prior expectation):
+    # S = c_3 + Vol(4_1) has the SAME sign at both anchors, so there is no sign flip to source.
+    wb.add_assertion("S_sign_flip_between_anchors_measured",
+                     computed=1.0 if s_flip else 0.0, expected=0.0, tolerance=0.5,
+                     source="S(p)*S(mu) < 0 measured at live pins; the old flip was a CODATA-2018 c_3 artifact "
+                            "(PR 12428 withdrew the claim)")
     wb.save()
     print("\n  RESULT: bridge exact; handles = scale only; swing needs a bar-odd meridian object.")
     return 0

@@ -11,22 +11,19 @@
 # still publish; the run fails only when the default paper fails. Each publish
 # also writes the paper's per-chapter PDFs (papers/<slug>/chapters/).
 #
-# This is the one automatic trigger in this repository; the 2026-06-30
+# This is one of the automatic triggers in this repository (hourly, see `on:`); the 2026-06-30
 # directive that made every other workflow manual-only (Actions billing) is
 # relaxed for this workflow alone, by the same owner decision. The paths filter
 # keeps it to merges that can change the PDF.
 name: Paper PDF
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "folio/**"
-      - "references.bib"
-      - "scripts/build-paper-pdf.sh"
-      - "scripts/publish-paper-pdf.sh"
-      - ".folio-assistant-pin"
-      - ".github/workflows/paper-pdf.yml"
+  # Hourly at :43, and only when a merge since the last run touched a path
+  # that can change the PDF (owner, 2026-12-04: "once an hour (if changed)").
+  # This replaces the push trigger, whose runs kept cancelling each other.
+  # The watched paths are the `changed` job's PATHS below.
+  schedule:
+    - cron: "43 * * * *"
   workflow_dispatch:
     inputs:
       diff_branch:
@@ -36,13 +33,51 @@ on:
 
 permissions:
   contents: write
+  actions: read # the `changed` job reads this workflow's earlier runs
 
 concurrency:
   group: paper-pdf
   cancel-in-progress: false
 
 jobs:
+  # Hourly, only when main changed (owner, 2026-12-04: "republish main site,
+  # pdf once an hour (if changed)"). A scheduled run compares main's head with
+  # the head of this workflow's last run that got as far as publishing
+  # (success or failure, not cancelled) and stops here when they match.
+  # A dispatch always runs.
+  changed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.c.outputs.run }}
+    steps:
+      - id: c
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WF: paper-pdf.yml
+          # Extended regex over changed paths; empty means any change counts.
+          PATHS: "^(folio/|references\\.bib$|scripts/build-paper-pdf\\.sh$|scripts/publish-paper-pdf\\.sh$|scripts/lib/|\\.folio-assistant-pin$|\\.github/workflows/paper-pdf\\.yml$)"
+        run: |
+          set -euo pipefail
+          say() { echo "run=$1" >> "$GITHUB_OUTPUT"; echo "$2"; }
+          [ "$GITHUB_EVENT_NAME" = schedule ] || { say true "$GITHUB_EVENT_NAME: always runs"; exit 0; }
+          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$WF/runs?branch=main&status=completed&per_page=50" \
+            --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID) | select(.conclusion == \"success\" or .conclusion == \"failure\")][0].head_sha // \"\"")
+          [ -n "$last" ] || { say true "no earlier run: publishing"; exit 0; }
+          [ "$last" != "$GITHUB_SHA" ] || { say false "main is still ${GITHUB_SHA:0:12}: nothing to republish"; exit 0; }
+          [ -n "$PATHS" ] || { say true "main moved ${last:0:12} -> ${GITHUB_SHA:0:12}"; exit 0; }
+          files=$(gh api "repos/$GITHUB_REPOSITORY/compare/$last...$GITHUB_SHA" --jq '.files[].filename' 2>/dev/null) \
+            || { say true "cannot compare ${last:0:12}...${GITHUB_SHA:0:12}: publishing"; exit 0; }
+          n=$(printf '%s\n' "$files" | grep -c . || true)
+          if [ "$n" -ge 300 ] || printf '%s\n' "$files" | grep -Eq "$PATHS"; then
+            say true "main moved ${last:0:12} -> ${GITHUB_SHA:0:12} and touched the watched paths"
+          else
+            say false "main moved, but none of $n changed file(s) is a watched path"
+          fi
+
   pdf:
+    needs: changed
+    if: needs.changed.outputs.run == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -83,11 +118,15 @@ jobs:
           fi
           ROOT=$PWD; . scripts/lib/paper-env.sh
           failed=""
+          # Every paper is staged, then all are published in ONE gh-pages
+          # commit: a push per paper kept gh-pages moving for ten minutes and
+          # the site publish lost its push race to it (2026-11-29).
+          STAGE=$(mktemp -d)
           for f in folio/*/*.ts; do
             slug=$(basename "$(dirname "$f")")
             [ "$f" = "folio/$slug/$slug.ts" ] || continue
             echo "::group::paper $slug"
-            if bash scripts/publish-paper-pdf.sh --paper "$slug"; then
+            if bash scripts/publish-paper-pdf.sh --paper "$slug" --stage "$STAGE"; then
               echo "::endgroup::"
             else
               echo "::endgroup::"
@@ -95,6 +134,14 @@ jobs:
               failed="$failed $slug"
             fi
           done
+          pairs=()
+          while IFS= read -r rel; do pairs+=("$rel=$STAGE/$rel"); done < <(cd "$STAGE" && find . -type f | sed 's|^\./||' | LC_ALL=C sort)
+          if [ ${#pairs[@]} -gt 0 ]; then
+            res=$(bash scripts/lib/gh-pages-put.sh -m "paper PDFs at $(git rev-parse --short HEAD)
+
+          Built by paper-pdf.yml from $(git rev-parse HEAD)." "${pairs[@]}")
+            echo "gh-pages commit: $res (${#pairs[@]} files)"
+          fi
           echo "not published:${failed:- none}"
           case " $failed " in *" $DEFAULT_PAPER "*) echo "::error::the default paper $DEFAULT_PAPER did not publish"; exit 1 ;; esac
 

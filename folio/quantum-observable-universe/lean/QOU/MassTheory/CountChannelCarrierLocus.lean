@@ -19,7 +19,7 @@ Write `μ` for a carrier's count multiplicity `½(n₊+n₋)`, so its binding is
     b₃ = s·h·(μ_triple − 3·μ_pair)
 
 and `b3_eq_zero_iff` says this vanishes **iff `μ_triple = 3·μ_pair`** — which is precisely the
-pair-local condition, so `QOU.Mass.CrossingModelPairLocality.b3_eq_zero_of_pairLocal` applies.
+pair-local condition, so `CrossingModelPairLocality.b3_eq_zero_of_pairLocal` applies.
 
 The canonical carriers satisfy it exactly. The deuteron is a Hopf clasp, `n₊ = 2`, `n₋ = 0`, so
 `μ_pair = 1`. The `A = 3` carrier is the Borromean `L6a4`, `n₊ = n₋ = 3`, so `μ_triple = 3`. And

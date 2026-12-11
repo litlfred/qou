@@ -22,7 +22,7 @@ equivalence as the premise of its scope-(b) exclusion; this file proves it.
 
 Left multiplication by `M` acts on each **column** of `X` independently — column `j` of
 `M * X` is `M *ᵥ (column j of X)` — so `lmul M` is literally block-diagonal, with `card ι`
-identical blocks `M.mulVecLin`.  That is exactly the shape `QOU.MathlibExt.trace_piDiag`
+identical blocks `M.mulVecLin`.  That is exactly the shape `MathlibExt.trace_piDiag`
 (`TracePi.lean`) was written for, so no basis computation is needed.  `Matrix.stdBasis`
 exposes no `repr` simp lemma, which makes the direct route painful; this one avoids it.
 
@@ -58,7 +58,7 @@ constant `∏_λ d_λ^(d_λ²)` times a `q`-part.  This file supplies the block 
 elements live, and it is not a proof of Geck–Pfeiffer.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open LinearMap Matrix
 
@@ -96,6 +96,10 @@ matrix trace, one per column. -/
 theorem trace_lmul_matrix (M : Matrix ι ι K) :
     LinearMap.trace K (Matrix ι ι K) (Algebra.lmul K (Matrix ι ι K) M)
       = (Fintype.card ι : K) * M.trace := by
+  -- Explicit-basis instances, so that instance search does not reach `Module.Free.of_divisionRing`
+  -- (Zorn) for `ι → K` (bean `qou-wb99`).
+  letI : Module.Free K (ι → K) := Module.Free.of_basis (Pi.basisFun K ι)
+  letI : Module.Finite K (ι → K) := Module.Finite.of_basis (Pi.basisFun K ι)
   have hblock := colEquiv_lmul M
   have hpi := trace_piDiag (K := K) (ι := ι) (M := fun _ : ι => (ι → K))
     (fun _ => M.mulVecLin)
@@ -147,6 +151,9 @@ theorem regTraceGram_stdBasis_eq (K : Type*) [Field K] (ι : Type*) [Fintype ι]
     BilinForm.toMatrix (Matrix.stdBasis K ι ι) (regTraceBilin K (Matrix ι ι K))
       = (((Fintype.card ι : K) • (1 : Matrix (ι × ι) (ι × ι) K)).submatrix
           ⇑(Equiv.prodComm ι ι) _root_.id) := by
+  -- `K` over itself, without reaching `Module.instFiniteDimensionalOfIsReflexive` (Zorn).
+  letI : Module.Free K K := Module.Free.self K
+  letI : FiniteDimensional K K := Module.Finite.self K
   ext p q
   obtain ⟨i, j⟩ := p
   obtain ⟨k, l⟩ := q
@@ -186,4 +193,4 @@ theorem regTraceGram_stdBasis_det_ne_zero_iff (K : Type*) [Field K] (ι : Type*)
     refine mul_ne_zero ?_ (pow_ne_zero _ hd)
     rcases Int.units_eq_one_or (Equiv.Perm.sign (Equiv.prodComm ι ι)) with h | h <;> simp [h]
 
-end QOU.MathlibExt
+end MathlibExt

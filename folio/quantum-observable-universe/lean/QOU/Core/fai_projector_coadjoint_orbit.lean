@@ -5,7 +5,7 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Matrix.Spectrum
 
 /-!
-# QOU.QuantumObservableUniverse.fai_projector_coadjoint_orbit
+# QOU.Core.fai_projector_coadjoint_orbit
 
 Canonical Lean for content block
 [`lem:fai-projector-coadjoint-orbit`](../../../quantum-observable-universe/quantum-observable-universes/fai-projector-coadjoint-orbit.md):
@@ -29,9 +29,9 @@ sorry-free*:
   idempotency, so per AGENTS.md §7c it is stated over a generic
   (noncommutative) `[Ring R]`; the 2-dimensional standard-representation
   instance is the `Matrix (Fin 2) (Fin 2) ℝ` corollary below.
-- **Proved sorry-free (2026-07-11)**: the second half of the `.md`
-  lemma — that `σ` identifies `ℙ(V) ≅ G/T` with a *closed coadjoint
-  orbit* in `Ad(A)` — is proved at the archimedean matrix level as
+- **Proved sorry-free**: the second item of the `.md` lemma — that `σ`
+  maps the rank-1 projectors into a single adjoint orbit — is proved at the
+  archimedean matrix level as
   `fai_projector_coadjoint_orbit_orbit`: the traceless component `σ(ρ)`
   of every rank-1 projector (Hermitian idempotent of trace 1) on
   `τ(V) = ℂ²` is unitarily conjugate to the single base point
@@ -41,12 +41,16 @@ sorry-free*:
   via the proved char-poly invariants `fai_projector_sigma_trace`
   (`tr σ = 0`) and `fai_projector_sigma_det` (`det σ = −¼`); the
   eigenvalue ordering is resolved by a `u = U` / `u = U·swap` case
-  split.  The full differential-geometric content (orbit topology, the
-  `G/T` identification as a *smooth* homogeneous space) remains in the
-  narrative proof block `prf:fai-projector-coadjoint-orbit`.
+  split.  The identification `ℙ(V) ≅ G/T` with the whole orbit, a closed
+  coadjoint orbit, is not proved here; it is the conjecture block
+  `conj:fai-projector-coadjoint-orbit-conjecture`.
+- **Block declaration**: `fai_projector_involution_and_orbit` states both
+  items in one theorem and is the block's `lean.ref`.
 -/
 
-namespace QOU.QuantumObservableUniverse
+universe u
+
+namespace QOU.Core
 
 /-- **Involution identity for projectors** — if `ρ` is idempotent
     (`ρ * ρ = ρ`) in a (not necessarily commutative) ring, then
@@ -67,15 +71,14 @@ theorem twice_sigma_sq_eq_one {R : Type*} [Ring R] {ρ : R}
   noncomm_ring
 
 /-- **Lemma** ([`lem:fai-projector-coadjoint-orbit`], involution part) —
-    resolving declaration for the `lean.ref` URI
-    `qou:QOU.QuantumObservableUniverse.fai_projector_coadjoint_orbit`.
+    the involution item alone,
+    `QOU.Core.fai_projector_coadjoint_orbit`.
 
     For any idempotent `ρ` in a ring, `(2ρ - 1)² = 1`: the doubled
     traceless component of a projector is an involution.  Proved
-    sorry-free via `twice_sigma_sq_eq_one`; the coadjoint-orbit
-    identification `ℙ(V) ≅ G/T` of the `.md` statement is stated
-    (with a cited `sorry`) as `fai_projector_coadjoint_orbit_orbit`
-    below. -/
+    sorry-free via `twice_sigma_sq_eq_one`; the orbit item is
+    `fai_projector_coadjoint_orbit_orbit`, and both items together are
+    `fai_projector_involution_and_orbit`. -/
 theorem fai_projector_coadjoint_orbit {R : Type*} [Ring R] {ρ : R}
     (hρ : ρ * ρ = ρ) : (2 * ρ - 1) ^ 2 = 1 :=
   twice_sigma_sq_eq_one hρ
@@ -175,9 +178,9 @@ theorem fai_projector_sigma_det {R : Type*} [Field R] [CharZero R]
     archimedean realisation: a Hermitian idempotent of trace 1 on
     `τ(V) = ℂ²` — is unitarily conjugate to the single base point
     `σ₀ = ½·diag(1, −1)`.  Hence the `σ`-image of `ℙ(V)` is one
-    `U(2)`-adjoint orbit, and `σ` identifies
-    `ℙ(V) ≅ G/T = U(2)/(U(1) × U(1))` with a closed coadjoint orbit in
-    `Ad(A)` (the `.md` lemma's second half).
+    `U(2)`-adjoint orbit (the `.md` lemma's second item). That `σ`
+    identifies `ℙ(V) ≅ G/T` with the whole orbit is not proved here
+    (conjecture block `conj:fai-projector-coadjoint-orbit-conjecture`).
 
     Proof (spectral theorem, no `sorry`).  By `Matrix.IsHermitian.spectral_theorem`,
     `ρ = U · diagonal(eigenvalues) · U⋆` with `U` unitary, so
@@ -270,4 +273,35 @@ theorem fai_projector_coadjoint_orbit_orbit
         simp [sigmaBasePoint, hμ0, hμ1]
     rw [hσ, hdσ]
 
-end QOU.QuantumObservableUniverse
+/-- **Lemma** ([`lem:fai-projector-coadjoint-orbit`], both items) —
+    resolving declaration for the block's `lean.ref`.
+
+    1. *Involution.* In any ring, an idempotent `ρ` has `(2ρ − 1)² = 1`.
+    2. *Single orbit.* For a rank-1 projector on `τ(V) = ℂ²` (a Hermitian
+       idempotent of trace 1), the doubled traceless component
+       `2σ(ρ) = 2ρ − 1` is traceless and unitarily conjugate to
+       `2σ₀ = diag(1, −1)`: `2ρ − 1 = u · diag(1, −1) · u⋆` with `u ∈ U(2)`.
+
+    Item 2 is stated for `2σ(ρ)` so that the statement carries no `½`;
+    dividing by `2` gives `σ(ρ) = u σ₀ u⋆`. It follows from the spectral
+    theorem through `fai_projector_coadjoint_orbit_orbit`. The identification
+    of `ℙ(V)` with the whole orbit as `G/T` is not claimed here. -/
+theorem fai_projector_involution_and_orbit :
+    (∀ {R : Type u} [Ring R] {ρ : R}, ρ * ρ = ρ → (2 * ρ - 1) ^ 2 = 1) ∧
+    (∀ ρ : Matrix (Fin 2) (Fin 2) ℂ, ρ * ρ = ρ → ρ.conjTranspose = ρ → ρ.trace = 1 →
+      (2 * ρ - 1).trace = 0 ∧
+        ∃ u ∈ Matrix.unitaryGroup (Fin 2) ℂ,
+          2 * ρ - 1 = u * Matrix.diagonal ![1, -1] * star u) := by
+  refine ⟨fun hρ => twice_sigma_sq_eq_one hρ, fun ρ hidem hherm htr => ?_⟩
+  obtain ⟨u, hu, h⟩ := fai_projector_coadjoint_orbit_orbit ρ hidem hherm htr
+  have e : (2 : Matrix (Fin 2) (Fin 2) ℂ) * ρ - 1
+      = (2 : ℂ) • (ρ - (2 : ℂ)⁻¹ • (1 : Matrix (Fin 2) (Fin 2) ℂ)) := by
+    rw [smul_sub, smul_smul, two_mul, two_smul]
+    norm_num
+  have e2 : (2 : ℂ) • sigmaBasePoint = Matrix.diagonal ![1, -1] := by
+    ext i j; fin_cases i <;> fin_cases j <;> simp [sigmaBasePoint]
+  refine ⟨?_, u, hu, ?_⟩
+  · rw [e, Matrix.trace_smul, fai_projector_sigma_trace ρ htr, smul_zero]
+  · rw [e, h, ← e2, Matrix.mul_smul, Matrix.smul_mul]
+
+end QOU.Core

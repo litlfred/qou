@@ -1,0 +1,46 @@
+18 I, 1. Die regulären Körper
+
+gruppe zu beweisen. Gäbe es nämlich eine ausgezeichnete Untergruppe,
+so müsste diese von den cyclischen Gruppen n = 2 (weil diese gleich-
+berechtigt sind) entweder alle oder keine entkalten, ebenso von den
+cyclischen Gruppen n=3 oder n =5 alle oder keme. Aber die
+Gruppen n— 2, 3, 5 bringen beziehungsweise 15, 20, 24 von der
+Identität verschiedene Operationen mit sich. Bezeichnen wir also mit
+n,9, n" drei Zahlen, welche 0 oder 1 bedeuten können, so wird die
+Anzahl der Operationen innerhalb der vorausgesetzten ausgezeichneten
+Untergruppe
+1415-9 420:7 + 24-9”
+betragen. Nun muss aber diese Zahl, wie wir früher bemerkten, ein
+Theiler des Grades der Gesammtgruppe, also von 60 sein. Dies giebt
+nothwendig entweder:
+1-0,
+
+wodurch unsere Untergruppe mit der Identität zusammenfällt, oder:
+
+an,
+was heisst, dass die Untergruppe von der Gesammtgruppe nicht ver-
+schieden ist. Die Ikosaedergruppe ist also in der That einfach, w. z. b. w.
+
+Nach den cyclischen Untergruppen finden wir beim Ikosaeder, wie
+ein Blick auf das Modell lehrt, an weiteren Untergruppen zunächst
+6 gleichberechtigte Diedergruppen n = 5 und 10 gleichberechtigte Dieder-
+gruppen n—= 3. Erstere haben die Diagonalen des Ikosaeders, letztere
+die des Pentagondodekaeders zu Hauptaxen; die zugehörigen Neben-
+axen finden sich jeweils unter den 15 Querlinien. Man könnte glauben,
+dass sich in ähnlicher Weise den 15 Querlinien entsprechend 15 Dieder-
+gruppen, deren n=2, d. h. Vierergruppen ergeben würden. Hier kommt
+jedoch der. Umstand zur Geltung, dass bei der Vierergruppe die Hauptaxe
+mit den beiden Nebenaxen gleichwerthig ist. Dem entprechend erhalten
+wir nur 5, unter sich gleichberechtigte Vierergruppen. Dieselben cor-
+respondiren einzeln den 5 rechtwinkeligen Tripeln, auf welche man
+die 15 Querlinien vertheilen kann.
+
+Mit diesen Vierergruppen haben wir diejenige Eigenschaft des
+Ikosaeders getroffen, die uns in der Folge am allermeisten interessiren
+wird. Da sich, wie gesagt, aus den 15 Querlinien nur 5 rechtwinkelige
+Tripel bilden lassen, so muss jedes dieser Tripel nicht nur bei den
+Drehungen der zugehörigen Vierergruppe, sondern im Ganzen bei 12
+Ikosaederdrehungen ungeändert bleiben. Es zeigt sich, dass diese
+Drehungen je eine Tetraedergruppe bilden. In der That, die 8 Ecken
+des Würfels, der zu dem einzelnen von uns in Betracht zu ziehenden
+rechtwinkeligen Tripel gehört, finden sich allemal unter den 20 Ecken

@@ -1,3 +1,5 @@
+Each crossing contributes a $2 \times 2$ transfer matrix whose entries are Laurent polynomials of exponent at most one in absolute value, so a product of $k$ of them has exponents in $[-k, k]$. The traced volume at each generator adds the Markov parameter, which contributes a fixed shift and a factor $q^2 + 1$ in the denominator. Adding up the spans over the generators gives the bound.
+
 The Iwahori--Hecke algebra $H_A(q)$ is defined over the ring
 $\mathbb{Z}[q^{\pm 1}]$.  Each crossing factor
 $C_{ij} = c_j \sigma_i + d_j$ has coefficients $(c_j, d_j)$
@@ -10,14 +12,17 @@ through the mixed crossing):
 | $\mathfrak{n}$-$\mathfrak{n}$ | $1$ | $-(q - q^{-1})$ | $\sigma^{-1} = \sigma - (q - q^{-1})$ |
 | mixed | $1$ | $-\frac{1}{2}(q - q^{-1})$ | $\frac{1}{2}(\sigma + \sigma^{-1})$ |
 
-The $(1, -(q - q^{-1}))$ convention for nn crossings is the unique
-convention consistent with the Hecke inverse relation
-$\sigma^{-1} = \sigma - (q - q^{-1})$.  This is not a normalization
-choice — any other coefficients break $\sigma \cdot \sigma^{-1} = 1$
-in the standard $(2,1)$ representation.  The unimodularity
-$\det T = -1$ is a theorem (consequence of the Hecke relation
-$\sigma^2 = (q - q^{-1})\sigma + 1$, which forces eigenvalues
-$q, -q^{-1}$ with product $-1$), not an assumption.
+The coefficients $(1, -(q - q^{-1}))$ for nn crossings are forced by the
+Hecke inverse relation $\sigma^{-1} = \sigma - (q - q^{-1})$: since
+$(c\sigma + d)\sigma = c + (c(q - q^{-1}) + d)\sigma$, the equation
+$(c\sigma + d)\sigma = 1$ has the unique solution $c = 1$,
+$d = -(q - q^{-1})$.  For the
+$\mathfrak{p}$-$\mathfrak{p}$ and $\mathfrak{n}$-$\mathfrak{n}$ crossings
+the transfer matrix below has $\det T_j = -1$, a consequence of the Hecke
+relation $\sigma^2 = (q - q^{-1})\sigma + 1$, which forces the eigenvalues
+$q, -q^{-1}$ of $\sigma$ (and of $\sigma^{-1}$) with product $-1$. For the
+mixed crossing $\det T_j = -1 - \tfrac14 (q - q^{-1})^2$. The degree bound
+below does not use the determinant.
 
 The :refterm[transfer matrix]{#transfer-matrix-operator} at each crossing:
 
@@ -72,78 +77,6 @@ $$
   (A-1)(A+3).
 $$
 
-The bound is attained: a symbolic check over random crossing
-sequences for $A \le 5$ reaches it and never exceeds it.
-
 The computation requires exactly
 $\sum_i k_i = \binom{A}{2}$ transfer matrix multiplications
-(one per nucleon pair).  No polynomial expansion occurs — the
-factored form is never unfolded.
-
-**The triple identity of $q$.**
-
-The parameter $q$ plays three roles simultaneously:
-
-| Role | Description |
-|------|-------------|
-| Algebraic | Deformation parameter of $H_A(q)$: $T^2 = (q - q^{-1})T + 1$ |
-| Topological | Variable of the Skein polynomial $P_{\mathcal{N}}(q)$ |
-| Physical | :refterm[Aether parameter]{#aether-parameter} $q$ from $\chi_{\mathrm{eu}}(M_0) = -6$ |
-
-These are not three different objects — they are the **same $q$**.
-The Hecke relation generates the polynomial; the Markov trace
-makes it a link invariant; evaluating at $q$ projects the
-topological invariant to the physical energy.
-
-**Degree bounds for specific nuclei.**
-
-| :refterm[Nucleus]{#stable-nucleus} | $A$ | $\binom{A}{2}$ steps | $\operatorname{span} N_{\mathcal{N}} \leq$ |
-|---------|-----|:---:|:---:|
-| ${}^{2}\mathrm{H}$ | 2 | 1 | 5 |
-| ${}^{3}\mathrm{H}$ | 3 | 3 | 12 |
-| ${}^{4}\mathrm{He}$ | 4 | 6 | 21 |
-| ${}^{14}\mathrm{C}$ | 14 | 91 | 221 |
-| ${}^{56}\mathrm{Fe}$ | 56 | 1540 | 3245 |
-| ${}^{210}\mathrm{Bi}$ | 210 | 21945 | 44517 |
-
-
-All evaluated in milliseconds.
-
-**Consequence for :refterm[beta decay]{#beta-decay-skein}.**
-
-The $Q$-value is the ratio
-of two Skein polynomials evaluated at the aether parameter $q$:
-
-$$
-  Q
-  = 
-  P_{\mathcal{N}_{\mathrm{par}}}(q)
-  - 
-  P_{\mathcal{N}_{\mathrm{dau}}}(q)
-  - 
-  P_{e}(q)
-$$
-
-(in action units).  Since the parent and daughter polynomials
-differ only at generators $\sigma_0, \ldots, \sigma_p$ (the
-1-jet support of the beta decay), the
-difference is a polynomial of lower degree — concentrated in
-the converting nucleon's generators.
-
-**Consequence for double beta decay.**
-
-The interference between two Skein polynomial modifications
-reads, in the polynomial language:
-
-$$
-  P_{\mathcal{N}}^{(2\beta)}(q)
-  - 
-  P_{\mathcal{N}}^{(\mathrm{par})}(q)
-   \neq 
-  \bigl[P_{\mathcal{N}}^{(\beta_1)}(q) - P_{\mathcal{N}}^{(\mathrm{par})}(q)\bigr]
-  + 
-  \bigl[P_{\mathcal{N}}^{(\beta_2)}(q) - P_{\mathcal{N}}^{(\mathrm{par})}(q)\bigr]
-$$
-
-The difference is the 2-jet cross-term: a polynomial in $q$
-encoding the nuclear matrix element of double beta decay. $\square$
+(one per nucleon pair), and the product is kept in factored form throughout. $\square$

@@ -31,7 +31,7 @@ Three facts carry the arc's cumulant reading:
   meeting both sides. This is what makes the Möbius coefficients *cumulants* in the standard
   sense — independence kills every mixed cumulant — and it is exactly the additivity the
   Markov trace supplies on a split link. The probe's "additivity residual `4.98e-60`" is an
-  instance, and `QOU.Mass.PairwiseCumulantVanishing` (hard-wired to `Fin 4`, orders 3 and 4)
+  instance, and `PairwiseCumulantVanishing` (hard-wired to `Fin 4`, orders 3 and 4)
   is the special case where every pair is its own block.
 
 Two smaller facts from the same probe, about the seminormal form and the Hecke relation:
@@ -60,7 +60,7 @@ variable {ι : Type*} [DecidableEq ι] {R : Type*} [CommRing R]
 
 /-- Möbius cumulants of a set function, by the recursion the probes run:
 `cum L S = L S − Σ_{T ⊊ S} cum L T`. -/
-noncomputable def cum (L : Finset ι → R) (S : Finset ι) : R :=
+def cum (L : Finset ι → R) (S : Finset ι) : R :=
   L S - ∑ T ∈ (S.powerset.erase S).attach, cum L T.1
 termination_by S.card
 decreasing_by
@@ -85,7 +85,7 @@ theorem sum_powerset_cum (L : Finset ι → R) (S : Finset ι) :
 /-! ### The size-only (`c_k`) recursion -/
 
 /-- The scalar recursion for an exchangeable system: `c_k = f_k − Σ_{j<k} C(k,j) c_j`. -/
-noncomputable def sizeCum (f : ℕ → R) (k : ℕ) : R :=
+def sizeCum (f : ℕ → R) (k : ℕ) : R :=
   f k - ∑ j ∈ (Finset.range k).attach, (k.choose j.1 : R) * sizeCum f j.1
 termination_by k
 decreasing_by exact Finset.mem_range.mp j.2

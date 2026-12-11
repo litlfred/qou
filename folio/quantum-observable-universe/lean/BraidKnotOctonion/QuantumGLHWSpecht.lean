@@ -247,7 +247,8 @@ theorem exists_hwTrace_eq_trace (q : L) (hq : q ≠ 0)
   set ρ := hwAct (d := d) q hq m μ
   set S := StandardYoungTableau (partitionShape π)
   have hf0 : 0 < Fintype.card S := by
-    rw [← Nat.card_eq_fintype_card]; exact QOU.Mathlib.numStandardYoungTableaux_pos _
+    rw [← Nat.card_eq_fintype_card, ← QOU.Mathlib.numStandardYoungTableaux_eq_natCard]
+    exact QOU.Mathlib.numStandardYoungTableaux_pos _
   obtain ⟨T0⟩ := Fintype.card_pos_iff.mp hf0
   -- `c` is the rank of an idempotent
   set E : Matrix S S L := Matrix.single T0 T0 1

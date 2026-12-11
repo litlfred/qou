@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prose-jwst-aeon-initiations-intro",
@@ -14,6 +13,10 @@
   "label": "prose:jwst-aeon-initiations-intro",
   "kind": "prose",
   "title": "JWST observations and aeon initiations",
+  "cites": [
+    "references/matthee2024",
+    "references/greene2024"
+  ],
   "text": "jwst-aeon-initiations-intro.md",
   "provenance": "authored"
 }

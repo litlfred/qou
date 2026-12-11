@@ -1,0 +1,82 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Structural Mechanics"
+msgstr "الميكانيكا البنيوية"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Braids and Knots"
+msgstr "الضفائر والعقد"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Introduction"
+msgstr "مقدمة"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Categorical origin of braiding: the braid action"
+msgstr "الأصل الفئوي للضفر: فعل الضفائر"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Categorical braiding: Hecke quotient and knot eigenbasis"
+msgstr "الضفر الفئوي: خارج قسمة هيكه والقاعدة الذاتية للعقد"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "The Hecke quotient"
+msgstr "خارج قسمة هيكه"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Markov trace and normal form"
+msgstr "أثر ماركوف والصيغة الناظمية"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "The knot eigenbasis"
+msgstr "القاعدة الذاتية للعقد"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Braid group and symmetric group"
+msgstr "زمرة الضفائر والزمرة التناظرية"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "$\\mathrm{SU}(2)$ and $\\mathrm{SO}(3)$ framework"
+msgstr "إطار $\\mathrm{SU}(2)$ و$\\mathrm{SO}(3)$"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Braid involutions and holonomy"
+msgstr "الالتفافات التبديلية للضفائر والهولونومي"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "The trefoil knot"
+msgstr "العقدة ثلاثية الفصوص"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Knot fundamental groups"
+msgstr "الزمر الأساسية للعقد"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Universal enveloping algebras and quantum groups"
+msgstr "الجبور المغلِّفة الشاملة والزمر الكمومية"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Leptons, mesons, and the Frobenius bridge"
+msgstr "اللبتونات والميزونات وجسر فروبينيوس"

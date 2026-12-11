@@ -8,6 +8,8 @@ description: >
   CORRECTNESS antipatterns (P1-P16) from PERFORMANCE antipatterns
   (P17-P30). Produces a ranked workplan citing concrete files+lines.
 allowed-tools: Read Bash Grep Glob Edit Write Agent
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Compute Audit Skill
@@ -363,6 +365,13 @@ threaded into the canonical mass-table sweep.
   for symbolic-output callers (e69d0acf).
 
 ## §Long-compute logging discipline (STRICT — 2026-05-20)
+
+> **Launch through the harness, never `setsid`/`nohup`/`disown` (bean
+> `qou-6cm9`).** A job detached with `setsid nohup … & disown` is killed at
+> the next session boundary with no traceback; measured three losses in
+> [`docs/audits/2026-09-08-setsid-background-jobs-die-at-session-boundaries.md`](../../../docs/audits/2026-09-08-setsid-background-jobs-die-at-session-boundaries.md).
+> Use the Bash tool's `run_in_background` (harness-tracked, delivers a
+> completion notification), keeping the `python3 -u … 2>&1 | tee` logging below.
 
 Any Python compute script expected to run **> 5 minutes wall** (mass
 table beyond ⁴He, A-operator extraction at H_9+, joint-tower SDP,

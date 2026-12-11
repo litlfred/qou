@@ -1,0 +1,21 @@
+import { conjecture } from "../../schema/builders";
+
+/**
+ * Hypothesis behind a conditional row of the accuracy scorecard (owner, 2026-12-04:
+ * "condtional needs conjecture in a paper and llinked in things like accuracy dashboard").
+ * Axiomatised as a content-bearing Lean class with no instance.
+ */
+export default conjecture({
+  label: "conj:em-coupling-form-b-additive",
+  title: "Form B: one-loop truncation of the two-loop fine-structure fixed point",
+  lean: { ref: "qou:QOU.StandardModel.AlphaEmConditionalReduction.FormBMinimalKernelClass" },
+  tags: ["alpha-em"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): (`formB_formC_exclusive`) | Lean: class `FormBMinimalKernelClass` in [`AlphaEmConditionalReduction.lean`](../lean/QOU/StandardModel/AlphaEmConditionalReduction.lean); exclusivity in [`AlphaEmFormBFormCExclusive.lean`](../lean/QOU/Transcendental/StandardModel/AlphaEmFormBFormCExclusive.lean)." },
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-cuye: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
+});

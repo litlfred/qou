@@ -1,0 +1,37 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+msgctxt "title"
+msgid "Standard Model Parameter and Categorical Gauge Ledger"
+msgstr "وسائط النموذج القياسي والسجل المعياري الفئوي"
+
+#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+msgctxt "title"
+msgid "Scope and categorical gauge symmetry"
+msgstr "النطاق والتناظر المعياري الفئوي"
+
+#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+msgctxt "title"
+msgid "Hecke realization and hypercharge invariant"
+msgstr "تحقيق هيكه ولا متغير الشحنة الفائقة"
+
+#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+msgctxt "title"
+msgid "Archimedean truncation and colour--orbital gates"
+msgstr "البتر الأرخميدي وبوابات اللون–المدار"
+
+#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+msgctxt "title"
+msgid "The 26 parameters of the Standard Model"
+msgstr "وسائط النموذج القياسي الستة والعشرون"
+
+#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+msgctxt "title"
+msgid "Results surface, gating objects, and open problems"
+msgstr "سطح النتائج، وكائنات البوّابات، والمسائل المفتوحة"

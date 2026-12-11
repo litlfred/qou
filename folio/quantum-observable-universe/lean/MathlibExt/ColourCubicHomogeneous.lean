@@ -41,7 +41,7 @@ Base ring §7c: everything is a `CommRing` identity except the last corollary (`
 -- Ref: [leitner2026] folio/quantum-observable-universe/mass-theory/hecke-monodromy-step-two.md
 -/
 
-namespace QOU.Mass.ColourCubicHomogeneous
+namespace ColourCubicHomogeneous
 
 section Generic
 
@@ -128,8 +128,8 @@ theorem colourDiscriminantHom_swap (z w : R) :
 
 /-- Dehomogenising at `w = 1` gives the affine sextic of `ColourCubicDiscriminant`. -/
 theorem colourDiscriminantHom_dehom (z : R) :
-    colourDiscriminantHom z 1 = QOU.Mass.ColourCubicDiscriminant.colourDiscriminant z := by
-  unfold colourDiscriminantHom QOU.Mass.ColourCubicDiscriminant.colourDiscriminant; ring
+    colourDiscriminantHom z 1 = ColourCubicDiscriminant.colourDiscriminant z := by
+  unfold colourDiscriminantHom ColourCubicDiscriminant.colourDiscriminant; ring
 
 /-- At infinity, `D(z, 0) = 16 z⁶`. -/
 theorem colourDiscriminantHom_infinity (z : R) : colourDiscriminantHom z 0 = 16 * z ^ 6 := by
@@ -154,4 +154,4 @@ theorem infinity_not_branch_point {z : K} (hz : z ≠ 0) : colourDiscriminantHom
 
 end Field
 
-end QOU.Mass.ColourCubicHomogeneous
+end ColourCubicHomogeneous

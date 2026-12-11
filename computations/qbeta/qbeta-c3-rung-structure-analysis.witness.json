@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-28T15:45:21.871302+00:00",
-  "commitSha": "895ffb822720b0a5f1b50b54343fed14205eccf0",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-06T04:45:52.753855+00:00",
+  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
   "assertions": [
     {
       "name": "rung_decomposition_equals_closure",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 346,
+  "durationMs": 214,
   "computation": "qbeta-c3-rung-structure-analysis",
   "scriptFile": "qbeta_c3_rung_structure_analysis.py",
   "scriptHash": "b32fea5f26c9",
-  "scriptCommitSha": "0d9aedfc69c9dbd371b6575158a873eed02bc09a",
+  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,
@@ -26,14 +26,12 @@
     "truncation_bound": "1e-50"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "825fe60e51bf0442"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

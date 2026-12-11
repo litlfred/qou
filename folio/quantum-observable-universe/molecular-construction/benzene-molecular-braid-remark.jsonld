@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/rem-benzene-molecular-braid-remark",
@@ -16,7 +15,7 @@
   "title": "Strand count and iterative construction of benzene",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-benzene-molecular-braid",
-    "papers/quantum-observable-universe/blocks/prop-benzene-threading-emergence"
+    "papers/quantum-observable-universe/blocks/conj-benzene-threading-emergence"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-benzene-molecular-braid",
   "tags": [

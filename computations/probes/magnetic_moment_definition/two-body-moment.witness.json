@@ -1,0 +1,181 @@
+{
+ "preregistration": "PREREGISTRATION_D_two_body.md",
+ "q_half": "21/20",
+ "S_one_body": "1",
+ "G_one_body": "159151618083/94539819361",
+ "conjugations": {
+  "[('T1', 1)]": {
+   "dS": "0",
+   "dG": "0"
+  },
+  "[('T1', -1)]": {
+   "dS": "0",
+   "dG": "0"
+  },
+  "[('T2', 1)]": {
+   "dS": "0",
+   "dG": "0"
+  },
+  "[('T2', -1)]": {
+   "dS": "0",
+   "dG": "0"
+  },
+  "[('T1', 1), ('T1', 1)]": {
+   "dS": "0",
+   "dG": "0"
+  },
+  "[('T1', 1), ('T2', 1)]": {
+   "dS": "0",
+   "dG": "0"
+  },
+  "[('T1', 1), ('T2', -1)]": {
+   "dS": "0",
+   "dG": "0"
+  },
+  "[('T1', -1), ('T1', -1)]": {
+   "dS": "0",
+   "dG": "0"
+  },
+  "[('T1', -1), ('T2', 1)]": {
+   "dS": "0",
+   "dG": "0"
+  },
+  "[('T1', -1), ('T2', -1)]": {
+   "dS": "0",
+   "dG": "0"
+  },
+  "[('T2', 1), ('T1', 1)]": {
+   "dS": "0",
+   "dG": "0"
+  },
+  "[('T2', 1), ('T1', -1)]": {
+   "dS": "0",
+   "dG": "0"
+  },
+  "[('T2', 1), ('T2', 1)]": {
+   "dS": "0",
+   "dG": "0"
+  },
+  "[('T2', -1), ('T1', 1)]": {
+   "dS": "0",
+   "dG": "0"
+  },
+  "[('T2', -1), ('T1', -1)]": {
+   "dS": "0",
+   "dG": "0"
+  },
+  "[('T2', -1), ('T2', -1)]": {
+   "dS": "0",
+   "dG": "0"
+  }
+ },
+ "checks": [
+  {
+   "name": "T1_symmetric",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T1_fixes_p",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T2_symmetric",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T2_fixes_p",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "conj_invariant_[('T1', 1)]",
+   "pass": true,
+   "detail": "dS=0 dG=0"
+  },
+  {
+   "name": "conj_invariant_[('T1', -1)]",
+   "pass": true,
+   "detail": "dS=0 dG=0"
+  },
+  {
+   "name": "conj_invariant_[('T2', 1)]",
+   "pass": true,
+   "detail": "dS=0 dG=0"
+  },
+  {
+   "name": "conj_invariant_[('T2', -1)]",
+   "pass": true,
+   "detail": "dS=0 dG=0"
+  },
+  {
+   "name": "conj_invariant_[('T1', 1), ('T1', 1)]",
+   "pass": true,
+   "detail": "dS=0 dG=0"
+  },
+  {
+   "name": "conj_invariant_[('T1', 1), ('T2', 1)]",
+   "pass": true,
+   "detail": "dS=0 dG=0"
+  },
+  {
+   "name": "conj_invariant_[('T1', 1), ('T2', -1)]",
+   "pass": true,
+   "detail": "dS=0 dG=0"
+  },
+  {
+   "name": "conj_invariant_[('T1', -1), ('T1', -1)]",
+   "pass": true,
+   "detail": "dS=0 dG=0"
+  },
+  {
+   "name": "conj_invariant_[('T1', -1), ('T2', 1)]",
+   "pass": true,
+   "detail": "dS=0 dG=0"
+  },
+  {
+   "name": "conj_invariant_[('T1', -1), ('T2', -1)]",
+   "pass": true,
+   "detail": "dS=0 dG=0"
+  },
+  {
+   "name": "conj_invariant_[('T2', 1), ('T1', 1)]",
+   "pass": true,
+   "detail": "dS=0 dG=0"
+  },
+  {
+   "name": "conj_invariant_[('T2', 1), ('T1', -1)]",
+   "pass": true,
+   "detail": "dS=0 dG=0"
+  },
+  {
+   "name": "conj_invariant_[('T2', 1), ('T2', 1)]",
+   "pass": true,
+   "detail": "dS=0 dG=0"
+  },
+  {
+   "name": "conj_invariant_[('T2', -1), ('T1', 1)]",
+   "pass": true,
+   "detail": "dS=0 dG=0"
+  },
+  {
+   "name": "conj_invariant_[('T2', -1), ('T1', -1)]",
+   "pass": true,
+   "detail": "dS=0 dG=0"
+  },
+  {
+   "name": "conj_invariant_[('T2', -1), ('T2', -1)]",
+   "pass": true,
+   "detail": "dS=0 dG=0"
+  },
+  {
+   "name": "two_body_piece_nonzero_operator",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact over Q at the test point q^(1/2) = 21/20; never reads q0"
+}

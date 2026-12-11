@@ -4,7 +4,7 @@ import Mathlib.Analysis.Normed.Operator.Mul
 import Mathlib.Tactic.NoncommRing
 
 /-!
-# QOU.Mathlib.LieValuedForms — a concrete model of Lie-algebra-valued forms
+# LieValuedForms — a concrete model of Lie-algebra-valued forms
 
 This file gives a **concrete** model of Lie-algebra-valued forms on a real
 normed space `E`, built on Mathlib's differential forms
@@ -50,14 +50,14 @@ supplies the (generally non-abelian) commutator bracket on any normed
 No multiplicative (path-ordered) integral, no holonomy, no parallel
 transport, no non-abelian Stokes theorem, no forms on manifolds, and no
 Bianchi identity: Mathlib has none of this infrastructure, and nothing here
-supplies it.  `QOU.Mathlib.NonAbelianStokes` uses these forms as its carriers
+supplies it.  `NonAbelianStokes` uses these forms as its carriers
 (`LieValuedOneForm E 𝔤 := OneForm E 𝔤`) and still axiomatises the
 multiplicative integrals and the Stokes identity as a §3b-cond class.
 
 -- Ref: [leitner2026] standard: Kobayashi–Nomizu, Foundations of Differential Geometry I, Ch. II §5 (curvature form, structure equation)
 -/
 
-namespace QOU.Mathlib.LieValuedForms
+namespace LieValuedForms
 
 open ContinuousAlternatingMap
 
@@ -271,4 +271,4 @@ theorem covExtDeriv_add (α β β' : OneForm E 𝔤) (x : E)
   simp only [covExtDeriv, extDeriv_add hβ hβ', bracketWedge_add_right, Pi.add_apply]
   abel
 
-end QOU.Mathlib.LieValuedForms
+end LieValuedForms

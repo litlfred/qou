@@ -7,6 +7,8 @@ description: >
   tools are operational. Handles sandboxed/cloud environments where downloads
   may be restricted.
 allowed-tools: Read Edit Bash Grep Glob
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Lean Environment Setup
@@ -38,6 +40,11 @@ allowed-tools: Read Edit Bash Grep Glob
 > **If the install is long/uncertain, DELEGATE it to a sub-agent** (see
 > §"Delegate the install to a sub-agent" near the foot of this file) so the
 > main task is not blocked on a multi-minute toolchain fetch + mathlib build.
+
+> **Warm cache first** (owner, 2026-12-07): before compiling paper modules, check
+> the newest `lake-cache/qou-v4-24-0*` branch is warm for your files; if not, claim
+> the refresh on a bean with an ETA and a failure deadline, build, and publish it.
+> Recipe: [`qou-environment`](qou-environment.md) §"Step −1".
 
 ## Architecture
 
@@ -305,8 +312,8 @@ elan / cache hosts are network-restricted.
 > does **not** carry `Mathlib.RepresentationTheory.*` or
 > `RingTheory.SimpleModule.{WedderburnArtin,Isotypic,IsAlgClosed}` (they are
 > outside the QOU dependency closure). The 11 oleans those modules need — for
-> [`QOU/BraidKnot/MaschkeSnSemisimple.lean`](../../folio/quantum-observable-universe/lean/QOU/BraidKnot/MaschkeSnSemisimple.lean)
-> + [`WedderburnSn.lean`](../../folio/quantum-observable-universe/lean/QOU/BraidKnot/WedderburnSn.lean)
+> [`QOU/BraidKnot/MaschkeSnSemisimple.lean`](../../folio/quantum-observable-universe/lean/HeckeTemperleyLieb/MaschkeSnSemisimple.lean)
+> + [`WedderburnSn.lean`](../../folio/quantum-observable-universe/lean/HeckeTemperleyLieb/WedderburnSn.lean)
 > (and any rep-theory / OV-tower follow-up) — are preserved on the **addon**
 > orphan branch `lake-cache/qou-v4-24-0-repthy-wedderburn` (2.9 MB). Restore it
 > **after** the base restore above:
@@ -561,7 +568,9 @@ compiles Mathlib from source; it's just slower.
 
 ```bash
 # After Steps 1-2 above (clone + insteadOf):
-nohup lake build QOU > /tmp/lake-build.log 2>&1 &
+# Launch with the Bash tool's run_in_background, not nohup/setsid (bean qou-6cm9:
+# detached jobs die at session boundaries).
+lake build QOU > /tmp/lake-build.log 2>&1
 # Monitor:
 tail -f /tmp/lake-build.log
 # Or sample progress:
@@ -839,8 +848,9 @@ ls .lake/packages/mathlib/Mathlib/Data/Real/Basic.lean   # mathlib SOURCE usuall
 
 # 1. Build a SINGLE module (its dep cone only), NOT all of QOU — far less to compile.
 #    Use -R: a stale "compiled configuration is invalid" error means reconfigure.
-ELAN_NO_OVERRIDE_NOTICE=1 nohup lake build -R QOU.Mass.MassVolDensity \
-  > /tmp/lake.log 2>&1 &
+#    Launch with the Bash tool's run_in_background, not nohup (bean qou-6cm9).
+ELAN_NO_OVERRIDE_NOTICE=1 lake build -R QOU.Mass.MassVolDensity \
+  > /tmp/lake.log 2>&1
 # 2. Watch for completion with a backgrounded until-loop (NOT foreground tail):
 ( while pgrep -f "lake build -R" >/dev/null; do sleep 30; done; tail -25 /tmp/lake.log ) &
 ```

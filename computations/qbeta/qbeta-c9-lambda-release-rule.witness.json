@@ -1,0 +1,506 @@
+{
+ "description": "C9-Lambda round 6: which release rule is forced (Wenzl 3.1 vs one charge-resolved functional), scored on the ruled unit",
+ "q0Anchor": "proton",
+ "q0Value": "1.109978582751380807591669095610768879874",
+ "preregistration": "docs/audits/2026-12-03-c9-lambda-release-rule-preregistration.md",
+ "jimbo_check": {
+  "weight_traces": {
+   "0": "1.0",
+   "1": "2.61507560844350832860928439886",
+   "2": "1.80152061679800299642583386091",
+   "3": "0.372890016708989335633098924097",
+   "4": "1.80152061679800299642583386091",
+   "5": "2.61507560844350832860928439886",
+   "6": "1.0"
+  },
+  "t_L_closed_form": "1.80152061679800299642583386091",
+  "t_Omega_closed_form": "0.372890016708989335633098924097",
+  "t_L_matches_ups": [
+   2,
+   4
+  ],
+  "t_Omega_matches_ups": [
+   3
+  ],
+  "K2rho_full_trace_rel_err_vs_closed_form": "2.6728e-51",
+  "K2rho_full_trace_rel_err_flipped_grading": "2.6728e-51"
+ },
+ "ruled_unit_Lambda_over_me": "2.70727902560515221168602111787",
+ "needed_release_over_Lambda": "0.565508234756211111430974579228",
+ "needed_shift": "0.356826794117172086799162019282",
+ "rules": {
+  "R1_split_Markov_trace (forced by Wenzl 3.1)": {
+   "shift_lnZL_minus_lnZOmega": "0.0",
+   "release_over_Lambda": "0.208681440639039024631812559946",
+   "Q_beta_MeV": "0.28869339858058499158",
+   "rel_err_pct": "-63.098426"
+  },
+  "R2_one_charge_resolved_functional (forced)": {
+   "shift_lnZL_minus_lnZOmega": "1.36642141892977320488218130037",
+   "release_over_Lambda": "1.57510285956881222951399386031",
+   "Q_beta_MeV": "2.1790236652116122074",
+   "rel_err_pct": "178.52872"
+  },
+  "R3_mixed_sector_trace": {
+   "shift_lnZL_minus_lnZOmega": "1.57510285956881222951399386031",
+   "release_over_Lambda": "1.78378430020785125414580642026",
+   "Q_beta_MeV": "2.4677170637921971989",
+   "rel_err_pct": "215.4303"
+  },
+  "R4a_sqrt_R2": {
+   "shift_lnZL_minus_lnZOmega": "0.683210709464886602441090650184",
+   "release_over_Lambda": "0.89189215010392562707290321013",
+   "Q_beta_MeV": "1.2338585318960985995",
+   "rel_err_pct": "57.715148"
+  },
+  "R4b_sqrt_R3": {
+   "shift_lnZL_minus_lnZOmega": "0.787551429784406114756996930157",
+   "release_over_Lambda": "0.996232870423445139388809490103",
+   "Q_beta_MeV": "1.3782052311863910953",
+   "rel_err_pct": "76.165935"
+  },
+  "R5_K_rho_half_weight": {
+   "shift_lnZL_minus_lnZOmega": "1.47076213924929271719808758034",
+   "release_over_Lambda": "1.67944357988833174182990014029",
+   "Q_beta_MeV": "2.3233703645019047032",
+   "rel_err_pct": "196.97951"
+  },
+  "R6_sector_probability": {
+   "shift_lnZL_minus_lnZOmega": "1.57510285956881222951399386031",
+   "release_over_Lambda": "1.78378430020785125414580642026",
+   "Q_beta_MeV": "2.4677170637921971989",
+   "rel_err_pct": "215.4303"
+  },
+  "R7_per_weight_dim_C(6,u)": {
+   "shift_lnZL_minus_lnZOmega": "1.86278493202059315695321286631",
+   "release_over_Lambda": "2.07146637265963218158502542625",
+   "Q_beta_MeV": "2.8657012589965397068",
+   "rel_err_pct": "266.30172"
+  },
+  "R7q_per_q_binomial": {
+   "shift_lnZL_minus_lnZOmega": "1.87537269247430493551915197005",
+   "release_over_Lambda": "2.08405413311334396015096452999",
+   "Q_beta_MeV": "2.8831153775437954595",
+   "rel_err_pct": "268.52764"
+  }
+ },
+ "alpha_needed_shift_over_R2_shift": "0.261139637577293485491275102783",
+ "note": "Comparison only: Q_beta(exp) = m_n - m_p - m_e (CODATA). R1 and R2 are the only rules a single functional forces; alpha is reported post hoc and not proposed. Scope (a).",
+ "round7": {
+  "preregistration": "docs/audits/2026-12-03-c9-lambda-round7-core-and-scale-preregistration.md",
+  "R2_release_over_Lambda": "1.57510285956881222951399386031",
+  "R2_needed_Lambda_over_me": "0.97199276444815564773295121228",
+  "grid_forced_rules": {
+   "m_e_CAL1_unit": {
+    "R1_split_Markov_trace (forced by Wenzl 3.1)": {
+     "Q_beta_MeV": "0.10663599719502646464",
+     "rel_err_pct": "-86.369497"
+    },
+    "R2_one_charge_resolved_functional (forced)": {
+     "Q_beta_MeV": "0.80487590846848147513",
+     "rel_err_pct": "2.8814243"
+    }
+   },
+   "ruled_unit_me_over_-ln_tau_e": {
+    "R1_split_Markov_trace (forced by Wenzl 3.1)": {
+     "Q_beta_MeV": "0.28869339858058499158",
+     "rel_err_pct": "-63.098426"
+    },
+    "R2_one_charge_resolved_functional (forced)": {
+     "Q_beta_MeV": "2.1790236652116122074",
+     "rel_err_pct": "178.52872"
+    }
+   },
+   "8G_me": {
+    "R1_split_Markov_trace (forced by Wenzl 3.1)": {
+     "Q_beta_MeV": "0.78139923625138140735",
+     "rel_err_pct": "-0.11942771"
+    },
+    "R2_one_charge_resolved_functional (forced)": {
+     "Q_beta_MeV": "5.8979091179140926431",
+     "rel_err_pct": "653.88676"
+    }
+   },
+   "E0_order0_me_over_q(q-1)": {
+    "R1_split_Markov_trace (forced by Wenzl 3.1)": {
+     "Q_beta_MeV": "0.87353662138045982175",
+     "rel_err_pct": "11.657823"
+    },
+    "R2_one_charge_resolved_functional (forced)": {
+     "Q_beta_MeV": "6.5933512154268840361",
+     "rel_err_pct": "742.78006"
+    }
+   }
+  },
+  "selection_check": {
+   "cells_total": 36,
+   "cells_within_3pct": [
+    "m_e_CAL1_unit | R2_one_charge_resolved_functional (forced) | 2.88142",
+    "8G_me | R1_split_Markov_trace (forced by Wenzl 3.1) | -0.119428"
+   ],
+   "cells_within_10pct": [
+    "m_e_CAL1_unit | R2_one_charge_resolved_functional (forced) | 2.88142",
+    "m_e_CAL1_unit | R5_K_rho_half_weight | 9.69668",
+    "8G_me | R1_split_Markov_trace (forced by Wenzl 3.1) | -0.119428"
+   ]
+  },
+  "note": "R2 x m_e was seen while drafting the preregistration (post hoc). Lambda = m_e has no anchor-state derivation (needs L(Z_X) = -1). Reading only."
+ },
+ "round8": {
+  "preregistration": "docs/audits/2026-12-03-c9-lambda-round8-r2-anchor-preregistration.md",
+  "electron_weight_traces": {
+   "0": "1.36755183695138518796672402991",
+   "1": "1.36755183695138518796672402991",
+   "2": "1.36755183695138518796672402991",
+   "3": "1.36755183695138518796672402991"
+  },
+  "needed_Z_X": "0.357430535208133283009310172165",
+  "anchors": {
+   "A1_sector_u1_normalised": {
+    "Z": "0.45585061231712839598890800997",
+    "Lambda_over_me": "1.27292841995809879887869987982",
+    "Q_beta_MeV": "1.0245494184291234766",
+    "rel_err_pct": "30.960689"
+   },
+   "A1_check_u2": {
+    "Z": "0.45585061231712839598890800997",
+    "Lambda_over_me": "1.27292841995809879887869987982",
+    "Q_beta_MeV": "1.0245494184291234766",
+    "rel_err_pct": "30.960689"
+   },
+   "A2_normalised_quantum_trace_K": {
+    "Z": "0.691166478358444526147719530979",
+    "Lambda_over_me": "2.70727902560515221168602111787",
+    "Q_beta_MeV": "2.1790236652116122074",
+    "rel_err_pct": "178.52872"
+   },
+   "A2_check_K_inverse": {
+    "Z": "0.691166478358444526147719530979",
+    "Lambda_over_me": "2.70727902560515221168602111787",
+    "Q_beta_MeV": "2.1790236652116122074",
+    "rel_err_pct": "178.52872"
+   },
+   "tau_e_convention_D_for_reference": {
+    "Z": "0.691166478358444526147719530979",
+    "Lambda_over_me": "2.70727902560515221168602111787",
+    "Q_beta_MeV": "2.1790236652116122074",
+    "rel_err_pct": "178.52872"
+   },
+   "POSTHOC_t_Omega_neutral_lepton_sector": {
+    "Z": "0.372890016708989335633098924097",
+    "Lambda_over_me": "1.01371375877407356763283557963",
+    "Q_beta_MeV": "0.81591378252028154668",
+    "rel_err_pct": "4.2923153"
+   }
+  },
+  "note": "Principled: A1 and A2. t_Omega anchor was seen while drafting (post hoc). Reading only."
+ },
+ "round9": {
+  "preregistration": "docs/audits/2026-12-03-c9-lambda-round9-three-derivations-preregistration.md",
+  "electron_sector_trace_c": "1.36755183695138518796672402991",
+  "D1_tower_direct": {
+   "0": {
+    "Z": "0.45585061231712839598890800997",
+    "Lambda_over_me": "1.27292841995809879887869987982",
+    "Q_beta_MeV": "1.0245494184291234766",
+    "rel_err_pct": "30.960689"
+   },
+   "2": {
+    "Z": "0.547020734780554075186689611964",
+    "Lambda_over_me": "1.65763649593459473488783674314",
+    "Q_beta_MeV": "1.3341916805758672367",
+    "rel_err_pct": "70.540004"
+   },
+   "4": {
+    "Z": "0.586093644407736509128596012818",
+    "Lambda_over_me": "1.87169283774163960223581461728",
+    "Q_beta_MeV": "1.5064804731512522659",
+    "rel_err_pct": "92.562425"
+   },
+   "6": {
+    "Z": "0.607800816422837861318544013293",
+    "Lambda_over_me": "2.00840293592417081760743044228",
+    "Q_beta_MeV": "1.616515137622732376",
+    "rel_err_pct": "106.62735"
+   }
+  },
+  "D1_tower_closed_form": {
+   "0": {
+    "Z": "0.45585061231712839598890800997",
+    "Lambda_over_me": "1.27292841995809879887869987982",
+    "Q_beta_MeV": "1.0245494184291234766",
+    "rel_err_pct": "30.960689"
+   },
+   "2": {
+    "Z": "0.547020734780554075186689611964",
+    "Lambda_over_me": "1.65763649593459473488783674314",
+    "Q_beta_MeV": "1.3341916805758672367",
+    "rel_err_pct": "70.540004"
+   },
+   "4": {
+    "Z": "0.586093644407736509128596012818",
+    "Lambda_over_me": "1.87169283774163960223581461728",
+    "Q_beta_MeV": "1.5064804731512522659",
+    "rel_err_pct": "92.562425"
+   },
+   "6": {
+    "Z": "0.607800816422837861318544013293",
+    "Lambda_over_me": "2.00840293592417081760743044228",
+    "Q_beta_MeV": "1.616515137622732376",
+    "rel_err_pct": "106.62735"
+   },
+   "20": {
+    "Z": "0.654046530715879872505824536044",
+    "Lambda_over_me": "2.35528658652458086561556050817",
+    "Q_beta_MeV": "1.8957134310326007229",
+    "rel_err_pct": "142.31524"
+   },
+   "100": {
+    "Z": "0.677137317325443151323329374033",
+    "Lambda_over_me": "2.56488390306316230191975966916",
+    "Q_beta_MeV": "2.0644132615941473336",
+    "rel_err_pct": "163.87891"
+   },
+   "1000": {
+    "Z": "0.683094187749395791795940916236",
+    "Lambda_over_me": "2.62382811824093019724320310415",
+    "Q_beta_MeV": "2.1118560403343149226",
+    "rel_err_pct": "169.94317"
+   },
+   "10000": {
+    "Z": "0.683707561390970441369747763029",
+    "Lambda_over_me": "2.63002173497749384047970504186",
+    "Q_beta_MeV": "2.1168411332318621765",
+    "rel_err_pct": "170.58038"
+   }
+  },
+  "D1_limit_c_over_2": {
+   "Z": "0.683775918475692593983362014955",
+   "Lambda_over_me": "2.63071344540445450599520250909",
+   "Q_beta_MeV": "2.1173978742901592633",
+   "rel_err_pct": "170.65155"
+  },
+  "D2_qdim_n3": {
+   "Z": "0.449304809090207860555151201609",
+   "Lambda_over_me": "1.24991600650952155345612461517",
+   "Q_beta_MeV": "1.0060272812486475655",
+   "rel_err_pct": "28.593139"
+  },
+  "D2_qdim_tower": {
+   "0": {
+    "Z": "0.449304809090207860555151201609",
+    "Lambda_over_me": "1.24991600650952155345612461517",
+    "Q_beta_MeV": "1.0060272812486475655",
+    "rel_err_pct": "28.593139"
+   },
+   "2": {
+    "Z": "0.512717462874737794857268444447",
+    "Lambda_over_me": "1.49693799799074014464043267958",
+    "Q_beta_MeV": "1.204849331053786871",
+    "rel_err_pct": "54.007113"
+   },
+   "4": {
+    "Z": "0.493730828938900400657296953775",
+    "Lambda_over_me": "1.41690264628071200708385138333",
+    "Q_beta_MeV": "1.1404308046365835414",
+    "rel_err_pct": "45.772962"
+   },
+   "6": {
+    "Z": "0.426561314380492450458608763199",
+    "Lambda_over_me": "1.17371007647554349889838868462",
+    "Q_beta_MeV": "0.94469096408186394147",
+    "rel_err_pct": "20.752964"
+   },
+   "20": {
+    "Z": "0.00415180675363937926364778870213",
+    "Lambda_over_me": "0.182341612407992863234903341754",
+    "Q_beta_MeV": "0.14676237093849098981",
+    "rel_err_pct": "-81.240435"
+   },
+   "100": {
+    "Z": "7.49380669180162531281547314095e-94",
+    "Lambda_over_me": "0.00466355000731971374687968959023",
+    "Q_beta_MeV": "0.0037535790488296480351",
+    "rel_err_pct": "-99.520207"
+   }
+  },
+  "D3_words": {
+   "V0^2V1": {
+    "t_L_2ups": "1.80152061679800299642583386091",
+    "t_Omega_3ups": "0.372890016708989335633098924097",
+    "all_sectors": {
+     "0": "1.0",
+     "1": "2.6150756084435083286",
+     "2": "1.8015206167980029964",
+     "3": "0.37289001670898933563",
+     "4": "1.8015206167980029964",
+     "5": "2.6150756084435083286",
+     "6": "1.0"
+    },
+    "R2_release_over_Lambda": "1.57510285956881222951399386031",
+    "R2_on_ruled_unit_rel_err_pct": "178.52872"
+   },
+   "V0V1V0": {
+    "t_L_2ups": "1.80152061679800299642583386091",
+    "t_Omega_3ups": "0.372890016708989335633098924097",
+    "all_sectors": {
+     "0": "1.0",
+     "1": "2.6150756084435083286",
+     "2": "1.8015206167980029964",
+     "3": "0.37289001670898933563",
+     "4": "1.8015206167980029964",
+     "5": "2.6150756084435083286",
+     "6": "1.0"
+    },
+    "R2_release_over_Lambda": "1.57510285956881222951399386031",
+    "R2_on_ruled_unit_rel_err_pct": "178.52872"
+   },
+   "V1V0^2": {
+    "t_L_2ups": "1.80152061679800299642583386091",
+    "t_Omega_3ups": "0.372890016708989335633098924097",
+    "all_sectors": {
+     "0": "1.0",
+     "1": "2.6150756084435083286",
+     "2": "1.8015206167980029964",
+     "3": "0.37289001670898933563",
+     "4": "1.8015206167980029964",
+     "5": "2.6150756084435083286",
+     "6": "1.0"
+    },
+    "R2_release_over_Lambda": "1.57510285956881222951399386031",
+    "R2_on_ruled_unit_rel_err_pct": "178.52872"
+   }
+  },
+  "note": "Readings only. D1 limit arithmetic was done while drafting (disclosed)."
+ },
+ "round10": {
+  "preregistration": "docs/audits/2026-12-04-c9-lambda-round10-core-clock-and-functionals-preregistration.md",
+  "route_A_statistical_dimension": {
+   "A1_[2]": {
+    "D": "2.01089686670712229975249197809",
+    "Lambda_over_me": "1.43147358811557317134166736063",
+    "R1_rel_err_pct": "-80.488295",
+    "R2_rel_err_pct": "47.272042"
+   },
+   "A2_[2]^2": {
+    "D": "4.04370620853252198940201933568",
+    "Lambda_over_me": "0.715736794057786585670833680313",
+    "R1_rel_err_pct": "-90.244148",
+    "R2_rel_err_pct": "-26.363979"
+   },
+   "A3_[2]^3": {
+    "D": "8.13147614462218576126555274528",
+    "Lambda_over_me": "0.477157862705191057113889120209",
+    "R1_rel_err_pct": "-93.496098",
+    "R2_rel_err_pct": "-50.909319"
+   },
+   "A4_[2]^6": {
+    "D": "66.120904290559686086121757916",
+    "Lambda_over_me": "0.238578931352595528556944560104",
+    "R1_rel_err_pct": "-96.748049",
+    "R2_rel_err_pct": "-75.45466"
+   },
+   "A5_[4]": {
+    "D": "4.1096824112079411617605687891",
+    "Lambda_over_me": "0.707540952139855727682227418734",
+    "R1_rel_err_pct": "-90.355861",
+    "R2_rel_err_pct": "-27.207179"
+   },
+   "A6_[4]^2": {
+    "D": "16.8894895209919171910638702186",
+    "Lambda_over_me": "0.353770476069927863841113709367",
+    "R1_rel_err_pct": "-95.177931",
+    "R2_rel_err_pct": "-63.60359"
+   }
+  },
+  "route_B_dimension_normalised": {
+   "B1_classical_dim": {
+    "release_over_Lambda": "1.86278493202059315695321286631",
+    "rel_err_pct": "229.40014"
+   },
+   "B2_quantum_dim": {
+    "release_over_Lambda": "1.87537269247430493551915197005",
+    "rel_err_pct": "231.62606"
+   }
+  },
+  "cells": 14,
+  "cells_within_10pct": 0,
+  "chance_at_least_one_within_10pct": "0.462615",
+  "note": "Readings only."
+ },
+ "round11": {
+  "preregistration": "docs/audits/2026-12-04-c9-lambda-round11-thermodynamic-anchor-preregistration.md",
+  "targets": {
+   "R1_Lambda_over_me": "7.33648655133960969143168451552",
+   "R2_Lambda_over_me": "0.97199276444815564773295121228",
+   "R1_lnD": "0.136305027345467492798327419005",
+   "R2_lnD": "1.02881424283826364637826891549"
+  },
+  "states": {
+   "spin_half": {
+    "Z": "2.01089686670712229975249197809",
+    "mean_energy": "-0.0108476483939581462697052195151",
+    "entropy": "0.687733176500215729768657507926",
+    "check_S_eq_lnZ_plus_E": "1.33638235504609782307026823358e-51",
+    "E_R1_rel_err_pct": "1156.5399",
+    "E_R2_rel_err_pct": "9384.2145",
+    "E_Lambda_over_me": "92.1858787898189616513354339114",
+    "S_R1_rel_err_pct": "-80.180536",
+    "S_R2_rel_err_pct": "49.594971",
+    "S_Lambda_over_me": "1.45405228971047947929835669135"
+   },
+   "full_3strand": {
+    "Z": "8.13147614462218576126555274528",
+    "mean_energy": "-0.0325429451818744388091156585452",
+    "entropy": "2.06319952950064718930597252378",
+    "check_S_eq_lnZ_plus_E": "0.0",
+    "E_R1_rel_err_pct": "318.84662",
+    "E_R2_rel_err_pct": "3061.4048",
+    "E_Lambda_over_me": "30.7286262632729872171118113038",
+    "S_R1_rel_err_pct": "-93.393512",
+    "S_R2_rel_err_pct": "-50.13501",
+    "S_Lambda_over_me": "0.484684096570159826432785563782"
+   },
+   "spin_three_half": {
+    "Z": "4.1096824112079411617605687891",
+    "mean_energy": "-0.0537742715802950267195137544702",
+    "entropy": "1.35957148173001725214374615558",
+    "check_S_eq_lnZ_plus_E": "0.0",
+    "E_R1_rel_err_pct": "153.47629",
+    "E_R2_rel_err_pct": "1813.2091",
+    "E_Lambda_over_me": "18.5962537587666493549238282301",
+    "S_R1_rel_err_pct": "-89.974413",
+    "S_R2_rel_err_pct": "-24.328051",
+    "S_Lambda_over_me": "0.735525872260521051523691366257"
+   }
+  },
+  "cells": 12,
+  "cells_within_10pct": 0,
+  "chance_at_least_one_within_10pct": "0.285319",
+  "note": "Readings only."
+ },
+ "round12": {
+  "preregistration": "docs/audits/2026-12-05-c9-lambda-round12-same-functional-anchor-preregistration.md",
+  "R1_same_functional": {
+   "Lambda_over_me": "4.7919929867156824091626164338",
+   "Q_beta_MeV": "0.51099895069",
+   "rel_err_pct": "-34.682726"
+  },
+  "R2_electron_unit_steps_ln": {
+   "0": "0.0",
+   "1": "0.0",
+   "2": "0.0"
+  },
+  "R2_electron_unit_steps_dim_normalised_ln": {
+   "0": "1.09861228866810969139524523692",
+   "1": "0.0",
+   "2": "-1.09861228866810969139524523692"
+  },
+  "R2_electron_unit_steps_qdim_normalised_ln": {
+   "0": "1.11307592040481957285810180032",
+   "1": "0.0",
+   "2": "-1.11307592040481957285810180032"
+  },
+  "note": "R2 central step u=1->2 is the one-unit charge step of the electron; all-sector trace constancy makes it 0."
+ }
+}

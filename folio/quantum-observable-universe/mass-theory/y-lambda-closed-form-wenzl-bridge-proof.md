@@ -38,16 +38,12 @@ The $q^n$ cancels against the normaliser $Z$, leaving
 $y_{(n-k,k)} = [n-2k+1]_q/[2]_q^n$ and $y_\lambda = 0$ for
 $\ell(\lambda) \geq 3$. So the row cap is not an extra hypothesis: it is
 $r = 2$, the dimension of the $\mathrm{SU}_q(2)$ fibre, read off the bridge
-equation itself.
+equation itself. $\square$
 
-## Canonical structural verification
-
-Per-partition agreement at $H_3$, $H_4$, $H_5$ (representative entries):
+**Remark (exact agreement of the two closed forms).** Per-partition agreement at $H_3$, $H_4$, $H_5$ (representative entries):
 
 See [Table 2](#tbl:y-lambda-closed-form-wenzl-bridge-table2-data).
 
 The two legs are the principal-specialisation route above and the $q$-integer
 closed form; they agree **identically**, not to a numerical tolerance, and
 $\sum_\lambda y_\lambda d_\lambda = 1$ holds exactly at each $n$.
-
-No independent numerical cross-check of the bridge at $z = q^3/(q^2+1)$ is recorded here. $\square$

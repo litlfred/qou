@@ -379,6 +379,21 @@
         "reviewed_at": "2026-11-24T09:50:21.027Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "5a59b2c7e8f8",
+          "ts": "2bdf35146601"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:53:27.000Z",
+        "reviewed_sha": "a9d2b5e64b248b908059f976041559128081a879",
+        "notes": "Item 1 now assumes finite d_0 and a strict drop per step, from which termination in at most d_0 steps follows; items 2, 3, 6 via the exponential/Kummer sequences and exists_lift_iff, item 4 via Riemann-Hurwitz (Lean field now R_tot = 2d - chi(S)); item 5 reads the terminal fibre data off the fibre adjoint involution."
       }
     ],
     "da-lean-narrative-divergence": [

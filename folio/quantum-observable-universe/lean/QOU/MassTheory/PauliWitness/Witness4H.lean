@@ -14,7 +14,7 @@ noncomputable def tr_alt_4h : LaurentPolynomial ℤ :=
 noncomputable def net_4h : LaurentPolynomial ℤ :=
   LaurentPolynomial.T (-1) - 4 • LaurentPolynomial.T 1 - LaurentPolynomial.T 2 + 8 • LaurentPolynomial.T 3 + 8 • LaurentPolynomial.T 4 - 14 • LaurentPolynomial.T 5 - 18 • LaurentPolynomial.T 6 + 24 • LaurentPolynomial.T 7 + 23 • LaurentPolynomial.T 8 - 23 • LaurentPolynomial.T 9 - 29 • LaurentPolynomial.T 10 + 18 • LaurentPolynomial.T 11 + 42 • LaurentPolynomial.T 12 - 20 • LaurentPolynomial.T 13 - 36 • LaurentPolynomial.T 14 + 15 • LaurentPolynomial.T 15 + 32 • LaurentPolynomial.T 16 - 13 • LaurentPolynomial.T 17 - 20 • LaurentPolynomial.T 18 + 18 • LaurentPolynomial.T 19 - 7 • LaurentPolynomial.T 20 + 7 • LaurentPolynomial.T 21 - 9 • LaurentPolynomial.T 23 + 9 • LaurentPolynomial.T 24 - 5 • LaurentPolynomial.T 25 + 4 • LaurentPolynomial.T 26 - 3 • LaurentPolynomial.T 27 + LaurentPolynomial.T 28
 
-noncomputable def F_Pauli_4h_denom : ℕ := 8
+def F_Pauli_4h_denom : ℕ := 8
 
 /-- Observable amplitude: net(0) + net(1) — the optimal basis.
     Degree 0 + 1 content of the Gröbner NF. -/

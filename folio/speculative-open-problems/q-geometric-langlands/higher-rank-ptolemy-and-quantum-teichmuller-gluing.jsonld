@@ -1,0 +1,65 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/rem-higher-rank-ptolemy-and-quantum-teichmuller-gluing",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:higher-rank-ptolemy-and-quantum-teichmuller-gluing",
+  "kind": "remark",
+  "title": "Higher-rank Ptolemy varieties, quantum Teichmüller algebras, and the $\\mathrm{PGL}(3,\\mathbb{C})$ gluing problem",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-bar-involution",
+    "papers/quantum-observable-universe/blocks/def-braid-group",
+    "papers/quantum-observable-universe/blocks/def-quantum-su2",
+    "papers/quantum-observable-universe/blocks/prop-a2-from-three-strands",
+    "papers/quantum-observable-universe/blocks/prop-sl-n-color-framing",
+    "papers/quantum-observable-universe/blocks/def-quantum-bloch-group",
+    "papers/speculative-open-problems/blocks/def-q-langlands-dual",
+    "papers/speculative-open-problems/blocks/conj-mirror-3d-3d-correspondence",
+    "papers/speculative-open-problems/blocks/conj-quantum-langlands-dual"
+  ],
+  "interprets": "papers/speculative-open-problems/blocks/conj-mirror-3d-3d-correspondence",
+  "cites": [
+    "references/thurston1978",
+    "references/neumann-zagier1985",
+    "references/zickert2009",
+    "references/garoufalidis-thurston-zickert2011",
+    "references/garoufalidis-goerner-zickert2012",
+    "references/garoufalidis-goerner-zickert2015",
+    "references/goerner2015",
+    "references/faddeev_kashaev1994",
+    "references/kashaev1997",
+    "references/baseilhac-benedetti2007",
+    "references/baseilhac-benedetti-fibred",
+    "references/andersen-kashaev2014",
+    "references/garoufalidis2004",
+    "references/garoufalidis-le-2005",
+    "references/le2006",
+    "references/hikami2006",
+    "references/arxiv-hep-th-0306165v1",
+    "references/gelca-nagasato",
+    "references/dimofte-gukov-lenells-zagier-2009",
+    "references/dimofte-garoufalidis-2013",
+    "references/dimofte-gaiotto-gukov2014",
+    "references/arxiv-1803.04009v2"
+  ],
+  "tags": [
+    "quantum-teichmuller",
+    "ptolemy-variety",
+    "higher-rank",
+    "pgl3",
+    "q-weyl-algebra",
+    "langlands-dual",
+    "open-problem"
+  ],
+  "text": "higher-rank-ptolemy-and-quantum-teichmuller-gluing.md",
+  "leanSource": "higher-rank-ptolemy-and-quantum-teichmuller-gluing.lean",
+  "provenance": "authored"
+}

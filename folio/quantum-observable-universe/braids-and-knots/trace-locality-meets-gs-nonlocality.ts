@@ -8,7 +8,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: [
-    "thm:jones-markov-trace",
+    "thm:markov-trace-ring-level",
     "rem:non-commutative-probability-dictionary",
   ],
   tags: [
@@ -20,6 +20,7 @@ export default proposition({
   ],
   proofs: ["prf:trace-locality-meets-gs-non-locality"],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The lean.ref names the class HasReconciliation, which carries a Markov trace, a parameter and a generator family as data; no declaration states or proves the identities $\\mathrm{tr}_{M,n+1}(x\\sigma_n^{\\pm 1}) = z_{\\pm}\\,\\mathrm{tr}_{M,n}(x)$ for $H_n(q)$, so the proposition is not formalised." },
     {
       kind: "refined-framing",
       date: "2026-11-15",

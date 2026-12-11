@@ -3,7 +3,7 @@
 # scalars at q = q_0, not symbolic-in-q polynomials.
 """MPFR-native per-generator Wedderburn volumes for the atom braid.
 
-Per [`prop:mass-endomorphism-tower`](../../folio/quantum-observable-universe/braids-and-knots/mass-endomorphism-tower.md)
+Per [`conj:mass-endomorphism-tower`](../../folio/quantum-observable-universe/braids-and-knots/mass-endomorphism-tower.md)
 lines 162–183, the brane-tower terms T2 and T3 in the unified mass
 formula require per-generator additive Wedderburn volumes
 $\\hat V_i^{\\text{full}}$ for $i = 0, \\ldots, n_{\\text{gens}} - 1$
@@ -71,6 +71,9 @@ ATOMS = [
 
 
 
+# OWNER CARD 2026-12-07 (option A, "Report D beside, switch nothing"): the paper's tower
+# (-Li_2^q(-x)) has no pole on convention-D volumes; only Phi_q does. The convention-D column
+# is reported beside this mixture by computations/vhat_convention_d_beside.py. No number moves.
 VHAT_WEIGHTS_LABEL = (
     "pre-convention-D mixture (q-Plancherel W_sym/W_std/W_alt), kept by owner "
     "ruling 2026-11-20 until the Phi_q pole (qou-2tuv) is resolved; "

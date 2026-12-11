@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-06-22T04:34:30.752985+00:00",
-  "commitSha": "dd7f0ed7b18f6e278701ebd9da007aa03d7cc38c",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-04T20:08:03.930746+00:00",
+  "commitSha": "8378de9cf40bceafd811716f2e796aaa054940d9",
   "assertions": [
     {
       "name": "atoms_processed_match_table",
@@ -15,11 +15,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 2,
   "computation": "prototype-gs-nf-shell-binding",
   "scriptFile": "prototype_gs_nf_shell_binding.py",
-  "scriptHash": "02f8a4a84dc4",
-  "scriptCommitSha": "9e5351788e688a35cda7c6cbc9548a2568db655e",
+  "scriptHash": "0f657ec49bfb",
+  "scriptCommitSha": "8378de9cf40bceafd811716f2e796aaa054940d9",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,12 +27,18 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/prototype_gs_nf_shell_binding.py"
+    ],
+    "reproduce": "python3 -u computations/prototype_gs_nf_shell_binding.py"
   },
   "description": "Prototype shell-binding correction ΔE_GS(Z, N) per shell-closure-normal-form.md.  Not production-grade — ε_shell values are conceptual estimates derived from AME residuals, not the full sequential-Hopf-linking GS-NF reduction energy.  Demonstrates the L3 wiring path; production-quality requires pyhecke GS-NF infrastructure (deferred until R5-full SDP solver lands per the parent Rule-14 audit doc 2026-05-24-rule14-atom-knot-census.md).",
   "parameters": {
@@ -50,12 +56,12 @@
         "A": 2,
         "shell_regime": "s-shell-opening",
         "epsilon_shell_MeV": 0.0,
-        "B_AME_MeV": 2.2245662000000004,
+        "B_AME_MeV": 2.2245662,
         "B_pred_Kashaev_MeV": 2.2488207948647343,
-        "kashaev_residual_MeV": -0.024254594864733914,
+        "kashaev_residual_MeV": -0.024254594864734358,
         "B_pred_L3_corrected_MeV": 2.2488207948647343,
-        "l3_residual_MeV": -0.024254594864733914,
-        "l3_residual_pct": -1.090306724283319
+        "l3_residual_MeV": -0.024254594864734358,
+        "l3_residual_pct": -1.0903067242833393
       },
       {
         "atom": "3H",
@@ -64,12 +70,12 @@
         "A": 3,
         "shell_regime": "s-shell-mid",
         "epsilon_shell_MeV": 0.0,
-        "B_AME_MeV": 8.481796200000002,
+        "B_AME_MeV": 8.4817962,
         "B_pred_Kashaev_MeV": 8.46859838653302,
-        "kashaev_residual_MeV": 0.01319781346698079,
+        "kashaev_residual_MeV": 0.013197813466979014,
         "B_pred_L3_corrected_MeV": 8.46859838653302,
-        "l3_residual_MeV": 0.01319781346698079,
-        "l3_residual_pct": 0.15560163384945264
+        "l3_residual_MeV": 0.013197813466979014,
+        "l3_residual_pct": 0.15560163384943174
       },
       {
         "atom": "3He",
@@ -106,7 +112,7 @@
         "A": 6,
         "shell_regime": "sub-shell-opening",
         "epsilon_shell_MeV": null,
-        "B_AME_MeV": 31.993987199999996,
+        "B_AME_MeV": 31.9939872,
         "B_pred_Kashaev_MeV": null,
         "kashaev_residual_MeV": null,
         "B_pred_L3_corrected_MeV": null,
@@ -120,7 +126,7 @@
         "A": 7,
         "shell_regime": "sub-shell-opening",
         "epsilon_shell_MeV": null,
-        "B_AME_MeV": 39.24453,
+        "B_AME_MeV": 39.2450807,
         "B_pred_Kashaev_MeV": null,
         "kashaev_residual_MeV": null,
         "B_pred_L3_corrected_MeV": null,
@@ -134,7 +140,7 @@
         "A": 8,
         "shell_regime": "alpha-cluster-2",
         "epsilon_shell_MeV": 0.0,
-        "B_AME_MeV": 56.49951,
+        "B_AME_MeV": 56.4994848,
         "B_pred_Kashaev_MeV": null,
         "kashaev_residual_MeV": null,
         "B_pred_L3_corrected_MeV": null,
@@ -148,7 +154,7 @@
         "A": 12,
         "shell_regime": "alpha-cluster-3",
         "epsilon_shell_MeV": 0.0,
-        "B_AME_MeV": 92.16175,
+        "B_AME_MeV": 92.1617352,
         "B_pred_Kashaev_MeV": null,
         "kashaev_residual_MeV": null,
         "B_pred_L3_corrected_MeV": null,
@@ -162,7 +168,7 @@
         "A": 16,
         "shell_regime": "alpha-cluster-4",
         "epsilon_shell_MeV": 0.0,
-        "B_AME_MeV": 127.61929,
+        "B_AME_MeV": 127.6193152,
         "B_pred_Kashaev_MeV": null,
         "kashaev_residual_MeV": null,
         "B_pred_L3_corrected_MeV": null,
@@ -176,7 +182,7 @@
         "A": 20,
         "shell_regime": "alpha-cluster-5",
         "epsilon_shell_MeV": 0.0,
-        "B_AME_MeV": 160.64486,
+        "B_AME_MeV": 160.64482400000003,
         "B_pred_Kashaev_MeV": null,
         "kashaev_residual_MeV": null,
         "B_pred_L3_corrected_MeV": null,

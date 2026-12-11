@@ -1,0 +1,498 @@
+import Mathlib.LinearAlgebra.Matrix.PosDef
+import Mathlib.Data.Real.StarOrdered
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+
+/-!
+# Pimsner–Popa constant of `TL₆ ⊂ TL₉` and the three-body gap
+
+The three-particle matrix test lives on the two-row blocks of `H₉(q)`, which under
+convention D (the Jones trace, `z = q³/(q²+1)`) are the blocks of the Temperley–Lieb
+quotient `TL₉`. The pair-chained relaxation replaces positivity of the full mixture
+`X` by positivity of `E(X)`, where `E : TL₉ → TL₆` is the trace-preserving
+conditional expectation.
+
+* **(A) The constant.** Pimsner–Popa [pimsner-popa-1986, Thm. 6.1] give, for a
+  finite-dimensional inclusion `N ⊂ M` with embedding matrix `a`, block dimensions
+  `n` of `N`, and minimal-projection traces `s` (in `N`) and `t` (in `M`),
+  `λ(M,N)⁻¹ = max_l Σ_k min(a_kl, n_k) s_k / t_l`.
+  For `TL₆ ⊂ TL₉` with the Jones trace, `t_λ = [λ₁-λ₂+1]/δ⁹`, `s_μ = [μ₁-μ₂+1]/δ⁶`,
+  `δ = [2] = q + q⁻¹`, the column sums reduce to the Laurent-polynomial inequalities
+  `Σ_μ min(a_μλ, n_μ) [μ] ≤ δ³ [λ]`, proved below for every real `q > 0`, with
+  equality exactly on the blocks `(6,3)` and `(5,4)`. Hence `λ = δ⁻⁶ = q⁶/(q²+1)⁶`.
+* **(B) The repair bound.** If `E(X) ⪰ 0`, `X = X₊ - X₋` with `X₊, X₋ ⪰ 0`,
+  `E(X₊) ⪯ κ'`, and the Pimsner–Popa inequality `E(Z) ⪰ λ Z` holds for `Z ⪰ 0`,
+  then `X ⪰ -(κ'/λ)`. Mixing in a strictly confined state `S₀ ⪰ m₀ > 0` with weight
+  `ε = κ/(κ+m₀)`, `κ = κ'/λ`, gives a fully confined mixture, so
+  `g* - g_chain ≤ κ (c₀ - g_chain)/(κ + m₀)`.
+
+The Pimsner–Popa inequality itself enters only as the named hypothesis
+`PimsnerPopaIneq`; everything else is proved.
+-/
+
+namespace QOU.Confinement.PimsnerPopaGap
+
+open Matrix
+
+/-! ## (A) The Pimsner–Popa constant of `TL₆ ⊂ TL₉` -/
+
+section Constant
+
+/-- Symmetric quantum integer `[n] = q^{n-1} + q^{n-3} + … + q^{1-n}`. -/
+noncomputable def qInt (n : ℕ) (q : ℝ) : ℝ :=
+  ∑ i ∈ Finset.range n, q ^ ((n : ℤ) - 1 - 2 * (i : ℤ))
+
+/-- `δ = [2] = q + q⁻¹`, the loop value of the Jones trace. -/
+noncomputable def delta (q : ℝ) : ℝ := qInt 2 q
+
+lemma qInt_pos {n : ℕ} (hn : 0 < n) {q : ℝ} (hq : 0 < q) : 0 < qInt n q := by
+  unfold qInt
+  apply Finset.sum_pos (fun i _ => zpow_pos hq _)
+  exact ⟨0, Finset.mem_range.mpr hn⟩
+
+lemma delta_eq (q : ℝ) : delta q = q + q⁻¹ := by
+  simp [delta, qInt, Finset.sum_range_succ]
+
+/-- Two-row partitions of 9 (the live blocks of `H₉` under convention D), in the
+order `(9), (8,1), (7,2), (6,3), (5,4)`. -/
+abbrev Big := Fin 5
+/-- Two-row partitions of 6, in the order `(6), (5,1), (4,2), (3,3)`. -/
+abbrev Small := Fin 4
+
+/-- `λ₁ - λ₂ + 1` for the two-row partitions of 9: the Jones-trace weight index. -/
+def bigIdx : Big → ℕ := ![10, 8, 6, 4, 2]
+/-- `μ₁ - μ₂ + 1` for the two-row partitions of 6. -/
+def smallIdx : Small → ℕ := ![7, 5, 3, 1]
+/-- Dimensions of the two-row blocks of `H₆`: `1, 5, 9, 5`. -/
+def smallDim : Small → ℕ := ![1, 5, 9, 5]
+/-- Dimensions of the two-row blocks of `H₉`: `1, 8, 27, 48, 42`. -/
+def bigDim : Big → ℕ := ![1, 8, 27, 48, 42]
+
+/-- Embedding matrix `a μ λ` of `TL₆ ⊂ TL₉`: the number of three-step paths from
+`μ` to `λ` in the two-row Young graph. -/
+def embed : Small → Big → ℕ :=
+  ![![1, 3, 3, 1, 0],
+    ![0, 1, 3, 3, 1],
+    ![0, 0, 1, 3, 3],
+    ![0, 0, 0, 1, 2]]
+
+/-- The embedding matrix carries dimensions: `Σ_μ a μ λ · dim μ = dim λ`. -/
+theorem embed_dim (l : Big) : ∑ k, embed k l * smallDim k = bigDim l := by
+  fin_cases l <;> decide
+
+/-- Pimsner–Popa's `b = min(a, n)`. -/
+def bmin (k : Small) (l : Big) : ℕ := min (embed k l) (smallDim k)
+
+/-- The Pimsner–Popa column sum for block `l`, with the common powers of `δ` removed:
+`Σ_k min(a_kl, n_k) [μ_k]`. -/
+noncomputable def ppColumn (q : ℝ) (l : Big) : ℝ :=
+  ∑ k, (bmin k l : ℝ) * qInt (smallIdx k) q
+
+/-- `δ³ [k]` expanded by three applications of `δ [k] = [k-1] + [k+1]`, for the five
+live blocks of `H₉`. Away from the boundary these are the three-step path sums of the
+two-row Young graph; at the boundary they exceed the path sums. -/
+theorem cube_10 (q : ℝ) (hq : q ≠ 0) :
+    delta q ^ 3 * qInt 10 q = qInt 7 q + 3 * qInt 9 q + 3 * qInt 11 q + qInt 13 q := by
+  simp [delta, qInt, Finset.sum_range_succ]; field_simp; ring
+
+theorem cube_8 (q : ℝ) (hq : q ≠ 0) :
+    delta q ^ 3 * qInt 8 q = qInt 5 q + 3 * qInt 7 q + 3 * qInt 9 q + qInt 11 q := by
+  simp [delta, qInt, Finset.sum_range_succ]; field_simp; ring
+
+theorem cube_6 (q : ℝ) (hq : q ≠ 0) :
+    delta q ^ 3 * qInt 6 q = qInt 3 q + 3 * qInt 5 q + 3 * qInt 7 q + qInt 9 q := by
+  simp [delta, qInt, Finset.sum_range_succ]; field_simp; ring
+
+theorem cube_4 (q : ℝ) (hq : q ≠ 0) :
+    delta q ^ 3 * qInt 4 q = qInt 1 q + 3 * qInt 3 q + 3 * qInt 5 q + qInt 7 q := by
+  simp [delta, qInt, Finset.sum_range_succ]; field_simp; ring
+
+theorem cube_2 (q : ℝ) (hq : q ≠ 0) :
+    delta q ^ 3 * qInt 2 q = 2 * qInt 1 q + 3 * qInt 3 q + qInt 5 q := by
+  simp [delta, qInt, Finset.sum_range_succ]; field_simp; ring
+
+/-- `ppColumn` written out, block by block. -/
+theorem ppColumn_explicit (q : ℝ) :
+    ppColumn q 0 = qInt 7 q ∧
+    ppColumn q 1 = qInt 7 q + qInt 5 q ∧
+    ppColumn q 2 = qInt 7 q + 3 * qInt 5 q + qInt 3 q ∧
+    ppColumn q 3 = qInt 7 q + 3 * qInt 5 q + 3 * qInt 3 q + qInt 1 q ∧
+    ppColumn q 4 = qInt 5 q + 3 * qInt 3 q + 2 * qInt 1 q := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
+    simp [ppColumn, bmin, embed, smallDim, smallIdx, Fin.sum_univ_succ] <;> norm_num <;> ring
+
+/-- **Slack** `δ³[λ_l] - ppColumn q l`, as an explicit nonnegative combination of
+quantum integers: `3[9]+3[11]+[13]`, `2[7]+3[9]+[11]`, `2[7]+[9]`, `0`, `0`. -/
+noncomputable def slack (q : ℝ) : Big → ℝ :=
+  ![3 * qInt 9 q + 3 * qInt 11 q + qInt 13 q,
+    2 * qInt 7 q + 3 * qInt 9 q + qInt 11 q,
+    2 * qInt 7 q + qInt 9 q, 0, 0]
+
+theorem column_slack (q : ℝ) (hq : q ≠ 0) (l : Big) :
+    delta q ^ 3 * qInt (bigIdx l) q = ppColumn q l + slack q l := by
+  obtain ⟨h0, h1, h2, h3, h4⟩ := ppColumn_explicit q
+  fin_cases l
+  · simp only [bigIdx, slack]; simp [h0, cube_10 q hq]; ring
+  · simp only [bigIdx, slack]; simp [h1, cube_8 q hq]; ring
+  · simp only [bigIdx, slack]; simp [h2, cube_6 q hq]; ring
+  · simp only [bigIdx, slack]; simp [h3, cube_4 q hq]; ring
+  · simp only [bigIdx, slack]; simp [h4, cube_2 q hq]; ring
+
+theorem slack_nonneg (q : ℝ) (hq : 0 < q) (l : Big) : 0 ≤ slack q l := by
+  have h7 := (qInt_pos (n := 7) (by norm_num) hq).le
+  have h9 := (qInt_pos (n := 9) (by norm_num) hq).le
+  have h11 := (qInt_pos (n := 11) (by norm_num) hq).le
+  have h13 := (qInt_pos (n := 13) (by norm_num) hq).le
+  fin_cases l <;> simp [slack] <;> positivity
+
+theorem slack_pos_boundary (q : ℝ) (hq : 0 < q) (l : Big) (hl : l.val < 3) :
+    0 < slack q l := by
+  have h7 := qInt_pos (n := 7) (by norm_num) hq
+  have h9 := qInt_pos (n := 9) (by norm_num) hq
+  have h11 := qInt_pos (n := 11) (by norm_num) hq
+  have h13 := qInt_pos (n := 13) (by norm_num) hq
+  fin_cases l <;> simp [slack] at hl ⊢ <;> positivity
+
+/-- **The column inequality.** For every real `q > 0` and every live block of `H₉`,
+`Σ_k min(a_kl, n_k)[μ_k] ≤ δ³ [λ_l]`. -/
+theorem ppColumn_le (q : ℝ) (hq : 0 < q) (l : Big) :
+    ppColumn q l ≤ delta q ^ 3 * qInt (bigIdx l) q := by
+  rw [column_slack q hq.ne' l]; linarith [slack_nonneg q hq l]
+
+/-- The Pimsner–Popa ratio for block `l`:
+`(Σ_k b_kl s_k)/t_l = δ³ · ppColumn / [λ_l]` (with `s = [μ]/δ⁶`, `t = [λ]/δ⁹`). -/
+noncomputable def ppRatio (q : ℝ) (l : Big) : ℝ :=
+  delta q ^ 3 * ppColumn q l / qInt (bigIdx l) q
+
+lemma bigIdx_pos (l : Big) : 0 < bigIdx l := by fin_cases l <;> decide
+
+/-- `ppRatio = δ⁶ - δ³ · slack/[λ]`. -/
+theorem ppRatio_eq (q : ℝ) (hq : 0 < q) (l : Big) :
+    ppRatio q l = delta q ^ 6 - delta q ^ 3 * slack q l / qInt (bigIdx l) q := by
+  have hl : 0 < qInt (bigIdx l) q := qInt_pos (bigIdx_pos l) hq
+  have h := column_slack q hq.ne' l
+  unfold ppRatio
+  rw [eq_sub_iff_add_eq, ← add_div, div_eq_iff hl.ne']
+  linear_combination (-(delta q ^ 3)) * h
+
+/-- **The Pimsner–Popa index of `TL₆ ⊂ TL₉` is `δ⁶`.** Every block ratio is at most
+`δ⁶`, the blocks `(6,3)` and `(5,4)` attain it, and the blocks `(9), (8,1), (7,2)` are
+strictly below it. By Pimsner–Popa Thm 6.1 this is `λ(TL₉, TL₆)⁻¹`, so
+`λ = δ⁻⁶ = q⁶/(q²+1)⁶`. -/
+theorem ppRatio_le (q : ℝ) (hq : 0 < q) (l : Big) : ppRatio q l ≤ delta q ^ 6 := by
+  have hl : 0 < qInt (bigIdx l) q := qInt_pos (bigIdx_pos l) hq
+  have hd : 0 < delta q := qInt_pos (by norm_num) hq
+  rw [ppRatio_eq q hq l]
+  have : 0 ≤ delta q ^ 3 * slack q l / qInt (bigIdx l) q := by
+    have := slack_nonneg q hq l; positivity
+  linarith
+
+theorem ppRatio_lt_boundary (q : ℝ) (hq : 0 < q) (l : Big) (hb : l.val < 3) :
+    ppRatio q l < delta q ^ 6 := by
+  have hl : 0 < qInt (bigIdx l) q := qInt_pos (bigIdx_pos l) hq
+  have hd : 0 < delta q := qInt_pos (by norm_num) hq
+  rw [ppRatio_eq q hq l]
+  have : 0 < delta q ^ 3 * slack q l / qInt (bigIdx l) q := by
+    have := slack_pos_boundary q hq l hb; positivity
+  linarith
+
+theorem ppRatio_63 (q : ℝ) (hq : 0 < q) : ppRatio q 3 = delta q ^ 6 := by
+  rw [ppRatio_eq q hq 3]; simp [slack]
+
+theorem ppRatio_54 (q : ℝ) (hq : 0 < q) : ppRatio q 4 = delta q ^ 6 := by
+  rw [ppRatio_eq q hq 4]; simp [slack]
+
+/-- The maximum in Pimsner–Popa's formula is `δ⁶`. -/
+theorem ppIndex_eq (q : ℝ) (hq : 0 < q) :
+    (Finset.univ.sup' Finset.univ_nonempty (ppRatio q)) = delta q ^ 6 := by
+  apply le_antisymm
+  · exact Finset.sup'_le _ _ fun l _ => ppRatio_le q hq l
+  · rw [← ppRatio_63 q hq]; exact Finset.le_sup' _ (Finset.mem_univ _)
+
+/-- The constant itself, `λ = δ⁻⁶`, in closed form `q⁶/(q²+1)⁶`. -/
+theorem ppConst_closed (q : ℝ) (hq : 0 < q) :
+    (delta q ^ 6)⁻¹ = q ^ 6 / (q ^ 2 + 1) ^ 6 := by
+  rw [delta_eq q]
+  have : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
+  rw [this, div_pow, inv_div]
+
+end Constant
+
+/-! ## (B) From the Pimsner–Popa inequality to a repair bound -/
+
+section Repair
+
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+/-- **Pimsner–Popa inequality** (named hypothesis). `E(Z) - λ Z ⪰ 0` for every `Z ⪰ 0`.
+
+Cited result: pimsner-popa-1986 Theorem 6.1 (p. 93) together with Proposition 2.1 / the
+definition of `λ(M,N)` (p. 63): for `N ⊂ M` finite dimensional with faithful trace,
+the best constant is `λ(M,N) = (max_l Σ_k min(a_kl, n_k) s_k / t_l)⁻¹`. Instantiated at
+`TL₆ ⊂ TL₉` with the Jones trace, `ppIndex_eq` evaluates it to `δ⁻⁶`. -/
+def PimsnerPopaIneq (E : Matrix n n ℝ →ₗ[ℝ] Matrix n n ℝ) (lam : ℝ) : Prop :=
+  ∀ Z : Matrix n n ℝ, Z.PosSemidef → (E Z - lam • Z).PosSemidef
+
+lemma posSemidef_smul_one {c : ℝ} (hc : 0 ≤ c) : (c • (1 : Matrix n n ℝ)).PosSemidef :=
+  PosSemidef.one.smul hc
+
+/-- **Negative part is controlled through the subalgebra.** If `E(X) ⪰ 0`,
+`X = Xp - Xm` with `Xp, Xm ⪰ 0`, `κ' - E(Xp) ⪰ 0`, and the Pimsner–Popa inequality
+holds with constant `λ > 0`, then `X + (κ'/λ) ⪰ 0`. -/
+theorem neg_part_bound (E : Matrix n n ℝ →ₗ[ℝ] Matrix n n ℝ) {lam κ' : ℝ}
+    (hlam : 0 < lam) (hPP : PimsnerPopaIneq E lam)
+    {X Xp Xm : Matrix n n ℝ} (hX : X = Xp - Xm) (hp : Xp.PosSemidef) (hm : Xm.PosSemidef)
+    (hEX : (E X).PosSemidef) (hκ : (κ' • (1 : Matrix n n ℝ) - E Xp).PosSemidef) :
+    (X + (κ' / lam) • (1 : Matrix n n ℝ)).PosSemidef := by
+  have hinv : 0 ≤ lam⁻¹ := inv_nonneg.mpr hlam.le
+  have h1 := hκ.smul hinv
+  have h2 := hEX.smul hinv
+  have h3 := (hPP Xm hm).smul hinv
+  have hsum := ((hp.add h1).add h2).add h3
+  convert hsum using 1
+  have hEp : E Xp = E X + E Xm := by rw [hX, map_sub]; abel
+  rw [hEp, hX]
+  have hl : lam ≠ 0 := hlam.ne'
+  ext i j
+  simp only [add_apply, sub_apply, smul_apply, smul_eq_mul]
+  field_simp
+  ring
+
+/-- **Repair by mixing in a strictly confined state.** If `X + κ ⪰ 0` and
+`S₀ - m₀ ⪰ 0` with `m₀ > 0`, `κ ≥ 0`, then with `ε = κ/(κ+m₀)` the mixture
+`(1-ε) X + ε S₀` is PSD. -/
+theorem repair_posSemidef {X S₀ : Matrix n n ℝ} {κ m₀ : ℝ} (hκ : 0 ≤ κ) (hm : 0 < m₀)
+    (hX : (X + κ • (1 : Matrix n n ℝ)).PosSemidef)
+    (hS : (S₀ - m₀ • (1 : Matrix n n ℝ)).PosSemidef) :
+    ((1 - κ / (κ + m₀)) • X + (κ / (κ + m₀)) • S₀).PosSemidef := by
+  have hpos : 0 < κ + m₀ := by linarith
+  have ha : 0 ≤ m₀ / (κ + m₀) := div_nonneg hm.le hpos.le
+  have hb : 0 ≤ κ / (κ + m₀) := div_nonneg hκ hpos.le
+  have hsum := (hX.smul ha).add (hS.smul hb)
+  convert hsum using 1
+  ext i j
+  simp only [add_apply, sub_apply, smul_apply, smul_eq_mul]
+  field_simp
+  ring
+
+/-- **The cost bound.** Mixing a chain-optimal mixture of cost `g_chain` with a state of
+cost `c₀ ≥ g_chain` at weight `ε = κ/(κ+m₀)` costs
+`g_chain + κ (c₀ - g_chain)/(κ + m₀)`; so if the repaired mixture is admissible for the
+full test, `g* - g_chain ≤ κ (c₀ - g_chain)/(κ + m₀)`. -/
+theorem gap_bound {gstar gchain c₀ κ m₀ : ℝ} (hκ : 0 ≤ κ) (hm : 0 < m₀)
+    (hstar : gstar ≤ (1 - κ / (κ + m₀)) * gchain + (κ / (κ + m₀)) * c₀) :
+    gstar - gchain ≤ κ * (c₀ - gchain) / (κ + m₀) := by
+  have hpos : 0 < κ + m₀ := by linarith
+  have : (1 - κ / (κ + m₀)) * gchain + (κ / (κ + m₀)) * c₀ - gchain
+      = κ * (c₀ - gchain) / (κ + m₀) := by field_simp; ring
+  linarith
+
+/-- The bound never exceeds the trivial bound `c₀ - g_chain` (use `s₀` alone). -/
+theorem gap_bound_le_trivial {gchain c₀ κ m₀ : ℝ} (hκ : 0 ≤ κ) (hm : 0 < m₀)
+    (hc : gchain ≤ c₀) : κ * (c₀ - gchain) / (κ + m₀) ≤ c₀ - gchain := by
+  have hpos : 0 < κ + m₀ := by linarith
+  rw [div_le_iff₀ hpos]; nlinarith
+
+end Repair
+
+
+/-! ## (C) The chained bound, assembled, and its value at the proton pin -/
+
+section Assembled
+
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+/-- **Pimsner–Popa repair bound, assembled.** Let `X` be the chain-optimal mixture's
+full matrix (block-diagonal over the live `H₉` blocks), `E` the conditional expectation
+onto one adjacent pair, with `E(X) ⪰ 0` (the chain constraint). Suppose the
+Pimsner–Popa inequality holds with constant `λ`, `X = Xp - Xm` with `Xp, Xm ⪰ 0`,
+`E(Xp) ⪯ κ'`, and the strictly confined state has `S₀ ⪰ m₀ > 0` and cost `c₀`.
+If every PSD mixture `(1-ε)X + εS₀` with `ε ∈ [0,1]` has cost at least `g*`
+(`hmin`: this is what `g*` being the minimum of the full test means), then
+`g* - g_chain ≤ (κ'/λ)(c₀ - g_chain)/(κ'/λ + m₀)`. -/
+theorem gap_bound_of_PP (E : Matrix n n ℝ →ₗ[ℝ] Matrix n n ℝ) {lam κ' m₀ gstar gchain c₀ : ℝ}
+    (hlam : 0 < lam) (hPP : PimsnerPopaIneq E lam)
+    {X Xp Xm S₀ : Matrix n n ℝ} (hX : X = Xp - Xm) (hp : Xp.PosSemidef) (hm : Xm.PosSemidef)
+    (hEX : (E X).PosSemidef) (hκ' : 0 ≤ κ')
+    (hκ : (κ' • (1 : Matrix n n ℝ) - E Xp).PosSemidef)
+    (hm₀ : 0 < m₀) (hS : (S₀ - m₀ • (1 : Matrix n n ℝ)).PosSemidef)
+    (hmin : ∀ ε : ℝ, 0 ≤ ε → ε ≤ 1 → ((1 - ε) • X + ε • S₀).PosSemidef →
+      gstar ≤ (1 - ε) * gchain + ε * c₀) :
+    gstar - gchain ≤ (κ' / lam) * (c₀ - gchain) / (κ' / lam + m₀) := by
+  have hk : 0 ≤ κ' / lam := div_nonneg hκ' hlam.le
+  have hXb := neg_part_bound E hlam hPP hX hp hm hEX hκ
+  have hrep := repair_posSemidef hk hm₀ hXb hS
+  have hpos : 0 < κ' / lam + m₀ := by linarith
+  have he0 : 0 ≤ κ' / lam / (κ' / lam + m₀) := div_nonneg hk hpos.le
+  have he1 : κ' / lam / (κ' / lam + m₀) ≤ 1 := by
+    rw [div_le_one hpos]; linarith
+  exact gap_bound hk hm₀ (hmin _ he0 he1 hrep)
+
+/-- The proton pin `q₀`, read as an exact decimal. -/
+noncomputable def qPin : ℝ := 1.1099785827513808075916690956107688798744991218736
+
+/-- `δ(q₀)⁶ < 66.121`, so `λ(q₀) = δ(q₀)⁻⁶ > 1/66.121`. (`δ(q₀)⁶ = 66.12090429…`.) -/
+theorem delta_pin_pow6_lt : delta qPin ^ 6 < 66.121 := by
+  rw [delta_eq]; unfold qPin; norm_num
+
+theorem delta_pin_pow6_pos : 0 < delta qPin ^ 6 := by
+  have := qInt_pos (n := 2) (by norm_num) (show (0 : ℝ) < qPin by unfold qPin; norm_num)
+  unfold delta; positivity
+
+/-- Monotonicity of the bound `κ (c - g)/(κ + m)` in `κ` (up), `m` (down) and `c - g` (up). -/
+theorem bound_mono {κ κb m mb d db : ℝ} (hκ : 0 ≤ κ) (hκb : κ ≤ κb) (hmb : 0 < mb) (hm : mb ≤ m)
+    (hd : 0 ≤ d) (hdb : d ≤ db) : κ * d / (κ + m) ≤ κb * db / (κb + mb) := by
+  have h1 : 0 < κ + m := by linarith
+  have h2 : 0 < κb + mb := by linarith
+  rw [div_le_div_iff₀ h1 h2]
+  have : κ * (κb + mb) ≤ κb * (κ + m) := by nlinarith
+  have hA : κ * d * (κb + mb) ≤ κb * d * (κ + m) := by
+    have := mul_le_mul_of_nonneg_right this hd; linarith
+  have hB : κb * d * (κ + m) ≤ κb * db * (κ + m) := by
+    have hk : 0 ≤ κb * (κ + m) := mul_nonneg (le_trans hκ hκb) h1.le
+    have := mul_le_mul_of_nonneg_left hdb hk; linarith
+  linarith
+
+/-- **Numerical input** (named hypothesis, not proved here). The 60-digit MPFR data of
+the collisions thread (`collision-height/pimsner-popa-inputs.json`, proton pin): on the
+left pair, `‖E_L(X₊)‖ = 0.36337838…` (block `(6)`), so `κ' ≤ 0.36338`; for
+`s₀ = (3,3,3;2,2)`, `λ_min Sym ρ(s₀) = 0.44390227…` (block `(5,4)`), so `m₀ ≥ 0.4439`;
+`c₀ = 34`; and the interval-certified chained value `g_chain ≥ 18.919`. -/
+structure PinData (κ' m₀ gchain : ℝ) : Prop where
+  kappa_le : κ' ≤ 0.36338
+  kappa_nonneg : 0 ≤ κ'
+  m0_ge : 0.4439 ≤ m₀
+  gchain_ge : 18.919 ≤ gchain
+  gchain_le : gchain ≤ 34
+
+/-- **The Pimsner–Popa gap bound at the proton pin is about 14.81, against the
+observed gap 4.483.** From `gap_bound_of_PP` with `λ = δ(q₀)⁻⁶` and the pin data:
+`g* - g_chain ≤ 14.81`. The trivial bound (`s₀` alone) is `34 - 18.919 = 15.081`. -/
+theorem gap_le_at_pin {κ' m₀ gstar gchain : ℝ} (hd : PinData κ' m₀ gchain)
+    (hgap : gstar - gchain ≤ (κ' / (delta qPin ^ 6)⁻¹) * (34 - gchain) /
+      (κ' / (delta qPin ^ 6)⁻¹ + m₀)) :
+    gstar - gchain ≤ 14.81 := by
+  have hD := delta_pin_pow6_pos
+  have hDlt := delta_pin_pow6_lt
+  have e : κ' / (delta qPin ^ 6)⁻¹ = κ' * delta qPin ^ 6 := by
+    rw [div_inv_eq_mul]
+  rw [e] at hgap
+  have hk0 : 0 ≤ κ' * delta qPin ^ 6 := mul_nonneg hd.kappa_nonneg hD.le
+  have hkb : κ' * delta qPin ^ 6 ≤ 0.36338 * 66.121 := by
+    have := mul_le_mul hd.kappa_le hDlt.le hD.le (by norm_num)
+    linarith
+  have hmono := bound_mono (d := 34 - gchain) (db := 34 - 18.919) hk0 hkb (by norm_num)
+    hd.m0_ge (by linarith [hd.gchain_le]) (by linarith [hd.gchain_ge])
+  have hnum : (0.36338 * 66.121 : ℝ) * (34 - 18.919) / (0.36338 * 66.121 + 0.4439) ≤ 14.81 := by
+    norm_num
+  linarith
+
+/-- **Direct repair toward `s₀`, without Pimsner–Popa.** If the mixture
+`(1-ε) X(w_chain) + ε S(s₀)` passes the full test at `ε = 0.4241`, then
+`g* - g_chain ≤ 0.4241 (34 - g_chain) ≤ 6.396`.
+
+Numerical input (named hypothesis `hpass`, not proved here): at the proton pin, with the
+collisions thread's 60-digit orthogonal-form matrices
+(`collision-height/sym-rho-pass27-and-X-chain.json`), the smallest eigenvalue of
+`(1-ε)X + εS(s₀)` at `ε = 4241/10000` is `1, 0.0313, 0.00395, 4.17e-6, 0.0254` on
+`(9), (8,1), (7,2), (6,3), (5,4)`; the smallest admissible `ε` is `0.424097…`. Mixing
+`s₀` with any of the other seven confined states with every `k_i ≥ 1` only raises the
+bound. -/
+theorem gap_le_direct_repair {n : Type*} [Fintype n] [DecidableEq n]
+    {X S₀ : Matrix n n ℝ} {gstar gchain : ℝ}
+    (hpass : ((1 - (0.4241 : ℝ)) • X + (0.4241 : ℝ) • S₀).PosSemidef)
+    (hmin : ∀ ε : ℝ, 0 ≤ ε → ε ≤ 1 → ((1 - ε) • X + ε • S₀).PosSemidef →
+      gstar ≤ (1 - ε) * gchain + ε * 34)
+    (hg : 18.919 ≤ gchain) :
+    gstar - gchain ≤ 6.396 := by
+  have := hmin 0.4241 (by norm_num) (by norm_num) hpass
+  linarith
+
+end Assembled
+
+/-! ## (D) The full test as a minimum, so that `hmin` is a theorem
+
+The full three-particle test is a linear program over mixtures of states: weights
+`w : ι → ℝ`, nonnegative, summing to one, whose matrix `∑ w i • ρ i` is PSD. Its value
+`gFull` is the infimum of the cost `∑ w i * c i` over that set. With nonnegative costs
+the infimum is bounded below, and any feasible mixture costs at least `gFull`. This
+discharges the hypothesis `hmin` used above: a PSD repair of the chain mixture by a state
+`s₀` is itself a feasible mixture. -/
+
+section FullTest
+
+variable {ι n : Type*} [Fintype ι] [DecidableEq ι] [Fintype n] [DecidableEq n]
+
+/-- A mixture `w` is feasible for the full test with state matrices `ρ`. -/
+def Feasible (ρ : ι → Matrix n n ℝ) (w : ι → ℝ) : Prop :=
+  (∀ i, 0 ≤ w i) ∧ ∑ i, w i = 1 ∧ (∑ i, w i • ρ i).PosSemidef
+
+/-- The cost of a mixture. -/
+def mixCost (c : ι → ℝ) (w : ι → ℝ) : ℝ := ∑ i, w i * c i
+
+/-- The value of the full test: the infimum of the cost over feasible mixtures. -/
+noncomputable def gFull (ρ : ι → Matrix n n ℝ) (c : ι → ℝ) : ℝ :=
+  sInf (mixCost c '' {w | Feasible ρ w})
+
+omit [DecidableEq ι] [DecidableEq n] in
+theorem gFull_le {ρ : ι → Matrix n n ℝ} {c : ι → ℝ} (hc : ∀ i, 0 ≤ c i)
+    {w : ι → ℝ} (hw : Feasible ρ w) : gFull ρ c ≤ mixCost c w := by
+  refine csInf_le ⟨0, ?_⟩ ⟨w, hw, rfl⟩
+  rintro _ ⟨v, hv, rfl⟩
+  exact Finset.sum_nonneg fun i _ => mul_nonneg (hv.1 i) (hc i)
+
+/-- **`hmin` holds for the full test.** If `w_ch` is a probability vector and the repair
+`(1-ε) X + ε ρ(s₀)` of its matrix `X = ∑ w_ch i • ρ i` is PSD, then the full value is at
+most `(1-ε) cost(w_ch) + ε c(s₀)`. -/
+theorem gFull_le_repair {ρ : ι → Matrix n n ℝ} {c : ι → ℝ} (hc : ∀ i, 0 ≤ c i)
+    {wch : ι → ℝ} (hnn : ∀ i, 0 ≤ wch i) (hsum : ∑ i, wch i = 1) (s₀ : ι)
+    {ε : ℝ} (he0 : 0 ≤ ε) (he1 : ε ≤ 1)
+    (hpsd : ((1 - ε) • (∑ i, wch i • ρ i) + ε • ρ s₀).PosSemidef) :
+    gFull ρ c ≤ (1 - ε) * mixCost c wch + ε * c s₀ := by
+  set w : ι → ℝ := fun i => (1 - ε) * wch i + ε * (Pi.single s₀ (1 : ℝ) : ι → ℝ) i with hw
+  have hfeas : Feasible ρ w := by
+    refine ⟨fun i => ?_, ?_, ?_⟩
+    · have : 0 ≤ (Pi.single s₀ (1 : ℝ) : ι → ℝ) i := by
+        by_cases h : i = s₀
+        · subst h; simp
+        · simp [h]
+      have := mul_nonneg (sub_nonneg.mpr he1) (hnn i)
+      have := mul_nonneg he0 ‹0 ≤ (Pi.single s₀ (1 : ℝ) : ι → ℝ) i›
+      simp only [hw]; linarith
+    · simp only [hw, Finset.sum_add_distrib, ← Finset.mul_sum, hsum,
+        Finset.sum_pi_single', Finset.mem_univ, if_true]
+      ring
+    · convert hpsd using 1
+      simp only [hw, add_smul, Finset.sum_add_distrib, MulAction.mul_smul, ← Finset.smul_sum]
+      congr 2
+      rw [Finset.sum_eq_single s₀]
+      · simp
+      · intro b _ hb; simp [Pi.single_apply, hb]
+      · simp
+  have h := gFull_le hc hfeas
+  have hcost : mixCost c w = (1 - ε) * mixCost c wch + ε * c s₀ := by
+    simp only [mixCost, hw, add_mul, Finset.sum_add_distrib, mul_assoc, ← Finset.mul_sum]
+    congr 2
+    rw [Finset.sum_eq_single s₀]
+    · simp
+    · intro b _ hb; simp [Pi.single_apply, hb]
+    · simp
+  linarith
+
+/-- **Direct repair bound, with `hmin` proved.** Same conclusion as
+`gap_le_direct_repair`, where `g*` is now the value `gFull` of the full test, the chain
+mixture `w_ch` has cost `g_chain ≥ 18.919`, and `s₀` has cost `34`. The only remaining
+named input is the numerical PSD certificate `hpass`. -/
+theorem gFull_gap_le_direct_repair {ρ : ι → Matrix n n ℝ} {c : ι → ℝ} (hc : ∀ i, 0 ≤ c i)
+    {wch : ι → ℝ} (hnn : ∀ i, 0 ≤ wch i) (hsum : ∑ i, wch i = 1) (s₀ : ι)
+    (hc₀ : c s₀ = 34) (hg : 18.919 ≤ mixCost c wch)
+    (hpass : ((1 - (0.4241 : ℝ)) • (∑ i, wch i • ρ i) + (0.4241 : ℝ) • ρ s₀).PosSemidef) :
+    gFull ρ c - mixCost c wch ≤ 6.396 := by
+  have := gFull_le_repair hc hnn hsum s₀ (by norm_num) (by norm_num) hpass
+  rw [hc₀] at this
+  linarith
+
+end FullTest
+
+end QOU.Confinement.PimsnerPopaGap

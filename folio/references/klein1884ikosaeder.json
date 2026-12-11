@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "klein1884ikosaeder",
+  "type": "book",
+  "title": "Vorlesungen ueber das Ikosaeder und die Aufloesung der Gleichungen vom fuenften Grade",
+  "author": [
+    {
+      "family": "Klein",
+      "given": "Felix"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1884
+      ]
+    ]
+  },
+  "container-title": "Teubner, Leipzig",
+  "note": "Public domain scan (no text layer). Icosahedral invariants; D4/Klein reading of V4 axes. Staged only. ACCESS: PDF held by owner, light-ingested 2026-12-06 (bib entry only; no PDF in public qou)."
+}

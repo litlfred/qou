@@ -1,0 +1,41 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bazhanov-mangazeev-sergeev2010",
+  "library": {
+    "docId": "arxiv-0911.3693v1",
+    "dir": "library/arxiv-0911.3693v1",
+    "pdf": "library/arxiv-0911.3693v1/arxiv-0911.3693v1.pdf",
+    "stage": "candidates",
+    "pages": 22,
+    "sections": 17,
+    "arxiv": "0911.3693v1"
+  },
+  "type": "paper-conference",
+  "title": "Quantum geometry of 3-dimensional lattices and tetrahedron equation",
+  "author": [
+    {
+      "family": "Bazhanov",
+      "given": "Vladimir V."
+    },
+    {
+      "family": "Mangazeev",
+      "given": "Vladimir V."
+    },
+    {
+      "family": "Sergeev",
+      "given": "Sergey M."
+    }
+  ],
+  "container-title": "XVIth International Congress on Mathematical Physics",
+  "publisher": "World Scientific",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "DOI": "10.1142/9789814304634_0001",
+  "URL": "https://arxiv.org/abs/0911.3693",
+  "note": "arXiv:0911.3693v1; DOI from arXiv. Proceedings companion of bazhanov-mangazeev-sergeev2008. Not in the M_tower bibliography (new; section E). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/0911.3693v1.pdf); PDF stays in qou-private."
+}

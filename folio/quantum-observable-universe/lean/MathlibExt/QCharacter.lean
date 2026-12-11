@@ -33,7 +33,7 @@ Results (generic `CommRing`, then `Field` for the ratio):
 import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic.Ring
 
-namespace QOU.MathlibExt.QCharacter
+namespace QCharacter
 
 /-- **q-character**: `f(q·x) = c·f(x)`. The multiplier `c` is the local exponent. -/
 def IsQChar {R : Type*} [Mul R] (q c : R) (f : R → R) : Prop := ∀ x, f (q * x) = c * f x
@@ -74,4 +74,4 @@ theorem IsQChar.ratio_qInvariant {K : Type*} [Field K] {q c : K} {f g : K → K}
   show f (q * x) / g (q * x) = f x / g x
   rw [hf x, hg x, mul_div_mul_left _ _ hc]
 
-end QOU.MathlibExt.QCharacter
+end QCharacter

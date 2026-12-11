@@ -7,6 +7,7 @@ export default proposition({
   },
   title: "Main Commutative Diagram",
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration diagram_commutes chains three equalities that are fields of its input structure, one for each edge of the diagram; none of the edges is derived." },
     {
       kind: "note",
       date: "2026-08-23",

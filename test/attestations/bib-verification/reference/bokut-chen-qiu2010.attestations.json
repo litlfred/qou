@@ -1,0 +1,55 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "bokut-chen-qiu2010",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 524,
+      "entry": {
+        "id": "bokut-chen-qiu2010",
+        "source": {
+          "kind": "external",
+          "url": "https://arxiv.org/abs/0805.0640"
+        },
+        "status": "partial",
+        "verified_at": "2026-11-29T12:00:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-5-5"
+        },
+        "note": "Bibliographic metadata checked through the web-search route (see folio/references/bokut-chen-qiu2010.json note). Full text NOT read and NOT ingested: arxiv.org, export.arxiv.org, doi.org and publisher hosts return 403 from the agent proxy (2026-11-29). Locators below are from abstract pages or rendered-HTML excerpts; confirm against the PDF before citing a theorem number.",
+        "relevance": {
+          "verdict": "core",
+          "rationale": "The only held-or-located source that treats compositions (S-polynomials) of polynomials carrying a linear operator P, i.e. a Gr\u00f6bner\u2013Shirshov theory one level above associative words; the free Rota\u2013Baxter algebra it bases is the algebra in which iterated integrals (P = integration, weight 0) and iterated sums (weight 1) live.",
+          "keyResults": [
+            {
+              "locator": "Composition-Diamond lemma for associative \u03a9-algebras; GS basis of the free Rota\u2013Baxter algebra of weight \u03bb (main theorems; numbers not read, full text unreachable)",
+              "statement": "Compositions of \u03a9-polynomials are closed under the operator; the irreducible \u03a9-words for the Rota\u2013Baxter relation P(x)P(y) = P(xP(y)) + P(P(x)y) + \u03bbP(xy) are the Rota\u2013Baxter words, a linear basis of the free Rota\u2013Baxter algebra.",
+              "useForFolio": "Mapping note for the owner question on a higher analogue of S-polynomials/Gr\u00f6bner bases intermediating with polylogarithms and path-ordered exponentials (gs-polylog mapping.md, 2026-11-29).",
+              "targets": [
+                "QOU.MathlibExt (MagnusChenAndAssociatorConjugation.lean)",
+                "QOU.BraidsAndKnots.HAdicDrinfeld.FormalBridgeA (PR #10310)"
+              ]
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "ingest-full-text",
+              "rationale": "PDF needed in uploads/ (host blocked from sandbox).",
+              "target": "library/"
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-11-29T12:00:00Z"
+        }
+      }
+    }
+  ]
+}

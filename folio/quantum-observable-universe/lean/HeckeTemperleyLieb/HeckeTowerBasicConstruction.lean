@@ -258,7 +258,7 @@ That Mathlib measurement is correct and is NOT a reason to prove anything new
 here. The result — *a finite-dimensional algebra over a field with
 nondegenerate regular trace form is semisimple* — has been in this corpus since
 brick B3d (epic `qou-hnhg`) as
-`QOU.MathlibExt.isSemisimpleRing_of_regTraceForm_nondegenerate`, with its
+`MathlibExt.isSemisimpleRing_of_regTraceForm_nondegenerate`, with its
 nilpotent-trace core in `QOU.MathlibExt.TraceNilpotent`. Recorded because the
 two questions are easy to conflate and one of them was: an exhaustive search of
 *Mathlib* says nothing about what the corpus holds.

@@ -56,6 +56,8 @@ Three checks pin it down:
 open Equiv Equiv.Perm Finset
 
 namespace QOU.MassTheory
+open _root_.OrbitCount _root_.AtomWordShadow
+open _root_.OrbitQuotientCount
 
 variable {α : Type*} [Fintype α] [DecidableEq α]
 variable {κ : Type*} [Fintype κ] [DecidableEq κ]

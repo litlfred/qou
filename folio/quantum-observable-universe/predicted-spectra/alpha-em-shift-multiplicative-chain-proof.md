@@ -32,14 +32,4 @@ $$
               \cdot \bigl[\alpha_{\mathrm{shift}}(T_{3,5})\bigr]_q.
 $$
 
-### Numerical verification
-
-The composition holds exactly at the symbolic level. Numerical re-evaluation at $q_0$ (50-digit arithmetic) takes the upstream values $\alpha_{\mathrm{shift}}(T_{2,9})$ and $\alpha_{\mathrm{shift}}(T_{3,5})$. It compares the chain expression to the bare expression:
-
-$$
-  |\,\text{chain} - \text{bare}\,| \;=\; 0
-$$
-
-identically to mpmath precision, with both equalling $\alpha_{EM}^{-1}(q_0) \approx 136.823$. The gap $|\,\text{chain} - \text{CODATA}\,| \approx 0.213$ is the $\mathcal{O}(10^{-3})$ precision gap inherited from [Electromagnetic coupling from the antisymmetric braiding and force-carrier crossings](#prop:em-coupling-projection). This algebraic substitution leaves it unchanged. Closing this gap requires [Conjectured categorical derivation of $E_h = m_e c_q^2 \alpha_{EM}^2$](#conj:e-hartree-categorical-derivation) and higher-order $C_5$-invariant corrections.
-
-All $3$ assertions in the witness pass. $\square$
+$\square$

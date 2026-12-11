@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:magic-A-binding-formula",
+export default conjecture({
+  label: "conj:magic-A-binding-formula",
+  renamedFrom: ["prop:magic-A-binding-formula"],
   title:
     "Doubly-magic light-nucleus binding formula: $\\mathfrak{B}(^A_Z\\mathfrak{X}) = \\rho_F \\cdot \\mathfrak{m}_e \\cdot A \\cdot 8G$",
   cites: ["jones1987", "wenzl1988"],
@@ -13,8 +14,8 @@ export default proposition({
     // transitively reachable, so neither is redundant under
     // `prune-transitive-deps.ts`.
     "conj:magic-numbers-bring",
-    "prop:gravity-spectral-prefactor",
-    "prop:binding-alpha-shift-extension",
+    "conj:gravity-spectral-prefactor",
+    "rem:binding-alpha-shift-extension",
     "conj:diagrammatic-double-magic-lr-fusion",
     "rem:strutinsky-from-graded-trace",
   ],
@@ -30,6 +31,7 @@ export default proposition({
   ],
   lean: { ref: "qou:QOU.BraidKnot.magic_A_binding_formula" },
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:magic-numbers-bring` and `conj:gravity-spectral-prefactor` (owner: propagation runs both ways). The Lean class `MagicABindingFormula` carries the formula itself as a field and neither conjecture class is a hypothesis, so this is not a §3b-cond conditional. Flip back when `conj:magic-numbers-bring` and `conj:gravity-spectral-prefactor` are proved." },
     {
       kind: "deprecated",
       date: "2026-09-05",

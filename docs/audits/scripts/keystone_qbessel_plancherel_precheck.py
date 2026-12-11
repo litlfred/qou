@@ -23,8 +23,11 @@ If any fail, the lead is dead.
 Balanced quantum integers [m] = (q^m - q^-m)/(q - q^-1) (symmetric under q->1/q).
 q-dimension d_q(lambda) = [n]_q! / prod_{cells} [hook(cell)]  (q-hook-length formula).
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
-q0 = 1.10997858  # proton-pinned substrate q_0 (tools/qou-substrate constants.py::q_at)
+q0 = _NI.Q0_PROTON_PIN_8DP  # proton-pinned substrate q_0 (tools/qou-substrate constants.py::q_at)
 
 
 def qint(m, q):

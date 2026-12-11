@@ -1,0 +1,21 @@
+
+== B1 corpus generator S ==
+  block (1,1,1,1): rank in (C^2)^⊗4 =  0;  quantum-trace weight / [2]^4 = 0
+  block   (2,1,1): rank in (C^2)^⊗4 =  0;  quantum-trace weight / [2]^4 = 0
+  block     (2,2): rank in (C^2)^⊗4 =  2;  quantum-trace weight / [2]^4 = 32/625
+  block     (3,1): rank in (C^2)^⊗4 =  9;  quantum-trace weight / [2]^4 = 252/625
+  block       (4): rank in (C^2)^⊗4 =  5;  quantum-trace weight / [2]^4 = 341/625
+
+== B2 psi(S) = h - S ==
+  block (1,1,1,1): rank in (C^2)^⊗4 =  5;  quantum-trace weight / [2]^4 = 341/625
+  block   (2,1,1): rank in (C^2)^⊗4 =  9;  quantum-trace weight / [2]^4 = 252/625
+  block     (2,2): rank in (C^2)^⊗4 =  2;  quantum-trace weight / [2]^4 = 32/625
+  block     (3,1): rank in (C^2)^⊗4 =  0;  quantum-trace weight / [2]^4 = 0
+  block       (4): rank in (C^2)^⊗4 =  0;  quantum-trace weight / [2]^4 = 0
+
+== B3 canonical trace tau_0 (coefficient of T_identity) ==
+  block (1,1,1,1): tau_0(e) = 4096/8925
+  block   (2,1,1): tau_0(e) = 192/425
+  block     (2,2): tau_0(e) = 32/525
+  block     (3,1): tau_0(e) = 12/425
+  block       (4): tau_0(e) = 1/8925

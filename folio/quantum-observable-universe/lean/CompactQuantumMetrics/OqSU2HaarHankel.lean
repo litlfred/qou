@@ -43,7 +43,7 @@ theorem haarHankel_eq_gram (N : ℕ) (j k : Fin N) :
 theorem haarHankel_det_two (h2 : qSqNum q 1 ≠ 0) (h3 : qSqNum q 2 ≠ 0) :
     (haarHankel q 2).det = (q : K) ^ 4 / (qSqNum q 1 ^ 2 * qSqNum q 2) := by
   rw [Matrix.det_fin_two]
-  simp only [haarHankel, Matrix.of_apply, Fin.val_zero, Fin.val_one, haarMoment]
+  simp only [haarHankel, Matrix.of_apply, Fin.val_zero, Fin.val_one, haarMoment_eq_div]
   have e1 : qSqNum q 1 = 1 + (q : K) ^ 2 := by
     simp [qSqNum, Finset.sum_range_succ]
   have e2 : qSqNum q 2 = 1 + (q : K) ^ 2 + (q : K) ^ 4 := by

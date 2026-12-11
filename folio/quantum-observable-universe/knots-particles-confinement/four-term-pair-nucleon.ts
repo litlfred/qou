@@ -20,6 +20,7 @@ export default conjecture({
     "prop:confinement-operator-selection",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: NOT-A-CONJECTURE + ROUNDED NUMERICS IN LEAN. The .md says the nucleon NF does not depend on the photon coefficients by construction, and the quark flavours are inputs. The Lean context is inhabited by a 1×1 matrix built from 3-decimal rounded literals (−0.100 + 0.036 + …), which is a float-style table, not a derivation.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "caveat",
       date: "2026-11-24",
@@ -67,7 +68,7 @@ export default conjecture({
         "Its Lean theorem `four_term_pair_nucleon` returns the two net values from fields of `FourTermPairNucleonContext` (a self-assuming carrier); nothing in Lean computes 0.999 or 0.811.",
     },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict):  ([photon](#def:photon))" },
-    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict):  ([confinement universality](#prop:confinement-universality))" },
+    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict):  ([confinement universality](#rem:confinement-universality))" },
   ],
 
 });

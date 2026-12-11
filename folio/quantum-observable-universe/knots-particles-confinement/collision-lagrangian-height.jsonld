@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/rem-collision-lagrangian-height",
@@ -18,7 +17,8 @@
     "papers/quantum-observable-universe/blocks/def-collision-transition",
     "papers/quantum-observable-universe/blocks/prop-collision-gap-threshold",
     "papers/quantum-observable-universe/blocks/prop-collision-no-metastability",
-    "papers/quantum-observable-universe/blocks/def-confined-particle"
+    "papers/quantum-observable-universe/blocks/def-confined-particle",
+    "papers/quantum-observable-universe/blocks/alg-collision-height-sdp-certificate"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-collision-no-metastability",
   "tags": [

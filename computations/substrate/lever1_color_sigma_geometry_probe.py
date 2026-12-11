@@ -77,8 +77,11 @@ def main() -> int:
     genus = (int(deg) - 4) // 2
 
     # --- 3. branch points numerically (expect 3 bar-symmetric pairs) ---
-    pc = [mp.mpf(str(co)) for co in sp.Poly(disc, z).all_coeffs()]
-    zroots = mp.polyroots(pc, maxsteps=400, extraprec=300)
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
+    from exact_algebraic import all_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
+    pc = [sp.Rational(co) for co in sp.Poly(disc, z).all_coeffs()]
+    zroots = all_roots_mp(pc, multiplicity=True)
     zroots = sorted(zroots, key=lambda r: (mp.re(r), mp.im(r)))
 
     def Xroots(zval):
@@ -109,7 +112,7 @@ def main() -> int:
         e_coeffs.append(Xroots(zv))
     # fit e_i per sheet by Richardson on X − (c z + d):  estimate via 3-point on 1/z grid
     # leading c_i are roots of u³+u²+u+1=(u+1)(u²+1): {−1, i, −i}
-    leadings = mp.polyroots([1, 1, 1, 1])
+    leadings = all_roots_mp([1, 1, 1, 1])  # u^3+u^2+u+1 = (u+1)(u^2+1): exactly {-1, i, -i}
     sheet_res = []
     for cval in leadings:
         # pick the sheet whose X/z → cval at large z

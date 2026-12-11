@@ -3,14 +3,18 @@
 //! For a tower edge `parent ← {constituent_1, ..., constituent_k}`
 //! the canonical embedding
 //!
+//! ```text
 //!     π : H_{n_1}(q_0) ⊗ ... ⊗ H_{n_k}(q_0)  ↪  H_{n_parent}(q_0)
+//! ```
 //!
 //! must send T_w(constituents) to T_w(parent) inside the relevant
 //! cosets.  At the level of Specht modules, restriction
 //!
+//! ```text
 //!     S^λ |_{S_{n_1} × ... × S_{n_k}}  =
 //!         ⊕_{μ_1 ⊢ n_1, ..., μ_k ⊢ n_k}  c^λ_{μ_1, ..., μ_k}
 //!                                        · S^{μ_1} ⊠ ... ⊠ S^{μ_k}
+//! ```
 //!
 //! with multi-Littlewood-Richardson multiplicities.  This module
 //! computes those multiplicities (via pairwise composition of
@@ -166,8 +170,10 @@ pub fn verify_edge(spec: &TowerEdgeSpec) -> Vec<CrossLevelEdge> {
 
 /// Trace-identity check: for each parent partition λ, verify
 ///
+/// ```text
 ///     tr(ρ_λ(T_w_parent))  =  Σ_{μ-tuple}  c^λ_{μ-tuple}
 ///                              · Π_i tr(ρ_{μ_i}(T_w_{c_i}))
+/// ```
 ///
 /// using already-computed Wedderburn data on parent + constituents.
 /// Currently a stub — the matrix product → trace requires populating

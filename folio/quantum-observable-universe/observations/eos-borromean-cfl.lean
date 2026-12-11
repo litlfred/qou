@@ -1,10 +1,13 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.Positivity
+import Mathlib.Algebra.Polynomial.Derivative
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 
 
 /-!
-# QOU.Archimedean.eos_borromean_cfl
+# QOU.Transcendental.MassTheory.eos_borromean_cfl
 
 Equation of state for Borromean (confined) and CFL (superconducting)
 phases.  The key result: the CFL phase is ~2300× stiffer because
@@ -120,3 +123,40 @@ theorem cs_borromean_nonrelativistic (q : ℝ) (E_F : ℝ)
 end QOU.Archimedean
 
 end
+
+/-!
+## Ring-first core of the equation of state
+
+Write `t = n^{1/3}` for the fermion number density of a phase and
+`a = ℏ_q² (3π²)^{2/3} / (10 M)`. Then the Fermi-gas pressure is
+`P = 2 a t⁵`, the energy density is `ε = M t³ + 3 a t⁵`, and the Fermi
+energy is `E_F = 5 a t²`. Both are polynomials in `t` over any commutative
+ring, so the derivatives below are formal and no real power is needed.
+-/
+
+namespace QOU.Observations.EosBorromeanCfl
+
+open Polynomial
+
+/-- Speed of sound of a non-relativistic Fermi gas, ring-first:
+`3 · P'(t) · (M + E_F) = 2 · E_F · ε'(t)`, i.e. `c_s² = dP/dε =
+(2/3) E_F / (M + E_F)` wherever `dε/dt` and `M + E_F` are invertible
+(the chain rule in `t` cancels from the ratio). -/
+theorem fermi_gas_sound_speed {R : Type*} [CommRing R] (M a t : R) :
+    3 * (derivative (C (2 * a) * X ^ 5)).eval t * (M + 5 * a * t ^ 2)
+      = 2 * (5 * a * t ^ 2) * (derivative (C M * X ^ 3 + C (3 * a) * X ^ 5)).eval t := by
+  simp only [derivative_add, derivative_C_mul_X_pow, eval_add, eval_mul, eval_pow, eval_X, eval_C]
+  push_cast
+  ring
+
+/-- Stiffness ratio of the kinetic pressures at equal baryon density.
+With `a_D M_D = a_B M_B` (both coefficients are `ℏ_q²(3π²)^{2/3}/10`
+divided by the phase mass) and `s³ = 3` relating the quark density
+`n_q = 3 n_B` to the baryon density, `P_D · M_D = s⁵ · P_B · M_B`,
+i.e. `P_D / P_B = (M_B / M_D) · 3^{5/3}` for the kinetic parts. -/
+theorem stiffness_ratio_kinetic {R : Type*} [CommRing R] (M_B M_D a_B a_D s t : R)
+    (h : a_D * M_D = a_B * M_B) :
+    (2 * a_D * (s * t) ^ 5) * M_D = s ^ 5 * (2 * a_B * t ^ 5) * M_B := by
+  linear_combination (2 * s ^ 5 * t ^ 5) * h
+
+end QOU.Observations.EosBorromeanCfl

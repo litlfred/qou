@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-27T18:57:40.801219+00:00",
-  "commitSha": "7692cdf8deeffe09236033935725458b43868f5d",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-04T18:46:12.304359+00:00",
+  "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
   "assertions": [
     {
       "name": "K1_nucleon_V3_V6_pass_reading3",
@@ -27,11 +27,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8,
+  "durationMs": 4,
   "computation": "gg-deuteron-bond",
   "scriptFile": "gg_deuteron_bond_probe.py",
   "scriptHash": "e0e3aec612cf",
-  "scriptCommitSha": "7692cdf8deeffe09236033935725458b43868f5d",
+  "scriptCommitSha": "7c4d12169a2858dc90d6d673cd5ff85f914566b7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -41,8 +41,10 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
   "invocation": {

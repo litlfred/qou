@@ -1,4 +1,5 @@
 import MathlibExt.Polylogarithm
+import Mathlib.Data.Real.Basic
 
 /-!
 # Cl_3(2π/5) + Cl_3(4π/5) = -(12/25) ζ(3)
@@ -11,7 +12,7 @@ K = 5 specialisation of Theorem B's closed-form orbit sum.
 
 namespace QOU.BraidKnot.Cl3Zeta5OrbitSum
 
-open QOU.Infra.Polylogarithm
+open Polylogarithm
 
 /-- **Proposition (`prop:cl3-zeta5-orbit-sum-identity`,
     arithmetic core).**

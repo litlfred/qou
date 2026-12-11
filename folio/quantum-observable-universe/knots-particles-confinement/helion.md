@@ -1,0 +1,1 @@
+The **:defterm[helion]{#helion}** is the [nucleus](#def:deuteron) with $(Z, N) = (2, 1)$, three Borromean blocks on nine strands, of total strand weight $+1$. It has the same free word as the triton and the opposite weight.

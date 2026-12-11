@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Molecular Construction from Nucleon Braids"
+msgstr "Construcción molecular a partir de trenzas de nucleones"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "The molecular Hecke algebra"
+msgstr "El álgebra de Hecke molecular"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Assembly projectors from symmetry"
+msgstr "Proyectores de ensamblaje a partir de la simetría"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Electron shells and bonding capacity"
+msgstr "Capas electrónicas y capacidad de enlace"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Hydrogen molecule $H_2$: the covalent bond prototype"
+msgstr "La molécula de hidrógeno $H_2$: el prototipo del enlace covalente"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Carbon monoxide: heteronuclear bonding"
+msgstr "Monóxido de carbono: enlace heteronuclear"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Carbon dioxide: linear triatomic molecule"
+msgstr "Dióxido de carbono: molécula triatómica lineal"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Methane: tetrahedral bonding from braid optimization"
+msgstr "Metano: enlace tetraédrico a partir de la optimización de trenzas"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Water: $C_{2v}$ from the assembly projector"
+msgstr "Agua: $C_{2v}$ a partir del proyector de ensamblaje"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Benzene: delocalization from threading links"
+msgstr "Benceno: deslocalización a partir de enlaces enhebrados"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Iterated confinement layers and toric chemical stoichiometry"
+msgstr "Capas de confinamiento iteradas y estequiometría química tórica"

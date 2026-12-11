@@ -1,0 +1,814 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1005.4580v4",
+ "source": {
+  "file": "1005.4580v4.pdf",
+  "sha256": "1005295c08740ce60f81662e92d106f593196e6b2e2292b8134e46d68cba42cf",
+  "bytes": 326781,
+  "pages": 16,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-12-01T09:59:43Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1005.4580",
+   "version": "4",
+   "primary_class": "math.CO",
+   "stamp_date": "2 Mar 2011"
+  },
+  "doi": null,
+  "title": "THE DEGREE OF A q-HOLONOMIC SEQUENCE IS A QUADRATIC QUASI-POLYNOMIAL",
+  "authors_raw": "STA VROS GAROUF ALIDIS",
+  "title_lines": [
+   "THE DEGREE OF A q-HOLONOMIC SEQUENCE IS A QUADRATIC",
+   "QUASI-POLYNOMIAL"
+  ],
+  "abstract": "A sequence of rational functions in a variable q is q-holonomic if it satis\ufb01es a linear recursion with coe\ufb03cients polynomials in q and qn. W e prove that the degree of a q-holonomic sequence is eventually a quadratic quasi-polynomial, and that the leading term sat is\ufb01es a linear recursion relation with constant coe\ufb03cients. Our proof uses di\ufb00erential Galois theory (adap ting proofs regarding holonomic D-modules to the case of q-holonomic D-modules) combined with the Lech-Mahler-Skolem theorem fr om number theory. En route, we use the Newton polygon of a linear q-di\ufb00erence equation, and introduce the notion of regular- singular q-di\ufb00erence equation and a WKB basis of solutions of a linear q-di\ufb00erence equation at q = 0. W e then use the Skolem-Mahler-Lech theorem to study the vanish ing of their leading term. Unlike the case of q = 1, there are no analytic problems regarding convergence of the WKB solutions. Our proofs are constructive, and they are illustrated by an explicit examp le.",
+  "docinfo": {
+   "Producer": "dvips + GPL Ghostscript GIT PRERELEASE 9.22",
+   "CreationDate": "D:20211025113847-04'00'",
+   "Creator": "LaTeX with hyperref package",
+   "Title": "",
+   "Author": ""
+  },
+  "title_raw": "THE DEGREE OF A q-HOLONOMIC SEQUENCE IS A QUADRATIC QUASI-POLYNOMIAL",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "outline": "Introduction",
+   "text": "THE DEGREE OF A q-HOLONOMIC SEQUENCE IS A QUADRATIC QUASI-POLYNOMIAL",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 2,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 2,
+   "title": "History",
+   "page": 2,
+   "source": "outline",
+   "number": "1.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 2,
+   "title": "The degree and the leading term of a q-holonomic sequence",
+   "page": 2,
+   "source": "outline",
+   "number": "1.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 2,
+   "title": "The Newton polygon of a linear q-difference equation",
+   "page": 3,
+   "source": "outline",
+   "number": "1.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 2,
+   "title": "WKB sums",
+   "page": 4,
+   "source": "outline",
+   "number": "1.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 2,
+   "title": "An example",
+   "page": 5,
+   "source": "outline",
+   "number": "1.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "5"
+  },
+  {
+   "level": 2,
+   "title": "Plan of the paper",
+   "page": 8,
+   "source": "outline",
+   "number": "1.6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 1,
+   "title": "Proof of Theorem 1.2",
+   "page": 8,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 2,
+   "title": "Reduction to the case of a single slope",
+   "page": 8,
+   "source": "outline",
+   "number": "2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 2,
+   "title": "Reduction to the case of a single eigenvalue",
+   "page": 9,
+   "source": "outline",
+   "number": "2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "9"
+  },
+  {
+   "level": 2,
+   "title": "First order linear q-difference equation",
+   "page": 9,
+   "source": "outline",
+   "number": "2.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "9"
+  },
+  {
+   "level": 2,
+   "title": "Proof of Theorem 1.2",
+   "page": 10,
+   "source": "outline",
+   "number": "2.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "10"
+  },
+  {
+   "level": 2,
+   "title": "The regular-singular non-resonant case",
+   "page": 10,
+   "source": "outline",
+   "number": "2.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "10"
+  },
+  {
+   "level": 1,
+   "title": "Proof of Theorem 1.4",
+   "page": 12,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "12"
+  },
+  {
+   "level": 2,
+   "title": "Generalized power sums",
+   "page": 12,
+   "source": "outline",
+   "number": "3.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "12"
+  },
+  {
+   "level": 2,
+   "title": "Proof of theorem 1.4",
+   "page": 12,
+   "source": "outline",
+   "number": "3.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "12"
+  },
+  {
+   "level": 1,
+   "title": "Invariants of q-holonomic sequences",
+   "page": 13,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "13"
+  },
+  {
+   "level": 2,
+   "title": "Synopsis of invariants",
+   "page": 13,
+   "source": "outline",
+   "number": "4.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "13"
+  },
+  {
+   "level": 2,
+   "title": "The annihilating polynomial of a q-holonomic sequence",
+   "page": 13,
+   "source": "outline",
+   "number": "4.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "13"
+  },
+  {
+   "level": 2,
+   "title": "The characteristic variety of a q-holonomic sequence",
+   "page": 14,
+   "source": "outline",
+   "number": "4.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "14"
+  },
+  {
+   "level": 2,
+   "title": "The Newton polytope of a q-holonomic sequence",
+   "page": 14,
+   "source": "outline",
+   "number": "4.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "14"
+  },
+  {
+   "level": 2,
+   "title": "The tropical curve of a q-holonomic sequence",
+   "page": 14,
+   "source": "outline",
+   "number": "4.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "14"
+  },
+  {
+   "level": 2,
+   "title": "A tropical equation for the degree of a q-holonomic sequence",
+   "page": 14,
+   "source": "outline",
+   "number": "4.6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "14"
+  },
+  {
+   "level": 2,
+   "title": "Future directions",
+   "page": 15,
+   "source": "outline",
+   "number": "4.7",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "15"
+  },
+  {
+   "level": 2,
+   "title": "Acknowledgment",
+   "page": 15,
+   "source": "outline",
+   "number": "4.8",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "15"
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 15,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "15"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 2565,
+   "n_words": 417,
+   "label_start": "1",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 2,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "2",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-001-11-history",
+   "number": "1.1",
+   "title": "History",
+   "level": 2,
+   "page_start": 2,
+   "page_end": 2,
+   "n_chars": 1483,
+   "n_words": 238,
+   "label_start": "2",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-002-12-the-degree-and-the-leading-term-of-a-q-holono",
+   "number": "1.2",
+   "title": "The degree and the leading term of a q-holonomic sequence",
+   "level": 2,
+   "page_start": 2,
+   "page_end": 3,
+   "n_chars": 2691,
+   "n_words": 518,
+   "label_start": "2",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-003-13-the-newton-polygon-of-a-linear-q-difference-e",
+   "number": "1.3",
+   "title": "The Newton polygon of a linear q-difference equation",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 4,
+   "n_chars": 2376,
+   "n_words": 495,
+   "label_start": "3",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-004-14-wkb-sums",
+   "number": "1.4",
+   "title": "WKB sums",
+   "level": 2,
+   "page_start": 4,
+   "page_end": 5,
+   "n_chars": 3175,
+   "n_words": 646,
+   "label_start": "4",
+   "label_end": "5"
+  },
+  {
+   "id": "sec-005-15-an-example",
+   "number": "1.5",
+   "title": "An example",
+   "level": 2,
+   "page_start": 5,
+   "page_end": 8,
+   "n_chars": 5859,
+   "n_words": 1248,
+   "label_start": "5",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-006-16-plan-of-the-paper",
+   "number": "1.6",
+   "title": "Plan of the paper",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 8,
+   "n_chars": 1153,
+   "n_words": 180,
+   "label_start": "8",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-007-2-proof-of-theorem-12",
+   "number": "2",
+   "title": "Proof of Theorem 1.2",
+   "level": 1,
+   "page_start": 8,
+   "page_end": 8,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "8",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-008-21-reduction-to-the-case-of-a-single-slope",
+   "number": "2.1",
+   "title": "Reduction to the case of a single slope",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 9,
+   "n_chars": 3478,
+   "n_words": 670,
+   "label_start": "8",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-009-22-reduction-to-the-case-of-a-single-eigenvalue",
+   "number": "2.2",
+   "title": "Reduction to the case of a single eigenvalue",
+   "level": 2,
+   "page_start": 9,
+   "page_end": 9,
+   "n_chars": 762,
+   "n_words": 155,
+   "label_start": "9",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-010-23-first-order-linear-q-difference-equation",
+   "number": "2.3",
+   "title": "First order linear q-difference equation",
+   "level": 2,
+   "page_start": 9,
+   "page_end": 10,
+   "n_chars": 999,
+   "n_words": 211,
+   "label_start": "9",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-011-24-proof-of-theorem-12",
+   "number": "2.4",
+   "title": "Proof of Theorem 1.2",
+   "level": 2,
+   "page_start": 10,
+   "page_end": 10,
+   "n_chars": 1135,
+   "n_words": 240,
+   "label_start": "10",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-012-25-the-regular-singular-non-resonant-case",
+   "number": "2.5",
+   "title": "The regular-singular non-resonant case",
+   "level": 2,
+   "page_start": 10,
+   "page_end": 12,
+   "n_chars": 4123,
+   "n_words": 823,
+   "label_start": "10",
+   "label_end": "12"
+  },
+  {
+   "id": "sec-013-3-proof-of-theorem-14",
+   "number": "3",
+   "title": "Proof of Theorem 1.4",
+   "level": 1,
+   "page_start": 12,
+   "page_end": 12,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "12",
+   "label_end": "12"
+  },
+  {
+   "id": "sec-014-31-generalized-power-sums",
+   "number": "3.1",
+   "title": "Generalized power sums",
+   "level": 2,
+   "page_start": 12,
+   "page_end": 13,
+   "n_chars": 3111,
+   "n_words": 616,
+   "label_start": "12",
+   "label_end": "13"
+  },
+  {
+   "id": "sec-015-4-invariants-of-q-holonomic-sequences",
+   "number": "4",
+   "title": "Invariants of q-holonomic sequences",
+   "level": 1,
+   "page_start": 13,
+   "page_end": 13,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "13",
+   "label_end": "13"
+  },
+  {
+   "id": "sec-016-41-synopsis-of-invariants",
+   "number": "4.1",
+   "title": "Synopsis of invariants",
+   "level": 2,
+   "page_start": 13,
+   "page_end": 13,
+   "n_chars": 613,
+   "n_words": 110,
+   "label_start": "13",
+   "label_end": "13"
+  },
+  {
+   "id": "sec-017-42-the-annihilating-polynomial-of-a-q-holonomic",
+   "number": "4.2",
+   "title": "The annihilating polynomial of a q-holonomic sequence",
+   "level": 2,
+   "page_start": 13,
+   "page_end": 14,
+   "n_chars": 1355,
+   "n_words": 284,
+   "label_start": "13",
+   "label_end": "14"
+  },
+  {
+   "id": "sec-018-43-the-characteristic-variety-of-a-q-holonomic-s",
+   "number": "4.3",
+   "title": "The characteristic variety of a q-holonomic sequence",
+   "level": 2,
+   "page_start": 14,
+   "page_end": 14,
+   "n_chars": 294,
+   "n_words": 59,
+   "label_start": "14",
+   "label_end": "14"
+  },
+  {
+   "id": "sec-019-44-the-newton-polytope-of-a-q-holonomic-sequence",
+   "number": "4.4",
+   "title": "The Newton polytope of a q-holonomic sequence",
+   "level": 2,
+   "page_start": 14,
+   "page_end": 14,
+   "n_chars": 1056,
+   "n_words": 212,
+   "label_start": "14",
+   "label_end": "14"
+  },
+  {
+   "id": "sec-020-45-the-tropical-curve-of-a-q-holonomic-sequence",
+   "number": "4.5",
+   "title": "The tropical curve of a q-holonomic sequence",
+   "level": 2,
+   "page_start": 14,
+   "page_end": 14,
+   "n_chars": 1318,
+   "n_words": 240,
+   "label_start": "14",
+   "label_end": "14"
+  },
+  {
+   "id": "sec-021-46-a-tropical-equation-for-the-degree-of-a-q-hol",
+   "number": "4.6",
+   "title": "A tropical equation for the degree of a q-holonomic sequence",
+   "level": 2,
+   "page_start": 14,
+   "page_end": 15,
+   "n_chars": 1865,
+   "n_words": 351,
+   "label_start": "14",
+   "label_end": "15"
+  },
+  {
+   "id": "sec-022-47-future-directions",
+   "number": "4.7",
+   "title": "Future directions",
+   "level": 2,
+   "page_start": 15,
+   "page_end": 15,
+   "n_chars": 303,
+   "n_words": 49,
+   "label_start": "15",
+   "label_end": "15"
+  },
+  {
+   "id": "sec-023-48-acknowledgment",
+   "number": "4.8",
+   "title": "Acknowledgment",
+   "level": 2,
+   "page_start": 15,
+   "page_end": 15,
+   "n_chars": 760,
+   "n_words": 128,
+   "label_start": "15",
+   "label_end": "15"
+  },
+  {
+   "id": "sec-024-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 15,
+   "page_end": 16,
+   "n_chars": 4641,
+   "n_words": 674,
+   "label_start": "15",
+   "label_end": "16"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 26,
+  "toc_inferred_entries": 0,
+  "figure_entries": 0,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "toc_alignment": {
+   "listed_not_found": {
+    "count": 5,
+    "items": [
+     "v 1.1. History",
+     "1.4. WKB sums",
+     "1.5. An example",
+     "v 2.3. First order linear q-di\ufb00erence equation",
+     "r 2.5. The regular-singular non-resonant case"
+    ]
+   },
+   "found_not_listed": {
+    "count": 0,
+    "items": []
+   },
+   "page_mismatch": {
+    "count": 0,
+    "items": []
+   }
+  },
+  "sections": 26,
+  "chars_total": 45115,
+  "furniture_lines_stripped": 0
+ }
+}

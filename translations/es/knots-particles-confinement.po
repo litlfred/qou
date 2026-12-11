@@ -1,0 +1,72 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Knots, Particles, and Confinement"
+msgstr "Nudos, partículas y confinamiento"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Interactions are pairwise"
+msgstr "Las interacciones son por pares"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Nucleon derivation from pair production"
+msgstr "Derivación de los nucleones a partir de la producción de pares"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Hadron Algebra and Knot Factorisation"
+msgstr "Álgebra hadrónica y factorización en nudos"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Skein Generation and Particle Correspondence"
+msgstr "Generación por madejas y correspondencia de partículas"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Borromean Baryons and Reidemeister Invariance"
+msgstr "Bariones borromeos e invariancia de Reidemeister"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Confinement level and the cemetery group"
+msgstr "Nivel de confinamiento y el grupo cementerio"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Lepton–meson structural parallel"
+msgstr "Paralelismo estructural leptón–mesón"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Electroweak and Higgs sector as an even-twist torus-link triplet"
+msgstr "El sector electrodébil y de Higgs como triplete de enlaces tóricos de torsión par"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Confined particles and shells"
+msgstr "Partículas confinadas y capas"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Atom and isotope knots"
+msgstr "Nudos de átomos e isótopos"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Magic shells and the $\\\\kappa$ coupling"
+msgstr "Capas mágicas y el acoplamiento $\\\\kappa$"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Categorical neutron and meson"
+msgstr "Neutrón y mesón categóricos"

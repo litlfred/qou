@@ -45,7 +45,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real QOU.Archimedean
+open Real QOU.Archimedean _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 
 /-! ## Part 1 — `Cl₂` and `Λ` are continuous
 

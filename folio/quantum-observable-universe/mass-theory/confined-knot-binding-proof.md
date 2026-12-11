@@ -1,43 +1,16 @@
-The equality $W_{\mathrm{sym}} = W_{\mathrm{alt}}$ follows from
-$\dim_q(\lambda_{\mathrm{sym}}) = \dim_q(\lambda_{\mathrm{alt}}) = 1$
-for the one-dimensional representations of $H_3(R, q)$.
-The Wedderburn weight is $w_\lambda = d_q(\lambda)^2 / [n]_q!$,
-and $d_q((3)) = d_q((1,1,1)) = 1$.
+**Proof.** The cancellation is a symmetry statement. The two one-dimensional channels of $H_3(R,q)$ carry equal Wedderburn weight, and a crossing whose constant term sits exactly halfway between the two eigenvalues of $\sigma$ evaluates to opposite numbers in them. The weighted sum of the extremal channels therefore vanishes, and only the standard channel is left.
 
-For the symmetric crossing $(c, d) = (1, -h_{\mathrm{A}}/2)$:
+*Equal weights.* The Wedderburn weight is $w_\lambda = d_q(\lambda)^2/[3]_q!$. The symmetric and alternating representations are one-dimensional, so $d_q((3)) = d_q((1,1,1)) = 1$ and $W_{\mathrm{sym}} = W_{\mathrm{alt}} = 1/[3]_q!$. This is where the choice of weights matters: for the Markov weights $y_\lambda$ at $z = q^3/(q^2+1)$ the two differ, since $y_{(1,1,1)} = 0 \neq y_{(3)}$. In general the two extremal channels at the crossing $(1, -h_{\mathrm{A}}/2)$ combine to $W_{\mathrm{sym}}\chi_{\mathrm{sym}} + W_{\mathrm{alt}}\chi_{\mathrm{alt}} = (W_{\mathrm{sym}} - W_{\mathrm{alt}})\,(q^2+1)/(2q)$, because $\chi_{\mathrm{alt}} = -\chi_{\mathrm{sym}} = -(q^2+1)/(2q)$ there. Where $(q^2+1)/(2q)$ is invertible this vanishes exactly when the weights are equal, so for the Markov weights the cancellation fails.
+
+*Opposite channel values.* A crossing operator $X = c\,\sigma + d$ evaluates in the one-dimensional channels through the eigenvalues $q$ and $-q^{-1}$ of $\sigma$: $\chi_{\mathrm{sym}}(c,d) = cq + d$ and $\chi_{\mathrm{alt}}(c,d) = -cq^{-1} + d$. Their sum is $c(q - q^{-1}) + 2d = c\,h_{\mathrm{A}} + 2d$, which vanishes exactly when $d = -c\,h_{\mathrm{A}}/2$, that is, when $d$ is the midpoint of $-cq$ and $cq^{-1}$. The proton–neutron crossing $(c,d) = (1, -h_{\mathrm{A}}/2)$ is of this form, so
 
 $$
-  \chi_{\mathrm{sym}} + \chi_{\mathrm{alt}}
-  = (q - h_{\mathrm{A}}/2) + (-q^{-1} - h_{\mathrm{A}}/2)
-  = q - q^{-1} - h_{\mathrm{A}} = 0
+  W_{\mathrm{sym}}\,\chi_{\mathrm{sym}} + W_{\mathrm{alt}}\,\chi_{\mathrm{alt}}
+  = W_{\mathrm{sym}}\bigl(\chi_{\mathrm{sym}} + \chi_{\mathrm{alt}}\bigr) = 0 .
 $$
 
-since $h_{\mathrm{A}} = q - q^{-1}$.  Therefore the weighted sum vanishes:
-$W_{\mathrm{sym}} \cdot \chi_{\mathrm{sym}} +
-W_{\mathrm{alt}} \cdot \chi_{\mathrm{alt}}
-= W_{\mathrm{sym}}(\chi_{\mathrm{sym}} + \chi_{\mathrm{alt}}) = 0$.
-
-The standard-representation volume $z - h_{\mathrm{A}}/2$ follows from the
-:refterm[transfer matrix]{#transfer-matrix-operator} with initial condition $(a_0, b_0) = (0, 1)$:
-$(a, b) = (1, -h_{\mathrm{A}}/2)$, giving
-$\chi_{\mathrm{std}} = z \cdot 1 + (-h_{\mathrm{A}}/2) = z - h_{\mathrm{A}}/2$.
-
-For a general confined state at jet level $\ell$, the character
-ratio $a_\ell$ compares the accumulated Wedderburn volume of
-the confined braid word against the tensor product of free
-constituent volumes.  The product $\prod_\ell a_\ell$ telescopes
-through the jet tower:
+*The standard channel.* In the decomposition the standard channel is read, as in the [transfer matrix](#def:transfer-matrix-operator), by the Markov-weighted value of the crossing element, $\chi_{\mathrm{std}}(c,d) = \mathrm{tr}_M(c\,\sigma + d) = c\,z + d$; this is not the ordinary character of $V_{(2,1)}$, which on $\sigma - h_{\mathrm{A}}/2$ is $(q - q^{-1}) - h_{\mathrm{A}} = 0$. For the $pn$ crossing it gives $\chi_{\mathrm{std}}(1, -h_{\mathrm{A}}/2) = z - h_{\mathrm{A}}/2$, and with the extremal channels cancelled,
 
 $$
-  \prod_\ell a_\ell
-  = \frac{\hat{V}(\text{nucleus})}
-         {\prod_{\text{nucleons}} \hat{V}(\text{nucleon})}
-  \cdot
-  \frac{\prod_{\text{nucleons}} \hat{V}(\text{nucleon})}
-       {\prod_{\text{quarks}} \hat{V}(\text{quark})}
-  \cdot \dotsb
+  \hat{V}_{\mathrm{pn}} = W_{\mathrm{std}}\Bigl(z - \frac{h_{\mathrm{A}}}{2}\Bigr). \qquad \square
 $$
-
-Each factor is determined by the Hecke algebra multiplication
-rules applied to the crossing parameters at that level.
-$\square$

@@ -1,0 +1,97 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Surreal and Non-Archimedean Aether Lift and Continuum Boundary"
+msgstr "رفع الأثير السريالي وغير الأرخميدي وحدّ المتصل"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Motivation, scope, and survival across the lift"
+msgstr "الدافع والنطاق والبقاء عبر الرفع"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Transcendental accounting and discharge"
+msgstr "المحاسبة المتسامية والإبراء"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Theorem-level rows of the depth correspondence"
+msgstr "صفوف تقابل العمق على مستوى المبرهنات"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Status of the depth correspondence"
+msgstr "حالة تقابل العمق"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Surreal construction as a grading"
+msgstr "البناء السريالي بوصفه تدريجًا"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Standard-part replaces classical limits"
+msgstr "الجزء المعياري يحلّ محلّ النهايات الكلاسيكية"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Conway normal form and asymptotic notation"
+msgstr "صيغة كونواي الناظمية والترميز التقاربي"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Named surreals for singular objects"
+msgstr "أعداد سريالية مسمّاة للكائنات المفردة"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Relaxing strict equalities to $1 + \\varepsilon$"
+msgstr "إرخاء المساواة الصارمة إلى $1 + \\varepsilon$"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Speculative reformulations"
+msgstr "إعادات صياغة تأملية"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Surreal rate calculus and the squeeze inequality"
+msgstr "حسبان المعدّلات السريالي ومتراجحة الانضغاط"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Categorical Hom invariants and affine $[2]_q$-division dynamics"
+msgstr "لا متغيرات Hom الفئوية وديناميكا القسمة الأفينية على $[2]_q$"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Categorical Hom groups and localisation kernel"
+msgstr "زمر Hom الفئوية ونواة التموضع"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Affine $[2]_q$-division dynamics in $\\mathbb{Z}[q^{\\pm 1}]$"
+msgstr "ديناميكا القسمة الأفينية على $[2]_q$ في $\\mathbb{Z}[q^{\\pm 1}]$"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Archimedean specialisation: Écalle--Borel resummation and standard-part functor at $q_0$"
+msgstr "التخصيص الأرخميدي: إعادة جمع إيكال–بوريل ودالّي الجزء المعياري عند $q_0$"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Archimedean specialisation: Diophantine birthday and characteristic-$p$ companions"
+msgstr "التخصيص الأرخميدي: يوم الميلاد الديوفانتي والمرافقات ذات المميِّز $p$"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Archimedean specialisation: reflection positivity, Wenzl unitarity, and outlook"
+msgstr "التخصيص الأرخميدي: موجبية الانعكاس، وأحادية فنتسل، والآفاق"

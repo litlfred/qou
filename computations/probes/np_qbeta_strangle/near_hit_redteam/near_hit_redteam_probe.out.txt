@@ -1,0 +1,48 @@
+=== A. Recompute the two near hits ===
+q0 = 1.1099785827513808076   ln q0 = 0.10434072031952   s - 1/s = 0.104388058259182
+(a) 2*8G*m_e*ln q0          = 0.781399236251381 MeV  err -1194.2771 ppm  [ACCURACY 0.78140, -0.12 %]
+    G_q^sinh = 0.916154167815063  (G = 0.915965594177219, ratio 1.00020587415)
+(b) 2*8*G_q^sinh*m_e*ln q0  = 0.781560106154711 MeV  err -988.64883 ppm  [ACCURACY 0.78156, -988.65 ppm]
+    (b)/(a) - 1 = 0.00020587415  -> the q-deformation moves the residual by 205.628 ppm of 1194
+    classical-limit check: int_0^inf atan(e^-y) dy = 0.915965594177219 (= G)
+
+=== B. Normaliser family for (b), conditional on 8G and the Weyl midpoint shift ===
+  (q - 1/q)/2  (sinh tau)              bar-odd=True  Q=0.7826239516  err 0.0371187 %
+  s - 1/s  (2 sinh tau/2) [SCORED]     bar-odd=True  Q=0.7815601062  err -0.0988649 %
+  ln q     (tau)                       bar-odd=True  Q=0.781205684  err -0.144168 %
+  2 tanh(tau/2)                        bar-odd=True  Q=0.7804977068  err -0.234664 %
+  1 - 1/q                              bar-odd=False Q=0.7418311807  err -5.17712 %
+  q - 1                                bar-odd=False Q=0.8234167226  err 5.25136 %
+  rank of scored arm among bar-odd normalisers by |err|: 2 of 4
+  Arms actually computed in PR #10880 (producer section 5):
+    Weyl, s-1/s [scored]             Q=0.7815601062 err -0.0988649 %
+    classical G (= row a)            Q=0.7813992363 err -0.119428 %
+    Weyl, tau                        Q=0.781205684 err -0.144168 %
+    PExp Im, s-1/s ['refuted']       Q=0.8171116899 err 4.44544 %
+    PExp |.|, s-1/s ['refuted']      Q=0.8392080018 err 7.26985 %
+    PExp |.|, sinh tau ['refuted']   Q=0.8403503166 err 7.41586 %
+    PExp Im, q-1 ['refuted']         Q=0.8608722789 err 10.039 %
+
+=== C. Look-elsewhere (log-uniform null) ===
+  window eps(a) = 1194.28 ppm, eps(b) = 988.649 ppm
+  M1 (a): selection-time scales x C9-H, + 8/6 V_tet: N=9 log-range W=2.113 window w=0.0023871  P(>=1 lands)=1.012 %  hits in window=1
+  (R1 = 2 ln q0 = 0.2086814406; R2 = 1.57510286; R3 = 1.7837843 release/Lambda, read from the KMS witness)
+  M2 (a): 6 scales x 3 rules x C9-H x {Q_beta, Dm_np}: N=61 log-range W=8.761 window w=0.0023871  P(>=1 lands)=1.649 %  hits in window=1
+  M3 (a): corpus volumes x {1/2,1,2} (8G-derivation menu): N=24 log-range W=2.67 window w=0.0023871  P(>=1 lands)=2.124 %  hits in window=1
+  M2+M3 (a): union: N=84 log-range W=8.761 window w=0.0023871  P(>=1 lands)=2.263 %  hits in window=1
+  M4 (b) stage 2: 6 normalisers given 8G: N=6 log-range W=0.10434 window w=0.0019763  P(>=1 lands)=10.84 %  hits in window=2
+
+=== D. Identity Q_beta(n) = Dm_np - m_e, m_n = m_p + m_e + Q ===
+  (a) backup 8G: Q+m_e = 1.292398187 (row quotes 1.292398); Dm_np err -722.415 ppm
+  (b) G_q^sinh: Q+m_e = 1.292559057 (row quotes 1.292559); Dm_np err -598.031 ppm
+     m_n = m_p(CODATA) + m_e + Q = 939.564648487 (row quotes 939.564648); err -0.8232 ppm = Q error -0.000773453 MeV / m_n; m_p is the measured CODATA value
+  ppm on Dm_np = ppm on Q x Q/Dm_np = -598.031 (identity, no new content)
+
+=== E. 3H 15-strand row ===
+  Delta E_Coul used = AME B(3H) - B(3He) = 0.76375488 MeV  (a MEASURED total binding difference)
+  Q3 pred = Qb - dB = 0.01780522615 MeV vs AME 0.01859202 -> err -4.23189 %
+  identity with measured Q_n: Q_n,exp - dB = 0.01857867931 MeV vs AME Q3 0.01859202: residual -13.3407 eV (atomic-electron / rounding term)
+  (Qb - Q_n,exp)/Q3 = -4.16014 %  + identity residual/Q3 = -0.0717549 %  -> sum -4.23189 % = the row's error
+  amplification factor Q_n/Q3 = 42.079
+
+Done.

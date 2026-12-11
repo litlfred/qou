@@ -64,7 +64,7 @@ first, and the producer failed itself on it.
 * Nothing here is anchor-dependent — `q` is a formal Laurent variable
   throughout and no q₀ is substituted.
 
-Reference: prop:mass-endomorphism-tower
+Reference: conj:mass-endomorphism-tower
 """
 
 from __future__ import annotations

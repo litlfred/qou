@@ -10,10 +10,20 @@ import Mathlib.CategoryTheory.Functor.Basic
 import Mathlib.CategoryTheory.Monoidal.Category
 
 /-!
-# Chapter 11 — $q$-Geometric Langlands Correspondence
+# $q$-Geometric Langlands vocabulary (speculative)
 
-Formalization of the q-deformed Geometric Langlands correspondence
-within the QOU framework.  The substrate parameter `q ∈ 𝔾_m^{nt}`
+Data structures named after the objects of a proposed q-deformed geometric
+Langlands correspondence. These structures are not the objects of the
+Langlands program: a "q-local system" here is a family of types with a real
+number per point, and nothing below constructs a moduli stack, a category of
+D-modules or a Hecke functor. The content blocks live in the speculations
+paper (`folio/speculative-open-problems/q-geometric-langlands/`, issue #11011).
+No Lean carrier of the q-geometric Langlands conjecture itself is given here:
+the former class `QGeometricLanglandsConjecture` was satisfied by every type
+(`langlandsFunctor := fun es => es.eigenvalue`) and was removed.
+
+Original intent, kept for reference: the substrate parameter `q ∈ 𝔾_m^{nt}`
+defines a 𝔾_m-family of deformations.  The substrate parameter `q ∈ 𝔾_m^{nt}`
 defines a 𝔾_m-family of deformations; the Yekutieli obstruction
 classes `κ_n` and their Kummer filtration control q-flatness; the
 Hecke algebra `H_n(q)` provides q-Hecke operators; and the fibre
@@ -25,7 +35,7 @@ LaTeX source: `chapters/q-geometric-langlands.tex`
 
 1. **q-Local system** — functor Π₁(X) → Rep(G_q) with q-monodromy
 2. **q-Flat connection** — ∇_q² = (q−1)·F_q
-3. **q-Hecke operator** — integral transform on Bun_{G_q}
+3. **q-Hecke operator** — Hecke-algebra parameter data (no transform is constructed)
 4. **q-Hecke eigensheaf** — eigenvalue under Hecke operators
 5. **q-Langlands dual** — Ǧ_q = G_{q⁻¹}^∨
 6. **q-Oper** — transverse Borel reduction of q-flat connection
@@ -118,10 +128,11 @@ structure QFlatConnection (M : Type u) where
       `F_conn = 0`, i.e. all curvature comes from the intrinsic
       obstruction `(q − 1) · F_q`. -/
   connectionCurvature : M → ℝ
-  /-- The total curvature is the sum of intrinsic and connection parts. -/
-  total_curvature : ∀ (p : M),
-    connectionCurvature p = (sp.field p - 1) * curvature p +
-      connectionCurvature p - (sp.field p - 1) * curvature p
+  -- A field `total_curvature : connectionCurvature p = (q − 1)·F_q p +
+  -- connectionCurvature p − (q − 1)·F_q p` stood here. It is the ring
+  -- identity `c = a + c − a` and constrained nothing, so it was removed
+  -- (issue #11011). The decomposition `∇_q² = (q − 1)·F_q + F_conn` is not
+  -- encoded: no `∇_q²` is constructed.
   /-- q-flat means the connection-dependent curvature vanishes:
       all curvature is intrinsic (from the Yekutieli obstruction). -/
   is_q_flat : Prop := ∀ (p : M), connectionCurvature p =
@@ -129,13 +140,18 @@ structure QFlatConnection (M : Type u) where
 
 /-! ## §3  q-Hecke Operators -/
 
-/-- **q-Hecke operator**: an integral transform on the category of
-    q-D-modules on `Bun_{G_q}(X)`, defined by the q-Hecke correspondence.
+/-- **q-Hecke operator data**: a Hecke algebra `H_n(q)` whose parameter
+    agrees with the substrate at a base point, together with the two
+    eigenvalues `q` and `−q⁻¹` of a generator satisfying
+    `(σ − q)(σ + q⁻¹) = 0`.
 
-    The q-Hecke operators satisfy the Hecke algebra relation:
-      `(T − q)(T + q⁻¹) = 0`
-    acting with eigenvalues `q` and `−q⁻¹` on the symmetric and
-    antisymmetric channels.
+    This is the Iwahori (finite Weyl) quadratic relation. It is NOT a
+    relation satisfied by the spherical geometric Hecke functors
+    `T_{x,λ}` on `Bun_G`, which generate a commutative category equivalent
+    to `Rep(Ǧ)` (geometric Satake). No moduli stack `Bun_{G_q}` exists for
+    a quantum group; in the established quantum versions the group stays
+    classical and the D-modules are twisted. No integral transform is
+    constructed here.
 
     LaTeX: `\label{def:q-hecke-operator}`
     uses: `prop:braid-action-tensor`, `def:q-local-system` -/
@@ -143,8 +159,9 @@ structure QFlatConnection (M : Type u) where
 structure QHeckeOperator (M : Type u) where
   /-- The substrate parameter. -/
   sp : ArchimedeanAetherField M
-  /-- The Hecke algebra governing the operators. -/
-  hecke : QOU.PathIntegrals.HeckeAlgebra
+  /-- The Hecke parameter governing the operators; the algebra is
+      `hecke.carrier` (`QOU.SchurWeyl.Hecke ℝ q q⁻¹ (n − 1)`). -/
+  hecke : QOU.PathIntegrals.GenericHeckeParameter
   /-- Consistency: the Hecke parameter matches the substrate at
       a distinguished base point. -/
   basePoint : M
@@ -157,10 +174,11 @@ structure QHeckeOperator (M : Type u) where
 
 /-! ## §4  q-Hecke Eigensheaves -/
 
-/-- **q-Hecke eigensheaf**: a q-D-module `M` on `Bun_{G_q}(X)` such
-    that for every q-Hecke operator `T_{x,λ}`, there is an isomorphism:
-      `T_{x,λ}(M) ≃ M ⊗ V_λ(L_q)_x`
-    compatible with tensor products and factorisation.
+/-- **q-Hecke eigensheaf data**: a q-Hecke operator datum and an
+    eigenvalue q-local system over the same substrate. In the intended
+    reading this models a sheaf `M` with `T_{x,λ}(M) ≃ M ⊗ V_λ(L)_x`; no
+    sheaf, Hecke functor or isomorphism is constructed here, and the
+    intended base `Bun_{G_q}` does not exist (see `QHeckeOperator`).
 
     LaTeX: `\label{def:q-hecke-eigensheaf}`
     uses: `def:q-hecke-operator`, `def:q-local-system` -/
@@ -179,21 +197,26 @@ structure QHeckeEigensheaf (M : Type u) where
       braiding `σ_q`) when `L_q` and the Hecke action share the substrate
       `q`.  Replaces the former `: True` placeholder. -/
   tensor_compatible : eigenvalue.sp = heckeOp.sp
-  /-- Factorisation: Hecke operators at distinct points commute up to the
-      `O(q − 1)` correction.  At the classical point `q = 1` the
-      correction is screened — the eigenvalue local system's q-holonomy
-      residue vanishes wherever the substrate is classical, so the Hecke
-      operators commute on the nose.  This is the `q → 1` content of the
-      `O(q − 1)` factorisation (replacing the former `: True`). -/
+  /-- At the classical point `q = 1` the eigenvalue local system's
+      q-holonomy residue vanishes. (An earlier docstring read this as
+      "Hecke operators at distinct points commute up to `O(q − 1)`",
+      which has no meaning for functors; the field states only the
+      residue condition.) -/
   factorisation : ∀ p : M, eigenvalue.sp.field p = 1 →
     eigenvalue.holonomyResidue p = 0
 
 /-! ## §5  q-Langlands Dual Group -/
 
-/-- **q-Langlands dual group**: `Ǧ_q = G_{q⁻¹}^∨`.
+/-- **q-Langlands dual datum**: a gauge group together with the inverted
+    substrate `q ↦ q⁻¹`.
 
-    Root system duality composed with substrate inversion `q ↦ q⁻¹`.
-    For `G_q = SU_q(2)`: `Ǧ_q = SU_{q⁻¹}(2) ≅ SO_{q⁻¹}(3)`.
+    This is not a Langlands duality. `U_q(𝔤) ≅ U_{q⁻¹}(𝔤)`, so inverting
+    `q` alone produces no dual object; the Langlands dual of `SL₂` is
+    `PGL₂ ≅ SO(3)`, which is not `SU(2)` even though the root system is
+    self-dual. In quantum geometric Langlands as established in the
+    literature the level `κ` is exchanged with a shifted `1/κ`
+    (Feigin–Frenkel), and in Aganagic–Frenkel–Okounkov two parameters are
+    exchanged.
 
     The inversion `q ↦ q⁻¹` interchanges the braiding eigenvalues
     `q ↔ −q⁻¹`, exchanging symmetric and antisymmetric channels.
@@ -372,10 +395,8 @@ theorem kummer_no_universal_lift :
     AND for any `χ ≠ 0` the obstruction persists at infinitely many
     levels (no `n ≥ 2` divides every nonzero `χ`). This packages the
     arithmetic core of the Kummer filtration claim from
-    `conj:q-gl-kummer-filtration`; the full categorical statement
-    (level-n sublocus + restriction of `𝕃_q`) is encoded in
-    `QGeometricLanglandsConjecture.recovers_eigenvalue` plus the
-    Kummer hypotheses below.
+    `conj:q-gl-kummer-filtration`; the categorical statement (level-n
+    sublocus + restriction of `𝕃_q`) is not encoded anywhere.
 
     LaTeX: `\label{conj:q-gl-kummer-filtration}`
     uses: `prop:q-gl-obstruction-calc`, `conj:q-geometric-langlands` -/
@@ -396,101 +417,32 @@ theorem q_gl_kummer_filtration_arithmetic (χ : ℤ) (hχ : χ ≠ 0) :
   intro n hn
   exact kummer_divisibility_criterion χ n hn
 
-/-! ## §7a  The q-Geometric Langlands Conjecture (Lean axiom)
+/-! ## §7a  No carrier for the q-Geometric Langlands conjecture
 
-    The conjecture asserts an equivalence of ∞-categories:
-      𝕃_q : 𝒟_q-mod(Bun_{G_q}(X)) ≃ QCoh(LocSys_{Ǧ_q}(X))
-    parametrised by q ∈ 𝔾_m^{nt}, satisfying Hecke compatibility,
-    fibre-functor factorisation, q-oper locus, Kummer constraint,
-    and classical limit.
+    The conjecture was stated as an equivalence
+      𝕃_q : 𝒟_q-mod(Bun_{G_q}(X)) ≃ QCoh(LocSys_{Ǧ_q}(X)).
+    Its spectral side is wrong already at `q = 1`: the QCoh form is false
+    (Arinkin–Gaitsgory 2015) and the corrected form uses IndCoh with
+    nilpotent singular support (proved by Gaitsgory, Raskin and coauthors,
+    2024). Its automorphic side names a stack `Bun_{G_q}` that does not
+    exist.
 
-    Since ∞-categories, moduli stacks, and q-D-modules are not in
-    Mathlib, the conjecture is axiomatized as a class.  The `sorry`
-    in each instance is understood as **conjecture**, not missing proof.
-    Downstream theorems depend on this class explicitly, making the
-    logical dependency chain visible. -/
+    A class `QGeometricLanglandsConjecture` with fields `langlandsFunctor`,
+    `hecke_compatible`, `recovers_eigenvalue` and `oper_injective` stood
+    here, with two theorems projecting its fields
+    (`q_gl_fiber_functor_of_conjecture`, `q_oper_hecke_of_conjecture`). The
+    class held for every `M` via `langlandsFunctor := fun es => es.eigenvalue`,
+    so it encoded nothing and the theorems proved nothing modulo it. It was
+    removed (issue #11011). The content block `conj:q-geometric-langlands`
+    carries no Lean reference. -/
 
-/-- **q-Geometric Langlands conjecture** (axiomatized).
-
-    Asserts the existence of a functor `𝕃_q` from q-Hecke eigensheaves
-    to q-local systems that is:
-    1. Compatible with Hecke operators
-    2. Determined by the fibre functor
-    3. Injective on q-opers
-
-    LaTeX: `\label{conj:q-geometric-langlands}`
-    uses: `def:q-local-system`, `def:q-hecke-eigensheaf`,
-          `def:q-langlands-dual`, `def:q-flat-connection` -/
--- Ref: [aganagic2018] Aganagic, Frenkel, Okounkov, "Quantum q-Langlands Correspondence," arXiv:1701.03146
-class QGeometricLanglandsConjecture (M : Type u) where
-  /-- The Langlands functor: eigensheaves ↦ local systems. -/
-  langlandsFunctor : QHeckeEigensheaf.{u, v} M → QLocalSystem.{u, v} M
-  /-- Hecke compatibility: the functor intertwines Hecke operators
-      with the local system action. -/
-  hecke_compatible : ∀ (es : QHeckeEigensheaf M),
-    (langlandsFunctor es).sp = es.heckeOp.sp
-  /-- The functor recovers the eigenvalue local system. -/
-  recovers_eigenvalue : ∀ (es : QHeckeEigensheaf M),
-    langlandsFunctor es = es.eigenvalue
-  /-- Injectivity on q-opers: distinct q-opers produce distinct
-      eigensheaves. -/
-  oper_injective : ∀ (_op _op' : QOper.{u, w, x} M)
-    (es es' : QHeckeEigensheaf.{u, v} M),
-    langlandsFunctor es = langlandsFunctor es' →
-    es.eigenvalue = es'.eigenvalue
-
-/-- **Fibre-functor mediation**: assuming the q-GL conjecture, the
-    fibre functor `τ` determines `𝕃_q` uniquely.  The equivalence
-    is forced by `FibreFunctorRigidity` + `QGeometricLanglandsConjecture`.
-
-    LaTeX: `\label{thm:q-gl-fiber-functor}`
-    uses: `conj:q-geometric-langlands`, `rem:fibre-functor-rigidity`,
-          `def:q-hecke-eigensheaf`, `def:q-langlands-dual` -/
--- Ref: [frenkel2007] Frenkel, "Lectures on the Langlands Program and Conformal Field Theory," arXiv:hep-th/0512172
--- Renamed 2026-08-09 (`q_gl_fiber_functor` → `…_of_conjecture`).  Two
--- declarations carried the *identical* fully-qualified name
--- `QOU.QGeometricLanglands.q_gl_fiber_functor`: this conditional theorem and
--- the §3b class axiomatisation in
--- `QOU/QGeometricLanglands/q_gl_fiber_functor.lean`.  Importing both would
--- have been a hard "already declared" error, and the clash made the content
--- block's `lean.ref` resolve here rather than to its own §3b carrier.  The
--- name now states the hypothesis (Mathlib `_of_` style, AGENTS.md
--- §"Conditional lemmas wear their hypothesis in the name"); the statement is
--- unchanged.
-theorem q_gl_fiber_functor_of_conjecture {M : Type u}
-    [QGeometricLanglandsConjecture.{u, v, w, x} M] [FibreFunctorRigidity.{u, v} M]
-    (es : QHeckeEigensheaf.{u, v} M) :
-    QGeometricLanglandsConjecture.langlandsFunctor es = es.eigenvalue :=
-  QGeometricLanglandsConjecture.recovers_eigenvalue es
-
-/-- **q-Opers are q-Hecke eigensheaves**: assuming the q-GL conjecture,
-    every q-oper produces an eigensheaf whose eigenvalue is determined
-    by the q-oper connection.  Injectivity follows from the conjecture.
-
-    LaTeX: `\label{prop:q-oper-hecke}`
-    uses: `def:q-oper`, `def:q-hecke-eigensheaf`,
-          `conj:q-geometric-langlands` -/
--- Ref: [frenkel2007] Frenkel, "Lectures on the Langlands Program and Conformal Field Theory," arXiv:hep-th/0512172
--- Renamed 2026-08-09 (`q_oper_hecke` → `…_of_conjecture`): same duplicate
--- fully-qualified-name clash as `q_gl_fiber_functor_of_conjecture` above, with
--- the §3b carrier `QOU/QGeometricLanglands/q_oper_hecke.lean`.  Statement
--- unchanged; the name now carries the `[QGeometricLanglandsConjecture]`
--- hypothesis.
-theorem q_oper_hecke_of_conjecture {M : Type u}
-    [QGeometricLanglandsConjecture.{u, v, w, x} M]
-    (op op' : QOper.{u, w, x} M) (es es' : QHeckeEigensheaf.{u, v} M)
-    (h : QGeometricLanglandsConjecture.langlandsFunctor es =
-         QGeometricLanglandsConjecture.langlandsFunctor es') :
-    es.eigenvalue = es'.eigenvalue :=
-  QGeometricLanglandsConjecture.oper_injective op op' es es' h
-
-/-- **Classical limit**: as `q → 1`, the q-Geometric Langlands
-    correspondence recovers the classical Beilinson–Drinfeld equivalence.
-    The degeneration proceeds through differential, Hecke, and dual
-    group limits simultaneously.
+/-- **Classical point**: where the substrate equals `1`, the q-holonomy
+    residue of a q-local system vanishes. This is the structure field
+    `classical_limit` restated; it does not show that any correspondence
+    degenerates to the classical geometric Langlands equivalence.
 
     LaTeX: `\label{prop:q-gl-classical-limit}`
-    uses: `conj:q-geometric-langlands`, `def:q-local-system`,
+    uses: `def:q-local-system`,
           `def:q-hecke-operator` -/
 -- Ref: [frenkel2007] Frenkel, "Lectures on the Langlands Program and Conformal Field Theory," arXiv:hep-th/0512172
 -- Renamed 2026-08-09 (`q_gl_classical_limit` → `…_at_substrate`): same

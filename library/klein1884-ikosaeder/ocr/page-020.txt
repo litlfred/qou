@@ -1,0 +1,51 @@
+und die Gruppentheorie. 11
+
+hauptung, zu zeigen, dass STS-!—= T’ ist. Aber wenn $ selbst eine
+Drehung um die Hauptaxe bedeutet, so ist diese Relation selbstver-
+ständlich, — und ist 8 eine Umklappung um eine der Nebenaxen, so
+wird der Effect dieser Umklappung, soweit die Hauptaxe in Betracht
+kommt, durch das folgende $-! wieder rückgängig gemacht, worauf
+in der That abermals unsere Relation resultirt.
+
+Wir können den hiermit geführten Beweis auf ein allgemeines
+Princip beziehen, das wir hier um. so lieber anführen, als es in der
+Folge noch wiederholt zur. Anwendung kommen soll. Vereinbaren
+wir zunächst, dass wir, bei unseren Configurationen, solche geometrische
+Gebilde, welche durch eine Operation der zugehörigen Gruppe aus
+einander hervergehen, als gleichberechtigt bezeichnen wollen. Wir con-
+struiren jetzt alle Gebilde, die mit einem gegebenen gleichberechtigt
+sind. Es seien nun 7; diejenigen Operationen unserer Gruppe, welche
+die Eigenschaft haben, von den so construirten Gebilden jedes einzelne
+ungeändert zu lassen. Dann bilden die T; innerhalb der Gesammtgruppe
+offenbar eine ausgezeichnete Untergruppe. Denn jede Operation 7,91
+gehört selbst zu den 7;, weil das S nur eine Permutation der zu Grunde
+liegenden Gebilde bewirkt, welche durch $-! wieder rückgängig ge-
+macht wird. — Die Anwendung dieses Prineipes auf unseren Fall ist
+deutlich. Wir haben nur als zu Grunde liegende gleichberechtigte Ge-
+bilde die beiden Pole des Dieders zu betrachten. Zufällig: ist dabei
+(im Sinne des allgemeinen Princips), dass diejenigen Drehungen, welche
+den einen dieser Pole ungeändert lassen, von denjenigen, welche beide
+Pole zugleich in sich überführen, überhaupt nicht unterschieden sind.
+
+Durch ähnliche Ueberlegungen bestimmen wir diejenigen unter
+den Diederdrehungen, welche miteinander gleichberechtigt sind. Ich
+sage in dieser Hinsicht, dass jetzt von den Drehungen um die Hauptaxe
+
+die beiden, welche um En und — abe drehen, gleichberechtigt sind,
+
+während die Umklappungen um die Nebenaxen bei ungeradem n alle
+gleichberechtigt ausfallen, sich aber bei geradem n in zwei Kategorien
+gleichberechtigter zerlegen. Erstere Behauptung entspricht dem Umstande,
+dass bei den zwei in Vergleich gezogenen Drehungen um die Hauptaxe
+die beiden Pole des Dieders resp. in gleicher Weise afficirt werden”),
+letztere Behauptung der früheren. Angabe, dass die Nebenaxen des
+Dieders entweder alle gleichberechtigt sind, oder, bei geradem », sich
+
+2kr
+
+*) Indem nämlich eine Drehung durch — um den einen Pol mit einer
+
+2kn
+n
+
+Drehung durch + um den anderen Pol zusammenfällt.

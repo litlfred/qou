@@ -1,7 +1,8 @@
 The structure does not come alone; it comes as a family. The
 everyday operations of calculus have a deformation: the full
 derivative and its projection onto the internal time-flow combine
-into a one-parameter family of first-order operators,
+into a one-parameter family of first-order operators on the
+non-commutative de Rham complex $\Omega^\bullet(A)$ of the aether object $A$,
 
 $$
   d_q = q^{-1} d + (1 - q^{-1})\,\pi_V \circ d,
@@ -27,6 +28,11 @@ one. The same quantity reappears as the size of the commutator of
 position and momentum: the uncertainty relation is the measurement of
 a displacement along the internal time-flow, which vanishes at
 $q = 1$ ([Heisenberg commutator](#prop:heisenberg-commutator)).
+Deviations compose in a fixed way: multiplying two parameters gives
+$\hbar_{qq'} = \hbar_q + \hbar_{q'} - \hbar_q\hbar_{q'}$, the group law of
+the multiplicative formal group $\widehat{\mathbb{G}}_m$, with the classical
+point as its identity
+([formal group of the aether parameter](#prop:aether-parameter-formal-group)).
 
 This changes the shape of the question the paper asks. The constants
 of a physical theory are usually taken as given. Here the categorical
@@ -45,10 +51,28 @@ $$
 $$
 
 where $\mathrm{Vol}(4_1)$ is the hyperbolic volume of the
-figure-eight knot complement and $F_{\mathrm{Bor}}$ is the Borromean
+figure-eight knot complement, $F_{\mathrm{Bor}}$ is the Borromean
 observable of the proton's braid word
-([Borromean observable](#def:f-bor-borromean-observable)). The older
-relation $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^{2}$ is kept as a
+([Borromean observable](#def:f-bor-borromean-observable)), the factor $2$ enters as a structural reading rather than a proved derivation, and the integer $12$ is a **fitted input**, labelled as such until it is derived. The pin is a calibration, not a value of the [mass tower](#rem:mtower-assumed-principles): for $1.1 \le q \le 1.5$ every rest mass the ruled tower gives is below $40\,m_e$, so no identity on a hadron or lepton mass can fix $q_0$ through it. Of the tower's own rows only the deuteron binding reaches its measured value, and it does so at two values of $q$, $1.096$ and $1.206$, where the proton identity misses by $+34\,\%$ and $-73\,\%$ ([q₀ tower-pin audit](https://github.com/litlfred/qou/blob/main/docs/audits/2026-12-07-q0-tower-pin.md)). The figure-eight
+calibration relation $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^{2}$ is recorded as a
 labelled alternative calibration, not a derivation
-([calibration inputs](#rem:calibration-inputs)). The calibration is
+([calibration inputs](#rem:calibration-inputs)). The volume comes from the connector
+$g = \mu e^{-1}$, the braid that turns the electron into the muon. Used as
+the gluing map of a once-punctured torus carried around a circle, $g$
+wraps up into the figure-eight knot complement, because $g$ is conjugate
+to the photon-pair vertex $\sigma_0\sigma_1^{-1}$, which acts on the torus
+as the cat map. The reverse connector $g^{-1}$ gives the same manifold
+with the opposite orientation, so it has the same volume
+([why $\mathrm{Vol}(4_1)$](#rem:vol41-from-connector)). The factor
+$1/\hbar_q^{2}$ comes from the Stokes picture instead: the two ideal
+tetrahedra give the volume, and the quantum-dilogarithm asymptotics give
+$\mathrm{Vol}(4_1)/s$ with a derivative $\mathrm{Vol}(4_1)/s^{2}$. The carrier
+$\mathrm{Vol}(4_1)/\hbar_q^{2}$ is the leading term of the figure-eight
+action in the step $\hbar_q$ of the $q$-difference. Written instead in
+$\ln q$, the same leading term is the quantum-dilogarithm (Stokes) form
+$\mathrm{Vol}(4_1)\,q/(\ln q)^{2}$. The carrier sums the same data over the
+lattice of steps, the Stokes form integrates it, and the two differ by the
+Euler–Maclaurin factor $\widehat{A}(\ln q)^{2}$, whose first correction has
+coefficient $-\tfrac{1}{12}$. Which of them truncates cleanly is an open derivation
+([two carriers](#rem:cal2-carrier-stokes-relation)). The calibration is
 discussed below.

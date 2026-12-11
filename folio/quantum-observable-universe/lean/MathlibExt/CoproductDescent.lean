@@ -36,7 +36,7 @@ The counit descends under the weaker hypothesis `ε ∘ π = 0` (`counitDescends
 -- Ref: [leitner2006] F. Leitner, arXiv:math/0602138, Def. 1.11 and Prop. 1.13.
 -/
 
-namespace QOU.FormalGroups
+namespace FormalGroups
 
 open TensorProduct
 
@@ -143,4 +143,4 @@ noncomputable def counitDescends (ε : A →ₐ[R] R) (hε : ∀ f g, ε (π.bra
 
 end Descent
 
-end QOU.FormalGroups
+end FormalGroups

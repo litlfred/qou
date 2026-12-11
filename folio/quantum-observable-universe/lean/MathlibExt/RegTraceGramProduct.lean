@@ -51,7 +51,7 @@ this determines the constant only up to a square — and says nothing at all abo
 `q`-part, where the Schur elements live.  **This is not a proof of Geck–Pfeiffer 7.2.6.**
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open LinearMap Matrix BigOperators
 
@@ -209,4 +209,4 @@ theorem regTraceGram_pi_matrix_det_ne_zero_iff [∀ i, Nonempty (J i)] :
 
 end PiGram
 
-end QOU.MathlibExt
+end MathlibExt

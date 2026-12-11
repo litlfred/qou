@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-lagrange-resolvent-transform",
@@ -16,6 +15,9 @@
   "title": "Discrete Fourier transform diagonalises $C_5$ on the Bring's surface",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-brings-surface"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-lagrange-resolvent-transform"
   ],
   "examples": [
     "papers/quantum-observable-universe/blocks/rem-lagrange-resolvents"

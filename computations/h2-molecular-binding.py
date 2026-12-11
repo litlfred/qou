@@ -20,6 +20,9 @@ Usage:
     cd computations
     python3 h2-molecular-binding.py
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import itertools
@@ -278,7 +281,7 @@ print(f"  [2]_q² = {TWO_Q**2:.10f}")
 print(f"  E_mol = E_hartree / [2]_q² = {E_mol_scale:.4f} eV")
 print(f"  E_bind(H₂) = ΔΦ₁ × E_mol = {float(best['binding']):.6f} × {E_mol_scale:.4f} = {float(E_bind_eV):.4f} eV")
 print(f"  Observed D₀(H₂) = 4.478 eV")
-print(f"  Ratio pred/obs = {float(E_bind_eV / 4.478):.4f}")
+print(f"  Ratio pred/obs = {float(E_bind_eV / _NI.D0_H2_EV):.4f}")
 print()
 
 def compute_Phi1_without(ordering, strand_labels, skip):
@@ -364,8 +367,8 @@ print(f"  Φ₁(H₂ molecule)  = {float(best['Phi1']):.10f}")
 print(f"  Φ₁ difference     = {float(best['binding']):.10f}")
 print(f"  Predicted D₀(H₂) = {float(E_bind_eV):.4f} eV")
 print(f"  Observed  D₀(H₂) = 4.478 eV")
-print(f"  Ratio pred/obs = {float(E_bind_eV / 4.478):.4f}")
-print(f"  Error = {float((E_bind_eV / 4.478 - 1) * 100):.1f}%")
+print(f"  Ratio pred/obs = {float(E_bind_eV / _NI.D0_H2_EV):.4f}")
+print(f"  Error = {float((E_bind_eV / _NI.D0_H2_EV - 1) * 100):.1f}%")
 print()
 
 # ── Build witness ───────────────────────────────────────────────
@@ -415,7 +418,7 @@ w.add_assertion(
 w.add_assertion(
     "H2 binding energy within 5% of observed (no calibration)",
     computed=E_bind_eV,
-    expected=4.478,
+    expected=_NI.D0_H2_EV,
     tolerance=0.25,
     unit="eV",
     source="D_0(H2) = 4.478 eV, zero fitted parameters",

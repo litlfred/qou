@@ -62,7 +62,7 @@ and exhibit a known structural pathology: Φ_q diverges near x=1, so
 per-generator volumes |V̂_i| ≈ 0.99 amplify p/n asymmetries by ~10⁵×.
 See `brane-tower-isospin-diagnosis.witness.json` (PR #524).  The
 brane-tower is kept as the literal paper formula but should be
-re-derived; `prop:mass-endomorphism-tower` is open.
+re-derived; `conj:mass-endomorphism-tower` is open.
 
 Witness: paper-six-term-isotope-sweep.witness.json
 """
@@ -306,7 +306,7 @@ def canonical_t1(isotope_label: str, *, source: str | None = None) -> mp.mpf:
 
 # ── Symmetric q-dilogarithm (Hecke convention) ──
 # Used by tower_mode="li2q" — the corrected Kashaev limit per
-# `prop:mass-endomorphism-tower` (proof: kashaev-integration-identity
+# `conj:mass-endomorphism-tower` (proof: kashaev-integration-identity
 # .witness.json + a43d7f1fa).
 def _q_int(n: int) -> mp.mpf:
     """[n]_q = (q^n - q^{-n}) / (q - q^{-1}), symmetric q-integer."""
@@ -509,7 +509,7 @@ def paper_six_term_mass(Z, N, include_inter=True,
                             T2 = -Σ Li_2^q(-|V̂_i|),
                             T3 = -z² · Σ Li_2^q(-|V̂_i V̂_j|)
                             symmetric q-dilogarithm — the corrected
-                            Kashaev limit per `prop:mass-endomorphism-tower`
+                            Kashaev limit per `conj:mass-endomorphism-tower`
                             (proven in commit a43d7f1fa via the
                             `kashaev-integration-identity` probe).
         "brane-legacy" (deprecated; alias "brane" emits DeprecationWarning):
@@ -525,7 +525,7 @@ def paper_six_term_mass(Z, N, include_inter=True,
                             base point at q→1 per
                             `path-a-zeta1-residue-probe.witness.json`).
         "r-side-bare":      T2 = (n-1)·z², T3 = C(n-1,2)·z⁴ (R-side
-                            algebraic per `prop:mass-endomorphism-tower`,
+                            algebraic per `conj:mass-endomorphism-tower`,
                             Markov-axiom values).
         "habiro" (P2.A):    T1 := τ_M^Habiro from
                             path-b-habiro-mass-probe.witness.json;
@@ -624,7 +624,7 @@ def paper_six_term_mass(Z, N, include_inter=True,
                 "tower_mode='brane' is deprecated; use 'brane-legacy' "
                 "for the compact q-dilog Φ_q legacy form, or 'li2q' (default) "
                 "for the corrected Kashaev limit per "
-                "prop:mass-endomorphism-tower (a43d7f1fa).",
+                "conj:mass-endomorphism-tower (a43d7f1fa).",
                 DeprecationWarning,
                 stacklevel=2,
             )
@@ -641,7 +641,7 @@ def paper_six_term_mass(Z, N, include_inter=True,
         t2 = mp.mpf(1) / mp.mpf(2) ** (2 * A - 1)
         t3 = mp.mpf(0)
     elif tower_mode == "r-side-bare":
-        # R-side algebraic form per `prop:mass-endomorphism-tower`:
+        # R-side algebraic form per `conj:mass-endomorphism-tower`:
         #   T2 = z · Σ_i tr_M(σ_i)    = n_gens · z² (Markov axiom)
         #   T3 = z² · Σ_{i<j} tr_M(σ_i σ_j) = C(n_gens, 2) · z⁴ (Markov pair-z²)
         # By the Markov axiom (Markov 1, Markov pair-z²), each single
@@ -657,7 +657,7 @@ def paper_six_term_mass(Z, N, include_inter=True,
         t2 = n_gens_total * z2
         t3 = mp.mpf(n_gens_total * (n_gens_total - 1) // 2) * z4
     elif tower_mode == "canonical_markov":
-        # CANONICAL R-side per prop:mass-endomorphism-tower §Algebraic
+        # CANONICAL R-side per conj:mass-endomorphism-tower §Algebraic
         # form: T_2 = Σ_i z · Vol_q^({i})(β), T_3 = z² · Σ_{i<j}
         # Vol_q^({i, j})(β), with each Vol_q^(S)(β) a Markov trace
         # over the transfer-matrix chain supported on S.  Markov-
@@ -686,7 +686,7 @@ def paper_six_term_mass(Z, N, include_inter=True,
         t2 = term2_canonical(word, n_gens_canonical, Q_MP)
         t3 = term3_canonical(word, n_gens_canonical, Q_MP)
     elif tower_mode == "li2q":
-        # CORRECTED Kashaev limit per `prop:mass-endomorphism-tower`
+        # CORRECTED Kashaev limit per `conj:mass-endomorphism-tower`
         # (proof: a43d7f1fa).  T2 = -Σ Li_2^q(-|V_i|),
         # T3 = -z² · Σ Li_2^q(-|V_i V_j|) (symmetric q-dilogarithm).
         t2 = mp.mpf(0)
@@ -1180,7 +1180,7 @@ def run_sweep_for_mode(tower_mode: str, isotopes: list, *, verbose: bool = True,
 # ── Per-derivation weights (no proton-fitting) ───────────────────────
 # Per docs/audits/2026-05-04-six-term-per-weight-derivation.md, the
 # six terms have DIFFERENT physical scales from the derivation:
-#   T1 (descended Markov):  E_0_β = 0.78233341 MeV per cat unit
+#   T1 (descended Markov):  E_0_β = 0.78233356 MeV per cat unit
 #       (`prop:categorical-mass-markov`; binding from |tr_free|−|tr_atom|)
 #   T2, T3 (brane tower):   α = m_e · 8G ≈ 3.7445 MeV per cat unit
 #       (`prop:atomic-braid-mass`, `prop:binding-scale-catalan`)

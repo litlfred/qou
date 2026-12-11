@@ -126,7 +126,7 @@ end Generic
 
 section Tower
 
-variable {K : Type*} [Field K] (δ : K)
+variable {K : Type*} [CommRing K] (δ : K)
 
 /-- The inclusion `TL_{n+1} → TL_{n+2}`, `e_i ↦ e_i`. -/
 noncomputable def incl (n : ℕ) : TLFin K δ n →ₐ[K] TLFin K δ (n + 1) :=
@@ -298,6 +298,12 @@ theorem exists_last_mul_eq (n : ℕ) (y : TLFin K δ (n + 1)) :
   obtain ⟨w', hw'⟩ := hJ z hz
   exact ⟨c + w', by rw [mul_add, hw', map_add, mul_add]; rfl⟩
 
+end Tower
+
+section TowerJW
+
+variable {K : Type*} [CommRing K] (δ : K)
+
 /-! ## Chebyshev numbers and Jones–Wenzl projectors -/
 
 /-- The Chebyshev numbers `[0] = 0`, `[1] = 1`, `[k+2] = δ[k+1] − [k]`. -/
@@ -312,13 +318,15 @@ theorem qint_two : qint δ 2 = δ := by simp [qint]
 theorem qint_add_two (k : ℕ) : qint δ (k + 2) = δ * qint δ (k + 1) - qint δ k := rfl
 
 /-- **The Jones–Wenzl projectors** `p_0 = 1`,
-`p_{n+1} = ι p_n − ([n+1]/[n+2]) · ι p_n · e_n · ι p_n`. -/
+`p_{n+1} = ι p_n − ([n+1]·[n+2]⁻¹) · ι p_n · e_n · ι p_n`, over a commutative ring, with
+`[n+2]⁻¹` the ring inverse (`Ring.inverse`, meaningful when `[n+2]` is a unit). -/
 noncomputable def jw : ∀ n : ℕ, TLFin K δ n
   | 0 => 1
-  | (n + 1) => incl δ n (jw n) - (qint δ (n + 1) / qint δ (n + 2)) •
+  | (n + 1) => incl δ n (jw n) - (qint δ (n + 1) * Ring.inverse (qint δ (n + 2))) •
       (incl δ n (jw n) * e K δ adjFin (Fin.last n) * incl δ n (jw n))
 
-theorem jw_succ (n : ℕ) : jw δ (n + 1) = incl δ n (jw δ n) - (qint δ (n + 1) / qint δ (n + 2)) •
+theorem jw_succ_inverse (n : ℕ) : jw δ (n + 1) = incl δ n (jw δ n) -
+    (qint δ (n + 1) * Ring.inverse (qint δ (n + 2))) •
       (incl δ n (jw δ n) * e K δ adjFin (Fin.last n) * incl δ n (jw δ n)) := rfl
 
 /-- The algebraic properties of `p_n`, together with the recursion identity
@@ -330,22 +338,25 @@ def JWSpec (n : ℕ) : Prop :=
     ∃ Q : TLFin K δ n, Commute (incl δ n Q) (e K δ adjFin (Fin.last n)) ∧ jw δ n * Q = jw δ n ∧
       Q * jw δ n = jw δ n ∧
       e K δ adjFin (Fin.last n) * (incl δ n (jw δ n) * e K δ adjFin (Fin.last n))
-        = (qint δ (n + 2) / qint δ (n + 1)) • (incl δ n Q * e K δ adjFin (Fin.last n))
+        = (qint δ (n + 2) * Ring.inverse (qint δ (n + 1))) • (incl δ n Q * e K δ adjFin (Fin.last n))
 
 theorem jwSpec_zero : JWSpec δ 0 := by
   refine ⟨fun i => i.elim0, fun i => i.elim0, mul_one _, by simp [jw], 1, by simp, mul_one _,
     one_mul _, ?_⟩
-  rw [qint_two, qint_one, div_one, map_one, one_mul, jw, map_one, one_mul, e_sq']
+  rw [qint_two, qint_one, Ring.inverse_one, mul_one, map_one, one_mul, jw, map_one, one_mul, e_sq']
 
-theorem jwSpec_succ (n : ℕ) (h1 : qint δ (n + 1) ≠ 0) (h2 : qint δ (n + 2) ≠ 0)
+theorem jwSpec_succ_of_isUnit (n : ℕ) (h1 : IsUnit (qint δ (n + 1))) (h2 : IsUnit (qint δ (n + 2)))
     (hS : JWSpec δ n) : JWSpec δ (n + 1) := by
   obtain ⟨hr, hl, hidem, hJ, Q, hQc, hPQ, hQP, hkey⟩ := hS
   set P := jw δ n
-  set c := qint δ (n + 1) / qint δ (n + 2)
-  set μ := qint δ (n + 2) / qint δ (n + 1)
+  set c := qint δ (n + 1) * Ring.inverse (qint δ (n + 2))
+  set μ := qint δ (n + 2) * Ring.inverse (qint δ (n + 1))
   set g := e K δ adjFin (Fin.last n)
   set ιP := incl δ n P
-  have hcμ : c * μ = 1 := by simp only [c, μ]; field_simp
+  have hcμ : c * μ = 1 := by
+    have e1 := Ring.mul_inverse_cancel _ h1
+    have e2 := Ring.mul_inverse_cancel _ h2
+    simp only [c, μ]; linear_combination (qint δ (n + 2) * Ring.inverse (qint δ (n + 2))) * e1 + e2
   have hιPP : ιP * ιP = ιP := by rw [← map_mul, hidem]
   have hjw : jw δ (n + 1) = ιP - c • (ιP * g * ιP) := rfl
   -- right action of `g`
@@ -400,28 +411,50 @@ theorem jwSpec_succ (n : ℕ) (h1 : qint δ (n + 1) ≠ 0) (h2 : qint δ (n + 2)
             simp only [mul_assoc]; rw [← mul_assoc g', ← hc, mul_assoc, hc]
         _ = incl δ (n + 1) ιP * g' := by
             rw [last_adj, mul_assoc, ← hc, ← mul_assoc, ← map_mul, hιPP]
-    have hδc : δ - c = qint δ (n + 3) / qint δ (n + 2) := by
-      rw [eq_div_iff h2, sub_mul, show qint δ (n + 3) = δ * qint δ (n + 2) - qint δ (n + 1) from rfl]
+    have hδc : δ - c = qint δ (n + 3) * Ring.inverse (qint δ (n + 2)) := by
+      have e2 := Ring.mul_inverse_cancel _ h2
+      rw [show qint δ (n + 3) = δ * qint δ (n + 2) - qint δ (n + 1) from rfl]
       simp only [c]
-      rw [div_mul_cancel₀ _ h2]
+      linear_combination -δ * e2
     simp only [show n + 1 + 2 = n + 3 from rfl, show n + 1 + 1 = n + 2 from rfl]
-    rw [jw_succ, map_sub, map_smul, sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, hA, hB, ← hδc,
+    rw [jw_succ_inverse, map_sub, map_smul, sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, hA, hB, ← hδc,
       sub_smul]
 
-/-- Every `jw n` satisfies its specification when `[k] ≠ 0` for `k ≤ n + 1`. -/
-theorem jw_spec (n : ℕ) (hg : ∀ k ≤ n, qint δ (k + 1) ≠ 0) : JWSpec δ n := by
+/-- Every `jw n` satisfies its specification when `[k]` is a unit for `k ≤ n + 1`. -/
+theorem jw_spec_of_isUnit (n : ℕ) (hg : ∀ k ≤ n, IsUnit (qint δ (k + 1))) : JWSpec δ n := by
   induction n with
   | zero => exact jwSpec_zero δ
   | succ n ih =>
-    exact jwSpec_succ δ n (hg n (by omega)) (hg (n + 1) le_rfl) (ih fun k hk => hg k (by omega))
+    exact jwSpec_succ_of_isUnit δ n (hg n (by omega)) (hg (n + 1) le_rfl)
+      (ih fun k hk => hg k (by omega))
 
-end Tower
+end TowerJW
+
+/-! Over a field, a unit is a nonzero element and `Ring.inverse` is `⁻¹`: the familiar forms. -/
+
+section TowerJWField
+
+variable {K : Type*} [Field K] (δ : K)
+
+theorem jw_succ (n : ℕ) : jw δ (n + 1) = incl δ n (jw δ n) - (qint δ (n + 1) / qint δ (n + 2)) •
+      (incl δ n (jw δ n) * e K δ adjFin (Fin.last n) * incl δ n (jw δ n)) := by
+  rw [jw_succ_inverse, Ring.inverse_eq_inv', div_eq_mul_inv]
+
+theorem jwSpec_succ (n : ℕ) (h1 : qint δ (n + 1) ≠ 0) (h2 : qint δ (n + 2) ≠ 0)
+    (hS : JWSpec δ n) : JWSpec δ (n + 1) :=
+  jwSpec_succ_of_isUnit δ n h1.isUnit h2.isUnit hS
+
+/-- Every `jw n` satisfies its specification when `[k] ≠ 0` for `k ≤ n + 1`. -/
+theorem jw_spec (n : ℕ) (hg : ∀ k ≤ n, qint δ (k + 1) ≠ 0) : JWSpec δ n :=
+  jw_spec_of_isUnit δ n fun k hk => (hg k hk).isUnit
+
+end TowerJWField
 
 /-! ## Markov traces on the tower -/
 
-section Markov
+section MarkovDefs
 
-variable {K : Type*} [Field K] (δ ε : K)
+variable {K : Type*} [CommRing K] (δ ε : K)
 
 /-- **A Markov trace on the Temperley–Lieb tower** with parameter `ε`. -/
 structure MarkovTower where
@@ -442,20 +475,78 @@ theorem rad_mul_left {n : ℕ} {x : TLFin K δ n} (hx : ∀ y, T.τ n (x * y) = 
     (a : TLFin K δ n) : ∀ y, T.τ n (a * x * y) = 0 := by
   intro y; rw [mul_assoc, T.tr_comm, mul_assoc]; exact hx _
 
-theorem tau_jw (hε : δ * ε = 1) (n : ℕ) (hg : ∀ k ≤ n, qint δ (k + 1) ≠ 0)
+end MarkovDefs
+
+section MarkovRing
+
+variable {K : Type*} [CommRing K] {δ ε : K} (T : MarkovTower δ ε)
+
+/-- `τ(p_n) = [n+2] ε^{n+1}` over a commutative ring, when each `[k+1]`, `k ≤ n`, is a unit. -/
+theorem tau_jw_of_isUnit (hε : δ * ε = 1) (n : ℕ) (hg : ∀ k ≤ n, IsUnit (qint δ (k + 1)))
     (hS : ∀ m ≤ n, JWSpec δ m) : T.τ n (jw δ n) = qint δ (n + 2) * ε ^ (n + 1) := by
   induction n with
   | zero => rw [jw, T.tr_one, qint_two, zero_add, pow_one, hε]
   | succ n ih =>
     have ih := ih (fun k hk => hg k (by omega)) (fun m hm => hS m (by omega))
     obtain ⟨-, -, hidem, -⟩ := hS n (by omega)
-    have h2 : qint δ (n + 2) ≠ 0 := hg (n + 1) le_rfl
-    have hc : qint δ (n + 1) / qint δ (n + 2) * qint δ (n + 2) = qint δ (n + 1) :=
-      div_mul_cancel₀ _ h2
+    have hc : qint δ (n + 1) * Ring.inverse (qint δ (n + 2)) * qint δ (n + 2) = qint δ (n + 1) := by
+      rw [mul_assoc, Ring.inverse_mul_cancel _ (hg (n + 1) le_rfl), mul_one]
     simp only [show n + 1 + 2 = n + 3 from rfl, show n + 1 + 1 = n + 2 from rfl]
-    rw [jw_succ, map_sub, map_smul, T.tr_incl, T.tr_comm, ← mul_assoc, ← map_mul, hidem,
+    rw [jw_succ_inverse, map_sub, map_smul, T.tr_incl, T.tr_comm, ← mul_assoc, ← map_mul, hidem,
       T.tr_markov, ih, smul_eq_mul, show qint δ (n + 3) = δ * qint δ (n + 2) - qint δ (n + 1) from rfl]
     linear_combination (-(ε * ε ^ (n + 1))) * hc + (-(qint δ (n + 2) * ε ^ (n + 1))) * hε
+
+/-- Iterated inclusion `TL_{r+1} → TL_{r+m+1}`. -/
+noncomputable def inclIter (r : ℕ) : ∀ m : ℕ, TLFin K δ r →ₐ[K] TLFin K δ (r + m)
+  | 0 => AlgHom.id K _
+  | (m + 1) => (incl δ (r + m)).comp (inclIter r m)
+
+theorem aug_inclIter (r m : ℕ) (x : TLFin K δ r) :
+    augmentation K δ adjFin (inclIter (δ := δ) r m x) = augmentation K δ adjFin x := by
+  induction m with
+  | zero => rfl
+  | succ m ih => exact (aug_incl δ (r + m) _).trans ih
+
+/-- **An element killing every generator, of trace `0`, stays in the radical at every
+higher level.** -/
+theorem tau_inclIter_mul {r : ℕ} {p : TLFin K δ r} (hp : ∀ i, p * e K δ adjFin i = 0)
+    (hτ : T.τ r p = 0) (m : ℕ) (y : TLFin K δ (r + m)) :
+    T.τ (r + m) (inclIter (δ := δ) r m p * y) = 0 := by
+  induction m with
+  | zero =>
+    show T.τ r (p * y) = 0
+    rw [mul_eq_aug_smul hp, map_smul, hτ, smul_zero]
+  | succ m ih =>
+    set X := inclIter (δ := δ) r m p
+    show T.τ (r + m + 1) (incl δ (r + m) X * y) = 0
+    have hy : y ∈ LinearMap.range (incl δ (r + m)).toLinearMap ⊔ JJ δ (r + m) := by
+      rw [sup_eq_top δ _ (hProp δ _)]; exact Submodule.mem_top
+    obtain ⟨y, hy', z, hz, rfl⟩ := Submodule.mem_sup.mp hy
+    obtain ⟨c, rfl⟩ := hy'
+    clear hy
+    rw [mul_add, map_add]
+    have h1 : T.τ (r + m + 1) (incl δ (r + m) X * incl δ (r + m) c) = 0 := by
+      rw [← map_mul, T.tr_incl]; exact ih c
+    simp only [AlgHom.toLinearMap_apply]
+    rw [h1, zero_add]
+    induction hz using Submodule.span_induction with
+    | mem w hw =>
+      obtain ⟨a, b, rfl⟩ := hw
+      rw [← mul_assoc, ← mul_assoc, ← map_mul, T.tr_comm, ← mul_assoc, ← map_mul,
+        T.tr_markov, T.tr_comm, mul_assoc, ih, mul_zero]
+    | zero => rw [mul_zero, map_zero]
+    | add a b _ _ ha hb => rw [mul_add, map_add, ha, hb, add_zero]
+    | smul r' a _ ha => rw [mul_smul_comm, map_smul, ha, smul_zero]
+
+end MarkovRing
+
+section Markov
+
+variable {K : Type*} [Field K] {δ ε : K} (T : MarkovTower δ ε)
+
+theorem tau_jw (hε : δ * ε = 1) (n : ℕ) (hg : ∀ k ≤ n, qint δ (k + 1) ≠ 0)
+    (hS : ∀ m ≤ n, JWSpec δ m) : T.τ n (jw δ n) = qint δ (n + 2) * ε ^ (n + 1) :=
+  tau_jw_of_isUnit T hε n (fun k hk => (hg k hk).isUnit) hS
 
 theorem nondegenerate_zero : Nondegenerate T 0 := by
   intro x hx
@@ -527,48 +618,6 @@ theorem nondegenerate_succ (hε : δ * ε = 1) (n : ℕ) (hn : Nondegenerate T n
     rw [hpx, (mul_eq_zero.mp h0).resolve_right htau, zero_smul]
   calc x = (1 - jw δ (n + 1)) * x + jw δ (n + 1) * x := by rw [sub_mul, one_mul, sub_add_cancel]
     _ = 0 := by rw [R3 _ hJ, R4, add_zero]
-
-/-- Iterated inclusion `TL_{r+1} → TL_{r+m+1}`. -/
-noncomputable def inclIter (r : ℕ) : ∀ m : ℕ, TLFin K δ r →ₐ[K] TLFin K δ (r + m)
-  | 0 => AlgHom.id K _
-  | (m + 1) => (incl δ (r + m)).comp (inclIter r m)
-
-theorem aug_inclIter (r m : ℕ) (x : TLFin K δ r) :
-    augmentation K δ adjFin (inclIter (δ := δ) r m x) = augmentation K δ adjFin x := by
-  induction m with
-  | zero => rfl
-  | succ m ih => exact (aug_incl δ (r + m) _).trans ih
-
-/-- **An element killing every generator, of trace `0`, stays in the radical at every
-higher level.** -/
-theorem tau_inclIter_mul {r : ℕ} {p : TLFin K δ r} (hp : ∀ i, p * e K δ adjFin i = 0)
-    (hτ : T.τ r p = 0) (m : ℕ) (y : TLFin K δ (r + m)) :
-    T.τ (r + m) (inclIter (δ := δ) r m p * y) = 0 := by
-  induction m with
-  | zero =>
-    show T.τ r (p * y) = 0
-    rw [mul_eq_aug_smul hp, map_smul, hτ, smul_zero]
-  | succ m ih =>
-    set X := inclIter (δ := δ) r m p
-    show T.τ (r + m + 1) (incl δ (r + m) X * y) = 0
-    have hy : y ∈ LinearMap.range (incl δ (r + m)).toLinearMap ⊔ JJ δ (r + m) := by
-      rw [sup_eq_top δ _ (hProp δ _)]; exact Submodule.mem_top
-    obtain ⟨y, hy', z, hz, rfl⟩ := Submodule.mem_sup.mp hy
-    obtain ⟨c, rfl⟩ := hy'
-    clear hy
-    rw [mul_add, map_add]
-    have h1 : T.τ (r + m + 1) (incl δ (r + m) X * incl δ (r + m) c) = 0 := by
-      rw [← map_mul, T.tr_incl]; exact ih c
-    simp only [AlgHom.toLinearMap_apply]
-    rw [h1, zero_add]
-    induction hz using Submodule.span_induction with
-    | mem w hw =>
-      obtain ⟨a, b, rfl⟩ := hw
-      rw [← mul_assoc, ← mul_assoc, ← map_mul, T.tr_comm, ← mul_assoc, ← map_mul,
-        T.tr_markov, T.tr_comm, mul_assoc, ih, mul_zero]
-    | zero => rw [mul_zero, map_zero]
-    | add a b _ _ ha hb => rw [mul_add, map_add, ha, hb, add_zero]
-    | smul r' a _ ha => rw [mul_smul_comm, map_smul, ha, smul_zero]
 
 /-- **Necessity.** -/
 theorem not_nondegenerate (hε : δ * ε = 1) (n : ℕ)

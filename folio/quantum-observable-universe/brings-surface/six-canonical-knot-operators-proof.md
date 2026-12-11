@@ -1,0 +1,15 @@
+The idea is that a boundary footprint only records where each colour tube ends up. That information is exactly the image of the braid word under the forgetful map $\pi \colon B_3 \to S_3$, which forgets how strands wind and keeps only how they are permuted. Proving the proposition therefore comes down to computing $\pi$ on six words and checking that the six results are distinct.
+
+**Step 1: one generator.** Label the strands $1, 2, 3$ by their colour tubes $r, g, b$. By the definition of the flow, the generator $\sigma_1$ makes $r$ and $g$ the active pair, with rate multipliers $k^{(r)} = +1$, $k^{(g)} = -1$, and leaves $b$ as a spectator with $k^{(b)} = 0$. Each angular coordinate then moves by $\psi \mapsto \psi + k\,q\,t$. This is an explicit linear flow, so every starting point has exactly one trajectory, and the spectator tube stays on its own meridian. By the reading of the flow fixed in the statement, this trajectory exchanges the endpoints of $r$ and $g$. Its footprint is the transposition $(rg) = \pi(\sigma_1)$. In the same way, $\sigma_2$ has active pair $g, b$ with spectator $r$, and its footprint is $(gb) = \pi(\sigma_2)$. The empty word moves nothing, so its footprint is the identity.
+
+**Step 2: words.** By the statement, the trajectory of a word is the concatenation of the trajectories of its letters: the latitude interval is divided into one sub-interval per letter, as the Garside row of the table shows. A tube that leaves one stage at a given endpoint enters the next stage there, so the footprint of a concatenation is the composite of the footprints of its stages. This is the same rule that makes $\pi$ a group homomorphism, so the footprint of every word $\beta$ is $\pi(\beta)$. Compose as maps, with the rightmost letter acting first, which is the convention of the table. Then:
+
+- $\pi(\sigma_1\sigma_2\sigma_1) = (rg)(gb)(rg)$ fixes $g$ and swaps $r$ and $b$, so it is $(rb)$. This word is a palindrome, so the answer does not depend on the reading convention.
+- $\pi(\sigma_1\sigma_2) = (rg)(gb)$ sends $r \mapsto g$, $g \mapsto b$, $b \mapsto r$, so it is the 3-cycle $(rgb)$.
+- $\pi(\sigma_2\sigma_1) = (gb)(rg)$ is the inverse 3-cycle $(rbg)$.
+
+If the words are instead read left to right, the two 3-cycles exchange labels and nothing else changes.
+
+**Step 3: bijection.** The six footprints $e$, $(rg)$, $(gb)$, $(rb)$, $(rgb)$, $(rbg)$ are pairwise distinct. The identity is the only one of them with three fixed points. The three transpositions each fix one tube, and the tubes they fix are different. The two 3-cycles fix no tube and are inverse to each other, not equal. Since $|S_3| = 6$, the map $w \mapsto \beta_w \mapsto \pi(\beta_w)$ is a bijection from the six canonical words onto $S_3$. This also checks the choice of words: each $\beta_w$ is a lift of $w$ through $\pi$. The Garside element $\sigma_1\sigma_2\sigma_1$ is the shortest lift of the non-adjacent transposition, and $\sigma_1\sigma_2$ and $\sigma_2\sigma_1$ are the two shortest lifts of the 3-cycles.
+
+So each $w \in S_3$ is the boundary footprint of exactly one canonical trajectory, and the footprints exhaust $S_3$. ∎

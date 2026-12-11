@@ -832,3 +832,17 @@ Never `== 0` it bare: rationalise first or state a tolerance, and say which. Whi
 the producer returns floats on exact input, no probe over `y_lambda` can claim an
 exact identity, only agreement to the arithmetic used. The exact path (hook-content
 formula is rational in q) is the producer owner's fix, not done here.
+
+## STABLE — Ocneanu-weighted character sums collapse to a closed form; stop building matrices
+Under `jones_wenzl` weights (Σ w_λ d_λ = 1, Σ w_λ χ_λ(σ) = z = q³/(q²+1)), any weighted
+character sum of a per-generator element α·σ_i + β is exactly α·z + β. Checked at 90 dps for
+n = 3A, A = 1..12 with χ_λ(σ) = q f^{λ/(2)} − q⁻¹ f^{λ/(1,1)} (skew SYT counts; matches the
+float64 seminormal traces at n = 3, 6, 9). `mass_at_3A_proper.per_generator_V_hat_3A` now uses it
+(2026-11-30, `claude/mtower-precision-fix`): ¹²C in 7 s where the numpy path OOMs at ⁴He in a
+small container. Pre-fix B moved only at the float64 floor (²H 8.5e-17, ⁴He 1.4e-16 rel).
+- 2026-11-30 (M_tower precision, qou-mtwr): gates full family both arms, logs byte-identical
+  (6 RED, all pre-existing; my file in 0 lines). TRAP: the prompt's "MEMORY.md is 237 lines"
+  was stale (834). TRAP: a "before" arm that OOMs writes nothing, so the diff you read is
+  after-vs-after; check the producer exit code before trusting a 0-move diff.
+
+- [LP-dual validator flags](lp-dual-validator-flags.md) — TRAP: the 6 linprog-flagged witnesses are NOT re-routable to lp_dual_solver (different LP form)

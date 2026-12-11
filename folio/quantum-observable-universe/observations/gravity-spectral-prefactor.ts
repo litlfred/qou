@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:gravity-spectral-prefactor",
+export default conjecture({
+  label: "conj:gravity-spectral-prefactor",
+  renamedFrom: ["prop:gravity-spectral-prefactor"],
   title:
     "Catalan's $G$ as the universal-residue prefactor of the unified mass formula",
   lean: {
@@ -17,6 +18,12 @@ export default proposition({
     "macroscopic-stratum",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-yy58: what proves, refutes or supersedes this conjecture.",
+    },
+    { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:binding-scale-catalan` (owner: propagation runs both ways). Flip back when `conj:binding-scale-catalan` is proved." },
     {
       kind: "refined-framing",
       date: "2026-11-21",

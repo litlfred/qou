@@ -40,14 +40,15 @@ therefore historical, not wrong: it describes how the layer was built.
 
 namespace QOU.Optimization
 
-open QOU.Mathlib
+open _root_.FinitelyGeneratedConeClosed
+open _root_.FinitelyGeneratedConeClosed
 
 variable {m n : ℕ}
 
 /-- **Farkas' lemma for the standard-form LP, as an instance.**
 
 The class field is `farkas_alternative` verbatim; the proof is
-`QOU.Mathlib.farkas_alternative_real`, with the structures
+`FinitelyGeneratedConeClosed.farkas_alternative_real`, with the structures
 `PrimalFeasible` / `DualFeasible` packed and unpacked around it.
 
 Registered as an `instance`, so every `[MatrixFarkas A a c]` hypothesis

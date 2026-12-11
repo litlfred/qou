@@ -1,0 +1,82 @@
+# Open ± signs: how many bits does one ordering fix? (epic qou-pm7s)
+
+Owner (Carl), 2026-12-04: "but nothing fixes the sign of ε yet. --> dlex/time?",
+"dlex -> also chiral ? and general ±", "or dlex + dirac ---> chiral order/complexity/tower",
+"make signs/chiral choices conditional on one choice, not many".
+
+Lean: `QOU/StandardModel/OneOrderingSignBits.lean` (sorry-free, no axioms, no empirical values).
+
+## Literature first
+
+- Volume element and chirality of a Clifford algebra: Lawson–Michelsohn, *Spin Geometry*, Ch. I §5
+  (ω_ℂ = i^{⌊(n+1)/2⌋} e₁⋯eₙ; reordering the basis multiplies ω by the sign of the permutation).
+- Gröbner–Shirshov bases / diamond lemma for deg-lex normal forms: Bergman, *The diamond lemma
+  for ring theory* (1978); Bokut–Chen, *Gröbner–Shirshov bases and their calculation* (2014).
+- Exterior algebra as associated graded of the Clifford filtration: Bourbaki, *Algèbre* IX §9.
+
+## What deg-lex can and cannot do
+
+| Part of deg-lex | What it gives | Lean |
+|---|---|---|
+| degree | filtration = complexity = tower level; invariant under every relabelling, so sign-blind | (structural) |
+| lex tie-break | exactly one bit: the parity class of the letter order (top monomial changes by sgn π) | `topMonomial_perm`, `topMonomial_even`, `topMonomial_swap` |
+| lex on two Clifford letters (a surface) | a complex structure J = e₁e₂, J² = −1; reversed order gives −J | `J_sq`, `reorder_J` |
+| + Dirac | γ = ι e₁e₂ is a chirality grading of every D = e₁a + e₂b; but −γ is too, so Dirac alone fixes nothing | `gamma_sq`, `gamma_anticomm_dirac`, `neg_gamma_*` |
+| order + phase | reversing the order flips γ; ι ↦ −ι flips γ; both together fix γ | `gamma_reorder`, `gamma_conj`, `gamma_reorder_conj` |
+
+So "deg-lex + Dirac" fixes chirality **relative to** the Stokes phase ι: the Clifford order,
+Bring's complex structure, the Stokes phase ±i and the chirality bit are **one bit** (C),
+up to relative signs that must be derived.
+
+## Inventory of open signs and which involution flips each
+
+| Sign | Bean / PR | Flipped by | Corpus evidence |
+|---|---|---|---|
+| ε in GMO, locked to Λ vs Σ⁰ order | qou-4065, #11307 | time χ (σ vs σ⁻¹) | `signs_of_orientation` (#11307) |
+| Gm orientation, Aut(Gm) = {±1} | #9944 | mirror M (q ↦ q⁻¹) = χ | `GmAutomorphisms.eq_one_or_neg_one_of_surjective` |
+| crossing = antiparticle | #11028 | M | `HelicityCommonSource.flip_hecke` |
+| chirality bit (eigenline q vs −q⁻¹) | #9944 | C (not M) | `flip_ne_swap`, `ChiralityIndependentOfCrossing` |
+| Bring orientation | qou-h0zz | C | `HyperchargeSignIsBringOrientation` |
+| Stokes phase ±i | qou-5hcf | C | `StokesPhaseSignChirality`, `gamma_conj` |
+| hypercharge sign Y | qou-h0zz, #11308 | C, and the isospin order (T₃) | `minus_copy_c_flips`, `minus_copy_odd_flips`; S4 `hypercharge_sign_is_neutrino_isospin` |
+
+Y behaves exactly like γ: the isospin swap (34) flips Y, c flips Y, and ((34), c) fixes it
+(`minus_copy_restores_colour_isospin`). So the T₃ orientation (which isospin member is the
+neutrino) is the lex order on the isospin pair, and it is tied to C by the same rule as
+`gamma_reorder_conj`.
+
+## Count
+
+- Signs flipped by the same involution are one bit times a constant (`equivariant_sign_eq`).
+- Two involutions need two bits (`two_bits_bijective`).
+- At the real anchor q₀ > 1, conjugation fixes q₀ and inversion moves it
+  (`BringConjGm.conj_not_inversion_at_real`; `BraidChiralityBlindToHyperchargeSign`). So C and
+  M are independent: **two bits, χ and C**, not one.
+- On the unit circle conjugation is inversion (`BringConjGm.conj_eq_inv_of_normSq_one`), so
+  C = M and everything is **one bit** (`one_bit_on_diagonal`). Reading chirality on the unit
+  circle is a core-definition choice (owner's tap).
+
+**Owner ruling 2026-12-04 (16:27Z): "Two bits, record both, adopt none".** Not fixed by any ordering: the value of each bit. Adopting χ or C, or the unit-circle reading,
+is the owner's choice. Still to derive: the relative signs (the constants in
+`equivariant_sign_eq`) for each row.
+
+## The product bit χ·C and the pion (owner, 16:28Z: "chiral / second bit -> pion?")
+
+The time flip sends a letter s to s⁻¹ and the eigenline swap sends it to −s⁻¹, so their
+product is s ↦ −s. That is again a Hecke letter, at parameter −q (`neg_letter`). On a braid
+word it acts by (−1)^length (`word_neg`). So:
+
+- even words are blind to it (`even_word_blind`): the meson σ₁², the pion's Hopf word σ₀^{±2},
+  and the lepton ladder T(2,2k);
+- odd words change sign (`odd_word_flips`): the electron σ₀σ₁σ₀;
+- `meson_electron_separated`: at **fixed words** the product bit tells σ₁² from σ₀σ₁σ₀.
+  **Qualification (S4, PR #11308 §6b):** (−1)^length = sgn(perm) = (−1)^(n − c), which a Markov
+  stabilisation changes. The stabilised meson σ₀²σ₁ is conjugate to the electron
+  (`LeptonNumberBraidLevel.electron_conj_eq_meson_stab`) and flips the same way
+  (`stabilised_meson_flips`). The Markov-invariant form (−1)^c is +1 for both. So χ·C is **not**
+  a closure invariant and does not separate the meson from the electron as links (qou-wp3y
+  stays open).
+
+So the second bit sees the pion only through its product with χ, as a word-level
+**grading** (strand count fixed), not a link invariant and not an energy. A chiral energy term built on this grading (as GMOR does with the
+condensate) would be a new definition, so it needs the owner's tap. Its size is not derived here.

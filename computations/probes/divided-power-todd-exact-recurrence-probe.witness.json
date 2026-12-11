@@ -1,0 +1,151 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-03T14:07:58.646675+00:00",
+  "commitSha": "6a939ee0a09a000a1e2fcda073103fb9ef84a86c",
+  "assertions": [
+    {
+      "name": "hurwitz_moment_cumulant_exact_through_40",
+      "computed": 0,
+      "expected": 0,
+      "passed": true,
+      "tolerance": "0",
+      "unit": "mismatch count",
+      "source": "DividedPowers.moment_cumulant_ode exact Z recursion through n = 40"
+    },
+    {
+      "name": "dyadic_todd_int_and_istoddseq_exact_through_60",
+      "computed": 0,
+      "expected": 0,
+      "passed": true,
+      "tolerance": "0",
+      "unit": "mismatch count",
+      "source": "ToddDilogExpansion.dyadicToddInt_eq_dyadicCayleyKummer_bernoulli' & bernoulli'_isToddSeq through n = 60"
+    },
+    {
+      "name": "todd_dp_at_proton_q0_sub_1e60_rel_err",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": "0",
+      "unit": "boolean pass (1 = rel_err < 1e-60)",
+      "source": "90-dps Todd divided-power evaluation at physical_proton q_0"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 17,
+  "computation": "divided-power-todd-exact-recurrence-probe",
+  "scriptFile": "divided_power_todd_exact_recurrence_probe.py",
+  "scriptHash": "907ec07ec1c0",
+  "scriptCommitSha": "31f3c7f48f0751a9dd8b8ef4eefd8ae89404ec81",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "1c30e8866fefd67e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/divided_power_todd_exact_recurrence_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/divided_power_todd_exact_recurrence_probe.py"
+  },
+  "description": "Exact verification of the divided-power Hurwitz moment-cumulant recursion (ExpLog.lean / GmFormalExp.lean, qou-a2ea) and the pure-integer zero-division dyadic Cayley-Kummer Todd recurrence d_n = 2^n(2^n - 1)B'_n in Z (ToddDilogExpansion.lean, qou-vipn) through n = 60, plus 90-dps proton-pinned substrate evaluation at q_0 and 53-bit vs divided-power small-step stability.",
+  "parameters": {
+    "substrate_q0_proton": "1.10997858275138080759166909561076887987449912187357873607281",
+    "ln_q0_proton": "0.104340720319519512315906279973072397053744280828984303250862",
+    "max_todd_order": "60",
+    "max_moment_order": "40"
+  },
+  "data": {
+    "dyadic_todd_int_through_12": [
+      {
+        "n": 0,
+        "d_n": "0",
+        "B_prime_n": "1"
+      },
+      {
+        "n": 1,
+        "d_n": "1",
+        "B_prime_n": "1/2"
+      },
+      {
+        "n": 2,
+        "d_n": "2",
+        "B_prime_n": "1/6"
+      },
+      {
+        "n": 3,
+        "d_n": "0",
+        "B_prime_n": "0"
+      },
+      {
+        "n": 4,
+        "d_n": "-8",
+        "B_prime_n": "-1/30"
+      },
+      {
+        "n": 5,
+        "d_n": "0",
+        "B_prime_n": "0"
+      },
+      {
+        "n": 6,
+        "d_n": "96",
+        "B_prime_n": "1/42"
+      },
+      {
+        "n": 7,
+        "d_n": "0",
+        "B_prime_n": "0"
+      },
+      {
+        "n": 8,
+        "d_n": "-2176",
+        "B_prime_n": "-1/30"
+      },
+      {
+        "n": 9,
+        "d_n": "0",
+        "B_prime_n": "0"
+      },
+      {
+        "n": 10,
+        "d_n": "79360",
+        "B_prime_n": "5/66"
+      },
+      {
+        "n": 11,
+        "d_n": "0",
+        "B_prime_n": "0"
+      },
+      {
+        "n": 12,
+        "d_n": "-4245504",
+        "B_prime_n": "-691/2730"
+      }
+    ],
+    "stability_comparison": {
+      "factorial_40_bits_eliminated": 160,
+      "todd_q0_exact": "1.05307744440873305007436248976681259684735201401779942996260",
+      "todd_q0_dp_order_36": "1.05307744440873305007436248976681259684735201401779942996260",
+      "todd_q0_rel_err": "4.45513121334273412130065825933072355486273047408496236071404e-68",
+      "small_step_t": "1e-7",
+      "naive_53bit_rel_err": "583672.278102881547019259732565399062926102138622022355135799",
+      "dp_todd_90dps_rel_err": "2.00529227009991145470784205482113508515437271043756631954253e-91"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

@@ -69,7 +69,7 @@ fn compare_reports(
 }
 
 fn main() {
-    let q = 1.1097;
+    let q = hecke_engine::gram::Q_0; // solved proton pin (was 1.1097, 251 ppm off)
     let abs_tol = 1e-4;
     println!("══════════════════════════════════════════════════════════════════════");
     println!("  R5.6 smoke: per-block ≡ monolithic at q = {}", q);

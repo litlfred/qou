@@ -64,7 +64,7 @@
   2. **The Kummer sequence / filtration / tower** — `1 → μₙ → 𝔾ₘ → 𝔾ₘ → 1` and
      the obstruction classes `κₙ ∈ H²(𝒮, ℬ)` of the Yekutieli lifting tower
      (`lifting-and-descent/`, `stochastic-mechanics/`, `conj:q-gl-kummer-filtration`,
-     `prop:ns-kummer-specialisation`, `rem:hochschild-kummer-connection`). The
+     `conj:ns-kummer-specialisation`, `rem:hochschild-kummer-connection`). The
      "**central element**" language belongs to *that* story — the crossed-module
      boundary `∂ : 𝒪_M^× → SU_{qₙ}(2)` sending a unit to the central element
      `a·𝟙` — and has nothing to do with dilogarithms.
@@ -88,6 +88,8 @@
   says nothing about algebraic independence of volumes.
 
   -- Ref: [zagier1986], [milnor1982]
+
+Archimedean step: T1 `kummer_unit_circle` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 import QOU.Transcendental.BraidKnotOctonion.KummerUnitCircle
 import QOU.Transcendental.QCalculus.ComplexDilogarithmDeriv
@@ -96,7 +98,7 @@ import QOU.Transcendental.BraidKnotOctonion.Clausen
 
 namespace QOU.Knot.Kummer
 
-open Real Complex QOU.Archimedean
+open Real Complex QOU.Archimedean _root_.BlochWignerLobachevsky _root_.DilogReflection _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
 
 /-! ### A constancy helper on an open interval -/
 

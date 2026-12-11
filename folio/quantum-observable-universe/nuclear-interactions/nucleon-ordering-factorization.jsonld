@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-nucleon-ordering-factorization",
@@ -28,7 +27,7 @@
     "groebner-shirshov",
     "optimization"
   ],
-  "leanRef": "qou:QOU.Confinement.nucleon_ordering_factorization",
+  "leanRef": "qou:QOU.Interactions.nucleon_ordering_factorization_of_wedderburn",
   "text": "nucleon-ordering-factorization.md",
   "provenance": "authored"
 }

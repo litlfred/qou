@@ -1,7 +1,7 @@
 {
   "computation": "beta-decay-from-q",
   "auditOnly": "docs/audits/categorical-vs-fitted-q-decay-ba.md",
-  "timestamp": "2026-11-27T18:57:39.995683+00:00",
+  "timestamp": "2026-12-10T18:35:42.872275+00:00",
   "description": "Verification that beta decay half-lives depend on q and \u03bc\u2080 alone. All standard-physics constants (G_F, m_e) decompose into q-dependent factors times the single dimensional scale \u03bc\u2080.",
   "substrate_parameter": {
     "q": "1.10997858275138080759166909561076887987449912187357873607281",
@@ -31,14 +31,14 @@
     "description": "\u03bc\u2080 is the ONLY free parameter (unit choice). Set by m_e = 3 E_\u00d7 \u03bc\u2080 = 0.511 MeV."
   },
   "G_F_decomposition": {
-    "G_F_standard": "0.0000000000116637869999999994625322630170671800442505627870559692382812",
-    "v_weak_MeV": "246219.650794137383720481883217827362248726395339446142532631",
-    "N_v_crossing_count": "1445519.50915946831170868847103205797533255045443611537103433",
+    "G_F_standard": "0.0000000000116637870000000000000000000000000000000000000000000000000000",
+    "v_weak_MeV": "246219.650794137378047576568972419806824669645332319592418323",
+    "N_v_crossing_count": "1445519.50915946827840389220920820638891791563885521911363086",
     "note": "G_F = 1/(\u221a2 v\u00b2) where v = N_v \u00b7 E_\u00d7 \u00b7 \u03bc\u2080. N_v is the effective crossing count of the weak scale \u2014 a topological invariant to be derived from the brane tower structure. OPEN COMPUTATION."
   },
   "rate_scale_check": {
-    "G_F2_m_e5_standard": "7.64362880065297677359348157926165159232490416619654608867975e-26",
-    "243_Ecross_mu0_over_2Nv4": "7.64362880065297677359348157926165159232490416619654608867975e-26",
+    "G_F2_m_e5_standard": "7.64362880065297747803087808256279106683117946865589504709082e-26",
+    "243_Ecross_mu0_over_2Nv4": "7.64362880065297747803087808256279106683117946865589504709082e-26",
     "ratio": "1.00000000000000000000000000000000000000000000000000000000000",
     "note": "These should agree exactly (algebraic identity)."
   },
@@ -110,11 +110,11 @@
     "\u03bb_shell from alpha-particle sub-link binding"
   ],
   "scriptFile": "beta-decay-from-q.py",
-  "scriptHash": "fa8ff5600190",
-  "scriptCommitSha": "7692cdf8deeffe09236033935725458b43868f5d",
-  "commitSha": "7692cdf8deeffe09236033935725458b43868f5d",
+  "scriptHash": "a0e970eb56a0",
+  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
+  "commitSha": "865e61e283cc4883f3268e3b4df77fda717566ee",
   "engine": "python",
-  "computedAt": "2026-11-27T18:57:40.002239+00:00",
+  "computedAt": "2026-12-10T18:35:42.949601+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

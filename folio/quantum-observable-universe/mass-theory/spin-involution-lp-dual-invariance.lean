@@ -27,7 +27,7 @@ equivariant, not invariant.  The theorem below is generic and stands.
 ## Architecture
 
   FrobeniusSelfDualityForcesLPDualExtraction A R
-                               — library carrier (`QOU.BraidKnot`):
+                               — library carrier (`QOU.BraidsAndKnots`):
                                  the carrier `A` is a *parameter*
                                  (`[Ring A]`, multiplication is `*`),
                                  the trace is `F.τ`, cyclicity is
@@ -55,6 +55,8 @@ shape moved from field to parameter.
 
 
 namespace QOU.BraidKnot
+
+open QOU.BraidsAndKnots
 
 variable {A R : Type*} [Ring A] [CommRing R]
 
@@ -205,7 +207,7 @@ theorem net_constraint_transform {F : FrobeniusSelfDualityForcesLPDualExtraction
     Proof: Steps 1–4 establish that LP(β) and LP(σ(β)⋆) have
     feasible sets in σ-bijection and the same σ-invariant
     objective.  Their primal optima coincide; by strong duality
-    (qou:QOU.BraidKnot.FrobeniusSelfDualityForcesLPDualExtraction
+    (qou:QOU.BraidsAndKnots.FrobeniusSelfDualityForcesLPDualExtraction
     + standard LP regularity) the dual optima coincide.
 
     The full Lean encoding of an LP with both primal and dual

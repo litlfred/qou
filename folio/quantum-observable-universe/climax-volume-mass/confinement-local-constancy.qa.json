@@ -975,7 +975,7 @@
           "in_degree": 1,
           "cone_size": 3,
           "depth": 3,
-          "pagerank": 0.00009,
+          "pagerank": 9e-05,
           "edge_span_max": 3,
           "edge_span_mean": 2,
           "worst_target": ""
@@ -1160,6 +1160,24 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] Lean takes `hℓ : ∀ x ∉ B, ∀ᶠ y in nhds x, ℓ y = ℓ x`, i.e. local constancy is the hypothesis; the theorem only converts the filter statement to an explicit open set. Neither ℓ = confinement level nor 𝓑 = phase-boundary variety appears, and \"the level changes only at 𝓑 … exactly the categorical phase boundaries\" is not encoded. Given the finding above (𝓑 = Q), the statement is vacuous as written."
+      },
+      {
+        "field_hash": {
+          "md": "01db85c9b2d7",
+          "ts": "d6049a733de9",
+          "lean": "adaf5fceadb0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:30:15.000Z",
+        "reviewed_sha": "c98c400a17d1f4e480c305c266a164ff3bfc04dd",
+        "evidence": "confinement-local-constancy.lean: ConfinementLocalConstancy (u comp : ι → ℝ → ℝ) (Q open) (hu, hc continuous on Q) (q ∈ Q) (hB : q ∉ phaseBoundaryCont u Q) (hZ : q ∉ blockZeroSet comp Q) : ∃ U open, q ∈ U ∧ ∀ q' ∈ U, levelAt u comp q' = levelAt u comp q; proof follows Steps 1-3 (energy order, carriers, confinementLevel_congr); local constancy is derived, not assumed."
       }
     ],
     "proof-statement-integrity": [

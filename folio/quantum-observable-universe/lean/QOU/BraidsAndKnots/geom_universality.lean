@@ -63,7 +63,12 @@ def GeomUniversalityContext.IsNormalised
 /-- **Geom universality** ([`prop:geom-universality`]).
 
     Any additive + normalised functional on knot complements
-    coincides with the categorical `Geom`. -/
+    coincides with the categorical `Geom`.
+
+    Not derived here: this returns the class field
+    `GeomUniversalityContext.claim_universality` as it is, so the content
+    is carried by that hypothesis. A derivation is pending (§3b
+    placeholder). -/
 -- Ref: [leitner2026] quantum-observable-universe/braids-and-knots/geom-universality.md
 theorem geom_universality
     [ctx : GeomUniversalityContext] (G' : ctx.Knot → ℝ)

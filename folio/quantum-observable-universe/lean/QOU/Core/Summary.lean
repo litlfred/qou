@@ -52,13 +52,13 @@ namespace QOU.Mathlib.Summary
 
 universe u
 
-open QOU.Mathlib.SpectralSequence
+open SpectralSequence
 open QOU.Mathlib.HeckeAlgebra
 open QOU.Mathlib.WenzlBridgeConcrete
 open QOU.Mathlib.RSKBridge
 open QOU.Mathlib.ArchimedeanRealization
-open QOU.Mathlib.NonAbelianStokes
-open QOU.Mathlib.PermutationEnumeration
+open NonAbelianStokes
+open PermutationEnumeration
 open QOU.Mathlib.UpstreamSubstrateBridge
 
 /-! ### Master discharge

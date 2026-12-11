@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kazhdan-lusztig1994-tensor-iv",
+  "type": "article-journal",
+  "title": "Tensor structures arising from affine Lie algebras. IV",
+  "author": [
+    {
+      "family": "Kazhdan",
+      "given": "D."
+    },
+    {
+      "family": "Lusztig",
+      "given": "G."
+    }
+  ],
+  "container-title": "Journal of the American Mathematical Society",
+  "volume": "7",
+  "issue": "2",
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "DOI": "10.1090/S0894-0347-1994-1239507-1",
+  "note": "ACCESS: not open-licensed or not redistributable in public qou; PDF read for this ingest 2026-12-06 from an owner-supplied copy (qou-private uploads), not placed in library/ (light ingest, owner 2026-12-04). Vol. 7 no. 2, April 1994, 71 pp; DOI from the filename pattern. UNVERIFIED: page range. Ties the affine-algebra tensor category to representations of the quantum group at a root of unity."
+}

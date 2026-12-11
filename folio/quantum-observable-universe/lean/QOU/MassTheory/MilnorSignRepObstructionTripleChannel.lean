@@ -20,7 +20,7 @@ corpus's own measured cumulants constrain is
 
     tripleMutual(i,j,k) = w3 i j k + w3 i k j + w3 j k i
 
-(`QOU.Mass.CrossingModelPairLocality.tripleMutual`) — a sum over **all three** pairs
+(`CrossingModelPairLocality.tripleMutual`) — a sum over **all three** pairs
 of the triple, hence a **scalar**, invariant under relabelling the components.  That
 is the **trivial** representation, not `trivial ⊕ standard`, and no instance of the
 pair-channel theorem has it as a target.  So the obstruction had a hole exactly where

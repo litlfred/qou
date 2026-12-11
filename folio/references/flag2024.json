@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "flag2024",
+  "type": "article-journal",
+  "title": "FLAG Review 2024",
+  "author": [
+    {
+      "literal": "Flavour Lattice Averaging Group (FLAG)"
+    }
+  ],
+  "URL": "https://arxiv.org/abs/2411.04268",
+  "note": "arXiv:2411.04268; DOI 10.1103/nfzp-p5dn. Quark masses m_u, m_d (MS-bar, 2 GeV) and the statement that the QCD/QED separation is convention dependent. Verified from the arXiv page in issue #11257 (2026-12-04). Table 3 gives the nucleon isovector axial charge 1.263(10) for Nf = 2+1+1 and 1.265(20) for Nf = 2+1 (bean qou-j0m5).",
+  "DOI": "10.1103/nfzp-p5dn",
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  }
+}

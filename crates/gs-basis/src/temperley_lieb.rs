@@ -12,16 +12,29 @@
 //!   The basis of planar non-crossing matchings has Catalan dimension
 //!   $C_n = \frac{1}{n+1}\binom{2n}{n}$ ($C_6 = 132$, $C_8 = 1430$, $C_9 = 4862$, $C_{12} = 208012$).
 //! - **Hecke skein projections ([`SkeinConvention`]):**
-//!   - [`SkeinConvention::BalancedMinus`]: $\sigma_i \mapsto q\,\mathbf{1} - e_i$ with
+//!   - [`SkeinConvention::BalancedMinus`]: $\sigma_i \mapsto q\\,\mathbf{1} - e_i$ with
 //!     $\delta = q + q^{-1} = \[2\]_q$. Satisfies the balanced Hecke quadratic relation
-//!     $(q\,\mathbf{1} - e_i)^2 = (q - q^{-1})(q\,\mathbf{1} - e_i) + \mathbf{1}$ and the braid
+//!     $(q\\,\mathbf{1} - e_i)^2 = (q - q^{-1})(q\\,\mathbf{1} - e_i) + \mathbf{1}$ and the braid
 //!     relation $(q\,\mathbf{1} - e_i)(q\,\mathbf{1} - e_{i+1})(q\,\mathbf{1} - e_i)
 //!     = (q\,\mathbf{1} - e_{i+1})(q\,\mathbf{1} - e_i)(q\,\mathbf{1} - e_{i+1})$.
-//!   - [`SkeinConvention::BalancedPlus`]: $\sigma_i \mapsto e_i - q^{-1}\,\mathbf{1}$ with
+//!   - [`SkeinConvention::BalancedPlus`]: $\sigma_i \mapsto e_i - q^{-1}\\,\mathbf{1}$ with
 //!     $\delta = q + q^{-1}$ (dual sign choice, also satisfying $\sigma_i^2 = (q - q^{-1})\sigma_i + \mathbf{1}$).
-//!   - [`SkeinConvention::Iwahori`]: $T_i \mapsto v\,e_i - \mathbf{1}$ with $v\,\delta = v^2 + 1$,
+//!   - [`SkeinConvention::Iwahori`]: $T_i \mapsto v\\,e_i - \mathbf{1}$ with $v\\,\delta = v^2 + 1$,
 //!     satisfying $(T_i - v^2)(T_i + 1) = 0$.
 //!   - [`SkeinConvention::NativeTemperleyLieb`]: generator index $i$ maps directly to $e_i$.
+//!
+//! ## Source links
+//!
+//! The corpus definitions this module computes in (issue #11069). Every item below inherits
+//! them; an item adds its own where it differs.
+//!
+//! lean-ref: qou:QOU.MathlibExt.TemperleyLieb.TemperleyLiebAlgebra computes
+//!
+//! defined-in: rem:glossary-temperley-lieb-algebra
+//!
+//! cite: temperley-lieb1971
+//!
+//! cite: jones1983
 
 use std::collections::{BTreeMap, VecDeque};
 use std::sync::OnceLock;
@@ -321,7 +334,7 @@ impl<R: RingScalar> TemperleyLiebElement<R> {
         out
     }
 
-    /// Unnormalized diagram loop-closure trace $\sum_d c_d \,\delta^{\text{closure\_loops}(d)}$
+    /// Unnormalized diagram loop-closure trace $\sum_d c_d \\,\delta^{\text{closure\\_loops}(d)}$
     /// ($\operatorname{tr}_{\mathrm{loop}}(\mathbf{1}_n) = \delta^n$).
     pub fn loop_closure_trace(&self, delta: &R) -> R {
         let mut acc = R::zero();
@@ -334,21 +347,27 @@ impl<R: RingScalar> TemperleyLiebElement<R> {
 }
 
 /// Skein homomorphism mapping generator $i$ into $TL_n(\delta)$.
+///
+/// [`SkeinConvention::Iwahori`] is the Lean quotient map `heckeToTL`, $T_i \mapsto v\\,e_i - 1$.
+///
+/// lean-ref: qou:QOU.MathlibExt.HeckeToTemperleyLieb.heckeToTL computes
+///
+/// defined-in: rem:hecke-radical-is-temperley-lieb
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub enum SkeinConvention<R> {
     /// Native $TL_n(\delta)$ generators: generator `i` maps directly to $e_i$.
     NativeTemperleyLieb,
-    /// Balanced Hecke skein map $\sigma_i \mapsto q\,\mathbf{1} - e_i$ ($\delta = q + q^{-1}$).
+    /// Balanced Hecke skein map $\sigma_i \mapsto q\\,\mathbf{1} - e_i$ ($\delta = q + q^{-1}$).
     BalancedMinus {
         /// Quantum parameter $q$ satisfying $\sigma_i^2 = (q - q^{-1})\sigma_i + \mathbf{1}$.
         q: R,
     },
-    /// Dual balanced Hecke skein map $\sigma_i \mapsto e_i - q^{-1}\,\mathbf{1}$ ($\delta = q + q^{-1}$).
+    /// Dual balanced Hecke skein map $\sigma_i \mapsto e_i - q^{-1}\\,\mathbf{1}$ ($\delta = q + q^{-1}$).
     BalancedPlus {
         /// Inverse quantum parameter $q^{-1}$.
         q_inv: R,
     },
-    /// Iwahori normalisation $T_i \mapsto v\,e_i - \mathbf{1}$ ($v\,\delta = v^2 + 1$).
+    /// Iwahori normalisation $T_i \mapsto v\\,e_i - \mathbf{1}$ ($v\\,\delta = v^2 + 1$).
     Iwahori {
         /// Square-root parameter $v$ with $q = v^2$.
         v: R,
@@ -388,7 +407,7 @@ impl<R: RingScalar> TemperleyLiebBasis<R> {
     }
 
     /// Construct $TL_n(q + q^{-1})$ equipped with the balanced Hecke skein map
-    /// $\sigma_i \mapsto q\,\mathbf{1} - e_i$.
+    /// $\sigma_i \mapsto q\\,\mathbf{1} - e_i$.
     pub fn with_hecke_projection(num_strands: usize, q: R) -> Option<Self> {
         let q_inv = q.try_inv()?;
         let delta = q.add_val(&q_inv);

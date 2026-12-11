@@ -33,8 +33,9 @@ open YoungDiagram
 
 /-- **`#SYT(μ) > 0`** for every Young diagram, the empty one included. -/
 theorem numStandardYoungTableaux_pos (μ : YoungDiagram) :
-    0 < numStandardYoungTableaux μ :=
-  Nat.card_pos
+    0 < numStandardYoungTableaux μ := by
+  rw [numStandardYoungTableaux_eq_natCard]
+  exact Nat.card_pos
 
 /-- **`dim(p) > 0`** for every partition — the standard-tableau dimension of a
 partition's shape is positive. -/

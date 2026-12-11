@@ -3,6 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import BraidKnotOctonion.SecondMomentKernelVanishes
+import QOU.Transcendental.BraidKnotOctonion.YoungDiagramKernelPincerReal
 import HeckeTemperleyLieb.MixedCumulantTiltBounds
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Complex.ExponentialBounds
@@ -305,10 +306,10 @@ theorem tiltedMean_remainder_in_Icc (k : ℕ) (hk : 1 ≤ k) {m M : ℝ}
   exact ⟨
     half_mul_le_remainder_of_second_deriv_ge
       (tiltedMean k) (tiltedCov k) (tiltedCumulant3 k) m
-      (tiltedMean_zero k) (hasDerivAt_tiltedMean k hk) (hasDerivAt_tiltedCov k hk) hlo,
+      (tiltedMean_theta_zero k) (hasDerivAt_tiltedMean k hk) (hasDerivAt_tiltedCov k hk) hlo,
     remainder_le_half_mul_of_second_deriv_le
       (tiltedMean k) (tiltedCov k) (tiltedCumulant3 k) M
-      (tiltedMean_zero k) (hasDerivAt_tiltedMean k hk) (hasDerivAt_tiltedCov k hk) hhi⟩
+      (tiltedMean_theta_zero k) (hasDerivAt_tiltedMean k hk) (hasDerivAt_tiltedCov k hk) hhi⟩
 
 /-- **Mixed-Cumulant Reduction of `KernelPincerLegs k` (`qou-4wl1` Core Analytic Reduction).**
 If `covLnF k ≤ 0` and `|tiltedCumulant3 k θ| ≤ -2 * covLnF k` for all `θ ∈ [0, 1]`, then
@@ -322,7 +323,7 @@ theorem kernelPincerLegs_of_cumulant3_abs_bound (k : ℕ) (hk : 1 ≤ k)
     (fun θ hθ => by have h := (abs_le.mp (hcum θ hθ)).1; linarith)
     (fun θ hθ => (abs_le.mp (hcum θ hθ)).2)
   refine {
-    mean_zero := tiltedMean_zero k
+    mean_zero := tiltedMean_theta_zero k
     leg_A2 := hA2
     leg_A3 := abs_le.mpr ⟨by linarith [hsand.1], by linarith [hsand.2]⟩
   }
@@ -528,8 +529,8 @@ theorem covLnF_le_covLnUpperNum (Q k : ℕ) (hQ : 1 ≤ Q) :
           linarith
     exact hlist (partsOf k) fun l hl => ⟨hf_pos l hl, sytDim_pow_lt_two_pow Q k l hl⟩
   unfold covLnF lnDimOmegaMoment
-  rw [tiltedMean_zero k, mul_zero, sub_zero,
-    PlancherelNormalisation.tiltNorm_zero_eq_factorial k]
+  rw [tiltedMean_theta_zero k, mul_zero, sub_zero,
+    tiltNorm_theta_zero_eq_factorial k]
   have hdiv := div_le_div_of_nonneg_right hsum_le (le_of_lt hfac_pos)
   convert hdiv using 1
   field_simp [ne_of_gt hQ_pos, ne_of_gt hfac_pos]
@@ -646,7 +647,7 @@ theorem leg_A3_strict_of_le_fourteen (k : ℕ) (hk3 : 3 ≤ k) (hk14 : k ≤ 14)
 /-- **Unconditional `KernelPincerLegs k` Certification for `3 ≤ k ≤ 14` (`0 sorry`, `0` custom axioms).** -/
 theorem kernelPincerLegs_of_le_fourteen (k : ℕ) (hk3 : 3 ≤ k) (hk14 : k ≤ 14) :
     KernelPincerLegs k where
-  mean_zero := tiltedMean_zero k
+  mean_zero := tiltedMean_theta_zero k
   leg_A2 := le_of_lt (covLnF_neg_of_le_fourteen k hk3 hk14)
   leg_A3 := le_of_lt (leg_A3_strict_of_le_fourteen k hk3 hk14)
 

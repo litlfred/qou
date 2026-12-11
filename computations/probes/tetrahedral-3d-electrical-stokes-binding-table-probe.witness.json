@@ -1,0 +1,1059 @@
+{
+  "engine": "mpmath (85-dps quantum-6j + Cholesky Kirchhoff + FCC simplicial Stokes)",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-04T19:13:55.852912+00:00",
+  "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+  "assertions": [
+    {
+      "name": "k2_slot1_85dps_matches_10804_witness",
+      "computed": "9.65136154383663e-29",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-22",
+      "source": "85-dps quantum-6j K_2 B1_dimensionless vs whole-nucleus-weight-state.witness.json"
+    },
+    {
+      "name": "k2_bond_only_matches_k4_colour_tower_witness",
+      "computed": "1.41186314063136e-23",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-20",
+      "source": "this probe's m1(split) - m1(K_2) vs k4-colour-tower-slots-k2 2H B_k_split_union_dimless (k=1, Cell G)"
+    },
+    {
+      "name": "cholesky_kirchhoff_matches_cushion_dropOne_K3_K4",
+      "computed": "1.60861174670876e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-75",
+      "source": "Tr((I_A + beta_SM * L_{K_A})^{-1}) Cholesky identity vs Cushion.dropOne"
+    },
+    {
+      "name": "grouped_evaluator_matches_per_simplex_reference",
+      "computed": "6.81671050048885e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-75",
+      "source": "eval_nuclide_3d (integer-grouped) vs eval_nuclide_3d_reference on 214 nuclides, max relative deviation over every mpf field"
+    },
+    {
+      "name": "k4_alpha_simplex_exact_counts",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "alphaTetrahedron_simplicial_counts (E=6, F=4, T=1, beta_1=3)"
+    },
+    {
+      "name": "fcc_k5_exclusion_softens_coulomb_for_all_Z_ge_5",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "fccUnitCubeHinge_combinatorics + threeDimTetrahedralCluster_saturation (sum_{i<j} d_NN/r_{ij} < C(Z,2) for all Z >= 5)"
+    },
+    {
+      "name": "cohort_count_matches_scorecard_table_3_2b",
+      "computed": 2542,
+      "expected": 2542,
+      "passed": true,
+      "tolerance": 0,
+      "source": "ACCURACY.md Table 3.2b measured AME2020 cohort (A >= 2)"
+    },
+    {
+      "name": "all_2542_nuclides_bound_positive_in_3d_network",
+      "computed": 2542,
+      "expected": 2542,
+      "passed": true,
+      "tolerance": 0,
+      "source": "B_3D(Z, N) > 0 across 2,542 / 2,542 measured nuclides"
+    },
+    {
+      "name": "three_dim_network_strictly_improves_global_mean_and_median_over_1d_chain",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "3D tetrahedral electrical-Stokes network vs legacy 1D p..p n..n chain proxy"
+    },
+    {
+      "name": "derived_borromean_belt_magic_closures_exact",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "beltFolding_magic_closures_and_alpha_kink (B_3 threshold N(N+1) > 3! = 6, zero hardcoded magic numbers)"
+    },
+    {
+      "name": "belt_folding_strictly_increases_212po_qalpha_and_82_126_kink",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "beltFolding_magic_closures_and_alpha_kink (locked 82/126 hoop vs loose 2p+2n alpha corner in 212Po)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 23405,
+  "computation": "tetrahedral-3d-electrical-stokes-binding-table-probe",
+  "scriptFile": "tetrahedral_3d_electrical_stokes_binding_table_probe.py",
+  "scriptHash": "9cbf26ac8398",
+  "scriptCommitSha": "7c4d12169a2858dc90d6d673cd5ff85f914566b7",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/tetrahedral_3d_electrical_stokes_binding_table_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/tetrahedral_3d_electrical_stokes_binding_table_probe.py"
+  },
+  "description": "Zero-fit 85-dps 3D FCC q-tetrahedral electrical-Stokes + Turaev-Viro hinge simplicial binding benchmark across all 2,542 Table-3.2b and 2,548 measured AME2020 nuclides (A = 2..270), 10 representative nuclides (2H..238U), 1,009 composite Q_beta^- transitions, 1,051 derived Q_alpha emitters, and 12 light-ion fusion reactions, anchored strictly at (m_e, q_0) with free_parameters = 0 and benchmarked head-to-head against the legacy 1D p..p n..n chain proxy. Lean companion: QOU.Nuclear.ThreeDimTetrahedralVsOneDimChainSaturation (Refs: qou-clkh, qou-ijm3).",
+  "parameters": {
+    "free_parameters": 0,
+    "work_dps": 85,
+    "output_dps": 60,
+    "q0_anchor": "proton",
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281",
+    "ln_q0": "0.104340720319519512315906279973072397053744280828984303250862"
+  },
+  "data": {
+    "derived_scales_from_me_q0": {
+      "free_parameters": 0,
+      "hbar_q0": "0.0990817160442585078391771175189060639852583733894458193088818",
+      "M1_linear_q_inv": "1954.26245611805351186737303875339816905444150327223906972841",
+      "q0_times_M1_linear": "2169.18947136614956422672873263406740402916725361812961138761",
+      "B1_K2_markov_dimless": "0.00205536821947190182829902990348638456163367255767551879495955",
+      "B1_K2_markov_bond_only_dimless": "0.00206029978340080070671411863140631357851345207981614398583087",
+      "B1_K2_split_union_zero_point_markov": "-0.00000493156392889887841508872791992901687977952214062519087131981",
+      "w_like_over_w_pn_slot1": "1.15231061899391931260563276818813595907549598850854122729732",
+      "w_like_over_w_pn_slot1_old_zero_point": "0.788097438897085114143556664289103340938011610167268180978375",
+      "b_pair_me_q0_MeV": "2.28374659602771509669686317559534763285746872655755676127661",
+      "b_pair_me_q0_MeV_old_zero_point": "2.2782801865146656369504443469159049550563461968069694381888",
+      "zero_point_convention": "level-consistent (PR #10984): B measured against the same 3A strands with no bond letters (split union), not against A x (3-strand nucleon)",
+      "A3_A4_strong_source": "graph weights (edge + face rho_Q1 + tetrahedron rho_Q1^2 + hinge) for every A; the full 9/12-strand word values are recorded under fullword_a34_diagnostic and are not scored (owner ruling 2026-12-03, PR #10984)",
+      "fullword_bond_ratio_over_K2": {
+        "A3_K3_over": "3.1569683068181121162103225030835574353546380249071848368459",
+        "A3_K3_under": "3.16094554853974476597081267797292786837862370773531408694339",
+        "A4_K4_DD_over": "6.6339511798826622891945089970498730185144627950650719102498",
+        "A4_K4_DD_under": "6.63559612046636070559703800911364582739486203778658218463062",
+        "A4_K4_3H_plus_p_over": "6.62795329191956368740929361857370890453947944963720544086243"
+      },
+      "rho_Q1_kenyon_qtet": "1.22037171406009364703520619224137873302734981478548120830946",
+      "eta_TV_hinge_gluing": "0.106210113466018220282519757304899740648549722277037156976387",
+      "alpha_em_inv_form_B": "137.035999126950912420172700496420006739955675505718045793752",
+      "f_s_jackson_qhankel": "0.520010556157704484921780341771192620872597211080786303317098",
+      "D_beta_gap_dimless": "22.9481970134929305740915099748458716978183333861938266985573",
+      "D_casimir_h2C_dimless": "53.1933393575578256835297183357305633869352874657987273915704",
+      "e_coul_nn_beta_MeV": "0.155152121095390857569982304704791591514614884609919728684993",
+      "e_coul_nn_casimir_MeV": "0.0669343471374384368664836747876529146557336705688814629505583",
+      "tait_cushion_R0": "1.55894956747388174223624653152103014862094769994845999929384",
+      "tait_cushion_alpha_SM": "1.95498793106138251086178261198512585152215833475981059037955",
+      "tait_cushion_beta_SM": "1.89549937516557260415250134581083319971112308726758213338817",
+      "tait_cushion_D_inf": "1.03138410736253266151789949430179344176700398912744341365284",
+      "legacy_1d_alpha_qclt_MeV": "3.74445965994161032476174167347547221524495243068204040828447",
+      "legacy_1d_f_like_ruled": "0.508157887748645593880406757381061776096429643913552482033439"
+    },
+    "fullword_a34_diagnostic": {
+      "status": "DIAGNOSTIC, NOT SCORED (owner ruling 2026-12-03, PR #10984)",
+      "source": "k4-colour-tower-slots-k2.witness.json, Cell G, k = 1, Markov arm, bond-only (split union)",
+      "why_not_scored": "Q_alpha and fusion Q-values subtract B(4He) from graph-weight nuclei; scoring the full-word 4He mixes levels across the A = 4/5 seam (0 of 1051 alpha decays exothermic vs 233)",
+      "nuclides": {
+        "3H": {
+          "fullword_strong_over_b_pair": "3.1569683068181121162103225030835574353546380249071848368459",
+          "fullword_B_beta_MeV": "7.20971562446324281843407682786194340620407413673528634947283",
+          "fullword_rel_err_vs_AME": "-0.1499777341427700398608873875250688755992422764490278191932",
+          "graph_B_beta_MeV": "9.98609839362262969440490859730846584709854857912329693680885",
+          "graph_rel_err_vs_AME": "0.177356559642712199852775122951959851039399953882798662010866",
+          "graph_strong_over_b_pair": "4.37268233305401295964083896042951469210284580329402243560678"
+        },
+        "3He": {
+          "fullword_strong_over_b_pair": "3.1569683068181121162103225030835574353546380249071848368459",
+          "fullword_B_beta_MeV": "7.05456350336785196086409452315715181468945925212536662078783",
+          "fullword_rel_err_vs_AME": "-0.0859645328553576646485102617775112125611865405087820104093671",
+          "graph_B_beta_MeV": "9.83094627252723883683492629260367425558393369451337720812386",
+          "graph_rel_err_vs_AME": "0.273761808848056133085709664560810391668638241303607999875784",
+          "graph_strong_over_b_pair": "4.37268233305401295964083896042951469210284580329402243560678"
+        },
+        "4He": {
+          "fullword_strong_over_b_pair": "6.6339511798826622891945089970498730185144627950650719102498",
+          "fullword_B_beta_MeV": "14.9951113041756834232282627392373708380121438821213998193484",
+          "fullword_rel_err_vs_AME": "-0.470056184152957542240528614052259443199599954156881663270467",
+          "graph_B_beta_MeV": "28.7922842287277667698162269767118512540151568393188244338646",
+          "graph_rel_err_vs_AME": "0.0175511646169402547655582354103804706835616203605406471722888",
+          "graph_strong_over_b_pair": "12.6754152147061841834214327500938285285346364215775302951594"
+        }
+      }
+    },
+    "ame2020_band_comparison_2542": {
+      "A_2_to_16": {
+        "count": 65,
+        "bound_1d": 65,
+        "bound_3d_beta": 65,
+        "bound_3d_cas": 65,
+        "mean_abs_rel_err_1d": "0.170215122745880438708846958858110360161165008326963394286246",
+        "median_abs_rel_err_1d": "0.150036865895665995989302369169861814793951646240303461576795",
+        "mean_abs_rel_err_3d_beta": "0.222339529058152329621287512580097102722771514551343548483112",
+        "median_abs_rel_err_3d_beta": "0.148746340067135996131115718000211359912817627360025531073558",
+        "mean_abs_rel_err_3d_cas": "0.230529241212978170467441048744289165160971182142966212533485",
+        "median_abs_rel_err_3d_cas": "0.154901992151349967223861039475692579432349636635138503676763",
+        "mean_abs_rel_err_3d_belt": "0.222339529058152329621287512580097102722771514551343548483112",
+        "median_abs_rel_err_3d_belt": "0.148746340067135996131115718000211359912817627360025531073558",
+        "within_10pct_3d_belt": 29,
+        "mean_B_over_A_exp_MeV": "5.50963075076923072057361441976826592211207595822980438365054",
+        "mean_B_over_A_1d_MeV": "5.35443629554200073430842661611892381123150353919584688815458",
+        "mean_B_over_A_3d_beta_MeV": "6.37784747813661215079979755160372926326986072330015224676552",
+        "mean_B_over_A_3d_cas_MeV": "6.45186212527320371636793704747018648695615989814299073377644",
+        "within_5pct_3d_beta": 17,
+        "within_10pct_3d_beta": 29,
+        "within_15pct_3d_beta": 33,
+        "within_5pct_3d_cas": 20,
+        "within_10pct_3d_cas": 29,
+        "within_15pct_3d_cas": 31,
+        "within_10pct_1d": 21
+      },
+      "A_17_to_56": {
+        "count": 327,
+        "bound_1d": 327,
+        "bound_3d_beta": 327,
+        "bound_3d_cas": 327,
+        "mean_abs_rel_err_1d": "0.223990614447712153297683817504948193349541182636859865691733",
+        "median_abs_rel_err_1d": "0.232293799756865695812628595207606881261221417037090074599449",
+        "mean_abs_rel_err_3d_beta": "0.0633623421106965555930094502702149812826512650206802672070749",
+        "median_abs_rel_err_3d_beta": "0.0580160803156507088157154719814645517583332972827172352960456",
+        "mean_abs_rel_err_3d_cas": "0.04689012158137103084115825854319133686141176944897705059148",
+        "median_abs_rel_err_3d_cas": "0.0379561979277022720719840367916213800718779304184290214478877",
+        "mean_abs_rel_err_3d_belt": "0.0614811367215767866917416079689607251238964015207672978422353",
+        "median_abs_rel_err_3d_belt": "0.055418783044271079489198606891768246636812744147329948754607",
+        "within_10pct_3d_belt": 298,
+        "mean_B_over_A_exp_MeV": "8.02605177981651378147741346264778320447365377408758446689483",
+        "mean_B_over_A_1d_MeV": "6.2473300772558934212383809205998714754481321846392283504905",
+        "mean_B_over_A_3d_beta_MeV": "7.71004192153136007839808933048376202330559594191710240092758",
+        "mean_B_over_A_3d_cas_MeV": "7.8951671960526899858979490571909627437862154117596915908647",
+        "within_5pct_3d_beta": 127,
+        "within_10pct_3d_beta": 298,
+        "within_15pct_3d_beta": 319,
+        "within_5pct_3d_cas": 222,
+        "within_10pct_3d_cas": 309,
+        "within_15pct_3d_cas": 318,
+        "within_10pct_1d": 21
+      },
+      "A_57_to_150": {
+        "count": 1083,
+        "bound_1d": 1083,
+        "bound_3d_beta": 1083,
+        "bound_3d_cas": 1083,
+        "mean_abs_rel_err_1d": "0.295682615368611095656150453745680646729910673096537487840224",
+        "median_abs_rel_err_1d": "0.299341985765562123237470958401860392323966258854453824052043",
+        "mean_abs_rel_err_3d_beta": "0.024445910101231124767048915841067625569731109553498151606608",
+        "median_abs_rel_err_3d_beta": "0.0205239207034864169830713271728592884193801095925386903326146",
+        "mean_abs_rel_err_3d_cas": "0.0344274578026646444593003611923251564907013292805969368760289",
+        "median_abs_rel_err_3d_cas": "0.0304356903723875964351624576051090250481975669238185064402814",
+        "mean_abs_rel_err_3d_belt": "0.0220465288734961214993475600960954475123025395661718141464608",
+        "median_abs_rel_err_3d_belt": "0.0196105327995536700571431421676345003358050358910389225386137",
+        "within_10pct_3d_belt": 1083,
+        "mean_B_over_A_exp_MeV": "8.44610226048014772097426646405331070952492458801105935229404",
+        "mean_B_over_A_1d_MeV": "5.95004032334850234151887137933767958651849120309508352852482",
+        "mean_B_over_A_3d_beta_MeV": "8.29130744941773456631289290196621058367041580244533977309896",
+        "mean_B_over_A_3d_cas_MeV": "8.66234285379491101955209941105756151903416614442517069352443",
+        "within_5pct_3d_beta": 975,
+        "within_10pct_3d_beta": 1083,
+        "within_15pct_3d_beta": 1083,
+        "within_5pct_3d_cas": 845,
+        "within_10pct_3d_cas": 1068,
+        "within_15pct_3d_cas": 1083,
+        "within_10pct_1d": 0
+      },
+      "A_ge_151": {
+        "count": 1067,
+        "bound_1d": 1067,
+        "bound_3d_beta": 1067,
+        "bound_3d_cas": 1067,
+        "mean_abs_rel_err_1d": "0.34432207601901889344278219173597902016406218736068639570517",
+        "median_abs_rel_err_1d": "0.34630266596753349929180451243042061123106662250147303378265",
+        "mean_abs_rel_err_3d_beta": "0.0489875151732294073351380850966692528523631542586657684703082",
+        "median_abs_rel_err_3d_beta": "0.0478280408881201355514188546934960345223647625714982896035994",
+        "mean_abs_rel_err_3d_cas": "0.117639452749486032329912888601099363896339278245905077320898",
+        "median_abs_rel_err_3d_cas": "0.11833157705809620809982250324479694648943879086552509629564",
+        "mean_abs_rel_err_3d_belt": "0.0509368333503229103942291447845929122819202097961934898282376",
+        "median_abs_rel_err_3d_belt": "0.0516424633709446495667757976300682861435260911230233032419317",
+        "within_10pct_3d_belt": 1040,
+        "mean_B_over_A_exp_MeV": "7.84375911171508903906292440805749507303226795143989923636282",
+        "mean_B_over_A_1d_MeV": "5.14424140435821099734526136064430430410414376931200318498419",
+        "mean_B_over_A_3d_beta_MeV": "8.21627018616729897605115593987526221487091784921037511349861",
+        "mean_B_over_A_3d_cas_MeV": "8.75951085000203740298433302122912804059108648650239517001294",
+        "within_5pct_3d_beta": 566,
+        "within_10pct_3d_beta": 1042,
+        "within_15pct_3d_beta": 1067,
+        "within_5pct_3d_cas": 65,
+        "within_10pct_3d_cas": 303,
+        "within_15pct_3d_cas": 869,
+        "within_10pct_1d": 0
+      },
+      "All_measured_A_ge_2": {
+        "count": 2542,
+        "bound_1d": 2542,
+        "bound_3d_beta": 2542,
+        "bound_3d_cas": 2542,
+        "mean_abs_rel_err_1d": "0.303668308992676270080046105680077493138994219174236144869466",
+        "median_abs_rel_err_1d": "0.317759599534233395014395186935994082903578574712396601943737",
+        "mean_abs_rel_err_3d_beta": "0.0448135934651639499817482656215928174043656134335305472761177",
+        "median_abs_rel_err_3d_beta": "0.0360572620807486482380711159206256448434954467913776950187541",
+        "mean_abs_rel_err_3d_cas": "0.0759731326986385974078999850592696808206012293266622736019778",
+        "median_abs_rel_err_3d_cas": "0.0574119181530806475358210367754751229607953100104360044236928",
+        "mean_abs_rel_err_3d_belt": "0.0443675818456043885318721869365808323576423233461175316338158",
+        "median_abs_rel_err_3d_belt": "0.0354271588176674226004387985380542475935315928260418356624657",
+        "within_10pct_3d_belt": 2450,
+        "mean_B_over_A_exp_MeV": "8.06414817116443744684330057574266134309248345964355907527359",
+        "mean_B_over_A_1d_MeV": "5.63482082734443208753238783112276463606618187617334405118448",
+        "mean_B_over_A_3d_beta_MeV": "8.13610938268274944067726532360296751735476021997528544512678",
+        "mean_B_over_A_3d_cas_MeV": "8.54791742677578694339565391251527367556842409462440167403579",
+        "within_5pct_3d_beta": 1685,
+        "within_10pct_3d_beta": 2452,
+        "within_15pct_3d_beta": 2502,
+        "within_5pct_3d_cas": 1152,
+        "within_10pct_3d_cas": 1709,
+        "within_15pct_3d_cas": 2301,
+        "within_10pct_1d": 42
+      }
+    },
+    "ame2020_all_measured_2548": {
+      "count": 2548,
+      "mean_abs_rel_err_1d": "0.304128297904798179488378863639545357714247483000792846894437",
+      "median_abs_rel_err_1d": "0.317794036753514878250133099813703475006860319246846112523423",
+      "mean_abs_rel_err_3d_beta": "0.050401496696196917622631354700737400032518557377720503421022",
+      "median_abs_rel_err_3d_beta": "0.0361240249746549827109841028831864494775788870410318057075956",
+      "within_10pct_3d_beta": 2453,
+      "within_15pct_3d_beta": 2503,
+      "mean_abs_rel_err_3d_cas": "0.0815158775195633247992540440411013160374550114262118297183458",
+      "median_abs_rel_err_3d_cas": "0.0575948995712683180004528809487617822883664928891093496329624",
+      "within_10pct_3d_cas": 1710,
+      "within_15pct_3d_cas": 2302
+    },
+    "representative_benchmarks_10": [
+      {
+        "nuclide": "2H",
+        "Z": 1,
+        "N": 1,
+        "A": 2,
+        "simplicial_counts": {
+          "E_edges": 1,
+          "F_two_facets": 0,
+          "T_tetrahedra": 0,
+          "H_hinges": 0,
+          "beta_1_cycles": 0,
+          "n_pn_edges": 1,
+          "n_active_faces": 0,
+          "n_alpha_2p2n_tets": 0,
+          "n_active_hinges": 0
+        },
+        "kirchhoff_1skeleton_ratio_over_K2": "1.0",
+        "legacy_1d_chain": {
+          "note": "mass-table Q-CLT 1D chain",
+          "edges_1d": 1,
+          "n_pn_1d": 1,
+          "B_pred_MeV": "2.27828",
+          "pred_over_meas": "1.02414574131351991233167167603283732351952484039360123335507",
+          "rel_err": "0.0241457413135199123316716760328373235195248403936012333550694"
+        },
+        "zero_fit_3d_tetrahedral_beta_coulomb": {
+          "e_sum_MeV": "2.28374659602771509669686317559534763285746872655755676127661",
+          "f_sum_MeV": "0.0",
+          "t_sum_MeV": "0.0",
+          "h_sum_MeV": "0.0",
+          "coulomb_3d_MeV": "0.0",
+          "B_pred_MeV": "2.28374659602771509669686317559534763285746872655755676127661",
+          "B_pred_over_A_MeV": "1.1418732980138575483484315877976738164287343632787783806383",
+          "B_over_B2H_unit_free": "1.0",
+          "pred_over_meas": "1.02660311751015325895757257104569314811016580516127448186375",
+          "rel_err": "0.0266031175101532589575725710456931481101658051612744818637475",
+          "verdict_bucket": "within_5pct"
+        },
+        "zero_fit_3d_tetrahedral_casimir_coulomb": {
+          "coulomb_3d_MeV": "0.0",
+          "B_pred_MeV": "2.28374659602771509669686317559534763285746872655755676127661",
+          "pred_over_meas": "1.02660311751015325895757257104569314811016580516127448186375",
+          "rel_err": "0.0266031175101532589575725710456931481101658051612744818637475"
+        },
+        "COMPARISON_AME2020": {
+          "B_exp_MeV": "2.2245662",
+          "B_exp_over_A_MeV": "1.1122831",
+          "B_exp_over_B2H_unit_free": "1.0"
+        }
+      },
+      {
+        "nuclide": "3H",
+        "Z": 1,
+        "N": 2,
+        "A": 3,
+        "simplicial_counts": {
+          "E_edges": 3,
+          "F_two_facets": 1,
+          "T_tetrahedra": 0,
+          "H_hinges": 0,
+          "beta_1_cycles": 1,
+          "n_pn_edges": 2,
+          "n_active_faces": 1,
+          "n_alpha_2p2n_tets": 0,
+          "n_active_hinges": 0
+        },
+        "kirchhoff_1skeleton_ratio_over_K2": "2.16457917210599718681540049936835331408685130178987737839517",
+        "legacy_1d_chain": {
+          "note": "mass-table Q-CLT 1D chain",
+          "edges_1d": 2,
+          "n_pn_1d": 1,
+          "B_pred_MeV": "9.132416",
+          "pred_over_meas": "1.07670778507976883481355045998393594979327609875842100521114",
+          "rel_err": "0.0767077850797688348135504599839359497932760987584210052111368"
+        },
+        "zero_fit_3d_tetrahedral_beta_coulomb": {
+          "e_sum_MeV": "7.19907864574938276848573881035587028936060983599989972150134",
+          "f_sum_MeV": "2.78701974787324692591916978695259555773793874312339721530751",
+          "t_sum_MeV": "0.0",
+          "h_sum_MeV": "0.0",
+          "coulomb_3d_MeV": "0.0",
+          "B_pred_MeV": "9.98609839362262969440490859730846584709854857912329693680885",
+          "B_pred_over_A_MeV": "3.32869946454087656480163619910282194903284952637443231226962",
+          "B_over_B2H_unit_free": "4.37268233305401295964083896042951469210284580329402243560678",
+          "pred_over_meas": "1.17735655964271219985277512295195985103939995388279866201087",
+          "rel_err": "0.177356559642712199852775122951959851039399953882798662010866",
+          "verdict_bucket": "gt_15pct"
+        },
+        "zero_fit_3d_tetrahedral_casimir_coulomb": {
+          "coulomb_3d_MeV": "0.0",
+          "B_pred_MeV": "9.98609839362262969440490859730846584709854857912329693680885",
+          "pred_over_meas": "1.17735655964271219985277512295195985103939995388279866201087",
+          "rel_err": "0.177356559642712199852775122951959851039399953882798662010866"
+        },
+        "COMPARISON_AME2020": {
+          "B_exp_MeV": "8.4817962",
+          "B_exp_over_A_MeV": "2.8272654",
+          "B_exp_over_B2H_unit_free": "3.8127866008213196802145065406459920140834649020559603935365"
+        }
+      },
+      {
+        "nuclide": "4He",
+        "Z": 2,
+        "N": 2,
+        "A": 4,
+        "simplicial_counts": {
+          "E_edges": 6,
+          "F_two_facets": 4,
+          "T_tetrahedra": 1,
+          "H_hinges": 0,
+          "beta_1_cycles": 3,
+          "n_pn_edges": 4,
+          "n_active_faces": 4,
+          "n_alpha_2p2n_tets": 1,
+          "n_active_hinges": 0
+        },
+        "kirchhoff_1skeleton_ratio_over_K2": "3.3681354865205680529865732450624630342080007205267872860955",
+        "legacy_1d_chain": {
+          "note": "extrapolated 3-edge 1D chain (omitted in mass-table)",
+          "edges_1d": 3,
+          "n_pn_1d": 1,
+          "B_pred_MeV": "6.83484",
+          "pred_over_meas": "0.241550803914030300276695413216408745391307750406295489304396",
+          "rel_err": "-0.758449196085969699723304586783591254608692249593704510695604"
+        },
+        "zero_fit_3d_tetrahedral_beta_coulomb": {
+          "e_sum_MeV": "14.3981572914987655369714776207117405787212196719997994430027",
+          "f_sum_MeV": "11.1480789914929877036766791478103822309517549724935888612301",
+          "t_sum_MeV": "3.40120006683140438673805251289452003585679707943535585831687",
+          "h_sum_MeV": "0.0",
+          "coulomb_3d_MeV": "0.155152121095390857569982304704791591514614884609919728684993",
+          "B_pred_MeV": "28.7922842287277667698162269767118512540151568393188244338646",
+          "B_pred_over_A_MeV": "7.19807105718194169245405674417796281350378920982970610846615",
+          "B_over_B2H_unit_free": "12.6074776767300978198818116243799075859568314899075748750413",
+          "pred_over_meas": "1.01755116461694025476555823541038047068356162036054064717229",
+          "rel_err": "0.0175511646169402547655582354103804706835616203605406471722888",
+          "verdict_bucket": "within_5pct"
+        },
+        "zero_fit_3d_tetrahedral_casimir_coulomb": {
+          "coulomb_3d_MeV": "0.0669343471374384368664836747876529146557336705688814629505583",
+          "B_pred_MeV": "28.880502002685719190519725606628989930874038053359862699599",
+          "pred_over_meas": "1.02066887830431985895194047857416442496409054037059272730081",
+          "rel_err": "0.0206688783043198589519404785741644249640905403705927273008118"
+        },
+        "COMPARISON_AME2020": {
+          "B_exp_MeV": "28.2956624",
+          "B_exp_over_A_MeV": "7.0739156",
+          "B_exp_over_B2H_unit_free": "12.7196315398480836398575146920779431063908100374805658739218"
+        }
+      },
+      {
+        "nuclide": "12C",
+        "Z": 6,
+        "N": 6,
+        "A": 12,
+        "simplicial_counts": {
+          "E_edges": 32,
+          "F_two_facets": 27,
+          "T_tetrahedra": 4,
+          "H_hinges": 3,
+          "beta_1_cycles": 21,
+          "n_pn_edges": 22,
+          "n_active_faces": 27,
+          "n_alpha_2p2n_tets": 4,
+          "n_active_hinges": 3
+        },
+        "kirchhoff_1skeleton_ratio_over_K2": "12.598645347811756307601831797268725372606382812653164053986",
+        "legacy_1d_chain": {
+          "note": "mass-table Q-CLT 1D chain",
+          "edges_1d": 11,
+          "n_pn_1d": 1,
+          "B_pred_MeV": "75.34467",
+          "pred_over_meas": "0.817526599694490127178074225321226373784681085301440808809772",
+          "rel_err": "-0.182473400305509872821925774678773626215318914698559191190228"
+        },
+        "zero_fit_3d_tetrahedral_beta_coulomb": {
+          "e_sum_MeV": "42.2577424998786407041550780209265382890701326293937505462111",
+          "f_sum_MeV": "39.4955119293298768637586262094586435566728678615463614573139",
+          "t_sum_MeV": "6.65808336093507719741954312826611872795865391683494784408951",
+          "h_sum_MeV": "0.431489314927276076843611842293189425194807230505899553970108",
+          "coulomb_3d_MeV": "1.70786668890426481038635376544455393505803063475553642602868",
+          "B_pred_MeV": "87.1349604161666060317905054354999360638384310035254229755559",
+          "B_pred_over_A_MeV": "7.26124670134721716931587545295832800531986925029378524796299",
+          "B_over_B2H_unit_free": "38.1543909327447787458812984348987780457999331931278226763784",
+          "pred_over_meas": "0.945457029721447844786135335649582431731802191627197390002656",
+          "rel_err": "-0.0545429702785521552138646643504175682681978083728026099973438",
+          "verdict_bucket": "within_10pct"
+        },
+        "zero_fit_3d_tetrahedral_casimir_coulomb": {
+          "coulomb_3d_MeV": "0.736792645904610974370963123478313164427497850464822277562848",
+          "B_pred_MeV": "88.1060344591662598678058960774661768344689637878161371240218",
+          "pred_over_meas": "0.955993659059994129405301128460808069013754460949169901523531",
+          "rel_err": "-0.0440063409400058705946988715391919309862455390508300984764689"
+        },
+        "COMPARISON_AME2020": {
+          "B_exp_MeV": "92.1617352",
+          "B_exp_over_A_MeV": "7.6801446",
+          "B_exp_over_B2H_unit_free": "41.42908185874621308190333917686962968330634530004096978548"
+        }
+      },
+      {
+        "nuclide": "16O",
+        "Z": 8,
+        "N": 8,
+        "A": 16,
+        "simplicial_counts": {
+          "E_edges": 48,
+          "F_two_facets": 44,
+          "T_tetrahedra": 7,
+          "H_hinges": 6,
+          "beta_1_cycles": 33,
+          "n_pn_edges": 32,
+          "n_active_faces": 44,
+          "n_alpha_2p2n_tets": 7,
+          "n_active_hinges": 6
+        },
+        "kirchhoff_1skeleton_ratio_over_K2": "17.3108062942538126868595175999985853771686807585535693441658",
+        "legacy_1d_chain": {
+          "note": "mass-table Q-CLT 1D chain",
+          "edges_1d": 15,
+          "n_pn_1d": 1,
+          "B_pred_MeV": "102.737764",
+          "pred_over_meas": "0.805033029984476832547680055252325942585844560306808479097684",
+          "rel_err": "-0.194966970015523167452319944747674057414155439693191520902316"
+        },
+        "zero_fit_3d_tetrahedral_beta_coulomb": {
+          "e_sum_MeV": "56.4722756521510955032640820634462081602426078646055798311542",
+          "f_sum_MeV": "56.9580798004589924973330746474087082911818914760800590149036",
+          "t_sum_MeV": "10.2601108210246856760536579740406334272102006111024653627451",
+          "h_sum_MeV": "0.722483690037584427667405177257873827990879086377716461855808",
+          "coulomb_3d_MeV": "3.04116302282908422854467551616755741159867167736691466599581",
+          "B_pred_MeV": "121.371786940843273875773544345985866295026907360798906004663",
+          "B_pred_over_A_MeV": "7.58573668380270461723584652162411664343918171004993162529142",
+          "B_over_B2H_unit_free": "53.1459081983762833777259113431995110368178433087299076737689",
+          "pred_over_meas": "0.951045590165047946251427184793308358819863870894669289094123",
+          "rel_err": "-0.0489544098349520537485728152066916411801361291053307109058772",
+          "verdict_bucket": "within_5pct"
+        },
+        "zero_fit_3d_tetrahedral_casimir_coulomb": {
+          "coulomb_3d_MeV": "1.31199148316142932300702880847050941884309704565890319926777",
+          "B_pred_MeV": "123.100958480510928781311191053682914287782481992506917471391",
+          "pred_over_meas": "0.964595040238163954521134987673738232751326360294612499780839",
+          "rel_err": "-0.035404959761836045478865012326261767248673639705387500219161"
+        },
+        "COMPARISON_AME2020": {
+          "B_exp_MeV": "127.6193152",
+          "B_exp_over_A_MeV": "7.9762072",
+          "B_exp_over_B2H_unit_free": "57.3681804569358286572905764728422107645077049179296170192643"
+        }
+      },
+      {
+        "nuclide": "40Ca",
+        "Z": 20,
+        "N": 20,
+        "A": 40,
+        "simplicial_counts": {
+          "E_edges": 150,
+          "F_two_facets": 156,
+          "T_tetrahedra": 29,
+          "H_hinges": 48,
+          "beta_1_cycles": 111,
+          "n_pn_edges": 100,
+          "n_active_faces": 156,
+          "n_alpha_2p2n_tets": 29,
+          "n_active_hinges": 48
+        },
+        "kirchhoff_1skeleton_ratio_over_K2": "45.4033503768388729525200026778888556403451919294012312141718",
+        "legacy_1d_chain": {
+          "note": "mass-table Q-CLT 1D chain",
+          "edges_1d": 39,
+          "n_pn_1d": 1,
+          "B_pred_MeV": "258.776254",
+          "pred_over_meas": "0.756540276906987969999337878807404428091592012755574161163666",
+          "rel_err": "-0.243459723093012030000662121192595571908407987244425838836334"
+        },
+        "zero_fit_3d_tetrahedral_beta_coulomb": {
+          "e_sum_MeV": "141.758203010120492610791929639514204628448086564701646367006",
+          "f_sum_MeV": "162.449982808788958236382621723313616072201981815561705820128",
+          "t_sum_MeV": "34.4449872968832378745655478089007856048940233965917968247862",
+          "h_sum_MeV": "5.18603317426490088583741915481455808098166740942746433207139",
+          "coulomb_3d_MeV": "16.325231931136076022985362302197059016619405197340398281346",
+          "B_pred_MeV": "327.513974358921513584592156024346105369906353988942215062645",
+          "B_pred_over_A_MeV": "8.18784935897303783961480390060865263424765884972355537656613",
+          "B_over_B2H_unit_free": "143.410821029176421293455971745708334944197611535174037814723",
+          "pred_over_meas": "0.957497100380804800195610375124358525861382466685089825541489",
+          "rel_err": "-0.0425028996191951998043896248756414741386175333149101744585108",
+          "verdict_bucket": "within_5pct"
+        },
+        "zero_fit_3d_tetrahedral_casimir_coulomb": {
+          "coulomb_3d_MeV": "7.04288625552227942250895433830918050853120061766604360774901",
+          "B_pred_MeV": "336.796320034535310185068563988233983877994558568616569736242",
+          "pred_over_meas": "0.984634321278110331215042217032691081656694110067768401491167",
+          "rel_err": "-0.0153656787218896687849577829673089183433058899322315985088334"
+        },
+        "COMPARISON_AME2020": {
+          "B_exp_MeV": "342.052184",
+          "B_exp_over_A_MeV": "8.5513046",
+          "B_exp_over_B2H_unit_free": "153.761296921620044393374312708697992444549413723898169449846"
+        }
+      },
+      {
+        "nuclide": "56Fe",
+        "Z": 26,
+        "N": 30,
+        "A": 56,
+        "simplicial_counts": {
+          "E_edges": 222,
+          "F_two_facets": 240,
+          "T_tetrahedra": 51,
+          "H_hinges": 102,
+          "beta_1_cycles": 167,
+          "n_pn_edges": 144,
+          "n_active_faces": 234,
+          "n_alpha_2p2n_tets": 47,
+          "n_active_hinges": 92
+        },
+        "kirchhoff_1skeleton_ratio_over_K2": "64.1468368909918160300936377921062212724609859716718054522103",
+        "legacy_1d_chain": {
+          "note": "mass-table Q-CLT 1D chain",
+          "edges_1d": 55,
+          "n_pn_1d": 1,
+          "B_pred_MeV": "357.073539",
+          "pred_over_meas": "0.725375966435919305929123294462679633754880646631364591164889",
+          "rel_err": "-0.274624033564080694070876705537320366245119353368635408835111"
+        },
+        "zero_fit_3d_tetrahedral_beta_coulomb": {
+          "e_sum_MeV": "197.658617733145479175952349186363631298326113098778988876878",
+          "f_sum_MeV": "226.080021542894935331498338896617190912794009352114918262174",
+          "t_sum_MeV": "52.7791774730935856852244148787005791951064581291730395991027",
+          "h_sum_MeV": "9.65538003550337161736890644667472090334217342445582962783464",
+          "coulomb_3d_MeV": "26.1399760212800464316807303815646046498577684911969375997923",
+          "B_pred_MeV": "460.033220763357325378363279026791517659710985513325838766198",
+          "B_pred_over_A_MeV": "8.21487894220280938175648712547841995820912474130938997796782",
+          "B_over_B2H_unit_free": "201.43794480680397399905979740790658585520399149766029299215",
+          "pred_over_meas": "0.934533102168203339197891265212203737074849331272755021910606",
+          "rel_err": "-0.0654668978317966608021087347877962629251506687272449780893945",
+          "verdict_bucket": "within_10pct"
+        },
+        "zero_fit_3d_tetrahedral_casimir_coulomb": {
+          "coulomb_3d_MeV": "11.2770757938716514566192669074549218428050449365938023895264",
+          "B_pred_MeV": "474.896120990765720353424742500901200466763709067928973976464",
+          "pred_over_meas": "0.964726296115562763478194576318547326713596106744576064941976",
+          "rel_err": "-0.0352737038844372365218054236814526732864038932554239350580239"
+        },
+        "COMPARISON_AME2020": {
+          "B_exp_MeV": "492.25995279999997",
+          "B_exp_over_A_MeV": "8.79035629999999946428571428571428571428571428571428571428571",
+          "B_exp_over_B2H_unit_free": "221.283571062079415753057832129248390090616318813079152241008"
+        }
+      },
+      {
+        "nuclide": "120Sn",
+        "Z": 50,
+        "N": 70,
+        "A": 120,
+        "simplicial_counts": {
+          "E_edges": 532,
+          "F_two_facets": 608,
+          "T_tetrahedra": 135,
+          "H_hinges": 302,
+          "beta_1_cycles": 413,
+          "n_pn_edges": 330,
+          "n_active_faces": 575,
+          "n_alpha_2p2n_tets": 116,
+          "n_active_hinges": 259
+        },
+        "kirchhoff_1skeleton_ratio_over_K2": "139.872537426466246034838696857407375503511118637927998733125",
+        "legacy_1d_chain": {
+          "note": "mass-table Q-CLT 1D chain",
+          "edges_1d": 119,
+          "n_pn_1d": 1,
+          "B_pred_MeV": "708.962694",
+          "pred_over_meas": "0.694694665922275459605824783560893535059055834293369087303848",
+          "rel_err": "-0.305305334077724540394175216439106464940944165706630912696152"
+        },
+        "zero_fit_3d_tetrahedral_beta_coulomb": {
+          "e_sum_MeV": "430.560157743622690816733318029111418141796480488564455275087",
+          "f_sum_MeV": "503.322518023844316842332689858635280213442572750446497125877",
+          "t_sum_MeV": "117.384521329202179987363472747515599240350248909110438761246",
+          "h_sum_MeV": "25.7017361037763092232407227432051161459098768687446988966317",
+          "coulomb_3d_MeV": "82.1262612355024502750310071892601177201569918754919322498643",
+          "B_pred_MeV": "994.842671964943046594639196189207296021342187141374157808977",
+          "B_pred_over_A_MeV": "8.29035559970785872162199330157672746684451822617811798174148",
+          "B_over_B2H_unit_free": "435.618677525494528563737575862609740206984040757703511919275",
+          "pred_over_meas": "0.974821247288238813903086547766591677172881114654346696216053",
+          "rel_err": "-0.0251787527117611860969134522334083228271188853456533037839465",
+          "verdict_bucket": "within_5pct"
+        },
+        "zero_fit_3d_tetrahedral_casimir_coulomb": {
+          "coulomb_3d_MeV": "35.4301806499787352561829002131205307481574553298552718495687",
+          "B_pred_MeV": "1041.53875255046676161348730316534688299334172368701081820927",
+          "pred_over_meas": "1.02057755911787092461380706178553345830856984202572085964714",
+          "rel_err": "0.0205775591178709246138070617855334583085698420257208596471426"
+        },
+        "COMPARISON_AME2020": {
+          "B_exp_MeV": "1020.5385599999999",
+          "B_exp_over_A_MeV": "8.50448799999999916666666666666666666666666666666666666666667",
+          "B_exp_over_B2H_unit_free": "458.75845816591113359539491339929555703939042137743529502516"
+        }
+      },
+      {
+        "nuclide": "208Pb",
+        "Z": 82,
+        "N": 126,
+        "A": 208,
+        "simplicial_counts": {
+          "E_edges": 961,
+          "F_two_facets": 1122,
+          "T_tetrahedra": 257,
+          "H_hinges": 624,
+          "beta_1_cycles": 754,
+          "n_pn_edges": 583,
+          "n_active_faces": 1048,
+          "n_alpha_2p2n_tets": 221,
+          "n_active_hinges": 532
+        },
+        "kirchhoff_1skeleton_ratio_over_K2": "243.618105325903494371062857281701095839143184691991821600828",
+        "legacy_1d_chain": {
+          "note": "mass-table Q-CLT 1D chain",
+          "edges_1d": 207,
+          "n_pn_1d": 1,
+          "B_pred_MeV": "1105.647793",
+          "pred_over_meas": "0.675646157584046104046272175910861929146063497436120546003372",
+          "rel_err": "-0.324353842415953895953727824089138070853936502563879453996628"
+        },
+        "zero_fit_3d_tetrahedral_beta_coulomb": {
+          "e_sum_MeV": "746.759615458636450570207872968452822510482484314653226882682",
+          "f_sum_MeV": "868.583233978582537448979358211845288719094846466979097317395",
+          "t_sum_MeV": "213.011703470439791623109445248083038971296603370021368570407",
+          "h_sum_MeV": "51.3383641928507637079568822104447063942656465615094255444114",
+          "coulomb_3d_MeV": "193.297844179230257477761135106817755687317857786859606301079",
+          "B_pred_MeV": "1686.39507292127928587249242353200810090782172292630351201382",
+          "B_pred_over_A_MeV": "8.10766861981384272054082895928850048513375828329953611545104",
+          "B_over_B2H_unit_free": "738.433535425755060012779580168612038244497409741773597545944",
+          "pred_over_meas": "1.03053283188521643912507328909412777742313558252927258778539",
+          "rel_err": "0.030532831885216439125073289094127777423135582529272587785387",
+          "verdict_bucket": "within_5pct"
+        },
+        "zero_fit_3d_tetrahedral_casimir_coulomb": {
+          "coulomb_3d_MeV": "83.3908354707980981551236130058062856343805615685584856884474",
+          "B_pred_MeV": "1796.30208162971144519512994563301957096075901914460463262645",
+          "pred_over_meas": "1.09769549308306543820962288033365725041520801953432665857731",
+          "rel_err": "0.0976954930830654382096228803336572504152080195343266585773136"
+        },
+        "COMPARISON_AME2020": {
+          "B_exp_MeV": "1636.4302240000002",
+          "B_exp_over_A_MeV": "7.86745300000000096153846153846153846153846153846153846153846",
+          "B_exp_over_B2H_unit_free": "735.617678628759261019069695475908965981772086620753295631301"
+        }
+      },
+      {
+        "nuclide": "238U",
+        "Z": 92,
+        "N": 146,
+        "A": 238,
+        "simplicial_counts": {
+          "E_edges": 1123,
+          "F_two_facets": 1326,
+          "T_tetrahedra": 302,
+          "H_hinges": 737,
+          "beta_1_cycles": 886,
+          "n_pn_edges": 674,
+          "n_active_faces": 1229,
+          "n_alpha_2p2n_tets": 254,
+          "n_active_hinges": 613
+        },
+        "kirchhoff_1skeleton_ratio_over_K2": "279.5815565492828899165452679650428839221042884791562367385",
+        "legacy_1d_chain": {
+          "note": "mass-table Q-CLT 1D chain",
+          "edges_1d": 237,
+          "n_pn_1d": 1,
+          "B_pred_MeV": "1192.552444",
+          "pred_over_meas": "0.661907664712623852389769492781209050914894539943921851692183",
+          "rel_err": "-0.338092335287376147610230507218790949085105460056078148307817"
+        },
+        "zero_fit_3d_tetrahedral_beta_coulomb": {
+          "e_sum_MeV": "857.978870641483501807378815428839264601912404380424060822509",
+          "f_sum_MeV": "1007.3917116782858902896815772318821213248754171315354477052",
+          "t_sum_MeV": "241.052888072328275898177420291008080011285147906095121565635",
+          "h_sum_MeV": "58.5073606241401098259352190623633618499295214362031988941881",
+          "coulomb_3d_MeV": "234.909358408488879672841283997706124656810987932802393175817",
+          "B_pred_MeV": "1930.02147260774889814833174801638670313119150292145543581171",
+          "B_pred_over_A_MeV": "8.10933391851995335356441910931254917282013236521619931013324",
+          "B_over_B2H_unit_free": "845.111920895590703068108117182437621761323752407921275602859",
+          "pred_over_meas": "1.07122836585207182593023656417826052452554527441688002468784",
+          "rel_err": "0.0712283658520718259302365641782605245255452744168800246878415",
+          "verdict_bucket": "within_10pct"
+        },
+        "zero_fit_3d_tetrahedral_casimir_coulomb": {
+          "coulomb_3d_MeV": "101.342504572525882666930430924425858315944443031794610685628",
+          "B_pred_MeV": "2063.5883264437118951542426010896669694720580478224632183019",
+          "pred_over_meas": "1.14536256829354921933096373494730051870238863038454546403089",
+          "rel_err": "0.145362568293549219330963734947300518702388630384545464030887"
+        },
+        "COMPARISON_AME2020": {
+          "B_exp_MeV": "1801.6900355999998",
+          "B_exp_over_A_MeV": "7.57012619999999915966386554621848739495798319327731092436975",
+          "B_exp_over_B2H_unit_free": "809.906235022360674184476955552053249752693356574418868721461"
+        }
+      }
+    ],
+    "downstream_composite_qbeta_1009": {
+      "n_composite_transitions": 1009,
+      "qbeta_free_neutron_qou_MeV": "0.349878974933203847104572759489618059110582176494609092616251",
+      "legacy_1d_ruled": {
+        "exothermic": 1009,
+        "mean_abs_rel_err": "0.930278882895590570647001386228080746481905619819202418180651",
+        "median_abs_rel_err": "0.926901657074317850317759212701356834185492817828451324628114"
+      },
+      "zero_fit_3d_beta_coulomb": {
+        "exothermic": 1002,
+        "mean_abs_rel_err": "2.89150567450791651526570626137217314590398928932385157482275",
+        "median_abs_rel_err": "0.602689780291400092777616361142751377362116741501036513986724"
+      },
+      "zero_fit_3d_casimir_coulomb": {
+        "exothermic": 1009,
+        "mean_abs_rel_err": "4.32819975262497833576735885297953734056540881389663415774827",
+        "median_abs_rel_err": "0.626702367723145586931839818608389294796977507032245382610463"
+      }
+    },
+    "downstream_derived_qalpha_1051": {
+      "n_alpha_emitters": 1051,
+      "median_Q_exp_MeV": "4.709212",
+      "derived_borromean_major_caps": [
+        2,
+        6,
+        12,
+        8,
+        22,
+        32,
+        44
+      ],
+      "derived_borromean_magic_closures": [
+        2,
+        8,
+        20,
+        28,
+        50,
+        82,
+        126
+      ],
+      "self_consistent_1d_chain": {
+        "exothermic": 1012,
+        "mean_abs_rel_err": "3.29415949764181917636589934042368462877066681771816765535641",
+        "median_abs_rel_err": "1.83645095153588713587967047329874896048223777158993805201213"
+      },
+      "self_consistent_3d_beta_coulomb": {
+        "exothermic": 233,
+        "median_Q_pred_MeV": "-4.25333130237252070603407701462134675940345631663282453909074",
+        "mean_abs_rel_err": "2.86674351818359559702659447341525660284180929067604729286681",
+        "median_abs_rel_err": "1.92434416982773308904107874983363341332523584066518407329924"
+      },
+      "self_consistent_3d_casimir_coulomb": {
+        "exothermic": 71,
+        "median_Q_pred_MeV": "-8.60053568702783482565675037428680228888414416292193520340853",
+        "mean_abs_rel_err": "4.12044024352351053687074119210594755992908926852174178710896",
+        "median_abs_rel_err": "2.88405937444820353705334174273621145380540440698604951640432"
+      },
+      "self_consistent_3d_belt_occlusion": {
+        "exothermic": 260,
+        "exothermic_sharp_hoop": 248,
+        "median_Q_pred_MeV": "-4.45542391319343000909686351846711918250633175222015944204639",
+        "mean_abs_rel_err": "2.89740929609994340624545397245437639727444691337541146701884",
+        "median_abs_rel_err": "1.99514272388139396311632260598999327725879487753099334308488"
+      },
+      "doubly_magic_82_126_shell_kink": {
+        "belt_bonus_208Pb_sharp_MeV": "9.39228797048859755967626730435235976388142812291031400412551",
+        "belt_bonus_208Pb_occ_MeV": "18.8869224510665175911178165103058726656243292558741716482854",
+        "208Pb_Q_alpha_AME_MeV": "0.5167203999999",
+        "208Pb_Q_alpha_smooth_MeV": "3.16321718075842741974439174709410008020463399073535782156126",
+        "208Pb_Q_alpha_belt_occ_MeV": "-15.7237052703080901713734247632117725854196952651388138267242",
+        "208Pb_Q_alpha_belt_sharp_MeV": "-6.22907078973017013993187555725825968367679413217495618256425",
+        "210Po_Q_alpha_AME_MeV": "5.4075324",
+        "210Po_Q_alpha_smooth_MeV": "2.0310370434106405015951561210139572852567805308725303517996",
+        "210Po_Q_alpha_belt_occ_MeV": "-6.6860040878508291558438361145118300988775252795309334858706",
+        "210Po_Q_alpha_belt_sharp_MeV": "1.30855335337305607392775094375608345726590144449481388994379",
+        "212Po_Q_alpha_AME_MeV": "8.9542008000002",
+        "212Po_Q_alpha_smooth_MeV": "-1.27029144304872740659122064207305255087211440310594535809991",
+        "212Po_Q_alpha_belt_occ_MeV": "1.63538893403842914588844343643554324383932086702854258779016",
+        "212Po_Q_alpha_belt_sharp_MeV": "8.1219965274398701530850466622793072130093137198043686460256",
+        "238U_Q_alpha_AME_MeV": "4.2698606000002",
+        "238U_Q_alpha_smooth_MeV": "-12.5425585939287116628014508291361771932556057062320551052067",
+        "238U_Q_alpha_belt_occ_MeV": "-11.0897184053851333865616187898818792958998880711648111322617",
+        "kink_212Po_minus_208Pb_AME_MeV": "8.4374804000003",
+        "kink_212Po_minus_208Pb_smooth_MeV": "-4.43350862380715482633561238916715263107674839384130317966117",
+        "kink_212Po_minus_208Pb_belt_occ_MeV": "17.3590942043465193172618681996473158292590161321673564145143",
+        "kink_212Po_minus_208Pb_belt_sharp_MeV": "14.3510673171700402930169222195375668966861078519793248285898"
+      }
+    },
+    "downstream_fusion_12_reactions": {
+      "n_reactions": 12,
+      "exothermic_3d_beta": 11,
+      "mean_abs_rel_err_Q": "0.462597950230888308760504317901726058421787052915517296578674",
+      "median_abs_rel_err_Q": "0.342675539419028127564640229365226614743870101000211352068828",
+      "Sd_6Li_pred_MeV": "12.4903173762422605875762503568851458397011651074093194404145",
+      "Sd_6Li_AME2020_MeV": "1.473758325",
+      "reactions": [
+        {
+          "reaction": "d + t -> 4He + n",
+          "Q_pred_3d_MeV": "16.5224392390774219787144552038080377740591395336379707357791",
+          "Q_AME2020_MeV": "17.589299865",
+          "pred_over_meas": "0.939346043667976433052553180962444054282381155688937408184845",
+          "rel_err": "-0.060653956332023566947446819037555945717618844311062591815155",
+          "exothermic": true
+        },
+        {
+          "reaction": "d + d -> t + p",
+          "Q_pred_3d_MeV": "5.41860520156719950101118224611777058138361112600818341425564",
+          "Q_AME2020_MeV": "4.032663826",
+          "pred_over_meas": "1.34367887713117783228062766026303789930234842392443535516656",
+          "rel_err": "0.343678877131177832280627660263037899302348423924435355166557",
+          "exothermic": true
+        },
+        {
+          "reaction": "d + d -> 3He + n",
+          "Q_pred_3d_MeV": "5.26345308047180864344119994141297898986899624139826368557064",
+          "Q_AME2020_MeV": "3.26890885",
+          "pred_over_meas": "1.61015596396082094593772473692956565303709714677368984625272",
+          "rel_err": "0.610155963960820945937724736929565653037097146773689846252717",
+          "exothermic": true
+        },
+        {
+          "reaction": "d + 3He -> 4He + p",
+          "Q_pred_3d_MeV": "16.6775913601728128362844375085128293655737544182478904644641",
+          "Q_AME2020_MeV": "18.353054841",
+          "pred_over_meas": "0.908709285983046926388489480595064787861696904861762705853843",
+          "rel_err": "-0.0912907140169530736115105194049352121383030951382372941461567",
+          "exothermic": true
+        },
+        {
+          "reaction": "t + t -> 4He + 2n",
+          "Q_pred_3d_MeV": "8.8200874414825073810064097820949195598180596810722305602469",
+          "Q_AME2020_MeV": "11.33206981",
+          "pred_over_meas": "0.778329783469848513138166926108525231527677968043882934766963",
+          "rel_err": "-0.221670216530151486861833073891474768472322031956117065233037",
+          "exothermic": true
+        },
+        {
+          "reaction": "3He + 3He -> 4He + 2p",
+          "Q_pred_3d_MeV": "9.13039168367328909614637439150450274284728945029207001761689",
+          "Q_AME2020_MeV": "12.859579762",
+          "pred_over_meas": "0.710007002767971874269896875927515456460939477649788383311626",
+          "rel_err": "-0.289992997232028125730103124072484543539060522350211616688374",
+          "exothermic": true
+        },
+        {
+          "reaction": "p + 6Li -> 3He + 4He",
+          "Q_pred_3d_MeV": "-4.94311769974273684743818723987681921697470013945349899356726",
+          "Q_AME2020_MeV": "4.019716754",
+          "pred_over_meas": "-1.22971791353802856713375960416658233451607524370695970524277",
+          "rel_err": "-2.22971791353802856713375960416658233451607524370695970524277",
+          "exothermic": false
+        },
+        {
+          "reaction": "d + 6Li -> 2 4He",
+          "Q_pred_3d_MeV": "11.7344736604300759888462502686360101485990542787943914708969",
+          "Q_AME2020_MeV": "22.372771595",
+          "pred_over_meas": "0.52449798678732168895796793962826893770910346071471577417214",
+          "rel_err": "-0.47550201321267831104203206037173106229089653928528422582786",
+          "exothermic": true
+        },
+        {
+          "reaction": "p + 7Li -> 2 4He",
+          "Q_pred_3d_MeV": "8.72290136483573214562152728533357830316628544603156893996665",
+          "Q_AME2020_MeV": "17.346243954",
+          "pred_over_meas": "0.50286975024493721274119279490294537933986013892489551804482",
+          "rel_err": "-0.49713024975506278725880720509705462066013986107510448195518",
+          "exothermic": true
+        },
+        {
+          "reaction": "p + 11B -> 3 4He",
+          "Q_pred_3d_MeV": "11.6483060889563802674836310125393761492183485293909021671383",
+          "Q_AME2020_MeV": "8.681931454",
+          "pred_over_meas": "1.3416722017068784228486527984674153301853917780759873489711",
+          "rel_err": "0.341672201706878422848652798467415330185391778075987348971099",
+          "exothermic": true
+        },
+        {
+          "reaction": "p + d -> 3He + gamma",
+          "Q_pred_3d_MeV": "7.54719967649952374013806311700832662272646496795582044684725",
+          "Q_AME2020_MeV": "5.493475079",
+          "pred_over_meas": "1.37384798655960622409843885941624504140696129440943632008916",
+          "rel_err": "0.373847986559606224098438859416245041406961294409436320089157",
+          "exothermic": true
+        },
+        {
+          "reaction": "d + d -> 4He + gamma",
+          "Q_pred_3d_MeV": "24.2247910366723365764225006255211559883002193862037109113114",
+          "Q_AME2020_MeV": "23.84652992",
+          "pred_over_meas": "1.01586231279525036137511535370263028979522985397968170755602",
+          "rel_err": "0.0158623127952503613751153537026302897952298539796817075560228",
+          "exothermic": true
+        }
+      ]
+    },
+    "epistemic_scope_and_honesty": {
+      "status": "DIAGNOSTIC / EXPLORATORY ZERO-FIT SIMPLICIAL BENCHMARK (AME2020 comparison only)",
+      "lean_proved": [
+        "QOU.Nuclear.ThreeDimTetrahedralVsOneDimChainSaturation.oneDimSortedChain_linear_deficit",
+        "QOU.Nuclear.ThreeDimTetrahedralVsOneDimChainSaturation.alphaTetrahedron_simplicial_counts",
+        "QOU.Nuclear.ThreeDimTetrahedralVsOneDimChainSaturation.polytetrahedralStack_counts",
+        "QOU.Nuclear.ThreeDimTetrahedralVsOneDimChainSaturation.fccUnitCubeHinge_combinatorics",
+        "QOU.Nuclear.ThreeDimTetrahedralVsOneDimChainSaturation.threeDimTetrahedralCluster_saturation",
+        "QOU.Nuclear.ThreeDimTetrahedralVsOneDimChainSaturation.shermanMorrisonSpectralCushion_and_qtet_enclosures"
+      ],
+      "open_questions": [
+        "Deriving the 3-quark-strand vertex port-sharing rule and selecting the linear spectral measure q_0 * M_1(q_0^{-1}) vs M_1(q_0^{-2}) from the full 3A-strand multi-colour M_tower state sum.",
+        "Incorporating Mayer-Jensen spin-orbit shell closures responsible for the ~9-12% magic-shell residuals on 12C, 16O, 40Ca, and 56Fe and local sub-MeV discrete steps in Q_beta^- / Q_alpha."
+      ]
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

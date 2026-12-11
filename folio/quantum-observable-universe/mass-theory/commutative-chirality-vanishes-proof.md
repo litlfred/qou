@@ -1,3 +1,5 @@
+**Proof sketch.** What is missing, mathematically, is a proof that $\Phi_3$ has a finite limit as $q \to 1$, i.e. that every alternating character value $\chi^{\mathrm{alt}}_i$ entering $\Phi_3$ stays bounded away from $0$ near $q = 1$; the argument below states this in a parenthesis. Given that limit, the rest is complete.
+
 By [Frobenius S-classification](#prop:frobenius-s-classification),
 $h_{\mathrm{A}} = q - q^{-1}$ has $S$-eigenvalue $-1$, so
 $h_{\mathrm{A}}^2$ has eigenvalue $+1$. As $q \to 1$, $h_{\mathrm{A}} \to 0$ continuously,
@@ -22,14 +24,4 @@ the strict commutative limit, while a unit-circle deformation
 recovers a non-trivial $\mathrm{U}(1)$ phase.
 
 **Diagnostic application.**
-The commutative limit provides a structural test: any feature of
-the formula that persists as $q \to 1$ is independent of the
-quantum deformation and lies in the underlying classical
-representation theory. canonical scan
-(the formal derivation) confirms that the
-proton--neutron mass splitting *vanishes* in the strict $q \to 1$
-limit (consistent with the chirality channel being the unique
-S-odd carrier), and that the wrong-sign binding for $Z = N$
-fully-paired atoms (D, ${}^{4}\mathrm{He}$) is **not** a $q$-deformation artefact
-but a structural feature of $\Phi_1$ in the symmetric group
-algebra $\mathbb{C}[S_n] = H_n(1)$. $\square$
+The commutative limit gives a structural test: a feature of the formula that persists as $q \to 1$ does not depend on the quantum deformation and lies in the classical representation theory of $\mathbb{C}[S_n] = H_n(1)$. In the strict limit the chirality term $h_{\mathrm{A}}^2\Phi_3$, the one $S$-odd carrier, vanishes, so the proton–neutron splitting it carries vanishes with it. A feature that survives the limit, such as the sign of the $\Phi_1$ contribution for $Z = N$ fully paired atoms, is therefore a property of the symmetric group algebra and not of the deformation. $\square$

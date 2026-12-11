@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "davismatiyasevichrobinson1976",
+  "type": "paper-conference",
+  "title": "Hilbert's tenth problem. Diophantine equations: positive aspects of a negative solution",
+  "author": [
+    {
+      "family": "Davis",
+      "given": "M."
+    },
+    {
+      "family": "Matiyasevich",
+      "given": "Yu."
+    },
+    {
+      "family": "Robinson",
+      "given": "J."
+    }
+  ],
+  "container-title": "Mathematical Developments Arising from Hilbert Problems, Proc. Sympos. Pure Math. 28",
+  "publisher": "American Mathematical Society",
+  "page": "323-378",
+  "issued": {
+    "date-parts": [
+      [
+        1976
+      ]
+    ]
+  }
+}

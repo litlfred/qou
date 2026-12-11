@@ -1,0 +1,82 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Information-Theoretic Perspectives"
+msgstr "Perspectives issues de la théorie de l'information"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Emergent Gravity and Information Geometry"
+msgstr "Gravitation émergente et géométrie de l'information"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Time and Computation"
+msgstr "Temps et calcul"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Golden Ratio, Julia Sets, and Discrete Dynamics"
+msgstr "Nombre d'or, ensembles de Julia et dynamique discrète"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Speed of Light and Mass--Energy Equivalence"
+msgstr "Vitesse de la lumière et équivalence masse–énergie"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Optical Fibres and 1D Quantum Channels"
+msgstr "Fibres optiques et canaux quantiques 1D"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Computation at Planck Time Lengths"
+msgstr "Calcul à l'échelle des durées de Planck"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Skein Trace Evaluation, Bandwidth Bounds, and Block Rigidity"
+msgstr "Évaluation des traces d'écheveaux, bornes de largeur de bande et rigidité des blocs"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "$q$-Heat kernel and spectral analysis"
+msgstr "$q$-noyau de la chaleur et analyse spectrale"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Statistical Mechanics"
+msgstr "Mécanique statistique"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Phase Transitions and Sublimation"
+msgstr "Transitions de phase et sublimation"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Incompleteness and the Horizon"
+msgstr "Incomplétude et horizon"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Horizons and Aeons"
+msgstr "Horizons et éons"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Connections to the Swampland Program"
+msgstr "Liens avec le programme du Swampland"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Quantum Geometry Variants"
+msgstr "Variantes de géométrie quantique"

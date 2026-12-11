@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "grothendieck1969-standard",
+  "type": "chapter",
+  "title": "Standard conjectures on algebraic cycles",
+  "author": [
+    {
+      "family": "Grothendieck",
+      "given": "Alexander"
+    }
+  ],
+  "container-title": "Algebraic Geometry (Internat. Colloq., Tata Inst. Fund. Res., Bombay, 1968)",
+  "publisher": "Oxford University Press",
+  "page": "193-199",
+  "issued": {
+    "date-parts": [
+      [
+        1969
+      ]
+    ]
+  }
+}

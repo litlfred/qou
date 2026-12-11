@@ -6,6 +6,7 @@ import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Ring
+import Mathlib.RingTheory.Adjoin.Basic
 
 
 /-!
@@ -91,39 +92,50 @@ open QOU.GrobnerShirshov.Hecke
 -- QU-3: Markov trace (requires functional on AlgElement)
 -- ═══════════════════════════════════════════════════════════════════
 
-/-- The Markov trace tr_M : AlgElement(HeckeGen n, ℝ) → ℝ.
-    Defined by the two Markov properties on normal forms.
+/-- **Jones's Markov trace on `H_n(q)`, as an explicit hypothesis.**
 
-    This extends the Gröbner–Shirshov framework with a linear functional
-    satisfying conjugation invariance and stabilisation. The existence
-    and uniqueness is Jones 1987, Theorem 5.1.
+    The trace `tr_M : AlgElement(HeckeGen n, ℝ) → ℝ`, the embedding
+    `H_n ↪ H_{n+1}` and the product on `AlgElement` have no construction in
+    the corpus yet (the Markov recursion on Gröbner–Shirshov normal forms is
+    not implemented).  Their existence with the three Markov properties is
+    Jones 1987, Theorem 5.1.  Until 2026-12-05 they were six separate
+    `axiom`s here; they are now the fields of this class, which has **no
+    instance**, so nothing that uses them is unconditional (owner card
+    2026-12-05, option 2; beans `qou-i6cn`, `qou-zfhp`).
 
-    **Markov trace** on H_n(q) — axiomatised pending the full
-    Markov-recursion-on-GS-normal-forms implementation in the
-    transfer-matrix framework. -/
--- Ref: [jones1987] §3 (The Markov trace) + §4 (Link polynomials)
+    Convention D: stabilisation multiplies by `z_D = q³ / (q² + 1)`.
+    Non-degeneracy is stated only on the radical-free range `n < 2`
+    (under convention D the `(1³)` block lies in the trace radical for
+    `n ≥ 3`). -/
+-- Ref: [jones1987] §3 (The Markov trace) + §4 (Link polynomials), Thm 5.1
 --      — Jones, "Hecke algebra representations of braid groups and link
---      polynomials," Ann. Math. 126 (1987). Verified against the
---      published version.
-axiom MarkovTrace {n : ℕ} (hp : HeckeParams) (f : AlgElement (HeckeGen n) ℝ) : ℝ
-
-/-- **AlgElement.embed_succ** — embed H_n into H_{n+1} by treating
-    generators as σ₀,…,σ_{n-1}.  Axiomatised pending the concrete
-    Hecke-algebra implementation. -/
--- Ref: [jones1987] §3 (The Markov trace) + §4 (Link polynomials)
---      — Jones, "Hecke algebra representations of braid groups and link
---      polynomials," Ann. Math. 126 (1987). Verified against the
---      published version.
-axiom AlgElement.embed_succ {n : ℕ} (f : AlgElement (HeckeGen n) ℝ) :
-    AlgElement (HeckeGen (n + 1)) ℝ
-
-/-- **AlgElement.mul** — convolution on monomials.  Axiomatised
-    pending concrete formal-algebra ring structure. -/
+--      polynomials," Ann. Math. 126 (1987).
 -- Ref: [kassel1995] Ch. X (Hecke algebras and Markov trace)
 --      — Kassel, "Quantum Groups," Springer GTM 155, 1995.
 --      DOI: 10.1007/978-1-4612-0783-2
-axiom AlgElement.mul {n : ℕ}
-    (_ _ : AlgElement (HeckeGen n) ℝ) : AlgElement (HeckeGen n) ℝ
+class JonesMarkovTraceSpec where
+  /-- The Markov trace `tr_M`. -/
+  markovTrace : {n : ℕ} → HeckeParams → AlgElement (HeckeGen n) ℝ → ℝ
+  /-- The embedding `H_n ↪ H_{n+1}` (generators `σ₀, …, σ_{n-1}`). -/
+  embedSucc : {n : ℕ} → AlgElement (HeckeGen n) ℝ → AlgElement (HeckeGen (n + 1)) ℝ
+  /-- The product on `AlgElement`. -/
+  mul : {n : ℕ} → AlgElement (HeckeGen n) ℝ → AlgElement (HeckeGen n) ℝ →
+    AlgElement (HeckeGen n) ℝ
+  /-- QU-3a: conjugation invariance `tr_M(σᵢ · f) = tr_M(f · σᵢ)`. -/
+  markov_conjugation : ∀ {n : ℕ} (hp : HeckeParams) (i : Fin n)
+    (f : AlgElement (HeckeGen n) ℝ),
+    markovTrace hp (AlgElement.leftMulGen ⟨i⟩ f)
+      = markovTrace hp (AlgElement.rightMulGen f ⟨i⟩)
+  /-- QU-3b: stabilisation (convention D), `tr_M(σ_n · ι(f)) = z_D · tr_M(f)`. -/
+  markov_stabilisation : ∀ {n : ℕ} (hp : HeckeParams)
+    (f : AlgElement (HeckeGen n) ℝ),
+    markovTrace hp (AlgElement.leftMulGen ⟨⟨n, by omega⟩⟩ (embedSucc f))
+      = markovTrace hp f * (hp.q ^ 3 / (hp.q ^ 2 + 1))
+  /-- QU-3c: non-degeneracy on the radical-free range `n < 2`. -/
+  markov_nondegenerate : ∀ {n : ℕ} (_hn : n < 2) (hp : HeckeParams)
+    (f : AlgElement (HeckeGen n) ℝ),
+    (∀ g : AlgElement (HeckeGen n) ℝ, markovTrace hp (mul f g) = 0) →
+    f = AlgElement.zero
 
 /-! ### `AlgElement.zero` — axiom deleted 2026-09-06, it SHADOWED the real one
 
@@ -146,64 +158,44 @@ resolves to the library definition and the conclusion says what it
 reads as; `(AlgElement.zero).isZero` is now provable here by
 `UGB.GrobnerShirshov.AlgElement.isZero_zero`.
 
-`AlgElement.mul` and `AlgElement.embed_succ` below have no library
-counterpart and remain axiomatised; `MarkovTrace` likewise.  Claims about
+`AlgElement.mul` and `AlgElement.embed_succ` have no library
+counterpart; with `MarkovTrace` they are now fields of the hypothesis class
+`JonesMarkovTraceSpec` (they were axioms until 2026-12-05).  Claims about
 those are specifications rather than theorems — with an opaque operator
 there is no definition to unfold, so they can be neither proved nor
 refuted.  That is a real gap and is left visible. -/
 
-/-- QU-3a: Markov conjugation invariance —
-    tr_M(σᵢ · f) = tr_M(f · σᵢ) for all i and f. -/
--- Ref: [jones1987] §3 (The Markov trace) + §4 (Link polynomials)
---      — Jones, "Hecke algebra representations of braid groups and link
---      polynomials," Ann. Math. 126 (1987). Verified against the
---      published version.
-axiom markov_conjugation {n : ℕ} (hp : HeckeParams) (i : Fin n)
-    (f : AlgElement (HeckeGen n) ℝ) :
-    MarkovTrace hp (AlgElement.leftMulGen ⟨i⟩ f)
-    = MarkovTrace hp (AlgElement.rightMulGen f ⟨i⟩)
-
-/-- QU-3b: Markov stabilisation (Convention D) —
-    `tr_M(f · σ_n) = z_D · tr_M(f)` where `z_D = q³ / (q² + 1)`
-    (and by `trace_sub_trace_inv`, `tr_M(f · σ_n⁻¹) = z_- · tr_M(f)` with
-    `z_- = (q(q² + 1))⁻¹`). -/
--- Ref: [jones1987] §3 (The Markov trace) + §4 (Link polynomials)
---      — Jones, "Hecke algebra representations of braid groups and link
---      polynomials," Ann. Math. 126 (1987). Verified against the
---      published version.
-axiom markov_stabilisation {n : ℕ} (hp : HeckeParams)
-    (f : AlgElement (HeckeGen n) ℝ) :
-    MarkovTrace hp (AlgElement.leftMulGen ⟨⟨n, by omega⟩⟩
-      (AlgElement.embed_succ f))
-    = MarkovTrace hp f * (hp.q ^ 3 / (hp.q ^ 2 + 1))
-
-/-- QU-3c / QUO-1: Non-degeneracy on the radical-free range `n ≤ 2` —
-    under Convention D (`z_D = q³/(q² + 1)`), the `(1³)` block lies in the
-    trace radical so `det G = 0` on `H_n` for `n ≥ 3` while the induced
-    pairing is non-degenerate on the Temperley–Lieb quotient `TL_n(q)` of
-    dimension `C_n` (and on `H_n` itself when `n ≤ 2`, i.e. `n < 2` generators). -/
--- Ref: [jones1987] §3 (The Markov trace) + §4 (Link polynomials)
---      — Jones, "Hecke algebra representations of braid groups and link
---      polynomials," Ann. Math. 126 (1987). Verified against the
---      published version.
-axiom markov_nondegenerate {n : ℕ} (hn : n < 2) (hp : HeckeParams)
-    (f : AlgElement (HeckeGen n) ℝ) :
-    (∀ g : AlgElement (HeckeGen n) ℝ,
-      MarkovTrace hp (AlgElement.mul f g) = 0) →
-    f = AlgElement.zero
+-- QU-3a/3b/3c are the fields `markov_conjugation`, `markov_stabilisation`
+-- and `markov_nondegenerate` of `JonesMarkovTraceSpec` above.
 
 -- ═══════════════════════════════════════════════════════════════════
 -- QUO-2: Observability (Schur's lemma for the Hecke algebra)
 -- ═══════════════════════════════════════════════════════════════════
 
-/-- QUO-2: An element commuting with all generators under conjugation
-    is a scalar. Equivalent to Hom(1, Ad(A)) = 0. -/
+/-- **QUO-2 (observability).**  In an `R`-algebra `A` generated by units
+    `σᵢ` (for the Hecke algebra `H_n(R, q)`, the generators `σ₁, …, σ_{n-1}`),
+    an element fixed under conjugation by every generator,
+    `σᵢ f σᵢ⁻¹ = f`, is central.  On each Wedderburn block of a semisimple
+    `A` a central element acts as a scalar.
+
+    Proved, not assumed: conjugation-invariance says `f` commutes with each
+    generator, and the elements commuting with `f` form a subalgebra, which
+    contains the generators and hence all of `A`. -/
 -- Ref: [leitner2026] §4/vertex-algebra-relations
-axiom observability {n : ℕ} (hp : HeckeParams)
-    (f : AlgElement (HeckeGen n) ℝ) :
-    (∀ i : Fin n, AlgElement.leftMulGen ⟨i⟩
-      (AlgElement.rightMulGen f ⟨i⟩) = f) →
-    ∃ c : ℝ, f = AlgElement.smul c (AlgElement.singleton [])
+theorem hecke_observability {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+    {ι : Type*} (σ : ι → Aˣ)
+    (hgen : Algebra.adjoin R (Set.range fun i => (σ i : A)) = ⊤) (f : A)
+    (hfix : ∀ i, (σ i : A) * f * ((σ i)⁻¹ : Aˣ) = f) :
+    f ∈ Subalgebra.center R A := by
+  have hcomm : ∀ b ∈ Set.range (fun i => (σ i : A)), Commute f b := by
+    rintro _ ⟨i, rfl⟩
+    have h := congrArg (· * (σ i : A)) (hfix i)
+    simp only [mul_assoc, Units.inv_mul, mul_one] at h
+    exact h.symm
+  rw [Subalgebra.mem_center_iff]
+  intro g
+  have hg : g ∈ Algebra.adjoin R (Set.range fun i => (σ i : A)) := hgen ▸ Algebra.mem_top
+  exact (Algebra.commute_of_mem_adjoin_of_forall_mem_commute hg hcomm).symm
 
 -- ═══════════════════════════════════════════════════════════════════
 -- QUO-3: Anomaly freedom (Chern class vanishing)
@@ -300,10 +292,14 @@ theorem descartes_genus : (2 : ℤ) - 2 * 4 = -6 := by norm_num
 /-- C-7: The curvature [σᵢ, σⱼ] is self-adjoint under the antipode:
     S([σᵢ, σⱼ]) = [σᵢ, σⱼ] where [a, b] = ab(ba)⁻¹. -/
 -- Ref: [leitner2026] §4/vertex-algebra-relations
-axiom self_dual_curvature {n : ℕ} [NeZero n] (hp : HeckeParams)
-    (i j : Fin n) (hij : i ≠ j) :
-    -- S(ab · ba⁻¹) = ab · ba⁻¹, where ab = braidToAlg [σᵢ, σⱼ] and
-    -- ba⁻¹ = braidToAlg [σⱼ⁻¹, σᵢ⁻¹].
+--
+-- An explicit hypothesis (was an `axiom` until 2026-12-05).  No instance.
+-- Caution: `braidToAlg` uses the signed-integer encoding, in which
+-- `-(0 : ℤ) = 0` decodes to the positive letter `σ₀` (see `decodeSigned`),
+-- so for `i = 0` or `j = 0` the words below are not the intended ones.
+class HeckeSelfDualCurvature : Prop where
+  self_dual_curvature : ∀ {n : ℕ} [NeZero n] (hp : HeckeParams)
+    (i j : Fin n) (_hij : i ≠ j),
     braidToAlg (n := n) hp [-(j.val : ℤ), -(i.val : ℤ), i.val, j.val]
     = braidToAlg (n := n) hp [i.val, j.val, -(j.val : ℤ), -(i.val : ℤ)]
 

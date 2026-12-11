@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "koide2018flasy",
+  "type": "article",
+  "title": "What physics does the charged lepton mass relation tell us?",
+  "author": [
+    {
+      "family": "Koide",
+      "given": "Yoshio"
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2018
+      ]
+    ]
+  },
+  "number": "1809.00425",
+  "URL": "https://arxiv.org/abs/1809.00425"
+}

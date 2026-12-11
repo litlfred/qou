@@ -13,7 +13,9 @@
 # slow and a worktree is gigabytes. This builds the commit with git plumbing on
 # a depth-1 fetch: read-tree into a temp index, update-index each blob,
 # write-tree, commit-tree on the fetched tip, then a fast-forward-only push.
-# A concurrent writer makes the push fail instead of overwriting; re-run.
+# A concurrent writer makes the push fail instead of overwriting; the commit is
+# then rebuilt on the new tip and pushed again, up to 5 attempts (site-publish.yml
+# and paper-pdf.yml both push here on every merge, 2026-11-29).
 # Only the named <dest> paths change. Prints the new commit (or "unchanged").
 set -euo pipefail
 PUSH=true; MSG=""
@@ -30,38 +32,50 @@ while [[ $# -gt 0 ]]; do
 done
 [ -n "$MSG" ] && [ $(( ${#pairs[@]} + ${#trees[@]} )) -gt 0 ] || { echo "usage: gh-pages-put.sh [--no-push] -m MSG dest=src ..." >&2; exit 2; }
 
-git fetch -q --depth 1 origin gh-pages
-PARENT=$(git rev-parse FETCH_HEAD)
+attempt() {
+  git fetch -q --depth 1 origin gh-pages
+  PARENT=$(git rev-parse FETCH_HEAD)
+  export GIT_INDEX_FILE="$IDX"
+  git read-tree "$PARENT"
+  for p in "${pairs[@]}"; do
+    dest=${p%%=*}; src=${p#*=}
+    [ -f "$src" ] || { echo "gh-pages-put: missing $src" >&2; exit 1; }
+    git update-index --add --cacheinfo 100644 "$(git hash-object -w "$src")" "$dest"
+  done
+  for t in ${trees[@]+"${trees[@]}"}; do
+    prefix=${t%%=*}; prefix=${prefix%/}; dir=${t#*=}
+    case "$prefix" in ""|.|/*|*..*) echo "gh-pages-put: refusing --tree prefix '$prefix'" >&2; exit 2 ;; esac
+    [ -d "$dir" ] || { echo "gh-pages-put: missing directory $dir" >&2; exit 1; }
+    git rm -r -q --cached --ignore-unmatch -- "$prefix" >/dev/null
+    ( cd "$dir" && find . -type f | sed 's|^\./||' | LC_ALL=C sort ) > "$IDX.list"
+    GD=$(git rev-parse --absolute-git-dir)
+    ( cd "$dir" && git --git-dir="$GD" hash-object -w --stdin-paths < "$IDX.list" ) > "$IDX.sha"
+    paste -d '\t' "$IDX.sha" "$IDX.list" \
+      | awk -v pfx="$prefix/" -F '\t' '{ printf "100644 %s\t%s%s\n", $1, pfx, $2 }' \
+      | git update-index --add --index-info
+    echo "gh-pages-put: $prefix/ <- $dir ($(wc -l < "$IDX.list") files)" >&2
+    rm -f "$IDX.list" "$IDX.sha"
+  done
+  TREE=$(git write-tree)
+  unset GIT_INDEX_FILE
+  if [ "$TREE" = "$(git rev-parse "$PARENT^{tree}")" ]; then
+    echo "unchanged"; return 0
+  fi
+  COMMIT=$(printf '%s\n' "$MSG" | git commit-tree "$TREE" -p "$PARENT")
+  if $PUSH && ! git push -q origin "$COMMIT:refs/heads/gh-pages"; then
+    return 3
+  fi
+  echo "$COMMIT"
+}
+
 IDX=$(mktemp)
 trap 'rm -f "$IDX" "$IDX.list" "$IDX.sha"' EXIT
-export GIT_INDEX_FILE="$IDX"
-git read-tree "$PARENT"
-for p in "${pairs[@]}"; do
-  dest=${p%%=*}; src=${p#*=}
-  [ -f "$src" ] || { echo "gh-pages-put: missing $src" >&2; exit 1; }
-  git update-index --add --cacheinfo 100644 "$(git hash-object -w "$src")" "$dest"
+for try in 1 2 3 4 5; do
+  # A subshell outside any || keeps set -e live inside the attempt.
+  set +e; ( set -e; attempt ); rc=$?; set -e
+  [ "$rc" = 3 ] || exit "$rc"
+  echo "gh-pages-put: push rejected (gh-pages moved); rebuilding on the new tip, attempt $try of 5" >&2
+  sleep $(( try * 5 ))
 done
-for t in ${trees[@]+"${trees[@]}"}; do
-  prefix=${t%%=*}; prefix=${prefix%/}; dir=${t#*=}
-  case "$prefix" in ""|.|/*|*..*) echo "gh-pages-put: refusing --tree prefix '$prefix'" >&2; exit 2 ;; esac
-  [ -d "$dir" ] || { echo "gh-pages-put: missing directory $dir" >&2; exit 1; }
-  git rm -r -q --cached --ignore-unmatch -- "$prefix" >/dev/null
-  ( cd "$dir" && find . -type f | sed 's|^\./||' | LC_ALL=C sort ) > "$IDX.list"
-  GD=$(git rev-parse --absolute-git-dir)
-  ( cd "$dir" && git --git-dir="$GD" hash-object -w --stdin-paths < "$IDX.list" ) > "$IDX.sha"
-  paste -d '\t' "$IDX.sha" "$IDX.list" \
-    | awk -v pfx="$prefix/" -F '\t' '{ printf "100644 %s\t%s%s\n", $1, pfx, $2 }' \
-    | git update-index --add --index-info
-  echo "gh-pages-put: $prefix/ <- $dir ($(wc -l < "$IDX.list") files)" >&2
-  rm -f "$IDX.list" "$IDX.sha"
-done
-TREE=$(git write-tree)
-unset GIT_INDEX_FILE
-if [ "$TREE" = "$(git rev-parse "$PARENT^{tree}")" ]; then
-  echo "unchanged"; exit 0
-fi
-COMMIT=$(printf '%s\n' "$MSG" | git commit-tree "$TREE" -p "$PARENT")
-if $PUSH; then
-  git push -q origin "$COMMIT:refs/heads/gh-pages"
-fi
-echo "$COMMIT"
+echo "gh-pages-put: push still rejected after 5 attempts" >&2
+exit 1

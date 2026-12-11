@@ -1,6 +1,9 @@
 import { theorem } from "../../schema/builders";
 
 export default theorem({
+  authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `em_spectral_completeness` proves that over a ring with two eigenvalues whose difference is a unit there are two nonzero orthogonal idempotent $2 \\times 2$ matrices summing to the identity; that these are the central idempotents of $\\mathrm{End}_{\\mathbf{C}}(A \\otimes A)$, its freeness of rank $2$, the identification $V_- \\cong \\mathbf{1}$, and the spectral decomposition of $c_{A,A}$ are not formalised." },
+  ],
   label: "thm:em-spectral-completeness",
   title:
     "Two-strand spectral completeness over a commutative ring $R$",

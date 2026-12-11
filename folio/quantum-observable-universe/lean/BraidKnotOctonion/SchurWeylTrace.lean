@@ -137,7 +137,7 @@ theorem trace_eq_trace_ker_add {K V V' : Type*} [Field K] [AddCommGroup V] [Modu
 variable {R : Type*} [Field R]
 
 /-- The quantum integer `[k] = q^{k−1} + q^{k−3} + ⋯ + q^{1−k}`, by `[k+1] = q^k + q⁻¹[k]`. -/
-noncomputable def qn (q : R) : ℕ → R
+def qn (q : R) : ℕ → R
   | 0 => 0
   | k + 1 => q ^ k + q⁻¹ * qn q k
 
@@ -191,7 +191,7 @@ theorem sum_qn (q : R) (hq : q ≠ 0) (D : ℕ) (hD : 1 ≤ D) :
       show 1 + E + j - 1 = E + j by omega, show j + (E + j) + 1 = 1 + E + 2 * j by ring]
 
 /-- The signed quantum integer `[o − z]`, written with two naturals. -/
-noncomputable def sq (q : R) (o z : ℕ) : R := if z ≤ o then qn q (o - z) else -qn q (z - o)
+def sq (q : R) (o z : ℕ) : R := if z ≤ o then qn q (o - z) else -qn q (z - o)
 
 theorem sq_succ_left {q : R} (hq : q ≠ 0) (o z : ℕ) :
     sq q (o + 1) z = q * sq q o z + q ^ z * q⁻¹ ^ o := by
@@ -251,7 +251,7 @@ theorem sq_succ_right {q : R} (hq : q ≠ 0) (o z : ℕ) :
 /-! ### Signed quantum integers on `ℤ` -/
 
 /-- The signed quantum integer `[N]`, `N ∈ ℤ`: `[−k] = −[k]`. -/
-noncomputable def qZ (q : R) : ℤ → R
+def qZ (q : R) : ℤ → R
   | Int.ofNat k => qn q k
   | Int.negSucc k => -qn q (k + 1)
 
@@ -333,10 +333,10 @@ variable {q : R}
 open QOU.IwahoriHecke.TensorMarkovModel
 
 /-- `K⁻¹` on one site: `q` on a zero, `q⁻¹` on a one. -/
-noncomputable def kin (q : R) (x : Fin 2) : R := if x = 0 then q else q⁻¹
+def kin (q : R) (x : Fin 2) : R := if x = 0 then q else q⁻¹
 
 /-- The `K⁻¹`-string to the left of site `k`. -/
-noncomputable def psi (q : R) {N : ℕ} (k : Fin N) (b : Fin N → Fin 2) : R :=
+def psi (q : R) {N : ℕ} (k : Fin N) (b : Fin N → Fin 2) : R :=
   ∏ l, if l < k then kin q (b l) else 1
 
 /-- The `K`-string to the right of site `k` (the `phi` of `RossoJonesMiddle`, any length). -/
@@ -348,7 +348,7 @@ theorem phi_eq_phiN (q : R) {n : ℕ} (k : Fin (n + 1)) (b : Fin (n + 1) → Fin
 
 /-- **The lowering operator** `F = Σ_k K⁻¹ ⊗ ⋯ ⊗ K⁻¹ ⊗ f_k` of `U_q(sl₂)` on `V^{⊗(n+1)}`,
 `f : 1 ↦ 0`. -/
-noncomputable def Fm (q : R) (n : ℕ) : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R :=
+def Fm (q : R) (n : ℕ) : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R :=
   Matrix.of fun a b => ∑ k, if b k = 1 then
     (if a = Function.update b k 0 then psi q k b else 0) else 0
 
@@ -843,7 +843,7 @@ theorem blk_mul {n : ℕ} {X Y : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) →
   · exact absurd (by rw [hY v b.1 h, b.2]) hv
 
 /-- The weight-`m` block of `X`, as a linear map. -/
-noncomputable def Xl {n : ℕ} (X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R) (m : ℕ) :
+def Xl {n : ℕ} (X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R) (m : ℕ) :
     (St n m → R) →ₗ[R] (St n m → R) := (blk X m m).mulVecLin
 
 /-- `E` from weight `m` to weight `m + 1`, as a linear map. -/
@@ -1106,7 +1106,7 @@ theorem Epow_inj (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) :
       exact ihk (by omega) v hv ((smul_eq_zero.mp this.symm).resolve_left hc)
 
 /-- Extension by zero of a weight-`m` vector. -/
-noncomputable def ext0 {n : ℕ} (m : ℕ) (u : St n m → R) : (Fin (n + 1) → Fin 2) → R :=
+def ext0 {n : ℕ} (m : ℕ) (u : St n m → R) : (Fin (n + 1) → Fin 2) → R :=
   fun c => if h : ones c = m then u ⟨c, h⟩ else 0
 
 theorem supp_ext0 {n m : ℕ} (u : St n m → R) : Supp m (ext0 m u) := fun c hc => by
@@ -1301,7 +1301,7 @@ theorem trace_W_gam_pow_split (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n +
 
 /-- The scalar of the full twist on `W_{r,j}`: `q^{(r−1−j)(r−j)} (q^{j−1} q^{−2})^j`,
 i.e. `q^{r(r−1) − 2j(r−j+1)}`. -/
-noncomputable def twistScalar (q : R) (n j : ℕ) : R :=
+def twistScalar (q : R) (n j : ℕ) : R :=
   (q ^ (n - j)) ^ (n + 1 - j) * (q ^ (j - 1) * q⁻¹ ^ 2) ^ j
 
 theorem rot_iterate_self {n : ℕ} (b : Fin (n + 1) → Fin 2) : rot^[n + 1] b = b := by

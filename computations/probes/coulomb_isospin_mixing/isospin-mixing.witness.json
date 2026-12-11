@@ -1,0 +1,107 @@
+{
+ "id": "coulomb-isospin-mixing",
+ "delta_mev": "0.018985",
+ "checks": {
+  "E1_ratio_gg1_all": false
+ },
+ "rows": [
+  {
+   "pair": "3H/3He",
+   "A": 3,
+   "sumvar": "0.0",
+   "N_lo": "0.0",
+   "N_hi": "0.0",
+   "mix_ratio": "0.0",
+   "E2_lo": "0.0",
+   "E2_mirror_over_split": "0.0",
+   "Delta_need_for_1pct_of_split": "0.0",
+   "Delta_full_E2_equals_split": "0.0"
+  },
+  {
+   "pair": "7Li/7Be",
+   "A": 7,
+   "sumvar": "0.141091690952",
+   "N_lo": "0.0345530671719",
+   "N_hi": "0.0345530671719",
+   "mix_ratio": "95.8661754073",
+   "E2_lo": "-1.82001934011",
+   "E2_mirror_over_split": "0.0",
+   "Delta_need_for_1pct_of_split": "0.0",
+   "Delta_full_E2_equals_split": "0.021014615491"
+  },
+  {
+   "pair": "11B/11C",
+   "A": 11,
+   "sumvar": "0.619107800545",
+   "N_lo": "0.153497801788",
+   "N_hi": "0.153497801788",
+   "mix_ratio": "425.873833939",
+   "E2_lo": "-8.08521473733",
+   "E2_mirror_over_split": "-7.73583183458e-51",
+   "Delta_need_for_1pct_of_split": "1.20872372415e-50",
+   "Delta_full_E2_equals_split": "0.0555339372527"
+  },
+  {
+   "pair": "13C/13N",
+   "A": 13,
+   "sumvar": "0.820110021494",
+   "N_lo": "0.203814324868",
+   "N_hi": "0.203814324868",
+   "mix_ratio": "565.475120374",
+   "E2_lo": "-10.7355451603",
+   "E2_mirror_over_split": "0.0",
+   "Delta_need_for_1pct_of_split": "0.0",
+   "Delta_full_E2_equals_split": "0.0678743222638"
+  },
+  {
+   "pair": "15N/15O",
+   "A": 15,
+   "sumvar": "1.44756519711",
+   "N_lo": "0.360282893504",
+   "N_hi": "0.360282893504",
+   "mix_ratio": "999.591234347",
+   "E2_lo": "-18.9772395841",
+   "E2_mirror_over_split": "0.0",
+   "Delta_need_for_1pct_of_split": "0.0",
+   "Delta_full_E2_equals_split": "0.101874631278"
+  },
+  {
+   "pair": "23Na/23Mg",
+   "A": 23,
+   "sumvar": "7.04434295054",
+   "N_lo": "1.75775665306",
+   "N_hi": "1.75775665306",
+   "mix_ratio": "4876.82922004",
+   "E2_lo": "-92.5866027424",
+   "E2_mirror_over_split": "3.53531091722e-50",
+   "Delta_need_for_1pct_of_split": "5.52392330816e-50",
+   "Delta_full_E2_equals_split": "0.363283491033"
+  },
+  {
+   "pair": "27Al/27Si",
+   "A": 27,
+   "sumvar": "9.97291281296",
+   "N_lo": "2.48980813712",
+   "N_hi": "2.48980813712",
+   "mix_ratio": "6907.87831991",
+   "E2_lo": "-131.146069904",
+   "E2_mirror_over_split": "6.11495828246e-50",
+   "Delta_need_for_1pct_of_split": "9.55462231635e-50",
+   "Delta_full_E2_equals_split": "0.445029379139"
+  },
+  {
+   "pair": "39K/39Ca",
+   "A": 39,
+   "sumvar": "26.9339444494",
+   "N_lo": "6.72905909979",
+   "N_hi": "6.72905909979",
+   "mix_ratio": "18669.5194605",
+   "E2_lo": "-354.440826958",
+   "E2_mirror_over_split": "0.0",
+   "Delta_need_for_1pct_of_split": "0.0",
+   "Delta_full_E2_equals_split": "0.920926867155"
+  }
+ ],
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

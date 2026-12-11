@@ -109,7 +109,7 @@ Q0_MP_PIN = "1.1099785827513808075916690956107688798744991218736"  # identical t
 # The swing printed and recorded below comes ENTIRELY from these two constants
 # — the q₀ names above do not enter it.
 C3_EMP_MUON = mpf("-2.02018812814")
-C3_EMP_MP = mpf("-2.0693")
+C3_EMP_MP = __import__("qbeta.qbeta_utils",fromlist=["x"]).c3_proton_extracted(60)
 
 EPS_ORDER = 8  # ε-series depth
 

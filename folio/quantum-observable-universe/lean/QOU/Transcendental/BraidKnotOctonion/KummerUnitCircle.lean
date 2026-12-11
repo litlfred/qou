@@ -57,7 +57,7 @@
   2. **The Kummer sequence / filtration / tower** — `1 → μₙ → 𝔾ₘ → 𝔾ₘ → 1` and
      the obstruction classes `κₙ ∈ H²(𝒮, ℬ)` of the Yekutieli lifting tower
      (`lifting-and-descent/`, `stochastic-mechanics/`, `conj:q-gl-kummer-filtration`,
-     `prop:ns-kummer-specialisation`, `rem:hochschild-kummer-connection`). The
+     `conj:ns-kummer-specialisation`, `rem:hochschild-kummer-connection`). The
      "**central element**" language belongs to *that* story — the crossed-module
      boundary `∂ : 𝒪_M^× → SU_{qₙ}(2)` sending a unit to the central element
      `a·𝟙` — and has nothing to do with dilogarithms.
@@ -87,7 +87,8 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 
 namespace QOU.Knot.Kummer
 
-open Real Complex QOU.Archimedean
+open Real Complex _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
+open _root_.BlochWignerLobachevsky
 
 /-! ### The unit-circle geometry -/
 

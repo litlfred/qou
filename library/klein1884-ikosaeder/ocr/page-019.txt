@@ -1,0 +1,47 @@
+10 I, 1. Die regulären Körper
+
+ich die betreffenden Entwickelungen durchweg sehr viel ausführlicher
+haben anlegen müssen, hätte ich nicht eine Mitwirkung des Lesers in
+dem erwähnten Sinne voraussetzen wollen.
+
+Wir benannten bereits jenen grössten Kreis unserer Kugel, welcher
+die n Eckpunkte des Dieders trägt, als Aequator, haben auch schon die
+beiden zugehörigen Pole markirt. So ist zuvörderst klar, dass das
+Dieder bei der cyclischen Gruppe von » Drehungen, bei der diese Pole
+festbleiben, in sich übergeht. Aber die Gruppe der zum Dieder ge-
+hörigen Drehungen ist hiermit noch nicht erschöpft. Wir wollen auf
+dem Aequator in der Mitte zwischen je zwei aufeinander folgenden
+Diedereckpunkten einen neuen Punkt markiren; die » so entstehenden
+Punkte nennen wir die Kantenhalbirungspunkte des Dieders. Wir be-
+zeichnen dann ferner jeden Durchmesser, der einen Eckpunkt oder
+einen Kantenhalbirungspunkt des Dieders enthält, als eine Nebenaxe
+desselben. Es gibt n Nebenaxen des Dieders: ist n ungerade, so ent-
+hält jede derselben einen Eekpuukt und einen Kantenhalbirungspunkt,
+ist n gerade, so vertheilen sich die Nebenaxen auf zwei Kategorien,
+je nachdem sie zwei Eckpunkte oder zwei Kantenhalbirungspunkte ver-
+binden. Auf alle Fälle bleibt das Dieder ungeändert, wenn man es um eine
+beliebige dieser Nebenaxen umklappt, d. h. durch den Winkel x um die
+Nebenaxe dreht. So stellen sich also neben die schon erwähnte cyclische
+Gruppe von » Drehungen n weitere Drehungen, jede von der Periode 2.
+
+Ausser den hiermit aufgezählten Drehungen umfasst die Diedergruppe
+keine anderen. In der That erkennen wir auf folgende Weise (die auch
+später immer wieder angewandt werden soll), dass die Zahl der Dieder-
+drehungen gleich 2» sein muss. Wir überlegen zunächst, dass jeder
+Diedereckpunkt vermöge einer Diederdrehung in jeden anderen ver-
+wandelt‘ werden kann, was n Möglichkeiten abgiebt, dann aber, dass das
+Dieder, sofern wir einen Eckpunkt festhalten, nur noch auf zwei Weisen
+mit sich selbst zur Deckung gebracht werden kann, nämlich durch die
+Umklappung um die durch den betreffenden Eckpunkt hindurchlaufende
+Nebenaxe und durch die identische Operation. Jetzt muss die Anzahl
+der Diederdrehungen offenbar gleich dem Producte der beiden Theil-
+
+"zahlen sein, sie wird also gleich 2», w. z. b. w.
+
+Ich will jetzt den Leser nicht durch Aufzählung aller in der Dieder-
+gruppe enthaltenen Untergruppen ermüden. Vielmehs mögen wir sofort
+jene erste cyclische Gruppe von n Drehungen betrachten und beweisen,
+dass diese als: Untergruppe innerhalb der Gesammigruppe des Dieders aus-
+gezeichnet ist. In der That, recurriren wir auf die Definition des $ 2.
+‚Wir bezeichnen mit 7’, 7” Drehungen um die Hauptaxe des Dieders,
+mit ‘S irgend eine andere Diederdrehung. 'Dann 'verlangt unsere Be-

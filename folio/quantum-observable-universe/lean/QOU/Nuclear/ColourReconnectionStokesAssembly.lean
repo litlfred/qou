@@ -83,7 +83,6 @@ open scoped BigOperators Matrix Polynomial
 open Polynomial Matrix
 open QOU.Braiding.JimboGl3Singlet
 open QOU.MathlibExt.QPartitionCombinatorics
-open QOU.Knot.FigureEightComplexVolume
 open QOU.QBeta.DeltaLambdaBindingAssembly
 open QOU.QBeta.StokesSymmetryConstant
 
@@ -349,8 +348,9 @@ theorem ggm_stokes_symmetry_three {R : Type*} [CommRing R] (W : Matrix (Fin 2) (
 /-- **Wiring into `QOU.QBeta.StokesSymmetryConstant` & `DeltaLambdaBindingAssembly`.**
 Over any field `K`, `S⁺(i) = 2⁻¹ • ggmSandwich2 (W i)` satisfies
 `symmetryConstant S⁺₀₀ S⁺₀₁ S⁺₁₀ i = 3` at every index `i` with `S⁺₀₀ i ≠ 0`, and specializing
-`DeltaLambdaBindingAssembly.binding_formula_of_imV₄₁` to `A_ω = 3` yields
-`3 * Im 𝔙₄₁(𝔲) = (3 * √3 / 4) * (Re²𝔲 - Im²𝔲)`. -/
+`DeltaLambdaBindingAssembly.harmonicBindingQuad` to `A_ω = 3` yields
+`harmonicBindingQuad (3 : K) κ reU imU = 3 * κ * (reU ^ 2 - imU ^ 2)` (with the `V₄₁` / `cuspModulus`
+archimedean evaluation recorded in `QOU.Transcendental.Nuclear.ColourReconnectionGroundEnergy`). -/
 theorem ggm_discharges_symmetryConstant_and_imV41
     {K : Type*} [Field K] {ι : Type*}
     (W : ι → Matrix (Fin 2) (Fin 2) K)
@@ -359,8 +359,8 @@ theorem ggm_discharges_symmetryConstant_and_imV41
       (fun j => (2 : K)⁻¹ * ggmSandwich2 (W j) 0 0)
       (fun j => (2 : K)⁻¹ * ggmSandwich2 (W j) 0 1)
       (fun j => (2 : K)⁻¹ * ggmSandwich2 (W j) 1 0) i = 3) ∧
-    (∀ 𝔲 : ℂ, (3 : ℝ) * (V₄₁ 𝔲).im = 3 * cuspModulus * (𝔲.re ^ 2 - 𝔲.im ^ 2)) := by
-  refine ⟨symmetryConstant_const (fun i => ?_) hne, fun 𝔲 => binding_formula_of_imV₄₁ 3 𝔲⟩
+    (∀ κ reU imU : K, harmonicBindingQuad (3 : K) κ reU imU = 3 * κ * (reU ^ 2 - imU ^ 2)) := by
+  refine ⟨symmetryConstant_const (fun i => ?_) hne, fun _ _ _ => rfl⟩
   have hsym := (ggm_stokes_symmetry_three (W i)).1
   calc (2 : K)⁻¹ * ggmSandwich2 (W i) 0 1 + (2 : K)⁻¹ * ggmSandwich2 (W i) 1 0
       = (2 : K)⁻¹ * (ggmSandwich2 (W i) 0 1 + ggmSandwich2 (W i) 1 0) := by ring

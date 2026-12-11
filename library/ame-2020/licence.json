@@ -1,0 +1,15 @@
+{
+  "status": "stated",
+  "id": "LicenseRef-IAEA-Open-Attribution",
+  "basis": "Owner ruling 2026-12-06 (ofri, verbatim: 'Iaea is open with attribution.'): IAEA/AMDC data is open, attribution required. The AMDC index page itself states only a citation requirement, no licence text; the ruling governs for this repository.",
+  "attribution": "Source: IAEA Atomic Mass Data Center (AMDC), Atomic Mass Evaluation AME2020, https://www-nds.iaea.org/amdc/ . Cite W.J. Huang, M. Wang, F.G. Kondev, G. Audi, S. Naimi, Chinese Physics C 45, 030002 (2021) and M. Wang et al., Chinese Physics C 45, 030003 (2021), not the electronic file.",
+  "searched": [
+    {
+      "where": "https://www-nds.iaea.org/amdc (IAEA Atomic Mass Data Center, the distributor)",
+      "result": "not reachable from this session's network egress policy; the index page was readable through a fetch tool and lists mass_1.mas20 as an AME2020 file, but states no data licence in the text returned",
+      "on": "2026-12-04"
+    }
+  ],
+  "citationRequirement": "Any work that will use these files should make reference to these papers and not to the electronic files. (AMDC index page, https://www-nds.iaea.org/amdc/, read through a fetch tool on 2026-12-06; the papers are Chinese Phys. C 45, 030002 and 030003 (2021).)",
+  "note": "Status moved from unknown to stated on the owner's ruling of 2026-12-06. The AMDC page states a citation requirement and no licence text; the written IAEA terms were not found."
+}

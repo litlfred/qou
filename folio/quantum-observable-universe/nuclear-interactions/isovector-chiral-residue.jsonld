@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-isovector-chiral-residue",
@@ -16,8 +15,10 @@
   "title": "Binding isovector coefficient as the $W_\\lambda$ chiral residue (conditional)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-mirror-baseline-cancellation",
-    "papers/quantum-observable-universe/blocks/prop-chirality-residue-mass-term",
     "papers/quantum-observable-universe/blocks/rem-archimedean-chirality"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-isovector-chiral-residue"
   ],
   "tags": [
     "delta-lambda",

@@ -17,5 +17,7 @@ export default remark({
     "prop:reeb-u1-chart-swap",
     "rem:affine-chart-origin-of-i-and-q",
     "def:frobenius-hopf-aether",
+    "def:reeb-thermal-circle",
+    "def:reeb-charge-circle",
   ],
 });

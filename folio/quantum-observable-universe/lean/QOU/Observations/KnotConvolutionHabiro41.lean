@@ -9,7 +9,7 @@ removes that hypothesis for the figure-eight knot `4₁`, the one knot whose nor
 Jones polynomial the corpus defines for every colour (Habiro's cyclotomic sum `habiroJ41`).
 
 * `habiroJ41R q qi N = Σ_{m<N} Π_{j<m} (q^N + qi^N − q^{j+1} − qi^{j+1})`: Habiro's sum over any
-  commutative ring, with `qi` in place of `q⁻¹`. `habiroJ41R_inv`: over a field it is
+  commutative ring, with `qi` in place of `q⁻¹`. `habiroJ41R_inv`: at `qi = Ring.inverse q` it is
   `habiroJ41 q N`.
 * `habiroJ41R_one_one`: at `q = qi = 1` it is `1` for every colour `N ≥ 1` (each factor with
   `m ≥ 1` contains `j = 0`, which is `1 + 1 − 1 − 1 = 0`).
@@ -27,7 +27,7 @@ characteristic `0`. No measured values.
 
 namespace QOU.Observations.KnotConvolutionOperator
 
-open PowerSeries QOU.FormalGroups.GmLog
+open PowerSeries FormalGroups.GmLog
 
 noncomputable section
 
@@ -53,9 +53,10 @@ theorem map_habiroJ41R (f : R →+* S) (q qi : R) (N : ℕ) :
 
 end Ring
 
-theorem habiroJ41R_inv {F : Type*} [Field F] [DecidableEq F] (q : F) (N : ℕ) :
-    habiroJ41R q q⁻¹ N = habiroJ41 q N := by
-  simp [habiroJ41R, habiroJ41, inv_pow]
+/-- With `qi = Ring.inverse q` the ring sum is `habiroJ41 q N` (over a field, `qi = q⁻¹`). -/
+theorem habiroJ41R_inv {F : Type*} [CommRing F] [Nontrivial F] [DecidableEq F] (q : F)
+    (N : ℕ) : habiroJ41R q (Ring.inverse q) N = habiroJ41 q N := by
+  simp [habiroJ41R, habiroJ41, Ring.inverse_pow]
 
 variable {K : Type*} [Field K] [CharZero K]
 
@@ -70,7 +71,6 @@ block is empty, and its scalar is set to `1`. -/
 def habiroOp41 : ConvOp K⟦X⟧ :=
   ⟨fun N => if N = 0 then 1 else habiroJ41R (gmExp (X : K⟦X⟧)) (gmExp (-X)) N⟩
 
-omit [CharZero K] in
 /-- **`c_N(4₁) = 1` at `ℏ = 0`, for every colour.** -/
 theorem isUnipotent_habiroOp41 : IsUnipotent (habiroOp41 (K := K)) := by
   intro N

@@ -1,3 +1,5 @@
+import QOU.Transcendental.MassTheory.LobachevskyDerivativeAnalytic.AnalyticAtNegLogTwoSin
+
 /-
   Real-analyticity of `Λ' = −log(2 sin t)` on `(0, π)` — the Mathlib infra the
   obtuse ideal-tetrahedron volume identity needs (bean `qou-w3eg`, H4-5 step 1a).
@@ -45,43 +47,16 @@
   -- Ref: [milnor1982] https://doi.org/10.1090/S0273-0979-1982-14958-8
   -- Ref: [thurston1978] Ch. 7
   -- Ref: [leitner2026] beans qou-w3eg (H4-5 obtuse, step 1a), qou-idvt
+
+The earlier steps of this file are a chain of modules under `LobachevskyDerivativeAnalytic/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 analyticOnNhd_neg_log_two_sin
 -/
-import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 namespace QOU.Archimedean
 
 open Real Set
-
-/-- **`Real.sin` is real-analytic at every point.**  The complex `sin` is
-entire (`Complex.analyticAt_sin`); its restriction to the reals along
-`ofReal`, read off by the real part, is `Real.sin` (`Complex.sin_ofReal_re`).
-Mathlib proves the ℂ side but names no ℝ-side lemma, so this fills the gap. -/
-theorem analyticAt_real_sin (x : ℝ) : AnalyticAt ℝ Real.sin x := by
-  have h : AnalyticAt ℂ Complex.sin (x : ℂ) := Complex.analyticAt_sin
-  simpa [Complex.sin_ofReal_re] using h.re_ofReal
-
-/-- **`Real.cos` is real-analytic at every point.**  Same route through the
-entire complex `cos`. -/
-theorem analyticAt_real_cos (x : ℝ) : AnalyticAt ℝ Real.cos x := by
-  have h : AnalyticAt ℂ Complex.cos (x : ℂ) := Complex.analyticAt_cos
-  simpa [Complex.cos_ofReal_re] using h.re_ofReal
-
-/-- **`Λ'(t) = −log(2 sin t)` is real-analytic on `(0, π)`.**  On `(0, π)`,
-`sin t > 0`, so `2 sin t > 0` and `Real.log` is analytic there
-(`AnalyticAt.log`); precompose with the analytic `Real.sin` and negate.
-
-This is the analytic input the obtuse ideal-tetrahedron volume identity's
-analytic-continuation route consumes for its derivative; it does not by itself
-make `Λ` analytic (see the file header). -/
-theorem analyticAt_neg_log_two_sin {t : ℝ} (h0 : 0 < t) (hπ : t < π) :
-    AnalyticAt ℝ (fun s => -Real.log (2 * Real.sin s)) t := by
-  have hpos : 0 < 2 * Real.sin t := by
-    have : 0 < Real.sin t := Real.sin_pos_of_pos_of_lt_pi h0 hπ
-    linarith
-  have h2 : AnalyticAt ℝ (fun s => 2 * Real.sin s) t :=
-    analyticAt_const.mul (analyticAt_real_sin t)
-  exact (h2.log hpos).neg
 
 /-- **`Λ'` is real-analytic on the whole open interval `(0, π)`** (the
 `AnalyticOnNhd` form the identity theorem consumes). -/

@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dolgachev1975automorphic",
+  "type": "article-journal",
+  "title": "Automorphic forms and quasi-homogeneous singularities",
+  "author": [
+    {
+      "family": "Dolgachev",
+      "given": "I. V."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1975
+      ]
+    ]
+  },
+  "container-title": "Funct. Anal. Appl. 9, 149-151",
+  "note": "Second Dolgachev note; details UNVERIFIED. ACCESS: PDF held by owner, light-ingested 2026-12-06 (bib entry only; no PDF in public qou)."
+}

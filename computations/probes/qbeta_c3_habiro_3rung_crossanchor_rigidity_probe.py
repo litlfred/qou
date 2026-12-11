@@ -72,7 +72,7 @@ except ImportError:
 # FIRST: at import time mp.dps is still mpmath's default 15 (~binary64),
 # and a literal rounded there cannot be recovered by raising dps later.
 set_compute_dps()
-EMPIRICAL_C3_PROTON = mpf("-2.0693")
+EMPIRICAL_C3_PROTON = __import__("qbeta.qbeta_utils",fromlist=["x"]).c3_proton_extracted(60)
 from qbeta.qbeta_utils import c3_muon_extracted  # noqa: E402
 EMPIRICAL_C3_MUON = c3_muon_extracted()
 

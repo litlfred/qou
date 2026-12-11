@@ -72,7 +72,7 @@ set_option autoImplicit false
 namespace QOU.Core.QIntegerConventionBridge
 
 open scoped BigOperators
-open QOU.Mass.HomogeneousCoordinates
+open HomogeneousCoordinates
 
 section CommRingCore
 

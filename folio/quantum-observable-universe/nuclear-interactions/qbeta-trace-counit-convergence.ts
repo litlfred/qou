@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:qbeta-trace-counit-convergence",
+  tracking: ["qou-cj06", "qou-qynz"],
   lean: {
     ref: "qou:QOU.Interactions.QBetaConvergence.QBetaTraceCounitConvergence",
     validation: "not_checked",
@@ -18,5 +19,8 @@ export default conjecture({
     "markov-trace",
     "per-braid-mass-tower",
     "conjecture",
+  ],
+  authorNotes: [
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: VACUOUS-LEAN + SIGN. `traceMassDiff` is a free field. The right side m_e(q+1)(q²−2q−1)/(2q³) is negative for 1 < q < 1+√2; at q₀ = 1.10998 it is −0.78364 MeV (mpmath, 30 digits). So the identity forces 𝔪(n) < 𝔪(p) + m_e; it matches Q_β only in absolute value.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
   ],
 });

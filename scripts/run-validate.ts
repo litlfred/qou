@@ -11,17 +11,17 @@
 import { resolve } from "path";
 import { realpathSync } from "fs";
 import { execFileSync } from "child_process";
-import { configureValueRegistry } from "../folio-assistant/cat-harness-tools/pipeline/value-registry-di";
-import { configureReferenceRegistry } from "../folio-assistant/cat-harness-tools/pipeline/references-registry-di";
+import { configureValueRegistry } from "../cat-harness-tools/pipeline/value-registry-di";
+import { configureReferenceRegistry } from "../cat-harness-tools/pipeline/references-registry-di";
 import { WITNESSED_VALUES, lookupValue, verifiedNames } from "../folio/values/registry";
-import { configureChapterProfiles } from "../folio-assistant/cat-harness-tools/pipeline/chapter-profile-registry-di";
+import { configureChapterProfiles } from "../cat-harness-tools/pipeline/chapter-profile-registry-di";
 import {
   CHAPTER_EXPECTED_REGIMES, CATEGORICAL_CHAPTERS, ARCHIMEDEAN_CHAPTERS,
   TERMS_NEEDING_DEFINITIONS, LEAN_MODULE_CHAPTERS,
 } from "../folio/values/chapter-profiles";
-import { configureLeanPackages } from "../folio-assistant/folio-assistant-sci/pipeline/lean-formal-ref";
+import { configureLeanPackages } from "../folio-assistant-sci/pipeline/lean-formal-ref";
 import { LEAN_PACKAGES } from "../schemas/lean-packages";
-import { validateObjects } from "../folio-assistant/cat-harness-tools/pipeline/validate";
+import { validateObjects } from "../cat-harness-tools/pipeline/validate";
 import { scanNarrativeBlock, walkNarrativeMarkdowns } from "../folio/pipeline/negative-voice-audience-audit";
 
 // Inject the domain-specific registries into the generic platform.
@@ -157,7 +157,87 @@ try {
   process.exit(1);
 }
 
+/**
+ * The committed `references.bib` must be what `references.ts` generates.
+ *
+ * The paper PDF copies the root `references.bib`, so a stale copy turns every
+ * new reference into an undefined citation. On 2026-12-01 the PDF refused to
+ * publish for exactly that reason (#10693): three cited keys were absent from
+ * the committed bib. It could not be regenerated, because parallel sessions had
+ * written colliding ledger positions into the bib attestation store, and the
+ * platform loader refuses a store with duplicate positions. Nothing here noticed
+ * either fact, because `check-references-bib.ts` was not run by any gate.
+ *
+ * So check both: positions first (its message names the repair command), then
+ * bib drift (exit 0 current, 1 drift, 2 could not regenerate).
+ */
+{
+  const run = (cmd: string[]) => {
+    const p = Bun.spawnSync(cmd, { cwd: resolve(import.meta.dir, ".."), stdout: "pipe", stderr: "pipe" });
+    return { code: p.exitCode ?? 2, out: (p.stdout.toString() + p.stderr.toString()).trim() };
+  };
+  const pos = run(["python3", "-I", "scripts/repair-bib-attestation-positions.py"]);
+  if (pos.code !== 0) {
+    console.error("  ✗ bib attestation store has duplicate ledger positions (references.bib cannot be regenerated):");
+    console.error(pos.out.split("\n").map((l) => `    ${l}`).join("\n"));
+    process.exit(1);
+  }
+  const bibSync = run(["bun", "run", "scripts/check-references-bib.ts"]);
+  if (bibSync.code !== 0) {
+    console.error("  ✗ references.bib is not what folio/schema/references.ts generates (the PDF build copies it):");
+    console.error(bibSync.out.split("\n").map((l) => `    ${l}`).join("\n"));
+    console.error("    fix: bun run scripts/check-references-bib.ts --write");
+    process.exit(1);
+  }
+  console.log("  references.bib: in sync with references.ts; attestation positions unique\n");
+}
+
 const result = await validateObjects(dir, { strict });
+
+/**
+ * `defterm-forward-ref` does not apply to the standard-term glossary (issue #11033).
+ *
+ * The platform rule exempts definitions in a chapter directory named
+ * `glossary`, because a glossary is back matter. qou's glossary is in the
+ * notation annex (`notation/`), so the rule does not see that exemption. The
+ * 84 entries for standard terms (ring, group, matrix, knot, ...) would then
+ * flag every use of those words before the annex: about 4,900 warnings that
+ * say nothing about the exposition. Owner, 2026-12-03, via the merge thread:
+ * fix the warnings first, in qou config where possible.
+ *
+ * Exempt: the standard terms listed under `terms` in glossary-lean-links.json,
+ * and every entry that links an external knowledge graph under `links`. Terms
+ * the paper introduces (aether, brane, ...) still warn, as before.
+ */
+{
+  const links = await Bun.file(resolve(import.meta.dir, "../folio/quantum-observable-universe/glossary-lean-links.json")).json();
+  const exempt = new Set<string>((links.terms ?? []).map((t: { slug: string }) => `glossary-${t.slug}`));
+  // Owner, 2026-12-03: "the qou knowledge graph depends on the little Fred
+  // fork mathlib4 knowledge graph. Then that general rule applies for
+  // anytime." The dependency is declared in qou.json `externalGraphs`; every
+  // term a declared termLinks file links into that graph is exempt. The same
+  // rule is in the platform (litlfred/cat-harness-tools#2605); this copy
+  // stays until qou's platform pin includes it.
+  const decl = await Bun.file(resolve(import.meta.dir, "../qou.json")).json();
+  for (const g of (decl.externalGraphs ?? []) as { termLinks?: { path: string; sources: string[] }[] }[]) {
+    for (const tl of g.termLinks ?? []) {
+      const f = Bun.file(resolve(import.meta.dir, "..", tl.path));
+      if (!(await f.exists())) continue;
+      const tlinks = (await f.json()).links ?? {};
+      for (const [slug, l] of Object.entries(tlinks) as [string, { source?: string; decl?: string | null }][]) {
+        if (l.decl && l.source && tl.sources.includes(l.source)) exempt.add(`glossary-${slug}`);
+      }
+    }
+  }
+  const rx = /^defterm-forward-ref: (?:"[^"]*" is used before (\S+) defines it|:refterm\[[^\]]*\] points forward to (\S+), which)/;
+  const before = result.issues.length;
+  result.issues = result.issues.filter((i) => {
+    const m = i.level === "warning" ? rx.exec(i.message) : null;
+    return !(m && exempt.has((m[1] ?? m[2]).replace(/,$/, "")));
+  });
+  const dropped = before - result.issues.length;
+  if (dropped) console.log(`  defterm-forward-ref: ${dropped} warning(s) on standard or externally linked glossary terms not shown (issue #11033)\n`);
+}
 
 // Run subject-matter audience + negative-voice + audit-update warning pass on `dir` (Bean qou-nvqa).
 const narrativeFiles: string[] = [];

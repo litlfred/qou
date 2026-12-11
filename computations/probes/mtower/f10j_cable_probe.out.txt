@@ -1,0 +1,40 @@
+q0 = 1.109978582751380807591669  h = 0.20906029879563931543  dps = 70
+
+== check 1: the trace factors through TL (two rows) ==
+  tau(q-antisymmetriser of H_3) = -9.06e-72  (0 => 3-row blocks carry weight 0)
+  Markov restriction w_mu(n-1) = Sum_(lam = mu + box) w_lam(n), n <= 12, 2-row: True
+  [6,6] weight [1]/[2]^12 - [2]^-12 = 0
+  TL_6 link-state dims j = 0..3: [1, 5, 9, 5]  (C(n,j) - C(n,j-1): [1, 5, 9, 5])
+  TL_12 link-state dims j = 0..6: [1, 11, 54, 154, 275, 297, 132]  (C(n,j) - C(n,j-1): [1, 11, 54, 154, 275, 297, 132])
+  TL-module tau_6 vs H_6 engine on (p (x) n) R33: 0.460060905467 vs 0.460060905467  diff -1.36e-71
+
+== R33 permutation and writhe ==
+  perm(R33) = [3, 4, 5, 0, 1, 2]  (registered [3,4,5,0,1,2]);  writhe 9;  R33^2 writhe 18
+
+== check 3: the trap -- tau_6((x (x) y) R33) vs z^3 tau_3(x y Delta_3^2) ==
+  pn: tau_6 = 0.460060905467   z^3 tau_3(x y Delta^2) = 0.460060905467   diff 0.0
+  pp: tau_6 = 0.536232490584   z^3 tau_3(x y Delta^2) = 0.536232490584   diff 0.0
+  nG: tau_6 = 0.226315745486   z^3 tau_3(x y Delta^2) = 0.226315745486   diff 0.0
+  GG: tau_6 = 0.329826201917   z^3 tau_3(x y Delta^2) = 0.329826201917   diff 0.0
+  -> if the diffs vanish, (b1) is a PRODUCT WORD (one component through both cables, plus a framing
+     full twist): the closure of x . y . Delta_3^2, not a new coupling between two nucleons.
+
+== (b2) R33^2 and the ratio test ==
+  T1 2H [pn], 6 strands, coupler writhe 18: rho = 0.0937547522505  (raw tau ratio 4.01161140309)
+  T1 3H [pnn], 9 strands, coupler writhe 54: rho = 0.00103114542535  (raw tau ratio 80.7786552826)
+  T1 3He [ppn], 9 strands, coupler writhe 54: rho = 0.000988754272575  (raw tau ratio 77.4577848862)
+  T1 4He [ppnn], 12 strands, coupler writhe 108: rho = 1.46687597648e-6  (raw tau ratio 9002.16141187)
+  T2 2H [pn], 6 strands, coupler writhe 18: rho = 0.0937547522505  (raw tau ratio 4.01161140309)
+  T2 3H [pnn], 9 strands, coupler writhe 36: rho = 0.00884786692787  (raw tau ratio 16.1990563233)
+  T2 3He [ppn], 9 strands, coupler writhe 36: rho = 0.00852786144869  (raw tau ratio 15.6131764922)
+  T2 4He [ppnn], 12 strands, coupler writhe 54: rho = 0.000804994295064  (raw tau ratio 63.0622558822)
+  ratios B ~ -ln rho, relative to 2H (chart-free: any c in M = c ln Z cancels):
+    T1: 3H/2H = 2.90531 (AME 3.8128)  3He/2H = 2.92305 (AME 3.4695)  4He/2H = 5.67468 (AME 12.72)
+    T2: 3H/2H = 1.99723 (AME 3.8128)  3He/2H = 2.01279 (AME 3.4695)  4He/2H = 3.00991 (AME 12.72)
+
+== conjecture-level: per-channel rho_S for pn under R33^2 ([4,2] = S = 1 vs [3,3] = S = 0) ==
+  S = 3: free 0.178903216  coupled 1.170256147  rho_S = 0.1528752628
+  S = 2: free 0.05702166085  coupled 0.0001117130039  rho_S = 4.578659004e-5
+  S = 1: free 0.03805002693  coupled 0.0136671645  rho_S = 0.008394559013
+  S = 0: free 0.02504011337  coupled 0.01549702824  rho_S = 0.01446393851
+  ([4,2] <-> J = 1 deuteron and [3,3] <-> J = 0 is an identification, not a derivation.)

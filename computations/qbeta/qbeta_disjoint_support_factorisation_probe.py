@@ -209,8 +209,9 @@ def main() -> int:
     print("1. THE TEST — identical NON-TRIVIAL words on disjoint non-adjacent blocks")
     print("=" * 78)
     print("    W = s0 s1 s0  on {0,1};  W' = s3 s4 s3  on {3,4};  |1-3| = 2")
-    W = [(ONE, ZERO, 0), (ONE, ZERO, 1), (ONE, ZERO, 0)]
-    Wp = [(ONE, ZERO, 3), (ONE, ZERO, 4), (ONE, ZERO, 3)]
+    import named_braid_words as NBW  # noqa: E402
+    W = NBW.braid_word("s0 s1 s0", "triple", coeff=(ONE, ZERO))
+    Wp = NBW.braid_word("s3 s4 s3", "triple", coeff=(ONE, ZERO))
     tw, twp, tww = tr_M(6, W), tr_M(6, Wp), tr_M(6, W + Wp)
     rel = abs(tww/(tw*twp) - 1)
     print(f"    tr(W)  = {mp.nstr(tw, 22)}")
@@ -224,8 +225,8 @@ def main() -> int:
     bonds = {}
     print("\n    and with the physical bond letters, a repeated-generator chain per block:")
     for nm, (c, d) in LETTERS.items():
-        V = [(c, d, 0), (c, d, 1), (c, d, 0)]
-        Vp = [(c, d, 3), (c, d, 4), (c, d, 3)]
+        V = NBW.braid_word("s0 s1 s0", "triple", coeff=(c, d))
+        Vp = NBW.braid_word("s3 s4 s3", "triple", coeff=(c, d))
         x, y, xy = tr_M(6, V), tr_M(6, Vp), tr_M(6, V + Vp)
         r = abs(xy/(x*y) - 1)
         bonds[nm] = {"tr_V": mp.nstr(x, 20), "tr_VVp": mp.nstr(xy, 20),

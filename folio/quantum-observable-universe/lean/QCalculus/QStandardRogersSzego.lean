@@ -11,8 +11,8 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 Closes the loop left open by #2823/#2829: the **balanced** `qBinom` satisfies a scaled-argument
 q-Pascal, so its Rogers–Szegő does NOT obey the standard `(1−qⁿ)` three-term recurrence of
-`QOU.Mass.BindingQHermiteOscillator.FollowsRogersSzego`. The **standard** `(q;q)`-normalized
-binomial `QOU.Machinery.qBinomial` does. This file proves the **standard q-Pascal**
+`BindingQHermiteOscillator.FollowsRogersSzego`. The **standard** `(q;q)`-normalized
+binomial `QPochhammerMachinery.qBinomial` does. This file proves the **standard q-Pascal**
 `[n+1;k+1]_q = [n;k]_q + q^{k+1}[n;k+1]_q` (from the clean `(q;q)` addition
 `1−q^{a+b} = (1−q^a) + q^a(1−q^b)`) and uses it to exhibit a genuine `FollowsRogersSzego`
 instance — proving the §3b conjecture class is **non-vacuous**.
@@ -21,8 +21,9 @@ Ground ring `ℝ`, `q > 1` (so every `(q;q)_n ≠ 0` — away from roots of unit
 -/
 
 namespace QOU.Machinery
+open _root_.QPochhammerMachinery
 
-open QOU.Mass.BindingQHermiteOscillator
+open _root_.BindingQHermiteOscillator
 
 /-- **(q;q) diagonal recursion** `(q;q)_{n+1} = (q;q)_n · (1 − q^{n+1})`. -/
 theorem qPochhammerDiag_succ_q (q : ℝ) (n : ℕ) :

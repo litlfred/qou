@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T14:28:53.676787+00:00",
-  "commitSha": "8040406cd59552118a7081313aeb814859233922",
+  "computedAt": "2026-12-03T14:13:47.093748+00:00",
+  "commitSha": "b0a94c9884b74678ed2aa6b7efa461ed10c6f469",
   "assertions": [
     {
       "name": "proton_pin_cal2_excess_is_211_21_ppb",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "muon-pin-lepton-ladder-rederivation-probe",
   "scriptFile": "muon_pin_lepton_ladder_rederivation_probe.py",
-  "scriptHash": "721a44ae17cc",
-  "scriptCommitSha": "8040406cd59552118a7081313aeb814859233922",
+  "scriptHash": "d021d7a84296",
+  "scriptCommitSha": "31f3c7f48f0751a9dd8b8ef4eefd8ae89404ec81",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -66,15 +66,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "a9f23cb94545f585"
+    "pyhecke_native_build": "1c30e8866fefd67e"
   },
   "invocation": {
     "argv": [

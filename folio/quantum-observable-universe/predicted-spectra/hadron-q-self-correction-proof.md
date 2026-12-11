@@ -1,16 +1,13 @@
-## Net signed crossing
+The self-deformation $\delta q = \ell_{\mathrm{net}}\,\hbar_q^2/A^2$ is a modelling postulate ([hadron self-deformation](#def:hadron-q-self-correction)). The sign of the shift and its change under beta decay are exact algebra and follow from the formula alone.
 
-The $q$-deformed wedge product $\wedge_q$ in the gauge sector of the canonical action ([canonical action](#prop:qou-canonical-action)) assigns weights to crossings:
-- $q$ to $\mathfrak{p}$--$\mathfrak{p}$ crossings (positive).
-- $q^{-1}$ to $\mathfrak{n}$--$\mathfrak{n}$ crossings (negative).
-- $(q + q^{-1})/2$ to $\mathfrak{p}$--$\mathfrak{n}$ crossings (neutral average).
+**The net crossing number.** A nucleus with $p$ protons has $\binom{p}{2}$ proton--proton pairs and $\binom{n}{2}$ neutron--neutron pairs, so
 
-Neutral crossings contribute symmetrically and produce no shift in $q$. The imbalance between positive and negative crossings generates the aether field deformation. The $A^2$ normalization reflects linking density: crossings occupy a volume proportional to $A$, making the crossing density per unit volume $\ell_{\mathrm{net}} / A^2$.
+$$
+  \ell_{\mathrm{net}}(p, n) = \frac{p(p-1) - n(n-1)}{2} = \frac{(p - n)(p + n - 1)}{2} = \frac{(p-n)(A-1)}{2}.
+$$
 
-## Magnitude
+The middle step is the factorisation $p^2 - n^2 - (p - n) = (p - n)(p + n - 1)$.
 
-Evaluated at the background aether $q_0$, $\hbar_q \approx 0.0991$ and $\hbar_q^2 \approx 0.00982$. For representative nuclei:
+**The sign of the shift.** For $A \geq 2$ the factor $A - 1$ is positive, so $\ell_{\mathrm{net}}$ has the sign of $p - n$. The prefactor $\hbar_q^2/A^2$ is positive, because $\hbar_q = 1 - q_0^{-1}$ vanishes only at the classical value $q_0 = 1$, so $\delta q$ has the same sign as $p - n$. For $A = 1$ both binomials vanish and there is no shift. Hence, for $A \geq 2$, $q_{\mathrm{eff}} < q_0$ for neutron-rich nuclei and $q_{\mathrm{eff}} > q_0$ for proton-rich ones.
 
-See [Table](#tbl:hadron-q-self-correction-table-data).
-
-The self-deformation is small: $|\delta q / q_0| < 0.1\%$ for all nuclei.
+**Change under beta decay.** Converting one neutron to a proton at fixed $A$ changes the net count by $\ell_{\mathrm{net}}(p+1, n-1) - \ell_{\mathrm{net}}(p, n) = \bigl((p - n + 2) - (p - n)\bigr)(A-1)/2 = A - 1$, so each $\beta^-$ step raises $q_{\mathrm{eff}}$ by $(A-1)\,\hbar_q^2/A^2$. $\square$

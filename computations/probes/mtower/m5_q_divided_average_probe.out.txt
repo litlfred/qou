@@ -1,0 +1,9 @@
+check q -> 1 limit: d_J(q) at n=4: {0: '2.0437062', 2: '3.0437062', 4: '1.0'}
+Hopf s0^2    k=1  R^q =  1.02585114222  R^Z =  1.02585114222   stab+ ratio q:  1.933951305  Z: 1.928753753
+Hopf s0s1s0  k=1  R^q =  1.98394615543  R^Z =  1.97861424096   stab+ ratio q:   2.17508363  Z: 2.159467423
+trefoil      k=1  R^q =  2.13880335842  R^Z =  2.13880335842   stab+ ratio q:  2.233278615  Z: 2.228435714
+fig-8        k=1  R^q =   7.7574146696  R^Z =  7.74364435384   stab+ ratio q:  2.049970586  Z: 2.036198876
+G cell       k=1  R^q =  1.00001740712  R^Z =  1.00000211864   stab+ ratio q:   1.35425863  Z: 1.344026442
+Hopf # trefoil   k=1  #-ratio q-average = 0.726814619142
+Hopf # Hopf      k=1  #-ratio q-average = 0.987345306994
+trefoil # fig-8  k=1  #-ratio q-average = 0.705242464374

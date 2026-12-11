@@ -1,0 +1,9 @@
+**An integer form of the hypothesis.** In the ring of arithmetic functions under Dirichlet convolution, the constant function $\zeta = (n \mapsto 1)$ has inverse the Möbius function $\mu$. The Mertens function $M(n) = \sum_{k=1}^{n} \mu(k)$ is the partial-sum sequence of that inverse. Littlewood \cite{littlewood1912} proved that the [classical Riemann hypothesis](#conj:classical-riemann-hypothesis) is equivalent to $M(n) = O(n^{1/2 + \varepsilon})$ for every $\varepsilon > 0$ \cite[§14.25]{titchmarsh1986}. Taking $\varepsilon = 1/(2k)$ and clearing roots, the right-hand side becomes a statement about integers alone:
+
+$$
+  \forall k \ge 1\ \exists C \in \mathbb{N}\ \forall n \in \mathbb{N}: \quad M(n)^{2k} \le C\, n^{k+1}.
+$$
+
+The module `MathlibExt.MertensConvolutionBound` states this predicate and proves, with no hypothesis, three facts about it. $M$ is the partial sum of the convolution inverse of $\zeta$. The trivial bound $|M(n)| \le n$ holds. Finitely many $n$ never matter, so the bound only has to hold beyond any fixed $N_0$. Littlewood's equivalence itself needs Perron's formula and the continuation of $1/\zeta$. It is recorded, cited and unproved, as the conditional class `LittlewoodMertens` in `QOU.Transcendental.Zeta.MertensForm`, and under it Mathlib's `RiemannHypothesis` is exactly the integer tail statement.
+
+**Relation to the coupled stability conjecture.** This is the classical instance of the square-root counting error in the [macroscopic stability conjecture](#conj:macroscopic-stability-equivalence), with the Möbius partial sums in place of the Chebyshev function, in the spirit of von Koch's equivalence \cite{vonkoch1901}. It moves the hypothesis into the convolution ring where the knot convolution operators also live. It does not make the bound any easier to prove, and nothing here proves it.

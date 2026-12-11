@@ -24,7 +24,7 @@ not done here.
 -- Ref: [turaev1988] Turaev, "The Yang–Baxter equation and invariants of links", Invent. Math. 92
 -/
 
-namespace QOU.MathlibExt.PL.Diagram
+namespace PLDiagram
 
 variable {𝕜 : Type*} [Field 𝕜]
 
@@ -110,4 +110,4 @@ theorem sl2Model_value_circle :
   rw [value, ← (Equiv.funUnique Unit Bool).symm.sum_comp, Fintype.sum_bool]
   simp [weight, xw, jw, uf, Code.Occurs, Code.ofJs, sl2Model, add_comm]
 
-end QOU.MathlibExt.PL.Diagram
+end PLDiagram

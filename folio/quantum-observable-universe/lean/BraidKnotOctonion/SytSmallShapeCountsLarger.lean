@@ -50,7 +50,7 @@ theorem numSYT_mu311 : numStandardYoungTableaux mu311 = 6 := by
 
 theorem card_SYT_mu311 : Fintype.card (StandardYoungTableau mu311) = 6 := by
   have h := numSYT_mu311
-  unfold numStandardYoungTableaux at h
+  simp only [numStandardYoungTableaux_eq_natCard] at h
   rwa [Nat.card_eq_fintype_card] at h
 
 /-- **`c_λ([3,1,1]) = 3`** — the σ₁ character coefficient `|R_row| = #SYT/2`. -/
@@ -79,7 +79,7 @@ theorem numSYT_mu321 : numStandardYoungTableaux mu321 = 16 := by
 
 theorem card_SYT_mu321 : Fintype.card (StandardYoungTableau mu321) = 16 := by
   have h := numSYT_mu321
-  unfold numStandardYoungTableaux at h
+  simp only [numStandardYoungTableaux_eq_natCard] at h
   rwa [Nat.card_eq_fintype_card] at h
 
 /-- **`c_λ([3,2,1]) = 8`** — the σ₁ character coefficient `|R_row| = #SYT/2`. -/
@@ -108,7 +108,7 @@ theorem numSYT_mu4111 : numStandardYoungTableaux mu4111 = 20 := by
 
 theorem card_SYT_mu4111 : Fintype.card (StandardYoungTableau mu4111) = 20 := by
   have h := numSYT_mu4111
-  unfold numStandardYoungTableaux at h
+  simp only [numStandardYoungTableaux_eq_natCard] at h
   rwa [Nat.card_eq_fintype_card] at h
 
 /-- **`c_λ([4,1,1,1]) = 10`** — the σ₁ character coefficient `|R_row| = #SYT/2`. -/

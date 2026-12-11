@@ -32,7 +32,7 @@ No `sorry`, no axiom beyond Lean's three.
 
 set_option linter.unusedSectionVars false
 
-namespace QOU.FormalGroups.PBW
+namespace FormalGroups.PBW
 
 open UGB.GrobnerShirshov QOU.GrobnerShirshov UGB.GrobnerShirshov.Diamond QOU.GrobnerShirshov.Diamond QOU.GrobnerShirshov.BlockSplay
   LinearAlgebra TensorProduct
@@ -144,4 +144,4 @@ theorem formalGroup_of_splay [DecidableEq R] :
 
 end Assembly
 
-end QOU.FormalGroups.PBW
+end FormalGroups.PBW

@@ -1,0 +1,55 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "ihara-kaneko-zagier2006",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 518,
+      "entry": {
+        "id": "ihara-kaneko-zagier2006",
+        "source": {
+          "kind": "external",
+          "url": "https://doi.org/10.1112/S0010437X0500182X"
+        },
+        "status": "partial",
+        "verified_at": "2026-11-29T12:00:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-5-5"
+        },
+        "note": "Bibliographic metadata checked through the web-search route (see folio/references/ihara-kaneko-zagier2006.json note). Full text NOT read and NOT ingested: arxiv.org, export.arxiv.org, doi.org and publisher hosts return 403 from the agent proxy (2026-11-29). Locators below are from abstract pages or rendered-HTML excerpts; confirm against the PDF before citing a theorem number.",
+        "relevance": {
+          "verdict": "core",
+          "rationale": "Gives the regularisation map \u03c1 that converts stuffle-regularised to shuffle-regularised MZVs \u2014 the precise correction term between the two product structures \u2014 and derivation relations equivalent to extended double shuffle.",
+          "keyResults": [
+            {
+              "locator": "Thm 1 (\u00a72); Thm 2 (\u00a73); Thm 3 and Cor. 6 (\u00a76)",
+              "statement": "Z^shuffle(T) = \u03c1(Z^stuffle(T)), \u03c1(e^{Tu}) = A(u)e^{Tu}, A(u) = exp(\u03a3_{n\u22652} (-1)^n \u03b6(n)u^n/n); EDS is equivalent to the derivation relations Z(\u2202_n(w)) = 0.",
+              "useForFolio": "Mapping note for the owner question on a higher analogue of S-polynomials/Gr\u00f6bner bases intermediating with polylogarithms and path-ordered exponentials (gs-polylog mapping.md, 2026-11-29).",
+              "targets": [
+                "QOU.MathlibExt (MagnusChenAndAssociatorConjugation.lean)",
+                "QOU.BraidsAndKnots.HAdicDrinfeld.FormalBridgeA (PR #10310)"
+              ]
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "ingest-full-text",
+              "rationale": "PDF needed in uploads/ (host blocked from sandbox).",
+              "target": "library/"
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-11-29T12:00:00Z"
+        }
+      }
+    }
+  ]
+}

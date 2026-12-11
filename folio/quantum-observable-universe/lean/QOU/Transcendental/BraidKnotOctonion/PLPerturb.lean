@@ -35,7 +35,7 @@ namespace PolygonalLink
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
 /-- **Extensionality** with a component-count equation. -/
-theorem ext' {E : Type*} [AddCommGroup E] [Module ℝ E] {A B : PolygonalLink E} (hk : A.k = B.k)
+theorem ext' {E : Type*} [AddCommGroup E] [Module ℝ E] {A B : PolygonalLink ℝ E} (hk : A.k = B.k)
     (h : ∀ i, B.comp (Fin.cast hk i) = A.comp i) : A = B := by
   cases A with
   | mk k comp s d =>
@@ -47,14 +47,14 @@ theorem ext' {E : Type*} [AddCommGroup E] [Module ℝ E] {A B : PolygonalLink E}
       funext i
       exact (h i).symm
 
-variable {L₀ : PolygonalLink E} {N : Fin L₀.k → ℕ}
+variable {L₀ : PolygonalLink ℝ E} {N : Fin L₀.k → ℕ}
 
 /-- The edges of the components other than `c`, indexed by component and edge. -/
 abbrev OtherEdges (N : Fin L₀.k → ℕ) (c : Fin L₀.k) : Type :=
   Σ i : {i : Fin L₀.k // i ≠ c}, Fin (N i.1 + 3)
 
 /-- **The rest as a union of segments.** -/
-theorem rest_eq_iUnion_segment (L : PolygonalLink E) (hk : L₀.k = L.k)
+theorem rest_eq_iUnion_segment (L : PolygonalLink ℝ E) (hk : L₀.k = L.k)
     (W : (i : Fin L₀.k) → Fin (N i + 3) → E) (hc : ∀ i, L.comp (Fin.cast hk i) = polyOf (W i))
     (c : Fin L₀.k) :
     L.rest (Fin.cast hk c) = ⋃ j : OtherEdges N c,
@@ -86,7 +86,7 @@ all `x` near `x₀`, every polygonal link whose components are `polyOf (V x i)` 
 Δ-equivalent to `L₀`. -/
 theorem eventually_deltaEquiv (V : X → (i : Fin L₀.k) → Fin (N i + 3) → E)
     (hV : ∀ i, Continuous fun x => V x i) (h₀ : ∀ i, L₀.comp i = polyOf (V x₀ i)) :
-    ∀ᶠ x in 𝓝 x₀, ∀ (L : PolygonalLink E) (hk : L₀.k = L.k),
+    ∀ᶠ x in 𝓝 x₀, ∀ (L : PolygonalLink ℝ E) (hk : L₀.k = L.k),
       (∀ i, L.comp (Fin.cast hk i) = polyOf (V x i)) → DeltaEquiv L₀ L := by
   have hH : ∀ c i, Continuous fun x => hybridL V x₀ c x i := fun c i => by
     simp only [hybridL]
@@ -95,7 +95,7 @@ theorem eventually_deltaEquiv (V : X → (i : Fin L₀.k) → Fin (N i + 3) → 
     · exact continuous_const
   have hH0 : ∀ c, hybridL V x₀ c x₀ = V x₀ := fun c => by funext i; simp [hybridL]
   -- one application of `eventually_reaches_polyOf` per component
-  have step : ∀ c : Fin L₀.k, ∀ᶠ x in 𝓝 x₀, ∀ (L : PolygonalLink E) (m : Fin L.k),
+  have step : ∀ c : Fin L₀.k, ∀ᶠ x in 𝓝 x₀, ∀ (L : PolygonalLink ℝ E) (m : Fin L.k),
       L.comp m = polyOf (V x₀ c) →
       L.rest m = (⋃ j : OtherEdges N c, segment ℝ (hybridL V x₀ c.val x j.1.1 j.2)
         (hybridL V x₀ c.val x j.1.1 (finRotate _ j.2))) →
@@ -116,7 +116,7 @@ theorem eventually_deltaEquiv (V : X → (i : Fin L₀.k) → Fin (N i + 3) → 
       hR
   filter_upwards [Filter.eventually_all.mpr step] with x hx
   -- induction over the number of components already moved
-  have key : ∀ c, c ≤ L₀.k → ∃ (L' : PolygonalLink E), DeltaEquiv L₀ L' ∧
+  have key : ∀ c, c ≤ L₀.k → ∃ (L' : PolygonalLink ℝ E), DeltaEquiv L₀ L' ∧
       ∃ hk : L₀.k = L'.k, ∀ i, L'.comp (Fin.cast hk i) = polyOf (hybridL V x₀ c x i) := by
     intro c
     induction c with
@@ -153,13 +153,13 @@ theorem eventually_deltaEquiv (V : X → (i : Fin L₀.k) → Fin (N i + 3) → 
 
 /-- `L` is a polygonal link with components `polyOf (W i)`. -/
 def Realizes {k : ℕ} {N : Fin k → ℕ} (W : (i : Fin k) → Fin (N i + 3) → E)
-    (L : PolygonalLink E) : Prop :=
+    (L : PolygonalLink ℝ E) : Prop :=
   ∃ hk : k = L.k, ∀ i, L.comp (Fin.cast hk i) = polyOf (W i)
 
 /-- **Local form with a fixed index type.** -/
 theorem eventually_deltaEquiv_realizes {k : ℕ} {N : Fin k → ℕ}
     (V : X → (i : Fin k) → Fin (N i + 3) → E) (hV : ∀ i, Continuous fun x => V x i)
-    {L₀ : PolygonalLink E} (h₀ : Realizes (V x₀) L₀) :
+    {L₀ : PolygonalLink ℝ E} (h₀ : Realizes (V x₀) L₀) :
     ∀ᶠ x in 𝓝 x₀, ∀ L, Realizes (V x) L → DeltaEquiv L₀ L := by
   obtain ⟨hk, hc⟩ := h₀
   have h₀' : ∀ i : Fin L₀.k, L₀.comp i = polyOf (V x₀ (Fin.cast hk.symm i)) := fun i => by
@@ -179,10 +179,10 @@ is the classical statement that an isotopy through polygonal links with a fixed 
 vertices is a sequence of Δ-moves. -/
 theorem deltaEquiv_of_preconnected [PreconnectedSpace X] {k : ℕ} {N : Fin k → ℕ}
     (V : X → (i : Fin k) → Fin (N i + 3) → E) (hV : ∀ i, Continuous fun x => V x i)
-    (hreal : ∀ x, ∃ L, Realizes (V x) L) (x y : X) {L L' : PolygonalLink E}
+    (hreal : ∀ x, ∃ L, Realizes (V x) L) (x y : X) {L L' : PolygonalLink ℝ E}
     (hL : Realizes (V x) L) (hL' : Realizes (V y) L') : DeltaEquiv L L' := by
   let P : X → X → Prop := fun x y =>
-    ∀ L L' : PolygonalLink E, Realizes (V x) L → Realizes (V y) L' → DeltaEquiv L L'
+    ∀ L L' : PolygonalLink ℝ E, Realizes (V x) L → Realizes (V y) L' → DeltaEquiv L L'
   have hloc : ∀ x, ∀ᶠ y in 𝓝 x, P x y := fun x => by
     obtain ⟨L₀, h₀⟩ := hreal x
     filter_upwards [eventually_deltaEquiv_realizes V hV h₀] with y hy

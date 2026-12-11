@@ -1,0 +1,101 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-10T18:59:09.029166+00:00",
+  "commitSha": "a6321a8d99f6942d3503966505241fedabeb4757",
+  "assertions": [
+    {
+      "name": "max_identity_residual_within_tolerance",
+      "computed": "2.3e-41",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-35",
+      "source": "printed exact-arithmetic identity residuals"
+    },
+    {
+      "name": "report_reproduces_committed_out_txt_up_to_residual_digits",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "computations/probes/mtower/f3c_kenyon_ust_probe.out.txt (every value equal; identity residuals masked)"
+    },
+    {
+      "name": "K4_q_to_1_limit_at_1e-4",
+      "computed": "0.00000000009837899999999999999999999999999999999999999999999999999999999973004645",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-9"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 18433,
+  "computation": "f3c-kenyon-ust-probe",
+  "scriptFile": "f3c_kenyon_ust_probe.py",
+  "scriptHash": "d9f28f23a9b1",
+  "scriptCommitSha": "2e74071560eaab4bb098b7857df4bf9751bdd955",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "mpmath": "1.4.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/mtower/f3c_kenyon_ust_probe.py",
+      "f3c_kenyon_ust_probe"
+    ],
+    "reproduce": "python3 -u computations/probes/mtower/f3c_kenyon_ust_probe.py f3c_kenyon_ust_probe"
+  },
+  "description": "F3c slot polylog as a spanning-tree log-determinant against Kenyon (math-ph/0202018, Thm 1.1): K1 Kenyon edge term = (2/pi) Ti_2(tan theta); K2 f(x) = h ln(spanning-tree count); K3 carried chart as a tree count (unknot ladder, K = 6); K4 q -> 1 per rung gives -Li_2(-x) (real part of Li_2(i sqrt c)), Kenyon's term the imaginary part. Exploratory (ran before any committed preregistration); nothing selected, nothing fitted.",
+  "contentBlock": "prop:colour-ladder-massive-kenyon-chain",
+  "parameters": {
+    "probe": "computations/probes/mtower/f3c_kenyon_ust_probe.py",
+    "residual_tolerance": "1e-35",
+    "probe_argv": [],
+    "status": "exploratory (no preregistration before the first run)"
+  },
+  "data": {
+    "report_lines": [
+      "q0 = 1.109978582751380807591669  dps (quadrature) = 40",
+      "== K1: Kenyon per-edge term = (2/pi) Ti_2(tan theta); dK/d ln c = 2 theta/pi ==",
+      "  theta = 0.26179939: K = 0.16925488922028892208  (2/pi)Ti2 = 0.16925488922028892208",
+      "  theta = 0.52359878: K = 0.35534119725439924159  (2/pi)Ti2 = 0.35534119725439924159",
+      "  theta = 0.78539816: K = 0.58312180806163756028  (2/pi)Ti2 = 0.58312180806163756028",
+      "  theta = 1.0471976: K = 0.90464734158845408729  (2/pi)Ti2 = 0.90464734158845408729",
+      "  theta = 1.3: K = 1.4567802567000173906  (2/pi)Ti2 = 1.4567802567000173906",
+      "  max |K - (2/pi) Ti_2| = 2.3e-41;  max |dK/dln c - 2 theta/pi| = 0.0",
+      "== K2: f(x) = h ln (spanning-tree count of the radial parallel-edge network) ==",
+      "  max |h ln det - f| = 7.97e-70;  max |df/dln x - h Sum P_UST| = 7.24e-71",
+      "== K3: Sum_k f(1/r_k) as a spanning-tree count (unknot ladder, K = 6) ==",
+      "  h ln(tree count) = 3.72947745674690444923858  Sum f(1/r_k) = 3.72947745674690444923858",
+      "== K4: q -> 1 per rung; real and imaginary parts of Li_2(i sqrt c) ==",
+      "  max |-Li2(-x) + 4 Re Li2(i sqrt x)|, |Ti2(c) - Im Li2(ic)| = 0.0",
+      "  q = 1 + 1e-2: f_q(1/r) at r = 3: 0.309034100598812  vs -Li2(-1/3) = 0.309033126487808",
+      "  q = 1 + 1e-3: f_q(1/r) at r = 3: 0.309033136316831  vs -Li2(-1/3) = 0.309033126487808",
+      "  q = 1 + 1e-4: f_q(1/r) at r = 3: 0.309033126586187  vs -Li2(-1/3) = 0.309033126487808",
+      "  reading: Kenyon (critical, 2D isoradial): log-det per edge = Int P_UST(e) d ln c with P = (2/pi) arctan c; QOU slot (real q): Int h Sum_m P_m d ln x with P_m = Fermi/ASEP occupation x q^-(2m+1)/(1 + x q^-(2m+1))."
+    ],
+    "report_sha256": "23f5090ce194a68586d9dcd752e2d1f3838d92086fe2da261a530657a6555a81",
+    "identity_residual_count": 3,
+    "identity_residual_max": "2.3e-41",
+    "report_matches_committed_out_txt_bytes": false,
+    "report_matches_committed_out_txt_up_to_residual_digits": true,
+    "committed_out_txt_identity_residual_max": "2.3e-41",
+    "K4_q_to_1_limit_at_1e-4": {
+      "computed": "0.309033126586187",
+      "target": "0.309033126487808"
+    }
+  },
+  "caveats": [
+    "Exploratory probe output: ran before any committed preregistration; no value selected.",
+    "Working precision is the probe's own (40-70 dps), below the 80-dps production floor."
+  ]
+}

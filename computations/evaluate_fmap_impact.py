@@ -1,3 +1,6 @@
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import derived_masses as dm
 import math
 
@@ -11,7 +14,7 @@ c2 = -1
 ladder_factor = (1 + c2 * u_lad**2)
 
 base_Q = float(dm.q_beta_predicted_mev())
-codata_Q = 0.7823336  # Approximate CODATA
+codata_Q = _NI.Q_BETA_MEV_AME  # Approximate CODATA
 
 new_Q = float(base_Q * ladder_factor)
 

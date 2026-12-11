@@ -1,0 +1,11 @@
+# Preregistration: do inserted operators act like a conductance in the Stokes walk? (2026-12-05), written before the run
+Owner lead (20:56Z): operators may induce a change in capacitance or resistance. Scope (a)/(b); nothing wired; exact rational (gmpy2.mpq), proton-pin rational q, no float64. Reading below is declared before any value is seen.
+Reading (declared): the effective conductance of an operator O inserted at the end of context word W is G(O|W) = tr_M(W O)/tr_M(W) at z_D. Electrical analogy tested ONLY through three structural laws, not through any physical capacitance or numeric target:
+ L1 (skein / Kirchhoff-type additivity): G(sigma|W) - G(sigma^-1|W) = q - 1/q for every W (follows from the Hecke relation; scope b identity).
+ L2 (series / multiplicativity): G(O1 O2|W) = G(O1|W) G(O2|W) for operators with disjoint support. Tested, not assumed.
+ L3 (context dependence): G(O|W) is independent of W (a fixed conductance) or not.
+Context words (n=9, three Borromean cells B on strands 1-9): Wc (no bonds), Wp = Wc s3 s6 (open path 1-2-3), Wk = Wp c (closed cycle), c = (s6 s5 s4) s3 (s6 s5 s4)^-1.
+Operators: edge letter s3 and its inverse; closing letter c; full twist D2a = (s1 s2)^3 on strands 1-3 (inside node 1); D2b = (s3 s4)^3 -- note: on strands 3,4,5 it is (s3 s4)^3 (interface twist).
+Reported (all declared): G(s3|Wc), G(s3^-1|Wc), G(s3|Wp), G(c|Wp) [= edge-closing share], G(D2a|W) and G(D2b|W) for W in {Wc, Wp, Wk} (6), L2 for the pair (D2a, D2b-free disjoint pair) = (D2a at strands 1-3, D2c = (s7 s8)^3 on strands 7-9) in context Wk. 14 numbers.
+Predictions: P1 L1 holds exactly. P2 G(s3|Wp) = z_D exactly (Markov property) and G(c|Wk-minus-c = Wp) < z_D (known 0.9932 z_D). P3 G(D2a|W) is not a constant across W (L3 fails): the twist's effect depends on the cycle. P4 L2 fails by more than 1e-3 relative for D2a, D2c in Wk. If P3 and P4 hold, the reading 'inserted operators behave as fixed, series-composing conductances' is a scope-(a) negative; only L1 survives, and L1 is a restatement of the Hecke relation, not evidence for capacitance.
+Not claimed: any physical capacitance value, sub-Planck gap, or link to the capacitor thread (to be cross-read when its audit lands).

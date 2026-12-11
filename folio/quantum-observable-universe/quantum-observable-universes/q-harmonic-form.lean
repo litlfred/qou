@@ -17,6 +17,8 @@ q-Laplacian value are evaluated over `ℝ` (matching
 `QOU.ReebDecomposition`, whose components are `M → ℝ`).
 -/
 
+set_option autoImplicit false
+
 namespace QOU
 
 universe u v
@@ -30,5 +32,16 @@ structure QHarmonicForm' (M : Type*) extends ReebDecomposition M where
   q_laplacian : M → ℝ
   /-- The q-Laplacian vanishes: `Δ_q α = 0`. -/
   q_laplacian_vanishes : ∀ (p : M), q_laplacian p = 0
+
+/-- Constructive cellular inhabitant of `QHarmonicForm'` on `E × Bool` combining a horizontal
+harmonic mode `ωH : E → ℝ` with an alternating Reeb-fiber harmonic mode `±cV`. -/
+def cellularQHarmonicForm' {E : Type*} (ωH : E → ℝ) (cV : ℝ) :
+    QHarmonicForm' (E × Bool) where
+  total p := ωH p.1 + (if p.2 then cV else -cV)
+  horizontal p := ωH p.1
+  vertical p := if p.2 then cV else -cV
+  decomp _ := rfl
+  q_laplacian p := (if p.2 then cV else -cV) + (if !p.2 then cV else -cV)
+  q_laplacian_vanishes p := by cases p.2 <;> simp
 
 end QOU

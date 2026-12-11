@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # qa-writer — one of qou's QA writers, as qou.json `qa.writers` declares them.
 #
-#   bash "${INSTANCE:-.}/scripts/qa-writer.sh" <rendering|lean|lean-build|compute|accuracy>
+#   bash "${INSTANCE:-.}/scripts/qa-writer.sh" <rendering|lean|lean-audits|lean-build|compute|block-qa|glossary|accuracy>
 #
 # The integrated QA page (cat-harness-tools scripts/qa-page.ts) draws one
 # section per QA axis from the records a layer publishes to its qa-reports
@@ -22,14 +22,16 @@
 # (layer-qa-publish.yml fails the job on a failing writer, so a partial record
 # is never published).
 set -euo pipefail
-WHO=${1:?usage: qa-writer.sh <rendering|lean|lean-build|compute|accuracy>}
+WHO=${1:?usage: qa-writer.sh <rendering|lean|lean-audits|lean-build|compute|block-qa|glossary|accuracy>}
 CALLER=$(pwd)
 HERE=$(cd "$(dirname "$0")/.." && pwd)
 QA_HOME=${QA_HOME:-test/results}
 case "$QA_HOME" in /*) HOME_ABS=$QA_HOME ;; *) HOME_ABS=$CALLER/$QA_HOME ;; esac
-# The platform: qou's own ./folio-assistant when it has one (an agent's
-# checkout), else the index checkout the caller runs in (the workflow).
-if [ -d "$HERE/folio-assistant/cat-harness-tools" ]; then PLAT=$HERE/folio-assistant; else PLAT=$CALLER; fi
+# The platform: qou's root mounts (scripts/lib/platform-root.sh) when this
+# checkout has them, else the index checkout the caller runs in (the workflow).
+# shellcheck source=lib/platform-root.sh
+. "$HERE/scripts/lib/platform-root.sh"
+PLAT=$(qou_platform_root "$HERE") || PLAT=$CALLER
 mkdir -p "$HOME_ABS"
 cd "$HERE"
 
@@ -121,6 +123,41 @@ PY2
     # The observational accuracy scorecard (ACCURACY.md against its witnesses).
     pydeps
     python3 scripts/generate-accuracy-scorecard.py --check --qa-report || true
+    ;;
+  lean-audits)
+    # Every Lean audit in one table (scripts/lean-qa.py, owner 2026-12-03:
+    # "three should be LOTS of lean audits... vacuity, axioms, etc."). One
+    # record per gate under lean-qa/; a gate that needs a built library this
+    # checkout lacks reads unknown, never pass. lean-qa.py puts back any
+    # tracked file an audit rewrote.
+    python3 scripts/lean-qa.py --all || true
+    if [ "$HOME_ABS" != "$HERE/test/results" ]; then
+      rm -rf "$HOME_ABS/lean-qa"; cp -r test/results/lean-qa "$HOME_ABS/lean-qa"
+    fi
+    ;;
+  block-qa)
+    # The per-block sidecars (<block>.qa.json): agent reviews (narrative proof
+    # <-> Lean, statement integrity, one voice, exposition, devil's advocate)
+    # and scripted checks. Format: docs/qa/block-qa-format.md.
+    # Glossary coverage first, so each block carries its glossary-term-coverage row.
+    rm -rf test/results/block-qa
+    python3 scripts/glossary-coverage-qa.py >/dev/null
+    python3 scripts/block-qa-export.py
+    if [ "$HOME_ABS" != "$HERE/test/results" ]; then
+      rm -rf "$HOME_ABS/block-qa"; cp -r test/results/block-qa "$HOME_ABS/block-qa"
+    fi
+    ;;
+  glossary)
+    # Every mathematical term a paper uses has a glossary entry, and every
+    # entry links a Lean declaration (qou, or Mathlib / litlfred/mathlib4 via
+    # folio/<paper>/glossary-lean-links.json). Advisory: gaps are warn, never
+    # fail (owner ruling 2026-11-27: only the KG JSON-LD check blocks publish).
+    # Skill: skills/local/glossary-coverage.md.
+    rm -rf test/results/glossary-coverage
+    python3 scripts/glossary-coverage-qa.py --report test/results/glossary-coverage/report.md
+    if [ "$HOME_ABS" != "$HERE/test/results" ]; then
+      rm -rf "$HOME_ABS/glossary-coverage"; cp -r test/results/glossary-coverage "$HOME_ABS/glossary-coverage"
+    fi
     ;;
   *) echo "qa-writer: unknown writer '$WHO'" >&2; exit 2 ;;
 esac

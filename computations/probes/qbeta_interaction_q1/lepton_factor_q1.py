@@ -39,4 +39,4 @@ for k, f in fac.items():
     Qb = me * sp.lambdify(q, E0full, "mpmath")(q0) * abs(Fq0)
     rows.append((k, f1, F1, Qb))
     print(f"   {k:45s} f(1) = {str(f1):5s} F(1) = {str(F1):7s} E0full*|F| at q0 = {mp.nstr(Qb, 9)} MeV")
-print("\nComparison (CODATA, outside any proof): Q_beta = 0.78233341 MeV; needs F(1)*(O(h) shape) ~ 0.185")
+print("\nComparison (CODATA, outside any proof): Q_beta = 0.78233356 MeV; needs F(1)*(O(h) shape) ~ 0.185")

@@ -1,0 +1,34 @@
+{
+ "T1": true,
+ "T2": true,
+ "T3": true,
+ "T3_ratio_q0": {
+  "2": "1.00544843335",
+  "3": "1.01456873618",
+  "4": "1.02742060280",
+  "5": "1.04408825507",
+  "6": "1.06468109870",
+  "7": "1.08933457673",
+  "8": "1.11821122723",
+  "9": "1.15150195424",
+  "10": "1.18942752282"
+ },
+ "T4_observed": [
+  [
+   6,
+   -3,
+   "0.0044202824217"
+  ]
+ ],
+ "T4_observed_count": 1,
+ "T4_decoy_mean": 1.08,
+ "T5": true,
+ "T6_beta": "0.971287814054941",
+ "T6_o_q0": "0.103963710052410",
+ "T7": true,
+ "T7_two_q0": "2.01089686670712",
+ "allPreregisteredExactPassed": true,
+ "scriptCommitSha": "d9808c31443111c001d3b7417776a6ced0b9f243",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "q0 used only for numerical illustration; every tested identity is exact in q"
+}

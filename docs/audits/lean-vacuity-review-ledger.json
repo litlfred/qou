@@ -1,6 +1,6 @@
 {
   "$schema": "lean-vacuity-review/v1",
-  "updated_at": "2026-11-21T00:00:00Z",
+  "updated_at": "2026-12-07T17:00:00Z",
   "entries": {
     "folio/quantum-observable-universe/braids-and-knots/frobenius-antipode-lean-stub.lean::antipode_on_generator::proof-borrowed-name": {
       "category": "proof-borrowed-name",
@@ -135,21 +135,20 @@
     "folio/quantum-observable-universe/fluid-dynamics/discrete-vortex-spectrum.lean::discrete_vortex_spectrum::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "tuple-projection",
-      "line": 91,
-      "verdict": "needs-agent",
-      "file_sha": "0c6ee32ff8ec",
+      "line": 103,
+      "verdict": "advisory",
+      "file_sha": "7fb4db6dd168",
       "disposition": "placeholder-disclosed",
-      "evidence": "SHAPE (B) conjunction-of-own-fields; ADVISORY on the same grounds as its `acoustic-horizon-conditions.lean` counterpart -- declared `def`, carrier is a real hypothesis bundle, and the content-block sibling file is the one the block's `lean.ref` resolves to (AGENTS.md 0a) and is the better formalisation of the pair. Presentation, not restructuring.",
-      "reviewed_at": "2026-09-13T21:07:00Z",
+      "evidence": "RE-ADJUDICATED 2026-12-07 on the edited file. SHAPE (B) conjunction: three conjuncts are the hypothesis fields `spectrum`, `energy_level`, `ladder_transition` (the physics, disclosed as assumed); the fourth, the classical limit, is now DERIVED (`DiscreteVortexSpectrumContext.classical_limit`, proved from `QInteger.qIntBalCl_one`), not a field. The former free field `qInt : ℕ → ℝ` is gone: the q-integer is the corpus's `QOU.QInteger.qIntBalCl ctx.q`, so no instance can choose it. Prior verdict `advisory` stands for the remaining projection: presentation, not a vacuous carrier.",
+      "reviewed_at": "2026-12-07T17:00:00Z",
       "reviewer": {
         "kind": "agent",
         "id": "local/lean-proof-vacuity-audit",
         "agent_skill": "local/lean-proof-vacuity-audit",
-        "agent_date": "2026-09-13",
-        "agent_model": "claude-opus-5"
+        "agent_model": "claude-opus-5.5",
+        "agent_date": "2026-12-07"
       },
-      "source": "bean qou-vh1o (adjudicated 2026-09-13; second exemption arm migrated to `triage pending`)",
-      "stale_prev_verdict": "advisory"
+      "source": "bean qou-k7rb item 8 / qou-k7ra item 7 (lane carriers, 2026-12-07)"
     },
     "folio/quantum-observable-universe/fluid-dynamics/root-of-unity-truncation.lean::root_of_unity_truncation_conditional::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
@@ -1362,36 +1361,38 @@
     "folio/quantum-observable-universe/lean/QOU/FluidDynamics/discrete_vortex_spectrum.lean::DiscreteVortexSpectrumContext::proof-decoy-hypothesis": {
       "category": "proof-decoy-hypothesis",
       "pattern": "decoy-hypothesis",
-      "line": 23,
-      "verdict": "genuine",
-      "evidence": "Decoy hypothesis: `vortex_spectrum_discrete : Prop` + `spectrum_active : vortex_spectrum_discrete` + 4 implication field(s) into the conclusions (impl_discrete_eigenvalues, impl_spin_levels, impl_ladder_transitions, impl_classical_kelvin_limit). The theorem's proof is `ctx.impl_x ctx.active` -- an APPLICATION, which is why `proof-no-self-assuming-projection` cannot see it. Shape confirmed mechanically; not individually read, and this entry says so rather than implying otherwise. What IS established: the carrier has the three-part decoy shape (`vortex_spectrum_discrete : Prop`, `spectrum_active : vortex_spectrum_discrete`, and 4 field(s) typed `vortex_spectrum_discrete -> C`: impl_discrete_eigenvalues, impl_spin_levels, impl_ladder_transitions, impl_classical_kelvin_limit); the shape is machine-checked ELIMINABLE on the worked example (`scripts/lean/probes/decoy-hypothesis-eliminable.lean`, exit 0 -- `toStripped`/`ofStripped` are interderivable, so a class asserting the conclusions outright is equivalent and the arrow deletes); and a corpus-wide check found NO assignment pinning `vortex_spectrum_discrete` to a specific proposition, so nothing constrains it away from `True`. NOT established: whether the underlying mathematics is sound -- the finding is that the Lean does not encode it, not that it is false.",
-      "reviewed_at": "2026-08-30T07:56:40Z",
-      "file_sha": "1499d8578179",
+      "line": 57,
+      "verdict": "legit",
+      "evidence": "RE-ADJUDICATED 2026-12-07. The decoy shape recorded here (`vortex_spectrum_discrete : Prop`, `spectrum_active`, `impl_*`) no longer exists: the carrier has no Prop-typed field and no premise-asserting field (removed by #8180, bean qou-klr1). The residual free field `qInt : ℕ → K` (bean qou-k7rb item 7) is also gone: the q-integer is `QOU.QInteger.qIntBalCl ctx.q` (now stated over a commutative ring), and the classical limit is the theorem `discrete_vortex_classical_limit`, not a field. Remaining fields are the physical scales with positivity and the three spectral equations, which are the proposition's hypotheses.",
+      "reviewed_at": "2026-12-07T17:00:00Z",
+      "file_sha": "c9e235c0630e",
       "reviewer": {
         "kind": "agent",
         "id": "local/lean-proof-vacuity-audit",
         "agent_skill": "local/lean-proof-vacuity-audit",
-        "agent_date": "2026-08-30"
-      }
+        "agent_model": "claude-opus-5.5",
+        "agent_date": "2026-12-07"
+      },
+      "disposition": "fixed-2026-12-07",
+      "source": "bean qou-k7rb item 8 / qou-k7ra item 7 (lane carriers, 2026-12-07)"
     },
     "folio/quantum-observable-universe/lean/QOU/FluidDynamics/discrete_vortex_spectrum.lean::discrete_vortex_spectrum::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "applied-tuple-projection",
-      "line": 70,
-      "verdict": "needs-agent",
-      "file_sha": "957d98e29f98",
+      "line": 113,
+      "verdict": "advisory",
+      "file_sha": "c9e235c0630e",
       "disposition": "restate-to-derive-or-demote",
-      "evidence": "SHAPE (A) antecedent-asserting context. The class carries a FREE `Prop` field `vortex_quantisation_holds`, a field `quantisation_active` ASSERTING it, and `impl_*` implications to the conclusion; the theorem does modus ponens `<ctx.impl_x ctx.quantisation_active, ...>`. The class supplies BOTH premises, so the conclusion is assumed with two fields of ceremony -- and because the `Prop` is free, `<True, trivial, ...>` inhabits the premise, so no instance is constrained by anything. Second defect: the docstring claims \"(3b-conditional, fully proved)\", which is precisely what AGENTS.md 3b-cond item 5 forbids -- the class carries the conclusion's own premises rather than genuine sub-hypotheses the theorem composes.\n\nSCOPE, measured: this library module has ZERO importers, and the same proposition also has a content-block sibling at `content/quantum-observable-universe/fluid-dynamics/discrete-vortex-spectrum.lean` which per AGENTS.md 0a is what the block's `lean.ref` actually resolves to (sibling-first) -- and the sibling is the BETTER formalisation. So the defect is contained: it compiles under `lake build QOU` (inside the Lake glob) but nothing consumes it. Whether to delete the library twin or promote the sibling into the library is an author call, not an agent call.",
-      "reviewed_at": "2026-09-13T21:07:00Z",
+      "evidence": "RE-ADJUDICATED 2026-12-07. The free-Prop antecedent described in the earlier evidence is gone. The theorem is a conjunction of three hypothesis fields (`spectrum`, `energy_level`, `ladder_transition`) and one DERIVED conjunct (`discrete_vortex_classical_limit`, from `QInteger.qIntBalCl_one`). The q-integer is pinned to the corpus definition, so the fields constrain an instance. The three spectral equations remain assumed (no q-Laplacian is constructed); that is disclosed in the docstring. Advisory: a bundling theorem over a hypothesis carrier.",
+      "reviewed_at": "2026-12-07T17:00:00Z",
       "reviewer": {
         "kind": "agent",
         "id": "local/lean-proof-vacuity-audit",
         "agent_skill": "local/lean-proof-vacuity-audit",
-        "agent_date": "2026-09-13",
-        "agent_model": "claude-opus-5"
+        "agent_model": "claude-opus-5.5",
+        "agent_date": "2026-12-07"
       },
-      "source": "bean qou-vh1o (adjudicated 2026-09-13; second exemption arm migrated to `triage pending`)",
-      "stale_prev_verdict": "genuine"
+      "source": "bean qou-k7rb item 8 / qou-k7ra item 7 (lane carriers, 2026-12-07)"
     },
     "folio/quantum-observable-universe/lean/QOU/FluidDynamics/helicity_conservation.lean::HelicityConservationContext::proof-decoy-hypothesis": {
       "category": "proof-decoy-hypothesis",
@@ -3335,37 +3336,38 @@
     "folio/quantum-observable-universe/mass-theory/confinement-nf-partial-proof.lean::complementary_slackness::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "applied-field-projection",
-      "line": 158,
-      "verdict": "advisory",
-      "file_sha": "fb9ac1acee2c",
-      "disposition": "restructure-accessor",
-      "evidence": "Body is `lpd.complementary_slackness_holds lam`; the field IS the conclusion. What separates this from the `genuine` group is that `HasFiniteLPDuality` is a working HYPOTHESIS bundle, not a conclusion holder: the sibling `theorem_1_maximizer_in_active_set` derives `lp.max_pole in lp.active_set` from `h_max_tight` via `(complementary_slackness lp lp.max_pole).mpr` -- a statement the class does not contain. Strong duality and complementary slackness ARE the content of LP duality and are correctly cited ([schrijver1986theory] 7.2 / 7.4) as an assumption Mathlib cannot supply. The defect is presentation: this should be an accessor `def` (or `abbrev`), not a `theorem`, so that `theorem_3_strong_duality`-style re-exports cannot read as derived results. Carrier has ZERO builders.",
+      "line": 76,
+      "verdict": "legit",
+      "file_sha": "50181a1614af",
+      "disposition": "fixed-2026-12-07",
+      "evidence": "RE-ADJUDICATED 2026-12-07. The file no longer declares its own opaque `OperatorSelectionLP`/`HasFiniteLPDuality`; it uses the library objects in `ToricConicOpt/LpDualityHypothesisClass.lean` (LP data t, G, nTarget, M; certified feasible primal/dual pair). `complementary_slackness` is now the one-directional statement (active ⇒ tight) and its proof is `HasFiniteLPDuality.complementary_slackness`, DERIVED from feasibility and zero gap via `primalObj_sub_dualObj`; no field states it. The converse is `theorem_1_maximizer_in_active_set`, conditional on `HasStrictComplementarity`.",
       "reviewer": {
         "kind": "agent",
         "id": "local/lean-proof-vacuity-audit",
         "agent_skill": "local/lean-proof-vacuity-audit",
-        "agent_model": "claude-opus-5",
-        "agent_date": "2026-09-13"
+        "agent_model": "claude-opus-5.5",
+        "agent_date": "2026-12-07"
       },
-      "source": "agent adjudication, bean qou-metc (PR follow-up to #7332 / issue #7329)"
+      "source": "bean qou-k7rb item 8 / qou-k7ra item 7 (lane carriers, 2026-12-07)",
+      "reviewed_at": "2026-12-07T17:00:00Z"
     },
     "folio/quantum-observable-universe/mass-theory/confinement-nf-partial-proof.lean::strong_duality::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "field-projection",
-      "line": 144,
-      "verdict": "genuine",
-      "file_sha": "fb9ac1acee2c",
-      "disposition": "restructure-class",
-      "evidence": "RE-ADJUDICATED after file-sha drift (70af..->; entry was reset to needs-agent by the scoped seeding run). Re-read at line 144 on the current file: the finding reproduces unchanged -- body is `lpd.strong_duality_holds`, whose field type is the conclusion `lp.duality_gap = 0` verbatim, and `HasFiniteLPDuality` still has ZERO builders in content/. Prior verdict `genuine` re-affirmed on the current revision. Note the asymmetry with its sibling `complementary_slackness` (advisory): that one has a downstream derivation via `.mpr`; this one is projected by `theorem_3_strong_duality`, whose body `strong_duality lp` carries no dot and is therefore invisible to every projection pattern -- the re-export is the laundering step, one level up.",
-      "reviewed_at": "2026-08-24T13:15:51.000Z",
+      "line": 62,
+      "verdict": "advisory",
+      "file_sha": "50181a1614af",
+      "disposition": "named-open-input-accessor",
+      "evidence": "RE-ADJUDICATED 2026-12-07. Still a projection: the body is `HasFiniteLPDuality.theorem_3_via_class`, i.e. the certificate field `dualityGapZero`. What changed is the carrier: the class is now the library certificate of an optimal pair (primal-feasible x, dual-feasible (y0, y, w), zero gap) for a specific LP with constraint data, so an LP with no optimum has no instance, and the instance cannot choose two free reals. Zero gap is the named open input (Schrijver 7.2, no Mathlib LP duality). Downgraded from genuine to advisory: the projection is disclosed as an accessor of the hypothesis.",
+      "reviewed_at": "2026-12-07T17:00:00Z",
       "reviewer": {
         "kind": "agent",
         "id": "local/lean-proof-vacuity-audit",
         "agent_skill": "local/lean-proof-vacuity-audit",
-        "agent_model": "claude-opus-5",
-        "agent_date": "2026-09-13"
+        "agent_model": "claude-opus-5.5",
+        "agent_date": "2026-12-07"
       },
-      "source": "agent adjudication, bean qou-metc (PR follow-up to #7332 / issue #7329)"
+      "source": "bean qou-k7rb item 8 / qou-k7ra item 7 (lane carriers, 2026-12-07)"
     },
     "folio/quantum-observable-universe/mass-theory/conj-atom-braid-exterior-algebra.lean::conjugate_4_4_4_involutive::proof-borrowed-name": {
       "category": "proof-borrowed-name",

@@ -22,7 +22,7 @@ LaTeX label: `conj:double-magic-delta-i-bound`
 
 - [leitner2026] observations / double-magic-delta-i-bound
 - [leitner2026] conj:diagrammatic-double-magic-lr-fusion
-- [leitner2026] prop:torus-knot-shell-binding
+- [leitner2026] rem:torus-knot-shell-binding
 -/
 
 namespace QOU.Interactions.DoubleMagicDeltaI

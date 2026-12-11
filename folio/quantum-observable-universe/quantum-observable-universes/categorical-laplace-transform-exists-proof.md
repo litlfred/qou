@@ -1,9 +1,15 @@
-The grouplike $\exp_q(-s\cdot) \in G(\mathcal{H}_q)$ exists by
-(existence of $\exp_q$, proved later in this chapter).  The Markov
-trace $\mathrm{tr}_M \colon \mathrm{End}_{\mathbf{C}}(A) \to \mathbf{1}$
-exists by the rigid structure and :refterm[Frobenius pairing]{#frobenius-pairing}.  For each $s$,
-the morphism
-$\mathcal{L}[f](s) = \mathrm{tr}_M(\exp_q(-s\cdot) \cdot f)$ is
-therefore a well-defined element of $\mathrm{Hom}(\mathbf{1}, A)$.
-Functoriality in $f$ and monoidality (intertwining $\ast_q$ with
-$\cdot$) follow from the coproduct axiom on $\exp_q$.
+**Proof.** Everything rests on one property of the $q$-exponential: its Jackson derivative is itself, so differentiating $\exp_q(-sX)$ in $s$ brings down a factor $-X$. Pairing with $f$ under the trace turns this into the $q$-difference equation of item 2, the $q$-analogue of the classical rule $\frac{d}{ds}\mathcal{L}[f] = -\mathcal{L}[x f]$. The equation lowers the power of $s$ by one while raising the power of $X$ by one, so it reads as a recursion on coefficients, and a recursion with a given starting value has exactly one solution. That gives item 3.
+
+*Coefficients.* Write $a_n = 1/[n]_q!$, so $a_0 = 1$ and $a_{n+1} = [n+1]_q^{-1} a_n$, and write $\ell_n(f) = (-1)^n a_n\, \mathrm{tr}(X^n \circ f)$ for the coefficient of $s^n$ in $\mathcal{L}[f]$. In the endomorphism ring $X^n \circ (X \circ f) = X^{n+1} \circ f$, which is what lets a factor $X$ move between $f$ and the power of $X$.
+
+*Linearity.* For each $n$ the coefficient $\ell_n$ is the composite of three $R$-linear operations: left composition with $X^n$ (composition in an $R$-linear category is bilinear, so $X^n \circ (c f + g) = c\,(X^n \circ f) + X^n \circ g$), the trace, and multiplication by the scalar $(-1)^n a_n$. So each coefficient, and hence the series $\mathcal{L}[f]$, is $R$-linear in $f$.
+
+*Initial value and $q$-difference equation.* At $s = 0$ only the constant coefficient survives: $\ell_0(f) = a_0\,\mathrm{tr}(X^0 \circ f) = \mathrm{tr}(f)$. The coefficient of $s^n$ in $D_{q,s}\mathcal{L}[f]$ is
+$$
+  [n+1]_q\,\ell_{n+1}(f) \;=\; [n+1]_q\,(-1)^{n+1}\,[n+1]_q^{-1} a_n\, \mathrm{tr}(X^{n+1} \circ f) \;=\; -(-1)^n a_n\,\mathrm{tr}\bigl(X^n \circ (X \circ f)\bigr),
+$$
+where the Jackson integer cancels against its inverse in $a_{n+1}$; this is the coefficient form of $D_q \exp_q = \exp_q$. The right-hand side is $-\ell_n(X \circ f)$, the coefficient of $s^n$ in $-\mathcal{L}[X \circ f]$.
+
+*Uniqueness.* Let $\Lambda$ satisfy the two conditions; no linearity of $\Lambda$ is assumed. We show $\Lambda[g]$ and $\mathcal{L}[g]$ have the same coefficient of $s^n$ for every $g$, by induction on $n$, for all $g$ at once. For $n = 0$ both are $\mathrm{tr}(g)$. If the claim holds at $n$ for every endomorphism, then comparing coefficients of $s^n$ in $D_{q,s}\Lambda[g] = -\Lambda[X \circ g]$ gives $[n+1]_q$ times the $(n+1)$-st coefficient of $\Lambda[g]$ equal to $-\ell_n(X \circ g)$, by the induction hypothesis applied to $X \circ g$. The sign stays outside $\Lambda$, so this step needs no linearity of $\Lambda$; the hypothesis is used at the single endomorphism $X \circ g$, which is why the induction runs over all endomorphisms at once. Multiplying by $[n+1]_q^{-1}$ recovers the $(n+1)$-st coefficient of $\Lambda[g]$ as $-[n+1]_q^{-1}\ell_n(X \circ g)$, and the computation of the previous step, read backwards, shows this is $\ell_{n+1}(g)$. This is the same coefficient recursion $a_{n+1} = [n+1]_q^{-1} a_n$ that makes the $q$-exponential unique, carried through the trace.
+
+*Remark.* Only the defining recursion of the $q$-exponential enters, never its grouplike property, and no shift law $\mathcal{L}_{s+t} = \mathcal{L}_s \circ E_t$ is claimed: $\exp_q(-(s+t)X)$ and $\exp_q(-sX)\exp_q(-tX)$ differ in general for commuting $s, t$ (their coefficients of $st\,X^2$ are $2/[2]_q$ and $1$), the product rule for $\exp_q$ holding instead for the $q$-shuffle coproduct. Monoidality, $\mathcal{L}[f \ast_q g] = \mathcal{L}[f]\cdot\mathcal{L}[g]$, needs $\ast_q$ to be fixed as the product dual to that coproduct and is stated separately as [a conjecture](#conj:categorical-laplace-monoidal). $\square$

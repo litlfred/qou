@@ -1,12 +1,12 @@
-import { corollary } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default corollary({
-  label: "cor:quantum-dilogarithm",
+export default conjecture({
+  label: "conj:quantum-dilogarithm",
+  tracking: ["qou-eao2", "qou-e4ri"],
   lean: { ref: "qou:QOU.LiftingDescent.quantum_dilogarithm",
     validation: "not_checked",
   },
   title: "Quantum Dilogarithm as Localized Torsion Volume",
-  proofs: ["prf:quantum-dilogarithm"],
   tags: ["quantum-dilogarithm", "torsion-volume", "reeb-flow", "archimedean"],
   // The statement identifies one term, the transient trace tr_trans(ϱ, p_i),
   // and needs only its definition. That definition is stated in
@@ -17,5 +17,16 @@ export default corollary({
   rendered: [
     { mime: "image/svg+xml", url: "rendered/quantum-dilogarithm-0.svg", blockIndex: 0, hash: "9dfe6018a432" },
   ],
-
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Nothing in the corpus links the transient trace tr_trans(ρ, p_i) to the integral of ln_q(1+t)/t; the Evidence paragraph evaluates the integral termwise.",
+    },
+    {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration quantum_dilogarithm returns $\\mathrm{tr}_{\\mathrm{trans}}(\\varrho, p) = \\Phi_q(z)$ as a field of its context; the evaluation of the transient trace as the quantum dilogarithm is not formalised.",
+    },
+  ],
 });

@@ -218,6 +218,8 @@ pub struct LpBatchItemResult {
     pub dual_obj_str: String,
     pub duality_gap_str: String,
     /// `QOU.Mathlib.LPDuality.duality_gap_decomposition` independent MPFR residuals.
+    ///
+    /// lean-ref: qou:QOU.Mathlib.LPDuality.duality_gap_decomposition
     pub kkt_primal_residual_str: String,
     pub kkt_dual_residual_str: String,
     pub residual_primal_str: String,

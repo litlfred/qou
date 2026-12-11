@@ -13,7 +13,7 @@ export default theorem({
     "lawvere-cuts",
   ],
   lean: {
-    ref: "qou:QOU.Core.OntologicalTranscriptionAndCountingTower.ConstructiveCountingTower.distinguishable_mono",
+    ref: "qou:QOU.Core.OntologicalTranscriptionAndCountingTower.ontological_transcription_counting_ring",
     validation: "leanok",
   },
   computation: {
@@ -24,7 +24,7 @@ export default theorem({
       "computations/probes/ontological-transcription-counting-tower-probe.witness.json",
     status: "verified",
   },
-  uses: [
+  uses: ["prop:vacuum-monoid", 
     "def:quantum-universe",
     "def:quantum-observable-universe",
     "def:aether-parameter",
@@ -33,6 +33,7 @@ export default theorem({
   proofs: ["prf:ontological-transcription-counting-ring"],
   cites: ["lusztig1993", "lawvere1973", "habiro2008"],
   authorNotes: [
+    { kind: "note", date: "2026-12-08", body: "The Lean reference ontological_transcription_counting_ring is a conjunction with one conjunct per item: item 1 (naturality, the base-change surjection of quotient models, vacuum faithfulness), item 2 (dyadic and jet blindness), item 3 (monotone contraction, permanent separation, surjectivity, functoriality and non-injectivity of the coarse-graining maps, strict refinement of the dyadic and jet towers) and item 4 (width monotonicity, benchmark exclusion, bracket disjointness and distinct classes)." },
     {
       kind: "note",
       date: "2026-11-28",

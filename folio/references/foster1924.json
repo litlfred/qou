@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "foster1924",
+  "type": "article-journal",
+  "title": "A reactance theorem",
+  "author": [
+    {
+      "family": "Foster",
+      "given": "Ronald M."
+    }
+  ],
+  "container-title": "Bell System Technical Journal",
+  "volume": "3",
+  "issue": "2",
+  "page": "259-267",
+  "issued": {
+    "date-parts": [
+      [
+        1924
+      ]
+    ]
+  },
+  "DOI": "10.1002/j.1538-7305.1924.tb01358.x",
+  "URL": "https://archive.org/details/bstj3-2-259",
+  "note": "Public domain (published April 1924 in US). Full PDF held in litlfred/qou-private@dc17d28b05a1:library/foster1924/bstj3-2-259.pdf; cropped snapshot of the Reactance Theorem (pp. 259-260) in folio/bib-qa-images/foster1924.png.",
+  "library": {
+    "docId": "foster1924",
+    "dir": "library/foster1924",
+    "stage": "candidates",
+    "pages": 9,
+    "pdf": "library/foster1924/foster1924.pdf"
+  }
+}

@@ -21,7 +21,7 @@ $$
 \delta_{\mathrm{CP}} = \frac{\lVert\mathfrak{E}_+\rVert - \lVert\mathfrak{E}_-\rVert}{\lVert\mathfrak{E}_+\rVert + \lVert\mathfrak{E}_-\rVert}.
 $$
 
-**The phase does not enter it.** Writing the particle's crossing energy as $n q$ and the mirror's as $-n/q$, per [crossing energy](#def:crossing-energy) on an all-positive braid together with [antiparticle crossing reversal](#prop:antiparticle-crossing-reversal), the discriminant of their norms is
+**The phase does not enter it.** Writing the particle's crossing energy as $n q$ and the mirror's as $-n/q$, per [crossing energy](#def:crossing-energy) on an all-positive braid together with [crossing reversal](#prop:antiparticle-crossing-reversal), the discriminant of their norms is
 
 $$
 \delta_{\mathrm{CP}} = \frac{r^2 - 1}{r^2 + 1}, \qquad r = \lvert q\rvert,

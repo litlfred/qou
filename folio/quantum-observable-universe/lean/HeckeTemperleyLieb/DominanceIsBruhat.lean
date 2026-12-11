@@ -232,16 +232,15 @@ four written after the coset bound retired the row-standardness requirement:
 | `lift1b` | 123 121 | 86.5 % |
 | **`bmax_a`** | **124 391** | **87.4 %** — best measured, still not a rule |
 
-Two structural hints, both negative.  **Mathas' `b` is the wrong constraint** — least in row
-`r` of `t` but *not* in row `r` of `s`, while the valid set repeatedly wants a `b` that
-**is** in row `r` of `s`, which his definition can never return; both `b`-side repairs beat
-both `a`-side ones.  And **a per-element "do not overshoot" criterion is ruled out in both
-directions**: `minlift` lifts the least misplaced label as high as it can go and overshoots,
-`lift1b` lifts it one row and undershoots, the valid set contains steps sending a label
-*below* the row `s` puts it in, and some pairs' only valid steps do not move the least
-misplaced label at all.  Dominance is a global count comparison, not a per-label one.
-
-Tracked as bean **`qou-f3mc`**.
+Both negative hints pointed to the right structural repair: **replace Mathas's `b` by the first
+label returning the row-`r` dominance surplus to zero** (`domCount s r (b + 1) = domCount t r (b + 1)`,
+which allows `b` to lie in row `r` of `s` too) **and shrink `(a, b)` across any intermediate label
+`c ∈ (a, b)` sitting in rows `[r, row_t(a)]` of `t`**. That repaired rule (`rule_top_first_zero` in
+`dipper_james_forward_step_probe.py`, together with the canonical minimum-width positive-rectangle
+rule `rule_min_width_rect`) scores **16/16, 262/262, 5 225/5 225, 142 314/142 314 (`100 %`)** on
+both the strict and relaxed valid sets, and is proved unconditionally for all `n` in
+`HeckeTemperleyLieb.Mathas37TranspositionSelectionRule` (`exists_repaired_transposition_step` and
+`dominance_to_bruhatLe_repaired`).
 
 ## 🟩 THE TRANSPOSITION INDUCTION IS THE WRONG ROUTE — and the converse half is unblocked
 
@@ -624,10 +623,12 @@ Mathas' own route is not what closed it.  His tableau induction measures **78.8 
 `s ⊵ v` clause (see the module docstring); the route taken here has no tableau content in it
 at all.
 
-Mathas' own route needed a correct selection rule for the inductive step's transposition; one
-exists (some transposition works for **every** pair, 142 314/142 314) but none of seven tried
-finds it, and the negative results say no rule naming a label can. That route is abandoned in
-favour of this one, and `qou-f3mc` records why.
+Mathas' own route needed a correct selection rule for the inductive step's transposition; both
+routes hold unconditionally: this file proves `dominance_to_bruhatLe` via Ehresmann's rank
+criterion (`BruhatRank.bruhatLe_of_rk_le`), while
+`HeckeTemperleyLieb.Mathas37TranspositionSelectionRule` supplies the exact `100 %` repaired
+selection rule (`exists_repaired_transposition_step`, `142 314/142 314` at `n = 6`) and completes
+the non-circular transposition induction (`dominance_to_bruhatLe_repaired`).
 
 Note that `_ht` is unused: `rk_le_of_rankAt_le` needs row-standardness only of the
 *dominating* tableau `s`.

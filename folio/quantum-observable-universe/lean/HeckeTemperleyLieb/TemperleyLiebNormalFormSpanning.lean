@@ -46,7 +46,7 @@ Blocks are `blk a b = e_a e_{a-1} ⋯ e_b`. A normal form is stored as a
 Linear independence of the normal forms, and hence `finrank = catalan`, is
 **not** here. It needs a representation that separates them.
 
--- Ref: [jones1985] https://doi.org/10.2307/1971403
+-- Ref: [jones1987] https://doi.org/10.2307/1971403
 -/
 
 namespace QOU.MathlibExt.TemperleyLiebNormalFormSpanning

@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "blanchet1998-hecke-modular",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/9803114v1.pdf",
+  "sha256": "65babc5a39ed3304676380fa8d71db455721f3fc84e5c68a24a60dcceb4a04c6"
+ },
+ "provenance": {
+  "title": "Hecke algebras, modular categories and 3-manifolds quantum invariants",
+  "year": 1998
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

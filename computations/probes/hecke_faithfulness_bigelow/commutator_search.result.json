@@ -1,0 +1,30 @@
+{
+ "p_screen": 268435399,
+ "q_screen": 2,
+ "p_confirm": 268435361,
+ "q_confirm": 3,
+ "F1": {
+  "max_len": 6,
+  "words_per_length": {
+   "1": 8,
+   "2": 56,
+   "3": 392,
+   "4": 2744,
+   "5": 19208,
+   "6": 134456
+  },
+  "screen_hits": 372,
+  "hits_after_second_specialisation": 372,
+  "hits_trivial_in_B5": 372,
+  "hits_commuting_with_beta5_in_B5": 372,
+  "hits_not_commuting_in_B5": []
+ },
+ "F2": {
+  "max_conjugator_len": 4,
+  "words": 3201,
+  "screen_hits": 25,
+  "hits_after_second_specialisation": 25,
+  "conjugates_commuting_with_beta5_in_B5": 25,
+  "hits_not_commuting_in_B5": []
+ }
+}

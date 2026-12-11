@@ -12,7 +12,7 @@ The color cubic at spacetime ratio z is
 For fixed z its zero set is three points. The elliptic curves are the
 plane cubic h₃(X,z,w) = 0 (one curve, genus 1) and, for each z off the
 branch locus, the double cover E_z : y² = F(X,z), whose j-invariant
-varies as a rational function of z. See `QOU.Mass.HomogeneousCoordinates`.
+varies as a rational function of z. See `HomogeneousCoordinates`.
 
 LaTeX label: `prop:color-elliptic`
 

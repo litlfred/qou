@@ -11,7 +11,7 @@
       "passed": true
     },
     {
-      "name": "L_pp + L_nn = 2 log(q + 1/q)  (ChainTraceFactor.L_pp_add_L_nn)",
+      "name": "L_pp + L_nn = 2 log(q + 1/q)  (ChainTraceFactorLogCuts.bondPPNN_logCut)",
       "computed": "1",
       "expected": "1",
       "passed": true

@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ash-stevens1986",
+  "type": "article-journal",
+  "title": "Modular forms in characteristic ℓ and special values of their L-functions",
+  "author": [
+    {
+      "family": "Ash",
+      "given": "Avner"
+    },
+    {
+      "family": "Stevens",
+      "given": "Glenn"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1986
+      ]
+    ]
+  },
+  "container-title": "Duke Mathematical Journal",
+  "volume": "53",
+  "issue": "3",
+  "page": "849-868",
+  "DOI": "10.1215/S0012-7094-86-05346-9",
+  "note": "Divided-power coefficient modules for modular symbols. Bibliographic data from the standard citation; not re-checked online 2026-12-04."
+}

@@ -3,7 +3,7 @@ import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 import Mathlib.LinearAlgebra.UnitaryGroup
 
 /-!
-# QOU.su2_emergence_volume_determinant — gauge-group containment `G ⊆ SL(2)`
+# QOU.StandardModel.su2_emergence_volume_determinant — gauge-group containment `G ⊆ SL(2)`
 
 **Lemma** ([`lem:su2-emergence-volume-determinant`](../../../quantum-observable-universe/quantum-observable-universes/su2-emergence-volume-determinant.md)).
 
@@ -42,7 +42,7 @@ membership, not the determinant equation itself).
 
 open Matrix
 
-namespace QOU
+namespace QOU.StandardModel
 
 /-- **`g ∈ SL(2)` from the volume constraint — archimedean realisation**
     ([`lem:su2-emergence-volume-determinant`]).
@@ -95,4 +95,58 @@ theorem su2_emergence_combined
   rw [Matrix.mem_specialUnitaryGroup_iff]
   exact ⟨Matrix.mem_unitaryGroup_iff.mpr h_dag, h_det⟩
 
-end QOU
+/-! ## Volume preservation forces `det g = 1`, over any commutative ring
+
+On the rank-two fibre `τ(V) ≅ R²` the volume form `τ(ε) : Λ²τ(V) → τ(𝟙) = R` is
+`ε(v, w) = c · (v₀ w₁ − v₁ w₀)` with `c = ε(e₀, e₁)`. A linear map `g` multiplies it by `det g`,
+so if `g` preserves `ε` and `c` is not a zero divisor, then `det g = 1`. -/
+
+section VolumeForm
+
+variable {R : Type*} [CommRing R]
+
+/-- The volume form on `R²` with value `c` on the standard basis. -/
+def volForm (c : R) (v w : Fin 2 → R) : R := c * (v 0 * w 1 - v 1 * w 0)
+
+/-- `ε(gv, gw) = det g · ε(v, w)`: on the rank-one top power, `Λ²g` is multiplication by `det g`. -/
+theorem volForm_mulVec (c : R) (g : Matrix (Fin 2) (Fin 2) R) (v w : Fin 2 → R) :
+    volForm c (g *ᵥ v) (g *ᵥ w) = g.det * volForm c v w := by
+  simp only [volForm, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.det_fin_two]
+  ring
+
+/-- `ε(e₀, e₁) = c`. -/
+theorem volForm_basis (c : R) : volForm c (Pi.single 0 1) (Pi.single 1 1) = c := by
+  simp [volForm]
+
+/-- **Volume preservation forces `det g = 1`.** If `g` preserves the volume form `ε` on `R²`,
+`ε(gv, gw) = ε(v, w)`, and `c = ε(e₀, e₁)` is not a zero divisor, then `det g = 1`. -/
+theorem det_eq_one_of_preserves_volForm (c : R) (hc : ∀ x : R, c * x = 0 → x = 0)
+    (g : Matrix (Fin 2) (Fin 2) R)
+    (hpres : ∀ v w : Fin 2 → R, volForm c (g *ᵥ v) (g *ᵥ w) = volForm c v w) :
+    g.det = 1 := by
+  have h := hpres (Pi.single 0 1) (Pi.single 1 1)
+  rw [volForm_mulVec, volForm_basis] at h
+  have h0 : c * (g.det - 1) = 0 := by linear_combination h
+  exact sub_eq_zero.mp (hc _ h0)
+
+/-- **`lem:su2-emergence-volume-determinant`, over any commutative ring.** An endomorphism `g` of
+the rank-two fibre `R²` that preserves the volume form, whose value on the standard basis is not a
+zero divisor, has `det g = 1` and so lies in `SL(2, R)`. -/
+theorem su2_emergence_volume_determinant_of_preserves (c : R)
+    (hc : ∀ x : R, c * x = 0 → x = 0) (g : Matrix (Fin 2) (Fin 2) R)
+    (hpres : ∀ v w : Fin 2 → R, volForm c (g *ᵥ v) (g *ᵥ w) = volForm c v w) :
+    g.det = 1 ∧ ∃ s : Matrix.SpecialLinearGroup (Fin 2) R, (s : Matrix (Fin 2) (Fin 2) R) = g :=
+  have hdet := det_eq_one_of_preserves_volForm c hc g hpres
+  ⟨hdet, ⟨g, hdet⟩, rfl⟩
+
+/-- **`G ⊆ SL(2, R)`** for a set `G` of volume-preserving endomorphisms of `R²`. -/
+theorem gauge_group_special_linear_of_preserves (c : R) (hc : ∀ x : R, c * x = 0 → x = 0)
+    (G : Set (Matrix (Fin 2) (Fin 2) R))
+    (hpres : ∀ g ∈ G, ∀ v w : Fin 2 → R, volForm c (g *ᵥ v) (g *ᵥ w) = volForm c v w) :
+    G ⊆ Set.range
+      ((↑) : Matrix.SpecialLinearGroup (Fin 2) R → Matrix (Fin 2) (Fin 2) R) :=
+  fun g hg => (su2_emergence_volume_determinant_of_preserves c hc g (hpres g hg)).2
+
+end VolumeForm
+
+end QOU.StandardModel

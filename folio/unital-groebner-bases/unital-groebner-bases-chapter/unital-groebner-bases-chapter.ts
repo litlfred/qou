@@ -41,10 +41,12 @@ export default chapter({
         // Lemma 6, then the proof of Theorem 2
         "generator-choice-lemma",
         "generator-choice-lemma-proof",
+        "erratum-ugb-lemma6-lean",
         "ugb-main-theorem-proof",
         // Proposition 7, Theorem 8, Corollary 9
         "s-polynomial-decomposition",
         "s-polynomial-decomposition-proof",
+        "erratum-ugb-prop7-lean",
         "buchberger",
         "buchberger-proof",
         "pbw-corollary",

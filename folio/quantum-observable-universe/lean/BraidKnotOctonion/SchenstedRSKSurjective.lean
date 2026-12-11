@@ -44,7 +44,8 @@ corpus. The per-brick scope is otherwise unchanged and still accurate.
 
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
+open _root_.QOU.Mathlib
 
 /-- **A run that empties the shape empties the tableau.** `tableauShape` is a `map`, so it preserves
 length, and a tableau of empty shape is empty. -/
@@ -94,4 +95,4 @@ theorem insertWordRec_uninsertSteps_of_standard {P Q : List (List ℕ)}
     exact qAppendSteps_qPositions_self hQc hQstrict hQnd hQn hrange hlt
   exact Prod.ext_iff.mpr ⟨h1, h2⟩
 
-end QOU.Mathlib.Schensted
+end Schensted

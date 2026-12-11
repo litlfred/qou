@@ -34,6 +34,8 @@ Thread "Find where the n–p mass error comes from", 2026-11-21. Audit
 That `E₀·F` is `Q_β` or `m_n − m_p`: that is the reading the owner rules. No numerical value.
 -/
 
+noncomputable section
+
 namespace QOU.QBeta.OneSidedLeptonFactor
 
 open QOU.QBeta.FlavourWeightSplit
@@ -70,8 +72,10 @@ def fClosed (q : R) : R :=
 
 theorem fOneSided_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     fOneSided q = fClosed q := by
-  unfold fOneSided leptonFactor epsN epsP fClosed polyS polyP qd2
-  rw [trace_borromeanV3A q hq, trace_borromeanV3B q hq]
+  unfold fOneSided leptonFactor fClosed polyS polyP
+  simp only [epsN_eq, epsP_eq, qd2_eq]
+  rw [trace_borromeanV3A q hq.isUnit, trace_borromeanV3B q hq.isUnit]
+  simp only [Ring.inverse_eq_inv']
   have e2 : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp; try ring
   rw [e2]
   field_simp

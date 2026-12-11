@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-non-commutative-probability-dictionary-table-data",
@@ -16,6 +15,10 @@
   "title": "Dictionary between classical probability spaces and the type-$\\mathrm{II}_1$ Hecke–Markov algebra",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-non-commutative-probability-dictionary"
+  ],
+  "cites": [
+    "references/bozejko-speicher1991",
+    "references/marsh2006"
   ],
   "tags": [
     "extracted-table"

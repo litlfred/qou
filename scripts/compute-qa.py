@@ -84,6 +84,12 @@ GATES = [
     g("accuracy-scorecard", "Task_Staleness", "Observational accuracy scorecard drift & witness gate",
       [[PY, "scripts/generate-accuracy-scorecard.py", "--check"]],
       selftest=[PY, "scripts/generate-accuracy-scorecard.py", "--self-test"]),
+    # ── Rendered values: a computed-value placeholder a reader would see raw.
+    # Thirty were live on 2026-12-03 (the 26-parameter table), each closed by `}`
+    # instead of `}}`, so no reference was parsed and val-resolves never saw them.
+    g("liquid-placeholders", "Task_Staleness", "Computed-value placeholders are well formed and resolve",
+      [[PY, "scripts/liquid-placeholder-check.py"]],
+      selftest=[PY, "scripts/liquid-placeholder-check.py", "--self-test"]),
     # ── qou-mass vendor drift (TOOLS T14, bean qou-ll3i): report-only. The fix,
     # `sync-qou-mass-vendor.py --apply`, regenerates `_internal/` and waits on the
     # owner, so this gate warns and never regenerates anything.

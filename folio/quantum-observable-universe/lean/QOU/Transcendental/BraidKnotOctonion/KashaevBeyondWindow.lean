@@ -23,21 +23,19 @@
 
   -- Ref: [leitner2026] QOU/Knot/KashaevTailBound.lean
   -- Ref: [leitner2026] QOU/Knot/KashaevSaddleWindow.lean
+
+Archimedean step: T2 sum_kashaevProd_right_beyond_le (the tail beyond the √N-window).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevSaddleWindow
 import QOU.Transcendental.BraidKnotOctonion.KashaevTailBound
+import QOU.Core.KashaevLevelProduct
 
 namespace QOU.Knot.FigureEightVolume
 
 open Real
 
-/-- `d(d−1) ≥ (W+1)W` once `d ≥ W+1` — the step that turns a per-index tail
-bound into a uniform one. -/
-theorem mul_pred_le_of_le {W d : ℕ} (hd : W + 1 ≤ d) :
-    ((W : ℝ) + 1) * (W : ℝ) ≤ (d : ℝ) * ((d : ℝ) - 1) := by
-  have h1 : ((W : ℝ) + 1) ≤ (d : ℝ) := by exact_mod_cast hd
-  have h2 : (0 : ℝ) ≤ (W : ℝ) := by positivity
-  nlinarith
+-- `mul_pred_le_of_le` lives in `QOU.Core.KashaevLevelProduct` (any ordered comm ring).
+export QOU.Core.KashaevLevelProduct (mul_pred_le_of_le)
 
 /-- **The right tail beyond the window.**  Everything from `k* + W + 1` up to
 `N`, bounded by `N` copies of the largest term. -/
@@ -62,7 +60,7 @@ theorem sum_kashaevProd_right_beyond_le {N W : ℕ} (hN : 6 ≤ N) :
     rw [heq] at h
     refine le_trans h (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) hgpos.le)
     have hdW : W + 1 ≤ k - 5 * N / 6 := by omega
-    have hmul := mul_pred_le_of_le hdW
+    have hmul := mul_pred_le_of_le (K := ℝ) hdW
     have hnn : (0 : ℝ) ≤ Real.sqrt 3 * π := by positivity
     have hscaled : Real.sqrt 3 * π * (((W : ℝ) + 1) * (W : ℝ))
         ≤ Real.sqrt 3 * π * (((k - 5 * N / 6 : ℕ) : ℝ)
@@ -104,7 +102,7 @@ theorem sum_kashaevProd_left_beyond_le {N W w : ℕ} (hN : 6 ≤ N)
     rw [heq] at h
     refine le_trans h (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) hgpos.le)
     have hdW : W + 1 ≤ 5 * N / 6 - k := by omega
-    have hmul := mul_pred_le_of_le hdW
+    have hmul := mul_pred_le_of_le (K := ℝ) hdW
     have hscaled : π * (((W : ℝ) + 1) * (W : ℝ))
         ≤ π * (((5 * N / 6 - k : ℕ) : ℝ) * (((5 * N / 6 - k : ℕ) : ℝ) - 1)) :=
       mul_le_mul_of_nonneg_left hmul hpi.le

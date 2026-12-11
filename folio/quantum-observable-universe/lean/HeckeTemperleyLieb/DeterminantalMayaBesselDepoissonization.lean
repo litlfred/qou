@@ -251,13 +251,12 @@ theorem exp_sub (f g : Ω → R) : D.E (fun ω => f ω - g ω) = D.E f - D.E g :
 /-- Finite-sum linearity of `D.E`. -/
 theorem exp_sum {ι : Type*} (T : Finset ι) (f : ι → Ω → R) :
     D.E (fun ω => ∑ i ∈ T, f i ω) = ∑ i ∈ T, D.E (f i) := by
-  classical
-  induction T using Finset.induction_on with
+  induction T using Finset.cons_induction with
   | empty => simpa using D.exp_zero
-  | @insert a T ha ih =>
-    have h : (fun ω => ∑ i ∈ insert a T, f i ω) = (fun ω => f a ω + ∑ i ∈ T, f i ω) :=
-      funext fun ω => Finset.sum_insert ha
-    rw [h, D.E_add, ih, Finset.sum_insert ha]
+  | cons a T ha ih =>
+    have h : (fun ω => ∑ i ∈ Finset.cons a T ha, f i ω) = (fun ω => f a ω + ∑ i ∈ T, f i ω) :=
+      funext fun ω => Finset.sum_cons ha
+    rw [h, D.E_add, ih, Finset.sum_cons]
 
 /-- Covariance `covE D f g = E[f g] - E[f] E[g]` associated to `D`. -/
 def covE (f g : Ω → R) : R :=
@@ -307,15 +306,14 @@ theorem covE_const_right (f : Ω → R) (c : R) :
 /-- Finite-sum bilinearity of `covE` in its left slot. -/
 theorem covE_sum_left {ι : Type*} (T : Finset ι) (f : ι → Ω → R) (g : Ω → R) :
     D.covE (fun ω => ∑ i ∈ T, f i ω) g = ∑ i ∈ T, D.covE (f i) g := by
-  classical
-  induction T using Finset.induction_on with
+  induction T using Finset.cons_induction with
   | empty =>
     rw [D.covE_symm]
     simpa using D.covE_const_right g 0
-  | @insert a T ha ih =>
-    have h : (fun ω => ∑ i ∈ insert a T, f i ω) = (fun ω => f a ω + ∑ i ∈ T, f i ω) :=
-      funext fun ω => Finset.sum_insert ha
-    rw [h, D.covE_add_left, ih, Finset.sum_insert ha]
+  | cons a T ha ih =>
+    have h : (fun ω => ∑ i ∈ Finset.cons a T ha, f i ω) = (fun ω => f a ω + ∑ i ∈ T, f i ω) :=
+      funext fun ω => Finset.sum_cons ha
+    rw [h, D.covE_add_left, ih, Finset.sum_cons]
 
 /-- Finite-sum bilinearity of `covE` in its right slot. -/
 theorem covE_sum_right {ι : Type*} (T : Finset ι) (f : Ω → R) (g : ι → Ω → R) :

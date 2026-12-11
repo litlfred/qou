@@ -1,0 +1,23 @@
+import { lemma } from "../../schema/builders";
+
+export default lemma({
+  label: "lem:figure-eight-kashaev-riemann-squeeze",
+  title:
+    "A uniform Riemann-sum bound for the log-sine sums, and the squeeze $\\frac{2\\pi}{N}\\log\\langle 4_1\\rangle_N \\to 2\\,\\mathrm{Cl}_2(\\pi/3)$",
+  tags: [
+    "kashaev",
+    "volume-conjecture",
+    "riemann-sum",
+    "clausen",
+    "figure-eight",
+  ],
+  lean: {
+    ref: "qou:QOU.Knot.FigureEightVolume.abs_deviation_le_masterErr",
+    validation: "leanok",
+  },
+  uses: [
+    "lem:figure-eight-kashaev-saddle",
+    "prop:figure-eight-kashaev-habiro-reading",
+  ],
+  cites: ["kashaev1997", "murakami-murakami2001", "andersen-hansen2006"],
+});

@@ -11,6 +11,25 @@
   "needs": [
     "folio-assistant-sci"
   ],
+  "_externalGraphs_comment": "Owner, 2026-12-03 (issue #11033): the qou knowledge graph depends on the litlfred/mathlib4 fork's knowledge graph. The fork contains upstream Mathlib, so a glossary term linked to a Mathlib or fork declaration in glossary-lean-links.json is defined there, and defterm-forward-ref does not warn on its use (platform rule, litlfred/cat-harness-tools#2605).",
+  "externalGraphs": [
+    {
+      "name": "litlfred-mathlib4",
+      "repository": "https://github.com/litlfred/mathlib4",
+      "includes": [
+        "https://github.com/leanprover-community/mathlib4"
+      ],
+      "termLinks": [
+        {
+          "path": "folio/quantum-observable-universe/glossary-lean-links.json",
+          "sources": [
+            "fork",
+            "mathlib"
+          ]
+        }
+      ]
+    }
+  ],
   "directories": [
     {
       "id": "folio",
@@ -68,12 +87,40 @@
       }
     },
     {
+      "id": "figures",
+      "path": "figures/",
+      "graphTypologies": [
+        "figure-provenance"
+      ],
+      "description": "Paper figures and their provenance records. A figure made by a simulator or a script has `<slug>.provenance.json` (qou-figure-provenance/v1) beside its image, naming the tool, its commit and file hashes, the parameters and seed, the Lean declarations it depends on and the hash of the output; the figure's caption cites it as a Generated-with line (folio/schema/figure-provenance.ts). Older figures here predate the record and carry their generator in the block's `meta` instead. Written by scripts/figure-from-simulator.mjs, checked by scripts/check-figure-provenance.ts. Issue #11131."
+    },
+    {
+      "id": "uploads",
+      "path": "uploads/",
+      "graphTypologies": [
+        "uploads"
+      ],
+      "description": "The incoming queue: raw files as dropped, before ingestion into library/. Third-party PDFs are not kept here; they are held in litlfred/qou-private and listed in uploads/PDFS-IN-QOU-PRIVATE.md (owner rulings 2026-11-25, 2026-11-29). Bean qou-pjfi."
+    },
+    {
       "id": "crates",
       "path": "crates/",
       "graphTypologies": [
         "code"
       ],
-      "description": "Rust crates workspace: standalone scientific algebra (gs-basis) and QOU gamma-gamma / Hecke / Clarabel / witnessed-value libraries."
+      "description": "Rust crates workspace: standalone scientific algebra (gs-basis) and QOU gamma-gamma / Hecke / Clarabel / witnessed-value libraries.",
+      "coverage": {
+        "visualiser": [
+          {
+            "ref": "en/rust-api/index.html",
+            "title": "Rust API",
+            "writer": [
+              "scripts/site-step.sh"
+            ]
+          }
+        ],
+        "_visualiser_comment": "Built at publish by `scripts/site-step.sh rust-api` (never committed): rustdoc's pages for each library crate among the workspace's default members (cargo doc --no-deps --lib), and a hub (scripts/build-rust-api-site.py) listing every crate the `tools` graph registers in tool-defs/crates.json, linked to its pages or with the reason it has none. Declaring it here is what puts it on the landing: the platform lists every declared visualiser whose writer exists under 'Also on this site'. Owner, 2026-12-03: the rendered API linked from the landing as a generated thing, found from what the KG declares. A shared cat-harness Rust API visualiser, so that any layer declaring crates gets this page, is proposed upstream; this step is its first instance."
+      }
     },
     {
       "id": "tools",
@@ -105,7 +152,7 @@
       "coverage": {
         "visualiser": [
           {
-            "ref": "qa/index.html",
+            "ref": "en/qa/index.html",
             "title": "QA",
             "writer": [
               "cat-harness-tools/scripts/qa-page-standalone.ts"
@@ -168,7 +215,7 @@
       "graphTypologies": [
         "fsh-guts"
       ],
-      "description": "Deprecated and retired material, kept and addressable, deliberately absent from the rendered site (platform kind `fsh-guts`, holds: context). Kept on its own branch, `cat/cat-harness/fsh-guts`, not on main: `bun run state:mount` (from folio-assistant/) puts it at `fsh-guts/`, and `state:push` splices edits back. Holds the parked renderers and workflows from the migration (bean qou-6u3n) and older scratch. A file is a graph node only if it declares `$schema: folio-fsh-guts/v1`; the rest is kept bytes, which this declaration makes discoverable rather than claiming they are nodes. Also holds the three former `_deprecated/` trees under `fsh-guts/deprecated/` (computations, docs/audits, qou-mass data).",
+      "description": "Deprecated and retired material, kept and addressable, deliberately absent from the rendered site (platform kind `fsh-guts`, holds: context). Kept on its own branch, `cat/cat-harness/fsh-guts`, not on main: `bun run cat state:mount` puts it at `fsh-guts/`, and `state:push` splices edits back. Holds the parked renderers and workflows from the migration (bean qou-6u3n) and older scratch. A file is a graph node only if it declares `$schema: folio-fsh-guts/v1`; the rest is kept bytes, which this declaration makes discoverable rather than claiming they are nodes. Also holds the three former `_deprecated/` trees under `fsh-guts/deprecated/` (computations, docs/audits, qou-mass data).",
       "_comment": "Declared 2026-10-04, story TOOLS T2 (bean qou-4r5m), as a plain path. Moved to the platform's `source: {kind: branch}` form 2026-10-10 on owner instruction (\"_deprecated is now branch cat/cat-harness/fsh-guts ... migrate if not\", then option 2, full cut-over), bean qou-6u3n. Same shape as the platform's own fsh-guts declaration in folio-assistant.json."
     },
     {
@@ -222,11 +269,11 @@
       "graphTypologies": [
         "beans"
       ],
-      "description": "The bean work-plan (beans/beans.json + beans/defs/, the layout the `beans` CLI reads through .beans.yml). Kept on its own branch, `cat/cat-harness/beans`, not on main (owner, 2026-10-10, re-confirmed 2026-11-15; issue #7642). The session-start hook installs the platform if it is absent and mounts it at `beans/` (`state:mount`); there is no read-only fallback (owner, 2026-11-15). An edit is pushed back with `bun folio-assistant/cat-harness-tools/scripts/branch-store.ts push --id beans`, a splice with `expect` that never forces, so a bean edit is no longer a commit in a PR.",
+      "description": "The bean work-plan (beans/beans.json + beans/defs/, the layout the `beans` CLI reads through .beans.yml). Kept on its own branch, `cat/cat-harness/beans`, not on main (owner, 2026-10-10, re-confirmed 2026-11-15; issue #7642). The session-start hook installs the platform if it is absent and mounts it at `beans/` (`state:mount`); there is no read-only fallback (owner, 2026-11-15). An edit is pushed back with `bun cat-harness-tools/scripts/branch-store.ts push --id beans`, a splice with `expect` that never forces, so a bean edit is no longer a commit in a PR.",
       "coverage": {
         "visualiser": [
           {
-            "ref": "beans/index.html",
+            "ref": "en/beans/index.html",
             "title": "Work plan",
             "writer": [
               "cat-harness-tools/scripts/beans-board.ts"
@@ -323,12 +370,105 @@
       }
     },
     {
+      "id": "lean-fothleitner2003",
+      "path": "folio/fothleitner2003-quaternionic-flags/lean/",
+      "graphTypologies": [
+        "lean"
+      ],
+      "description": "Lean sub-KG of the fothleitner2003 Lake package (library FothLeitner2003): the formalisation of Foth and Leitner, Geometry of four-vector fields on quaternionic flag manifolds, CMP 238 (2003), arXiv math/0104104v3, issue #11246. It requires only Mathlib. Follows the owner ruling 2026-11-24 of one Lean sub-KG per Lake package; its viewer is at en/lean/fothleitner2003/.",
+      "coverage": {
+        "visualiser": [
+          {
+            "ref": "en/lean/fothleitner2003/index.html",
+            "title": "Lean: FothLeitner2003",
+            "writer": [
+              "scripts/site-step.sh"
+            ]
+          }
+        ],
+        "_visualiser_comment": "Built at publish by `scripts/site-step.sh` through folio-assistant-sci lean-subkgs (litlfred/folio-assistant-sci#268), which reads the package list from the root lakefile and the route from this entry, so a paper package with no such entry fails the site build instead of shipping without a viewer (owner, 2026-12-04: \"make sure each paper in a repo/folio gets its lean visualiser\"). Until the Lean store (lean-docs) is re-rendered with this package, the route holds a placeholder page that says so and links the source."
+      }
+    },
+    {
       "id": "translation-sources",
       "path": "translations/",
       "description": "The site's gettext catalogues: translations/<locale>/navbar.po for the navbar's labels in the six UN languages (ar, en source, es, fr, ru, zh), turned into assets/navbar/strings-<locale>.js at build (cat-harness-tools navbar-strings.ts). Owner, 2026-11-28: \"turn on qou chrome translation too\". Agent-translated and not yet reviewed by a person; each .po says so in its header.",
       "graphTypologies": [
         "translation-sources"
       ]
+    }
+  ],
+  "_assets_comment": "Simulator pages the paper's simulator() blocks link to, declared so check:declared-assets verifies they exist (story S4, bean qou-kb8t). Declared, not invented: sim:descent-rate-probe and sim:multi-level-jet-sum carry todo-html and their pages were never authored, so they are not listed. double_slit.html and empty.html stay parked on the fsh-guts branch store.",
+  "assets": [
+    {
+      "id": "sim-beta-decay-braid",
+      "src": "simulators/beta_decay_braid.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-beta-decay-halflife",
+      "src": "simulators/beta_decay_halflife.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-braid-closure",
+      "src": "simulators/braid_closure.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-brings-surface",
+      "src": "simulators/brings_surface.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-double-slit-simulator",
+      "src": "simulators/double_slit_simulator.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-knot-atom-diagrams",
+      "src": "simulators/knot_atom_diagrams.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-knot-periodic-table",
+      "src": "simulators/knot_periodic_table.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-q-double-slit",
+      "src": "simulators/q_double_slit.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-qou-ring-mesh",
+      "src": "simulators/qou_ring_mesh.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-quantum-brings-surface",
+      "src": "simulators/quantum_brings_surface.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-valley-stability",
+      "src": "simulators/valley_stability.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-bach2013-double-slit-sim",
+      "src": "simulators/bach2013-double-slit-sim/index.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-facet-split-net",
+      "src": "simulators/facet_split_net.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-ring-mesh-stepper",
+      "src": "simulators/qou_ring_mesh.html",
+      "role": "simulator"
     }
   ],
   "moves": [
@@ -406,6 +546,15 @@
         "title": "Lean vacuity and axiom audit"
       },
       {
+        "id": "lean-audits",
+        "axis": "lean",
+        "run": "bash \"${INSTANCE:-.}/scripts/qa-writer.sh\" lean-audits",
+        "writes": [
+          "lean-qa/**"
+        ],
+        "title": "Lean audits (ratchets, vacuity, axioms, conventions)"
+      },
+      {
         "id": "lean-build",
         "axis": "lean",
         "run": "bash \"${INSTANCE:-.}/scripts/qa-writer.sh\" lean-build",
@@ -423,6 +572,25 @@
           "rendering/**"
         ],
         "title": "Rendered paper"
+      },
+      {
+        "id": "block-qa",
+        "axis": "block-qa",
+        "run": "bash \"${INSTANCE:-.}/scripts/qa-writer.sh\" block-qa",
+        "writes": [
+          "block-qa/**"
+        ],
+        "title": "Per-block QA (agent reviews and scripted checks)"
+      },
+      {
+        "id": "glossary-coverage",
+        "axis": "kg",
+        "run": "bash \"${INSTANCE:-.}/scripts/qa-writer.sh\" glossary",
+        "writes": [
+          "glossary-coverage/**"
+        ],
+        "title": "Glossary coverage and Lean links",
+        "because": "A reader can check what a mathematical term means only if the paper's glossary defines it and links a Lean declaration (qou, Mathlib or the litlfred/mathlib4 fork). Advisory: a gap is a warning. Drawn on the kg axis: the platform axis set (cat-harness-tools schemas/sdlc/qa-axis.ts) has no glossary axis, and glossary coverage is graph coverage."
       }
     ],
     "axes": [
@@ -430,7 +598,8 @@
       "lean",
       "compute",
       "domain",
-      "kg"
+      "kg",
+      "block-qa"
     ]
   },
   "_qa_comment": "The integrated QA page (cat-harness-tools scripts/qa-page.ts, schemas/sdlc/qa-axis.ts) draws one section per axis from what the writers above publish to the qa-reports branch. Each `run` is executed from the index checkout by layer-qa-publish.yml (INSTANCE=qou, QA_HOME=qou/test/results) and from qou's root by scripts/qa-publish-local.sh; scripts/qa-writer.sh resolves both. Owner decision 2026-11-24 (\"4y\").",

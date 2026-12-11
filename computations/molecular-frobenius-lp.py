@@ -25,6 +25,9 @@ Usage:
     cd computations
     python3 molecular-frobenius-lp.py
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import math
@@ -357,7 +360,7 @@ def scan_bond_frobenius(nf_A, Z_B, N_B, obs_E, bond_name, max_n=4):
 # ══════════════════════════════════════════════════════════════
 
 bond_types = [
-    ("H-H", 1, 0, 1, 0, 4.478),
+    ("H-H", 1, 0, 1, 0, _NI.D0_H2_EV),
     ("C-H", 6, 6, 1, 0, 4.48),
     ("C-O", 6, 6, 8, 8, 3.70),
     ("C-C", 6, 6, 6, 6, 3.60),
@@ -397,8 +400,8 @@ ch_E = results.get('C-H', {}).get('E', 0) if results.get('C-H') else 0
 hh_E = results.get('H-H', {}).get('E', 0) if results.get('H-H') else 0
 
 molecules = [
-    ("H2",   1 * hh_E,                    4.478),
-    ("CO",   3 * co_E,                    11.09),
+    ("H2",   1 * hh_E,                    _NI.D0_H2_EV),
+    ("CO",   3 * co_E,                    _NI.D0_CO_EV),
     ("CO2",  4 * co_E,                    16.56),
     ("CH4",  4 * ch_E,                    17.9),
     ("C6H6", 9*cc_E + 6*ch_E,            57.4),

@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-feynman-qou-dictionary-table-data",
@@ -15,6 +14,8 @@
   "kind": "table",
   "title": "Dictionary between Feynman path-integral functionals and categorical Hecke–Markov traces",
   "uses": [
+    "papers/quantum-observable-universe/blocks/lem-feynman-eigenbasis-decomposition",
+    "papers/quantum-observable-universe/blocks/thm-feynman-history-vs-spectral-collapse",
     "papers/quantum-observable-universe/blocks/rem-feynman-qou-dictionary"
   ],
   "tags": [

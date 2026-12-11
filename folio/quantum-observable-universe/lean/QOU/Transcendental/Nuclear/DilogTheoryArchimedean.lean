@@ -1,5 +1,5 @@
 import QOU.Nuclear.DilogTheory
-import MathlibExt.FiveTwoAbelFiveTerm
+import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm
 import QOU.Transcendental.MassTheory.BlochRigidity.Reflection
 
 /-!
@@ -11,6 +11,8 @@ The analysis is exactly Euler reflection (`rogersL_reflection`) and Abel's relat
 Part B: the Bloch–Wigner function `blochD` of PR #7946 is a `SuslinDilogTheory ℂ ℝ`, and by
 #7946's rigidity theorem every continuous, conjugation-odd instance over `ℂ` is a real multiple
 of it. So the class has a one-dimensional space of "archimedean" instances.
+
+Archimedean step: T1 `SuslinDilogTheory.reflection_of_continuous` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace QOU.QBeta.DilogTheory

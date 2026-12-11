@@ -1,0 +1,13 @@
+q0 = 1.109978582751380807591669  lam = ln q0 = 0.10434072031951951232  dps = 70
+H2: max |cos beta_k - tanh(lam)/tanh((k+1)lam)| = 2.26e-71;  max |cos beta_k - (1 - 2[k]/([2][k+1]))| = 1.81e-71;  hyperboloid construction max |angle - beta_k| = 2.92e-35
+  k, al_k/pi, beta_k/pi, s_k = arc on g from the foot F:
+    0: 0.5  0.0  0.0
+    1: 0.334328304153  0.331343391694  0.180397339815
+    2: 0.305705678651  0.388588642699  0.29458953041
+    3: 0.292421124436  0.415157751129  0.403386940797
+    4: 0.284819612489  0.430360775021  0.510254386331
+    5: 0.279972768785  0.440054462431  0.616199076766
+    6: 0.27667096741  0.446658065181  0.72162977323
+  beta_oo = Pi(lam) = 0.466847418018455 pi; cos Pi(lam) = 0.10396371005241 = tanh lam = 0.10396371005241 = h/[2] = 0.10396371005241
+  tau_k = pi - beta_(k-1) - beta_k, k = 1..6 (/pi): 0.6686566083, 0.2800679656, 0.1962536062, 0.1544814738, 0.1295847625, 0.1132874724
+H1: horocycles y = q^k are permuted by the dilation z -> q z (an isometry), so every rung's configuration is congruent: a k-independent angle. Exact tau_k varies (above) -> H1 refuted for the exact sequence; it gives the k -> oo limit, the horocycle being the d -> oo limit of the circle.

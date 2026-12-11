@@ -25,7 +25,10 @@ export default proposition({
   uses: [
     "def:atomic-braid",
     "def:canonical-braid-interface-composition",
+    "prop:closed-braid-connected-sum",
+    "prop:milnor-total-curvature-bridge",
   ],
+  proofs: ["prf:canonical-closure-torus-chain"],
   cites: ["milnor1950", "birman1974"],
   tags: [
     "mass-theory",

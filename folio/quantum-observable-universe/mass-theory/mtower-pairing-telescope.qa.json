@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "96e678058cd0",
+          "ts": "d607b5067a67",
+          "lean": "489f282d3ddb",
+          "lean_statement": "ef2d01e9ecd8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:32:00.426Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Z_eq (item 1) and inv_ratio_cos_sq (item 2) match; item 4 now proved in partial Backing/MtowerPairingTelescope.lean. Item 3 (ratio_mul/Z_mul) needs the trace form nondegenerate on every S_k, which item 3 does not assume and the tower-property step E_k E_m = E_k requires."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T19:32:00.426Z"
+}

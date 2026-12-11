@@ -1,0 +1,133 @@
+{
+ "description": "binding_error_anatomy_probe.py: where the production binding error comes from (diagnostic, exploratory).\n\nProduction B_pred (mass_table_comprehensive -> TetrahedralSimplicialEvaluator, Casimir Coulomb) is\nB = E + F + T + H - C, with\n  E  edge sum:   b_pair * [w_like * sum cap_e + (1 - w_like) * sum_{pn edges} cap_e]\n  F  face sum:   b_pair * rho * sum_{mixed faces} cap_f\n  T  tet sum:    b_pair * rho^2 * sum_{2p2n tets} cap_t\n  H  hinge sum:  b_pair * rho^2 * eta_TV * sum_{2p2n hinge pairs} cap_h\n  C  Coulomb:    f_s * alpha(Form B) * m_p / r_cas * sum_{pp} 1/d\n  b_pair = m_e * (1 + q0)/hbar^3 * b1_K2   (the \"linear spectral measure\" is the factor (1+q0)/hbar^3)\n\nChecks (all diagnostic; nothing here enters production or any proof):\n  D1  reproduce B_pred of the committed mass-table witness to 1e-6 MeV on every measured nuclide\n  D2  share of each term and the signed residual r = B_AME - B_pred, by A band\n  D3  how much of r each textbook shape would absorb (least squares, one shape at a time and all\n      together): volume A, surface A^(2/3), asymmetry (N-Z)^2/A, Coulomb Z(Z-1)/A^(1/3), pairing\n      parity/sqrt(A), shell (distance to the nearest magic Z and N). A large share means that\n      physics is missing or mis-weighted; it is NOT a proposal to add a fitted term.\n  D5  the Coulomb unit: implied nucleon spacing, and the error if only Coulomb is rescaled\n  D4  the single overall scale s minimizing mean |s*(E+F+T+H) - C - B_AME| / B_AME: how far the\n      strong scale (the spectral-measure factor) is from what the data wants.\nAME values are comparison only. mpmath throughout; least squares in mpmath.",
+ "exploratory": true,
+ "q0Anchor": "proton",
+ "n_nuclides": 2542,
+ "D1_reproduces_witness": true,
+ "D1_max_abs_diff_MeV": "4.9998e-7",
+ "D2_by_band": {
+  "2-16": {
+   "n": 65,
+   "E_share_of_Bame": "0.52634",
+   "F_share": "0.48505",
+   "T_share": "0.056656",
+   "H_share": "0.0028131",
+   "C_share": "0.010553",
+   "mean_signed_rel_err": "0.11469",
+   "mean_abs_rel_err": "0.16208",
+   "mean_residual_per_nucleon_MeV": "-0.40753"
+  },
+  "17-56": {
+   "n": 327,
+   "E_share_of_Bame": "0.37443",
+   "F_share": "0.45077",
+   "T_share": "0.094169",
+   "H_share": "0.014459",
+   "C_share": "0.018518",
+   "mean_signed_rel_err": "-0.073204",
+   "mean_abs_rel_err": "0.085935",
+   "mean_residual_per_nucleon_MeV": "0.62363"
+  },
+  "57-150": {
+   "n": 1083,
+   "E_share_of_Bame": "0.36698",
+   "F_share": "0.49319",
+   "T_share": "0.12062",
+   "H_share": "0.026112",
+   "C_share": "0.034723",
+   "mean_signed_rel_err": "-0.032678",
+   "mean_abs_rel_err": "0.039354",
+   "mean_residual_per_nucleon_MeV": "0.27952"
+  },
+  "151-400": {
+   "n": 1067,
+   "E_share_of_Bame": "0.39476",
+   "F_share": "0.54563",
+   "T_share": "0.13532",
+   "H_share": "0.032225",
+   "C_share": "0.053272",
+   "mean_signed_rel_err": "0.051969",
+   "mean_abs_rel_err": "0.055125",
+   "mean_residual_per_nucleon_MeV": "-0.40113"
+  }
+ },
+ "D3_residual_shapes": {
+  "residual_rms_MeV": "71.782",
+  "share_absorbed_alone": {
+   "volume": "0.3572",
+   "surface": "0.267",
+   "asymmetry": "0.2765",
+   "coulomb": "0.5163",
+   "pairing": "0.0001911",
+   "shell": "0.2811"
+  },
+  "all_six": {
+   "share_absorbed": "0.9833",
+   "rms_after_MeV": "9.2693",
+   "coefficients_MeV": {
+    "volume": "5.0696",
+    "surface": "-9.1266",
+    "asymmetry": "-10.155",
+    "coulomb": "-0.62162",
+    "pairing": "10.185",
+    "shell": "-0.57896"
+   }
+  }
+ },
+ "D4_overall_scale": {
+  "s_best": "0.998198",
+  "mean_abs_rel_err_at_s_best": "0.055087",
+  "mean_abs_rel_err_at_1": "0.055104"
+ },
+ "D5_coulomb_scale": {
+  "implied_NN_spacing_fm_cas": "21.513",
+  "implied_NN_spacing_fm_beta": "9.281",
+  "saturation_NN_spacing_fm": "2.0676",
+  "coulomb_scale_factor": "10.405",
+  "Pb208_C_production_MeV": "83.391",
+  "Pb208_C_at_saturation_spacing_MeV": "867.67",
+  "Pb208_strong_MeV": "1768.67",
+  "Pb208_B_AME_MeV": "1636.43",
+  "mean_abs_rel_err_production": "0.055104",
+  "mean_abs_rel_err_coulomb_rescaled_only": "0.36979"
+ },
+ "D6_corpus_coulomb": {
+  "all": {
+   "n": 2542,
+   "mean_abs": "0.29729",
+   "median_abs": "0.3125",
+   "mean_signed": "-0.29151",
+   "within_10pct": 42
+  },
+  "Pb208_C_corpus_MeV": "685.05",
+  "2-16": {
+   "n": 65,
+   "mean_abs": "0.17022",
+   "median_abs": "0.15004",
+   "mean_signed": "0.010189",
+   "within_10pct": 21
+  },
+  "17-56": {
+   "n": 327,
+   "mean_abs": "0.22399",
+   "median_abs": "0.23229",
+   "mean_signed": "-0.21494",
+   "within_10pct": 21
+  },
+  "57-150": {
+   "n": 1083,
+   "mean_abs": "0.28923",
+   "median_abs": "0.28797",
+   "mean_signed": "-0.28923",
+   "within_10pct": 0
+  },
+  "151-400": {
+   "n": 1067,
+   "mean_abs": "0.33567",
+   "median_abs": "0.33593",
+   "mean_signed": "-0.33567",
+   "within_10pct": 0
+  }
+ },
+ "seconds": 20
+}

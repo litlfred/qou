@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "_comment": [
+    "Title is the published one (Crossref). The arXiv title, v3 of",
+    "arXiv:1211.6578, reads \"On the physics of the so_q(4) hydrogen atom\"."
+  ],
+  "id": "castro2015",
+  "type": "article-journal",
+  "title": "Physics of the $so_q(4)$ hydrogen atom",
+  "author": [
+    {
+      "family": "Castro",
+      "given": "P. G."
+    },
+    {
+      "family": "Kullock",
+      "given": "R."
+    }
+  ],
+  "container-title": "Theoretical and Mathematical Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "volume": "185",
+  "issue": "2",
+  "page": "1678-1684",
+  "DOI": "10.1007/s11232-015-0372-1",
+  "URL": "https://arxiv.org/abs/1211.6578"
+}

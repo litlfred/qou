@@ -193,7 +193,7 @@ def main() -> int:
     # ── Step 1: confirm the reduction c_3 = g for F = cos(√2 u)·(1 + g u³) ──
     print("  Step 1 — reduction check: F(u) = cos(√2·u)·(1 + g·u³)")
     SQRT2 = sqrt(mpf(2))
-    g_probe = mpf("-2.069342577115168")  # arbitrary test g
+    g_probe = mpf("-1.5")  # arbitrary test g (any value works; not a c_3 figure)
 
     def F(u, _g=g_probe):                  # even baseline · (1 + g·u³)
         return cos(SQRT2 * u) * (1 + _g * u ** 3)

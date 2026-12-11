@@ -9,10 +9,10 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "prop:compound-beta-shell-calibration",
+    "rem:compound-beta-shell-calibration",
     "prop:rho-k-h3a-refinement",
   ],
-  cites: ["wenzl1988", "kassel1995"],
+  cites: ["wenzl1988", "kassel1995", "ame2020"],
   tags: [
     "sigma-shell",
     "beta-decay",
@@ -25,6 +25,11 @@ export default conjecture({
     "scope-b-excluded",
   ],
   authorNotes: [
+    {
+      kind: "deprecated",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict FALSE. Its own theorem makes the shell term identically 0 under convention D, against a benchmark of 0.0012; the Float-valued forall class is uninhabitable. Kept for the record; not to be reworked on its old basis.",
+    },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): (`QOU.SchurWeyl.ocneanuWeight_conventionD_eq_zero_of_three_rows`, general $n$)" },
     {
       kind: "caveat",

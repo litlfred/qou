@@ -37,7 +37,7 @@ import Mathlib.Tactic.Ring
 
 open BigOperators
 
-namespace QOU.Machinery
+namespace QPochhammerMachinery
 
 /-! ## Finite q-Pochhammer `(a;q)_n`
 
@@ -186,4 +186,4 @@ theorem habiro_series_truncates_at_root_of_unity [CommRing R] (q : R) (c : â„• â
   push_neg at hjk
   rw [qPochhammerDiag_eq_zero_of_pow_eq_one q hk1 hjk hroot, mul_zero]
 
-end QOU.Machinery
+end QPochhammerMachinery

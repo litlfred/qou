@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bokut-chen-qiu2010",
+  "type": "article-journal",
+  "title": "Gröbner–Shirshov bases for associative algebras with multiple operators and free Rota–Baxter algebras",
+  "author": [
+    {
+      "family": "Bokut",
+      "given": "Leonid A."
+    },
+    {
+      "family": "Chen",
+      "given": "Yuqun"
+    },
+    {
+      "family": "Qiu",
+      "given": "Jianjun"
+    }
+  ],
+  "container-title": "Journal of Pure and Applied Algebra",
+  "volume": "214",
+  "page": "89-100",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/0805.0640",
+  "note": "arXiv:0805.0640 (v1 only, 2008-05-06, math.RA): title, authors, date checked on the arXiv abstract page. Journal volume and pages from reference [25] of the held survey library/arxiv-1502.06472v1 (bokutchen2015pbw); DOI not checked. Proves a Composition-Diamond lemma for associative Ω-algebras (algebras with several linear operators) and uses it to give Gröbner–Shirshov bases and linear bases of free Rota–Baxter algebras of weight λ, λ-differential and λ-differential Rota–Baxter algebras, recovering the Ebrahimi-Fard–Guo Rota–Baxter-word basis. Full text NOT ingested into library/: arxiv.org, export.arxiv.org, doi.org and the publisher hosts return 403 from this session's agent proxy (2026-11-29). Metadata checked through the web-search route only."
+}

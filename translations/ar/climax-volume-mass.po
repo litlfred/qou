@@ -1,0 +1,37 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+msgctxt "title"
+msgid "q-Hyperbolic Geometry"
+msgstr "الهندسة الزائدية q"
+
+#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+msgctxt "title"
+msgid "Categorical Mobius energy and self-avoidance"
+msgstr "طاقة موبيوس الفئوية وتجنّب التقاطع الذاتي"
+
+#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+msgctxt "title"
+msgid "Crossing energy, skein asymmetry, and the Coulomb–strong ratio"
+msgstr "طاقة التقاطع، ولاتناظر السكين، ونسبة كولوم إلى القوية"
+
+#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+msgctxt "title"
+msgid "Lagrange Resolvents and $q$-Deformed Kinematics"
+msgstr "محلِّلات لاغرانج والكينماتيكا المشوَّهة $q$"
+
+#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+msgctxt "title"
+msgid "Knot-operator energy"
+msgstr "طاقة مؤثر العقدة"
+
+#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+msgctxt "title"
+msgid "Braiding Relations and the Spectral Filter"
+msgstr "علاقات الضفر والمرشِّح الطيفي"

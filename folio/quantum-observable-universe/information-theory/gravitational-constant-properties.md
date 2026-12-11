@@ -1,17 +1,15 @@
 The [gravitational constant $G_q$](#def:gravitational-constant) is
-derived from the categorical structure of the
-$q$-Yang--Mills--Levi action, not from semiclassical entropy-area
-relations.  The key ingredient is the **in-progress braid content**
+defined from the jet-tower content of a Planck cell.  The key ingredient is the **in-progress braid content**
 of a Planck cell — the sections of the jet tower that are partially
 evaluated but not yet resolved to observable knots.  This remark
-records the variational origin, the in-progress-braid counting, the
+records the intended variational role, the in-progress-braid counting, the
 quadratic suppression that produces $S_{\mathrm{cell}}$, and the
 numerical values at $q_0$.
 
-**The variational origin of $G$.**
+**The intended variational role of $G$.**
 The field equation $\mathrm{Ric}_{g_\varTheta} = T^{(q)}$
-([GR aether geometry](#rem:gr-aether-geometry)) arises from
-varying the $q$-Yang--Mills--Levi functional
+([GR aether geometry](#rem:gr-aether-geometry)) is postulated as
+the variation of the $q$-Yang--Mills--Levi functional
 ([$q$-YM-Levi](#def:q-yang-mills-levi))
 
 $$
@@ -20,12 +18,14 @@ $$
   \varTheta \wedge (d\varTheta)^n
 $$
 
-with respect to the Levi form $L_\varTheta$.  The gravitational
-coupling $G$ is the normalisation of this variation: it sets
-the ratio of curvature ($\mathrm{Ric}_{g_\varTheta}$) to
-stress-energy ($T^{(q)}$).  In standard GR, this normalisation
-is postulated.  In the QOU, it is **determined by the information
-content of the :refterm[brane]{#brane} tower at each fibre**.
+with respect to the Levi form $L_\varTheta$.  A gravitational
+coupling would set the ratio of curvature ($\mathrm{Ric}_{g_\varTheta}$) to
+stress-energy ($T^{(q)}$).  That equation carries no coupling, and the
+functional contains no term from which one could be read off, so
+the identification of $G_q$ with such a coupling is open
+([the gravitational-coupling conjecture](#conj:gravitational-coupling-fefferman)).
+What follows motivates $S_{\mathrm{cell}}$ from the information
+content of the :refterm[brane]{#brane} tower at each fibre.
 
 **In-progress braids: sections that gravitate.**
 At any fibre over a point $p \in M$, the jet tower
@@ -67,7 +67,7 @@ $$
 
 where $\eta_q^{(k)}$ is the entropy contributed by sections at jet
 level $k$.  The sum converges because sections at level $k$ are
-exponentially suppressed by the :refterm[descent]{#descent} involution $\hat{\tau}_k$
+exponentially suppressed by the :refterm[descent projection]{#descent-involution} $\hat{\tau}_k$
 ([:refterm[descent]{#descent} eigenspaces](#prop:descent-eigenspaces)): the transient
 component at each level has support localised to exceptional
 divisors of codimension $\geq 2$.
@@ -80,7 +80,7 @@ braids whose **information surface area** scales as $\hbar_q^2$
 heuristically, information on the exceptional divisor lives on
 $2$-surfaces, and area is quadratic in the linear scale; this is an
 analogy with area-law entropy, not a holographic statement proved
-about the :refterm[descent]{#descent} involution.
+about the :refterm[descent projection]{#descent-involution}.
 
 Concretely, the entropy at jet level $k$ is suppressed by the
 **area** of the transient shell, not its radius:
@@ -114,12 +114,13 @@ $$
   =  \frac{(q-1)^2}{q^3}.
 $$
 
-This is **exactly** the value required for $G_{\mathrm{Planck}} = 1$.
-No numerical fitting, no measured $d_H$ input — the series closes
-algebraically from $q$ alone.
+This is exactly the value $c_q\hbar_q^3$ for which
+$G_q(\hbar_q/c_q)^2 = 1$.  The sum is proved; the summand
+$\eta_q\hbar_q^{2k}$ is the area-scaling ansatz above, and the
+ansatz is not derived.
 
 **The gravitational constant.**
-The $q$-Yang--Mills--Levi variation gives
+The definition gives
 
 $$
   G_q =  \frac{c_q^3 \cdot \hbar_q}{S_{\mathrm{cell}}(q)}
@@ -164,9 +165,9 @@ exponent.
 
 This is the same reason that the Bekenstein--Hawking entropy scales
 as area (not volume): the information content of a region is
-determined by its boundary surface, and surfaces have area $\sim r^2$.  In the QOU, this is not postulated but **derived** from the
-codimension-$2$ structure of the exceptional divisors in the
-brane tower.
+determined by its boundary surface, and surfaces have area $\sim r^2$.  In the QOU the area scaling is
+motivated by the codimension-$2$ structure of the exceptional
+divisors in the brane tower; it is an ansatz, not a theorem.
 
 **Relation to the three fundamental constants.**
 
@@ -178,9 +179,7 @@ brane tower.
 
 The speed of light and Planck constant are algebraic in $q$.  The
 gravitational constant requires the full jet tower information
-content — it is the only fundamental coupling that depends on the
-**braid-group structure** of the Frobenius--Hopf object, not just
-its ring-theoretic data.  This explains why gravity is the hardest
-interaction to quantise and the weakest at low energies: its
-coupling is suppressed by the sparsity of in-progress braids
-($S_{\mathrm{cell}} \ll \eta_q$) in the near-classical regime.
+content, through the cell entropy.  In the units of this table
+$G_q = q^2/(q-1)^4$ is large, not small, at $q_0$, so these units say
+nothing about the weakness of gravity; the measured hierarchy
+$m_P/m_e$ is not derived in this paper.

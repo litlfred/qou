@@ -10,6 +10,8 @@ description: >
   zero-`QOU.*` upward imports, §7c base-ring generality, and Mathlib4 style via
   `scripts/lean-best-practices-lint.py` and `scripts/lean-kg-detangler.py`.
 allowed-tools: Read Edit Write Bash Grep Glob
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Two-Tier `Mathlib4` & Lean Reservoir Community Curator (`lean-mathlibext-curator`)

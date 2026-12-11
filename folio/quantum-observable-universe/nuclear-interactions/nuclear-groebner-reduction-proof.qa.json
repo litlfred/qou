@@ -644,7 +644,7 @@
           "in_degree": 0,
           "cone_size": 6,
           "depth": 4,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1513,6 +1513,21 @@
         "severity": "minor",
         "evidence": "Closing paragraph: 'The Lean sibling states `nuclear_groebner_reduction` and defers the confluence certificate via `sorry` (`-- Ref: [manuscript]`).'",
         "notes": "PROVENANCE CLAIM CHECKED BY OPENING BOTH FILES -- it is wrong, and wrong in the direction that matters. The sibling nuclear-groebner-reduction.lean is a 26-line re-export shim that declares NOTHING and contains ZERO sorries (its own docstring says so). The canonical file it imports, lean/QOU/Archimedean/NuclearGroebnerReduction.lean, discharges the confluence result at line 92 as `axiom normal_form_exists_unique`, not as a cited sorry. Per AGENTS.md Sec.'Axiomatization is NOT a Proof' an axiom is a strictly weaker disposition than a stated-with-sorry proposition, so the prose reports the honest form of a defect that is in fact the laundered one. PROPOSED: '...and asserts the confluence certificate as the axiom `normal_form_exists_unique`.'"
+      },
+      {
+        "field_hash": {
+          "md": "e41ee1a155da",
+          "ts": "c3d6438bf363"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:30:08Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "The wrong Lean provenance sentence is gone from the prose; the proof now argues GS-basis, confluence (Diamond Lemma) and termination with citations and checks the sigma3 sigma2 sigma3 sigma1 overlap explicitly."
       }
     ],
     "trap-nonspeakable": [
@@ -1569,8 +1584,26 @@
         "reviewed_sha": "0dd491577c9b9461f7ef4574271d009a5b5126e5",
         "notes": "block has no .lean sibling"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e41ee1a155da",
+          "ts": "c3d6438bf363"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:30:08Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "evidence": "Gap: lean.ref nuclear_groebner_reduction is a def (Prop), not a theorem. heckeCompleted_isGrobnerShirshovBasis and heckeCompleted_normalForm_unique back the narrative but only over R with real q>0, q!=1, not over Z[q,q^-1] as stated; generalising the GS library is needed.",
+        "notes": "Gap: lean.ref nuclear_groebner_reduction is a def (Prop), not a theorem. heckeCompleted_isGrobnerShirshovBasis and heckeCompleted_normalForm_unique back the narrative but only over R with real q>0, q!=1, not over Z[q,q^-1] as stated; generalising the GS library is needed."
+      }
     ]
   },
-  "updated_at": "2026-11-21T08:13:37.758Z",
+  "updated_at": "2026-12-07T18:30:08Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

@@ -1,0 +1,1 @@
+**:defterm[Natural transformation]{#natural-transformation}.** A natural transformation $\alpha \colon F \Rightarrow G$ between functors $F, G \colon \mathbf{C} \to \mathbf{D}$ is a family of morphisms $\alpha_X \colon F(X) \to G(X)$ with $G(f) \circ \alpha_X = \alpha_Y \circ F(f)$ for every $f \colon X \to Y$.

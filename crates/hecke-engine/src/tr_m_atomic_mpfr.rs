@@ -257,7 +257,9 @@ fn walk_sorted<R>(
 /// Returns `out[i][j]`. Each `word_i` is reduced once (prefixes shared as in
 /// [`tr_m_atomic_mpfr_batch`]) to `X_i = Σ_u c_u·T_u`, and then
 ///
+/// ```text
 ///     tr_M(X_i · T_s) = Σ_u c_u · tr_M(T_u · T_s),
+/// ```
 ///
 /// where `T_u·T_s` is the positive word `u ++ s`, whose trace
 /// [`tr_m_word_lq::tr_m_word_lq`] computes exactly from the word (it applies

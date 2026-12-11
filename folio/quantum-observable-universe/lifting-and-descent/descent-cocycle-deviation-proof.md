@@ -1,29 +1,14 @@
-The transition functions at level $n+1$ relate to those at level $n$ via $g_{ij}^{(n+1)} = a_{ij}^{(n)} \cdot g_{ij}^{(n)}$, where $a_{ij}^{(n)} \in \mathcal{O}_M^{\times}$ is the local lift datum ([Yekutieli triple](#def:yekutieli-triple)). Computing the cocycle deviation at level $n+1$:
+The recursion of the [cocycle deviation remark](#rem:descent-cocycle-deviation) holds whenever passing from level $n$ to level $n+1$ multiplies each transition function by the $2$-morphism data, $g_{ij}^{(n+1)} = a_{ij}^{(n)} \cdot g_{ij}^{(n)}$, with all factors in the abelian sheaf $\mathcal{O}_M^{\times}$, and the deviation is defined by $g_{ijk}^{(n)} := g_{ij}^{(n)} g_{jk}^{(n)} (g_{ik}^{(n)})^{-1}$. Then, on $U_i \cap U_j \cap U_k$,
 
 ```tex
 \begin{align*}
   g_{ijk}^{(n+1)}
   &= g_{ij}^{(n+1)} \cdot g_{jk}^{(n+1)} \cdot (g_{ik}^{(n+1)})^{-1} \\
   &= (a_{ij}^{(n)} \cdot g_{ij}^{(n)}) \cdot (a_{jk}^{(n)} \cdot g_{jk}^{(n)})
-     \cdot (a_{ik}^{(n)} \cdot g_{ik}^{(n)})^{-1}.
+     \cdot (a_{ik}^{(n)} \cdot g_{ik}^{(n)})^{-1} \\
+  &= a_{ij}^{(n)} \cdot a_{jk}^{(n)} \cdot (a_{ik}^{(n)})^{-1}
+     \cdot g_{ijk}^{(n)},
 \end{align*}
 ```
 
-Because $a_{ij}^{(n)}$ is central in the gerbe band $\mathcal{O}_M^{\times}$, the gauge factors commute past the $a$-factors, yielding
-
-$$
-  g_{ijk}^{(n+1)}
-  =
-  a_{ij}^{(n)} \cdot a_{jk}^{(n)} \cdot (a_{ik}^{(n)})^{-1}
-  \cdot g_{ijk}^{(n)}.
-$$
-
-The vanishing of $g_{ijk}^{(n+1)}$ in Čech cohomology imposes the twisted $2$-cocycle equation
-
-$$
-  d(g_{ijk}^{(n)})
-  =
-  a_{ij}^{(n)} \cdot g_{ijk}^{(n)} \cdot (a_{jk}^{(n)})^{-1},
-$$
-
-where the left-hand side is the Čech coboundary $\delta^2(g^{(n)})_{ijk}$ and the right-hand side is twisted conjugation by the $2$-morphisms. $\square$
+where the last step only regroups factors, which is allowed because $\mathcal{O}_M^{\times}$ is commutative. The same computation goes through when the $g_{ij}^{(n)}$ take values in a nonabelian group and only the $a_{ij}^{(n)}$ are central. The prefactor $a_{ij}^{(n)} a_{jk}^{(n)} (a_{ik}^{(n)})^{-1}$ is the Čech coboundary of the $1$-cochain $a^{(n)}$, so the recursion changes the deviation by a coboundary and leaves its cohomology class unchanged; this is how the recursion is used in the [descent condition](#prop:descent-condition).

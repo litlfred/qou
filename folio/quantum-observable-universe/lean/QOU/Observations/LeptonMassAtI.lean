@@ -1,5 +1,4 @@
 import QOU.Observations.LeptonWordsCatMap
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 
 /-!
@@ -97,39 +96,51 @@ theorem conj_gen_neg (hi : i * i = -1) (g : Fin 2) (s : Bool) :
 
 end Conj
 
-section Field
+section Ring
 
-variable {F : Type*} [Field F]
+/-! Over a commutative ring, `x⁻¹` is `Ring.inverse x` and `a / b` is `a * Ring.inverse b`;
+over a field these are the usual inverse and quotient. -/
+
+variable {F : Type*} [CommRing F]
+
+/-- `Ring.inverse a = b` as soon as `a * b = 1`. -/
+theorem inverse_eq_of_mul_eq_one {a b : F} (h : a * b = 1) : Ring.inverse a = b :=
+  Ring.inverse_unit (⟨a, b, h, by rw [mul_comm]; exact h⟩ : Fˣ)
 
 /-- The standard Hecke block generators (eigenvalues `q`, `−q⁻¹`). -/
-def T0 (q : F) : Matrix (Fin 2) (Fin 2) F := !![q, 1; 0, -q⁻¹]
-def T1 (q : F) : Matrix (Fin 2) (Fin 2) F := !![-q⁻¹, 0; 1, q]
+noncomputable def T0 (q : F) : Matrix (Fin 2) (Fin 2) F := !![q, 1; 0, -Ring.inverse q]
+noncomputable def T1 (q : F) : Matrix (Fin 2) (Fin 2) F := !![-Ring.inverse q, 0; 1, q]
 
 /-- The Hecke quadratic relation `(T − q)(T + q⁻¹) = 0`. -/
 theorem T0_quadratic (q : F) :
-    (T0 q - q • 1) * (T0 q + q⁻¹ • 1) = 0 := by
+    (T0 q - q • 1) * (T0 q + Ring.inverse q • 1) = 0 := by
   ext a b; fin_cases a <;> fin_cases b <;>
     simp [T0, Matrix.mul_apply, Fin.sum_univ_two]
 
 /-- The braid relation `T₀T₁T₀ = T₁T₀T₁`. -/
-theorem T_braid {q : F} (hq : q ≠ 0) : T0 q * T1 q * T0 q = T1 q * T0 q * T1 q := by
+theorem T_braid {q : F} (hq : IsUnit q) : T0 q * T1 q * T0 q = T1 q * T0 q * T1 q := by
+  have h1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
   ext a b; fin_cases a <;> fin_cases b <;>
-    simp [T0, T1, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [T0, T1, Matrix.mul_apply, Fin.sum_univ_two] <;>
+    first
+    | ring1
+    | linear_combination (norm := ring1) (-q - (Ring.inverse q)) * h1
+    | linear_combination (norm := ring1) (-1) * h1
+    | linear_combination (norm := ring1) (1) * h1
+    | linear_combination (norm := ring1) (q + (Ring.inverse q)) * h1
 
 /-- **At `q = i`** the normalised block `q⁻¹ T` is the unipotent `A`. -/
 theorem stdBlock_at_i {i : F} (hi : i * i = -1) :
-    i⁻¹ • T0 i = gA i 0 true ∧ i⁻¹ • T1 i = gA i 1 true := by
-  have hi0 : i ≠ 0 := by
-    intro h; rw [h, zero_mul] at hi; exact one_ne_zero (neg_eq_zero.mp hi.symm)
-  have hinv : i⁻¹ = -i := by
-    apply inv_eq_of_mul_eq_one_right; linear_combination -hi
+    Ring.inverse i • T0 i = gA i 0 true ∧ Ring.inverse i • T1 i = gA i 1 true := by
+  have hinv : Ring.inverse i = -i := inverse_eq_of_mul_eq_one (by linear_combination -hi)
   constructor <;> ext a b <;> fin_cases a <;> fin_cases b <;>
     simp [T0, T1, gA, hinv, hi]
 
 /-- Reduced masses `J = m/(q² + 1)` (writhe-framed N = 2 trace, `def:mass-identity`). -/
-def Je (q : F) : F := (q ^ 4 + 1) / q ^ 6
-def Jmu (q : F) : F := (q ^ 8 + q ^ 4 - q ^ 2 + 1) / q ^ 12
-def Jtau (q : F) : F := (q ^ 10 - q ^ 8 + 2 * q ^ 6 - q ^ 4 + 2 * q ^ 2 - 1) / q ^ 8
+noncomputable def Je (q : F) : F := (q ^ 4 + 1) * Ring.inverse (q ^ 6)
+noncomputable def Jmu (q : F) : F := (q ^ 8 + q ^ 4 - q ^ 2 + 1) * Ring.inverse (q ^ 12)
+noncomputable def Jtau (q : F) : F :=
+  (q ^ 10 - q ^ 8 + 2 * q ^ 6 - q ^ 4 + 2 * q ^ 2 - 1) * Ring.inverse (q ^ 8)
 
 theorem reduced_at_i {i : F} (hi : i * i = -1) :
     Je i = -2 ∧ Jmu i = 4 ∧ Jtau i = -8 := by
@@ -139,7 +150,9 @@ theorem reduced_at_i {i : F} (hi : i * i = -1) :
   have h8 : i ^ 8 = 1 := by rw [show (8 : ℕ) = 4 * 2 from rfl, pow_mul, h4]; norm_num
   have h10 : i ^ 10 = -1 := by rw [show (10 : ℕ) = 8 + 2 from rfl, pow_add, h8, h2]; ring
   have h12 : i ^ 12 = 1 := by rw [show (12 : ℕ) = 4 * 3 from rfl, pow_mul, h4]; norm_num
-  refine ⟨?_, ?_, ?_⟩ <;> simp only [Je, Jmu, Jtau, h2, h4, h6, h8, h10, h12] <;> norm_num
+  have hm : Ring.inverse (-1 : F) = -1 := inverse_eq_of_mul_eq_one (by ring)
+  refine ⟨?_, ?_, ?_⟩ <;>
+    simp only [Je, Jmu, Jtau, h2, h4, h6, h8, h10, h12, hm, Ring.inverse_one] <;> norm_num
 
 /-- `|J(i)| = |2 − tr img(β)|` on the three lepton words (traces 0, 6, 10). -/
 theorem reduced_eq_two_sub_trace {i : F} (hi : i * i = -1) :
@@ -151,12 +164,19 @@ theorem reduced_eq_two_sub_trace {i : F} (hi : i * i = -1) :
   rw [h1, h2, h3, t1, t2, t3]; norm_num
 
 /-- **The ladder doubles at `q = i`:** `J_μ/J_e = −2` and `J_τ/J_μ = −2`
-(`char F ≠ 2`). -/
-theorem ratio_at_i [CharZero F] {i : F} (hi : i * i = -1) :
-    Jmu i / Je i = -2 ∧ Jtau i / Jmu i = -2 := by
+(`2` invertible in `F`). -/
+theorem ratio_at_i [Invertible (2 : F)] {i : F} (hi : i * i = -1) :
+    Jmu i * Ring.inverse (Je i) = -2 ∧ Jtau i * Ring.inverse (Jmu i) = -2 := by
   obtain ⟨h1, h2, h3⟩ := reduced_at_i hi
-  rw [h1, h2, h3]; constructor <;> norm_num
+  have h2i : (2 : F) * ⅟2 = 1 := mul_invOf_self _
+  have hE : Ring.inverse (-2 : F) = -⅟2 := inverse_eq_of_mul_eq_one (by linear_combination h2i)
+  have hM : Ring.inverse (4 : F) = ⅟2 * ⅟2 :=
+    inverse_eq_of_mul_eq_one (by linear_combination (2 * ⅟2 + 1 : F) * h2i)
+  rw [h1, h2, h3, hE, hM]
+  constructor
+  · linear_combination (-2 : F) * h2i
+  · linear_combination (-4 * ⅟2 - 2 : F) * h2i
 
-end Field
+end Ring
 
 end QOU.Observations.LeptonMassAtI

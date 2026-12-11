@@ -85,7 +85,7 @@ def main() -> int:
     # Canonical energy scale — closed substrate expression (the deuteron-fixing
     # scale of the 2026-06-10 audit; NOT Q_β, NOT a fit).
     import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
-    E0 = _qbeta_e0.tower_summed_scaled(me, q0)  # ruled tower E_0 = m_e/(q0(q0-1))/(1-hbar_q^2) (owner ruling 2026-11-25, qou-of4i)
+    E0 = _qbeta_e0.canonical_scaled(me, q0)  # ruled tower scale (qou-of4i), U-1 class unit m_e/f (owner ruling 2026-12-04)
 
     rows = []
     for name, Z, N, B_ame in ATOMS:

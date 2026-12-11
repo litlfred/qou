@@ -1,28 +1,13 @@
-The Jones polynomial of a braid closure $\hat\beta$ on
-$n$ strands is $J(\hat\beta, q) = C(n, q) \cdot \mathrm{tr}_M(\beta)$
-where $C(n, q) = (-q^{1/2} - q^{-1/2})^{n-1} \cdot (-q^{-3/2})^{-w(\beta)}$
-depends on the strand count $n$, the :refterm[aether parameter]{#aether-parameter} $q$, and the
-writhe $w(\beta)$ — but the factor $(-q^{-3/2})^{-w}$ also cancels in
-ratios of braids with the same writhe. For braids with different
-writhes, the writhe correction is a known power of $q$ that can be
-applied post-hoc without affecting the Gram-matrix or LP structure.
+**Proof.** The Jones value of a closure is the Markov trace of the braid times two correction factors: $C(n, q)$, which depends only on the strand count, and the framing factor $(-q^{-3/2})^{-w(\beta)}$, which depends only on the writhe. In a ratio the first cancels outright and the second leaves a power of $-q^{-3/2}$ measured by the difference of writhes; this is the whole content of the first claim.
 
-The ratio $J_1/J_2 = C \cdot \mathrm{tr}_1 / (C \cdot \mathrm{tr}_2)
-= \mathrm{tr}_1 / \mathrm{tr}_2$ is immediate from cancellation of
-the common factor $C$.
+For $q > 0$ the base $-q^{1/2} - q^{-1/2}$ is strictly negative, so $C(n, q) \neq 0$; together with $\mathrm{tr}_M(\beta_2) \neq 0$ this makes $J_{K_2} \neq 0$ and the ratio defined. Writing both Jones values out,
 
-**Consequence for the HOMFLYPT engine.** The
-the canonical formalism
-returns Markov-trace-normalised values at SU(2) (row 3 of
-[Per-structure action of the archimedean realisation $\tau$](#rem:archimedean-image-table)), which
-are proportional to the Jones polynomial. For all optimisation
-consumers — the canonical formalism,
-the canonical formalism,
-the canonical formalism — the
-ratios are exact and the LP shadow prices, Gram inverse, and Frobenius
-duals are normalisation-independent.
+$$
+  \frac{J_{K_1}}{J_{K_2}}
+  = \frac{C\,(-q^{-3/2})^{-w(\beta_1)}\,\mathrm{tr}_M(\beta_1)}{C\,(-q^{-3/2})^{-w(\beta_2)}\,\mathrm{tr}_M(\beta_2)}
+  = (-q^{-3/2})^{\,w(\beta_2) - w(\beta_1)}\,\frac{\mathrm{tr}_M(\beta_1)}{\mathrm{tr}_M(\beta_2)},
+$$
 
-At SU($N > 2$), the engine uses the quantum Schur function weights,
-which give a DIFFERENT invariant (the SU($N$) quantum invariant, row 5
-of the Archimedean-image table). The same ratio-exactness holds within
-each $N$-channel: the normalisation factor $C_N(n, q)$ cancels in ratios. $\square$
+since the common factor $C$ cancels and the two framing powers combine into one. When the writhes agree the remaining power is $(-q^{-3/2})^0 = 1$.
+
+For the second claim, the Gram matrix $G_{ij} = \mathrm{tr}_M(b_i b_j)$, the cost vector $t_k = \mathrm{tr}_M(b_k)$ and the LP built from them are defined from $\mathrm{tr}_M$ alone, so neither $C(n, q)$ nor any writhe factor enters them; the framing correction that is not global in the Jones normalisation never appears. What remains is the overall normalisation of $\mathrm{tr}_M$ itself. Rescaling $\mathrm{tr}_M$ by a constant $c > 0$ multiplies every $G_{ij}$ and $t_k$ by $c$, so every ratio of them is unchanged. Scaling the cost vector of a linear programme by $c > 0$ does not move its optimal point and multiplies the optimal dual $y^*$ by $c$, so the optimality conditions hold for the rescaled data exactly when they hold for the original. $\square$

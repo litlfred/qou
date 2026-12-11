@@ -1,0 +1,4 @@
+{
+ "$comment": "Ratchet baseline for scripts/divided-power-survey.py --check. Files that still divide by a factorial pre-archimedean, with hit counts. Drains only; never add a file here to make the gate pass.",
+ "files": {}
+}

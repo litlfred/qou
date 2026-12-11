@@ -1,0 +1,42 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chung-kim-kim-park-yoo2024",
+  "type": "article-journal",
+  "title": "Entanglement Entropies in the Abelian Arithmetic Chern-Simons Theory",
+  "author": [
+    {
+      "family": "Chung",
+      "given": "Hee-Joong"
+    },
+    {
+      "family": "Kim",
+      "given": "Dohyeong"
+    },
+    {
+      "family": "Kim",
+      "given": "Minhyong"
+    },
+    {
+      "family": "Park",
+      "given": "Jeehoon"
+    },
+    {
+      "family": "Yoo",
+      "given": "Hwajong"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  },
+  "container-title": "Communications in Number Theory and Physics",
+  "volume": "18",
+  "issue": "3",
+  "page": "579-609",
+  "DOI": "10.4310/CNTP.240904011422",
+  "URL": "https://arxiv.org/abs/2312.17138",
+  "note": "arXiv:2312.17138, Commun. Number Theory Phys. 18(3) (2024) 579-609. Constructs multi-prime state vectors and von Neumann entanglement entropies in abelian arithmetic Chern-Simons theory with finite cyclic gauge group, paralleling multi-boundary link entanglement in 3d Chern-Simons theory."
+}

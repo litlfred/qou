@@ -23,6 +23,12 @@ export default conjecture({
     "open-problem",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Open conjecture, tracked by bean qou-o3qr (result-completeness case (b))." },
+    {
+      kind: "deprecated",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict NOT-A-CONJECTURE. An empirical regularity; the Lean bindingEnergy is a free field. Kept for the record; not to be reworked on its old basis.",
+    },
     {
       kind: "note",
       date: "2026-08-07",

@@ -359,11 +359,10 @@ theorem abs_translateMatrix_le_prod (γ : Fin m → ℝ) {G : Fin m → ℝ}
 binary form; this is the iterated version every estimate here actually uses. -/
 theorem SubmultSeminorm.sum_le {f : R → ℝ} (hf : SubmultSeminorm f)
     {ι : Type*} (s : Finset ι) (g : ι → R) : f (∑ i ∈ s, g i) ≤ ∑ i ∈ s, f (g i) := by
-  classical
-  induction s using Finset.induction with
+  induction s using Finset.cons_induction with
   | empty => rw [Finset.sum_empty, Finset.sum_empty, hf.map_zero]
-  | insert a s ha ih =>
-      rw [Finset.sum_insert ha, Finset.sum_insert ha]
+  | cons a s ha ih =>
+      rw [Finset.sum_cons, Finset.sum_cons]
       exact le_trans (hf.add_le _ _) (add_le_add_left ih _)
 
 /-- **The Taylor tail, bounded per coordinate.**  The form step 2 actually consumes: the index

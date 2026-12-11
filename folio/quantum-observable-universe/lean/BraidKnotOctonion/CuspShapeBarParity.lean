@@ -8,7 +8,7 @@ import Mathlib.Tactic.LinearCombination
 The cusp shape of the figure-eight knot `4₁` is `ω = e^{iπ/3}`, a primitive
 sixth root of unity — a root of the cyclotomic polynomial `Φ₆(z) = z² − z + 1`,
 with trace field `ℚ(√−3)`.  Splitting `ω` along the bar involution `x ↦ x⁻¹`
-(`QOU.QBeta.BarParityZeta4Swap`) recovers the complex-volume grading
+(`BarParityZeta4Swap`) recovers the complex-volume grading
 `𝔙 = Vol + i·CS`:
 
 * **bar-even** (`cosh`-like, real / Vol side): `barEven ω = ω + ω⁻¹ = 1`
@@ -47,21 +47,21 @@ specialisation side; everything here is generic-field (§7c), no `c_k` wired.
 
 namespace QOU.Knot.CuspShapeBarParity
 
-open QOU.QBeta.BarParityZeta4Swap
+open BarParityZeta4Swap
 
 variable {R : Type*} [Field R]
 
-/-! ## Core cusp-shape lemmas — canonical home is `QOU.QBeta.CuspShapeBarParity`
+/-! ## Core cusp-shape lemmas — canonical home is `CuspShapeBarParity`
 
 The four core figure-eight cusp lemmas (`inv`, `barEven = 1`, `barOdd ² = −3`,
 `barOdd = 2ω − 1`) are proved canonically over the `IsCuspShape` predicate in
-[`QOU.QBeta.CuspShapeBarParity`](../QBeta/CuspShapeBarParity.lean)
+[`CuspShapeBarParity`](../QBeta/CuspShapeBarParity.lean)
 (`cuspShape_inv` / `cuspShape_barEven` / `cuspShape_barOdd_sq` / `cuspShape_barOdd`),
 which additionally proves `cuspShape_cube` / `_sixth` / `_reconstruct` and the golden
 shape. This module previously duplicated those four proofs; they are removed and the
 one downstream use below (`cusp_barParity_split`) delegates to the canonical lemmas.
 The generic bar-involution multiplicativity lemmas `barEven_mul` / `barOdd_mul` have
-been moved to their natural home, the base module `QOU.QBeta.BarParityZeta4Swap`
+been moved to their natural home, the base module `BarParityZeta4Swap`
 (where `barEven` / `barOdd` are defined); what remains genuinely new here is the
 **meridian boost** `holonomy_hyperbola`. -/
 
@@ -73,7 +73,7 @@ One meridian turn is a hyperbolic rotation.
 unit witness (`q · q⁻¹ = 1`) rather than a `field_simp` denominator clear.
 The `[Field R]` on the section variable is *not* removable here — it is
 inherited from `barEven` / `barOdd`, which are defined with the ring
-inverse `x⁻¹` in `QOU.QBeta.BarParityZeta4Swap`. -/
+inverse `x⁻¹` in `BarParityZeta4Swap`. -/
 theorem holonomy_hyperbola {q : R} (hq : q ≠ 0) :
     barEven q ^ 2 - barOdd q ^ 2 = 4 := by
   simp only [barEven, barOdd]
@@ -85,8 +85,8 @@ theorem holonomy_hyperbola {q : R} (hq : q ≠ 0) :
 `𝔙 = Vol + i·CS` grading of the complex volume, realised algebraically. -/
 theorem cusp_barParity_split {ω : R} (hω : ω ^ 2 - ω + 1 = 0) :
     barEven ω = 1 ∧ barOdd ω ^ 2 = -3 :=
-  ⟨QOU.QBeta.CuspShapeBarParity.cuspShape_barEven hω,
-   QOU.QBeta.CuspShapeBarParity.cuspShape_barOdd_sq hω⟩
+  ⟨CuspShapeBarParity.cuspShape_barEven hω,
+   CuspShapeBarParity.cuspShape_barOdd_sq hω⟩
 
 
 /-- **Cusp-shape boost hyperbola andholonomy reconstruction (`qou-qmnb`).**
@@ -98,5 +98,14 @@ theorem cusp_holonomy_hyperbola_and_reconstruct {ω : R} (hω : ω ^ 2 - ω + 1 
   refine ⟨?_, by simp only [barEven, barOdd]; ring⟩
   rw [he, ho]
   ring
+
+/-- **`prop:meridian-holonomy-boost`, all three identities.** For `q ≠ 0` the bar-parity
+shapes lie on the hyperbola `barEven(q)² − barOdd(q)² = 4`, and for all `q, q'` they obey the
+boost addition laws for the product holonomy `q q'`. -/
+theorem meridian_holonomy_boost {q : R} (hq : q ≠ 0) (q' : R) :
+    barEven q ^ 2 - barOdd q ^ 2 = 4 ∧
+    2 * barEven (q * q') = barEven q * barEven q' + barOdd q * barOdd q' ∧
+    2 * barOdd (q * q') = barOdd q * barEven q' + barEven q * barOdd q' :=
+  ⟨holonomy_hyperbola hq, barEven_mul q q', barOdd_mul q q'⟩
 
 end QOU.Knot.CuspShapeBarParity

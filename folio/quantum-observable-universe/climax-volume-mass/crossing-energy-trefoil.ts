@@ -4,6 +4,11 @@ export default example({
   label: "ex:crossing-energy-trefoil",
   title: "Crossing energy and binding in the trefoil",
   interprets: "def:crossing-energy",
-  uses: ["def:crossing-energy", "ex:topological-mass-trefoil"],
+  uses: [
+    "def:crossing-energy",
+    "ex:topological-mass-trefoil",
+    "rem:borromean-topological-confinement",
+    "def:mass-identity",
+  ],
   tags: ["crossing-energy", "trefoil", "example"],
 });

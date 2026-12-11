@@ -1,0 +1,48 @@
+46 I, 2. Einführung von x + iy.
+
+erhalten wir als Parameter für die %* Wiederholung unserer Sub-
+stitution:
+
+ag. Esin—-, bg. nsin—, ag. gsin——, d=g% cos Er.
+
+Wir verlangen jetzt — damit holoedrischer Isomorphismus mit der
+zugehörigen Rotationsgruppe stattfindet —, dass die n® Wiederholung
+unserer Substitution die Identität sei, dass also:
+
+„=b=.=0, u=1
+werde. Offenbar ist hierzu erforderlich:
+e.=—1.
+
+Wir werden also dann und nur dann holoedrischen Isomorphismus zwischen
+der Substitutions- und der Rotationsgruppe erzielen, wenn wir in (34) g als
+n® Wurzel aus (— 1) einführen. Hiermit ist aber der Werth der Sub-
+stitutionsdeterminante g? ebenfalls bestimmt oder doch auf wenige
+Möglichkeiten eingeschränkt. Ist n ungerade, so können wre = — 1
+und also die Determinante gleich + 1 nehmen. Ist aber » gerade,
+so ist der Werth +1 bei der Substitutionsdeterminante unzulässig.
+Insbesondere müssen wir, wenn n=2 ist, die Determinante gleich
+— 1, die Grösse g gleich +; wählen.
+
+Betrachten wir jetzt die Diedergruppen. Wir haben bei ihnen
+zunächst die Rotationen $* (mit 8” —= 1), denen wir, nach dem gerade
+Gesagten, Substitutionen von der Determinante g?* entsprechen lassen
+müssen, wo 09"= — 1. Wir haben ferner die Rotationen S#7 von
+der Periode 2. Sicher werden wir, damit holoedrischer Isomorphismus
+statt habe, die Substitution, welche 7 entspricht, mit der Determinante
+(— 1) ausstatten. Nun multiplieiren sich bekanntlich bei Zusammen-
+setzung zweier Substitutionen deren Determinanten. Daher erhalten
+wir für 8*T7 eine Substitution von der Determinante — 0°“. Aber
+diese selbst soll wieder, weil S“7 die Periode 2 hat, gleich — 1 sein.
+Somit haben wir für g die gleichzeitigen Gleichungen:
+
+e=—1l,t=+1, (@=0,1,..-n—1)-
+Offenbar sind dieselben nur verträglich, wenn » ungerade ist (worauf
+e=—1 resultirt). Daher folgt, dass bei den Diedergruppen der ge-
+
+wünschte holoedrische Isomorphisums nur bei ungeradem n, niemals aber
+bei geradem n eintreten kamn.
+
+Wir werden in der Folge auf den negativen Theil dieser Pro-
+position ganz besonderes Gewicht legen, denn aus ihm erschliessen
+wir sofort einen analogen Satz für die Gruppen des Tetraeders, Ok-
+traeders und Ikosaeders. Auch bei Tetraeder, Oktaeder und Ikosaeder

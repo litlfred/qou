@@ -1,0 +1,15 @@
+import { proof } from "../../schema/builders";
+
+export default proof({
+  label: "prf:markov-trace-recursive-reducer",
+  title: "Proof of the recursive Markov-trace reducer and the disjoint-product property",
+  uses: ["prop:markov-trace-recursive-reducer", "thm:jones-markov-trace"],
+  cites: ["jones1987", "kassel1995"],
+  authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-07",
+      body: "Lean (sibling `markov-trace-recursive-reducer.lean`, sorry-free): `markovTrace_unique` (uniqueness on positive words), `markovTrace_disjointProduct` (shared-strand law via `HeckeRel.reduce`), `trWord_isMarkovTrace`, `exists_isMarkovTrace` and `isMarkovTrace_eq_trWord` (Ocneanu existence; every Markov trace equals the computable `trWord`), `markovTrace_shift` and `markovTrace_disjointProduct_split` (the split form). Not in Lean: the complexity bound.",
+    },
+  ],
+});

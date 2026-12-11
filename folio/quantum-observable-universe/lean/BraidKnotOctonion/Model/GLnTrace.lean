@@ -399,7 +399,7 @@ theorem loop_mul (h : q * qi = 1) :
 
 variable (R) in
 /-- The scalar of an endomorphism of the unit object `R` of `ModuleCat R`: `f ↦ f 1`. -/
-noncomputable def unitScalar : (𝟙_ (ModuleCat.{u} R) ⟶ 𝟙_ (ModuleCat.{u} R)) →ₗ[R] R where
+def unitScalar : (𝟙_ (ModuleCat.{u} R) ⟶ 𝟙_ (ModuleCat.{u} R)) →ₗ[R] R where
   toFun f := f.hom (1 : R)
   map_add' f g := rfl
   map_smul' r f := rfl

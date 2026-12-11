@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/rem-ch4-tetrahedral-symmetry",
@@ -15,9 +14,10 @@
   "kind": "remark",
   "title": "Tetrahedral geometry as $S_4$ symmetry of the LP dual",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-ch4-molecular-braid"
+    "papers/quantum-observable-universe/blocks/def-ch4-molecular-braid",
+    "papers/quantum-observable-universe/blocks/conj-ch4-lp-dual-binding"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-ch4-lp-dual-binding",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-ch4-lp-dual-binding",
   "tags": [
     "CH4",
     "tetrahedral",

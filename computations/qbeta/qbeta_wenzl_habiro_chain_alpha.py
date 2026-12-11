@@ -113,7 +113,7 @@ def main() -> int:
     # Targets: (c_2, c_3, c_4...) from cache
     targets = {
         2: mpf("-1"),  # Lean-proved (Kashiwara f̃₁²)
-        3: mpf("-2.06934257711516783787971951725"),  # cal-anchored
+        3: __import__("qbeta_utils").c3_proton_extracted(60),  # cal-anchored
         4: mpf("0"),  # below numerical floor at this anchor
     }
 

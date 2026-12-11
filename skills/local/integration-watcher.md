@@ -11,6 +11,8 @@ description: >
   flake handling — that every concrete watcher inherits. Children
   fill nine domain-specific slots; everything else is shared here.
 allowed-tools: Read Edit Write Bash Grep Glob Agent Monitor Skill
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # integration-watcher (abstract parent)
@@ -236,7 +238,7 @@ waiting for the user to prompt. Walk the priority order:
      script's file content) differs from a freshly-computed
      hash of the current producer script. Refresh by re-running
      the producer with `2>&1 | tee /tmp/<script>.log` per the
-     [`compute-audit` long-compute logging discipline](.claude/skills/local/compute-audit.md).
+     [`compute-audit` long-compute logging discipline](compute-audit.md).
    - **`scriptCommitSha` is NOT a staleness signal** — it was
      criterion (a) here until 2026-08-10. Rebase-merge (AGENTS.md
      rule 8) replays branch commits onto `main` with new shas, so

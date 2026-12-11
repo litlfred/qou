@@ -63,6 +63,11 @@ except ImportError:
         sys.path.insert(0, str(_QOU_SUBSTRATE_PYTHON))
 
 from qou_substrate.constants import *  # noqa: F401,F403,E402
+# qou_substrate.constants now declares __all__ (its documented API), so the
+# star import above no longer brings its other public names. This shim
+# re-exports every public name, as it did before, so no caller changes.
+import qou_substrate.constants as _qs_constants  # noqa: E402
+globals().update({_k: _v for _k, _v in vars(_qs_constants).items() if not _k.startswith("_")})
 
 
 # ─────────────────────────────────────────────────────────────────────

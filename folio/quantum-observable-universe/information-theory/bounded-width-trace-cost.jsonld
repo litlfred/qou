@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-bounded-width-trace-cost",
@@ -23,7 +22,7 @@
     "computational-horizon",
     "matrix-trace"
   ],
-  "leanRef": "qou:QOU.Information.WordEval.traceCost_fst",
+  "leanRef": "qou:QOU.Information.WordEval.bounded_width_trace_cost",
   "text": "bounded-width-trace-cost.md",
   "provenance": "authored"
 }

@@ -1,17 +1,9 @@
-**Part (1).** The categorical trace $\mathrm{tr}(\mathrm{id}_{A_n}) = \mathrm{ev}_n \circ \mathrm{coev}_n$ is the rigidity trace of the identity, the composition $\mathbf{1} \xrightarrow{\mathrm{coev}_n} A_n \otimes A_n^{\vee} \xrightarrow{\mathrm{ev}_n} \mathbf{1}$; in a :refterm[pivotal category]{#pivotal-category} this is the quantum dimension $\dim_q(A_n)$.
+**Proof of part (1).** The trace in question is the rigidity trace of the identity, $\mathrm{tr}(\mathrm{id}_{A_n}) = \mathrm{ev}_n \circ \mathrm{coev}_n$, the composite $\mathbf{1} \xrightarrow{\mathrm{coev}_n} A_n \otimes A_n^{\vee} \xrightarrow{\mathrm{ev}_n} \mathbf{1}$, an element of $\mathrm{End}(\mathbf{1}) \cong R$. In a :refterm[pivotal category]{#pivotal-category} it is the quantum dimension $\dim_q(A_n)$. The argument rests on one property of this invariant: it is additive on direct sums of dualisable objects. The dual of $X \oplus Y$ is $X^{\vee} \oplus Y^{\vee}$, its evaluation and coevaluation are the sums of those of the summands, and the cross terms vanish because the inclusions and projections of a biproduct compose to zero across summands; so $\dim_q(X \oplus Y) = \dim_q(X) + \dim_q(Y)$ \cite{egno2015}.
 
-Jet prolongation is a functor on $\mathbf{C}$ that preserves the Frobenius–Hopf structure ([jet prolongation](#prop:jet-prolongation)): the prolonged object $A_{n+1}$ inherits its rigidity data from $A_n$. Specifically, the unit $\eta_{n+1}$ and counit $\varepsilon_{n+1}$ of $A_{n+1}$ are the images of $\eta_n$ and $\varepsilon_n$ under the prolongation functor, and likewise for the evaluation and coevaluation morphisms: $\mathrm{ev}_{n+1} = \mathrm{ev}_n$ and $\mathrm{coev}_{n+1} = \mathrm{coev}_n$ as elements of $\mathrm{Hom}(\mathbf{1}, \mathbf{1}) \cong R$.
-
-Therefore
-
+The [jet prolongation](#prop:jet-prolongation) gives, at each level, the splitting $r_{n+1} \circ \ell_{n+1} = \mathrm{id}_{A_n}$, which exhibits $A_n$ as a direct summand of $A_{n+1}$, $A_{n+1} \cong A_n \oplus C_n$. It gives nothing more about the rigidity data: $\mathrm{ev}_{n+1}$ and $\mathrm{ev}_n$ are morphisms out of different objects, and no Frobenius form on $A_{n+1}$ is supplied that could relate them. Additivity is therefore the only link between consecutive levels, and it yields
 $$
-  \mathrm{tr}(\mathrm{id}_{A_{n+1}})
-  =
-  \mathrm{ev}_{n+1} \circ \mathrm{coev}_{n+1}
-  =
-  \mathrm{ev}_n \circ \mathrm{coev}_n
-  =
-  \mathrm{tr}(\mathrm{id}_{A_n}),
+  \mathrm{tr}(\mathrm{id}_{A_{n+1}}) = \mathrm{tr}(\mathrm{id}_{A_n}) + \dim_q(C_n)
 $$
+whenever $C_n$ is dualisable. This is the additive statement in part (1). Under the hypothesis $\dim_q(C_n) = 0$ the second term drops, so $\mathrm{tr}(\mathrm{id}_{A_{n+1}}) = \mathrm{tr}(\mathrm{id}_{A_n})$, and induction on $n$ gives $\mathrm{tr}(\mathrm{id}_{A_n}) = \mathrm{tr}(\mathrm{id}_{A_0})$ for all $n \geq 0$. The hypothesis carries real content: in $\mathrm{Vect}_k$ the quantum dimension is the ordinary dimension, and a nonzero complement such as $\Omega^1_{A_n}$ in the degree-$\le 1$ part $A_n \oplus \Omega^1_{A_n}$ contributes its dimension.
 
-and by induction $\mathrm{tr}(\mathrm{id}_{A_n}) = \mathrm{tr}(\mathrm{id}_{A_0})$ for all $n \geq 0$. The vanishing condition $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ ensures that the prolongation functor cannot introduce non-trivial twisting of the trace: there are no non-scalar $G_q$-invariant endomorphisms that could modify the rigidity pairing at each level. This proves the stability of the categorical trace; it says nothing about the base. $\square$
+The Lean declaration `QOU.Torsion.trace_id_tower` checks part (1) in the module model, where the objects are finite free modules over a commutative ring and the trace of the identity is the ordinary trace: from splittings $A_{n+1} \cong A_n \oplus C_n$ it proves the additive formula at every level and, when every $\mathrm{tr}(\mathrm{id}_{C_n}) = 0$, constancy along the tower. Additivity of the quantum dimension in a general pivotal category is the cited fact \cite{egno2015} and is not formalised. Part (2), about the base $M_0$ and the total spaces $\mathcal{S}_n$, is proved in the [archimedean proof](#prf:euler-char-stability-C). $\square$

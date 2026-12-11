@@ -1,0 +1,68 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-03T13:42:36.503909+00:00",
+  "commitSha": "e78f56615643fc7ed1129cfc8ed0a7154e4990c5",
+  "assertions": [
+    {
+      "name": "E1_14C_weight_space_splitting_below_1e-6",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": 0,
+      "source": "preregistered E1/E2"
+    },
+    {
+      "name": "E2_14C_bar_sym_below_1e-6",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": 0,
+      "source": "preregistered E1/E2"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 3,
+  "computation": "weight-space-twist",
+  "scriptFile": "weight_space_twist_probe.py",
+  "scriptHash": "006f20ffb62b",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/nuclear_qbeta_binding/weight_space_twist_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/nuclear_qbeta_binding/weight_space_twist_probe.py"
+  },
+  "description": "Isospin twist Phi_n traced over the whole T_z weight space (no block chosen) vs the lowest-block reading, 14C and 3H, log law with proxy scale 8G m_e. Scope (b) for the weight-space trace: the top block dominates and is shared by every isobar.",
+  "data": {
+    "rows": {
+      "14C": {
+        "lowest_block_MeV": "1.56279847250276281470480622323143480396597537226868294655781",
+        "plain": "-1.22597728284185187158623900962604584985082395443215463740335e-31",
+        "bar_symmetric": "-1.22597728284185187158623900962604584985082395443215463740335e-31",
+        "top_block_share_daughter": "0.993608043364089436298058282656282259861369669650166020906946"
+      },
+      "3H": {
+        "lowest_block_MeV": "0.0",
+        "plain": "0.0",
+        "bar_symmetric": "0.0",
+        "top_block_share_daughter": "0.0913785318453916660668705566131020643858470628157686931652634"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

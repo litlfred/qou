@@ -2,21 +2,21 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prf-q-spectral-sobolev",
+  "@id": "papers/quantum-observable-universe/blocks/rem-q-spectral-sobolev-sketch",
   "@type": [
-    "folio-assistant-sci:Proof",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prf:q-spectral-sobolev",
-  "kind": "proof",
-  "title": "Proof of Spectral theory and Sobolev embedding for the $q$-Laplacian on $\\Omega^1(A)$",
+  "label": "rem:q-spectral-sobolev-sketch",
+  "kind": "remark",
+  "title": "Argument sketch for the spectral theory and Sobolev embedding of the $q$-Laplacian on $\\Omega^1(A)$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-q-spectral-sobolev"
+    "papers/quantum-observable-universe/blocks/conj-q-spectral-sobolev"
   ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-q-spectral-sobolev",
   "text": "p1-spectral-sobolev-proof.md",
   "provenance": "authored"
 }

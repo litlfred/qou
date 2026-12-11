@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/rem-markov-trace-ambient-s3",
@@ -16,7 +15,9 @@
   "title": "The ambient three-sphere $S^3$ is the target of the Alexander--Markov correspondence: $\\mathrm{tr}_M$ is by construction a link invariant in $S^3$",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
-    "papers/quantum-observable-universe/blocks/def-polygonal-link-type"
+    "papers/quantum-observable-universe/blocks/def-polygonal-link-type",
+    "papers/quantum-observable-universe/blocks/prop-alexander-theorem",
+    "papers/quantum-observable-universe/blocks/prop-markov-theorem"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
   "cites": [

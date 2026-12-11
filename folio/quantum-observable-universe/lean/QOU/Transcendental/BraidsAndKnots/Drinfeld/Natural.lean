@@ -1,4 +1,5 @@
-import QOU.Transcendental.BraidsAndKnots.Drinfeld.Casimir
+import QOU.BraidsAndKnots.Drinfeld.Casimir
+import QOU.BraidsAndKnots.Drinfeld.LegCombinatorics
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Transport
 
 /-!
@@ -16,6 +17,9 @@ intertwined by tensor products of equivariant maps. They differ from the `𝔤�
 Sorry-free.
 
 -- Ref: [leitner2026] beans/defs/qou-zoyv (stage S2)
+
+`blk`, `tsl`, `tB_eq_tsl`, `intertwine_tsl` and the `T3_blk*` lemmas are algebraic and live in
+`QOU/BraidsAndKnots/Drinfeld/LegBlocks.lean` (bean `qou-tnz5`).
 -/
 
 noncomputable section
@@ -23,98 +27,6 @@ noncomputable section
 namespace QOU.KZ.Drinfeld
 
 open CategoryTheory Finset QOU.KZ.FuchsianFormal QOU.KZ.BlockResidues QOU.KZ.DrinfeldAssociator Obj
-
-variable {L : Type*} [Fintype L] [DecidableEq L]
-
-/-- `a` acting diagonally on the legs in `S`. -/
-def blk (S : Finset L) (a : Matrix (Fin 2) (Fin 2) ℂ) : Matrix (L → Fin 2) (L → Fin 2) ℂ :=
-  ∑ i ∈ S, leafOp i a
-
-/-- The `sl₂` block Casimir. -/
-def tsl (S T : Finset L) : Matrix (L → Fin 2) (L → Fin 2) ℂ :=
-  blk S eS * blk T fS + blk S fS * blk T eS + (1 / 2 : ℂ) • (blk S hS * blk T hS)
-
-theorem tB_eq_tsl {S T : Finset L} (h : Disjoint S T) :
-    tB ℂ 2 S T = tsl S T + ((1 / 2 : ℂ) * (S.card * T.card : ℕ)) • 1 := by
-  have hne : ∀ i ∈ S, ∀ j ∈ T, i ≠ j := fun i hi j hj e =>
-    Finset.disjoint_left.1 h hi (e ▸ hj)
-  rw [tB, Finset.sum_congr rfl fun i hi => Finset.sum_congr rfl fun j hj =>
-    flip_eq_casimir (hne i hi j hj)]
-  simp only [Finset.sum_add_distrib]
-  rw [tsl, blk, blk, blk, blk, blk, blk, Finset.sum_mul_sum, Finset.sum_mul_sum, Finset.sum_mul_sum,
-    Finset.smul_sum]
-  simp only [Finset.smul_sum]
-  congr 1
-  simp only [Finset.sum_const, ← Nat.cast_smul_eq_nsmul ℂ, smul_smul]
-  congr 1
-  push_cast; ring
-
-section Blk
-
-variable {L' : Type*} [Fintype L'] [DecidableEq L']
-
-theorem blk_inl (S : Finset L) (a : Matrix (Fin 2) (Fin 2) ℂ) :
-    blk (S.map (Function.Embedding.inl : L ↪ L ⊕ L')) a = kron (blk S a) (1 : EndL L') := by
-  rw [blk, Finset.sum_map, blk, kron_sum_left]
-  exact Finset.sum_congr rfl fun i _ => leafOp_inl i a
-
-theorem blk_inr (S : Finset L') (a : Matrix (Fin 2) (Fin 2) ℂ) :
-    blk (S.map (Function.Embedding.inr : L' ↪ L ⊕ L')) a = kron (1 : EndL L) (blk S a) := by
-  rw [blk, Finset.sum_map, blk, kron_sum_right]
-  exact Finset.sum_congr rfl fun i _ => leafOp_inr i a
-
-theorem blk_univ (a : Matrix (Fin 2) (Fin 2) ℂ) : blk (univ : Finset L) a = diag L a := rfl
-
-end Blk
-
-theorem blk_blkX (X Y Z : Obj) (a : Matrix (Fin 2) (Fin 2) ℂ) :
-    blk (blkX X Y Z) a = kron (kron (ρ X a) (1 : EndL (Leaves Y))) (1 : EndL (Leaves Z)) := by
-  rw [blkX, ← Finset.map_map, blk_inl, blk_inl, blk_univ, ρ_eq_diag]
-
-theorem blk_blkY (X Y Z : Obj) (a : Matrix (Fin 2) (Fin 2) ℂ) :
-    blk (blkY X Y Z) a = kron (kron (1 : EndL (Leaves X)) (ρ Y a)) (1 : EndL (Leaves Z)) := by
-  rw [blkY, ← Finset.map_map, blk_inl, blk_inr, blk_univ, ρ_eq_diag]
-
-theorem blk_blkZ (X Y Z : Obj) (a : Matrix (Fin 2) (Fin 2) ℂ) :
-    blk (blkZ X Y Z) a = kron (1 : EndL (Leaves (tensor X Y))) (ρ Z a) := by
-  rw [blkZ, blk_inr, blk_univ, ρ_eq_diag]
-
-/-- Intertwining the `sl₂` block Casimir. -/
-theorem intertwine_tsl {L L' : Type*} [Fintype L] [DecidableEq L] [Fintype L'] [DecidableEq L']
-    (M : Matrix (L' → Fin 2) (L → Fin 2) ℂ) {S T : Finset L} {S' T' : Finset L'}
-    (hS : ∀ a, a.trace = 0 → M * blk S a = blk S' a * M)
-    (hT : ∀ a, a.trace = 0 → M * blk T a = blk T' a * M) :
-    M * tsl S T = tsl S' T' * M := by
-  have k : ∀ a b, a.trace = 0 → b.trace = 0 →
-      M * (blk S a * blk T b) = blk S' a * blk T' b * M := fun a b ha hb => by
-    rw [← Matrix.mul_assoc, hS a ha, Matrix.mul_assoc, hT b hb, Matrix.mul_assoc]
-  rw [tsl, tsl, Matrix.mul_add, Matrix.mul_add, Matrix.mul_smul, k _ _ trace_eS trace_fS,
-    k _ _ trace_fS trace_eS, k _ _ trace_hS trace_hS, Matrix.add_mul, Matrix.add_mul,
-    Matrix.smul_mul]
-
-section Tensor3
-
-variable {X₁ X₂ X₃ Y₁ Y₂ Y₃ : Obj} (f₁ : X₁ ⟶ Y₁) (f₂ : X₂ ⟶ Y₂) (f₃ : X₃ ⟶ Y₃)
-
-/-- `(f₁ ⊗ f₂) ⊗ f₃` as a matrix. -/
-abbrev T3 : Matrix (Idx (tensor (tensor Y₁ Y₂) Y₃)) (Idx (tensor (tensor X₁ X₂) X₃)) ℂ :=
-  kron (kron f₁.1 f₂.1) f₃.1
-
-theorem T3_blkX (a : Matrix (Fin 2) (Fin 2) ℂ) (ha : a.trace = 0) :
-    T3 f₁ f₂ f₃ * blk (blkX X₁ X₂ X₃) a = blk (blkX Y₁ Y₂ Y₃) a * T3 f₁ f₂ f₃ := by
-  rw [blk_blkX, blk_blkX, T3, kron_mul, kron_mul, kron_mul, kron_mul, Matrix.mul_one,
-    Matrix.mul_one, Matrix.one_mul, Matrix.one_mul, f₁.2 a ha]
-
-theorem T3_blkY (a : Matrix (Fin 2) (Fin 2) ℂ) (ha : a.trace = 0) :
-    T3 f₁ f₂ f₃ * blk (blkY X₁ X₂ X₃) a = blk (blkY Y₁ Y₂ Y₃) a * T3 f₁ f₂ f₃ := by
-  rw [blk_blkY, blk_blkY, T3, kron_mul, kron_mul, kron_mul, kron_mul, Matrix.mul_one,
-    Matrix.mul_one, Matrix.one_mul, Matrix.one_mul, f₂.2 a ha]
-
-theorem T3_blkZ (a : Matrix (Fin 2) (Fin 2) ℂ) (ha : a.trace = 0) :
-    T3 f₁ f₂ f₃ * blk (blkZ X₁ X₂ X₃) a = blk (blkZ Y₁ Y₂ Y₃) a * T3 f₁ f₂ f₃ := by
-  rw [blk_blkZ, blk_blkZ, T3, kron_mul, kron_mul, Matrix.mul_one, Matrix.one_mul, f₃.2 a ha]
-
-end Tensor3
 
 section Shift
 
@@ -131,18 +43,6 @@ theorem transcendental_half : Transcendental ℚ (c / 2) := by
   rwa [show c / 2 * algebraMap ℚ ℂ 2 = c by simp] at this
 
 variable {L L' : Type} [Fintype L] [DecidableEq L] [Fintype L'] [DecidableEq L']
-
-omit Ψ hc in
-theorem smul_tsl_eq {S T : Finset L} (h : Disjoint S T) :
-    c • tsl S T = (c / 2) • (Int.castRingHom ℂ).mapMatrix
-      ((2 : ℤ) • tBZ 2 S T - ((S.card * T.card : ℕ) : ℤ) • 1) := by
-  have e : tsl S T = tB ℂ 2 S T - ((1 / 2 : ℂ) * (S.card * T.card : ℕ)) • 1 := by
-    rw [tB_eq_tsl h]; abel
-  rw [e, tB_intCast]
-  ext i j
-  simp only [Matrix.smul_apply, Matrix.sub_apply, RingHom.mapMatrix_apply, Matrix.map_apply,
-    Matrix.one_apply, smul_eq_mul]
-  split_ifs <;> simp only [eq_intCast] <;> push_cast <;> ring
 
 theorem nonResonant_tsl {S T : Finset L} (h : Disjoint S T) : NonResonant (c • tsl S T) := by
   rw [smul_tsl_eq h]
@@ -161,10 +61,6 @@ theorem nonResonant_fromBlocks_tsl {S T : Finset L} {S' T' : Finset L'} (h : Dis
     ext (i | i) (j | j) <;> simp [RingHom.mapMatrix_apply]
   rw [e]
   exact NonResonantInt.nonResonant_smul_intMatrix _ _ (transcendental_half hc)
-
-omit Ψ hc in
-theorem commute_scalar (r : ℂ) (X : EndL L) : Commute (r • (1 : EndL L)) X :=
-  (Commute.one_left X).smul_left r
 
 /-- `ΦB` computed with the `sl₂` residues. -/
 theorem ΦB_eq_sl {S T U : Finset L} (hST : Disjoint S T) (hTU : Disjoint T U) :
@@ -185,20 +81,6 @@ theorem ΦB_eq_sl {S T U : Finset L} (hST : Disjoint S T) (hTU : Disjoint T U) :
       (commute_scalar _ _) (commute_scalar _ _)]
 
 end Shift
-
-theorem disj_blkXY (X Y Z : Obj) : Disjoint (blkX X Y Z) (blkY X Y Z) := by
-  rw [Finset.disjoint_left]; intro k; rcases k with (k | k) | k <;> simp [blkX, blkY]
-
-theorem disj_blkYZ (X Y Z : Obj) : Disjoint (blkY X Y Z) (blkZ X Y Z) := by
-  rw [Finset.disjoint_left]; intro k; rcases k with (k | k) | k <;> simp [blkY, blkZ]
-
-theorem reidx_T3 {X₁ X₂ X₃ Y₁ Y₂ Y₃ : Obj} (f₁ : X₁ ⟶ Y₁) (f₂ : X₂ ⟶ Y₂) (f₃ : X₃ ⟶ Y₃) :
-    reidx (assocLegs Y₁ Y₂ Y₃) * T3 f₁ f₂ f₃ =
-      kron f₁.1 (kron f₂.1 f₃.1) * reidx (assocLegs X₁ X₂ X₃) := by
-  ext y x
-  rw [reidx_mul_apply, mul_reidx_apply]
-  simp only [T3, kron_apply, mul_assoc]
-  rfl
 
 section Nat
 

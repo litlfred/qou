@@ -16,7 +16,7 @@ $$
 Three boundaries constrain this lattice:
 - The beta-stability line $p^*(A)$ ([beta stability](#prop:beta-stability)). This defines the minimum-energy proton count at each $A$.
 - The Skein polynomial zero $P(q) = 0$. This defines the drip line where the Skein polynomial changes sign.
-- The shell closures ([shell closure](#prop:shell-closure-normal-form)). These form islands of enhanced stability where the palindromic Poincaré distribution maximizes binding.
+- The shell closures ([shell closure](#prop:shell-closure-normal-form)). These are read as islands of enhanced stability; the palindromic word-length histogram has been computed at $A = 4$ and $A = 6$.
 
 The lattice $\mathcal{L}(q)$ at $q = q_0$ reproduces the experimental nuclear chart. Stable isotopes cluster tightly along the valley of stability. They are anchored by magic-number shell closures at $N, Z \in \{2, 8, 20, 28, 50, 82, 126\}$.
 

@@ -1,0 +1,3 @@
+C1 Lambda_l = q^-1 (q-1/q)^2 [l][l+1], l<=12: True
+C2 C T = tau T C exact (bands -3..3): True | decoy r holds: False | decoy tau^2 holds: False
+C3 compact Lambda_{l+1}/Lambda_l: [3.0364462809917354, 2.0364462809917354, 1.7071139274901976, 1.5453947814584374, 1.4506622955782946] tau^-1 = 1.21

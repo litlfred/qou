@@ -62,7 +62,7 @@ LaTeX label: `lem:y-lambda-recipe-normaliser`
 
 namespace QOU.SchurWeyl
 
-open YoungDiagram Finset QOU.Mathlib
+open YoungDiagram Finset QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio
 
 variable {F : Type*} [Field F]
 

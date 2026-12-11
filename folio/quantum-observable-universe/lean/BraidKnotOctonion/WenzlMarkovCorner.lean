@@ -54,7 +54,7 @@ namespace QOU.SchurWeyl
 
 variable {K : Type*} [Field K]
 
-open YoungDiagram Finset QOU.Mathlib
+open YoungDiagram Finset QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio
 
 section Algebra
 
@@ -90,7 +90,7 @@ If `c` is a removable corner in row `b` then `ν_{b+1} < ν_b`, so `β_{b+1} ≤
 down are lower still, and rows above have `β > β_b` outright.  Hence `β_i + 1 = β_b` for no `i ≠ b`.
 
 This is the mirror of `betaR_ne_succ_of_addable`, and it is what discharges the `hne` hypothesis of
-`QOU.Mathlib.sum_prod_qratio_weighted` at the corner node. -/
+`LagrangeCoeffSum.sum_prod_qratio_weighted` at the corner node. -/
 theorem betaR_succ_ne_of_corner {r : ℕ} {ν : YoungDiagram} {c : ℕ × ℕ} {i : ℕ}
     (hc : IsCornerCell ν c) (hcr : c.1 < r) (hi : i < r) (hic : i ≠ c.1) :
     betaR r ν i + 1 ≠ betaR r ν c.1 := by
@@ -159,7 +159,7 @@ theorem sum_wenzlWeight_node_weighted {F : Type*} [Field F] (Q : F) (hQ0 : Q ≠
     dsimp only
     rw [show Q * Q ^ betaR r ν i = Q ^ (betaR r ν i + 1) from (pow_succ' Q _).symm]
     exact sub_ne_zero.mpr (pow_ne_pow_of_ne hQ0 hgen (hgap i hi hib))
-  have hsum := QOU.Mathlib.sum_prod_qratio_weighted
+  have hsum := LagrangeCoeffSum.sum_prod_qratio_weighted
     (s := Finset.range r) (v := fun i => Q ^ betaR r ν i)
     (betaR_pow_injOn hQ0 hgen r ν) (fun i _ => pow_ne_zero _ hQ0) hQ0 hQ1
     (Finset.mem_range.mpr hb) hne

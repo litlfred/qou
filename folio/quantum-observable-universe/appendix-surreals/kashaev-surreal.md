@@ -178,11 +178,13 @@ The upgrade is deliberately scoped: it discharges the $4_1$
 *instance* of the surreal Kashaev statement and equips it with an
 exact (rather than asymptotic) analytic backbone. The general-knot
 statement remains open, exactly as for the classical volume
-conjecture. The QOU relevance is concentrated at $4_1$ because the
-muon anchor is $\mathfrak{m}_\mu = \mathfrak{m}_e \cdot
-\mathrm{Vol}(4_1)/\hbar_q^2$: the volume entering the mass formula is
-backed, at $4_1$, by a proved equality rather than a conjectural
-limit.
+conjecture. The QOU relevance is concentrated at $4_1$ because it is
+the first hyperbolic closure, so any appearance of a hyperbolic volume
+in the paper's formulas is backed, at $4_1$, by a proved equality
+rather than a conjectural limit. The aether parameter $q_0$ is pinned
+by the proton anchor (CAL-2); the earlier muon anchor
+$\mathfrak{m}_\mu = \mathfrak{m}_e \cdot \mathrm{Vol}(4_1)/\hbar_q^2$
+is superseded and is not used here.
 
 ## What $\mathrm{st}$ discards: the $\omega$-grade of the remainder
 

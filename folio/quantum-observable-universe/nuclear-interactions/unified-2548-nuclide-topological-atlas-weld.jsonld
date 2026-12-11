@@ -1,0 +1,48 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-unified-2548-nuclide-topological-atlas-weld",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:unified-2548-nuclide-topological-atlas-weld",
+  "kind": "theorem",
+  "title": "Exhaustive three-regime simplicial interior-cell partition, unique $(0s)^4$ $K_4$ Pauli closure, cross-boundary light-cluster $Q_\\alpha$ dispatch, ${}^8\\mathrm{Be} / A = 5$ resonance signs, and isobaric $Q_{\\beta^-}$ regime conservation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-alpha-cluster-dumbbell-and-halo-geometry",
+    "papers/quantum-observable-universe/blocks/prop-simplicial-jm4-topological-regime-boundary",
+    "papers/quantum-observable-universe/blocks/thm-droplet-isobaric-and-davies-nix-slope-laws",
+    "papers/quantum-observable-universe/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb",
+    "papers/quantum-observable-universe/blocks/prop-cottingham-np-split",
+    "papers/quantum-observable-universe/blocks/prop-tritium-qvalue-symbolic"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-unified-2548-nuclide-topological-atlas-weld"
+  ],
+  "cites": [
+    "references/wigner1937",
+    "references/ikeda-takigawa-horiuchi1968",
+    "references/saito1969",
+    "references/murphy1992",
+    "references/cottingham1963"
+  ],
+  "tags": [
+    "simplicial-homology",
+    "nuclear-binding",
+    "alpha-clustering",
+    "alpha-decay",
+    "beta-decay",
+    "beryllium-8",
+    "tritium",
+    "wigner-su4"
+  ],
+  "leanRef": "qou:QOU.Nuclear.UnifiedTopologicalAtlasWeld.unified_topological_atlas_weld_package",
+  "text": "unified-2548-nuclide-topological-atlas-weld.md",
+  "leanSource": "unified-2548-nuclide-topological-atlas-weld.lean",
+  "provenance": "authored"
+}

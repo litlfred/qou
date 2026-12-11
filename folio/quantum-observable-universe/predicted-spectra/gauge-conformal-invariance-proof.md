@@ -1,3 +1,15 @@
-Direct algebraic verification on the Hecke eigenvalues isolates the conformal scaling as a global factor. For eigenvalues structured as words in $q$, the relative quotient factors through the fundamental algebra relations. This preserves the exactness of the eigenspace ratio.
+The eigenvalues of the [transfer matrix](#def:transfer-matrix-operator) are pure powers of $q$, up to sign. A ratio of powers of a monomial is again a monomial, whose exponent is the difference of the two powers, so changing $q$ can only rescale it by a power of $q'/q$ fixed by that difference.
 
-The physical state is trapped on an isolated spectrahedral vertex. All eigenvalues remain strictly bound to words of the generators $q$ and $q^{-1}$. The fundamental quotient of the Hecke algebra enforces gauge invariance, acting as a projective equivalence. When $q$ varies during the :refterm[aeon]{#aeon} initiation's relaxation, the poles do not slide independently. The relative ratios of the eigenspaces remain strictly preserved. The mathematical distance between a primary Balmer transition and a higher-order :refterm[Cemetery group]{#cemetery-group} spike is structurally locked. $\square$
+**The eigenvalues.** The matrix $T_{\gamma e}(q)$ has trace $q - q^{-1}$ and determinant $-1$, so its characteristic polynomial is $\lambda^2 - (q - q^{-1})\lambda - 1 = (\lambda - q)(\lambda + q^{-1})$. Hence $\lambda_+(q) = q$ and $\lambda_-(q) = -q^{-1}$, both nonzero for $q \neq 0$.
+
+**The pole ratios.** Dividing powers of these eigenvalues gives
+
+$$
+  \frac{\lambda_+(q)^{n}}{\lambda_+(q)^{m}} = q^{\,n-m},
+  \qquad
+  \frac{\lambda_-(q)^{n}}{\lambda_-(q)^{m}} = (-1)^{n-m}\, q^{-(n-m)}.
+$$
+
+Each ratio depends on $n$ and $m$ only through the separation $n - m$.
+
+**The deformation.** Replacing $q$ by $q'$ multiplies the first ratio by $(q'/q)^{n-m}$ and the second by $(q'/q)^{-(n-m)}$, and leaves the sign $(-1)^{n-m}$ unchanged. This is the stated transformation with $\alpha(q, q') = q'/q$, which involves only $q$ and $q'$. Two pairs of poles with the same separation are rescaled by the same factor, so their ratio to each other is unchanged by the deformation. $\square$

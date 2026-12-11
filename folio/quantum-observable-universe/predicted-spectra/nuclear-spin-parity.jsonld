@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-nuclear-spin-parity",
@@ -15,7 +14,8 @@
   "kind": "proposition",
   "title": "Nuclear spin is integral for even $A$ and half-integral for odd $A$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-fermion-boson-knot-link"
+    "papers/quantum-observable-universe/blocks/prop-fermion-boson-knot-link",
+    "papers/quantum-observable-universe/blocks/conj-fermion-boson-weight"
   ],
   "tags": [
     "nuclear-spin",
@@ -27,7 +27,7 @@
     "nitrogen-14",
     "statistics"
   ],
-  "leanRef": "qou:QOU.MassTheory.nuclear_spin_parity",
+  "leanRef": "qou:QOU.Archimedean.nuclear_spin_parity_clebsch_gordan_complete",
   "text": "nuclear-spin-parity.md",
   "leanSource": "nuclear-spin-parity.lean",
   "provenance": "authored"

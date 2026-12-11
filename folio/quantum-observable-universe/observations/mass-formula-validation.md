@@ -1,4 +1,4 @@
-The atomic mass formula recombines CODATA nucleon masses and AME2020 binding energies tautologically.
+The atomic mass formula recombines CODATA \cite{codata2022} nucleon masses and AME2020 \cite{ame2020} binding energies tautologically.
 
 ## The ruler: $m_e$ as external scaling parameter
 

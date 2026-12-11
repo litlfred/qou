@@ -1,5 +1,5 @@
 Algebraic rearrangement of the 3-term recursion
-`4(n+1) · a_{n+1} + 6n · a_n + (2n-1) · a_{n-1} = 0` from
+$4(n+1)\, a_{n+1} + 6n\, a_n + (2n-1)\, a_{n-1} = 0$ from
 [Per-block character closed forms for $\chi_\lambda(\Delta_{T_\beta})(q)$ over $H_3(q)$](../mass-endomorphism/qbeta-per-block-chi-closed-forms.md)
 §Extension #5, dividing through by $4(n+1)$ (positive for $n \geq 0$).
 
@@ -21,8 +21,8 @@ but its kernel coefficients depend on $n$:
 | Property | constant-kernel recursion | $z$-Taylor recursion |
 |---|---|---|
 | **Depth** | $d$ (fixed) | 2 |
-| **Kernel** | $R^d$ (constant) | $n \mapsto (\text{Fin 2} \to \mathbb{R})$ (variable) |
-| **Linear in history** | Yes (proven) | Yes (state-dependent linear) |
+| **Kernel** | a fixed vector in $R^d$ | a pair of real coefficients depending on $n$ |
+| **Linearity** | linear in $c_k, \dots, c_{k-d+1}$ | linear in $a_n, a_{n-1}$, with $n$-dependent coefficients |
 
 **Origin of the kernel difference.** The constant kernel of the ladder
 recursion reflects a fibre-level Habiro element whose
@@ -55,7 +55,7 @@ shapes differ). However:
    the f-map. The $z$-recursion is a structural input to the f-map
    derivation, not a substitute for the ladder $c_k$ recursion.
 
-## Claims not established here
+## Pending claims
 
 - **A concrete constant-kernel recursion for the $c_k$.** That would require the
   open f-map identification.

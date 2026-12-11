@@ -217,7 +217,8 @@ Murphy family is indexed by a type of exactly the right size, and (C1) — `Modu
 theorem murphyIndex_card (n : ℕ) : Nat.card (MurphyIndex n) = n.factorial := by
   have h : Nat.card (MurphyIndex n)
       = ∑ p : Nat.Partition n, (QOU.Mathlib.dimSYT p) ^ 2 := by
-    unfold MurphyIndex QOU.Mathlib.dimSYT QOU.Mathlib.numStandardYoungTableaux
+    unfold MurphyIndex QOU.Mathlib.dimSYT
+    simp only [QOU.Mathlib.numStandardYoungTableaux_eq_natCard]
     rw [Nat.card_sigma]
     exact Finset.sum_congr rfl fun p _ => by rw [Nat.card_prod, sq]
   rw [h]
@@ -347,7 +348,7 @@ noncomputable def murphyIndexEquivRSKCodomain (n : ℕ) :
 the Murphy family actually uses. -/
 noncomputable def murphyIndexEquivPerm (n : ℕ) :
     MurphyIndex n ≃ Equiv.Perm (Fin n) :=
-  (murphyIndexEquivRSKCodomain n).symm.trans (QOU.Mathlib.Schensted.rskEquiv n).symm
+  (murphyIndexEquivRSKCodomain n).symm.trans (Schensted.rskEquiv n).symm
 
 /-- **`lead`** — the leading permutation of a Murphy basis element, taken to be its RSK image.
 

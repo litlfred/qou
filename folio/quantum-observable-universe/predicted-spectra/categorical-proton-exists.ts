@@ -2,6 +2,8 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Lean now backs the well-definedness claim: `QOU.CategoricalProton.exists_in_hecke` (via `QOU.BorromeanNF.borromean_word_well_defined`) gives one normal-form coordinate vector of $H_3(q)$ that evaluates to $(\\sigma_1\\sigma_2^{-1})^3$ in every algebra satisfying the Hecke and braid relations. The colour labels do not change the braid word. LP-stability stays unformalised, as the statement says. The older caveats about the zero witness refer to the previous target `CategoricalProton.exists`, which is kept." },
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration CategoricalProton.exists proves only that the structure CategoricalProton is inhabited, by the zero witness; existence of $\\mathcal{B}_3(\\mathfrak{u},\\mathfrak{u},\\mathfrak{d})$ in $H_3(q)$ and its Frobenius stability are not formalised." },
     {
       kind: "caveat",
       date: "2026-08-08",
@@ -23,7 +25,7 @@ export default proposition({
   ],
   label: "prop:categorical-proton-exists",
   title: "Existence of the categorical proton",
-  lean: { ref: "qou:QOU.CategoricalProton.exists",
+  lean: { ref: "qou:QOU.CategoricalProton.exists_in_hecke",
     validation: "not_checked",
   },
   uses: ["def:categorical-proton"],

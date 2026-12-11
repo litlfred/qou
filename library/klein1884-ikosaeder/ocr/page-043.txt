@@ -1,0 +1,52 @@
+34 I, 2. Einführung von x + iy.
+
+(12) Esinl=a, ysint—b, fsing eo, 0, —=d,
+
+2 2
+wobei ersichtlich:
+(13) ++ e+el
+Man erhält dann nämlich die einfache Form:
+_ d+ti)ge— b— ia) *
+(14) z I GH+iVstd—in) )
+
+Wir haben, wie wir von vornherein beachten mögen, auf solche
+Weise für jede Drehung der Kugel zwei Formeln erhalten. Die Drehung
+bleibt nämlich ungeändert, wenn wir den Drehwinkel « um 2x ver-
+mehren. Dies aber hat nach Formel (12) zur Folge, dass alle 4 Grössen
+a,b, c, d ihr Vorzeichen wechseln. Es entspricht dies dem Umstande,
+dass die Substitutionsdeterminante von (14) gleich +5 + +.d?,
+also nach (13) gleich 1 wird, was hinsichtlich der Vorzeichen der a,b, c,d
+gerade noch eine doppelte Möglichkeit frei lässt.
+
+Zugleich haben wir eine bequeme Regel gewonnen, um den Cosinus
+des halben Drehwinkels einer Rotation, die in der Gestalt
+
+„Art
+062 +D
+gegeben ist, zu berechnen und dadurch die Periodicität dieser Substi-
+tution (sofern es sich um eine periodische Substitution handelt) zu
+beurtheilen. Denn augenscheinlich kommt durch Vergleich mit (14):
+. F A+D
+
+(15) co —— 2.VaD= 50°
+
+$& 3. Homogene lineare Substitutionen. Zusammensetzung derselben.
+
+Wir wollen jetzt, wie es in $ 1 schon in Aussicht genommen
+wurde, Formel (14) in zwei homogene lineare Substitutionen spalten,
+indem wir einfach schreiben:
+4 =(d+i)a —(b— ia),
+[a =(b+ia)a, +(d— ic).
+Hier bedeuten die a, b, c, d nach Formel (12) zunächst beliebige reelle
+Grössen, welche der Bedingung
+
+a+++d—=1
+
+unterliegen. Inzwischen können wir bemerken, dass dieselbe Formel
+unter Aufrechterhaltung dieser Bedingung, sofern wir nur a, b, c,d
+
+(16)
+
+*) Man sehe die Notiz von Cayley im 15. Bande der Math. Annalen (1879):
+On the Correspondence of homographies and rotafions, wo diese Formel zum ersten
+Male explicite aufgestellt ist.

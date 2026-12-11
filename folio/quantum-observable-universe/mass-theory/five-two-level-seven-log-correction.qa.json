@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "cf115ea4df8a",
+          "ts": "7cef579f1265",
+          "lean": "a2c3548b3e46",
+          "lean_statement": "b700805695c7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:22.770Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Statement: for real roots of h(y) = y³ + 2y² − y − 1 with 0 < y₁ < 1, y₂, y₃ < 0, corr(y₁) + corr(y₂) + corr(y₃) = −π². Lean corr_sum_eq_neg_pi_sq: same hypotheses plus 1 + y_j ≠ 0, which every root satisfies since h(−1) = 1; conclusion −π². Inline proof uses y² = (1+y)²(1−y) and the principal-branch real parts, as the Lean. No live sorry (the word appears only in prose comments).",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:38:22.770Z"
+}

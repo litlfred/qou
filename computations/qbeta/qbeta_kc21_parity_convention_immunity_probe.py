@@ -79,7 +79,6 @@ Nothing is wired; no c_k value changes; no tier is flipped on assertion.
 
 import datetime
 import hashlib
-import json
 import os
 import subprocess
 import sys
@@ -109,7 +108,7 @@ C2 = mp.mpf("-1")  # Lean-proved Taylor-exact rung (C-frame object, PR #5107)
 
 # Committed corpus value for the C-frame extraction at the proton pin
 # (registry section 9f window endpoint; qbeta-c3-barodd-sleak.witness.json).
-CORPUS_C3_PROTON = mp.mpf("-2.06934258")
+CORPUS_C3_PROTON = __import__("qbeta.qbeta_utils",fromlist=["x"]).c3_proton_extracted(60)
 
 # eps ladder: six decades, so a parity that held only at linear order in eps
 # would be caught at the large end.
@@ -486,18 +485,22 @@ def main() -> int:
     }
 
     out = HERE / "qbeta-kc21-parity-convention-immunity.witness.json"
-    with open(out, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=None)
-        json.dump(witness, f, indent=2)
-        f.write("\n")
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=None)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print(f"\n  verdict: {witness['result']['verdict']}")
     print(f"  witness -> {out.relative_to(ROOT)}")
     return 0 if all_passed else 1

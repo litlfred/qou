@@ -2,7 +2,7 @@ import Mathlib.Tactic
 import Mathlib.LinearAlgebra.Matrix.Trace
 
 /-!
-# QOU.BraidKnot.FrobeniusSelfDualityForcesLPDualExtraction
+# QOU.BraidsAndKnots.FrobeniusSelfDualityForcesLPDualExtraction
 
 **Canonical declaration** for content block at
 [`quantum-observable-universe/mass-theory/frobenius-self-duality-forces-lp-dual-extraction.ts`](quantum-observable-universe/mass-theory/frobenius-self-duality-forces-lp-dual-extraction.ts).
@@ -16,7 +16,7 @@ non-degenerate symmetric pairing, hence self-dual; the Observation Frame `Obs_τ
 the shadow-price representative of every observable. Generic ring (§7c-clean).
 -/
 
-namespace QOU.BraidKnot
+namespace QOU.BraidsAndKnots
 
 /-- The Frobenius / Markov-trace data on an algebra `A`.
 
@@ -69,7 +69,7 @@ theorem Obs_add (a b c : A) : F.Obs a (b + c) = F.Obs a b + F.Obs a c := by
     the elementary matrix `E_{j,i}`, which gives `tr(A · E_{j,i}) = A i j`.
     So the abstract carrier — hence the Frobenius self-duality — is realisable,
     not vacuous. -/
-noncomputable def matrixModel (n : ℕ) (R : Type*) [CommRing R] :
+def matrixModel (n : ℕ) (R : Type*) [CommRing R] :
     FrobeniusSelfDualityForcesLPDualExtraction (Matrix (Fin n) (Fin n) R) R where
   τ := Matrix.trace
   tau_cyclic a b := Matrix.trace_mul_comm a b
@@ -94,4 +94,4 @@ end FrobeniusSelfDualityForcesLPDualExtraction
 
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/frobenius-self-duality-forces-lp-dual-extraction.ts
 
-end QOU.BraidKnot
+end QOU.BraidsAndKnots

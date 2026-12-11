@@ -205,8 +205,9 @@ theorem toMathlib_toBraidKnot (T : QOU.Mathlib.StandardYoungTableau μ) :
 the bespoke 0-based SYT count equals the Mathlib-SSYT-based count, via the `±1`
 shift bijection `toMathlib`/`toBraidKnot`. -/
 theorem numSYT_eq_numStandardYoungTableaux (μ : YoungDiagram) :
-    QOU.BraidKnot.numSYT μ = QOU.Mathlib.numStandardYoungTableaux μ :=
-  Nat.card_congr
+    QOU.BraidKnot.numSYT μ = QOU.Mathlib.numStandardYoungTableaux μ := by
+  rw [QOU.BraidKnot.numSYT_eq_natCard, QOU.Mathlib.numStandardYoungTableaux_eq_natCard]
+  exact Nat.card_congr
     ⟨QOU.BraidKnot.StandardYoungTableau.toMathlib,
       QOU.Mathlib.StandardYoungTableau.toBraidKnot,
       toBraidKnot_toMathlib, toMathlib_toBraidKnot⟩

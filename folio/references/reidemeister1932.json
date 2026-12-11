@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "reidemeister1932",
+  "type": "book",
+  "title": "Knotentheorie",
+  "author": [
+    {
+      "family": "Reidemeister",
+      "given": "Kurt"
+    }
+  ],
+  "publisher": "Julius Springer",
+  "publisher-place": "Berlin",
+  "collection-title": "Ergebnisse der Mathematik und ihrer Grenzgebiete",
+  "collection-number": "1(1)",
+  "issued": {
+    "date-parts": [
+      [
+        1932
+      ]
+    ]
+  },
+  "ISBN": "978-3-540-06297-4",
+  "note": "Foundational monograph introducing polygonal links in R^3, elementary Delta-moves, and the three planar Reidemeister moves (Ergebnisse der Mathematik und ihrer Grenzgebiete, Band 1, Heft 1, Julius Springer, Berlin, 1932; Springer-Verlag reprint 1974, ISBN 978-3-540-06297-4; English transl. by L. F. Boron, C. O. Christenson, and B. A. Smith, BCS Associates, Moscow, ID, 1983)."
+}

@@ -3,6 +3,7 @@ Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved
 Released under Apache 2.0 license.
 -/
 import QOU.MassTheory.H4GPMTModifiedDimensionCumulants
+import MathlibExt.RingTheory.DividedPowers.ExpLog
 import Mathlib.Algebra.Polynomial.Basic
 import Mathlib.Algebra.Polynomial.Div
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -534,6 +535,27 @@ theorem ursellClusterSeq_twoBody_screened {R : Type*} [CommRing R] (μ : ℕ →
     ring
   exact ⟨hz1, hz2, hz3, hz4, hz5, hz6⟩
 
+/-- **Two-body screening through `K = 8` (`ursellClusterSeq_twoBody_screened_seven_eight`):**
+over **every** `[CommRing R]`, whenever `μ 1 = 0` and `μ 2 = 0`,
+`Z_7 = μ_7 + 35 μ_3 μ_4` (the `35` splittings of `7` into a `3`-cluster and a `4`-cluster) and
+`Z_8 = μ_8 + 56 μ_3 μ_5 + 35 μ_4²` (`56` splittings `3 + 5`, `35` splittings `4 + 4`). -/
+theorem ursellClusterSeq_twoBody_screened_seven_eight {R : Type*} [CommRing R] (μ : ℕ → R)
+    (h1 : μ 1 = 0) (h2 : μ 2 = 0) :
+    ursellClusterSeq μ 7 = μ 7 + 35 * μ 3 * μ 4 ∧
+      ursellClusterSeq μ 8 = μ 8 + 56 * μ 3 * μ 5 + 35 * μ 4 ^ 2 := by
+  obtain ⟨hz1, hz2, hz3, hz4, hz5, hz6⟩ := ursellClusterSeq_twoBody_screened μ h1 h2
+  have hz7 : ursellClusterSeq μ 7 = μ 7 + 35 * μ 3 * μ 4 := by
+    rw [ursellClusterSeq_succ]
+    norm_num [Finset.sum_range_succ, Nat.choose]
+    simp only [hz1, hz2, hz3, hz4, hz5, hz6, h1, h2]
+    ring
+  have hz8 : ursellClusterSeq μ 8 = μ 8 + 56 * μ 3 * μ 5 + 35 * μ 4 ^ 2 := by
+    rw [ursellClusterSeq_succ]
+    norm_num [Finset.sum_range_succ, Nat.choose]
+    simp only [hz1, hz2, hz3, hz4, hz5, hz6, hz7, h1, h2]
+    ring
+  exact ⟨hz7, hz8⟩
+
 /-- Binomial subset-inclusion Mayer cumulant transform (`qou-xsmr` table `s_K ↔ μ_K`):
 `mayerCumulant s K = ∑_{m=0}^K (-1)^{K-m} (K.choose m) s_m`. -/
 def mayerSubsetCumulant {R : Type*} [CommRing R] (s : ℕ → R) (K : ℕ) : R :=
@@ -553,6 +575,28 @@ theorem mayerSubsetCumulant_three_and_four {R : Type*} [CommRing R] (s : ℕ →
   · simp only [Finset.sum_range_succ, Finset.sum_range_zero, h0, h1, h2]
     norm_num [Nat.choose]
     ring
+
+/-- **DP-5 (`qou-n730`): Exact Binomial-Convolution Identification (`ursellClusterSeq_eq_binConv`):**
+`ursellClusterSeq μ (K + 1)` equals `DividedPowers.binConv (fun m => μ (m + 1)) (ursellClusterSeq μ) K`
+over every `[CommRing R]`. -/
+theorem ursellClusterSeq_eq_binConv {R : Type*} [CommRing R] (μ : ℕ → R) (K : ℕ) :
+    ursellClusterSeq μ (K + 1) =
+      DividedPowers.binConv (fun m => μ (m + 1)) (ursellClusterSeq μ) K := by
+  rw [ursellClusterSeq_succ, DividedPowers.binConv,
+    Finset.Nat.sum_antidiagonal_eq_sum_range_succ
+      (fun m j => (K.choose m : R) * μ (m + 1) * ursellClusterSeq μ j) K]
+
+/-- **DP-5 (`qou-n730`): Universal `[CommRing A]` Mayer–Ursell Divided-Power ODE (`ursellClusterSeq_moment_cumulant_ode`):**
+Over **every** commutative ring `A` with divided-power structure `hI : DividedPowers I` and `a ∈ I`,
+the Mayer–Ursell cluster series `F_Z = dpSeries hI (ursellClusterSeq μ) a` and cumulant series
+`F_μ = dpSeries hI μ a` satisfy `F_Z' = F_μ' · F_Z`, lifting `1 + Σ Z_K t^K/K! = exp(Σ μ_m t^m/m!)`
+to arbitrary `[CommRing A]` with zero factorial division. -/
+theorem ursellClusterSeq_moment_cumulant_ode {A : Type*} [CommRing A] {I : Ideal A}
+    (hI : DividedPowers I) {a : A} (ha : a ∈ I) (μ : ℕ → A) :
+    PowerSeries.derivative A (DividedPowers.dpSeries hI (ursellClusterSeq μ) a) =
+      PowerSeries.derivative A (DividedPowers.dpSeries hI μ a) *
+        DividedPowers.dpSeries hI (ursellClusterSeq μ) a :=
+  DividedPowers.moment_cumulant_ode hI ha (ursellClusterSeq μ) μ (ursellClusterSeq_eq_binConv μ)
 
 end MayerUrsellClusterRecursions
 

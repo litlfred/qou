@@ -50,6 +50,7 @@ import Mathlib.Algebra.Field.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import QOU.Core.QStep
 
 namespace QOU.QBeta.DecayBlockCarrier
 
@@ -58,8 +59,7 @@ namespace QOU.QBeta.DecayBlockCarrier
 variable {R : Type*} [Field R] [CharZero R]
 
 /-- `h = q − q⁻¹`, the Hecke parameter. -/
-def hq (q : R) : R := q - q⁻¹
-
+def hq (q : R) : R := QStep.stepTwo q q⁻¹
 /-- Word lengths of the H₃ normal-form basis `[γ, σ₀, σ₁, L₊, L₋, e⁻]`. -/
 def nfLen : Fin 6 → ℕ := ![0, 1, 1, 2, 2, 3]
 

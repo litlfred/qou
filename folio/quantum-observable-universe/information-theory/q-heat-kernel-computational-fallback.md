@@ -20,7 +20,7 @@ The approximation $\ln q_0 \approx 0.104$ agrees with $s_* = \hbar_{q_0} \approx
 $$
   \mathrm{tr}\,M_\lambda(W_N) \approx d_\lambda(q_0) \cdot G_{q_0}(N, \lambda_{\mathrm{centroid}}).
 $$
-The kernel $G_q$ is the Reeb-invariant $q$-Gaussian. Because $G_q$ is a classical Gaussian with rescaled variance $\sigma^2 = t/q^2$, it remains well-defined at $q_0 > 1$. The distribution simply narrows by a factor of $0.81$ relative to the classical case. No convergence obstruction manifests.
+The kernel $G_q$ is the Reeb-invariant $q$-Gaussian. Because $G_q$ is a classical Gaussian with rescaled variance $\sigma^2 = 2t/q^2$ per coordinate, it remains well-defined at $q_0 > 1$. The distribution simply narrows by a factor of $0.81$ relative to the classical case. No convergence obstruction manifests.
 
 **Computational protocol.** The numerical workflow proceeds in three stages:
 

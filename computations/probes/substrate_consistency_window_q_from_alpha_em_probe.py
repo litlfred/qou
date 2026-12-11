@@ -95,7 +95,7 @@ def alpha_inv_bare(q):
 
 def q_from_alpha(alpha_inv):
     """Invert the bare form at a measured `alpha^-1`."""
-    return mp.findroot(lambda q: alpha_inv_bare(q) - mp.mpf(alpha_inv),
+    return mp.findroot(lambda q: alpha_inv_bare(q) - mp.mpf(alpha_inv),  # measured-inverse: target is the measured alpha^-1
                        mp.mpf("1.11"))
 
 

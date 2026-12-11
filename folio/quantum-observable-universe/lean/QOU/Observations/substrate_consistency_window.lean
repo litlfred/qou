@@ -1,5 +1,4 @@
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Linarith
+import Mathlib.Algebra.Order.Ring.Defs
 
 /-!
 # QOU.Observations.substrate_consistency_window
@@ -7,34 +6,37 @@ import Mathlib.Tactic.Linarith
 **Canonical declaration** for content block
 [`prop:aether-consistency-window`](../../../quantum-observable-universe/observations/substrate-consistency-window.md): *Overdetermination of the substrate parameter*.
 
-This module states the manuscript claim conditional on the §3b hypothesis class.
+Stated over any ordered commutative ring `[CommRing R] [PartialOrder R] [IsOrderedAddMonoid R]`
+(`0` `ℝ` imports).
 -/
 
 namespace QOU.Observations
 
-/-- Abstract context for the `aether_consistency_window` claim — manuscript-themed
-    typed fields below. -/
-class SubstrateConsistencyWindowContext where
+variable {R : Type*} [CommRing R] [PartialOrder R] [IsOrderedAddMonoid R]
+
+/-- Abstract context for the `aether_consistency_window` claim over an ordered commutative ring `R`. -/
+class SubstrateConsistencyWindowContext (R : Type*) [CommRing R] [PartialOrder R]
+    [IsOrderedAddMonoid R] where
   /-- The categorical object / monoidal structure. -/
   CategoricalObj : Type
   /-- Number of independent measurement classes. -/
   n_classes : ℕ
   /-- Per-class lower bound `q_lo k` on `q`. -/
-  q_lo : ℕ → ℝ
+  q_lo : ℕ → R
   /-- Per-class upper bound `q_hi k` on `q`. -/
-  q_hi : ℕ → ℝ
+  q_hi : ℕ → R
   /-- The unique substrate parameter `q*`. -/
-  q_star : ℝ
+  q_star : R
   /-- Half-width of the measurement window for class `k`. -/
-  epsilon : ℕ → ℝ
+  epsilon : ℕ → R
 
-/-- The physical hypotheses carried by the Substrate Consistency Window Conjecture. -/
-class SubstrateConsistencyWindowConjecture (ctx : SubstrateConsistencyWindowContext) : Prop where
+/-- The hypotheses carried by the Substrate Consistency Window Conjecture. -/
+class SubstrateConsistencyWindowConjecture (ctx : SubstrateConsistencyWindowContext R) : Prop where
   /-- Half-width is non-negative. -/
   epsilon_nonneg : ∀ k : ℕ, 0 ≤ ctx.epsilon k
-  /-- The lower bound is q* - epsilon k. -/
+  /-- The lower bound is `q* - epsilon k`. -/
   q_lo_def : ∀ k : ℕ, ctx.q_lo k = ctx.q_star - ctx.epsilon k
-  /-- The upper bound is q* + epsilon k. -/
+  /-- The upper bound is `q* + epsilon k`. -/
   q_hi_def : ∀ k : ℕ, ctx.q_hi k = ctx.q_star + ctx.epsilon k
 
 /-- **Content statement** (from manuscript):
@@ -46,18 +48,16 @@ The parameter is **overdetermined**: independent classes of
 measurements each fix $q$ to a narrow range, and these ranges
 overlap.
 
-The Lean encoding below derives the equality from the hypothesis class. -/
+The Lean encoding below derives the bracket inequalities from the hypothesis class. -/
 -- Ref: [leitner2026] quantum-observable-universe/observations/substrate-consistency-window.ts
-theorem aether_consistency_window (ctx : SubstrateConsistencyWindowContext)
+theorem aether_consistency_window (ctx : SubstrateConsistencyWindowContext R)
     [hc : SubstrateConsistencyWindowConjecture ctx] :
     ∀ k : ℕ, k < ctx.n_classes →
       ctx.q_lo k ≤ ctx.q_star ∧ ctx.q_star ≤ ctx.q_hi k := by
   intro k _hk
   rw [hc.q_lo_def k, hc.q_hi_def k]
-  have h_eps := hc.epsilon_nonneg k
-  constructor
-  · linarith
-  · linarith
+  exact ⟨sub_le_self ctx.q_star (hc.epsilon_nonneg k),
+    le_add_of_nonneg_right (hc.epsilon_nonneg k)⟩
 
 @[deprecated (since := "2026-11-27")] alias substrate_consistency_window := aether_consistency_window
 

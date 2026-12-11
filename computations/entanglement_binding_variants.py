@@ -20,6 +20,9 @@ sub-trace product (no p(3A) wall). Exploratory; no fit.
 Run:  python3 -u computations/entanglement_binding_variants.py 2>&1 | tee /tmp/ebv.log
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402
 import sys
@@ -32,8 +35,8 @@ from _precision import set_compute_dps  # noqa: E402
 
 # AME2020 total binding (MeV)
 B_AME = {"D": float(AME_B_DEUTERON_MEV_VALIDATION), "3He": float(AME_B_HE3_MEV_VALIDATION), "4He": float(AME_B_HE4_MEV_VALIDATION),
-         "6Li": 31.994564, "7Li": 39.245389, "12C": 92.161728,
-         "16O": 127.619296, "40Ca": 342.052}
+         "6Li": _NI.AME2020_B_Li6_MEV, "7Li": _NI.AME2020_B_Li7_MEV, "12C": _NI.AME2020_B_C12_MEV,
+         "16O": _NI.AME2020_B_O16_MEV, "40Ca": _NI.AME2020_B_Ca40_MEV}
 SEQ = [("D", 1, 1), ("3He", 2, 1), ("4He", 2, 2), ("6Li", 3, 3),
        ("7Li", 3, 4), ("12C", 6, 6), ("16O", 8, 8), ("40Ca", 20, 20)]
 

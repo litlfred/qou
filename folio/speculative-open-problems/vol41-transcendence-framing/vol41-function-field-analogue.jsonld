@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/rem-vol41-function-field-analogue",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:vol41-function-field-analogue",
+  "kind": "remark",
+  "title": "The function-field analogue, where the corresponding statement is a theorem",
+  "cites": [
+    "references/wade1941",
+    "references/papanikolas2008",
+    "references/chang-yu2007",
+    "references/brown2012-mtm-over-z"
+  ],
+  "tags": [
+    "transcendence",
+    "function-field",
+    "t-motives",
+    "analogy"
+  ],
+  "text": "vol41-function-field-analogue.md",
+  "provenance": "authored"
+}

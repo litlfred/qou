@@ -1,0 +1,83 @@
+{
+ "control_err": "6.09e-52",
+ "y": {
+  "(3,)": "0.505404226504",
+  "(2, 1)": "0.247297886748",
+  "(1, 1, 1)": "0.0"
+ },
+ "L2": {
+  "A+": {
+   "words": 4,
+   "feasible": 2,
+   "min_E": "1.12808874411435",
+   "n_ties": 2,
+   "tie_has_backward": false,
+   "example": [
+    "s0s0",
+    "s1s1"
+   ]
+  },
+  "A+-": {
+   "words": 16,
+   "feasible": 8,
+   "min_E": "0.915617464418168",
+   "n_ties": 2,
+   "tie_has_backward": true,
+   "example": [
+    "s0is0i",
+    "s1is1i"
+   ]
+  }
+ },
+ "L3": {
+  "A+": {
+   "words": 8,
+   "feasible": 8,
+   "min_E": "1.87886200583913",
+   "n_ties": 6,
+   "tie_has_backward": false,
+   "example": [
+    "s0s0s1",
+    "s0s1s0"
+   ]
+  },
+  "A+-": {
+   "words": 64,
+   "feasible": 38,
+   "min_E": "1.24144816675057",
+   "n_ties": 6,
+   "tie_has_backward": true,
+   "example": [
+    "s0is0is1i",
+    "s0is1is0i"
+   ]
+  }
+ },
+ "L4": {
+  "A+": {
+   "words": 16,
+   "feasible": 6,
+   "min_E": "3.19464406538468",
+   "n_ties": 4,
+   "tie_has_backward": false,
+   "example": [
+    "s0s0s1s1",
+    "s0s1s1s0"
+   ]
+  },
+  "A+-": {
+   "words": 256,
+   "feasible": 96,
+   "min_E": "2.23852330675184",
+   "n_ties": 4,
+   "tie_has_backward": true,
+   "example": [
+    "s0is0is1is1i",
+    "s0is1is1is0i"
+   ]
+  }
+ },
+ "outcome": "REFUTED",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

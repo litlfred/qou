@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-exact-two-loop-qcd-upward-compression",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:exact-two-loop-qcd-upward-compression",
+  "kind": "proof",
+  "title": "Proof of the two-loop colour beta cascade, exact inverse-coupling potential, and upward asymptotic-freedom compression",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-exact-two-loop-qcd-upward-compression"
+  ],
+  "text": "exact-two-loop-qcd-upward-compression-proof.md",
+  "provenance": "authored"
+}

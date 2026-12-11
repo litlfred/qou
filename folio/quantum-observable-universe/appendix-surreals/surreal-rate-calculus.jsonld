@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-surreal-rate-calculus",
@@ -31,7 +30,7 @@
     "classical-limit",
     "millennium-problem"
   ],
-  "leanRef": "qou:QOU.BringsSurface.SurrealRateCalculus",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.surreal_rate_asymptotic_calculus",
   "text": "surreal-rate-calculus.md",
   "provenance": "authored"
 }

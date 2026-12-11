@@ -25,12 +25,14 @@
 
   -- Ref: [sokal1980] https://doi.org/10.1063/1.524408
   -- Ref: [leitner2026] bean el8w tranche 5 — Watson uniqueness sector wiring
+
+Archimedean step: T1 watson_uniqueness_sector
 -/
 
 import QOU.Transcendental.MathlibExt.BorelWatsonSectorTransport
 import QOU.Transcendental.MathlibExt.BorelWatsonShiftFull
 
-namespace QOU.Mathlib.Borel
+namespace Borel
 
 open Set Complex
 open scoped Real
@@ -54,4 +56,4 @@ theorem watson_uniqueness_sector {E : Type*} [NormedAddCommGroup E]
   rw [hf hz, hg hz]
   exact hFG (sectorTransport_mapsTo ht hz)
 
-end QOU.Mathlib.Borel
+end Borel

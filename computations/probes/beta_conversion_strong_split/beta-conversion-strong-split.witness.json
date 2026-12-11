@@ -1,0 +1,138 @@
+{
+ "description": "Model strong-part change per beta- conversion by piece (diagnostic; prereg PREREGISTRATION.md; bean qou-ymc9)",
+ "q0Anchor": "proton",
+ "checks": {
+  "n_transitions_is_1009": true,
+  "piece_sum_reproduces_B_pred_to_1e-5": true
+ },
+ "allPassed": true,
+ "data": {
+  "n_transitions": 1009,
+  "identity_max_abs_MeV": "9.809e-7",
+  "baseline_M6": {
+   "asym": "14.129",
+   "pairing": "-9.14334",
+   "coulomb": "0.0114809",
+   "const": "3.06455",
+   "rms": "2.95611"
+  },
+  "band_means": {
+   "1-19": {
+    "n": 37,
+    "E": "0.62563",
+    "F": "3.31297",
+    "T": "1.15497",
+    "H": "0.109106",
+    "C": "2.43448",
+    "S": "5.20268",
+    "resid": "-11.324"
+   },
+   "20-59": {
+    "n": 180,
+    "E": "0.575704",
+    "F": "3.56758",
+    "T": "1.85686",
+    "H": "0.339103",
+    "C": "5.62381",
+    "S": "6.33925",
+    "resid": "-7.60325"
+   },
+   "60-149": {
+    "n": 493,
+    "E": "0.687248",
+    "F": "4.68654",
+    "T": "2.05649",
+    "H": "0.461734",
+    "C": "10.8594",
+    "S": "7.89201",
+    "resid": "-7.60434"
+   },
+   "150-399": {
+    "n": 299,
+    "E": "0.705014",
+    "F": "5.23308",
+    "T": "2.14565",
+    "H": "0.509979",
+    "C": "16.0461",
+    "S": "8.59373",
+    "resid": "-9.05503"
+   }
+  },
+  "T1": {
+   "E": {
+    "spread": "0.129311",
+    "common": "0.648399",
+    "passes": false
+   },
+   "F": {
+    "spread": "1.92011",
+    "common": "4.20004",
+    "passes": false
+   },
+   "T": {
+    "spread": "0.990687",
+    "common": "1.80349",
+    "passes": true
+   },
+   "H": {
+    "spread": "0.400873",
+    "common": "0.354981",
+    "passes": false
+   },
+   "S": {
+    "spread": "3.39106",
+    "common": "7.00692",
+    "passes": false
+   }
+  },
+  "T2": {
+   "E": {
+    "const": "-0.455477",
+    "coeff": "8.5039",
+    "asym": "15.7147",
+    "pairing": "-10.4667",
+    "coulomb": "-0.0372579",
+    "rms": "1.72583",
+    "passes": false
+   },
+   "F": {
+    "const": "0.92111",
+    "coeff": "1.06222",
+    "asym": "15.4902",
+    "pairing": "-10.2118",
+    "coulomb": "-0.0780963",
+    "rms": "1.57556",
+    "passes": true
+   },
+   "T": {
+    "const": "2.15584",
+    "coeff": "0.554658",
+    "asym": "14.0874",
+    "pairing": "-8.90998",
+    "coulomb": "-0.00206829",
+    "rms": "2.92928",
+    "passes": false
+   },
+   "H": {
+    "const": "1.97309",
+    "coeff": "4.65283",
+    "asym": "14.028",
+    "pairing": "-8.39518",
+    "coulomb": "-0.0466011",
+    "rms": "2.75467",
+    "passes": false
+   },
+   "S": {
+    "const": "-1.2381",
+    "coeff": "0.999517",
+    "asym": "15.4995",
+    "pairing": "-9.723",
+    "coulomb": "-0.115431",
+    "rms": "1.28179",
+    "passes": false
+   }
+  },
+  "traced_to": [],
+  "verdict": "scope-(a) negative: no single piece of the production strong part supplies the per-transition constant"
+ }
+}

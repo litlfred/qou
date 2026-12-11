@@ -1,4 +1,4 @@
-**Remark (Numerical Probe: SU(4) Alpha-Cluster Capacity and AME Residuals).**
+**Remark (Numerical Probe: SU(4) Alpha-Cluster Capacity and AME \cite{ame2020} Residuals).**
 *We numerically investigate the capacity of the SU(4) alpha-cluster. We link the Plancherel weight to the magic $A\cdot 8G$ closure and AME residuals.*
 
 ## Connection to nuclear-shell binding

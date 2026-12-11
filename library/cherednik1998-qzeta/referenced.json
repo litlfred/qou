@@ -1,0 +1,40 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "On q-analogues of Riemann's zeta",
+    "date": "1998",
+    "version": "arXiv v3",
+    "document_number": "arXiv:math/9804099",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "litlfred/qou-private@80a37ade34bf:uploads/9804099v3.pdf",
+    "sha256": "421a42ddce35d0d1fcaf7e6d517b61755ad2b525f64591db8972ef3a17c9358e",
+    "bytes": 314172,
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes",
+    "mtime": "2026-12-04T17:32:07Z"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://github.com/litlfred/qou-private/blob/80a37ade34bf/uploads/9804099v3.pdf"
+      }
+    },
+    "note": "Text withheld; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Owner fair-use rule (2026-12-04): referenced sources keep identity, a link, and short statements of the results QOU formalises or cites, with attribution; no full text in the KG."
+  },
+  "links": [
+    {
+      "label": "Source (arXiv or publisher)",
+      "url": "https://arxiv.org/abs/math/9804099"
+    }
+  ]
+}

@@ -43,7 +43,7 @@ def Hexagon (φ E : FreeAlgebra ℚ (Fin 2)) (t12 t13 t23 : R) : Prop :=
     eval t13 t12 φ * eval t13 0 E * eval t23 t13 φ * eval t23 0 E * eval t12 t23 φ
 
 /-- `exp(X/2)` truncated at degree 3, as a polynomial. -/
-noncomputable def expHalfPoly : FreeAlgebra ℚ (Fin 2) :=
+def expHalfPoly : FreeAlgebra ℚ (Fin 2) :=
   1 + (1 / 2 : ℚ) • FreeAlgebra.ι ℚ 0 + (1 / 8 : ℚ) • (FreeAlgebra.ι ℚ 0 * FreeAlgebra.ι ℚ 0)
 
 theorem eval_expHalfPoly (x b : R) : eval x b expHalfPoly = expHalf x := by

@@ -29,4 +29,7 @@ export default conjecture({
     "archimedean",
     "beta-decay",
   ],
+  authorNotes: [
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: UNDERDEFINED + VACUOUS-LEAN. Class is over a free `remainder : ℕ → ℝ` (holds for 0). R_N is defined against an \"exact\" value whose existence is what convergence would prove, so the statement presupposes itself. The ceiling ħ_q^{2(N+1)}/(1−ħ_q²) is asserted, not derived.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
+  ],
 });

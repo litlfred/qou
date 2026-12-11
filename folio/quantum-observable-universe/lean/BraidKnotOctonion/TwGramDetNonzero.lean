@@ -18,7 +18,7 @@ records the converse content as the hard, open half:
 **The determinant does not have to be computed to know it is nonzero.**  Semisimplicity of
 the Hecke algebra is proved independently of any Gram determinant, via the Wedderburn
 decomposition (`QOU.SchurWeyl.heckeWedderburn`), and the *converse* of the Gram criterion —
-`QOU.MathlibExt.regTraceGram_det_ne_zero_of_algEquiv_pi_matrix` — turns that into
+`MathlibExt.regTraceGram_det_ne_zero_of_algEquiv_pi_matrix` — turns that into
 `det ≠ 0` directly.  The Schur-element product is still needed for the determinant's
 **value**; it is not needed for its non-vanishing.
 
@@ -51,7 +51,7 @@ introduced to use.
 
 namespace QOU.Hecke.TwBasis
 
-open QOU.MathlibExt QOU.SchurWeyl
+open MathlibExt QOU.SchurWeyl
 
 /-- **`det(twGram) ≠ 0` at every rank**, over any characteristic-zero field, for `q ≠ 0` not a
 root of unity.

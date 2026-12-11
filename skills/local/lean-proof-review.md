@@ -7,6 +7,8 @@ description: >
   community style (`#lint`, `BP001`–`BP009`). Records structured verdicts in
   per-block `.qa.json` sidecars and `docs/audits/lean-vacuity-review-ledger.json`.
 allowed-tools: Read Write Edit Bash Grep Glob
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Lean 4 Proof & Reservoir Style Review (`lean-proof-review`)

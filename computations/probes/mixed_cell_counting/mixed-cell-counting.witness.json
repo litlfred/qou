@@ -1,0 +1,174 @@
+{
+  "probe": "mixed_cell_counting",
+  "data": {
+    "24": {
+      "n_Z": 6,
+      "Zrange": [
+        7,
+        12
+      ],
+      "n_pp": 12,
+      "n_tets": 17,
+      "n_tris": 77,
+      "c2A_mix_tet_count": "0.0",
+      "c2A_mix_tet_weighted": "0.25437",
+      "c2A_mix_face_count": "-8.5714",
+      "c2A_epp": "1.7143",
+      "c2A_mix_tet_random_count": "1.5857",
+      "c2A_mix_tet_random_weighted": "0.6017",
+      "c2A_mix_face_random_count": "-5.1643",
+      "epp_over_Z_first_last": [
+        "1.0",
+        "1.0833"
+      ],
+      "mix_tet_over_2epp_all_equal": false
+    },
+    "40": {
+      "n_Z": 9,
+      "Zrange": [
+        12,
+        20
+      ],
+      "n_pp": 20,
+      "n_tets": 29,
+      "n_tris": 156,
+      "c2A_mix_tet_count": "-3.1602",
+      "c2A_mix_tet_weighted": "-0.89627",
+      "c2A_mix_face_count": "-5.5411",
+      "c2A_epp": "-0.51948",
+      "c2A_mix_tet_random_count": "-2.5714",
+      "c2A_mix_tet_random_weighted": "-0.91339",
+      "c2A_mix_face_random_count": "-11.433",
+      "epp_over_Z_first_last": [
+        "1.0833",
+        "1.25"
+      ],
+      "mix_tet_over_2epp_all_equal": false
+    },
+    "60": {
+      "n_Z": 13,
+      "Zrange": [
+        18,
+        30
+      ],
+      "n_pp": 31,
+      "n_tets": 57,
+      "n_tris": 262,
+      "c2A_mix_tet_count": "0.2997",
+      "c2A_mix_tet_weighted": "0.17908",
+      "c2A_mix_face_count": "1.3187",
+      "c2A_epp": "-0.50949",
+      "c2A_mix_tet_random_count": "-3.977",
+      "c2A_mix_tet_random_weighted": "-1.2522",
+      "c2A_mix_face_random_count": "-16.518",
+      "epp_over_Z_first_last": [
+        "1.1667",
+        "1.3"
+      ],
+      "mix_tet_over_2epp_all_equal": false
+    },
+    "90": {
+      "n_Z": 18,
+      "Zrange": [
+        27,
+        44
+      ],
+      "n_pp": 44,
+      "n_tets": 101,
+      "n_tris": 424,
+      "c2A_mix_tet_count": "-0.84172",
+      "c2A_mix_tet_weighted": "0.084894",
+      "c2A_mix_face_count": "-7.7961",
+      "c2A_epp": "-0.3483",
+      "c2A_mix_tet_random_count": "-1.7461",
+      "c2A_mix_tet_random_weighted": "-0.56161",
+      "c2A_mix_face_random_count": "-11.025",
+      "epp_over_Z_first_last": [
+        "1.2963",
+        "1.4091"
+      ],
+      "mix_tet_over_2epp_all_equal": false
+    },
+    "121": {
+      "n_Z": 25,
+      "Zrange": [
+        36,
+        60
+      ],
+      "n_pp": 61,
+      "n_tets": 136,
+      "n_tris": 614,
+      "c2A_mix_tet_count": "-1.8098",
+      "c2A_mix_tet_weighted": "-0.34255",
+      "c2A_mix_face_count": "-8.0689",
+      "c2A_epp": "0.68122",
+      "c2A_mix_tet_random_count": "-2.8585",
+      "c2A_mix_tet_random_weighted": "-0.85337",
+      "c2A_mix_face_random_count": "-14.377",
+      "epp_over_Z_first_last": [
+        "1.3611",
+        "1.4667"
+      ],
+      "mix_tet_over_2epp_all_equal": false
+    },
+    "160": {
+      "n_Z": 33,
+      "Zrange": [
+        48,
+        80
+      ],
+      "n_pp": 80,
+      "n_tets": 191,
+      "n_tris": 844,
+      "c2A_mix_tet_count": "-2.9079",
+      "c2A_mix_tet_weighted": "-0.93568",
+      "c2A_mix_face_count": "-2.6706",
+      "c2A_epp": "-0.58774",
+      "c2A_mix_tet_random_count": "-2.5675",
+      "c2A_mix_tet_random_weighted": "-0.77591",
+      "c2A_mix_face_random_count": "-15.423",
+      "epp_over_Z_first_last": [
+        "1.4375",
+        "1.5125"
+      ],
+      "mix_tet_over_2epp_all_equal": false
+    },
+    "201": {
+      "n_Z": 41,
+      "Zrange": [
+        60,
+        100
+      ],
+      "n_pp": 100,
+      "n_tets": 246,
+      "n_tris": 1080,
+      "c2A_mix_tet_count": "-4.3838",
+      "c2A_mix_tet_weighted": "-1.0805",
+      "c2A_mix_face_count": "-17.683",
+      "c2A_epp": "-0.14126",
+      "c2A_mix_tet_random_count": "-2.6896",
+      "c2A_mix_tet_random_weighted": "-0.8011",
+      "c2A_mix_face_random_count": "-14.627",
+      "epp_over_Z_first_last": [
+        "1.4667",
+        "1.53"
+      ],
+      "mix_tet_over_2epp_all_equal": false
+    },
+    "identity_tm_eq_2epp": {
+      "ok": 0,
+      "n": 145
+    }
+  },
+  "scriptFile": "mixed_cell_counting_probe.py",
+  "status": "diagnostic scope (a); preregistered; model-internal counts; nothing wired",
+  "scriptHash": "338105956a74",
+  "scriptCommitSha": "unknown",
+  "commitSha": "f00b6ae7bda41c383984c63986baa72d95104d86",
+  "engine": "python",
+  "computedAt": "2026-12-06T02:18:47.379311+00:00",
+  "durationMs": 0,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "evaluator at q_at(85), proton pin"
+}

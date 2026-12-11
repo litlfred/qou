@@ -53,7 +53,7 @@ function model use `[Field K]` only through scalar powers `q^N`.
 
 noncomputable section
 
-namespace QOU.Machinery.QuantumTorus
+namespace QuantumTorus
 
 open SkewMonoidAlgebra
 
@@ -297,4 +297,4 @@ theorem torusEval_emb {R : Type*} [Semiring R] (φ : A →+* R) (ℓ : Rˣ)
   rw [liftNC_single]
   simp
 
-end QOU.Machinery.QuantumTorus
+end QuantumTorus

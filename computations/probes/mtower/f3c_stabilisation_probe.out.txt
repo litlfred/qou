@@ -1,0 +1,12 @@
+dps = 70  c_+ = g(1/R(sigma)) = -0.5144036295674473465049576  R(sigma) = 3.0051383063982790699
+           c_- = g(1/R(sigma^-1)) = -0.652431624636186385835238  R(sigma^-1) = 5.6202037307342178868
+              p -> x s_2    : shift of Sum g(1/R) = -0.5144036295674473465   minus c = -2.72e-71
+              p -> x s_2^-1 : shift of Sum g(1/R) = -0.65243162463618638584   minus c = 0.0
+              n -> x s_2    : shift of Sum g(1/R) = -0.5144036295674473465   minus c = 1.81e-71
+              n -> x s_2^-1 : shift of Sum g(1/R) = -0.65243162463618638584   minus c = 6.34e-71
+       beta_Bor -> x s_2    : shift of Sum g(1/R) = -0.5144036295674473465   minus c = -1.81e-71
+       beta_Bor -> x s_2^-1 : shift of Sum g(1/R) = -0.65243162463618638584   minus c = 0.0
+   s0 s1 s0 (e) -> x s_2    : shift of Sum g(1/R) = -0.5144036295674473465   minus c = -2.72e-71
+   s0 s1 s0 (e) -> x s_2^-1 : shift of Sum g(1/R) = -0.65243162463618638584   minus c = 0.0
+max |shift - c_+-| = 6.34e-71  (universal: Sum g(1/R) - e_+ c_+ - e_- c_- is Markov-invariant, e_+- = number of stabilisations)
+note: R(sigma) and R(sigma^-1) coincide with the pp and nn bond values 3.0051383, 5.6202037 (bond letters).

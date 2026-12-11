@@ -272,10 +272,10 @@ def derive_qou_light_cluster_bindings(q0: mpf) -> tuple[dict[str, mpf], dict[str
         w3_bare = e0_bare * mu3_gpmt
         w3_tower = e0_tower * mu3_gpmt
 
-        ec_d = mpf(str(coulomb_energy_mev(1, 2)))
-        ec_t = mpf(str(coulomb_energy_mev(1, 3)))
-        ec_h = mpf(str(coulomb_energy_mev(2, 3)))
-        ec_a = mpf(str(coulomb_energy_mev(2, 4)))
+        ec_d = mpf(str(coulomb_energy_mev(1, 2, cell="one")))
+        ec_t = mpf(str(coulomb_energy_mev(1, 3, cell="one")))
+        ec_h = mpf(str(coulomb_energy_mev(2, 3, cell="one")))
+        ec_a = mpf(str(coulomb_energy_mev(2, 4, cell="one")))
 
         bare = {
             "d": +(b2_gg_bare - ec_d),

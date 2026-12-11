@@ -84,7 +84,7 @@ theorem not_isSquare_X_sub_one : ¬ IsSquare (newtonEdgeConstant) := by
     This narrows *where C1's q-bridge weight lives* without computing it.
 
     The q-bridge weight is multiplicative and lives on `E_q = ℂ*/q^ℤ`
-    (`QOU.Mathlib.QAlienBridge`, proved there rather than assumed).  The question
+    (`QAlienBridge`, proved there rather than assumed).  The question
     left open was which multiplicative group it lies in.  The slope-`½` edge
     answers it, by the following chain — with the one non-Lean step named:
 

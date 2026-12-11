@@ -17,6 +17,7 @@ export default chapter({
       title: "Pre-Archimedean braid and Hecke operator dictionary",
       label: "sec:hecke-operations",
       blocks: [
+        "intro-hecke-operations",
         "hecke-operations",
         "hecke-operations-table2-data",
         "hecke-operations-table1-data",
@@ -24,6 +25,7 @@ export default chapter({
         "knot-operator-basis-table-intro",
         "knot-operator-basis-table",
         "knot-operator-basis-table-table1-data",
+        "knot-operator-products-figure",
         "knot-operator-basis-table-table2-data",
         "knot-operator-basis-table-table3-data",
         "knot-operator-basis-table-table4-data",
@@ -48,17 +50,16 @@ export default chapter({
       ],
     }),
     section({
-      title: "Nuclide registry ($Z = 0\\ldots 118$) and light-atom knot diagrams",
+      title: "Nuclide registry ($Z = 0\ldots 118$) and light-atom knot diagrams",
       label: "sec:knot-periodic-table",
       blocks: [
+        "intro-knot-periodic-table",
         "knot-atom-diagrams",
         "knot-atom-diagrams-sim",
         "knot-periodic-table",
         "recursive-atom-knot-atlas",
         "recursive-atom-knot-atlas-registry",
         "recursive-atom-knot-atlas-interpretation",
-        "recursive-atom-knot-atlas-sdp-uniqueness-wiring",
-        "recursive-atom-knot-atlas-open-problems",
       ],
     }),
     section({
@@ -67,7 +68,6 @@ export default chapter({
       blocks: [
         "knot-centric-table-intro",
         "knot-centric-table",
-        "knot-centric-table-visualization-spec",
         "knot-centric-table-table1-data",
         "knot-centric-table-table2-data",
         "knot-centric-table-table3-data",

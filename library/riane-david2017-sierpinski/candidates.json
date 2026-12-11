@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "riane-david2017-sierpinski",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/1703.05793v2.pdf",
+  "sha256": "058f1a864e89d60b305fe50e7598641ecf0184623216a0040d5194461c81a278"
+ },
+ "provenance": {
+  "title": "Laplacian on the Sierpiński tetrahedron",
+  "year": 2017
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

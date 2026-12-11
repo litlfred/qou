@@ -1,0 +1,47 @@
+{
+  "description": "electron mass origin probe; see docs/audits/2026-12-04-electron-mass-origin.md",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "dps": 60,
+  "data": {
+    "P1": {
+      "y_e_QOU": "2.93502839972673e-6",
+      "y_e_SM_tree": "2.93502831352195e-6",
+      "rel_ppb": "29.371024",
+      "N_v_rel_ppb": "-29.371023",
+      "held": true
+    },
+    "P2": {
+      "m_P_alg": "0.01034294795",
+      "W_over_mP": {
+        "tau_e": "66.824902",
+        "q(q-1)": "11.802619",
+        "1/(q(q-1))": "792.01415",
+        "Li2(q^-2)/hbar^2": "10818.533"
+      },
+      "m_e_over_M_Pl_measured": "4.1854627e-23",
+      "min_orders_of_magnitude_gap": "23.4502",
+      "held": true
+    },
+    "P3": {
+      "e_folds": "51.52783989",
+      "N_star_q0_exponent": "493.8420947"
+    },
+    "P4": {
+      "tau_e": "0.691166478358445",
+      "held": true
+    },
+    "P5": {
+      "FormB_me_rev_rel_ppb": "-0.72973526",
+      "FormC_me_rev_rel_ppb": "-0.043784115",
+      "held": true
+    },
+    "P6": {
+      "hbar_q_c_q": "0.900918283955741",
+      "W_e_U1": "0.122073871415383",
+      "tau_e_required": "3.32443685513966"
+    },
+    "q0": "1.1099785827513808076",
+    "allHeld": true
+  }
+}

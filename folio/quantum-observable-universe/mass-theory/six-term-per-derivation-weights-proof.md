@@ -5,7 +5,7 @@ free-particle sum.  The binding energy is the
 algebraic difference of the bound atom's mass formula and its
 free baseline.  Each of the six terms contributes additively to
 the categorical mass per
-[unified six-term decomposition](#conj:six-term-mass-formula-complete);
+[unified six-term decomposition](#def:six-term-mass-expression);
 isolating the **physical scale** of each contribution is exactly
 the per-derivation reading above:
 
@@ -22,7 +22,7 @@ the per-derivation reading above:
   where $\alpha = m_e \cdot 8G$ is the
   [Borromean–Catalan binding scale](#conj:binding-scale-catalan) (itself a conjecture)
   and $G \approx 0.9160$ is Catalan's constant.  Per
-  [the mass-endomorphism tower](#prop:mass-endomorphism-tower),
+  [the mass-endomorphism tower](#conj:mass-endomorphism-tower),
   $\alpha\,\ln\lvert V \rvert$ is the leading-order expansion of
   $-\alpha\,\mathrm{Li}_2^q(-\lvert V \rvert)$, so the same $\alpha$
   scale governs both the leading-order and the corrected
@@ -56,7 +56,7 @@ Catalan scale it uses is itself conjectural.
 The assembly is implemented in
 the formal derivation
 as `assemble_per_derivation_weights(Z, N)` with hardcoded
-constants $E_{0,\beta} = 0.78233341$ MeV (CODATA β-decay $Q$),
+constants $E_{0,\beta} = 0.78233356$ MeV (CODATA \cite{codata2022} β-decay $Q$),
 $\alpha = m_e \cdot 8G = 3.74446989$ MeV, $m_e = {{ folio-assistant-sci.library.codata-2022.electron-mass-energy-equivalent-in-mev | precision: 6 }}\;\text{MeV}$.
 Across the :refterm[proton]{#categorical-proton}..${}^{9}$Be spectrum (12 atoms):
 
@@ -71,7 +71,7 @@ is taken from CODATA, so they measure the binding only weakly. Read
 from the same Table 3 as a **binding** energy
 $B = Z\,m(^1\mathrm{H}) + N\,m_{\mathfrak{n}} - \mathfrak{m}$,
 the assembly gives $B_{\mathrm{pred}}(\mathrm{D}) = 2.308$ MeV
-($+3.7\%$ against AME $2.225$ MeV), but misses every heavier atom
+($+3.7\%$ against AME \cite{ame2020} $2.225$ MeV), but misses every heavier atom
 by $-22\%$ to $-69\%$: ${}^{3}$H $4.160$ vs $8.482$ ($-50.9\%$),
 ${}^{3}$He $5.996$ vs $7.718$ ($-22.3\%$), ${}^{4}$He $8.716$ vs
 $28.296$ ($-69.2\%$), ${}^{6}$Li $18.790$ vs $31.994$ ($-41.3\%$),

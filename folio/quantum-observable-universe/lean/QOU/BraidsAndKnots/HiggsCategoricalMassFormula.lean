@@ -68,15 +68,15 @@ noncomputable def tracePolynomial (m : ℕ) (h : ℝ) : ℝ :=
     (Nat.choose (m + j) (2 * j) : ℝ) / 2 * h ^ (2 * j)
 
 /-- Catalan's constant `G = Cl₂(π/2)` — exact analytic Clausen Fourier series
-    (`QOU.Archimedean.Catalan_constant`, zero decimal/rational truncation).
+    (`ClausenFunctionMathlibFiller.Catalan_constant`, zero decimal/rational truncation).
 
     **Remediated (`qou-ewsb` / `qou-3nva`):** Previously carried a 52-digit
     rational decimal literal; now unified definitionally with
-    `QOU.Archimedean.Catalan_constant = Cl_2 (Real.pi / 2)` so that
-    `volBorromean` equals `QOU.Archimedean.Vol_Borromean` (`8 · Cl_2 (π/2)`) by
+    `ClausenFunctionMathlibFiller.Catalan_constant = Cl_2 (Real.pi / 2)` so that
+    `volBorromean` equals `ClausenFunctionMathlibFiller.Vol_Borromean` (`8 · Cl_2 (π/2)`) by
     `rfl`, and rational interval bounds follow directly from
     `QOU.Knot.abs_Catalan_sub_le` without any empirical or decimal literal. -/
-noncomputable def catalanG : ℝ := QOU.Archimedean.Catalan_constant
+noncomputable def catalanG : ℝ := ClausenFunctionMathlibFiller.Catalan_constant
 
 /-- Generic field-level Borromean volume linear form `8 · G` over any commutative ring `R`,
     treating Catalan's constant as an abstract parameter `G : R` (§7c). -/
@@ -147,9 +147,9 @@ theorem vol_borromean_over_four_eq_two_catalan :
    companion `QOU.Transcendental.BraidsAndKnots.HiggsCategoricalMassFormulaReal`
    (bean `qou-dk7p`). -/
 
-/-- `volBorromean` agrees definitionally with `QOU.Archimedean.Vol_Borromean = 8 · Cl_2 (π / 2)`. -/
+/-- `volBorromean` agrees definitionally with `ClausenFunctionMathlibFiller.Vol_Borromean = 8 · Cl_2 (π / 2)`. -/
 theorem volBorromean_eq_Vol_Borromean :
-    volBorromean = QOU.Archimedean.Vol_Borromean := rfl
+    volBorromean = ClausenFunctionMathlibFiller.Vol_Borromean := rfl
 
 /-- **Certified rational bracket on `catalanG` (zero decimal literals):**
     `|catalanG - 102476291858462752 / 111983464450883025| ≤ 1 / 24`. -/

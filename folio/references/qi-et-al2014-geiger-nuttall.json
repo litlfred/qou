@@ -1,0 +1,41 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "qi-et-al2014-geiger-nuttall",
+  "type": "article",
+  "title": "On the validity of the Geiger-Nuttall alpha-decay law and its microscopic basis",
+  "author": [
+    {
+      "family": "Qi",
+      "given": "C."
+    },
+    {
+      "family": "Andreyev",
+      "given": "A. N."
+    },
+    {
+      "family": "Huyse",
+      "given": "M."
+    },
+    {
+      "family": "Liotta",
+      "given": "R. J."
+    },
+    {
+      "family": "Van Duppen",
+      "given": "P."
+    },
+    {
+      "family": "Wyss",
+      "given": "R."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1405.5633",
+  "note": "Referenced source (text withheld, fair use): library/qi-et-al2014-geiger-nuttall/. Uploaded copy: 1405.5633v1.pdf."
+}

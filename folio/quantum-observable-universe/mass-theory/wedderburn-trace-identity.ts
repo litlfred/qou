@@ -20,7 +20,19 @@ export default proposition({
     validation: "not_checked",
   },
   uses: ["prop:three-parameters-wedderburn"],
+  cites: ["wenzl1988", "jones1987"],
+  provedIn: {
+    cite: "wenzl1988",
+    locator:
+      "§2–§3, Thm. 3.4 (Wedderburn decomposition tr_M = Σ_{λ⊢n} y_λ χ^λ of the normalised Markov trace on semisimple H_n(q), giving 1 = tr_M(1) = Σ_{λ⊢n} d_λ y_λ(q); see also jones1987, §5)",
+  },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-09",
+      body: "The Markov-trace normalisation $\\sum_{\\lambda \\vdash n} d_\\lambda y_\\lambda(q) = \\mathrm{tr}_M(1) = 1$ on split semisimple $H_n(q)$ is cited (`provedIn`) to Wenzl §2–§3, Thm. 3.4 (and Jones §5).",
+    },
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration plancherel_via_recipe proves the normalisation of the recipe weights s_i/Z for arbitrary data and the existence of a block with d_λy_λ ≠ 0; the identity Σ_λ d_λ y_λ(q) = 1 for the Markov-trace weights of H_n(R, q) is a field of PlancherelViaRecipeContext and is not derived." },
     {
       kind: "note",
       date: "2026-08-07",

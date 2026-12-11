@@ -23,7 +23,7 @@ import Mathlib.RingTheory.RootsOfUnity.Basic
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 import Mathlib.Tactic
 
-namespace QOU.QBeta.CyclotomicDilogCollapse
+namespace CyclotomicDilogCollapse
 
 open Polynomial Finset
 
@@ -73,4 +73,4 @@ theorem cyclotomic_collapse
       _ = 1 - x ^ N := by
           rw [mul_sub, ← mul_pow, mul_inv_cancel₀ hx, one_pow, mul_one]
 
-end QOU.QBeta.CyclotomicDilogCollapse
+end CyclotomicDilogCollapse

@@ -96,6 +96,33 @@ def _sum_laurent_at_q0_mpf(
     return total
 
 
+_CANONICAL_PRETTY: dict[str, str] = {}
+
+
+def _require_canonical_word(cell) -> None:
+    """Refuse an atom cell that was not derived on the current canonical
+    word (issue #12735). The catalogue once held atom cells on the
+    pre-2026-09-05 grouped word; summing them gave a different χ from the
+    Rust path with no error. Non-atom cells (B_2 / B_3 knots) pass."""
+    from derived_chi_catalogue_sweep import (
+        PRODUCTION_ISOTOPES,
+        production_braid_word_to_rust,
+    )
+    K = cell.atom
+    if K not in _CANONICAL_PRETTY:
+        zn = {lab: (Z, N) for (lab, Z, N, has) in PRODUCTION_ISOTOPES
+              if has and Z + N >= 2}
+        if K not in zn:
+            return
+        _CANONICAL_PRETTY[K] = production_braid_word_to_rust(*zn[K])[1]
+    if cell.braid_word != _CANONICAL_PRETTY[K]:
+        raise ValueError(
+            f"catalogue cell {cell.knot}/{cell.partition} was derived on "
+            f"{cell.braid_word!r}, not the canonical word "
+            f"{_CANONICAL_PRETTY[K]!r}; re-run derived_chi_catalogue_build.py"
+        )
+
+
 # ── Path 3: mpfr matrix-M backend ─────────────────────────────────
 
 
@@ -170,6 +197,7 @@ def chi_lambda_at_q0(
         # like "D". K is the bare atom name; the knot string is derived
         # from it. A is consumed only by the matrix-M fallback below.
         cell = catalogue.lookup(f"atom-braid-{K}", lam, K)
+        _require_canonical_word(cell)
         return _sum_laurent_at_q0_mpf(cell.chi_lambda_q_laurent, q_mpf, sqrt_q)
     except KeyError:
         pass
@@ -228,6 +256,7 @@ def _aggregate_via_catalogue_only(
             shape = tuple(cell.partition)
             if partition_filter is not None and shape not in partition_filter:
                 continue
+            _require_canonical_word(cell)
             total = total + _sum_laurent_at_q0_mpf(
                 cell.chi_lambda_q_laurent, q_mpf, sqrt_q,
             )
@@ -243,8 +272,12 @@ def _aggregate_via_direct_rust(
     over the supplied partitions."""
     n_strands, word = _word_for_braid_word_3a(Z, N)
     total = mpmath.mpf(0)
-    for shape in shapes:
-        laurent = ph.chi_q_via_gp(list(shape), n_strands, list(word))
+    # One Geck–Pfeiffer reduction for all shapes (bean qou-mtx9); the
+    # Laurents equal the per-shape chi_q_via_gp ones exactly, and the sum
+    # runs in the same order, so `total` is bit-identical.
+    laurents = ph.chi_lambdas_via_gp([list(s) for s in shapes],
+                                     n_strands, list(word)) if shapes else []
+    for laurent in laurents:
         for (d_key, c_str) in laurent:
             total = total + mpmath.mpf(int(c_str)) * (sqrt_q ** int(d_key))
     return total, len(shapes)

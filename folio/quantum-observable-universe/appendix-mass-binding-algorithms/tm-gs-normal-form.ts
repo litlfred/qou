@@ -44,7 +44,7 @@ export default proposition({
     },
   ],
   lean: {
-    ref: "qou:QOU.TransferMatrices.GSNormalForm.hecke_linear_mul",
+    ref: "qou:QOU.GrobnerShirshov.Diamond.tm_gs_normal_form_full",
     validation: "not_checked",
   },
   uses: [

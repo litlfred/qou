@@ -1,0 +1,52 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+msgctxt "title"
+msgid "The Eightfold Way and Flavor Structure"
+msgstr "الطريقة الثمانية وبنية النكهة"
+
+#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+msgctxt "title"
+msgid "The $A_2$ root system from three-strand braiding"
+msgstr "نظام الجذور $A_2$ انطلاقًا من الضفر ثلاثي الخيوط"
+
+#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+msgctxt "title"
+msgid "$q$-Deformation and the hyperbolic weight lattice"
+msgstr "التشويه $q$ وشبكة الأوزان الزائدية"
+
+#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+msgctxt "title"
+msgid "Flavor representations and charge assignments"
+msgstr "تمثيلات النكهة وإسناد الشحنات"
+
+#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+msgctxt "title"
+msgid "The meson octet via tensor decomposition"
+msgstr "ثُماني الميزونات عبر التفكيك الموتري"
+
+#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+msgctxt "title"
+msgid "Baryon multiplets and the Borromean decuplet"
+msgstr "مضاعفات الباريونات والعشاري البوروميّ"
+
+#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+msgctxt "title"
+msgid "Color algebra from octonionic stabilization"
+msgstr "جبر اللون انطلاقًا من الاستقرار الأوكتونيوني"
+
+#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+msgctxt "title"
+msgid "The knot–particle–force dictionary"
+msgstr "قاموس العقدة–الجسيم–القوة"
+
+#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+msgctxt "title"
+msgid "Open problems in flavor and gauge structure"
+msgstr "مسائل مفتوحة في بنية النكهة والبنية المعيارية"

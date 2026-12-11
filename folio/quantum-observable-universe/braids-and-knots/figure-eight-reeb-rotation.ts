@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:figure-eight-reeb-rotation",
   title:
     "The figure-eight knot operator acts unitarily on $V_{(2,1)}$",
-  lean: { ref: "qou:QOU.BraidsAndKnots.figure_eight_unitary_on_standard" },
+  lean: { ref: "qou:QOU.BraidsAndKnots.figureEightOp_eigenvalue_unit_modulus" },
   uses: [
     "prop:hoefsmit-binding-amplitude",
     "def:categorical-q-reeb-flow",
@@ -24,6 +24,15 @@ export default proposition({
     "lepton-channel-rotation",
   ],
   authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-12-07",
+      body:
+        "The Lean module builds Hoefsmit's seminormal matrices for $\\sigma_1, \\sigma_2$ on $V_{(2,1)}$, " +
+        "proves the braid and Hecke relations, $\\det M_{4_1} = 1$ and $\\mathrm{tr}\\,M_{4_1} = q^4 - 2q^2 + 1 - 2q^{-2} + q^{-4}$, " +
+        "and concludes that every eigenvalue of $M_{4_1}$ has modulus $1$ on $\\varphi^{-1} < q < \\varphi$ " +
+        "(figureEightOp_eigenvalue_unit_modulus). The real non-unit eigenvalues outside the window are proved in the narrative only.",
+    },
     {
       kind: "note",
       date: "2026-08-07",

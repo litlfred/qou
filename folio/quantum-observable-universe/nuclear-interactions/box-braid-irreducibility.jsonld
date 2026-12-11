@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-box-braid-irreducibility",
@@ -13,10 +12,16 @@
   ],
   "label": "prop:box-braid-irreducibility",
   "kind": "proposition",
-  "title": "The $\\gamma\\gamma \\to \\nu\\nu^{\\sigma}$ box braid is irreducible",
+  "title": "The $T_{3,5}$ box braid is minimal: crossing number $10$ and braid index $3$",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-virtual-particles-exceptional-divisor",
     "papers/quantum-observable-universe/blocks/ex-photon-wavefront"
+  ],
+  "cites": [
+    "references/murasugi1996",
+    "references/lickorish1997",
+    "references/franks1987",
+    "references/morton1986"
   ],
   "tags": [
     "neutrino",

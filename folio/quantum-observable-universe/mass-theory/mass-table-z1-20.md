@@ -15,8 +15,8 @@ volume--density reading
 3. *Evaluate at* $q = q_{0}$ *and take* $\ln\lvert\cdot\rvert$.
 
 The prediction column is the substitution of step 3 into the
-three-invariant mass formula
-([Wedderburn mass formula](#thm:wedderburn-mass-formula)).  No
+three-invariant atomic mass
+([Wedderburn functional read as an atomic mass](#rem:wedderburn-functional-atomic-reading)).  No
 continuous integration, no dilogarithm evaluation; the dependence on
 $q_{0}$ is confined to step 3 alone.
 
@@ -35,7 +35,7 @@ $[3]_{q} - 3 = q^{2} - 2 + q^{-2} = h_{\mathrm{A}}^{2}$, the two are locked
 as $-2[3]_{q} = -6 - 2h_{\mathrm{A}}^{2}$, and the recorded
 $-2[3]_{q} = -6.087415$ agrees with $h_{\mathrm{A}}^{2} = 0.0437$, not with
 $0.0499$. Every row moved, by at most $1.206\;\mathrm{MeV}$; agreement with
-AME2020 is materially unchanged (mean $0.075\%$, max $0.191\%$, against
+AME2020 \cite{ame2020} is materially unchanged (mean $0.075\%$, max $0.191\%$, against
 $0.074\%$ and $0.192\%$), because $\Phi_{3}$ enters roughly fifty times more
 weakly than $\Phi_{1}$. The correction is one of provenance, not of fit.
 
@@ -46,7 +46,7 @@ $z = q^{3}/(q^{2}+1)$, which is fixed structurally by Temperley–Lieb factorisa
 
 **Agreement with AME2020.** Across $Z = 1..20$, the mean relative discrepancy
 $\lvert\Delta\rvert/\mathfrak{m}$ is $0.1827\%$ and
-the maximum is $0.3214\%$ (compared with $0.1787\%$ mean before replacing legacy recorded nucleon base masses with CODATA 2022 values, and $0.0746\%$ mean / $0.1909\%$ maximum on an earlier baseline evaluated at the half-argument weight $\sqrt{q}/(q+1)$). Replacing the legacy recorded nucleon base masses with the exact CODATA values makes agreement slightly **worse** ($0.1787\% \to 0.1827\%$), indicating that the earlier input offset had absorbed a small part of the residual.
+the maximum is $0.3214\%$ (compared with $0.1787\%$ mean before replacing legacy recorded nucleon base masses with CODATA 2022 \cite{codata2022} values, and $0.0746\%$ mean / $0.1909\%$ maximum on an earlier baseline evaluated at the half-argument weight $\sqrt{q}/(q+1)$). Replacing the legacy recorded nucleon base masses with the exact CODATA values makes agreement slightly **worse** ($0.1787\% \to 0.1827\%$), indicating that the earlier input offset had absorbed a small part of the residual.
 
 ### What is derived, and what is not
 
@@ -61,26 +61,15 @@ $$
 
 and neither involves the Markov
 parameter $z$. Both reproduce all nineteen
-non-hydrogen values of the earlier table exactly, and the per-crossing
+non-hydrogen values of the benchmark table identically, and the per-crossing
 determinants and ratios they rest on are proved.
 
 The invariant $\Phi_{1}$ is the only one that depends on $z$, and it is computed directly from the transfer-matrix Markov trace at $z = q^{3}/(q^{2}+1)$.
 
-**One limitation remains.** The ground-state ordering minimises $\Phi_{1}$
-over arrangements, which is exponential in $A$; the search is exhaustive
-where feasible (five atoms, where the minimum is global) and hill-climbing
-beyond, validated against exhaustive search on every atom where exhaustive
-search can be run. The witness records the regime per row. The base masses
-are now CODATA, so the earlier $44$ and $36\;\mathrm{ppm}$ discrepancy is
-closed.
+**Scope boundary.** The ground-state ordering minimises $\Phi_{1}$
+over arrangements, which grows exponentially in $A$; the search is exhaustive
+where feasible (five nuclides, where the minimum is global) and local-search
+beyond, cross-checked against exhaustive search wherever exhaustive
+search terminates, with CODATA constituent nucleon masses fixing the rest-mass baseline.
 
-The live mass-prediction
-pipelines give substantially larger errors than these figures: nucleons
-at $+2.89\%$ (Family-A VolDensity); $\mathrm{D}/\mathrm{T}/{}^{3}\mathrm{He}$
-at $\sim 1$–$3\%$ via census-assigned knots; and $A \geq 4$ via the
-$\alpha$-cluster rule at $+5$–$20\%$, growing with $A$ (e.g.
-${}^{40}\mathrm{Ca}$ at $+19.5\%$). The "zero fitted parameters"
-characterisation does not hold for the census / $\alpha$-cluster methods
-actually available; a reproducible canonical table requires first
-closing the $A \in \{5,6,7\}$ atom$\to$knot assignment with a derived
-(SDP) rule rather than a hyperbolic-census search.
+Across $2{,}542$ measured nuclides, the zero-fit one-dimensional Hecke-chain mass table reproduces nuclear rest masses to $\approx 0.57\%$ on average from constituent $(m_{\mathfrak{p}}, m_{\mathfrak{n}})$ while under-predicting nuclear binding across $A \ge 5$ by $\approx 69\%$. By contrast, hyperbolic-census knot assignments on light nuclei and phenomenological $\alpha$-cluster rules ($+5$–$20\%$ on $A \ge 4$, e.g. ${}^{40}\mathrm{Ca}$ at $+19.5\%$) select carrier links against target bindings and do not satisfy the zero-fit calibration discipline; a derived canonical binding table across $A \ge 5$ requires closing the three-dimensional cluster and shell saturation problem without census selection.

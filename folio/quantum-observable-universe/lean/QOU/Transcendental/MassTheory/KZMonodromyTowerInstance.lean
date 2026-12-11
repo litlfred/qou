@@ -1,0 +1,137 @@
+import QOU.Transcendental.MassTheory.KZMonodromyTowerLevel
+import BraidKnotOctonion.JimboImageTower
+
+/-!
+# An instance of `KZMonodromyTowerLevel` at every generic coupling `κ`
+
+Physics-gap front C (red-team `docs/audits/2026-12-04-gg-derivation-chain-red-team.md`, §3
+gap 3: "geometry → Hecke has no instance"). This file builds one.
+
+## The tower
+
+Fix `κ ∈ ℂ` with `q = e^{2πiκ}` not a root of unity, and write `ρ_n = jimbo q n` for Jimbo's
+action of `H_{n+1}(q)` on `(ℂ²)^{⊗(n+1)}`.
+
+* Level `n` is the image `G n = ρ_n(H_{n+1}(q))`, a subalgebra of `End((ℂ²)^{⊗(n+1)})`.
+* The step `G n → G (n+1)` is `X ↦ X ⊗ 1` (`extLast`), which maps `G n` into `G (n+1)` because
+  `ρ_{n+1}(ι x) = ρ_n(x) ⊗ 1` (`jimbo_heckeIncl`).
+* `A = lim G n` (`AlgebraTowerColimit.Lim`), filtered by the images `H n` of the levels.
+* The Markov trace is the normalised quantum trace `X ↦ Tr(K^{⊗(n+1)} X)/(1 + q²)^{n+1}`,
+  `K = diag(1, q²)`. By `jimboMarkov` it is the **convention-D** trace, `z = q³/(q² + 1)`.
+
+## The representations
+
+`kz_conj_jimbo_complex` gives, at each level `m`, an invertible `W_m` with
+`W_m · kzHeckeC(h) = ρ_m(h) · W_m` for every `h` (`IsKohno`; the level maps take the family `W` as
+an input, so no choice enters a definition). The level map `φ m` reads an element of
+`H m` back in `G m` and conjugates by `W_m`, so it sends the generator `g j` to the rescaled
+KZ local monodromy along the half-turn `γ_j`.
+
+Reading back needs the level map `G m → A` to be injective. It is, because the trace form is
+non-degenerate on `G m`: an element of `G m` that the trace cannot see is `ρ_m(y)` with
+`y` in the radical of the convention-D trace, and that radical is the kernel of `ρ_m`
+(`jimbo_eq_zero_iff_wtrace_generic`, over any field of characteristic zero, no positivity).
+
+## What is proved (sorry-free, no new axiom)
+
+* `tower` — the `MarkovTrace ℂ A` described above, `z = q³/(q² + 1)`.
+* `kzInstance` — **`KZMonodromyTowerLevel` holds** for `tower` at `q = e^{2πiκ}`, with `U m j` the
+  KZ transport along `γ_j`.
+* `HeckeMonodromy` for this tower follows two ways: algebraically, `JimboImageTower.tower_heckeMonodromy`
+  (its generators are Hecke images), and from the KZ side, `kzInstance` + `gen_eq_kzHeckeC` +
+  `SeparatedLevel.heckeMonodromy_of_heckeImages`. The level maps are `JimboImageTower.φW` and their
+  algebra (`φW_ψ`, `φW_algebraMap`, `φW_injective`) is in `JimboImageTower`.
+* `ofₐ_injective` — the trace form separates each level.
+
+## What this does NOT do
+
+* **The shadow is trivial here.** At one fixed `κ` the scalars are `ℂ`, and a ring map that
+  sends `q · 1` to `1` with `q ≠ 1` must land in the zero ring. So `ε` is the map to `PUnit`.
+  A genuine `q ↦ 1` shadow needs the coupling as a variable (a `κ`-family over a ring of
+  functions), which is the next step of front C.
+* It does not identify the aether connection with the KZ connection: that stays a named
+  choice (`qou-d0qq`). It shows that the KZ connection **does** realise the Step-2 class with the
+  production (convention-D) trace, so the class is consistent and not empty.
+* `κ` is a free input; nothing here fixes `κ` or `q₀`.
+
+Archimedean step: T2 `kzInstance` (KZ transport and the Kohno comparison
+`kz_conj_jimbo_complex`, both analytic). The tower, its trace and `ofₐ_injective` are algebraic
+and live in `BraidKnotOctonion/JimboImageTower.lean`, over any field of characteristic zero.
+
+-- Ref: [kohno1987] Kohno, Ann. Inst. Fourier 37 (1987); held copy `library/kohno1987-aif`.
+-- Ref: [jimbo1986] Jimbo, Lett. Math. Phys. 11 (1986) 247–252.
+-- Ref: [jones1987] Jones, Ann. of Math. 126 (1987) 335–388, https://doi.org/10.2307/1971403
+-/
+
+namespace QOU.Mass.KZGeom.Instance
+
+open QOU.Mass.KZGeom QOU.Mass.KohnoAssembly _root_.KZHolonomy QOU.MathlibExt.Braid
+open QOU.MathlibExt.OcneanuTrace QOU.SchurWeyl QOU.SchurWeyl.HeckeInclusion
+open QOU.SchurWeyl.JimboActionKernel AlgebraTowerColimit QOU.SchurWeyl.JimboImageTower
+open QOU.MathlibExt.SeparatedLevel
+open Complex
+
+/-! ## The KZ level maps and the instance -/
+
+section KZ
+
+attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
+
+open QOU.SchurWeyl.TraceQuotGeneric (hq21_of_notRootOfUnity)
+
+variable (κ c : ℂ) (hκ : GenericParameter.NotRootOfUnity (qC κ))
+
+/-- `q = e^{2πiκ}` as a unit. -/
+noncomputable def qU : ℂˣ := Units.mk0 (qC κ) (qC_ne_zero κ)
+
+/-- A family of Kohno intertwiners: `W_m · kzHeckeC(h) = ρ_m(h) · W_m` at every level. -/
+def IsKohno (W : ∀ m : ℕ, (Mat m)ˣ) : Prop :=
+  ∀ m (h : Hecke ℂ (qC κ) (qC κ)⁻¹ m),
+    (W m : Mat m) * kzHeckeC m c κ h = jimboRep (qC κ) (qC_ne_zero κ) m h * (W m : Mat m)
+
+/-- The tower at `q = e^{2πiκ}`. -/
+noncomputable abbrev towerκ : MarkovTrace ℂ (A (qC κ) (qC_ne_zero κ)) :=
+  tower (qC κ) (qC_ne_zero κ) (hq21_of_notRootOfUnity hκ)
+
+/-- **The level map**: read an element of `H m` back in level `m`, then conjugate into the KZ
+picture (`JimboImageTower.φW` at `q = e^{2πiκ}`). -/
+noncomputable abbrev φ (W : ∀ m : ℕ, (Mat m)ˣ) (m : ℕ) : (towerκ κ hκ).H m →+* Mat m :=
+  φW (qC κ) (qC_ne_zero κ) hκ W m
+
+/-- The trivial shadow: at one fixed `κ` the only ring map sending `q · 1 ↦ 1` lands in `0`. -/
+def εA {X : Type*} [Ring X] : X →+* PUnit where
+  toFun _ := PUnit.unit
+  map_one' := rfl
+  map_mul' _ _ := rfl
+  map_zero' := rfl
+  map_add' _ _ := rfl
+
+/-- **The instance.** The Jimbo image tower at `q = e^{2πiκ}`, with its convention-D quantum
+trace, is a KZ monodromy tower: level `m` acts through the KZ connection on `m + 1` points,
+and `g j` acts as the rescaled local monodromy along the half-turn `γ_j`. -/
+theorem kzInstance {W : ∀ m : ℕ, (Mat m)ˣ} (hW : IsKohno κ c W) :
+    KZMonodromyTowerLevel (towerκ κ hκ) (qU κ) εA (RingHom.id ℂ) κ c (φ κ hκ W)
+      (fun m j => genFund (permRep (R := ℂ) (k := m + 1)) κ c j) where
+  transport m j := genFund_spec (permRep (R := ℂ) (k := m + 1)) κ c j
+  gen m j := by
+    have hg : (genAt (towerκ κ hκ) j : (towerκ κ hκ).H m) =
+        ⟨ψ (qC κ) (qC_ne_zero κ) m (Hecke.σ ℂ (qC κ) (qC κ)⁻¹ m j),
+          (mem_H_iff _ _ m _).2 ⟨_, rfl⟩⟩ :=
+      Subtype.ext (ψ_σ (qC κ) (qC_ne_zero κ) j m j.2).symm
+    have hk := eq_conjHom_of_intertwines (W m)
+      (X := kzHeckeC m c κ (Hecke.σ ℂ (qC κ) (qC κ)⁻¹ m j))
+      (Y := jimbo (qC κ) (qC_ne_zero κ) m (Hecke.σ ℂ (qC κ) (qC κ)⁻¹ m j))
+      (by rw [hW m, jimboRep_eq_jimbo])
+    rw [hg, φ, φW_ψ, ← hk, kzHeckeC_σ, localMonodromy_eq κ c j
+      (genFund_spec (permRep (R := ℂ) (k := m + 1)) κ c j)]
+  scalar m r := φW_algebraMap _ _ hκ W m r
+  χ_q := rfl
+  separating n a b ha hb hab := by
+    obtain ⟨N, hN⟩ := hab
+    exact congrArg Subtype.val
+      (φW_injective _ _ hκ W _ (hN (max N n) (le_max_right _ _) (le_max_left _ _)))
+  shadow_at_one := rfl
+
+end KZ
+
+end QOU.Mass.KZGeom.Instance

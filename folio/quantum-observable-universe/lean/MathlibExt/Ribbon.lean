@@ -58,7 +58,7 @@ braided (right-rigid) category; no `ℝ` appears.
 -- Ref: [leitner2026] docs/coordination/s5-so3-keystone.md
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open CategoryTheory MonoidalCategory BraidedCategory
 
@@ -209,4 +209,4 @@ theorem rightAdjointMate_inv_twist (X : C) :
 
 end RibbonCategory
 
-end QOU.MathlibExt
+end MathlibExt

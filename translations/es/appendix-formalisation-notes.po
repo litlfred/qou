@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
+msgctxt "title"
+msgid "Lean 4 Formalization Architecture and Reusable Community Libraries"
+msgstr "Arquitectura de la formalización en Lean 4 y bibliotecas comunitarias reutilizables"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
+msgctxt "title"
+msgid "Four-tier knowledge-graph DAG, constructivist ring stratification, and kernel trust boundary"
+msgstr "DAG del grafo de conocimiento en cuatro niveles, estratificación constructivista de anillos y frontera de confianza del núcleo"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
+msgctxt "title"
+msgid "Tier-A MathlibExt core upstreaming subgraphs"
+msgstr "Nivel A: subgrafos del núcleo de MathlibExt para su incorporación upstream"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
+msgctxt "title"
+msgid "Clausen and Bloch--Wigner dilogarithm infrastructure"
+msgstr "Infraestructura de dilogaritmos de Clausen y de Bloch--Wigner"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
+msgctxt "title"
+msgid "Bloch-group quotients, pentagon closure, and crystal combinatorics"
+msgstr "Cocientes del grupo de Bloch, clausura pentagonal y combinatoria cristalina"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
+msgctxt "title"
+msgid "Categorical jets, divided-power series, motivic periods, spectral sequences, fibrations, and gerbes"
+msgstr "Chorros categóricos, series de potencias divididas, periodos motívicos, sucesiones espectrales, fibraciones y gerbes"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
+msgctxt "title"
+msgid "Tier-B: Six standalone Lean 4 Reservoir community libraries"
+msgstr "Nivel B: seis bibliotecas comunitarias independientes de Lean 4 en Reservoir"

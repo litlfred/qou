@@ -108,7 +108,7 @@ B_MP_PIN_STR = (
 
 # Empirical c_3 values at the two anchors
 # m_p-pin from qbeta-ck-cache (multiplicative extraction):
-C3_MP_EMPIRICAL_MULT_STR = "-2.06934257711516783787971951725"
+C3_MP_EMPIRICAL_MULT_STR = __import__("qbeta_utils").c3_proton_str(50)
 # m_p-pin from q-beta-operator-valued-N3 (additive extraction):
 C3_MP_EMPIRICAL_ADD_STR = "-2.0624949557289858984321217925460528110066517176653193094651105992"
 # muon-pin — known to be −2.0097 from the truncation-order audit (Part D);

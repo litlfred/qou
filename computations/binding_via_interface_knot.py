@@ -17,7 +17,7 @@ existing canonical generator `atom_braid_word_3A(Z, N, include_inter=
 True/False)` provides exactly the toggle: `True` yields β_K, `False`
 yields T_constit^K (disjoint Hecke product, no interface crossings).
 
-Mass-endomorphism conditions (`prop:mass-endomorphism-tower`)
+Mass-endomorphism conditions (`conj:mass-endomorphism-tower`)
 satisfied by construction for the same-Hecke-algebra subtraction:
 
   - Markov-invariance term-by-term (Li_2^q tower preserves it)
@@ -49,7 +49,7 @@ regularization.  This script:
      divergent pairs with a structural justification.
 
 Ref: prop:unified-curvature-rank-mass-formula
-Ref: prop:mass-endomorphism-tower
+Ref: conj:mass-endomorphism-tower
 Ref: def:ew-interface-knot
 Ref: prop:atomic-mass-gb-nf
 """

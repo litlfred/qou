@@ -1,10 +1,12 @@
-*Let $\mathbf{C} = \mathbf{Rep}(\mathrm{SU}_q(2))$ be the :refterm[rigid monoidal category]{#rigid-monoidal-category}. Let $\tau \colon \mathrm{End}_{\mathbf{C}}(A^{\otimes n}) \to \mathbb{C}_q$ be the canonical Markov trace. Define the categorical structural gap for a :refterm[confined particle]{#confined-particle} $\mathfrak{H}$ as:*
+*Let $\mathbf{C} = \mathbf{Rep}(\mathrm{SU}_q(2))$ be the :refterm[rigid monoidal category]{#rigid-monoidal-category}. Let $\tau \colon \mathrm{End}_{\mathbf{C}}(A^{\otimes n}) \to \mathbb{C}_q$ be the canonical Markov trace. Let $F$ be a function on :refterm[confined particles]{#confined-particle} and $G \colon \mathbb{R}_{\geq 0} \to \mathbb{R}$ a function, both independent of the operator-volume convention, and set*
 
 $$
-  \Delta_{\mathrm{cat}}(\mathfrak{H}) := B_{\mathrm{AME}}(\mathfrak{H}) - m_e \cdot \rho \cdot \bigl|\tau(\beta_{\mathfrak{H}})\bigr|.
+  \Delta_{F,G}(\mathfrak{H}) := F(\mathfrak{H}) - G\bigl(\bigl|\tau(\beta_{\mathfrak{H}})\bigr|\bigr).
 $$
 
-*The value $\Delta_{\mathrm{cat}}(\mathfrak{H})$ depends only on the categorical-trace invariant $\tau(\beta_{\mathfrak{H}})$. It is strictly invariant under any choice of operator-volume convention.*
+*Then $\Delta_{F,G}(\mathfrak{H})$ depends on the convention only through $\tau(\beta_{\mathfrak{H}})$, and it is strictly invariant under any choice of operator-volume convention.*
+
+The categorical structural gap $\Delta_{\mathrm{cat}}(\mathfrak{H}) = B(\mathfrak{H}) - m_e \rho\, |\tau(\beta_{\mathfrak{H}})|$, with $B$ a tabulated binding energy and $m_e$, $\rho$ fixed constants, is the instance $F = B$, $G(t) = m_e \rho\, t$.
 
 The Markov trace $\tau$ is uniquely determined by the categorical axioms up to the choice of parameter $z$. Operator-volume conventions vary only the non-categorical regularizer. Differences in regularizer choices cancel into the identical $\Delta_{\mathrm{cat}}$ value.
 

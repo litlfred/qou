@@ -1156,7 +1156,7 @@
           "in_degree": 0,
           "cone_size": 1,
           "depth": 1,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1706,6 +1706,23 @@
         "severity": "minor",
         "evidence": "'Direct: Im Li_3(zeta_5) via `exact algebraic structures.polylog`' in the verification table, plus the heading '### canonical structural verification at 50 dps' and 'Verified by the canonical formalism' -- three token substitutions in one section, one of which names a library that does not exist.",
         "notes": "proposed (structural, NOT applied): 'exact algebraic structures.polylog' is `mpmath.polylog`; 'the canonical formalism' stood in for the producer script name (unrecoverable -- the file entered git already damaged in 230cdd113); the heading is very likely 'Numerical structural verification at 50 dps'. RIGOR (not a trap). VERIFIED EXACTLY: log(-zeta_5) = -3i*pi/5 with the principal branch; log^3 = +27i*pi^3/125; -log^3/6 - pi^2 log/6 = i*pi^3(-9/250 + 25/250) = 8i*pi^3/125; hence S_3(2pi/5) = 4pi^3/125. Cross-checked against the Fourier closed form sum sin(n*theta)/n^3 = pi^2 theta/6 - pi theta^2/4 + theta^3/12 at theta = 2pi/5, which gives 4pi^3/125 independently. The quoted 50 digits 0.99220085376959424561524208214724464647120923410832 match 4pi^3/125 computed at 70 dps exactly. CITATION: '(Lewin 1991, Eq. 6.10)' is a bare plain-text citation, not a \\cite{} key."
+      },
+      {
+        "field_hash": {
+          "md": "5daf17c3759f",
+          "ts": "4e143638f78c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:29:01.000Z",
+        "reviewed_sha": "522ddb9408ab4cae6972a6d6120c9da228d28acd",
+        "evidence": "The 'exact algebraic structures.polylog', 'canonical structural verification' and 'Verified by the canonical formalism' token substitutions are gone; the proof is the Kummer-reflection computation (rechecked: log(-zeta_5) = -3i pi/5, RHS = 8 i pi^3/125). Added an opening paragraph with the idea."
       }
     ],
     "wall-base-ring-minimal": [

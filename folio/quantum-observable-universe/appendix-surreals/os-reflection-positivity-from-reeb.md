@@ -58,3 +58,5 @@ The status of OS reflection positivity in the QOU framework is equal to the stat
 - Compatibility of the chosen norm with the antipode $S$.
 
 The Euclidean reflection-positivity condition in the QOU model reduces to structural positivity of the antipode-twisted Frobenius pairing. The reflection involved is the antipodal $\mathbb{Z}_2$ subgroup of the Reeb $U(1)$, made visible by the [chart-swap–Reeb identification](#prop:reeb-u1-chart-swap).
+
+In the split of the Reeb step into two named specialisations, this antipodal $\mathbb{Z}_2$ acts on the [thermal circle](#def:reeb-thermal-circle), the circle closed by Wick rotation, and not on the [charge circle](#def:reeb-charge-circle) ([five roles of the Reeb $U(1)$](#rem:reeb-u1-five-roles)).

@@ -642,14 +642,11 @@ noncomputable def coordCLM (i : Fin 3) : E →L[ℝ] ℝ :=
 
 /-- `|p i| ≤ ‖p‖` in Euclidean space. -/
 theorem abs_coord_le_norm (p : E) (i : Fin 3) : |p i| ≤ ‖p‖ := by
-  have := EuclideanSpace.norm_eq p
-  rw [this]
-  have hmem : i ∈ Finset.univ := Finset.mem_univ i
-  have hle : ‖p i‖ ^ 2 ≤ ∑ j, ‖p j‖ ^ 2 :=
-    Finset.single_le_sum (f := fun j => ‖p j‖ ^ 2) (fun j _ => sq_nonneg _) hmem
-  calc |p i| = ‖p i‖ := (Real.norm_eq_abs _).symm
-    _ = Real.sqrt (‖p i‖ ^ 2) := (Real.sqrt_sq (norm_nonneg _)).symm
-    _ ≤ Real.sqrt (∑ j, ‖p j‖ ^ 2) := Real.sqrt_le_sqrt hle
+  have hle : |p i| ^ 2 ≤ ‖p‖ ^ 2 := by
+    rw [EuclideanSpace.norm_sq_eq, ← Real.norm_eq_abs]
+    exact Finset.single_le_sum (f := fun j => ‖p j‖ ^ 2) (fun j _ => sq_nonneg _)
+      (Finset.mem_univ i)
+  nlinarith [abs_nonneg (p i), norm_nonneg p]
 
 /-- Component derivative: `d/dt (γ t) i = (deriv γ t) i`. -/
 theorem deriv_coord {γ : ℝ → E} {t : ℝ} (hγ : DifferentiableAt ℝ γ t) (i : Fin 3) :

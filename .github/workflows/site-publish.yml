@@ -27,10 +27,15 @@
 name: Site publish
 
 on:
-  push:
-    # main only (owner, 2026-11-15): a repository whose default branch is
-    # still `master` renames it to `main` rather than this trigger growing.
-    branches: [main]
+  # Hourly at :13, and only when main moved (owner, 2026-12-04). This replaces
+  # the push trigger: merges landed every minute or so, each queued run
+  # cancelled the one before, and the site went hours without a publish.
+  # NOTE: this differs from the canonical caller on purpose; do not let
+  # `bun run cat site-publish-caller --write` put the push trigger back.
+  # The layer QA refresh in the reusable workflow runs on a push only, so it
+  # is skipped here; compute-qa.yml refreshes QA by hand.
+  schedule:
+    - cron: "13 * * * *"
   workflow_dispatch:
     inputs:
       plan:
@@ -47,7 +52,50 @@ permissions:
   actions: read
 
 jobs:
+  # Hourly, only when main changed (owner, 2026-12-04: "republish main site,
+  # pdf once an hour (if changed)"). A scheduled run stops here when
+  #   - a preview (a run of this workflow on any other branch) is queued or
+  #     running: the reusable workflow's concurrency group keeps one waiting
+  #     run per repository, so a queued main run would cancel the preview
+  #     (PR 11446's preview was lost twice that way). Main waits an hour.
+  #   - main's head equals the head of the last run whose publish job
+  #     actually ran (success or failure). Runs that stopped here do not
+  #     count, so a skipped hour is picked up by the next one.
+  # A dispatch always runs.
+  changed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.c.outputs.run }}
+    steps:
+      - id: c
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WF: site-publish.yml
+        run: |
+          set -euo pipefail
+          say() { echo "run=$1" >> "$GITHUB_OUTPUT"; echo "$2"; }
+          [ "$GITHUB_EVENT_NAME" = schedule ] || { say true "$GITHUB_EVENT_NAME: always runs"; exit 0; }
+          api="repos/$GITHUB_REPOSITORY/actions/workflows/$WF/runs"
+          for st in queued waiting pending requested in_progress; do
+            p=$(gh api "$api?status=$st&per_page=50" \
+              --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID) | select(.head_branch != \"main\")][0] | select(.) | \"\\(.head_branch) (run \\(.id))\"")
+            [ -z "$p" ] || { say false "preview $p is $st: main waits for the next hour so it is not cancelled"; exit 0; }
+          done
+          last=""
+          for id in $(gh api "$api?branch=main&status=completed&per_page=30" \
+              --jq ".workflow_runs[] | select(.id != $GITHUB_RUN_ID) | select(.conclusion == \"success\" or .conclusion == \"failure\") | .id"); do
+            ran=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" \
+              --jq '[.jobs[] | select(.name | test("publish$")) | select(.name | test("qa") | not) | select(.conclusion == "success" or .conclusion == "failure")] | length')
+            if [ "$ran" -gt 0 ]; then last=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" --jq .head_sha); break; fi
+          done
+          [ -n "$last" ] || { say true "no earlier publish found: publishing"; exit 0; }
+          [ "$last" != "$GITHUB_SHA" ] || { say false "main is still ${GITHUB_SHA:0:12}: nothing to republish"; exit 0; }
+          say true "main moved ${last:0:12} -> ${GITHUB_SHA:0:12}"
+
   publish:
-    uses: litlfred/cat-harness-tools/.github/workflows/folio-site-publish.yml@9858a2879fe45dfe99cec32dc8675fb608a238da # index.lock.json
+    needs: changed
+    if: needs.changed.outputs.run == 'true'
+    uses: litlfred/cat-harness-tools/.github/workflows/folio-site-publish.yml@3641e0f0d50c074c921017ab540351c1f36229f0 # index.lock.json
     with:
       plan: ${{ inputs.plan == true }}

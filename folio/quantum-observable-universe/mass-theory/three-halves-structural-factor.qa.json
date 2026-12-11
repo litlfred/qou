@@ -83,6 +83,23 @@
         "reviewed_at": "2026-11-21T08:16:55.839Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: md only: conj label replaced by its title, Lean file/typeclass/tactic and witness-file mentions removed from the prose; the stated identities are unchanged and the Lean is unchanged. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: three-halves-structural-factor.lean identities = md statement; md:59,62 CODATA comparisons noted"
+      },
+      {
+        "field_hash": {
+          "md": "ce3fe838c21c",
+          "ts": "be268614ed18",
+          "lean": "c2d7b82bec4a",
+          "lean_statement": "08197018c87a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-qz-drain-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:43.123Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "notes": "Agree. The five identities are proved over a CommRing with q : R units, by linear_combination against q*q^-1 = 1, exactly as the narrative proof argues (balanced trinomials q^2 + c + q^-2, difference of squares): three_plus_h_sq_eq_bracket3, two_plus_h_sq_times_bracket2_eq_bracket4, three_halves_factor_cross_mul, bracket6_eq_bracket2_bracket3_times_one_plus_h_sq, bracket5_bracket3_cross_mul. The two quotient presentations (field, nonzero denominators) are three_halves_factor_eq_q_brackets (the lean.ref) and bracket5_bracket3_div_bracket6 via div_eq_div_iff, matching the proof's 'over a field ... dividing'. Bracket definitions match [n]_q. No sorry. Note for the author: the statement's 'Role in the framework' prose quotes CODATA percentages; they are not used in the proof."
       }
     ],
     "proof-statement-integrity": [
@@ -2137,6 +2154,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T08:16:55.839Z",
+  "updated_at": "2026-12-07T23:36:43.123Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

@@ -42,6 +42,9 @@ Symbolic q-derivative implementation:
   evaluated at q₀ numerically.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from codata_constants import M_P_MEV_VALIDATION  # noqa: E402 — full-precision m_p per-nucleon scale
@@ -356,7 +359,7 @@ if __name__ == "__main__":
     canon_MeV = r_canon.get("B_MeV", 0)
     print(f"  canonical B = {canon_MeV:+.6f} MeV  ({time.time()-t0:.1f}s)")
 
-    B_AME = 2.22452
+    B_AME = _NI.AME2020_B_H2_MEV
     print(f"\n{'lift':<40}{'B_canon':>10}{'B_tower':>10}"
           f"{'B_total':>10}{'|Δm/m|%':>10}{'ε':>12}")
     for lift_name, V_a_lift, V_f_lift, eps_order in [

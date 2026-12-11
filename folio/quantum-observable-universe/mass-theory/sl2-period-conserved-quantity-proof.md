@@ -26,14 +26,5 @@ $(a_n, a_{n+1}) \mapsto (a_{n+1}, \tau a_{n+1} - a_n)$ is $B$, and
 $\det B = 1$ is precisely the statement that $B$ fixes the area form, of which
 $H_n$ is the associated symmetric invariant.
 
-**Fork reading.** Over $\mathbb{R}$ with $\tau = 2\cosh\theta > 2$ the level set
-$H_n = H_0$ is a hyperbola; an orbit on it has
-$a_{n+1}/a_n \to e^{\theta}$, a constant — geometric growth, bounded ratio. The
-residue-sum period $a_D^{(n)} = \sum_\lambda \dim_q$
-([The Seiberg–Witten period is an algebraic residue sum](#prop:sw-period-residue-sum)) instead has
-$a_{n+1}/a_n \to \infty$ (factorial growth from the square-root branch points of
-the colour cubic), so $H_n \to \infty$ — it lies on no fixed conic and obeys no
-$\det = 1$ recurrence. Hence the depth-$2$ $\tau$ is the $n\le 4$ effective germ,
-and the genuine prolongation kernel is the q-Bessel-class $q$-difference operator
-of [The binding generating function's q-difference equation gives a depth-d recurrence](#prop:binding-genfun-qdifference).
+**Fork reading.** A sequence obeying the recurrence grows at most geometrically: with $v_n = (a_n, a_{n+1})$ one has $v_{n+1} = B v_n$, so $\lVert v_n\rVert \leq \lVert B\rVert^n \lVert v_0\rVert$ and $\limsup_n |a_n|^{1/n} \leq \lVert B\rVert$. Hence a sequence with $\limsup_n |a_n|^{1/n} = \infty$, in particular a factorially growing one, satisfies no recurrence of this form for any fixed $\tau$; and if $\tau = 2\cosh\theta > 2$ and $H_n = H_0$ with $a_n$ eventually of one sign, the ratio $a_{n+1}/a_n$ tends to the root $e^{\theta}$ or $e^{-\theta}$ of $x^2 - \tau x + 1$. The factorial growth of the residue-sum period $a_D^{(n)} = \sum_\lambda \dim_q$ ([The Seiberg–Witten period is an algebraic residue sum](#prop:sw-period-residue-sum)), on which the remaining assertions of the fork consequence rest, is the hypothesis of the fork consequence; under it, the depth-$2$ $\tau$ is only an effective germ for $n \le 4$, and the prolongation kernel is the $q$-difference operator of [The binding generating function's q-difference equation gives a depth-d recurrence](#prop:binding-genfun-qdifference).
 $\qquad\blacksquare$

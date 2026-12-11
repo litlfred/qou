@@ -6,6 +6,9 @@ Physical stability: beta decay converts n↔p at fixed A. So the
 correct optimization is: for each A, find Z_stable(A) from ∂M/∂Z|_A = 0.
 Then invert: for each p, find A such that Z_stable(A) = p.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import math
 import sys
@@ -15,7 +18,7 @@ import _path_bridge  # noqa: F401, E402
 from q_parameter import Q  # noqa: E402
 
 q = Q
-delta_m = 1.293  # MeV, m_n - m_p = S_dd - S_uu
+delta_m = _NI.M_NEUTRON_MINUS_PROTON_MEV_CODATA2022  # MeV, m_n - m_p = S_dd - S_uu
 
 # Bethe-Weizsäcker coefficients (MeV)
 a_V = 15.56

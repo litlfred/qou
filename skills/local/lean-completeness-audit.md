@@ -9,6 +9,8 @@ description: >
   `lean-root-coverage-audit.py`, `dead-lean-pointer-audit.py`, and
   `folio/pipeline/lean-vacuity-axiom-audit.ts`.
 allowed-tools: Read Bash Grep Glob Agent
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Lean Completeness & Subgraph Hygiene Audit (`lean-completeness-audit`)

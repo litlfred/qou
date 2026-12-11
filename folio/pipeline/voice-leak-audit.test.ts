@@ -164,3 +164,34 @@ describe("owner ruling 2026-11-24 (L5 excised Convention C and z_C)", () => {
     expect(CODE_BY_DESIGN.has("appendix-mass-binding-algorithms")).toBe(true);
   });
 });
+
+describe("owner ruling 2026-12-01 (an opening introduction may point ahead)", () => {
+  const { mkdtempSync, mkdirSync, rmSync, writeFileSync } = require("node:fs");
+  const { join, relative } = require("node:path");
+  const { audit } = require("./voice-leak-audit");
+  it("exempts an introduction only when it opens its section", async () => {
+    const tmp = mkdtempSync(join(process.cwd(), "folio/.tmp-intro-test-"));
+    try {
+      mkdirSync(join(tmp, "ch"), { recursive: true });
+      const base = tmp.split("/").pop()!;
+      writeFileSync(join(tmp, `${base}.ts`), `export default { chapters: [{ dir: "ch" }] };\n`);
+      writeFileSync(join(tmp, "ch/ch.ts"),
+        `export default { sections: [{ label: "sec:a", blocks: ["i0", "b1", "i2", "t3"] }] };\n`);
+      writeFileSync(join(tmp, "ch/i0.ts"), `export default { label: "prose:i0", meta: { position: "opening" } };\n`);
+      writeFileSync(join(tmp, "ch/i0.md"), `This section reaches [the theorem](#thm:t3).\n`);
+      writeFileSync(join(tmp, "ch/b1.ts"), `export default { label: "prose:b1" };\n`);
+      writeFileSync(join(tmp, "ch/b1.md"), `Forward [the theorem](#thm:t3).\n`);
+      writeFileSync(join(tmp, "ch/i2.ts"), `export default { label: "prose:i2", meta: { position: "opening" } };\n`);
+      writeFileSync(join(tmp, "ch/i2.md"), `Not first, so still flagged: [the theorem](#thm:t3).\n`);
+      writeFileSync(join(tmp, "ch/t3.ts"), `export default { label: "thm:t3" };\n`);
+      writeFileSync(join(tmp, "ch/t3.md"), `Clean.\n`);
+      const syn = await audit(relative(process.cwd(), tmp), new Set(["L4"]));
+      const flagged = new Set(syn.reports.map((r: any) => r.file.split("/").pop()));
+      expect(flagged.has("i0.md")).toBe(false);
+      expect(flagged.has("b1.md")).toBe(true);
+      expect(flagged.has("i2.md")).toBe(true);
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+});

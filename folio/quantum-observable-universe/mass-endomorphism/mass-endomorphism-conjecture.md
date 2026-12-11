@@ -121,7 +121,7 @@ The single-level (descended) Markov trace contributes less than $0.5\%$ of the t
 
 One tested three single-level approaches for the proton ($uud$) and neutron ($udd$) Borromean braids:
 
-| Method | Proton | Neutron | Ratio $n/p$ | CODATA |
+| Method | Proton | Neutron | Ratio $n/p$ | CODATA \cite{codata2022} |
 |:---|:---:|:---:|:---:|:---:|
 | $\lvert\mathrm{tr}_M(\beta)\rvert$ | $1.165$ | $0.911$ | $0.782$ | $1.001$ |
 | $\Phi_q/\hbar_q^2$ | $-89.8$ | $-125.2$ | $1.395$ | $1.001$ |

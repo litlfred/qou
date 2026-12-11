@@ -28,7 +28,7 @@ namespace QOU.BraidKnot.PartitionReindex
 open DeltaLambdaSignRule SpechtClassification PartitionNatBridge
 
 /-- `Partition n` is a `Fintype`, transported from `Nat.Partition n` along the encoding equiv. -/
-noncomputable instance instFintypePartition (n : ℕ) : Fintype (Partition n) :=
+instance instFintypePartition (n : ℕ) : Fintype (Partition n) :=
   Fintype.ofEquiv (Nat.Partition n) (partitionEquivNatPartition n).symm
 
 /-- `Partition n` has decidable equality (the `parts` list decides it, `Partition.ext'`). -/

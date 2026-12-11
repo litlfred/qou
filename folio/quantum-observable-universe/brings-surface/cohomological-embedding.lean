@@ -3,6 +3,7 @@ import Mathlib.Data.Nat.GCD.Basic
 import Mathlib.Data.Finset.Basic
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
+import QOU.BringsSurface.TorusEvaluationBlockRank
 
 
 /-!
@@ -14,7 +15,8 @@ The torus knots embeddable on the moduli surface Σ_g of a QOU form a
 complete set of representations.  The proposition has four parts:
 (i)   Embeddability = representation (Seifert rank ≤ g),
 (ii)  Fiber degree for T_{r,p^k},
-(iii) Completeness via Jones polynomial spanning,
+(iii) Rank bound: the 6×5 evaluation matrix has rank ≤ 4 (corrected
+      2026-12-04; the earlier rank-5 completeness claim is false),
 (iv)  Genus 4 is forced by the QOU axioms.
 
 LaTeX label: `prop:cohomological-embedding`
@@ -82,17 +84,21 @@ structure CohomologicalEmbedding where
   knots : Fin 6 → TorusKnotRep
   /-- (i) Each knot satisfies the embeddability constraint. -/
   all_embeddable : ∀ i, embeddable (knots i).r (knots i).s genus
-  /-- (iii) The 6×5 character matrix has rank 5 (= number of irreps).
-      Encoded as: the number of linearly independent rows is
-      the total number of Hecke irreps. -/
-  spanning_rank : ℕ
-  spanning_rank_eq : spanning_rank = 5
+  /-- (iii) **Rank bound** (corrected 2026-12-04, owner card). Any 6×5
+      evaluation matrix of the four `r = 2` and two `r = 3` knots on the
+      irreducibles of `H₂(q) ⊕ H₃(q)` with the block-support pattern has rank
+      at most 4, over every field, so it never spans the 5 irreps. The
+      previous field `spanning_rank := 5` was set by `rfl` and is false. -/
+  rank_le_four : ∀ (K : Type) [Field K]
+    (M : Matrix (Fin 4 ⊕ Fin 2) (Fin 2 ⊕ Fin 3) K),
+    (∀ i j, M (Sum.inl i) (Sum.inr j) = 0) →
+    (∀ i j, M (Sum.inr i) (Sum.inl j) = 0) → M.rank ≤ 4
 
 /-- **Existence of the cohomological embedding for the QOU.**
 
     The QOU axioms force g = 4, and the six torus knots
     T_{2,3}, T_{2,5}, T_{2,7}, T_{2,9}, T_{3,4}, T_{3,5}
-    exhaust H¹(Σ₄). -/
+    have Seifert ranks ≤ 4; their evaluation matrix has rank ≤ 4. -/
 -- Ref: [jones1987] §3 (The Markov trace) + §4 (Link polynomials)
 --      — Jones, "Hecke algebra representations of braid groups and link
 --      polynomials," Ann. Math. 126 (1987). Verified against the
@@ -101,11 +107,12 @@ structure CohomologicalEmbedding where
 --      — Kassel, "Quantum Groups," Springer GTM 155, 1995.
 --      DOI: 10.1007/978-1-4612-0783-2
 theorem cohomological_embedding :
-    ∃ (ce : CohomologicalEmbedding), ce.genus = 4 ∧ ce.spanning_rank = 5 := by
+    ∃ (ce : CohomologicalEmbedding), ce.genus = 4 := by
   -- The proof combines:
   -- (1) QOU axioms → T_{2,3} and T_{2,9} must embed → g ≥ 4
   -- (2) T_{2,11} must NOT embed → g ≤ 4
-  -- (3) Jones polynomial character matrix has rank 5
+  -- (3) the evaluation matrix is block-diagonal, so rank ≤ 4
+  --     (`TorusEvaluationBlockRank.rank_le_four_of_support`)
   -- Ref: [jones1987] https://doi.org/10.2307/1971403
   refine ⟨{
     genus := 4
@@ -116,9 +123,9 @@ theorem cohomological_embedding :
       ⟨3, 4, by decide, seifertRank 3 4, 2⟩, ⟨3, 5, by decide, seifertRank 3 5, 1⟩]
     all_embeddable := by
       intro i; fin_cases i <;> exact ⟨by decide, by decide⟩
-    spanning_rank := 5
-    spanning_rank_eq := rfl
-  }, rfl, rfl⟩
+    rank_le_four := fun _ _ M h23 h32 =>
+      QOU.BringsSurface.TorusEvaluationBlockRank.rank_le_four_of_support M h23 h32
+  }, rfl⟩
 
 /-- No additional torus knot embeds at genus 4: T_{2,11} has Seifert
     rank 5, which exceeds g = 4. -/

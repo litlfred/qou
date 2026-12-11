@@ -15,9 +15,9 @@ No empirical number enters any statement.
 -/
 import MathlibExt.H4VertexEnergy
 
-namespace QOU.QBeta.BBorWeightTrace
+namespace BBorWeightTrace
 
-open Matrix QOU.QBeta.H4VertexEnergy
+open Matrix H4VertexEnergy
 
 variable {R : Type*} [Field R]
 
@@ -71,4 +71,4 @@ theorem bbor_diag_split_eq (hH : q ^ 2 = h * q + 1) :
   simp [bBor, ma, ma2, Matrix.mul_apply, Fin.sum_univ_succ]
   linear_combination (3 * h ^ 4) * hH
 
-end QOU.QBeta.BBorWeightTrace
+end BBorWeightTrace

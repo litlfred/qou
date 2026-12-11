@@ -1,0 +1,48 @@
+und die Gruppentheorie. 27
+
+Es erübrigt noch, dass wir U, wie in Aussicht gestellt, durch
+eine Combination von $ und 7 erzeugen. Wir unterwerfen zu dem
+Zwecke etwa den Fundamentalbereich 8?7’S? der Operation T. So
+entsteht ein Fundamentalbereich S’7'8?7, der einem der Fünfecke der
+unteren Hälfte angehört. Aber denselben Bereich 'haben wir bisher
+(wie ein Blick auf die Figur zeigt) 7’S’U genannt. Daher ist:
+
+S$®TS?T= TS?’U.
+‚In dieser Gleichung betrachten wir U als die Unbekannte. Wir lösen
+‚die Gleichung, indem wir auf beiden Seiten linker Hand zunächst mit
+T und dann mit S? multiplieiren, und dabei ”=1, $’—=1 berück-
+sichtigen. Auf solche Weise kommt:
+
+U=$?’TS?’TS?T,
+und dies ist die von uns gewünschte Relation.
+
+$ 13. Erzeugung der anderen Rotationsgruppen.
+
+Was die Erzeugung der anderen Rotationsgruppen angeht, so
+kann dieselbe ohne Weiteres mit denselben Mitteln erfolgen, die wir
+jetzt beim Ikosaeder in Anwendung brachten. Aber bei den ersten
+derselben, den cyclischen und den Dieder-Gruppen, liegt die Sache
+
+noch so einfach, dass wir keiner besonderen Methode bedürfen, und
+“ bei Tetraeder und Oktaeder ziehen wir in der Folge vor, eine Er-
+zeugung zu benutzen, die der früher angegebenen Zerlegung dieser
+Gruppen parallel läuft. Ich stelle die betreffenden Resultate, die leicht
+zu verifieiren sind, hier ohne besondere Ableitung zusammen.
+
+Was zunächst die cyelischen Gruppen angeht, so werden deren
+Operationen selbstverständlich durch die Symbole:
+
+8”, (e=0,1,2,:-, oa —D),
+
+gegeben sein, wo $ die Drehung, durch den Winkel az bedeutet. Wir
+erhalten die Gruppe der Dieders, wenn wir irgend eine Umklappung 7
+um eine der Nebenaxen des Dieders hinzunehmen, und also den Opera-
+tionen 8“ die anderen:
+
+S«T, („=0, 1,2,..,0- n),
+hinzufügen. Insbesondere stellen sich jetzt die Operationen der Vierer-
+gruppe (in Uebereinstimmung mit der soeben gemachten Angabe) durch
+folgendes Schema dar:
+1,8, T, ST.
+Von der Vierergruppe steigen wir nunmehr zur Tetraedergruppe auf, in-
+dem wir irgend eine der zugehörigen Drehungen von der Periode 3, die

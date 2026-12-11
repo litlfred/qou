@@ -10,7 +10,7 @@ non-archimedean misuse, see 2026-06-01-paper-modulus-nonarchimedean-audit).
 
 with E_0 a CALIBRATION-fixed energy scale (not a fit):
     E_0^{(𝔈)}  = m_e / (q_0 (q_0 − 1))      ≈ 4.186 MeV   (substrate scale 𝔈₀)
-    E_0^{(Qβ)} = Q_β(n) = 0.78233341 MeV     (CAL-3 free-neutron β-decay scale)
+    E_0^{(Qβ)} = Q_β(n) = 0.78233356 MeV     (CAL-3 free-neutron β-decay scale)
 
 The premature-collapse scalar uses |Σ_λ y_λ χ^λ| — it COLLAPSES the Wedderburn
 blocks (modulus of the sum) BEFORE the observation, cancelling the per-block

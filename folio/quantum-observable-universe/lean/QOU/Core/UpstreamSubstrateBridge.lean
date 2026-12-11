@@ -47,11 +47,11 @@ namespace QOU.Mathlib.UpstreamSubstrateBridge
 
 universe u
 
-open QOU.Mathlib.SpectralSequence
+open SpectralSequence
 open QOU.Mathlib.HeckeAlgebra
 open QOU.Mathlib.RSKBridge
 open QOU.Mathlib.ArchimedeanRealization
-open QOU.Mathlib.NonAbelianStokes
+open NonAbelianStokes
 
 /-! ### Bridge 1: a collapsing spectral sequence exists — NOT the GB one
 
@@ -289,9 +289,9 @@ theorem markov_axiom_recursion_discharged_low_n (q z : ℝ) :
     Coxeter generators). -/
 theorem simple_transposition_self_inverse {n : ℕ} (i : Fin n)
     (h : i.val + 1 < n) :
-    (QOU.Mathlib.PermutationEnumeration.simpleTransposition i h)
-      * (QOU.Mathlib.PermutationEnumeration.simpleTransposition i h) = 1 :=
-  QOU.Mathlib.PermutationEnumeration.simpleTransposition_sq i h
+    (PermutationEnumeration.simpleTransposition i h)
+      * (PermutationEnumeration.simpleTransposition i h) = 1 :=
+  PermutationEnumeration.simpleTransposition_sq i h
 
 /-! ### Final aggregate: complete upstream discharge
 

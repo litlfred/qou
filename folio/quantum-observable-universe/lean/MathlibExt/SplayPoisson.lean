@@ -44,7 +44,7 @@ coproduct is `CoproductDescent.lean`, and the formal group law given a PBW basis
 yet done.
 -/
 
-namespace QOU.FormalGroups
+namespace FormalGroups
 
 open LinearAlgebra
 
@@ -237,4 +237,4 @@ noncomputable def commutatorIntegrationEquiv :
 
 end Integration
 
-end QOU.FormalGroups
+end FormalGroups

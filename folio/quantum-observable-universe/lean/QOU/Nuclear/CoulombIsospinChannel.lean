@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fintype.Prod
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -57,7 +57,9 @@ namespace QOU.Nuclear.CoulombIsospinChannel
 
 open Finset
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+local notation "inv" => Ring.inverse
 
 section PairSum
 
@@ -98,18 +100,20 @@ theorem quark_pairSum_split (s : Finset β) (x : β × Fin 3 → K) :
   ring
 
 /-- Internal pair sum of a `uud` block with charges `2/3, 2/3, −1/3`: zero. -/
-theorem proton_internal [CharZero K] :
-    pairSum (univ : Finset (Fin 3)) (![2/3, 2/3, -1/3] : Fin 3 → K) = 0 := by
+theorem proton_internal (h3 : IsUnit (3 : K)) :
+    pairSum (univ : Finset (Fin 3)) (![2 * inv 3, 2 * inv 3, -inv 3] : Fin 3 → K) = 0 := by
   rw [pairSum_eq]
   simp [Fin.sum_univ_three]
-  norm_num
+  have e3 := Ring.mul_inverse_cancel _ h3
+  · ring
 
 /-- Internal (ordered) pair sum of a `udd` block with charges `2/3, −1/3, −1/3`: `−2/3`. -/
-theorem neutron_internal [CharZero K] :
-    pairSum (univ : Finset (Fin 3)) (![2/3, -1/3, -1/3] : Fin 3 → K) = -2/3 := by
+theorem neutron_internal (h3 : IsUnit (3 : K)) :
+    pairSum (univ : Finset (Fin 3)) (![2 * inv 3, -inv 3, -inv 3] : Fin 3 → K) = -2 * inv 3 := by
   rw [pairSum_eq]
   simp [Fin.sum_univ_three]
-  norm_num
+  have e3 := Ring.mul_inverse_cancel _ h3
+  · linear_combination (-2*Ring.inverse 3) * e3
 
 end QuarkLevel
 
@@ -123,54 +127,94 @@ theorem imme_mirror_diff (a b c Tz : K) : imme a b c Tz - imme a b c (-Tz) = 2 *
   unfold imme; ring
 
 /-- Isoscalar EM charge coefficient `a = A(A − 2)/8`. -/
-def emA (A : K) : K := A * (A - 2) / 8
+noncomputable def emA (A : K) : K := A * (A - 2) * inv 8
 /-- Isovector EM charge coefficient `b = (A − 1)/2`. -/
-def emB (A : K) : K := (A - 1) / 2
+noncomputable def emB (A : K) : K := (A - 1) * inv 2
 /-- Isotensor EM charge coefficient `c = 1/2`. -/
-def emC : K := 1 / 2
+noncomputable def emC : K := inv 2
 
 /-- **The EM charge structure is IMME, with derived coefficients.**
 `Z(Z − 1)/2 = A(A − 2)/8 + (A − 1)/2 · T_z + 1/2 · T_z²` for `A = Z + N`, `T_z = (Z − N)/2`. -/
-theorem chargePairs_imme [CharZero K] (Z N A Tz : K) (hA : A = Z + N) (hT : Tz = (Z - N) / 2) :
-    Z * (Z - 1) / 2 = imme (emA A) (emB A) emC Tz := by
+theorem chargePairs_imme (h2 : IsUnit (2 : K)) (Z N A Tz : K) (hA : A = Z + N)
+    (hT : Tz = (Z - N) * inv 2) :
+    Z * (Z - 1) * inv 2 = imme (emA A) (emB A) emC Tz := by
   subst hA hT
   unfold imme emA emB emC
-  field_simp
-  ring
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have e8 := Ring.mul_inverse_cancel _ (show IsUnit (8 : K) by
+    simpa [show (8 : K) = 2 ^ 3 by norm_num] using h2.pow 3)
+  · linear_combination (-32*Z^2*Ring.inverse 2^5*Ring.inverse 8
+      + 4*Z^2*Ring.inverse 2^5 - 48*Z^2*Ring.inverse 2^4*Ring.inverse 8 + 6*Z^2*Ring.inverse 2^4
+      + 8*Z^2*Ring.inverse 2^3*Ring.inverse 8 - Z^2*Ring.inverse 2^3
+      + 4*Z^2*Ring.inverse 2^2*Ring.inverse 8 - Z^2*Ring.inverse 2^2
+      + 2*Z^2*Ring.inverse 2*Ring.inverse 8 - Z^2*Ring.inverse 2 + Z^2*Ring.inverse 8
+      + 64*Z*N*Ring.inverse 2^5*Ring.inverse 8 - 8*Z*N*Ring.inverse 2^5
+      + 32*Z*N*Ring.inverse 2^4*Ring.inverse 8 - 4*Z*N*Ring.inverse 2^4
+      + 16*Z*N*Ring.inverse 2^3*Ring.inverse 8 - 2*Z*N*Ring.inverse 2^3
+      + 8*Z*N*Ring.inverse 2^2*Ring.inverse 8 + 4*Z*N*Ring.inverse 2*Ring.inverse 8
+      + 2*Z*N*Ring.inverse 8
+      + 32*Z*Ring.inverse 2^4*Ring.inverse 8 - 4*Z*Ring.inverse 2^4
+      - 16*Z*Ring.inverse 2^3*Ring.inverse 8
+      + 2*Z*Ring.inverse 2^3 - 8*Z*Ring.inverse 2^2*Ring.inverse 8
+      + Z*Ring.inverse 2^2 - 4*Z*Ring.inverse 2*Ring.inverse 8
+      + Z*Ring.inverse 2 - 2*Z*Ring.inverse 8 - 32*N^2*Ring.inverse 2^5*Ring.inverse 8
+      + 4*N^2*Ring.inverse 2^5 + 16*N^2*Ring.inverse 2^4*Ring.inverse 8 - 2*N^2*Ring.inverse 2^4
+      + 8*N^2*Ring.inverse 2^3*Ring.inverse 8 - N^2*Ring.inverse 2^3
+      + 4*N^2*Ring.inverse 2^2*Ring.inverse 8 - N^2*Ring.inverse 2^2
+      + 2*N^2*Ring.inverse 2*Ring.inverse 8
+      + N^2*Ring.inverse 8 - 32*N*Ring.inverse 2^4*Ring.inverse 8
+      + 4*N*Ring.inverse 2^4 - 16*N*Ring.inverse 2^3*Ring.inverse 8
+      + 2*N*Ring.inverse 2^3 - 8*N*Ring.inverse 2^2*Ring.inverse 8
+      + N*Ring.inverse 2^2 - 4*N*Ring.inverse 2*Ring.inverse 8 - 2*N*Ring.inverse 8) * e2
+      + (8*Ring.inverse 2^4*(Z^2*Ring.inverse 2^2
+      + Z^2*Ring.inverse 2 - Z^2 - 2*Z*N*Ring.inverse 2^2 - Z*Ring.inverse 2 + Z
+      + N^2*Ring.inverse 2^2 - N^2*Ring.inverse 2 + N*Ring.inverse 2)) * e8
 
 /-- `b = (A − 1)·c`. -/
 theorem emB_eq (A : K) : emB A = (A - 1) * emC := by
   unfold emB emC; ring
 
 /-- `a = A(A − 2)/4 · c`. -/
-theorem emA_eq [CharZero K] (A : K) : emA A = A * (A - 2) / 4 * emC := by
-  unfold emA emC; field_simp; ring
+theorem emA_eq (h2 : IsUnit (2 : K)) (A : K) : emA A = A * (A - 2) * inv 4 * emC := by
+  unfold emA emC
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have e4 := Ring.mul_inverse_cancel _ (show IsUnit (4 : K) by
+    simpa [show (4 : K) = 2 ^ 2 by norm_num] using h2.pow 2)
+  have e8 := Ring.mul_inverse_cancel _ (show IsUnit (8 : K) by
+    simpa [show (8 : K) = 2 ^ 3 by norm_num] using h2.pow 3)
+  · linear_combination (-A*(A - 2)*(8*Ring.inverse 2*Ring.inverse 4*Ring.inverse 8
+      - Ring.inverse 2*Ring.inverse 4 + Ring.inverse 8)) * e2
+      + (-2*A*Ring.inverse 2*(A - 2)*(8*Ring.inverse 2*Ring.inverse 4*Ring.inverse 8
+      - Ring.inverse 2*Ring.inverse 4 + Ring.inverse 8)) * e4
+      + (8*A*Ring.inverse 2^2*Ring.inverse 4^2*(A - 2)) * e8
 
 /-- The EM channel with one pair weight `ε`: `ε·Z(Z − 1)/2`. -/
-def emEnergy (ε Z : K) : K := ε * (Z * (Z - 1) / 2)
+noncomputable def emEnergy (ε Z : K) : K := ε * (Z * (Z - 1) * inv 2)
 
 /-- **One EM scale sizes all three entries.** -/
-theorem emEnergy_imme [CharZero K] (ε Z N A Tz : K) (hA : A = Z + N) (hT : Tz = (Z - N) / 2) :
+theorem emEnergy_imme (h2 : IsUnit (2 : K)) (ε Z N A Tz : K) (hA : A = Z + N)
+    (hT : Tz = (Z - N) * inv 2) :
     emEnergy ε Z = imme (ε * emA A) (ε * emB A) (ε * emC) Tz := by
-  rw [emEnergy, chargePairs_imme Z N A Tz hA hT]
+  rw [emEnergy, chargePairs_imme h2 Z N A Tz hA hT]
   unfold imme
   ring
 
 /-- **Mirror split.** `E(T_z) − E(−T_z) = ε·(A − 1)·T_z`. -/
-theorem emEnergy_mirror [CharZero K] (ε A Tz : K) :
+theorem emEnergy_mirror (h2 : IsUnit (2 : K)) (ε A Tz : K) :
     imme (ε * emA A) (ε * emB A) (ε * emC) Tz - imme (ε * emA A) (ε * emB A) (ε * emC) (-Tz)
       = ε * (A - 1) * Tz := by
   rw [imme_mirror_diff]
   unfold emB
-  field_simp
+  have e2 := Ring.mul_inverse_cancel _ h2
+  · linear_combination (ε*Tz*(A - 1)) * e2
 
 /-- At `A = 3` (³H/³He), the mirror split is exactly one pair weight `ε`. -/
-theorem emEnergy_mirror_A3 [CharZero K] (ε : K) :
-    imme (ε * emA 3) (ε * emB 3) (ε * emC) (1 / 2)
-      - imme (ε * emA 3) (ε * emB 3) (ε * emC) (-(1 / 2)) = ε := by
-  rw [emEnergy_mirror]
-  field_simp
-  ring
+theorem emEnergy_mirror_A3 (h2 : IsUnit (2 : K)) (ε : K) :
+    imme (ε * emA 3) (ε * emB 3) (ε * emC) (inv 2)
+      - imme (ε * emA 3) (ε * emB 3) (ε * emC) (-(inv 2)) = ε := by
+  rw [emEnergy_mirror h2]
+  have e2 := Ring.mul_inverse_cancel _ h2
+  · linear_combination (ε) * e2
 
 end IMME
 
@@ -180,7 +224,8 @@ section RankSplit
 `a + b T_z + c T_z² = (a + c·T(T+1)/3) + b·T_z + c·(T_z² − T(T+1)/3)`:
 rank 0, rank 1, rank 2. -/
 theorem imme_rank_split (a b c T Tz : K) :
-    imme a b c Tz = (a + c * (T * (T + 1)) / 3) + b * Tz + c * (Tz ^ 2 - T * (T + 1) / 3) := by
+    imme a b c Tz =
+      (a + c * (T * (T + 1)) * inv 3) + b * Tz + c * (Tz ^ 2 - T * (T + 1) * inv 3) := by
   unfold imme
   ring
 
@@ -202,34 +247,50 @@ theorem six_mul_sum_range_sq (n : ℕ) :
     ring
 
 /-- **The rank-1 piece averages to zero over a multiplet.** `T = d/2`, `T_z = k − d/2`. -/
-theorem rank_one_multiplet_sum [CharZero K] (d : ℕ) :
-    ∑ k ∈ range (d + 1), ((k : K) - d / 2) = 0 := by
+theorem rank_one_multiplet_sum (h2 : IsUnit (2 : K)) (d : ℕ) :
+    ∑ k ∈ range (d + 1), ((k : K) - d * inv 2) = 0 := by
   have h1 := two_mul_sum_range (K := K) (d + 1)
   rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul]
   push_cast at h1 ⊢
-  linear_combination h1 / 2
+  have e2 := Ring.mul_inverse_cancel _ h2
+  generalize ∑ x ∈ range (d + 1), (x : K) = S at h1 ⊢
+  · linear_combination (-S) * e2 + (Ring.inverse 2) * h1
 
 /-- **The rank-2 piece averages to zero over a multiplet.** `T = d/2`, `T_z = k − d/2`:
 `Σ_k ((k − d/2)² − T(T+1)/3) = 0`. -/
-theorem rank_two_multiplet_sum [CharZero K] (d : ℕ) :
+theorem rank_two_multiplet_sum (h2 : IsUnit (2 : K)) (h3 : IsUnit (3 : K)) (d : ℕ) :
     ∑ k ∈ range (d + 1),
-      (((k : K) - d / 2) ^ 2 - ((d : K) / 2) * ((d : K) / 2 + 1) / 3) = 0 := by
+      (((k : K) - d * inv 2) ^ 2 - ((d : K) * inv 2) * ((d : K) * inv 2 + 1) * inv 3) = 0 := by
   have h1 := two_mul_sum_range (K := K) (d + 1)
   have hsq := six_mul_sum_range_sq (K := K) (d + 1)
   have e : ∀ k ∈ range (d + 1),
-      (((k : K) - d / 2) ^ 2 - ((d : K) / 2) * ((d : K) / 2 + 1) / 3)
-        = (k : K) ^ 2 - d * (k : K) + (((d : K) / 2) ^ 2 - ((d : K) / 2) * ((d : K) / 2 + 1) / 3) := by
+      (((k : K) - d * inv 2) ^ 2 - ((d : K) * inv 2) * ((d : K) * inv 2 + 1) * inv 3)
+        = (k : K) ^ 2 - ((d : K) * (2 * inv 2)) * (k : K) +
+          (((d : K) * inv 2) ^ 2 - ((d : K) * inv 2) * ((d : K) * inv 2 + 1) * inv 3) := by
     intro k _; ring
   rw [Finset.sum_congr rfl e, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
     Finset.sum_const, Finset.card_range, nsmul_eq_mul]
   push_cast at h1 hsq ⊢
-  linear_combination hsq / 6 - (d : K) * h1 / 2
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have e3 := Ring.mul_inverse_cancel _ h3
+  generalize ∑ x ∈ range (d + 1), (x : K) = S at h1 hsq ⊢
+  generalize ∑ x ∈ range (d + 1), (x : K) ^ 2 = S2 at h1 hsq ⊢
+  · linear_combination (6*d^3*Ring.inverse 2^3*Ring.inverse 3 - 2*d^3*Ring.inverse 2^3
+      + 3*d^3*Ring.inverse 2^2*Ring.inverse 3 - d^3*Ring.inverse 2^2
+      + 6*d^2*Ring.inverse 2^3*Ring.inverse 3 - 2*d^2*Ring.inverse 2^3
+      + 3*d^2*Ring.inverse 2^2*Ring.inverse 3 - d^2*Ring.inverse 2^2
+      + d^2*Ring.inverse 2*Ring.inverse 3 - 12*d*S*Ring.inverse 2^2*Ring.inverse 3
+      + 4*d*S*Ring.inverse 2^2 + 2*d*S*Ring.inverse 2
+      + d*Ring.inverse 2*Ring.inverse 3 - 2*S2*Ring.inverse 2 - S2) * e2
+      + (-4*Ring.inverse 2^2*(d^3*Ring.inverse 2^2 + d^2*Ring.inverse 2^2 - 2*d*S*Ring.inverse 2
+      + S2)) * e3 + (-6*d*Ring.inverse 2^2*Ring.inverse 3) * h1
+      + (2*Ring.inverse 2^2*Ring.inverse 3) * hsq
 
 /-- **Multiplet-average EM entry.** With one pair weight `ε`, the rank-0 EM entry of the block
 `T` is `ε·(A(A − 2)/8 + (1/2)·T(T + 1)/3)`, i.e. `ε·(a + c·T(T+1)/3)`. -/
 theorem em_rank_zero (ε A T : K) :
-    ε * emA A + ε * emC * (T * (T + 1)) / 3
-      = ε * (A * (A - 2) / 8 + 1 / 2 * (T * (T + 1)) / 3) := by
+    ε * emA A + ε * emC * (T * (T + 1)) * inv 3
+      = ε * (A * (A - 2) * inv 8 + inv 2 * (T * (T + 1)) * inv 3) := by
   unfold emA emC
   ring
 

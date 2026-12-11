@@ -1,0 +1,21 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "connes-consani-moscovici2023",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/2310.18423v2.pdf",
+  "sha256": "8bc197642ee9ca4f2393b6cbfd3db292be6a315ce76ad61bfb845d9fedb47f2e"
+ },
+ "provenance": {
+  "title": "Zeta zeros and prolate wave operators: semilocal adelic operators",
+  "authors": "Alain Connes; Caterina Consani; Henri Moscovici",
+  "year": 2023
+ },
+ "disposition": "result index only: short statements of results QOU formalises or cites, with Lean links; no source text",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

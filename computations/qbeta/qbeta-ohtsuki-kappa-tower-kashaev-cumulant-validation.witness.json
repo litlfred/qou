@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-07-18T09:48:06.559643+00:00",
-  "commitSha": "fa5e8b7bcc1245e3ad9adef3429c4cd30d683fec",
+  "computedAt": "2026-12-06T04:46:29.340606+00:00",
+  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
   "assertions": [
     {
       "name": "ohtsuki_kappa_tower_validated_as_kashaev_cumulants",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 3,
   "computation": "qbeta-ohtsuki-kappa-tower-kashaev-cumulant-validation",
   "scriptFile": "qbeta_ohtsuki_kappa_tower_kashaev_cumulant_validation.py",
   "scriptHash": "0a2e23d0a01b",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,9 +26,18 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/qbeta_ohtsuki_kappa_tower_kashaev_cumulant_validation.py"
+    ],
+    "reproduce": "python3 -u computations/qbeta/qbeta_ohtsuki_kappa_tower_kashaev_cumulant_validation.py"
   },
   "description": "First-principles validation of the corpus Ohtsuki κ-tower (κ₁=(11/108)√3π, κ₂=(2/27)π², κ₃=(1081/21870)√3π³, κ₄=(98/729)π⁴, derived #3628) from the raw Kashaev sum ⟨4₁⟩_N=Σ|(q)_k|². The κ_n are the CUMULANTS (complex-volume 𝔙_b=log Z coeffs): fitting log(⟨4₁⟩_N/[3^-1/4 N^3/2 e^{N Vol/2π}]) = Σ b_n(2π/N)^n by Vandermonde solve (260 dps, N≤51200, stable across fit order M=5..8) gives (2π)^n b_n = κ_n to rel 1e-23 (κ₁), 1e-18 (κ₂), 1e-14 (κ₃), 1e-11 (κ₄). Pins the moment-vs-cumulant (Z vs log Z) convention: the MOMENT a₂=b₂+b₁²/2 gives (2π)²a₂≈0.885 ≠ κ₂=0.731 (21% off) — a category error; only the cumulant b₂ reproduces κ₂. No fit (Vandermonde on exact Kashaev data); no c_k wired; L2 2/7. Independently validates #3628's tower (grounds the #3692 Borel resummation and the #3805/#3872 A_ω target).",
   "data": {

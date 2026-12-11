@@ -1,0 +1,42 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "antusch-drees-kersten-lindner-ratz2001",
+  "type": "article-journal",
+  "title": "Neutrino mass operator renormalization revisited",
+  "author": [
+    {
+      "family": "Antusch",
+      "given": "Stefan"
+    },
+    {
+      "family": "Drees",
+      "given": "Manuel"
+    },
+    {
+      "family": "Kersten",
+      "given": "Jörn"
+    },
+    {
+      "family": "Lindner",
+      "given": "Manfred"
+    },
+    {
+      "family": "Ratz",
+      "given": "Michael"
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "issued": {
+    "date-parts": [
+      [
+        2001,
+        11
+      ]
+    ]
+  },
+  "volume": "519",
+  "issue": "3-4",
+  "page": "238-242",
+  "DOI": "10.1016/S0370-2693(01)01127-3",
+  "URL": "https://doi.org/10.1016/S0370-2693(01)01127-3"
+}

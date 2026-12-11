@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "conway-sloane1991",
+  "library": {
+    "docId": "conway-sloane1991",
+    "dir": "library/conway-sloane1991",
+    "pdf": "library/conway-sloane1991/conway-sloane1991.pdf",
+    "stage": "candidates",
+    "pages": 19
+  },
+  "type": "chapter",
+  "title": "The cell structures of certain lattices",
+  "author": [
+    {
+      "family": "Conway",
+      "given": "John H."
+    },
+    {
+      "family": "Sloane",
+      "given": "N. J. A."
+    }
+  ],
+  "container-title": "Miscellanea Mathematica",
+  "publisher": "Springer",
+  "publisher-place": "Berlin",
+  "issued": {
+    "date-parts": [
+      [
+        1991
+      ]
+    ]
+  },
+  "note": "Identified from the first page of an image-only scan (two book pages per sheet); no text layer and no OCR backend here, so no sections or claims were extracted. Pages and editors not verified. Not in the M_tower bibliography (new; section F: Voronoi/Delaunay cells of A_n, D_n, E_n). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/structure.pdf); PDF stays in qou-private."
+}

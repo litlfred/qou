@@ -31,4 +31,4 @@ $$
   \approx 0.0179 \;\text{MeV}.
 $$
 
-The experimental value is $Q_{\mathrm{exp}} = 0.0186$ MeV. The error is $-3.64\%$. The computation uses exactly three CODATA inputs to fix $q_0$, with zero additional fitting.
+The experimental value is $Q_{\mathrm{exp}} = 0.0186$ MeV. The error is $-3.64\%$. The computation uses exactly three CODATA \cite{codata2022} inputs to fix $q_0$, with zero additional fitting.

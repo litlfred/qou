@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prf-categorical-q-ext-deriv-exists",
@@ -15,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of existence of the categorical $q$-exterior derivative",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-q-ext-deriv-exists"
+    "papers/quantum-observable-universe/blocks/prop-categorical-q-ext-deriv-exists",
+    "papers/quantum-observable-universe/blocks/def-categorical-reeb"
   ],
   "text": "categorical-q-ext-deriv-exists-proof.md",
   "provenance": "authored"

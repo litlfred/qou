@@ -1,0 +1,52 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Dynamics, Information, Emergence"
+msgstr "الديناميكا والمعلومات والانبثاق"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Fluid Dynamics of the Brane"
+msgstr "ديناميكا موائع الغشاء"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "$q$-deformed hydrodynamics"
+msgstr "الديناميكا المائية المشوَّهة $q$"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Vortex spectrum and helicity"
+msgstr "طيف الدوامات والحلزونية"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Turbulence and acoustics"
+msgstr "الاضطراب والصوتيات"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Global regularity for $q > 1$"
+msgstr "الانتظام الشامل من أجل $q > 1$"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "NS obstruction: statement and observability"
+msgstr "عائق NS: النص وقابلية الرصد"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "NS obstruction tower, specialisations, and observable MTC"
+msgstr "برج عوائق NS، والتخصيصات، وMTC القابلة للرصد"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Approaches and open problems"
+msgstr "المقاربات والمسائل المفتوحة"

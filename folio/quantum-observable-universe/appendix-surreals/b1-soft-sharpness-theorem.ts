@@ -1,7 +1,9 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
+export default conjecture({
   authorNotes: [
+    { kind: "status", date: "2026-12-08", body: "Demoted from prop: to conj: (owner card 2026-12-08, 'Fix all 16 in one math PR'). The rank bound is Borel's theorem and $D(z) \\neq 0$ for non-real $z$ is classical; the identification of the depth-2 component of $\\tau_{\\mathrm{arch}}(\\mathrm{Li}_2^q(z_K))$ with a regulator value rests on conj:depth-2-identification-bloch-suslin. The Lean ref combines two fields of the uninstantiated class B1SoftSharpnessContext and is kept as the conjecture's formal shadow. Tracking: qou-sdbm." },
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration b1_soft_sharpness proves only depth_Mikusinski ≤ depth_Goncharov, obtained from a Borel-regulator non-vanishing that is a hypothesis field of B1SoftSharpnessContext; the non-vanishing of τ_arch(Li_n^q(z_K)) modulo P_{n−1} for every n ≥ 2 is not formalised." },
     {
       kind: "note",
       date: "2026-08-08",
@@ -16,14 +18,16 @@ export default proposition({
         "generalise it to.",
     },
   ],
-  label: "prop:b1-soft-sharpness-theorem",
+  label: "conj:b1-soft-sharpness-theorem",
+  renamedFrom: ["prop:b1-soft-sharpness-theorem"],
+  tracking: ["qou-sdbm"],
   title:
-    "Soft sharpness of the depth correspondence is theorem-level — via Borel + polylog non-vanishing",
+    "Non-vanishing of the depth-2 Borel regulator for non-real shape parameters",
   lean: {
     ref: "qou:QOU.AppendixSurreals.B1SoftSharpnessTheorem.b1_soft_sharpness",
     validation: "not_checked",
   },
-  uses: ["prop:depth-2-identification-bloch-suslin"],
+  uses: ["conj:depth-2-identification-bloch-suslin"],
   cites: ["bloch2000", "suslin1991"],
   tags: [
     "soft-sharpness",
@@ -32,6 +36,5 @@ export default proposition({
     "lewin-theorem",
     "keystone-discharge",
     "graded-mikusinski",
-    "theorem-level",
   ],
 });

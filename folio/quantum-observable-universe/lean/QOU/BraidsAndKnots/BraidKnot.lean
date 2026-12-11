@@ -138,13 +138,13 @@ import BraidKnotOctonion.BringWPlaneMonodromy
 import BraidKnotOctonion.BringWPlaneMonodromyTower
 import BraidKnotOctonion.CyclotomicLValueDecomposition
 import BraidKnotOctonion.CyclotomicTrilogImaginary
+import QOU.Transcendental.BraidKnotOctonion.CyclotomicTrilogImaginaryReal
 import BraidKnotOctonion.CyclotomicCl3OrbitSum
 import BraidKnotOctonion.CyclotomicDepth3DimensionSynthesis
 import BraidKnotOctonion.JonquiereCyclotomicTateRationality
 import BraidKnotOctonion.CyclotomicOrbitSumAllDepths
 import BraidKnotOctonion.CyclotomicDimensionSynthesisAllDepths
 import QOU.BraidsAndKnots.QHeckeSeminormalCharacterClosure
-import QOU.Transcendental.BraidKnotOctonion.BringTrilogImaginaryTateRational
 import BraidKnotOctonion.Cl3Zeta5OrbitSum
 import BraidKnotOctonion.BringTrilogDepth3Witness
 import BraidKnotOctonion.Cl3Zeta5GeometricRealization
@@ -154,7 +154,6 @@ import BraidKnotOctonion.KeystonePerronFrobeniusGroundState
 import BraidKnotOctonion.KeystonePFTwoBlockWitness
 import BraidKnotOctonion.KeystonePFGroundStateIsingInstance
 import BraidKnotOctonion.KeystoneValueMapSynthesis
-import QOU.BraidsAndKnots.Cl3Zeta5PslqIndependence
 import QOU.BraidsAndKnots.KnotIndexedConvolutionGrid
 import QOU.BraidsAndKnots.ConfinedParticle
 import QOU.BraidsAndKnots.ConfinementCategory
@@ -188,6 +187,7 @@ import BraidKnotOctonion.AJFigureEight
 import BraidKnotOctonion.AJFigureEightCertificate
 import BraidKnotOctonion.AJFigureEightTelescope
 import BraidKnotOctonion.AJFigureEightAnnihilation
+import BraidKnotOctonion.AJFiveTwoAnnihilation
 import BraidKnotOctonion.AJTrefoil
 import BraidKnotOctonion.AJTrefoilAnnihilation
 import QOU.BraidsAndKnots.DeuteronWitness
@@ -209,8 +209,6 @@ import QOU.BraidsAndKnots.PeriodicTableUniqueness
 import QOU.BraidsAndKnots.AllKnownIsotopesUniqueness
 import QOU.BraidsAndKnots.PerNucleusMassDerivation
 import TwistedFrobeniusHopf.frobenius_antipode_unifies
-import QOU.BraidsAndKnots.CommutativeCrossingEnergy
-import BraidKnotOctonion.nonabelian_stokes_surface_boundary_stokes
 -- Sibling-import cluster wire-in (2026-06-01): content-tree extracts
 -- migrated into the Lake build (see
 -- docs/audits/2026-06-01-sibling-import-cluster-wire-in-plan.md).
