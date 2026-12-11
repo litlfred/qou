@@ -396,7 +396,14 @@ theorem figureEightOp_eigenvalue_outside {q b : ℝ} (hq : 0 < q) (hb : BindingS
     rw [hn, Complex.normSq_apply] at this
     linarith
   rw [hy] at hn2 hre
-  nlinarith [sq_nonneg (t * lam.re - 2)]
+  -- `re² = 1` and `re² − t·re + 1 = 0` give `t·re = 2`, so `t² = (t·re)² = 4`, against `t > 2`.
+  have h1 : lam.re * lam.re = 1 := by nlinarith [hn2]
+  have h2 : t * lam.re = 2 := by linarith [hre, h1]
+  have h3 : t * t = 4 := by
+    have : (t * lam.re) * (t * lam.re) = t * t * (lam.re * lam.re) := by ring
+    rw [h2, h1] at this
+    linarith
+  nlinarith [h3, ht]
 
 /-- **The figure-eight Reeb rotation, all three regimes.** For real `q > 0` and the
 seminormal `M_{4₁} = (σ₁σ₂⁻¹)²` on `V_(2,1)`, every eigenvalue `λ`:
