@@ -66,6 +66,8 @@ export default chapter({
             "bloch-group-quotient-construction",
             "bloch-group-quotient-construction-proof",
             "bloch-group-quotient-construction-table-data",
+            "li11-depth-reduction",
+            "li11-depth-reduction-proof",
             "type-b-folded-crystal-combinatorics-table-data",
             "mathlib-ext-jets-periods-homotopy-gerbes",
           ],

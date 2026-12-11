@@ -12,7 +12,7 @@
   ],
   "label": "thm:post-landing-sm-class-discharges",
   "kind": "theorem",
-  "title": "Pre-fibre Standard Model hypothesis reductions: rank-two Koide equipartition, reduced-Burau hook and Wigner SU(4) Casimir bridges, baryon-number modulo three proton stability, Type-B boundary counterterm signs, and generic-parameter exclusions",
+  "title": "Pre-fibre Standard Model hypothesis reductions: rank-two Koide equipartition, reduced-Burau hook and Wigner SU(4) Casimir bridges, baryon-number modulo three proton stability, hook boundary counterterm signs, and generic-parameter exclusions",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/def-aether-parameter",

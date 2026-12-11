@@ -35,8 +35,23 @@
         "reviewed_at": "2026-12-07T23:36:09.165Z",
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "notes": "Exposition: ok. lepton_linkSums (l.39-40: 2,2,4), proton_higgs_linkSum (l.42: 0,0), mirror_negates_linkSum (l.54-56) match items 1-3; linkSum is the real inter-component sign sum (Observations/RingMassLinkingThreeStrand.lean:212). charge_not_function_of_linkSum (l.46-47) `¬ ∃ f : ℤ → ℤ, f (linkSum proton) = 1 ∧ f (linkSum higgs41) = 0` uses literal charges 1 and 0, not a corpus charge definition; lepton charges −1 are not in Lean at all. This is honestly scoped by md:31 'The charges are part of the particle assignment, not computed from the words'. Once linkSums are equal the non-function claim is immediate; "
+      },
+      {
+        "field_hash": {
+          "md": "bdee4b269612",
+          "ts": "62b014ff9c5e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T23:33:20.788Z",
+        "reviewed_sha": "f15f660ded7fd5d814343ebf69925f2782300a07",
+        "notes": "Re-review after SM-0 cut (#13372): item 2 names the word (sigma1 sigma2^-1)^3 instead of the proton, item 3 names sigma1 sigma2 sigma1 instead of the electron. Mathematical content unchanged; the 2026-12-07 agreement (lepton_linkSums, proton_higgs_linkSum, mirror_negates_linkSum, charge_not_function_of_linkSum) still matches item by item."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:36:09.165Z"
+  "updated_at": "2026-12-10T23:33:20.788Z"
 }
