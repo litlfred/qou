@@ -6,7 +6,7 @@ export default conjecture({
     { kind: "caveat", date: "2026-12-08", body: "The statement is conditional on (H1) and (H2), which the Lean takes as the fields `chartSwap_eq_torus` and `reebFlow_eq_torus` of `ChartSwapReebData`. Deriving them for $\\mathrm{SU}_q(2)$ needs the quantum group, its projective quotient and the automorphism group, none of which is formalised; the argument for them is in the remark." },
   ],
   label: "conj:reeb-u1-chart-swap",
-  renamedFrom: ["conj:reeb-u1-chart-swap"],
+  renamedFrom: ["prop:reeb-u1-chart-swap"],
   tracking: ["qou-ak2j", "qou-2n36"],
   title:
     "Chart-swap $U(1)$ equals the Reeb $U(1)$ as subgroups of $\\mathrm{Aut}(\\mathbb{P}(V))$",
