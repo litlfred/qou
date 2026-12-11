@@ -1,4 +1,4 @@
-Let $X^{(n)}$ denote the $n$-th total $z$-derivative of the fibre coordinate $X$ on the colour spectral curve $\Sigma$ of the [MI--SW abelianisation](#conj:mi-sw-abelianisation), and let $\lambda_{\mathrm{SW}}^{(n)} = X^{(n)}(z)\,dz$ be the classical-jet prolongation of the Seiberg--Witten differential. For every $n \ge 1$,
+Let $X^{(n)}$ denote the $n$-th total $z$-derivative of the fibre coordinate $X$ on the colour spectral curve $\Sigma\colon F(X,z)=0$ of [color elliptic](#prop:color-elliptic), and let $\lambda_{\mathrm{SW}}^{(n)} = X^{(n)}(z)\,dz$ be the classical-jet prolongation of the Seiberg--Witten differential. For every $n \ge 1$,
 
 $$
 \lambda_{\mathrm{SW}}^{(n)} \;=\; d\bigl(X^{(n-1)}\bigr)
