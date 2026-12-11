@@ -487,6 +487,42 @@ def _find_q_witness() -> Path:
 _Q_WITNESS_DEFAULT = _find_q_witness()
 
 
+def li_2_q_ball(z, q):
+    """Li_2^q(z) = Σ_{n≥1} zⁿ/(n·[n]_q) as a certified Arb ball (bean qou-sdx10).
+
+    For an Arb-ball z with |z| < 1 and q > 1 (both decided on the balls). Since
+    [n+1]_q ≥ [n]_q for q > 1, the term ratio is at most |z|, so after the last
+    summed term t_N the tail is bounded by |t_N|·|z|/(1 − |z|); that bound is added
+    as a radius. The sum stops once the bound is below 2^−(prec+10). No working
+    precision is involved beyond the Arb context's.
+    """
+    from flint import arb, ctx
+    one = arb(1)
+    if not (q > 1):
+        raise ValueError("li_2_q_ball needs q > 1 (certified)")
+    az = abs(z)
+    if not (az < 1):
+        raise ValueError("li_2_q_ball needs |z| < 1 (certified)")
+    eps = arb(2) ** (-(ctx.prec + 10))
+    qi = one / q
+    h = q - qi
+    total = arb(0)
+    zn = one
+    qn, qmn = one, one
+    n = 0
+    while True:
+        n += 1
+        zn = zn * z
+        qn, qmn = qn * q, qmn * qi
+        t = zn / (n * ((qn - qmn) / h))
+        total += t
+        bound = abs(t) * az / (one - az)
+        if bound < eps:
+            return total + arb(0, bound.upper())
+        if n > 100000:
+            raise ArithmeticError("li_2_q_ball did not converge")
+
+
 def li_2_q_negative_continuation(
     z_val: mpf,
     q: mpf,

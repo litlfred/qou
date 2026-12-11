@@ -87,12 +87,19 @@ def main() -> None:
     print(f"      p-electron chiral    {p_word}: palindrome={p_pal} ⇒ "
           f"NOT self-dual ⇒ ℓ≥1 (p), standard-block character")
     # the self-dual s on the symmetric (self-dual) block is real = q^3
-    sig, dim, _ = _cached_seminormal((3,), Q0_PROTON)
-    Ms = np.eye(dim)
+    # Exact over Q(q) (bean qou-k7r3): the (3) block at a sympy Symbol.
+    import sympy as sp
+    from q_parameter import Q_50_DIGIT_STR
+    q_sym = sp.Symbol("q", positive=True)
+    sig, dim, _ = _cached_seminormal((3,), q_sym)
+    Ms = sp.eye(dim)
     for g in s_word:
-        Ms = Ms @ sig[g]
-    s_sym = float(np.real(np.trace(Ms)))
-    print(f"      s on the SYMMETRIC (self-dual) block: q³ = {s_sym:.4f} "
+        Ms = Ms * sp.Matrix(sig[g])
+    s_sym_exact = sp.simplify(Ms.trace())
+    if sp.simplify(s_sym_exact - q_sym ** 3) != 0:
+        raise RuntimeError(f"s on (3) is not q^3: {s_sym_exact}")
+    s_sym = sp.N(s_sym_exact.subs(q_sym, sp.Rational(Q_50_DIGIT_STR)), 60)
+    print(f"      s on the SYMMETRIC (self-dual) block: {s_sym_exact} = {float(s_sym):.4f} "
           f"(real ⇒ the q² block the C₂ᵥ projector selects)")
 
     # (B) penetration gap ∝ inner-shell count = size ⇒ discrete flip
@@ -134,7 +141,8 @@ def main() -> None:
     w.add_parameter("q", q)
     w.add_data("s_word_palindrome_self_dual", bool(s_pal))
     w.add_data("p_word_palindrome", bool(p_pal))
-    w.add_data("s_on_symmetric_block_q3", s_sym)
+    w.add_data("s_on_symmetric_block_q3", str(sp.N(s_sym, 50)))
+    w.add_data("s_on_symmetric_block_exact", str(s_sym_exact))
     w.add_data("penetration_flip_by_shell", rows)
     w.add_data("group16_trend", grp16)
     w.add_assertion(
