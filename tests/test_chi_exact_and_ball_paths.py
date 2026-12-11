@@ -68,3 +68,28 @@ def test_ball_contains_exact(Z, N, kw):
         for lam, b in ball.items():
             assert b.contains(flint.arb(exact[lam]))
             assert b.rad() < flint.arb(10) ** -100
+
+
+@pytest.mark.parametrize("nucleon", ["p", "n"])
+def test_tau_M_nucleon_ball_contains_exact(nucleon):
+    from closed_form_tau_M import compute_tau_M_nucleon_H3
+    exact = compute_tau_M_nucleon_H3(nucleon, _QF)
+    with flint.ctx.workprec(400):
+        b = compute_tau_M_nucleon_H3(nucleon, flint.arb(Q_EXACT))
+    with flint.ctx.workprec(8000):
+        assert b.contains(flint.arb(flint.fmpq(exact.numerator, exact.denominator)))
+    assert b.rad() < flint.arb(10) ** -100
+
+
+@pytest.mark.parametrize("Z,N", [(1, 1), (2, 1)])
+def test_tr_m_atom_ball_matches_mpf(Z, N):
+    from tr_m_atom_via_transfer import tr_m_atom_zn
+    with mp.workdps(50):
+        a, f, _, _ = tr_m_atom_zn(Z, N)
+    with flint.ctx.workprec(400):
+        ba, bf, _, _ = tr_m_atom_zn(Z, N, q=flint.arb(Q_EXACT))
+    assert ba.rad() < flint.arb(10) ** -100
+    with mp.workdps(80):
+        for m, b in ((a, ba), (f, bf)):
+            mid = mp.mpf(b.mid().str(80, radius=False))
+            assert abs(mp.mpf(m) - mid) <= mp.mpf(10) ** -46 * abs(mid)
