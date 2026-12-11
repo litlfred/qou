@@ -1,12 +1,14 @@
 The hyperbolic volume vanishes on every non-hyperbolic link, by
 convention ([Kashaev--Murakami--Murakami convention](#conj:kashaev-volume-conjecture)).
 
-1. **Identity.** $\overline{\mathbf{1}}$ is the $n$-component unlink, which is
-   not hyperbolic, so $\mathrm{Vol}(\overline{\mathbf{1}}) = 0$.
+Two classical facts say which of these closures are hyperbolic \cite{martelli2016}. A hyperbolic $3$-manifold is irreducible (Cor. 9.2.17), and the complement of a link is reducible exactly when the link is split (§11.2), so an unlink of two or more components is not hyperbolic. The unknot is the $(p, 1)$-torus knot (Ex. 11.2.4), and torus knots are not hyperbolic (Thm. 14.1.10 and the remark after it: torus, satellite and hyperbolic knots are mutually exclusive). So no unlink, of any number of components, is hyperbolic.
+
+1. **Identity.** $\overline{\mathbf{1}}$ is $n$ parallel circles bounding disjoint discs, the $n$-component unlink, so $\mathrm{Vol}(\overline{\mathbf{1}}) = 0$.
 
 2. **One crossing.** $\sigma_i^{\pm 1}$ joins strands $i$ and $i+1$ by a single
-   crossing; its closure is an unknot together with $n-2$ disjoint unknotted
-   strands, an $(n-1)$-component unlink. It is not hyperbolic, so
+   crossing, so in the closure they form one component whose diagram has a single
+   kink; a Reidemeister I move removes it. The closure is an unknot together with $n-2$
+   disjoint unknotted circles, the $(n-1)$-component unlink, so
    $\mathrm{Vol}(\overline{\sigma_i^{\pm 1}}) = 0$.
 
 These are all the words in the support of $\gamma$.

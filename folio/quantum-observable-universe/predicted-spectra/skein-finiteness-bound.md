@@ -17,7 +17,7 @@ $$
   \qquad (i = 0, \ldots, A-2),
 $$
 
-*where $\hat{V}_i = z \cdot M_{11}^{(i)} + M_{21}^{(i)}$ is the traced volume of generator $\sigma_i$ ([transfer matrix](#prop:skein-polynomial-transfer-matrix)), $P = \prod_i \hat{V}_i$, the transfer-matrix eigenvalues $\lambda_\pm$ are real and opposite in sign ($\det T < 0$), and $k_i = A-1-i$.*
+*where $\hat{V}_i = z \cdot M_{21}^{(i)} + M_{22}^{(i)}$ is the traced volume of generator $\sigma_i$ ([transfer matrix](#prop:skein-polynomial-transfer-matrix)), $P = \prod_i \hat{V}_i$, the transfer-matrix eigenvalues $\lambda_\pm$ are real and opposite in sign ($\det T < 0$), and $k_i = A-1-i$.*
 
 Positivity of every $\hat{V}_i$ is sufficient for $P > 0$ but not necessary, and it is not automatic: it is a condition on the coefficients $c_\pm^{(i)}$. Separately from $P$, the trace of the full nuclear normal form, a sum over reduced words, can change sign through Yang--Baxter cross-terms. That sign flip is compared, heuristically, with the $q$-deformed finiteness inequality
 
