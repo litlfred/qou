@@ -26,8 +26,6 @@ namespace QOU.Core.TarskiSignKashaev.Gen2
 
 open Finset QOU.Core.TarskiSign QOU.Core.TarskiSignKashaev QOU.Core.TarskiSignKashaev.Gen
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-
 set_option maxHeartbeats 1000000 in
 /-- `⟨4₁⟩_17` modulo `Ψ_17 = c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1`. -/
 theorem kashaev_N17_value {R : Type*} [CommRing R] (c : R) (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) :
@@ -213,7 +211,7 @@ theorem kashaev_N17_value {R : Type*} [CommRing R] (c : R) (hc : c ^ 8 + c ^ 7 -
   exact hs17
 
 /-- Sign 1 after the embedding window: `(7 / 4 : K) < c`, given `3/2 < c < 2`. -/
-theorem kashaev_N17_sign1
+theorem kashaev_N17_sign1 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (3 / 2 : K) < c) (_hhi : c < (2 : K)) :
     (7 / 4 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (a := (3 / 2 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -222,7 +220,7 @@ theorem kashaev_N17_sign1
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 2 after the embedding window: `c < (15 / 8 : K)`, given `7/4 < c < 2`. -/
-theorem kashaev_N17_sign2
+theorem kashaev_N17_sign2 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (_hlo : (7 / 4 : K) < c) (hhi : c < (2 : K)) :
     c < (15 / 8 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (b := (2 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -231,7 +229,7 @@ theorem kashaev_N17_sign2
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 3 after the embedding window: `(29 / 16 : K) < c`, given `7/4 < c < 15/8`. -/
-theorem kashaev_N17_sign3
+theorem kashaev_N17_sign3 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (7 / 4 : K) < c) (_hhi : c < (15 / 8 : K)) :
     (29 / 16 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (a := (7 / 4 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -240,7 +238,7 @@ theorem kashaev_N17_sign3
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 4 after the embedding window: `(59 / 32 : K) < c`, given `29/16 < c < 15/8`. -/
-theorem kashaev_N17_sign4
+theorem kashaev_N17_sign4 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (29 / 16 : K) < c) (_hhi : c < (15 / 8 : K)) :
     (59 / 32 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (a := (29 / 16 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -249,7 +247,7 @@ theorem kashaev_N17_sign4
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 5 after the embedding window: `(119 / 64 : K) < c`, given `59/32 < c < 15/8`. -/
-theorem kashaev_N17_sign5
+theorem kashaev_N17_sign5 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (59 / 32 : K) < c) (_hhi : c < (15 / 8 : K)) :
     (119 / 64 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (a := (59 / 32 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -258,7 +256,7 @@ theorem kashaev_N17_sign5
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 6 after the embedding window: `c < (239 / 128 : K)`, given `119/64 < c < 15/8`. -/
-theorem kashaev_N17_sign6
+theorem kashaev_N17_sign6 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (_hlo : (119 / 64 : K) < c) (hhi : c < (15 / 8 : K)) :
     c < (239 / 128 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (b := (15 / 8 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -267,7 +265,7 @@ theorem kashaev_N17_sign6
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 7 after the embedding window: `(477 / 256 : K) < c`, given `119/64 < c < 239/128`. -/
-theorem kashaev_N17_sign7
+theorem kashaev_N17_sign7 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (119 / 64 : K) < c) (_hhi : c < (239 / 128 : K)) :
     (477 / 256 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (a := (119 / 64 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -276,7 +274,7 @@ theorem kashaev_N17_sign7
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 8 after the embedding window: `c < (955 / 512 : K)`, given `477/256 < c < 239/128`. -/
-theorem kashaev_N17_sign8
+theorem kashaev_N17_sign8 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (_hlo : (477 / 256 : K) < c) (hhi : c < (239 / 128 : K)) :
     c < (955 / 512 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (b := (239 / 128 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -285,7 +283,7 @@ theorem kashaev_N17_sign8
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 9 after the embedding window: `(1909 / 1024 : K) < c`, given `477/256 < c < 955/512`. -/
-theorem kashaev_N17_sign9
+theorem kashaev_N17_sign9 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (477 / 256 : K) < c) (_hhi : c < (955 / 512 : K)) :
     (1909 / 1024 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (a := (477 / 256 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -294,7 +292,7 @@ theorem kashaev_N17_sign9
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 10 after the embedding window: `(3819 / 2048 : K) < c`, given `1909/1024 < c < 955/512`. -/
-theorem kashaev_N17_sign10
+theorem kashaev_N17_sign10 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (1909 / 1024 : K) < c) (_hhi : c < (955 / 512 : K)) :
     (3819 / 2048 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (a := (1909 / 1024 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -303,7 +301,7 @@ theorem kashaev_N17_sign10
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 11 after the embedding window: `c < (7639 / 4096 : K)`, given `3819/2048 < c < 955/512`. -/
-theorem kashaev_N17_sign11
+theorem kashaev_N17_sign11 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (_hlo : (3819 / 2048 : K) < c) (hhi : c < (955 / 512 : K)) :
     c < (7639 / 4096 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (b := (955 / 512 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -312,7 +310,7 @@ theorem kashaev_N17_sign11
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 12 after the embedding window: `(15277 / 8192 : K) < c`, given `3819/2048 < c < 7639/4096`. -/
-theorem kashaev_N17_sign12
+theorem kashaev_N17_sign12 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (3819 / 2048 : K) < c) (_hhi : c < (7639 / 4096 : K)) :
     (15277 / 8192 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (a := (3819 / 2048 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -321,7 +319,7 @@ theorem kashaev_N17_sign12
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 13 after the embedding window: `(30555 / 16384 : K) < c`, given `15277/8192 < c < 7639/4096`. -/
-theorem kashaev_N17_sign13
+theorem kashaev_N17_sign13 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (15277 / 8192 : K) < c) (_hhi : c < (7639 / 4096 : K)) :
     (30555 / 16384 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (a := (15277 / 8192 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -330,7 +328,7 @@ theorem kashaev_N17_sign13
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 14 after the embedding window: `c < (61111 / 32768 : K)`, given `30555/16384 < c < 7639/4096`. -/
-theorem kashaev_N17_sign14
+theorem kashaev_N17_sign14 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (_hlo : (30555 / 16384 : K) < c) (hhi : c < (7639 / 4096 : K)) :
     c < (61111 / 32768 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (b := (7639 / 4096 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -339,7 +337,7 @@ theorem kashaev_N17_sign14
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 15 after the embedding window: `(122221 / 65536 : K) < c`, given `30555/16384 < c < 61111/32768`. -/
-theorem kashaev_N17_sign15
+theorem kashaev_N17_sign15 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (30555 / 16384 : K) < c) (_hhi : c < (61111 / 32768 : K)) :
     (122221 / 65536 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (a := (30555 / 16384 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -348,7 +346,7 @@ theorem kashaev_N17_sign15
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 16 after the embedding window: `c < (244443 / 131072 : K)`, given `122221/65536 < c < 61111/32768`. -/
-theorem kashaev_N17_sign16
+theorem kashaev_N17_sign16 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (_hlo : (122221 / 65536 : K) < c) (hhi : c < (61111 / 32768 : K)) :
     c < (244443 / 131072 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (b := (61111 / 32768 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -357,7 +355,7 @@ theorem kashaev_N17_sign16
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- On the decision window `122221/65536 < c < 244443/131072`, `13404 < r_17(c) < 13405`. -/
-theorem kashaev_N17_window
+theorem kashaev_N17_window {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hlo : (122221 / 65536 : K) < c) (hhi : c < (244443 / 131072 : K)) :
     (13404 : K) < 80 * c ^ 7 + 509 * c ^ 6 + 275 * c ^ 5 - 1597 * c ^ 4 - 1181 * c ^ 3 + 1280 * c ^ 2 + 722 * c + 689 ∧ 80 * c ^ 7 + 509 * c ^ 6 + 275 * c ^ 5 - 1597 * c ^ 4 - 1181 * c ^ 3 + 1280 * c ^ 2 + 722 * c + 689 < 13405 := by
   have blo := bernstein_pos (a := (122221 / 65536 : K)) (b := (244443 / 131072 : K)) (n := 7) (c := coeffs [231158703108761242874327178542106624, 1926551050009028196013142133540758528, 6704977768565874845303339702153214464, 12717177701529038610523821539454008576, 14259399511831326511593676826658407808, 9480977027127059484835439967336265408, 3468772860339760126426999653400677344, 539603065180596434825939720423373808]) (x := c) (by norm_num) hlo.le hhi.le (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
@@ -371,7 +369,7 @@ theorem kashaev_N17_window
 /-- **`13404 < ⟨4₁⟩_17 < 13405`.** Embedding: the Gonshor window after
 4 signs, `3/2 < c < 2`, which holds only the largest root of `Ψ_17`.
 Decided after 16 more sign(s) (decision depth 20); signs `++-++-+++-+-++-++-+-`. -/
-theorem kashaev_N17_floor
+theorem kashaev_N17_floor {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (3 / 2 : K) < c) (hhi : c < (2 : K)) :
     (13404 : K) < kashaevFigureEight c 17 ∧ kashaevFigureEight c 17 < 13405 := by
   have s1 := kashaev_N17_sign1 hc hlo hhi
@@ -589,7 +587,7 @@ theorem kashaev_N18_value {R : Type*} [CommRing R] (c : R) (hc : c ^ 3 - 3 * c -
   exact hs18
 
 /-- Sign 1 after the embedding window: `(3 / 2 : K) < c`, given `1 < c < 2`. -/
-theorem kashaev_N18_sign1
+theorem kashaev_N18_sign1 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (1 : K) < c) (_hhi : c < (2 : K)) :
     (3 / 2 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 3 - 3 * x - 1) (a := (1 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -598,7 +596,7 @@ theorem kashaev_N18_sign1
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 2 after the embedding window: `(7 / 4 : K) < c`, given `3/2 < c < 2`. -/
-theorem kashaev_N18_sign2
+theorem kashaev_N18_sign2 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (3 / 2 : K) < c) (_hhi : c < (2 : K)) :
     (7 / 4 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 3 - 3 * x - 1) (a := (3 / 2 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -607,7 +605,7 @@ theorem kashaev_N18_sign2
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 3 after the embedding window: `(15 / 8 : K) < c`, given `7/4 < c < 2`. -/
-theorem kashaev_N18_sign3
+theorem kashaev_N18_sign3 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (7 / 4 : K) < c) (_hhi : c < (2 : K)) :
     (15 / 8 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 3 - 3 * x - 1) (a := (7 / 4 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -616,7 +614,7 @@ theorem kashaev_N18_sign3
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 4 after the embedding window: `c < (31 / 16 : K)`, given `15/8 < c < 2`. -/
-theorem kashaev_N18_sign4
+theorem kashaev_N18_sign4 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (_hlo : (15 / 8 : K) < c) (hhi : c < (2 : K)) :
     c < (31 / 16 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 3 - 3 * x - 1) (b := (2 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -625,7 +623,7 @@ theorem kashaev_N18_sign4
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 5 after the embedding window: `c < (61 / 32 : K)`, given `15/8 < c < 31/16`. -/
-theorem kashaev_N18_sign5
+theorem kashaev_N18_sign5 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (_hlo : (15 / 8 : K) < c) (hhi : c < (31 / 16 : K)) :
     c < (61 / 32 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 3 - 3 * x - 1) (b := (31 / 16 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -634,7 +632,7 @@ theorem kashaev_N18_sign5
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 6 after the embedding window: `c < (121 / 64 : K)`, given `15/8 < c < 61/32`. -/
-theorem kashaev_N18_sign6
+theorem kashaev_N18_sign6 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (_hlo : (15 / 8 : K) < c) (hhi : c < (61 / 32 : K)) :
     c < (121 / 64 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 3 - 3 * x - 1) (b := (61 / 32 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -643,7 +641,7 @@ theorem kashaev_N18_sign6
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 7 after the embedding window: `c < (241 / 128 : K)`, given `15/8 < c < 121/64`. -/
-theorem kashaev_N18_sign7
+theorem kashaev_N18_sign7 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (_hlo : (15 / 8 : K) < c) (hhi : c < (121 / 64 : K)) :
     c < (241 / 128 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 3 - 3 * x - 1) (b := (121 / 64 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -652,7 +650,7 @@ theorem kashaev_N18_sign7
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 8 after the embedding window: `(481 / 256 : K) < c`, given `15/8 < c < 241/128`. -/
-theorem kashaev_N18_sign8
+theorem kashaev_N18_sign8 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (15 / 8 : K) < c) (_hhi : c < (241 / 128 : K)) :
     (481 / 256 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 3 - 3 * x - 1) (a := (15 / 8 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -661,7 +659,7 @@ theorem kashaev_N18_sign8
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 9 after the embedding window: `c < (963 / 512 : K)`, given `481/256 < c < 241/128`. -/
-theorem kashaev_N18_sign9
+theorem kashaev_N18_sign9 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (_hlo : (481 / 256 : K) < c) (hhi : c < (241 / 128 : K)) :
     c < (963 / 512 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 3 - 3 * x - 1) (b := (241 / 128 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -670,7 +668,7 @@ theorem kashaev_N18_sign9
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 10 after the embedding window: `c < (1925 / 1024 : K)`, given `481/256 < c < 963/512`. -/
-theorem kashaev_N18_sign10
+theorem kashaev_N18_sign10 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (_hlo : (481 / 256 : K) < c) (hhi : c < (963 / 512 : K)) :
     c < (1925 / 1024 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 3 - 3 * x - 1) (b := (963 / 512 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -679,7 +677,7 @@ theorem kashaev_N18_sign10
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 11 after the embedding window: `c < (3849 / 2048 : K)`, given `481/256 < c < 1925/1024`. -/
-theorem kashaev_N18_sign11
+theorem kashaev_N18_sign11 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (_hlo : (481 / 256 : K) < c) (hhi : c < (1925 / 1024 : K)) :
     c < (3849 / 2048 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 3 - 3 * x - 1) (b := (1925 / 1024 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -688,7 +686,7 @@ theorem kashaev_N18_sign11
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 12 after the embedding window: `(7697 / 4096 : K) < c`, given `481/256 < c < 3849/2048`. -/
-theorem kashaev_N18_sign12
+theorem kashaev_N18_sign12 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (481 / 256 : K) < c) (_hhi : c < (3849 / 2048 : K)) :
     (7697 / 4096 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 3 - 3 * x - 1) (a := (481 / 256 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -697,7 +695,7 @@ theorem kashaev_N18_sign12
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 13 after the embedding window: `(15395 / 8192 : K) < c`, given `7697/4096 < c < 3849/2048`. -/
-theorem kashaev_N18_sign13
+theorem kashaev_N18_sign13 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (7697 / 4096 : K) < c) (_hhi : c < (3849 / 2048 : K)) :
     (15395 / 8192 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 3 - 3 * x - 1) (a := (7697 / 4096 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -706,7 +704,7 @@ theorem kashaev_N18_sign13
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 14 after the embedding window: `(30791 / 16384 : K) < c`, given `15395/8192 < c < 3849/2048`. -/
-theorem kashaev_N18_sign14
+theorem kashaev_N18_sign14 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (15395 / 8192 : K) < c) (_hhi : c < (3849 / 2048 : K)) :
     (30791 / 16384 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 3 - 3 * x - 1) (a := (15395 / 8192 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -715,7 +713,7 @@ theorem kashaev_N18_sign14
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 15 after the embedding window: `(61583 / 32768 : K) < c`, given `30791/16384 < c < 3849/2048`. -/
-theorem kashaev_N18_sign15
+theorem kashaev_N18_sign15 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (30791 / 16384 : K) < c) (_hhi : c < (3849 / 2048 : K)) :
     (61583 / 32768 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 3 - 3 * x - 1) (a := (30791 / 16384 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -724,7 +722,7 @@ theorem kashaev_N18_sign15
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 16 after the embedding window: `(123167 / 65536 : K) < c`, given `61583/32768 < c < 3849/2048`. -/
-theorem kashaev_N18_sign16
+theorem kashaev_N18_sign16 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (61583 / 32768 : K) < c) (_hhi : c < (3849 / 2048 : K)) :
     (123167 / 65536 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 3 - 3 * x - 1) (a := (61583 / 32768 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -733,7 +731,7 @@ theorem kashaev_N18_sign16
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 17 after the embedding window: `c < (246335 / 131072 : K)`, given `123167/65536 < c < 3849/2048`. -/
-theorem kashaev_N18_sign17
+theorem kashaev_N18_sign17 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (_hlo : (123167 / 65536 : K) < c) (hhi : c < (3849 / 2048 : K)) :
     c < (246335 / 131072 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 3 - 3 * x - 1) (b := (3849 / 2048 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -742,7 +740,7 @@ theorem kashaev_N18_sign17
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 18 after the embedding window: `(492669 / 262144 : K) < c`, given `123167/65536 < c < 246335/131072`. -/
-theorem kashaev_N18_sign18
+theorem kashaev_N18_sign18 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (123167 / 65536 : K) < c) (_hhi : c < (246335 / 131072 : K)) :
     (492669 / 262144 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 3 - 3 * x - 1) (a := (123167 / 65536 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -751,7 +749,7 @@ theorem kashaev_N18_sign18
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- On the decision window `492669/262144 < c < 246335/131072`, `20128 < r_18(c) < 20129`. -/
-theorem kashaev_N18_window
+theorem kashaev_N18_window {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hlo : (492669 / 262144 : K) < c) (hhi : c < (246335 / 131072 : K)) :
     (20128 : K) < 2539 * c ^ 2 + 4775 * c + 2186 ∧ 2539 * c ^ 2 + 4775 * c + 2186 < 20129 := by
   have blo := bernstein_pos (a := (492669 / 262144 : K)) (b := (246335 / 131072 : K)) (n := 2) (c := coeffs [505958467, 4765427716, 4259471788]) (x := c) (by norm_num) hlo.le hhi.le (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
@@ -765,7 +763,7 @@ theorem kashaev_N18_window
 /-- **`20128 < ⟨4₁⟩_18 < 20129`.** Embedding: the Gonshor window after
 3 signs, `1 < c < 2`, which holds only the largest root of `Ψ_18`.
 Decided after 18 more sign(s) (decision depth 21); signs `++-+++----+---+++++-+`. -/
-theorem kashaev_N18_floor
+theorem kashaev_N18_floor {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (1 : K) < c) (hhi : c < (2 : K)) :
     (20128 : K) < kashaevFigureEight c 18 ∧ kashaevFigureEight c 18 < 20129 := by
   have s1 := kashaev_N18_sign1 hc hlo hhi
@@ -996,7 +994,7 @@ theorem kashaev_N19_value {R : Type*} [CommRing R] (c : R) (hc : c ^ 9 + c ^ 8 -
   exact hs19
 
 /-- Sign 1 after the embedding window: `(15 / 8 : K) < c`, given `7/4 < c < 2`. -/
-theorem kashaev_N19_sign1
+theorem kashaev_N19_sign1 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (hlo : (7 / 4 : K) < c) (_hhi : c < (2 : K)) :
     (15 / 8 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (a := (7 / 4 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -1005,7 +1003,7 @@ theorem kashaev_N19_sign1
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 2 after the embedding window: `c < (31 / 16 : K)`, given `15/8 < c < 2`. -/
-theorem kashaev_N19_sign2
+theorem kashaev_N19_sign2 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (15 / 8 : K) < c) (hhi : c < (2 : K)) :
     c < (31 / 16 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (b := (2 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1014,7 +1012,7 @@ theorem kashaev_N19_sign2
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 3 after the embedding window: `c < (61 / 32 : K)`, given `15/8 < c < 31/16`. -/
-theorem kashaev_N19_sign3
+theorem kashaev_N19_sign3 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (15 / 8 : K) < c) (hhi : c < (31 / 16 : K)) :
     c < (61 / 32 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (b := (31 / 16 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1023,7 +1021,7 @@ theorem kashaev_N19_sign3
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 4 after the embedding window: `(121 / 64 : K) < c`, given `15/8 < c < 61/32`. -/
-theorem kashaev_N19_sign4
+theorem kashaev_N19_sign4 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (hlo : (15 / 8 : K) < c) (_hhi : c < (61 / 32 : K)) :
     (121 / 64 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (a := (15 / 8 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -1032,7 +1030,7 @@ theorem kashaev_N19_sign4
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 5 after the embedding window: `c < (243 / 128 : K)`, given `121/64 < c < 61/32`. -/
-theorem kashaev_N19_sign5
+theorem kashaev_N19_sign5 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (121 / 64 : K) < c) (hhi : c < (61 / 32 : K)) :
     c < (243 / 128 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (b := (61 / 32 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1041,7 +1039,7 @@ theorem kashaev_N19_sign5
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 6 after the embedding window: `c < (485 / 256 : K)`, given `121/64 < c < 243/128`. -/
-theorem kashaev_N19_sign6
+theorem kashaev_N19_sign6 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (121 / 64 : K) < c) (hhi : c < (243 / 128 : K)) :
     c < (485 / 256 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (b := (243 / 128 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1050,7 +1048,7 @@ theorem kashaev_N19_sign6
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 7 after the embedding window: `c < (969 / 512 : K)`, given `121/64 < c < 485/256`. -/
-theorem kashaev_N19_sign7
+theorem kashaev_N19_sign7 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (121 / 64 : K) < c) (hhi : c < (485 / 256 : K)) :
     c < (969 / 512 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (b := (485 / 256 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1059,7 +1057,7 @@ theorem kashaev_N19_sign7
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 8 after the embedding window: `(1937 / 1024 : K) < c`, given `121/64 < c < 969/512`. -/
-theorem kashaev_N19_sign8
+theorem kashaev_N19_sign8 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (hlo : (121 / 64 : K) < c) (_hhi : c < (969 / 512 : K)) :
     (1937 / 1024 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (a := (121 / 64 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -1068,7 +1066,7 @@ theorem kashaev_N19_sign8
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 9 after the embedding window: `c < (3875 / 2048 : K)`, given `1937/1024 < c < 969/512`. -/
-theorem kashaev_N19_sign9
+theorem kashaev_N19_sign9 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (1937 / 1024 : K) < c) (hhi : c < (969 / 512 : K)) :
     c < (3875 / 2048 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (b := (969 / 512 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1077,7 +1075,7 @@ theorem kashaev_N19_sign9
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 10 after the embedding window: `c < (7749 / 4096 : K)`, given `1937/1024 < c < 3875/2048`. -/
-theorem kashaev_N19_sign10
+theorem kashaev_N19_sign10 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (1937 / 1024 : K) < c) (hhi : c < (3875 / 2048 : K)) :
     c < (7749 / 4096 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (b := (3875 / 2048 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1086,7 +1084,7 @@ theorem kashaev_N19_sign10
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 11 after the embedding window: `c < (15497 / 8192 : K)`, given `1937/1024 < c < 7749/4096`. -/
-theorem kashaev_N19_sign11
+theorem kashaev_N19_sign11 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (1937 / 1024 : K) < c) (hhi : c < (7749 / 4096 : K)) :
     c < (15497 / 8192 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (b := (7749 / 4096 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1095,7 +1093,7 @@ theorem kashaev_N19_sign11
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 12 after the embedding window: `c < (30993 / 16384 : K)`, given `1937/1024 < c < 15497/8192`. -/
-theorem kashaev_N19_sign12
+theorem kashaev_N19_sign12 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (1937 / 1024 : K) < c) (hhi : c < (15497 / 8192 : K)) :
     c < (30993 / 16384 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (b := (15497 / 8192 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1104,7 +1102,7 @@ theorem kashaev_N19_sign12
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 13 after the embedding window: `(61985 / 32768 : K) < c`, given `1937/1024 < c < 30993/16384`. -/
-theorem kashaev_N19_sign13
+theorem kashaev_N19_sign13 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (hlo : (1937 / 1024 : K) < c) (_hhi : c < (30993 / 16384 : K)) :
     (61985 / 32768 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (a := (1937 / 1024 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -1113,7 +1111,7 @@ theorem kashaev_N19_sign13
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 14 after the embedding window: `c < (123971 / 65536 : K)`, given `61985/32768 < c < 30993/16384`. -/
-theorem kashaev_N19_sign14
+theorem kashaev_N19_sign14 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (61985 / 32768 : K) < c) (hhi : c < (30993 / 16384 : K)) :
     c < (123971 / 65536 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (b := (30993 / 16384 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1122,7 +1120,7 @@ theorem kashaev_N19_sign14
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 15 after the embedding window: `c < (247941 / 131072 : K)`, given `61985/32768 < c < 123971/65536`. -/
-theorem kashaev_N19_sign15
+theorem kashaev_N19_sign15 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (61985 / 32768 : K) < c) (hhi : c < (123971 / 65536 : K)) :
     c < (247941 / 131072 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (b := (123971 / 65536 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1131,7 +1129,7 @@ theorem kashaev_N19_sign15
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 16 after the embedding window: `c < (495881 / 262144 : K)`, given `61985/32768 < c < 247941/131072`. -/
-theorem kashaev_N19_sign16
+theorem kashaev_N19_sign16 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (61985 / 32768 : K) < c) (hhi : c < (247941 / 131072 : K)) :
     c < (495881 / 262144 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (b := (247941 / 131072 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1140,7 +1138,7 @@ theorem kashaev_N19_sign16
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 17 after the embedding window: `(991761 / 524288 : K) < c`, given `61985/32768 < c < 495881/262144`. -/
-theorem kashaev_N19_sign17
+theorem kashaev_N19_sign17 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (hlo : (61985 / 32768 : K) < c) (_hhi : c < (495881 / 262144 : K)) :
     (991761 / 524288 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (a := (61985 / 32768 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -1149,7 +1147,7 @@ theorem kashaev_N19_sign17
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 18 after the embedding window: `c < (1983523 / 1048576 : K)`, given `991761/524288 < c < 495881/262144`. -/
-theorem kashaev_N19_sign18
+theorem kashaev_N19_sign18 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (991761 / 524288 : K) < c) (hhi : c < (495881 / 262144 : K)) :
     c < (1983523 / 1048576 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (b := (495881 / 262144 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1158,7 +1156,7 @@ theorem kashaev_N19_sign18
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 19 after the embedding window: `(3967045 / 2097152 : K) < c`, given `991761/524288 < c < 1983523/1048576`. -/
-theorem kashaev_N19_sign19
+theorem kashaev_N19_sign19 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (hlo : (991761 / 524288 : K) < c) (_hhi : c < (1983523 / 1048576 : K)) :
     (3967045 / 2097152 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (a := (991761 / 524288 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -1167,7 +1165,7 @@ theorem kashaev_N19_sign19
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 20 after the embedding window: `c < (7934091 / 4194304 : K)`, given `3967045/2097152 < c < 1983523/1048576`. -/
-theorem kashaev_N19_sign20
+theorem kashaev_N19_sign20 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (3967045 / 2097152 : K) < c) (hhi : c < (1983523 / 1048576 : K)) :
     c < (7934091 / 4194304 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (b := (1983523 / 1048576 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1176,7 +1174,7 @@ theorem kashaev_N19_sign20
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- On the decision window `3967045/2097152 < c < 7934091/4194304`, `30092 < r_19(c) < 30093`. -/
-theorem kashaev_N19_window
+theorem kashaev_N19_window {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hlo : (3967045 / 2097152 : K) < c) (hhi : c < (7934091 / 4194304 : K)) :
     (30092 : K) < 289 * c ^ 8 + 769 * c ^ 7 - 620 * c ^ 6 - 3045 * c ^ 5 - 747 * c ^ 4 + 3415 * c ^ 3 + 1528 * c ^ 2 - 930 * c + 964 ∧ 289 * c ^ 8 + 769 * c ^ 7 - 620 * c ^ 6 - 3045 * c ^ 5 - 747 * c ^ 4 + 3415 * c ^ 3 + 1528 * c ^ 2 - 930 * c + 964 < 30093 := by
   have blo := bernstein_pos (a := (3967045 / 2097152 : K)) (b := (7934091 / 4194304 : K)) (n := 8) (c := coeffs [91253329431998412280350734688467809395573086244110592, 734211329548065675561947476428887075494442087224851456, 2584386085144638683318404204546040181380695684380763904, 5198065038550364703691041257849392467526814935486941440, 6534197389524653053722870572027415706594971867510623328, 5256650789497351287380633268091294466874034719818263104, 2642971836091625969890102316142241038594842353786783344, 759319508525346443294179596655073200301057547959107312, 95438025928211990716073771620482474230266298566882433]) (x := c) (by norm_num) hlo.le hhi.le (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
@@ -1190,7 +1188,7 @@ theorem kashaev_N19_window
 /-- **`30092 < ⟨4₁⟩_19 < 30093`.** Embedding: the Gonshor window after
 5 signs, `7/4 < c < 2`, which holds only the largest root of `Ψ_19`.
 Decided after 20 more sign(s) (decision depth 25); signs `++-+++--+---+----+---+-+-`. -/
-theorem kashaev_N19_floor
+theorem kashaev_N19_floor {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (hlo : (7 / 4 : K) < c) (hhi : c < (2 : K)) :
     (30092 : K) < kashaevFigureEight c 19 ∧ kashaevFigureEight c 19 < 30093 := by
   have s1 := kashaev_N19_sign1 hc hlo hhi
@@ -1434,7 +1432,7 @@ theorem kashaev_N20_value {R : Type*} [CommRing R] (c : R) (hc : c ^ 4 - 5 * c ^
   exact hs20
 
 /-- Sign 1 after the embedding window: `(7 / 4 : K) < c`, given `3/2 < c < 2`. -/
-theorem kashaev_N20_sign1
+theorem kashaev_N20_sign1 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (3 / 2 : K) < c) (_hhi : c < (2 : K)) :
     (7 / 4 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (a := (3 / 2 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -1443,7 +1441,7 @@ theorem kashaev_N20_sign1
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 2 after the embedding window: `(15 / 8 : K) < c`, given `7/4 < c < 2`. -/
-theorem kashaev_N20_sign2
+theorem kashaev_N20_sign2 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (7 / 4 : K) < c) (_hhi : c < (2 : K)) :
     (15 / 8 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (a := (7 / 4 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -1452,7 +1450,7 @@ theorem kashaev_N20_sign2
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 3 after the embedding window: `c < (31 / 16 : K)`, given `15/8 < c < 2`. -/
-theorem kashaev_N20_sign3
+theorem kashaev_N20_sign3 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (_hlo : (15 / 8 : K) < c) (hhi : c < (2 : K)) :
     c < (31 / 16 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (b := (2 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1461,7 +1459,7 @@ theorem kashaev_N20_sign3
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 4 after the embedding window: `c < (61 / 32 : K)`, given `15/8 < c < 31/16`. -/
-theorem kashaev_N20_sign4
+theorem kashaev_N20_sign4 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (_hlo : (15 / 8 : K) < c) (hhi : c < (31 / 16 : K)) :
     c < (61 / 32 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (b := (31 / 16 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1470,7 +1468,7 @@ theorem kashaev_N20_sign4
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 5 after the embedding window: `(121 / 64 : K) < c`, given `15/8 < c < 61/32`. -/
-theorem kashaev_N20_sign5
+theorem kashaev_N20_sign5 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (15 / 8 : K) < c) (_hhi : c < (61 / 32 : K)) :
     (121 / 64 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (a := (15 / 8 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -1479,7 +1477,7 @@ theorem kashaev_N20_sign5
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 6 after the embedding window: `(243 / 128 : K) < c`, given `121/64 < c < 61/32`. -/
-theorem kashaev_N20_sign6
+theorem kashaev_N20_sign6 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (121 / 64 : K) < c) (_hhi : c < (61 / 32 : K)) :
     (243 / 128 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (a := (121 / 64 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -1488,7 +1486,7 @@ theorem kashaev_N20_sign6
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 7 after the embedding window: `c < (487 / 256 : K)`, given `243/128 < c < 61/32`. -/
-theorem kashaev_N20_sign7
+theorem kashaev_N20_sign7 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (_hlo : (243 / 128 : K) < c) (hhi : c < (61 / 32 : K)) :
     c < (487 / 256 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (b := (61 / 32 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1497,7 +1495,7 @@ theorem kashaev_N20_sign7
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 8 after the embedding window: `(973 / 512 : K) < c`, given `243/128 < c < 487/256`. -/
-theorem kashaev_N20_sign8
+theorem kashaev_N20_sign8 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (243 / 128 : K) < c) (_hhi : c < (487 / 256 : K)) :
     (973 / 512 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (a := (243 / 128 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -1506,7 +1504,7 @@ theorem kashaev_N20_sign8
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 9 after the embedding window: `(1947 / 1024 : K) < c`, given `973/512 < c < 487/256`. -/
-theorem kashaev_N20_sign9
+theorem kashaev_N20_sign9 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (973 / 512 : K) < c) (_hhi : c < (487 / 256 : K)) :
     (1947 / 1024 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (a := (973 / 512 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -1515,7 +1513,7 @@ theorem kashaev_N20_sign9
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 10 after the embedding window: `(3895 / 2048 : K) < c`, given `1947/1024 < c < 487/256`. -/
-theorem kashaev_N20_sign10
+theorem kashaev_N20_sign10 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (1947 / 1024 : K) < c) (_hhi : c < (487 / 256 : K)) :
     (3895 / 2048 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (a := (1947 / 1024 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -1524,7 +1522,7 @@ theorem kashaev_N20_sign10
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 11 after the embedding window: `(7791 / 4096 : K) < c`, given `3895/2048 < c < 487/256`. -/
-theorem kashaev_N20_sign11
+theorem kashaev_N20_sign11 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (3895 / 2048 : K) < c) (_hhi : c < (487 / 256 : K)) :
     (7791 / 4096 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (a := (3895 / 2048 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -1533,7 +1531,7 @@ theorem kashaev_N20_sign11
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 12 after the embedding window: `c < (15583 / 8192 : K)`, given `7791/4096 < c < 487/256`. -/
-theorem kashaev_N20_sign12
+theorem kashaev_N20_sign12 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (_hlo : (7791 / 4096 : K) < c) (hhi : c < (487 / 256 : K)) :
     c < (15583 / 8192 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (b := (487 / 256 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1542,7 +1540,7 @@ theorem kashaev_N20_sign12
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 13 after the embedding window: `c < (31165 / 16384 : K)`, given `7791/4096 < c < 15583/8192`. -/
-theorem kashaev_N20_sign13
+theorem kashaev_N20_sign13 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (_hlo : (7791 / 4096 : K) < c) (hhi : c < (15583 / 8192 : K)) :
     c < (31165 / 16384 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (b := (15583 / 8192 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1551,7 +1549,7 @@ theorem kashaev_N20_sign13
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 14 after the embedding window: `c < (62329 / 32768 : K)`, given `7791/4096 < c < 31165/16384`. -/
-theorem kashaev_N20_sign14
+theorem kashaev_N20_sign14 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (_hlo : (7791 / 4096 : K) < c) (hhi : c < (31165 / 16384 : K)) :
     c < (62329 / 32768 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (b := (31165 / 16384 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1560,7 +1558,7 @@ theorem kashaev_N20_sign14
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 15 after the embedding window: `c < (124657 / 65536 : K)`, given `7791/4096 < c < 62329/32768`. -/
-theorem kashaev_N20_sign15
+theorem kashaev_N20_sign15 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (_hlo : (7791 / 4096 : K) < c) (hhi : c < (62329 / 32768 : K)) :
     c < (124657 / 65536 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (b := (62329 / 32768 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1569,7 +1567,7 @@ theorem kashaev_N20_sign15
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 16 after the embedding window: `(249313 / 131072 : K) < c`, given `7791/4096 < c < 124657/65536`. -/
-theorem kashaev_N20_sign16
+theorem kashaev_N20_sign16 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (7791 / 4096 : K) < c) (_hhi : c < (124657 / 65536 : K)) :
     (249313 / 131072 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (a := (7791 / 4096 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -1578,7 +1576,7 @@ theorem kashaev_N20_sign16
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- On the decision window `249313/131072 < c < 124657/65536`, `44814 < r_20(c) < 44815`. -/
-theorem kashaev_N20_window
+theorem kashaev_N20_window {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hlo : (249313 / 131072 : K) < c) (hhi : c < (124657 / 65536 : K)) :
     (44814 : K) < 5121 * c ^ 3 + 9565 * c ^ 2 - 7069 * c - 11588 ∧ 5121 * c ^ 3 + 9565 * c ^ 2 - 7069 * c - 11588 < 44815 := by
   have blo := bernstein_pos (a := (249313 / 131072 : K)) (b := (124657 / 65536 : K)) (n := 3) (c := coeffs [507198527441313, 2980197898565670, 4438805298706700, 1965805927587464]) (x := c) (by norm_num) hlo.le hhi.le (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
@@ -1592,7 +1590,7 @@ theorem kashaev_N20_window
 /-- **`44814 < ⟨4₁⟩_20 < 44815`.** Embedding: the Gonshor window after
 4 signs, `3/2 < c < 2`, which holds only the largest root of `Ψ_20`.
 Decided after 16 more sign(s) (decision depth 20); signs `++-+++--++-++++----+`. -/
-theorem kashaev_N20_floor
+theorem kashaev_N20_floor {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (3 / 2 : K) < c) (hhi : c < (2 : K)) :
     (44814 : K) < kashaevFigureEight c 20 ∧ kashaevFigureEight c 20 < 44815 := by
   have s1 := kashaev_N20_sign1 hc hlo hhi
@@ -1843,7 +1841,7 @@ theorem kashaev_N21_value {R : Type*} [CommRing R] (c : R) (hc : c ^ 6 - c ^ 5 -
   exact hs21
 
 /-- Sign 1 after the embedding window: `(15 / 8 : K) < c`, given `7/4 < c < 2`. -/
-theorem kashaev_N21_sign1
+theorem kashaev_N21_sign1 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (7 / 4 : K) < c) (_hhi : c < (2 : K)) :
     (15 / 8 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (a := (7 / 4 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -1852,7 +1850,7 @@ theorem kashaev_N21_sign1
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 2 after the embedding window: `c < (31 / 16 : K)`, given `15/8 < c < 2`. -/
-theorem kashaev_N21_sign2
+theorem kashaev_N21_sign2 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (15 / 8 : K) < c) (hhi : c < (2 : K)) :
     c < (31 / 16 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (b := (2 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1861,7 +1859,7 @@ theorem kashaev_N21_sign2
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 3 after the embedding window: `(61 / 32 : K) < c`, given `15/8 < c < 31/16`. -/
-theorem kashaev_N21_sign3
+theorem kashaev_N21_sign3 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (15 / 8 : K) < c) (_hhi : c < (31 / 16 : K)) :
     (61 / 32 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (a := (15 / 8 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -1870,7 +1868,7 @@ theorem kashaev_N21_sign3
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 4 after the embedding window: `c < (123 / 64 : K)`, given `61/32 < c < 31/16`. -/
-theorem kashaev_N21_sign4
+theorem kashaev_N21_sign4 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (61 / 32 : K) < c) (hhi : c < (31 / 16 : K)) :
     c < (123 / 64 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (b := (31 / 16 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1879,7 +1877,7 @@ theorem kashaev_N21_sign4
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 5 after the embedding window: `c < (245 / 128 : K)`, given `61/32 < c < 123/64`. -/
-theorem kashaev_N21_sign5
+theorem kashaev_N21_sign5 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (61 / 32 : K) < c) (hhi : c < (123 / 64 : K)) :
     c < (245 / 128 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (b := (123 / 64 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1888,7 +1886,7 @@ theorem kashaev_N21_sign5
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 6 after the embedding window: `(489 / 256 : K) < c`, given `61/32 < c < 245/128`. -/
-theorem kashaev_N21_sign6
+theorem kashaev_N21_sign6 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (61 / 32 : K) < c) (_hhi : c < (245 / 128 : K)) :
     (489 / 256 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (a := (61 / 32 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -1897,7 +1895,7 @@ theorem kashaev_N21_sign6
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 7 after the embedding window: `c < (979 / 512 : K)`, given `489/256 < c < 245/128`. -/
-theorem kashaev_N21_sign7
+theorem kashaev_N21_sign7 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (489 / 256 : K) < c) (hhi : c < (245 / 128 : K)) :
     c < (979 / 512 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (b := (245 / 128 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1906,7 +1904,7 @@ theorem kashaev_N21_sign7
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 8 after the embedding window: `(1957 / 1024 : K) < c`, given `489/256 < c < 979/512`. -/
-theorem kashaev_N21_sign8
+theorem kashaev_N21_sign8 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (489 / 256 : K) < c) (_hhi : c < (979 / 512 : K)) :
     (1957 / 1024 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (a := (489 / 256 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -1915,7 +1913,7 @@ theorem kashaev_N21_sign8
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 9 after the embedding window: `c < (3915 / 2048 : K)`, given `1957/1024 < c < 979/512`. -/
-theorem kashaev_N21_sign9
+theorem kashaev_N21_sign9 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (1957 / 1024 : K) < c) (hhi : c < (979 / 512 : K)) :
     c < (3915 / 2048 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (b := (979 / 512 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1924,7 +1922,7 @@ theorem kashaev_N21_sign9
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 10 after the embedding window: `c < (7829 / 4096 : K)`, given `1957/1024 < c < 3915/2048`. -/
-theorem kashaev_N21_sign10
+theorem kashaev_N21_sign10 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (1957 / 1024 : K) < c) (hhi : c < (3915 / 2048 : K)) :
     c < (7829 / 4096 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (b := (3915 / 2048 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1933,7 +1931,7 @@ theorem kashaev_N21_sign10
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 11 after the embedding window: `c < (15657 / 8192 : K)`, given `1957/1024 < c < 7829/4096`. -/
-theorem kashaev_N21_sign11
+theorem kashaev_N21_sign11 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (1957 / 1024 : K) < c) (hhi : c < (7829 / 4096 : K)) :
     c < (15657 / 8192 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (b := (7829 / 4096 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1942,7 +1940,7 @@ theorem kashaev_N21_sign11
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 12 after the embedding window: `c < (31313 / 16384 : K)`, given `1957/1024 < c < 15657/8192`. -/
-theorem kashaev_N21_sign12
+theorem kashaev_N21_sign12 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (1957 / 1024 : K) < c) (hhi : c < (15657 / 8192 : K)) :
     c < (31313 / 16384 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (b := (15657 / 8192 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1951,7 +1949,7 @@ theorem kashaev_N21_sign12
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 13 after the embedding window: `c < (62625 / 32768 : K)`, given `1957/1024 < c < 31313/16384`. -/
-theorem kashaev_N21_sign13
+theorem kashaev_N21_sign13 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (1957 / 1024 : K) < c) (hhi : c < (31313 / 16384 : K)) :
     c < (62625 / 32768 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (b := (31313 / 16384 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1960,7 +1958,7 @@ theorem kashaev_N21_sign13
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 14 after the embedding window: `c < (125249 / 65536 : K)`, given `1957/1024 < c < 62625/32768`. -/
-theorem kashaev_N21_sign14
+theorem kashaev_N21_sign14 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (1957 / 1024 : K) < c) (hhi : c < (62625 / 32768 : K)) :
     c < (125249 / 65536 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (b := (62625 / 32768 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1969,7 +1967,7 @@ theorem kashaev_N21_sign14
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 15 after the embedding window: `(250497 / 131072 : K) < c`, given `1957/1024 < c < 125249/65536`. -/
-theorem kashaev_N21_sign15
+theorem kashaev_N21_sign15 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (1957 / 1024 : K) < c) (_hhi : c < (125249 / 65536 : K)) :
     (250497 / 131072 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (a := (1957 / 1024 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -1978,7 +1976,7 @@ theorem kashaev_N21_sign15
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 16 after the embedding window: `(500995 / 262144 : K) < c`, given `250497/131072 < c < 125249/65536`. -/
-theorem kashaev_N21_sign16
+theorem kashaev_N21_sign16 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (250497 / 131072 : K) < c) (_hhi : c < (125249 / 65536 : K)) :
     (500995 / 262144 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (a := (250497 / 131072 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -1987,7 +1985,7 @@ theorem kashaev_N21_sign16
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 17 after the embedding window: `c < (1001991 / 524288 : K)`, given `500995/262144 < c < 125249/65536`. -/
-theorem kashaev_N21_sign17
+theorem kashaev_N21_sign17 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (500995 / 262144 : K) < c) (hhi : c < (125249 / 65536 : K)) :
     c < (1001991 / 524288 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (b := (125249 / 65536 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -1996,7 +1994,7 @@ theorem kashaev_N21_sign17
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 18 after the embedding window: `(2003981 / 1048576 : K) < c`, given `500995/262144 < c < 1001991/524288`. -/
-theorem kashaev_N21_sign18
+theorem kashaev_N21_sign18 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (500995 / 262144 : K) < c) (_hhi : c < (1001991 / 524288 : K)) :
     (2003981 / 1048576 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (a := (500995 / 262144 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -2005,7 +2003,7 @@ theorem kashaev_N21_sign18
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 19 after the embedding window: `c < (4007963 / 2097152 : K)`, given `2003981/1048576 < c < 1001991/524288`. -/
-theorem kashaev_N21_sign19
+theorem kashaev_N21_sign19 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (2003981 / 1048576 : K) < c) (hhi : c < (1001991 / 524288 : K)) :
     c < (4007963 / 2097152 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (b := (1001991 / 524288 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -2014,7 +2012,7 @@ theorem kashaev_N21_sign19
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 20 after the embedding window: `(8015925 / 4194304 : K) < c`, given `2003981/1048576 < c < 4007963/2097152`. -/
-theorem kashaev_N21_sign20
+theorem kashaev_N21_sign20 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (2003981 / 1048576 : K) < c) (_hhi : c < (4007963 / 2097152 : K)) :
     (8015925 / 4194304 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (a := (2003981 / 1048576 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -2023,7 +2021,7 @@ theorem kashaev_N21_sign20
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 21 after the embedding window: `(16031851 / 8388608 : K) < c`, given `8015925/4194304 < c < 4007963/2097152`. -/
-theorem kashaev_N21_sign21
+theorem kashaev_N21_sign21 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (8015925 / 4194304 : K) < c) (_hhi : c < (4007963 / 2097152 : K)) :
     (16031851 / 8388608 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (a := (8015925 / 4194304 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -2032,7 +2030,7 @@ theorem kashaev_N21_sign21
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- On the decision window `16031851/8388608 < c < 4007963/2097152`, `66501 < r_21(c) < 66502`. -/
-theorem kashaev_N21_window
+theorem kashaev_N21_window {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hlo : (16031851 / 8388608 : K) < c) (hhi : c < (4007963 / 2097152 : K)) :
     (66501 : K) < 8488 * c ^ 5 + 8197 * c ^ 4 - 36025 * c ^ 3 - 18901 * c ^ 2 + 33575 * c - 2922 ∧ 8488 * c ^ 5 + 8197 * c ^ 4 - 36025 * c ^ 3 - 18901 * c ^ 2 + 33575 * c - 2922 < 66502 := by
   have blo := bernstein_pos (a := (16031851 / 8388608 : K)) (b := (4007963 / 2097152 : K)) (n := 5) (c := coeffs [1011472649636984834748529234002488, 6848102657614921365343719782552160, 17277684456796169717809101384893184, 20859163921068852999186136136928256, 12220321854023958132577950232549376, 2802212381773338320605724931973120]) (x := c) (by norm_num) hlo.le hhi.le (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
@@ -2046,7 +2044,7 @@ theorem kashaev_N21_window
 /-- **`66501 < ⟨4₁⟩_21 < 66502`.** Embedding: the Gonshor window after
 5 signs, `7/4 < c < 2`, which holds only the largest root of `Ψ_21`.
 Decided after 21 more sign(s) (decision depth 26); signs `++-+++-+--+-+------++-+-++`. -/
-theorem kashaev_N21_floor
+theorem kashaev_N21_floor {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (7 / 4 : K) < c) (hhi : c < (2 : K)) :
     (66501 : K) < kashaevFigureEight c 21 ∧ kashaevFigureEight c 21 < 66502 := by
   have s1 := kashaev_N21_sign1 hc hlo hhi
@@ -2313,7 +2311,7 @@ theorem kashaev_N22_value {R : Type*} [CommRing R] (c : R) (hc : c ^ 5 - c ^ 4 -
   exact hs22
 
 /-- Sign 1 after the embedding window: `(7 / 4 : K) < c`, given `3/2 < c < 2`. -/
-theorem kashaev_N22_sign1
+theorem kashaev_N22_sign1 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (3 / 2 : K) < c) (_hhi : c < (2 : K)) :
     (7 / 4 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (a := (3 / 2 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -2322,7 +2320,7 @@ theorem kashaev_N22_sign1
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 2 after the embedding window: `(15 / 8 : K) < c`, given `7/4 < c < 2`. -/
-theorem kashaev_N22_sign2
+theorem kashaev_N22_sign2 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (7 / 4 : K) < c) (_hhi : c < (2 : K)) :
     (15 / 8 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (a := (7 / 4 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -2331,7 +2329,7 @@ theorem kashaev_N22_sign2
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 3 after the embedding window: `c < (31 / 16 : K)`, given `15/8 < c < 2`. -/
-theorem kashaev_N22_sign3
+theorem kashaev_N22_sign3 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (15 / 8 : K) < c) (hhi : c < (2 : K)) :
     c < (31 / 16 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (b := (2 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -2340,7 +2338,7 @@ theorem kashaev_N22_sign3
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 4 after the embedding window: `(61 / 32 : K) < c`, given `15/8 < c < 31/16`. -/
-theorem kashaev_N22_sign4
+theorem kashaev_N22_sign4 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (15 / 8 : K) < c) (_hhi : c < (31 / 16 : K)) :
     (61 / 32 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (a := (15 / 8 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -2349,7 +2347,7 @@ theorem kashaev_N22_sign4
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 5 after the embedding window: `c < (123 / 64 : K)`, given `61/32 < c < 31/16`. -/
-theorem kashaev_N22_sign5
+theorem kashaev_N22_sign5 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (61 / 32 : K) < c) (hhi : c < (31 / 16 : K)) :
     c < (123 / 64 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (b := (31 / 16 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -2358,7 +2356,7 @@ theorem kashaev_N22_sign5
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 6 after the embedding window: `(245 / 128 : K) < c`, given `61/32 < c < 123/64`. -/
-theorem kashaev_N22_sign6
+theorem kashaev_N22_sign6 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (61 / 32 : K) < c) (_hhi : c < (123 / 64 : K)) :
     (245 / 128 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (a := (61 / 32 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -2367,7 +2365,7 @@ theorem kashaev_N22_sign6
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 7 after the embedding window: `(491 / 256 : K) < c`, given `245/128 < c < 123/64`. -/
-theorem kashaev_N22_sign7
+theorem kashaev_N22_sign7 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (245 / 128 : K) < c) (_hhi : c < (123 / 64 : K)) :
     (491 / 256 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (a := (245 / 128 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -2376,7 +2374,7 @@ theorem kashaev_N22_sign7
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 8 after the embedding window: `c < (983 / 512 : K)`, given `491/256 < c < 123/64`. -/
-theorem kashaev_N22_sign8
+theorem kashaev_N22_sign8 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (491 / 256 : K) < c) (hhi : c < (123 / 64 : K)) :
     c < (983 / 512 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (b := (123 / 64 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -2385,7 +2383,7 @@ theorem kashaev_N22_sign8
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 9 after the embedding window: `(1965 / 1024 : K) < c`, given `491/256 < c < 983/512`. -/
-theorem kashaev_N22_sign9
+theorem kashaev_N22_sign9 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (491 / 256 : K) < c) (_hhi : c < (983 / 512 : K)) :
     (1965 / 1024 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (a := (491 / 256 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -2394,7 +2392,7 @@ theorem kashaev_N22_sign9
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 10 after the embedding window: `c < (3931 / 2048 : K)`, given `1965/1024 < c < 983/512`. -/
-theorem kashaev_N22_sign10
+theorem kashaev_N22_sign10 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (1965 / 1024 : K) < c) (hhi : c < (983 / 512 : K)) :
     c < (3931 / 2048 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (b := (983 / 512 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -2403,7 +2401,7 @@ theorem kashaev_N22_sign10
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 11 after the embedding window: `c < (7861 / 4096 : K)`, given `1965/1024 < c < 3931/2048`. -/
-theorem kashaev_N22_sign11
+theorem kashaev_N22_sign11 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (1965 / 1024 : K) < c) (hhi : c < (3931 / 2048 : K)) :
     c < (7861 / 4096 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (b := (3931 / 2048 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -2412,7 +2410,7 @@ theorem kashaev_N22_sign11
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 12 after the embedding window: `c < (15721 / 8192 : K)`, given `1965/1024 < c < 7861/4096`. -/
-theorem kashaev_N22_sign12
+theorem kashaev_N22_sign12 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (1965 / 1024 : K) < c) (hhi : c < (7861 / 4096 : K)) :
     c < (15721 / 8192 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (b := (7861 / 4096 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -2421,7 +2419,7 @@ theorem kashaev_N22_sign12
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 13 after the embedding window: `c < (31441 / 16384 : K)`, given `1965/1024 < c < 15721/8192`. -/
-theorem kashaev_N22_sign13
+theorem kashaev_N22_sign13 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (1965 / 1024 : K) < c) (hhi : c < (15721 / 8192 : K)) :
     c < (31441 / 16384 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (b := (15721 / 8192 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -2430,7 +2428,7 @@ theorem kashaev_N22_sign13
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 14 after the embedding window: `(62881 / 32768 : K) < c`, given `1965/1024 < c < 31441/16384`. -/
-theorem kashaev_N22_sign14
+theorem kashaev_N22_sign14 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (1965 / 1024 : K) < c) (_hhi : c < (31441 / 16384 : K)) :
     (62881 / 32768 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (a := (1965 / 1024 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -2439,7 +2437,7 @@ theorem kashaev_N22_sign14
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 15 after the embedding window: `c < (125763 / 65536 : K)`, given `62881/32768 < c < 31441/16384`. -/
-theorem kashaev_N22_sign15
+theorem kashaev_N22_sign15 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (62881 / 32768 : K) < c) (hhi : c < (31441 / 16384 : K)) :
     c < (125763 / 65536 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (b := (31441 / 16384 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -2448,7 +2446,7 @@ theorem kashaev_N22_sign15
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 16 after the embedding window: `(251525 / 131072 : K) < c`, given `62881/32768 < c < 125763/65536`. -/
-theorem kashaev_N22_sign16
+theorem kashaev_N22_sign16 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (62881 / 32768 : K) < c) (_hhi : c < (125763 / 65536 : K)) :
     (251525 / 131072 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (a := (62881 / 32768 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -2457,7 +2455,7 @@ theorem kashaev_N22_sign16
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 17 after the embedding window: `c < (503051 / 262144 : K)`, given `251525/131072 < c < 125763/65536`. -/
-theorem kashaev_N22_sign17
+theorem kashaev_N22_sign17 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (251525 / 131072 : K) < c) (hhi : c < (125763 / 65536 : K)) :
     c < (503051 / 262144 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (b := (125763 / 65536 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -2466,7 +2464,7 @@ theorem kashaev_N22_sign17
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 18 after the embedding window: `(1006101 / 524288 : K) < c`, given `251525/131072 < c < 503051/262144`. -/
-theorem kashaev_N22_sign18
+theorem kashaev_N22_sign18 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (251525 / 131072 : K) < c) (_hhi : c < (503051 / 262144 : K)) :
     (1006101 / 524288 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (a := (251525 / 131072 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -2475,7 +2473,7 @@ theorem kashaev_N22_sign18
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 19 after the embedding window: `c < (2012203 / 1048576 : K)`, given `1006101/524288 < c < 503051/262144`. -/
-theorem kashaev_N22_sign19
+theorem kashaev_N22_sign19 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (1006101 / 524288 : K) < c) (hhi : c < (503051 / 262144 : K)) :
     c < (2012203 / 1048576 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (b := (503051 / 262144 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -2484,7 +2482,7 @@ theorem kashaev_N22_sign19
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- On the decision window `1006101/524288 < c < 2012203/1048576`, `98361 < r_22(c) < 98362`. -/
-theorem kashaev_N22_window
+theorem kashaev_N22_window {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hlo : (1006101 / 524288 : K) < c) (hhi : c < (2012203 / 1048576 : K)) :
     (98361 : K) < 9457 * c ^ 4 + 9239 * c ^ 3 - 20815 * c ^ 2 - 13074 * c + 6568 ∧ 9457 * c ^ 4 + 9239 * c ^ 3 - 20815 * c ^ 2 - 13074 * c + 6568 < 98362 := by
   have blo := bernstein_pos (a := (1006101 / 524288 : K)) (b := (2012203 / 1048576 : K)) (n := 4) (c := coeffs [870054268819876915026448, 3798913088760970715231200, 6176413918704621266758424, 4436305646405923853299960, 1188750547642396386755745]) (x := c) (by norm_num) hlo.le hhi.le (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
@@ -2498,7 +2496,7 @@ theorem kashaev_N22_window
 /-- **`98361 < ⟨4₁⟩_22 < 98362`.** Embedding: the Gonshor window after
 4 signs, `3/2 < c < 2`, which holds only the largest root of `Ψ_22`.
 Decided after 19 more sign(s) (decision depth 23); signs `++-+++-+-++-+----+-+-+-`. -/
-theorem kashaev_N22_floor
+theorem kashaev_N22_floor {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (3 / 2 : K) < c) (hhi : c < (2 : K)) :
     (98361 : K) < kashaevFigureEight c 22 ∧ kashaevFigureEight c 22 < 98362 := by
   have s1 := kashaev_N22_sign1 hc hlo hhi
@@ -2774,7 +2772,7 @@ theorem kashaev_N23_value {R : Type*} [CommRing R] (c : R) (hc : c ^ 11 + c ^ 10
   exact hs23
 
 /-- Sign 1 after the embedding window: `(15 / 8 : K) < c`, given `7/4 < c < 2`. -/
-theorem kashaev_N23_sign1
+theorem kashaev_N23_sign1 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (7 / 4 : K) < c) (_hhi : c < (2 : K)) :
     (15 / 8 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (a := (7 / 4 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -2783,7 +2781,7 @@ theorem kashaev_N23_sign1
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 2 after the embedding window: `c < (31 / 16 : K)`, given `15/8 < c < 2`. -/
-theorem kashaev_N23_sign2
+theorem kashaev_N23_sign2 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (_hlo : (15 / 8 : K) < c) (hhi : c < (2 : K)) :
     c < (31 / 16 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (b := (2 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -2792,7 +2790,7 @@ theorem kashaev_N23_sign2
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 3 after the embedding window: `(61 / 32 : K) < c`, given `15/8 < c < 31/16`. -/
-theorem kashaev_N23_sign3
+theorem kashaev_N23_sign3 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (15 / 8 : K) < c) (_hhi : c < (31 / 16 : K)) :
     (61 / 32 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (a := (15 / 8 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -2801,7 +2799,7 @@ theorem kashaev_N23_sign3
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 4 after the embedding window: `(123 / 64 : K) < c`, given `61/32 < c < 31/16`. -/
-theorem kashaev_N23_sign4
+theorem kashaev_N23_sign4 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (61 / 32 : K) < c) (_hhi : c < (31 / 16 : K)) :
     (123 / 64 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (a := (61 / 32 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -2810,7 +2808,7 @@ theorem kashaev_N23_sign4
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 5 after the embedding window: `c < (247 / 128 : K)`, given `123/64 < c < 31/16`. -/
-theorem kashaev_N23_sign5
+theorem kashaev_N23_sign5 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (_hlo : (123 / 64 : K) < c) (hhi : c < (31 / 16 : K)) :
     c < (247 / 128 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (b := (31 / 16 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -2819,7 +2817,7 @@ theorem kashaev_N23_sign5
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 6 after the embedding window: `(493 / 256 : K) < c`, given `123/64 < c < 247/128`. -/
-theorem kashaev_N23_sign6
+theorem kashaev_N23_sign6 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (123 / 64 : K) < c) (_hhi : c < (247 / 128 : K)) :
     (493 / 256 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (a := (123 / 64 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -2828,7 +2826,7 @@ theorem kashaev_N23_sign6
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 7 after the embedding window: `c < (987 / 512 : K)`, given `493/256 < c < 247/128`. -/
-theorem kashaev_N23_sign7
+theorem kashaev_N23_sign7 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (_hlo : (493 / 256 : K) < c) (hhi : c < (247 / 128 : K)) :
     c < (987 / 512 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (b := (247 / 128 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -2837,7 +2835,7 @@ theorem kashaev_N23_sign7
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 8 after the embedding window: `c < (1973 / 1024 : K)`, given `493/256 < c < 987/512`. -/
-theorem kashaev_N23_sign8
+theorem kashaev_N23_sign8 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (_hlo : (493 / 256 : K) < c) (hhi : c < (987 / 512 : K)) :
     c < (1973 / 1024 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (b := (987 / 512 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -2846,7 +2844,7 @@ theorem kashaev_N23_sign8
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 9 after the embedding window: `c < (3945 / 2048 : K)`, given `493/256 < c < 1973/1024`. -/
-theorem kashaev_N23_sign9
+theorem kashaev_N23_sign9 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (_hlo : (493 / 256 : K) < c) (hhi : c < (1973 / 1024 : K)) :
     c < (3945 / 2048 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (b := (1973 / 1024 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -2855,7 +2853,7 @@ theorem kashaev_N23_sign9
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 10 after the embedding window: `c < (7889 / 4096 : K)`, given `493/256 < c < 3945/2048`. -/
-theorem kashaev_N23_sign10
+theorem kashaev_N23_sign10 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (_hlo : (493 / 256 : K) < c) (hhi : c < (3945 / 2048 : K)) :
     c < (7889 / 4096 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (b := (3945 / 2048 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -2864,7 +2862,7 @@ theorem kashaev_N23_sign10
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 11 after the embedding window: `c < (15777 / 8192 : K)`, given `493/256 < c < 7889/4096`. -/
-theorem kashaev_N23_sign11
+theorem kashaev_N23_sign11 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (_hlo : (493 / 256 : K) < c) (hhi : c < (7889 / 4096 : K)) :
     c < (15777 / 8192 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (b := (7889 / 4096 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -2873,7 +2871,7 @@ theorem kashaev_N23_sign11
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 12 after the embedding window: `c < (31553 / 16384 : K)`, given `493/256 < c < 15777/8192`. -/
-theorem kashaev_N23_sign12
+theorem kashaev_N23_sign12 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (_hlo : (493 / 256 : K) < c) (hhi : c < (15777 / 8192 : K)) :
     c < (31553 / 16384 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (b := (15777 / 8192 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -2882,7 +2880,7 @@ theorem kashaev_N23_sign12
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 13 after the embedding window: `(63105 / 32768 : K) < c`, given `493/256 < c < 31553/16384`. -/
-theorem kashaev_N23_sign13
+theorem kashaev_N23_sign13 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (493 / 256 : K) < c) (_hhi : c < (31553 / 16384 : K)) :
     (63105 / 32768 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (a := (493 / 256 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -2891,7 +2889,7 @@ theorem kashaev_N23_sign13
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 14 after the embedding window: `(126211 / 65536 : K) < c`, given `63105/32768 < c < 31553/16384`. -/
-theorem kashaev_N23_sign14
+theorem kashaev_N23_sign14 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (63105 / 32768 : K) < c) (_hhi : c < (31553 / 16384 : K)) :
     (126211 / 65536 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (a := (63105 / 32768 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -2900,7 +2898,7 @@ theorem kashaev_N23_sign14
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 15 after the embedding window: `c < (252423 / 131072 : K)`, given `126211/65536 < c < 31553/16384`. -/
-theorem kashaev_N23_sign15
+theorem kashaev_N23_sign15 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (_hlo : (126211 / 65536 : K) < c) (hhi : c < (31553 / 16384 : K)) :
     c < (252423 / 131072 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (b := (31553 / 16384 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -2909,7 +2907,7 @@ theorem kashaev_N23_sign15
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 16 after the embedding window: `(504845 / 262144 : K) < c`, given `126211/65536 < c < 252423/131072`. -/
-theorem kashaev_N23_sign16
+theorem kashaev_N23_sign16 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (126211 / 65536 : K) < c) (_hhi : c < (252423 / 131072 : K)) :
     (504845 / 262144 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (a := (126211 / 65536 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -2918,7 +2916,7 @@ theorem kashaev_N23_sign16
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 17 after the embedding window: `(1009691 / 524288 : K) < c`, given `504845/262144 < c < 252423/131072`. -/
-theorem kashaev_N23_sign17
+theorem kashaev_N23_sign17 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (504845 / 262144 : K) < c) (_hhi : c < (252423 / 131072 : K)) :
     (1009691 / 524288 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (a := (504845 / 262144 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -2927,7 +2925,7 @@ theorem kashaev_N23_sign17
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 18 after the embedding window: `(2019383 / 1048576 : K) < c`, given `1009691/524288 < c < 252423/131072`. -/
-theorem kashaev_N23_sign18
+theorem kashaev_N23_sign18 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (1009691 / 524288 : K) < c) (_hhi : c < (252423 / 131072 : K)) :
     (2019383 / 1048576 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (a := (1009691 / 524288 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -2936,7 +2934,7 @@ theorem kashaev_N23_sign18
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 19 after the embedding window: `(4038767 / 2097152 : K) < c`, given `2019383/1048576 < c < 252423/131072`. -/
-theorem kashaev_N23_sign19
+theorem kashaev_N23_sign19 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (2019383 / 1048576 : K) < c) (_hhi : c < (252423 / 131072 : K)) :
     (4038767 / 2097152 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (a := (2019383 / 1048576 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -2945,7 +2943,7 @@ theorem kashaev_N23_sign19
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 20 after the embedding window: `(8077535 / 4194304 : K) < c`, given `4038767/2097152 < c < 252423/131072`. -/
-theorem kashaev_N23_sign20
+theorem kashaev_N23_sign20 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (4038767 / 2097152 : K) < c) (_hhi : c < (252423 / 131072 : K)) :
     (8077535 / 4194304 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (a := (4038767 / 2097152 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -2954,7 +2952,7 @@ theorem kashaev_N23_sign20
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- On the decision window `8077535/4194304 < c < 252423/131072`, `145056 < r_23(c) < 145057`. -/
-theorem kashaev_N23_window
+theorem kashaev_N23_window {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hlo : (8077535 / 4194304 : K) < c) (hhi : c < (252423 / 131072 : K)) :
     (145056 : K) < 731 * c ^ 10 + 2286 * c ^ 9 - 2361 * c ^ 8 - 13338 * c ^ 7 - 2924 * c ^ 6 + 24825 * c ^ 5 + 13594 * c ^ 4 - 15995 * c ^ 3 - 8701 * c ^ 2 + 2497 * c + 2512 ∧ 731 * c ^ 10 + 2286 * c ^ 9 - 2361 * c ^ 8 - 13338 * c ^ 7 - 2924 * c ^ 6 + 24825 * c ^ 5 + 13594 * c ^ 4 - 15995 * c ^ 3 - 8701 * c ^ 2 + 2497 * c + 2512 < 145057 := by
   have blo := bernstein_pos (a := (8077535 / 4194304 : K)) (b := (252423 / 131072 : K)) (n := 10) (c := coeffs [325743177306038418217363808653430615476756284439058389020850438811, 3803650029221171466100841770136055965407121612895942660941423311808, 19574407752429660163617609602094975007563197917146984506588543138816, 58753042244199926128024291381372971298051501295336731948658795479040, 114288413861679333641755420577022862779991570062057387018786929901568, 150910807177192598986678158923036425606312603557482111594816170098688, 137229600285293730237736675381167554570797870805986354974046828888064, 84971541014045365634622411551010795574645990647610785627733405728768, 34322313310468108784963445426715107767917562537329452521068559335424, 8173399824195687934184985874481899183723581538851584547666052251648, 871961901677878903320174704384216886393841045217918970304135168000]) (x := c) (by norm_num) hlo.le hhi.le (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
@@ -2968,7 +2966,7 @@ theorem kashaev_N23_window
 /-- **`145056 < ⟨4₁⟩_23 < 145057`.** Embedding: the Gonshor window after
 5 signs, `7/4 < c < 2`, which holds only the largest root of `Ψ_23`.
 Decided after 20 more sign(s) (decision depth 25); signs `++-+++-++-+------++-+++++`. -/
-theorem kashaev_N23_floor
+theorem kashaev_N23_floor {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (7 / 4 : K) < c) (hhi : c < (2 : K)) :
     (145056 : K) < kashaevFigureEight c 23 ∧ kashaevFigureEight c 23 < 145057 := by
   have s1 := kashaev_N23_sign1 hc hlo hhi
@@ -3256,7 +3254,7 @@ theorem kashaev_N24_value {R : Type*} [CommRing R] (c : R) (hc : c ^ 4 - 4 * c ^
   exact hs24
 
 /-- Sign 1 after the embedding window: `(3 / 2 : K) < c`, given `1 < c < 2`. -/
-theorem kashaev_N24_sign1
+theorem kashaev_N24_sign1 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (1 : K) < c) (_hhi : c < (2 : K)) :
     (3 / 2 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (a := (1 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -3265,7 +3263,7 @@ theorem kashaev_N24_sign1
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 2 after the embedding window: `(7 / 4 : K) < c`, given `3/2 < c < 2`. -/
-theorem kashaev_N24_sign2
+theorem kashaev_N24_sign2 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (3 / 2 : K) < c) (_hhi : c < (2 : K)) :
     (7 / 4 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (a := (3 / 2 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -3274,7 +3272,7 @@ theorem kashaev_N24_sign2
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 3 after the embedding window: `(15 / 8 : K) < c`, given `7/4 < c < 2`. -/
-theorem kashaev_N24_sign3
+theorem kashaev_N24_sign3 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (7 / 4 : K) < c) (_hhi : c < (2 : K)) :
     (15 / 8 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (a := (7 / 4 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -3283,7 +3281,7 @@ theorem kashaev_N24_sign3
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 4 after the embedding window: `c < (31 / 16 : K)`, given `15/8 < c < 2`. -/
-theorem kashaev_N24_sign4
+theorem kashaev_N24_sign4 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (_hlo : (15 / 8 : K) < c) (hhi : c < (2 : K)) :
     c < (31 / 16 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (b := (2 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -3292,7 +3290,7 @@ theorem kashaev_N24_sign4
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 5 after the embedding window: `(61 / 32 : K) < c`, given `15/8 < c < 31/16`. -/
-theorem kashaev_N24_sign5
+theorem kashaev_N24_sign5 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (15 / 8 : K) < c) (_hhi : c < (31 / 16 : K)) :
     (61 / 32 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (a := (15 / 8 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -3301,7 +3299,7 @@ theorem kashaev_N24_sign5
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 6 after the embedding window: `(123 / 64 : K) < c`, given `61/32 < c < 31/16`. -/
-theorem kashaev_N24_sign6
+theorem kashaev_N24_sign6 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (61 / 32 : K) < c) (_hhi : c < (31 / 16 : K)) :
     (123 / 64 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (a := (61 / 32 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -3310,7 +3308,7 @@ theorem kashaev_N24_sign6
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 7 after the embedding window: `(247 / 128 : K) < c`, given `123/64 < c < 31/16`. -/
-theorem kashaev_N24_sign7
+theorem kashaev_N24_sign7 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (123 / 64 : K) < c) (_hhi : c < (31 / 16 : K)) :
     (247 / 128 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (a := (123 / 64 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -3319,7 +3317,7 @@ theorem kashaev_N24_sign7
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 8 after the embedding window: `c < (495 / 256 : K)`, given `247/128 < c < 31/16`. -/
-theorem kashaev_N24_sign8
+theorem kashaev_N24_sign8 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (_hlo : (247 / 128 : K) < c) (hhi : c < (31 / 16 : K)) :
     c < (495 / 256 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (b := (31 / 16 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -3328,7 +3326,7 @@ theorem kashaev_N24_sign8
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 9 after the embedding window: `(989 / 512 : K) < c`, given `247/128 < c < 495/256`. -/
-theorem kashaev_N24_sign9
+theorem kashaev_N24_sign9 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (247 / 128 : K) < c) (_hhi : c < (495 / 256 : K)) :
     (989 / 512 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (a := (247 / 128 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -3337,7 +3335,7 @@ theorem kashaev_N24_sign9
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 10 after the embedding window: `c < (1979 / 1024 : K)`, given `989/512 < c < 495/256`. -/
-theorem kashaev_N24_sign10
+theorem kashaev_N24_sign10 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (_hlo : (989 / 512 : K) < c) (hhi : c < (495 / 256 : K)) :
     c < (1979 / 1024 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (b := (495 / 256 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -3346,7 +3344,7 @@ theorem kashaev_N24_sign10
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 11 after the embedding window: `c < (3957 / 2048 : K)`, given `989/512 < c < 1979/1024`. -/
-theorem kashaev_N24_sign11
+theorem kashaev_N24_sign11 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (_hlo : (989 / 512 : K) < c) (hhi : c < (1979 / 1024 : K)) :
     c < (3957 / 2048 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (b := (1979 / 1024 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -3355,7 +3353,7 @@ theorem kashaev_N24_sign11
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 12 after the embedding window: `c < (7913 / 4096 : K)`, given `989/512 < c < 3957/2048`. -/
-theorem kashaev_N24_sign12
+theorem kashaev_N24_sign12 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (_hlo : (989 / 512 : K) < c) (hhi : c < (3957 / 2048 : K)) :
     c < (7913 / 4096 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (b := (3957 / 2048 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -3364,7 +3362,7 @@ theorem kashaev_N24_sign12
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 13 after the embedding window: `(15825 / 8192 : K) < c`, given `989/512 < c < 7913/4096`. -/
-theorem kashaev_N24_sign13
+theorem kashaev_N24_sign13 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (989 / 512 : K) < c) (_hhi : c < (7913 / 4096 : K)) :
     (15825 / 8192 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (a := (989 / 512 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -3373,7 +3371,7 @@ theorem kashaev_N24_sign13
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 14 after the embedding window: `(31651 / 16384 : K) < c`, given `15825/8192 < c < 7913/4096`. -/
-theorem kashaev_N24_sign14
+theorem kashaev_N24_sign14 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (15825 / 8192 : K) < c) (_hhi : c < (7913 / 4096 : K)) :
     (31651 / 16384 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (a := (15825 / 8192 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -3382,7 +3380,7 @@ theorem kashaev_N24_sign14
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 15 after the embedding window: `c < (63303 / 32768 : K)`, given `31651/16384 < c < 7913/4096`. -/
-theorem kashaev_N24_sign15
+theorem kashaev_N24_sign15 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (_hlo : (31651 / 16384 : K) < c) (hhi : c < (7913 / 4096 : K)) :
     c < (63303 / 32768 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (b := (7913 / 4096 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -3391,7 +3389,7 @@ theorem kashaev_N24_sign15
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 16 after the embedding window: `(126605 / 65536 : K) < c`, given `31651/16384 < c < 63303/32768`. -/
-theorem kashaev_N24_sign16
+theorem kashaev_N24_sign16 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (31651 / 16384 : K) < c) (_hhi : c < (63303 / 32768 : K)) :
     (126605 / 65536 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (a := (31651 / 16384 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -3400,7 +3398,7 @@ theorem kashaev_N24_sign16
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 17 after the embedding window: `(253211 / 131072 : K) < c`, given `126605/65536 < c < 63303/32768`. -/
-theorem kashaev_N24_sign17
+theorem kashaev_N24_sign17 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (126605 / 65536 : K) < c) (_hhi : c < (63303 / 32768 : K)) :
     (253211 / 131072 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (a := (126605 / 65536 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -3409,7 +3407,7 @@ theorem kashaev_N24_sign17
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 18 after the embedding window: `(506423 / 262144 : K) < c`, given `253211/131072 < c < 63303/32768`. -/
-theorem kashaev_N24_sign18
+theorem kashaev_N24_sign18 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (253211 / 131072 : K) < c) (_hhi : c < (63303 / 32768 : K)) :
     (506423 / 262144 : K) < c := by
   exact lt_of_excluded' (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (a := (253211 / 131072 : K)) hc hlo.le (fun x hx0 hx1 => by
@@ -3418,7 +3416,7 @@ theorem kashaev_N24_sign18
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- Sign 19 after the embedding window: `c < (1012847 / 524288 : K)`, given `506423/262144 < c < 63303/32768`. -/
-theorem kashaev_N24_sign19
+theorem kashaev_N24_sign19 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (_hlo : (506423 / 262144 : K) < c) (hhi : c < (63303 / 32768 : K)) :
     c < (1012847 / 524288 : K) := by
   exact lt_of_excluded (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (b := (63303 / 32768 : K)) hc hhi.le (fun x hx0 hx1 => by
@@ -3427,7 +3425,7 @@ theorem kashaev_N24_sign19
     intro h'; simp only at h'; rw [e] at h; linarith)
 
 /-- On the decision window `506423/262144 < c < 1012847/524288`, `213336 < r_24(c) < 213337`. -/
-theorem kashaev_N24_window
+theorem kashaev_N24_window {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hlo : (506423 / 262144 : K) < c) (hhi : c < (1012847 / 524288 : K)) :
     (213336 : K) < 15628 * c ^ 3 + 30546 * c ^ 2 - 3668 * c - 6251 ∧ 15628 * c ^ 3 + 30546 * c ^ 2 - 3668 * c - 6251 < 213337 := by
   have blo := bernstein_pos (a := (506423 / 262144 : K)) (b := (1012847 / 524288 : K)) (n := 3) (c := coeffs [14668629701906080, 123535174794276208, 203064523984007288, 94197978891652788]) (x := c) (by norm_num) hlo.le hhi.le (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
@@ -3441,7 +3439,7 @@ theorem kashaev_N24_window
 /-- **`213336 < ⟨4₁⟩_24 < 213337`.** Embedding: the Gonshor window after
 3 signs, `1 < c < 2`, which holds only the largest root of `Ψ_24`.
 Decided after 19 more sign(s) (decision depth 22); signs `++-+++-+++-+---++-+++-`. -/
-theorem kashaev_N24_floor
+theorem kashaev_N24_floor {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (1 : K) < c) (hhi : c < (2 : K)) :
     (213336 : K) < kashaevFigureEight c 24 ∧ kashaevFigureEight c 24 < 213337 := by
   have s1 := kashaev_N24_sign1 hc hlo hhi
@@ -3469,7 +3467,7 @@ theorem kashaev_N24_floor
 /-! ### The levels increase -/
 
 /-- `⟨4₁⟩_16 < ⟨4₁⟩_17`, through the integer separator `8884`. -/
-theorem kashaev_chain_16_17
+theorem kashaev_chain_16_17 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {ca cb : K} (ha : ca ^ 4 - 4 * ca ^ 2 + 2 = 0) (halo : (1 : K) < ca) (hahi : ca < (2 : K)) (hb : cb ^ 8 + cb ^ 7 - 7 * cb ^ 6 - 6 * cb ^ 5 + 15 * cb ^ 4 + 10 * cb ^ 3 - 10 * cb ^ 2 - 4 * cb + 1 = 0) (hblo : (3 / 2 : K) < cb) (hbhi : cb < (2 : K)) :
     kashaevFigureEight ca 16 < kashaevFigureEight cb 17 := by
   have u : kashaevFigureEight ca 16 < 8884 := (kashaev_N16_floor ha halo hahi).2
@@ -3478,7 +3476,7 @@ theorem kashaev_chain_16_17
   linarith
 
 /-- `⟨4₁⟩_17 < ⟨4₁⟩_18`, through the integer separator `13405`. -/
-theorem kashaev_chain_17_18
+theorem kashaev_chain_17_18 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {ca cb : K} (ha : ca ^ 8 + ca ^ 7 - 7 * ca ^ 6 - 6 * ca ^ 5 + 15 * ca ^ 4 + 10 * ca ^ 3 - 10 * ca ^ 2 - 4 * ca + 1 = 0) (halo : (3 / 2 : K) < ca) (hahi : ca < (2 : K)) (hb : cb ^ 3 - 3 * cb - 1 = 0) (hblo : (1 : K) < cb) (hbhi : cb < (2 : K)) :
     kashaevFigureEight ca 17 < kashaevFigureEight cb 18 := by
   have u : kashaevFigureEight ca 17 < 13405 := (kashaev_N17_floor ha halo hahi).2
@@ -3487,7 +3485,7 @@ theorem kashaev_chain_17_18
   linarith
 
 /-- `⟨4₁⟩_18 < ⟨4₁⟩_19`, through the integer separator `20129`. -/
-theorem kashaev_chain_18_19
+theorem kashaev_chain_18_19 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {ca cb : K} (ha : ca ^ 3 - 3 * ca - 1 = 0) (halo : (1 : K) < ca) (hahi : ca < (2 : K)) (hb : cb ^ 9 + cb ^ 8 - 8 * cb ^ 7 - 7 * cb ^ 6 + 21 * cb ^ 5 + 15 * cb ^ 4 - 20 * cb ^ 3 - 10 * cb ^ 2 + 5 * cb + 1 = 0) (hblo : (7 / 4 : K) < cb) (hbhi : cb < (2 : K)) :
     kashaevFigureEight ca 18 < kashaevFigureEight cb 19 := by
   have u : kashaevFigureEight ca 18 < 20129 := (kashaev_N18_floor ha halo hahi).2
@@ -3496,7 +3494,7 @@ theorem kashaev_chain_18_19
   linarith
 
 /-- `⟨4₁⟩_19 < ⟨4₁⟩_20`, through the integer separator `30093`. -/
-theorem kashaev_chain_19_20
+theorem kashaev_chain_19_20 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {ca cb : K} (ha : ca ^ 9 + ca ^ 8 - 8 * ca ^ 7 - 7 * ca ^ 6 + 21 * ca ^ 5 + 15 * ca ^ 4 - 20 * ca ^ 3 - 10 * ca ^ 2 + 5 * ca + 1 = 0) (halo : (7 / 4 : K) < ca) (hahi : ca < (2 : K)) (hb : cb ^ 4 - 5 * cb ^ 2 + 5 = 0) (hblo : (3 / 2 : K) < cb) (hbhi : cb < (2 : K)) :
     kashaevFigureEight ca 19 < kashaevFigureEight cb 20 := by
   have u : kashaevFigureEight ca 19 < 30093 := (kashaev_N19_floor ha halo hahi).2
@@ -3505,7 +3503,7 @@ theorem kashaev_chain_19_20
   linarith
 
 /-- `⟨4₁⟩_20 < ⟨4₁⟩_21`, through the integer separator `44815`. -/
-theorem kashaev_chain_20_21
+theorem kashaev_chain_20_21 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {ca cb : K} (ha : ca ^ 4 - 5 * ca ^ 2 + 5 = 0) (halo : (3 / 2 : K) < ca) (hahi : ca < (2 : K)) (hb : cb ^ 6 - cb ^ 5 - 6 * cb ^ 4 + 6 * cb ^ 3 + 8 * cb ^ 2 - 8 * cb + 1 = 0) (hblo : (7 / 4 : K) < cb) (hbhi : cb < (2 : K)) :
     kashaevFigureEight ca 20 < kashaevFigureEight cb 21 := by
   have u : kashaevFigureEight ca 20 < 44815 := (kashaev_N20_floor ha halo hahi).2
@@ -3514,7 +3512,7 @@ theorem kashaev_chain_20_21
   linarith
 
 /-- `⟨4₁⟩_21 < ⟨4₁⟩_22`, through the integer separator `66502`. -/
-theorem kashaev_chain_21_22
+theorem kashaev_chain_21_22 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {ca cb : K} (ha : ca ^ 6 - ca ^ 5 - 6 * ca ^ 4 + 6 * ca ^ 3 + 8 * ca ^ 2 - 8 * ca + 1 = 0) (halo : (7 / 4 : K) < ca) (hahi : ca < (2 : K)) (hb : cb ^ 5 - cb ^ 4 - 4 * cb ^ 3 + 3 * cb ^ 2 + 3 * cb - 1 = 0) (hblo : (3 / 2 : K) < cb) (hbhi : cb < (2 : K)) :
     kashaevFigureEight ca 21 < kashaevFigureEight cb 22 := by
   have u : kashaevFigureEight ca 21 < 66502 := (kashaev_N21_floor ha halo hahi).2
@@ -3523,7 +3521,7 @@ theorem kashaev_chain_21_22
   linarith
 
 /-- `⟨4₁⟩_22 < ⟨4₁⟩_23`, through the integer separator `98362`. -/
-theorem kashaev_chain_22_23
+theorem kashaev_chain_22_23 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {ca cb : K} (ha : ca ^ 5 - ca ^ 4 - 4 * ca ^ 3 + 3 * ca ^ 2 + 3 * ca - 1 = 0) (halo : (3 / 2 : K) < ca) (hahi : ca < (2 : K)) (hb : cb ^ 11 + cb ^ 10 - 10 * cb ^ 9 - 9 * cb ^ 8 + 36 * cb ^ 7 + 28 * cb ^ 6 - 56 * cb ^ 5 - 35 * cb ^ 4 + 35 * cb ^ 3 + 15 * cb ^ 2 - 6 * cb - 1 = 0) (hblo : (7 / 4 : K) < cb) (hbhi : cb < (2 : K)) :
     kashaevFigureEight ca 22 < kashaevFigureEight cb 23 := by
   have u : kashaevFigureEight ca 22 < 98362 := (kashaev_N22_floor ha halo hahi).2
@@ -3532,7 +3530,7 @@ theorem kashaev_chain_22_23
   linarith
 
 /-- `⟨4₁⟩_23 < ⟨4₁⟩_24`, through the integer separator `145057`. -/
-theorem kashaev_chain_23_24
+theorem kashaev_chain_23_24 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {ca cb : K} (ha : ca ^ 11 + ca ^ 10 - 10 * ca ^ 9 - 9 * ca ^ 8 + 36 * ca ^ 7 + 28 * ca ^ 6 - 56 * ca ^ 5 - 35 * ca ^ 4 + 35 * ca ^ 3 + 15 * ca ^ 2 - 6 * ca - 1 = 0) (halo : (7 / 4 : K) < ca) (hahi : ca < (2 : K)) (hb : cb ^ 4 - 4 * cb ^ 2 + 1 = 0) (hblo : (1 : K) < cb) (hbhi : cb < (2 : K)) :
     kashaevFigureEight ca 23 < kashaevFigureEight cb 24 := by
   have u : kashaevFigureEight ca 23 < 145057 := (kashaev_N23_floor ha halo hahi).2

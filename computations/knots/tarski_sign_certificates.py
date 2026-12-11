@@ -245,7 +245,7 @@ def sign_theorem(tag, k, psi_lean, lo, hi, concl, blk):
     i = first.index(":= ")
     body = ["  exact " + first[i + 3:]] + blk[1:]
     head = [f"/-- Sign {k} after the embedding window: `{concl}`, given `{lo} < c < {hi}`. -/",
-            f"theorem kashaev_{tag}_sign{k}",
+            f"theorem kashaev_{tag}_sign{k} {{K : Type*}} [Field K] [LinearOrder K] [IsStrictOrderedRing K]",
             f"    {{c : K}} (hc : {psi_lean} = 0) ({lo_name} : {lean_qK(lo)} < c) ({hi_name} : c < {lean_qK(hi)}) :",
             f"    {concl} := by"]
     return head + body + [""]
@@ -392,7 +392,7 @@ def process(N: int) -> dict:
     lean += sign_thms
     fl = lean_poly(f, 'c')
     lean.append(f"/-- On the decision window `{cur_lo} < c < {cur_hi}`, `{n_floor} < r_{N}(c) < {n_floor + 1}`. -/")
-    lean.append(f"theorem kashaev_{tag}_window")
+    lean.append(f"theorem kashaev_{tag}_window {{K : Type*}} [Field K] [LinearOrder K] [IsStrictOrderedRing K]")
     lean.append(f"    {{c : K}} (hlo : {lean_qK(cur_lo)} < c) (hhi : c < {lean_qK(cur_hi)}) :")
     lean.append(f"    ({n_floor} : K) < {fl} ∧ {fl} < {n_floor + 1} := by")
     for which, cert, rhs in (("lo", lo_c, f"{fl} - {n_floor}"),
@@ -406,7 +406,7 @@ def process(N: int) -> dict:
     lean.append(f"/-- **`{n_floor} < ⟨4₁⟩_{N} < {n_floor + 1}`.** Embedding: the Gonshor window after")
     lean.append(f"{d} signs, `{emb_lo} < c < {emb_hi}`, which holds only the largest root of `Ψ_{N}`.")
     lean.append(f"Decided after {k} more sign(s) (decision depth {d + k}); signs `{''.join(signs)}`. -/")
-    lean.append(f"theorem kashaev_{tag}_floor")
+    lean.append(f"theorem kashaev_{tag}_floor {{K : Type*}} [Field K] [LinearOrder K] [IsStrictOrderedRing K]")
     lean.append(f"    {{c : K}} (hc : {psi_lean} = 0) (hlo : {lean_qK(emb_lo)} < c) (hhi : c < {lean_qK(emb_hi)}) :")
     lean.append(f"    ({n_floor} : K) < kashaevFigureEight c {N} ∧ kashaevFigureEight c {N} < {n_floor + 1} := by")
     lean += steps
@@ -444,8 +444,6 @@ No empirical value enters this file.
 namespace QOU.Core.TarskiSignKashaev.Gen
 
 open Finset QOU.Core.TarskiSign QOU.Core.TarskiSignKashaev
-
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 '''
 
@@ -492,7 +490,7 @@ def main(argv):
             return f"(kashaev_N{i['N']}_floor h{v} h{v}lo h{v}hi).1.le"
         Na, Nb = a["N"], b["N"]
         body.append(f"/-- `⟨4₁⟩_{Na} < ⟨4₁⟩_{Nb}`, through the integer separator `{a['floor'] + 1}`. -/")
-        body.append(f"theorem kashaev_chain_{Na}_{Nb}")
+        body.append(f"theorem kashaev_chain_{Na}_{Nb} {{K : Type*}} [Field K] [LinearOrder K] [IsStrictOrderedRing K]")
         body.append(f"    {{ca cb : K}} {hyps(a, 'a')} {hyps(b, 'b')} :")
         body.append(f"    kashaevFigureEight ca {Na} < kashaevFigureEight cb {Nb} := by")
         body.append(f"  have u : kashaevFigureEight ca {Na} < {a['floor'] + 1} := {upper(a, 'a')}")
