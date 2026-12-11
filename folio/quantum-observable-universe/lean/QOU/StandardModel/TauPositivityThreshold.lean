@@ -31,9 +31,10 @@ each with eigenvalues `q` and `-q⁻¹` (`q · Burau(t = q⁻²)`). The lepton w
   partition function `Z₃ = [4]·(q^{±5})³ + [2]·(t³ + 3t)` (with `t` the trace and `det = −1`,
   so `tr(M³) = t³ + 3t`) is negative for `τ` and positive for its mirror.
 
-So positivity of every `Zₙ` (a stability requirement on transfer matrices) is a criterion that
-can see the orientation of `τ` against the pin `q > 1`, while the electron and the even words are
-blind to it (computed in the audit). It is recorded, not adopted.
+Lean proves the threshold identity and the `n = 3` witness at `q = 2` only. Numerically (audit),
+for `q > q*` the negative eigenvalue dominates and `Zₙ(τ) < 0` for large odd `n`, while `Z₃`
+itself turns negative only for `q ≳ 1.4172`; the electron and the even words are blind. The pin
+`q₀ ≈ 1.11` of the paper lies below `q*`. Recorded, not adopted.
 -/
 
 namespace QOU.StandardModel.TauPositivityThreshold
@@ -160,8 +161,10 @@ The neutron–proton Markov trace difference of the Habiro ladder bridge
 
 The trace-to-mass map `f` is open; only its direction matters here, carried as `ε = ±1`
 (`ε = 1`: mass increases with the trace). The observation "the free neutron β-decays" needs
-`m_n − m_p > m_e > 0`, i.e. `0 < ε · N(√q)`. That yes/no fact then fixes the side of `1` on
-which `q` lies (`side_of_one_of_decay`). No measured value enters. -/
+`m_n − m_p > m_e > 0`. **Model assumption:** the nucleon masses depend on the trace alone through a
+strictly monotone `f` (no separate electromagnetic term), so `sign(m_n − m_p) = ε · sign(Δtr_M)`;
+under it, decay implies `0 < ε · N(√q)`. That yes/no fact then fixes the side of `1` on which `q`
+lies (`side_of_one_of_decay`). No measured value enters. -/
 
 section BetaDecay
 
@@ -179,8 +182,8 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 theorem deltaNum_factor (s : K) : deltaNum s = -((s ^ 2 - 1) * octic s) := by
   unfold deltaNum octic; ring
 
-/-- The octic is positive for `s > 0`:
-`4s⁴ − 2s³ + 2s² − 2s + 1 = s²(2s − ½)² + ¾·(…)`-type square splitting. -/
+/-- The octic is positive for `s > 0`: the high-degree terms are positive, and
+`4·(4s⁴ − 2s³ + 2s² − 2s + 1) = (4s² − s)² + (7s² − 8s + 4)` with `7(7s² − 8s + 4) = (7s − 4)² + 12`. -/
 theorem octic_pos {s : K} (hs : 0 < s) : 0 < octic s := by
   unfold octic
   have h1 : 0 ≤ (4 * s ^ 2 - s) ^ 2 := sq_nonneg _
@@ -215,7 +218,8 @@ theorem deltaNum_neg_iff {s : K} (hs : 0 < s) : deltaNum s < 0 ↔ 1 < s := by
     nlinarith [mul_pos this hP]
 
 /-- **Named hypothesis: the free neutron β-decays**, read through a trace-to-mass map of
-direction `ε = ±1`. A yes/no observation, not a measured value. -/
+direction `ε = ±1` under the model assumption above (`decays` is `sign(m_n − m_p) > 0`
+transported to the trace). A yes/no observation, not a measured value. -/
 structure NeutronBetaDecays (s ε : K) : Prop where
   direction : ε = 1 ∨ ε = -1
   decays : 0 < ε * deltaNum s
