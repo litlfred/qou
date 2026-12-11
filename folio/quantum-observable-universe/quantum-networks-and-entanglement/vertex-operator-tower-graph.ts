@@ -28,7 +28,8 @@ export default conjecture({
         "star_formula gives E_n(e_mu alpha^-1) = (sum Delta^-1 w) e_mu, edge_weight_exists gives the weights " +
         "under the named hypothesis BlockCentreScalar (Schur for the centre of a simple block), and " +
         "edge_weight_mul_markov gives w y_mu = y_lambda from trace-compatible Markov values. Promotion to a " +
-        "conditional proposition waits for the owner's card. Audit section Dec 11.",
+        "conditional proposition waits for the owner's card. blockCentreScalar_of_matrixUnits derives the " +
+        "hypothesis from a matrix-unit system on the block. Audit section Dec 11.",
     },
   ],
 });

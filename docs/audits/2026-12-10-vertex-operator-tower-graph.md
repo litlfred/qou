@@ -102,3 +102,14 @@ Goodman–de la Harpe–Jones 1989 §2.7–2.9): the split semisimple block deco
 and the Markov values on blocks. No value of `q` enters, and no measured value enters. With these
 hypotheses the conjecture's display is a theorem; promoting the block to a conditional proposition
 is a restatement and waits for the owner's card.
+
+### BlockCentreScalar discharged from matrix units
+
+`blockCentreScalar_of_matrixUnits`: if a central idempotent `e` of `H_n` has its corner
+`e H_n e` spanned by a system of matrix units `u_{ij}` (`u_{ij} u_{ln} = δ_{jl} u_{in}`,
+`e = Σ u_{ii}`), then `BlockCentreScalar` holds. Sandwiching a central `X = e z` by `u_{aa}`
+and `u_{bb}` reads off its coefficients. Commuting with `u_{b0}` shows that the diagonal
+coefficients agree, so `X = c_{00} e`. The proof uses no field and no linear independence. What
+remains assumed for the joining statement at generic `q` is the existence of the Wedderburn matrix
+units on each block (Wenzl 1988, the path idempotents), the trace-compatible expectation, and the
+Markov values on blocks.

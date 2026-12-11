@@ -23,6 +23,8 @@ summing to `1`). A pivot `α` commutes with `ι e` and with every `f λ`, and ac
 
 * `expect_central_commutes`: `E (f λ)` commutes with the whole of `B` (a central element of the
   big algebra is sent to the centre of the small one).
+* `blockCentreScalar_of_matrixUnits`: `BlockCentreScalar` holds for a central idempotent whose
+  corner is spanned by a system of matrix units (the Wedderburn form of a split simple block).
 * `edge_weight_exists` (under `BlockCentreScalar`): `E (ι e · f λ) = w λ • e` for a scalar `w λ`.
 * `pivot_on_block`: a pivot `a + b J`, with `J` commuting with the small algebra and acting on
   the block by `κ`, commutes with the block and acts on it by `Δ = a + b κ`.
@@ -38,8 +40,9 @@ summing to `1`). A pivot `α` commutes with `ι e` and with every `f λ`, and ac
 `BlockCentreScalar B e`: every central element of `B`, cut down by `e`, is a scalar multiple of
 `e`. For `e` the central idempotent of a simple block of a split semisimple algebra this is the
 statement that the centre of a full matrix algebra over `k` is `k`; for the generic Hecke tower
-it holds by Wenzl's and Goodman–de la Harpe–Jones' semisimplicity of `H_n` at generic `q`. It is
-assumed here, not proved, so nothing below depends on a choice of `q`.
+it holds by Wenzl's and Goodman–de la Harpe–Jones' semisimplicity of `H_n` at generic `q`.
+`blockCentreScalar_of_matrixUnits` derives it from a matrix-unit system on the block, so what
+remains assumed is the existence of those matrix units; nothing below depends on a choice of `q`.
 
 Over a commutative ring `k`; the only inverses are the hypotheses `Δ λ · Δinv λ = 1` and `α p = 1`.
 -/
@@ -55,6 +58,58 @@ is a scalar multiple of `e`. For a simple block of a split semisimple algebra th
 lemma for the centre of a matrix algebra. -/
 def BlockCentreScalar (B : Type*) [Ring B] [Algebra k B] (e : B) : Prop :=
   ∀ z : B, (∀ x : B, x * z = z * x) → ∃ w : k, e * z = w • e
+
+/-- Sandwiching by diagonal matrix units reads off one coefficient. -/
+theorem matrixUnit_sandwich {d : ℕ} (u : Fin d → Fin d → B)
+    (hmul : ∀ i j l m, u i j * u l m = if j = l then u i m else 0)
+    (c : Fin d → Fin d → k) (a b : Fin d) :
+    u a a * (∑ i, ∑ j, c i j • u i j) * u b b = c a b • u a b := by
+  simp only [Finset.mul_sum, Finset.sum_mul, mul_smul_comm, smul_mul_assoc, hmul]
+  simp [Finset.sum_ite_eq, eq_comm, hmul]
+
+/-- **Discharging `BlockCentreScalar` from a matrix-unit system.** If `e` is a central idempotent
+whose corner `e B e` is spanned by matrix units `u i j` (`u i j · u l n = δ_{jl} u i n`,
+`e = Σ u i i`), then every central element cut down by `e` is a scalar multiple of `e`. This is
+the Wedderburn form of a split simple block; no field and no linear independence are used. -/
+theorem blockCentreScalar_of_matrixUnits {m : ℕ} (u : Fin (m+1) → Fin (m+1) → B)
+    (hmul : ∀ i j l n, u i j * u l n = if j = l then u i n else 0)
+    (e : B) (he : e = ∑ i, u i i) (heid : e * e = e) (hecent : ∀ x : B, x * e = e * x)
+    (hspan : ∀ y : B, ∃ c : Fin (m+1) → Fin (m+1) → k, e * y * e = ∑ i, ∑ j, c i j • u i j) :
+    BlockCentreScalar (k := k) B e := by
+  intro z hz
+  obtain ⟨c, hc⟩ := hspan z
+  have hX : e * z = ∑ i, ∑ j, c i j • u i j := by
+    rw [← hc, mul_assoc, ← hz e, ← mul_assoc, heid]
+  have hcomm : ∀ y : B, y * (e * z) = (e * z) * y := by
+    intro y; rw [← mul_assoc, hecent, mul_assoc, hz, ← mul_assoc]
+  have hdiag : ∀ b, (e * z) * u b b = c b b • u b b := by
+    intro b
+    have h1 : u b b * u b b = u b b := by rw [hmul]; simp
+    calc (e * z) * u b b = (e * z) * (u b b * u b b) := by rw [h1]
+      _ = u b b * (e * z) * u b b := by rw [← mul_assoc, hcomm]
+      _ = c b b • u b b := by rw [hX, matrixUnit_sandwich u hmul]
+  have hconst : ∀ b, c b b • u b b = c 0 0 • u b b := by
+    intro b
+    have h2 : c b b • u b 0 = c 0 0 • u b 0 := by
+      calc c b b • u b 0 = u b b * (e * z) * u b 0 := by
+            rw [hX]; simp only [Finset.mul_sum, Finset.sum_mul, mul_smul_comm, smul_mul_assoc,
+              hmul]; simp [Finset.sum_ite_eq, eq_comm, hmul]
+        _ = u b 0 * (e * z) * u 0 0 := by
+            have hbb : u b b * u b 0 = u b 0 := by rw [hmul]; simp
+            have hb0 : u b 0 * u 0 0 = u b 0 := by rw [hmul]; simp
+            rw [hcomm (u b b), hcomm (u b 0)]; simp only [mul_assoc, hbb, hb0]
+        _ = c 0 0 • u b 0 := by
+            rw [hX]; simp only [Finset.mul_sum, Finset.sum_mul, mul_smul_comm, smul_mul_assoc,
+              hmul]; simp [eq_comm, hmul]
+    have h3 := congrArg (· * u 0 b) h2
+    simp only [smul_mul_assoc, hmul] at h3
+    exact h3
+  refine ⟨c 0 0, ?_⟩
+  calc e * z = (e * z) * e := by rw [← hcomm e, ← mul_assoc, heid]
+    _ = ∑ b, (e * z) * u b b := by rw [he, Finset.mul_sum]
+    _ = ∑ b, c 0 0 • u b b := by
+        refine Finset.sum_congr rfl fun b _ => ?_; rw [hdiag, hconst]
+    _ = c 0 0 • e := by rw [he, Finset.smul_sum]
 
 variable (ι : B →ₐ[k] A) (E : A →ₗ[k] B)
 
