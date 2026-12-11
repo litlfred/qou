@@ -66,3 +66,9 @@ The symmetry term every arm uses is `2 a_kin^FCC / (1 + κ_ss A^{−1/3}) · D(D
 - the **`D(D+4)` (= `4T(T+2)`) half is a Reading (virial): its shape and coefficient are not derived.**
 
 This is a label only. Nothing in the arms, their arithmetic or their results changes.
+
+---
+
+## Label note, 2026-12-11 (added after the run; changes no arm, value or prediction)
+
+Owner card 2026-12-11, verbatim: *"A: relabel arm_4 row honestly (Recommended)"*. The pairing scale of Upgrade 1, $\bar\Delta(A; q_0) = \tfrac{3}{2} w_{\mathrm{tet}}(q_0)/\sqrt{A}$, is labelled: **shape: theorem** on one shell (quasi-spin seniority, $\Delta = G\Omega/2$ at every filling; `prop:quasi-spin-pairing-gap`, Lean `QOU.Nuclear.QuasiSpinSeniorityStaggering`); **strength $G$: a labelled reading, not derived** (the empirical $1/\sqrt{A}$ form with the model $w_{\mathrm{tet}}$ scale). The word "derived" used for this gap above means the $w_{\mathrm{tet}}$ scale only. Analysis: `docs/audits/2026-12-11-derived-pairing-gap.md`. Owner card 2026-12-11, verbatim: *"Option A: shape theorem, G a labelled reading (Recommended)"*: contact counting gives a gap $\propto 1/A$ with no $\Omega$, so $G \cdot A$ is not derivable that way, and $G$ stays a labelled reading.
