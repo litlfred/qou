@@ -38,6 +38,8 @@ symmetry singles out the two colliding strands. Locality must be an extra input.
 | A quadratic relation `(m − c)(m + d) = 0` of the two-body half-monodromy passes to `m ⊗ 1` on pair ⊗ spectators | `kron_one_quad` |
 | An operator on `K^α ⊗ K^β` that commutes with `1 ⊗ M` for every `M` is `X ⊗ 1` (`β` nonempty) | `eq_kron_one_of_commute` |
 | `X ⊗ 1` and `Y ⊗ 1` commute only if `X` and `Y` do | `commute_of_kron_one` |
+
+Ring-first form (2026-12-11, pre-transcription strangler): operators are kernels `γ → γ → K` composed by `kmul`, with identity `kone` and tensor `kron X Y (i,k) (j,l) = X i j · Y k l`, in place of `Matrix` and `⊗ₖ`. A matrix is such a kernel and `kmul` is its product, so the statements are unchanged in content; commutation is written as `kmul X Y = kmul Y X`.
 | A residue that commutes with every spectator operator `1 ⊗ M` and with `G t ⊗ 1` is `X ⊗ 1` with `X` commuting with every `G t`; for `G = Δ(E_ab)` this is the content of `PairLocalResidue` | `pair_local_of_commute` |
 
 All four hold over any commutative ring `K`. The existing `PairLocalResidue` class is stated over a
