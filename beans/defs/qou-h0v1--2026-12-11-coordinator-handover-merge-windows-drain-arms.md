@@ -112,3 +112,17 @@ None are open. Every card asked today has an answer, recorded in the PR it belon
   - `references.bib` is generated from `folio/references/*.json`. Add references there, never in the .bib.
   - The ACCURACY generator needs all of `computations/` checked out.
   - A `LinearMap` statement trips the pre-transcription ratchet (T3). Use an `[Algebra R E]` ring instead.
+
+## Sibling: Dirac
+- **Landed:** #13361 (ring-level odd Dirac operator `def:odd-dirac-operator`, `thm:odd-dirac-square-laplacian`, `prop:braiding-dirac-twist-defect`, `prop:cellular-dirac-bridge`; `def:categorical-dirac-operator` re-based, Lean `CategoricalDiracOperatorWithContraction`; `rem:dirac-operator-origin`), #13369 (`def:aether-parameter` at ring level, Lean `QOU.AetherParameterRing.aether_parameter_ring`), #13386 (Jones–Markov split: `thm:markov-trace-ring-level` for all n via `GeneralNOcneanuMarkovTraceTower`; 19 users repointed), #13397 (`prop:dirac-square-varying-parameter`; item 6 needs ι A-linear, `twist_comp_contraction_central`).
+- **Cones:** Dirac def 18→8, counting ring 16→8 and q-generic remark 15→6, all now free of transcription-level blocks. Tannaka–Krein stays after τ (owner did not pick an option). The transcribed Jones–Markov statement still reaches `thm:su2-emergence`, by design.
+- **Open / next steps:**
+  - (a) Graded centrality: #13397 only needs q̂ central in A, because 𝒟 has degree 0. Any statement about d_q in a varying q̂ needs q̂ to commute with forms (graded-central); state that as a hypothesis.
+  - (b) d_q² ≠ 0 in general. d(T_q da) = −q⁻²dq∧π_H da + (q⁻¹−1)d(π_H da), which is nonzero even for constant q ≠ 1 (see `QOU.QExtDeriv.dq_comp_dq`). A curvature/Lichnerowicz form of (𝒟^q)² with curvature terms is not done.
+  - (c) General-n uniqueness of the Markov trace is still cited (Jones 1987), not proved in Lean.
+  - (d) The coaction-defect telescoping lemma Def(f≫g) = f≫Def(g) + Def(f)≫(1⊗g) is correct and cheap in Lean, but no block uses it yet.
+- **Traps:**
+  1. NEVER chain worktree setup with `;`. A failed `git worktree add` (fetch lock) let `git sparse-checkout set` run in the shared clone `/home/claude/qou`. I reverted it (`sparse-checkout disable`, run twice; 166 files truncated by low disk were restored). The common `.git/config` may still say `[core] sparseCheckout = true`; the main worktree overrides it via `config.worktree`. Use `set -e` and `test "$(pwd)" = <worktree>` before every git step.
+  2. A sparse worktree needs `/typologies/`, `/figures/` and `/folio-assistant/`, plus copied `cat-harness*`, `bootstrap*` and `folio-assistant-{core,sci}` (not symlinks), for the KG generator.
+  3. The result-completeness ratchet reports false agreement findings when `test/` verdict stores are not checked out.
+  4. Run the strangler only under the flock, with a private TMPDIR, and delete the cache inside the lock.
