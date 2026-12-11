@@ -100,3 +100,15 @@ The owner asked on 2026-12-11 (verbatim): *"please wrap uo your work and create 
 ## 6. Pending owner decisions
 
 None are open. Every card asked today has an answer, recorded in the PR it belongs to or in #13429.
+
+## Sibling: pairing/backfill
+- **Pushed:** #13409 (draft) `claude/derived-pairing-gap-2026-12-11` @ `5ea16ab3d2ea`. Lean `QOU/Nuclear/QuasiSpinSeniorityStaggering.lean` (T2, 0 sorry) derives Racah's seniority energy from the quasi-spin relations and the odd–even gap Δ⁽³⁾ = GΩ/2 at every filling. New blocks `lem:quasi-spin-seniority-energy` and `prop:quasi-spin-pairing-gap` (nuclear-interactions), with explanatory proofs. Audit `docs/audits/2026-12-11-derived-pairing-gap.md`. Owner-rulings rows for all three 12-11 pairing cards.
+- **Relabel (A), label only:** the arm_4 pairing term is "shape: theorem (Δ = GΩ/2); strength G: a labelled reading, not derived (empirical 1/√A form, model w_tet scale)". It appears in the producer comment, the prereg label note and the ACCURACY generator row. The witness was re-stamped on producer `addd5a48`: the payload is identical apart from duration_ms.
+- **Open:** strangler-ratchet-diff was NOT re-run on the final head (disk too tight for the ~263 MB base cache). It was clean at `fe82492` (the Lean commit). Expected now: 2 `result-completeness agreement:unreviewed` for the two new blocks. An independent narrative–Lean review of both blocks (`qa-agent-entry.ts`) is needed, then the owner's tap. B (derive G·A) is closed: contact counting gives 1/A with no Ω. G stays a reading (bean qou-r6r0).
+- **Next step:** on a sparse worktree with docs/audits + folio + scripts, run `python3 scripts/strangler-ratchet-diff.py` on #13409, then `rm -rf /tmp/strangler-ratchet-base-v2-<base>`. Then record the independent review and hand the PR to the steward.
+- **Traps:**
+  - A strangler run killed by a full disk leaves a truncated `/tmp/strangler-ratchet-base-v2-<sha>`, which reports ~160 false Transcendental crossings. Delete the cache and re-run.
+  - `gen-block-jsonld` refuses (thousands of rewrites) when `cat-harness-tools` etc. are symlinks. It needs real copies (~220 MB); delete them after use.
+  - `references.bib` is generated from `folio/references/*.json`. Add references there, never in the .bib.
+  - The ACCURACY generator needs all of `computations/` checked out.
+  - A `LinearMap` statement trips the pre-transcription ratchet (T3). Use an `[Algebra R E]` ring instead.
