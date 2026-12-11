@@ -16,4 +16,4 @@ Each $T(2, \varepsilon_k)$ is the unknot, and summing with an unknot changes not
 
 **Step 5: curvature.** [Milnor's theorem](#prop:milnor-total-curvature-bridge) \cite{milnor1950} states that the infimum of total curvature over the isotopy class is $2\pi\,b(L)$. With Step 4 this is $2\pi(2A+1)$.
 
-The two topological inputs, the shared-strand decomposition and Milnor's theorem, are classical results that are cited and not reproved here. Steps 1, 2 and 4 are proved directly. ∎
+The two topological inputs, the shared-strand decomposition and Milnor's theorem, are classical results that are cited and not reproved here; their exact locators in the cited sources have not been checked. Steps 1, 2 and 4 are argued directly but not formalised, and the algebra used in Step 4 is [the Seifert and Alexander algebra of $T(2,n)$](#prop:torus-knot-seifert-alexander). For these reasons the result is recorded as a conjecture (bean qou-72du).

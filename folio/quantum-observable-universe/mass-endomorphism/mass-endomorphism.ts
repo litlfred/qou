@@ -96,6 +96,7 @@ export default chapter({
         "topological-mass-cat-eigenspace-proof",
         "topological-mass-cat-descended",
         "topological-mass-cat-descended-proof",
+        "topological-mass-cat-descended-mass-reading",
         "topological-mass-cat-transient",
         "topological-mass-cat-transient-proof",
         "topological-mass-categorical-proof",

@@ -12,9 +12,9 @@
   ],
   "label": "prf:canonical-closure-torus-chain",
   "kind": "proof",
-  "title": "Proof that the canonical closure is a chain of $(2,\\mathrm{odd})$-torus knots",
+  "title": "Argument that the canonical closure is a chain of $(2,\\mathrm{odd})$-torus knots",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-canonical-closure-torus-chain",
+    "papers/quantum-observable-universe/blocks/conj-canonical-closure-torus-chain",
     "papers/quantum-observable-universe/blocks/def-atomic-braid",
     "papers/quantum-observable-universe/blocks/def-canonical-braid-interface-composition",
     "papers/quantum-observable-universe/blocks/prop-closed-braid-connected-sum",
