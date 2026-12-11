@@ -2,12 +2,12 @@ import { corollary } from "../../schema/builders";
 
 export default corollary({
   authorNotes: [
-    { kind: "status", date: "2026-12-11", body: "Fix round after independent review (2026-12-11): the lean field (formerly `QOU.Archimedean.descartes_knot_eigenbasis`) is dropped. That declaration does not formalise the cited result (see the caveat or status note), so it could not serve as the Lean proof of the statement; the block is case (c), proved by the citation in provedIn, and its Lean formalisation is tracked by bean qou-qy9v. The sibling .lean file is kept as a partial model." },
-    { kind: "caveat", date: "2026-12-07", body: "The Lean declaration descartes_knot_eigenbasis fixes $q$ real, positive and different from $1$, but its trace is a placeholder that does not depend on the Hecke algebra, so the detection statement it proves carries no information about $V^{\\otimes n}$; the corollary is not formalised." },
-    { kind: "status", date: "2026-12-11", body: "Result-completeness drain (owner standing rule 2026-12-11, citation as proof): the statement now names the decomposition, detection and spanning it means; the decomposition is provedIn jimbo1986 (as in prop:feynman-eigenbasis-decomposition), detection and spanning are argued in the proof. The Lean declaration is still a placeholder (caveat above); formalisation is tracked by bean qou-qy9v." },
-    { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
+    { kind: "status", date: "2026-12-11", body: "Fill-lean (bean qou-qy9v): proved here. The Lean theorem `descartes_knot_eigenbasis_schurWeyl` proves the decomposition, detection and spanning for every $n$ at a Descartes parameter, from the library's quantum Schur--Weyl duality (`QuantumGLIsotypic`, Jimbo's theorem at $N = 2$) and the convention-D Markov trace; the citation in provedIn is replaced by that proof. Earlier notes (citation-only status, placeholder-Lean caveat) are in fsh-guts at retired-blocks/brings-surface/2026-12-11-fill-lean-W2." },
+    { kind: "note", date: "2026-12-11", body: "Scope of the Lean: $V_\\lambda$ is the multiplicity space $M_\\lambda$, proved simple and pairwise non-isomorphic over the image of $U_q(\\mathfrak{gl}_2)$, with $K$-graded character $s_\\lambda(1, q^2)$; its plain dimension $\\lambda_1 - \\lambda_2 + 1$ is not proved (the statement does not use it). The step that the $U_q(\\mathfrak{gl}_2)$ and $U_q(\\mathfrak{sl}_2)$ images on $V^{\\otimes n}$ coincide is argued in the proof only." },
+    { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). The library results it instantiates hold over any field with $q$ not a root of unity (simplicity of $M_\\lambda$: an ordered field)." },
   ],
   label: "cor:descartes-knot-eigenbasis",
+  lean: { ref: "qou:QOU.Archimedean.descartes_knot_eigenbasis_schurWeyl", validation: "not_checked" },
   title: "Knot eigenbasis completeness for a Descartes universe",
   tags: ["archimedean-universe", "knot-invariant", "hecke-algebra", "schur-weyl"],
   uses: [
@@ -16,10 +16,6 @@ export default corollary({
     "prop:knot-eigenbasis-complete",
   ],
   cites: ["jimbo1986", "jones1987"],
-  provedIn: {
-    cite: "jimbo1986",
-    locator: "main theorem specialised to N = 2: U_q(sl_2) and H_n(q) double-centralise on V^{⊗n} (dim V = 2), decomposing V^{⊗n} over two-row partitions λ ⊢ n (ℓ(λ) ≤ 2); detection and spanning in prf:descartes-knot-eigenbasis",
-  },
   computation: {
     engine: "sympy",
     script: "computations/probes/archimedean_knot_eigenbasis_probe.py",

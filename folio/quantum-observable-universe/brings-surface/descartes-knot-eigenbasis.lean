@@ -7,6 +7,9 @@ import Mathlib.Tactic
 import HeckeTemperleyLieb.HoefsmitRep
 import HeckeTemperleyLieb.GenericParameter
 import BraidKnotOctonion.MarkovTraceInstance
+import BraidKnotOctonion.QuantumGLIsotypic
+import HeckeTemperleyLieb.OcneanuWeightWenzl
+import Mathlib.Algebra.Colimit.Module
 
 
 /-!
@@ -1008,5 +1011,219 @@ theorem descartes_eigenvalues_distinct (D : DescartesData) :
     and equals ⌊n/2⌋ + 1 — each species is a knot type. -/
 theorem descartes_particle_count (n : ℕ) :
     n / 2 + 1 ≥ 1 := by omega
+
+/-! ## The corollary, proved: Schur–Weyl decomposition, detection and spanning
+
+The declarations above model the corollary with structures whose fields are free data;
+`descartes_knot_eigenbasis` proves nothing about `V^{⊗n}`.  The section below proves the
+statement of `cor:descartes-knot-eigenbasis` itself, at a Descartes parameter `q = D.q`
+(`0 < q`, `q ≠ 1`, hence not a root of unity: `descartes_notRootOfUnity`), for
+`V = ℝ²` and `n = m + 1` tensor factors, from the library's quantum Schur–Weyl duality
+(`BraidKnotOctonion/QuantumGLIsotypic.lean`, the `d = 2` case of Jimbo's theorem) and the
+convention-D Markov trace (`BraidKnotOctonion/MarkovTraceInstance.lean`).
+
+* **Semisimplicity.** `H_n(q)` is split semisimple (`AnyChar.heckeWedderburnF` is an algebra
+  isomorphism onto `Π_λ End(S_λ)`); in particular every seminormal representation `S_λ` is
+  absolutely irreducible: `ρ_λ` is onto (`descartes_seminormalRep_surjective`).
+* **Decomposition.** `V^{⊗n} ≅ ⊕_{λ ⊢ n} M_λ ⊗ S_λ` (`QuantumGL.isotypicDecomp`), `H_n(q)`
+  acting through `ρ_λ` on the tableau index and trivially on `M_λ`; `M_λ = 0` exactly when
+  `λ` has more than two rows (`QuantumGL.mult_eq_bot_iff`), so only `ℓ(λ) ≤ 2` occurs.
+  Each nonzero `M_λ` is a simple module over the `U_q(gl₂)` image, and different `λ` are
+  separated by it (`QuantumGL.exists_uqImage_map` at `uqImage_eq_centralizer_ordered`); its
+  `K`-graded character is `s_λ(1, q²) = q^{2λ₂}[λ₁ − λ₂ + 1]_{q²}` (`QuantumGL.trace_kOp_mult`).
+  This is the multiplicity space written `V_λ` in the corollary.
+* **Detection.** The Markov trace is the quantum trace of `V^{⊗n}` divided by
+  `(1 + q²)^n` (`descartesWtrace_eq_qtr`), it is the sum over shapes of
+  `W_ν · χ_ν` (`descartesWtrace_eq_sum`), and the `ν`-component at the identity braid,
+  `W_ν · f^ν`, is nonzero exactly for the two-row shapes (`descartesWtraceSummand_one_ne_zero_iff`).
+* **Spanning.** Every vector of `V^{⊗n}` is a sum of one vector from each two-row isotypic
+  component (`descartes_eq_sum_isoComp`), and so is every element of the algebraic direct limit
+  of the `V^{⊗n}`, for any transition maps (`descartes_directLimit_eq_sum_isoComp`).
+
+`descartes_knot_eigenbasis_schurWeyl` bundles these.
+
+Not proved here: the plain dimension `dim M_λ = λ₁ − λ₂ + 1`.  The corollary does not state
+it; the graded character above is what identifies `M_λ`.
+
+Base ring: `ℝ` at the Descartes parameter (the archimedean realisation of this file).  The
+library results used hold over any field with `q` not a root of unity; the simplicity of
+`M_λ` uses an ordered field.
+-/
+
+section SchurWeyl
+
+open QOU.SchurWeyl QOU.SchurWeyl.QuantumGL QOU.Mathlib QOU.SchurWeyl.SeminormalRep
+
+/-- The tensor space `V^{⊗(m+1)}`, `V = ℝ²`. -/
+abbrev DescartesTensor (m : ℕ) : Type := QOU.SchurWeyl.QuantumGL.TensorSpace ℝ 2 m
+
+/-- A Descartes `q²` is not a root of unity, in the integer-exponent form the weight lemmas use. -/
+theorem descartes_sq_zpow_ne_one (D : DescartesData) :
+    ∀ k : ℤ, k ≠ 0 → (D.q ^ 2 : ℝ) ^ k ≠ 1 := by
+  intro k hk h
+  rcases k with n | n
+  · have hn : 0 < n := by
+      rcases n with _ | n
+      · exact absurd rfl hk
+      · omega
+    rw [Int.ofNat_eq_coe, zpow_natCast, ← pow_mul] at h
+    exact descartes_notRootOfUnity D (2 * n) (by omega) h
+  · rw [zpow_negSucc, inv_eq_one, ← pow_mul] at h
+    exact descartes_notRootOfUnity D (2 * (n + 1)) (by omega) h
+
+/-- **Each `S_λ` is absolutely irreducible**: the seminormal representation of `H_{m+1}(q)` on
+`S_λ` is onto `End(S_λ)`.  It is the `λ`-coordinate of the Wedderburn isomorphism. -/
+theorem descartes_seminormalRep_surjective (D : DescartesData) (m : ℕ)
+    (lam : Nat.Partition (m + 1)) :
+    Function.Surjective (seminormalRep D.q D.q_ne_zero (descartes_notRootOfUnity D) m
+      (partitionShape_card_succ lam)) := by
+  classical
+  intro M
+  set W := AnyChar.heckeWedderburnF D.q D.q_ne_zero (descartes_notRootOfUnity D) m
+  refine ⟨W.symm (Pi.single lam M), ?_⟩
+  have := congrFun (W.apply_symm_apply (Pi.single lam M)) lam
+  rw [Pi.single_eq_same] at this
+  exact this
+
+/-- The `λ`-isotypic component `M_λ ⊗ S_λ` of `V^{⊗(m+1)}`: the image of the `λ`-summand
+under the isotypic decomposition. -/
+noncomputable def descartesIsoComp (D : DescartesData) (m : ℕ) (lam : Nat.Partition (m + 1)) :
+    Submodule ℝ (DescartesTensor m) :=
+  LinearMap.range ((isotypicDecomp 2 D.q D.q_ne_zero (descartes_notRootOfUnity D) m).toLinearMap
+    ∘ₗ LinearMap.single ℝ (fun lam : Nat.Partition (m + 1) =>
+      StandardYoungTableau (partitionShape lam) →
+        mult 2 D.q D.q_ne_zero (descartes_notRootOfUnity D) m lam) lam)
+
+/-- **Spanning at one level.** Every `v ∈ V^{⊗(m+1)}` is `Σ_λ w_λ` with `w_λ` in the
+`λ`-isotypic component, and `w_λ = 0` unless `λ` has at most two rows. -/
+theorem descartes_eq_sum_isoComp (D : DescartesData) (m : ℕ) (v : DescartesTensor m) :
+    ∃ w : Nat.Partition (m + 1) → DescartesTensor m,
+      v = ∑ lam, w lam ∧ (∀ lam, w lam ∈ descartesIsoComp D m lam) ∧
+      ∀ lam, 2 < (partitionShape lam).colLen 0 → w lam = 0 := by
+  classical
+  set Φ := isotypicDecomp 2 D.q D.q_ne_zero (descartes_notRootOfUnity D) m
+  refine ⟨fun lam => Φ (Pi.single lam (Φ.symm v lam)), ?_, fun lam => ⟨_, rfl⟩, ?_⟩
+  · rw [← map_sum, Finset.univ_sum_single, LinearEquiv.apply_symm_apply]
+  · intro lam hlam
+    have hbot : mult 2 D.q D.q_ne_zero (descartes_notRootOfUnity D) m lam = ⊥ :=
+      (mult_eq_bot_iff D.q D.q_ne_zero (descartes_notRootOfUnity D) m lam).2 hlam
+    have h0 : Φ.symm v lam = 0 := by
+      funext k
+      apply Subtype.ext
+      have hx : ((Φ.symm v lam k : mult 2 D.q D.q_ne_zero (descartes_notRootOfUnity D) m lam) :
+          DescartesTensor m) ∈ (⊥ : Submodule ℝ (DescartesTensor m)) := by
+        rw [← hbot]; exact (Φ.symm v lam k).2
+      rw [Submodule.mem_bot] at hx
+      simp [hx]
+    simp [h0]
+
+/-- **Spanning of the algebraic direct limit.** For any transition maps
+`f i j : V^{⊗(i+1)} → V^{⊗(j+1)}`, every element of `lim→ V^{⊗(m+1)}` is the image of a sum
+`Σ_λ w_λ` at a single level `m`, with `w_λ` in the `λ`-isotypic component and `w_λ = 0`
+unless `λ` has at most two rows.  No completion is involved. -/
+theorem descartes_directLimit_eq_sum_isoComp (D : DescartesData)
+    (f : ∀ i j : ℕ, i ≤ j → DescartesTensor i →ₗ[ℝ] DescartesTensor j)
+    (z : Module.DirectLimit DescartesTensor f) :
+    ∃ (m : ℕ) (w : Nat.Partition (m + 1) → DescartesTensor m),
+      z = ∑ lam, Module.DirectLimit.of ℝ ℕ DescartesTensor f m (w lam) ∧
+      (∀ lam, w lam ∈ descartesIsoComp D m lam) ∧
+      ∀ lam, 2 < (partitionShape lam).colLen 0 → w lam = 0 := by
+  obtain ⟨m, v, rfl⟩ := Module.DirectLimit.exists_of z
+  obtain ⟨w, hv, hw, h0⟩ := descartes_eq_sum_isoComp D m v
+  exact ⟨m, w, by rw [hv, map_sum], hw, h0⟩
+
+/-- `[2]_Q = 1 + Q`. -/
+theorem descartes_levelBracket_two (Q : ℝ) : levelBracket 2 Q = 1 + Q := by
+  simp [levelBracket, Finset.sum_range_succ]
+
+/-- **The Markov trace is the normalised quantum trace of `V^{⊗n}`.**
+`tr_M(x) = (1 + q²)^{-n} · Tr_{V^{⊗n}}(K^{⊗n} ρ(x))`, `n = m + 1`: Jimbo's representation
+with the level-2 Wenzl weights (`jimboTrace_eq_wenzl`) and the convention-D Ocneanu weights
+(`ocneanuWeight_conventionD_eq_schurPrincipal`) are the same trace. -/
+theorem descartesWtrace_eq_qtr (D : DescartesData) (m : ℕ)
+    (x : QOU.SchurWeyl.Hecke ℝ D.q D.q⁻¹ m) :
+    descartesWtrace D m x
+      = ((1 + D.q ^ 2) ^ (m + 1))⁻¹ *
+          JimboGL.qtr D.q (JimboGL.jimbo 2 D.q D.q_ne_zero m x) := by
+  have h := JimboGL.jimboTrace_eq_wenzl (d := 2) D.q D.q_ne_zero (descartes_notRootOfUnity D) m x
+  rw [JimboGL.jimboTrace_apply, wtraceW_apply, descartes_levelBracket_two] at h
+  rw [h, descartesWtrace, wtrace_apply]
+  refine Finset.sum_congr rfl fun ν _ => ?_
+  rw [ocneanuWeight_conventionD_eq_schurPrincipal D.q D.q_ne_zero
+    (descartes_sq_add_one_ne_zero D), wenzlWeight, descartes_levelBracket_two,
+    add_comm (D.q ^ 2) 1]
+
+/-- **Detection.** The `ν`-component of the Markov trace at the identity braid (the closure is
+the `n`-component unlink) is `W_ν · f^ν`, and it is nonzero exactly when `ν` has at most two
+rows. -/
+theorem descartesWtraceSummand_one_ne_zero_iff (D : DescartesData) (m : ℕ)
+    (ν : {ν : YoungDiagram // ν.cells.card = m + 1}) :
+    descartesWtraceSummand D m ν 1 ≠ 0 ↔ ν.1.colLen 0 ≤ 2 := by
+  rw [descartesWtraceSummand, map_one, Matrix.trace_one, Ne, mul_eq_zero, not_or,
+    ocneanuWeight_conventionD_eq_zero_iff D.q D.q_ne_zero (descartes_sq_add_one_ne_zero D)
+      (descartes_sq_zpow_ne_one D)]
+  have : (Fintype.card (StandardYoungTableau ν.1) : ℝ) ≠ 0 := by
+    have : 0 < Fintype.card (StandardYoungTableau ν.1) := Fintype.card_pos
+    positivity
+  simp [this]
+
+/-- **Knot eigenbasis completeness for a Descartes universe** (`cor:descartes-knot-eigenbasis`).
+For every `n = m + 1`, with `V = ℝ²`, `q = D.q`, `ρ` the Jimbo action of `H_n(q)` on `V^{⊗n}`,
+`Φ` the isotypic decomposition `⊕_λ M_λ ⊗ S_λ ≅ V^{⊗n}`:
+
+1. every `S_λ` is absolutely irreducible (`H_n(q)` is split semisimple);
+2. `Φ` is `H_n(q)`-equivariant, `H_n(q)` acting on `S_λ` by `ρ_λ` and trivially on `M_λ`;
+3. `M_λ = 0` iff `λ` has more than two rows;
+4. each nonzero `M_λ` is simple over the `U_q(gl₂)` image, which also separates different `λ`;
+5. the `K`-graded character of `M_λ` is `s_λ(1, q²)`;
+6. the Markov trace is the quantum trace of `V^{⊗n}` divided by `(1 + q²)^n`;
+7. its `ν`-component at the identity braid is nonzero iff `ν` has at most two rows;
+8. every element of the algebraic direct limit of the `V^{⊗n}` is the image of a sum of
+   vectors from the two-row isotypic components at one level. -/
+theorem descartes_knot_eigenbasis_schurWeyl (D : DescartesData) (m : ℕ) :
+    (∀ lam : Nat.Partition (m + 1), Function.Surjective
+      (seminormalRep D.q D.q_ne_zero (descartes_notRootOfUnity D) m
+        (partitionShape_card_succ lam))) ∧
+    (∀ (x : QOU.SchurWeyl.Hecke ℝ D.q D.q⁻¹ m)
+      (g : Π lam : Nat.Partition (m + 1), StandardYoungTableau (partitionShape lam) →
+        mult 2 D.q D.q_ne_zero (descartes_notRootOfUnity D) m lam),
+      rho 2 D.q D.q_ne_zero m x (isotypicDecomp 2 D.q D.q_ne_zero (descartes_notRootOfUnity D) m g)
+        = isotypicDecomp 2 D.q D.q_ne_zero (descartes_notRootOfUnity D) m (fun lam k => ∑ l,
+            seminormalRep D.q D.q_ne_zero (descartes_notRootOfUnity D) m
+              (partitionShape_card_succ lam) x k l • g lam l)) ∧
+    (∀ lam : Nat.Partition (m + 1),
+      mult 2 D.q D.q_ne_zero (descartes_notRootOfUnity D) m lam = ⊥ ↔
+        2 < (partitionShape lam).colLen 0) ∧
+    (∀ (lam : Nat.Partition (m + 1))
+      (x y : mult 2 D.q D.q_ne_zero (descartes_notRootOfUnity D) m lam), x ≠ 0 →
+      ∃ u ∈ uqImage 2 D.q m, u x = y ∧ ∀ mu, mu ≠ lam →
+        ∀ z ∈ mult 2 D.q D.q_ne_zero (descartes_notRootOfUnity D) m mu, u z = 0) ∧
+    (∀ lam : Nat.Partition (m + 1),
+      LinearMap.trace ℝ _ ((kOp 2 D.q m).restrict
+          (kOp_mapsTo D.q D.q_ne_zero (descartes_notRootOfUnity D) m lam))
+        = QBeta.WenzlWeight.schurPrincipal 2 (D.q ^ 2) (partitionShape lam)) ∧
+    (∀ x : QOU.SchurWeyl.Hecke ℝ D.q D.q⁻¹ m,
+      descartesWtrace D m x
+        = ((1 + D.q ^ 2) ^ (m + 1))⁻¹ *
+            JimboGL.qtr D.q (JimboGL.jimbo 2 D.q D.q_ne_zero m x)) ∧
+    (∀ ν : {ν : YoungDiagram // ν.cells.card = m + 1},
+      descartesWtraceSummand D m ν 1 ≠ 0 ↔ ν.1.colLen 0 ≤ 2) ∧
+    (∀ (f : ∀ i j : ℕ, i ≤ j → DescartesTensor i →ₗ[ℝ] DescartesTensor j)
+      (z : Module.DirectLimit DescartesTensor f),
+      ∃ (k : ℕ) (w : Nat.Partition (k + 1) → DescartesTensor k),
+        z = ∑ lam, Module.DirectLimit.of ℝ ℕ DescartesTensor f k (w lam) ∧
+        (∀ lam, w lam ∈ descartesIsoComp D k lam) ∧
+        ∀ lam, 2 < (partitionShape lam).colLen 0 → w lam = 0) :=
+  ⟨descartes_seminormalRep_surjective D m,
+   fun x g => jimbo_isotypicDecomp 2 D.q D.q_ne_zero (descartes_notRootOfUnity D) m x g,
+   mult_eq_bot_iff D.q D.q_ne_zero (descartes_notRootOfUnity D) m,
+   fun _ x y hx => exists_uqImage_map D.q_ne_zero (descartes_notRootOfUnity D)
+     (uqImage_eq_centralizer_ordered 2 D.q m D.q_ne_zero (descartes_notRootOfUnity D)) x y hx,
+   trace_kOp_mult D.q D.q_ne_zero (descartes_notRootOfUnity D) m,
+   descartesWtrace_eq_qtr D m,
+   descartesWtraceSummand_one_ne_zero_iff D m,
+   fun f z => descartes_directLimit_eq_sum_isoComp D f z⟩
+
+end SchurWeyl
 
 end QOU.Archimedean
