@@ -1619,6 +1619,7 @@ import QOU.MassTheory.ConjugationSymmetricDeltaExcluded
 import QOU.MassTheory.ConvolutionFlowParity
 import QOU.MassTheory.CoulombFromCrossingCounts
 import QOU.MassTheory.CouplerChartCancellation
+import QOU.MassTheory.ClosingCellCrossingSkein
 import QOU.MassTheory.CrossTermFixedPointCount
 import QOU.MassTheory.CrossTermOrderZeroComponentCount
 import QOU.MassTheory.CrossingCountAffine
