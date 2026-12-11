@@ -20,7 +20,7 @@ Peeling an $S = T = 0$ $\alpha$-cluster $(Z, N) \to (Z - 2, N - 2)$ ($A \to A - 
 1. **Exact $(A - 4)$ Bulk Core Cancellation (`[CommRing R]`):**
    For $Z \ge 2, N \ge 2$, $(Z - 2) + (N - 2) + 4 = Z + N = A$, so the bulk volume term $a_{\mathrm{vol}} A - a_{\mathrm{vol}}(A - 4) = 4 a_{\mathrm{vol}}$ cancels the shared $(A - 4) a_{\mathrm{vol}}$ core identically prior to Archimedean evaluation.
 2. **Exact Isospin-Excess & Wigner $\mathrm{SU}(4)$ Casimir Invariance + Discrete $1/A \to 1/(A - 4)$ Symmetry Denominator Step (`[CommRing R]`):**
-   Under $(Z, N) \to (Z - 2, N - 2)$, $(N - 2) - (Z - 2) = N - Z$, so both $(N - Z)^2$ and the cleared Wigner $\mathrm{SU}(4)$ supermultiplet Casimir $C_{\mathrm{SU}(4)}(Z, N) = |N - Z|(|N - Z| + 4)$ (and virial $C_{\mathrm{vir}}(Z, N) = |N - Z|(|N - Z| + 2)$) are strictly invariant, while the volume denominator steps from $1/A$ to $1/(A - 4)$:
+   Under $(Z, N) \to (Z - 2, N - 2)$, $(N - 2) - (Z - 2) = N - Z$, so both $(N - Z)^2$ and the linear-kink form $C_{\mathrm{kink}}(Z, N) = |N - Z|(|N - Z| + 4) = 4T(T+2)$ (not the $\mathrm{SU}(4)$ Casimir $T(T+4)$) (and virial $C_{\mathrm{vir}}(Z, N) = |N - Z|(|N - Z| + 2)$) are strictly invariant, while the volume denominator steps from $1/A$ to $1/(A - 4)$:
    $$
    A\,(N - Z)^2 - (A - 4)\,(N - Z)^2 = 4\,(N - Z)^2 > 0 \qquad (N \neq Z).
    $$

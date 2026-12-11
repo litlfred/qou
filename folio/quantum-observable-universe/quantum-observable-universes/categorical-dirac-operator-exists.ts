@@ -6,7 +6,11 @@ export default proposition({
   lean: { ref: "qou:QOU.CategoricalDirac.exists",
     validation: "not_checked",
   },
-  uses: ["def:categorical-dirac-operator"],
+  uses: [
+    "def:categorical-dirac-operator",
+    "def:odd-dirac-operator",
+    "thm:odd-dirac-square-laplacian",
+  ],
   proofs: ["prf:categorical-dirac-operator-exists"],
   tags: ["existence", "dirac-operator"],
 });

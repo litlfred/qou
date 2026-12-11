@@ -361,7 +361,7 @@
         "computations/chirality-avg-content.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/chirality-writhe-ribbon-derivation.ts"
+        "folio/quantum-observable-universe/mass-endomorphism/chirality-writhe-ribbon-derivation.ts"
       ],
       "scriptExists": true
     },
@@ -583,7 +583,7 @@
         "computations/embeddable-knot-operator.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/molecular-construction/embeddable-knot-operator.ts"
+        "folio/quantum-observable-universe/braids-and-knots/embeddable-knot-operator.ts"
       ],
       "scriptExists": true
     },
@@ -1638,7 +1638,7 @@
         "computations/probes/knot-factor-amphicheiral-BD-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/knot-factor-amphicheiral.ts"
+        "folio/quantum-observable-universe/mass-endomorphism/knot-factor-amphicheiral.ts"
       ],
       "scriptExists": true
     },
@@ -1648,7 +1648,7 @@
         "computations/probes/knot-factor-borromean-composite-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/knot-factor-borromean-composite.ts"
+        "folio/quantum-observable-universe/mass-endomorphism/knot-factor-borromean-composite.ts"
       ],
       "scriptExists": true
     },
@@ -1709,7 +1709,7 @@
         "computations/probes/piece-a-corner-removal.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/quantum-observable-universes/piece-a-corner-removal-obligation.ts"
+        "folio/quantum-observable-universe/mass-endomorphism/piece-a-corner-removal-obligation.ts"
       ],
       "scriptExists": true
     },

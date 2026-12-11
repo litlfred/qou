@@ -135,6 +135,10 @@ export default chapter({
         "mass-brane-intro",
         "euler-char-stability",
         "euler-char-stability-proof",
+        "tower-geometric-lower-bound",
+        "tower-geometric-lower-bound-proof",
+        "level-selection-not-linear",
+        "level-selection-not-linear-proof",
       ],
     }),
 
