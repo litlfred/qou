@@ -1,0 +1,85 @@
+{
+  "bean": "qou-zf3c",
+  "route": "Kratzer from prop:rydberg-scale-balance",
+  "dunham": {
+    "a1": -2,
+    "a2": 3
+  },
+  "prediction": "omega_e x_e / B_e = 3",
+  "source": "NIST Chemistry WebBook SRD 69 (Huber & Herzberg 1979)",
+  "rows": [
+    {
+      "molecule": "H2",
+      "ratio_obs": 1.9939197738813206,
+      "ratio_pred": 3,
+      "rel_dev": -0.33536007537289314,
+      "alpha_e_positive": true
+    },
+    {
+      "molecule": "HF",
+      "ratio_obs": 4.289047848556717,
+      "ratio_pred": 3,
+      "rel_dev": 0.4296826161855724,
+      "alpha_e_positive": true
+    },
+    {
+      "molecule": "HCl",
+      "ratio_obs": 4.985983746885801,
+      "ratio_pred": 3,
+      "rel_dev": 0.6619945822952672,
+      "alpha_e_positive": true
+    },
+    {
+      "molecule": "OH",
+      "ratio_obs": 4.488509211667407,
+      "ratio_pred": 3,
+      "rel_dev": 0.496169737222469,
+      "alpha_e_positive": true
+    },
+    {
+      "molecule": "CO",
+      "ratio_obs": 6.880568334941359,
+      "ratio_pred": 3,
+      "rel_dev": 1.2935227783137864,
+      "alpha_e_positive": true
+    },
+    {
+      "molecule": "NO",
+      "ratio_obs": 8.196911915170682,
+      "ratio_pred": 3,
+      "rel_dev": 1.7323039717235607,
+      "alpha_e_positive": true
+    },
+    {
+      "molecule": "N2",
+      "ratio_obs": 7.1683045238287075,
+      "ratio_pred": 3,
+      "rel_dev": 1.3894348412762358,
+      "alpha_e_positive": true
+    },
+    {
+      "molecule": "O2",
+      "ratio_obs": 8.333584896631134,
+      "ratio_pred": 3,
+      "rel_dev": 1.777861632210378,
+      "alpha_e_positive": true
+    },
+    {
+      "molecule": "F2",
+      "ratio_obs": 12.622024511621115,
+      "ratio_pred": 3,
+      "rel_dev": 3.207341503873705,
+      "alpha_e_positive": true
+    },
+    {
+      "molecule": "Cl2",
+      "ratio_obs": 10.963564080495102,
+      "ratio_pred": 3,
+      "rel_dev": 2.654521360165034,
+      "alpha_e_positive": true
+    }
+  ],
+  "median_abs_dev": 1.3414788097950112,
+  "O1_pass": false,
+  "O2_pass": true
+}
