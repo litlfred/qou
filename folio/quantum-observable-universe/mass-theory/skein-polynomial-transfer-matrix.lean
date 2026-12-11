@@ -59,8 +59,11 @@ noncomputable def crossingMatrix (q c d : ℝ) : TransferMatrix where
 -- ═══════════════════════════════════════════════════════════════════
 
 /-- The traced volume at generator σ_i: V̂_i(q) = z · a_i + b_i,
-    where (a_i, b_i) come from the transfer matrix product M_i and `z` is the
-    Markov parameter in **convention D**, `z = q³/(q² + 1)`.
+    where `(a_i, b_i) = (M₂₁, M₂₂)` is the second row of the transfer matrix
+    product M_i (the chain started from `(0, 1)`), so `V̂_i` is the Markov trace
+    of `a_i σ + b_i` (owner ruling 2026-12-11; `QOU.Interactions.CorrectedReadout.readout`).
+    `z` is the Markov parameter in **convention D**, `z = q³/(q² + 1)`.
+    One crossing `σ + d` gives `V̂ = z + d`.
 
     **Migrated from convention C 2026-08-26 (bean `qou-cxjq` step 3).** This read
     `z = 1/(√q + 1/√q) = √q/(q+1)`, which is convention C — excised by owner
@@ -82,7 +85,7 @@ noncomputable def crossingMatrix (q c d : ℝ) : TransferMatrix where
 -- Ref: [leitner2026] §6/skein-polynomial-transfer-matrix
 noncomputable def tracedVolumeFromMatrix (q : ℝ) (M : TransferMatrix) : ℝ :=
   let z := q ^ 3 / (q ^ 2 + 1)   -- convention D
-  z * M.a₁₁ + M.a₂₁
+  z * M.a₂₁ + M.a₂₂
 
 /-- The nuclear Skein polynomial: product of traced volumes.
     P_N(q) = Π_i V̂_i(q). -/
