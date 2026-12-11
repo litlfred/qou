@@ -225,137 +225,203 @@ def borromean_binding_legacy_ball(Z: int, N: int, prec: int = 400) -> dict[str, 
                 "B_can0": e0 * dtr, "B_tower": e0 * (dtr + z2 * pair)}
 
 
-def recompute(
-    dps: int = WORK_DPS,
-) -> tuple[mp.mpf, mp.mpf, mp.mpf, mp.mpf, mp.mpf, mp.mpf, mp.mpf, list[dict[str, Any]]]:
-    """Recompute the 9 classic `ISO` rows at `work_dps` with two-term QED baseline."""
-    work_dps = max(int(dps), WORK_DPS)
-    with mp.workdps(work_dps):
-        q, _qi, h, e0, z, tau = _params(work_dps)
-        nuc = two_term_nucleon_baseline_mev(work_dps)
-        mpc = nuc["m_p_MeV"]
-        mnc = nuc["m_n_two_term_MeV"]
-        rows: list[dict[str, Any]] = []
-        for nm, z_cnt, n_cnt in ISO_SPECS:
-            b_ame = ame_binding_mev(z_cnt, z_cnt + n_cnt)
-            b = borromean_binding(z_cnt, n_cnt, work_dps)
-            mu_2term = mp.mpf(z_cnt) * mpc + mp.mpf(n_cnt) * mnc
-            b_3d = b["B_3d_simplex"]
-            rows.append(
-                {
-                    "iso": nm,
-                    "Z": z_cnt,
-                    "N": n_cnt,
-                    "A": z_cnt + n_cnt,
-                    "B_AME": b_ame,
-                    "B_3d_simplex": b_3d,
-                    "E_pauli_sym": b["E_pauli_sym"],
-                    "E_C_fcc": b["E_C_fcc"],
-                    "su4_partition": b["su4_partition"],
-                    "Z4_su4_3A": b["Z4_su4_3A"],
-                    "P4_su4_gs": b["P4_su4_gs"],
-                    "E_hankel4_surprisal_MeV": b["E_hankel4_surprisal_MeV"],
-                    "B_can0": b["B_can0"],
-                    "B_tower": b["B_tower"],
-                    "M_meas_2term_ref": mu_2term - b_ame,
-                    "m_can_3d_2term": mu_2term - b_3d,
-                    "m_can_legacy_tower": mu_2term - b["B_tower"],
-                    "B_3d_rel_err_pct": mp.mpf(100) * (b_3d - b_ame) / b_ame,
-                }
-            )
-        return q, e0, tau, z, h, mpc, mnc, rows
+#: Arb working precision (bits) of the certified main path (bean qou-sdx10).
+PREC: int = 520
+
+#: Strings the ball could not certify at the printed width (P1 findings of the sdx10
+#: preregistration, reported in the witness, never widened away).
+UNCERTIFIED: list = []
+
+
+def _cfmt(x, field: str = "") -> str:
+    """`fmt(x)` (= mp.nstr(x, OUT_DPS, strip_zeros=False)), emitted only when the whole
+    ball rounds to it. A ball that holds an identity's exact 0 prints "0.0"; a ball too
+    wide for OUT_DPS digits prints the digits it certifies and is recorded in UNCERTIFIED."""
+    from flint import arb, ctx
+    b = x if isinstance(x, arb) else arb(x)
+    if b.is_zero():
+        return mp.nstr(mp.mpf(0), OUT_DPS, strip_zeros=False)
+
+    def at(v, dps, n):
+        man, exp = v.mid().man_exp()
+        with mp.workdps(dps):
+            return mp.nstr(mp.mpf((int(man), int(exp))), n, strip_zeros=False)
+
+    with ctx.workprec(max(ctx.prec, 64)):
+        lo, hi = arb(b.lower()), arb(b.upper())
+    for n in range(OUT_DPS, 0, -1):
+        mid = at(b, OUT_DPS + 30, n)
+        if b.rad() == 0 or {at(lo, OUT_DPS + 40, n), at(hi, OUT_DPS + 40, n)} == {mid}:
+            if n < OUT_DPS:
+                UNCERTIFIED.append({"field": field, "digits_requested": OUT_DPS,
+                                    "digits_certified": n, "value": mid})
+            return mid
+    if b.contains(0):
+        UNCERTIFIED.append({"field": field, "digits_requested": OUT_DPS, "digits_certified": 0,
+                            "value": "0.0", "ball_radius_upper": mp.nstr(mp.mpf(b.rad().str(5, radius=False)), 3)})
+        return mp.nstr(mp.mpf(0), OUT_DPS, strip_zeros=False)
+    raise ArithmeticError(f"{field}: no digit certified for {b}")
+
+
+def _nstr(x, n: int) -> str:
+    """`mp.nstr(x, n)` of a ball, certified (display columns)."""
+    import certified_cut
+    return certified_cut.nstr(x, n, dps=WORK_DPS)
+
+
+def recompute_ball() -> tuple[Any, ...]:
+    """The 9 classic `ISO` rows on certified Arb balls (bean qou-sdx10)."""
+    from fractions import Fraction
+    from flint import arb, fmpq
+    import certified_cut
+    from tetrahedral_alpha_simplex_ball import scales_ball, tetrahedral_simplex_binding_ball
+
+    sc = scales_ball()
+    q = sc["q0"]
+    h = q - 1 / q
+    z = q ** 3 / (q ** 2 + 1)
+    fe = certified_cut.src(M_E)
+    e0 = _qbeta_e0.canonical_scaled(arb(fmpq(fe.numerator, fe.denominator)), q)
+    mpc, mnc = sc["m_p_MeV"], sc["m_n_two_term_MeV"]
+    rows: list[dict[str, Any]] = []
+    for nm, z_cnt, n_cnt in ISO_SPECS:
+        fa = certified_cut.src(ame_binding_mev(z_cnt, z_cnt + n_cnt))
+        b_ame = arb(fmpq(Fraction(fa).numerator, Fraction(fa).denominator))
+        leg = borromean_binding_legacy_ball(z_cnt, n_cnt, PREC)
+        tet = tetrahedral_simplex_binding_ball(z_cnt, n_cnt)
+        mu_2term = z_cnt * mpc + n_cnt * mnc
+        b_3d = tet["B_pred_MeV"]
+        rows.append({
+            "iso": nm, "Z": z_cnt, "N": n_cnt, "A": z_cnt + n_cnt,
+            "B_AME": b_ame, "B_3d_simplex": b_3d,
+            "E_pauli_sym": tet["E_pauli_sym_MeV"], "E_C_fcc": tet["E_C_MeV"],
+            "su4_partition": tet["su4_partition"], "Z4_su4_3A": tet["Z4_su4_3A"],
+            "P4_su4_gs": tet["P4_su4_gs"],
+            "E_hankel4_surprisal_MeV": tet["E_hankel4_surprisal_MeV"],
+            "B_can0": leg["B_can0"], "B_tower": leg["B_tower"],
+            "M_meas_2term_ref": mu_2term - b_ame,
+            "m_can_3d_2term": mu_2term - b_3d,
+            "m_can_legacy_tower": mu_2term - leg["B_tower"],
+            "B_3d_rel_err_pct": 100 * (b_3d - b_ame) / b_ame,
+        })
+    tau = borromean_binding_legacy_ball(1, 1, PREC)["tau"]
+    return q, e0, tau, z, h, mpc, mnc, rows
+
+
+def _nucleon_baseline_ball(sc: dict) -> dict[str, Any]:
+    """`two_term_nucleon_baseline_mev` on balls: m_p, m_n from the canonical formulas at the
+    pin (`scales_ball`); the QED terms from `two_term_qtrace_weighting` at the same balls."""
+    from two_term_qtrace_weighting import delta_m_qed_conn_mev, m_p_qed_conn_mev
+    q, me = sc["q0"], sc["m_e_MeV"]
+    return {
+        "m_p_MeV": sc["m_p_MeV"], "m_n_1term_MeV": sc["m_n_two_term_MeV"],
+        "m_n_two_term_MeV": sc["m_n_two_term_MeV"],
+        "M_p_QED_conn_all_pairs_MeV": m_p_qed_conn_mev(q, me, "derived", "all_pairs"),
+        "dm_QED_conn_all_pairs_MeV": delta_m_qed_conn_mev(q, me, "derived", "all_pairs"),
+        "dm_QED_conn_adjacent_comparison_MeV": delta_m_qed_conn_mev(q, me, "derived", "adjacent"),
+        "weighting": "derived", "insertion": "all_pairs",
+        "lean_module": "QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm",
+    }
 
 
 def main() -> int:
-    set_compute_dps(WORK_DPS)
-    mp.mp.dps = WORK_DPS
-    with mp.workdps(WORK_DPS):
-        q, e0, tau, z, h, mpc, mnc, rows = recompute(WORK_DPS)
-        nuc = two_term_nucleon_baseline_mev(WORK_DPS)
+    """Certified main path: every number is an Arb ball at PREC bits and every printed or
+    witnessed string is certified (bean qou-sdx10). No working precision is set here."""
+    from fractions import Fraction
+    from flint import arb, ctx, fmpq
+    import certified_cut
+    from tetrahedral_alpha_simplex_ball import scales_ball, tetrahedral_simplex_binding_ball
+
+    with ctx.workprec(PREC):
+        q, e0, tau, z, h, mpc, mnc, rows = recompute_ball()
+        nuc = _nucleon_baseline_ball(scales_ball())
 
         print(
             f"SINGLE Borromean + 3D Tetrahedral α-Simplex + 4x4 Hankel Z_{{3A}}^{{(4)}} pipeline"
-            f"  (tau={mp.nstr(tau, 7)} < 1; z={mp.nstr(z, 6)}, z-h={mp.nstr(z - h, 6)})"
+            f"  (tau={_nstr(tau, 7)} < 1; z={_nstr(z, 6)}, z-h={_nstr(z - h, 6)})"
         )
         print(
             f"  two-term QED nucleon baseline (derived q-trace, covariant all_pairs): "
-            f"m_p={mp.nstr(mpc, 9)}  m_n^2term={mp.nstr(mnc, 9)} MeV\n"
+            f"m_p={_nstr(mpc, 9)}  m_n^2term={_nstr(mnc, 9)} MeV\n"
         )
         print(
             f"{'iso':6s}{'B_AME':>9s}{'B_3d':>10s}{'err3d%':>9s}"
             f"{'P4_gs':>11s}{'B_tower(leg)':>14s}{'m_can_3d':>12s}{'M_meas':>12s}  err_ppm"
         )
         for r in rows:
-            b_ame = r["B_AME"]
-            b_3d = r["B_3d_simplex"]
             m_meas = r["M_meas_2term_ref"]
             m_3d = r["m_can_3d_2term"]
-            ppm_3d = (m_3d / m_meas - mp.mpf(1)) * (mp.mpf(10) ** 6)
+            ppm_3d = (m_3d / m_meas - 1) * 10 ** 6
             print(
-                f"{r['iso']:6s}{mp.nstr(b_ame, 6):>9s}{mp.nstr(b_3d, 6):>10s}"
-                f"{mp.nstr(r['B_3d_rel_err_pct'], 4):>9s}"
-                f"{mp.nstr(r['P4_su4_gs'], 4):>11s}"
-                f"{mp.nstr(r['B_tower'], 6):>14s}"
-                f"{mp.nstr(m_3d, 8):>12s}{mp.nstr(m_meas, 8):>12s}  {mp.nstr(ppm_3d, 5):>8s}"
+                f"{r['iso']:6s}{_nstr(r['B_AME'], 6):>9s}{_nstr(r['B_3d_simplex'], 6):>10s}"
+                f"{_nstr(r['B_3d_rel_err_pct'], 4):>9s}"
+                f"{_nstr(r['P4_su4_gs'], 4):>11s}"
+                f"{_nstr(r['B_tower'], 6):>14s}"
+                f"{_nstr(m_3d, 8):>12s}{_nstr(m_meas, 8):>12s}  {_nstr(ppm_3d, 5):>8s}"
             )
 
         bench_rows: list[dict[str, Any]] = []
         p4_all_strict = True
         heavy_simplex_accurate = True
+        five_pct = arb(fmpq(5, 100))
         for nm, z_cnt, n_cnt in TEN_NUCLIDE_BENCHMARK_SPECS:
-            b_ame = ame_binding_mev(z_cnt, z_cnt + n_cnt)
-            b = borromean_binding(z_cnt, n_cnt, WORK_DPS)
-            b_3d = b["B_3d_simplex"]
-            p4_val = b["P4_su4_gs"]
+            fa = Fraction(certified_cut.src(ame_binding_mev(z_cnt, z_cnt + n_cnt)))
+            b_ame = arb(fmpq(fa.numerator, fa.denominator))
+            tet = tetrahedral_simplex_binding_ball(z_cnt, n_cnt)
+            leg = borromean_binding_legacy_ball(z_cnt, n_cnt, PREC)
+            b_3d = tet["B_pred_MeV"]
+            p4_val = tet["P4_su4_gs"]
             rel_3d = abs(b_3d - b_ame) / b_ame
-            if not (mp.mpf(0) < p4_val < mp.mpf(1)):
+            if not (certified_cut.positive(p4_val) and certified_cut.positive(1 - p4_val)):
                 p4_all_strict = False
-            if (z_cnt + n_cnt) >= 12 and rel_3d >= mp.mpf("0.05"):
+            if (z_cnt + n_cnt) >= 12 and not certified_cut.positive(five_pct - rel_3d):
                 heavy_simplex_accurate = False
+            f = f"ten_nuclide/{nm}/"
             bench_rows.append(
                 {
                     "iso": nm,
                     "Z": z_cnt,
                     "N": n_cnt,
                     "A": z_cnt + n_cnt,
-                    "B_AME_MeV": fmt(b_ame),
-                    "B_3d_simplex_MeV": fmt(b_3d),
-                    "B_3d_rel_err_pct": fmt(mp.mpf(100) * (b_3d - b_ame) / b_ame),
-                    "E_pauli_sym_MeV": fmt(b["E_pauli_sym"]),
-                    "E_C_fcc_MeV": fmt(b["E_C_fcc"]),
-                    "su4_partition": list(b["su4_partition"]),
-                    "Z4_su4_3A": fmt(b["Z4_su4_3A"]),
-                    "P4_su4_gs": fmt(p4_val),
-                    "E_hankel4_surprisal_MeV": fmt(b["E_hankel4_surprisal_MeV"]),
-                    "M_nuclear_2term_MeV": fmt(b["M_nuclear_2term_MeV"]),
-                    "B_tower_legacy_unscreened_MeV": fmt(b["B_tower"]),
+                    "B_AME_MeV": _cfmt(b_ame, f + "B_AME_MeV"),
+                    "B_3d_simplex_MeV": _cfmt(b_3d, f + "B_3d_simplex_MeV"),
+                    "B_3d_rel_err_pct": _cfmt(100 * (b_3d - b_ame) / b_ame, f + "B_3d_rel_err_pct"),
+                    "E_pauli_sym_MeV": _cfmt(tet["E_pauli_sym_MeV"], f + "E_pauli_sym_MeV"),
+                    "E_C_fcc_MeV": _cfmt(tet["E_C_MeV"], f + "E_C_fcc_MeV"),
+                    "su4_partition": list(tet["su4_partition"]),
+                    "Z4_su4_3A": _cfmt(tet["Z4_su4_3A"], f + "Z4_su4_3A"),
+                    "P4_su4_gs": _cfmt(p4_val, f + "P4_su4_gs"),
+                    "E_hankel4_surprisal_MeV": _cfmt(tet["E_hankel4_surprisal_MeV"], f + "E_hankel4_surprisal_MeV"),
+                    "M_nuclear_2term_MeV": _cfmt(tet["M_nuclear_2term_MeV"], f + "M_nuclear_2term_MeV"),
+                    "B_tower_legacy_unscreened_MeV": _cfmt(leg["B_tower"], f + "B_tower_legacy_unscreened_MeV"),
                 }
             )
 
         # Algebraic invariants for non-vacuous certification
-        swap_ratio_dev = mp.fabs(z / (z - h) - q**4)
-        tau_sub_unit = int(mp.mpf(0) < tau < mp.mpf(1))
-        tower_adds_binding = int(
-            all(r["B_tower"] > r["B_can0"] > mp.mpf(0) for r in rows)
-        )
-        qed_all_pairs_zero = mp.fabs(nuc["dm_QED_conn_all_pairs_MeV"])
+        swap_ratio_dev = abs(z / (z - h) - q ** 4)
+        tau_sub_unit = int(certified_cut.positive(tau) and certified_cut.positive(1 - tau))
+        tower_adds_binding = int(all(
+            certified_cut.positive(r["B_tower"] - r["B_can0"]) and certified_cut.positive(r["B_can0"])
+            for r in rows))
+        qed_all_pairs_zero = abs(nuc["dm_QED_conn_all_pairs_MeV"])
 
+        nb = "two_term_qed_nucleon_baseline/"
         out: dict[str, Any] = {
             "schema": "borromean-binding/v2-3d-simplex-hankel4-qed2term",
-            "q0": fmt(q),
-            "tau": fmt(tau),
-            "E0_MeV": fmt(e0),
-            "z_markov": fmt(z),
+            "q0": _cfmt(q, "q0"),
+            "tau": _cfmt(tau, "tau"),
+            "E0_MeV": _cfmt(e0, "E0_MeV"),
+            "z_markov": _cfmt(z, "z_markov"),
             "converges_all_Z": True,
             "active_binding_model": "3d-tetrahedral-alpha-simplex-su4-hankel",
             "two_term_qed_nucleon_baseline": {
-                "m_p_MeV": fmt(nuc["m_p_MeV"]),
-                "m_n_1term_MeV": fmt(nuc["m_n_1term_MeV"]),
-                "m_n_two_term_MeV": fmt(nuc["m_n_two_term_MeV"]),
-                "M_p_QED_conn_all_pairs_MeV": fmt(nuc["M_p_QED_conn_all_pairs_MeV"]),
-                "dm_QED_conn_all_pairs_MeV": fmt(nuc["dm_QED_conn_all_pairs_MeV"]),
-                "dm_QED_conn_adjacent_comparison_MeV": fmt(
-                    nuc["dm_QED_conn_adjacent_comparison_MeV"]
+                "m_p_MeV": _cfmt(nuc["m_p_MeV"], nb + "m_p_MeV"),
+                "m_n_1term_MeV": _cfmt(nuc["m_n_1term_MeV"], nb + "m_n_1term_MeV"),
+                "m_n_two_term_MeV": _cfmt(nuc["m_n_two_term_MeV"], nb + "m_n_two_term_MeV"),
+                "M_p_QED_conn_all_pairs_MeV": _cfmt(nuc["M_p_QED_conn_all_pairs_MeV"], nb + "M_p_QED_conn_all_pairs_MeV"),
+                "dm_QED_conn_all_pairs_MeV": _cfmt(nuc["dm_QED_conn_all_pairs_MeV"], nb + "dm_QED_conn_all_pairs_MeV"),
+                "dm_QED_conn_adjacent_comparison_MeV": _cfmt(
+                    nuc["dm_QED_conn_adjacent_comparison_MeV"], nb + "dm_QED_conn_adjacent_comparison_MeV"
                 ),
                 "weighting": nuc["weighting"],
                 "insertion": nuc["insertion"],
@@ -367,25 +433,29 @@ def main() -> int:
                     "Z": r["Z"],
                     "N": r["N"],
                     "A": r["A"],
-                    "B_AME": fmt(r["B_AME"]),
-                    "B_3d_simplex": fmt(r["B_3d_simplex"]),
-                    "B_3d_rel_err_pct": fmt(r["B_3d_rel_err_pct"]),
-                    "E_pauli_sym_MeV": fmt(r["E_pauli_sym"]),
-                    "E_C_fcc_MeV": fmt(r["E_C_fcc"]),
+                    "B_AME": _cfmt(r["B_AME"], f"isotopes/{r['iso']}/B_AME"),
+                    "B_3d_simplex": _cfmt(r["B_3d_simplex"], f"isotopes/{r['iso']}/B_3d_simplex"),
+                    "B_3d_rel_err_pct": _cfmt(r["B_3d_rel_err_pct"], f"isotopes/{r['iso']}/B_3d_rel_err_pct"),
+                    "E_pauli_sym_MeV": _cfmt(r["E_pauli_sym"], f"isotopes/{r['iso']}/E_pauli_sym_MeV"),
+                    "E_C_fcc_MeV": _cfmt(r["E_C_fcc"], f"isotopes/{r['iso']}/E_C_fcc_MeV"),
                     "su4_partition": list(r["su4_partition"]),
-                    "Z4_su4_3A": fmt(r["Z4_su4_3A"]),
-                    "P4_su4_gs": fmt(r["P4_su4_gs"]),
-                    "E_hankel4_surprisal_MeV": fmt(r["E_hankel4_surprisal_MeV"]),
-                    "m_can_3d_2term_MeV": fmt(r["m_can_3d_2term"]),
-                    "B_can0": fmt(r["B_can0"]),
-                    "B_tower": fmt(r["B_tower"]),
+                    "Z4_su4_3A": _cfmt(r["Z4_su4_3A"], f"isotopes/{r['iso']}/Z4_su4_3A"),
+                    "P4_su4_gs": _cfmt(r["P4_su4_gs"], f"isotopes/{r['iso']}/P4_su4_gs"),
+                    "E_hankel4_surprisal_MeV": _cfmt(r["E_hankel4_surprisal_MeV"], f"isotopes/{r['iso']}/E_hankel4_surprisal_MeV"),
+                    "m_can_3d_2term_MeV": _cfmt(r["m_can_3d_2term"], f"isotopes/{r['iso']}/m_can_3d_2term_MeV"),
+                    "B_can0": _cfmt(r["B_can0"], f"isotopes/{r['iso']}/B_can0"),
+                    "B_tower": _cfmt(r["B_tower"], f"isotopes/{r['iso']}/B_tower"),
                     "B_tower_legacy_status": "superseded-by-B_3d_simplex",
-                    "delta_K_residual": fmt(r["B_AME"] / r["B_tower"]),
+                    "delta_K_residual": _cfmt(r["B_AME"] / r["B_tower"], f"isotopes/{r['iso']}/delta_K_residual"),
                 }
                 for r in rows
             ],
             "ten_nuclide_3d_simplex_benchmark": bench_rows,
         }
+        swap_s = _cfmt(swap_ratio_dev, "assertion/nn_bond_swap_ratio_equals_q_fourth")
+        qed_s = _cfmt(qed_all_pairs_zero, "assertion/two_term_qed_all_pairs_v3_connected_zero")
+        if UNCERTIFIED:
+            out["uncertified_digit_findings"] = list(UNCERTIFIED)
         wb = WitnessBuilder.wrap_legacy(
             "borromean-binding-recompute",
             out,
@@ -401,7 +471,7 @@ def main() -> int:
         )
         wb.add_assertion(
             "nn_bond_swap_ratio_equals_q_fourth",
-            computed=fmt(swap_ratio_dev),
+            computed=swap_s,
             expected="0",
             tolerance="1e-80",
             source="at z = q^3/(q^2+1), z - h = 1/(q*(q^2+1)), so z / (z - h) = q^4 identically",
@@ -429,7 +499,7 @@ def main() -> int:
         )
         wb.add_assertion(
             "two_term_qed_all_pairs_v3_connected_zero",
-            computed=fmt(qed_all_pairs_zero),
+            computed=qed_s,
             expected="0",
             tolerance="1e-80",
             source="QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm: covariant all_pairs connected QED splitting vanishes on V^3",
@@ -438,7 +508,7 @@ def main() -> int:
             {
                 "q0Anchor": "proton",
                 "q0AnchorReason": "proton-ratio substrate pin q_at(95) (Physical-Observations binding pipeline)",
-                "q0Value": fmt(q),
+                "q0Value": _cfmt(q, "q0Value"),
             }
         )
         print(f"  witness -> {Path(p).name}  (85-dps, 6 assertions passed)")
