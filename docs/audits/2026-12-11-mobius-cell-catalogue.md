@@ -96,7 +96,7 @@ Reading, by the theorems:
 - Relative to the trace, the data need a **tetrahedron cell of about 9.7 MeV** (9.24 + 0.44) and triangle cells of about 1.0 to 1.8 MeV, from something outside the bond network. Meanwhile the trace's pair cell is 0.73 MeV too large. This is the "~12 MeV", now located exactly: one rank-4 cell on the tetrahedron, together with the pair-scale excess.
 - Past four sites, a P1 route has to drop bonds wherever a nucleon has more than three neighbours. That makes the port cap a choice of routing, and the corpus has no permutation-invariant rule for it (the open item of PR 13472). Until there is one, the trace cell terms of the 131 five-site and 1,211 six-site shapes are not defined, so no shape-by-shape comparison past A = 4 can be made.
 
-## 7. Stokes collapse, the port cap and the bond rule (owner taps 16:14Z, 16:16Z, 16:17Z)
+## 6. Stokes collapse, the port cap and the bond rule (owner taps 16:14Z, 16:16Z, 16:17Z)
 
 - **Lean.** `cellTerm_vanish_off_iff`: an observable is a sum of local weights on a cell family exactly when its cell terms vanish off that family. `cellTerm_rank_truncation_iff` is the case of cells with at most k sites, so a local simplicial observable on the q-tetrahedral complex has no cell term above rank 4 (the Stokes collapse). `cellTerm_star_local` (with `cellTerm_restrict_eq_zero` and `cellTerm_finset_sum`): if each term sees only the part of the cluster inside a fixed star, every nonzero cell term lies inside one star.
 - **Cap split** (`stokes_cap_split.py`). With every cap frozen at its bulk value 1/4, which is local, production's rank-5 cell terms are 0, and the only rank-6 terms are the hinge cells (two tetrahedra sharing an edge). Dropping the hinges as well leaves nothing above rank 4, so the collapse is confirmed numerically. The non-local (surface) part of the cap is 20.4 MeV of ⁴He's 27.2, 44.7 MeV in ¹²C and 55.1 MeV in ¹⁶O.
@@ -111,7 +111,7 @@ Reading, by the theorems:
 
   Up to A = 4 all three agree, because every degree is at most 3 and every cap is 1. From there on, the most binding an admissible joint rule allows (R-min) falls 14–28 % short. Production's heavy-band accuracy therefore rests on a joint occupancy that the corpus's own Lean rules out, and the shortfall it hides is the same heavy deficit the M4 thread found (×1.53 needed per nucleon). Nothing is chosen or wired.
 
-## 8. Octahedra by Stokes average (owner "try", 16:24Z; preregistration Amendment 2)
+## 7. Octahedra by Stokes average (owner "try", 16:24Z; preregistration Amendment 2)
 
 Stokes on simplices needs every octahedron split into four tetrahedra around one of its three diagonals. The O_h-invariant choice is the uniform average over the diagonals, which adds no constant. The sub-tetrahedra carry production's tetrahedron weight and its 2p2n label rule, with R-min joint occupancy (`octahedron_reading.py`):
 
@@ -123,8 +123,17 @@ Stokes on simplices needs every octahedron split into four tetrahedra around one
 
 ²⁰⁸Pb has 111 octahedra, adding 125.6 MeV. The octahedra close about half of the admissible heavy gap, so the cavities carry real binding once a cell fills them. This conflicts with the Wigner SU(4) quartet rule of qou-h1e0, under which every diagonal tetrahedron contains a same-coset pair and the octahedron weighs 0 (arm O-wig, identical to R-min). Which label rule a Stokes sub-tetrahedron obeys, charge (2p2n) or spin–isospin quartet, is the open question. The data cannot decide it without selecting by the miss. Nothing is chosen or wired.
 
-## 6. What this does not do
+## 8. Label rule from the trace (owner tap "Derive it from the trace")
+
+Premise (stated, not derived): the ground state takes a P1 routing with the most bonds. At leading order the trace is then E0·ln[2]_q·ν3(S), where ν3(S) is the largest set of nearest-neighbour bonds in S with every nucleon in at most three bonds. Code `trace_bond_count_cells.py`, outputs `.out.md`/`.out.json`, all 1,368 FCC shapes of size ≤ 6.
+
+- ν3 does not see labels. The label dressing of a bond from the corpus is a few per cent and enters only below leading order. So the trace obeys **neither** the 2p2n rule nor the Wigner quartet rule: at leading order it weights every cell charge-blind.
+- Cell terms in bonds (1 bond = 2.953 MeV): size 2 one cell of 1; sizes 3 and 4 all zero; size 5, 18 of 131 shapes at −1; size 6, 35 shapes at +1 and 25 at +3.
+- Octahedron: ν3 = 9 of its 12 edges; its cell term is +3 bonds (+8.86 MeV). Each of its six square pyramids has cell −1, so the port-saturation cells on its six sites net −3 bonds against the bare edge count.
+- The trace has **no face or tetrahedron cells**. Its only cells beyond edges are port-saturation cells (−1 on five-site shapes with a degree-4 site; +1/+3 on six-site shapes). Production's face and tetrahedron weights, and the ~9.7 MeV tetrahedron cell the data ask for (§5), stay outside the trace.
+
+## 9. What this does not do
 
 - Nothing is wired and no route is selected by residual.
-- The trace cell terms are computed only for A ≤ 4 (§5). Shapes of 5 and 6 sites need a P1 route rule first.
+- The exact trace cell terms are computed only for A ≤ 4 (§5). Shapes of 5 and 6 sites use the leading-order max-bond premise (§8), not an exact route rule.
 - The sublink cell factors use the Kauffman bracket as the trace observable. Wiring them to the scored mass identity needs the mass map on sublinks, which is a separate derivation.
