@@ -21,3 +21,15 @@ S2. Binding on every AME2020 nuclide with A ≥ 2, reading vs production `b_pred
     > 150) mean signed error. Reported as is. No bar; nothing is selected by the miss; nothing wired.
 Inequality expectation (not a bar): arithmetic ≥ geometric mean, so the reading binds at least as
 much as production cell by cell, with equality wherever all sites of a cell have the same degree.
+
+# Amendment 1 (2026-12-11 16:17Z, before any number of this reading was computed)
+The arithmetic mean above is withdrawn. `ThreeStrandPortCapDerivation.lean` proves a bond's joint
+occupancy is at most each end's share (Fréchet, `joint_le_left/right`), and the geometric mean
+breaks this for unequal shares (`geomean_not_joint`); the arithmetic mean is at least the geometric
+mean, so it breaks it too. Owner tap 16:17Z, "Report both, choose neither": two admissible joint
+rules, each applied to every cell (edge, face, tetrahedron; hinge uses its shared edge):
+  R-prod  independent ends: the product of the vertices' shares (`joint_of_independent`);
+  R-min   fully correlated ends: the minimum of the vertices' shares (the Fréchet maximum).
+Both are rational, so exact. Each cell term then lives on the union of its vertices' stars
+(`cellTerm_star_local`, indexed by cells). S1 is replaced by that statement; S2 is run for
+production (geometric), R-prod and R-min, reported side by side. Nothing is chosen or wired.
