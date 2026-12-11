@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-24T18:07:36.031840+00:00",
-  "commitSha": "5c84911450ce9a1f2f4f5d1a58329b06ecdc9bf8",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-11T19:16:47.434361+00:00",
+  "commitSha": "3bcef480089d221f6c005cd40a40b5a95c608df0",
   "assertions": [
     {
       "name": "tr_M^D(e_(1^3)) = 0 (Ocneanu weight of (1^3) vanishes under D)",
@@ -69,6 +69,14 @@
       "unit": "dimensionless"
     },
     {
+      "name": "3H: delta ln P_D = ln[q^2(q^4+1)(q^4+q^2+2)/(q^2+1)^3] (second-row readout, = beta-decay-matrix.py)",
+      "computed": "0.281508992937935620359250555747473613355466098297957216773804",
+      "expected": "0.281508992937935620359250555747473613355466098297957216773804",
+      "passed": true,
+      "tolerance": "1e-55",
+      "unit": "dimensionless"
+    },
+    {
       "name": "tr_M^D(T_beta) = z^2 - (q-q^-1) z",
       "computed": "0.247297886748034598406220648379763862169824401125095318673972",
       "expected": "0.247297886748034598406220648379763862169824401125095318673972",
@@ -78,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "spectral-decomposition-qvalue-d",
   "scriptFile": "spectral_decomposition_qvalue_d.py",
-  "scriptHash": "66e3dcf2441a",
-  "scriptCommitSha": "4db77890a72ec5ffaddefafa437fc483b33bc5b8",
+  "scriptHash": "5777c3bd8a9b",
+  "scriptCommitSha": "d41c6670db89b50dde9914d70f862a19a3516495",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -94,10 +102,9 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -111,6 +118,7 @@
     "q0": "1.10997858275138080759166909561076887987449912187357873607281",
     "q0_anchor": "proton",
     "markov_convention": "D: z = q^3/(q^2+1)",
+    "readout": "second row: V = z*M21 + M22 (CorrectedReadout.readout); _C_HISTORICAL columns: retired first column z*M11 + M21",
     "z_D": "0.612688037146465251595829863945899248026308391545064759724287",
     "m_e_MeV": "0.51099895069",
     "mp_dps": 70,
@@ -197,12 +205,12 @@
         "N": 2,
         "shell_of_converting_neutron": 1,
         "N_magic": true,
-        "delta_ln_P_D": "0.227230046067092084424497816399032612218971450182541431333785",
-        "Q_bare_D_MeV": "0.0367539651592983050145812230914574550658486857824729905370564",
-        "Q_bare_D_err_pct": "97.4957826937039495678733105398036274360488220444545434554346",
-        "Q_bare_D_ln_normalisation_MeV": "0.0387047717018414721601744255700339797249946945181154267896716",
-        "Q_combined_D_MeV": "0.0367539651592983050145812230914574550658486857824729905370564",
-        "Q_combined_D_err_pct": "97.4957826937039495678733105398036274360488220444545434554346",
+        "delta_ln_P_D": "0.281508992937935620359250555747473613355466098297957216773804",
+        "Q_bare_D_MeV": "0.0455334666235780421285611620435652410801326474913855506474091",
+        "Q_bare_D_err_pct": "144.672039890263525677383998084713815583732657127273243672268",
+        "Q_bare_D_ln_normalisation_MeV": "0.0479502666670279074327837449405861216810353154020415109139756",
+        "Q_combined_D_MeV": "0.0455334666235780421285611620435652410801326474913855506474091",
+        "Q_combined_D_err_pct": "144.672039890263525677383998084713815583732657127273243672268",
         "combined_rule": "shell <= 4: F = 1 (Q = Q_bare)",
         "Q_exp_MeV": "0.01861",
         "Q_exp_err_MeV": "0.00001",
@@ -221,12 +229,12 @@
         "N": 8,
         "shell_of_converting_neutron": 2,
         "N_magic": true,
-        "delta_ln_P_D": "0.888959311103217691432399305227851212998698281429962678245339",
-        "Q_bare_D_MeV": "0.143787232867410944137441727011416592994175565775677120267619",
-        "Q_bare_D_err_pct": "-8.11143093851550093466147302440146153235201573640265831568302",
-        "Q_bare_D_ln_normalisation_MeV": "0.151419091726616502201533416013505667068592836715539080436410",
-        "Q_combined_D_MeV": "0.143787232867410944137441727011416592994175565775677120267619",
-        "Q_combined_D_err_pct": "-8.11143093851550093466147302440146153235201573640265831568302",
+        "delta_ln_P_D": "1.86548774147097448820938083358122964334337098875045854144298",
+        "Q_bare_D_MeV": "0.301738580094632422894940823945318461932111486234898336891101",
+        "Q_bare_D_err_pct": "92.8288471974900453060715899446053565517072381357990394242720",
+        "Q_bare_D_ln_normalisation_MeV": "0.317754092805575320188917794324868620876128506206290702977904",
+        "Q_combined_D_MeV": "0.301738580094632422894940823945318461932111486234898336891101",
+        "Q_combined_D_err_pct": "92.8288471974900453060715899446053565517072381357990394242720",
         "combined_rule": "shell <= 4: F = 1 (Q = Q_bare)",
         "Q_exp_MeV": "0.15648",
         "Q_exp_err_MeV": "0.00004",
@@ -235,7 +243,7 @@
         "chain_diagnostics_D": {
           "zero_V_parent": 0,
           "zero_V_daughter": 0,
-          "neg_V_parent": 0,
+          "neg_V_parent": 1,
           "neg_V_daughter": 0
         }
       },
@@ -245,12 +253,12 @@
         "N": 33,
         "shell_of_converting_neutron": 5,
         "N_magic": false,
-        "delta_ln_P_D": "0.528803400796493478155455775961251951638729889496192136789765",
-        "Q_bare_D_MeV": "0.0855327986126192356890167951581676181208458090399338585852204",
-        "Q_bare_D_err_pct": "-73.1172647915833561652522880352743444948154103026891728996384",
-        "Q_bare_D_ln_normalisation_MeV": "0.0900726609761038925229554460716331577953685331656312782167330",
-        "Q_combined_D_MeV": "0.315139115488356434462062079380137259747508240847704457836757",
-        "Q_combined_D_err_pct": "-0.952599085911168726761769060521966323818008973911915693887784",
+        "delta_ln_P_D": "0.994185549755383829847499847805396951899834673349679940111201",
+        "Q_bare_D_MeV": "0.160807347839899256247341107731437441841249152557100940282800",
+        "Q_bare_D_err_pct": "-49.4586705723672073899672792119189609827296248681205203875915",
+        "Q_bare_D_ln_normalisation_MeV": "0.169342590905387307743421974982830847246579973355388452281389",
+        "Q_combined_D_MeV": "0.592482488405537103126360764982934772031991749221814479397150",
+        "Q_combined_D_err_pct": "86.2156986534045017212058852132302769060539174723620955455104",
         "combined_rule": "degree-2 shell: Q_bare * F_deg2^D",
         "Q_exp_MeV": "0.31817",
         "Q_exp_err_MeV": "0.00013",
@@ -260,7 +268,7 @@
           "zero_V_parent": 0,
           "zero_V_daughter": 0,
           "neg_V_parent": 13,
-          "neg_V_daughter": 12
+          "neg_V_daughter": 13
         }
       },
       {
@@ -269,12 +277,12 @@
         "N": 52,
         "shell_of_converting_neutron": 6,
         "N_magic": false,
-        "delta_ln_P_D": "0.338915636530553328823279685662309452018477988529880227702758",
-        "Q_bare_D_MeV": "0.0548188662220640175368066093004318800282853738448235697839234",
-        "Q_bare_D_err_pct": "-89.9580754310195974470037352444711705388742674766763931518733",
-        "Q_bare_D_ln_normalisation_MeV": "0.0577285115465153943845941506059443892211703848765435506891625",
-        "Q_combined_D_MeV": "0.201975958854537138704743690947250466307323422977827628152135",
-        "Q_combined_D_err_pct": "-63.0012898233124860405305567050283080587427325558110225037306",
+        "delta_ln_P_D": "0.551978075363844052253481207609754804177830898901994082748806",
+        "Q_bare_D_MeV": "0.0892812517611741938914548621190820347523451077452056009272588",
+        "Q_bare_D_err_pct": "-83.6451269900761689152857918814650971327449885060989923196082",
+        "Q_bare_D_ln_normalisation_MeV": "0.0940200724382700168887754756627395826476860058330594831444096",
+        "Q_combined_D_MeV": "0.328950007086037319593395969231650699204311037190271185105215",
+        "Q_combined_D_err_pct": "-39.7417096380221066874160158945501558519305665524324628860204",
         "combined_rule": "degree-2 shell: Q_bare * F_deg2^D",
         "Q_exp_MeV": "0.54590",
         "Q_exp_err_MeV": "0.00007",
@@ -283,7 +291,7 @@
         "chain_diagnostics_D": {
           "zero_V_parent": 0,
           "zero_V_daughter": 0,
-          "neg_V_parent": 22,
+          "neg_V_parent": 23,
           "neg_V_daughter": 22
         }
       },
@@ -293,10 +301,10 @@
         "N": 82,
         "shell_of_converting_neutron": 6,
         "N_magic": true,
-        "delta_ln_P_D": "0.946776734155148524121411482136603141954136863912798819300110",
-        "Q_bare_D_MeV": "0.153139075148971024038483289286908513152117106406043998393084",
-        "Q_bare_D_err_pct": "-70.2064056130406568018515001387337523050355824112754866939526",
-        "Q_bare_D_ln_normalisation_MeV": "0.161267305896995326495714473844507294926507017854695841441142",
+        "delta_ln_P_D": "1.83785522745840960799000758343811146009361619555380785288180",
+        "Q_bare_D_MeV": "0.297269081122732536860734883665752459131143002384224304073164",
+        "Q_bare_D_err_pct": "-42.1655484197018410776780381973244242935519450614349602970497",
+        "Q_bare_D_ln_normalisation_MeV": "0.313047364250459528433036038380672526221033895031861885418828",
         "Q_combined_D_MeV": "0.0",
         "Q_combined_D_err_pct": "-100.000000000000000000000000000000000000000000000000000000000",
         "combined_rule": "Pauli (magic N, shell>=5): F_Pauli^D = 0 => Q = 0",
@@ -307,7 +315,7 @@
         "chain_diagnostics_D": {
           "zero_V_parent": 0,
           "zero_V_daughter": 0,
-          "neg_V_parent": 37,
+          "neg_V_parent": 38,
           "neg_V_daughter": 37
         }
       },
@@ -317,12 +325,12 @@
         "N": 127,
         "shell_of_converting_neutron": 8,
         "N_magic": false,
-        "delta_ln_P_D": "3.23429667135320672667368606781635379892284093650543140727075",
-        "Q_bare_D_MeV": "0.523140443929900262841046023798142342258755967950328294791959",
-        "Q_bare_D_err_pct": "-55.0064123221897081929090888622910172650936640620686079993154",
-        "Q_bare_D_ln_normalisation_MeV": "0.550907401760549473232301071562876323623788990276017454867041",
-        "Q_combined_D_MeV": "1.92747132620926164622473350762854612732037348250874747698897",
-        "Q_combined_D_err_pct": "65.7754645402306395652131682831810550718477236181945021922223",
+        "delta_ln_P_D": "2.76058138878668827062604095901558171343572658027267686293754",
+        "Q_bare_D_MeV": "0.446518028486934531486704914445369994528782852522173192623270",
+        "Q_bare_D_err_pct": "-61.5964540735413665187318384410965860042330048574719882494822",
+        "Q_bare_D_ln_normalisation_MeV": "0.470218064321446879510012559815307850308536185759026643679508",
+        "Q_combined_D_MeV": "1.64516184235104175108054683284087670906508587448526847507318",
+        "Q_combined_D_err_pct": "41.4949550486833878971830078989315136376611227733094069900390",
         "combined_rule": "degree-2 shell: Q_bare * F_deg2^D",
         "Q_exp_MeV": "1.16270",
         "Q_exp_err_MeV": "0.00006",
@@ -332,14 +340,14 @@
           "zero_V_parent": 0,
           "zero_V_daughter": 0,
           "neg_V_parent": 60,
-          "neg_V_daughter": 59
+          "neg_V_daughter": 60
         }
       }
     ]
   },
   "caveats": [
     "Q_bare uses the published normalisation |log_q(P_dau/P_par)| * hbar_q * m_e/3. The deprecated producer used |ln(P_dau/P_par)| * m_e/3 (factor ln q/hbar_q ~1.053 larger); both are emitted.",
-    "Columns suffixed _C_HISTORICAL use the excised convention C and exist only to identify the provenance of figures the block quoted before 2026-10-10.",
+    "Columns suffixed _C_HISTORICAL use the excised convention C and the retired first-column readout, and exist only to identify the provenance of figures the block quoted before 2026-10-10.",
     "The Pauli branch of part (iii) vanishes identically under D, so the combined formula gives Q = 0 for 137Cs (N = 82, shell 6). No replacement projection is derived here."
   ],
   "q0Anchor": "proton",
