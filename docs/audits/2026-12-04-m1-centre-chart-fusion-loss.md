@@ -399,6 +399,25 @@ units, but not converged (the k = 3 term is still 0.028), and the tail beyond k 
 Datum left open: a positive state at |q| = 1 for all colours, which needs a truncation (a root of unity and a level).
 Picking one is a master-parameter question, not a probe choice.
 
+**The cycle-closing cell factor: the `q²` residue is a skein change of basis** (Lean
+`QOU/MassTheory/ClosingCellCrossingSkein.lean`, sorry-free, axioms `propext`, `Quot.sound`; Carl's card 2026-12-11
+"Cycle-closing cell factor"). The Dec 6 audits (`2026-12-06-edge-share-markov-property.md`,
+`2026-12-06-edge-share-closing-handle.md`, `2026-12-06-edge-share-final-derivation-attempt.md`) derive one z_D step per
+added strand. For a triangle that closes an existing cycle they leave open which object supplies the factor
+z_D·[2] = q² by which the production weight exceeds the disc (cup-cap) value τ(e) = 1/[2]. That factor does not come
+from framing. The Hecke generator and the Temperley–Lieb cap satisfy σ = q·1 − e, so for any trace with τ1 = 1 and
+τ(e)[2] = 1: τ(σ) = q²τ(e) (`trace_crossing_eq_qsq_trace_cap`, which is q[2] − 1 = q²), τ(σ)(q²+1) = q³ (`trace_crossing_zD`)
+and τ(e) = q − τ(σ) (`trace_cap_eq_split_sub_crossing`). So "one Markov step per closing triangle" is "one crossing per
+closing triangle", and the disc reading is the cap. In the basis {1, σ} of the connected-channel rule that Carl wired for
+the deuteron (`DeuteronConwaySkeinJet.connected_part_cube`), a crossing is entirely connected (weight z_D), while a cap
+is the split term q·1 minus one crossing, so its connected part is −z_D. The trace alone does not fix which letter a closing cell
+carries. The owner ruling of 2026-12-07 (`docs/coordination/owner-rulings.md`, N11 merged into N35/N36) does: the bond
+word is the cup–cap e = q − σ. So under the ruled bond word a cycle-closing cell carries caps, not a crossing, and the
+production per-triangle z_D is the crossing reading. The two differ by exactly the q² above. The exact cycle term with
+the ruled cup–cap word is computed in PR #13472 (`docs/audits/2026-12-11-cupcap-cycle-term.md`, Lean
+`QOU/Nuclear/CupCapCycleTerm.lean`): trees are additive, the triangle reduces to Y = e₁ + e₂ − q e₂e₁ − q⁻¹e₁e₂ on the
+middle nucleon, and the ⁴He 4-cycle closes into a Hopf link. No number is compared and nothing is wired.
+
 **Why a Brunnian letter isolates u₃ (Lean, PR #11646, `QOU/Core/BraidCounit.lean`, "Find braided Leibniz calculus
 literature" thread):** `kappa3_brunnian`: if the connected two-point function κ₂ vanishes on all three pairs, then
 κ₃(x,y,z) = ε(xyz) − ε(x)ε(y)ε(z), the defect of discarding after the three-strand fusion. `kappa3_centre_pos` gives a

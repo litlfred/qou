@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kerman1961",
+  "type": "article-journal",
+  "title": "Pairing forces and nuclear collective motion",
+  "author": [
+    {
+      "family": "Kerman",
+      "given": "A. K."
+    }
+  ],
+  "container-title": "Annals of Physics",
+  "volume": "12",
+  "issue": "2",
+  "page": "300-329",
+  "issued": {
+    "date-parts": [
+      [
+        1961
+      ]
+    ]
+  },
+  "DOI": "10.1016/0003-4916(61)90009-1",
+  "note": "Quasi-spin SU(2) of nucleon pairs. Citation only, no full text (added 2026-12-11 for lem:quasi-spin-seniority-energy)."
+}

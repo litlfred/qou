@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-coulomb-charge",
     "papers/quantum-observable-universe/blocks/prop-wigner-2-coefficient",
-    "papers/quantum-observable-universe/blocks/prop-gb-residue-spectral-sum",
+    "papers/quantum-observable-universe/blocks/conj-gb-residue-spectral-sum",
     "papers/quantum-observable-universe/blocks/prop-markov-pair-z2",
     "papers/quantum-observable-universe/blocks/prop-shell-schur-weyl-self-duality"
   ],

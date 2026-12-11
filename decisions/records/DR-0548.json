@@ -1,0 +1,104 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0548",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "q-Langlands: the aether q₀ is the multiplicative difference parameter (route 2, q-difference connections s(qz) = A(z)s(z), Aganagic–Frenkel–Okounkov / FKSZ (G,q)-opers); the…",
+  "decides": "q-Langlands: the aether q₀ is the multiplicative difference parameter (route 2, q-difference connections s(qz) = A(z)s(z), Aganagic–Frenkel–Okounkov / FKSZ (G,q)-opers); the…",
+  "statement": "q-Langlands: the aether q₀ is the multiplicative difference parameter (route 2, q-difference connections s(qz) = A(z)s(z), Aganagic–Frenkel–Okounkov / FKSZ (G,q)-opers); the chapter moves to the speculative paper first, then is repaired there along route 2.",
+  "topics": [
+    "decision-cards",
+    "paper",
+    "q0",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Move first, then repair (route 2)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L705",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L705",
+      "quote": "route 2 (option A) … Move first, then repair (route 2)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11010",
+      "url": "https://github.com/litlfred/qou/pull/11010"
+    }
+  ],
+  "decidedAt": "2026-12-03",
+  "raisedAt": "2026-12-03",
+  "history": [
+    {
+      "at": "2026-12-03",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 705"
+    }
+  ],
+  "summary": "q-Langlands: the aether q₀ is the multiplicative difference parameter (route 2, q-difference connections s(qz) = A(z)s(z), Aganagic–Frenkel–Okounkov / FKSZ (G,q)-opers); the…",
+  "createdAt": "2026-12-03",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L705",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11010",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

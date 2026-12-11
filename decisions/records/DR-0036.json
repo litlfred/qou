@@ -1,0 +1,142 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0036",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The substrate flavor split is a proved identity plus a separate conjecture; the Step 2 per-quark ansatz is fitted",
+  "decides": "The substrate flavor split is a proved identity plus a separate conjecture; the Step 2 per-quark ansatz is fitted",
+  "statement": "The substrate flavor split is a proved identity plus a separate conjecture; the Step 2 per-quark ansatz is fitted.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "mass",
+    "accuracy",
+    "conjectures",
+    "terminology",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L247",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L247"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#8936",
+      "url": "https://github.com/litlfred/qou/pull/8936"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#8917",
+      "url": "https://github.com/litlfred/qou/pull/8917"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#8931",
+      "url": "https://github.com/litlfred/qou/pull/8931"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#8948",
+      "url": "https://github.com/litlfred/qou/pull/8948"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-agc6"
+    },
+    {
+      "kind": "file",
+      "ref": "PRs #8917, #8931, #8936, follow-up #8948; `docs/audits/2026-11-21-per-quark-flavor-split-not-derived.md`; research bean `qou-agc6`"
+    }
+  ],
+  "decidedAt": "2026-11-21",
+  "raisedAt": "2026-11-21",
+  "history": [
+    {
+      "at": "2026-11-21",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 247"
+    }
+  ],
+  "summary": "The substrate flavor split is a proved identity plus a separate conjecture; the Step 2 per-quark ansatz is fitted",
+  "createdAt": "2026-11-21",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L247",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "8936",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "8917",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "8931",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "8948",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}
