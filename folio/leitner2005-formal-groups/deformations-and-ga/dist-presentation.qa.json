@@ -1,0 +1,27 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d61bcf8a5ef5",
+          "ts": "3bb86bdae45e",
+          "lean": "61bf16cb58d9",
+          "lean_path": "folio/leitner2005-formal-groups/lean/Leitner2005/Thesis/FormalGroups.lean"
+        },
+        "result": "warn",
+        "notes": "Lean is an abstract ring-level GS-presentation theorem with the Dist(G) basis (Prop 5.1.3) as hypothesis hB; specific R_<, π_< and the p^r-graded order are not instantiated",
+        "reviewed_at": "2026-12-11T16:15:58.000Z",
+        "reviewed_sha": "3b24c464eb76bb7087099c65048cd9e88d633ca6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: for a smooth formal group G over a field of char p, Dist(G) ≅ TX/I with I = (η^p − R_<(η), ηζ − ζη − π_<(η,ζ)), and {F_η, G_ηζ} is a Gröbner–Shirshov basis for the graded lex order with deg δ_{x_i^{p^r}} = p^r. Lean Leitner2005.dist_groebner_shirshov_presentation (Thesis/FormalGroups.lean:109) takes generic DistPresentationData P with hpow, hcomm and a basis B with hB : B m = evalMA gen (ofW m.val), and concludes NormalFormBasis ∧ IsGrobnerShirshovBasis ∧ Nonempty (P.PresentedAlg ≃ₐ[R] DistConvAlg G). The narrative (and erratum E5.8) runs the same argument — surjection, leading monomials, linear independence of the Prop 5.1.3 basis gives injectivity and GS — so the mechanism agrees, but the basis is assumed rather than derived and the statement's concrete ordering/relations are left to P."
+      }
+    ]
+  }
+}

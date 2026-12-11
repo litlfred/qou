@@ -1,0 +1,27 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "da20eb5c6aba",
+          "ts": "ab2535f7c593",
+          "lean": "155f18eb4458",
+          "lean_path": "folio/leitner2005-formal-groups/lean/Leitner2005/Thesis/Items.lean"
+        },
+        "result": "fail",
+        "notes": "Class B: statement is an iff over any well-ordered basis; Lean proves only Jacobi ⇒ GS, for a finite basis with two distinct ranks",
+        "reviewed_at": "2026-12-11T16:15:58.000Z",
+        "reviewed_sha": "3b24c464eb76bb7087099c65048cd9e88d633ca6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: G = {x_α x_β − x_β x_α − [x_α,x_β] | α > β} 'is a Gröbner–Shirshov basis for J if and only if [ , ] satisfies the Jacobi identity', A any well-ordered index set. Lean prop_3_2_1_of_jacobi (Thesis/Items.lean:32) aliases GroebnerShirshov.lie_isGrobnerShirshovBasis (RingTheory/GroebnerShirshov/LiePBW.lean:38), with [Fintype G], hne : ∃ x y, rk y < rk x, and L : LieConstants (Jacobi built in), concluding IsGrobnerShirshovBasis only. The 'only if' direction (erratum E3.7) and infinite bases are not formalised (file header says so). The narrative S-polynomial computation does match the mechanism of the 'if' half."
+      }
+    ]
+  }
+}

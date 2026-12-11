@@ -2,17 +2,15 @@
  "$comment": "Drain-only baseline of scripts/result-completeness-ratchet.py (issue #13032). Keys are <tier>|<paper>|<block label>, so a moved block keeps its entry; values the reason when recorded. Shrink with --update; never hand-add an entry.",
  "counts": {
   "structural": 22,
-  "agreement": 164
+  "agreement": 162
  },
  "baseline": {
   "agreement|fothleitner2003-quaternionic-flags|lem:rank-divisible-by-four": "unreviewed",
   "agreement|leitner2005-formal-groups|cor:pbw": "unreviewed",
-  "agreement|leitner2005-formal-groups|lem:skewed-cohomologous": "unreviewed",
   "agreement|leitner2005-formal-groups|prop:cohomologous": "unreviewed",
   "agreement|leitner2005-formal-groups|prop:dist-presentation": "unreviewed",
   "agreement|leitner2005-formal-groups|prop:integration": "unreviewed",
   "agreement|leitner2005-formal-groups|prop:jacobi-gs": "unreviewed",
-  "agreement|leitner2005-formal-groups|prop:skewed-biderivation": "unreviewed",
   "agreement|quantum-observable-universe|cor:commutative-chirality-vanishes": "stale",
   "agreement|quantum-observable-universe|cor:descartes-knot-eigenbasis": "stale",
   "agreement|quantum-observable-universe|cor:gauge-coupling-uniqueness": "disagree",

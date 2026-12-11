@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d91480d7942c",
+          "ts": "71a2923a697d",
+          "lean": "5e04cf731ea2"
+        },
+        "result": "fail",
+        "notes": "Class A/B: headline Lean critical_iff is a pointwise real scalar identity; the functional's criticality, Jerison–Lee law, integration by parts and fundamental lemma are neither formalised nor carried by a cited sorry",
+        "reviewed_at": "2026-12-11T16:16:21.000Z",
+        "reviewed_sha": "3b24c464eb76bb7087099c65048cd9e88d633ca6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: θ is a critical point of κ⁻¹E_W + S_q^(3) under pseudo-conformal variations θ ↦ u²θ iff R_θ = κ|f_θ|³ on M. Lean critical_iff (gravity-trace-equation-dim3.lean) states only (∀ v : ℝ, 2*κ⁻¹*R*v − 2*ρ*v = 0) ↔ R = κ*ρ for real numbers R, ρ; first_variation_integrand differentiates a scalar integrand, and homothety_critical_iff is the same scalar fact. No manifold, functional or integral appears; the caveat note says the transformation law, integration by parts and fundamental lemma 'are cited, not formalised'. The narrative proof is a clear explanation of the full argument, so the gap is on the Lean side."
+      }
+    ]
+  }
+}
