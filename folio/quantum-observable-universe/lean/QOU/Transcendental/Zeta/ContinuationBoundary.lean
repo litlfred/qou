@@ -1,11 +1,12 @@
 import QOU.Transcendental.Zeta.HasseConvergence
+import QOU.Transcendental.Zeta.HasseConvergence.HasseZetaIdentity
 import QOU.Transcendental.Zeta.HasseRate
 import QOU.Core.CutLimit
 
 /-!
 # Where analysis enters the continuation of `ζ`
 
-Archimedean step: T1 QOU.Transcendental.Zeta.ContinuationBoundary.ContinuationInputs.sondow
+Archimedean step: T1 summable_eulerMajorant (the marker formerly named `QOU.Transcendental.Zeta.ContinuationBoundary.ContinuationInputs.sondow`, now in the chain)
 
 `QOU.Transcendental.Zeta.HasseConvergence` continues `(1 − 2^{1−s}) ζ(s)` to every `s ≠ 1`
 through the Hasse–Sondow series `Σ_n 2^{−n−1} Δ_n(s)`. This file separates that proof into
@@ -53,10 +54,11 @@ from Mathlib), so `continuation_of_mathlib` recovers
 (Poisson summation for `θ`); see `MathlibExt.ZetaTwoCusps` for its algebraic polar part.
 
 Sorry-free, no new axioms.
+
+The other archimedean statements of this file are one per module in the `ContinuationBoundary/` chain; import `QOU.Transcendental.Zeta.ContinuationBoundary.HasseImConvergesTo` for all of them.
 -/
 
 namespace QOU.Transcendental.Zeta.ContinuationBoundary
-
 open QOU.Transcendental.Zeta.HasseConvergence Filter Set
 
 /-- The Hasse–Sondow series as a function of `s`. -/
@@ -88,8 +90,11 @@ structure ContinuationInputs where
   /-- (H5) Mathlib's `ζ` is holomorphic off `1` (only for comparison with `riemannZeta`). -/
   zeta_holo : ∀ {s : ℂ}, s ≠ 1 → DifferentiableAt ℂ riemannZeta s
 
-namespace ContinuationInputs
+end QOU.Transcendental.Zeta.ContinuationBoundary
 
+namespace QOU.Transcendental.Zeta.ContinuationBoundary
+open QOU.Transcendental.Zeta.HasseConvergence Filter Set
+namespace ContinuationInputs
 variable (I : ContinuationInputs)
 include I
 
@@ -115,93 +120,11 @@ theorem summable_eulerMajorant {M : ℕ → ℝ} (hM0 : ∀ i, 0 ≤ M i) (hM : 
   simp only [hterm] at hE
   exact Complex.summable_ofReal.1 hE
 
-/-- **Convergence for every `s`**, from (H1) and (H1′) plus algebra: fix `k` with
-`Re s + k > 1`; the first `k` terms are finite and the tail is dominated by the Euler majorant
-of Sondow's bound. -/
-theorem summable (s : ℂ) :
-    Summable fun n : ℕ => ‖(1 / 2 : ℂ) ^ (n + 1) * delta n s‖ := by
-  obtain ⟨k, hk⟩ := exists_nat_gt (1 - s.re)
-  set M : ℕ → ℝ := fun i => (∏ l ∈ Finset.range k, ‖s + l‖) * ((i : ℝ) + 1) ^ (-(s.re + k))
-    with hM
-  have hM0 : ∀ i, 0 ≤ M i := fun i => mul_nonneg (Finset.prod_nonneg fun _ _ => norm_nonneg _)
-    (by positivity)
-  have hMs : Summable M := by
-    have hp : Summable fun i : ℕ => ((i : ℝ) + 1) ^ (-(s.re + k)) :=
-      ((Real.summable_one_div_nat_add_rpow 1 (s.re + k)).2 (by linarith)).congr fun i => by
-        rw [abs_of_pos (by positivity), Real.rpow_neg (by positivity), one_div]
-    exact hp.mul_left _
-  refine (summable_nat_add_iff k).1 ?_
-  exact ((I.summable_eulerMajorant hM0 hMs).mul_left ((1 / 2 : ℝ) ^ k)).of_nonneg_of_le
-    (fun _ => norm_nonneg _) fun j => norm_term_le k (fun i => I.sondow k (by positivity) (by linarith)) j
-
-/-- **The Hasse sum is entire**, from (H1), (H1′) and (H2). On the ball of radius `1/2` about
-`s₀`, Sondow's bound is uniform once `Re s₀ − 1/2 + k > 1`. -/
-theorem differentiable : Differentiable ℂ hasse := by
-  intro s₀
-  obtain ⟨k, hk⟩ := exists_nat_gt (3 / 2 - s₀.re)
-  set c : ℝ := s₀.re - 1 / 2 + k with hc
-  set A : ℝ := ∏ l ∈ Finset.range k, (‖s₀‖ + 1 + l) with hA
-  set M : ℕ → ℝ := fun i => A * ((i : ℝ) + 1) ^ (-c) with hM
-  have hM0 : ∀ i, 0 ≤ M i := fun i => mul_nonneg (Finset.prod_nonneg fun _ _ => by positivity)
-    (by positivity)
-  have hMs : Summable M := by
-    have hp : Summable fun i : ℕ => ((i : ℝ) + 1) ^ (-c) :=
-      ((Real.summable_one_div_nat_add_rpow 1 c).2 (by rw [hc]; linarith)).congr fun i => by
-        rw [abs_of_pos (by positivity), Real.rpow_neg (by positivity), one_div]
-    exact hp.mul_left A
-  have hball : ∀ w ∈ Metric.ball s₀ (1 / 2), ∀ i : ℕ, ‖tailTerm k w i‖ ≤ M i := fun w hw i => by
-    have hwd : ‖w - s₀‖ < 1 / 2 := by rw [← dist_eq_norm]; exact hw
-    have hre : s₀.re - 1 / 2 ≤ w.re := by
-      have := Complex.abs_re_le_norm (w - s₀)
-      rw [Complex.sub_re, abs_le] at this; linarith [this.1]
-    have hP : ∏ l ∈ Finset.range k, ‖w + l‖ ≤ A := by
-      refine Finset.prod_le_prod (fun _ _ => norm_nonneg _) fun l _ => ?_
-      have h1 : ‖w‖ ≤ ‖s₀‖ + 1 := by
-        have := norm_le_norm_add_norm_sub' w s₀; linarith
-      calc ‖w + l‖ ≤ ‖w‖ + ‖(l : ℂ)‖ := norm_add_le _ _
-        _ ≤ ‖s₀‖ + 1 + l := by rw [Complex.norm_natCast]; linarith
-    refine (I.sondow k (x := (i : ℝ) + 1) (by positivity) (by linarith)).trans ?_
-    refine mul_le_mul hP (Real.rpow_le_rpow_of_exponent_le (by
-      have : (0 : ℝ) ≤ i := Nat.cast_nonneg i; linarith) (by rw [hc]; linarith))
-      (by positivity) (Finset.prod_nonneg fun _ _ => by positivity)
-  have hsplit : hasse = fun s =>
-      ∑ n ∈ Finset.range k, (1 / 2 : ℂ) ^ (n + 1) * delta n s +
-        ∑' j : ℕ, (1 / 2 : ℂ) ^ (j + k + 1) * delta (j + k) s := by
-    funext s
-    exact ((I.summable s).of_norm.sum_add_tsum_nat_add k).symm
-  have hU : DifferentiableOn ℂ (fun s => ∑ n ∈ Finset.range k, (1 / 2 : ℂ) ^ (n + 1) * delta n s +
-      ∑' j : ℕ, (1 / 2 : ℂ) ^ (j + k + 1) * delta (j + k) s) (Metric.ball s₀ (1 / 2)) := by
-    refine DifferentiableOn.add ?_ ?_
-    · exact (Differentiable.fun_sum fun n _ =>
-        (differentiable_delta n).const_mul _).differentiableOn
-    · exact I.holo_tsum _ _ _ Metric.isOpen_ball
-        ((I.summable_eulerMajorant hM0 hMs).mul_left ((1 / 2 : ℝ) ^ k))
-        (fun j => ((differentiable_delta (j + k)).const_mul _).differentiableOn)
-        fun j w hw => norm_term_le k (hball w hw) j
-  rw [hsplit]
-  exact hU.differentiableAt (Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self (by norm_num)))
-
-/-- **The continuation of `(1 − 2^{1−s}) ζ(s)` to every `s ≠ 1`**, from (H1)–(H5) plus
-algebra. -/
-theorem continuation {s : ℂ} (hs : s ≠ 1) :
-    HasSum (fun n : ℕ => (1 / 2 : ℂ) ^ (n + 1) * delta n s)
-      ((1 - 2 ^ (1 - s)) * riemannZeta s) := by
-  have hU : IsPreconnected ({1}ᶜ : Set ℂ) :=
-    (isConnected_compl_singleton_of_one_lt_rank (by simp) _).isPreconnected
-  have hg : DifferentiableOn ℂ (fun s => (1 - 2 ^ (1 - s)) * riemannZeta s) {1}ᶜ :=
-    fun z hz => (((differentiableAt_const _).sub ((differentiableAt_const _).sub
-      differentiableAt_id |>.const_cpow (Or.inl two_ne_zero))).mul
-      (I.zeta_holo hz)).differentiableWithinAt
-  have hev : hasse =ᶠ[nhds (2 : ℂ)] fun s => (1 - 2 ^ (1 - s)) * riemannZeta s := by
-    have : {s : ℂ | 1 < s.re} ∈ nhds (2 : ℂ) :=
-      (isOpen_lt continuous_const Complex.continuous_re).mem_nhds (by norm_num)
-    filter_upwards [this] with z hz using (I.dirichlet hz).tsum_eq
-  have := I.identity _ _ _ _ isOpen_compl_singleton hU (by norm_num)
-    I.differentiable.differentiableOn hg hev hs
-  rw [← this]
-  exact (I.summable s).of_norm.hasSum
-
 end ContinuationInputs
+end QOU.Transcendental.Zeta.ContinuationBoundary
+
+namespace QOU.Transcendental.Zeta.ContinuationBoundary
+open QOU.Transcendental.Zeta.HasseConvergence Filter Set
 
 /-- **Every field filled.** (H1) by Sondow's bound (the fundamental theorem of calculus), (H1′)
 by Euler's transform, (H2) by Weierstrass, (H3) by the identity principle, (H4) by Euler's
@@ -214,40 +137,5 @@ noncomputable def standardInputs : ContinuationInputs where
     (hf.analyticOnNhd hU).eqOn_of_preconnected_of_eventuallyEq (hg.analyticOnNhd hU) hc hz hev
   dirichlet := hasSum_hasse_zeta
   zeta_holo := fun hs => differentiableAt_riemannZeta hs
-
-/-- The continuation, with every analytic input discharged. -/
-theorem continuation_of_mathlib {s : ℂ} (hs : s ≠ 1) :
-    HasSum (fun n : ℕ => (1 / 2 : ℂ) ^ (n + 1) * delta n s)
-      ((1 - 2 ^ (1 - s)) * riemannZeta s) :=
-  standardInputs.continuation hs
-
-/-! ## The Hasse value as a located cut
-
-`hasse s` is defined as an infinite sum. It is not a new transcendental quantity: its real and
-imaginary parts are the located cuts (`QOU.Core.CutLimit.ConvergesTo`) of the explicit
-rational-coefficient partial sums, with the explicit modulus `N ↦ C/(N+1)` of
-`HasseRate.norm_tsum_sub_partial_le` (no ε–N limit is taken). -/
-
-open QOU.Core.CutLimit in
-/-- The real part of the Hasse value is the located limit of the real parts of its partial
-sums. -/
-theorem hasse_re_convergesTo (s : ℂ) :
-    ConvergesTo (fun N : ℕ => (∑ n ∈ Finset.range N, (1 / 2 : ℂ) ^ (n + 1) * delta n s).re)
-      (hasse s).re := by
-  obtain ⟨C, hC⟩ := QOU.Transcendental.Zeta.HasseRate.norm_tsum_sub_partial_le s
-  refine convergesTo_of_rate (C := C) fun N => ?_
-  rw [abs_sub_comm, ← Complex.sub_re]
-  exact (Complex.abs_re_le_norm _).trans (hC N)
-
-open QOU.Core.CutLimit in
-/-- The imaginary part of the Hasse value is the located limit of the imaginary parts of its
-partial sums. -/
-theorem hasse_im_convergesTo (s : ℂ) :
-    ConvergesTo (fun N : ℕ => (∑ n ∈ Finset.range N, (1 / 2 : ℂ) ^ (n + 1) * delta n s).im)
-      (hasse s).im := by
-  obtain ⟨C, hC⟩ := QOU.Transcendental.Zeta.HasseRate.norm_tsum_sub_partial_le s
-  refine convergesTo_of_rate (C := C) fun N => ?_
-  rw [abs_sub_comm, ← Complex.sub_im]
-  exact (Complex.abs_im_le_norm _).trans (hC N)
 
 end QOU.Transcendental.Zeta.ContinuationBoundary

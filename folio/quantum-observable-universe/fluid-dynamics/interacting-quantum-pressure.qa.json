@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4a16e5281ddf",
+          "ts": "1dfc6e0f2b95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T20:18:39.079Z",
+        "reviewed_sha": "73cbabe87747f0d41c6b4a3a51ee98c8a2fb938b",
+        "evidence": "QOU/Information/InteractingQuantumPressure.lean lean-verify exit 0 sorry-free; (a) boltz_add/boltz_sum/pairEnergy_eq_dot, (b) interactingZ_free/_eq_partitionZ/pairZ_zero, (c) pairEnergy_add_single/pairEnergy_of_solve, (d) insertion_energy/insertion_boltz/interactingZ_step",
+        "notes": "Ring-first restatement 2026-12-11: kernel G : V → V → R, entrywise solve/left-inverse in (c), region block as additive self-adjoint scalar-commuting operator with left inverse in (d); narrative updated to match each hypothesis."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T20:18:39.079Z"
+}

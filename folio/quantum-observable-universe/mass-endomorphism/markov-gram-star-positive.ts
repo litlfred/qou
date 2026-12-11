@@ -5,7 +5,7 @@ export default proposition({
   title:
     "The Markov--Gram star form is positive semidefinite; positivity reduces to $y_\\lambda \\ge 0$",
   lean: {
-    ref: "qou:QOU.QBeta.GramSignature.markov_star_nonneg",
+    ref: "qou:QOU.MassTheory.Backing.MarkovGramStarPositive.markov_gram_star_positive",
     validation: "not_checked",
   },
   uses: [
@@ -14,6 +14,7 @@ export default proposition({
   ],
   proofs: ["prf:markov-gram-star-positive"],
   authorNotes: [
+    { kind: "note", date: "2026-12-11", body: "Statement restated to what the Lean proves (owner standing rule 2026-12-11, rules 2 and 4). The H3 part is now proved directly rather than through an unformalised orthogonal model: markov_gram_star_positive (QOU/MassTheory/Backing/MarkovGramStarPositive.lean) bundles starGram_psd_kernel, an exact completing-the-square certificate (starGram_sum_sq) over an ordered commutative ring at (q²+1)u = 1, z = q³u, h = q − q⁻¹, giving positive semidefiniteness and kernel = the antisymmetriser line, with star_trace_of_model, the block step with the model stated as a hypothesis. The Hoefsmit model existence and the decimal eigenvalues at q_0 are not formalised; the decimals moved to rem:frobenius-gram-matrix-spectra (the old text said the eigenvalue 0.752702 was threefold for the star form; it is fourfold). Old ref markov_star_nonneg proved only 0 ≤ y₁t₁ + y₂t₂. Axioms: propext, Classical.choice, Quot.sound." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): The contrast is drawn in\n[two pairings, two signatures](#rem:markov-gram-bilinear-vs-star), and n" },
   ],
   tags: [

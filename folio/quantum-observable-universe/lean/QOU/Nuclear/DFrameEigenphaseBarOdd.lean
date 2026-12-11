@@ -96,15 +96,15 @@
     the band; no proved invariant excludes the ladder shape.
 
   Base ring (§7c): `CommRing` for the division-free parity algebra; the
-  uniqueness and the closed form need inverses and so take `[Field F]`, with
-  `(2 : F) ≠ 0` carried as an explicit hypothesis rather than assumed. Nothing
+  uniqueness needs cancellation and so takes `[NoZeroDivisors F]`, with `2` a
+  unit carried as an explicit hypothesis rather than assumed (`x⁻¹` read as
+  `Ring.inverse x`). Over a field all of this is `(2 : F) ≠ 0`. Nothing
   archimedean — no ordering, no `Real.sqrt` — so the substrate→archimedean wall
   is not crossed.
 
   -- Ref: [leitner2026] bean `qou-cds1`; `docs/audits/2026-08-25-qbeta-ck-ladder-convention-d-eigenphase-window.md`
 -/
 import Mathlib.Algebra.Field.Basic
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -137,7 +137,7 @@ theorem shiftedPhase_bar_defect (z zbar hk hkbar t : R)
     `QOU.QBeta.decayLadder_zC_threeRow_ne_zero` (which blocks the same move from
     the Temperley–Lieb side) this is why the convention change is a
     re-derivation and not a `z`-swap. -/
-theorem naivePhase_not_barOdd {F : Type*} [Field F] (z zbar hk hkbar : F)
+theorem naivePhase_not_barOdd {F : Type*} [CommRing F] [NoZeroDivisors F] (z zbar hk hkbar : F)
     (hfull : zbar = z - hk) (hh : hkbar = -hk) (hk0 : hk ≠ 0) :
     (zbar - 1) * hkbar + (z - 1) * hk ≠ 0 := by
   have hd : (zbar - 1) * hkbar + (z - 1) * hk = hk ^ 2 := by
@@ -147,17 +147,18 @@ theorem naivePhase_not_barOdd {F : Type*} [Field F] (z zbar hk hkbar : F)
 
 /-! ## §2. Uniqueness of the bar-odd shift -/
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F] [NoZeroDivisors F]
 
+local notation "ri" => Ring.inverse
+
+omit [NoZeroDivisors F] in
 /-- `2·(−1/2) + 1 = 0`, given that `2` is invertible.  Factored out because both
     directions of `barOdd_shift_unique` need it, and because it is exactly the
     place the argument would fail in characteristic 2 — where `−1/2` is not a
     scalar at all and the bar-odd shift does not exist. -/
-private lemma two_mul_negHalf_add_one (h2 : (2 : F) ≠ 0) :
-    (2 : F) * -(1 / 2) + 1 = 0 := by
-  have hinv : (2 : F) * (2 : F)⁻¹ = 1 := mul_inv_cancel₀ h2
-  rw [one_div]
-  linear_combination -hinv
+private lemma two_mul_negHalf_add_one (h2 : IsUnit (2 : F)) :
+    (2 : F) * -(1 * ri 2) + 1 = 0 := by
+  linear_combination -Ring.mul_inverse_cancel _ h2
 
 /-- **Bar-oddness holds iff `t = −1/2`.**  The shift that restores the parity
     every downstream consumer assumes is unique, and it is a pure number: no
@@ -166,8 +167,8 @@ private lemma two_mul_negHalf_add_one (h2 : (2 : F) ≠ 0) :
     eigenphases `α_t` collapses to a single member before any number is
     computed. -/
 theorem barOdd_shift_unique (z zbar hk hkbar t : F)
-    (hfull : zbar = z - hk) (hh : hkbar = -hk) (hk0 : hk ≠ 0) (h2 : (2 : F) ≠ 0) :
-    (zbar + t * hkbar - 1) * hkbar + (z + t * hk - 1) * hk = 0 ↔ t = -(1 / 2) := by
+    (hfull : zbar = z - hk) (hh : hkbar = -hk) (hk0 : hk ≠ 0) (h2 : IsUnit (2 : F)) :
+    (zbar + t * hkbar - 1) * hkbar + (z + t * hk - 1) * hk = 0 ↔ t = -(1 * ri 2) := by
   rw [shiftedPhase_bar_defect z zbar hk hkbar t hfull hh]
   constructor
   · intro hzero
@@ -175,18 +176,19 @@ theorem barOdd_shift_unique (z zbar hk hkbar t : F)
       rcases mul_eq_zero.mp hzero with h | h
       · exact h
       · exact absurd (pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h) hk0
-    field_simp
-    linear_combination h1
+    linear_combination ri 2 * h1 - t * Ring.mul_inverse_cancel _ h2
   · intro ht
     subst ht
     rw [two_mul_negHalf_add_one h2, zero_mul]
 
+omit [NoZeroDivisors F] in
 /-- **The unique bar-odd parameter is `z − h/2`.**  Restating
     `barOdd_shift_unique` in terms of the parameter rather than the shift: the
     surviving member of the family is the bar-EVEN projection of `z`. -/
 theorem barOdd_parameter_eq (z zbar hk hkbar : F)
-    (hfull : zbar = z - hk) (hh : hkbar = -hk) (h2 : (2 : F) ≠ 0) :
-    (zbar + (-(1 / 2) : F) * hkbar - 1) * hkbar + (z + (-(1 / 2) : F) * hk - 1) * hk = 0 := by
+    (hfull : zbar = z - hk) (hh : hkbar = -hk) (h2 : IsUnit (2 : F)) :
+    (zbar + (-(1 * ri 2) : F) * hkbar - 1) * hkbar + (z + (-(1 * ri 2) : F) * hk - 1) * hk
+      = 0 := by
   rw [shiftedPhase_bar_defect z zbar hk hkbar _ hfull hh,
       two_mul_negHalf_add_one h2, zero_mul]
 
@@ -217,32 +219,43 @@ theorem generalShift_bar_defect (z zbar hk hkbar ce co cebar cobar : R)
     it holds for EVERY bar-even `ce`, which is the non-uniqueness. -/
 theorem barOdd_forces_oddPart (z zbar hk hkbar ce co cebar cobar : F)
     (hfull : zbar = z - hk) (hh : hkbar = -hk)
-    (hce : cebar = ce) (hco : cobar = -co) (hk0 : hk ≠ 0) (h2 : (2 : F) ≠ 0) :
+    (hce : cebar = ce) (hco : cobar = -co) (hk0 : hk ≠ 0) (h2 : IsUnit (2 : F)) :
     (zbar + cebar + cobar - 1) * hkbar + (z + ce + co - 1) * hk = 0
-      ↔ co = -(hk / 2) := by
+      ↔ co = -(hk * ri 2) := by
+  have e2 := Ring.mul_inverse_cancel _ h2
   rw [generalShift_bar_defect z zbar hk hkbar ce co cebar cobar hfull hh hce hco]
   constructor
   · intro hzero
     rcases mul_eq_zero.mp hzero with h | h
     · exact absurd h hk0
-    · field_simp
-      linear_combination h
+    · linear_combination ri 2 * h - co * e2
   · intro hcov
     subst hcov
-    have hzero : hk + 2 * -(hk / 2) = 0 := by
-      field_simp
-      ring
+    have hzero : hk + 2 * -(hk * ri 2) = 0 := by
+      linear_combination -hk * e2
     rw [hzero, mul_zero]
 
 /-! ## §3. The convention-D parameter's bar-even projection, in closed form -/
 
+omit [NoZeroDivisors F] in
 /-- **`z_D − h/2 = (q⁴ + 1) / (2q(q² + 1))`.**  The closed form of the unique
     bar-odd parameter under convention D.  Stated over a field with the two
     nonvanishing hypotheses made explicit. -/
-theorem zD_sub_halfH_eq (q : F) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h2 : (2 : F) ≠ 0) :
-    q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹) / 2 = (q ^ 4 + 1) / (2 * q * (q ^ 2 + 1)) := by
-  field_simp
-  ring
+theorem zD_sub_halfH_eq (q : F) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    (h2 : IsUnit (2 : F)) :
+    q ^ 3 * ri (q ^ 2 + 1) - (q - ri q) * ri 2
+      = (q ^ 4 + 1) * ri (2 * q * (q ^ 2 + 1)) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e1 := Ring.mul_inverse_cancel _ hq2
+  have e2 := Ring.mul_inverse_cancel _ h2
+  simp only [Ring.mul_inverse_rev]
+  · linear_combination (-q^3*Ring.inverse (q ^ 2 + 1) + q^2*Ring.inverse q*Ring.inverse (q ^ 2
+      + 1)*Ring.inverse 2 + q*Ring.inverse 2 + Ring.inverse q*Ring.inverse (q ^ 2
+      + 1)*Ring.inverse 2 - Ring.inverse q*Ring.inverse 2) * e
+      + (q*Ring.inverse q*(2*q^3*Ring.inverse (q ^ 2
+      + 1)*Ring.inverse 2 - q^3*Ring.inverse (q ^ 2 + 1)
+      + q*Ring.inverse 2 - Ring.inverse q*Ring.inverse 2)) * e1
+      + (-q^4*Ring.inverse q*Ring.inverse (q ^ 2 + 1)^2*(q^2 + 1)) * e2
 
 /-- **`z_D − h/2` is bar-EVEN**, division-free: with `q⁻¹` carried as `qi`
     (`q·qi = 1`), the cross-multiplied form of

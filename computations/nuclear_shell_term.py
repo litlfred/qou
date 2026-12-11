@@ -25,14 +25,21 @@ Hamiltonian on a 1/12 fm grid in a box R + 8 lambda_bar_pi (numpy eigvalsh), and
 is float64. The discretisation error of the levels is O(h^2), about 1e-2 MeV, far below the
 model's own error (several MeV); an exact-arithmetic eigen-solve of ~13 000 wells is not
 feasible in the production run. The result is handed back as an mpmath mpf from its float
-repr and labelled Conditional. Scope: A >= 16 (the scope of the D9-D14 preregistration);
+repr and labelled Conditional.
+Measured budget (bean qou-sdx14, 2026-12-11; 16O, 40Ca, 90Zr, 208Pb): float64 rounding of the
+levels moves dB_shell by about 1e-11 MeV (eigvalsh vs a tridiagonal solver); the 1/12 fm grid
+biases it by +0.013 to +0.023 MeV relative to h -> 0 (clean O(h^2): halving ratios 3.92-4.00,
+Richardson estimates agree to <= 7e-5 MeV). So the term carries a one-signed grid bias of at
+most ~0.03 MeV, and certified eigenvalues would not change it. Scope: A >= 16 (the scope of the D9-D14 preregistration);
 below it the term is 0.
 """
 from __future__ import annotations
 
-import math
+import math  # float64-ok: float64-intentional shell term (module docstring)
+import os
+from concurrent.futures import ProcessPoolExecutor
 
-import numpy as np
+import numpy as np  # float64-ok: float64-intentional shell term (module docstring)
 from mpmath import mp
 
 import coulomb_energy as ce
@@ -43,7 +50,7 @@ NSTATES = 40
 NGRID_PER_FM = 12
 BOND_STRANDS = 2  # production strand-pair rule p = 2 (portCap_two_eq_cap3Strand)
 GAMMA_HW = 1.2
-LAM = float(ce.LAMBDA_BAR_PI_FM)  # float64-intentional (see module docstring)
+LAM = float(ce.LAMBDA_BAR_PI_FM)  # float64-ok: float64-intentional (see module docstring)
 RANGE = LAM / BOND_STRANDS
 _LAG2 = (15 / 8, -5 / 2, 1 / 2)
 _SQPI = math.sqrt(math.pi)
@@ -54,10 +61,11 @@ class ShellTerm:
 
     def __init__(self, m_nucleon_mev, q0):
         m = mp.mpf(m_nucleon_mev)
-        self.hb2m = float(ce.HBAR_C_MEV_FM ** 2 / m)  # float64-intentional (see module docstring)
-        self.c_ls = float(-(mp.mpf(q0) - 1))  # float64-intentional (see module docstring)
+        self.hb2m = float(ce.HBAR_C_MEV_FM ** 2 / m)  # float64-ok: float64-intentional (see module docstring)
+        self.c_ls = float(-(mp.mpf(q0) - 1))  # float64-ok: float64-intentional (see module docstring)
         self._hw = {}
         self._free = {}
+        self._done = {}
         rho = 3.0 / (4.0 * math.pi * LAM ** 3)
         kf = (3.0 * math.pi ** 2 * rho / 2.0) ** (1.0 / 3.0)
         self.e_fermi = self.hb2m * kf ** 2 / 2.0
@@ -66,13 +74,13 @@ class ShellTerm:
         if A not in self._hw:
             hw = mp.mpf(5) / 4 * mp.cbrt(mp.mpf(3) / 2) * mp.mpf(repr(self.hb2m)) \
                 / ce.LAMBDA_BAR_PI_FM ** 2 / mp.cbrt(A)
-            self._hw[A] = float(hw)  # float64-intentional (see module docstring)
+            self._hw[A] = float(hw)  # float64-ok: float64-intentional (see module docstring)
         return self._hw[A]
 
     @staticmethod
     def fold_shape(r, R, lam):
         mu = 1.0 / lam
-        r = np.maximum(r, 1e-9)
+        r = np.maximum(r, 1e-9)  # float64-ok: float64-intentional shell term (module docstring)
         inside = 1.0 - (1.0 + mu * R) * np.exp(-mu * R) * np.sinh(mu * r) / (mu * r)
         outside = 0.5 * ((mu * R - 1.0) * np.exp(mu * (R - r))
                          + (mu * R + 1.0) * np.exp(-mu * (R + r))) / (mu * r)
@@ -113,10 +121,27 @@ class ShellTerm:
         return np.asarray(es)[o], np.asarray(ds)[o]
 
     @staticmethod
+    def _erf(t):
+        # Same doubles as np.vectorize(math.erf)(t), without vectorize's per-call setup.
+        return np.array([math.erf(x) for x in t.tolist()], dtype=float)
+
+    @staticmethod
+    def _cum0(t):
+        """n0 of `_cum`, alone, with the same floating-point operations in the same order
+        (so the same bits): the bisection in `_kruppa` reads only n0."""
+        t = np.asarray(t, dtype=float)
+        e = np.exp(-t * t)
+        erf = ShellTerm._erf(t)
+        i0 = _SQPI / 2 * (1 + erf)
+        i2 = (2 - 1) / 2 * i0 - t ** (2 - 1) * e / 2
+        i4 = (4 - 1) / 2 * i2 - t ** (4 - 1) * e / 2
+        return sum(_LAG2[j] * (i0, i2, i4)[j] for j in range(3)) / _SQPI
+
+    @staticmethod
     def _cum(t):
         t = np.asarray(t, dtype=float)
         e = np.exp(-t * t)
-        erf = np.vectorize(math.erf)(t)
+        erf = ShellTerm._erf(t)
         I = [_SQPI / 2 * (1 + erf), -e / 2]
         for k in range(2, 6):
             I.append((k - 1) / 2 * I[k - 2] - t ** (k - 1) * e / 2)
@@ -127,7 +152,7 @@ class ShellTerm:
     def _kruppa(self, lv, lv0, npart, gamma):
         e, d = lv
         e0, d0 = lv0
-        cut = max(float(e[np.searchsorted(np.cumsum(d), 420)]), 0.0) + 5 * gamma
+        cut = max(float(e[np.searchsorted(np.cumsum(d), 420)]), 0.0) + 5 * gamma  # float64-ok: float64-intentional shell term (module docstring)
         m, m0 = e <= cut, e0 <= cut
         e, d, e0, d0 = e[m], d[m], e0[m0], d0[m0]
         left, S = npart, 0.0
@@ -139,8 +164,8 @@ class ShellTerm:
                 break
 
         def Nt(lam):
-            return float(np.dot(d, self._cum((lam - e) / gamma)[0])
-                         - np.dot(d0, self._cum((lam - e0) / gamma)[0]))
+            return float(np.dot(d, self._cum0((lam - e) / gamma))  # float64-ok: float64-intentional shell term (module docstring)
+                         - np.dot(d0, self._cum0((lam - e0) / gamma)))
 
         lo, hi = e[0] - 6 * gamma, cut - 4 * gamma
         for _ in range(60):
@@ -152,7 +177,7 @@ class ShellTerm:
         lam = (lo + hi) / 2
         a0, a1 = self._cum((lam - e) / gamma)
         b0, b1 = self._cum((lam - e0) / gamma)
-        Et = float(np.dot(d, e * a0 + gamma * a1) - np.dot(d0, e0 * b0 + gamma * b1))
+        Et = float(np.dot(d, e * a0 + gamma * a1) - np.dot(d0, e0 * b0 + gamma * b1))  # float64-ok: float64-intentional shell term (module docstring)
         return S - Et
 
     def delta_b(self, Z, N, b_pre):
@@ -160,11 +185,58 @@ class ShellTerm:
         A = Z + N
         if A < A_MIN:
             return mp.mpf(0)
-        depth = self.e_fermi + float(b_pre) / A  # float64-intentional (see module docstring)
+        key = (Z, N, float(b_pre))  # float64-ok: the result depends on b_pre only through float(b_pre) (module docstring)
+        if key in self._done:
+            return mp.mpf(self._done[key])
+        return mp.mpf(self._delta_b_repr(*key))
+
+    def _delta_b_repr(self, Z, N, b_pre_f):
+        A = Z + N
+        depth = self.e_fermi + b_pre_f / A  # float64-intentional (see module docstring)
         if A not in self._free:
             self._free[A] = self._levels(A, None)
         lv, lv0 = self._levels(A, depth), self._free[A]
         g = GAMMA_HW * self.hbar_omega(A)
         dz = self._kruppa(lv, lv0, Z, g) if Z > 0 else 0.0
         dn = self._kruppa(lv, lv0, N, g) if N > 0 else 0.0
-        return mp.mpf(repr(float(-(dz + dn))))
+        return repr(float(-(dz + dn)))  # float64-ok: float64-intentional shell term (module docstring)
+
+    def prefetch(self, items, workers=None):
+        """Compute `delta_b` for many (Z, N, b_pre) at once in worker processes.
+
+        Speed only: each worker runs the same `_delta_b_repr` on the same float inputs, so
+        `delta_b` returns the same value it would have computed in this process (checked
+        byte-for-byte on the production mass-table witness). Workers default to the CPU
+        count; QOU_SHELL_WORKERS overrides it, and 1 keeps everything in this process.
+        """
+        if workers is None:
+            workers = int(os.environ.get("QOU_SHELL_WORKERS", os.cpu_count() or 1))
+        keys = sorted({(Z, N, float(b)) for Z, N, b in items  # float64-ok: same key as delta_b
+                       if Z + N >= A_MIN} - set(self._done))
+        if workers <= 1 or len(keys) < 2:
+            for k in keys:
+                self._done[k] = self._delta_b_repr(*k)
+            return
+        # One mass number stays in one worker, so its free box (`_free`) is built once.
+        by_a = {}
+        for k in keys:
+            by_a.setdefault(k[0] + k[1], []).append(k)
+        chunks = [[] for _ in range(workers)]
+        for group in sorted(by_a.values(), key=len, reverse=True):
+            min(chunks, key=len).extend(group)
+        with ProcessPoolExecutor(max_workers=workers, initializer=_worker_init,
+                                 initargs=(self,)) as ex:
+            for part in ex.map(_worker_run, chunks):
+                self._done.update(part)
+
+
+_WORKER = None
+
+
+def _worker_init(term):
+    global _WORKER
+    _WORKER = term
+
+
+def _worker_run(keys):
+    return {k: _WORKER._delta_b_repr(*k) for k in keys}

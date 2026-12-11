@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Each residue is the holonomy of a braid loop around a singular fibre",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-gb-residue-spectral-sum"
+    "papers/quantum-observable-universe/blocks/conj-gb-residue-spectral-sum"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-gb-residue-spectral-sum",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-gb-residue-spectral-sum",
   "tags": [
     "holonomy",
     "residue",

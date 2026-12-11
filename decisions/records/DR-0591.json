@@ -1,0 +1,133 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0591",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Confirmed: τ is the T(2,6) link class, word σ₀⁶σ₁⁻¹",
+  "decides": "Confirmed: τ is the T(2,6) link class, word σ₀⁶σ₁⁻¹",
+  "statement": "Confirmed: τ is the T(2,6) link class, word σ₀⁶σ₁⁻¹.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Revert to Whitehead C0",
+      "chosen": false
+    },
+    {
+      "label": "Keep both open",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L128",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L128",
+      "quote": "Confirm T(2,6), σ₀⁶σ₁⁻¹"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10328",
+      "url": "https://github.com/litlfred/qou/pull/10328"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#9908",
+      "url": "https://github.com/litlfred/qou/pull/9908"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#11281",
+      "url": "https://github.com/litlfred/qou/pull/11281"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #10328, PR #11281"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 128"
+    }
+  ],
+  "summary": "Confirmed: τ is the T(2,6) link class, word σ₀⁶σ₁⁻¹",
+  "createdAt": "2026-12-04",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L128",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10328",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "9908",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "11281",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}
