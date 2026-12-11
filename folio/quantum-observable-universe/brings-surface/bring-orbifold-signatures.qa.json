@@ -20,8 +20,23 @@
         "severity": "major",
         "evidence": "disagree: item (ii) rests on the sigRefl table, which BringOrbifoldSignatures.lean:59 says 'is data checked here for consistency, not derived'.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "fc15899bdf1c",
+          "ts": "21109151c1ac"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:38:46.318Z",
+        "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
+        "evidence": "md (i)-(iii) vs BringOrbifoldSignaturesStatement.lean orbifold_signatures_statement: cone counts integral + coneOrders = sigOrient (signatures), genus via |H|(2-chi)=2 fixedSum, orbifold RH -120, (g,c) fixed-cell counts (6 v/6 e for class 1; 4 v/4 rev e/8 f for class 2, 0 otherwise). Reflecting table moved to rem:bring-orbifold-reflection-quotients (consistency only, stated so). Axioms standard."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:35:40.880Z"
+  "updated_at": "2026-12-11T15:38:46.318Z"
 }

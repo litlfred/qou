@@ -20,16 +20,17 @@ weights there:
   (Jones 1983);
 * `tl2_trace_pos_rootOfUnity`: for `m ≥ 3` the Markov trace on `TL₂(2 cos(π/m))` is positive.
 
-Archimedean step: T2 `Real.cos`, `Real.sin` (evaluation of the loop value at a root of
+Archimedean step: T2 tlWeight_two_cos_mul_sin (the marker formerly named `Real.cos`, now in the chain), `Real.sin` (evaluation of the loop value at a root of
 unity). The weights themselves are polynomials in `δ`.
 
 This is the finite-level positivity that `rem:rh-fibre-functor-polarisation` compares with
 Weil positivity: at each level of the tower positivity is a statement about finitely many
 weights, and it holds exactly at the Jones values.
+
+The other archimedean statements of this file are one per module in the `JonesRootOfUnityWeights/` chain; import `QOU.Transcendental.HeckeTemperleyLieb.JonesRootOfUnityWeights.Tl2TracePosRootOfUnity` for all of them.
 -/
 
 namespace QOU.Transcendental.HeckeTemperleyLieb.JonesRootOfUnityWeights
-
 open TemperleyLieb.JonesPositivity Real
 
 /-- **`d_k(2 cos θ) sin θ = sin((k + 1) θ)`.** -/
@@ -47,85 +48,5 @@ theorem tlWeight_two_cos_mul_sin (θ : ℝ) (k : ℕ) :
       have e2 : ((k : ℝ) + 1) * θ = ((k : ℝ) + 1 + 1) * θ - θ := by ring
       rw [e1, e2, sin_add, sin_sub]
       ring
-
-lemma sin_pi_div_pos {m : ℕ} (hm : 2 ≤ m) : 0 < sin (π / m) := by
-  have hm0 : (0 : ℝ) < m := by positivity
-  apply sin_pos_of_pos_of_lt_pi (by positivity)
-  rw [div_lt_iff₀ hm0]
-  have : (2 : ℝ) ≤ m := by exact_mod_cast hm
-  nlinarith [pi_pos]
-
-/-- The weight at `q = e^{iπ/m}` is the quantum integer `sin((k+1)π/m) / sin(π/m)`. -/
-theorem tlWeight_rootOfUnity {m : ℕ} (hm : 2 ≤ m) (k : ℕ) :
-    tlWeight (2 * cos (π / m)) k = sin ((k + 1) * (π / m)) / sin (π / m) := by
-  rw [eq_div_iff (sin_pi_div_pos hm).ne', tlWeight_two_cos_mul_sin]
-
-/-- **Positivity below the level:** `d_k(2 cos(π/m)) > 0` for `k + 1 < m`. -/
-theorem tlWeight_rootOfUnity_pos {m : ℕ} (hm : 2 ≤ m) {k : ℕ} (hk : k + 1 < m) :
-    0 < tlWeight (2 * cos (π / m)) k := by
-  rw [tlWeight_rootOfUnity hm]
-  apply div_pos _ (sin_pi_div_pos hm)
-  have hm0 : (0 : ℝ) < m := by positivity
-  apply sin_pos_of_pos_of_lt_pi (by positivity)
-  have : ((k : ℝ) + 1) < m := by exact_mod_cast hk
-  rw [mul_div_assoc', div_lt_iff₀ hm0]
-  nlinarith [pi_pos]
-
-/-- **The first negligible weight:** `d_{m-1}(2 cos(π/m)) = 0`. -/
-theorem tlWeight_rootOfUnity_vanish {m : ℕ} (hm : 2 ≤ m) :
-    tlWeight (2 * cos (π / m)) (m - 1) = 0 := by
-  rw [tlWeight_rootOfUnity hm]
-  have : ((m - 1 : ℕ) : ℝ) + 1 = m := by
-    rw [Nat.cast_sub (by omega)]; push_cast; ring
-  rw [this, mul_div_cancel₀ _ (by positivity : (m : ℝ) ≠ 0), sin_pi, zero_div]
-
-/-- **One step past the level:** `d_m(2 cos(π/m)) = -1`. -/
-theorem tlWeight_rootOfUnity_last {m : ℕ} (hm : 2 ≤ m) :
-    tlWeight (2 * cos (π / m)) m = -1 := by
-  rw [tlWeight_rootOfUnity hm]
-  have : ((m : ℝ) + 1) * (π / m) = π / m + π := by
-    field_simp; ring
-  rw [this, sin_add_pi, neg_div, div_self (sin_pi_div_pos hm).ne']
-
-/-- **No positivity between Jones values:** for `π/(m+1) < θ < π/m` (`m ≥ 1`), the weight
-`d_m(2 cos θ)` is negative. -/
-theorem tlWeight_neg_between {m : ℕ} (hm : 1 ≤ m) {θ : ℝ} (h1 : π / (m + 1) < θ)
-    (h2 : θ < π / m) : tlWeight (2 * cos θ) m < 0 := by
-  have hm0 : (0 : ℝ) < m := by exact_mod_cast hm
-  have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast hm
-  have hθ0 : 0 < θ := lt_trans (by positivity) h1
-  have hθπ : θ < π := lt_of_lt_of_le h2 (by rw [div_le_iff₀ hm0]; nlinarith [pi_pos])
-  have hs : 0 < sin θ := sin_pos_of_pos_of_lt_pi hθ0 hθπ
-  have key := tlWeight_two_cos_mul_sin θ m
-  -- `(m+1)θ ∈ (π, 2π)`
-  have hlo : π < ((m : ℝ) + 1) * θ := by
-    rw [div_lt_iff₀ (by positivity)] at h1; linarith
-  have hhi : ((m : ℝ) + 1) * θ < 2 * π := by
-    rw [lt_div_iff₀ hm0] at h2; nlinarith [pi_pos]
-  have hneg : sin (((m : ℝ) + 1) * θ) < 0 := by
-    have : sin (((m : ℝ) + 1) * θ) = -sin (((m : ℝ) + 1) * θ - π) := by
-      rw [sin_sub_pi]; ring
-    rw [this, neg_lt_zero]
-    exact sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
-  by_contra hc
-  push_neg at hc
-  have : 0 ≤ tlWeight (2 * cos θ) m * sin θ := mul_nonneg hc hs.le
-  linarith
-
-/-- **Jones positivity on `TL₂` at `q = e^{iπ/m}`, `m ≥ 3`.** -/
-theorem tl2_trace_pos_rootOfUnity {m : ℕ} (hm : 3 ≤ m) (x : TL2 ℝ) :
-    0 ≤ TL2.tr (2 * cos (π / m)) (TL2.mul (2 * cos (π / m)) x x) := by
-  have hm2 : 2 ≤ m := by omega
-  have hδ : 0 < 2 * cos (π / m) := by
-    have := tlWeight_rootOfUnity_pos hm2 (k := 1) (by omega)
-    simpa using this
-  refine (TL2.tl2_trace_pos_iff _ hδ (IsUnit.mk0 _ hδ.ne')).2 ?_ x
-  rcases Nat.lt_or_ge 3 m with h | h
-  · exact (tlWeight_rootOfUnity_pos hm2 (k := 2) h).le
-  · have : m = 3 := by omega
-    subst this
-    have := tlWeight_rootOfUnity_vanish (m := 3) (by norm_num)
-    simp at this
-    simp [this]
 
 end QOU.Transcendental.HeckeTemperleyLieb.JonesRootOfUnityWeights
