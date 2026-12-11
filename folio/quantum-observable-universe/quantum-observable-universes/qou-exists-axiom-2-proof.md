@@ -1,19 +1,21 @@
-Take $\mathfrak{g} = \mathfrak{sl}_2$. Its adjoint representation is
-three-dimensional with weights $2, 0, -2$ for the Cartan element $H$, so it
-is the irreducible highest-weight module $V_1$ of highest weight $2$ (spin
-$1$). At generic $q$ the finite-dimensional type-1 modules of
-$U_q(\mathfrak{sl}_2)$ are classified by the same highest weights, and
-$V_1$ stays simple \cite{kassel1995}. The unit object $\mathbf{1}$ is the
-one-dimensional module of highest weight $0$. Two simple modules with
-different highest weights are not isomorphic, so by Schur's lemma
-$\mathrm{Hom}(\mathbf{1}, V_1) = 0$.
+**Proof.** An invariant vector must commute with every element of $\mathfrak{sl}_2(K)$, and it is enough to test it against the raising and lowering matrices $E = E_{01}$ and $F = E_{10}$: commuting with $E$ kills the lower-left entry and the diagonal, commuting with $F$ kills the upper-right entry. Write
+$$
+x = \begin{pmatrix} a & b \\ c & -a \end{pmatrix},
+$$
+using that $x$ is traceless.
 
-The claim concerns the adjoint representation of the Lie algebra (or of
-$U_q(\mathfrak{g})$), not the adjoint coaction of $\mathcal{O}_q(G)$ on
-itself. By the Peter--Weyl decomposition
-$\mathcal{O}_q(G) \cong \bigoplus_{\lambda} V_\lambda^{*} \otimes V_\lambda$
-\cite{woronowicz1988}, each summand
-$V_\lambda^{*} \otimes V_\lambda \cong \mathrm{End}(V_\lambda)$ carries the
-invariant $\mathrm{id}_{V_\lambda}$, so the invariants of that coaction are
-the class functions, one for each $\lambda$, and are not zero modulo the
-unit. $\square$
+*Testing against $E$.* A direct multiplication gives
+$$
+[E, x] = \begin{pmatrix} c & -2a \\ 0 & -c \end{pmatrix}.
+$$
+If this vanishes, then $c = 0$ and $2a = 0$. Since $K$ is an integral domain and $2 \neq 0$, the second equation gives $a = 0$.
+
+*Testing against $F$.* Likewise
+$$
+[F, x] = \begin{pmatrix} -b & 0 \\ 2a & b \end{pmatrix},
+$$
+and its vanishing gives $b = 0$. So all entries of $x$ are zero.
+
+Conversely $0$ is invariant, so the invariant vectors form the zero submodule. A module map $\mathbf{1} \to \mathfrak{sl}_2(K)$ is determined by the image of $1$, which must be an invariant vector; hence $\mathrm{Hom}(\mathbf{1}, \mathfrak{sl}_2(K)) = 0$.
+
+The hypothesis $2 \neq 0$ is where the argument uses the characteristic: in characteristic $2$ the identity matrix is traceless and central, hence a non-zero invariant vector, and the step $2a = 0 \Rightarrow a = 0$ fails exactly there. $\square$

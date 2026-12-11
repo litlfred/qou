@@ -10,4 +10,13 @@ export default conjecture({
   title: "Watson–FCC Thomson ground state with the annular blob",
   lean: { ref: "qou:QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.WatsonFccThomsonBlobCoulombClass" },
   tags: ["coulomb", "fcc-lattice", "mirror-nuclei"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): FccLatticeGreen (owner card 2026-12-04, Split the class)" },
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): Lean: class `WatsonFccThomsonBlobCoulombClass` and theorem `watsonFccThomsonBlob_three_times_split_eq` in [`KashiwaraCrystalAndA3D3RootLattice.lean`](../lean/QOU/Nuclear/KashiwaraCrystalAndA3D3RootLattice.lean)." },
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-jzsq: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

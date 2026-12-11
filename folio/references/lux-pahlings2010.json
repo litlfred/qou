@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lux-pahlings2010",
+  "type": "book",
+  "title": "Representations of Groups: A Computational Approach",
+  "author": [
+    {
+      "family": "Lux",
+      "given": "Klaus"
+    },
+    {
+      "family": "Pahlings",
+      "given": "Herbert"
+    }
+  ],
+  "publisher": "Cambridge University Press",
+  "collection-title": "Cambridge Studies in Advanced Mathematics",
+  "volume": "124",
+  "ISBN": "978-0-521-76807-8",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "DOI": "10.1017/CBO9780511750915",
+  "note": "Computational representation theory of finite-dimensional algebras, radical/Loewy series, condensation, and projective resolutions over non-semisimple and non-Koszul algebras."
+}

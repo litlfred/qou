@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-shared-cluster-octupole-alpha-and-spin-projected-beta",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:shared-cluster-octupole-alpha-and-spin-projected-beta",
+  "kind": "proof",
+  "title": "Proof of pre-Archimedean shared-$(A - 4)$ discrete $\\alpha$-peel core cancellation, equilibrium virial deformation stabilization, lower-branch $2 \\times 2$ parity-projected octupole fixed points, cleared $P_4$ hexadecapole identities, and Land\\'e--Nordheim spin-projected Gallagher--Moszkowski $Q_{\\beta^-}$ narrowing",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-shared-cluster-octupole-alpha-and-spin-projected-beta"
+  ],
+  "leanRef": "qou:QOU.Nuclear.SharedClusterOctupoleAlphaAndSpinProjectedBeta.shared_cluster_octupole_alpha_and_spin_projected_beta_package",
+  "text": "shared-cluster-octupole-alpha-and-spin-projected-beta-proof.md",
+  "provenance": "authored"
+}

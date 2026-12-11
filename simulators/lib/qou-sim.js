@@ -10,6 +10,10 @@
  *     figure: "#snet",                     // default element to export (svg or canvas)
  *     engine: "qou-mesh 0.3.0",            // optional: what computed it
  *     getParams: () => ({...}),            // the current parameters
+ *     getData: () => ({...}),              // optional: the computed values drawn
+ *     mirrors: ["crates/qou-mesh"],        // optional: Rust/Python computing the same
+ *     capture: "screenshot",               // optional: the figure is HTML, not svg/canvas;
+ *                                          // only the headless driver can take it (PNG)
  *   });
  *   QouSim.ready();
  *
@@ -20,6 +24,10 @@
  *                      PRNG (mulberry32) for pages that need randomness.
  *   QouSim.embed       true under ?embed=1: elements marked data-qou-chrome are
  *                      hidden, so an embedded panel shows only the figure.
+ *                      QouSim.chrome(sel, ...) marks elements that way.
+ *   QouSim.bind(spec)  writes URL parameters into the page's controls
+ *                      ({q: "#sl-q", view: "input[name=view]"}) and returns a
+ *                      getParams that reads them back, typed.
  *   an "Export figure" button that downloads the figure and its provenance
  *   record (qou-figure-provenance/v1), hashed in the browser.
  *
@@ -27,6 +35,11 @@
  * gets, by postMessage to the iframe or by calling window.QouSim directly:
  *   {type: "qou-sim-ready", meta}                        page -> host
  *   {type: "qou-sim-export", id, select?} -> {type: "qou-sim-figure", id, figure, record}
+ *   {type: "qou-sim-data", id}             -> {type: "qou-sim-data", id, params, data}
+ *
+ * getData returns plain JSON (numbers, exact "p/q" strings, arrays): the values
+ * the figure draws, so a host can use them without reading pixels. Full API:
+ * simulators/README.md; types: simulators/lib/qou-sim.d.ts.
  */
 (function () {
   const qs = new URLSearchParams(location.search);
@@ -93,6 +106,9 @@
   /** Export one element: {mime, encoding: "utf8"|"base64", data}. */
   function exportElement(select) {
     const sel = select || (meta && meta.figure);
+    if (meta && meta.capture === "screenshot" && sel === meta.figure) {
+      throw new Error(`QouSim: ${sel} is an HTML figure; take it as a screenshot (simulators/lib/headless.mjs)`);
+    }
     let el = sel ? document.querySelector(sel) : null;
     if (el && el.tagName !== "svg" && el.tagName !== "CANVAS") el = el.querySelector("svg, canvas");
     if (!el) throw new Error(`QouSim: no svg or canvas matches ${sel}`);
@@ -174,8 +190,23 @@
     document.body.appendChild(b);
   }
 
+  /** The page's current parameters and computed values (getData), as JSON. */
+  function data() {
+    const p = meta && meta.getParams ? meta.getParams() : { ...params };
+    delete p.embed; delete p.theme;
+    return { ref: meta && meta.ref, params: p, seed, data: meta && meta.getData ? meta.getData() : null };
+  }
+
   window.addEventListener("message", async (e) => {
     const d = e.data || {};
+    if (d.type === "qou-sim-data") {
+      try {
+        e.source && e.source.postMessage({ type: "qou-sim-data", id: d.id, ...data() }, "*");
+      } catch (err) {
+        e.source && e.source.postMessage({ type: "qou-sim-data", id: d.id, error: String(err.message || err) }, "*");
+      }
+      return;
+    }
     if (d.type !== "qou-sim-export") return;
     try {
       const fig = exportElement(d.select);
@@ -186,6 +217,58 @@
     }
   });
 
+  /**
+   * Tie URL parameters to the page's controls. spec maps a parameter name to a
+   * CSS selector: an input (range, number, text), a select, a checkbox, or a
+   * radio group (a selector matching every radio of the group). Values in the
+   * URL are written into the controls now (a value a control cannot take is
+   * ignored); the returned function reads the controls back, typed: numbers
+   * for range/number inputs, booleans for checkboxes, strings otherwise. Use
+   * it as register({getParams}).
+   */
+  function bind(spec) {
+    const els = (sel) => Array.from(document.querySelectorAll(sel));
+    for (const [name, sel] of Object.entries(spec)) {
+      if (!(name in params)) continue;
+      const v = params[name];
+      const list = els(sel);
+      if (!list.length) continue;
+      const el = list[0];
+      if (el.type === "radio") {
+        const hit = list.find((r) => r.value === v);
+        if (hit) list.forEach((r) => { r.checked = r === hit; });
+      } else if (el.type === "checkbox") {
+        el.checked = v === "1" || v === "true" || v === "on";
+      } else if (el.tagName === "SELECT") {
+        if (Array.from(el.options).some((o) => o.value === v)) el.value = v;
+      } else if (el.type === "range" || el.type === "number") {
+        const n = Number(v);
+        const lo = el.min === "" ? -Infinity : Number(el.min), hi = el.max === "" ? Infinity : Number(el.max);
+        if (Number.isFinite(n) && n >= lo && n <= hi) el.value = String(n);
+      } else {
+        el.value = v;
+      }
+    }
+    return function getParams() {
+      const out = {};
+      for (const [name, sel] of Object.entries(spec)) {
+        const list = els(sel);
+        if (!list.length) continue;
+        const el = list[0];
+        if (el.type === "radio") { const c = list.find((r) => r.checked); if (c) out[name] = c.value; }
+        else if (el.type === "checkbox") out[name] = el.checked;
+        else if (el.type === "range" || el.type === "number") out[name] = Number(el.value);
+        else out[name] = el.value;
+      }
+      return out;
+    };
+  }
+
+  /** Mark elements as page chrome: hidden under ?embed=1. */
+  function chrome(...selectors) {
+    for (const sel of selectors) document.querySelectorAll(sel).forEach((el) => el.setAttribute("data-qou-chrome", ""));
+  }
+
   window.QouSim = {
     params, seed, embed,
     rng: () => mulberry32(seed == null ? 0x9e3779b9 : seed),
@@ -193,11 +276,12 @@
     ready() {
       isReady = true;
       document.documentElement.dataset.qouSimReady = "1";
-      if (!embed) (document.body ? addButton() : addEventListener("DOMContentLoaded", addButton));
-      if (window.parent !== window) window.parent.postMessage({ type: "qou-sim-ready", meta: meta && { ref: meta.ref, title: meta.title, figure: meta.figure } }, "*");
+      const canExport = !(meta && meta.capture === "screenshot");
+      if (!embed && canExport) (document.body ? addButton() : addEventListener("DOMContentLoaded", addButton));
+      if (window.parent !== window) window.parent.postMessage({ type: "qou-sim-ready", meta: meta && { ref: meta.ref, title: meta.title, figure: meta.figure, capture: meta.capture || null } }, "*");
     },
     isReady: () => isReady,
     meta: () => meta,
-    exportElement, record,
+    exportElement, record, data, bind, chrome,
   };
 })();

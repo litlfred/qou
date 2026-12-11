@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-three-generations-even-ladder"
   ],
+  "leanRef": "qou:QOU.BringsSurface.EvenLadderEssentialCurves.three_generations_even_ladder",
   "text": "three-generations-even-ladder-proof.md",
   "provenance": "authored"
 }

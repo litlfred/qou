@@ -1,257 +1,82 @@
-import QOU.Core.Basic
-import QOU.Core.SubstrateParameter
-import Mathlib.CategoryTheory.Monoidal.Category
-import Mathlib.CategoryTheory.Preadditive.Basic
+import QOU.Core.AetherParameterAlgebra
 import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Algebra.Polynomial.Laurent
-import Mathlib.Data.Int.Basic
-import Mathlib.RingTheory.Real.Irrational
-
+import Mathlib.Tactic.Linarith
 
 /-!
-# QOU.AetherParameter.ofReebDecomposition
+# Existence of the aether parameter
 
-Existence of the substrate parameter: given a Reeb derivation and
-weight decomposition, the interpolated differential d_q is constructed
-and yields a valid `AetherParameter`.
-
-LaTeX: `\label{thm:aether-parameter-exists}`
-
-**Ground ring**: `R_q = ℤ[q, q⁻¹]` (Laurent polynomials over ℤ).
-Part of the formal proof chain. The parameter `q` is the canonical
-indeterminate of `R_q`. Specialise via `ι : R_q → ℝ, q ↦ q₀` for
-numerical evaluation.
+Content block `thm:aether-parameter-exists`. The algebra is in
+`QOU.Core.AetherParameterAlgebra`; this file states the theorem. The braiding
+`T = c_{V,V}` is an element of an `R`-algebra `E`, `R = End(𝟙)`, satisfying the
+quadratic relation from Step 1 of the narrative proof.
 -/
 
-open scoped Topology
-open CategoryTheory MonoidalCategory
+namespace QOU.AetherParameterAlgebra
 
-namespace QOU
+variable {R E : Type*} [CommRing R] [Ring E] [Algebra R E]
 
-noncomputable section
+/-- **Aether parameter exists.** With Hecke normalisation `λ₊λ₋ = −1` and
+`q := λ₊` a unit, the braiding satisfies `(T − q)(T + q⁻¹) = 0`; if `T² ≠ 1`
+then `q² ≠ 1`, so `q ≠ ±1`; and the inverse braiding has parameter `q⁻¹`. -/
+theorem aether_parameter_exists (T : Eˣ) (lp lm : R) (q : Rˣ) (hq : lp = q)
+    (hprod : lp * lm = -1)
+    (h : ((T : E) - algebraMap R E lp) * ((T : E) - algebraMap R E lm) = 0)
+    (hT : (T : E) * T ≠ 1) :
+    ((T : E) - algebraMap R E q) * (T + algebraMap R E ↑q⁻¹) = 0 ∧ (q : R) ^ 2 ≠ 1 ∧
+      ((↑T⁻¹ : E) - algebraMap R E ↑q⁻¹) * (↑T⁻¹ + algebraMap R E ↑q⁻¹⁻¹) = 0 := by
+  have hh := hecke_of_eigenvalues (T : E) lp lm q hq hprod h
+  exact ⟨hh, sq_ne_one_of_braid_sq_ne_one (T : E) q hh hT, hecke_inv T q hh⟩
 
-/-- Ground ring `R_q = ℤ[q, q⁻¹]` (Laurent polynomials over ℤ).
-    See `QOU.Archimedean.GroundRing` for the compiled definition. -/
-abbrev R_q := LaurentPolynomial ℤ
+/-- A positive real `q ≠ 1` is not a root of unity. -/
+theorem not_root_of_unity {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {q : K} (hq : 0 < q)
+    (h1 : q ≠ 1) {k : ℕ} (hk : k ≠ 0) : q ^ k ≠ 1 :=
+  fun h => h1 ((pow_eq_one_iff_of_nonneg hq.le hk).mp h)
 
-/-- The canonical indeterminate `q` of `R_q`. -/
-def q_param : R_q := LaurentPolynomial.T 1
+/-- For positive `q ≠ 1`, exactly one of `q`, `q⁻¹` exceeds `1`. -/
+theorem one_lt_or_one_lt_inv {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {q : K} (hq : 0 < q)
+    (h1 : q ≠ 1) : (1 < q ∧ ¬ 1 < q⁻¹) ∨ (1 < q⁻¹ ∧ ¬ 1 < q) := by
+  rcases lt_or_gt_of_ne h1 with h | h
+  · right; exact ⟨(one_lt_inv₀ hq).mpr h, not_lt.mpr h.le⟩
+  · left; exact ⟨h, not_lt.mpr (inv_le_one_of_one_le₀ h.le)⟩
 
-/-- The inverse indeterminate `q⁻¹` of `R_q`. -/
-def q_inv_param : R_q := LaurentPolynomial.T (-1)
+/-- **Archimedean clauses.** A positive real parameter `q ≠ 1` is not a root
+of unity, and exactly one of `q`, `q⁻¹` exceeds `1`. -/
+theorem aether_parameter_exists_archimedean {K : Type*} [Field K] [LinearOrder K]
+    [IsStrictOrderedRing K] {q : K} (hq : 0 < q) (h1 : q ≠ 1) :
+    (∀ k : ℕ, k ≠ 0 → q ^ k ≠ 1) ∧ ((1 < q ∧ ¬ 1 < q⁻¹) ∨ (1 < q⁻¹ ∧ ¬ 1 < q)) :=
+  ⟨fun _ hk => not_root_of_unity hq h1 hk, one_lt_or_one_lt_inv hq h1⟩
 
-/-! ### Why `ℝ` appears below, and what it is *not*
+/-- **Bundled statement of `thm:aether-parameter-exists`.** Let the braiding `T` be a unit of an
+`R`-algebra `E` with `T² ≠ 1`, satisfying the quadratic relation `(T − λ₊)(T − λ₋) = 0` with
+Hecke normalisation `λ₊λ₋ = −1`, and let `q := λ₊` be a unit. Then `T` satisfies the Hecke relation
+for `q`, `q² ≠ 1`, and `T⁻¹` satisfies the Hecke relation for `q⁻¹`. If `R` embeds into an ordered
+field `K` by `φ` with `φ q > 0`, then `q` is not a root of unity in `R`, `φ (q⁻¹) = (φ q)⁻¹`, and
+exactly one of `φ q`, `(φ q)⁻¹` exceeds `1`. -/
+theorem aether_parameter_exists_statement (T : Eˣ) (lp lm : R) (q : Rˣ) (hq : lp = q)
+    (hprod : lp * lm = -1)
+    (h : ((T : E) - algebraMap R E lp) * ((T : E) - algebraMap R E lm) = 0)
+    (hT : (T : E) * T ≠ 1) :
+    (((T : E) - algebraMap R E q) * (T + algebraMap R E ↑q⁻¹) = 0 ∧ (q : R) ^ 2 ≠ 1 ∧
+      ((↑T⁻¹ : E) - algebraMap R E ↑q⁻¹) * (↑T⁻¹ + algebraMap R E ↑q⁻¹⁻¹) = 0) ∧
+    (∀ {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (φ : R →+* K),
+      Function.Injective φ → 0 < φ q →
+        (∀ k : ℕ, k ≠ 0 → (q : R) ^ k ≠ 1) ∧ φ ↑q⁻¹ = (φ q)⁻¹ ∧
+        ((1 < φ q ∧ ¬ 1 < (φ q)⁻¹) ∨ (1 < (φ q)⁻¹ ∧ ¬ 1 < φ q))) := by
+  obtain ⟨hh, hq2, hinv⟩ := aether_parameter_exists T lp lm q hq hprod h hT
+  refine ⟨⟨hh, hq2, hinv⟩, ?_⟩
+  intro K _ _ _ φ hφ hpos
+  have hne : φ q ≠ 1 := by
+    intro h1
+    apply hq2
+    apply hφ
+    rw [map_pow, h1, one_pow, map_one]
+  obtain ⟨hroot, hside⟩ := aether_parameter_exists_archimedean hpos hne
+  have hinvφ : φ ↑q⁻¹ = (φ q)⁻¹ := by
+    have hmul : φ q * φ ↑q⁻¹ = 1 := by rw [← map_mul, Units.mul_inv, map_one]
+    exact (eq_inv_of_mul_eq_one_right hmul)
+  refine ⟨fun k hk hqk => hroot k hk ?_, hinvφ, hside⟩
+  rw [← map_pow, hqk, map_one]
 
-`ℝ` here is the **codomain of the archimedean evaluation**
-`ι : R_q → ℝ, q ↦ q₀` — the specialisation this repo names in the ground-ring
-note carried by every `braids-and-knots` block. It is **not** the ground ring of
-the theory, and this file is **not** "archimedean throughout": the categorical
-content upstream of `ι` stays over `R_q` (or a generic `R`). What lives here is
-the *evaluated* parameter `q₀ = ι(q) ≈ 1.10998`, which is a real number, and
-statements about it.
-
-`AetherParameter` (in `QOU.QuantumObservableUniverse.AetherParameter`) is
-declared with `field : M → ℝ`, so any constructor producing one produces
-evaluated values; that is what forces `ℝ` in the signatures below. Its three
-axioms do **not** all sit on the same side of `ι`:
-
-| axiom | needs | side of `ι` |
-|---|---|---|
-| `not_root_of_unity : field p ^ k ≠ 1` | ring only | **categorical** — this is the Hecke semisimplicity condition and is meaningful over `R_q` itself |
-| `field_pos : 0 < field p` | linear order | evaluated |
-| `field_ge_one : 1 ≤ field p` | linear order | evaluated |
-
-So the structure **conflates one ring-level condition with two evaluation-level
-ones**. A cleaner split would state `not_root_of_unity` over `R_q` upstream and
-keep only the two ordering bounds on the image of `ι`; that is a change to the
-library structure, not to this block, and is recorded rather than made here.
-
-What the earlier migration got wrong was narrower than "wrong ring". It applied
-*"keep a generic ring `R` as long as possible"* to the two **ordering** axioms —
-which are genuinely order-requiring and cannot be stated over `R_q` — and, when
-they would not typecheck, commented them out as *"not meaningful over R_q"*
-rather than recognising that they are conditions on `ι(q)`, not on `q`. It then
-left the file unbuildable: the `q₀` binder was deleted while the bodies still
-used it, three declaration *headers* were commented out leaving their bodies
-orphaned, and a `}` was swallowed by a comment. -/
-
--- `v` is the morphism level of `[Category.{v} C]` below; naming it is required
--- once auto-bound universes are off (AGENTS.md §7d U2).
-universe u v
-
-/-- **Existence of the substrate parameter** (constant field).
-
-    Given `q₀ > 1` that is not a root of unity (e.g., `q₀`
-    transcendental), the constant field `q(p) = q₀` defines a valid
-    `AetherParameter M` for any type `M`.
-
-    This is the simplest constructor; non-constant substrate fields
-    arise from the Reeb flow parameterisation.
-
-    Ref: [kock2004] https://doi.org/10.1017/CBO9780511615443 -/
-noncomputable def ArchimedeanAetherField.ofConstant
-    (M : Type*) (q₀ : ℝ) (hq_ge : 1 ≤ q₀)
-    (hq_root : ∀ (k : ℕ), k ≥ 1 → q₀ ^ k ≠ 1) :
-    ArchimedeanAetherField M :=
-  { field := fun _ => q₀
-    field_ge_one := fun _ => hq_ge
-    not_root_of_unity := fun _ k hk => hq_root k hk }
-
-/-- The interpolated differential operator `d_q` at parameter `q₀`.
-
-    Given the Reeb data (d, π_V) from a `CategoricalReeb` structure,
-    the interpolated operator is:
-
-      `d_q(f) = q₀⁻¹ · d(f) + (1 − q₀⁻¹) · π_V(d(f))`
-
-    This is encoded as a pair of scalar coefficients:
-    - `coeff_full = q₀⁻¹` (weight on the full differential)
-    - `coeff_vert = 1 − q₀⁻¹ = ℏ_q` (weight on the vertical projection)
-
-    The operator is well-defined because:
-    - The Reeb decomposition provides d and π_V
-    - The contact projections satisfy π_H + π_V = id, with π_H = id − π_V
-    - At q₀ = 1: coeff_full = 1, coeff_vert = 0, so d_q = d
-    - As q₀ → ∞: coeff_full → 0, coeff_vert → 1, so d_q → π_V ∘ d -/
-structure InterpolatedDifferential (q₀ : ℝ) where
-  /-- Weight on the full differential: q₀⁻¹. -/
-  coeff_full : ℝ
-  /-- Weight on the vertical projection: 1 − q₀⁻¹. -/
-  coeff_vert : ℝ
-  /-- The coefficients sum to 1 (convex combination). -/
-  sum_to_one : coeff_full + coeff_vert = 1
-  /-- coeff_full = q₀⁻¹. -/
-  coeff_full_eq : coeff_full = q₀⁻¹
-
-/-- Construct the interpolated differential from q₀ > 0. -/
-noncomputable def InterpolatedDifferential.mk' (q₀ : ℝ) (_hq_pos : 0 < q₀) :
-    InterpolatedDifferential q₀ where
-  coeff_full := q₀⁻¹
-  coeff_vert := 1 - q₀⁻¹
-  sum_to_one := by ring
-  coeff_full_eq := rfl
-
-/-- At q = 1, the interpolated differential equals the full differential. -/
-theorem InterpolatedDifferential.classical_limit :
-    (InterpolatedDifferential.mk' 1 one_pos).coeff_vert = 0 := by
-  simp [InterpolatedDifferential.mk', inv_one]
-
-/-- For q > 1, the vertical weight is positive (quantum regime). -/
-theorem InterpolatedDifferential.quantum_regime (q₀ : ℝ) (hq : 1 < q₀) :
-    0 < (InterpolatedDifferential.mk' q₀ (by linarith)).coeff_vert := by
-  simp [InterpolatedDifferential.mk']
-  have : q₀⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-  linarith
-
-/-! ### Mirrored sibling structures
-
-`WeightDecomposition` and `CategoricalReeb` are defined in the sibling blocks
-`weight-decomposition.lean` and `categorical-reeb.lean`. Content-sibling
-`.lean` files compile standalone and cannot import one another, so both are
-restated here **in full** — every field of the canonical definitions, so the
-hypothesis of `ofReebDecomposition` is no weaker than the real one. This is the
-same device `su2-emergence.lean` uses for `SpinDecomposition`. -/
-
-/-- Mirror of `weight-decomposition.lean`'s `WeightDecomposition`. -/
-structure WeightDecomposition (C : Type u) [Category.{v} C]
-    [MonoidalCategory C] [Preadditive C] where
-  /-- The object of `k`-forms `Ω^k(A)` in `C`. -/
-  forms : C
-  /-- The weight-zero projection `wt₀ : Ω^k(A) → Ω^k(A)`. -/
-  proj_H : forms ⟶ forms
-  /-- The non-zero-weight projection `wt_{≠0} : Ω^k(A) → Ω^k(A)`, distinct
-      from the contact projection `π_V = θ_A ∧ ι_ξ`. -/
-  proj_V : forms ⟶ forms
-  /-- Complementarity: `π_H + π_V = id`. -/
-  complementary : proj_H + proj_V = 𝟙 forms
-  /-- Idempotency of horizontal projection. -/
-  proj_H_idem : proj_H ≫ proj_H = proj_H
-  /-- Idempotency of vertical projection. -/
-  proj_V_idem : proj_V ≫ proj_V = proj_V
-
-/-- Mirror of `categorical-reeb.lean`'s `CategoricalReeb`. -/
-structure CategoricalReeb (C : Type u) [Category.{v} C]
-    [MonoidalCategory C] where
-  /-- The Frobenius–Hopf object `A`. -/
-  A : C
-  /-- The object of 1-forms `Ω¹(A)` in `C`. -/
-  forms : C
-  /-- The Reeb derivation `ξ : A → A`. -/
-  xi : A ⟶ A
-  /-- The canonical 1-form `θ_A`, dual to `ξ`. -/
-  theta : A ⟶ (𝟙_ C)
-  /-- The vertical projection `π_V : Ω¹(A) → Ω¹(A)`. -/
-  proj_V : forms ⟶ forms
-  /-- The differential `d : A → Ω¹(A)`. -/
-  d : A ⟶ forms
-  /-- The interior product (contraction) `ι_ξ : Ω¹(A) → A`. -/
-  contract_xi : forms ⟶ A
-  /-- **Vertical generator**: `d ≫ π_V ≫ ι_ξ = ξ`. -/
-  vertical_generator : d ≫ proj_V ≫ contract_xi = xi
-  /-- **Normalisation**: `ξ ≫ θ = θ`. -/
-  normalisation : xi ≫ theta = theta
-  /-- Idempotency of the vertical projection. -/
-  proj_V_idem : proj_V ≫ proj_V = proj_V
-  /-- **Kernel**: horizontal forms are the kernel of `ι_ξ`. -/
-  kernel_horizontal : contract_xi ≫ d ≫ proj_V = contract_xi ≫ d
-
-/-- **Existence from Reeb decomposition**.
-
-    Given a weight decomposition `(π_H, π_V)` and categorical Reeb
-    derivation `(ξ, θ_A)`, the substrate parameter exists. The
-    construction:
-
-    1. Builds the interpolated differential `d_q = q⁻¹ d + ℏ_q · π_V ∘ d`
-       from the Reeb data (d, π_V) and the parameter q₀.
-    2. Validates that the interpolation is well-defined: the compatibility
-       proof `wd_reeb_compat` ensures π_V acts on the same forms as d.
-    3. Returns the substrate parameter field `q(p) = q₀` for all p.
-
-    The value `q₀ > 1` must be supplied externally (it comes from
-    physical input — the muon-electron mass ratio in Ch 11). What the
-    Reeb decomposition guarantees is that d_q is a well-defined
-    interpolation between d and π_V ∘ d.
-
-    **Scope warning — the Reeb input is currently discarded.** The narrative
-    above describes a three-step construction, but the term binds `_interp`
-    and `wd_reeb_compat` to `_` and never uses them: the result is
-    `{ field := fun _ => q₀, … }`, definitionally the same value
-    `ofConstant` returns. So this is *not* an existence proof "from the Reeb
-    decomposition" — `wd`, `reeb` and the compatibility proof are inert
-    hypotheses. Making the interpolated differential actually bear on the
-    constructed parameter is open; until it does, do not cite this as
-    evidence that the Reeb data determines `q₀`.
-
-    Ref: [kock2004] https://doi.org/10.1017/CBO9780511615443 -/
--- Ref: [kock2004] Kock, "Frobenius Algebras and 2D Topological Quantum Field Theories," CUP LMS Student Texts 59, 2004
-noncomputable def ArchimedeanAetherField.ofReebDecomposition
-    {C : Type*} [CategoryTheory.Category C]
-    [CategoryTheory.MonoidalCategory C] [Preadditive C]
-    (M : Type*) (wd : WeightDecomposition C)
-    (reeb : CategoricalReeb C)
-    (q₀ : ℝ) (hq_pos : 0 < q₀) (hq_ge : 1 ≤ q₀)
-    (hq_root : ∀ (k : ℕ), k ≥ 1 → q₀ ^ k ≠ 1)
-    -- `wd_reeb_compat`: the weight decomposition is compatible with the Reeb
-    -- object -- the forms on which π_V acts are the same object as the Reeb
-    -- forms, ensuring `d_q = q⁻¹ d + ℏ_q · π_V ∘ d` is well-typed.
-    -- (A `/-- … -/` docstring is not legal between binders; only `--` is.)
-    (wd_reeb_compat : wd.forms = reeb.forms) :
-    ArchimedeanAetherField M :=
-  -- Step 1: Build the interpolated differential at q₀.
-  -- This uses the Reeb data (d, π_V from wd/reeb) to define d_q.
-  let _interp := InterpolatedDifferential.mk' q₀ hq_pos
-  -- Step 2: The compatibility proof ensures π_V (from wd) and d
-  -- (from reeb) act on the same forms object, so the interpolation
-  -- d_q = q⁻¹ · d + (1 − q⁻¹) · π_V ∘ d is well-typed in C.
-  let _ := wd_reeb_compat
-  -- Step 3: The AetherParameter records q₀ as a constant field.
-  -- The interpolated differential d_q is the categorical witness that
-  -- this q₀ produces a valid deformation; the field axioms (positivity,
-  -- lower bound, no roots of unity) are inherited from q₀.
-  { field := fun _ => q₀
-    field_ge_one := fun _ => hq_ge
-    not_root_of_unity := fun _ k hk => hq_root k hk }
-
-end
-
-end QOU
+-- Ref: [kassel1995] Hecke normalisation of the braiding
+-- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/substrate-parameter-exists.ts
+end QOU.AetherParameterAlgebra

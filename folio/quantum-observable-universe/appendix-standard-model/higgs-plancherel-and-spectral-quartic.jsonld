@@ -1,0 +1,42 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-higgs-plancherel-and-spectral-quartic",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:higgs-plancherel-and-spectral-quartic",
+  "kind": "theorem",
+  "title": "Pre-fibre spin-one Plancherel Higgs ratio, spectral quartic trace, and near-critical boundary lock",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-lagrangian",
+    "papers/quantum-observable-universe/blocks/def-gauge-action-groupoid",
+    "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
+    "papers/quantum-observable-universe/blocks/conj-electroweak-higgs-torus-link-triplet"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-higgs-plancherel-and-spectral-quartic"
+  ],
+  "cites": [
+    "references/woronowicz1987",
+    "references/coleman-weinberg1973",
+    "references/chamseddine-connes-marcolli2007",
+    "references/degrassi2012"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "higgs",
+    "plancherel",
+    "spectral-action",
+    "quantum-su2"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HiggsPlancherelAndSpectralTrace.higgs_plancherel_and_spectral_quartic_package",
+  "text": "higgs-plancherel-and-spectral-quartic.md",
+  "provenance": "authored"
+}

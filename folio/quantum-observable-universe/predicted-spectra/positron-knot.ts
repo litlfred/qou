@@ -10,6 +10,7 @@ export default definition({
   },
   uses: ["rem:chirality-trefoil-electron-positron", "def:antiparticle", "def:up-quark", "def:antiparticle-mass-readout"],
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Owner card 18:18:57Z 2026-12-07 (thread 'Finish the N-table named choices'), verbatim \"Flip to −1\": QOU.Archimedean.Positron now has orientation −1 (every crossing of the electron word reversed). positron_opposite_orientation added; the Route A form is kept as PositronRouteA with positronRouteA_same_orientation (old name a deprecated alias). Lean sibling compiles lean-direct." },
     { kind: "status", date: "2026-12-07", body: "Restated under the CP image (owner rulings 2026-12-07, approved on cards): the positron is the mirror word σ₀⁻¹σ₁⁻¹σ₀⁻¹ with dual weights, closure the negative Hopf link; its mass equals the electron's only through the readout rule N32. Supersedes the 2026-12-05 Route A note. The Lean sibling (positron-knot.lean, QOU.MassTheory.ParticleKnots.Positron) still records the Route A reading and is listed for follow-up. Record: docs/audits/2026-12-07-antiparticle-cp-image.md, Q2 row 34." },
     { kind: "status", date: "2026-12-05", body: "Owner card answer 08:41Z 2026-12-05 (msg via thread 'Close and group the N1–N29 items'), verbatim \"Route A: weights flip\": the antiparticle is the dual-weight map (T3 ↦ −T3, word unchanged); crossing reversal is time reversal. Record: docs/audits/2026-12-05-borromean-vs-positive-quark-crossings.md." },
     {

@@ -410,23 +410,29 @@ def main() -> int:
         },
     }
     out = os.path.join(here, "alpha-em-b2-cm-weierstrass-scale.witness.json")
-    with open(out, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False)
-        # `default=str` is what lets an mpf reach the file at full precision;
-        # without it this hand-rolled dump raises "Object of type mpf is not
-        # JSON serializable" and the producer is forced to float() its results
-        # at the assertion, throwing the digits away. This is the same
-        # serialization the canonical WitnessBuilder path uses
-        # (qou_substrate/witness.py).
-        json.dump(witness, f, indent=2, default=str)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False)
+    # `default=str` is what lets an mpf reach the file at full precision;
+    # without it this hand-rolled dump raises "Object of type mpf is not
+    # JSON serializable" and the producer is forced to float() its results
+    # at the assertion, throwing the digits away. This is the same
+    # serialization the canonical WitnessBuilder path uses
+    # (qou_substrate/witness.py).
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+        default=str,
+    )
     print("witness ->", out)
     return 0 if all_passed else 1
 

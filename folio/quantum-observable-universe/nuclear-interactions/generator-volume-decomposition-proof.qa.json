@@ -991,6 +991,37 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: Lean-pointer sentences reworded (energy_additive / beta_decay_locality names dropped from prose); Steps 1-3 now said to be 'definitional'. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: see statement row"
+      },
+      {
+        "field_hash": {
+          "md": "3ad8f2cf8ca4",
+          "ts": "f6a17d7d2320"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:30:08Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "evidence": "Proof of the ordered-form decomposition is correct (fixed the mislabelled sigma_1^2 example; sigma_0 sigma_1 sigma_0 trace now derived). Still fails at statement level: the statement asserts a jet expansion in nucleon count, colour-degree orders, beta and double-beta decay as 1-/2-jet variations, a jet bundle section and a Reeb-flow correspondence, none of which the proof establishes. These need moving to a remark (reported to owner).",
+        "notes": "Proof of the ordered-form decomposition is correct (fixed the mislabelled sigma_1^2 example; sigma_0 sigma_1 sigma_0 trace now derived). Still fails at statement level: the statement asserts a jet expansion in nucleon count, colour-degree orders, beta and double-beta decay as 1-/2-jet variations, a jet bundle section and a Reeb-flow correspondence, none of which the proof establishes. These need moving to a remark (reported to owner)."
+      },
+      {
+        "field_hash": {
+          "md": "3ad8f2cf8ca4",
+          "ts": "f6a17d7d2320"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:04:12.949Z",
+        "reviewed_sha": "1a9f91891e6ef84b50d66e7753a0f10ba120a59f",
+        "notes": "Statement narrowed (statement fix 7): the jet expansion, beta/double-beta as 1-/2-jet variations, jet bundle, ideal volume and Reeb-flow correspondence moved to rem:generator-volume-decomposition-jet-reading. The proposition now states the ordered-form factorisation, the Hecke/transfer-matrix reduction a_i sigma_i + b_i, the volume profile V_i = z a_i + b_i and the C(A,2) step count, which steps 1-3 of the proof derive."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1575,8 +1606,25 @@
         "reviewed_sha": "0dd491577c9b9461f7ef4574271d009a5b5126e5",
         "notes": "block has no .lean sibling"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3ad8f2cf8ca4",
+          "ts": "f6a17d7d2320"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:30:08Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "Steps 1-2 match generator-volume-decomposition.lean: hecke_transfer_step, generator_volume_decomposition_ordered (any CommRing, Markov trace) and _log, verified sorry-free; ordering is the stated hypothesis in both. Step 3 (binomial step count, locality) is elementary arithmetic not formalised."
+      }
     ]
   },
-  "updated_at": "2026-11-21T08:13:15.783Z",
+  "updated_at": "2026-12-07T19:04:12.949Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

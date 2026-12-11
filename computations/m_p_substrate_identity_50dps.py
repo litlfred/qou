@@ -8,10 +8,12 @@ prediction of m_p and m_n from (m_e, m_μ, q_0) at MPFR 50 dps.
    m_p = 2 · m_μ · |tr_M(β_Bor, q_0)| · [3]_q! / q_0^3  −  12 · m_e
 
    m_n = m_p + Q_β + m_e   with Q_β the SCORED owner-ruled D1 = A cell
-                           |ε|·E₀ (derived_masses.q_beta_scored_mev; per-state
+                           |ε|·Λ (derived_masses.q_beta_scored_mev; per-state
                            ε = ([2]³/3)·ε_flavour(V³), owner ruling 2026-12-05;
-                           +177 ppm on m_n, conditional on conjectures C1–C3).
-                           The Markov (÷[2]³) backup gives −55.3 % on Q_β.
+                           covariant unit Λ = m_e·[2]²/m_rw·tower, owner rulings
+                           2026-12-07 (premise H; "Wire K2, quantum [2]2");
+                           Q_β −2.20 %, conditional on conjectures C1–C3).
+                           The old U-1 unit m_e/f gives −44 % on Q_β (backup).
                            Switched 2026-11-21 (owner decision, issue #8769) from
                            the retired z = 1 mixed base q_beta_kashiwara_n2_mev
                            (+501 ppb), which is kept below as a labelled diagnostic.
@@ -62,9 +64,9 @@ At q_0 = 1.1099785955573347... (50 dps, m_p-pinned re-pin #1422):
                                           round-trip, not a prediction)
   m_μ_pred  = 105.65840 MeV   vs CODATA 105.65838  →  +0.21 ppm   (9.5σ
                                           PREDICTION — the μ-p tension)
-  m_n_pred  = 939.73143 MeV   vs CODATA 939.56542  →  +177 ppm   (n→p+e+ν̄  # noqa: P31 — docstring; prediction-vs-CODATA table
+  m_n_pred  = 939.54818 MeV   vs CODATA 939.56542  →  −18.4 ppm  (n→p+e+ν̄  # noqa: P31 — docstring; prediction-vs-CODATA table
                                           chain; scored D1 = A Q_β, C1–C3 conditional)
-  Q_β_pred  = 0.94834 MeV     vs CODATA 0.78233    →  +21.2 % on Q_β  # noqa: P31 — docstring; prediction-vs-CODATA table
+  Q_β_pred  = 0.76509 MeV     vs CODATA 0.78233    →  −2.20 % on Q_β  # noqa: P31 — docstring; prediction-vs-CODATA table
                                           (retired mixed base gave 0.78280 MeV,
                                           +602 ppm; kept as a diagnostic only)
 
@@ -350,8 +352,9 @@ def main():
     # D1 = A cell |ε_flavour(V³)|·E₀ (tower E₀, same q₀), derived_masses.
     # q_beta_scored_mev. Owner decision 2026-11-21 (issue #8769): the facade
     # follows the scorecard. NOT chosen by residual. Per-state reading (owner
-    # ruling 2026-12-05, ÷ dim W): +21.2 % on Q_β (m_n +177 ppm); the Markov
-    # backup (÷[2]³) gives −55.3 %. The retired value below is closer to both.
+    # ruling 2026-12-05, ÷ dim W) with the covariant unit m_e·[2]²/m_rw·tower
+    # (owner rulings 2026-12-07, premise H and K2): −2.20 % on Q_β. The U-1
+    # unit backup (unit="u1") gives −44 %.
     # CONDITIONAL on conjectures C1–C3 (QOU.QBeta.DecayConjectures).
     Q_beta_pred = q_beta_scored_mev(q, m_e)
     # RETIRED MIXED BASE (owner label 2026-11-16): z = 1 Form A with a
@@ -713,8 +716,9 @@ def main():
         unit="ppb",
         source=(
             "m_n via the scored D1 = A Q_β (n→p+e+ν̄) against CODATA m_n at "
-            "10 ppb. It FAILS: +177 ppm, because the scored Q_β is +21.2 % "
-            "(conditional on C1–C3). Kept failing on purpose: the tolerance is "
+            "10 ppb. It FAILS: −18.4 ppm, because the scored Q_β is −2.20 % "
+            "(covariant unit m_e·[2]²/m_rw·tower, owner rulings 2026-12-07; "
+            "conditional on C1–C3). Kept failing on purpose: the tolerance is "
             "the target, not a bound sized to the miss. Before 2026-11-21 it "
             "also failed (+501 ppb) on the retired mixed base."
         ),

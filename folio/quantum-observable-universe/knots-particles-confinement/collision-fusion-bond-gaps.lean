@@ -29,15 +29,21 @@ theorem collision_fusion_bond_gaps :
       (h1 : ∃ E, Allowed Adj h Confined E c b₁) →
       (h2 : ∃ E, Allowed Adj h Confined E c b₂) →
       gap c b₁ h1 = gap c b₂ h2) ∧
+    (∀ (reac prod : List ℕ), (∀ A ∈ reac, 1 ≤ A) → (∀ A ∈ prod, 1 ≤ A) →
+      reac.sum = prod.sum → bondQ nChain reac prod = reac.length - prod.length) ∧
     (∀ (a b c d : ℕ), 1 ≤ a → 1 ≤ b → 1 ≤ c → 1 ≤ d → a + b = c + d →
       bondQ nChain [a, b] [c, d] = 0) ∧
+    (∀ A, nTait A = min (A.choose 2) (3 * (A / 2))) ∧
+    ([nTait 1, nTait 2, nTait 3, nTait 4, nTait 5, nTait 6, nTait 7, nTait 8, nTait 9,
+      nTait 10, nTait 11, nTait 12] = [0, 1, 3, 6, 6, 9, 9, 12, 12, 15, 15, 18]) ∧
     (nTait 5 = nTait 4 + nTait 1 ∧
       nTait 8 = nTait 4 + nTait 4 ∧
       nTait 6 = nTait 4 + nTait 2 + 2 ∧
       nTait 12 = nTait 4 + nTait 4 + nTait 4 ∧
       bondQ nTait [2, 3] [4, 1] = 2 ∧
       bondQ nTait [3, 3] [4, 1, 1] = 0) := by
-  refine ⟨?_, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, fun reac prod hr hp hA => chainQ_eq reac prod hr hp hA, ?_, nTait_eq_choose,
+    nTait_values, ?_⟩
   · intro S Adj h Confined hsymm a c hac hca hle
     exact gap_formation_eq hsymm hac hca hle
   · intro S Adj h Confined σ τ c b₁ b₂ hσc hσb hτc hτb h1 h2

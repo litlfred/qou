@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a10c80faabf8",
+          "ts": "b1ee736e5051",
+          "lean": "4fe7f13794b7",
+          "lean_statement": "83a8e7738e49"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:writer-a1-qou-qs1a-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T20:41:43.075Z",
+        "reviewed_sha": "111b16e67a2d20a729b1f24ba0fc27e321ac41e1",
+        "evidence": "QOU/Core/ObserverCoendColimit.lean:1481 aether_as_observer_colimit (together with instCoalgebraMatrixCoeffCoend, gradedCoendMul, coendTransportCoalgIso, instCoalgebraObserverColimit, colimitLegCoalgIso, coendTowerMap_counit, and jetGlideFlatSpan_transport_matrixCoeff) formalizes clauses (1)-(4) of thm:aether-as-observer-colimit constructively over arbitrary [CommRing R_N] (0 sorry, 0 custom axioms, 0 classical, 0 Real, 0 Field). Narrative proof prf:aether-as-observer-colimit matches step-for-step."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T20:41:43.075Z"
+}

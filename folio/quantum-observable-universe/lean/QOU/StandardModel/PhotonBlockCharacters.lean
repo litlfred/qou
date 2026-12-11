@@ -12,75 +12,60 @@ asks whether the photon (owner ruling 2026-11-18/20)
 
     γ(φ) = 1 + φ₀·σ₀ + φ₁·σ₁ + φ₀₁·σ₀σ₁⁻¹
 
-supplies them through its block characters.  Characters, with `h = q − q⁻¹`:
-
-* `(3)`:     `σᵢ ↦ q`,     `χ = 1 + (φ₀ + φ₁)·q + φ₀₁`
-* `(1,1,1)`: `σᵢ ↦ −q⁻¹`, `χ = 1 − (φ₀ + φ₁)·q⁻¹ + φ₀₁`
-* `(2,1)`:   trace of the 2-dimensional representation of
-  `T35TenLinchpinFromH3.lean`: `χ = 2 + (φ₀ + φ₁)·h + φ₀₁·(1 − q² − q⁻²)`
-  (`tr σᵢ = h`, `tr σ₀σ₁⁻¹ = 1 − q² − q⁻²`).
-
-Results:
-
-* `chiral_vertex_one_dim` — `σ₀σ₁⁻¹` is `1` on both 1-dimensional blocks.
-* `photon_supertrace` — `χ₍₃₎ − χ₍₁₁₁₎ = (φ₀ + φ₁)·[2]_q`: the `(1,0,−1)`
-  combination drops the identity and the chiral vertex.
-* `photon_chars_supertrace_iff` — the character vector is proportional to
-  `(1, 0, −1)` (`χ₍₃₎ + χ₍₁₁₁₎ = 0` and `χ₍₂₁₎ = 0`) iff `φ₀₁ = 0` and
-  `(φ₀ + φ₁)·h = −2`, given `[3]_q = q² + 1 + q⁻² ≠ 0`.  So a photon with its
-  chiral vertex present cannot supply the weights this way.  This is a scoped
-  negative about one reading (weights = block characters of `γ`).
-
-No measured value enters this file.
+supplies them through its block characters over any commutative ring `K` with unit `q : Kˣ`.
 
 -- Ref: [leitner2026] prop:em-coupling-bring-zero-mode
 -/
 
 namespace QOU.AlphaEM.PhotonBlocks
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- Character of `γ` on `(3)`. -/
-def chiSym (q φ0 φ1 φ01 : K) : K := 1 + φ0 * q + φ1 * q + φ01 * (q * q⁻¹)
+def chiSym (q : Kˣ) (φ0 φ1 φ01 : K) : K :=
+  1 + φ0 * (q : K) + φ1 * (q : K) + φ01 * ((q : K) * ((q⁻¹ : Kˣ) : K))
 
 /-- Character of `γ` on `(1,1,1)`. -/
-def chiExt (q φ0 φ1 φ01 : K) : K :=
-  1 + φ0 * (-q⁻¹) + φ1 * (-q⁻¹) + φ01 * ((-q⁻¹) * (-q⁻¹)⁻¹)
+def chiExt (q : Kˣ) (φ0 φ1 φ01 : K) : K :=
+  1 + φ0 * (-((q⁻¹ : Kˣ) : K)) + φ1 * (-((q⁻¹ : Kˣ) : K)) +
+    φ01 * ((-((q⁻¹ : Kˣ) : K)) * (-(q : K)))
 
 /-- Character of `γ` on `(2,1)`. -/
-def chiHook (q φ0 φ1 φ01 : K) : K :=
-  2 + (φ0 + φ1) * (q - q⁻¹) + φ01 * (1 - q ^ 2 - (q ^ 2)⁻¹)
+def chiHook (q : Kˣ) (φ0 φ1 φ01 : K) : K :=
+  2 + (φ0 + φ1) * ((q : K) - ((q⁻¹ : Kˣ) : K)) +
+    φ01 * (1 - (q : K) ^ 2 - ((q⁻¹ : Kˣ) : K) ^ 2)
 
-theorem chiral_vertex_one_dim (q : K) (hq : q ≠ 0) :
-    q * q⁻¹ = 1 ∧ (-q⁻¹) * (-q⁻¹)⁻¹ = 1 := by
-  constructor
-  · exact mul_inv_cancel₀ hq
-  · exact mul_inv_cancel₀ (neg_ne_zero.2 (inv_ne_zero hq))
+theorem chiral_vertex_one_dim (q : Kˣ) :
+    (q : K) * ((q⁻¹ : Kˣ) : K) = 1 ∧ (-((q⁻¹ : Kˣ) : K)) * (-(q : K)) = 1 := by
+  refine ⟨q.mul_inv, ?_⟩
+  linear_combination q.inv_mul
 
 /-- **The `(1,0,−1)` combination of the photon is `(φ₀ + φ₁)·[2]_q`.** -/
-theorem photon_supertrace (q φ0 φ1 φ01 : K) (hq : q ≠ 0) :
-    chiSym q φ0 φ1 φ01 - chiExt q φ0 φ1 φ01 = (φ0 + φ1) * (q + q⁻¹) := by
-  obtain ⟨h1, h2⟩ := chiral_vertex_one_dim q hq
+theorem photon_supertrace (q : Kˣ) (φ0 φ1 φ01 : K) :
+    chiSym q φ0 φ1 φ01 - chiExt q φ0 φ1 φ01 = (φ0 + φ1) * ((q : K) + ((q⁻¹ : Kˣ) : K)) := by
+  obtain ⟨h1, h2⟩ := chiral_vertex_one_dim q
   unfold chiSym chiExt
-  rw [h1, h2]; ring
+  rw [h1, h2]
+  ring
 
 /-- **The photon's characters are proportional to `(1, 0, −1)` iff the chiral
     vertex is absent and `(φ₀ + φ₁)·h = −2`.** -/
-theorem photon_chars_supertrace_iff (q φ0 φ1 φ01 : K) (hq : q ≠ 0)
-    (h3 : q ^ 2 + 1 + (q ^ 2)⁻¹ ≠ 0) :
+theorem photon_chars_supertrace_iff [IsDomain K] (q : Kˣ) (φ0 φ1 φ01 : K)
+    (h3 : (q : K) ^ 2 + 1 + ((q⁻¹ : Kˣ) : K) ^ 2 ≠ 0) :
     (chiSym q φ0 φ1 φ01 + chiExt q φ0 φ1 φ01 = 0 ∧ chiHook q φ0 φ1 φ01 = 0) ↔
-      (φ01 = 0 ∧ (φ0 + φ1) * (q - q⁻¹) = -2) := by
-  obtain ⟨h1, h2⟩ := chiral_vertex_one_dim q hq
+      (φ01 = 0 ∧ (φ0 + φ1) * ((q : K) - ((q⁻¹ : Kˣ) : K)) = -2) := by
+  obtain ⟨h1, h2⟩ := chiral_vertex_one_dim q
   have hsum : chiSym q φ0 φ1 φ01 + chiExt q φ0 φ1 φ01
-      = 2 + (φ0 + φ1) * (q - q⁻¹) + 2 * φ01 := by
+      = 2 + (φ0 + φ1) * ((q : K) - ((q⁻¹ : Kˣ) : K)) + 2 * φ01 := by
     unfold chiSym chiExt; rw [h1, h2]; ring
   have hdiff : chiSym q φ0 φ1 φ01 + chiExt q φ0 φ1 φ01 - chiHook q φ0 φ1 φ01
-      = φ01 * (q ^ 2 + 1 + (q ^ 2)⁻¹) := by
+      = φ01 * ((q : K) ^ 2 + 1 + ((q⁻¹ : Kˣ) : K) ^ 2) := by
     rw [hsum]; unfold chiHook; ring
   constructor
   · rintro ⟨hs, hh⟩
-    have h0 : φ01 * (q ^ 2 + 1 + (q ^ 2)⁻¹) = 0 := by rw [← hdiff, hs, hh]; ring
-    have hφ : φ01 = 0 := (mul_eq_zero.1 h0).resolve_right h3
+    have h0 : φ01 * ((q : K) ^ 2 + 1 + ((q⁻¹ : Kˣ) : K) ^ 2) = 0 := by
+      rw [← hdiff, hs, hh]; ring
+    have hφ : φ01 = 0 := (mul_eq_zero.mp h0).resolve_right h3
     refine ⟨hφ, ?_⟩
     rw [hsum, hφ] at hs
     linear_combination hs
@@ -88,9 +73,9 @@ theorem photon_chars_supertrace_iff (q φ0 φ1 φ01 : K) (hq : q ≠ 0)
     have e1 : chiSym q φ0 φ1 φ01 + chiExt q φ0 φ1 φ01 = 0 := by
       rw [hsum, hφ, hs]; ring
     refine ⟨e1, ?_⟩
-    have := hdiff
-    rw [e1] at this
+    have hd := hdiff
+    rw [e1] at hd
     subst hφ
-    linear_combination -this
+    linear_combination -hd
 
 end QOU.AlphaEM.PhotonBlocks

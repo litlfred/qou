@@ -100,125 +100,26 @@ def y0Star (n : ℕ) [h : HasConfinementSDPData n] : R_q := h.y0Star
 
 /-! ## §2  The SDP primal–dual theorem -/
 
-/-! ### Strong duality as a typeclass (Pattern 4)
+/-! ### Retired: the `R_q` strong-duality class (owner card, 2026-12-07)
 
-The full SDP strong-duality result requires Mathlib SDP duality,
-which is not yet available. Rather than asserting strong duality
-universally as a top-level `axiom`, we package it as a typeclass
-`HasConfinementSDPStrongDuality`. Callers must supply an instance
-to use the primal–dual identity, making the conjectural content
-visible at every use site.
+The class `HasConfinementSDPStrongDuality`, its `Fact`-backed instance
+`hasConfinementSDPStrongDuality_of_fact`, the theorem `ConfinementSDP` that
+projected it, and the refutation `not_forall_hasConfinementSDPStrongDuality` were
+moved to the Recycle Bin, at `fsh-guts/retired-decls/2026-12-07-owner-proposals/`
+on the branch `cat/cat-harness/fsh-guts`.  The refutation showed that no theorem
+can discharge the class: `primalOpt`, `nTarget` and `y0Star` are free fields of
+`HasConfinementSDPData`, tied neither to `sdpCost` nor to `Feasible`, so Slater's
+condition holds while the identity fails (trivial cone, `primalOpt = 1`,
+`nTarget = 0`).  The refutation is retired alongside the class because its
+statement names the class.  Owner, 2026-12-07, on the card "Which owner proposals
+from the Lean residual PRs should I apply?": "Do all of these".
 
-A concrete construction would discharge `strong_duality` for the
-specific `n` of interest (e.g. `n = 4` for the proton/neutron
-Wedderburn blocks).
--/
+The real program that `prop:confinement-sdp` describes is proved strongly dual
+over `ℝ` in `QOU.Mathlib.SDPStrongDuality.confinement_strong_duality`
+(`QOU/Core/SDPStrongDuality.lean`), and the block sibling
+`mass-theory/confinement-sdp.lean` instantiates it as `realConfinementSDP`. -/
 
-/-- **Confinement SDP — strong-duality typeclass.**
-    Holds for `(n, h)` when the primal SDP
-    `min ⟨T, Φ⟩ s.t. Φ ⪰ 0, ⟨π_λ, Φ⟩ ≥ 0, 2×2 pair-PSD, tr(Φ) = n_target`
-    and its dual
-    `max n_target · y₀ s.t. y₀ I + Σ y_λ π_λ − T ⪯ 0, y_λ ≥ 0`
-    satisfy strong duality `⟨T, Φ*⟩ = n_target · y₀*`. By
-    Slater + Boyd–Vandenberghe Thm 5.5, this follows from the
-    Slater-strict hypothesis once Mathlib SDP duality lands. -/
--- Ref: [leitner2026] particle-interactions/confinement-sdp
--- Ref: [boyd-vandenberghe-2004] §5.2.3 (Slater's condition) + §5.3
---      (strong duality for convex problems)
-class HasConfinementSDPStrongDuality (n : ℕ) [HasConfinementSDPData n]
-    (h : slaterStrict n) : Prop where
-  /-- Strong duality.
-      (Needs abstract LP/SDP duality infrastructure that does not exist in Mathlib; kept as an honest assumption for models without certificates) -/
-  strong_duality : primalOpt n = nTarget n * y0Star n
-
-/-- **Default instance from a `Fact` witness on the strong-duality
-    identity**. When `Fact (primalOpt n = nTarget n * y0Star n)` is
-    in scope (e.g. from a numerical SDP solver verifying strong
-    duality at the specific `n`), the `HasConfinementSDPStrongDuality`
-    instance follows. Boyd-Vandenberghe Thm 5.5 lifts this to all
-    Slater-strict `n` once Mathlib SDP duality lands. -/
-instance hasConfinementSDPStrongDuality_of_fact (n : ℕ)
-    [HasConfinementSDPData n] (h : slaterStrict n)
-    [hf : Fact (primalOpt n = nTarget n * y0Star n)] :
-    HasConfinementSDPStrongDuality n h :=
-  ⟨hf.out⟩
-
-/-- **Confinement SDP — primal–dual identity (conditional on a supplied
-    duality identity; the Slater hypothesis is decorative).**
-
-    Strong duality `⟨T, Φ*⟩ = n_target · y₀*` comes from the supplied
-    `[hi : HasConfinementSDPStrongDuality n h]`, not from `h`.  The
-    manuscript argument is the conic-duality theorem (Boyd–Vandenberghe
-    §5.2.3 + §5.3): under a strictly feasible `Φ ≻ 0` the dual is solvable
-    and primal = dual.  That step is **not in Mathlib**, and this is
-    measured rather than repeated:
-    `docs/audits/2026-09-04-mathlib-infrastructure-inventory.md` §U7
-    records `semidefinite program` **0**, `strict complementarity` **0**,
-    `KKT` **0**, `duality gap` **0** and `LinearProgram` **0** at the
-    pinned revision, with no optimisation layer under `Analysis/Convex/`.
-    Tracked as bean `qou-apcl` (CONFIRMED).  So the step is supplied
-    rather than derived.
-
-    **`h : slaterStrict n` does no work, and can be discharged for free**
-    (measured 2026-09-07, `lean`-direct exit 0; see
-    `slaterStrict_is_freely_dischargeable` below).  `slaterStrict` is a
-    field typed with the *universe* `Prop`, so the instance chooses the
-    proposition, and `slaterStrict := True` makes `h := trivial`.  The
-    signature therefore reads as Slater-conditional while constraining
-    nothing.
-
-    **That paragraph said this was "not encodable here". It was wrong, and
-    it was mine (2026-09-07).** The reasoning — Slater is `∃ Φ ≻ 0
-    feasible`, and this class carries no constraint set and no PSD order,
-    `R_q` being `LaurentPolynomial ℤ` — is all correct. The conclusion does
-    not follow: missing vocabulary is carried as fields, which is what
-    `PosDef` and `Feasible` now are. `slaterStrict` is the condition itself.
-
-    What survives of the caveat: an instance still chooses the cone, so the
-    hypothesis is not thereby non-trivial in every model. See the note on
-    `slaterStrict` for the exact scope of the improvement.
-
-    **Two sentences here were false and were corrected on 2026-09-03**;
-    the lead sentence above was not among them and asserted, until
-    2026-09-07, that strong duality "is derived **from** the Slater-strict
-    feasibility hypothesis".  It is not, and the paragraph below already
-    said so — the correction reached the body and not the lead.
-
-    **Two sentences here were false and are corrected (2026-09-03).** This
-    docstring said the step "is discharged by `sorry` here" and that "the
-    theorem no longer merely projects that class field". The body is
-    `exact hi.strong_duality` and `#print axioms` reports no `sorryAx`: it
-    *does* project, and there is no `sorry`.
-
-    What it projects is legitimate, which is why only the prose changes.
-    `[HasConfinementSDPStrongDuality n h]` is a conditional **input** a caller
-    supplies when they already have the duality identity (e.g. from a numerical
-    SDP solver, via the `Fact`-backed default instance) — not a data field
-    positing the conclusion. The in-body comment records that the earlier
-    version projected exactly such a data field, and that it was deleted. So the
-    result is conditional on Slater *and* on the supplied duality, and this
-    docstring now says so.
-
-    Cf. `markovTraceNF` in `ConfinementLP` for the scalar-LP
-    projection recovered when every Wedderburn block decouples. -/
--- Ref: [leitner2026] particle-interactions/confinement-sdp
--- Ref: [boyd-vandenberghe-2004] §5.2.3 (Slater's condition) + §5.3
---      (strong duality for convex problems)
-theorem ConfinementSDP (n : ℕ) [HasConfinementSDPData n] (h : slaterStrict n)
-    [hi : HasConfinementSDPStrongDuality n h] :
-    primalOpt n = nTarget n * y0Star n := by
-  -- The body previously read `exact HasConfinementSDPData.strong_duality`, projecting a
-  -- `strong_duality` field the DATA class carried (doc-labelled "conclusion"), while this
-  -- docstring said the conic-duality step "is discharged by `sorry` here" and that the
-  -- theorem "no longer merely projects that class field". Both were false. The data-class
-  -- field is deleted; `[HasConfinementSDPStrongDuality n h]` remains as the legitimate
-  -- conditional input a caller with a solver-verified identity can supply.
-  -- Ref: [boyd-vandenberghe-2004] §5.2.3 (Slater) + §5.3 (strong duality for convex
-  --      programs) — the conic-duality step, which Mathlib has no SDP API for.
-  -- Ref: [leitner2026] particle-interactions/confinement-sdp
-  exact hi.strong_duality
-
-/-- **The Slater hypothesis of `ConfinementSDP` is still freely
+/-- **The Slater hypothesis `slaterStrict` is still freely
     dischargeable — by a different route since 2026-09-07.**
 
     It used to be free because `slaterStrict` was a `Prop`-universe FIELD:
@@ -248,28 +149,8 @@ theorem slaterStrict_is_freely_dischargeable (n : ℕ) :
      PosDef := fun _ => True, Feasible := fun _ => True },
    ⟨0, trivial, trivial⟩⟩
 
-/-- **No theorem can discharge `HasConfinementSDPStrongDuality` from Slater alone.**
-
-    `primalOpt`, `nTarget` and `y0Star` are free fields of `HasConfinementSDPData`, tied
-    neither to `sdpCost` nor to `Feasible`, and `R_q = LaurentPolynomial ℤ` has no order in
-    which "optimal" could be stated.  So Slater's condition holds while the identity fails:
-    take the trivial cone with `primalOpt = 1`, `nTarget = 0`.  This is why
-    `ConfinementSDP` is not instantiated from the SDP strong-duality theorems
-    (`QOU.Mathlib.SDPStrongDuality.exists_optimal_pair'`, over `ℝ`, which need the
-    optimum to BE the infimum of `⟨T, Φ⟩` over a PSD feasible set) nor from LP duality.
-    The real program `prop:confinement-sdp` describes is proved strongly dual in
-    `QOU.Mathlib.SDPStrongDuality.confinement_strong_duality`. -/
-theorem not_forall_hasConfinementSDPStrongDuality (n : ℕ) :
-    ∃ (inst : HasConfinementSDPData n) (h : @slaterStrict n inst),
-      ¬ @HasConfinementSDPStrongDuality n inst h := by
-  refine ⟨{ sdpCost := 0, primalOpt := 1, nTarget := 0, y0Star := 0,
-            PosDef := fun _ => True, Feasible := fun _ => True },
-    ⟨0, trivial, trivial⟩, ?_⟩
-  rintro ⟨h⟩
-  exact one_ne_zero (h.trans (zero_mul _))
-
--- The deprecated universal axiom `ConfinementSDP_axiom` has been
--- removed. Use `ConfinementSDP` (typeclass-backed) instead.
+-- The deprecated universal axiom `ConfinementSDP_axiom` was removed earlier; its
+-- typeclass-backed successor `ConfinementSDP` was retired on 2026-12-07 (see above).
 
 /-! ## §3  Binding multiplicity and the scalar-LP projection -/
 
@@ -299,20 +180,8 @@ class ScalarLPProjection (n : ℕ) [HasSDPBindingMultiplicity n]
   /-- Primal optimum agrees with the scalar LP optimum. -/
   agrees : primalOpt n = nTarget n * y0Star n
 
-/-- **`ScalarLPProjection` follows from strong duality.**
-    The identity `primalOpt = nTarget · y0Star` is exactly the
-    strong-duality statement, so any
-    `[HasConfinementSDPStrongDuality n hSlater]` discharges the
-    `agrees` field directly. The `bindingMultiplicity = 1`
-    hypothesis is the qualitative scope marker (the LP-collapse
-    regime); the algebraic content is the same. -/
-theorem scalarLPProjection_of_strongDuality (n : ℕ)
-    [HasSDPBindingMultiplicity n] [HasConfinementSDPData n]
-    (hSlater : slaterStrict n)
-    [HasConfinementSDPStrongDuality n hSlater]
-    (h : bindingMultiplicity n = 1) :
-    ScalarLPProjection n h :=
-  ⟨HasConfinementSDPStrongDuality.strong_duality hSlater⟩
+-- `scalarLPProjection_of_strongDuality`, which discharged `ScalarLPProjection` from the
+-- retired class `HasConfinementSDPStrongDuality`, was retired with it (2026-12-07).
 
 /-- **Scalar-LP projection — per-instance form.** -/
 theorem sdp_lp_projection (n : ℕ)

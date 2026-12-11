@@ -61,6 +61,12 @@
   "computations/probes/isospin_bond_classes/isospin_bond_class_probe.py": {
    "fit": "regression diagnostic explicitly not a derivation (docstring: 'Diagnostic only. Nothing is wired and no parameter is chosen'); np.polyfit reports the slope of the isospin term vs (N-Z-1)/A"
   },
+  "computations/probes/shell_sign_test/shell_sign_test_probe.py": {
+   "fit": "regression diagnostic explicitly not a derivation: comparison-side detrend of the binding residual against AME2020 and the diagnostic scale s*; scores frozen shell rules, enters no shell rule and no proof (issue 12947)"
+  },
+  "computations/probes/shell_sign_test/sstar_split_exploratory.py": {
+   "fit": "regression diagnostic explicitly not a derivation: comparison-side detrend of the binding residual against AME2020 and the diagnostic scale s*; scores frozen shell rules, enters no shell rule and no proof (issue 12947)"
+  },
   "computations/probes/shell_coulomb_attribution/frdm_refit_probe.py": {
    "fit": "regression diagnostic explicitly not a derivation (docstring: 'labelled diagnostic ... Nothing is wired'); lstsq refits a smooth baseline to residuals vs AME"
   },
@@ -84,6 +90,9 @@
   },
   "computations/probes/neutron_phase_space_factor_probe.py": {
    "quadrature": "the integrand carries the relativistic Fermi function (complex Gamma function); no closed form exists, so the quadrature is the computation"
+  },
+  "computations/probes/fcc_gamow_teller_halflife_selection_probe.py": {
+   "quadrature": "Behrens-Buhring relativistic Dirac-Coulomb Fermi phase-space integral carries |Gamma(gamma + i eta)|^2 over [1, W_0]; no elementary closed form exists (same class as neutron_phase_space_factor_probe.py)"
   },
   "computations/probes/facet_capacitor/contact_forward_only_probe.py": {
    "precision": "ILP cost evaluated at the proton q0 to 60 digits; the cost is an exact algebraic function of q, mpf is the evaluator"
@@ -161,6 +170,9 @@
   },
   "computations/probes/saddle_offset_enclosure_probe.py": {
    "*": "preregistered numerical check (mpmath 100 dps) of the 5_2 offset signs at the cut ends; the signs and the zero are proved exactly in Lean (FiveTwoOffset.Signs offset_pos_lo/offset_neg_hi, Transcendental FiveTwoOffset.Zero offset_zero_in_cut) with the truncation tails bounded by eSum_facts and tower_facts"
+  },
+  "computations/audits/truncating_open_import_audit.py": {
+   "*": "QA tool that audits truncating open() calls; names the pattern, computes nothing"
   }
  },
  "rust": {
@@ -184,6 +196,9 @@
   },
   "crates/hecke-engine/src/kg.rs": {
    "float": "the KG-to-f64 boundary: parses KG decimal strings into exact BigRational, does all arithmetic exactly, and rounds to f64 once for the f64 bins; the only f64 here are the return types of that single rounding (API boundary to the deliberate f64 bins)"
+  },
+  "crates/qou-mesh-wasm/src/lib.rs": {
+   "truncation": "Vec::truncate shortens the potential vector after a Kron / star-mesh elimination; a length cut, not a series truncated at a fixed order"
   }
  }
 }

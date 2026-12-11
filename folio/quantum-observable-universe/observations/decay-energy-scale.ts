@@ -7,8 +7,17 @@ import { conjecture } from "../../schema/builders";
  */
 export default conjecture({
   label: "conj:decay-energy-scale",
-  title: "C3: the \u03b2-decay energy scale",
-  lean: { ref: "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale" },
+  title: "C3: the nucleon mass-split scale",
+  lean: { ref: "qou:QOU.Nuclear.SplitScale.NucleonSplitScale" },
   tags: ["beta-decay"],
   uses: ["def:sector-labelled-mass"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): class DecayEnergyScale in QOU/Nuclear/DecayConjectures.lean" },
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): (`qbeta_eq_of_split`) | (`r1_r2_conflict`) | Lean: class `NucleonSplitScale` in [`NucleonSplitScale.lean`](../lean/QOU/Nuclear/NucleonSplitScale.lean)." },
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-tcnr: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

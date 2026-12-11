@@ -22,7 +22,7 @@
     "derivation",
     "Wedderburn"
   ],
-  "leanRef": "qou:QOU.Information.derivation_centralIdempotent_eq_zero",
+  "leanRef": "qou:QOU.Information.block_rigidity",
   "text": "block-rigidity.md",
   "provenance": "authored"
 }

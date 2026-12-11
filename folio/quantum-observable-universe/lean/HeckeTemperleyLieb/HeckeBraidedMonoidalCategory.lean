@@ -114,11 +114,11 @@ abbrev StrandHecke (n : ℕ) : Type u :=
   Hecke R (q : R) ((q⁻¹ : Rˣ) : R) (n - 1)
 
 /-- The `i`-th Artin–Hecke crossing generator `T_i ∈ H_n(q)` (`i : Fin (n - 1)`). -/
-noncomputable def gen (n : ℕ) (i : Fin (n - 1)) : StrandHecke R q n :=
+def gen (n : ℕ) (i : Fin (n - 1)) : StrandHecke R q n :=
   Hecke.σ R (q : R) ((q⁻¹ : Rˣ) : R) (n - 1) i
 
 /-- Explicit inverse `T_i⁻¹ = T_i - (q - q⁻¹) • 1 ∈ H_n(q)` of the `i`-th generator. -/
-noncomputable def genInv (n : ℕ) (i : Fin (n - 1)) : StrandHecke R q n :=
+def genInv (n : ℕ) (i : Fin (n - 1)) : StrandHecke R q n :=
   Hecke.σInv R (q : R) ((q⁻¹ : Rˣ) : R) (n - 1) i
 
 /-- Canonical Hecke quadratic relation `T_i² = (q - q⁻¹) • T_i + 1` in `H_n(q)` over `[CommRing R]`. -/
@@ -163,7 +163,7 @@ theorem gen_commute_symm (n : ℕ) (i j : Fin (n - 1))
   · exact gen_commute R q n i j hji
 
 /-- Universal lift out of `StrandHecke R q n` into any `R`-algebra `A` over `[CommRing R]`. -/
-noncomputable def strandLift {n : ℕ} {A : Type*} [Ring A] [Algebra R A]
+def strandLift {n : ℕ} {A : Type*} [Ring A] [Algebra R A]
     (g : Fin (n - 1) → A)
     (hquad : ∀ i, g i * g i = heckeParam R q • g i + 1)
     (hbraid : ∀ (i : Fin (n - 1)) (hi : i.val + 1 < n - 1),
@@ -199,7 +199,7 @@ theorem adjoin_gen_eq_top (n : ℕ) :
 
 /-- Transport `R`-algebra homomorphism along a propositional strand-count equality `a = b`, built
 by universal lift so generator images compute by `simp` without `Eq.rec`. -/
-noncomputable def castStrandAlg {a b : ℕ} (h : a = b) :
+def castStrandAlg {a b : ℕ} (h : a = b) :
     StrandHecke R q a →ₐ[R] StrandHecke R q b :=
   strandLift R q (fun i => gen R q b ⟨i.val, by omega⟩)
     (fun i => gen_quadratic R q b ⟨i.val, by omega⟩)
@@ -244,7 +244,7 @@ theorem castStrandAlg_castStrandAlg {a b c : ℕ} (h₁ : a = b) (h₂ : b = c)
 
 /-- Right-whiskering `R`-algebra homomorphism `H_m(q) →ₐ[R] H_{m+k}(q)` (`f ↦ f ⊗ id_k`),
 sending generator `T_i` (`i < m - 1`) to `T_i` on the left `m` strands. -/
-noncomputable def shiftRightAlg (m k : ℕ) :
+def shiftRightAlg (m k : ℕ) :
     StrandHecke R q m →ₐ[R] StrandHecke R q (m + k) :=
   strandLift R q (fun i => gen R q (m + k) ⟨i.val, by omega⟩)
     (fun i => gen_quadratic R q (m + k) ⟨i.val, by omega⟩)
@@ -261,7 +261,7 @@ theorem shiftRightAlg_gen (m k : ℕ) (i : Fin (m - 1)) :
 
 /-- Left-whiskering `R`-algebra homomorphism `H_k(q) →ₐ[R] H_{m+k}(q)` (`g ↦ id_m ⊗ g`),
 shifting generator `T_j` (`j < k - 1`) by `+m` onto `T_{m+j}` on the right `k` strands. -/
-noncomputable def shiftLeftAlg (m k : ℕ) :
+def shiftLeftAlg (m k : ℕ) :
     StrandHecke R q k →ₐ[R] StrandHecke R q (m + k) :=
   strandLift R q (fun j => gen R q (m + k) ⟨m + j.val, by omega⟩)
     (fun j => gen_quadratic R q (m + k) ⟨m + j.val, by omega⟩)
@@ -461,7 +461,7 @@ theorem ofEnd_toEnd {X : HeckeCat R q} (f : HeckeHom R q X X) :
   ext h; cases h; rfl
 
 /-- Coherence morphism `X ⟶ Y` associated to a strand-count equality `X.strands = Y.strands`. -/
-noncomputable def homOfEq {X Y : HeckeCat R q} (_ : X.strands = Y.strands) : HeckeHom R q X Y :=
+def homOfEq {X Y : HeckeCat R q} (_ : X.strands = Y.strands) : HeckeHom R q X Y :=
   ⟨fun _ => 1⟩
 
 end HeckeHom
@@ -470,7 +470,7 @@ variable (R : Type u) [CommRing R] (q : Rˣ)
 
 /-- `Category` instance on `HeckeCat R q`: diagrammatic composition `f ≫ g` multiplies in `H_n(q)`
 when `X.strands = Y.strands = Z.strands` and vanishes across distinct strand counts. -/
-noncomputable instance : Category (HeckeCat R q) where
+instance : Category (HeckeCat R q) where
   Hom X Y := HeckeHom R q X Y
   id _ := ⟨fun _ => 1⟩
   comp {X Y Z} f g := ⟨fun hXZ =>
@@ -514,7 +514,7 @@ theorem toEnd_comp {X : HeckeCat R q} (f g : X ⟶ X) :
   rw [dif_pos rfl, castStrandAlg_apply_rfl]
 
 /-- `Preadditive` structure on `HeckeCat R q`. -/
-noncomputable instance : Preadditive (HeckeCat R q) where
+instance : Preadditive (HeckeCat R q) where
   homGroup X Y := inferInstanceAs (AddCommGroup (HeckeHom R q X Y))
   add_comp P Q S f f' g := by
     ext hPS
@@ -540,7 +540,7 @@ noncomputable instance : Preadditive (HeckeCat R q) where
     · simp only [dif_neg hPQ, add_zero]
 
 /-- `R`-linear category structure on `HeckeCat R q`. -/
-noncomputable instance : Linear R (HeckeCat R q) where
+instance : Linear R (HeckeCat R q) where
   homModule X Y := inferInstanceAs (Module R (HeckeHom R q X Y))
   smul_comp X Y Z r f g := by
     ext hXZ
@@ -562,7 +562,7 @@ noncomputable instance : Linear R (HeckeCat R q) where
     · simp only [dif_neg hXY, smul_zero]
 
 /-- Structural coherence isomorphism `X ≅ Y` induced by `X.strands = Y.strands`. -/
-noncomputable def isoOfStrandsEq {X Y : HeckeCat R q} (h : X.strands = Y.strands) : X ≅ Y where
+def isoOfStrandsEq {X Y : HeckeCat R q} (h : X.strands = Y.strands) : X ≅ Y where
   hom := HeckeHom.homOfEq h
   inv := HeckeHom.homOfEq h.symm
   hom_inv_id := by
@@ -574,7 +574,7 @@ noncomputable def isoOfStrandsEq {X Y : HeckeCat R q} (h : X.strands = Y.strands
 
 /-- Monoidal structure data on `HeckeCat R q`: `⟨m⟩ ⊗ ⟨k⟩ = ⟨m + k⟩`, unit `⟨0⟩`, horizontal
 whiskerings via `shiftLeftAlg` and `shiftRightAlg`. -/
-noncomputable instance : MonoidalCategoryStruct (HeckeCat R q) where
+instance : MonoidalCategoryStruct (HeckeCat R q) where
   tensorObj X Y := ⟨X.strands + Y.strands⟩
   tensorUnit := ⟨0⟩
   whiskerLeft X {Y₁ Y₂} g := ⟨fun h =>
@@ -601,7 +601,7 @@ private lemma heckeCat_tensorUnit_strands :
 
 /-- Full `MonoidalCategory` instance on `HeckeCat R q`, with interchange proved from the
 bridge-separated far-commutation theorem `shiftRightAlg_commute_shiftLeftAlg`. -/
-noncomputable instance : MonoidalCategory (HeckeCat R q) where
+instance : MonoidalCategory (HeckeCat R q) where
   tensorHom_def {X₁ Y₁ X₂ Y₂} f g := by
     ext h; simp only [heckeCat_tensorObj_strands] at h
     change (if h₁ : X₁.strands = Y₁.strands then _ else 0) =
@@ -817,14 +817,14 @@ noncomputable instance : MonoidalCategory (HeckeCat R q) where
     simp
 
 /-- `MonoidalPreadditive` instance on `HeckeCat R q`. -/
-noncomputable instance : MonoidalPreadditive (HeckeCat R q) where
+instance : MonoidalPreadditive (HeckeCat R q) where
   whiskerLeft_zero := by intro X Y Z; ext h; exact map_zero _
   zero_whiskerRight := by intro X Y Z; ext h; exact map_zero _
   whiskerLeft_add _ _ := by ext h; exact map_add _ _ _
   add_whiskerRight _ _ := by ext h; exact map_add _ _ _
 
 /-- `MonoidalLinear R` instance on `HeckeCat R q`. -/
-noncomputable instance : MonoidalLinear R (HeckeCat R q) where
+instance : MonoidalLinear R (HeckeCat R q) where
   whiskerLeft_smul _ {_ _} _ _ := by ext h; exact map_smul _ _ _
   smul_whiskerRight _ {_ _} _ _ := by ext h; exact map_smul _ _ _
 
@@ -838,11 +838,11 @@ variable (R : Type u) [CommRing R] (q : Rˣ)
 
 /-- Totalized generator lookup returning `T_{idx} ∈ H_N(q)` when `idx < N - 1` and `1` otherwise,
 avoiding dependent bound-proof arguments inside recursive shuffle words. -/
-noncomputable def genOrOne (N idx : ℕ) : StrandHecke R q N :=
+def genOrOne (N idx : ℕ) : StrandHecke R q N :=
   if h : idx < N - 1 then gen R q N ⟨idx, h⟩ else 1
 
 /-- Totalized inverse-generator lookup returning `T_{idx}⁻¹ ∈ H_N(q)` when `idx < N - 1` and `1` otherwise. -/
-noncomputable def genInvOrOne (N idx : ℕ) : StrandHecke R q N :=
+def genInvOrOne (N idx : ℕ) : StrandHecke R q N :=
   if h : idx < N - 1 then genInv R q N ⟨idx, h⟩ else 1
 
 @[simp]
@@ -882,27 +882,27 @@ private lemma genOrOne_braid {N i : ℕ} (hi : i + 1 < N - 1) :
   exact gen_braid R q N ⟨i, hi0⟩ hi
 
 /-- Single-strand right-moving crossing row `T_s T_{s+1} ⋯ T_{s+n-1} ∈ H_N(q)`. -/
-noncomputable def rowRight (N s : ℕ) : ℕ → StrandHecke R q N
+def rowRight (N s : ℕ) : ℕ → StrandHecke R q N
   | 0 => 1
   | k + 1 => rowRight N s k * genOrOne R q N (s + k)
 
 /-- Explicit inverse `T_{s+n-1}⁻¹ ⋯ T_s⁻¹ ∈ H_N(q)` of `rowRight`. -/
-noncomputable def rowRightInv (N s : ℕ) : ℕ → StrandHecke R q N
+def rowRightInv (N s : ℕ) : ℕ → StrandHecke R q N
   | 0 => 1
   | k + 1 => genInvOrOne R q N (s + k) * rowRightInv N s k
 
 /-- Block-crossing shuffle word `c_{m, n} ∈ H_N(q)` passing `m` left strands over `n` right strands. -/
-noncomputable def blockBraid (N : ℕ) : ℕ → ℕ → StrandHecke R q N
+def blockBraid (N : ℕ) : ℕ → ℕ → StrandHecke R q N
   | 0, _ => 1
   | m + 1, n => rowRight R q N m n * blockBraid N m n
 
 /-- Explicit two-sided inverse `c_{m, n}⁻¹ ∈ H_N(q)` of `blockBraid`. -/
-noncomputable def blockBraidInv (N : ℕ) : ℕ → ℕ → StrandHecke R q N
+def blockBraidInv (N : ℕ) : ℕ → ℕ → StrandHecke R q N
   | 0, _ => 1
   | m + 1, n => blockBraidInv N m n * rowRightInv R q N m n
 
 /-- Offset-shifted block-crossing shuffle word at strand offset `off`. -/
-noncomputable def shiftedBlockBraid (N off : ℕ) : ℕ → ℕ → StrandHecke R q N
+def shiftedBlockBraid (N off : ℕ) : ℕ → ℕ → StrandHecke R q N
   | 0, _ => 1
   | m + 1, n => rowRight R q N (off + m) n * shiftedBlockBraid N off m n
 
@@ -1264,7 +1264,7 @@ private lemma shiftRightAlg_mul_blockBraid (m n : ℕ) (x : StrandHecke R q m) :
     rw [map_mul, mul_assoc, ihv, ← mul_assoc, ihu, mul_assoc, map_mul, map_mul]
 
 /-- Explicit block-crossing braiding isomorphism `β_{X, Y} : X ⊗ Y ≅ Y ⊗ X` in `HeckeCat R q`. -/
-noncomputable def heckeBraidingIso (X Y : HeckeCat R q) : X ⊗ Y ≅ Y ⊗ X where
+def heckeBraidingIso (X Y : HeckeCat R q) : X ⊗ Y ≅ Y ⊗ X where
   hom := ⟨fun _ => blockBraid R q (Y.strands + X.strands) X.strands Y.strands⟩
   inv := ⟨fun _ => blockBraidInv R q (X.strands + Y.strands) X.strands Y.strands⟩
   hom_inv_id := by
@@ -1309,7 +1309,7 @@ private lemma castStrandAlg_shiftedBlockBraid {N₁ N₂ : ℕ} (h : N₁ = N₂
 The graded Iwahori–Hecke category `HeckeCat R q` over any commutative ring `R` and unit `q : Rˣ`
 is a genuine `CategoryTheory.BraidedCategory`, satisfying left/right naturality and forward/reverse
 hexagon coherence for all strand counts `m, n, k : ℕ`. -/
-noncomputable instance : BraidedCategory (HeckeCat R q) where
+instance : BraidedCategory (HeckeCat R q) where
   braiding := heckeBraidingIso R q
   braiding_naturality_right X {Y Z} f := by
     ext h; simp only [heckeCat_tensorObj_strands] at h
@@ -1705,7 +1705,7 @@ theorem jimboAdj_commute (d n : ℕ) (i j : Fin (n - 1)) (hij : j.val + 2 ≤ i.
 
 /-- **Quantum Schur–Weyl Tensor Representation (`jimboRepAlgHom`):**
 Canonical `R`-algebra homomorphism `H_n(q) →ₐ[R] End_R((R^d)^{⊗ n})` sending `T_i ↦ Ř_{i, i+1}`. -/
-noncomputable def jimboRepAlgHom (d n : ℕ) :
+def jimboRepAlgHom (d n : ℕ) :
     StrandHecke R q n →ₐ[R] Module.End R (TensorSpace R d n) :=
   strandLift R q (jimboAdj R q d n)
     (jimboAdj_quadratic R q d n)
@@ -1941,7 +1941,7 @@ private lemma endWhiskerLeftAlg_intertwines (d m k : ℕ) (y : StrandHecke R q k
   exact AlgHom.congr_fun key y
 
 /-- Schur–Weyl `U_q(𝔤𝔩_d)`-centralizer operator subalgebra `⊆ End_R((R^d)^{⊗ n})`. -/
-noncomputable def jimboSubalgebra (d n : ℕ) : Subalgebra R (Module.End R (TensorSpace R d n)) :=
+def jimboSubalgebra (d n : ℕ) : Subalgebra R (Module.End R (TensorSpace R d n)) :=
   (jimboRepAlgHom R q d n).range
 
 /-- Flat carrier for Schur–Weyl centralizer operators in `End_R((R^d)^{⊗ n})`, avoiding
@@ -2152,7 +2152,7 @@ private lemma subWhisker_commute (d m k : ℕ)
     ← map_mul, ← map_mul, shiftRightAlg_commute_shiftLeftAlg]
 
 /-- `Category` instance on `JimboSchurWeylCat R q d`. -/
-noncomputable instance (d : ℕ) : Category (JimboSchurWeylCat R q d) where
+instance (d : ℕ) : Category (JimboSchurWeylCat R q d) where
   Hom X Y := JimboHom R q d X Y
   id _ := ⟨fun _ => 1⟩
   comp {X Y Z} f g := ⟨fun hXZ =>
@@ -2195,7 +2195,7 @@ private lemma jimboCat_hom_ext {d : ℕ} {X Y : JimboSchurWeylCat R q d} {f g : 
   JimboHom.ext (funext fun p => JimboOp.ext (h p))
 
 /-- `Preadditive` instance on `JimboSchurWeylCat R q d`. -/
-noncomputable instance (d : ℕ) : Preadditive (JimboSchurWeylCat R q d) where
+instance (d : ℕ) : Preadditive (JimboSchurWeylCat R q d) where
   homGroup X Y := inferInstanceAs (AddCommGroup (JimboHom R q d X Y))
   add_comp P Q S f f' g := by
     apply jimboCat_hom_ext; intro hPS
@@ -2219,7 +2219,7 @@ noncomputable instance (d : ℕ) : Preadditive (JimboSchurWeylCat R q d) where
     · rw [dif_neg hPQ, dif_neg hPQ, dif_neg hPQ, add_zero]
 
 /-- `Linear R` instance on `JimboSchurWeylCat R q d`. -/
-noncomputable instance (d : ℕ) : Linear R (JimboSchurWeylCat R q d) where
+instance (d : ℕ) : Linear R (JimboSchurWeylCat R q d) where
   homModule X Y := inferInstanceAs (Module R (JimboHom R q d X Y))
   smul_comp X Y Z r f g := by
     apply jimboCat_hom_ext; intro hXZ
@@ -2240,7 +2240,7 @@ noncomputable instance (d : ℕ) : Linear R (JimboSchurWeylCat R q d) where
       rw [mul_smul_comm]
     · rw [dif_neg hXY, dif_neg hXY, smul_zero]
 
-private noncomputable def jimboIsoOfEq (d : ℕ) {X Y : JimboSchurWeylCat R q d}
+private def jimboIsoOfEq (d : ℕ) {X Y : JimboSchurWeylCat R q d}
     (h : X.strands = Y.strands) : X ≅ Y where
   hom := ⟨fun _ => 1⟩
   inv := ⟨fun _ => 1⟩
@@ -2254,7 +2254,7 @@ private noncomputable def jimboIsoOfEq (d : ℕ) {X Y : JimboSchurWeylCat R q d}
     rw [dif_pos h.symm, map_one, mul_one]; rfl
 
 /-- Monoidal structure data on `JimboSchurWeylCat R q d`. -/
-noncomputable instance (d : ℕ) : MonoidalCategoryStruct (JimboSchurWeylCat R q d) where
+instance (d : ℕ) : MonoidalCategoryStruct (JimboSchurWeylCat R q d) where
   tensorObj X Y := ⟨X.strands + Y.strands⟩
   tensorUnit := ⟨0⟩
   whiskerLeft X {Y₁ Y₂} g := ⟨fun h =>
@@ -2280,7 +2280,7 @@ private lemma jimboCat_tensorUnit_strands (d : ℕ) :
     (𝟙_ (JimboSchurWeylCat R q d)).strands = 0 := rfl
 
 /-- `MonoidalCategory` instance on `JimboSchurWeylCat R q d`. -/
-noncomputable instance (d : ℕ) : MonoidalCategory (JimboSchurWeylCat R q d) where
+instance (d : ℕ) : MonoidalCategory (JimboSchurWeylCat R q d) where
   tensorHom_def {X₁ Y₁ X₂ Y₂} f g := by
     apply jimboCat_hom_ext; intro h; simp only [jimboCat_tensorObj_strands] at h
     change (if h₁ : X₁.strands = Y₁.strands then _ else (0 : JimboOp R q d _)).val =
@@ -2506,20 +2506,20 @@ noncomputable instance (d : ℕ) : MonoidalCategory (JimboSchurWeylCat R q d) wh
     simp
 
 /-- `MonoidalPreadditive` instance on `JimboSchurWeylCat R q d`. -/
-noncomputable instance (d : ℕ) : MonoidalPreadditive (JimboSchurWeylCat R q d) where
+instance (d : ℕ) : MonoidalPreadditive (JimboSchurWeylCat R q d) where
   whiskerLeft_zero := by intro X Y Z; apply jimboCat_hom_ext; intro h; exact congrArg JimboOp.val (map_zero _)
   zero_whiskerRight := by intro X Y Z; apply jimboCat_hom_ext; intro h; exact congrArg JimboOp.val (map_zero _)
   whiskerLeft_add _ _ := by apply jimboCat_hom_ext; intro h; exact congrArg JimboOp.val (map_add _ _ _)
   add_whiskerRight _ _ := by apply jimboCat_hom_ext; intro h; exact congrArg JimboOp.val (map_add _ _ _)
 
 /-- `MonoidalLinear R` instance on `JimboSchurWeylCat R q d`. -/
-noncomputable instance (d : ℕ) : MonoidalLinear R (JimboSchurWeylCat R q d) where
+instance (d : ℕ) : MonoidalLinear R (JimboSchurWeylCat R q d) where
   whiskerLeft_smul _ {_ _} _ _ := by apply jimboCat_hom_ext; intro h; exact congrArg JimboOp.val (map_smul _ _ _)
   smul_whiskerRight _ {_ _} _ _ := by apply jimboCat_hom_ext; intro h; exact congrArg JimboOp.val (map_smul _ _ _)
 
 /-- Underlying `HeckeCat → JimboSchurWeylCat` functor mapping `⟨n⟩ ↦ ⟨n⟩` and evaluating Hecke
 morphisms via the quantum Schur–Weyl representation `jimboRepAlgHom R q d n`. -/
-noncomputable def tauJimboFunctor (d : ℕ) : HeckeCat R q ⥤ JimboSchurWeylCat R q d where
+def tauJimboFunctor (d : ℕ) : HeckeCat R q ⥤ JimboSchurWeylCat R q d where
   obj X := ⟨X.strands⟩
   map {X Y} f := ⟨fun h => ⟨jimboRepAlgHom R q d Y.strands (f.toFun h), ⟨f.toFun h, rfl⟩⟩⟩
   map_id _ := by apply jimboCat_hom_ext; intro h; exact map_one _
@@ -2533,11 +2533,11 @@ noncomputable def tauJimboFunctor (d : ℕ) : HeckeCat R q ⥤ JimboSchurWeylCat
     · rw [dif_neg hXY, dif_neg hXY, map_zero]; rfl
 
 /-- `tauJimboFunctor` is additive. -/
-noncomputable instance (d : ℕ) : (tauJimboFunctor R q d).Additive where
+instance (d : ℕ) : (tauJimboFunctor R q d).Additive where
   map_add := by intro X Y f g; apply jimboCat_hom_ext; intro h; exact map_add _ _ _
 
 /-- `tauJimboFunctor` is `R`-linear. -/
-noncomputable instance (d : ℕ) : Functor.Linear R (tauJimboFunctor R q d) where
+instance (d : ℕ) : Functor.Linear R (tauJimboFunctor R q d) where
   map_smul := by intro X Y f r; apply jimboCat_hom_ext; intro h; exact map_smul _ _ _
 
 @[simp]
@@ -2550,7 +2550,7 @@ private lemma tauJimboFunctor_obj_tensor (d : ℕ) (X Y : HeckeCat R q) :
       (tauJimboFunctor R q d).obj X ⊗ (tauJimboFunctor R q d).obj Y := rfl
 
 /-- **`F1` Lax Monoidal Structure on `tauJimboFunctor R q d`.** -/
-noncomputable instance (d : ℕ) : (tauJimboFunctor R q d).LaxMonoidal where
+instance (d : ℕ) : (tauJimboFunctor R q d).LaxMonoidal where
   ε := 𝟙 (𝟙_ (JimboSchurWeylCat R q d))
   μ X Y := 𝟙 ((tauJimboFunctor R q d).obj X ⊗ (tauJimboFunctor R q d).obj Y)
   μ_natural_left {X Y} f X' := by
@@ -2579,7 +2579,7 @@ noncomputable instance (d : ℕ) : (tauJimboFunctor R q d).LaxMonoidal where
     exact (map_one (jimboRepAlgHom R q d _)).symm
 
 /-- **`F1` Oplax Monoidal Structure on `tauJimboFunctor R q d`.** -/
-noncomputable instance (d : ℕ) : (tauJimboFunctor R q d).OplaxMonoidal where
+instance (d : ℕ) : (tauJimboFunctor R q d).OplaxMonoidal where
   η := 𝟙 (𝟙_ (JimboSchurWeylCat R q d))
   δ X Y := 𝟙 ((tauJimboFunctor R q d).obj (X ⊗ Y))
   δ_natural_left {X Y} f X' := by
@@ -2609,14 +2609,14 @@ noncomputable instance (d : ℕ) : (tauJimboFunctor R q d).OplaxMonoidal where
 
 /-- **`F1` Strong Monoidal Functor (`Functor.Monoidal (tauJimboFunctor R q d)`):**
 `τ_d : HeckeCat R q ⥤ JimboSchurWeylCat R q d` is a genuine strong monoidal functor. -/
-noncomputable instance (d : ℕ) : (tauJimboFunctor R q d).Monoidal where
+instance (d : ℕ) : (tauJimboFunctor R q d).Monoidal where
   ε_η := Category.id_comp _
   η_ε := Category.id_comp _
   μ_δ _ _ := Category.id_comp _
   δ_μ _ _ := Category.id_comp _
 
 /-- Concrete Jimbo `R`-matrix shuffle braiding `β^R_{X, Y} : X ⊗ Y ≅ Y ⊗ X` on `JimboSchurWeylCat R q d`. -/
-noncomputable def jimboBraidingIso (d : ℕ) (X Y : JimboSchurWeylCat R q d) : X ⊗ Y ≅ Y ⊗ X where
+def jimboBraidingIso (d : ℕ) (X Y : JimboSchurWeylCat R q d) : X ⊗ Y ≅ Y ⊗ X where
   hom := (tauJimboFunctor R q d).map (β_ (⟨X.strands⟩ : HeckeCat R q) (⟨Y.strands⟩ : HeckeCat R q)).hom
   inv := (tauJimboFunctor R q d).map (β_ (⟨X.strands⟩ : HeckeCat R q) (⟨Y.strands⟩ : HeckeCat R q)).inv
   hom_inv_id := by
@@ -2627,7 +2627,7 @@ noncomputable def jimboBraidingIso (d : ℕ) (X Y : JimboSchurWeylCat R q d) : X
     rfl
 
 /-- `BraidedCategory` instance on `JimboSchurWeylCat R q d` induced by the Jimbo `R`-matrix shuffle. -/
-noncomputable instance (d : ℕ) : BraidedCategory (JimboSchurWeylCat R q d) where
+instance (d : ℕ) : BraidedCategory (JimboSchurWeylCat R q d) where
   braiding := jimboBraidingIso R q d
   braiding_naturality_right X {Y Z} f := by
     apply jimboCat_hom_ext; intro h; simp only [jimboCat_tensorObj_strands] at h
@@ -2709,7 +2709,7 @@ noncomputable instance (d : ℕ) : BraidedCategory (JimboSchurWeylCat R q d) whe
 /-- **`F2` Braided Monoidal Functor (`Functor.Braided (tauJimboFunctor R q d)`):**
 `τ_d : HeckeCat R q ⥤ JimboSchurWeylCat R q d` preserves the braiding (`R`-matrix shuffle) for
 every dimension `d : ℕ` and every pair of strand counts `X, Y`. -/
-noncomputable instance (d : ℕ) : (tauJimboFunctor R q d).Braided :=
+instance (d : ℕ) : (tauJimboFunctor R q d).Braided :=
   Functor.Braided.mk fun X Y => by
     change 𝟙 _ ≫ (tauJimboFunctor R q d).map (β_ X Y).hom =
       (β_ ((tauJimboFunctor R q d).obj X) ((tauJimboFunctor R q d).obj Y)).hom ≫ 𝟙 _
@@ -2733,14 +2733,14 @@ section MarkovBridges
 variable (R : Type u) [CommRing R] (q : Rˣ)
 
 /-- Canonical `R`-algebra homomorphism from `StrandHecke R q 2` onto `H2A R (q - q⁻¹)`. -/
-noncomputable def toH2AAlgHom : StrandHecke R q 2 →ₐ[R] H2A R (heckeParam R q) :=
+def toH2AAlgHom : StrandHecke R q 2 →ₐ[R] H2A R (heckeParam R q) :=
   strandLift R q (fun _ => (⟨0, 1⟩ : H2A R (heckeParam R q)))
     (fun _ => by apply H2A.ext <;> simp)
     (fun i hi => absurd hi (by omega))
     (fun i j hij => absurd hij (by omega))
 
 /-- Inverse `R`-algebra homomorphism from `H2A R (q - q⁻¹)` onto `StrandHecke R q 2`. -/
-noncomputable def ofH2AAlgHom : H2A R (heckeParam R q) →ₐ[R] StrandHecke R q 2 where
+def ofH2AAlgHom : H2A R (heckeParam R q) →ₐ[R] StrandHecke R q 2 where
   toFun x := x.a • 1 + x.b • gen R q 2 ⟨0, by decide⟩
   map_one' := by simp
   map_mul' x y := by
@@ -2766,7 +2766,7 @@ noncomputable def ofH2AAlgHom : H2A R (heckeParam R q) →ₐ[R] StrandHecke R q
 
 /-- **`n = 2` `R`-Algebra Equivalence (`strandHeckeTwoEquiv`):**
 `StrandHecke R q 2 ≃ₐ[R] H2A R (q - q⁻¹)` over arbitrary `[CommRing R]`. -/
-noncomputable def strandHeckeTwoEquiv : StrandHecke R q 2 ≃ₐ[R] H2A R (heckeParam R q) :=
+def strandHeckeTwoEquiv : StrandHecke R q 2 ≃ₐ[R] H2A R (heckeParam R q) :=
   AlgEquiv.ofAlgHom (toH2AAlgHom R q) (ofH2AAlgHom R q)
     (by
       ext x <;> simp [toH2AAlgHom, ofH2AAlgHom])
@@ -2797,7 +2797,7 @@ theorem braiding_one_one_sq_ne_id (hneq : heckeParam R q ≠ 0) :
 
 /-- Canonical `R`-algebra homomorphism from `StrandHecke R q 3` onto `H3A R (q - q⁻¹)` sending
 `T_0 ↦ s_0` (`![0, 1, 0, 0, 0, 0]`) and `T_1 ↦ s_1` (`![0, 0, 1, 0, 0, 0]`). -/
-noncomputable def toH3AAlgHom : StrandHecke R q 3 →ₐ[R] H3A R (heckeParam R q) :=
+def toH3AAlgHom : StrandHecke R q 3 →ₐ[R] H3A R (heckeParam R q) :=
   strandLift R q
     (fun i => if i.val = 0 then ⟨![0, 1, 0, 0, 0, 0]⟩ else ⟨![0, 0, 1, 0, 0, 0]⟩)
     (fun i => by
@@ -2811,7 +2811,7 @@ noncomputable def toH3AAlgHom : StrandHecke R q 3 →ₐ[R] H3A R (heckeParam R 
 
 /-- Explicit `R`-linear section `H3A R (q - q⁻¹) →ₗ[R] StrandHecke R q 3` on the 6-element
 normal-form basis `[1, T_0, T_1, T_1 T_0, T_0 T_1, T_0 T_1 T_0]`. -/
-noncomputable def ofH3ALin : H3A R (heckeParam R q) →ₗ[R] StrandHecke R q 3 where
+def ofH3ALin : H3A R (heckeParam R q) →ₗ[R] StrandHecke R q 3 where
   toFun w :=
     let t0 := gen R q 3 ⟨0, by decide⟩
     let t1 := gen R q 3 ⟨1, by decide⟩
@@ -2937,7 +2937,7 @@ private lemma ofH3A_toH3A (x : StrandHecke R q 3) :
 
 /-- **`n = 3` `R`-Algebra Equivalence (`strandHeckeThreeEquiv`):**
 `StrandHecke R q 3 ≃ₐ[R] H3A R (q - q⁻¹)` over arbitrary `[CommRing R]`. -/
-noncomputable def strandHeckeThreeEquiv : StrandHecke R q 3 ≃ₐ[R] H3A R (heckeParam R q) :=
+def strandHeckeThreeEquiv : StrandHecke R q 3 ≃ₐ[R] H3A R (heckeParam R q) :=
   AlgEquiv.ofBijective (toH3AAlgHom R q)
     ⟨fun x y hxy => by rw [← ofH3A_toH3A R q x, ← ofH3A_toH3A R q y, hxy],
      fun w => ⟨ofH3ALin R q w, toH3A_ofH3A R q w⟩⟩
@@ -2959,11 +2959,11 @@ theorem strandHeckeThreeEquiv_shiftRight_eq_iotaAlg (x : StrandHecke R q 2) :
   exact AlgHom.congr_fun key x
 
 /-- Categorical Ocneanu Markov trace on `End_{HeckeCat R q}(⟨2⟩)` at parameter `z : R`. -/
-noncomputable def catMarkovTrace₂ (z : R) (f : (⟨2⟩ : HeckeCat R q) ⟶ ⟨2⟩) : R :=
+def catMarkovTrace₂ (z : R) (f : (⟨2⟩ : HeckeCat R q) ⟶ ⟨2⟩) : R :=
   H2A.trace₂ z (strandHeckeTwoEquiv R q (HeckeHom.toEnd f))
 
 /-- Categorical Ocneanu Markov trace on `End_{HeckeCat R q}(⟨3⟩)` at parameter `z : R`. -/
-noncomputable def catMarkovTrace₃ (z : R) (g : (⟨3⟩ : HeckeCat R q) ⟶ ⟨3⟩) : R :=
+def catMarkovTrace₃ (z : R) (g : (⟨3⟩ : HeckeCat R q) ⟶ ⟨3⟩) : R :=
   H3A.trace z (strandHeckeThreeEquiv R q (HeckeHom.toEnd g))
 
 /-- Cyclicity of the categorical Markov trace on `End(⟨2⟩)`. -/

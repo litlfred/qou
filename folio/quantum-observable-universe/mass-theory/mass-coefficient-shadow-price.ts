@@ -43,6 +43,7 @@ export default conjecture({
     "derived-coefficient",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Open conjecture; the work to prove, refute or narrow it is tracked by bean qou-3f2n." },
     { kind: "status", date: "2026-12-07", body: "Conjecture: the factorisation u*_lambda = C_lambda S_lambda, the independence of the scaling functions and the identification of each mass-formula coefficient with one dual are asserted, not derived. The usable proved part (the partition-indexed program and its dual) is the Evidence paragraph." },
     { kind: "caveat", date: "2026-11-29", body: "The lean.ref names the class MassCoefficientShadowPrice, which carries the coefficients $C_\\lambda$ as data; no declaration proves that each coefficient is the shadow price of the corresponding partition-indexed Frobenius positivity constraint." },
     { kind: "caveat", date: "2026-10-11", body: "Two inconsistent definitions of $C_\\lambda$: `rem:unified-iterative-correction` uses $C_\\lambda = m_e\\,H_q(\\lambda)$ (the $q$-hook product), while `conj:mass-coefficient-shadow-price` carries $C_\\lambda = w_\\lambda\\,h/2$ as the class field `C_eq`. At $(2,2)$ these give $6.2893$ MeV and $m_e w h/2 = 0.00887$ MeV; no stated map relates them. Neither is derived: the hook value is asserted universal and fails for six of the seven mass-formula coefficients, and the factorisation $u^*_\\lambda = C_\\lambda S_\\lambda(Z,N,A)$ is a class field the stated LP cannot produce, since its dual constraints carry no $(Z,N)$." },

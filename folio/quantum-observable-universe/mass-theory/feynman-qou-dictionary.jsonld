@@ -15,12 +15,16 @@
   "title": "Dictionary: Feynman path integral $\\leftrightarrow$ QOU categorical trace",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-transfer-matrix",
+    "papers/quantum-observable-universe/blocks/thm-feynman-history-vs-spectral-collapse",
     "papers/quantum-observable-universe/blocks/conj-feynman-classical-limit",
     "papers/quantum-observable-universe/blocks/prop-photon-threading-mass"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-feynman-categorical-trace",
   "cites": [
-    "references/yekutieli2015"
+    "references/yekutieli2015",
+    "references/ram2006",
+    "references/okounkov-vershik1996",
+    "references/hoefsmit1974"
   ],
   "tags": [
     "path-integral",

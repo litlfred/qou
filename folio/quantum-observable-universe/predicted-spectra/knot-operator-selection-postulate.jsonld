@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-knot-operator-selection-postulate",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:knot-operator-selection-postulate",
+  "kind": "remark",
+  "title": "Minimum-action selection (postulate)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-knot-operator-selection",
+    "papers/quantum-observable-universe/blocks/rem-knot-operator-selection-multichannel"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-knot-operator-selection",
+  "text": "knot-operator-selection-postulate.md",
+  "provenance": "authored"
+}

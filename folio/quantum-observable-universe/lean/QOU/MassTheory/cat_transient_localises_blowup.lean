@@ -121,4 +121,33 @@ theorem cat_transient_localises_blowup
   refine ⟨c, hc, hsum, ?_⟩
   rw [← hsum, map_sum]
 
+open CatTransient in
+/-- **Transient trace localises to the blow-up centres, with well-defined local
+contributions** ([`lem:topological-mass-cat-transient`], full form).
+
+Hypothesis (K) of the lemma, that the transient part splits as the internal
+direct sum `⨁ᵢ Kᵢ` of the local kernels, is carried as its two halves: the
+transient component lies in the span of the `Kᵢ` (`hsupp`) and the `Kᵢ` are
+independent (`hindep`).  *Derived*: there are local pieces `cᵢ ∈ Kᵢ` summing to
+`α − τ̂ₙ(α)`, the trace of the transient component is `Σᵢ tr(cᵢ)`, and any other
+such split agrees with `c` at every centre `i < N`, so each local contribution
+`tr_trans(ϱ, pᵢ) := tr(cᵢ)` is well defined.  No hypothesis mentions the trace. -/
+theorem cat_transient_localises_blowup_unique
+    {R A B : Type*} [CommRing R] [AddCommGroup A] [Module R A]
+    [AddCommGroup B] [Module R B]
+    (alpha : A) (tauHat : A → A) (trFrob : A →ₗ[R] R)
+    (d : ℕ → A →ₗ[R] B) (N : ℕ)
+    (hsupp : alpha - tauHat alpha ∈ ⨆ i ∈ Finset.range N, localKer d i)
+    (hindep : iSupIndep (localKer d)) :
+    ∃ c : ℕ → A, (∀ i, c i ∈ localKer d i) ∧
+      ∑ i ∈ Finset.range N, c i = alpha - tauHat alpha ∧
+      trFrob (alpha - tauHat alpha) = ∑ i ∈ Finset.range N, trFrob (c i) ∧
+      ∀ c' : ℕ → A, (∀ i, c' i ∈ localKer d i) →
+        ∑ i ∈ Finset.range N, c' i = alpha - tauHat alpha →
+        ∀ i ∈ Finset.range N, trFrob (c' i) = trFrob (c i) := by
+  obtain ⟨c, hc, hsum, htr⟩ :=
+    cat_transient_localises_blowup alpha tauHat trFrob d N hsupp
+  refine ⟨c, hc, hsum, htr, fun c' hc' hsum' i hi => ?_⟩
+  rw [localPiece_unique d N hindep c' c hc' hc (hsum'.trans hsum.symm) i hi]
+
 end QOU.TopologicalMass

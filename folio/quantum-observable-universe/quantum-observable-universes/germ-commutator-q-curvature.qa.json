@@ -483,6 +483,61 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice changes and label references replaced by descriptive pointers. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: The claimed value is taken as a definition: F_q is defined as the commutator. The link to curvature is admitted to be a \"narrative bridge\", and the statement carries physical readings."
+      },
+      {
+        "field_hash": {
+          "md": "466a6b8ca312",
+          "ts": "d48f17d1a99a",
+          "lean": "bee6ba7772d2",
+          "lean_statement": "171e526c9db1"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:55.053Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "severity": "minor",
+        "evidence": "germ-commutator-q-curvature.md:19-22 'Generically the non-cocommutativity of the Hopf structure forces F_q ≠ 0, so independent fermionic observations at the same point necessarily disagree.' — no Lean counterpart; germ-commutator-q-curvature.lean:79-80 'def Fq (P) : R := P.transport₁ * P.transport₂ - P.transport₂ * P.transport₁'",
+        "notes": "The core identity [δq₁,δq₂] = F_q, agree_iff_flat and curvature_antisymm match the .md (Lean over any ring, more general than H_n(R[[h]],q)), with F_q defined as the first-order transport defect, and the narrative proof explains the cancellation well. But the statement asserts, inside numbered consequence 1, that non-cocommutativity generically forces F_q ≠ 0 so fermionic observers necessarily disagree; the narrative proof itself says this 'is not derived here', and nothing formalises it (Class B overreach). The identification of this F_q with the q-flat connection's curvature is likewise a definitional reading, which the statement should say."
+      },
+      {
+        "field_hash": {
+          "md": "da4c0cdcd392",
+          "ts": "d48f17d1a99a",
+          "lean": "bee6ba7772d2",
+          "lean_statement": "171e526c9db1"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:35:58.197Z",
+        "reviewed_sha": "47c818485d6209e4532f9f3f50969759a344f290",
+        "severity": "major",
+        "evidence": "germ-commutator-q-curvature.md:1 'Define the $q$-curvature on the loop they span as the transport defect around the parallelogram, $F_q = (1 + \\delta q_1)(1 + \\delta q_2) - (1 + \\delta q_2)(1 + \\delta q_1)$'; germ-commutator-q-curvature.lean:79 'def Fq' and :87-90 commutator_eq_curvature closed by noncomm_ring",
+        "notes": "Lean and .md agree exactly, but the narrowed statement is definitional: F_q is defined in the statement so that '[δq1,δq2] = F_q' is the ring identity [1+a,1+b] = [a,b]; the consequences are a rewrite and commutator antisymmetry. The title and prose call F_q 'the q-curvature' though nothing links it to the curvature of def:q-flat-connection (proof remark admits it is 'an interpretation'). Fix: either demote to a remark/definition (define F_q as transport defect, note the identity), or strengthen the Lean to prove F_q equals the curvature of the q-flat connection."
+      },
+      {
+        "field_hash": {
+          "md": "0f1dfb56079e",
+          "ts": "e6e3b74e4e59",
+          "lean": "181af17dda5a",
+          "lean_statement": "8f16496bd52c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:08:32.801Z",
+        "reviewed_sha": "cfc1c8ecbfb0f4b9db9da179f30ae9e3c5b370c8",
+        "notes": "Compared .md (a) structure equation, (b) K = [dq1,dq2] = F_q, consequences 1-2 with germ-commutator-q-curvature.lean: QFlatPair.structure_equation (L170, derived from semilinearity and commuting shifts), curvature_smul_flat (L178), ObservationParallelogram.commutator_eq_qflat_curvature (lean.ref, L206: curvature of the germ pair A_i = 1+dq_i equals the commutator, and the commutator equals F_q, by noncomm_ring under the shift-fixing hypotheses), agree_iff_flat, curvature_antisymm. Curvature and F_q are definitions, not structure fields asserting the claim; Lean's fixing hypotheses (sigma1 dq2 = dq2, sigma2 dq1 = dq1) are weaker than the .md's 'fixed by both shifts', so Lean is at least as general. No sorry/axiom. Proof .md explains why the double shifts cancel and only the ordering defect survives."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2500,6 +2555,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T08:07:26.788Z",
+  "updated_at": "2026-12-08T01:08:32.801Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

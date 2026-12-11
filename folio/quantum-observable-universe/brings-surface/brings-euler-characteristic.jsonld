@@ -30,7 +30,7 @@
     "categorical-trace",
     "descartes-substrate"
   ],
-  "leanRef": "qou:QOU.MassTheory.brings_euler_characteristic",
+  "leanRef": "qou:QOU.ArchimedeanUniverse.brings_euler_characteristic",
   "text": "brings-euler-characteristic.md",
   "provenance": "authored"
 }

@@ -1,14 +1,21 @@
 import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Algebra.Algebra.Basic
+import Mathlib.Algebra.Order.GroupWithZero.Unbundled.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NoncommRing
+import Mathlib.Tactic.NormNum
 
 /-!
 # QOU.Archimedean.parity_violation_skein
 
-**Placeholder canonical** for content block at
-[`quantum-observable-universe/archimedean-universe/parity-violation-skein.ts`](quantum-observable-universe/archimedean-universe/parity-violation-skein.ts).
+Content block: `predicted-spectra/parity-violation-skein`.
 
-The full Lean statement is pending; this stub exists so the
-`lean.ref` URI `qou:QOU.Archimedean.parity_violation_skein` resolves to a real declaration in the `qou`
-Lake package.
+`parity_violation_skein_of_hecke` derives the proposition from the Hecke
+relation over any ordered commutative ring (ring-first). The older
+`parity_violation_skein` below only projects the fields of
+`ParityViolationSkeinContext` and is kept for existing callers.
 -/
 
 namespace QOU.Archimedean
@@ -121,5 +128,113 @@ theorem parity_violation_skein [ctx : ParityViolationSkeinContext] :
     (ctx.parityInvariant ↔ ctx.q = ctx.q⁻¹) ∧
     ctx.q ≠ 1 :=
   by refine ⟨ctx.claim_i_hecke_eigenvalues, ctx.claim_ii_skein_mirror_iff_eigenvalue_eq, ctx.claim_iii_q_ne_one_on_substrate⟩
+
+
+section SkeinMirror
+
+variable {R : Type*} [CommRing R]
+
+/-- Coefficients of `[L₊]` and `[L₋]` in the Skein relation
+    `q[L₊] − q⁻¹[L₋] = (q^{1/2} − q^{-1/2})[L₀]`, for a unit `q`. -/
+-- Ref: [leitner2026] predicted-spectra/parity-violation-skein-proof.md
+def skeinCoeffs (q : Rˣ) : R × R := ((q : R), -((q⁻¹ : Rˣ) : R))
+
+/-- The mirror `𝒫 : L₊ ↔ L₋` swaps the two crossing coefficients and leaves
+    the smoothing `L₀` alone. -/
+-- Ref: [leitner2026] predicted-spectra/parity-violation-skein-proof.md
+def skeinMirror (v : R × R) : R × R := (v.2, v.1)
+
+/-- Parity invariance: the mirrored relation is a consequence of the
+    original, i.e. its crossing coefficients are proportional to the original ones. -/
+-- Ref: [leitner2026] predicted-spectra/parity-violation-skein-proof.md
+def SkeinParityInvariant (q : Rˣ) : Prop :=
+  ∃ c : R, skeinMirror (skeinCoeffs q) = c • skeinCoeffs q
+
+/-- Over any commutative ring: parity invariant iff `q⁴ = 1` (the common
+    factor is `c = −q⁻²` from `L₊` and `c = −q²` from `L₋`). -/
+-- Ref: [leitner2026] predicted-spectra/parity-violation-skein-proof.md
+theorem skeinParityInvariant_iff_pow_four (q : Rˣ) :
+    SkeinParityInvariant q ↔ (q : R) ^ 4 = 1 := by
+  have hqi : ((q⁻¹ : Rˣ) : R) * q = 1 := q.inv_mul
+  unfold SkeinParityInvariant skeinMirror skeinCoeffs
+  constructor
+  · rintro ⟨c, hc⟩
+    simp only [Prod.smul_mk, smul_eq_mul, Prod.mk.injEq] at hc
+    obtain ⟨h1, h2⟩ := hc
+    have e2 : c = -(q : R) ^ 2 := by
+      linear_combination (q : R) * h2 - c * hqi
+    have e1 : c * (q : R) ^ 2 = -1 := by
+      linear_combination -(q : R) * h1 - hqi
+    rw [e2] at e1
+    linear_combination -e1
+  · intro h4
+    refine ⟨-(q : R) ^ 2, ?_⟩
+    simp only [Prod.smul_mk, smul_eq_mul, Prod.mk.injEq]
+    constructor
+    · linear_combination ((q⁻¹ : Rˣ) : R) * h4 - (q : R) ^ 3 * hqi
+    · linear_combination -(q : R) * hqi
+
+/-- On the positive ray of an ordered ring: parity invariant iff `q = 1`. -/
+-- Ref: [leitner2026] predicted-spectra/parity-violation-skein-proof.md
+theorem skeinParityInvariant_iff_eq_one [LinearOrder R] [IsStrictOrderedRing R]
+    (q : Rˣ) (hq : 0 < (q : R)) : SkeinParityInvariant q ↔ (q : R) = 1 := by
+  rw [skeinParityInvariant_iff_pow_four q, pow_eq_one_iff_of_nonneg hq.le (by norm_num)]
+
+end SkeinMirror
+
+
+section HeckeMirror
+
+variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+
+/-- The Hecke relation `σ² = (q − q⁻¹)σ + 1` is `(σ − q)(σ + q⁻¹) = 0`:
+    the eigenvalues of `σ` are `q` and `−q⁻¹`. -/
+-- Ref: [leitner2026] predicted-spectra/parity-violation-skein-proof.md
+theorem hecke_relation_iff_factored (q : Rˣ) (s : A) :
+    s * s = ((q : R) - ((q⁻¹ : Rˣ) : R)) • s + 1 ↔
+      (s - algebraMap R A q) * (s + algebraMap R A ((q⁻¹ : Rˣ) : R)) = 0 := by
+  have key : (s - algebraMap R A q) * (s + algebraMap R A ((q⁻¹ : Rˣ) : R))
+      = s * s - (((q : R) - ((q⁻¹ : Rˣ) : R)) • s + 1) := by
+    rw [Algebra.smul_def, sub_mul, mul_add, mul_add, ← Algebra.commutes ((q⁻¹ : Rˣ) : R) s,
+      ← map_mul, q.mul_inv, map_one, map_sub]
+    noncomm_ring
+  rw [key, sub_eq_zero]
+
+/-- The mirror `σ ↦ σ⁻¹` carries the Hecke relation at `q` to the Hecke
+    relation at `q⁻¹` (eigenvalues `q⁻¹` and `−q`). -/
+-- Ref: [leitner2026] predicted-spectra/parity-violation-skein-proof.md
+theorem hecke_inverse_relation (q : Rˣ) (u : Aˣ)
+    (hu : (u : A) * u = ((q : R) - ((q⁻¹ : Rˣ) : R)) • (u : A) + 1) :
+    ((u⁻¹ : Aˣ) : A) * ((u⁻¹ : Aˣ) : A)
+      = (((q⁻¹ : Rˣ) : R) - (q : R)) • ((u⁻¹ : Aˣ) : A) + 1 := by
+  have hinv : ((u⁻¹ : Aˣ) : A) = (u : A) - ((q : R) - ((q⁻¹ : Rˣ) : R)) • (1 : A) := by
+    have h := congrArg (fun x => ((u⁻¹ : Aˣ) : A) * x) hu
+    simp only [← mul_assoc, Units.inv_mul, one_mul, mul_add, mul_one,
+      mul_smul_comm] at h
+    rw [h]; abel
+  calc ((u⁻¹ : Aˣ) : A) * ((u⁻¹ : Aˣ) : A)
+      = ((u⁻¹ : Aˣ) : A) * ((u : A) - ((q : R) - ((q⁻¹ : Rˣ) : R)) • (1 : A)) := by rw [← hinv]
+    _ = (((q⁻¹ : Rˣ) : R) - (q : R)) • ((u⁻¹ : Aˣ) : A) + 1 := by
+      rw [mul_sub, Units.inv_mul, mul_smul_comm, mul_one, ← neg_sub (q : R), neg_smul]
+      abel
+
+end HeckeMirror
+
+/-- **Parity non-conservation from the Skein relation**
+    ([`prop:parity-violation-skein`]), derived from the Hecke relation over any
+    ordered commutative ring, `q` a positive unit: `σ` has eigenvalues `q, −q⁻¹`;
+    its mirror `σ⁻¹` satisfies the Hecke relation at `q⁻¹`; and the Skein
+    relation is parity invariant iff `q = 1`. Replaces `parity_violation_skein`,
+    whose three conjuncts were fields of `ParityViolationSkeinContext`. -/
+-- Ref: [leitner2026] predicted-spectra/parity-violation-skein-proof.md
+theorem parity_violation_skein_of_hecke {R A : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] [Ring A] [Algebra R A] (q : Rˣ) (hq : 0 < (q : R)) (σ : Aˣ)
+    (hσ : (σ : A) * σ = ((q : R) - ((q⁻¹ : Rˣ) : R)) • (σ : A) + 1) :
+    ((σ : A) - algebraMap R A q) * ((σ : A) + algebraMap R A ((q⁻¹ : Rˣ) : R)) = 0 ∧
+    ((σ⁻¹ : Aˣ) : A) * ((σ⁻¹ : Aˣ) : A)
+      = (((q⁻¹ : Rˣ) : R) - (q : R)) • ((σ⁻¹ : Aˣ) : A) + 1 ∧
+    (SkeinParityInvariant q ↔ (q : R) = 1) :=
+  ⟨(hecke_relation_iff_factored q (σ : A)).1 hσ, hecke_inverse_relation q σ hσ,
+    skeinParityInvariant_iff_eq_one q hq⟩
 
 end QOU.Archimedean

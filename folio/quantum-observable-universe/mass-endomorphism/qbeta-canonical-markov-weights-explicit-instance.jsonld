@@ -29,7 +29,7 @@
     "sqrt-q-bearing",
     "3b-cond"
   ],
-  "leanRef": "qou:QOU.BraidKnot.CanonicalMarkovWeightsH3.explicitInstance",
+  "leanRef": "qou:QOU.BraidKnot.canonicalMarkovWeightsH3_explicitInstance_spec",
   "text": "qbeta-canonical-markov-weights-explicit-instance.md",
   "provenance": "authored"
 }

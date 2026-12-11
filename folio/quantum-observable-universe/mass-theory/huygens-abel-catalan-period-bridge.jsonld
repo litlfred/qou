@@ -36,7 +36,7 @@
     "figure-eight-knot",
     "periods"
   ],
-  "leanRef": "qou:QOU.Core.HuygensTautochroneAndAbelCatalanBridge.centralBinomSeries_mul_one_sub_two_X_catalanSeries_eq_one",
+  "leanRef": "qou:QOU.MassTheory.Backing.HuygensAbelCatalanPeriodBridge.huygens_abel_catalan_period_bridge",
   "text": "huygens-abel-catalan-period-bridge.md",
   "provenance": "authored"
 }

@@ -9,7 +9,3 @@ $$
   \sum_{k \ge 1} [k]_x^2\, x^{k-1} = \frac{1 + x^2}{(1 - x)(1 - x^2)(1 - x^3)}, \qquad |x| < 1,
 $$
 which is $\mathcal{M}_1(x)$ times $(1 + x^2)/((1 + x)^2(1 + x + x^2))$: strictly smaller on $0 < x < 1$, and $1/6$ of it as $x \to 1$. With symmetric quantum integers $[k]_q = (q^k - q^{-k})/(q - q^{-1})$, every term at $x = q^{-1}$ is at least $1$ once $q \ge 1$, so the series diverges. The factor $1/\hbar_q^3$ in the pair weight is therefore a property of the classical ladder, and which quantum integer the ladder carries has to be fixed before the measure is.
-
-Lean: class `LinearSpectralMeasure` and theorem `pairWeight_eq` in [`ProductionBindingHypotheses.lean`](../lean/QOU/Nuclear/ProductionBindingHypotheses.lean); `diracModeWeight_succ`, `dirac_spectral_trunc`, `production_eq_dirac_mul`, `not_linearSpectralMeasure_of_dirac_law` in [`LinearSpectralMeasureReduction.lean`](../lean/QOU/Nuclear/LinearSpectralMeasureReduction.lean).
-
-Quantum integers: `quantum_casimir_generating_series`, `quantumM1_mul`, `quantumM1_lt_classical`, `one_le_symTerm`, `le_sum_symTerm` in [`QuantumSpectralMeasure.lean`](../lean/QOU/Nuclear/QuantumSpectralMeasure.lean).

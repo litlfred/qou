@@ -18,4 +18,7 @@ export default remark({
     "closed-form",
     "information-theory",
   ],
+  authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): forward-link [stratified length and distance scales](#rem:spacetime-length-distance-layers)" },
+  ],
 });

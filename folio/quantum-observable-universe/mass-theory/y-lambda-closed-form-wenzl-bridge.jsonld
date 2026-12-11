@@ -31,7 +31,7 @@
     "q-rational",
     "principal-specialization"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.y_lambda_closed_form_wenzl_bridge",
+  "leanRef": "qou:QOU.MassTheory.Backing.YLambdaClosedFormWenzlBridge.y_lambda_closed_form_wenzl_bridge",
   "text": "y-lambda-closed-form-wenzl-bridge.md",
   "leanSource": "y-lambda-closed-form-wenzl-bridge.lean",
   "provenance": "authored"
