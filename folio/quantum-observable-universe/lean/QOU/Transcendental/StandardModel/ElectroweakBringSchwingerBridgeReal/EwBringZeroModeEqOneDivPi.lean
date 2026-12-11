@@ -30,6 +30,6 @@ theorem ewBringZeroMode_eq_one_div_pi :
     rw [Ring.inverse_eq_inv', ← div_eq_mul_inv]
     rfl
   rw [← e]
-  exact ewBringZeroModeP_eq_one_div_p Real.pi_ne_zero
+  exact (show ewBringZeroModeP Real.pi = 1 / Real.pi by rw [ewBringZeroModeP_eq_inverse _ (isUnit_iff_ne_zero.mpr two_ne_zero) (isUnit_iff_ne_zero.mpr three_ne_zero), Ring.inverse_eq_inv', one_div])
 
 end QOU.StandardModel
