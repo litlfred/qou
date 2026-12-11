@@ -65,7 +65,9 @@ from alpha_shift_torus import (  # noqa: E402
     q_sym,
 )
 from hecke_characters import partitions_of  # noqa: E402
-from lp_dual_solver import provenance, solve_operator_selection_lp  # noqa: E402
+from fractions import Fraction  # noqa: E402
+from exact_lp import as_lp_dual_result, simplex_lp_min  # noqa: E402
+from lp_dual_solver import provenance  # noqa: E402
 from nh_basis_shift import (  # noqa: E402
     cyclic_coxeter_word,
     hecke_word_matrix,
@@ -90,11 +92,10 @@ def markov_trace_per_irrep(word: List[int], n: int, q0_sp: sp.Rational) -> Dict[
         lam_t = tuple(lam)
         M = hecke_word_matrix(word, lam_t)
         chi = sp.cancel(M.trace())
-        try:
-            val = float(chi.subs(q_sym, q0_sp).evalf())  # float64-ok: LP cost input to solve_operator_selection_lp
-        except (TypeError, ValueError):
-            val = float("nan")  # float64-ok: NaN sentinel
-        out[lam_t] = val
+        # Exact: chi is a rational function of q and q0_sp is rational, so
+        # the per-irrep trace is an exact rational (bean qou-wqm3).
+        val = sp.Rational(sp.cancel(chi.subs(q_sym, q0_sp)))
+        out[lam_t] = Fraction(int(val.p), int(val.q))
     return out
 
 
@@ -168,32 +169,29 @@ def main() -> None:
         # Build LP
         parts = [tuple(p) for p in partitions_of(n)]
         d = len(parts)
-        t_lp = np.zeros(d)
         traces = markov_trace_per_irrep(compound, n, q0_sp)
-        for j, lam in enumerate(parts):
-            # Use NEGATIVE trace as LP cost so that LARGE-trace channels
-            # are favoured (minimisation → maximum). Sign choice does not
-            # affect the active-set semantics.
-            t_lp[j] = -traces[lam]
+        # Use NEGATIVE trace as LP cost so that LARGE-trace channels
+        # are favoured (minimisation → maximum). Sign choice does not
+        # affect the active-set semantics.
+        t_lp = [-traces[lam] for lam in parts]
         # Diagonal Frobenius Gram (irreducible orthogonality).
         # dim V_λ from the seminormal construction:
         dims_q1: List[int] = []
         for lam in parts:
             _, dim = build_seminormal_matrices_sym(lam)
             dims_q1.append(int(dim))
-        G_lp = np.diag(np.array(dims_q1, dtype=float))  # float64-ok: integer diagonal Gram matrix
-        # Net target = sum of dimensions / 2 (a representative scale)
-        n_target = float(sum(dims_q1)) / 2.0  # float64-ok: exact half-integer LP target
-
-        # Pinned, not `auto`: `auto` picks clarabel-MPFR or scipy-f64 by
-        # whether the Rust binary happens to be built, so the same script
-        # yields different numbers on different boxes. QOU_REQUIRE_CLARABEL=1
-        # makes a missing binary an error rather than a changed answer.
-        # Bean `qou/ftuv`.
-        result = solve_operator_selection_lp(
-            t_lp, G_lp, n_target, M_bound=1e3, dual_tol=1e-7,  # float64-ok: LP solver box/tolerance interface
-            backend="clarabel",
+        # Positive diagonal Frobenius Gram diag(dim V_λ), net target
+        # Σ dim / 2. With a positive diagonal Gram the operator-selection LP
+        # is closed form (exact_lp.simplex_lp_min): all mass on argmin t,
+        # dual y0 = min t, y_λ = (t_λ − y0)/dim_λ; certificate checked
+        # exactly over Q. Replaces the clarabel-MPFR solve (bean qou-wqm3).
+        n_target = Fraction(sum(dims_q1), 2)
+        result = as_lp_dual_result(
+            simplex_lp_min(t_lp, n_target, g=[Fraction(x) for x in dims_q1]),
+            backend="closed-form (exact_lp.simplex_lp_min, exact over Q)",
         )
+        if not result.certified:
+            raise RuntimeError(f"LP certificate failed: {result.certificate}")
         # Ensure active_set is consistent with y_star on diagonal G (bean qou-ff4b).
         active_indices = list(result.active_set)
         if not active_indices and result.y_star:

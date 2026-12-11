@@ -1507,6 +1507,21 @@
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "severity": "minor",
         "evidence": "Items 1-3 agree with WeakSpectralCompleteness.lean over a CommRing: carrierAlgebra_le_adjoin (exhaustion, no hypothesis), adjoin_le_carrierAlgebra via pow_eq_heckeCoeff / heckeCoeff_closed (a_m [2]_q = q^m - (-q^-1)^m) / heckeCoeff_even_isUnit (equality), joint_idempotent / joint_orthogonal / joint_sum_eq_one / joint_mem_adjoin (item 3), capstone weak_spectral_completeness. Item 4 (ranks 11, 9 x6, 11 on the 76-dim seminormal module) and the 20 pure vectors with multiplicities (4,2,1,3,3,1,2,4) are established by the exact sympy computation in Step 2b, not in Lean (the .ts status of 2026-11-20 says so); Lean only has the multiplicity list summing to 20 and bar self-duality of the trace polynomial. Fix: move item 4 and the pure-trace display to a computation-backed remark, or formalise the seminormal ranks."
+      },
+      {
+        "field_hash": {
+          "md": "15b4d5f754ea",
+          "ts": "f629a15d4e60"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol4b-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:36:29.590Z",
+        "reviewed_sha": "41cc9b43670112ba20fd98288a4c64cacb690640",
+        "evidence": "WeakSpectralCompleteness.lean: item 1 = carrierAlgebra_le_adjoin (:281, no hyps); item 2 = weak_spectral_completeness (:327, lean.ref) equality under IsUnit(q^4-q^-4), (q^6..), (q^8..) with HeckeScalars carrying q*qi=1 and d*[2]_q=1; item 3 = joint_idempotent/joint_orthogonal/joint_sum_eq_one (:167-181, A commutative = commuting generators) plus joint membership in the ref. Former item 4 and pure trace moved verbatim to rem:weak-spectral-completeness-ranks. Proof .md explains a_m[2]_q = q^m - (-q^-1)^m and the idempotent algebra. Note: the lean.ref bundle carries items 2+3-membership only; items 1 and 3-algebra are sibling theorems in the same module. lean-direct compiled 2026-12-11, #print axioms = propext, Classical.choice, Quot.sound (no sorryAx)"
       }
     ],
     "proof-statement-integrity": [
@@ -2176,6 +2191,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:36:46.276Z",
+  "updated_at": "2026-12-11T15:36:29.590Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

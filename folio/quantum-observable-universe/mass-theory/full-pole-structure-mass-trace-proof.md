@@ -27,7 +27,7 @@ Two specific obstructions exclude a single meromorphic continuation across $S^1$
  modulo $(q;q)_m$ at every truncation order.
 
 Accordingly, the residue spectral sum
-([GB residue spectral sum](#prop:gb-residue-spectral-sum)) serves as
+([GB residue spectral sum](#conj:gb-residue-spectral-sum)) serves as
 the **symbolic feeding lemma** that produces the cyclotomic
 coefficients $a_m$ from the Wedderburn-stratum residues
 $r_n^{(j)}$ inside the Habiro ring, without claiming a global

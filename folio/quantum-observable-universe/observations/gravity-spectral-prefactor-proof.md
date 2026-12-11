@@ -1,4 +1,4 @@
-*Argument sketch.* Write the prefactor of the curvature-rank tail $\mathfrak{m}^{\geq 4}_{q,\mathcal{K}}(\mathcal{T})$ of the unified mass formula ([unified mass formula](#conj:unified-curvature-rank-mass-formula), [universal residue](#prop:plancherel-term-7-formulation)) as $\alpha$, and set $G_q := \alpha/(8\,m_e)$. Since $m_e > 0$, this is well defined and $\alpha = m_e \cdot 8\,G_q$ holds identically, so the extraction of $G_q$ from $\alpha$ is well posed; this is the unconditional part of the statement. Its value is the displayed limit because $\alpha(q)$ is, by definition of the tail prefactor, the limiting ratio of $\mathfrak{m}^{\geq k}_{q,\mathcal{K}}(\mathcal{T})$ to $\sum_{j \geq k} \Phi_j(\mathcal{K}, \mathcal{T})$ as $k \to \infty$.
+*Argument sketch.* Write the prefactor of the curvature-rank tail $\mathfrak{m}^{\geq 4}_{q,\mathcal{K}}(\mathcal{T})$ of the unified mass formula ([unified mass formula](#conj:unified-curvature-rank-mass-formula), [universal residue](#conj:plancherel-term-7-formulation)) as $\alpha$, and set $G_q := \alpha/(8\,m_e)$. Since $m_e > 0$, this is well defined and $\alpha = m_e \cdot 8\,G_q$ holds identically, so the extraction of $G_q$ from $\alpha$ is well posed; this is the unconditional part of the statement. Its value is the displayed limit because $\alpha(q)$ is, by definition of the tail prefactor, the limiting ratio of $\mathfrak{m}^{\geq k}_{q,\mathcal{K}}(\mathcal{T})$ to $\sum_{j \geq k} \Phi_j(\mathcal{K}, \mathcal{T})$ as $k \to \infty$.
 
 Now assume, as [binding scale from Catalan's constant](#conj:binding-scale-catalan) conjectures, that $\alpha = m_e \cdot 8\,G$ with $G$ Catalan's constant. Then $m_e \cdot 8\,G_q = m_e \cdot 8\,G$, and dividing by $8\,m_e \neq 0$ gives $G_q = G$. Finally, the Borromean complement decomposes into two regular ideal octahedra, each of volume $4G$, so $8G = \mathrm{Vol}(\mathcal{B}_3)$; under the hypothesis the coefficient $8$ is therefore the octahedral count and not a free choice.
 
@@ -9,7 +9,7 @@ The remarks [Gravity emergent](#rem:gravity-emergent) and [GR aether geometry](#
 **Corollaries.**
 
 1. *No fitting.* Under the hypothesis, the tail prefactor contains no independent parameter: $\alpha/(8\,m_e) = G$ is Catalan's constant, and $8G$ is the Borromean volume.
-2. *$q$-dependence.* If the residual cyclotomic pole structure ([full pole structure](#prop:full-pole-structure-mass-trace)) varies with $q$, then $G_q$ varies identically, and the hypothesis $G_q = G$ fails away from the $q$ at which it holds.
+2. *$q$-dependence.* If the residual cyclotomic pole structure ([full pole structure](#conj:full-pole-structure-mass-trace)) varies with $q$, then $G_q$ varies identically, and the hypothesis $G_q = G$ fails away from the $q$ at which it holds.
 3. *Falsifiability.* Any deviation of the deep-tower mass from $\alpha \cdot \sum_{k \geq 4} \Phi_k$ implies either a new stratum prefactor or a violation of Plancherel completeness.
 
 $\square$

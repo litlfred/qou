@@ -1055,6 +1055,23 @@
         "severity": "major",
         "evidence": "vacuous: bring_trefoil_cinquefoil_channel (:55) proves numeric genus inequalities by decide on a local formula, not embedding; item 2 has no Lean; item 3 proves only g^2=5, not g=+sqrt5 or uniqueness of the quadratic subfield (.md:9).",
         "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "274eebe5a117",
+          "ts": "3fd087bc9afe",
+          "lean": "1dfb30717604",
+          "lean_statement": "792204a3f0d0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:38:48.345Z",
+        "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
+        "evidence": "Earlier fail (item 2 no Lean; item 3 only g^2=5) no longer applies: order_five_acts_trivially_on_three and quintic_gauss_sum_eq_sqrt_five now prove items 2 and 3 as stated; quadratic-subfield uniqueness moved out of the statement into rem:bring-trefoil-cinquefoil-channel-interpretation."
       }
     ],
     "proof-no-conj-propagation-violation": [
@@ -1293,6 +1310,23 @@
         "severity": "major",
         "evidence": "vacuous: bring_trefoil_cinquefoil_channel (:55) proves numeric genus inequalities by decide on a local formula, not embedding; item 2 has no Lean; item 3 proves only g^2=5, not g=+sqrt5 or uniqueness of the quadratic subfield (.md:9).",
         "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "274eebe5a117",
+          "ts": "3fd087bc9afe",
+          "lean": "1dfb30717604",
+          "lean_statement": "792204a3f0d0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:38:48.322Z",
+        "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
+        "evidence": "md items 1-3 vs bring-trefoil-cinquefoil-channel.lean bring_trefoil_cinquefoil_channel_statement: genus chain 1<2<=4 and distinctness; order_five_acts_trivially_on_three (any group of order 5 on a 3-set); Gauss sum = +sqrt5 via cos(2pi/5)=(sqrt5-1)/4 and g^2=5. Embedding itself is by reference to prop:torus-embeddable-complete, and the proof says the formal check covers the genus part only. Galois-uniqueness moved to the interpretation remark. Axioms standard."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2515,6 +2549,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:35:51.334Z",
+  "updated_at": "2026-12-11T15:38:48.345Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

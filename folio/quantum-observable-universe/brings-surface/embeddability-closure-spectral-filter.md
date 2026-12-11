@@ -15,3 +15,5 @@ $$
   = (q^{1/2} - q^{-1/2}) [L_0].
 $$
 Terms with $g > 4$ lie in the kernel of the mass functional $\mathfrak{m}$. The physical mass receives contributions only from embeddable terms. Every knot in the standard dictionary has $g(K) \leq 4$. Skein descendants like $4_1$ typically exhibit lower genus than their parent generators.
+
+*Localized knots and descent.* Suppose that every knot of Seifert genus at most $4$ admits a :refterm[localized knot]{#localized-knot} structure; this is the spectral filter above, taken as a hypothesis, not proved here. Then every knot $K$ covered by [the embeddability closure](#thm:embeddability-closure) admits a localized knot structure $(c, K) \in \mathrm{Hom}(\mathbf{1}, A^{\mathrm{co}T}) \times \mathrm{Knot}$ at some point $c$. Because $c$ is a morphism of $\mathbf{C}$, its image under $\tau$ is defined, and any two such morphisms are related by the braiding of $\mathbf{C}$; read physically, every generated particle interacts with every other through the categorical braiding.

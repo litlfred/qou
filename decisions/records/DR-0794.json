@@ -1,0 +1,132 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0794",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Integer-unit restatements go straight to the merge steward: a PR that only changes units and ring (same declaration names, same mathematics, old field form retired to fsh-guts)…",
+  "decides": "Send integer-unit restatements (like PR 12848) to the merge steward?",
+  "statement": "Integer-unit restatements go straight to the merge steward: a PR that only changes units and ring (same declaration names, same mathematics, old field form retired to fsh-guts) needs no separate owner tap once its gates pass.",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "transcendental",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Yes, all of this kind",
+      "chosen": true
+    },
+    {
+      "label": "Yes, but show me each one",
+      "chosen": false
+    },
+    {
+      "label": "Hold restatements",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L104",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L104",
+      "quote": "Yes, all of this kind"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgTjfi9GX26oJvewHAgB9HZt"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12848",
+      "url": "https://github.com/litlfred/qou/pull/12848"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12834",
+      "url": "https://github.com/litlfred/qou/pull/12834"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #12848; issue #12834"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 104"
+    }
+  ],
+  "summary": "Integer-unit restatements go straight to the merge steward: a PR that only changes units and ring (same declaration names, same mathematics, old field form retired to fsh-guts)…",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L104",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12848",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "12834",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

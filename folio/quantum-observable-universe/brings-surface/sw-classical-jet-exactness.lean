@@ -127,4 +127,32 @@ theorem classical_jet_period_ne_lw {k n : ℕ}
   rw [zero_mul] at h
   exact hI h.symm
 
+/-- **`prop:sw-classical-jet-exactness`, as stated on the formal-residue model.** At each pole
+`p` write the local expansion of `X^{(n-1)}` in a local coordinate `t` as `g p`; then
+`λ^{(n)} = d(X^{(n-1)})` has local coefficients `fderiv (g p)`. (1) The residue of every exact
+differential is zero; (2) hence a period equal to `2πi` times the sum of these residues (the
+residue theorem, `prop:sw-period-residue-sum`) vanishes; (3) hence it differs from the nonzero
+classical binding period `I(m)/m`. -/
+theorem sw_classical_jet_exactness_statement :
+    (∀ (R : Type) [CommRing R] (g : ℤ → R), QOU.Brings.fresidue (QOU.Brings.fderiv g) = 0) ∧
+    (∀ {k : ℕ} (residues : Fin k → ℂ) (period twoPiI : ℂ) (g : Fin k → ℤ → ℂ),
+      period = twoPiI * ∑ p, residues p →
+      (∀ p, residues p = QOU.Brings.fresidue (QOU.Brings.fderiv (g p))) →
+      period = 0 ∧
+      ∀ m : ℕ, 0 < m →
+        period ≠ (QOU.BraidKnot.KeystoneC8SuperExpBound.involutionNumber m : ℂ) / m) := by
+  refine ⟨fun R _ g => QOU.Brings.fresidue_fderiv g, ?_⟩
+  intro k residues period twoPiI g hperiod hres
+  have h0 : period = 0 := by
+    have hz : ∀ p, residues p = 0 := fun p => by
+      rw [hres p]; exact QOU.Brings.fresidue_fderiv _
+    simp [hperiod, hz]
+  refine ⟨h0, fun m hm => ?_⟩
+  rw [h0]
+  have hI : (QOU.BraidKnot.KeystoneC8SuperExpBound.involutionNumber m : ℂ) ≠ 0 := by
+    exact_mod_cast involutionNumber_ne_zero m
+  have hmc : (m : ℂ) ≠ 0 := by exact_mod_cast hm.ne'
+  intro h
+  exact (div_ne_zero hI hmc) h.symm
+
 end QOU.Brings

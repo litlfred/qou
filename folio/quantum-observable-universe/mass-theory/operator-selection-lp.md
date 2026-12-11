@@ -22,37 +22,17 @@ $$
   \qquad (\text{boundedness})
 $$
 
-*where $M > 0$ is a constant large enough to ensure boundedness of the feasible polyhedron. Any minimiser $\Phi^* = \sum_{i} x_i^* b_i$ lies in $H_n(q)$ and satisfies every Frobenius positivity and net constraint; the dual certificate $(y_0^*, y^*)$ certifies optimality.*
+*where $M > 0$ is a constant large enough to ensure boundedness of the feasible polyhedron. With multipliers $y_0$ (free) for the net constraint, $y_i \ge 0$ for the Frobenius constraints and $w_i \ge 0$ for the box, a dual point $(y_0, y, w)$ is feasible when $y_0 + \sum_i G_{ij}\, y_i + w_j = t_j$ for every $j$. Then:*
 
-## Degeneracy of this program
+1. *every feasible $x$ has $\sum_j t_j x_j \ge 0$;*
+2. *(weak duality) for every feasible $x$ and every dual-feasible $(y_0, y, w)$,
+   $n_{\mathrm{target}}\, y_0 - M \sum_j w_j \le \sum_j t_j x_j$;*
+3. *the point $(y_0, y, w) = (0, e_1, 0)$ is dual-feasible, with dual value $0$;*
+4. *if some feasible $x^*$ has $\sum_j t_j x^*_j = 0$, then $x^*$ is a minimiser, the
+   primal optimum equals the dual value $0$ of the certificate in 3, and every
+   dual-feasible point with $w = 0$ has $n_{\mathrm{target}}\, y_0 \le 0$.*
 
-Two properties of the program as stated, both proved and neither previously
-recorded. They are stated here because downstream blocks have read the program
-as a *selection principle*, which it is not.
-
-**The optimal value is identically zero.** The NF basis begins with the empty
-word, so $b_1 = \mathbf{1}$ and hence
-
-$$G_{1j} \;=\; \mathrm{tr}_M(\mathbf{1}\cdot b_j) \;=\; t_j .$$
-
-The first row of the Gram matrix is the objective vector, so the Frobenius
-positivity constraint at $i = 1$ reads $\sum_j t_j x_j \geq 0$ — the objective
-itself, bounded below by zero. The program therefore minimises $t\cdot x$
-subject to $t\cdot x \geq 0$, and its optimal value is $0$ whenever it is
-feasible. This requires only that the basis contain the identity, so it holds
-for every $n$, every $q$, and every trace convention. By strong duality
-$n_{\mathrm{target}}\cdot y_0^* = 0$ with $n_{\mathrm{target}} > 0$, so
-$y_0^* = 0$: the net constraint carries no shadow price, and
-$n_{\mathrm{target}}$ cannot influence the objective.
-
-**The set of minimisers is not a point.** It is
-$\{x : \sum_i x_i = n_{\mathrm{target}},\; (Gx)_1 = 0,\; (Gx)_i \geq 0\ (i \geq 2)\}$,
-a positive-dimensional face. At $n = 3$ it carries at least six vertices, all at
-objective $0$, occurring in mirror pairs under $\sigma_0 \leftrightarrow \sigma_1$.
-Since $t$ and $G$ are mirror-invariant the optimal set is mirror-closed, so a
-unique minimiser would have to be mirror-symmetric; none of these vertices is.
-The program therefore does not determine a distinguished $\Phi^*$, and which
-vertex a solver returns is a property of its pivoting rule.
+*Items 1–4 use only that the basis contains the identity, $b_1 = \mathbf{1}$, and they hold with the reals replaced by any ordered commutative ring.*
 
 ## Dual program (demand pricing)
 
@@ -93,18 +73,5 @@ $$
 The inequality form $y_0 + \sum_i G_{ij} y_i \le t_j$ is the dual of the
 program with $x \ge 0$, not of this one. Because $G_{1j} = t_j$ for
 $b_1 = 1$, the point $y_0 = 0$, $y = e_1$, $w = 0$ is dual-feasible with
-value $0$, which matches the primal optimum above.
-
-## Strong duality
-
-**Proposition (strong duality).**
-*The primal and dual programs have equal optimal values:*
-
-$$
-  \sum_{i=1}^{d} t_i \, x_i^*
-  \;=\;
-  n_{\mathrm{target}} \cdot y_0^* - M \sum_{i=1}^{d} w_i^*,
-$$
-
-*which equals $n_{\mathrm{target}} \cdot y_0^*$ when no box constraint is active.*
+value $0$ (item 3).
 
