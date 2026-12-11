@@ -1,0 +1,26 @@
+{
+ "id": "alpha-quasispin-th",
+ "prereg": "PREREGISTRATION-th.md",
+ "data": {
+  "S_req": {
+   "216Th": "0.165214314",
+   "218Th": "0.7779782819"
+  },
+  "rho": {
+   "216Th": "1.905975477",
+   "218Th": "1.911393285"
+  },
+  "rows": {
+   "218Th/216Th": {
+    "emp": "4.7089036",
+    "pred_5rho": "9.5569664",
+    "dex_pred": "0.3074",
+    "dex_qs5": "0.0260502"
+   }
+  },
+  "checks": {
+   "T1_qs_within_0p21dex": true,
+   "T2_trend_continues": true
+  }
+ }
+}

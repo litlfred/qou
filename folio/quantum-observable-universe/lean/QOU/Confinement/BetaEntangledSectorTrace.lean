@@ -33,14 +33,14 @@ from #8638); any energy scale (the probe's `S_N = m_μ[N]!/q^N` gives GeV-sized 
 `Q_β`); anything about `n` versus `p` as Hecke ELEMENTS (they are one element, #8636 — the
 separation here is a sector/state statement).
 
-Base ring (§7c): generic `[Field K]`, hypotheses `q ≠ 0` and `q² + 1 ≠ 0` only where dividing.
+Base ring (§7c): generic `[CommRing K]` (`q⁻¹` read as `Ring.inverse q`), hypotheses `q` and
+`q² + 1` units only where dividing (over a field, `q ≠ 0` and `q² + 1 ≠ 0`).
 
 -- Ref: [jimbo1986] https://doi.org/10.1007/BF00400222
 -- Ref: [kassel1995] Quantum Groups, Springer GTM 155, §VIII
 -/
 import Mathlib.Data.Matrix.Mul
 import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
@@ -50,55 +50,70 @@ namespace QOU.QuarkState.BetaEntangledSectorTrace
 
 open Matrix
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+local notation "ri" => Ring.inverse
 
 /-- `h = q − q⁻¹`. -/
-def hh (q : K) : K := QStep.stepTwo q q⁻¹
+noncomputable def hh (q : K) : K := QStep.stepTwo q (ri q)
 /-- The Jimbo crossing on `V ⊗ V`, basis `uu, ud, du, dd`; column `j` is the image of basis `j`. -/
-def Rc (q : K) : Matrix (Fin 4) (Fin 4) K :=
+noncomputable def Rc (q : K) : Matrix (Fin 4) (Fin 4) K :=
   !![q, 0, 0, 0;
      0, 0, 1, 0;
      0, 1, hh q, 0;
      0, 0, 0, q]
 
 /-- `Rc⁻¹ = Rc − h`. -/
-def Rcinv (q : K) : Matrix (Fin 4) (Fin 4) K := Rc q - hh q • (1 : Matrix (Fin 4) (Fin 4) K)
+noncomputable def Rcinv (q : K) : Matrix (Fin 4) (Fin 4) K := Rc q - hh q • (1 : Matrix (Fin 4) (Fin 4) K)
 
 /-- The Hecke relation `Rc² = h·Rc + 1` (so `Rc · Rcinv = 1`), for `q ≠ 0`. -/
-theorem Rc_sq (q : K) (hq : q ≠ 0) : Rc q * Rc q = hh q • Rc q + 1 := by
+theorem Rc_sq (q : K) (hq : IsUnit q) : Rc q * Rc q = hh q • Rc q + 1 := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Rc, hh, Matrix.mul_apply, Fin.sum_univ_four] <;> field_simp <;> ring
+    simp [Rc, hh, QStep.stepTwo, Matrix.mul_apply, Fin.sum_univ_four]
+  · linear_combination (1) * e
+  · ring
+  · linear_combination (1) * e
 
-theorem Rc_mul_Rcinv (q : K) (hq : q ≠ 0) : Rc q * Rcinv q = 1 := by
+theorem Rc_mul_Rcinv (q : K) (hq : IsUnit q) : Rc q * Rcinv q = 1 := by
   rw [Rcinv, Matrix.mul_sub, Rc_sq q hq, Matrix.mul_smul, Matrix.mul_one, add_sub_cancel_left]
 
 /-- The weight `q^{2T³}` on `uu, ud, du, dd`. -/
-def wt (q : K) : Fin 4 → K := ![q ^ 2, 1, 1, q⁻¹ ^ 2]
+noncomputable def wt (q : K) : Fin 4 → K := ![q ^ 2, 1, 1, ri q ^ 2]
 
 /-- `K`-weighted trace. -/
-def qtr (q : K) (X : Matrix (Fin 4) (Fin 4) K) : K := ∑ i, wt q i * X i i
+noncomputable def qtr (q : K) (X : Matrix (Fin 4) (Fin 4) K) : K := ∑ i, wt q i * X i i
 
-theorem qtr_one (q : K) (hq : q ≠ 0) : qtr q 1 = (q + q⁻¹) ^ 2 := by
-  simp [qtr, wt, Fin.sum_univ_four]; field_simp; ring
+theorem qtr_one (q : K) (hq : IsUnit q) : qtr q 1 = (q + ri q) ^ 2 := by
+  have e := Ring.mul_inverse_cancel q hq
+  simp [qtr, wt, Fin.sum_univ_four]
+  linear_combination (-2 : K) * e
 
-theorem qtr_Rc (q : K) (hq : q ≠ 0) : qtr q (Rc q) = q ^ 3 + q := by
-  simp [qtr, wt, Rc, hh, Fin.sum_univ_four]; field_simp; ring
+theorem qtr_Rc (q : K) (hq : IsUnit q) : qtr q (Rc q) = q ^ 3 + q := by
+  have e := Ring.mul_inverse_cancel q hq
+  simp [qtr, wt, Rc, hh, QStep.stepTwo, Fin.sum_univ_four]
+  · linear_combination ((ri q)) * e
 
 /-- **The `K`-weighted trace is the convention-D Markov trace on all of `H₂`.** -/
-theorem qtr_markov (q a b : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    qtr q (a • (1 : Matrix (Fin 4) (Fin 4) K) + b • Rc q) / (q + q⁻¹) ^ 2
-      = a + b * (q ^ 3 / (q ^ 2 + 1)) := by
-  have hsum : q + q⁻¹ ≠ 0 := by
-    intro h0
-    apply h2
-    have : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
-    rw [← this, h0, mul_zero]
+theorem qtr_markov (q a b : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    qtr q (a • (1 : Matrix (Fin 4) (Fin 4) K) + b • Rc q) * ri ((q + ri q) ^ 2)
+      = a + b * (q ^ 3 * ri (q ^ 2 + 1)) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have hb : ri (q + ri q) = q * ri (q ^ 2 + 1) := by
+    have hm : (q + ri q) * (q * ri (q ^ 2 + 1)) = 1 := by
+      linear_combination (norm := ring1) e2 + ri (q ^ 2 + 1) * e
+    calc ri (q + ri q) = ri (q + ri q) * ((q + ri q) * (q * ri (q ^ 2 + 1))) := by
+          rw [hm, mul_one]
+      _ = q * ri (q ^ 2 + 1) := by
+          rw [← mul_assoc, Ring.inverse_mul_cancel _ (isUnit_of_mul_eq_one _ _ hm), one_mul]
   have hlin : qtr q (a • (1 : Matrix (Fin 4) (Fin 4) K) + b • Rc q)
       = a * qtr q 1 + b * qtr q (Rc q) := by
     simp only [qtr, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Finset.mul_sum]
     rw [← Finset.sum_add_distrib]; congr 1; funext i; ring
-  rw [hlin, qtr_one q hq, qtr_Rc q hq]
-  field_simp
+  rw [hlin, qtr_one q hq, qtr_Rc q hq, ← Ring.inverse_pow, hb]
+  · linear_combination ((ri (q ^ 2 + 1))^2*a*((ri q)*q + 2*q^2 + 1)) * e + (q^3*(ri (q ^ 2
+      + 1))*b + q^2*(ri (q ^ 2 + 1))*a + (ri (q ^ 2 + 1))*a + a) * e2
 
 /-- `n⊗ν` sector (`du`) minus `p⊗e⁻` sector (`ud`); both carry `K`-weight 1. -/
 def secDiff (X : Matrix (Fin 4) (Fin 4) K) : K := X 2 2 - X 1 1
@@ -124,6 +139,6 @@ theorem secDiff_H2 (q a b : K) :
 
 /-- At `q = 1` (`h = 0`) the separation vanishes: it is a first-order effect in `h`. -/
 theorem secDiff_Rc_at_one : secDiff (Rc (1 : K)) = 0 := by
-  simp [secDiff_Rc, hh]
+  simp [secDiff_Rc, hh, QStep.stepTwo]
 
 end QOU.QuarkState.BetaEntangledSectorTrace

@@ -1,0 +1,91 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1139",
+  "status": "closed",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N33: Retired with N13: on any finite particle sector algebra $\\mathrm{End}(W_s)$ spanned by elementary units whose diagonal idempotents sum to the identity, traciality kills…",
+  "decides": "Can named choice N33 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N33: Retired with N13: on any finite particle sector algebra $\\mathrm{End}(W_s)$ spanned by elementary units whose diagonal idempotents sum to the identity, traciality kills off-diagonal units, forbids any non-constant diagonal twist, and fixes equal weight $1/\\dim W_s$ on every state, so the per-state sector mass difference measuring $m_n - m_p$ between the $udd$ and $uud$ sectors adds no independent normalisation choice.",
+  "topics": [
+    "named-choices",
+    "retired"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L44",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L44"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 40"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 39,
+    "groupCell": "",
+    "group": "Retired",
+    "idCell": ":defterm[N33]{#named-choice-n33}",
+    "statementCell": "Retired with :refterm[N13]{#named-choice-n13}: on any finite particle sector algebra $\\mathrm{End}(W_s)$ spanned by elementary units whose diagonal idempotents sum to the identity, traciality kills off-diagonal units, forbids any non-constant diagonal twist, and fixes equal weight $1/\\dim W_s$ on every state, so the per-state [sector mass](#def:sector-labelled-mass) difference measuring $m_n - m_p$ between the $udd$ and $uud$ sectors adds no independent normalisation choice.",
+    "restsOnCell": ":refterm[N26]{#named-choice-n26}, :refterm[N34]{#named-choice-n34}",
+    "ids": [
+      "N33"
+    ],
+    "counted": false,
+    "epic": "qou-nt00"
+  },
+  "outcome": "retired",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
+  "context": "Rests on or refers to N13, N26, N34.",
+  "summary": "N33: Retired with N13: on any finite particle sector algebra $\\mathrm{End}(W_s)$ spanned by elementary units whose diagonal idempotents sum to the identity, traciality kills…",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L44",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

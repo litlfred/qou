@@ -1,0 +1,116 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0790",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "N3 retired as derived from N1 and N2 (the Borromean word V³ is the least product of two neutral photons); N40 (the (3,4) kaon pair) relabelled a fit, a Selected row beside the…",
+  "decides": "Which named choices should leave the N-table now?",
+  "statement": "N3 retired as derived from N1 and N2 (the Borromean word V³ is the least product of two neutral photons); N40 (the (3,4) kaon pair) relabelled a fit, a Selected row beside the proton identity's 12. Active named choices 24 → 22.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "mass",
+    "named-choices",
+    "q0",
+    "accuracy",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "A. Both: retire N3, relabel N40",
+      "chosen": true
+    },
+    {
+      "label": "Retire N3 only",
+      "chosen": false
+    },
+    {
+      "label": "Relabel N40 as a fit only",
+      "chosen": false
+    },
+    {
+      "label": "Neither for now",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L98",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L98",
+      "quote": "A. Both: retire N3, relabel N40"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-nt00"
+    },
+    {
+      "kind": "file",
+      "ref": "`introduction/intro-named-choices.md`; Lean `TwoPhotonExponent`; PR 12869; milestone `qou-nt00`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 98"
+    }
+  ],
+  "summary": "N3 retired as derived from N1 and N2 (the Borromean word V³ is the least product of two neutral photons); N40 (the (3,4) kaon pair) relabelled a fit, a Selected row beside the…",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L98",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-t-from-trace-cyclicity",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:t-from-trace-cyclicity",
+  "kind": "proof",
+  "title": "Proof that word reversal preserves every trace on the Hecke algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-t-from-trace-cyclicity"
+  ],
+  "cites": [
+    "references/geckpfeiffer2000",
+    "references/jones1987"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.TFromTraceCyclicityAll.t_from_trace_cyclicity_package",
+  "text": "t-from-trace-cyclicity-proof.md",
+  "provenance": "authored"
+}

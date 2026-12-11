@@ -16,7 +16,11 @@ namespace QOU.Archimedean
 noncomputable def gaussBonnetArea (g : ℝ) : ℝ := 4 * Real.pi * (g - 1)
 
 theorem bringSurfaceArea_eq_gaussBonnet :
-    bringSurfaceArea = gaussBonnetArea 4 :=
-  bringSurfaceAreaP_eq_gaussBonnet Real.pi
+    bringSurfaceArea = gaussBonnetArea 4 := by
+  have h := bringSurfaceAreaP_eq_gaussBonnet (K := ℝ) Real.pi (isUnit_iff_ne_zero.mpr two_ne_zero) (isUnit_iff_ne_zero.mpr (by norm_num : (5 : ℝ) ≠ 0))
+  unfold bringSurfaceAreaP bringFundamentalTriangleAreaP gaussBonnetAreaP at h
+  unfold bringSurfaceArea bringFundamentalTriangleArea gaussBonnetArea
+  simp only [Ring.inverse_eq_inv', div_eq_mul_inv] at h ⊢
+  exact h
 
 end QOU.Archimedean

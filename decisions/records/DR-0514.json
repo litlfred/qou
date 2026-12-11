@@ -1,0 +1,148 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0514",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Einstein −½: record that it is derived given N27; formalise the frame-variation step; register the identification of the categorical gravity term with the Palatini four-form as a…",
+  "decides": "Einstein −½: record that it is derived given N27; formalise the frame-variation step; register the identification of the categorical gravity term with the Palatini four-form as a…",
+  "statement": "Einstein −½: record that it is derived given N27; formalise the frame-variation step; register the identification of the categorical gravity term with the Palatini four-form as a named choice.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "named-choices",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Record (Rec.),Lean the variation,Register identification",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L687",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L687",
+      "quote": "Record (Rec.),Lean the variation,Register identification"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10767",
+      "url": "https://github.com/litlfred/qou/pull/10767"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#10779",
+      "url": "https://github.com/litlfred/qou/pull/10779"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#10781",
+      "url": "https://github.com/litlfred/qou/pull/10781"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#10783",
+      "url": "https://github.com/litlfred/qou/pull/10783"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#10782",
+      "url": "https://github.com/litlfred/qou/pull/10782"
+    }
+  ],
+  "decidedAt": "2026-12-01",
+  "raisedAt": "2026-12-01",
+  "history": [
+    {
+      "at": "2026-12-01",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 687"
+    }
+  ],
+  "summary": "Einstein −½: record that it is derived given N27; formalise the frame-variation step; register the identification of the categorical gravity term with the Palatini four-form as a…",
+  "createdAt": "2026-12-01",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L687",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10767",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "10779",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "10781",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "10783",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "10782",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

@@ -30,7 +30,7 @@ export default conjecture({
     validation: "validated",
   },
   uses: [
-    "prop:wigner-coefficient-derivation",
+    "conj:wigner-coefficient-derivation",
     "prop:operator-selection-lp",
     "prop:wedderburn-weight-canonical",
   ],

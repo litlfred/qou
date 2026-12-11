@@ -25,38 +25,44 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Algebra.GroupWithZero.Units.Basic
 
 namespace QOU.BraidKnot
 
-/-- Rogers's α-substitution `α(u, v) = u(1-v)/(1-uv)` over any field `K`. -/
-def rogersAlpha {K : Type*} [Field K] (u v : K) : K :=
-  u * (1 - v) / (1 - u * v)
+/-- Rogers's α-substitution `α(u, v) = u(1-v)·(1-uv)⁻¹` over any commutative ring `K`
+(`Ring.inverse`; the field quotient when `K` is a field, see `rogersAlpha_eq_div`). -/
+noncomputable def rogersAlpha {K : Type*} [CommRing K] (u v : K) : K :=
+  u * (1 - v) * Ring.inverse (1 - u * v)
 
-/-- Rogers's β-substitution `β(u, v) = v(1-u)/(1-uv)` over any field `K`. -/
-def rogersBeta {K : Type*} [Field K] (u v : K) : K :=
-  v * (1 - u) / (1 - u * v)
+/-- Rogers's β-substitution `β(u, v) = v(1-u)·(1-uv)⁻¹` over any commutative ring `K`. -/
+noncomputable def rogersBeta {K : Type*} [CommRing K] (u v : K) : K :=
+  v * (1 - u) * Ring.inverse (1 - u * v)
 
 /-- The Rogers-substitution symmetry: `α(u, v) = β(v, u)`. -/
-theorem rogersAlpha_beta_symmetry {K : Type*} [Field K] (u v : K) :
+theorem rogersAlpha_beta_symmetry {K : Type*} [CommRing K] (u v : K) :
     rogersAlpha u v = rogersBeta v u := by
   unfold rogersAlpha rogersBeta
-  ring
+  rw [mul_comm v u]
 
-/-- The α-β complement identity: `(1 - α)(1 - β) = (1-u)(1-v)/(1-uv)²` when `1 - uv ≠ 0`. -/
-theorem rogersAlphaBeta_complement {K : Type*} [Field K] (u v : K) (h : 1 - u * v ≠ 0) :
+/-- The α-β complement identity: `(1 - α)(1 - β) = (1-u)(1-v)·((1-uv)⁻¹)²` when `1 - uv`
+is a unit. -/
+theorem rogersAlphaBeta_complement {K : Type*} [CommRing K] (u v : K) (h : IsUnit (1 - u * v)) :
     (1 - rogersAlpha u v) * (1 - rogersBeta u v) =
-      (1 - u) * (1 - v) / (1 - u * v) ^ 2 := by
+      (1 - u) * (1 - v) * Ring.inverse (1 - u * v) ^ 2 := by
   unfold rogersAlpha rogersBeta
-  field_simp
-  ring
+  have e := Ring.mul_inverse_cancel _ h
+  set w := Ring.inverse (1 - u * v)
+  linear_combination (-w * u * v + w * u + w * v - w - 1) * e
 
 /-- Bilinear Rogers correction `L((1-u)/(1-uv)) · L((1-v)/(1-uv))` with respect to
 any formal or algebraic logarithm map `L : K → R`. -/
-def rogersLogCorrectionWith {K R : Type*} [Field K] [CommRing R] (L : K → R) (u v : K) : R :=
-  L ((1 - u) / (1 - u * v)) * L ((1 - v) / (1 - u * v))
+noncomputable def rogersLogCorrectionWith {K R : Type*} [CommRing K] [CommRing R] (L : K → R)
+    (u v : K) : R :=
+  L ((1 - u) * Ring.inverse (1 - u * v)) * L ((1 - v) * Ring.inverse (1 - u * v))
 
 /-- Symmetry of `rogersLogCorrectionWith` under `u ↔ v`. -/
-theorem rogersLogCorrectionWith_symmetric {K R : Type*} [Field K] [CommRing R]
+theorem rogersLogCorrectionWith_symmetric {K R : Type*} [CommRing K] [CommRing R]
     (L : K → R) (u v : K) :
     rogersLogCorrectionWith L u v = rogersLogCorrectionWith L v u := by
   unfold rogersLogCorrectionWith
@@ -64,11 +70,11 @@ theorem rogersLogCorrectionWith_symmetric {K R : Type*} [Field K] [CommRing R]
   exact mul_comm _ _
 
 /-- Additive-logarithm expansion of `rogersLogCorrectionWith` for any map `L`
-converting nonzero quotients into differences. -/
-theorem rogersLogCorrectionWith_eq_sub {K R : Type*} [Field K] [CommRing R]
+converting unit quotients `a·b⁻¹` into differences. -/
+theorem rogersLogCorrectionWith_eq_sub {K R : Type*} [CommRing K] [CommRing R]
     (L : K → R)
-    (hdiv : ∀ a b : K, a ≠ 0 → b ≠ 0 → L (a / b) = L a - L b)
-    (u v : K) (hu : 1 - u ≠ 0) (hv : 1 - v ≠ 0) (huv : 1 - u * v ≠ 0) :
+    (hdiv : ∀ a b : K, IsUnit a → IsUnit b → L (a * Ring.inverse b) = L a - L b)
+    (u v : K) (hu : IsUnit (1 - u)) (hv : IsUnit (1 - v)) (huv : IsUnit (1 - u * v)) :
     rogersLogCorrectionWith L u v =
       (L (1 - u) - L (1 - u * v)) * (L (1 - v) - L (1 - u * v)) := by
   unfold rogersLogCorrectionWith
@@ -76,7 +82,7 @@ theorem rogersLogCorrectionWith_eq_sub {K R : Type*} [Field K] [CommRing R]
 
 /-- Vanishing of `rogersLogCorrectionWith` at the degenerate vertex `u = v = 0`
 whenever `L 1 = 0`. -/
-theorem rogersLogCorrectionWith_at_zero {K R : Type*} [Field K] [CommRing R]
+theorem rogersLogCorrectionWith_at_zero {K R : Type*} [CommRing K] [CommRing R]
     (L : K → R) (h1 : L 1 = 0) :
     rogersLogCorrectionWith L 0 0 = 0 := by
   unfold rogersLogCorrectionWith
@@ -111,13 +117,13 @@ theorem borromeanH4BestSpec_misses_target_by_more_than_1pct :
 /-! ## Pentagon duplication-form identities (`u = v` case) -/
 
 /-- At `u = v`, the Rogers `α` and `β` substitutions coincide. -/
-theorem rogersAlpha_eq_beta_at_diagonal {K : Type*} [Field K] (u : K) :
+theorem rogersAlpha_eq_beta_at_diagonal {K : Type*} [CommRing K] (u : K) :
     rogersAlpha u u = rogersBeta u u := by
   unfold rogersAlpha rogersBeta
   ring
 
 /-- At `u = v = 0`, both `α` and `β` vanish. -/
-theorem rogersAlphaBeta_at_zero {K : Type*} [Field K] :
+theorem rogersAlphaBeta_at_zero {K : Type*} [CommRing K] :
     rogersAlpha (0 : K) 0 = 0 ∧ rogersBeta (0 : K) 0 = 0 := by
   refine ⟨?_, ?_⟩ <;> simp [rogersAlpha, rogersBeta]
 
@@ -131,16 +137,50 @@ instance : RogersCorrectionLeadingOrderH4 where
   leading_h_order := 4
   leading_h_order_eq_four := rfl
 
-/-- Monotone contraction bound for `rogersAlpha` over any linearly ordered field:
-if `0 ≤ u ≤ 1`, `0 ≤ v`, and `u * v < 1`, then `rogersAlpha u v ≤ u`. -/
+/-- Monotone contraction bound for `rogersAlpha` over any strict ordered commutative ring:
+if `0 ≤ u ≤ 1`, `0 ≤ v`, `u * v < 1` and `1 - u * v` is a unit, then `rogersAlpha u v ≤ u`. -/
 theorem rogersAlpha_bounded_under_convergence
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (u v : K) (hu : 0 ≤ u) (hu1 : u ≤ 1) (hv : 0 ≤ v) (huv_lt : u * v < 1) :
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (u v : K) (hu : 0 ≤ u) (hu1 : u ≤ 1) (hv : 0 ≤ v) (huv_lt : u * v < 1)
+    (hunit : IsUnit (1 - u * v)) :
     rogersAlpha u v ≤ u := by
   unfold rogersAlpha
   have hden : 0 < 1 - u * v := sub_pos.mpr huv_lt
-  rw [div_le_iff₀ hden]
+  have e : (1 - u * v) * Ring.inverse (1 - u * v) = 1 := Ring.mul_inverse_cancel _ hunit
+  have hw : 0 < Ring.inverse (1 - u * v) := by
+    rcases lt_trichotomy (Ring.inverse (1 - u * v)) 0 with h | h | h
+    · have := mul_neg_of_pos_of_neg hden h; rw [e] at this; exact absurd this (by norm_num)
+    · rw [h, mul_zero] at e; exact absurd e (by norm_num)
+    · exact h
   have h1u : 0 ≤ 1 - u := sub_nonneg.mpr hu1
-  nlinarith [mul_nonneg (mul_nonneg hu hv) h1u]
+  have key : u - u * (1 - v) * Ring.inverse (1 - u * v) =
+      u * v * (1 - u) * Ring.inverse (1 - u * v) := by
+    linear_combination (-u) * e
+  nlinarith [mul_nonneg (mul_nonneg (mul_nonneg hu hv) h1u) hw.le]
+
+section FieldForms
+
+variable {K : Type*} [Field K]
+
+/-- Field form of the Rogers substitutions: `α = u(1-v)/(1-uv)`, `β = v(1-u)/(1-uv)`. -/
+theorem rogersAlpha_eq_div (u v : K) :
+    rogersAlpha u v = u * (1 - v) / (1 - u * v) ∧
+      rogersBeta u v = v * (1 - u) / (1 - u * v) := by
+  simp only [rogersAlpha, rogersBeta, Ring.inverse_eq_inv', div_eq_mul_inv, and_self]
+
+/-- Field form of the α-β complement identity (`1 - uv ≠ 0`). -/
+theorem rogersAlphaBeta_complement_div (u v : K) (h : 1 - u * v ≠ 0) :
+    (1 - rogersAlpha u v) * (1 - rogersBeta u v) =
+      (1 - u) * (1 - v) / (1 - u * v) ^ 2 := by
+  rw [rogersAlphaBeta_complement u v h.isUnit, Ring.inverse_eq_inv', div_eq_mul_inv, inv_pow]
+
+/-- Field form of the bounded-convergence bound (no unit hypothesis needed). -/
+theorem rogersAlpha_bounded_under_convergence_field [LinearOrder K] [IsStrictOrderedRing K]
+    (u v : K) (hu : 0 ≤ u) (hu1 : u ≤ 1) (hv : 0 ≤ v) (huv_lt : u * v < 1) :
+    rogersAlpha u v ≤ u :=
+  rogersAlpha_bounded_under_convergence u v hu hu1 hv huv_lt
+    (sub_pos.mpr huv_lt).ne'.isUnit
+
+end FieldForms
 
 end QOU.BraidKnot
