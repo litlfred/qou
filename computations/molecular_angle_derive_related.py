@@ -39,8 +39,6 @@ from named_inputs import NI as _NI  # noqa: E402
 import sys
 from pathlib import Path
 
-import numpy as np
-from scipy.optimize import minimize
 
 _HERE = Path(__file__).resolve().parent
 _QOU_ROOT = next((_a for _a in Path(__file__).resolve().parents
@@ -52,41 +50,43 @@ for _p in (str(_HERE),
         sys.path.insert(0, _p)
 import _path_bridge  # noqa: F401
 from witness_base import WitnessBuilder
-from q_parameter import Q as q0
+import mpmath as mp  # noqa: E402
+from _precision import fmt  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
+from molecular_angle_master_table import trigonal_angle_deg  # noqa: E402
+
+WORK_DPS = 100       # working precision (as molecular_angle_master_table)
+SERIAL_DIGITS = 80   # significant digits written to the witness
 
 
-def planar_AX3_angle(weights, restarts=40, seed=5):
+def planar_AX3_angle(weights):
     """Trigonal-planar AX₃: 3 coplanar unit vectors, weighted Coulomb.
-    weights = (w0, w1, w2); returns the angle between domains 1 and 2 (deg)."""
-    w = np.array(weights)
+    weights = (w0, w1, w2) with w1 = w2; returns the angle between domains
+    1 and 2 (deg).
 
-    def E(a):  # a = (a1, a2); a0 = 0 fixed
-        ang = np.array([0.0, a[0], a[1]])
-        p = np.stack([np.cos(ang), np.sin(ang)], axis=1)
-        s = 0.0
-        for i in range(3):
-            for j in range(i + 1, 3):
-                d = np.linalg.norm(p[i] - p[j])
-                if d < 1e-6:
-                    return 1e9
-                s += w[i] * w[j] / d
-        return s
-    rng = np.random.default_rng(seed)
-    best = None
-    for _ in range(restarts):
-        a0 = rng.uniform(0.5, 2 * np.pi - 0.5, size=2)
-        r = minimize(E, a0, method="Nelder-Mead",
-                     options={"xatol": 1e-8, "fatol": 1e-12, "maxiter": 8000})
-        if best is None or r.fun < best.fun:
-            best = r
-    a1, a2 = best.x
-    ang12 = abs(((a1 - a2 + np.pi) % (2 * np.pi)) - np.pi)
-    return float(np.degrees(ang12))
+    Closed form, no search (owner 2026-12-11, "why search, not exact?";
+    bean qou-7k0l): s = sin(angle/4) is the real root of 4ρ s³ + 2s² − 1,
+    ρ = w0/w1 (`molecular_angle_master_table.trigonal_angle_deg`, the C₂H₄
+    cubic). It replaces a 40-restart Nelder–Mead in float64.
+    """
+    w0, w1, w2 = weights
+    if w1 != w2:
+        raise ValueError("closed form covers w1 = w2 only")
+    return trigonal_angle_deg(w0 / w1)
+
+
+def _s(x):
+    return fmt(x, dps=SERIAL_DIGITS)
 
 
 def main() -> None:
+    with mp.workdps(WORK_DPS):
+        _main()
+
+
+def _main() -> None:
     w = WitnessBuilder("molecular-angle-derive-related", engine="python")
-    q = float(q0)
+    q = q_at(WORK_DPS)   # proton pin, as before (q0_anchor_manifest: physical_proton)
     print("=" * 76)
     print("Derive-related: double bonds · sp³↔pure-p flip · H₂S residual")
     print("=" * 76)
@@ -97,7 +97,7 @@ def main() -> None:
     print("\n  [2] DOUBLE BONDS — ethylene C₂H₄ (each C: AX₃, C=C double):")
     hch_eq = planar_AX3_angle((q, q, q))            # all single → 120 control
     hch = planar_AX3_angle((q ** 2, q, q))          # C=C heavier
-    cch = (360.0 - hch) / 2.0
+    cch = (360 - hch) / 2
     print(f"      control (3 equal single bonds): H–C–H = {hch_eq:.2f}° "
           f"(must be 120°)")
     print(f"      C=C weight q² (double), 2×C–H weight q: H–C–H = {hch:.2f}°  "
@@ -153,14 +153,17 @@ def main() -> None:
         "value needs the p-orbital stiffness)."
     )
     w.set_content_block("prop:symmetric-block-domain-weight")
-    w.add_parameter("q", q)
+    w.add_parameter("q", _s(q))
+    w.add_parameter("q_pin", "proton: qou_substrate.constants.q_at(dps)")
+    w.add_parameter("work_dps", WORK_DPS)
+    w.add_data("angle_method", "closed form: molecular_angle_master_table.trigonal_angle_deg (real root of 4 rho s^3 + 2 s^2 - 1, rho = w0/w1; no search)")
     w.add_data("bond_order_weights",
-               {"single_q": q, "double_q2": q ** 2, "triple_q3": q ** 3})
-    w.add_data("ethylene_HCH_control_equal_deg", hch_eq)
-    w.add_data("ethylene_HCH_pred_deg", hch)
-    w.add_data("ethylene_HCH_obs_deg", _NI.ANGLE_C2H4_HCH_DEG_TEXTBOOK)
-    w.add_data("ethylene_CCH_pred_deg", cch)
-    w.add_data("group16_trend", {k: v[0] for k, v in grp16.items()})
+               {"single_q": _s(q), "double_q2": _s(q ** 2), "triple_q3": _s(q ** 3)})
+    w.add_data("ethylene_HCH_control_equal_deg", _s(hch_eq))
+    w.add_data("ethylene_HCH_pred_deg", _s(hch))
+    w.add_data("ethylene_HCH_obs_deg", _s(mp.mpf(str(_NI.ANGLE_C2H4_HCH_DEG_TEXTBOOK))))
+    w.add_data("ethylene_CCH_pred_deg", _s(cch))
+    w.add_data("group16_trend", {k: _s(mp.mpf(str(v[0]))) for k, v in grp16.items()})
     w.add_data("active_sets_by_size", {
         "O_n2": {"strands": 16, "active_set": "{s,p}", "base": "sp3_109.47",
                  "s_channel": "active"},
@@ -169,12 +172,12 @@ def main() -> None:
     })
     w.add_assertion(
         "double-bond control: 3 equal single bonds give trigonal 120°",
-        computed=bool(abs(hch_eq - 120.0) < 0.5), expected=True,
+        computed=bool(abs(hch_eq - 120) < mp.mpf("0.5")), expected=True,
         source="AX₃ equal weights ⇒ 120°",
     )
     w.add_assertion(
         "C=C double bond (weight q²) compresses H–C–H below 120° toward obs",
-        computed=bool(hch < 120.0 and abs(hch - _NI.ANGLE_C2H4_HCH_DEG_TEXTBOOK) < 3.0), expected=True,
+        computed=bool(hch < 120 and abs(hch - mp.mpf(str(_NI.ANGLE_C2H4_HCH_DEG_TEXTBOOK))) < 3), expected=True,
         source="heavier C=C(q²) vs C–H(q) on the trigonal base",
     )
     w.add_data(

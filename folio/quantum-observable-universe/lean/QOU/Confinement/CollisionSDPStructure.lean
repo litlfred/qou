@@ -9,7 +9,7 @@ Three structural facts used by the collision (exceptional-divisor) SDP.
 
 * **(B) Seminormal–orthogonal congruence.** For an invertible diagonal `D = diag d`,
   `M_o = D⁻¹ M D` and `G = D²`, the identity
-  `D (M_o + M_oᵀ) D = M G + G Mᵀ` holds over any field, so over `ℝ`
+  `D (M_o + M_oᵀ) D = M G + G Mᵀ` holds over any commutative ring (every `d i` a unit), so over `ℝ`
   the symmetric part of the orthogonal-form matrix is PSD iff `M G + G Mᵀ` is PSD.
   This lets reading 2 (symmetric-part PSD) be tested in the seminormal form
   without square roots.
@@ -37,43 +37,37 @@ section Congruence
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The orthogonal-form matrix `M_o = D⁻¹ M D` for `D = diag d` with unit entries, so
-`D⁻¹ = diag d⁻¹` (over a field: any nowhere-zero `d`, via `Units.mk0`). -/
-def orthoForm {R : Type*} [CommRing R] (d : n → Rˣ) (M : Matrix n n R) : Matrix n n R :=
-  diagonal (fun i => (((d i)⁻¹ : Rˣ) : R)) * M * diagonal (fun i => (d i : R))
+/-- The orthogonal-form matrix `M_o = D⁻¹ M D` for `D = diag d`, with `D⁻¹ = diag d⁻¹`
+(`d⁻¹` read as `Ring.inverse d` over a commutative ring). -/
+noncomputable def orthoForm {R : Type*} [CommRing R] (d : n → R) (M : Matrix n n R) :
+    Matrix n n R :=
+  diagonal (fun i => Ring.inverse (d i)) * M * diagonal d
 
-/-- **Congruence identity** (generic commutative ring, unit diagonal):
+/-- **Congruence identity** (generic commutative ring, every `d i` a unit):
 `D (M_o + M_oᵀ) D = M G + G Mᵀ`, `G = D² = diag (d²)`. -/
-theorem congr_symmPart_eq {R : Type*} [CommRing R] (d : n → Rˣ) (M : Matrix n n R) :
-    diagonal (fun i => (d i : R)) * (orthoForm d M + (orthoForm d M)ᵀ) *
-        diagonal (fun i => (d i : R))
-      = M * diagonal (fun i => (d i : R) * d i) + diagonal (fun i => (d i : R) * d i) * Mᵀ := by
-  have hL : diagonal (fun i => (d i : R)) * diagonal (fun i => (((d i)⁻¹ : Rˣ) : R))
-      = (1 : Matrix n n R) := by
+theorem congr_symmPart_eq {R : Type*} [CommRing R] (d : n → R) (hd : ∀ i, IsUnit (d i))
+    (M : Matrix n n R) :
+    diagonal d * (orthoForm d M + (orthoForm d M)ᵀ) * diagonal d
+      = M * diagonal (fun i => d i * d i) + diagonal (fun i => d i * d i) * Mᵀ := by
+  have hL : diagonal d * diagonal (fun i => Ring.inverse (d i)) = (1 : Matrix n n R) := by
     rw [diagonal_mul_diagonal, ← diagonal_one]
-    congr 1; funext i; exact (d i).mul_inv
-  have hR : diagonal (fun i => (((d i)⁻¹ : Rˣ) : R)) * diagonal (fun i => (d i : R))
-      = (1 : Matrix n n R) := by
+    congr 1; funext i; exact Ring.mul_inverse_cancel _ (hd i)
+  have hR : diagonal (fun i => Ring.inverse (d i)) * diagonal d = (1 : Matrix n n R) := by
     rw [diagonal_mul_diagonal, ← diagonal_one]
-    congr 1; funext i; exact (d i).inv_mul
-  have hDD : diagonal (fun i => (d i : R)) * diagonal (fun i => (d i : R))
-      = diagonal (fun i => (d i : R) * d i) := diagonal_mul_diagonal _ _
+    congr 1; funext i; exact Ring.inverse_mul_cancel _ (hd i)
+  have hDD : diagonal d * diagonal d = diagonal (fun i => d i * d i) := diagonal_mul_diagonal _ _
   unfold orthoForm
   rw [transpose_mul, transpose_mul, diagonal_transpose, diagonal_transpose,
     Matrix.mul_add, Matrix.add_mul]
   congr 1
-  · calc diagonal (fun i => (d i : R)) * (diagonal (fun i => (((d i)⁻¹ : Rˣ) : R)) * M *
-          diagonal (fun i => (d i : R))) * diagonal (fun i => (d i : R))
-        = (diagonal (fun i => (d i : R)) * diagonal (fun i => (((d i)⁻¹ : Rˣ) : R))) * M *
-            (diagonal (fun i => (d i : R)) * diagonal (fun i => (d i : R))) := by
+  · calc diagonal d * (diagonal (fun i => Ring.inverse (d i)) * M * diagonal d) * diagonal d
+        = (diagonal d * diagonal (fun i => Ring.inverse (d i))) * M * (diagonal d * diagonal d) := by
           simp only [Matrix.mul_assoc]
-      _ = M * diagonal (fun i => (d i : R) * d i) := by rw [hL, hDD, Matrix.one_mul]
-  · calc diagonal (fun i => (d i : R)) * (diagonal (fun i => (d i : R)) *
-          (Mᵀ * diagonal (fun i => (((d i)⁻¹ : Rˣ) : R)))) * diagonal (fun i => (d i : R))
-        = (diagonal (fun i => (d i : R)) * diagonal (fun i => (d i : R))) * Mᵀ *
-            (diagonal (fun i => (((d i)⁻¹ : Rˣ) : R)) * diagonal (fun i => (d i : R))) := by
+      _ = M * diagonal (fun i => d i * d i) := by rw [hL, hDD, Matrix.one_mul]
+  · calc diagonal d * (diagonal d * (Mᵀ * diagonal (fun i => Ring.inverse (d i)))) * diagonal d
+        = (diagonal d * diagonal d) * Mᵀ * (diagonal (fun i => Ring.inverse (d i)) * diagonal d) := by
           simp only [Matrix.mul_assoc]
-      _ = diagonal (fun i => (d i : R) * d i) * Mᵀ := by rw [hR, hDD, Matrix.mul_one]
+      _ = diagonal (fun i => d i * d i) * Mᵀ := by rw [hR, hDD, Matrix.mul_one]
 
 /-- Over `ℝ`, congruence by a real diagonal matrix preserves PSD. -/
 theorem posSemidef_diag_conj {d : n → ℝ} {X : Matrix n n ℝ} (hX : X.PosSemidef) :
@@ -81,16 +75,12 @@ theorem posSemidef_diag_conj {d : n → ℝ} {X : Matrix n n ℝ} (hX : X.PosSem
   have h := hX.conjTranspose_mul_mul_same (diagonal d)
   rwa [diagonal_conjTranspose, star_trivial] at h
 
-/-- **Reading-2 test without square roots** (over `ℝ`): for a nowhere-zero diagonal `d`, the
-symmetric part `M_o + M_oᵀ` of the orthogonal form is PSD iff `M G + G Mᵀ` is PSD. -/
+/-- **Reading-2 test without square roots** (over `ℝ`): the symmetric part
+`M_o + M_oᵀ` of the orthogonal form is PSD iff `M G + G Mᵀ` is PSD. -/
 theorem symmPart_posSemidef_iff {d : n → ℝ} (hd : ∀ i, d i ≠ 0) (M : Matrix n n ℝ) :
-    (orthoForm (fun i => Units.mk0 (d i) (hd i)) M +
-        (orthoForm (fun i => Units.mk0 (d i) (hd i)) M)ᵀ).PosSemidef ↔
+    (orthoForm d M + (orthoForm d M)ᵀ).PosSemidef ↔
       (M * diagonal (fun i => d i * d i) + diagonal (fun i => d i * d i) * Mᵀ).PosSemidef := by
-  set u : n → ℝˣ := fun i => Units.mk0 (d i) (hd i)
-  have hu : (fun i => (u i : ℝ)) = d := funext fun i => Units.val_mk0 (hd i)
-  have hGG : (fun i => d i * d i) = fun i => (u i : ℝ) * u i := by rw [← hu]
-  rw [hGG, ← congr_symmPart_eq u M, hu]
+  rw [← congr_symmPart_eq d (fun i => (hd i).isUnit) M]
   constructor
   · exact posSemidef_diag_conj
   · intro h
@@ -102,10 +92,10 @@ theorem symmPart_posSemidef_iff {d : n → ℝ} (hd : ∀ i, d i ≠ 0) (M : Mat
       rw [diagonal_mul_diagonal, ← diagonal_one]
       congr 1; funext i; exact mul_inv_cancel₀ (hd i)
     have e : diagonal (fun i => (d i)⁻¹) *
-        (diagonal d * (orthoForm u M + (orthoForm u M)ᵀ) * diagonal d) *
-          diagonal (fun i => (d i)⁻¹) = orthoForm u M + (orthoForm u M)ᵀ := by
+        (diagonal d * (orthoForm d M + (orthoForm d M)ᵀ) * diagonal d) *
+          diagonal (fun i => (d i)⁻¹) = orthoForm d M + (orthoForm d M)ᵀ := by
       calc _ = (diagonal (fun i => (d i)⁻¹) * diagonal d) *
-              (orthoForm u M + (orthoForm u M)ᵀ) *
+              (orthoForm d M + (orthoForm d M)ᵀ) *
               (diagonal d * diagonal (fun i => (d i)⁻¹)) := by simp only [Matrix.mul_assoc]
         _ = _ := by rw [hR, hL, Matrix.one_mul, Matrix.mul_one]
     rwa [e] at h'

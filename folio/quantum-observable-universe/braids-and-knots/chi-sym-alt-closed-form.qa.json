@@ -1264,6 +1264,40 @@
       },
       {
         "field_hash": {
+          "md": "7fa6106ceb2b",
+          "ts": "a74d629acf74",
+          "lean": "3f39b78717b3",
+          "lean_statement": "e358c3b5457c"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-11-b8",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:09:48.832Z",
+        "reviewed_sha": "e48d33dc1507d1c1ab010c17d8e77f413c134b75",
+        "evidence": "lean.ref QOU.MassTheory.Backing.ChiSymAltClosedForm.chi_sym_alt_closed_form (lean/QOU/MassTheory/Backing/ChiSymAltClosedForm.lean:249-271), CommRing R, q*qi=1, HeckeAlgebra R (q^2) M with M symmetric; chi_sym/chi_alt = indexRep/signRep AlgHoms; multiplicativity via induction with map_mul (chi_prod_eq :93), stationarity (:108), closed form with 4^{n_ud} (prod_f_closed :127) and colour-blind corollary (prod_f_blind :191) all match the statement and are non-vacuous. Two gaps: (1) the statement's 'when 2 is a unit, reads ... (1 + H_A^2/4)^{n_ud}' form is not a conjunct of the Lean (only the module docstring line 27-28 asserts equivalence). (2) Proof para 'The two characters' claims a one-dimensional rep sends every T_g to 'the same root for all g'; false for a general symmetric Coxeter matrix (e.g. A1 x A1 or even m_ij admits mixed characters) and not used by the Lean, which only constructs indexRep/signRep. Also note: sibling braids-and-knots/chi-sym-alt-closed-form.lean holds a different QOU.ChiSymAlt.chi_sym_alt_closed_form (line 155) that is existential with a trivial replicate witness and whose header (lines 1-13) still states the old atomic-word form; not the lean.ref but a same-named trap."
+      },
+      {
+        "field_hash": {
+          "md": "29fcf713fa8d",
+          "ts": "1bf92454bff3",
+          "lean": "3192e605c009",
+          "lean_statement": "e358c3b5457c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-11-b8",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:22:18.415Z",
+        "reviewed_sha": "e48d33dc1507d1c1ab010c17d8e77f413c134b75",
+        "evidence": "lean.ref QOU.MassTheory.Backing.ChiSymAltClosedForm.chi_sym_alt_closed_form (lean/QOU/MassTheory/Backing/ChiSymAltClosedForm.lean:251-291): CommRing R, q*qi=1, HeckeAlgebra R (q^2) M with symmetric M (relations quadratic+braid, HeckeTemperleyLieb/IwahoriHeckeAlgebra.lean:98-104); chi_sym/chi_alt are indexRep/signRep AlgHoms (T->q^2, T->-1), so sigma->q, -qi (:67-75). Conjuncts match the statement exactly: sigma^2 = H_A sigma + 1 (:78-91), multiplicativity by induction using map_mul (:94-106), 4f(d)=(2d+H_A)^2-H_A^2-4 (:109), 4^{n_ud}-cleared closed form for any ClassOK classification (:128-188, P unconstrained so the Lean is at least as general), colour-blind corollary with (-1)^{#beta} (:192-244), and the divided form for 2*i2=1 with (1+H_A^2 i2^2)^{n_ud} (:278-291). Non-vacuous: characters are genuine algebra maps out of the quotient algebra. Narrative proof explains each step (roots of x^2-H_A x-1, letter-by-letter induction, multiplying by i2^{2n}). Nit: Lean's classification is a function of the letter (g,d), so two identical letters cannot be split between classes; the statement's 'sort the letters' reads per-position, which only matters in degenerate overlaps (e.g. P vs ud at the same d) and does not change the identity. Sibling chi-sym-alt-closed-form.lean correctly marked SUPERSEDED (:1-20)."
+      },
+      {
+        "field_hash": {
           "md": "116063b5daa5",
           "ts": "4776c81f4b2f",
           "lean": "3f39b78717b3"
@@ -1363,5 +1397,5 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:52:17.040Z"
+  "updated_at": "2026-12-11T15:22:18.415Z"
 }

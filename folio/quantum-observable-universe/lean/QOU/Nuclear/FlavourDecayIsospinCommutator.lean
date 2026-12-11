@@ -8,7 +8,8 @@ Bean `qou-1j51` (gap: flavour p vs n rests on C1 with no instance); bean `qou-99
 
 `DecayConjectures.DecayFunctionalIsWeightTrace` (C1) says that the β-decay functional is
 `ε(M_p, M_n) = ε_n(M_n) − ε_p(M_p)`, with `ε_p = q·tr_{W_p}/[2]³`, `ε_n = q⁻¹·tr_{W_n}/[2]³`.
-This file does not prove C1. It does three things, each over a generic field.
+This file does not prove C1. It does three things, each over a generic commutative ring (`q⁻¹`
+and `x / y` read as `Ring.inverse q` and `x * Ring.inverse y`).
 
 ## 1. C1 is equivalent to one named insertion (Reading made exact)
 
@@ -63,7 +64,7 @@ open QOU.BraidsAndKnots.NucleonWeightSpaceSecondOrder
 open QOU.QBeta.FlavourWeightSplit
 open QOU.QBeta.DecayConjectures
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- The four-term photon pair `γ(φ)γ(ψ)` on the proton weight space `W_p`. -/
 def photonPairP (q φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁ : R) : Matrix (Fin 3) (Fin 3) R :=
@@ -75,17 +76,25 @@ def photonPairN (q φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁ : R) : Matrix (Fin 
   (1 + φ₀ • B₁ q + φ₁ • B₂ q + φ₀₁ • (B₁ q * B₂Inv q)) *
     (1 + ψ₀ • B₁ q + ψ₁ • B₂ q + ψ₀₁ • (B₁ q * B₂Inv q))
 
-theorem trace_photonPairN_eq_P (q : R) (hq : q ≠ 0) (φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁ : R) :
-    trace (photonPairN q φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁) = trace (photonPairP q φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁) :=
-  photonPair_trace_n_eq_p q hq φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁
+/-- The plain trace of a photon pair is the same on both nucleons (the ring form of
+`DecayConjectures.photonPair_trace_n_eq_p`, `q` a unit). -/
+theorem trace_photonPairN_eq_P (q : R) (hq : IsUnit q) (φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁ : R) :
+    trace (photonPairN q φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁) = trace (photonPairP q φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁) := by
+  have e := Ring.mul_inverse_cancel q hq
+  simp only [photonPairN, photonPairP, B₁, B₂, A₁, A₂, B₂Inv, A₂Inv]
+  simp [Matrix.trace, Fin.sum_univ_three, Matrix.mul_apply, Matrix.add_apply,
+    Matrix.one_apply]
+  · linear_combination (-(q - Ring.inverse q)*(2*q*φ₀₁*ψ₀₁ + φ₁*ψ₀₁
+      + ψ₁*φ₀₁ - φ₀*ψ₀₁ - φ₀₁*ψ₀ - 2*φ₀₁*ψ₀₁*Ring.inverse q)) * e
 
 /-! ## 1. The isospin-commutator pivotal trace satisfies the C1 equation -/
 
 /-- Pivotal trace over the nucleon charge sector `W_p ⊕ W_n` with the isospin commutator
 `[E, F] = EF − FE` inserted, with the overall sign of a decay `n → p` and the convention-D
 normalisation `[2]³`. -/
-def epsIso (q : R) (Mp Mn : Matrix (Fin 3) (Fin 3) R) : R :=
-  -(trace (Kp q * (EFp q - FEp q) * Mp) + trace (Kn q * (EFn q - FEn q) * Mn)) / qd2 q ^ 3
+noncomputable def epsIso (q : R) (Mp Mn : Matrix (Fin 3) (Fin 3) R) : R :=
+  -(trace (Kp q * (EFp q - FEp q) * Mp) + trace (Kn q * (EFn q - FEn q) * Mn)) *
+    Ring.inverse (qd2 q ^ 3)
 
 /-- `[E, F] = 1` on `W_p` and `= −1` on `W_n`, in the corpus matrices. -/
 theorem commutator_p (q : R) : EFp q - FEp q = 1 := by
@@ -97,10 +106,9 @@ theorem commutator_n (q : R) : EFn q - FEn q = -1 := by
 /-- **`epsIso` satisfies the defining equation of C1 for every pair of elements.** -/
 theorem epsIso_eq_weight_trace (q : R) (Mp Mn : Matrix (Fin 3) (Fin 3) R) :
     epsIso q Mp Mn = epsN q Mn - epsP q Mp := by
-  unfold epsIso
-  simp only [epsN_eq, epsP_eq]
+  unfold epsIso epsN epsP
   rw [commutator_p, commutator_n]
-  simp only [Kp, Kn, Ring.inverse_eq_inv', Matrix.mul_one, Matrix.mul_neg, Matrix.neg_mul, Matrix.smul_mul,
+  simp only [Kp, Kn, Matrix.mul_one, Matrix.mul_neg, Matrix.neg_mul, Matrix.smul_mul,
     Matrix.one_mul, trace_neg, trace_smul, smul_eq_mul]
   ring
 
@@ -125,32 +133,32 @@ theorem isWeightTrace_iff_eq_epsIso (q : R)
 
 /-- Any functional linear in the two weight-space traces is `(a − b)·tr Γ_p` on a photon
 pair: the elements carry no flavour, only the coefficients do. -/
-theorem linearSplit_photonPair (q : R) (hq : q ≠ 0) (a b φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁ : R) :
+theorem linearSplit_photonPair (q : R) (hq : IsUnit q) (a b φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁ : R) :
     a * trace (photonPairN q φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁) - b * trace (photonPairP q φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁) =
       (a - b) * trace (photonPairP q φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁) := by
   rw [trace_photonPairN_eq_P q hq]; ring
 
 /-- **The C1 value on every photon pair is `−h·tr Γ_p / [2]³`.** -/
-theorem epsIso_photonPair (q : R) (hq : q ≠ 0) (φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁ : R) :
+theorem epsIso_photonPair (q : R) (hq : IsUnit q) (φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁ : R) :
     epsIso q (photonPairP q φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁) (photonPairN q φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁) =
-      -(q - q⁻¹) * trace (photonPairP q φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁) / qd2 q ^ 3 := by
+      -(q - Ring.inverse q) * trace (photonPairP q φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁) *
+        Ring.inverse (qd2 q ^ 3) := by
   rw [epsIso_eq_weight_trace]
-  simp only [epsN_eq, epsP_eq]
+  unfold epsN epsP
   rw [trace_photonPairN_eq_P q hq]
   ring
 
 /-- **On the scored element `V³` the flavour functional is `−h·tr V³ / [2]³`.** -/
-theorem epsFlavourV3_eq_neg_h_trace (q : R) (hq : q ≠ 0) :
-    epsFlavourV3 q = -(q - q⁻¹) * trace (borromeanV3A q) / qd2 q ^ 3 := by
-  unfold epsFlavourV3
-  simp only [epsN_eq, epsP_eq]
-  rw [trace_borromeanV3B q hq.isUnit, ← trace_borromeanV3A q hq.isUnit]
+theorem epsFlavourV3_eq_neg_h_trace (q : R) (hq : IsUnit q) :
+    epsFlavourV3 q = -(q - Ring.inverse q) * trace (borromeanV3A q) * Ring.inverse (qd2 q ^ 3) := by
+  unfold epsFlavourV3 epsN epsP
+  rw [trace_borromeanV3B q hq, ← trace_borromeanV3A q hq]
   ring
 
 /-! ## 3. Scope-(b) negatives -/
 
 /-- **Without the `K`-twist the commutator insertion vanishes on every photon pair.** -/
-theorem untwisted_commutator_photonPair_eq_zero (q : R) (hq : q ≠ 0)
+theorem untwisted_commutator_photonPair_eq_zero (q : R) (hq : IsUnit q)
     (φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁ : R) :
     trace ((EFp q - FEp q) * photonPairP q φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁) +
       trace ((EFn q - FEn q) * photonPairN q φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁) = 0 := by
@@ -160,23 +168,22 @@ theorem untwisted_commutator_photonPair_eq_zero (q : R) (hq : q ≠ 0)
 
 /-- **Coefficients symmetric under `p ↔ n` give zero on every photon pair**, whatever the
 coefficient (`K`-weight, quantum dimension, or any function of `q`). -/
-theorem symmetric_split_photonPair_eq_zero (q : R) (hq : q ≠ 0) (c φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁ : R) :
+theorem symmetric_split_photonPair_eq_zero (q : R) (hq : IsUnit q) (c φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁ : R) :
     c * trace (photonPairN q φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁) - c * trace (photonPairP q φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁) =
       0 := by
   rw [linearSplit_photonPair q hq, sub_self, zero_mul]
 
 /-- The split with the doublet orientation reversed (`u ↔ d`, so `K ↔ K⁻¹`). -/
-def epsSwapped (q : R) (Mp Mn : Matrix (Fin 3) (Fin 3) R) : R :=
-  (q * trace Mn - q⁻¹ * trace Mp) / qd2 q ^ 3
+noncomputable def epsSwapped (q : R) (Mp Mn : Matrix (Fin 3) (Fin 3) R) : R :=
+  (q * trace Mn - Ring.inverse q * trace Mp) * Ring.inverse (qd2 q ^ 3)
 
 /-- **Reversing the orientation negates the value on every photon pair**, so `|ε|` and hence
 `Q_β = |ε|·E₀` do not depend on which strand state is called `u`. -/
-theorem orientation_swap_photonPair (q : R) (hq : q ≠ 0) (φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁ : R) :
+theorem orientation_swap_photonPair (q : R) (hq : IsUnit q) (φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁ : R) :
     epsSwapped q (photonPairP q φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁) (photonPairN q φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁) =
       -epsIso q (photonPairP q φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁) (photonPairN q φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁) := by
   rw [epsIso_eq_weight_trace]
-  unfold epsSwapped
-  simp only [epsN_eq, epsP_eq]
+  unfold epsSwapped epsN epsP
   rw [trace_photonPairN_eq_P q hq]
   ring
 

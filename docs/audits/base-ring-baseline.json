@@ -1438,15 +1438,13 @@
    "field-class": 13
   },
   "HeckeTemperleyLieb/SeminormalParam.lean": {
-   "field-class": 1,
-   "field-tactic": 6
+   "field-class": 1
   },
   "HeckeTemperleyLieb/SeminormalParamAnchorReal.lean": {
    "field-tactic": 2
   },
   "HeckeTemperleyLieb/SeminormalRep.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "HeckeTemperleyLieb/SeminormalV21Trace.lean": {
    "field-class": 1,
@@ -2964,7 +2962,7 @@
    "field-tactic": 2
   },
   "QOU/MassTheory/FramingSpinOrbitDiracScale.lean": {
-   "field-class": 3,
+   "field-class": 1,
    "field-tactic": 8
   },
   "QOU/MassTheory/GGMAlternationOnset.lean": {
@@ -3025,10 +3023,6 @@
   "QOU/MassTheory/H4GPMTModifiedDimensionCumulants.lean": {
    "field-class": 5,
    "field-tactic": 8
-  },
-  "QOU/MassTheory/HadronicMass.lean": {
-   "field-class": 8,
-   "field-tactic": 1
   },
   "QOU/MassTheory/HeckeSectorRep.lean": {
    "field-class": 1
@@ -3103,9 +3097,6 @@
   "QOU/MassTheory/MarkovPivotalNucleonWeights.lean": {
    "field-class": 1,
    "field-tactic": 5
-  },
-  "QOU/MassTheory/MassDerivation.lean": {
-   "field-tactic": 1
   },
   "QOU/MassTheory/MatterTraceWeightVector.lean": {
    "field-class": 1
@@ -3850,9 +3841,6 @@
    "field-class": 1,
    "field-tactic": 23
   },
-  "QOU/Nuclear/NucleonSplitSingleElement.lean": {
-   "field-class": 1
-  },
   "QOU/Nuclear/NucleonSplitV3Diagonal.lean": {
    "field-class": 1,
    "field-tactic": 10
@@ -4045,9 +4033,6 @@
   "QOU/Observations/BlowupCalculus.lean": {
    "field-class": 4
   },
-  "QOU/Observations/Calculations.lean": {
-   "field-tactic": 1
-  },
   "QOU/Observations/CasimirZetaPrefactor.lean": {
    "field-class": 2
   },
@@ -4130,8 +4115,7 @@
    "field-tactic": 3
   },
   "QOU/StandardModel/ElectroweakBringSchwingerBridge.lean": {
-   "field-class": 4,
-   "field-tactic": 2
+   "field-class": 1
   },
   "QOU/StandardModel/ElectroweakSweedlerScaleAndRGThresholds.lean": {
    "field-class": 14,

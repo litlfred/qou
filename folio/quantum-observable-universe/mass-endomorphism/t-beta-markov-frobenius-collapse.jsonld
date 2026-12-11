@@ -27,7 +27,7 @@
     "min-norm",
     "categorical-collapse"
   ],
-  "leanRef": "qou:QOU.QBeta.MarkovFrobeniusCollapse.t_beta_collapse",
+  "leanRef": "qou:QOU.MassTheory.Backing.TBetaMarkovFrobeniusCollapse.t_beta_collapse_mod_radical",
   "text": "t-beta-markov-frobenius-collapse.md",
   "leanSource": "t-beta-markov-frobenius-collapse.lean",
   "provenance": "authored"

@@ -123,7 +123,7 @@ theorem invariant_hermitian_form_on_H0 (M : Matrix (Fin 5) (Fin 5) ℂ)
 
 section Triplet
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- `s⁺ = (2, 2, 2, −3, −3)`. -/
 def sPlus : Fin 5 → K := ![2, 2, 2, -3, -3]
@@ -132,27 +132,30 @@ def sPlus : Fin 5 → K := ![2, 2, 2, -3, -3]
 def sMinus : Fin 5 → K := ![0, 0, 0, 1, -1]
 
 /-- **Swap-invariant part of `H₀`.** If `Σ x = 0` and `x 3 = x 4`, then `x = u + c • s⁺` with
-`c = −x 3 / 3` and `u` sum-zero, supported on `I = {0,1,2}`. -/
-theorem swap_invariant_decomp (h3 : (3 : K) ≠ 0) (x : Fin 5 → K) (hx : ∑ i, x i = 0)
+`c = −x 3 / 3` and `u` sum-zero, supported on `I = {0,1,2}`. Over a commutative ring with `3` a
+unit (over a field: `3 ≠ 0`), `c = −x 3 · Ring.inverse 3`. -/
+theorem swap_invariant_decomp (h3 : IsUnit (3 : K)) (x : Fin 5 → K) (hx : ∑ i, x i = 0)
     (h34 : x 3 = x 4) :
     ∃ (c : K) (u : Fin 5 → K), u 3 = 0 ∧ u 4 = 0 ∧ ∑ i, u i = 0 ∧ x = u + c • sPlus := by
-  refine ⟨-x 3 / 3, x - (-x 3 / 3) • sPlus, ?_, ?_, ?_, by abel⟩
-  · simp [sPlus]; field_simp; ring
-  · simp [sPlus, h34]; field_simp; ring
+  have e := Ring.mul_inverse_cancel _ h3
+  refine ⟨-x 3 * Ring.inverse 3, x - (-x 3 * Ring.inverse 3) • sPlus, ?_, ?_, ?_, by abel⟩
+  · simp [sPlus]; linear_combination -x 3 * e
+  · simp [sPlus, h34]; linear_combination -x 4 * e
   · simp only [Fin.sum_univ_five] at hx ⊢
     simp [sPlus]
-    field_simp
-    linear_combination 3 * hx + 3 * h34 - 3 * h34
+    linear_combination hx
 
 /-- Uniqueness of the coefficient: `u + c • s⁺ = u' + c' • s⁺` with `u, u'` vanishing at `3` gives
 `c = c'`. -/
-theorem swap_invariant_unique (h3 : (3 : K) ≠ 0) (u u' : Fin 5 → K) (c c' : K) (hu : u 3 = 0)
+theorem swap_invariant_unique (h3 : IsUnit (3 : K)) (u u' : Fin 5 → K) (c c' : K) (hu : u 3 = 0)
     (hu' : u' 3 = 0) (h : u + c • sPlus = u' + c' • sPlus) : c = c' := by
   have := congrFun h 3
-  simp [sPlus, hu, hu'] at this
-  rcases this with h' | h'
-  · exact h'
-  · exact absurd h' h3
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, sPlus, hu, hu'] at this
+  have e := Ring.mul_inverse_cancel _ h3
+  have h' : c * 3 = c' * 3 := by
+    simp at this
+    linear_combination this
+  linear_combination Ring.inverse (3 : K) * h' - (c - c') * e
 
 /-- Conversely, `u + c • s⁺` with `u` sum-zero on `I` lies in `H₀` and is swap-invariant. -/
 theorem swap_invariant_of_decomp (u : Fin 5 → K) (c : K) (hu3 : u 3 = 0) (hu4 : u 4 = 0)
@@ -166,15 +169,15 @@ theorem swap_invariant_of_decomp (u : Fin 5 → K) (c : K) (hu3 : u 3 = 0) (hu4 
     linear_combination hu
   · simp [sPlus, hu3, hu4]
 
-/-- **Anti-invariant part.** If `x (swap 3 4 i) = −x i` for all `i` (char ≠ 2), then `x = x 3 • s⁻`. -/
-theorem swap_anti_invariant (h2 : (2 : K) ≠ 0) (x : Fin 5 → K)
+/-- **Anti-invariant part.** If `x (swap 3 4 i) = −x i` for all `i` (`2` a unit), then `x = x 3 • s⁻`. -/
+theorem swap_anti_invariant (h2 : IsUnit (2 : K)) (x : Fin 5 → K)
     (hx : ∀ i, x (Equiv.swap (3 : Fin 5) 4 i) = -x i) : x = x 3 • sMinus := by
   have fixed : ∀ i : Fin 5, i ≠ 3 → i ≠ 4 → x i = 0 := by
     intro i h3' h4'
     have := hx i
     rw [Equiv.swap_apply_of_ne_of_ne h3' h4'] at this
     have : (2 : K) * x i = 0 := by linear_combination this
-    exact (mul_eq_zero.mp this).resolve_left h2
+    exact (h2.mul_right_eq_zero).mp this
   have h4 := hx 3
   rw [Equiv.swap_apply_left] at h4
   funext i

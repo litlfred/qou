@@ -1637,6 +1637,23 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Old ref markov_star_nonneg is only 0 <= y1 t1 + y2 t2 (positivity). Partial Backing/MarkovGramStarPositive.lean proves the Wedderburn block step (weighted sum of tr(A A^T) >= 0, zero iff blocks with y>0 vanish); the H_3(q) orthogonal matrix model (star = transpose) and the Gram matrix of the named basis are not formalised."
+      },
+      {
+        "field_hash": {
+          "md": "733c9cd3f759",
+          "ts": "f61c98326b50",
+          "lean": "8ff1ad144abf",
+          "lean_statement": "db1d299e88fa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-11-b7",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:25:25.069Z",
+        "reviewed_sha": "d5d69adea8ea3109a4150bfd1f6218bba6c09849",
+        "evidence": "Statement part 1 (markov-gram-star-positive.md:1-11: S PSD over an ordered comm ring at z=q^3/(q^2+1), h=q-q^{-1}, x^T S x=0 iff x in line of (-q^3,q^2,q^2,-q,-q,1)) is conjunct 1 of markov_gram_star_positive (MarkovGramStarPositive.lean:211-215) with z=q^3 u, (q^2+1)u=1, q*qi=1, via exact sum-of-squares certificate starGram_sum_sq (:121-131) and triangular kernel solve (:168-202). Part 2 (md:13-18 block model, y_lambda>=0, equality iff phi_lambda(a)=0 on y_lambda>0) is conjunct 2 (:216-220 -> star_trace_of_model :82-91); Lean is more general (st need not be an involution). Star encoded as gram with columns 3<->4 swapped (starGram :104-105); the swap is explained in the proof (proof.md:3) rather than formalised as an anti-involution - acceptable basis-level modelling. Narrative proof explains the mechanism, gives the five forms matching sqForms (:108-115) and the kernel back-substitution (checked by hand); no overreach. Body-section claims (signature (5,0,1), (1^3) weight zero, Rieffel seminorm) are context; (5,0,1) follows from PSD + 1-dim kernel."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2309,5 +2326,5 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T19:31:35.254Z"
+  "updated_at": "2026-12-11T14:25:25.069Z"
 }

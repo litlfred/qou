@@ -33,8 +33,20 @@ noncomputable def ewFixedPointCubic (q α_v : ℝ) : ℝ :=
   (hbarQ q) ^ 2 * ewHabiroNorm q * α_v ^ 3 - ewHabiroNorm q * α_v ^ 2
     + ewFixedPointConst q * α_v - 1
 
+/-- The `ℝ` objects are the symbolic ones at `p = π` (which read `1 / x` as `Ring.inverse x`,
+that is `x⁻¹` on `ℝ`), so the equivalence is `ewFixedPoint_iff_cubicP` at `p = π`. -/
 theorem ewFixedPoint_iff_cubic (q α_v : ℝ) (hα : α_v ≠ 0) :
-    IsElectroweakVevFixedPoint q α_v ↔ ewFixedPointCubic q α_v = 0 :=
-  ewFixedPoint_iff_cubicP Real.pi q α_v hα
+    IsElectroweakVevFixedPoint q α_v ↔ ewFixedPointCubic q α_v = 0 := by
+  have hh : ewHabiroNorm q = ewHabiroNormP Real.pi q := by
+    unfold ewHabiroNorm ewHabiroNormP
+    rw [Ring.inverse_eq_inv', div_eq_mul_inv]
+  have hc : ewFixedPointConst q = ewFixedPointConstP Real.pi q := by
+    unfold ewFixedPointConst ewFixedPointConstP
+    rw [ewBringZeroMode_eq_one_div_pi, ewBringZeroModeP_eq_one_div_p Real.pi_ne_zero]
+  have h := ewFixedPoint_iff_cubicP Real.pi q α_v (isUnit_iff_ne_zero.mpr hα)
+  unfold IsElectroweakVevFixedPointP ewFixedPointCubicP at h
+  unfold IsElectroweakVevFixedPoint ewFixedPointCubic
+  rw [hc, hh, one_div, ← Ring.inverse_eq_inv']
+  exact h
 
 end QOU.StandardModel

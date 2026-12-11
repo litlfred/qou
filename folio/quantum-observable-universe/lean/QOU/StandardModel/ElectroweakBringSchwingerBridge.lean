@@ -7,16 +7,16 @@ import QOU.Core.QStep
 
 /-!
 # `QOU.StandardModel.ElectroweakBringSchwingerBridge` — Algebraic Torus-Link Trace Polynomials,
-# Seifert Genus Sum (`1 + 2 + 3 = 6`), and Symbolic-Period Fixed-Point Cubic (`[Field K]`)
+# Seifert Genus Sum (`1 + 2 + 3 = 6`), and Symbolic-Period Fixed-Point Cubic (`[CommRing K]`)
 
 Algebraic core of the electroweak Bring–Schwinger bridge (`epic qou-dk7p`):
 1. **Section 1 (`[CommRing R]`):** Binomial trace polynomials `twoMulP m h = 2 P_m(h)`, exact
    Chebyshev/Laurent identities `(q + q⁻¹) · 2 P_m(q - q⁻¹) = q^{2m+1} + q^{-(2m+1)}`, and
    `W`/`Z`-anchored Higgs reconciliation (`higgs_W_Z_anchor_reconciliation`).
-2. **Section 2 (`ℕ` / `ℤ` / `[CommRing R]` / `[Field K]`):** Seifert genus sum
+2. **Section 2 (`ℕ` / `ℤ` / `[CommRing R]`):** Seifert genus sum
    `ewSeifertGenusSum = 1 + 2 + 3 = 6 = -bringTilingEuler`, division-free `IsEWGenusTerm`, and
    symbolic-period (`p : K`, `p ≠ 0`) zero-mode `ewBringZeroModeP p = 1 / p = (3/2) · bringZeroModeValueP p`.
-3. **Section 3 (`[Field K]`):** `π`-free tree complexities `ewBareCrossingComplexity`,
+3. **Section 3 (`[CommRing K]`, unit hypotheses; field forms as corollaries):** `π`-free tree complexities `ewBareCrossingComplexity`,
    `ewDressedTreeComplexity`, `hbarQ`, and symbolic-period fixed-point cubic equivalence
    `ewFixedPoint_iff_cubicP`.
 
@@ -184,85 +184,136 @@ theorem isEWGenusTerm_four_six_of_mul_eq_one {R : Type*} [CommRing R] (p T : R)
     _ = 12 * 1 := by rw [h]
     _ = 12 := by ring
 
-/-! ## Section 3: `π`-Free Tree Complexities and Symbolic-Period Fixed-Point Cubic (`[Field K]`) -/
+/-! ## Section 3: `π`-Free Tree Complexities and Symbolic-Period Fixed-Point Cubic (`[CommRing K]`)
 
-/-- Bare electroweak crossing complexity `q · [4]_q · [6]_q · [8]_q` over `[Field K]`. -/
-noncomputable def ewBareCrossingComplexity {K : Type*} [Field K] (q : K) : K :=
+Stated over a commutative ring, ring-first (qou-lean-rules §7c): every inverse is
+`Ring.inverse`, which is `x⁻¹` over a field (`Ring.inverse_eq_inv'`), and every `x ≠ 0`
+hypothesis is `IsUnit x`. The field statements are the last section, as corollaries. -/
+
+/-- Bare electroweak crossing complexity `q · [4]_q · [6]_q · [8]_q` over `[CommRing K]`. -/
+noncomputable def ewBareCrossingComplexity {K : Type*} [CommRing K] (q : K) : K :=
   q * qIntBal q 4 * qIntBal q 6 * qIntBal q 8
 
 /-- Quantum-dimension-dressed electroweak tree complexity
-`N_v^tree(q) = q · ([2]_q / 2) · [4]_q · [6]_q · [8]_q` over `[Field K]`. -/
-noncomputable def ewDressedTreeComplexity {K : Type*} [Field K] (q : K) : K :=
-  ewBareCrossingComplexity q * (qIntBal q 2 / 2)
+`N_v^tree(q) = q · ([2]_q / 2) · [4]_q · [6]_q · [8]_q` over `[CommRing K]`. -/
+noncomputable def ewDressedTreeComplexity {K : Type*} [CommRing K] (q : K) : K :=
+  ewBareCrossingComplexity q * (qIntBal q 2 * Ring.inverse 2)
 
-/-- Asymmetric Habiro deformation parameter `ℏ_q = 1 - q⁻¹` over `[Field K]`. -/
-def hbarQ {K : Type*} [Field K] (q : K) : K := QStep.stepBwd q⁻¹
+/-- Asymmetric Habiro deformation parameter `ℏ_q = 1 - q⁻¹` over `[CommRing K]`. -/
+noncomputable def hbarQ {K : Type*} [CommRing K] (q : K) : K := QStep.stepBwd (Ring.inverse q)
 
 section SymbolicPeriodFixedPoint
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- Symbolic electroweak Bring zero-mode `2 · G_EW / Area(Σ₄)` with period symbol `p : K`. -/
-def ewBringZeroModeP [CharZero K] (p : K) : K :=
-  (2 * (ewSeifertGenusSum : K)) / gaussBonnetAreaP p 4
+noncomputable def ewBringZeroModeP (p : K) : K :=
+  (2 * (ewSeifertGenusSum : K)) * Ring.inverse (gaussBonnetAreaP p 4)
 
-theorem ewBringZeroModeP_eq_one_div_p [CharZero K] {p : K} (hp : p ≠ 0) :
-    ewBringZeroModeP p = 1 / p := by
+/-- `ewBringZeroModeP p = p⁻¹` (as `Ring.inverse`, for every `p`) when `2` and `3` are units. -/
+theorem ewBringZeroModeP_eq_inverse (p : K) (h2 : IsUnit (2 : K)) (h3 : IsUnit (3 : K)) :
+    ewBringZeroModeP p = Ring.inverse p := by
   unfold ewBringZeroModeP gaussBonnetAreaP
   rw [ewSeifertGenusSum_eq_six]
-  field_simp [hp]
-  ring
-
-theorem ewBringZeroModeP_eq_three_halves_bringZeroModeP [CharZero K] {p : K} (hp : p ≠ 0) :
-    (2 * (ewSeifertGenusSum : K)) / bringSurfaceAreaP p = ewBringZeroModeP p ∧
-    ewBringZeroModeP p = (3 / 2 : K) * bringZeroModeValueP p := by
-  refine ⟨?_, ?_⟩
-  · rw [bringSurfaceAreaP_eq_gaussBonnet]; rfl
-  · rw [ewBringZeroModeP_eq_one_div_p hp]
-    unfold bringZeroModeValueP
-    field_simp [hp]
+  have h12 : IsUnit (12 : K) := by
+    have e : (12 : K) = 2 * 2 * 3 := by norm_num
+    rw [e]; exact (h2.mul h2).mul h3
+  have harea : (4 * p * ((4 : K) - 1)) = 12 * p := by ring
+  rw [harea, Ring.mul_inverse_rev]
+  push_cast
+  have e12 := Ring.mul_inverse_cancel _ h12
+  linear_combination Ring.inverse p * e12
 
 /-- Symbolic constant part `T_EW(p, q) = ewDressedTreeComplexity q + ewBringZeroModeP p`. -/
-noncomputable def ewFixedPointConstP [CharZero K] (p q : K) : K :=
+noncomputable def ewFixedPointConstP (p q : K) : K :=
   ewDressedTreeComplexity q + ewBringZeroModeP p
 
 /-- Symbolic Bring harmonic-1-form normalization `H(p, q) = [2]_q / (8p)`. -/
 noncomputable def ewHabiroNormP (p q : K) : K :=
-  qIntBal q 2 / (8 * p)
+  qIntBal q 2 * Ring.inverse (8 * p)
 
 /-- Symbolic electroweak self-consistency relation `1 / α_v = T_EW - α_v · H · (1 - ℏ_q² · α_v)`. -/
-def IsElectroweakVevFixedPointP [CharZero K] (p q α_v : K) : Prop :=
-  1 / α_v = ewFixedPointConstP p q - α_v * ewHabiroNormP p q * (1 - (hbarQ q) ^ 2 * α_v)
+def IsElectroweakVevFixedPointP (p q α_v : K) : Prop :=
+  Ring.inverse α_v = ewFixedPointConstP p q - α_v * ewHabiroNormP p q * (1 - (hbarQ q) ^ 2 * α_v)
 
 /-- Symbolic characteristic electroweak cubic `ℏ_q² H α_v³ - H α_v² + T_EW α_v - 1`. -/
-noncomputable def ewFixedPointCubicP [CharZero K] (p q α_v : K) : K :=
+noncomputable def ewFixedPointCubicP (p q α_v : K) : K :=
   (hbarQ q) ^ 2 * ewHabiroNormP p q * α_v ^ 3 - ewHabiroNormP p q * α_v ^ 2
     + ewFixedPointConstP p q * α_v - 1
 
-/-- Equivalence between the symbolic self-consistency equation and vanishing of `ewFixedPointCubicP`. -/
-theorem ewFixedPoint_iff_cubicP [CharZero K] (p q α_v : K) (hα : α_v ≠ 0) :
+/-- Equivalence between the symbolic self-consistency equation and vanishing of
+`ewFixedPointCubicP`, for a unit `α_v` (over a field: `α_v ≠ 0`). -/
+theorem ewFixedPoint_iff_cubicP (p q α_v : K) (hα : IsUnit α_v) :
     IsElectroweakVevFixedPointP p q α_v ↔ ewFixedPointCubicP p q α_v = 0 := by
   unfold IsElectroweakVevFixedPointP ewFixedPointCubicP
-  rw [div_eq_iff hα]
+  have e := Ring.mul_inverse_cancel _ hα
   constructor
-  · intro h; linear_combination -h
-  · intro h; linear_combination -h
+  · intro h; linear_combination -α_v * h + e
+  · intro h
+    linear_combination -Ring.inverse α_v * h +
+      (ewFixedPointConstP p q - α_v * ewHabiroNormP p q * (1 - (hbarQ q) ^ 2 * α_v)) * e
 
-/-- Symbolic ordered-field conjecture carrier (`§3b-cond`, NO instance). -/
+/-- Symbolic ordered-ring conjecture carrier (`§3b-cond`, NO instance). -/
 class ElectroweakVevFixedPointClassP [LinearOrder K] [IsStrictOrderedRing K]
     (p q α_v : K) : Prop where
   alpha_v_pos : 0 < α_v
   fixed_point : IsElectroweakVevFixedPointP p q α_v
 
-theorem ew_vev_is_fixed_point_rootP [LinearOrder K] [IsStrictOrderedRing K]
-    (p q α_v : K) (hp : p ≠ 0) [inst : ElectroweakVevFixedPointClassP p q α_v] :
+/-- The fixed point is a root of the cubic, and `T_EW = N_v^tree + p⁻¹`, for units `α_v`, `2`,
+`3` (over an ordered field all three follow from `0 < α_v`). -/
+theorem ew_vev_is_fixed_point_rootP_ring [LinearOrder K] [IsStrictOrderedRing K]
+    (p q α_v : K) (h2 : IsUnit (2 : K)) (h3 : IsUnit (3 : K)) (hα : IsUnit α_v) [inst : ElectroweakVevFixedPointClassP p q α_v] :
     ewFixedPointCubicP p q α_v = 0 ∧
-    ewFixedPointConstP p q = ewDressedTreeComplexity q + 1 / p := by
+    ewFixedPointConstP p q = ewDressedTreeComplexity q + Ring.inverse p := by
   refine ⟨?_, ?_⟩
-  · exact (ewFixedPoint_iff_cubicP p q α_v inst.alpha_v_pos.ne').mp inst.fixed_point
+  · exact (ewFixedPoint_iff_cubicP p q α_v hα).mp inst.fixed_point
   · unfold ewFixedPointConstP
-    rw [ewBringZeroModeP_eq_one_div_p hp]
+    rw [ewBringZeroModeP_eq_inverse p h2 h3]
 
 end SymbolicPeriodFixedPoint
+
+/-! ### Field corollaries (`p ≠ 0`, `1 / p`) -/
+
+section FieldCorollaries
+
+variable {K : Type*} [Field K] [CharZero K]
+
+omit [CharZero K] in
+/-- Field form of `ewDressedTreeComplexity`: `N_v^tree(q) = q[4]_q[6]_q[8]_q · ([2]_q / 2)`. -/
+theorem ewDressedTreeComplexity_eq_div (q : K) :
+    ewDressedTreeComplexity q = ewBareCrossingComplexity q * (qIntBal q 2 / 2) := by
+  unfold ewDressedTreeComplexity
+  rw [Ring.inverse_eq_inv', div_eq_mul_inv]
+
+theorem ewBringZeroModeP_eq_one_div_p {p : K} (_hp : p ≠ 0) :
+    ewBringZeroModeP p = 1 / p := by
+  rw [ewBringZeroModeP_eq_inverse p (isUnit_iff_ne_zero.mpr two_ne_zero)
+    (isUnit_iff_ne_zero.mpr three_ne_zero), Ring.inverse_eq_inv', one_div]
+
+theorem ewBringZeroModeP_eq_three_halves_bringZeroModeP {p : K} (hp : p ≠ 0) :
+    (2 * (ewSeifertGenusSum : K)) / bringSurfaceAreaP p = ewBringZeroModeP p ∧
+    ewBringZeroModeP p = (3 / 2 : K) * bringZeroModeValueP p := by
+  refine ⟨?_, ?_⟩
+  · rw [bringSurfaceAreaP_eq_gaussBonnet]
+    unfold ewBringZeroModeP
+    rw [Ring.inverse_eq_inv', div_eq_mul_inv]
+  · rw [ewBringZeroModeP_eq_one_div_p hp]
+    unfold bringZeroModeValueP
+    simp only [div_eq_mul_inv, mul_inv]
+    have e2 : (2 : K) * (2 : K)⁻¹ = 1 := mul_inv_cancel₀ two_ne_zero
+    have e3 : (3 : K) * (3 : K)⁻¹ = 1 := mul_inv_cancel₀ three_ne_zero
+    linear_combination -p⁻¹ * e3 - p⁻¹ * (3 * (3 : K)⁻¹) * e2
+
+/-- **Field form of `ew_vev_is_fixed_point_rootP_ring`** (`p ≠ 0`, `1 / p`). -/
+theorem ew_vev_is_fixed_point_rootP [LinearOrder K] [IsStrictOrderedRing K]
+    (p q α_v : K) (_hp : p ≠ 0) [inst : ElectroweakVevFixedPointClassP p q α_v] :
+    ewFixedPointCubicP p q α_v = 0 ∧
+    ewFixedPointConstP p q = ewDressedTreeComplexity q + 1 / p := by
+  have h := ew_vev_is_fixed_point_rootP_ring p q α_v (isUnit_iff_ne_zero.mpr two_ne_zero)
+    (isUnit_iff_ne_zero.mpr three_ne_zero) (isUnit_iff_ne_zero.mpr inst.alpha_v_pos.ne')
+  rw [Ring.inverse_eq_inv', ← one_div] at h
+  exact h
+
+end FieldCorollaries
 
 end QOU.StandardModel
