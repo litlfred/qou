@@ -39,7 +39,7 @@ theorem qcdTwoLoopExactPotential_hasDerivAt {r u : ℝ} (hr : 0 < r) (hu : 0 < u
   have hphi :
       HasDerivAt (fun x : ℝ => x - r * Real.log (1 + x / r))
         (1 - r * ((1 + u / r)⁻¹ * (1 / r))) u := by
-    simpa using (hasDerivAt_id u).sub (hlog.const_mul r)
+    exact (hasDerivAt_id u).sub (hlog.const_mul r)
   convert hphi using 1
   have hr_ne : r ≠ 0 := ne_of_gt hr
   have hur_ne : u + r ≠ 0 := ne_of_gt (add_pos hu hr)

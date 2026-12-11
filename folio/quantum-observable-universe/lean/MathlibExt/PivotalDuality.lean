@@ -80,12 +80,12 @@ theorem whiskerRight_scalar_leftUnitor {Y : C} (c : 𝟙_ C ⟶ 𝟙_ C) (h : Y 
 /-- **The scalars `End (𝟙_ C)` of a monoidal category form a commutative monoid.** -/
 instance endUnitCommMonoid : CommMonoid (End (𝟙_ C)) where
   __ := End.monoid
-  mul_comm f g := endUnit_comm g f
+  mul_comm f g := congrArg End.of (endUnit_comm g.asHom f.asHom)
 
 /-- **In a preadditive monoidal category the scalars form a commutative ring.** -/
 instance endUnitCommRing [Preadditive C] : CommRing (End (𝟙_ C)) where
   __ := (inferInstance : Ring (End (𝟙_ C)))
-  mul_comm f g := endUnit_comm g f
+  mul_comm f g := congrArg End.of (endUnit_comm g.asHom f.asHom)
 
 end Scalars
 
@@ -274,7 +274,7 @@ theorem whiskerLeft_pivotor_pivEv (X : C) :
   have hd := pivEv_dinat (ε_ X (HasRightDual.rightDual X))
   rw [pivEv_tensor, ← MonoidalCategory.whiskerLeft_comp_assoc] at hd
   have hu := congrArg (fun t => (ρ_ _).inv ≫ (_ ◁ unitCoev) ≫ t) hd
-  simp only [] at hu
+  (try simp only [] at hu)
   rw [← MonoidalCategory.whiskerLeft_comp_assoc,
     rightAdjointMate_evaluation] at hu
   have hr : (ρ_ ((HasRightDual.rightDual X) ⊗ X)).inv

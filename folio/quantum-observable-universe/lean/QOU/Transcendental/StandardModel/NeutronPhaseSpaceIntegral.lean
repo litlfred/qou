@@ -90,6 +90,7 @@ theorem integral_eq_f0 (W0 : ℝ) (h : 1 ≤ W0) :
       have h1 : HasDerivAt (fun x : ℝ => x ^ 2 - 1) (2 * W) W := by
         simpa using ((hasDerivAt_pow 2 W).sub_const 1)
       convert h1.sqrt hpos.ne' using 1
+      (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
       field_simp
     have hpsq : √(W ^ 2 - 1) ^ 2 = W ^ 2 - 1 := Real.sq_sqrt hpos.le
     have hWp : 0 < W + √(W ^ 2 - 1) := by linarith
@@ -102,6 +103,7 @@ theorem integral_eq_f0 (W0 : ℝ) (h : 1 ≤ W0) :
         |>.add ((hS.pow 3).div_const 3)
     unfold anti integrand
     convert hd using 1
+    (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
     generalize √(W ^ 2 - 1) = p at hp0 hpsq hWp ⊢
     have e1 : (1 + W / p) / (W + p) = 1 / p := by
       field_simp

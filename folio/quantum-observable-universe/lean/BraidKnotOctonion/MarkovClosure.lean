@@ -81,13 +81,14 @@ theorem gen_succ' (n : ℕ) (k : Fin n) : H.gen (n + 1) k.succ = X ◁ H.gen n k
 
 /-- The Hecke action with generators numbered from the right: `σ_i ↦ gen (n - 1 - i)`. -/
 noncomputable def revAction (n : ℕ) : Hecke R q qi n →ₐ[R] End (tpow X (n + 1)) :=
-  Hecke.lift R q qi n (fun i => H.gen n i.rev)
+  Hecke.lift R q qi n (fun i => End.of (H.gen n i.rev))
     (fun i => by
       have := H.gen_quad n i.rev
       unfold IsHeckeQuad at this
-      rw [End.mul_def, this, End.one_def])
+      ext
+      exact this)
     (fun i hi => by
-      simp only [End.mul_def]
+      ext
       set j : Fin n := (⟨(i : ℕ) + 1, hi⟩ : Fin n).rev with hj
       have hj1 : (j : ℕ) + 1 < n := by simp [hj, Fin.rev]; omega
       have hrev : i.rev = ⟨(j : ℕ) + 1, hj1⟩ := by
@@ -95,43 +96,45 @@ noncomputable def revAction (n : ℕ) : Hecke R q qi n →ₐ[R] End (tpow X (n 
       rw [hrev]
       exact (H.gen_braid n j hj1).symm)
     (fun i j h => by
-      simp only [End.mul_def]
+      ext
       exact (H.gen_comm n j.rev i.rev (by simp [Fin.rev]; omega)).symm)
 
 @[simp] theorem revAction_σ (n : ℕ) (i : Fin n) :
-    H.revAction n (Hecke.σ R q qi n i) = H.gen n i.rev := by
-  simp [revAction]
+    H.revAction n (Hecke.σ R q qi n i) = End.of (H.gen n i.rev) := by
+  exact Hecke.lift_σ _ _ _ _ _ _ _ _ _
 
 /-- Left whiskering by `X`, as an `R`-algebra map `End Y →ₐ[R] End (X ⊗ Y)`. -/
 def whiskerAlg (X Y : C) : End Y →ₐ[R] End (X ⊗ Y) where
-  toFun g := X ◁ g
-  map_one' := by rw [End.one_def, End.one_def, whiskerLeft_id]
-  map_mul' a b := by rw [End.mul_def, End.mul_def, whiskerLeft_comp]
-  map_zero' := MonoidalPreadditive.whiskerLeft_zero
-  map_add' a b := MonoidalPreadditive.whiskerLeft_add a b
+  toFun g := End.of (X ◁ g.asHom)
+  map_one' := by ext; exact whiskerLeft_id X Y
+  map_mul' a b := by ext; exact whiskerLeft_comp X b.asHom a.asHom
+  map_zero' := by ext; exact MonoidalPreadditive.whiskerLeft_zero
+  map_add' a b := by ext; exact MonoidalPreadditive.whiskerLeft_add a.asHom b.asHom
   commutes' r := by
-    simp only [Algebra.algebraMap_eq_smul_one, End.one_def]
+    ext
+    simp only [Algebra.algebraMap_eq_smul_one, End.smul_asHom, End.one_asHom]
     rw [MonoidalLinear.whiskerLeft_smul, whiskerLeft_id]
 
 @[simp] theorem whiskerAlg_apply (X Y : C) (g : End Y) :
-    whiskerAlg (R := R) X Y g = X ◁ g := rfl
+    whiskerAlg (R := R) X Y g = End.of (X ◁ g.asHom) := rfl
 
 /-- **Tower compatibility.**  The inclusion `H_n ↪ H_{n+1}` adds a strand on the left. -/
 theorem revAction_incl (n : ℕ) (x : Hecke R q qi n) :
-    H.revAction (n + 1) (heckeIncl R q qi n x) = X ◁ H.revAction n x := by
+    H.revAction (n + 1) (heckeIncl R q qi n x) = End.of (X ◁ (H.revAction n x).asHom) := by
   have key : (H.revAction (n + 1)).comp (heckeIncl R q qi n) =
       (whiskerAlg (R := R) X (tpow X (n + 1))).comp (H.revAction n) := by
     apply Hecke.hom_ext
     intro i
     rw [AlgHom.comp_apply, heckeIncl_σ, revAction_σ, Fin.rev_castSucc]
-    change _ = X ◁ H.revAction n (Hecke.σ R q qi n i)
+    change _ = End.of (X ◁ (H.revAction n (Hecke.σ R q qi n i)).asHom)
     rw [revAction_σ]
-    exact H.gen_succ' n i.rev
+    exact congrArg End.of (H.gen_succ' n i.rev)
   exact AlgHom.congr_fun key x
 
 /-- **The new generator acts on the two leftmost strands.** -/
 theorem revAction_last (n : ℕ) :
-    H.revAction (n + 1) (Hecke.σ R q qi (n + 1) (Fin.last n)) = leftCross H.S (tpow X n) := by
+    H.revAction (n + 1) (Hecke.σ R q qi (n + 1) (Fin.last n)) =
+      End.of (leftCross H.S (tpow X n)) := by
   rw [revAction_σ, Fin.rev_last]
   rfl
 
@@ -185,10 +188,12 @@ theorem fullTr_id : ∀ m : ℕ, P.fullTr m (𝟙 _) = P.d ^ m • 𝟙 (𝟙_ C
   | m + 1 => by
       rw [fullTr_succ, show 𝟙 (tpow X (m + 1)) = 𝟙 (X ⊗ tpow X m) from rfl, P.ptr_id, map_smul, fullTr_id m, smul_smul, pow_succ, mul_comm]
 
+set_option backward.isDefEq.respectTransparency false in
 theorem fullTr_whisker (m : ℕ) (g : tpow X m ⟶ tpow X m) :
     P.fullTr (m + 1) (X ◁ g) = P.d • P.fullTr m g := by
   rw [fullTr_succ, P.ptr_whisker, map_smul]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **A crossing moves around the full closure** (for all endomorphisms `f`). -/
 theorem fullTr_gen_comm : ∀ (m : ℕ) (i : Fin m) (f : tpow X (m + 1) ⟶ tpow X (m + 1)),
     P.fullTr (m + 1) (H.gen m i ≫ f) = P.fullTr (m + 1) (f ≫ H.gen m i)
@@ -203,11 +208,12 @@ theorem fullTr_gen_comm : ∀ (m : ℕ) (i : Fin m) (f : tpow X (m + 1) ⟶ tpow
 
 /-- The unnormalised closure functional on `H_{n+1}`. -/
 noncomputable def closure (s : (𝟙_ C ⟶ 𝟙_ C) →ₗ[R] R) (n : ℕ) : Hecke R q qi n →ₗ[R] R :=
-  s.comp ((P.fullTr (n + 1)).comp (H.revAction n).toLinearMap)
+  s.comp ((P.fullTr (n + 1)).comp (End.linearEquiv.toLinearMap.comp (H.revAction n).toLinearMap))
 
 theorem closure_apply (s : (𝟙_ C ⟶ 𝟙_ C) →ₗ[R] R) (n : ℕ) (x : Hecke R q qi n) :
-    P.closure s n x = s (P.fullTr (n + 1) (H.revAction n x)) := rfl
+    P.closure s n x = s (P.fullTr (n + 1) (H.revAction n x).asHom) := rfl
 
+set_option backward.isDefEq.respectTransparency false in
 theorem closure_comm (s : (𝟙_ C ⟶ 𝟙_ C) →ₗ[R] R) (n : ℕ) (x y : Hecke R q qi n) :
     P.closure s n (x * y) = P.closure s n (y * x) := by
   obtain ⟨a, rfl⟩ := RingQuot.mkAlgHom_surjective R (HeckeRel R q qi n) x
@@ -219,7 +225,7 @@ theorem closure_comm (s : (𝟙_ C ⟶ 𝟙_ C) →ₗ[R] R) (n : ℕ) (x y : He
       have hσ : RingQuot.mkAlgHom R (HeckeRel R q qi n) (FreeAlgebra.ι R i) =
           Hecke.σ R q qi n i := rfl
       rw [hσ, closure_apply, closure_apply, map_mul (H.revAction n), map_mul (H.revAction n),
-        End.mul_def, End.mul_def,
+        End.mul_asHom, End.mul_asHom,
         H.revAction_σ]
       exact congrArg s (P.fullTr_gen_comm n i.rev _).symm
   | mul a b ha hb =>
@@ -229,24 +235,29 @@ theorem closure_comm (s : (𝟙_ C ⟶ 𝟙_ C) →ₗ[R] R) (n : ℕ) (x y : He
       rw [map_add (RingQuot.mkAlgHom R (HeckeRel R q qi n)), add_mul, mul_add, map_add, map_add,
         ha, hb]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **The normalised closure is a Markov trace family**, with Markov parameter `z = w d⁻¹`. -/
 noncomputable def markovFamily (s : (𝟙_ C ⟶ 𝟙_ C) →ₗ[R] R) (hs : s (𝟙 _) = 1)
     (dinv : R) (hd : P.d * dinv = 1) : HeckeCoset.MarkovTraceFamily R q qi (P.w * dinv) where
   tr n := dinv ^ (n + 1) • P.closure s n
   tr_one n := by
-    rw [LinearMap.smul_apply, closure_apply, map_one, End.one_def, fullTr_id, map_smul, hs,
+    rw [LinearMap.smul_apply, closure_apply, map_one, End.one_asHom, fullTr_id, map_smul, hs,
       smul_eq_mul, smul_eq_mul, mul_one, ← mul_pow, mul_comm, hd, one_pow]
   tr_cyclic n x y := by
     rw [LinearMap.smul_apply, LinearMap.smul_apply, closure_comm]
   tr_incl n x := by
     rw [LinearMap.smul_apply, LinearMap.smul_apply, closure_apply, closure_apply,
-      H.revAction_incl, fullTr_whisker, map_smul, smul_eq_mul, smul_eq_mul, smul_eq_mul,
+      H.revAction_incl]
+    dsimp only
+    rw [fullTr_whisker, map_smul, smul_eq_mul, smul_eq_mul, smul_eq_mul,
       ← mul_assoc, pow_succ, mul_assoc (dinv ^ (n + 1)), mul_comm dinv, hd, mul_one]
   tr_markov n x := by
     have hc : P.ptr (tpow X (n + 1)) (leftCross H.S (tpow X n)) = P.w • 𝟙 _ :=
       P.ptr_cross (tpow X n)
     rw [LinearMap.smul_apply, LinearMap.smul_apply, closure_apply, closure_apply, map_mul,
-      H.revAction_incl, H.revAction_last, End.mul_def, fullTr_succ, P.ptr_comp_whisker,
+      End.mul_asHom, H.revAction_incl, H.revAction_last]
+    dsimp only
+    rw [fullTr_succ, P.ptr_comp_whisker,
       hc, Linear.smul_comp, Category.id_comp, map_smul, map_smul, smul_eq_mul,
       smul_eq_mul, smul_eq_mul, pow_succ]
     ring
@@ -254,14 +265,14 @@ noncomputable def markovFamily (s : (𝟙_ C ⟶ 𝟙_ C) →ₗ[R] R) (hs : s (
 theorem markovFamily_tr (s : (𝟙_ C ⟶ 𝟙_ C) →ₗ[R] R) (hs : s (𝟙 _) = 1)
     (dinv : R) (hd : P.d * dinv = 1) (n : ℕ) (x : Hecke R q qi n) :
     (P.markovFamily s hs dinv hd).tr n x =
-      dinv ^ (n + 1) * s (P.fullTr (n + 1) (H.revAction n x)) := rfl
+      dinv ^ (n + 1) * s (P.fullTr (n + 1) (H.revAction n x).asHom) := rfl
 
 /-- **Uniqueness.**  The normalised closure agrees with every Markov trace family with the same
 parameter (`QOU.SchurWeyl.HeckeCoset.markovTrace_unique`). -/
 theorem markovFamily_eq (s : (𝟙_ C ⟶ 𝟙_ C) →ₗ[R] R) (hs : s (𝟙 _) = 1)
     (dinv : R) (hd : P.d * dinv = 1) (T : HeckeCoset.MarkovTraceFamily R q qi (P.w * dinv))
     (n : ℕ) (x : Hecke R q qi n) :
-    dinv ^ (n + 1) * s (P.fullTr (n + 1) (H.revAction n x)) = T.tr n x :=
+    dinv ^ (n + 1) * s (P.fullTr (n + 1) (H.revAction n x).asHom) = T.tr n x :=
   HeckeCoset.markovTrace_unique (P.markovFamily s hs dinv hd) T n x
 
 end LeftTrace

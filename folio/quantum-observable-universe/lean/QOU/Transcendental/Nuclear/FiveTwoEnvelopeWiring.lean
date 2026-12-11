@@ -113,8 +113,7 @@ theorem hasDerivAt_deformedV_path {X Y : ℝ → ℂ} {X' Y' : ℂ} {s : ℝ}
   have hlog := hlogd
   have h4 : HasDerivAt (fun u => Complex.log (-Y u) ^ 2)
       (2 * Complex.log (-Y s) * (Y' / Y s)) s := by
-    have := hlog.pow 2
-    simpa [pow_one, mul_comm, mul_assoc, mul_left_comm] using this
+    exact (hlog.pow 2).congr_deriv (by norm_num <;> ring)
   -- add and collect
   have hsum := ((h1.add h2).add h3).add h4
   unfold deformedV dVdx dVdy

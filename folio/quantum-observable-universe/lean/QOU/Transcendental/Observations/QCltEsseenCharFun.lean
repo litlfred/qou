@@ -155,8 +155,8 @@ theorem analyticOnNhd_ser (hD : 0 < D) (hA : 0 < A) (hcum : UniformCumulantBound
   have hpos : 0 < (ser μ).radius :=
     lt_of_lt_of_le (ENNReal.ofReal_pos.2 (rad_pos hD hA)) (le_radius_ser hD hA hcum)
   refine ((ser μ).hasFPowerSeriesOnBall hpos).analyticOnNhd.mono ?_
-  rw [← Metric.emetric_ball]
-  exact EMetric.ball_subset_ball (le_radius_ser hD hA hcum)
+  rw [← Metric.eball_ofReal]
+  exact Metric.eball_subset_eball (le_radius_ser hD hA hcum)
 
 /-- **The cumulant series represents `log 𝔼[e^{zX}]` on the disc `|z| < 1/(2eDA)`.** -/
 theorem complexMGF_eq_exp_ser [IsProbabilityMeasure μ]
@@ -184,7 +184,8 @@ theorem complexMGF_eq_exp_ser [IsProbabilityMeasure μ]
   rw [tendsto_nhdsWithin_iff] at hx_tendsto ⊢
   constructor
   · have := (Complex.continuous_ofReal.tendsto 0).comp hx_tendsto.1
-    simpa using this
+    simp only [Complex.ofReal_zero] at this
+    exact this
   · simpa using hx_tendsto.2
 
 /-- **Quadratic part plus a cubic remainder.** For `|z| ≤ 1/(4eDA)`,

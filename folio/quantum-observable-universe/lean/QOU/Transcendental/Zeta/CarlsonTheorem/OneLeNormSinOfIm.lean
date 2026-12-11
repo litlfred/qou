@@ -1,3 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import QOU.Transcendental.Zeta.CarlsonTheorem.OneLeNormSinOfRe
 
 /-!
