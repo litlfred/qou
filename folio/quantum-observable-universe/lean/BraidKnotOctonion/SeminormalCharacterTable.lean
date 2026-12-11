@@ -43,9 +43,9 @@ variable {μ : YoungDiagram} {K : Type*} [Field K] (q : K)
 local notation "SCC.rowClass" => QOU.BraidKnot.SeminormalCharacterConnector.rowClass
 local notation "SCC.colClass" => QOU.BraidKnot.SeminormalCharacterConnector.colClass
 
-open Classical in
 theorem axialDist_one_of_mem_rowClass (hn : 2 ≤ μ.cells.card) {T : StandardYoungTableau μ}
     (hT : T ∈ SCC.rowClass μ) : axialDist T 1 = 1 := by
+  classical
   have hrow : (cellOf T 1).1 = (cellOf T (1 + 1)).1 := by
     have := (Finset.mem_filter.1 hT).2
     exact this
@@ -60,9 +60,9 @@ theorem axialDist_one_of_mem_rowClass (hn : 2 ≤ μ.cells.card) {T : StandardYo
   exact axialDist_of_sameRow T hμ₁ (by rw [← hrow] at hμ₂; exact hμ₂) (entry_cellOf T h1)
     (by have := entry_cellOf T h2; rw [← hrow] at this; exact this)
 
-open Classical in
 theorem axialDist_one_of_mem_colClass (hn : 2 ≤ μ.cells.card) {T : StandardYoungTableau μ}
     (hT : T ∈ SCC.colClass μ) : axialDist T 1 = -1 := by
+  classical
   have hcol : (cellOf T 1).2 = (cellOf T (1 + 1)).2 := by
     have := (Finset.mem_filter.1 hT).2
     exact this
@@ -77,10 +77,10 @@ theorem axialDist_one_of_mem_colClass (hn : 2 ≤ μ.cells.card) {T : StandardYo
   exact axialDist_of_sameCol T hμ₁ (by rw [← hcol] at hμ₂; exact hμ₂) (entry_cellOf T h1)
     (by have := entry_cellOf T h2; rw [← hcol] at this; exact this)
 
-open Classical in
 theorem diag_sum_genMat_one (hq0 : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (hn : 2 ≤ μ.cells.card) :
     ∑ T, genMat q 1 le_rfl hn T T
       = ((SCC.rowClass μ).card : K) * q - ((SCC.colClass μ).card : K) * q⁻¹ := by
+  classical
   simp only [genMat_diag]
   have hU : SCC.rowClass μ ∪ SCC.colClass μ = Finset.univ := by
     rw [Finset.eq_univ_iff_forall]; intro T

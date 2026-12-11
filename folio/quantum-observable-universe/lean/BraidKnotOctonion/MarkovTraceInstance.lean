@@ -199,5 +199,24 @@ theorem eq_wtrace_of_markov (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotR
   HeckeCoset.markovTrace_unique T (ocneanuMarkovTrace q hq0 hq2 hq21 hgen) n x
 
 
+/-- **The Markov trace at a given parameter, and its weights at `z_D`** (bundle): two Markov
+trace families with the same parameter agree (`HeckeCoset.markovTrace_unique`, generic ring); at
+`z_D = q³/(q²+1)` one exists (`ocneanuMarkovTrace`), and every one is the hook–content weighted
+seminormal trace (`eq_wtrace_of_markov`). -/
+theorem markov_trace_unique_wenzl (q : K) (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (hq21 : q ^ 2 + 1 ≠ 0)
+    (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : K) ^ i ≠ 1) :
+    (∀ (z : K) (T S : HeckeCoset.MarkovTraceFamily K q q⁻¹ z) (n : ℕ) (x : Hecke K q q⁻¹ n),
+        T.tr n x = S.tr n x)
+    ∧ Nonempty (HeckeCoset.MarkovTraceFamily K q q⁻¹ (q ^ 3 / (q ^ 2 + 1)))
+    ∧ (∀ (T : HeckeCoset.MarkovTraceFamily K q q⁻¹ (q ^ 3 / (q ^ 2 + 1))) (n : ℕ)
+        (x : Hecke K q q⁻¹ n),
+        T.tr n x = ∑ ν : {ν : YoungDiagram // ν.cells.card = n + 1},
+          ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) ν.1
+            * ∑ S, seminormalRep q hq0 hq2 n ν.2 x S S) :=
+  ⟨fun _ T S => HeckeCoset.markovTrace_unique T S,
+    ⟨ocneanuMarkovTrace q hq0 hq2 hq21 hgen⟩,
+    fun T n x => eq_wtrace_of_markov q hq0 hq2 hq21 hgen T n x⟩
+
 end SeminormalRep
 end QOU.SchurWeyl
