@@ -1,7 +1,7 @@
-import QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
-import QOU.Nuclear.BetaReadingNormalisationForced
-import QOU.Nuclear.NucleonSplitScale
 import QOU.Nuclear.NeutronStaticReading
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
 # The weak amplitude as the weight-trace functional on the selected `V³` elements
@@ -40,17 +40,22 @@ the bar-odd functional must keep it bar-odd) only `k = 0` is admissible for `q >
 (`premiseR_forces_exponent_zero`). The exponent 2 is therefore not forced; it is excluded as a
 static factor on the functional, which agrees with reading R2 (the vertex governs the rate).
 
-Commutative ring throughout (`q⁻¹` is `Ring.inverse q`); a linear order only where `|·|` or
-`1 < q` enters. No measured value, no `sorry`, no new axiom.
+Layout (ring-first). This module is commutative-ring algebra only: the palindromic polynomial,
+the closed form, its bar-oddness and classical zero, and the exponent section. The reading itself
+(the class `WeakAmplitudeIsWeightTrace`, whose fields name the `3×3` sector elements and a state on
+`End(W)`), the forced normaliser, `amplitude_closed`, `qbeta_of_reading` and the toy instance live
+in section `WeakAmplitudeReading` of `QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm`, next to the
+sector elements `borromeanV3A/B`, `Kp`, `Kn` they are about; names are unchanged
+(`QOU.Nuclear.WeakAmplitude.*`).
+
+Commutative ring throughout (`q⁻¹` is `Ring.inverse q`, or an explicit `qi` with `q·qi = 1`); a
+linear order only where `1 < q` enters. No measured value, no `sorry`, no new axiom.
 
 -- Ref: [leitner2026] docs/audits/2026-12-07-weak-amplitude-reading-conjecture.md
 -- Ref: [leitner2026] docs/audits/2026-12-07-weak-amplitude-e0-narrowing.md
 -/
 
 namespace QOU.Nuclear.WeakAmplitude
-
-open Matrix
-open QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 
 section Reading
 
@@ -64,69 +69,6 @@ def tracePoly (q : R) : R :=
 `third·(q − qi)·P(q)·qi⁶`. -/
 def closedForm (third q qi : R) : R := third * (q - qi) * tracePoly q * qi ^ 6
 
-/-- **The reading, as a conjecture.** The weak amplitude `ε` is the weight-trace functional
-on the selected `V³` elements: the elements are `V³` on the two weight spaces (C2), the
-reading `φ` is a state on the sector algebra (tracial, unital, linear), and `ε` is the
-`K^{⊗3}`-weighted neutron value minus the proton value (N33). No normaliser and no scale
-appear among the fields. -/
-class WeakAmplitudeIsWeightTrace (q : R) (φ : Matrix (Fin 3) (Fin 3) R →ₗ[R] R)
-    (Mp Mn : Matrix (Fin 3) (Fin 3) R) (ε : R) : Prop where
-  proton_selected : Mp = borromeanV3A q
-  neutron_selected : Mn = borromeanV3B q
-  state_tracial : ∀ A B : Matrix (Fin 3) (Fin 3) R, φ (A * B) = φ (B * A)
-  state_unital : φ 1 = 1
-  amplitude_eq : ε = φ (Kn q * Mn) - φ (Kp q * Mp)
-
-theorem trace_Kn_mul (q : R) (M : Matrix (Fin 3) (Fin 3) R) :
-    trace (Kn q * M) = Ring.inverse q * trace M := by
-  rw [Kn, Matrix.smul_mul, Matrix.one_mul, Matrix.trace_smul, smul_eq_mul]
-
-theorem trace_Kp_mul (q : R) (M : Matrix (Fin 3) (Fin 3) R) :
-    trace (Kp q * M) = q * trace M := by
-  rw [Kp, Matrix.smul_mul, Matrix.one_mul, Matrix.trace_smul, smul_eq_mul]
-
-/-- **The normaliser is forced.** Under the reading, with `3` invertible, the amplitude is the
-`K`-weighted trace difference divided by `dim W = 3`. -/
-theorem amplitude_eq_trace_third {q ε : R} {φ : Matrix (Fin 3) (Fin 3) R →ₗ[R] R}
-    {Mp Mn : Matrix (Fin 3) (Fin 3) R} [h : WeakAmplitudeIsWeightTrace q φ Mp Mn ε]
-    (third : R) (h3 : (3 : R) * third = 1) :
-    ε = third * (Ring.inverse q * trace Mn - q * trace Mp) := by
-  have sn := QOU.Nuclear.BetaReadingNormalisation.sector_state_eq φ h.state_tracial
-    h.state_unital third h3 (Kn q * Mn)
-  have sp := QOU.Nuclear.BetaReadingNormalisation.sector_state_eq φ h.state_tracial
-    h.state_unital third h3 (Kp q * Mp)
-  rw [h.amplitude_eq, sn, sp, trace_Kn_mul, trace_Kp_mul]
-  ring
-
-/-- **Closed form.** Under the reading, `ε = (q − q⁻¹)·P(q)·q⁻⁶/3`. -/
-theorem amplitude_closed {q ε : R} {φ : Matrix (Fin 3) (Fin 3) R →ₗ[R] R}
-    {Mp Mn : Matrix (Fin 3) (Fin 3) R} [h : WeakAmplitudeIsWeightTrace q φ Mp Mn ε]
-    (hq : IsUnit q) (third : R) (h3 : (3 : R) * third = 1) :
-    ε = closedForm third q (Ring.inverse q) := by
-  rw [amplitude_eq_trace_third (h := h) third h3, h.proton_selected, h.neutron_selected,
-    trace_borromeanV3A q hq, trace_borromeanV3B q hq, closedForm, tracePoly]
-  ring
-
-/-- **Per-state against the Markov share.** If `mk` is the Markov (whole-space) share,
-`d³·mk = q⁻¹·tr M_n − q·tr M_p` with `d = [2]`, then `3·ε = d³·mk`: the reading is the
-per-state rescaling of the Markov share, with nothing else between them. -/
-theorem three_amplitude_eq_markov {q ε : R} {φ : Matrix (Fin 3) (Fin 3) R →ₗ[R] R}
-    {Mp Mn : Matrix (Fin 3) (Fin 3) R} [h : WeakAmplitudeIsWeightTrace q φ Mp Mn ε]
-    (third : R) (h3 : (3 : R) * third = 1) (d mk : R)
-    (hmk : d ^ 3 * mk = Ring.inverse q * trace Mn - q * trace Mp) :
-    3 * ε = d ^ 3 * mk := by
-  rw [amplitude_eq_trace_third (h := h) third h3, hmk]
-  linear_combination (Ring.inverse q * trace Mn - q * trace Mp) * h3
-
-/-- **Zero at the classical point.** At `q = 1` the amplitude vanishes (order one in
-`q − q⁻¹`). -/
-theorem amplitude_classical_zero {ε : R} {φ : Matrix (Fin 3) (Fin 3) R →ₗ[R] R}
-    {Mp Mn : Matrix (Fin 3) (Fin 3) R} [WeakAmplitudeIsWeightTrace (1 : R) φ Mp Mn ε]
-    (third : R) (h3 : (3 : R) * third = 1) : ε = 0 := by
-  rw [amplitude_closed (q := (1 : R)) (φ := φ) (Mp := Mp) (Mn := Mn) (ε := ε) isUnit_one
-    third h3, closedForm, Ring.inverse_one]
-  ring
-
 /-- **The closed form is bar-odd.** With `q·qi = 1`, exchanging `q` and `qi` negates it. -/
 theorem closedForm_bar_odd (third q qi : R) (hqi : q * qi = 1) :
     closedForm third qi q = -closedForm third q qi := by
@@ -136,25 +78,11 @@ theorem closedForm_bar_odd (third q qi : R) (hqi : q * qi = 1) :
       3 * q ^ 4 * qi ^ 6 + 4 * q ^ 4 * qi ^ 4 - 3 * q ^ 4 * qi ^ 2 + q ^ 4 + q ^ 2 * qi ^ 6 -
       3 * q ^ 2 * qi ^ 4 + q ^ 2 * qi ^ 2 + qi ^ 4)) * hqi
 
+/-- **The closed form vanishes at the classical point** `q = qi = 1`. -/
+theorem closedForm_classical_zero (third : R) : closedForm third 1 1 = 0 := by
+  unfold closedForm; ring
+
 end Reading
-
-section Scored
-
-variable {R : Type*} [CommRing R] [LinearOrder R]
-
-/-- **`Q_β` from the reading and C3 (R2).** If the amplitude is the weight-trace functional on
-the selected `V³` elements, `m_n − m_p = |ε|·Λ` (`NucleonSplitScale`) and
-`Q_β = (m_n − m_p) − m_e`, then `Q_β = |(q − q⁻¹)·P(q)·q⁻⁶/3|·Λ − m_e`. -/
-theorem qbeta_of_reading {q ε : R} {φ : Matrix (Fin 3) (Fin 3) R →ₗ[R] R}
-    {Mp Mn : Matrix (Fin 3) (Fin 3) R} [WeakAmplitudeIsWeightTrace q φ Mp Mn ε]
-    (hq : IsUnit q) (third : R) (h3 : (3 : R) * third = 1)
-    (Λ Δnp me Qβ : R) [QOU.Nuclear.SplitScale.NucleonSplitScale Λ Δnp ε]
-    (hQ : Qβ = Δnp - me) :
-    Qβ = |closedForm third q (Ring.inverse q)| * Λ - me := by
-  rw [QOU.Nuclear.SplitScale.qbeta_eq_of_split Λ Δnp ε me Qβ hQ,
-    amplitude_closed (φ := φ) (Mp := Mp) (Mn := Mn) (ε := ε) hq third h3]
-
-end Scored
 
 section Exponent
 
@@ -229,50 +157,5 @@ theorem premiseR_forces_exponent_zero (q qi o e eb G Gb : F) (hq1 : 1 < q) (hqi 
   exact handed_invariant_forces_zero q qi o hq1 hqi ho k (eq_of_common_inverse hG hGb)
 
 end Exponent
-
-section Toy
-
-/-! ### Non-vacuity: a toy instance over `ℚ` at `q = 2`
-
-Nothing here is physical; `q = 2` is chosen only to show the class has a model with `ε ≠ 0`. -/
-
-/-- The normalised trace `tr/3` on `End(ℚ³)`. -/
-noncomputable def toyState : Matrix (Fin 3) (Fin 3) ℚ →ₗ[ℚ] ℚ :=
-  (1 / 3 : ℚ) • Matrix.traceLinearMap (Fin 3) ℚ ℚ
-
-/-- The amplitude of the reading at `q = 2`. -/
-noncomputable def toyAmplitude : ℚ :=
-  toyState (Kn (2 : ℚ) * borromeanV3B 2) - toyState (Kp (2 : ℚ) * borromeanV3A 2)
-
-instance toyInstance :
-    WeakAmplitudeIsWeightTrace (2 : ℚ) toyState (borromeanV3A 2) (borromeanV3B 2)
-      toyAmplitude where
-  proton_selected := rfl
-  neutron_selected := rfl
-  state_tracial := fun A B => by
-    simp only [toyState, LinearMap.smul_apply, Matrix.traceLinearMap_apply]
-    rw [Matrix.trace_mul_comm A B]
-  state_unital := by
-    simp only [toyState, LinearMap.smul_apply, Matrix.traceLinearMap_apply, Matrix.trace_one,
-      Fintype.card_fin, smul_eq_mul]
-    norm_num
-  amplitude_eq := rfl
-
-/-- The toy amplitude is `(2 − 1/2)·P(2)/(3·2⁶) = 1509/128`, nonzero. -/
-theorem toy_amplitude : toyAmplitude = 1509 / 128 := by
-  rw [amplitude_closed (q := (2 : ℚ)) (φ := toyState) (Mp := borromeanV3A 2)
-    (Mn := borromeanV3B 2) (ε := toyAmplitude) (isUnit_of_invertible (2 : ℚ)) (1 / 3)
-    (by norm_num), closedForm,
-    tracePoly, Ring.inverse_eq_inv']
-  norm_num
-
-theorem toy_amplitude_ne_zero : toyAmplitude ≠ 0 := by rw [toy_amplitude]; norm_num
-
-/-- C3 (R2) is also inhabited alongside it: `Λ = 1`, `Δnp = |ε|`. -/
-instance toySplitScale : QOU.Nuclear.SplitScale.NucleonSplitScale (1 : ℚ) |toyAmplitude|
-    toyAmplitude :=
-  ⟨one_pos, by rw [mul_one]⟩
-
-end Toy
 
 end QOU.Nuclear.WeakAmplitude
