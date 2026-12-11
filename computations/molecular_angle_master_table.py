@@ -12,30 +12,45 @@ and (ii) the hybridisation BASE = active-set membership of the self-dual
 s-channel, set by central-atom size (sp³/sp²/sp for 2nd-row by steric number;
 pure-p for 3rd-row). No angle is fitted.
 
-ARITHMETIC (owner, 2026-12-10: "no float64"). mpmath only, no numpy/scipy, no
-random search. Domains are unit vectors p_i on S² with weights w_i; the energy
-is E = Σ_{i<j} w_i w_j / |p_i − p_j|. Each molecule's symmetric stationary point
-is the root of a CLOSED-FORM stationarity equation (analytic derivative, no
-finite differences), solved by mpmath.findroot / polyroots at WORK_DPS = 100
-and serialized at 80 significant digits after a 100-vs-120-dps stability check.
-q is the proton pin q_at(dps) (manifest group physical_proton).
+ARITHMETIC (owner, 2026-12-10: "no float64"; 2026-12-11: "why search, not exact?").
+mpmath only: no numpy/scipy, no optimiser, and NO ROOT-FINDING (no findroot, no
+polyroots). Domains are unit vectors p_i on S² with weights w_i; the energy is
+E = Σ_{i<j} w_i w_j / |p_i − p_j|. Each nontrivial angle is an ALGEBRAIC NUMBER
+over ℚ(q): the unique real root of an explicit cubic, written in closed form by
+the real Cardano formula (square and cube roots only, no trigonometry). Each
+cubic's discriminant is checked to have the one-real-root sign at the pin. The
+closed forms are then ASSERTED against the analytic gradient conditions (dE = 0
+to < 1e-90), evaluated at WORK_DPS = 100, and serialized at 80 significant
+digits after a 100-vs-120-dps stability check. q is the proton pin q_at(dps)
+(manifest group physical_proton). Write Q = q⁴.
 
-  CH₄  (T_d, four weight-q domains): cos θ = −1/3, θ = arccos(−1/3). Exact.
+  CH₄  (T_d, four weight-q domains): cos ∠HCH = −1/3. Exact.
   NH₃  (C_3v; lone pair q³ on the axis, three q-bonds at polar angle θ from it,
-       c = cos θ): E(θ) = √3 q²/sin θ + 3 q⁴/√(2 − 2c);
-       dE/dθ = 0 ⇔ the CUBIC  3 q⁴ (1 + c)³ = 8 c²  with −1 < c < 0
-       (squaring is undone by the sign condition c < 0; the gradient root is
-       solved too and must agree);  cos(H–N–H) = (3c² − 1)/2.
+       c = cos θ): E(θ) = √3 q²/sin θ + 3 q⁴/√(2 − 2c). dE/dθ = 0, squared and
+       reduced by (1 + c)³, gives
+           3Q(1 + c)³ − 8c² = 0                     (one real root; −1 < c < 0)
+       and cos ∠HNH = (3c² − 1)/2.
+  C₂H₄ (planar C_2v; C=C weight q² opposite, two C–H weight q, ψ = ∠HCH):
+       with t = ψ/4, E = q³/cos t + q²/(2 sin 2t), and dE/dt = 0 ⇔
+       4q sin³t = cos 2t = 1 − 2 sin²t. So s = sin(ψ/4) is the real root of
+           4q s³ + 2s² − 1 = 0                      (one real root; 0 < s < 1)
+       and ψ = 4 arcsin s.
   H₂O  (C_2v; bonds (±sin a, 0, cos a), lone pairs (0, ±sin b, −cos b)):
-       E(a, b) = q²/(2 sin a) + q⁶/(2 sin b) + 4 q⁴/√(2 + 2 cos a cos b);
-       ∂E/∂a = −q² cos a/(2 sin² a) + 4 q⁴ sin a cos b/(2 + 2 cos a cos b)^{3/2} = 0,
-       ∂E/∂b = −q⁶ cos b/(2 sin² b) + 4 q⁴ cos a sin b/(2 + 2 cos a cos b)^{3/2} = 0;
-       H–O–H = 2a.
-  C₂H₄ (planar C_2v; C=C weight q² opposite, two C–H weight q, ψ = H–C–H):
-       E(ψ) = q²/(2 sin(ψ/2)) + q³/cos(ψ/4);
-       dE/dψ = 0 ⇔ −q² cos(ψ/2)/(4 sin²(ψ/2)) + q³ sin(ψ/4)/(4 cos²(ψ/4)) = 0.
+       E(a, b) = q²/(2 sin a) + q⁶/(2 sin b) + 4 q⁴/√(2 + 2 cos a cos b),
+       ∂E/∂a = −q² cos a/(2 sin² a) + 4 q⁴ sin a cos b/(2 + 2 cos a cos b)^{3/2},
+       ∂E/∂b = −q⁶ cos b/(2 sin² b) + 4 q⁴ cos a sin b/(2 + 2 cos a cos b)^{3/2}.
+       Eliminating y = cos b between the squared equations (resultant) leaves
+       a degree-6 factor, even in x = cos a, that carries the physical root
+       (the degree-12 cofactor does not vanish there). So X = cos² a =
+       cos²(∠HOH/2) is the real root of
+           48Q²X³ + (−136Q² + 40Q − 1)X² + (123Q² + 12Q)X − 36Q² = 0
+       and cos ∠HOH = 2X − 1. Divided by q⁴, E is invariant under
+       (a, q²) ↔ (b, q⁻²), so Y = cos² b is the real root of the same cubic with
+       Q → 1/Q (the lone-pair angle, needed for the Hessian check).
   CO₂ (sp, 180°) and H₂S (pure-p, 90°) are set by the hybridisation base, not by
-  a minimisation; they are exact by the rule.
+  a minimisation. They are exact by the rule.
+  Cross-check (2026-12-11, outside this file): each closed form equals an
+  independent gradient solve to ≤ 2.2e-109 at the pin and at q = 13/10 and 21/20.
 
 GLOBAL-MINIMUM CHECK (criteria fixed in this docstring and committed BEFORE the
 first run of this version; 2026-12-11):
@@ -87,9 +102,10 @@ SEARCH_DPS = 30      # exploratory coarse search only (mpmath, never float)
 EQUATIONS = {
     "energy": "E = sum_{i<j} w_i w_j / |p_i - p_j|, p_i unit vectors, w = q^l (bond q, double q^2, lone q^3)",
     "CH4": "T_d: cos(HCH) = -1/3, HCH = arccos(-1/3)",
-    "NH3": "C_3v, lone pair on axis, c = cos(bond polar angle from lone pair): 3 q^4 (1+c)^3 = 8 c^2, -1<c<0; cos(HNH) = (3c^2-1)/2",
-    "H2O": "C_2v, bonds (+-sin a,0,cos a), lones (0,+-sin b,-cos b): E = q^2/(2 sin a) + q^6/(2 sin b) + 4 q^4/sqrt(2+2 cos a cos b); dE/da = dE/db = 0; HOH = 2a",
-    "C2H4": "planar C_2v, psi = HCH: E = q^2/(2 sin(psi/2)) + q^3/cos(psi/4); dE/dpsi = 0",
+    "Q": "Q = q^4; every cubic below has exactly one real root at the pin (discriminant checked) and is solved by the real Cardano formula (sqrt and cbrt only); no root-finding",
+    "NH3": "C_3v, lone pair on axis, c = cos(bond polar angle from lone pair): 3Q(1+c)^3 - 8c^2 = 0, -1<c<0; cos(HNH) = (3c^2-1)/2. From dE/dtheta = 0 for E = sqrt(3) q^2/sin(theta) + 3q^4/sqrt(2-2c)",
+    "C2H4": "planar C_2v, psi = HCH, t = psi/4, s = sin t: 4q s^3 + 2s^2 - 1 = 0, 0<s<1; HCH = 4 arcsin(s). From dE/dt = 0 for E = q^3/cos t + q^2/(2 sin 2t): 4q s^3 = cos 2t = 1 - 2s^2",
+    "H2O": "C_2v, bonds (+-sin a,0,cos a), lones (0,+-sin b,-cos b), E = q^2/(2 sin a) + q^6/(2 sin b) + 4q^4/sqrt(2+2 cos a cos b). X = cos^2(HOH/2) = cos^2 a: 48Q^2 X^3 + (-136Q^2+40Q-1) X^2 + (123Q^2+12Q) X - 36Q^2 = 0, 0<X<1; cos(HOH) = 2X - 1. From the resultant in y = cos b of the squared equations dE/da = dE/db = 0: the physical root lies in the degree-6 factor, even in x = cos a (the degree-12 cofactor is nonzero there). Y = cos^2 b: the same cubic with Q -> 1/Q (E/q^4 is invariant under (a, q^2) <-> (b, q^-2))",
     "CO2": "sp base: 180 (exact by the rule)",
     "H2S": "pure-p base: 90 (exact by the rule)",
 }
@@ -99,66 +115,101 @@ def _deg(x):
     return x * 180 / mp.pi
 
 
-# ── closed-form stationary points ───────────────────────────────────────────
-def nh3_cubic_c(q):
-    """Unique root of 3q⁴(1+c)³ − 8c² in (−1, 0)."""
-    q4 = q ** 4
-    roots = mp.polyroots([3 * q4, 9 * q4 - 8, 9 * q4, 3 * q4],
-                         maxsteps=500, extraprec=4 * mp.mp.prec)
-    tiny = mpf(10) ** (-(mp.mp.dps - 10))
-    cs = [r.real for r in roots if abs(mp.im(r)) < tiny and -1 < r.real < 0]
-    if len(cs) != 1:
-        raise RuntimeError(f"NH3 cubic: expected one root in (-1,0), got {roots}")
-    return mp.findroot(lambda c: 3 * q4 * (1 + c) ** 3 - 8 * c ** 2, cs[0])
+# ── closed-form stationary points (Cardano; no root-finding) ─────────────────
+def _rcbrt(x):
+    """Real cube root."""
+    return mp.cbrt(x) if x >= 0 else -mp.cbrt(-x)
 
 
-def nh3_gradient_theta(q):
-    """Root of dE/dθ with θ the polar angle from the lone pair."""
-    def g(t):
-        c, s = mp.cos(t), mp.sin(t)
-        return -mp.sqrt(3) * q ** 2 * c / s ** 2 - 3 * q ** 4 * s / (2 - 2 * c) ** (mpf(3) / 2)
-    return mp.findroot(g, mpf("1.94"))
+def cardano_real_root(a, b, c, d):
+    """The real root of a x³ + b x² + c x + d when it is the ONLY real root.
+
+    Depressed cubic t³ + p t + r (x = t − b/3a); D = (r/2)² + (p/3)³ > 0 is
+    exactly the one-real-root case (cubic discriminant −108 a⁴ D < 0). The
+    larger-modulus Cardano term is taken first and the other as −p/(3u), so
+    there is no cancellation. Returns (root, D); raises if D ≤ 0.
+    """
+    p = (3 * a * c - b ** 2) / (3 * a ** 2)
+    r = (2 * b ** 3 - 9 * a * b * c + 27 * a ** 2 * d) / (27 * a ** 3)
+    D = (r / 2) ** 2 + (p / 3) ** 3
+    if not D > 0:
+        raise ValueError(f"cubic does not have exactly one real root (D = {D})")
+    h, sq = -r / 2, mp.sqrt(D)
+    u = _rcbrt(h + sq) if h >= 0 else _rcbrt(h - sq)
+    return u - p / (3 * u) - b / (3 * a), D
 
 
-def h2o_ab(q):
-    def F(a, b):
-        r = (2 + 2 * mp.cos(a) * mp.cos(b)) ** (mpf(3) / 2)
-        return [-q ** 2 * mp.cos(a) / (2 * mp.sin(a) ** 2) + 4 * q ** 4 * mp.sin(a) * mp.cos(b) / r,
-                -q ** 6 * mp.cos(b) / (2 * mp.sin(b) ** 2) + 4 * q ** 4 * mp.cos(a) * mp.sin(b) / r]
-    a, b = mp.findroot(F, (mpf("0.91"), mpf("1.0")))
-    return a, b, max(abs(v) for v in F(a, b))
+def _h2o_cubic(Q):
+    return (48 * Q ** 2, -136 * Q ** 2 + 40 * Q - 1, 123 * Q ** 2 + 12 * Q, -36 * Q ** 2)
 
 
-def c2h4_psi(q):
-    def g(psi):
-        return (-q ** 2 * mp.cos(psi / 2) / (4 * mp.sin(psi / 2) ** 2)
-                + q ** 3 * mp.sin(psi / 4) / (4 * mp.cos(psi / 4) ** 2))
-    psi = mp.findroot(g, mpf("2.05"))
-    return psi, abs(g(psi))
+def nh3_c(q):
+    """c = cos(bond polar angle from the lone-pair axis): real root of 3Q(1+c)³ − 8c²."""
+    Q = q ** 4
+    return cardano_real_root(3 * Q, 9 * Q - 8, 9 * Q, 3 * Q)
+
+
+def c2h4_s(q):
+    """s = sin(∠HCH/4): real root of 4q s³ + 2s² − 1."""
+    return cardano_real_root(4 * q, mpf(2), mpf(0), mpf(-1))
+
+
+def h2o_X(q):
+    """X = cos²(∠HOH/2): real root of 48Q²X³ + (−136Q²+40Q−1)X² + (123Q²+12Q)X − 36Q²."""
+    return cardano_real_root(*_h2o_cubic(q ** 4))
+
+
+def h2o_Y(q):
+    """Y = cos²(b), b the lone-pair half-angle: the H₂O cubic with Q → 1/Q."""
+    return cardano_real_root(*_h2o_cubic(1 / q ** 4))
+
+
+# analytic gradient conditions (used only to ASSERT the closed forms)
+def nh3_grad(q, theta):
+    c, s = mp.cos(theta), mp.sin(theta)
+    return -mp.sqrt(3) * q ** 2 * c / s ** 2 - 3 * q ** 4 * s / (2 - 2 * c) ** (mpf(3) / 2)
+
+
+def h2o_grad(q, a, b):
+    r = (2 + 2 * mp.cos(a) * mp.cos(b)) ** (mpf(3) / 2)
+    return (-q ** 2 * mp.cos(a) / (2 * mp.sin(a) ** 2) + 4 * q ** 4 * mp.sin(a) * mp.cos(b) / r,
+            -q ** 6 * mp.cos(b) / (2 * mp.sin(b) ** 2) + 4 * q ** 4 * mp.cos(a) * mp.sin(b) / r)
+
+
+def c2h4_grad(q, psi):
+    return (-q ** 2 * mp.cos(psi / 2) / (4 * mp.sin(psi / 2) ** 2)
+            + q ** 3 * mp.sin(psi / 4) / (4 * mp.cos(psi / 4) ** 2))
 
 
 def solve_all(dps):
-    """All angles (degrees) + configurations + reduced residuals at `dps`."""
+    """All angles (degrees) + configurations + gradient residuals at `dps`."""
     with mp.workdps(dps):
         q = q_at(dps)
-        c = nh3_cubic_c(q)
-        th = nh3_gradient_theta(q)
-        a, b, res_h2o = h2o_ab(q)
-        psi, res_c2h4 = c2h4_psi(q)
-        res_nh3 = abs(3 * q ** 4 * (1 + c) ** 3 - 8 * c ** 2)
+        c, D_nh3 = nh3_c(q)
+        sC, D_c2h4 = c2h4_s(q)
+        X, D_h2o = h2o_X(q)
+        Y, D_h2o_lone = h2o_Y(q)
+        if not (-1 < c < 0 and 0 < sC < 1 and 0 < X < 1 and 0 < Y < 1):
+            raise ValueError("a closed-form root left its physical interval")
+        theta = mp.acos(c)
+        a, b = mp.acos(mp.sqrt(X)), mp.acos(mp.sqrt(Y))
+        psi = 4 * mp.asin(sC)
+        ga, gb = h2o_grad(q, a, b)
         ang = {
             "CH4": _deg(mp.acos(mpf(-1) / 3)),
             "NH3": _deg(mp.acos((3 * c ** 2 - 1) / 2)),
-            "H2O": _deg(2 * a),
+            "H2O": _deg(mp.acos(2 * X - 1)),
             "C2H4": _deg(psi),
             "CO2": mpf(180),
             "H2S": mpf(90),
         }
         aux = {
-            "q": q, "nh3_c": c, "nh3_theta_grad": th, "nh3_c_minus_cos_theta_grad": abs(c - mp.cos(th)),
+            "q": q, "nh3_c": c, "c2h4_s": sC, "h2o_X": X, "h2o_Y": Y,
             "h2o_a": a, "h2o_b": b, "c2h4_psi": psi,
-            "residual_NH3_cubic": res_nh3, "residual_H2O_grad": res_h2o,
-            "residual_C2H4_grad": res_c2h4,
+            "disc": {"NH3": D_nh3, "C2H4": D_c2h4, "H2O": D_h2o, "H2O_lone_pair": D_h2o_lone},
+            "grad_NH3": abs(nh3_grad(q, theta)),
+            "grad_H2O": max(abs(ga), abs(gb)),
+            "grad_C2H4": abs(c2h4_grad(q, psi)),
         }
         configs = _configs(q, c, a, b, psi)
     return ang, aux, configs
@@ -446,8 +497,8 @@ def main() -> None:
             "Master molecular bond-angle table. One rule: symmetric-block domain "
             "weight = q^ℓ (single σ→q, double σ²→q², lone e⁻→q³). Per-molecule "
             "inputs: AX_nE_m domain counts + hybridisation base. Angles are roots of "
-            "closed-form stationarity equations (stated in data.equations), solved "
-            "with mpmath at 100 dps and serialized at 80 significant digits; no "
+            "closed-form roots of explicit cubics over Q(q) (real Cardano; stated "
+            "in data.equations), evaluated with mpmath at 100 dps and serialized at 80 significant digits; no "
             "float64, no random optimiser. The symmetric points are checked as local "
             "minima of the full unreduced problem by an 80-dps Hessian (positive "
             "definite modulo rotations) and, exploratorily, by a deterministic coarse "
@@ -463,15 +514,17 @@ def main() -> None:
         w.add_data("table", tbl)
         w.add_data("second_row_max_abs_miss_deg", _s(mm))
         w.add_data("reduced_solution", {
-            "NH3_c_cubic_root": _s(aux["nh3_c"]),
-            "NH3_cos_theta_from_gradient_root": _s(mp.cos(aux["nh3_theta_grad"])),
-            "NH3_cubic_vs_gradient_abs_diff": mp.nstr(aux["nh3_c_minus_cos_theta_grad"], 5),
-            "H2O_a_rad": _s(aux["h2o_a"]), "H2O_b_rad": _s(aux["h2o_b"]),
+            "method": "real Cardano closed form of each cubic (sqrt and cbrt only); no root-finding",
+            "NH3_c": _s(aux["nh3_c"]),
+            "C2H4_s_sin_psi_over_4": _s(aux["c2h4_s"]),
+            "H2O_X_cos2_half_HOH": _s(aux["h2o_X"]),
+            "H2O_Y_cos2_b": _s(aux["h2o_Y"]),
             "H2O_lone_lone_deg": _s(_deg(2 * aux["h2o_b"])),
             "C2H4_psi_rad": _s(aux["c2h4_psi"]),
-            "residual_NH3_cubic": mp.nstr(aux["residual_NH3_cubic"], 5),
-            "residual_H2O_grad": mp.nstr(aux["residual_H2O_grad"], 5),
-            "residual_C2H4_grad": mp.nstr(aux["residual_C2H4_grad"], 5),
+            "cardano_D_positive_one_real_root": {k: mp.nstr(v, 20) for k, v in aux["disc"].items()},
+            "gradient_residual_NH3": mp.nstr(aux["grad_NH3"], 5),
+            "gradient_residual_H2O": mp.nstr(aux["grad_H2O"], 5),
+            "gradient_residual_C2H4": mp.nstr(aux["grad_C2H4"], 5),
             "max_abs_angle_diff_100_vs_120_dps": mp.nstr(stab, 5),
         })
         w.add_data("global_minimum_check", {
@@ -502,9 +555,15 @@ def main() -> None:
             source="solve_all(100) vs solve_all(120)",
         )
         w.add_assertion(
-            "NH3 cubic root equals the dE/dtheta root to 1e-85",
-            computed=bool(aux["nh3_c_minus_cos_theta_grad"] < mpf("1e-85")), expected=True,
-            source="polyroots + findroot on 3q^4(1+c)^3=8c^2 vs findroot on dE/dtheta",
+            "each cubic has exactly one real root at the pin (Cardano D > 0)",
+            computed=all(v > 0 for v in aux["disc"].values()), expected=True,
+            source="cardano_real_root: D = (r/2)^2 + (p/3)^3 of the depressed cubic",
+        )
+        w.add_assertion(
+            "closed forms satisfy the analytic gradient conditions dE = 0 to 1e-90",
+            computed=bool(max(aux["grad_NH3"], aux["grad_H2O"], aux["grad_C2H4"]) < mpf("1e-90")),
+            expected=True,
+            source="nh3_grad, h2o_grad (both partials), c2h4_grad at the Cardano roots",
         )
         w.add_assertion(
             "(A) every symmetric point is a strict local minimum mod rotations of the full problem (80-dps Hessian)",
