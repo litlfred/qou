@@ -10,7 +10,7 @@ $$
 $$
 
 Only $[2]_q$ is ever inverted, and only where the idempotents themselves are
-needed; we write $R' = R\bigl[[2]_q^{-1}\bigr]$ for that localisation. The
+needed; the localisation is $R' = R\bigl[[2]_q^{-1}\bigr]$. The
 element $q - q^{-1}$ is not inverted.
 
 Let $(\mathbf{C}, A, \tau)$ be a rigid :refterm[braided monoidal category]{#braided-monoidal-category}

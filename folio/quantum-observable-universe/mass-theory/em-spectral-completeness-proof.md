@@ -29,7 +29,7 @@ as a denominator.
 *The idempotents (item 1).* The algebra $E$ is spanned by $\mathrm{id}$ and
 $c$; by Schur--Weyl--Hecke duality the two-strand Hecke algebra $H_2(R, q)$
 maps isomorphically onto it, so $E$ is free of rank $2$ and commutative.
-Over $R'$ we may divide the cleared identities by $[2]_q$. Then
+Over $R'$ one may divide the cleared identities by $[2]_q$. Then
 $e_- = U/[2]_q$ satisfies $e_-^{2} = U^{2}/[2]_q^{2} = U/[2]_q = e_-$, and
 likewise $e_+ = (c + q^{-1})/[2]_q$ is idempotent; they sum to $\mathrm{id}$
 because $U + (c + q^{-1}) = [2]_q$, and they multiply to $0$ because
