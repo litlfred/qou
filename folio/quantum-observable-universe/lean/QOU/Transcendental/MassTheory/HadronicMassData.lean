@@ -1,4 +1,5 @@
 import QOU.MassTheory.HadronicMass
+import QOU.BraidsAndKnots.QSubstrate
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
@@ -145,11 +146,13 @@ noncomputable def proton_quarks (q : ℝ) : QuarkFlavorFactor where
     The proton mass arises from three quark tubes in Borromean
     configuration (6₂³), bound by the Hopf link strong force.
     The quark flavor factor Q(q) for uud content was read as
-    producing the observed proton mass. The recorded value does not depend on `q`.
+    producing the observed proton mass. The record is taken at the substrate `q₀`
+    (`QSubstrate.q_0`, the single home of the pin); its value does not depend on `q`.
     NIST CODATA 2022: 938.272 089 43(29) MeV/c².
 
     Ref: Manuscript Table "Terminal Resolution of Hadronic Mass", Row 1. -/
-noncomputable def proton_topological : ℝ := proton_mass_MeV
+noncomputable def proton_topological : ℝ :=
+  (proton_quarks QOU.HeckeAlgebra.QSubstrate.q_0).value
 
 /-! ### Row 2: Neutron (m_n) — Q(q) 𝓜(ℒ_Hopf)_udd -/
 
@@ -170,7 +173,8 @@ noncomputable def neutron_quarks (q : ℝ) : QuarkFlavorFactor where
     NIST CODATA 2022: 939.565 421 94(48) MeV/c².
 
     Ref: Manuscript Table "Terminal Resolution of Hadronic Mass", Row 2. -/
-noncomputable def neutron_topological : ℝ := neutron_mass_MeV
+noncomputable def neutron_topological : ℝ :=
+  (neutron_quarks QOU.HeckeAlgebra.QSubstrate.q_0).value
 
 /-! ### Row 3: Deuteron (m_D) — 𝓜(L₆) − Binding -/
 
