@@ -16,7 +16,7 @@ each quark an unknot strand whose weight is replaced by its dual, so :refterm[Co
 
 **The mirror and the :refterm[exceptional divisor]{#exceptional-divisor}.**
 
-Traversing the exceptional divisor of the :refterm[brane]{#brane} tower reverses every crossing of the electron word. This maps $e^-$ to its mirror $(e^-)^{-1}$, the word of the positron; together with the weight dualisation it sends $e^-$ to $e^+$. The Feynman--Stueckelberg reading of a positron as an electron traveling backward in time is this map read on the palindromic electron word, where the mirror and braid inversion agree. The fiber adjoint involution acts on the :refterm[weight decomposition]{#weight-decomposition} and reverses the Reeb flow. Extending this involution to the exceptional divisor provides a mechanism for chirality reversal. The vortex tube reverses winding orientation passing through the blow-up.
+Traversing the exceptional divisor of the :refterm[brane]{#brane} tower reverses every crossing of the electron word. This maps $e^-$ to its mirror $(e^-)^{-1}$, the word of the positron; together with the weight dualisation it sends $e^-$ to $e^+$. The Feynman--Stueckelberg reading of a positron as an electron traveling backward in time is this map read on the palindromic electron word: time reversal, the reversal of the word, fixes a palindrome, so there the mirror $P$ and braid inversion $PT$ agree. The fiber adjoint involution acts on the :refterm[weight decomposition]{#weight-decomposition} and reverses the Reeb flow. Extending this involution to the exceptional divisor provides a mechanism for chirality reversal. The vortex tube reverses winding orientation passing through the blow-up.
 
 **Open questions.**
 

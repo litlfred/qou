@@ -1,7 +1,11 @@
-By definition ([$q$-resolvent](#def:q-resolvent)), $R_q(s) = (s + \widehat{\Delta_q})^{-1}$ is defined exactly when $s + \widehat{\Delta_q}$ is invertible, and then $(s + \widehat{\Delta_q}) \circ R_q(s) = \mathrm{id}$. Let $R$ be any morphism with $(s + \widehat{\Delta_q}) \circ R = \mathrm{id}$. Composing on the left with the two-sided inverse $R_q(s)$ gives
+**Proof.** A right inverse of an element that already has a two-sided inverse is forced to be that inverse: compose it on the left with the two-sided inverse and associativity does the rest. Only composition and the identity are used, so the argument runs in any monoid, here $\mathrm{End}_{\mathbf{C}}(A)$ under composition.
+
+*Existence.* By hypothesis $s + \widehat{\Delta_q}$ has a two-sided inverse, which is $R_q(s)$ by the definition of the [$q$-resolvent](#def:q-resolvent). In particular $(s + \widehat{\Delta_q}) \circ R_q(s) = \mathrm{id}$, so $R_q(s)$ satisfies the condition.
+
+*Uniqueness.* Let $R$ be any morphism with $(s + \widehat{\Delta_q}) \circ R = \mathrm{id}$. Insert $\mathrm{id} = R_q(s) \circ (s + \widehat{\Delta_q})$, the other half of two-sidedness, in front of $R$ and regroup:
 
 $$
   R = \bigl(R_q(s) \circ (s + \widehat{\Delta_q})\bigr) \circ R = R_q(s) \circ \bigl((s + \widehat{\Delta_q}) \circ R\bigr) = R_q(s).
 $$
 
-Hence $R_q(s)$ is the unique morphism satisfying the stated one-sided condition. $\square$
+The left inverse property of $R_q(s)$ is what makes this work; without invertibility of $s + \widehat{\Delta_q}$ a right inverse need not be unique. $\square$

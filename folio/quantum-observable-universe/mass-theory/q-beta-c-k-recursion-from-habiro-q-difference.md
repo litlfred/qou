@@ -4,7 +4,7 @@ $$
 F(q\xi) \;=\; R(q,\xi)\cdot F(\xi), \qquad R(q,\xi) \in \mathbb{Q}(q)[\xi, \xi^{-1}] \text{ of degree} \le d.
 $$
 
-*The precision-ladder coefficients $c_k(q)$, as functions of generic $q$, satisfy a depth-$d$ linear recursion:*
+*Conjecture: the precision-ladder coefficients $c_k(q)$, as functions of generic $q$, satisfy a depth-$d$ linear recursion:*
 
 $$
 c_{k+1}(q) \;=\; \sum_{j=1}^{d} a_j(q)\cdot c_{k+1-j}(q), \qquad a_j(q) \in \mathbb{Q}(q),

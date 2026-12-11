@@ -12,7 +12,7 @@
   ],
   "label": "prf:q-heat-kernel-peter-weyl",
   "kind": "proof",
-  "title": "Proof of Peter--Weyl decomposition of the $q$-heat kernel (archimedean)",
+  "title": "Proof of Content-Casimir eigenvalue of the $q$-heat kernel on Peter--Weyl components (archimedean)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-heat-kernel-peter-weyl"
   ],

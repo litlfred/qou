@@ -35,4 +35,7 @@ satisfies the simplicity constraint and the vanishing fake-curvature
 condition $F_A = B$, i.e. quantum flatness; and by Step 3 this is the only
 simple $B$ with vanishing fake curvature for the given $A$. So quantum
 flatness is a consequence of the instanton axiom, and under simplicity the
-two conditions are equivalent. $\square$
+two conditions are equivalent.
+
+Steps 1 and 2 rest on
+[$\mathrm{SU}(2)$ emergence](#thm:su2-emergence) and are not re-proved here. $\square$

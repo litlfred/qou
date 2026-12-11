@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/def-aether-parameter",
     "papers/quantum-observable-universe/blocks/def-Q-value-transition",
     "papers/quantum-observable-universe/blocks/def-beta-decay-skein",
-    "papers/quantum-observable-universe/blocks/prop-hadron-half-life"
+    "papers/quantum-observable-universe/blocks/def-hadron-half-life"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-weak-kms-passivity-and-neutron-lifetime"

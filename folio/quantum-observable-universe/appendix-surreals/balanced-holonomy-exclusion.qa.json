@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "389516d14c9a",
+          "ts": "207367b9515d",
+          "lean": "c03c761803da",
+          "lean_statement": "3d7bb7b698fd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:51:27.776Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "notes": "Lean balanced_holonomy_exclusion_and_classification (QOU/Observations/BalancedHolonomyExclusion.lean:41, sorry-free, std axioms) bundles: the Bezout/divisibility exclusion [3]^ko ≠ [2]^k for any CommRing with q+1 non-unit (balanced_holonomy_excluded), the plastic-number coincidence, positive-drift exclusion of fixed points of balanced affine words and the all-even P=0 case over ℝ, and laurent_cycle_classification (every cycle point in ℤ[q^±1] is 0, -q^-2, q^-1 or 1+q^-1, by the same three ord_q cases and coefficient-reversal argument as the narrative proof). Matches the statement; the existence half of 'the only orbits are' is an unformalised direct check, and the 2026-11-29 caveat note is now stale."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:51:27.776Z"
+}

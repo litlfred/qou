@@ -1,4 +1,4 @@
-The proposition defines the half-life through a rate built from five factors, so there is no single identity to prove. What needs justification is that each factor is well defined, that the ones fixed by the algebra have the closed forms we use, and that the dependence statement at the end of the proposition is correct: the rate depends on $q$ and the unit $\mu_0$, on the strand charges and $c_{\mathrm{em}}$ only through $t_2$, and on nothing else once the nucleus and its phase-space input $f(Q)$ are given. We take the factors in turn and say for each whether it is computed from $q$ or supplied as an input.
+The [half-life](#def:hadron-half-life) is defined through a rate built from five factors. What needs justification is that each factor is well defined, that the ones fixed by the algebra have the stated closed forms, and that the dependence statement at the end of the definition is correct: the rate depends on $q$ and the unit $\mu_0$, on the strand charges and $c_{\mathrm{em}}$ only through $t_2$, and on nothing else once the nucleus and its phase-space input $f(Q)$ are given. Each factor is examined in turn to record whether it is computed from $q$ or supplied as an input.
 
 ## Decay rate from $q$ and $\mu_0$
 
@@ -18,7 +18,7 @@ $$
   f(Q).
 $$
 
-We take the factors of the rate one at a time.
+Each factor of the rate is evaluated in sequence.
 
 1. **Weak vertex form factor** $\mathcal{W}_2(q) = t_1 + c_{\mathrm{em}}\,t_2$, the two-term Lagrangian trace of $X = (\sigma_1\sigma_2)^5$ on $V^{\otimes 3}$, $V = \mathrm{span}(u, d)$. With $W_m$ the weight spaces ($m = \#u - \#d$) and $\rho$ the Jimbo representation,
 
@@ -51,7 +51,7 @@ We take the factors of the rate one at a time.
      | $(\mathrm{L}, \mathrm{Q}, \mathrm{L})$ | the negative of $(\mathrm{Q}, \mathrm{L}, \mathrm{Q})$ |
 
      Each entry has the factor $q^2 - 1$, so the correction vanishes in the classical limit. The relative sensitivity of the rate to $c_{\mathrm{em}}$ at $c_{\mathrm{em}} = 0$ is $2t_2/t_1$.
-     Their numerical values are compared in the [half-life comparison](#rem:hadron-half-life-comparison).
+     Their numerical values are compared in the half-life comparison.
 
    The rate therefore depends on three inputs: the coefficient $c_{\mathrm{em}}$, the charges on the three vertex strands, and the projection that defines $E$ once lepton strands are present. No value of any of them is chosen. When the three strands carry one charge type, $\mathcal{W}_2 = t_1$ is a rational function of $q$ alone.
 2. **$q$-integer modulation** $[2]_q = q + q^{-1}$. This is the categorical dimension of the $\mathrm{SU}_q(2)$ fundamental representation, a function of $q$ alone. At $q = 1$ it is the classical factor $2$.
@@ -70,6 +70,6 @@ We take the factors of the rate one at a time.
 
    Here $s^2 = (q^{1/2} - q^{-1/2})^2$, and each Markov-traced generator volume $\hat{V}_i = z \cdot a_i + b_i$ is a rational function of $q$ by the [factorization theorem](#thm:markov-trace-factorization), so this factor depends only on $q$ and on the parent and daughter nuclei. Generators beyond $p$ are shared by parent and daughter and cancel in the ratio, which is why the product stops at $p$.
 4. **Phase-space integral** $f(Q)$. The $Q$-value ([transition energy](#def:Q-value-transition)) is the categorical action difference $Q = \mathfrak{S}_q(\mathrm{par}) - \mathfrak{S}_q(\mathrm{dau}) - \mathfrak{S}_q(e)$. At $q = 1$ it reduces to the classical energy balance $M_{\mathrm{par}} - M_{\mathrm{dau}} - m_e$. The action of each nucleus is evaluated at $q$ via the skein resolution of its composite link ([skein generation](#prop:skein-generation)) and the pair Skein mass formula ([pair Skein mass formula](#lem:pair-skein-mass-formula)), $\mathcal{S}_{ab}(q) = (q^3\mu_a + q^{-1}\mu_b)/(q^2+1)$. The dependence of $f$ on $Q$ is not derived: the classical fifth-power Sargent law $f(Q) \propto Q^5$ is an empirical rule, and the proposition takes $f(Q)$ as an input.
-5. **Dimensional scale** $\mu_0$. This single free parameter converts Skein units to physical units (MeV, seconds). It represents a choice of units, not a physical parameter.
+5. **Dimensional scale** $\mu_0$. This single free parameter converts Skein units to physical units of energy and time. It is a choice of units, so it fixes the scale of $\Gamma_\beta$ and leaves every ratio of rates unchanged.
 
-**Conclusion.** Collecting the factors, $[2]_q$, $|\mathcal{M}_q|^2$ and, for a uniform charge assignment, $\mathcal{W}_2 = t_1$ are functions of $q$ and the two nuclei; $\mu_0$ sets the units; and $f(Q)$ is an input evaluated at a $Q$-value that is itself computed at $q$. For mixed strands the only further dependence enters through $c_{\mathrm{em}}\,t_2$, which is the dependence the proposition states. The rate formula itself is the defining model of the proposition and is not derived from the categorical action.
+**Conclusion.** Collecting the factors, $[2]_q$, $|\mathcal{M}_q|^2$ and, for a uniform charge assignment, $\mathcal{W}_2 = t_1$ are functions of $q$ and the two nuclei; $\mu_0$ sets the units; and $f(Q)$ is an input evaluated at a $Q$-value that is itself computed at $q$. For mixed strands the only further dependence enters through $c_{\mathrm{em}}\,t_2$, which is the dependence the definition states. The rate formula itself is the defining model and is not derived from the categorical action.

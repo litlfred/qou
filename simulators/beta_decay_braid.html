@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script src="lib/figure-provenance.js"></script>
+<script src="lib/qou-sim.js"></script>
 <title>Beta Decay Braid Visualizer</title>
 <style>
 :root {
@@ -37,6 +39,7 @@ button.toggle.active{background:var(--accent);color:#fff;}
 #main{display:grid;grid-template-columns:200px 1fr;grid-template-rows:auto 1fr;gap:0;min-height:calc(100vh - 60px);}
 #ctrl{grid-row:1/3;}
 #braid-panel{grid-column:2;min-height:320px;}
+.qou-embed #main{display:block;min-height:0;}
 #bottom-panels{grid-column:2;display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;}
 svg text{font-family:'Share Tech Mono',monospace;}
 .matrix-table{border-collapse:collapse;font-size:10px;margin:6px auto;}
@@ -546,7 +549,38 @@ function render() {
   drawMatrixPanel();
 }
 
+// URL parameters (QouSim contract, simulators/README.md): q, view (full|reduced),
+// decay (-|+), labels (1|0).
+let readParams = null;
+if (window.QouSim) {
+  readParams = QouSim.bind({ q: '#sl-q', view: '#sel-view' });
+  document.getElementById('v-q').textContent = document.getElementById('sl-q').value;
+  const P = QouSim.params;
+  if (P.decay === '+' || P.decay === '-') decayType = P.decay;
+  if (P.labels === '0' || P.labels === 'false') showLabels = false;
+  document.getElementById('btn-bminus').classList.toggle('active', decayType === '-');
+  document.getElementById('btn-bplus').classList.toggle('active', decayType === '+');
+  document.getElementById('decay-label').innerHTML = decayType === '-' ? '\u03B2\u207B decay' : '\u03B2\u207A decay';
+  document.getElementById('btn-labels').classList.toggle('active', showLabels);
+  document.getElementById('btn-labels').textContent = showLabels ? 'On' : 'Off';
+  if (document.documentElement.dataset.theme === 'light') document.body.classList.add('light');
+  QouSim.chrome('#ctrl', '#bottom-panels', '#theme-btn', '#title', '#subtitle');
+}
+
 render();
+if (window.QouSim) {
+  QouSim.register({
+    ref: 'sim:beta-decay-braid', title: 'Beta Decay Braid Visualizer', figure: '#braid-svg',
+    engine: 'JavaScript in the page (double precision)', empiricalInputs: false,
+    getParams: () => ({ ...readParams(), decay: decayType, labels: showLabels }),
+    getData: () => {
+      const q = getQ();
+      return { precision: 'double', q, s: getS(q), decay: decayType, view: getView(),
+        Tpp: Tpp(q), Tnn: Tnn(q), Tmix: Tmix(q), deltaBeta: deltaBeta(q) };
+    },
+  });
+  QouSim.ready();
+}
 </script>
 </body>
 </html>

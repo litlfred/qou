@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-fcc-gamow-teller-halflife-benchmarks",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:fcc-gamow-teller-halflife-benchmarks",
+  "kind": "remark",
+  "title": "Empirical comparison of superallowed $0^+ \\to 0^+$ $\\mathcal{F}t$ and conditional $\\Lambda_{\\mathrm{FCC}}$ nuclear $\\beta^-$ half-lives",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-fcc-gamow-teller-selection"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-fcc-gamow-teller-selection",
+  "cites": [
+    "references/hardy-towner2020",
+    "references/behrens-buhring1982",
+    "references/ame2020",
+    "references/mayer1949"
+  ],
+  "tags": [
+    "beta-decay",
+    "half-life",
+    "superallowed",
+    "gamow-teller",
+    "benchmark"
+  ],
+  "text": "fcc-gamow-teller-halflife-benchmarks.md",
+  "provenance": "authored"
+}

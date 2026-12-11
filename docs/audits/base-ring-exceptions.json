@@ -6,6 +6,21 @@
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (47 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
+  "BraidKnotOctonion/AlphaShiftTorus/FullTwistValuation.lean": {
+   "field-class": 1,
+   "pr": "#13034 (alpha-shift full-twist bound)",
+   "reason": "Hand-reviewed 2026-12-07: one file-level binder. The statements are field-bound in substance: a Valuation on a field and its integers, the AlgebraicClosure of that field (eigenvalues of a matrix with a scalar power), and seminormalRep, which is defined over a field because the seminormal coefficients divide by quantum integers. The braid-word part (BraidFamily, jmProd_eq_delta_pow) is already over an arbitrary Ring."
+  },
+  "BraidKnotOctonion/CategoricalMassMarkovStatement.lean": {
+   "field-class": 1,
+   "pr": "branch claude/lean-backing-mass-endo-mol-2026-12-07",
+   "reason": "Hand-reviewed 2026-12-07 under the ring-first rule: every item is about the convention-D Jones-Markov trace wtrace and its quotient H_n(q)/rad (TraceQuot, quotTrace, AnyChar.heckeWedderburnF), all built over a field. The ring statement fails: wtrace is fixed by z_D = q^3/(q^2+1), and q^2+1 is not a unit of Z[q,q^-1]; the degeneracy witness is the Wedderburn block unit of (n-2,1,1), and the split H_n(q) = prod End(S_lambda) fails over Z[q,q^-1] (for n = 2 the idempotent (T + q^-1)/(q + q^-1) needs [2]_q to be a unit) and at roots of unity. Item 2 also needs CharZero."
+  },
+  "BraidKnotOctonion/ExplicitCentralIdempotentCentreBasis.lean": {
+   "field-class": 1,
+   "pr": "branch claude/lean-backing-mass-endo-mol-2026-12-07",
+   "reason": "Hand-reviewed 2026-12-07 under the ring-first rule: the centre argument is stated over any CommRing with the Wedderburn split as a hypothesis (central_block_scalar_of_split, central_eq_sum_of_split, same file); only the instantiation at H_{n+1}(q) is over a field. The split fails over Z[q,q^-1] (for n+1 = 2 the idempotent (T + q^-1)/(q + q^-1) needs [2]_q to be a unit) and at roots of unity, where H_n(q) is not semisimple; heckeWedderburnF is proved only over fields. Primitivity uses c^2 = c => c in {0,1}, false in a non-domain such as Z x Z."
+  },
   "BraidKnotOctonion/HeckeJucysMurphySymmetricCenter.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring sweep batch 3)",
@@ -809,7 +824,6 @@
   },
   "QOU/Core/FunctorialQOUModelsAndNaturality.lean": {
    "field-class": 8,
-   "field-tactic": 11,
    "pr": "#11549",
    "reason": "bichon_rank_two_discriminant_identities and rank_two_emergent_unitarity are a GL₂ normal form over an ordered field: they divide by arbitrary nonzero entries (α, Δ, b − c, q + 1, det E) and build an explicit inverse; a ring version would need every pivot a unit. The rest of the file is already CommRing."
   },

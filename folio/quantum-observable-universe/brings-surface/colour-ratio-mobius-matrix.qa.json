@@ -1,0 +1,45 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7328c0809365",
+          "ts": "5ed49a6b43df",
+          "lean": "11146842700d",
+          "lean_statement": "21346750b610"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:51.499Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "disagree: lean.ref names item (1) only (colour-ratio-mobius-matrix.lean:49); items 2-4 are sibling theorems (:56-82), pole at t=varpi only in a doc comment. Fix is a bundling theorem.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "7328c0809365",
+          "ts": "18368e210fc4",
+          "lean": "ad2100520cba",
+          "lean_statement": "2b72803c83af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-math-reviewer-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:25:07.075Z",
+        "reviewed_sha": "834386a47e6f4880fa2dd22b4b1351b227d90ada",
+        "evidence": "QOU.BringsSurface.colour_ratio_mobius_matrix bundles items 1-4, the marked values -varpi->0, 0->1, and the pole (bottom row vanishes at t=varpi, top row 2 varpi); ext/simp/ring on concrete entries.",
+        "notes": "Independent reviewer (did not author these changes); thread 'Drain Bring's surface proofs', bean qou-lfe3, branch claude/bring-surface-math-2026-12-08."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:25:07.075Z"
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chirvasitu-walton-wang2019",
+  "type": "article-journal",
+  "title": "Gelfand-Kirillov dimension of cosemisimple Hopf algebras",
+  "author": [
+    {
+      "family": "Chirvasitu",
+      "given": "Alexandru"
+    },
+    {
+      "family": "Walton",
+      "given": "Chelsea"
+    },
+    {
+      "family": "Wang",
+      "given": "Xingting"
+    }
+  ],
+  "container-title": "Proceedings of the American Mathematical Society",
+  "volume": "147",
+  "issue": "11",
+  "page": "4665-4672",
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "note": "Computes the GK dimension of cosemisimple Hopf algebras deforming a linearly reductive group. Example 3.10: for Bichon's B(E) of dimension d, GKdim B(E) = 3 at d = 2 and GKdim B(E) = infinity for d > 2, via Lemma 3.6 (simple summands of tensor powers grow exponentially in dimension when a fibre functor enlarges dimensions). Cited for named choice N46 (conj:fibre-polynomial-growth). Added 2026-12-07. Verified 2026-12-07 against the University at Buffalo publication record: Proc. AMS 147(11) (2019), pp. 4665-4672, DOI 10.1090/proc/14616; arXiv preprint 1807.01894.",
+  "DOI": "10.1090/proc/14616",
+  "URL": "https://arxiv.org/abs/1807.01894"
+}

@@ -334,10 +334,9 @@ theorem dpDeriv_pow (a : HurwitzSeries R) (n : ℕ) :
 
 theorem coeff_sum {ι : Type*} (s : Finset ι) (f : ι → HurwitzSeries R) (m : ℕ) :
     (∑ i ∈ s, f i).coeff m = ∑ i ∈ s, (f i).coeff m := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simp
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, coeff_add, ih]
+  | cons a s ha ih => rw [Finset.sum_cons, Finset.sum_cons, coeff_add, ih]
 
 theorem coeff_natCast_mul_zero (k : ℕ) (f : HurwitzSeries R) :
     ((k : HurwitzSeries R) * f).coeff 0 = (k : R) * f.coeff 0 := by

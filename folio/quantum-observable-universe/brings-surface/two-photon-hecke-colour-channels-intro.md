@@ -1,0 +1,3 @@
+Complementing the cellular $A_5$ cohomology decomposition of [the Hurwitz dart-walk theorem](#thm:hurwitz-dart-walk-and-chevalley-weil-a5), multiplying two four-term [photon elements](#def:photon) inside the three-strand colour algebra $H_3(q)$ produces sixteen pairwise terms that reduce into the six-dimensional normal-form basis indexed by permutations in $S_3$.
+
+Partitioning those sixteen products across the four structural components of the photon---bare core, horizontal polarization, vertical polarization, and chiral vertex---displays how the trivial-knot operator redistributes weight among colour channels and isolates the exact Laurent polynomial coefficients governing two-photon normal-form scattering.

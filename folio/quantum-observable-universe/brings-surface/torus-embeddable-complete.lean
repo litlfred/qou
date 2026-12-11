@@ -91,4 +91,28 @@ theorem three_lepton_generations :
     torusKnotGenus 2 7 = 3 := by
   simp [torusKnotGenus]
 
+/-- **`prop:torus-embeddable-complete`, as an equivalence.** For coprime
+    `1 < m < n`, `T_{m,n}` is embeddable in `Σ₄` (Seifert genus at most `4`)
+    if and only if `(m, n)` is one of the six `embeddablePairs`. -/
+-- Ref: [leitner2026] §5/torus-embeddable-complete
+theorem torus_embeddable_iff (m n : ℕ) (hm : 2 ≤ m) (hmn : m < n)
+    (hcop : Nat.Coprime m n) :
+    torusKnotEmbeddable m n ↔ (m, n) ∈ embeddablePairs := by
+  constructor
+  · intro h
+    unfold torusKnotEmbeddable torusKnotGenus bringsGenus at h
+    have hp : (m - 1) * (n - 1) ≤ 9 := by omega
+    have hm_le : m ≤ 10 := by
+      have : m - 1 ≤ (m - 1) * (n - 1) := Nat.le_mul_of_pos_right _ (by omega)
+      omega
+    have hn_le : n ≤ 10 := by
+      have : n - 1 ≤ (m - 1) * (n - 1) := Nat.le_mul_of_pos_left _ (by omega)
+      omega
+    interval_cases m <;> interval_cases n <;> simp_all [embeddablePairs, Nat.Coprime]
+  · intro h
+    simp only [embeddablePairs, List.mem_cons, List.mem_nil_iff,
+      or_false, Prod.mk.injEq] at h
+    rcases h with h | h | h | h | h | h <;> obtain ⟨rfl, rfl⟩ := h <;>
+      simp [torusKnotEmbeddable, torusKnotGenus, bringsGenus]
+
 end QOU.Archimedean

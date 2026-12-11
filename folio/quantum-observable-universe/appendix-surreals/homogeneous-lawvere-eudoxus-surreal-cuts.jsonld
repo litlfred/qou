@@ -34,7 +34,7 @@
     "commutative-ring",
     "conway-normal-form"
   ],
-  "leanRef": "qou:QOU.Core.HomogeneousLawvereEudoxusSurreal.ConwayLaurent.surreal_cut_separates_while_o1_quotient_collapses",
+  "leanRef": "qou:QOU.Core.HomogeneousLawvereEudoxusSurreal.homogeneous_lawvere_eudoxus_surreal_cuts",
   "text": "homogeneous-lawvere-eudoxus-surreal-cuts.md",
   "provenance": "authored"
 }

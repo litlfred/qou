@@ -12,7 +12,7 @@
   ],
   "label": "prf:shell-closure-stability",
   "kind": "proof",
-  "title": "Proof of Shell closure stability: categorical shell closures are local terminal objects",
+  "title": "Proof of Shell closure stability: monotone stability index and tight dual blocks at closures",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-shell-closure-stability",
     "papers/quantum-observable-universe/blocks/prop-confinement-sdp"

@@ -64,6 +64,19 @@ The remark's `.md` file contains the physical interpretation, examples,
 tables, and narrative. The proposition's `.lean` file contains the
 Lean proof. They are complementary views of the same mathematical fact.
 
+> **Chapter placement (`Spine → Задачи → Notes et remarques / Compléments`, owner 2026-12-08):**
+> In pure-mathematics chapters and section slices (`Chs 1–7`, `Ch 8 §§8.1–8.6`,
+> `Chs 10–11`, `Ch 12 §§12.1–12.47`, `Ch 21` pure-math complexity/bandwidth
+> sections, and `App D appendix-surreals`), sink `rem:*` blocks (`0` same-chapter
+> math spine dependents) live in the chapter's terminal
+> **`Notes et remarques: Notes and Remarks`** (or sub-split
+> **`Compléments sur <sujet français accentué>: <locale translation>`**) section
+> after **`Задачи: Worked Problems`**, and MUST open paragraph 1 with an explicit
+> markdown back-link (`](#thm:...)`) rather than an unanchored deictic (*"above"*,
+> *"preceding"*). In physics, phenomenology, and chemistry chapters (`Chs 13–20, 22`)
+> and `Ch 9`, remarks remain inline. See `one-voice-style-guide.md` and
+> `bun run folio/pipeline/ega-sga-remarks-audit.ts`.
+
 ## Audit procedure
 
 ### Phase 1: Find dangling remarks

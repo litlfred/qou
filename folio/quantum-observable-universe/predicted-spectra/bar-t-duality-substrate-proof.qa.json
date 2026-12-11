@@ -718,7 +718,7 @@
           "in_degree": 0,
           "cone_size": 102,
           "depth": 29,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -991,6 +991,21 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice changes, label references replaced by titles, and witness/Lean file names removed from the prose. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: (S↔P column of prop:bar-t-duality-aether row) Sibling `.lean:93` (ref resolves only there) proves generic facts about q ↦ q⁻¹ on ℝ (involutive, fixes 1, order-reversing, and \"f(a)=0 ⇒ (f∘bar)(a⁻¹)=0\", which is f(a)=0 restated). No elliptic curve, discriminant, j-invariant or band. Narrative: claim 3 (md:11) \"𝓔_q is non-degenerate if and only if q ∈ 𝓑 = (1/φ², φ²)\" is contradicted by the corpus: `prf:golden-skew-dual-node` (prf:14) says 𝓔_q does not acquire a node at q = φ², and `descartes-elliptic-curve-interpretation.md` lists 𝓔_q smooth with j → 0 as q → ∞. The proof's (3) (prf:8) proves something else: 𝓑 is the maximal ι-invariant locus where 𝓔_q and 𝓔_{1/q} are both non-degenerate. Proof (1) is a tautology (evaluating Δ(𝓔_{1/q}) at q=φ²), so it does not show a zero of Δ(𝓔_q) itself at φ². The ℤ/2×ℤ/2 action (md:13) is unargued"
+      },
+      {
+        "field_hash": {
+          "md": "157291186dfc",
+          "ts": "3fe2d986435f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:33:09Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "Objection no longer applies to the current text: claim 3 is now Delta<0 for every q>0 (p>0 from the negative discriminant of 2z^2+z+2, so -4p^3-27r^2<0), which the proof derives; claim 1 is the zero of r at z=-1 (q=1/phi^2) and of r(q^-1) at z=1 (q=phi^2), via the factorisation r=5(z+1)(4z^2-z+4)/27 (checked in exact arithmetic); the Z/2xZ/2 action is stated as open in both statement and proof. Fix: the band-maximality step now says why an iota-invariant interval contains q=1 (it contains q and 1/q)."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1581,8 +1596,25 @@
         "reviewed_sha": "0dd491577c9b9461f7ef4574271d009a5b5126e5",
         "notes": "block has no .lean sibling"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "157291186dfc",
+          "ts": "3fe2d986435f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:33:09Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "New sorry-free theorem QOU.Archimedean.BarTDualitySubstrate.bar_t_duality_descartes in bar-t-duality-substrate.lean (ordered field K): zOf s^-1 = -zOf s, r(z)=0 iff z=-1, r(-z)=0 iff z=1, p(z)>0, -4p^3-27r^2<0; plus zOf_eq_neg_one_iff (z=-1 iff s^2+s-1=0) and weierR_factor. Matches proof steps (1) and (3) in the z variable. Not formal: the j=1728 evaluation and the band-maximality sentence. Requires lean.ref repoint from bar_t_duality_substrate."
+      }
     ]
   },
-  "updated_at": "2026-11-21T08:10:14.449Z",
+  "updated_at": "2026-12-07T18:33:09Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

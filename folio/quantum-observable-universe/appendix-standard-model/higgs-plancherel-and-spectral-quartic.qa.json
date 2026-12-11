@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2d292e6f5f9e",
+          "ts": "52483928c3bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:slot14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T07:16:28.161Z",
+        "reviewed_sha": "0d70ca3aa651d3c648b0412b58e7b1037a534d4d",
+        "notes": "Verified 1-to-1 clause equivalence between thm:higgs-plancherel-and-spectral-quartic / prf:higgs-plancherel-and-spectral-quartic and QOU.StandardModel.HiggsPlancherelAndSpectralTrace.higgs_plancherel_and_spectral_quartic_package across all 4 [CommRing R] clauses ([3]_q - 3 = (q - q^-1)^2 + H_3 Plancherel sums, N_c=3 colour-triplet Tr_2^2 = 3 Tr_4, full-generation 7 Tr_4 - Tr_2^2 Cauchy SOS decomposition, and cleared [3]_q^2 - 9 = h_A^2 (6 + h_A^2) + 36 (2 lambda) v^2 = [3]_q^2 v^2)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T07:16:28.161Z"
+}

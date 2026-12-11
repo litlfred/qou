@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9f3c06fda5e1",
+          "ts": "f4ba2c2ba1cd",
+          "lean": "baf44fb69c14",
+          "lean_statement": "7b1364e059e5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:32:05.951Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Ref towerSum_symm_qdiff proves only the q-difference equation of item 1. Uniqueness of a continuous solution lives only in a probe file outside the library; item 4 is proved only via abstract injective-exponential lemmas (bar_selects_rho, stabilisation_forces_framing) not connected to the Verma log-det coefficients or the Markov stabilisations."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T19:32:05.951Z"
+}

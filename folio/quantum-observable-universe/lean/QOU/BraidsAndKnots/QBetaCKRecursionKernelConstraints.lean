@@ -7,7 +7,7 @@ import QOU.BraidsAndKnots.QBetaReebSinhParity
 `cos(Φ(u))` phase reframe (PR #1887) and the ladder anchors `c_1 = 0`,
 `c_2 = -1`.
 
-The on-`main` block `prop:q-beta-c-k-recursion-from-habiro-q-difference`
+The on-`main` block `conj:q-beta-c-k-recursion-from-habiro-q-difference`
 posits a depth-`d` kernel `{a_j}` with the recursion (on the Taylor
 coefficients `f_n = [u^n] F(u)` of `F = Q_β/Q_A = cos(Φ(u))`)
 
@@ -40,7 +40,7 @@ LaTeX label: `prop:qbeta-ck-recursion-kernel-constraints`
 
 ## References
 - Phase reframe: PR #1887 (`QBetaReebSinhParity`, `cos(Φ(u))`).
-- c_k recursion block (open kernel): `prop:q-beta-c-k-recursion-from-habiro-q-difference`.
+- c_k recursion block (open kernel): `conj:q-beta-c-k-recursion-from-habiro-q-difference`.
 - c_2 = -1: PR #1602 (bar-even constraint).
 - C13 bridge refutation: PR #2465 (`habiro_mode_to_ladder_bridge.py` +
   `habiro-mode-to-ladder-bridge.witness.json`); refuted-class map row C13.

@@ -44,7 +44,7 @@ $t \mapsto [C_t]$ to the moduli space has finite fibres (an argument that uses
 only finiteness of automorphism groups of curves of genus at least $2$), so
 infinitely many pairwise non-isomorphic curves of genus $3$ carry a faithful
 $S_4$. The singular parameters, the finiteness of the fibres and the Fermat
-element-order profile are computed in exact arithmetic, not in Lean.
+element-order profile follow by exact algebraic computation.
 
 *Exclusion of the degeneration.* Suppose $S_4$ acts faithfully on a smooth plane
 quartic $\Sigma_3$ and preserves a pair $\{p, q\}$. Because $\Sigma_3$ is not
@@ -55,7 +55,8 @@ $\mathbb{C}^3$. The action on $\{p, q\}$ is a homomorphism $S_4 \to S_2$ whose
 kernel $K$ is $S_4$ or $A_4$, and $K$ fixes $p$, so the line over $p$ is a
 $K$-invariant line. The three-dimensional representation of $S_4$ is
 irreducible and so is its restriction to $A_4$: the character values
-$(3, -1, 0)$ on the classes of $A_4$ of sizes $1, 3, 8$ give
+$(3, -1, 0)$ on the identity, the three double transpositions and the
+eight $3$-cycles (two classes of four in $A_4$) give
 $\langle\chi,\chi\rangle = (9 + 3)/12 = 1$. Hence there is no invariant line,
 and no such pair. A pinch of one non-separating $S_4$-invariant cycle on a
 genus-$4$ curve produces exactly such a pair on the normalisation, so under the
@@ -70,9 +71,11 @@ swapped by inversion, and the characters of the two $3$s take the values
 $(-1 \pm i\sqrt7)/2$ there, so the two $3$s are complex conjugate and not
 self-dual. A self-dual irreducible $3$ would be orthogonal or symplectic; an
 irreducible symplectic representation has even dimension, so it would be
-orthogonal and $\mathrm{Sym}^2$ would contain a singlet. The Lean statement
-`QOU.Eightfold.Sym2GateFSTrichotomy.gate_forces_complex_of_dim_three` checks
-exactly this implication: at dimension three, passing the gate forces complex
+orthogonal and $\mathrm{Sym}^2$ would contain a singlet. At dimension three, passing the $\mathrm{Sym}^2$ gate therefore forces complex
 type. That the Günaydin--Gürsey triple \cite{gunaydin-gursey1973} is of complex
-type is the cited input, and the step from octonionic $G_2$ to the colour
-group is not formalised. $\square$
+type is also proved: realise it as $\mathbb{Q}^6$ with the complex structure
+of left multiplication by one imaginary unit, so that a complex-bilinear form
+on $\mathbf{3}$ is a rational bilinear form compatible with that structure;
+two explicit elements of the $\mathfrak{su}(3)$ stabiliser already force any
+invariant such form to vanish. So the triple passes the gate. The bridge
+from octonionic $G_2$ to the colour group $\mathrm{PSL}(2,7)$ remains an external algebraic input. $\square$

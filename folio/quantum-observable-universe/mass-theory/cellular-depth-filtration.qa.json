@@ -71,6 +71,42 @@
         "reviewed_at": "2026-11-21T08:15:56.012Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-18 review: label replaced by title; sentence relating item 4 to a conjecture removed. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Item 2 now proved as equality (map_F_eq) and iff (map_F_stable_iff); item 3 count flagged as unformalised in the text. lean-direct -DautoImplicit=false exit 0."
+      },
+      {
+        "field_hash": {
+          "md": "a6f1120ef747",
+          "ts": "d50052ab442b",
+          "lean": "9ff572738802",
+          "lean_statement": "101df5f8bf78"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-b3-indep-review-2026-12-08b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:42:47.464Z",
+        "reviewed_sha": "35eb0d41207fa709f03d1481d057ed36c5b518fe",
+        "evidence": "QOU.MassCore.CellularDepth: item 1 F_mono, mul_mem_F, one_mem_F_iff, one_not_mem_F_zero; item 2 map_F_eq (#(F^d_k)=F^{d∘t}_k), map_F_stable_iff (stable iff d∘t=d), aDepth_transpose (a(l')=n(l)), maxHookDepth_transpose, aDepth_add_transpose; item 3 hash_eigenvectors (fixed iff t i=i, ±1 eigenvectors, Z=Z+⊕Z- via hash_eigen_decomposition with Invertible 2); item 4 odd_component_eq_zero/component_swap/odd_component_ne_zero_iff_of_intertwines_of_parity. lean exit 0, axioms propext/Classical.choice/Quot.sound only, no sorry/native_decide",
+        "notes": "Narrative now argues Z=Z+⊕Z- (halving split + directness via 2 invertible), matching hash_eigen_decomposition; #(e_l)=e_l' and a-function identification cited as hypotheses/inputs"
+      },
+      {
+        "field_hash": {
+          "md": "1810cd1592f2",
+          "ts": "d50052ab442b",
+          "lean": "9ff572738802",
+          "lean_statement": "101df5f8bf78"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-takeover-indep-review-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T14:29:18.969Z",
+        "reviewed_sha": "b9b285292a19fec47df4b6549736359715f5ff14",
+        "evidence": "QOU.MassCore.CellularDepth (cellular-depth-filtration.lean): items 1-4 proved over any CommRing (F_mono, mul_mem_F, one_mem_F_iff, map_F_eq, map_F_stable_iff, aDepth_transpose, maxHookDepth_transpose, hash_eigenvectors including Z = Z^+ + Z^- direct sum under Invertible 2, and conditional parity transfer lemmas); dimension counting sentence moved outside italic statement.",
+        "notes": "Independent takeover review after \\operatorname -> \\mathrm KaTeX render fix; statement, proof, and sorry-free Lean agree."
       }
     ],
     "voice-status-leak": [
@@ -1672,7 +1708,7 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T09:25:19.282Z",
+  "updated_at": "2026-12-08T14:29:18.969Z",
   "label": "prop:cellular-depth-filtration",
   "kind": "proposition",
   "paths": {

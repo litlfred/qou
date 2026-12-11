@@ -17,6 +17,9 @@
        chiral Hopf weight `cLp + cLm` and combined `pairThreshold`,
      - non-negativity of all active channels over any ordered commutative ring
        when weights and `h` are non-negative.
+  3. The mirror normal form (basis `{1, σ₀⁻¹, σ₁⁻¹, σ₀⁻¹σ₁⁻¹, σ₁⁻¹σ₀⁻¹, σ₀⁻¹σ₁⁻¹σ₀⁻¹}`),
+     unitriangular over the standard one: the coefficient of the positron's word
+     `σ₀⁻¹σ₁⁻¹σ₀⁻¹` is the electron's, `φ₀₁·ψ₀ + φ₁·ψ₀₁` (`breitWheelerProduct_mirror_ce`).
 
   Ref: [leitner2026] Chapter 6, §3b; def:photon, def:breit-wheeler-pair-production
   Ref: [jones1987] https://doi.org/10.2307/1971403
@@ -398,5 +401,87 @@ theorem pairThreshold_nonneg {R : Type*} [CommRing R] [PartialOrder R] [IsOrdere
   exact ⟨hce12, add_nonneg hhopf (add_nonneg hce12 hce21)⟩
 
 end FusionNormalForm
+
+
+/-! ### The positron's word: the mirror normal form
+
+The positron is the CP image of the electron: the mirror word `σ₀⁻¹σ₁⁻¹σ₀⁻¹` with dual weights
+(owner rulings 2026-12-07). The **mirror basis** is the crossing reversal of the normal-form
+basis, `{1, σ₀⁻¹, σ₁⁻¹, σ₀⁻¹σ₁⁻¹, σ₁⁻¹σ₀⁻¹, σ₀⁻¹σ₁⁻¹σ₀⁻¹}`. It is unitriangular over the standard
+basis (Kazhdan–Lusztig 1979, §2: `T_{w⁻¹}⁻¹ = T_w + Σ_{y<w} …`), so the coordinate on the top word
+is the same linear functional in both bases (`mirrorCoords_ce`). Hence the coefficient of the
+positron's word in the Breit–Wheeler product, read in the mirror basis, is the electron's
+coefficient `φ₀₁ψ₀ + φ₁ψ₀₁` (`breitWheelerProduct_mirror_ce`). Audit:
+`docs/audits/2026-12-07-breit-wheeler-positron-amplitude.md`. No measured value enters.
+-/
+
+namespace BWHecke3
+
+section Mirror
+
+variable {R : Type*} [CommRing R]
+
+def σ₀Inv {h : R} : BWHecke3 R h := σ₀ - h • 1
+
+theorem sigma0_mul_inv (h : R) : (σ₀ : BWHecke3 R h) * σ₀Inv = 1 := by
+  ext <;> dsimp [σ₀, σ₀Inv, mul, mulRightS0, mulRightS1] <;> ring
+
+/-- **The positron's word in the standard basis**:
+`σ₀⁻¹σ₁⁻¹σ₀⁻¹ = σ₀σ₁σ₀ − h(L₊ + L₋) + h²(σ₀ + σ₁) − h(1 + h²)·1`; its top coefficient is `1`. -/
+theorem positronWord_eq (h : R) :
+    (σ₀Inv : BWHecke3 R h) * σ₁Inv * σ₀Inv =
+      Tw0 - h • (Lplus + Lminus) + h ^ 2 • (σ₀ + σ₁) - (h * (1 + h ^ 2)) • 1 := by
+  ext <;> dsimp [σ₀, σ₁, σ₀Inv, σ₁Inv, Tw0, Lplus, Lminus, mul, mulRightS0, mulRightS1] <;>
+    ring
+
+/-- The element with coordinates `b` in the mirror basis. -/
+def ofMirror (h : R) (b : BWHecke3 R h) : BWHecke3 R h :=
+  b.c1 • (1 : BWHecke3 R h) + b.c0 • σ₀Inv + b.c1s • σ₁Inv + b.cLp • (σ₀Inv * σ₁Inv) +
+    b.cLm • (σ₁Inv * σ₀Inv) + b.ce • (σ₀Inv * σ₁Inv * σ₀Inv)
+
+/-- The mirror-basis coordinates of `x`, from its standard coordinates (the inverse of the
+unitriangular change of basis). -/
+def mirrorCoords (h : R) (x : BWHecke3 R h) : BWHecke3 R h :=
+  ⟨x.c1 + h * (x.c0 + x.c1s + x.ce) + h ^ 2 * (x.cLp + x.cLm) + h ^ 3 * x.ce,
+   x.c0 + h * (x.cLp + x.cLm) + h ^ 2 * x.ce,
+   x.c1s + h * (x.cLp + x.cLm) + h ^ 2 * x.ce,
+   x.cLp + h * x.ce,
+   x.cLm + h * x.ce,
+   x.ce⟩
+
+/-- The mirror basis in standard coordinates: the change of basis is unitriangular. -/
+theorem ofMirror_eq (h : R) (b : BWHecke3 R h) :
+    ofMirror h b =
+      ⟨b.c1 - h * (b.c0 + b.c1s) + h ^ 2 * (b.cLp + b.cLm) - (h ^ 3 + h) * b.ce,
+       b.c0 - h * (b.cLp + b.cLm) + h ^ 2 * b.ce,
+       b.c1s - h * (b.cLp + b.cLm) + h ^ 2 * b.ce,
+       b.cLp - h * b.ce,
+       b.cLm - h * b.ce,
+       b.ce⟩ := by
+  ext <;> dsimp [ofMirror, σ₀, σ₁, σ₀Inv, σ₁Inv, mul, mulRightS0, mulRightS1] <;> ring
+
+/-- Every element is its mirror-basis expansion. -/
+theorem ofMirror_mirrorCoords (h : R) (x : BWHecke3 R h) : ofMirror h (mirrorCoords h x) = x := by
+  rw [ofMirror_eq]; ext <;> dsimp [mirrorCoords] <;> ring
+
+/-- The mirror-basis coordinates are unique. -/
+theorem mirrorCoords_ofMirror (h : R) (b : BWHecke3 R h) : mirrorCoords h (ofMirror h b) = b := by
+  rw [ofMirror_eq]; ext <;> dsimp [mirrorCoords] <;> ring
+
+/-- **Unitriangularity on the top word**: the coordinate on `σ₀⁻¹σ₁⁻¹σ₀⁻¹` in the mirror basis
+is the coordinate on `σ₀σ₁σ₀` in the standard basis, for every element. -/
+theorem mirrorCoords_ce (h : R) (x : BWHecke3 R h) : (mirrorCoords h x).ce = x.ce := rfl
+
+end Mirror
+
+end BWHecke3
+
+/-- **The positron's word carries the electron's coefficient.** In the mirror basis the
+coefficient of `σ₀⁻¹σ₁⁻¹σ₀⁻¹` in `γ(φ)·γ(ψ)` is `φ₀₁ψ₀ + φ₁ψ₀₁`, the coefficient of
+`σ₀σ₁σ₀` in the standard basis. -/
+theorem breitWheelerProduct_mirror_ce {R : Type*} [CommRing R] (h : R) (φ ψ : Colour R) :
+    (BWHecke3.mirrorCoords h (breitWheelerProduct h φ ψ)).ce =
+      φ.phi01 * ψ.phi0 + φ.phi1 * ψ.phi01 := by
+  rw [BWHecke3.mirrorCoords_ce, breitWheelerProduct_ce]
 
 end QOU.Archimedean

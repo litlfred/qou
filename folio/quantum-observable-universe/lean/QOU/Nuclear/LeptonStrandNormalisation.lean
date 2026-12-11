@@ -1,29 +1,17 @@
-import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.Group.Units.Defs
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 
 /-!
 # Normalisation of the lepton strands (issue #8833, front 1)
 
-The ruled D1 nucleon rule divides the quantum trace by `[2]^3` on three strands whose closure
-has three components. Extending it to a process word with lepton strands needs a normalisation.
-This file records the two algebraic facts that decide it, given the premises stated in
-`computations/probes/qbeta_lepton_normalisation/PREREGISTRATION.md`:
-
-* (N1) agreement with D1 on the nucleon (`n = c = 3`);
-* (N2) a split idle unknot strand leaves the value unchanged;
-* (N3) Markov stabilisation (one more strand, same components, framing corrected) leaves the
-  value unchanged.
-
 Within normalisations `[2]^(-(α n + β c))`, (N1) and (N3) force `α = 0`, `β = 1`, and (N2)
-then holds (`normExponent_forced`, `spectator_of_forced`). A lepton strand restricted to one
-weight sector contributes `q^{±1}/[2]`, never `1` (`sector_idle_ne_one`, `sector_idle_inv_ne_one`),
-so a restricted lepton sector cannot satisfy (N2); summing the sectors gives `(q + q⁻¹)/[2] = 1`
+then holds (`normExponent_forced`, `spectator_of_forced`). Cleared of `[2] = q + q⁻¹` over any
+nontrivial commutative ring `R` with unit `q : Rˣ`, a lepton strand restricted to one weight
+sector has `q ≠ 1 · (q + q⁻¹)` and `q⁻¹ ≠ 1 · (q + q⁻¹)` (`sector_idle_ne_one`,
+`sector_idle_inv_ne_one`), whereas summing both sectors gives `q + q⁻¹ = 1 · (q + q⁻¹)`
 (`summed_idle_eq_one`).
-
-All statements are over a generic field; no ordering or real number is used.
 -/
 
 namespace QOU.QBeta.LeptonStrandNormalisation
@@ -46,26 +34,29 @@ theorem spectator_of_forced (n c : ℤ) :
     normExponent 0 1 (n + 1) (c + 1) = normExponent 0 1 n c + 1 := by
   simp only [normExponent]; ring
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
-/-- Summed over both weights, an idle strand contributes `(q + q⁻¹)/[2] = 1`. -/
-theorem summed_idle_eq_one (q : R) (h2 : q + q⁻¹ ≠ 0) :
-    (q + q⁻¹) / (q + q⁻¹) = 1 := div_self h2
+/-- Summed over both weights, an idle strand matches `[2] = 1 · (q + q⁻¹)`. -/
+theorem summed_idle_eq_one (q : Rˣ) :
+    (q : R) + ((q⁻¹ : Rˣ) : R) = 1 * ((q : R) + ((q⁻¹ : Rˣ) : R)) := by
+  ring
 
-/-- Restricted to the weight-`q` sector, an idle strand contributes `q/[2] ≠ 1`. -/
-theorem sector_idle_ne_one (q : R) (hq : q ≠ 0) (h2 : q + q⁻¹ ≠ 0) :
-    q / (q + q⁻¹) ≠ 1 := by
+/-- Restricted to the weight-`q` sector, `q ≠ 1 · (q + q⁻¹)` over any nontrivial commutative ring. -/
+theorem sector_idle_ne_one [Nontrivial R] (q : Rˣ) :
+    (q : R) ≠ 1 * ((q : R) + ((q⁻¹ : Rˣ) : R)) := by
   intro h
-  rw [div_eq_one_iff_eq h2] at h
-  have : q⁻¹ = 0 := by linear_combination -h
-  exact hq (inv_eq_zero.mp this)
+  have hqi : ((q⁻¹ : Rˣ) : R) = 0 := by linear_combination -h
+  have hmul : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+  rw [hqi, mul_zero] at hmul
+  exact zero_ne_one hmul
 
-/-- Restricted to the weight-`q⁻¹` sector, an idle strand contributes `q⁻¹/[2] ≠ 1`. -/
-theorem sector_idle_inv_ne_one (q : R) (hq : q ≠ 0) (h2 : q + q⁻¹ ≠ 0) :
-    q⁻¹ / (q + q⁻¹) ≠ 1 := by
+/-- Restricted to the weight-`q⁻¹` sector, `q⁻¹ ≠ 1 · (q + q⁻¹)` over any nontrivial commutative ring. -/
+theorem sector_idle_inv_ne_one [Nontrivial R] (q : Rˣ) :
+    ((q⁻¹ : Rˣ) : R) ≠ 1 * ((q : R) + ((q⁻¹ : Rˣ) : R)) := by
   intro h
-  rw [div_eq_one_iff_eq h2] at h
-  have : q = 0 := by linear_combination -h
-  exact hq this
+  have hq0 : (q : R) = 0 := by linear_combination -h
+  have hmul : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+  rw [hq0, zero_mul] at hmul
+  exact zero_ne_one hmul
 
 end QOU.QBeta.LeptonStrandNormalisation

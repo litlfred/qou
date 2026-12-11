@@ -50,7 +50,7 @@ $\tfrac14 \lvert \varrho'(s) \rvert \lvert \varrho'(t) \rvert$.
 *Conclusion.* With Step 1 for the singular term, (R) for the subtraction and
 (N) for the prefactor, the limit of the categorical integrand is
 $\tfrac14$ times the classical integrand plus terms whose integral is
-independent of $\varrho$. Integrating over $S^1 \times S^1$ gives
+independent of $\varrho$. Integrating over $S^1 \times S^1$, and taking the limit $q \to 1$ under the integral, gives
 $\lim_{q \to 1} E_{\mathrm{cat}}(\varrho) = \tfrac14 E(\varrho) + \text{const}$.
 The constant collects the $\varrho$-independent terms of (R); nothing in the
 argument pins it down, which is why the proposition records only the affine
@@ -68,4 +68,6 @@ $K = \mathbb{R}$, since its right-hand side is a Lebesgue integral on
 $S^1 \times S^1$. Under a surreal lift (see
 [appendix on surreal lift](#app:surreals)), the left-hand side lifts verbatim
 and $\lim_{q \to 1}$ becomes $\mathrm{st} \circ \text{eval}_{q = 1 + \varepsilon}$;
-the right-hand side remains in $\mathbb{R}$ as an external anchor. $\square$
+the right-hand side remains in $\mathbb{R}$ as an external anchor.
+
+From the two kernel reductions, (R) with its constant $c$, and (N), linearity of the integration functional rewrites the limiting integrand as $\tfrac14$ times the classical one plus the remainder and yields $\lim_{q \to 1} E_{\mathrm{cat}}(\varrho) = \tfrac14 E(\varrho) + c$ with the same $c$ for every curve, under the hypothesis that the limit passes under the integral. $\square$

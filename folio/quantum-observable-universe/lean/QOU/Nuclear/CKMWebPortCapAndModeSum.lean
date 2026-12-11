@@ -57,17 +57,16 @@ commutative ring; owner ruling 2026-12-07: no fractions) (`0 sorry`,
    spherical `K₃` and `K₄` web evaluations for every symmetric pairwise interaction over
    `[CommRing R]`, and proves `det(I_A + P_σᵀ M P_σ) = det(I_A + M)` for all `σ ∈ Perm (Fin A)`.
 
-4. **§4. Exact 3D Orbital Mode-Sum Moment `Li_{-2}(p)` & Proton-`q₀` Multiplier `ℳ₁`:**
+4. **§4. Exact 3D Orbital Mode-Sum Moment `Li_{-2}(p)` & Multiplier `ℳ₁`:**
    - Finite-`N` polynomial identity over `[CommRing R]`:
      `(1 - p)³ ∑_{n=1}^N n² p^n = p(1 + p) - p^{N+1}((N + 1)² - (2N² + 2N - 1)p + N² p²)`.
    - All-orders formal power-series identity in `PowerSeries ℚ`:
      `(1 - X)³ ∑_{n≥1} n² X^n = X(1 + X)` and
      `∑_{n≥1} n² X^n = X(1 + X) · ∑_{k≥0} ((k + 1)(k + 2) / 2) X^k`.
    - Closed-form specialization at `p = q⁻¹` (`ħ_q = 1 - q⁻¹`):
-     `ℳ₁(q) := q · Li_{-2}(q⁻¹) = (1 + q⁻¹) / ħ_q³`, with certified rational bounds
-     `1954 < ℳ₁(q) < 1955` and `1760 < Li_{-2}(q⁻¹) < 1761` for
-     `1109978 ≤ 10⁶ q ≤ 1109979`, over any strict ordered commutative ring with `q` and `ħ_q`
-     units (§7c: `/` and `⁻¹` are `Ring.inverse`).
+     `ℳ₁(q) := q · Li_{-2}(q⁻¹) = (1 + q⁻¹) / ħ_q³` (§7c: `/` and `⁻¹` are `Ring.inverse`).
+     The rational bounds at the input `q₀` (`modeSumMultiplierM1_proton_bracket`) are an
+     evaluation, not cited by the block (owner card 2026-12-07: theorems stay symbolic in `q`).
 
 -- Ref: [cautis-kamnitzer-morrison2014] S. Cautis, J. Kamnitzer, S. Morrison, Math. Ann. 360 (2014) 351–390.
 -- Ref: [morrison-peters-snyder2017] S. Morrison, E. Peters, N. Snyder, Selecta Math. 23 (2017) 817–868.
@@ -549,7 +548,7 @@ theorem mps_s3_s4_k3_k4_invariance
 
 end PermutationInvariance
 
-/-! ## §4. Exact 3D Orbital Mode-Sum Moment `Li_{-2}(p)` & Proton-`q₀` Multiplier `ℳ₁` -/
+/-! ## §4. Exact 3D Orbital Mode-Sum Moment `Li_{-2}(p)` & Multiplier `ℳ₁` -/
 
 section OrbitalModeSum
 

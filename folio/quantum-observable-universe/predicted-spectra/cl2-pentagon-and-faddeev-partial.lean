@@ -132,4 +132,12 @@ theorem partial_closures_at_boundary :
   unfold LiTwo
   simp
 
+/-- **Bundled statement of `prop:cl2-pentagon-and-faddeev-partial`**: both boundary identities
+displayed in the proposition (`Cl₂(0) − Cl₂(0) + Cl₂(0) − Cl₂(0) + Cl₂(0) = 0` and
+`∀ q n, (1 − q) · log Φ_n(0; q) − Li₂(0) = 0`). -/
+theorem partial_closures_at_boundary_statement :
+    (Cl_2 0 - Cl_2 0 + Cl_2 0 - Cl_2 0 + Cl_2 0 = 0) ∧
+    (∀ (q : ℝ) (n : ℕ), (1 - q) * Real.log (partialProductLocal q 0 n) - LiTwo 0 = 0) :=
+  ⟨Cl_2_pentagon_at_zero_unconditional, faddeev_kashaev_at_zero_unconditional⟩
+
 end QOU.Archimedean.PartialClosures
