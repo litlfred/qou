@@ -19,6 +19,7 @@ export default theorem({
     "temperley-lieb1971",
   ],
   uses: [
+    "thm:markov-moves-trace-identities",
     "thm:markov-trace-ring-level",
     "prop:braid-action-tensor",
     "prop:braiding-eigenvalue-extraction",

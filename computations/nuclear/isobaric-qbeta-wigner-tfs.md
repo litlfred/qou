@@ -1,4 +1,4 @@
-# Shared-`A` Isobaric Perturbation, Unit-Exact Cottingham `Q_n(q₀)`, Wigner `SU(4)` Symmetry Kink, Lipkin–Nogami Gap Smoothing, & Hartree–Thomas–Fermi–Scott Atomic Rearrangement (`qou-w7a5`)
+# Shared-`A` Isobaric Perturbation, Unit-Exact Cottingham `Q_n(q₀)`, `4T(T+2)` Linear Symmetry Kink, Lipkin–Nogami Gap Smoothing, & Hartree–Thomas–Fermi–Scott Atomic Rearrangement (`qou-w7a5`)
 
 - **Backing Stage-`T2` Lean module:** `QOU.Nuclear.IsobaricPerturbationWignerAndAtomicRearrangement` (`0 sorry`, `0` custom axioms, `0 [Field]`, `0` division `/`, `0 ℝ/ℂ`, `0 Matrix`, `0 Float`, `0` decimal literals).
 - **Precision & anti-fit protocol:** `95`-dps working / `85`-dps output (`0` float64), `0` fitted parameters (`selected = "none"`, pre-registered in `PREREGISTRATION_isobaric_qbeta_wigner_tfs.md`).

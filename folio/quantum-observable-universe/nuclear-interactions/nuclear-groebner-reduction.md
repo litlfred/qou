@@ -1,4 +1,4 @@
-Every :refterm[nucleus]{#stable-nucleus} $\mathcal{N}(Z, N)$ corresponds to a braid word in $B_A$; Gröbner--Shirshov reduction in $H_A(q)$ produces a unique normal form.
+Every braid word $\beta \in B_A$ has a unique Gröbner--Shirshov normal form in $H_A(q)$; the nuclear braid word $\mathcal{N}(Z, N)$ below is one instance.
 
 Let $R = \mathbb{Z}[q, q^{-1}]$, with $q$ a categorical invariant, not a free parameter. Order the generators $\sigma_1 < \sigma_2 < \cdots < \sigma_{A-1}$ and the words in $B_A$ length-lexicographically. With respect to this admissible system $(B, <)$, the ideal $I$ of the Iwahori--Hecke algebra $H_A(q) = R[B_A] / I$ has the Gröbner--Shirshov basis
 
@@ -8,7 +8,7 @@ $$
   \sigma_i\sigma_{i-1}\cdots\sigma_j\sigma_i - \sigma_{i-1}\sigma_i\sigma_{i-1}\cdots\sigma_j \ (1 \leq j \leq i - 1) \,\bigr\}
 $$
 
-(the Hecke relation, far commutativity, and the Bokut--Shiao family \cite{bokut2001}, which contains the Yang--Baxter relation $\sigma_i\sigma_{i-1}\sigma_i - \sigma_{i-1}\sigma_i\sigma_{i-1}$ as its case $j = i - 1$). The three defining families alone (Hecke, Yang--Baxter, far commutativity) are **not** a Gröbner--Shirshov basis once $A \geq 4$: they are completed by the Bokut--Shiao family ([Hecke normal form](#def:hecke-normal-form)). Every element of $G$ has leading coefficient $1$, so the division algorithm computes a remainder independent of the reduction path \cite{bergman1978}, yielding the unique normal form
+(the Hecke relation, far commutativity, and the Bokut--Shiao family \cite{bokut2001}, which contains the Yang--Baxter relation $\sigma_i\sigma_{i-1}\sigma_i - \sigma_{i-1}\sigma_i\sigma_{i-1}$ as its case $j = i - 1$). The three defining families alone (Hecke, Yang--Baxter, far commutativity) are **not** a Gröbner--Shirshov basis once $A \geq 4$: they are completed by the Bokut--Shiao family ([Hecke normal form](#def:hecke-normal-form)). Every element of $G$ has leading coefficient $1$, so the division algorithm computes a remainder independent of the reduction path \cite{bergman1978}, yielding the unique normal form $r(\beta, G) \in H_A(q)$ of every word $\beta \in B_A$; for the nuclear braid word,
 
 $$
   \mathcal{N}(Z, N)

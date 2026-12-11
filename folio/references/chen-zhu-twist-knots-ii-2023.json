@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chen-zhu-twist-knots-ii-2023",
+  "type": "article",
+  "title": "On the asymptotic expansions of various quantum invariants II: the colored Jones polynomial of twist knots at the root of unity $e^{2\\pi i/(N+1/M)}$ and $e^{2\\pi i/N}$",
+  "author": [
+    {
+      "family": "Chen",
+      "given": "Qingtao"
+    },
+    {
+      "family": "Zhu",
+      "given": "Shengmao"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2023
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2307.13670",
+  "note": "[unreviewed] by agent (claude-opus-5-5) 2026-12-10. arXiv preprint, read via arxiv.org: Cor. 1.4, for p >= 6, lim (2 pi/N) log J_N(K_p; e^{2 pi i/N}) = vol + i cs mod pi^2 i Z, i.e. the Kashaev-Murakami-Murakami volume conjecture for the twist knots K_p, p >= 6; the introduction lists the earlier cases 4_1 (Ekholm), 6_1 (Ohtsuki-Yokota), 5_2 and 7_2 (Ohtsuki). Distinct from part I (chen-zhu-twist-knots-2023, arXiv 2307.12963). Full text not ingested: shell egress to export.arxiv.org refused (HTTP 403)."
+}

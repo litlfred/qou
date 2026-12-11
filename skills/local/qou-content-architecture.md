@@ -24,6 +24,10 @@ result) is exactly one of:
    "stories") for the work that would prove or refute it.
 3. **Cited:** a citation to an external paper that proves it (a `sorry` in its
    Lean sibling carries that citation, `qou-lean-rules` §1).
+   A citation counts as a proof, and it must carry a bean to formalise the
+   cited result in Lean (owner, 2026-12-11, verbatim: *"external citation
+   counts as a proof.... but then needs bean to formalize in lean"*): name the
+   bean in `tracking: [...]` or in the block's status author note.
 
 A block that claims a result and is none of the three is a defect; the fix is
 to prove it, restate it as a conjecture with beans, or cite the external proof.

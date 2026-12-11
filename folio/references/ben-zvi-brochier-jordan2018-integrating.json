@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ben-zvi-brochier-jordan2018-integrating",
+  "type": "article-journal",
+  "title": "Integrating quantum groups over surfaces",
+  "author": [
+    {
+      "family": "Ben-Zvi",
+      "given": "David"
+    },
+    {
+      "family": "Brochier",
+      "given": "Adrien"
+    },
+    {
+      "family": "Jordan",
+      "given": "David"
+    }
+  ],
+  "container-title": "Journal of Topology",
+  "volume": "11",
+  "page": "874-917",
+  "issued": {
+    "date-parts": [
+      [
+        2018
+      ]
+    ]
+  },
+  "DOI": "10.1112/topo.12072",
+  "URL": "https://arxiv.org/abs/1501.04652",
+  "note": "arXiv:1501.04652. Factorization homology of a braided tensor category over surfaces; Theorem 5.14 (= 1.5): for a punctured surface S, the integral of A over S is the category of modules in A over the endomorphism algebra A_S of the distinguished object, compatibly with the mapping class group relative to the boundary; Theorem 1.7 identifies A_S with an explicit gluing-pattern algebra. Verified 2026-12-10 against the arXiv abstract page (DOI line)."
+}

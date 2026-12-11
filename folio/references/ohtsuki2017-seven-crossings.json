@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ohtsuki2017-seven-crossings",
+  "type": "article-journal",
+  "title": "On the asymptotic expansion of the Kashaev invariant of the hyperbolic knots with seven crossings",
+  "author": [
+    {
+      "family": "Ohtsuki",
+      "given": "Tomotada"
+    }
+  ],
+  "container-title": "International Journal of Mathematics",
+  "volume": "28",
+  "issue": "13",
+  "number": "1750096",
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "DOI": "10.1142/S0129167X17500963",
+  "note": "[unreviewed] by agent (claude-opus-5-5) 2026-12-10. Volume, issue, article number from T. Ohtsuki's publication list (143 pp.); DOI from the World Scientific record. Leading terms give the volume and Chern-Simons invariant, via a 4-variable saddle point method. Full text not ingested (publisher host not reachable from this session)."
+}
