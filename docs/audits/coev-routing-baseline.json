@@ -12,16 +12,10 @@
    ]
   },
   "BraidKnotOctonion/CechNerveValues.lean": {
-   "nconstOneCochain": [
-    "classical-choice"
-   ],
    "nval": [
     "classical-choice"
    ],
    "nval1": [
-    "classical-choice"
-   ],
-   "ofNval": [
     "classical-choice"
    ]
   },
@@ -31,16 +25,7 @@
    ]
   },
   "BraidKnotOctonion/LinkingWellDefinedReal.lean": {
-   "Near": [
-    "classical-choice"
-   ],
-   "Polygon.withV": [
-    "classical-choice"
-   ],
    "lk": [
-    "classical-choice"
-   ],
-   "lkConeV": [
     "classical-choice"
    ]
   },
@@ -50,32 +35,12 @@
    ]
   },
   "BraidKnotOctonion/WhiteheadBraidVolumeConjecture.lean": {
-   "BraidGeneric": [
-    "classical-choice"
-   ],
-   "braidBadSet": [
-    "classical-choice"
-   ],
    "braidJonesRT": [
-    "classical-choice"
-   ],
-   "kashaevSigma": [
     "classical-choice"
    ]
   },
   "HeckeTemperleyLieb/KZHolonomy/BraidRep.lean": {
    "genFund": [
-    "classical-choice"
-   ]
-  },
-  "HyperrealLimitTransfer.lean": {
-   "surrealBaseHyperreal": [
-    "classical-choice"
-   ],
-   "surrealFieldHyperreal": [
-    "classical-choice"
-   ],
-   "surrealLimitTransferHyperreal": [
     "classical-choice"
    ]
   },

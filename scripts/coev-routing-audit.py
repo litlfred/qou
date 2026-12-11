@@ -78,7 +78,10 @@ DECL = re.compile(
     r"^(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|partial|unsafe|nonrec|scoped|local)\s+)*"
     r"(theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|example)\b\s*([^\s:(\[{]*)",
     re.M)
-OPEN_LINE = re.compile(r"^\s*open\b[^\n]*\bClassical\b", re.M)
+# `open Classical` opens it for the rest of the file; `open Classical in` opens it for the next
+# declaration only (Lean scopes `open … in` to one command), so it flags only that declaration.
+OPEN_FILE = re.compile(r"^\s*open\b[^\n]*\bClassical\b(?![^\n]*\bin\s*$)", re.M)
+OPEN_IN = re.compile(r"^\s*open\b[^\n]*\bClassical\b[^\n]*\bin\s*$", re.M)
 
 
 def strip_comments(src: str) -> str:
@@ -131,17 +134,23 @@ def short(name):
 def scan_source(code: str, inside: bool):
     """One stripped source -> (candidates {name: [classes]}, cut-statement texts,
     coev-use names). A candidate whose own text names the cut layer is routed."""
-    file_classical = bool(OPEN_LINE.search(code))
+    file_classical = bool(OPEN_FILE.search(code))
     cand, cut_texts, coev_use = {}, [], []
+    first = DECL.search(code)
+    before = code[:first.start()] if first else ""  # text between the previous declaration and this one
     for kind, name, text in declarations(code):
+        scoped = bool(OPEN_IN.search(before))
+        before = text
         if COEV_BINDER.search(text) and not is_named_conjecture(kind, name, text):
             coev_use.append(name)
         if ROUTED.search(text) and not TRIVIAL.search(text):
             cut_texts.append(text)
         if not inside or kind not in QUANTITY_KINDS:
             continue
-        cls = {c for c, rx in RX.items() if rx.search(text)}
-        if file_classical:
+        # a trailing `open Classical in` scopes the NEXT declaration, not this one
+        own = OPEN_IN.sub("", text)
+        cls = {c for c, rx in RX.items() if rx.search(own)}
+        if file_classical or scoped:
             cls.add("classical-choice")
         if cls and not ROUTED.search(text):
             cand[name] = sorted(cls)
@@ -238,6 +247,12 @@ def selftest():
         ("/- tsum in a docstring -/\ndef a : ℕ := 0", True, {}, []),
         ("open Classical\ntheorem a : True := trivial\ndef b : ℕ := 0", True,
          {"b": ["classical-choice"]}, []),
+        ("def a : ℕ := 0\nopen Classical in\ndef b : ℕ := 0\ndef c : ℕ := 0", True,
+         {"b": ["classical-choice"]}, []),
+        ("open Classical in\ndef b : ℕ := 0\ndef c : ℕ := 0", True,
+         {"b": ["classical-choice"]}, []),
+        ("open scoped Classical in\ndef b : ℕ := 0\nopen Classical Real\ndef c : ℕ := 0", True,
+         {"b": ["classical-choice"], "c": ["classical-choice"]}, []),
         ("theorem a [Coev E] : (E.cut r).Located := Coev.located r", False, {}, ["a"]),
         ("def volumeConjecture [Coev E] : Prop := True", False, {}, []),
         ("def someStatement [Coev E] (r : R) : Prop :=\n  (E.cut r).Located", False, {}, []),
