@@ -180,3 +180,34 @@ qou-m2tr.
   unknot test of conj:descended-level-zero passes. Every truncation fails it. The regularisation is
   the one choice. Observation only: d = 0 matches the zero vacuum mass.
 - Still open: the transient traces of knotted words (J_{Ω¹}(K) for K nontrivial) in the regularised sense.
+
+## 9. Knotted transients in the Habiro evaluation (Dec 11 2026)
+
+Owner card 2026-12-11 (`cmsg_01CLiYvjTLE97k3bqmy2GDQM2pK5oHzN4MCfj14kydSCYQ`), verbatim option:
+*"Habiro cyclotomic evaluation"*.
+
+Why a choice was needed. The zeta rules of section 8 (geometric families continued as
+x/(1−x), constant families summed with ζ(0) = −1/2) give 0 for the unknot only at framing 0. At
+framing −1, Σ_N [N]² t^{N²−1} converges t-adically to 1 + O(t). Applied to the trefoil's Gaussian
+terms, a tail split gives J_A^reg(3_1) = −1/2 − 3t² − … (notes and scripts in
+`/mnt/project-files/m2tr-2026-12-11/`). So the zeta rules alone do not settle the question.
+
+Habiro evaluation. Write J'_N(K) = Σ_k C_k(K) P_k(N) with P_k(N) = Π_{i=1}^k {N+i}{N−i}
+(Habiro 2008; the corpus's `QCalculus/HabiroCyclotomicSeries.lean` has the trefoil
+coefficients). Every P_k is a Laurent polynomial in x = q^N, even under N ↦ −N, and it vanishes
+at N = 1, …, k. So Σ_N exchanges with Σ_k term by term, and each N-sum is an even exponential
+polynomial with no Gaussian part.
+
+- For A: the k-th term is Σ_N [N]² P_k(N). Its weight is even and vanishes at N = 0.
+- For A ⊗ A: the channel sum F(M,N) = Σ_{k = M−N+1, step 2}^{M+N−1} [k] P_j(k) is odd in each
+  of M and N, because the summand is odd in k and the range reverses under N ↦ −N. So
+  [M][N] F(M,N) is even in each variable and vanishes at M = 0 and at N = 0, in either order of
+  summation.
+
+Lean (`QOU/LiftingDescent/HabiroTransientVanish.lean`, ring-first, no sorry):
+`geometric_regular_pair` (w_m + w_{−m} = −1), `even_regular_sum` (2·reg Σ f = −f(0)) and
+`even_regular_sum_eq_zero`. Every Habiro term of J_A and of J_{A⊗A} therefore regularises to 0,
+so J_{Ω¹} = J_{A⊗A} − J_A regularises to 0 on every knot. In the Habiro evaluation, the literal
+display of conj:descended-level-zero (all transients traceless) holds for every knotted word.
+The evenness and channel-oddness steps are in prose; the Lean carries the regularisation
+identity. Restating the conjecture needs the owner's card.
