@@ -143,8 +143,7 @@
       "id": "decision-log",
       "path": "decisions/",
       "graphTypologies": [
-        "todo-items",
-        "decision-log"
+        "todo-items"
       ],
       "description": "The decision log: one decision-record/1.0.0 file per decision (records/DR-0042.json), open and closed items in one list, and the viewer index.html over index.json. A decision record is a todo kind, so anything that reads todos reads these. Contract and process: cat-harness skill decision-log, Process_DecisionLog.",
       "coverage": {
