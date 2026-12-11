@@ -1,7 +1,7 @@
 # Results: N = Z Wigner-cusp shape test (run 2026-12-11)
 
 Preregistration `PREREGISTRATION.md` (commit `af8c9b158c23`, before any code). Probe
-`wigner_cusp_shape_test.py`, witness `wigner-cusp-shape-test.witness.json` (stamped at `093fa84cdcc8`).
+`wigner_cusp_shape_test.py`, witness `wigner-cusp-shape-test.witness.json` (stamped at `c20ea11a24e`).
 `selected = "none"`; no coefficient was fitted.
 
 **Arithmetic (amended after the first run, same rule and same verdict).** The first run worked in
