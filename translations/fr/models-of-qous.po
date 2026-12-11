@@ -1,15 +1,11 @@
+#
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
 "Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
-
-#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
-msgctxt "title"
-msgid "Models of QOUs"
-msgstr "Modèles de QOU"
 
 #: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
 msgctxt "title"
@@ -41,22 +37,1092 @@ msgctxt "title"
 msgid "Categorical-differential bridge"
 msgstr "Pont catégorique–différentiel"
 
-#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
-msgctxt "title"
-msgid "Non-Archimedean models"
-msgstr "Modèles non archimédiens"
+#: folio/quantum-observable-universe/models-of-qous/webster-inner-product.md:13
+msgid ":refterm[Aether]{#aether} contraction. The natural contraction $\\langle L_\\varTheta, F_A^+ \\rangle$ appearing in the :refterm[aether parameter]{#aether-parameter} is exactly the inner product $\\langle \\cdot, \\cdot \\rangle_\\varTheta$ extended to bundle-valued $2$-forms."
+msgstr "Contraction de l':refterm[éther]{#aether}. La contraction naturelle $\\langle L_\\varTheta, F_A^+ \\rangle$ qui apparaît dans le :refterm[paramètre d'éther]{#aether-parameter} est exactement le produit scalaire $\\langle \\cdot, \\cdot \\rangle_\\varTheta$ étendu aux $2$-formes à valeurs dans un fibré."
 
-#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
-msgctxt "title"
-msgid "Lifting via Formal Groups and Witt Vectors"
-msgstr "Relèvement par les groupes formels et les vecteurs de Witt"
+#: folio/quantum-observable-universe/models-of-qous/step-geometric.md:1
+msgid ":refterm[Bring's surface]{#brings-surface} — the canonical geometric object. The geometric step realises the mass of every knot on one fixed surface. The canonical geometric realisation is Bring's surface $\\Sigma_4$. This is the genus-4 smooth projective curve with Euler characteristic $\\chi = -6$ and automorphism group $\\mathrm{Aut}(\\Sigma_4) \\cong S_5$. It is the vanishing locus on $\\mathbb{P}^4$ of the first three power sums:"
+msgstr ":refterm[Surface de Bring]{#brings-surface} — l'objet géométrique canonique. L'étape géométrique réalise la masse de chaque nœud sur une seule surface fixée. La réalisation géométrique canonique est la surface de Bring $\\Sigma_4$. C'est la courbe projective lisse de genre 4, de caractéristique d'Euler $\\chi = -6$ et de groupe d'automorphismes $\\mathrm{Aut}(\\Sigma_4) \\cong S_5$. C'est le lieu d'annulation dans $\\mathbb{P}^4$ des trois premières sommes de puissances :"
 
-#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
-msgctxt "title"
-msgid "Finite fields and Jones polynomials"
-msgstr "Corps finis et polynômes de Jones"
+#: folio/quantum-observable-universe/models-of-qous/step-geometric.md:11
+msgid "$\\Sigma_4$ has genus $g = 4$ and Euler characteristic $\\chi(\\Sigma_4) = 2 - 2g = -6$."
+msgstr "$\\Sigma_4$ est de genre $g = 4$ et de caractéristique d'Euler $\\chi(\\Sigma_4) = 2 - 2g = -6$."
 
-#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+#: folio/quantum-observable-universe/models-of-qous/step-geometric.md:13
+msgid "$\\Sigma_4$ is the canonical archimedean model. The :refterm[aether parameter]{#aether-parameter} $q_0$ is fixed by its $\\chi = -6$ structure. The Reeb derivation produces a $q$-hyperbolic structure on $\\Sigma_4$ with five $S_5$-equivalent fibres."
+msgstr "$\\Sigma_4$ est le modèle archimédien canonique. Le :refterm[paramètre d'éther]{#aether-parameter} $q_0$ est fixé par sa structure $\\chi = -6$. La dérivation de Reeb produit une structure $q$-hyperbolique sur $\\Sigma_4$, avec cinq fibres $S_5$-équivalentes."
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-action-vs-chern-simons.md:16
+msgid "$3$-manifold $M$"
+msgstr "Variété de dimension $3$ $M$"
+
+#: folio/quantum-observable-universe/models-of-qous/unit-circle-photonic-sector.md:9
+msgid "A crossing on $|q| = 1$ generates phase, not energy. The circle direction of $\\mathbb{G}_m$ carries interference and transport—the electrodynamic, photonic sector. Real, positive crossing energy requires leaving the circle ($q \\in \\mathbb{R}$, $q > 1$). The two real points $\\mu_2 = \\{1, -1\\}$, where the circle meets the real axis, are doubly degenerate. There, both the phase resolution and the mass scale vanish at once."
+msgstr "Un croisement sur $|q| = 1$ engendre de la phase, non de l'énergie. La direction circulaire de $\\mathbb{G}_m$ porte l'interférence et le transport — le secteur électrodynamique, photonique. Une énergie de croisement réelle et positive exige de quitter le cercle ($q \\in \\mathbb{R}$, $q > 1$). Les deux points réels $\\mu_2 = \\{1, -1\\}$, où le cercle rencontre l'axe réel, sont doublement dégénérés. En ces points, la résolution de phase et l'échelle de masse s'annulent simultanément."
+
+#: folio/quantum-observable-universe/models-of-qous/main-commutative-diagram.md:4
+msgid "a section of $\\mathcal{S}_{\\mathrm{lin}}$ transported along $A$ satisfies $J\\hbar_q\\iota_{\\xi_q}D_A\\psi = \\hat{H}_q\\psi$, as in the <a0>Schrödinger equation from the jet coaction</a0>."
+msgstr "une section de $\\mathcal{S}_{\\mathrm{lin}}$ transportée le long de $A$ vérifie $J\\hbar_q\\iota_{\\xi_q}D_A\\psi = \\hat{H}_q\\psi$, comme dans l'<a0>équation de Schrödinger issue de la coaction des jets</a0>."
+
+#: folio/quantum-observable-universe/models-of-qous/symmetric-point-resolution-loss.md:5
+msgid "Accidental degeneracy. At $n = 6$, the weight tower has six distinct levels for $q \\neq 1$ but five at $q = 1$. The conjugate pair $\\{(5,1), (2,1^4)\\}$ and the pair $\\{(3,3), (2,2,2)\\}$ land on the common classical value $25/720$. The deformation resolves an accidental coincidence of the symmetric group ($d_{(5,1)} = d_{(3,3)} = 5$) that the classical point cannot see. The splitting reopens at second order,"
+msgstr "Dégénérescence accidentelle. En $n = 6$, la tour des poids comporte six niveaux distincts pour $q \\neq 1$, mais cinq en $q = 1$. La paire conjuguée $\\{(5,1), (2,1^4)\\}$ et la paire $\\{(3,3), (2,2,2)\\}$ aboutissent à la valeur classique commune $25/720$. La déformation lève une coïncidence accidentelle du groupe symétrique ($d_{(5,1)} = d_{(3,3)} = 5$) que le point classique ne peut pas voir. La séparation réapparaît au second ordre,"
+
+#: folio/quantum-observable-universe/models-of-qous/webster-inner-product.md:12
+msgid "Adjoint definition. The $q$-codifferential $\\delta_q$ is uniquely characterised by $\\langle d_q\\alpha, \\beta \\rangle_\\varTheta = \\langle \\alpha, \\delta_q\\beta \\rangle_\\varTheta$."
+msgstr "Définition par adjonction. La $q$-codifférentielle $\\delta_q$ est caractérisée de manière unique par $\\langle d_q\\alpha, \\beta \\rangle_\\varTheta = \\langle \\alpha, \\delta_q\\beta \\rangle_\\varTheta$."
+
+#: folio/quantum-observable-universe/models-of-qous/framing-arc-intro.md:4
+msgid "Algebraic stage. The representation of the $n$-strand :refterm[braid group]{#braid-group} $B_n$ on $A^{\\otimes n}$, its factorization through the Iwahori–Hecke quotient $H_n(q)$ generated by $(\\sigma_i - q)(\\sigma_i + q^{-1}) = 0$, and its closure under the Jones–Markov trace $\\mathrm{tr}_M$."
+msgstr "Étape algébrique. La représentation du :refterm[groupe de tresses]{#braid-group} à $n$ brins $B_n$ sur $A^{\\otimes n}$, sa factorisation par le quotient d'Iwahori–Hecke $H_n(q)$ engendré par $(\\sigma_i - q)(\\sigma_i + q^{-1}) = 0$, et sa clôture sous la trace de Jones–Markov $\\mathrm{tr}_M$."
+
+#: folio/quantum-observable-universe/models-of-qous/step-algebraic.md:1
+msgid "Algebraic step. To turn the :refterm[categorical action]{#categorical-action} into a computable knot invariant, the construction passes from braids to a trace-carrying quotient. The :refterm[braid group]{#braid-group} $B_n$ acts on $A^{\\otimes n}$. The quotient by the Hecke relation $(\\sigma_i - q)(\\sigma_i + q^{-1}) = 0$ is the Iwahori–Hecke algebra $H_n(q)$. This algebra controls the combinatorics of the categorical action. The Markov trace $\\mathrm{tr}_M$ packages braid words into a class function. Evaluation on $\\beta_K$ yields the Jones polynomial $J_K(q) = \\mathrm{tr}_M(\\rho(\\beta_K))$. This step develops braids, knot groups, the Hecke algebra, and the Skein-relation translation."
+msgstr "Étape algébrique. Pour transformer l':refterm[action catégorique]{#categorical-action} en un invariant de nœuds calculable, la construction passe des tresses à un quotient porteur d'une trace. Le :refterm[groupe de tresses]{#braid-group} $B_n$ agit sur $A^{\\otimes n}$. Le quotient par la relation de Hecke $(\\sigma_i - q)(\\sigma_i + q^{-1}) = 0$ est l'algèbre d'Iwahori–Hecke $H_n(q)$. Cette algèbre contrôle la combinatoire de l'action catégorique. La trace de Markov $\\mathrm{tr}_M$ regroupe les mots de tresses en une fonction centrale. L'évaluation sur $\\beta_K$ donne le polynôme de Jones $J_K(q) = \\mathrm{tr}_M(\\rho(\\beta_K))$. Cette étape développe les tresses, les groupes de nœuds, l'algèbre de Hecke et la traduction par la relation d'écheveau."
+
+#: folio/quantum-observable-universe/models-of-qous/c-substrate-via-levi.md:12
+msgid "All downstream quantities ($\\hbar_q$, commutators, Yang–Mills action) are algebraic in $q$. Replacing $1 + x$ with $\\exp(x)$ does not change the structural theory. The algebraic formula $1+x$ is used because it remains well-defined over an arbitrary base ring $R$. Non-archimedean analogues appear in subsequent chapters."
+msgstr "Toutes les quantités en aval ($\\hbar_q$, commutateurs, action de Yang–Mills) sont algébriques en $q$. Remplacer $1 + x$ par $\\exp(x)$ ne modifie pas la théorie structurelle. La formule algébrique $1+x$ est utilisée parce qu'elle reste bien définie sur un anneau de base arbitraire $R$. Des analogues non archimédiens apparaissent dans les chapitres suivants."
+
+#: folio/quantum-observable-universe/models-of-qous/step-archimedean.md:5
+msgid "Alternatives to the archimedean specialisation include $p$-adic ($R \\to \\mathbb{Q}_p$) and characteristic-$p$ ($R \\to \\mathbb{F}_p[T]$) :refterm[aether]{#aether} completions. These are non-archimedean and do not produce dimensional masses."
+msgstr "Parmi les alternatives à la spécialisation archimédienne figurent les complétions $p$-adiques ($R \\to \\mathbb{Q}_p$) et de caractéristique $p$ ($R \\to \\mathbb{F}_p[T]$) de l':refterm[éther]{#aether}. Elles sont non archimédiennes et ne produisent pas de masses dimensionnées."
+
+#: folio/quantum-observable-universe/models-of-qous/irreducible-connection.md:1
+msgid "An :refterm[instanton]{#categorical-instanton} in the archimedean regime cannot reduce to an abelian $\\mathrm{U}(1)$ sub-bundle. Its gauge orbit must remain free. This geometric fact specialises the categorical irreducibility axiom: every instanton connection $A$ on $P$ is irreducible."
+msgstr "Un :refterm[instanton]{#categorical-instanton} dans le régime archimédien ne peut pas se réduire à un sous-fibré abélien $\\mathrm{U}(1)$. Son orbite de jauge doit rester libre. Ce fait géométrique spécialise l'axiome catégorique d'irréductibilité : toute connexion instanton $A$ sur $P$ est irréductible."
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-action-vs-chern-simons.md:12
+msgid "and the :refterm[categorical action]{#categorical-action} $\\mathfrak{S} = \\mathrm{tr}(\\Phi)$ share a common skeleton. Both are scalar functionals built by tracing an internal morphism. (Here $A_{\\mathrm{cl}}$ is a $\\mathfrak{g}$-valued connection $1$-form on a $3$-manifold $M$, distinct from the QOU observable object $A \\in \\mathbf{C}$.) They diverge in their encoding of integration and trace:"
+msgstr "et l':refterm[action catégorique]{#categorical-action} $\\mathfrak{S} = \\mathrm{tr}(\\Phi)$ partagent un squelette commun. Ce sont toutes deux des fonctionnelles scalaires construites en prenant la trace d'un morphisme interne. (Ici, $A_{\\mathrm{cl}}$ est une $1$-forme de connexion à valeurs dans $\\mathfrak{g}$ sur une variété de dimension $3$ $M$, distincte de l'objet observable des QOU $A \\in \\mathbf{C}$.) Elles divergent dans leur codage de l'intégration et de la trace :"
+
+#: folio/quantum-observable-universe/models-of-qous/symmetric-point-channel-collapse-remark.md:1
+msgid "Any family of operator assignments drawn from $\\{\\sigma,\\ \\sigma^{-1},\\ (\\sigma + \\sigma^{-1})/2\\}$ collapses to a single operator under the specialisation $q = 1$ of the Hecke relation $(\\sigma - q)(\\sigma + q^{-1}) = 0$, which at $q = 1$ reads $\\sigma^2 = 1$."
+msgstr "Toute famille d'affectations d'opérateurs prises dans $\\{\\sigma,\\ \\sigma^{-1},\\ (\\sigma + \\sigma^{-1})/2\\}$ s'effondre en un seul opérateur sous la spécialisation $q = 1$ de la relation de Hecke $(\\sigma - q)(\\sigma + q^{-1}) = 0$, qui s'écrit $\\sigma^2 = 1$ en $q = 1$."
+
+#: folio/quantum-observable-universe/models-of-qous/non-archimedean-models-intro.md:1
+msgid "Archimedean models realise the :refterm[aether parameter]{#aether-parameter} $q$ as a smoothly varying real or complex number, so they see the :refterm[aether]{#aether} only through its differential-geometric shadow. This picture does not record the arithmetic of the $q$-commutation data itself—its integral form and its behaviour in positive characteristic. Recovering that structure requires completions carrying a non-archimedean valuation, in which $q$ is $p$-adic rather than continuous."
+msgstr "Les modèles archimédiens réalisent le :refterm[paramètre d'éther]{#aether-parameter} $q$ comme un nombre réel ou complexe variant de façon lisse ; ils ne voient donc l':refterm[éther]{#aether} qu'à travers son ombre différentio-géométrique. Ce tableau n'enregistre pas l'arithmétique des données de $q$-commutation elles-mêmes — leur forme entière et leur comportement en caractéristique positive. Retrouver cette structure exige des complétions munies d'une valuation non archimédienne, dans lesquelles $q$ est $p$-adique plutôt que continu."
+
+#: folio/quantum-observable-universe/models-of-qous/physical-units-gap-linear.md:13
+msgid "Archimedean specialisation. What follows treats $q$ as a real physical scale near $q = 1$. Generic categorical identities drawn upon remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here."
+msgstr "Spécialisation archimédienne. Ce qui suit traite $q$ comme une échelle physique réelle proche de $q = 1$. Les identités catégoriques génériques auxquelles on fait appel restent valables sur un anneau de coefficients abstrait ; seule leur réalisation archimédienne est spécialisée ici."
+
+#: folio/quantum-observable-universe/models-of-qous/framing-arc-intro.md:6
+msgid "Archimedean stage. The ring extension $R \\to R[i] \\to R[i][q, q^{-1}]$ evaluated at the aether parameter $q_0$, pairing the algebraic trace with hyperbolic period integrals via the non-abelian Stokes :refterm[mass identity]{#mass-identity}."
+msgstr "Étape archimédienne. L'extension d'anneaux $R \\to R[i] \\to R[i][q, q^{-1}]$ évaluée au paramètre d'éther $q_0$, qui accouple la trace algébrique avec des intégrales de périodes hyperboliques via l':refterm[identité de masse]{#mass-identity} de Stokes non abélienne."
+
+#: folio/quantum-observable-universe/models-of-qous/step-archimedean.md:1
+msgid "Archimedean step. Specialisation at the observed :refterm[aether parameter]{#aether-parameter} $q_0$ produces archimedean (real-valued, dimensional) quantities and yields a dimensional mass. The machinery is a chain of extensions of the generic categorical content. Stated over a commutative ring $R$, it specialises through $R \\to R[i] \\to R[i][q, q^{-1}]$. The parameter $q$ is uniquely extracted as a categorical invariant (<a0>uniqueness of the aether parameter</a0>); its value $q_0$ at the location and energy scale of observation is observed, not derived from Bring topology."
+msgstr "Étape archimédienne. La spécialisation au :refterm[paramètre d'éther]{#aether-parameter} observé $q_0$ produit des quantités archimédiennes (à valeurs réelles, dimensionnées) et donne une masse dimensionnée. La machinerie est une chaîne d'extensions du contenu catégorique générique. Énoncée sur un anneau commutatif $R$, elle se spécialise via $R \\to R[i] \\to R[i][q, q^{-1}]$. Le paramètre $q$ est extrait de manière unique comme invariant catégorique (<a0>unicité du paramètre d'éther</a0>) ; sa valeur $q_0$ au lieu et à l'échelle d'énergie de l'observation est observée, et non dérivée de la topologie de Bring."
+
+#: folio/quantum-observable-universe/models-of-qous/cosmological-limits.md:13
+msgid "As $q \\to \\infty$, the :refterm[Frobenius pairing]{#frobenius-pairing} $\\langle f, g \\rangle = \\int_A(\\mu(f \\otimes g))$ loses non-degeneracy. Axiom (1) of the definition of a quantum observable universe fails. The universe ceases to be observable."
+msgstr "Lorsque $q \\to \\infty$, l':refterm[accouplement de Frobenius]{#frobenius-pairing} $\\langle f, g \\rangle = \\int_A(\\mu(f \\otimes g))$ perd sa non-dégénérescence. L'axiome (1) de la définition d'un univers observable quantique est en défaut. L'univers cesse d'être observable."
+
+#: folio/quantum-observable-universe/models-of-qous/cosmological-limits.md:15
+msgid "As $q \\to 1$, the $q$-Hodge star $\\star_q$ reduces to the classical Hodge star $\\star_1$. The :refterm[quantum gauge group]{#quantum-gauge-group} $\\mathrm{SU}_q(2)$ collapses to the classical Lie group $\\mathrm{SU}(2)$. The deformation vanishes, and the :refterm[aether parameter]{#aether-parameter} carries no information."
+msgstr "Lorsque $q \\to 1$, l'étoile de Hodge $q$-déformée $\\star_q$ se réduit à l'étoile de Hodge classique $\\star_1$. Le :refterm[groupe de jauge quantique]{#quantum-gauge-group} $\\mathrm{SU}_q(2)$ s'effondre sur le groupe de Lie classique $\\mathrm{SU}(2)$. La déformation s'annule, et le :refterm[paramètre d'éther]{#aether-parameter} ne porte aucune information."
+
+#: folio/quantum-observable-universe/models-of-qous/archimedean-models-intro.md:5
+msgid "Asymptotically locally Euclidean (ALE) spaces: resolution of a Kleinian quotient $\\mathbb{C}^2/\\Gamma$ yields an ADE orbifold whose tautological bundles realize the McKay correspondence."
+msgstr "Espaces asymptotiquement localement euclidiens (ALE) : la résolution d'un quotient kleinien $\\mathbb{C}^2/\\Gamma$ donne un orbifold ADE dont les fibrés tautologiques réalisent la correspondance de McKay."
+
+#: folio/quantum-observable-universe/models-of-qous/symmetric-point-channel-collapse-proof.md:9
+msgid "At $q \\neq 1$ the eigenvalues of a Hecke generator are $\\{q, -q^{-1}\\}$, which are distinct and separate $\\sigma$ from $\\sigma^{-1}$; at $q = 1$ they degenerate to $\\mu_2 = \\{1, -1\\}$ — the same $2$-torsion locus on which the <a0>crossing-energy gap functional</a0> vanishes.  The proposition is the algebraic core of every channel degeneration recorded in this section: whatever physical data is carried by the choice among $\\sigma$, $\\sigma^{-1}$, and their average is invisible at the symmetric point and is restored only at positive order in $h = q - 1$. $\\square$"
+msgstr "En $q \\neq 1$, les valeurs propres d'un générateur de Hecke sont $\\{q, -q^{-1}\\}$, qui sont distinctes et séparent $\\sigma$ de $\\sigma^{-1}$ ; en $q = 1$, elles dégénèrent en $\\mu_2 = \\{1, -1\\}$ — le même lieu de $2$-torsion sur lequel s'annule la <a0>fonctionnelle d'écart d'énergie de croisement</a0>. La proposition constitue le noyau algébrique de chaque dégénérescence de canal consignée dans cette section : toute donnée physique portée par le choix entre $\\sigma$, $\\sigma^{-1}$ et leur moyenne est invisible au point symétrique et n'est restaurée qu'à un ordre positif en $h = q - 1$. $\\square$"
+
+#: folio/quantum-observable-universe/models-of-qous/cosmological-limits.md:11
+msgid "At both limits, the quantum observable universe structure degenerates:"
+msgstr "Aux deux limites, la structure d'univers observable quantique dégénère :"
+
+#: folio/quantum-observable-universe/models-of-qous/unit-circle-photonic-sector.md:13
+msgid "At the fibre level, the deformation parameter remains a formal, possibly complex variable. The archimedean evaluation selects a real $q_0 > 1$ and thereby a massive sector. Massless (photonic) content belongs on $|q| = 1$. Any chiral or massive content requires $|q| \\neq 1$."
+msgstr "Au niveau de la fibre, le paramètre de déformation reste une variable formelle, éventuellement complexe. L'évaluation archimédienne sélectionne un $q_0 > 1$ réel et, par là, un secteur massif. Le contenu sans masse (photonique) se situe sur $|q| = 1$. Tout contenu chiral ou massif exige $|q| \\neq 1$."
+
+#: folio/quantum-observable-universe/models-of-qous/crossing-energy-gap.md:10
+msgid "At the symmetric point $q = 1$, $\\Delta_1 = 0$, and across $\\mathbb{R}^\\times$ the factor $q^2 - 1$ vanishes precisely on the $2$-torsion subgroup $\\mu_2 = \\{1, -1\\}$."
+msgstr "Au point symétrique $q = 1$, $\\Delta_1 = 0$, et sur $\\mathbb{R}^\\times$, le facteur $q^2 - 1$ s'annule précisément sur le sous-groupe de $2$-torsion $\\mu_2 = \\{1, -1\\}$."
+
+#: folio/quantum-observable-universe/models-of-qous/symmetric-point-channel-collapse-proof.md:1
+msgid "At the symmetric point the two Hecke channels $\\sigma$ and $\\sigma^{-1}$ become indistinguishable — their eigenvalues merge — so their symmetric average carries no more information than a single generator."
+msgstr "Au point symétrique, les deux canaux de Hecke $\\sigma$ et $\\sigma^{-1}$ deviennent indiscernables — leurs valeurs propres fusionnent —, de sorte que leur moyenne symétrique ne porte pas plus d'information qu'un seul générateur."
+
+#: folio/quantum-observable-universe/models-of-qous/cosmological-limits.md:8
+msgid "Away from $p_0$ ($q(p) \\to 1$, $\\hbar_q \\to 0$): The commutator $[\\hat{X}, \\hat{P}]_q$ vanishes. The Hopf algebra becomes cocommutative ($\\sigma \\circ \\Delta = \\Delta$). Observations commute, $q$-deformed operators reduce to their classical limits, and the transport equation reduces to classical parallel transport ($\\nabla\\psi = 0$). This is the \"heat death\" regime: a fully classical, frozen universe."
+msgstr "Loin de $p_0$ ($q(p) \\to 1$, $\\hbar_q \\to 0$) : le commutateur $[\\hat{X}, \\hat{P}]_q$ s'annule. L'algèbre de Hopf devient cocommutative ($\\sigma \\circ \\Delta = \\Delta$). Les observations commutent, les opérateurs $q$-déformés se réduisent à leurs limites classiques, et l'équation de transport se réduit au transport parallèle classique ($\\nabla\\psi = 0$). C'est le régime de la « mort thermique » : un univers entièrement classique et figé."
+
+#: folio/quantum-observable-universe/models-of-qous/crossing-energy-gap-intro.md:1
+msgid "Away from the symmetric point $q = 1$, the elementary crossing weight $\\mathfrak{E}_\\times(q) = \\tfrac{1}{2}(q - q^{-1})$ and the square $(q - 1)^2$ combine into a strictly positive rational functional on $(1, \\infty)$ that vanishes on the $2$-torsion locus $\\mu_2 = \\{1, -1\\}$. Paired with the variation of the $q$-weighted curvature--Levi functional with respect to the Levi form on a CR manifold, this records the algebraic positivity and geometric back-reaction properties of the model prior to the symmetric-point degeneration."
+msgstr "Loin du point symétrique $q = 1$, le poids de croisement élémentaire $\\mathfrak{E}_\\times(q) = \\tfrac{1}{2}(q - q^{-1})$ et le carré $(q - 1)^2$ se combinent en une fonctionnelle rationnelle strictement positive sur $(1, \\infty)$ qui s'annule sur le lieu de $2$-torsion $\\mu_2 = \\{1, -1\\}$. Associé à la variation de la fonctionnelle courbure--Levi pondérée en $q$ par rapport à la forme de Levi sur une variété CR, ceci consigne les propriétés de positivité algébrique et de rétroaction géométrique du modèle avant la dégénérescence au point symétrique."
+
+#: folio/quantum-observable-universe/models-of-qous/calabi-yau.md:5
+msgid "Because $X$ is hyper-Kähler, the Kähler potential induces a contact form $\\varTheta$ on $M$ \\cite{boyer-galicki1999}. The Reeb vector field $\\xi$ is the restriction of the Hamiltonian vector field of the Kähler potential. The hyper-Kähler triple $(\\omega_I, \\omega_J, \\omega_K)$ restricts to forms on $M$, inducing the :refterm[weight decomposition]{#weight-decomposition}."
+msgstr "Comme $X$ est hyperkählérienne, le potentiel de Kähler induit une forme de contact $\\varTheta$ sur $M$ \\cite{boyer-galicki1999}. Le champ de vecteurs de Reeb $\\xi$ est la restriction du champ de vecteurs hamiltonien du potentiel de Kähler. Le triplet hyperkählérien $(\\omega_I, \\omega_J, \\omega_K)$ se restreint en des formes sur $M$, ce qui induit la :refterm[décomposition en poids]{#weight-decomposition}."
+
+#: folio/quantum-observable-universe/models-of-qous/skew-poisson-integration-proof.md:3
+msgid "Bialgebra structure. Theorem 1.9 shows that $U \\cong \\bigotimes_i A_i$ as $k$-modules for a fixed ordering of the index set. Its proof exhibits a Gröbner basis of the defining ideal, made of the relations $f_{i,j}$ of the $A_i$ and the elements $g_{a,b} = ab - ba - \\tilde\\pi(a, b)$; this step uses only that $\\pi$ is strongly filtered. Proposition 1.13 then uses strong multiplicativity to show that $\\Delta$ vanishes on the $g_{a,b}$, so the comultiplication descends to an algebra map $U \\to U \\otimes U$."
+msgstr "Structure de bigèbre. Le théorème 1.9 montre que $U \\cong \\bigotimes_i A_i$ en tant que $k$-modules pour un ordre fixé de l'ensemble d'indices. Sa démonstration exhibe une base de Gröbner de l'idéal de définition, formée des relations $f_{i,j}$ des $A_i$ et des éléments $g_{a,b} = ab - ba - \\tilde\\pi(a, b)$ ; cette étape n'utilise que le fait que $\\pi$ est fortement filtrée. La proposition 1.13 utilise ensuite la forte multiplicativité pour montrer que $\\Delta$ s'annule sur les $g_{a,b}$, de sorte que la comultiplication descend en un morphisme d'algèbres $U \\to U \\otimes U$."
+
+#: folio/quantum-observable-universe/models-of-qous/skew-poisson-integration-proof.md:6
+msgid "Both parts hold for one-dimensional $H_i$ over any commutative ring, under the additional hypothesis that the counit of $T$ kills $\\pi$. Part 1 follows the Gröbner–Shirshov route: the ordered monomials form a basis of $U$, the normal monomials are the words whose blocks strictly increase, and these are in bijection with multi-indices $J$; the coproduct and counit of the splay descend to $U$. Part 2 builds a formal group law $G$ from the basis by Cartier reconstruction, with the product of $U$ equal to the convolution of $G$. Whether $\\{H_i, G\\}$ forms a geometric formal group is left open."
+msgstr "Les deux parties valent pour des $H_i$ unidimensionnels sur tout anneau commutatif, sous l'hypothèse supplémentaire que la counité de $T$ annule $\\pi$. La partie 1 suit la voie de Gröbner–Shirshov : les monômes ordonnés forment une base de $U$, les monômes normaux sont les mots dont les blocs sont strictement croissants, et ceux-ci sont en bijection avec les multi-indices $J$ ; le coproduit et la counité de l'évasement descendent à $U$. La partie 2 construit une loi de groupe formel $G$ à partir de la base par reconstruction de Cartier, le produit de $U$ étant égal à la convolution de $G$. La question de savoir si $\\{H_i, G\\}$ forme un groupe formel géométrique reste ouverte."
+
+#: folio/quantum-observable-universe/models-of-qous/archimedean-models-intro.md:4
+msgid "Calabi–Yau hypersurfaces: a real hypersurface in a K3 surface inherits a strictly pseudoconvex CR structure whose contact data recovers classical :refterm[instanton]{#categorical-instanton} moduli."
+msgstr "Hypersurfaces de Calabi–Yau : une hypersurface réelle d'une surface K3 hérite d'une structure CR strictement pseudoconvexe dont les données de contact redonnent les espaces de modules classiques d':refterm[instantons]{#categorical-instanton}."
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-action-vs-chern-simons.md:14
+msgid "Categorical"
+msgstr "Catégorique"
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-action-vs-chern-simons.md:18
+msgid "categorical (rigid) trace on $A$"
+msgstr "trace catégorique (rigide) sur $A$"
+
+#: folio/quantum-observable-universe/models-of-qous/symmetric-point-resolution-loss.md:21
+msgid "categorical gap bound $\\tfrac{1}{2}(q - q^{-1})(q-1)^2$"
+msgstr "borne catégorique de l'écart $\\tfrac{1}{2}(q - q^{-1})(q-1)^2$"
+
+#: folio/quantum-observable-universe/models-of-qous/framing-arc-intro.md:3
+msgid "Categorical stage. A rigid braided monoidal category $(\\mathbf{C}, A, \\tau)$ equipped with a Frobenius–Hopf object $A$, a fibre functor $\\tau$, and an internal Reeb derivation $\\xi$ deformed by the :refterm[aether parameter]{#aether-parameter} $q$."
+msgstr "Étape catégorique. Une catégorie monoïdale tressée rigide $(\\mathbf{C}, A, \\tau)$ munie d'un objet de Frobenius–Hopf $A$, d'un foncteur fibre $\\tau$ et d'une dérivation de Reeb interne $\\xi$ déformée par le :refterm[paramètre d'éther]{#aether-parameter} $q$."
+
+#: folio/quantum-observable-universe/models-of-qous/step-categorical.md:1
+msgid "Categorical step. The :refterm[aether parameter]{#aether-parameter} $q$ requires a structure to deform. At $q = 1$, the classical symmetric tensor category appears. For $q \\neq 1$, the action resolves into a braided one. The :refterm[aether]{#aether} is a rigid :refterm[braided monoidal category]{#braided-monoidal-category} $(\\mathbf{C}, A, \\tau)$ equipped with a Frobenius–Hopf object $A$ and a fibre functor $\\tau$. The parameter $q$ records the deformation of this :refterm[categorical action]{#categorical-action}. The Reeb derivation $\\delta_q$ promotes $q$ to a connection on the categorical bundle; its curvature is the Yekutieli MI tower. The axioms are developed, and the Reeb derivation derived, in subsequent chapters. Descent, jets, and the Gröbner–Shirshov filtration are developed to provide the categorical infrastructure."
+msgstr "Étape catégorique. Le :refterm[paramètre d'éther]{#aether-parameter} $q$ requiert une structure à déformer. En $q = 1$ apparaît la catégorie tensorielle symétrique classique. Pour $q \\neq 1$, l'action se résout en une action tressée. L':refterm[éther]{#aether} est une :refterm[catégorie monoïdale tressée]{#braided-monoidal-category} rigide $(\\mathbf{C}, A, \\tau)$ munie d'un objet de Frobenius–Hopf $A$ et d'un foncteur fibre $\\tau$. Le paramètre $q$ consigne la déformation de cette :refterm[action catégorique]{#categorical-action}. La dérivation de Reeb $\\delta_q$ promeut $q$ en une connexion sur le fibré catégorique ; sa courbure est la tour MI de Yekutieli. Les axiomes sont développés, et la dérivation de Reeb dérivée, dans les chapitres suivants. La descente, les jets et la filtration de Gröbner–Shirshov sont développés afin de fournir l'infrastructure catégorique."
+
+#: folio/quantum-observable-universe/models-of-qous/symmetric-point-resolution-loss.md:3
+msgid "Channel identity. By channel collapse, the three inter-nucleon assignments $\\sigma$, $\\sigma^{-1}$, $(\\sigma + \\sigma^{-1})/2$ coincide at $q = 1$. The distinctions carrying chirality and pairing data are invisible at the symmetric point."
+msgstr "Identité des canaux. Par effondrement des canaux, les trois affectations entre nucléons $\\sigma$, $\\sigma^{-1}$, $(\\sigma + \\sigma^{-1})/2$ coïncident en $q = 1$. Les distinctions qui portent les données de chiralité et d'appariement sont invisibles au point symétrique."
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-action-vs-chern-simons.md:14
+msgid "Chern–Simons"
+msgstr "Chern–Simons"
+
+#: folio/quantum-observable-universe/models-of-qous/calabi-yau.md:1
+msgid "Classical hyper-Kähler geometry provides a natural setting for quantum observable universes."
+msgstr "La géométrie hyperkählérienne classique fournit un cadre naturel pour les univers observables quantiques."
+
+#: folio/quantum-observable-universe/models-of-qous/finite-fields-intro.md:5
+msgid "Comparison with characteristic zero proceeds through reduction from $\\mathbb{Q}_p$ to $\\mathbb{F}_p$, finite-group representation theory, and Betti-number matching. The universal $R$-matrix of $U_q(\\mathfrak{sl}_2)$ at a root of unity yields the Jones polynomial $J_K(q)$ via the Markov trace. This recovers the knot-theoretic output of the archimedean models."
+msgstr "La comparaison avec la caractéristique zéro procède par réduction de $\\mathbb{Q}_p$ à $\\mathbb{F}_p$, par la théorie des représentations des groupes finis et par la mise en correspondance des nombres de Betti. La $R$-matrice universelle de $U_q(\\mathfrak{sl}_2)$ en une racine de l'unité donne le polynôme de Jones $J_K(q)$ via la trace de Markov. On retrouve ainsi le résultat de théorie des nœuds des modèles archimédiens."
+
+#: folio/quantum-observable-universe/models-of-qous/cosmological-limits.md:1
+msgid "Conjectural interpretation. The parameter range of the :refterm[aether]{#aether} field $q$ models a cosmological trajectory for a :refterm[quantum observable universe]{#quantum-observable-universe}. The limits of $q$ represent a \"big bang\" and a \"heat death\"."
+msgstr "Interprétation conjecturale. Le domaine de variation du champ d':refterm[éther]{#aether} $q$ modélise une trajectoire cosmologique pour un :refterm[univers observable quantique]{#quantum-observable-universe}. Les limites de $q$ représentent un « big bang » et une « mort thermique »."
+
+#: folio/quantum-observable-universe/models-of-qous/cosmological-limits.md:3
+msgid "Consider $M = S^3$ equipped with the standard contact form $\\varTheta$ and the standard :refterm[instanton]{#categorical-instanton} on the Hopf bundle. As the instanton curvature concentrates near a point $p_0 \\in S^3$, the aether field $q$ partitions into two regimes:"
+msgstr "Considérons $M = S^3$ muni de la forme de contact standard $\\varTheta$ et de l':refterm[instanton]{#categorical-instanton} standard sur le fibré de Hopf. À mesure que la courbure de l'instanton se concentre près d'un point $p_0 \\in S^3$, le champ d'éther $q$ se partage en deux régimes :"
+
+#: folio/quantum-observable-universe/models-of-qous/archimedean-models-intro.md:7
+msgid "Cosmological endpoints: the limiting regimes $q \\to 1$ and $q \\to \\infty$ isolate the classical symmetric limit and the deep-quantum saturation boundary."
+msgstr "Extrémités cosmologiques : les régimes limites $q \\to 1$ et $q \\to \\infty$ isolent la limite symétrique classique et le bord de saturation quantique profonde."
+
+#: folio/quantum-observable-universe/models-of-qous/p-adic-realisation.md:6
+msgid "Crystalline cohomology (de Rham–Witt complex) plays the role of de Rham cohomology."
+msgstr "La cohomologie cristalline (complexe de de Rham–Witt) joue le rôle de la cohomologie de de Rham."
+
+#: folio/quantum-observable-universe/models-of-qous/symmetric-point-resolution-loss.md:20
+msgid "degeneracy resolution (the $n = 6$ inter-nucleon channel splitting, coefficient $5/18$)"
+msgstr "levée de dégénérescence (la séparation des canaux entre nucléons en $n = 6$, de coefficient $5/18$)"
+
+#: folio/quantum-observable-universe/models-of-qous/skew-poisson-integration-proof.md:4
+msgid "Divided-power structure. With the bialgebra structure in hand, the proof writes $\\Delta$ on ordered monomials $\\delta_x^J$ using Remark 3.2 and checks that $U$ carries the DVPS structure of a distribution algebra."
+msgstr "Structure de puissances divisées. Une fois la structure de bigèbre acquise, la démonstration écrit $\\Delta$ sur les monômes ordonnés $\\delta_x^J$ à l'aide de la remarque 3.2 et vérifie que $U$ porte la structure DVPS d'une algèbre de distributions."
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-action-vs-chern-simons.md:16
+msgid "Domain"
+msgstr "Domaine"
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-action-vs-chern-simons.md:19
+msgid "Dynamics"
+msgstr "Dynamique"
+
+#: folio/quantum-observable-universe/models-of-qous/spatial-realization-functor.md:8
+msgid "equipped with the following structures in $\\mathbf{C}$:"
+msgstr "munie des structures suivantes dans $\\mathbf{C}$ :"
+
+#: folio/quantum-observable-universe/models-of-qous/framing-arc-intro.md:1
+msgid "Every :refterm[quantum observable universe]{#quantum-observable-universe} passes through five structural stages that carry the abstract axioms of a :refterm[braided monoidal category]{#braided-monoidal-category} into numerical predictions for physical spectra. Each chapter of this monograph resides at a specific stage of this pipeline:"
+msgstr "Tout :refterm[univers observable quantique]{#quantum-observable-universe} passe par cinq étapes structurelles qui conduisent les axiomes abstraits d'une :refterm[catégorie monoïdale tressée]{#braided-monoidal-category} jusqu'à des prédictions numériques pour les spectres physiques. Chaque chapitre de cette monographie se situe à une étape précise de cette chaîne :"
+
+#: folio/quantum-observable-universe/models-of-qous/symmetric-point-resolution-loss.md:23
+msgid "Every structure survives the limit surreally—as a positive infinitesimal of definite order—while only the standard parts of the gap quantities vanish. The classical point is not an impoverished theory but an unresolved one. This is verified numerically to fifty digits."
+msgstr "Toute structure survit à la limite de manière surréelle — comme un infinitésimal positif d'ordre déterminé —, tandis que seules les parties standard des quantités d'écart s'annulent. Le point classique n'est pas une théorie appauvrie, mais une théorie non résolue. Ceci est vérifié numériquement à cinquante chiffres."
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-action-vs-chern-simons.md:19
+msgid "explicit $A_{\\mathrm{cl}} \\wedge dA_{\\mathrm{cl}} + \\tfrac{2}{3} A_{\\mathrm{cl}}^{\\wedge 3}$"
+msgstr "explicite $A_{\\mathrm{cl}} \\wedge dA_{\\mathrm{cl}} + \\tfrac{2}{3} A_{\\mathrm{cl}}^{\\wedge 3}$"
+
+#: folio/quantum-observable-universe/models-of-qous/finite-fields-intro.md:1
+msgid "Finite fields provide an independent check on the axioms. They reproduce the knot-theoretic and Frobenius structure of the archimedean models in characteristic $p$."
+msgstr "Les corps finis fournissent une vérification indépendante des axiomes. Ils reproduisent en caractéristique $p$ la structure de théorie des nœuds et la structure de Frobenius des modèles archimédiens."
+
+#: folio/quantum-observable-universe/models-of-qous/finite-field-realisation.md:3
+msgid "Fix a prime $p$ and set $k = \\mathbb{F}_p$. Let $\\mathbf{C} = \\mathrm{Rep}_{\\mathbb{F}_p}(\\mathrm{SU}_q(2))$ be the category of finite-dimensional representations of the :refterm[quantum group]{#quantum-su2} $\\mathrm{SU}_q(2)$ over $\\mathbb{F}_p$. Here $q \\in \\mathbb{F}_p^{\\times}$. More generally, let $q \\in \\overline{\\mathbb{F}}_p$ be a primitive $\\ell$-th root of unity, with $\\ell$ coprime to $p$. Then $\\mathbf{C}$ extends to a fusion category over $\\mathbb{F}_p(q)$ with finitely many simple objects."
+msgstr "Fixons un nombre premier $p$ et posons $k = \\mathbb{F}_p$. Soit $\\mathbf{C} = \\mathrm{Rep}_{\\mathbb{F}_p}(\\mathrm{SU}_q(2))$ la catégorie des représentations de dimension finie du :refterm[groupe quantique]{#quantum-su2} $\\mathrm{SU}_q(2)$ sur $\\mathbb{F}_p$. Ici, $q \\in \\mathbb{F}_p^{\\times}$. Plus généralement, soit $q \\in \\overline{\\mathbb{F}}_p$ une racine primitive $\\ell$-ième de l'unité, avec $\\ell$ premier à $p$. Alors $\\mathbf{C}$ s'étend en une catégorie de fusion sur $\\mathbb{F}_p(q)$ ayant un nombre fini d'objets simples."
+
+#: folio/quantum-observable-universe/models-of-qous/crossing-energy-gap-proof.md:1
+msgid "For $q \\neq 0$, clearing denominators gives $\\mathfrak{E}_\\times(q) = (q^2 - 1)/(2q)$. When $q > 1$, both $q^2 - 1 > 0$ and $2q > 0$, so $\\mathfrak{E}_\\times(q) > 0$, and $(q - 1)^2 > 0$, giving $\\Delta_q > 0$. Direct substitution at $q = 1$ gives $\\Delta_1 = 0$, while for $q \\in \\mathbb{R}^\\times$ the numerator $(q - 1)^3(q + 1)$ vanishes if and only if $q \\in \\{1, -1\\} = \\mu_2$. Finally, for $1 < q_1 \\le q_2$, the map $q \\mapsto q - q^{-1}$ and the map $q \\mapsto (q - 1)^2$ are both positive and non-decreasing, so their product $\\Delta_q$ satisfies $\\Delta_{q_1} \\le \\Delta_{q_2}$. $\\square$"
+msgstr "Pour $q \\neq 0$, la réduction au même dénominateur donne $\\mathfrak{E}_\\times(q) = (q^2 - 1)/(2q)$. Lorsque $q > 1$, on a à la fois $q^2 - 1 > 0$ et $2q > 0$, donc $\\mathfrak{E}_\\times(q) > 0$, et $(q - 1)^2 > 0$, ce qui donne $\\Delta_q > 0$. La substitution directe en $q = 1$ donne $\\Delta_1 = 0$, tandis que pour $q \\in \\mathbb{R}^\\times$, le numérateur $(q - 1)^3(q + 1)$ s'annule si et seulement si $q \\in \\{1, -1\\} = \\mu_2$. Enfin, pour $1 < q_1 \\le q_2$, l'application $q \\mapsto q - q^{-1}$ et l'application $q \\mapsto (q - 1)^2$ sont toutes deux positives et croissantes au sens large, de sorte que leur produit $\\Delta_q$ vérifie $\\Delta_{q_1} \\le \\Delta_{q_2}$. $\\square$"
+
+#: folio/quantum-observable-universe/models-of-qous/spatial-realization-functor.md:10
+msgid "for each point $p$, the augmentation ideal $\\mathfrak{m}_p = \\ker(p^* \\colon A \\to \\mathbf{1})$;"
+msgstr "pour chaque point $p$, l'idéal d'augmentation $\\mathfrak{m}_p = \\ker(p^* \\colon A \\to \\mathbf{1})$ ;"
+
+#: folio/quantum-observable-universe/models-of-qous/crossing-energy-gap.md:9
+msgid "For every real $q > 1$, $\\mathfrak{E}_\\times(q) > 0$ and $\\Delta_q > 0$."
+msgstr "Pour tout $q > 1$ réel, $\\mathfrak{E}_\\times(q) > 0$ et $\\Delta_q > 0$."
+
+#: folio/quantum-observable-universe/models-of-qous/crossing-energy-gap.md:1
+msgid "For real $q \\neq 0$, define the minimum crossing weight $\\mathfrak{E}_\\times(q) = \\tfrac{1}{2}(q - q^{-1})$ and the crossing-energy gap functional"
+msgstr "Pour $q \\neq 0$ réel, on définit le poids de croisement minimal $\\mathfrak{E}_\\times(q) = \\tfrac{1}{2}(q - q^{-1})$ et la fonctionnelle d'écart d'énergie de croisement"
+
+#: folio/quantum-observable-universe/models-of-qous/archimedean-models-intro.md:3
+msgid "Four explicit geometric constructions illustrate the scope of the Archimedean axioms:"
+msgstr "Quatre constructions géométriques explicites illustrent la portée des axiomes archimédiens :"
+
+#: folio/quantum-observable-universe/models-of-qous/symmetric-point-channel-collapse-proof.md:6
+msgid "From $s^2 = 1$ the element $s$ is invertible with $s^{-1} = s$.  Substituting, $(s + s^{-1})/2 = (s + s)/2 = s$."
+msgstr "De $s^2 = 1$, on déduit que l'élément $s$ est inversible, avec $s^{-1} = s$. Par substitution, $(s + s^{-1})/2 = (s + s)/2 = s$."
+
+#: folio/quantum-observable-universe/models-of-qous/framing-arc-intro.md:5
+msgid "Geometric stage. The realization of closed braids as hyperbolic link complements embedded in the genus-four Bring surface $\\Sigma_4$ ($\\chi(\\Sigma_4) = -6$, $b_1(\\Sigma_4) = 8$, $\\mathrm{Area}(\\Sigma_4) = 12\\pi$), where ideal $q$-tetrahedral volume and cohomological defect determine topological mass and three-colour charge."
+msgstr "Étape géométrique. La réalisation des tresses fermées comme complémentaires d'entrelacs hyperboliques plongés dans la surface de Bring de genre quatre $\\Sigma_4$ ($\\chi(\\Sigma_4) = -6$, $b_1(\\Sigma_4) = 8$, $\\mathrm{Area}(\\Sigma_4) = 12\\pi$), où le volume $q$-tétraédrique idéal et le défaut cohomologique déterminent la masse topologique et la charge à trois couleurs."
+
+#: folio/quantum-observable-universe/models-of-qous/step-geometric.md:16
+msgid "Geometric step. The Reeb derivation lifts a braid word $\\beta_K$ to a Reeb flow. The complement $S^3 \\setminus K$ is a $q$-hyperbolic 3-manifold. By a theorem of Yekutieli, this complement carries a tessellation by ideal $q$-tetrahedra indexed by $k = 0, 1, 2, 3$ with cell coefficients $(1, 4, 16, 64)$. The volume $\\mathrm{Vol}(K)$ of the complement is the central geometric invariant. This volume realises the topological mass of the knot. Evaluating it on $\\Sigma_4$ assigns each knot its mass. The cohomological defect of $\\Sigma_4$ supplies the three-colour charge. The surface fixes both the mass and the colour structure. This step derives the volume identity, the tangle-energy decomposition, and the mass-endomorphism statement."
+msgstr "Étape géométrique. La dérivation de Reeb relève un mot de tresse $\\beta_K$ en un flot de Reeb. Le complémentaire $S^3 \\setminus K$ est une variété de dimension 3 $q$-hyperbolique. D'après un théorème de Yekutieli, ce complémentaire porte un pavage par des $q$-tétraèdres idéaux indexés par $k = 0, 1, 2, 3$, de coefficients cellulaires $(1, 4, 16, 64)$. Le volume $\\mathrm{Vol}(K)$ du complémentaire est l'invariant géométrique central. Ce volume réalise la masse topologique du nœud. Son évaluation sur $\\Sigma_4$ attribue à chaque nœud sa masse. Le défaut cohomologique de $\\Sigma_4$ fournit la charge à trois couleurs. La surface fixe à la fois la masse et la structure de couleur. Cette étape dérive l'identité de volume, la décomposition de l'énergie des enchevêtrements et l'énoncé sur l'endomorphisme de masse."
+
+#: folio/quantum-observable-universe/models-of-qous/archimedean-encounter-intro.md:3
+msgid "Geometry and algebra independently force a unique outcome for the encounter. On the geometric side, Mostow rigidity locks the hyperbolic volume. It leaves no continuous deformations and selects a unique discrete mass eigenvalue. On the algebraic side, the Slater uniqueness condition for semidefinite programming ensures the selection problem has a single feasible interior point. These two rigidities are equivalent."
+msgstr "La géométrie et l'algèbre imposent indépendamment une issue unique à la rencontre. Du côté géométrique, la rigidité de Mostow verrouille le volume hyperbolique. Elle ne laisse aucune déformation continue et sélectionne une valeur propre de masse discrète unique. Du côté algébrique, la condition d'unicité de Slater pour la programmation semi-définie garantit que le problème de sélection possède un unique point intérieur réalisable. Ces deux rigidités sont équivalentes."
+
+#: folio/quantum-observable-universe/models-of-qous/gr-substrate-geometry.md:1
+msgid "Gravity in this model emerges as the back-reaction of the gauge fields on the CR manifold $M$. The geometry curves to accommodate the tension of the $\\mathrm{SU}(2)$ instantons. The Levi form $L_\\varTheta$ and its coupling to the gauge curvature $F_A$ replace the metric. The variational bicomplex on the infinite jet bundle organises this coupling. This bicomplex is the double complex $(\\Omega^{p,q}(J^\\infty E), d_H, d_V)$. The horizontal differential $d_H$ acts along the base $M$, while the vertical differential $d_V$ acts along the fibre."
+msgstr "Dans ce modèle, la gravitation émerge comme la rétroaction des champs de jauge sur la variété CR $M$. La géométrie se courbe pour accueillir la tension des instantons $\\mathrm{SU}(2)$. La forme de Levi $L_\\varTheta$ et son couplage à la courbure de jauge $F_A$ remplacent la métrique. Le bicomplexe variationnel sur le fibré des jets infinis organise ce couplage. Ce bicomplexe est le complexe double $(\\Omega^{p,q}(J^\\infty E), d_H, d_V)$. La différentielle horizontale $d_H$ agit le long de la base $M$, tandis que la différentielle verticale $d_V$ agit le long de la fibre."
+
+#: folio/quantum-observable-universe/models-of-qous/gr-substrate-geometry.md:12
+msgid "Here $\\mathrm{Ric}_{g_\\varTheta}$ denotes the Tanaka–Webster Ricci curvature and $T^{(q)}$ denotes a $q$-weighted stress-energy $2$-tensor on $H$. Both are coordinate-free objects. The equation is a hypothesis, not a consequence of the functional: the <a0>$q$-weighted curvature–Levi functional</a0> contains no term built from the curvature of $\\varTheta$, so its variation in $L_\\varTheta$ cannot place $\\mathrm{Ric}_{g_\\varTheta}$ on the left-hand side. The equation also carries no coupling constant (<a1>the gravitational-coupling conjecture</a1>)."
+msgstr "Ici, $\\mathrm{Ric}_{g_\\varTheta}$ désigne la courbure de Ricci de Tanaka–Webster et $T^{(q)}$ un $2$-tenseur d'énergie-impulsion pondéré en $q$ sur $H$. Ce sont tous deux des objets intrinsèques, indépendants des coordonnées. L'équation est une hypothèse, et non une conséquence de la fonctionnelle : la <a0>fonctionnelle courbure–Levi pondérée en $q$</a0> ne contient aucun terme construit à partir de la courbure de $\\varTheta$, de sorte que sa variation en $L_\\varTheta$ ne peut pas placer $\\mathrm{Ric}_{g_\\varTheta}$ dans le membre de gauche. L'équation ne comporte pas non plus de constante de couplage (<a1>la conjecture du couplage gravitationnel</a1>)."
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-archimedean-bridge-proof.md:7 folio/quantum-observable-universe/models-of-qous/categorical-archimedean-bridge-proof.md:16
+msgid "Horizontal forms. If $\\iota_\\xi\\alpha = 0$ the second term drops and the bottom arrow is $\\varTheta \\wedge \\mathcal{L}_\\xi$. Substituting into $d_q = q^{-1}d + (1 - q^{-1})\\pi_V \\circ d$ gives $\\tau(d_q) = q^{-1}d + (1 - q^{-1})\\varTheta \\wedge \\mathcal{L}_\\xi$ on $\\Omega^k_H(M)$, the <a0>archimedean $q$-exterior derivative</a0>. The restriction is needed: for $\\alpha = \\varTheta \\wedge \\beta$ with $\\beta$ horizontal, $\\mathcal{L}_\\xi\\varTheta = 0$ gives $\\mathcal{L}_\\xi\\alpha = \\varTheta \\wedge \\mathcal{L}_\\xi\\beta$ and so $\\varTheta \\wedge \\mathcal{L}_\\xi\\alpha = 0$, while $\\varTheta \\wedge \\iota_\\xi d\\alpha = \\varTheta \\wedge \\iota_\\xi(d\\varTheta \\wedge \\beta - \\varTheta \\wedge d\\beta) = -\\varTheta \\wedge d\\beta$, which is nonzero in general."
+msgstr "Formes horizontales. Si $\\iota_\\xi\\alpha = 0$, le second terme disparaît et la flèche du bas est $\\varTheta \\wedge \\mathcal{L}_\\xi$. La substitution dans $d_q = q^{-1}d + (1 - q^{-1})\\pi_V \\circ d$ donne $\\tau(d_q) = q^{-1}d + (1 - q^{-1})\\varTheta \\wedge \\mathcal{L}_\\xi$ sur $\\Omega^k_H(M)$, la <a0>$q$-dérivée extérieure archimédienne</a0>. La restriction est nécessaire : pour $\\alpha = \\varTheta \\wedge \\beta$ avec $\\beta$ horizontale, $\\mathcal{L}_\\xi\\varTheta = 0$ donne $\\mathcal{L}_\\xi\\alpha = \\varTheta \\wedge \\mathcal{L}_\\xi\\beta$ et donc $\\varTheta \\wedge \\mathcal{L}_\\xi\\alpha = 0$, tandis que $\\varTheta \\wedge \\iota_\\xi d\\alpha = \\varTheta \\wedge \\iota_\\xi(d\\varTheta \\wedge \\beta - \\varTheta \\wedge d\\beta) = -\\varTheta \\wedge d\\beta$, qui est non nul en général."
+
+#: folio/quantum-observable-universe/models-of-qous/witt-vector-lift.md:7
+msgid "If $G$ is commutative then so is its reduction. The definition asserts nothing about existence or uniqueness of a lift, and it does not involve a Poisson structure."
+msgstr "Si $G$ est commutatif, alors sa réduction l'est aussi. La définition n'affirme rien quant à l'existence ou l'unicité d'un relèvement, et elle ne fait pas intervenir de structure de Poisson."
+
+#: folio/quantum-observable-universe/models-of-qous/self-dual-curvature.md:3
+msgid "In an archimedean :refterm[quantum observable universe]{#quantum-observable-universe} with $\\dim_{\\mathbb{R}} H = 4$, categorical self-duality specialises: every instanton connection $A$ on $P$ satisfies $F_A|_H = {*_H}F_A|_H$, where $*_H$ denotes the Hodge star on the four-dimensional space $H$. Under the same specialisation, the categorical Yang–Mills functional $\\int_A(\\star_q(F_\\nabla) \\cdot F_\\nabla)$ becomes the ordinary Yang–Mills energy $\\int_M \\lVert F_A|_H \\rVert^2\\varTheta \\wedge (d\\varTheta)^2$ of the restricted curvature $F_A|_H$ on the base $M$ with respect to the contact volume form $\\varTheta \\wedge (d\\varTheta)^2$ \\cite{blair2010,dragomir-tomassini2006}."
+msgstr "Dans un :refterm[univers observable quantique]{#quantum-observable-universe} archimédien avec $\\dim_{\\mathbb{R}} H = 4$, l'autodualité catégorique se spécialise : toute connexion instanton $A$ sur $P$ vérifie $F_A|_H = {*_H}F_A|_H$, où $*_H$ désigne l'étoile de Hodge sur l'espace de dimension quatre $H$. Sous la même spécialisation, la fonctionnelle de Yang–Mills catégorique $\\int_A(\\star_q(F_\\nabla) \\cdot F_\\nabla)$ devient l'énergie de Yang–Mills ordinaire $\\int_M \\lVert F_A|_H \\rVert^2\\varTheta \\wedge (d\\varTheta)^2$ de la courbure restreinte $F_A|_H$ sur la base $M$ relativement à la forme volume de contact $\\varTheta \\wedge (d\\varTheta)^2$ \\cite{blair2010,dragomir-tomassini2006}."
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-action-vs-chern-simons.md:21
+msgid "In the archimedean limit, the trace becomes $\\int_M \\{-\\}\\,\\mathrm{dvol}$. The rigid loop closure $\\mathrm{ev}_A \\circ \\{-\\} \\circ \\mathrm{coev}_A$ yields spacetime integration without an independently postulated volume form. The rigid structure supplies it. The perturbative expansion $A_{\\mathrm{cl}} = A_{\\mathrm{cl}}^{(0)} + \\mathcal{A}$ around a flat connection corresponds to fixing a background :refterm[categorical connection]{#categorical-connection} and expanding $\\Phi_q = \\mathcal{D}_\\nabla^2 + \\cdots$ in fluctuations."
+msgstr "Dans la limite archimédienne, la trace devient $\\int_M \\{-\\}\\,\\mathrm{dvol}$. La fermeture rigide de la boucle $\\mathrm{ev}_A \\circ \\{-\\} \\circ \\mathrm{coev}_A$ donne l'intégration sur l'espace-temps sans forme volume postulée indépendamment. C'est la structure rigide qui la fournit. Le développement perturbatif $A_{\\mathrm{cl}} = A_{\\mathrm{cl}}^{(0)} + \\mathcal{A}$ autour d'une connexion plate correspond au choix d'une :refterm[connexion catégorique]{#categorical-connection} de fond et au développement de $\\Phi_q = \\mathcal{D}_\\nabla^2 + \\cdots$ en fluctuations."
+
+#: folio/quantum-observable-universe/models-of-qous/reeb-decomposition.md:1
+msgid "In the archimedean realisation, the :refterm[contact projections]{#contact-projection} $\\pi_H$ and $\\pi_V = \\varTheta \\wedge \\iota_\\xi$ of the <a0>categorical Reeb derivation</a0> specialise to the Reeb decomposition. The contact form $\\varTheta$ separates the $\\mathrm{U}(1)$-fibre direction from the base, so forms split into vertical and horizontal parts. Let $\\xi$ denote the Reeb vector field, characterised by $\\iota_\\xi d\\varTheta = 0$ and $\\varTheta(\\xi) = 1$. Every differential $k$-form $\\alpha$ ($k \\geq 1$) on $M$ decomposes uniquely as"
+msgstr "Dans la réalisation archimédienne, les :refterm[projections de contact]{#contact-projection} $\\pi_H$ et $\\pi_V = \\varTheta \\wedge \\iota_\\xi$ de la <a0>dérivation de Reeb catégorique</a0> se spécialisent en la décomposition de Reeb. La forme de contact $\\varTheta$ sépare la direction de la fibre $\\mathrm{U}(1)$ de la base, de sorte que les formes se scindent en parties verticale et horizontale. Notons $\\xi$ le champ de vecteurs de Reeb, caractérisé par $\\iota_\\xi d\\varTheta = 0$ et $\\varTheta(\\xi) = 1$. Toute $k$-forme différentielle $\\alpha$ ($k \\geq 1$) sur $M$ se décompose de manière unique sous la forme"
+
+#: folio/quantum-observable-universe/models-of-qous/physicist-translation.md:1
+msgid "In the archimedean realization where $\\mathbf{C} = \\mathbf{Vect}_{\\mathbb{R}}$, $A = C^{\\infty}(M)$ for a Riemannian manifold $M$, and $\\nabla$ is an Ehresmann connection on a principal $G$-bundle $P \\to M$, the three constituents of the :refterm[categorical action]{#categorical-action} acquire their classical meanings:"
+msgstr "Dans la réalisation archimédienne où $\\mathbf{C} = \\mathbf{Vect}_{\\mathbb{R}}$, $A = C^{\\infty}(M)$ pour une variété riemannienne $M$, et où $\\nabla$ est une connexion d'Ehresmann sur un $G$-fibré principal $P \\to M$, les trois constituants de l':refterm[action catégorique]{#categorical-action} acquièrent leur signification classique :"
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-action-vs-chern-simons.md:17
+msgid "Integration"
+msgstr "Intégration"
+
+#: folio/quantum-observable-universe/models-of-qous/archimedean-models-intro.md:9
+msgid "Invariants of an Archimedean model arise from two complementary sources. The principal bundle supplies gauge-theoretic data—the instanton connection, irreducibility criteria, self-dual curvature, and the Seiberg–Witten differential—while the Reeb fibre supplies contact-geometric data through the Levi form, the Tanaka–Webster metric, and the $q$-deformed Heisenberg commutator. A spatial-realization functor intertwines these two descriptions and matches the :refterm[categorical action]{#categorical-action} against the classical Chern–Simons functional before the subsequent section transports the construction to $\\mathbb{Q}_p$."
+msgstr "Les invariants d'un modèle archimédien proviennent de deux sources complémentaires. Le fibré principal fournit des données de théorie de jauge — la connexion instanton, les critères d'irréductibilité, la courbure autoduale et la différentielle de Seiberg–Witten —, tandis que la fibre de Reeb fournit des données de géométrie de contact au moyen de la forme de Levi, de la métrique de Tanaka–Webster et du commutateur de Heisenberg $q$-déformé. Un foncteur de réalisation spatiale entrelace ces deux descriptions et confronte l':refterm[action catégorique]{#categorical-action} à la fonctionnelle de Chern–Simons classique, avant que la section suivante ne transporte la construction sur $\\mathbb{Q}_p$."
+
+#: folio/quantum-observable-universe/models-of-qous/witt-lift-qou.md:4
+msgid "It does not supply a <a0>Witt vector lift</a0>. No lift of $G$ or of $H$ to $W(k)$ or $\\mathbb{Z}_p$ is constructed in the source, so the passage from the $\\mathbb{F}_p$ fibre algebra to a $\\mathbb{Q}_p$ fibre algebra is not a consequence of it."
+msgstr "Il ne fournit pas de <a0>relèvement de Witt</a0>. Aucun relèvement de $G$ ou de $H$ à $W(k)$ ou à $\\mathbb{Z}_p$ n'est construit dans la source ; le passage de l'algèbre de fibre sur $\\mathbb{F}_p$ à une algèbre de fibre sur $\\mathbb{Q}_p$ n'en est donc pas une conséquence."
+
+#: folio/quantum-observable-universe/models-of-qous/witt-lift-qou.md:3
+msgid "It supplies a construction over $k$: from a strongly filtered, strongly multiplicative Poisson structure on the splay of the distribution algebras of a commutative geometric formal group, it builds a bialgebra $U$ with a PBW basis, which the source identifies with $\\mathrm{Dist}(G)$ for a non-commutative formal group $G$ over $k$."
+msgstr "Il fournit une construction sur $k$ : à partir d'une structure de Poisson fortement filtrée et fortement multiplicative sur l'évasement des algèbres de distributions d'un groupe formel géométrique commutatif, il construit une bigèbre $U$ munie d'une base PBW, que la source identifie à $\\mathrm{Dist}(G)$ pour un groupe formel non commutatif $G$ sur $k$."
+
+#: folio/quantum-observable-universe/models-of-qous/jones-polynomials.md:1
+msgid "Jones polynomials bridge the finite-field models of this section and the categorical machinery."
+msgstr "Les polynômes de Jones font le pont entre les modèles sur corps finis de cette section et la machinerie catégorique."
+
+#: folio/quantum-observable-universe/models-of-qous/spatial-realization-functor-remark.md:11
+msgid "Kähler differentials. The module $\\Omega^1(A)$ of Kähler differentials exists in $\\mathbf{C}$ by hypothesis. Under the fibre functor, $\\tau(\\Omega^1(A))$ maps to sections of the cotangent bundle $\\Gamma(T^* M)$."
+msgstr "Différentielles de Kähler. Le module $\\Omega^1(A)$ des différentielles de Kähler existe dans $\\mathbf{C}$ par hypothèse. Sous le foncteur fibre, $\\tau(\\Omega^1(A))$ s'envoie sur les sections du fibré cotangent $\\Gamma(T^* M)$."
+
+#: folio/quantum-observable-universe/models-of-qous/p-adic-realisation.md:3
+msgid "Key structures."
+msgstr "Structures clés."
+
+#: folio/quantum-observable-universe/models-of-qous/main-commutative-diagram-proof.md:5
+msgid "Left-bottom path. The same jet is evaluated at its base point, $j^1_p\\sigma \\mapsto \\sigma(p)$, and the fibre $\\mathbb{P}^1(\\mathbb{C})$ is linearised there, giving an initial value for a section of $\\mathcal{S}_{\\mathrm{lin}}$. Parallel transport along the instanton connection $A$ extends it to a section $\\psi$, and by hypothesis 2 (the <a0>Schrödinger equation from the jet coaction</a0>) a section transported along $A$ satisfies $J\\hbar_q\\iota_{\\xi_q}D_A\\psi = \\hat{H}_q\\psi$ for the aether value $q$ that enters $\\xi_q$ and $\\hbar_q$."
+msgstr "Chemin gauche-bas. Le même jet est évalué en son point de base, $j^1_p\\sigma \\mapsto \\sigma(p)$, et la fibre $\\mathbb{P}^1(\\mathbb{C})$ y est linéarisée, ce qui donne une valeur initiale pour une section de $\\mathcal{S}_{\\mathrm{lin}}$. Le transport parallèle le long de la connexion instanton $A$ la prolonge en une section $\\psi$, et d'après l'hypothèse 2 (l'<a0>équation de Schrödinger issue de la coaction des jets</a0>), une section transportée le long de $A$ vérifie $J\\hbar_q\\iota_{\\xi_q}D_A\\psi = \\hat{H}_q\\psi$ pour la valeur d'éther $q$ qui intervient dans $\\xi_q$ et $\\hbar_q$."
+
+#: folio/quantum-observable-universe/models-of-qous/main-commutative-diagram.md:1
+msgid "Let $(\\mathbf{C}, \\varTheta, G, \\mathcal{S})$ be an archimedean :refterm[quantum observable universe]{#quantum-observable-universe} with :refterm[instanton]{#categorical-instanton} connection $A$ and :refterm[aether parameter]{#aether-parameter} $q$. Let $\\mathrm{EL}$ denote the Euler–Lagrange operator of the $q$-weighted Yang–Mills–Levi functional $\\mathfrak{S}_q$. Let $\\nabla^A$ denote parallel transport along $A$. The upper-left object $J^1\\mathcal{S}$ is the space of $1$-jets of sections of the state bundle $\\mathcal{S}$ (encoding the state and its first-order derivatives). Assume:"
+msgstr "Soit $(\\mathbf{C}, \\varTheta, G, \\mathcal{S})$ un :refterm[univers observable quantique]{#quantum-observable-universe} archimédien muni d'une connexion :refterm[instanton]{#categorical-instanton} $A$ et d'un :refterm[paramètre d'éther]{#aether-parameter} $q$. Notons $\\mathrm{EL}$ l'opérateur d'Euler–Lagrange de la fonctionnelle de Yang–Mills–Levi pondérée en $q$ $\\mathfrak{S}_q$. Notons $\\nabla^A$ le transport parallèle le long de $A$. L'objet supérieur gauche $J^1\\mathcal{S}$ est l'espace des $1$-jets de sections du fibré des états $\\mathcal{S}$ (qui encode l'état et ses dérivées du premier ordre). Supposons :"
+
+#: folio/quantum-observable-universe/models-of-qous/q-yang-mills-levi.md:1
+msgid "Let $(\\mathbf{C}, \\varTheta, G, \\mathcal{S})$ be an archimedean :refterm[quantum observable universe]{#quantum-observable-universe} with :refterm[instanton]{#categorical-instanton} connection $A$ and :refterm[aether parameter]{#aether-parameter} $q$. The :defterm[$q$-weighted curvature–Levi functional]{#q-yang-mills-levi} is"
+msgstr "Soit $(\\mathbf{C}, \\varTheta, G, \\mathcal{S})$ un :refterm[univers observable quantique]{#quantum-observable-universe} archimédien muni d'une connexion :refterm[instanton]{#categorical-instanton} $A$ et d'un :refterm[paramètre d'éther]{#aether-parameter} $q$. La :defterm[fonctionnelle courbure–Levi pondérée en $q$]{#q-yang-mills-levi} est"
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-archimedean-bridge.md:1
+msgid "Let $(\\mathbf{C}, A, \\tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe} with :refterm[weight decomposition]{#weight-decomposition} $\\pi_H, \\pi_V$ and categorical $q$-exterior derivative $d_q$, and let $\\tau$ realise it on a contact manifold $(M, \\varTheta)$ with Reeb vector field $\\xi$ through the <a0>spatial realisation</a0>. Assume that the realisation carries the weight decomposition to the contact splitting $\\Omega^k(M) = \\Omega^k_H(M) \\oplus \\varTheta \\wedge \\Omega^{k-1}_H(M)$, where $\\Omega^k_H(M) = \\{\\alpha : \\iota_\\xi\\alpha = 0\\}$; that is, $\\tau \\circ \\pi_V = (\\varTheta \\wedge \\iota_\\xi) \\circ \\tau$. Let $(\\mathbf{C}, A, \\tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe} with :refterm[contact projections]{#contact-projection} $\\pi_V = \\varTheta_A \\wedge \\iota_\\xi$, $\\pi_H = \\mathrm{id} - \\pi_V$ and categorical $q$-exterior derivative $d_q$, and let $\\tau$ realise it on a contact manifold $(M, \\varTheta)$ with Reeb vector field $\\xi$ through the <a1>spatial realisation</a1>. Assume that the realisation carries the categorical contact form $\\varTheta_A$ to $\\varTheta$ and the Reeb derivation to the Reeb vector field, compatibly with wedge product, contraction and the differential. It follows that $\\tau \\circ \\pi_V = (\\varTheta \\wedge \\iota_\\xi) \\circ \\tau$, so the realisation carries the contact projections to the contact splitting $\\Omega^k(M) = \\Omega^k_H(M) \\oplus \\varTheta \\wedge \\Omega^{k-1}_H(M)$, where $\\Omega^k_H(M) = \\{\\alpha : \\iota_\\xi\\alpha = 0\\}$."
+msgstr "Soit $(\\mathbf{C}, A, \\tau)$ un :refterm[univers observable quantique]{#quantum-observable-universe} muni d'une :refterm[décomposition en poids]{#weight-decomposition} $\\pi_H, \\pi_V$ et d'une $q$-dérivée extérieure catégorique $d_q$, et soit $\\tau$ qui le réalise sur une variété de contact $(M, \\varTheta)$ de champ de vecteurs de Reeb $\\xi$ par la <a0>réalisation spatiale</a0>. Supposons que la réalisation envoie la décomposition en poids sur le scindage de contact $\\Omega^k(M) = \\Omega^k_H(M) \\oplus \\varTheta \\wedge \\Omega^{k-1}_H(M)$, où $\\Omega^k_H(M) = \\{\\alpha : \\iota_\\xi\\alpha = 0\\}$ ; autrement dit, $\\tau \\circ \\pi_V = (\\varTheta \\wedge \\iota_\\xi) \\circ \\tau$. Soit $(\\mathbf{C}, A, \\tau)$ un :refterm[univers observable quantique]{#quantum-observable-universe} muni de :refterm[projections de contact]{#contact-projection} $\\pi_V = \\varTheta_A \\wedge \\iota_\\xi$, $\\pi_H = \\mathrm{id} - \\pi_V$ et d'une $q$-dérivée extérieure catégorique $d_q$, et soit $\\tau$ qui le réalise sur une variété de contact $(M, \\varTheta)$ de champ de vecteurs de Reeb $\\xi$ par la <a1>réalisation spatiale</a1>. Supposons que la réalisation envoie la forme de contact catégorique $\\varTheta_A$ sur $\\varTheta$ et la dérivation de Reeb sur le champ de vecteurs de Reeb, de façon compatible avec le produit extérieur, la contraction et la différentielle. Il s'ensuit que $\\tau \\circ \\pi_V = (\\varTheta \\wedge \\iota_\\xi) \\circ \\tau$ ; la réalisation envoie donc les projections de contact sur le scindage de contact $\\Omega^k(M) = \\Omega^k_H(M) \\oplus \\varTheta \\wedge \\Omega^{k-1}_H(M)$, où $\\Omega^k_H(M) = \\{\\alpha : \\iota_\\xi\\alpha = 0\\}$."
+
+#: folio/quantum-observable-universe/models-of-qous/spatial-realization-functor.md:1
+msgid "Let $(\\mathbf{C}, A, \\tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe}. The :defterm[spatial realization]{#spatial-realization-functor} of $A$ is the space"
+msgstr "Soit $(\\mathbf{C}, A, \\tau)$ un :refterm[univers observable quantique]{#quantum-observable-universe}. La :defterm[réalisation spatiale]{#spatial-realization-functor} de $A$ est l'espace"
+
+#: folio/quantum-observable-universe/models-of-qous/ale.md:3
+msgid "Let $\\Gamma \\subset \\mathrm{SU}(2)$ be a finite subgroup. Let $X$ be the minimal resolution of $\\mathbb{C}^2 / \\Gamma$. The link $M = S^3 / \\Gamma$ is a compact 3-dimensional strictly pseudoconvex CR manifold \\cite{dragomir-tomassini2006,boyer-galicki1999}. Equip $M$ with the induced principal $\\mathrm{SU}(2)$-bundle $P \\to M$ and the state bundle $\\mathcal{S} = P \\times_{\\mathrm{SU}(2)} \\mathbb{P}^1(\\mathbb{C})$. This specifies an archimedean :refterm[quantum observable universe]{#quantum-observable-universe}."
+msgstr "Soit $\\Gamma \\subset \\mathrm{SU}(2)$ un sous-groupe fini. Soit $X$ la résolution minimale de $\\mathbb{C}^2 / \\Gamma$. Le link $M = S^3 / \\Gamma$ est une variété CR compacte strictement pseudoconvexe de dimension 3 \\cite{dragomir-tomassini2006,boyer-galicki1999}. Munissons $M$ du $\\mathrm{SU}(2)$-fibré principal induit $P \\to M$ et du fibré des états $\\mathcal{S} = P \\times_{\\mathrm{SU}(2)} \\mathbb{P}^1(\\mathbb{C})$. Ceci spécifie un :refterm[univers observable quantique]{#quantum-observable-universe} archimédien."
+
+#: folio/quantum-observable-universe/models-of-qous/c-substrate-via-levi.md:3
+msgid "Let $A$ be an :refterm[instanton]{#categorical-instanton} connection on $P$. Let $F_A^+$ be its self-dual curvature. Let $L_\\varTheta(V, W) = -id\\varTheta(V, \\bar{W})$ be the Levi form. Because $\\Lambda^{1,1} H^* \\subset \\Lambda^+ H^*$ on the 4-dimensional distribution $H$, the Tanaka–Webster metric and Killing form define a natural contraction $\\langle L_\\varTheta, F_A^+\\rangle_p \\in \\mathbb{R}$. The categorical aether parameter over $\\mathbb{C}$ or $\\mathbb{R}$ evaluates to the smooth field"
+msgstr "Soit $A$ une connexion :refterm[instanton]{#categorical-instanton} sur $P$. Soit $F_A^+$ sa courbure autoduale. Soit $L_\\varTheta(V, W) = -id\\varTheta(V, \\bar{W})$ la forme de Levi. Comme $\\Lambda^{1,1} H^* \\subset \\Lambda^+ H^*$ sur la distribution de dimension 4 $H$, la métrique de Tanaka–Webster et la forme de Killing définissent une contraction naturelle $\\langle L_\\varTheta, F_A^+\\rangle_p \\in \\mathbb{R}$. Le paramètre d'éther catégorique sur $\\mathbb{C}$ ou $\\mathbb{R}$ s'évalue en le champ lisse"
+
+#: folio/quantum-observable-universe/models-of-qous/skew-poisson-integration.md:1
+msgid "Let $k$ be a field and let $\\{H_i, H\\}$ be a commutative geometric formal group over $k$ (Leitner, Definition 3.1). Let $T$ be the splay of the distribution algebras $A_i = \\mathrm{Dist}(H_i)$, and let $\\pi$ be a Poisson structure on $T$ that is both strongly filtered and strongly multiplicative (Definition 1.11: the comultiplication of $T$ induced from the $A_i$ satisfies the strong-multiplicativity identity with respect to $\\pi$). Let $J \\subset T$ be the ideal generated by the elements $fg - gf - \\pi(f, g)$ with $f, g \\in T$, and put"
+msgstr "Soit $k$ un corps et soit $\\{H_i, H\\}$ un groupe formel géométrique commutatif sur $k$ (Leitner, définition 3.1). Soit $T$ l'évasement des algèbres de distributions $A_i = \\mathrm{Dist}(H_i)$, et soit $\\pi$ une structure de Poisson sur $T$ à la fois fortement filtrée et fortement multiplicative (définition 1.11 : la comultiplication de $T$ induite par les $A_i$ vérifie l'identité de forte multiplicativité relativement à $\\pi$). Soit $J \\subset T$ l'idéal engendré par les éléments $fg - gf - \\pi(f, g)$ avec $f, g \\in T$, et posons"
+
+#: folio/quantum-observable-universe/models-of-qous/witt-vector-lift.md:1
+msgid "Let $k$ be a perfect field of characteristic $p$, let $W(k)$ be its ring of Witt vectors, and let $\\varphi\\colon W(k)\\to k$ be the reduction map. Let $H$ be a formal group law over $k$. A :defterm[Witt vector lift]{#witt-vector-lift} of $H$ is a formal group law $G$ over $W(k)$, of the same dimension, whose base change along $\\varphi$ is $H$:"
+msgstr "Soit $k$ un corps parfait de caractéristique $p$, soit $W(k)$ son anneau des vecteurs de Witt, et soit $\\varphi\\colon W(k)\\to k$ l'application de réduction. Soit $H$ une loi de groupe formel sur $k$. Un :defterm[relèvement de Witt]{#witt-vector-lift} de $H$ est une loi de groupe formel $G$ sur $W(k)$, de même dimension, dont le changement de base le long de $\\varphi$ est $H$ :"
+
+#: folio/quantum-observable-universe/models-of-qous/physical-units-gap-linear.md:3
+msgid "Let $q \\in \\mathbb{R}$ with $q \\neq 0, 1$. Let $\\mathfrak{E}_\\times(q) = \\tfrac{1}{2}(q - q^{-1})$ be the :refterm[crossing energy]{#crossing-energy}, and let $\\hbar_q = (q-1)/q$. Then the crossing-energy gap bound $\\Delta_q = \\mathfrak{E}_\\times(q)\\,(q-1)^2$ satisfies the exact identity"
+msgstr "Soit $q \\in \\mathbb{R}$ avec $q \\neq 0, 1$. Soit $\\mathfrak{E}_\\times(q) = \\tfrac{1}{2}(q - q^{-1})$ l':refterm[énergie de croisement]{#crossing-energy}, et soit $\\hbar_q = (q-1)/q$. Alors la borne d'écart d'énergie de croisement $\\Delta_q = \\mathfrak{E}_\\times(q)\\,(q-1)^2$ vérifie l'identité exacte"
+
+#: folio/quantum-observable-universe/models-of-qous/finite-fields-intro.md:3
+msgid "Let $q$ range over $\\mathbb{F}_p^{\\times}$, or a primitive $\\ell$-th root of unity in $\\overline{\\mathbb{F}}_p$ with $\\ell$ coprime to $p$. The categorical data forms a fusion category with finitely many simple objects. The $\\mathbb{F}_p$ realisation constructs $\\mathrm{Rep}_{\\mathbb{F}_p}(\\mathrm{SU}_q(2))$ as a QOU. The regular representation satisfies the Frobenius and observability axioms. This supplies the finite-field counterpart to the Calabi–Yau and Bring's-surface witnesses."
+msgstr "Faisons parcourir à $q$ l'ensemble $\\mathbb{F}_p^{\\times}$, ou les racines primitives $\\ell$-ièmes de l'unité dans $\\overline{\\mathbb{F}}_p$ avec $\\ell$ premier à $p$. Les données catégoriques forment une catégorie de fusion ayant un nombre fini d'objets simples. La réalisation sur $\\mathbb{F}_p$ construit $\\mathrm{Rep}_{\\mathbb{F}_p}(\\mathrm{SU}_q(2))$ comme un QOU. La représentation régulière satisfait les axiomes de Frobenius et d'observabilité. On obtient ainsi le pendant sur corps fini des témoins de Calabi–Yau et de la surface de Bring."
+
+#: folio/quantum-observable-universe/models-of-qous/symmetric-point-channel-collapse.md:1
+msgid "Let $R$ be a field with $2 \\neq 0$ and let $s \\in R$ satisfy $s^2 = 1$. Then $s^{-1} = s$, and consequently"
+msgstr "Soit $R$ un corps avec $2 \\neq 0$, et soit $s \\in R$ vérifiant $s^2 = 1$. Alors $s^{-1} = s$, et par conséquent"
+
+#: folio/quantum-observable-universe/models-of-qous/calabi-yau.md:3
+msgid "Let $X$ be a Calabi–Yau 2-fold (a K3 surface) with holonomy $\\mathrm{SU}(2)$. Let $M \\subset X$ be a smooth, strictly convex real hypersurface. The ambient Kähler geometry induces a 3-dimensional strictly pseudoconvex CR structure on $M$ \\cite{dragomir-tomassini2006}. The frame bundle of $X$ restricts to a principal $\\mathrm{SU}(2)$-bundle $P \\to M$ over the hypersurface. The associated state bundle $\\mathcal{S} = P \\times_{\\mathrm{SU}(2)} \\mathbb{P}^1(\\mathbb{C})$ completes the data for an archimedean :refterm[quantum observable universe]{#quantum-observable-universe}."
+msgstr "Soit $X$ une 2-variété de Calabi–Yau (une surface K3) d'holonomie $\\mathrm{SU}(2)$. Soit $M \\subset X$ une hypersurface réelle lisse strictement convexe. La géométrie kählérienne ambiante induit une structure CR strictement pseudoconvexe de dimension 3 sur $M$ \\cite{dragomir-tomassini2006}. Le fibré des repères de $X$ se restreint en un $\\mathrm{SU}(2)$-fibré principal $P \\to M$ au-dessus de l'hypersurface. Le fibré des états associé $\\mathcal{S} = P \\times_{\\mathrm{SU}(2)} \\mathbb{P}^1(\\mathbb{C})$ complète les données d'un :refterm[univers observable quantique]{#quantum-observable-universe} archimédien."
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-action-vs-chern-simons.md:18
+msgid "Lie-algebra $\\mathrm{Tr}_{\\mathfrak{g}}$"
+msgstr "$\\mathrm{Tr}_{\\mathfrak{g}}$ d'algèbre de Lie"
+
+#: folio/quantum-observable-universe/models-of-qous/spatial-realization-functor-remark.md:3
+msgid "Local germs. The augmentation ideal $\\mathfrak{m}_p$ captures the functions vanishing at $p$. The quotient $\\mathfrak{m}_p / \\mathfrak{m}_p^2$ is functorially dual to the tangent space $T_p M$. This gives the first-order germ decomposition"
+msgstr "Germes locaux. L'idéal d'augmentation $\\mathfrak{m}_p$ capture les fonctions qui s'annulent en $p$. Le quotient $\\mathfrak{m}_p / \\mathfrak{m}_p^2$ est fonctoriellement dual de l'espace tangent $T_p M$. On obtient ainsi la décomposition des germes au premier ordre"
+
+#: folio/quantum-observable-universe/models-of-qous/cosmological-limits.md:5
+msgid "Near $p_0$ ($q(p) \\to \\infty$, $\\hbar_q \\to 1$): Uncertainty becomes maximal ($[\\hat{X},\\hat{P}]_q \\to J$). Observables become maximally non-commutative. The quantum observable universe becomes fully quantum-mechanical, retaining no classical shadow. This is the \"big bang\" regime."
+msgstr "Près de $p_0$ ($q(p) \\to \\infty$, $\\hbar_q \\to 1$) : l'incertitude devient maximale ($[\\hat{X},\\hat{P}]_q \\to J$). Les observables deviennent maximalement non commutatives. L'univers observable quantique devient entièrement quantique et ne conserve aucune ombre classique. C'est le régime du « big bang »."
+
+#: folio/quantum-observable-universe/models-of-qous/witt-lift-qou.md:7
+msgid "No unit-root $F$-crystal criterion for integrability appears in the source."
+msgstr "Aucun critère d'intégrabilité par $F$-cristal à racines unités n'apparaît dans la source."
+
+#: folio/quantum-observable-universe/models-of-qous/spatial-realization-base-generality.md:10
+msgid "Nothing uses a topology on $M$, a partition of unity, or the real numbers."
+msgstr "Rien n'utilise une topologie sur $M$, une partition de l'unité ou les nombres réels."
+
+#: folio/quantum-observable-universe/models-of-qous/observation-archimedean.md:1
+msgid "Observing the universe changes it. The :refterm[aether parameter]{#aether-parameter} $q(p)$ is perturbed by condition (2). Every observation shifts the non-commutative geometry. In the archimedean realisation, an observation is a continuous open map from the spacetime base $M$ to the bundle of endomorphisms $\\mathrm{End}(\\mathcal{S}) \\to M$, encoding the coordinate change in torsion energy of the bundle $\\mathcal{S}$."
+msgstr "Observer l'univers le modifie. Le :refterm[paramètre d'éther]{#aether-parameter} $q(p)$ est perturbé par la condition (2). Toute observation déplace la géométrie non commutative. Dans la réalisation archimédienne, une observation est une application ouverte continue de la base d'espace-temps $M$ vers le fibré des endomorphismes $\\mathrm{End}(\\mathcal{S}) \\to M$, qui encode le changement de coordonnées en énergie de torsion du fibré $\\mathcal{S}$."
+
+#: folio/quantum-observable-universe/models-of-qous/crossing-energy-gap.md:11
+msgid "On $(1, \\infty)$, $\\Delta_q$ is monotonically increasing: $1 < q_1 \\le q_2$ implies $\\Delta_{q_1} \\le \\Delta_{q_2}$."
+msgstr "Sur $(1, \\infty)$, $\\Delta_q$ est croissante : $1 < q_1 \\le q_2$ implique $\\Delta_{q_1} \\le \\Delta_{q_2}$."
+
+#: folio/quantum-observable-universe/models-of-qous/self-dual-curvature.md:1
+msgid "On a four-dimensional space, the Yang–Mills energy splits into a topological floor, fixed by the bundle's second Chern number, and a non-negative remainder that measures the anti-self-dual part of the curvature. A connection attains the floor precisely when its curvature is self-dual. This example specialises categorical self-duality to recover the classical :refterm[instanton]{#categorical-instanton} picture."
+msgstr "Sur un espace de dimension quatre, l'énergie de Yang–Mills se décompose en un plancher topologique, fixé par le deuxième nombre de Chern du fibré, et un reste positif ou nul qui mesure la partie anti-autoduale de la courbure. Une connexion atteint le plancher précisément lorsque sa courbure est autoduale. Cet exemple spécialise l'autodualité catégorique pour retrouver le tableau classique des :refterm[instantons]{#categorical-instanton}."
+
+#: folio/quantum-observable-universe/models-of-qous/unit-circle-photonic-sector.md:1
+msgid "On the unit circle $q = e^{i\\theta}$, the :refterm[crossing energy]{#crossing-energy} is purely imaginary:"
+msgstr "Sur le cercle unité $q = e^{i\\theta}$, l':refterm[énergie de croisement]{#crossing-energy} est purement imaginaire :"
+
+#: folio/quantum-observable-universe/models-of-qous/symmetric-point-resolution-loss.md:16
+msgid "order"
+msgstr "ordre"
+
+#: folio/quantum-observable-universe/models-of-qous/archimedean-models-intro.md:1
+msgid "Over $\\mathbb{R}$ and $\\mathbb{C}$, the :refterm[aether parameter]{#aether-parameter} $q$ varies smoothly, and the categorical axioms take the form of differential geometry on a contact three-manifold. Every Archimedean :refterm[quantum observable universe]{#quantum-observable-universe} is realized as a $\\mathbb{P}^1(\\mathbb{C})$-bundle over a strictly pseudoconvex CR base equipped with an $\\mathrm{SU}(2)$ frame."
+msgstr "Sur $\\mathbb{R}$ et $\\mathbb{C}$, le :refterm[paramètre d'éther]{#aether-parameter} $q$ varie de façon lisse, et les axiomes catégoriques prennent la forme d'une géométrie différentielle sur une variété de contact de dimension trois. Tout :refterm[univers observable quantique]{#quantum-observable-universe} archimédien se réalise comme un $\\mathbb{P}^1(\\mathbb{C})$-fibré au-dessus d'une base CR strictement pseudoconvexe munie d'un repère $\\mathrm{SU}(2)$."
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-action-vs-chern-simons.md:19
+msgid "packaged inside $\\Phi \\in \\mathrm{End}_{\\mathbf{C}}(A)$"
+msgstr "contenue dans $\\Phi \\in \\mathrm{End}_{\\mathbf{C}}(A)$"
+
+#: folio/quantum-observable-universe/models-of-qous/archimedean-encounter-intro.md:7
+msgid "Part B places the Descartes universe on the archimedean wall."
+msgstr "La partie B place l'univers de Descartes sur le mur archimédien."
+
+#: folio/quantum-observable-universe/models-of-qous/framing-arc-intro.md:7
+msgid "Physical stage. The resulting dimensionless mass ratios, nuclear binding energies, $\\beta$-decay $Q$-values, and electromagnetic and weak couplings, tested against experimental observation and extended to molecular braids."
+msgstr "Étape physique. Les rapports de masses sans dimension qui en résultent, les énergies de liaison nucléaire, les $Q$-valeurs de désintégration $\\beta$, ainsi que les couplages électromagnétique et faible, confrontés à l'observation expérimentale et étendus aux tresses moléculaires."
+
+#: folio/quantum-observable-universe/models-of-qous/step-physical.md:1
+msgid "Physical step. The archimedean specialisation at the :refterm[aether parameter]{#aether-parameter} $q_0$ on :refterm[Bring's surface]{#brings-surface} computes a particle spectrum from the three calibration inputs: the :refterm[electron]{#electron-knot} mass $m_e$ (fixing the mass scale), the weak-channel :refterm[aether]{#aether} modulus $q_0$ (ideal proxy $m_\\mu/m_e$; pinned numerically on $m_{\\mathfrak{p}}/m_e$, which leaves $m_\\mu/m_e$ as a model comparison; <a0>which pin the numbers use</a0>), and the pion mass $m_\\pi$ (fixing the orthogonal :refterm[meson]{#categorical-meson} class). This step develops the particle-generation mechanism (LP/SDP confinement, operator-valued folding/unfolding). It derives Pauli exclusion and the $T(2,n)$ fermion/boson split from the rigid-braided structure. It catalogues these model evaluations (leptons, quarks, baryons, nuclei, $\\mathfrak{Q}_\\beta$, magnetic moments) and compares them against experimental observations. It extends the framework to atomic, molecular, and organic chemistry."
+msgstr "Étape physique. La spécialisation archimédienne au :refterm[paramètre d'éther]{#aether-parameter} $q_0$ sur la :refterm[surface de Bring]{#brings-surface} calcule un spectre de particules à partir des trois données d'étalonnage : la masse de l':refterm[électron]{#electron-knot} $m_e$ (qui fixe l'échelle de masse), le module de l':refterm[éther]{#aether} du canal faible $q_0$ (indicateur idéal $m_\\mu/m_e$ ; fixé numériquement sur $m_{\\mathfrak{p}}/m_e$, ce qui laisse $m_\\mu/m_e$ comme comparaison de modèle ; <a0>quel ancrage les valeurs numériques utilisent</a0>) et la masse du pion $m_\\pi$ (qui fixe la classe orthogonale de :refterm[mésons]{#categorical-meson}). Cette étape développe le mécanisme de génération des particules (confinement LP/SDP, pliage/dépliage à valeurs opératorielles). Elle dérive l'exclusion de Pauli et la séparation fermion/boson des $T(2,n)$ à partir de la structure rigide tressée. Elle répertorie ces évaluations du modèle (leptons, quarks, baryons, noyaux, $\\mathfrak{Q}_\\beta$, moments magnétiques) et les compare aux observations expérimentales. Elle étend le cadre à la chimie atomique, moléculaire et organique."
+
+#: folio/quantum-observable-universe/models-of-qous/symmetric-point-resolution-loss.md:19
+msgid "physically normalised mass gap $\\tfrac{1}{2}q(q-1)(q+1)$; Dirac–Reeb coupling $(1 - q^{-1})$"
+msgstr "écart de masse physiquement normalisé $\\tfrac{1}{2}q(q-1)(q+1)$ ; couplage Dirac–Reeb $(1 - q^{-1})$"
+
+#: folio/quantum-observable-universe/models-of-qous/main-commutative-diagram-proof.md:1
+msgid "Proof. The diagram has an unusual shape: its lower-right corner is not a set of states but a family of solution spaces, one for each value of the aether parameter, and the right-hand column does not produce a state at all. It produces the value $q$ that selects which solution space is meant. This is why the statement asks for commutativity in the sense that both paths select the same value of $q$ and the left-bottom path lands in the solution space that the top-right path selects, rather than equality of two maps into a set of states: the top-right composite does not pick out a single $\\psi$."
+msgstr "Démonstration. Le diagramme a une forme inhabituelle : son coin inférieur droit n'est pas un ensemble d'états mais une famille d'espaces de solutions, un pour chaque valeur du paramètre d'éther, et la colonne de droite ne produit pas du tout d'état. Elle produit la valeur $q$ qui sélectionne l'espace de solutions visé. C'est pourquoi l'énoncé demande la commutativité au sens où les deux chemins sélectionnent la même valeur de $q$ et où le chemin gauche-bas aboutit dans l'espace de solutions que sélectionne le chemin haut-droite, plutôt que l'égalité de deux applications vers un ensemble d'états : le composé haut-droite ne distingue pas un $\\psi$ unique."
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-archimedean-bridge-proof.md:1
+msgid "Proof. The square has two halves of different status. That the categorical vertical projection $\\pi_V$ is carried by $\\tau$ to the geometric vertical projection along the Reeb direction is the realisation hypothesis of the statement, and Lean takes it as a hypothesis too. Granted that, the bottom arrow is computed from the splitting of forms and Cartan's formula, and the horizontal case gives the archimedean $d_q$."
+msgstr "Démonstration. Le carré comporte deux moitiés de statut différent. Que la projection verticale catégorique $\\pi_V$ soit envoyée par $\\tau$ sur la projection verticale géométrique le long de la direction de Reeb, c'est l'hypothèse de réalisation de l'énoncé, et Lean la prend également comme hypothèse. Ceci étant admis, la flèche du bas se calcule à partir du scindage des formes et de la formule de Cartan, et le cas horizontal donne le $d_q$ archimédien."
+
+#: folio/quantum-observable-universe/models-of-qous/webster-inner-product.md:11
+msgid "Reeb duality. The Reeb vector field $\\xi$ is the metric dual to the contact form $\\varTheta$: $\\varTheta(X) = \\langle \\xi, X \\rangle_\\varTheta$ for all $X$."
+msgstr "Dualité de Reeb. Le champ de vecteurs de Reeb $\\xi$ est le dual métrique de la forme de contact $\\varTheta$ : $\\varTheta(X) = \\langle \\xi, X \\rangle_\\varTheta$ pour tout $X$."
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-action-vs-chern-simons.md:16
+msgid "rigid monoidal $(\\mathbf{C}, A, \\tau)$"
+msgstr "$(\\mathbf{C}, A, \\tau)$ monoïdale rigide"
+
+#: folio/quantum-observable-universe/models-of-qous/symmetric-point-resolution-loss.md:18
+msgid "semisimple tower; classical Plancherel weights; vacuum level"
+msgstr "tour semi-simple ; poids de Plancherel classiques ; niveau du vide"
+
+#: folio/quantum-observable-universe/models-of-qous/witt-lift-qou.md:5
+msgid "Strong multiplicativity is a compatibility between $\\pi$ and the comultiplication of the free product. It is not the Frobenius relation $(\\mathrm{Id}\\otimes m)\\circ(\\Delta\\otimes\\mathrm{Id}) = \\Delta\\circ m$ used in jet prolongation, and the theorem does not prove that relation."
+msgstr "La forte multiplicativité est une compatibilité entre $\\pi$ et la comultiplication du produit libre. Ce n'est pas la relation de Frobenius $(\\mathrm{Id}\\otimes m)\\circ(\\Delta\\otimes\\mathrm{Id}) = \\Delta\\circ m$ utilisée dans la prolongation des jets, et le théorème ne démontre pas cette relation."
+
+#: folio/quantum-observable-universe/models-of-qous/step-geometric.md:10
+msgid "Structural facts include:"
+msgstr "Parmi les faits structurels figurent :"
+
+#: folio/quantum-observable-universe/models-of-qous/symmetric-point-resolution-loss.md:16
+msgid "surviving / reopening structure"
+msgstr "structure qui subsiste / réapparaît"
+
+#: folio/quantum-observable-universe/models-of-qous/physicist-translation.md:5
+msgid "The :refterm[categorical Dirac operator]{#categorical-dirac-operator} $\\mathcal{D}_\\nabla$ reduces to the gauge-covariant Dirac operator $D\\!\\!\\!\\!/ = \\gamma^\\mu D_\\mu$."
+msgstr "L':refterm[opérateur de Dirac catégorique]{#categorical-dirac-operator} $\\mathcal{D}_\\nabla$ se réduit à l'opérateur de Dirac covariant de jauge $D\\!\\!\\!\\!/ = \\gamma^\\mu D_\\mu$."
+
+#: folio/quantum-observable-universe/models-of-qous/unit-circle-photonic-sector.md:11
+msgid "The :refterm[categorical Dirac operator]{#categorical-dirac-operator} realises the same split internally. Its deviation from the bare connection is the Reeb-direction coupling weighted by $(1 - q^{-1})$, which vanishes at $q = 1$ and is first order in $h = q - 1$. This is the same order at which the physically normalised gap opens. Mass is a first-order radial phenomenon on $\\mathbb{G}_m$. Electrodynamics is the angular phase flow that survives on the circle."
+msgstr "L':refterm[opérateur de Dirac catégorique]{#categorical-dirac-operator} réalise la même séparation de façon interne. Son écart à la connexion nue est le couplage dans la direction de Reeb, pondéré par $(1 - q^{-1})$, qui s'annule en $q = 1$ et est du premier ordre en $h = q - 1$. C'est le même ordre que celui auquel s'ouvre l'écart physiquement normalisé. La masse est un phénomène radial du premier ordre sur $\\mathbb{G}_m$. L'électrodynamique est le flot de phase angulaire qui subsiste sur le cercle."
+
+#: folio/quantum-observable-universe/models-of-qous/calabi-yau.md:7
+msgid "The :refterm[categorical instanton]{#categorical-instanton} condition reduces to the anti-self-duality equation $F_A^+ = 0$ on $X$. The moduli space of solutions is the classical :refterm[instanton]{#categorical-instanton} moduli space on a K3 surface. The :refterm[aether parameter]{#aether-parameter} $q(p)$ interpolates between this instanton connection and the Reeb component."
+msgstr "La condition d':refterm[instanton catégorique]{#categorical-instanton} se réduit à l'équation d'anti-autodualité $F_A^+ = 0$ sur $X$. L'espace des modules des solutions est l'espace des modules classique des :refterm[instantons]{#categorical-instanton} sur une surface K3. Le :refterm[paramètre d'éther]{#aether-parameter} $q(p)$ interpole entre cette connexion instanton et la composante de Reeb."
+
+#: folio/quantum-observable-universe/models-of-qous/spatial-realization-base-generality.md:8
+msgid "The <a0>Reeb derivation</a0>, which needs a torus action and the contraction $\\iota_{\\xi}$ on $\\Omega^{1}(A)$."
+msgstr "La <a0>dérivation de Reeb</a0>, qui requiert une action de tore et la contraction $\\iota_{\\xi}$ sur $\\Omega^{1}(A)$."
+
+#: folio/quantum-observable-universe/models-of-qous/witt-lift-qou.md:1
+msgid "The <a0>skew-Poisson integration theorem</a0> is a statement over a field $k$ of characteristic $p$. Its bearing on the $p$-adic realisation is limited, and this remark records what it does and does not supply."
+msgstr "Le <a0>théorème d'intégration skew-Poisson</a0> est un énoncé sur un corps $k$ de caractéristique $p$. Sa portée pour la réalisation $p$-adique est limitée, et cette remarque consigne ce qu'il fournit et ce qu'il ne fournit pas."
+
+#: folio/quantum-observable-universe/models-of-qous/spatial-realization-base-generality.md:1
+msgid "The <a0>spatial realisation functor</a0> states that its target $M = \\mathrm{Spec}(A)$ is an ordinary smooth manifold. That is an assertion of the definition, not a consequence of the axioms, and it is worth separating the two: which properties of $M$ the constructions of this paper use, and which are decoration."
+msgstr "Le <a0>foncteur de réalisation spatiale</a0> énonce que sa cible $M = \\mathrm{Spec}(A)$ est une variété lisse ordinaire. C'est une affirmation de la définition, et non une conséquence des axiomes, et il vaut la peine de distinguer les deux : quelles propriétés de $M$ les constructions de cet article utilisent, et lesquelles relèvent de l'ornement."
+
+#: folio/quantum-observable-universe/models-of-qous/spatial-realization-functor-remark.md:1
+msgid "The <a0>spatial realization</a0> realises the algebra $A$ as a contact manifold. It sends the Frobenius form to the global contact $1$-form and the torus generator to the Reeb field. The target $M$ is an ordinary smooth manifold—the classical space whose function algebra $C^\\infty(M)$ the fibre functor $\\tau$ recovers from $A$. Its structures are derived purely within $\\mathbf{C}$:"
+msgstr "La <a0>réalisation spatiale</a0> réalise l'algèbre $A$ comme une variété de contact. Elle envoie la forme de Frobenius sur la $1$-forme de contact globale et le générateur du tore sur le champ de Reeb. La cible $M$ est une variété lisse ordinaire — l'espace classique dont le foncteur fibre $\\tau$ reconstruit, à partir de $A$, l'algèbre de fonctions $C^\\infty(M)$. Ses structures sont dérivées entièrement au sein de $\\mathbf{C}$ :"
+
+#: folio/quantum-observable-universe/models-of-qous/witt-vector-lifting-intro.md:1
+msgid "The $\\mathbb{Q}_p$ realisation provides a QOU over characteristic $0$. The $\\mathbb{F}_p$ realisation provides one over characteristic $p$. The Witt vector functor $W$ and the theory of formal groups over $p$-adic rings mediate the passage between them."
+msgstr "La réalisation sur $\\mathbb{Q}_p$ fournit un QOU en caractéristique $0$. La réalisation sur $\\mathbb{F}_p$ en fournit un en caractéristique $p$. Le foncteur des vecteurs de Witt $W$ et la théorie des groupes formels sur les anneaux $p$-adiques servent d'intermédiaire dans le passage de l'une à l'autre."
+
+#: folio/quantum-observable-universe/models-of-qous/jones-polynomials.md:7
+msgid "The $p$-adic (Witt-vector) lift of the :refterm[aether parameter]{#aether-parameter} recovers the Jones polynomial by reducing the lifted $R$-matrix modulo $p$. The modular Jones invariant agrees with the characteristic-zero invariant where both are defined. The finite-field and archimedean models thus produce identical knot-theoretic output."
+msgstr "Le relèvement $p$-adique (par vecteurs de Witt) du :refterm[paramètre d'éther]{#aether-parameter} redonne le polynôme de Jones par réduction modulo $p$ de la $R$-matrice relevée. L'invariant de Jones modulaire coïncide avec l'invariant en caractéristique zéro là où les deux sont définis. Les modèles sur corps finis et les modèles archimédiens produisent ainsi un résultat identique en théorie des nœuds."
+
+#: folio/quantum-observable-universe/models-of-qous/c-substrate-via-levi.md:1
+msgid "The abstract :refterm[aether parameter]{#aether-parameter} $q$ measures a connection's departure from classicality. Its concrete archimedean realisation follows."
+msgstr "Le :refterm[paramètre d'éther]{#aether-parameter} abstrait $q$ mesure l'écart d'une connexion à la classicité. Sa réalisation archimédienne concrète suit."
+
+#: folio/quantum-observable-universe/models-of-qous/main-commutative-diagram.md:3
+msgid "the aether datum $q$ satisfies the coupling $q = 1 + \\lvert\\langle L_\\varTheta, F_A^+\\rangle\\rvert$ for the Levi form $L_\\varTheta$ that solves the field equation $\\mathrm{Ric}_{g_\\varTheta} = T^{(q)}$;"
+msgstr "la donnée d'éther $q$ vérifie le couplage $q = 1 + \\lvert\\langle L_\\varTheta, F_A^+\\rangle\\rvert$ pour la forme de Levi $L_\\varTheta$ qui résout l'équation de champ $\\mathrm{Ric}_{g_\\varTheta} = T^{(q)}$ ;"
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-differential-bridge-intro.md:1
+msgid "The Archimedean Hartree computations of Part III require a positive-definite inner product on fibre states. Because a :refterm[braided monoidal category]{#braided-monoidal-category} over a general ground ring $R$ carries only the bilinear :refterm[Frobenius pairing]{#frobenius-pairing} $\\int_A$, an inner product must be constructed from the contact geometry of the Archimedean base."
+msgstr "Les calculs de Hartree archimédiens de la partie III exigent un produit scalaire défini positif sur les états de fibre. Comme une :refterm[catégorie monoïdale tressée]{#braided-monoidal-category} sur un anneau de base général $R$ ne porte que l':refterm[accouplement de Frobenius]{#frobenius-pairing} bilinéaire $\\int_A$, un produit scalaire doit être construit à partir de la géométrie de contact de la base archimédienne."
+
+#: folio/quantum-observable-universe/models-of-qous/archimedean-encounter-intro.md:5
+msgid "The argument relies on established results from Mostow, Thurston, Neumann–Zagier, Witten, and Kashaev. The encounter mechanism packages these known facts."
+msgstr "L'argument repose sur des résultats établis de Mostow, Thurston, Neumann–Zagier, Witten et Kashaev. Le mécanisme de rencontre regroupe ces faits connus."
+
+#: folio/quantum-observable-universe/models-of-qous/step-geometric.md:12
+msgid "The automorphism group is $\\mathrm{Aut}(\\Sigma_4) \\cong S_5$. The orientation-preserving subgroup $A_5 \\subset S_5$ acts faithfully and supplies the symmetry group of the canonical particle assignment."
+msgstr "Le groupe d'automorphismes est $\\mathrm{Aut}(\\Sigma_4) \\cong S_5$. Le sous-groupe $A_5 \\subset S_5$ qui préserve l'orientation agit fidèlement et fournit le groupe de symétrie de l'affectation canonique des particules."
+
+#: folio/quantum-observable-universe/models-of-qous/p-adic-realisation.md:7
+msgid "The base-field-independent :refterm[quantum universe]{#quantum-universe} and :refterm[quantum observable universe]{#quantum-observable-universe} provide the categorical framework via Tannakian reconstruction."
+msgstr "L':refterm[univers quantique]{#quantum-universe} et l':refterm[univers observable quantique]{#quantum-observable-universe}, indépendants du corps de base, fournissent le cadre catégorique via la reconstruction tannakienne."
+
+#: folio/quantum-observable-universe/models-of-qous/self-dual-curvature.md:5
+msgid "The Bogomolny trick decomposes $\\lVert F_A|_H \\rVert^2 = \\lVert F_A^+ \\rVert^2 + \\lVert F_A^- \\rVert^2$ into its self-dual and anti-self-dual pieces. The self-dual part $\\int \\lVert F_A^+ \\rVert^2$ is a topological invariant (the second Chern number $c_2(P)$) and cannot be lowered. The anti-self-dual part carries energy with no such topological floor. Minimising the Yang–Mills functional forces $F_A^-|_H = 0$."
+msgstr "L'astuce de Bogomolny décompose $\\lVert F_A|_H \\rVert^2 = \\lVert F_A^+ \\rVert^2 + \\lVert F_A^- \\rVert^2$ en ses parties autoduale et anti-autoduale. La partie autoduale $\\int \\lVert F_A^+ \\rVert^2$ est un invariant topologique (le deuxième nombre de Chern $c_2(P)$) et ne peut pas être abaissée. La partie anti-autoduale porte une énergie sans plancher topologique de ce type. La minimisation de la fonctionnelle de Yang–Mills impose $F_A^-|_H = 0$."
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-action-vs-chern-simons.md:23
+msgid "The bulk categorical action does not recover classical Chern–Simons. The archimedean image of $\\mathfrak{S}_q = \\mathrm{tr}(\\mathcal{L}_q)$ is the sum of the Einstein–Hilbert, Yang–Mills, and Dirac actions. Classical Chern–Simons enters the framework separately as a geometric knot invariant for non-hyperbolic torus knots."
+msgstr "L'action catégorique de volume ne redonne pas la théorie de Chern–Simons classique. L'image archimédienne de $\\mathfrak{S}_q = \\mathrm{tr}(\\mathcal{L}_q)$ est la somme des actions d'Einstein–Hilbert, de Yang–Mills et de Dirac. La théorie de Chern–Simons classique entre dans le cadre séparément, comme invariant géométrique de nœuds pour les nœuds toriques non hyperboliques."
+
+#: folio/quantum-observable-universe/models-of-qous/physical-units-gap-linear-proof.md:1
+msgid "The categorical bound $\\Delta_q$ is a product of three factors that each vanish at $q = 1$: $q - q^{-1}$ once and $(q - 1)^2$ twice. Dividing by $\\hbar_q^2 = (q - 1)^2/q^2$ cancels the squared factor exactly, so one vanishing order remains."
+msgstr "La borne catégorique $\\Delta_q$ est un produit de trois facteurs qui s'annulent chacun en $q = 1$ : $q - q^{-1}$ une fois et $(q - 1)^2$ deux fois. La division par $\\hbar_q^2 = (q - 1)^2/q^2$ élimine exactement le facteur au carré, de sorte qu'il reste un ordre d'annulation."
+
+#: folio/quantum-observable-universe/models-of-qous/physicist-translation.md:3
+msgid "The categorical trace $\\mathrm{tr} = \\mathrm{ev}_A \\circ (\\mathrm{id}_{A^\\vee} \\otimes {-}) \\circ \\mathrm{coev}_A$ becomes integration against the volume form: $\\mathrm{tr}(\\cdot) \\to \\int_M (\\cdot)\\mathrm{dvol}$."
+msgstr "La trace catégorique $\\mathrm{tr} = \\mathrm{ev}_A \\circ (\\mathrm{id}_{A^\\vee} \\otimes {-}) \\circ \\mathrm{coev}_A$ devient l'intégration contre la forme volume : $\\mathrm{tr}(\\cdot) \\to \\int_M (\\cdot)\\mathrm{dvol}$."
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-action-vs-chern-simons.md:1
+msgid "The classical Chern–Simons action \\cite{witten1988}"
+msgstr "L'action de Chern–Simons classique \\cite{witten1988}"
+
+#: folio/quantum-observable-universe/models-of-qous/p-adic-realisation.md:5
+msgid "The classical Frobenius integrability theorem constrains $q$-torsion leaves to be Legendrian. Over $\\mathbb{Q}_p$, this is replaced by compatibility of the connection with the Frobenius lift. A connection that underlies an $F$-crystal is integrable by construction: crystals correspond to modules with integrable, topologically nilpotent connection \\cite{andre-baldassarri2002}. Being unit-root is a further condition, and unit-root $F$-crystals correspond to continuous $\\mathbb{Z}_p$-representations of the fundamental group (Katz; see \\cite{andre-baldassarri2002})."
+msgstr "Le théorème d'intégrabilité de Frobenius classique contraint les feuilles de $q$-torsion à être legendriennes. Sur $\\mathbb{Q}_p$, ceci est remplacé par la compatibilité de la connexion avec le relèvement de Frobenius. Une connexion sous-jacente à un $F$-cristal est intégrable par construction : les cristaux correspondent aux modules munis d'une connexion intégrable et topologiquement nilpotente \\cite{andre-baldassarri2002}. Être à racines unités est une condition supplémentaire, et les $F$-cristaux à racines unités correspondent aux $\\mathbb{Z}_p$-représentations continues du groupe fondamental (Katz ; voir \\cite{andre-baldassarri2002})."
+
+#: folio/quantum-observable-universe/models-of-qous/step-geometric.md:14
+msgid "The cohomological defect of $\\Sigma_4$ — the discrepancy between its first Betti number and the rank of the natural three-colour bundle — supplies the origin of the three-colour SU(3) charge of QCD."
+msgstr "Le défaut cohomologique de $\\Sigma_4$ — l'écart entre son premier nombre de Betti et le rang du fibré naturel à trois couleurs — fournit l'origine de la charge SU(3) à trois couleurs de la QCD."
+
+#: folio/quantum-observable-universe/models-of-qous/non-archimedean-models-intro.md:3
+msgid "The concrete phenomenon these models expose is a lifting problem. The question is whether the aether can be reconstructed from the algebra generated by its infinitesimal $q$-commutation relations. The Heisenberg uncertainty relation—read as the $q$-commutator $[\\hat{X},\\hat{P}]_q = i\\hbar_q$—is the germ to be lifted. This construction is traced from the enveloping algebras onward, through the Lusztig integral form and its $q$-deformed PBW basis to the $p$-adic and finite-field realisations."
+msgstr "Le phénomène concret que mettent au jour ces modèles est un problème de relèvement. La question est de savoir si l'éther peut être reconstruit à partir de l'algèbre engendrée par ses relations infinitésimales de $q$-commutation. La relation d'incertitude de Heisenberg — lue comme le $q$-commutateur $[\\hat{X},\\hat{P}]_q = i\\hbar_q$ — est le germe à relever. Cette construction est suivie depuis les algèbres enveloppantes, à travers la forme entière de Lusztig et sa base PBW $q$-déformée, jusqu'aux réalisations $p$-adiques et sur corps finis."
+
+#: folio/quantum-observable-universe/models-of-qous/cosmological-limits.md:17
+msgid "The conjecture is that the physically meaningful regime strictly satisfies $1 < q < \\infty$, where quantum and classical features coexist. Rigorously analyzing these limits requires controlling the singular behavior of the Frobenius form as $q \\to \\infty$. This remains an open problem."
+msgstr "La conjecture est que le régime physiquement pertinent vérifie strictement $1 < q < \\infty$, où coexistent caractères quantiques et classiques. Une analyse rigoureuse de ces limites exige de contrôler le comportement singulier de la forme de Frobenius lorsque $q \\to \\infty$. Cela reste un problème ouvert."
+
+#: folio/quantum-observable-universe/models-of-qous/spatial-realization-base-generality.md:7
+msgid "The contact form $\\varTheta_{A}$, which needs only $\\Omega^{1}(A)$, the Frobenius form and the universal derivation."
+msgstr "La forme de contact $\\varTheta_{A}$, qui ne requiert que $\\Omega^{1}(A)$, la forme de Frobenius et la dérivation universelle."
+
+#: folio/quantum-observable-universe/models-of-qous/spatial-realization-functor.md:11
+msgid "the contact form $\\varTheta_A \\in \\Omega^1(A)$, induced by the Frobenius form $\\int_A \\colon A \\to \\mathbf{1}$ via pullback along the universal derivation $d \\colon A \\to \\Omega^1(A)$;"
+msgstr "la forme de contact $\\varTheta_A \\in \\Omega^1(A)$, induite par la forme de Frobenius $\\int_A \\colon A \\to \\mathbf{1}$ par tiré en arrière le long de la dérivation universelle $d \\colon A \\to \\Omega^1(A)$ ;"
+
+#: folio/quantum-observable-universe/models-of-qous/physicist-translation.md:19
+msgid "the Einstein–Hilbert + Yang–Mills + Dirac action, with $q \\to 1$. The coupling constants $G$, $g$ emerge from the normalization of the Frobenius form $\\int_A$ and the :refterm[aether parameter]{#aether-parameter} $q$ respectively. They are not free parameters of the categorical theory. They are determined by the choice of archimedean realization."
+msgstr "l'action d'Einstein–Hilbert + Yang–Mills + Dirac, avec $q \\to 1$. Les constantes de couplage $G$ et $g$ émergent respectivement de la normalisation de la forme de Frobenius $\\int_A$ et du :refterm[paramètre d'éther]{#aether-parameter} $q$. Ce ne sont pas des paramètres libres de la théorie catégorique. Elles sont déterminées par le choix de la réalisation archimédienne."
+
+#: folio/quantum-observable-universe/models-of-qous/gr-substrate-geometry.md:3
+msgid "The field equations are postulated in the form that a variation of the action $\\mathfrak{S}_q$ with respect to the Levi form $L_\\varTheta$ would take:"
+msgstr "Les équations de champ sont postulées sous la forme que prendrait une variation de l'action $\\mathfrak{S}_q$ par rapport à la forme de Levi $L_\\varTheta$ :"
+
+#: folio/quantum-observable-universe/models-of-qous/outro-models-of-qous.md:3
+msgid "The final chapter of Part I (<a0>Lifting and Descent</a0>) resolves the cohomological obstructions $\\kappa_n \\in H^2(S, B)$ that govern lifting across the :refterm[brane]{#brane} tower, after which Part II develops the structural mechanics of braids, :refterm[Bring's surface]{#brings-surface}, particles, flavor multiplets, and the mass endomorphism."
+msgstr "Le dernier chapitre de la partie I (<a0>Relèvement et descente</a0>) traite des obstructions cohomologiques $\\kappa_n \\in H^2(S, B)$ qui régissent le relèvement le long de la tour de :refterm[branes]{#brane}, après quoi la partie II développe la mécanique structurelle des tresses, de la :refterm[surface de Bring]{#brings-surface}, des particules, des multiplets de saveur et de l'endomorphisme de masse."
+
+#: folio/quantum-observable-universe/models-of-qous/finite-field-realisation.md:1
+msgid "The finite field setting demonstrates that the Frobenius non-degeneracy and observability conditions do not depend on characteristic zero or archimedean structure."
+msgstr "Le cadre des corps finis montre que les conditions de non-dégénérescence de Frobenius et d'observabilité ne dépendent ni de la caractéristique zéro ni d'une structure archimédienne."
+
+#: folio/quantum-observable-universe/models-of-qous/jones-polynomials.md:3
+msgid "The fusion category $\\mathrm{Rep}_{\\mathbb{F}_p}(\\mathrm{SU}_q(2))$ carries a canonical $R$-matrix. This arises from the universal $R$-matrix of $U_q(\\mathfrak{sl}_2)$ specialised at a primitive $\\ell$-th root of unity in $\\overline{\\mathbb{F}}_p$. This $R$-matrix promotes the fundamental representation $V$ to a braided object. The :refterm[braid group]{#braid-group} $B_n$ acts on $V^{\\otimes n}$. The Markov trace then produces a knot invariant. Following standard Reshetikhin–Turaev normalisation, this yields the Jones polynomial $J_K(q) \\in \\mathbb{Z}[q^{\\pm 1/2}]$ modulo $p$."
+msgstr "La catégorie de fusion $\\mathrm{Rep}_{\\mathbb{F}_p}(\\mathrm{SU}_q(2))$ porte une $R$-matrice canonique. Celle-ci provient de la $R$-matrice universelle de $U_q(\\mathfrak{sl}_2)$ spécialisée en une racine primitive $\\ell$-ième de l'unité dans $\\overline{\\mathbb{F}}_p$. Cette $R$-matrice promeut la représentation fondamentale $V$ en un objet tressé. Le :refterm[groupe de tresses]{#braid-group} $B_n$ agit sur $V^{\\otimes n}$. La trace de Markov produit alors un invariant de nœuds. Selon la normalisation standard de Reshetikhin–Turaev, on obtient le polynôme de Jones $J_K(q) \\in \\mathbb{Z}[q^{\\pm 1/2}]$ modulo $p$."
+
+#: folio/quantum-observable-universe/models-of-qous/physical-units-gap-linear.md:11
+msgid "The gap in physical units vanishes linearly in $h = q - 1$ as $q \\to 1$. The categorical bound $\\Delta_q$ vanishes cubically. Both vanish identically at $q = 1$."
+msgstr "L'écart en unités physiques s'annule linéairement en $h = q - 1$ lorsque $q \\to 1$. La borne catégorique $\\Delta_q$ s'annule de façon cubique. Les deux s'annulent identiquement en $q = 1$."
+
+#: folio/quantum-observable-universe/models-of-qous/enveloping-algebras.md:1
+msgid "The Heisenberg uncertainty relation, $[\\hat{X},\\hat{P}]_q = i\\hbar_q$, provides a single physical $q$-commutator between position and momentum. The enveloping-algebra construction generalizes this germ to reconstruct the full :refterm[aether]{#aether} from its infinitesimal $q$-commutation data."
+msgstr "La relation d'incertitude de Heisenberg, $[\\hat{X},\\hat{P}]_q = i\\hbar_q$, fournit un unique $q$-commutateur physique entre position et impulsion. La construction par algèbres enveloppantes généralise ce germe pour reconstruire l':refterm[éther]{#aether} complet à partir de ses données infinitésimales de $q$-commutation."
+
+#: folio/quantum-observable-universe/models-of-qous/archimedean-encounter-intro.md:1
+msgid "The hyperbolic volume of a link complement is a topological invariant. Through the encounter mechanism, this volume determines a discrete mass spectrum. The archimedean wall connects this geometric rigidity to an algebraic counterpart."
+msgstr "Le volume hyperbolique d'un complémentaire d'entrelacs est un invariant topologique. Par le mécanisme de rencontre, ce volume détermine un spectre de masses discret. Le mur archimédien relie cette rigidité géométrique à un pendant algébrique."
+
+#: folio/quantum-observable-universe/models-of-qous/physical-units-gap-linear-proof.md:3
+msgid "The identity. With $\\mathfrak{E}_\\times(q) = \\tfrac12(q - q^{-1})$ and $\\hbar_q = (q - 1)/q$, which is defined because $q \\neq 0$ and nonzero because $q \\neq 1$,"
+msgstr "L'identité. Avec $\\mathfrak{E}_\\times(q) = \\tfrac12(q - q^{-1})$ et $\\hbar_q = (q - 1)/q$, qui est défini puisque $q \\neq 0$ et non nul puisque $q \\neq 1$,"
+
+#: folio/quantum-observable-universe/models-of-qous/webster-inner-product.md:1
+msgid "The inner product induced by the Tanaka–Webster metric $g_\\varTheta$ \\cite{tanaka1974,tanaka1975,webster1978} on the horizontal distribution $H = \\ker\\varTheta$ and its exterior powers is denoted $\\langle \\cdot, \\cdot \\rangle_\\varTheta$. For vector fields $X, Y$ and differential forms $\\alpha, \\beta$:"
+msgstr "Le produit scalaire induit par la métrique de Tanaka–Webster $g_\\varTheta$ \\cite{tanaka1974,tanaka1975,webster1978} sur la distribution horizontale $H = \\ker\\varTheta$ et ses puissances extérieures est noté $\\langle \\cdot, \\cdot \\rangle_\\varTheta$. Pour des champs de vecteurs $X, Y$ et des formes différentielles $\\alpha, \\beta$ :"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous-intro.md:3
+msgid "The Jones model arising from $\\mathbf{Rep}(\\mathrm{SU}_q(2))$ serves as the concrete anchor. Around it lies the wider landscape: archimedean realisations (Calabi–Yau, ALE spaces), $p$-adic quantum groups via Drinfeld's theory, finite-field models, and Witt-vector models. Each model instantiates the QOU axioms with different fibre geometry and ground rings. This illustrates the flexibility of the categorical framework while exposing the universal structural constraints. This landscape is surveyed through the physical interpretation of the $q$-weighted Yang–Mills–Levi functional and the main commutative diagram relating categorical and differential structures."
+msgstr "Le modèle de Jones issu de $\\mathbf{Rep}(\\mathrm{SU}_q(2))$ sert d'ancrage concret. Autour de lui s'étend un paysage plus vaste : réalisations archimédiennes (Calabi–Yau, espaces ALE), groupes quantiques $p$-adiques via la théorie de Drinfeld, modèles sur corps finis et modèles par vecteurs de Witt. Chaque modèle instancie les axiomes des QOU avec une géométrie de fibre et des anneaux de base différents. Cela illustre la souplesse du cadre catégorique tout en mettant au jour les contraintes structurelles universelles. Ce paysage est parcouru à travers l'interprétation physique de la fonctionnelle de Yang–Mills–Levi pondérée en $q$ et le diagramme commutatif principal reliant structures catégoriques et différentielles."
+
+#: folio/quantum-observable-universe/models-of-qous/jones-polynomials.md:5
+msgid "The knot crossing number counts the $R$-matrix applications. Thus $J_K(q)$ is a polynomial of degree bounded by the crossing number. The Hecke algebra structure constants control its coefficients. At a root of unity $q = \\zeta_\\ell$, divisibility patterns of $J_K(q)$ encode the modular-Hecke combinatorics."
+msgstr "Le nombre de croisements du nœud compte les applications de la $R$-matrice. Ainsi, $J_K(q)$ est un polynôme de degré borné par le nombre de croisements. Les constantes de structure de l'algèbre de Hecke contrôlent ses coefficients. En une racine de l'unité $q = \\zeta_\\ell$, les motifs de divisibilité de $J_K(q)$ encodent la combinatoire de Hecke modulaire."
+
+#: folio/quantum-observable-universe/models-of-qous/physicist-translation.md:4
+msgid "The Lagrangian endomorphism $\\Phi_q = \\mathcal{L}_q$ becomes the Lagrangian density $\\mathscr{L}(x)$, a section of the density bundle."
+msgstr "L'endomorphisme lagrangien $\\Phi_q = \\mathcal{L}_q$ devient la densité lagrangienne $\\mathscr{L}(x)$, une section du fibré des densités."
+
+#: folio/quantum-observable-universe/models-of-qous/step-physical.md:3
+msgid "The later chapters develop fluid dynamics of the :refterm[brane]{#brane}, stochastic mechanics of the Markov trace, categorical information theory, quantum measurement as fibre-functor behaviour, and the $q$-geometric Langlands correspondence."
+msgstr "Les chapitres ultérieurs développent la dynamique des fluides de la :refterm[brane]{#brane}, la mécanique stochastique de la trace de Markov, la théorie catégorique de l'information, la mesure quantique en tant que comportement du foncteur fibre, et la correspondance de Langlands $q$-géométrique."
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-archimedean-bridge-proof.md:18
+#, python-brace-format
+msgid "The Lean declaration {code0} returns a structure field {code1} asserting $\\tau(\\pi_V \\circ d) = $ {code2} for an otherwise unconstrained morphism {code3}; it assumes the square itself, which is more than the compatibility hypothesis of the statement, and does not compute the bottom arrow. Its {code4} composes $\\pi_V$ before $d$ in diagrammatic order, the reverse of $\\pi_V \\circ d$. $\\square$"
+msgstr "La déclaration Lean {code0} renvoie un champ de structure {code1} affirmant $\\tau(\\pi_V \\circ d) = $ {code2} pour un morphisme {code3} par ailleurs non contraint ; elle suppose le carré lui-même, ce qui est plus que l'hypothèse de compatibilité de l'énoncé, et ne calcule pas la flèche du bas. Son {code4} compose $\\pi_V$ avant $d$ dans l'ordre diagrammatique, à l'inverse de $\\pi_V \\circ d$. $\\square$"
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-archimedean-bridge-proof.md:9
+#, python-brace-format
+msgid "The Lean declaration {code0} returns a structure field {code1} asserting $\\tau(\\pi_V \\circ d) = $ {code2} for an otherwise unconstrained morphism {code3}; it records the hypothesis of the first step and does not compute the bottom arrow. $\\square$ Proof. The square has two halves of different status. The categorical vertical projection is the :refterm[contact projection]{#contact-projection} $\\pi_V = \\varTheta_A \\wedge \\iota_\\xi$, built from the Reeb data alone, so it is carried to the geometric projection $\\varTheta \\wedge \\iota_\\xi$ as soon as $\\tau$ carries the Reeb data to the Reeb data and respects wedge, contraction and $d$; that compatibility is the realisation hypothesis of the statement, and Lean assumes the whole square. Granted that, the bottom arrow is computed from the splitting of forms and Cartan's formula, and the horizontal case gives the archimedean $d_q$."
+msgstr "La déclaration Lean {code0} renvoie un champ de structure {code1} affirmant $\\tau(\\pi_V \\circ d) = $ {code2} pour un morphisme {code3} par ailleurs non contraint ; elle consigne l'hypothèse de la première étape et ne calcule pas la flèche du bas. $\\square$ Démonstration. Le carré comporte deux moitiés de statut différent. La projection verticale catégorique est la :refterm[projection de contact]{#contact-projection} $\\pi_V = \\varTheta_A \\wedge \\iota_\\xi$, construite à partir des seules données de Reeb ; elle est donc envoyée sur la projection géométrique $\\varTheta \\wedge \\iota_\\xi$ dès que $\\tau$ envoie les données de Reeb sur les données de Reeb et respecte le produit extérieur, la contraction et $d$ ; cette compatibilité est l'hypothèse de réalisation de l'énoncé, et Lean suppose le carré tout entier. Ceci étant admis, la flèche du bas se calcule à partir du scindage des formes et de la formule de Cartan, et le cas horizontal donne le $d_q$ archimédien."
+
+#: folio/quantum-observable-universe/models-of-qous/physical-units-gap-linear-proof.md:14
+msgid "The linear order matches the first-order Reeb coupling $1 - q^{-1}$ of the <a0>categorical Dirac operator</a0>, which also vanishes to first order in $h$. $\\square$"
+msgstr "L'ordre linéaire correspond au couplage de Reeb du premier ordre $1 - q^{-1}$ de l'<a0>opérateur de Dirac catégorique</a0>, qui s'annule lui aussi au premier ordre en $h$. $\\square$"
+
+#: folio/quantum-observable-universe/models-of-qous/ale.md:1
+msgid "The links of ALE spaces provide a discrete, ADE-indexed family of archimedean quantum observable universes."
+msgstr "Les links des espaces ALE fournissent une famille discrète, indexée par ADE, d'univers observables quantiques archimédiens."
+
+#: folio/quantum-observable-universe/models-of-qous/step-archimedean.md:3
+msgid "The mass endomorphism $\\mathfrak{m}(K) = \\mathrm{Vol}(K) \\cdot c_q^{-2}$ is the non-abelian Stokes integration of the Reeb flow against the :refterm[categorical action]{#categorical-action}. It is evaluated using Wedderburn decomposition, partition channels $y_\\lambda \\chi^\\lambda$, crystal bases, and $\\Delta_\\lambda$ gating."
+msgstr "L'endomorphisme de masse $\\mathfrak{m}(K) = \\mathrm{Vol}(K) \\cdot c_q^{-2}$ est l'intégration de Stokes non abélienne du flot de Reeb contre l':refterm[action catégorique]{#categorical-action}. Il est évalué au moyen de la décomposition de Wedderburn, des canaux de partition $y_\\lambda \\chi^\\lambda$, des bases cristallines et du filtrage par $\\Delta_\\lambda$."
+
+#: folio/quantum-observable-universe/models-of-qous/symmetric-point-intro.md:1
+msgid "The mass-gap conjecture locates the vanishing of the gap on the $2$-torsion locus $\\mu_2 = \\{1, -1\\} \\subset \\mathbb{G}_m$. This section examines the symmetric point $q = 1$ directly. This section determines which structures of the mass tower $\\mathrm{End}_{\\mathbf{C}}(A_n)$ survive the specialisation, which degenerate, and at what order in $h = q - 1$ each lost structure restores when the deformation switches back on. The pattern is uniform. The symmetric point deletes no spectrum, but loses resolution. Distinctions that braiding maintains—chirality of crossings, inter-nucleon channel identity, accidental level coincidences—collapse at $q = 1$ and reopen at definite infinitesimal orders."
+msgstr "La conjecture du gap de masse situe l'annulation du gap sur le lieu de $2$-torsion $\\mu_2 = \\{1, -1\\} \\subset \\mathbb{G}_m$. Cette section examine directement le point symétrique $q = 1$. Elle détermine quelles structures de la tour des masses $\\mathrm{End}_{\\mathbf{C}}(A_n)$ survivent à la spécialisation, lesquelles dégénèrent, et à quel ordre en $h = q - 1$ chaque structure perdue se rétablit lorsque la déformation est réactivée. Le schéma est uniforme. Le point symétrique ne supprime aucun spectre, mais perd de la résolution. Les distinctions que maintient le tressage — chiralité des croisements, identité des canaux entre nucléons, coïncidences accidentelles de niveaux — s'effondrent en $q = 1$ et réapparaissent à des ordres infinitésimaux déterminés."
+
+#: folio/quantum-observable-universe/models-of-qous/ale.md:5
+msgid "The McKay correspondence \\cite{mckay1980graphs} classifies the subgroups $\\Gamma$ by ADE Dynkin diagrams. The exceptional divisors of $X \\to \\mathbb{C}^2/\\Gamma$ are copies of $\\mathbb{CP}^1$ intersecting in the corresponding Dynkin pattern. Because $S^3/\\Gamma$ is connected, the :refterm[aether parameter]{#aether-parameter} $q$ is constant. The :refterm[weight decomposition]{#weight-decomposition} inherits the $\\Gamma$-equivariant splitting of forms on $S^3$. The Reeb decomposition reduces to the Hopf fibration $S^3/\\Gamma \\to S^2$, with the Reeb vector field $\\xi$ generating the $\\mathrm{U}(1)$ fibre rotation."
+msgstr "La correspondance de McKay \\cite{mckay1980graphs} classe les sous-groupes $\\Gamma$ par les diagrammes de Dynkin ADE. Les diviseurs exceptionnels de $X \\to \\mathbb{C}^2/\\Gamma$ sont des copies de $\\mathbb{CP}^1$ qui se coupent selon le motif de Dynkin correspondant. Comme $S^3/\\Gamma$ est connexe, le :refterm[paramètre d'éther]{#aether-parameter} $q$ est constant. La :refterm[décomposition en poids]{#weight-decomposition} hérite du scindage $\\Gamma$-équivariant des formes sur $S^3$. La décomposition de Reeb se réduit à la fibration de Hopf $S^3/\\Gamma \\to S^2$, le champ de vecteurs de Reeb $\\xi$ engendrant la rotation de la fibre $\\mathrm{U}(1)$."
+
+#: folio/quantum-observable-universe/models-of-qous/physical-units-gap-linear.md:1
+msgid "The observable gap and the categorical bound scale differently near the symmetric point $q = 1$. Expressing the gap in physical units divides the cubically-vanishing categorical bound by $\\hbar_q^{\\,2}$. This changes the vanishing order from cubic to linear."
+msgstr "L'écart observable et la borne catégorique ne se comportent pas de la même façon près du point symétrique $q = 1$. Exprimer l'écart en unités physiques revient à diviser la borne catégorique, qui s'annule de façon cubique, par $\\hbar_q^{\\,2}$. L'ordre d'annulation passe ainsi de cubique à linéaire."
+
+#: folio/quantum-observable-universe/models-of-qous/spatial-realization-base-generality.md:6
+msgid "The one-forms. The module $\\Omega^{1}(A)$ of Kähler differentials exists by hypothesis, and the constructions use that $\\tau(\\Omega^{1}(A))$ is the module of sections of a bundle — that is, that $\\Omega^{1}(A)$ is a dualisable object of $\\mathbf{C}$ of constant rank. For a finitely generated algebra over a field, $\\Omega^{1}(A)$ finitely generated projective of rank $\\dim A$ is equivalent to smoothness \\cite{hartshorne-1977}; it is the same hypothesis under which the Hochschild–Kostant–Rosenberg theorem identifies :refterm[Hochschild homology]{#hochschild-homology} with differential forms \\cite{hkr-1962}."
+msgstr "Les formes de degré un. Le module $\\Omega^{1}(A)$ des différentielles de Kähler existe par hypothèse, et les constructions utilisent le fait que $\\tau(\\Omega^{1}(A))$ est le module des sections d'un fibré — c'est-à-dire que $\\Omega^{1}(A)$ est un objet dualisable de $\\mathbf{C}$ de rang constant. Pour une algèbre de type fini sur un corps, le fait que $\\Omega^{1}(A)$ soit projectif de type fini de rang $\\dim A$ équivaut à la lissité \\cite{hartshorne-1977} ; c'est la même hypothèse que celle sous laquelle le théorème de Hochschild–Kostant–Rosenberg identifie l':refterm[homologie de Hochschild]{#hochschild-homology} aux formes différentielles \\cite{hkr-1962}."
+
+#: folio/quantum-observable-universe/models-of-qous/spatial-realization-base-generality.md:5
+msgid "The points. $M$ is the set of <a0>categorical points</a0> $p \\colon \\mathbf{1} \\to A$, and the local germ $A/\\mathfrak{m}_{p}^{2} \\cong \\mathbf{1} \\oplus \\mathfrak{m}_{p}/\\mathfrak{m}_{p}^{2}$ at $p$ is Zariski's description of a tangent space; it makes sense for any commutative algebra and gives a vector space of constant dimension exactly when $A$ is regular."
+msgstr "Les points. $M$ est l'ensemble des <a0>points catégoriques</a0> $p \\colon \\mathbf{1} \\to A$, et le germe local $A/\\mathfrak{m}_{p}^{2} \\cong \\mathbf{1} \\oplus \\mathfrak{m}_{p}/\\mathfrak{m}_{p}^{2}$ en $p$ est la description de Zariski d'un espace tangent ; elle a un sens pour toute algèbre commutative et donne un espace vectoriel de dimension constante exactement lorsque $A$ est régulière."
+
+#: folio/quantum-observable-universe/models-of-qous/skew-poisson-integration-proof.md:1
+msgid "The proof of Theorem 3.7 in Leitner (arXiv:math/0602138) has two parts."
+msgstr "La démonstration du théorème 3.7 de Leitner (arXiv:math/0602138) comporte deux parties."
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous-intro.md:1
+msgid "The QOU axioms admit realisations across diverse ground fields and geometric settings. This chapter separates the universal features forced by the axioms from the model-dependent features fixed by the ground ring and fibre geometry."
+msgstr "Les axiomes des QOU admettent des réalisations sur des corps de base et dans des cadres géométriques variés. Ce chapitre sépare les traits universels imposés par les axiomes des traits dépendant du modèle, fixés par l'anneau de base et par la géométrie de la fibre."
+
+#: folio/quantum-observable-universe/models-of-qous/main-commutative-diagram.md:24
+msgid "The reading of each edge (top row, columns, and bottom row) is given in the <a0>diagram interpretation</a0>."
+msgstr "La lecture de chaque arête (ligne supérieure, colonnes et ligne inférieure) est donnée dans l'<a0>interprétation du diagramme</a0>."
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-archimedean-bridge-proof.md:12
+msgid "The realisation. Under the <a0>spatial realisation</a0>, the Frobenius form goes to the contact integral $\\int_M \\alpha \\wedge (d\\varTheta)^n$, the categorical contact form $\\varTheta_A$ goes to $\\varTheta$, and the generator $\\xi$ of the :refterm[maximal torus]{#maximal-torus} goes to the Reeb field, with $\\iota_\\xi\\varTheta = 1$ and $\\iota_\\xi d\\varTheta = 0$. Since $\\tau$ respects contraction and wedge product, $\\tau(\\iota_\\xi\\alpha) = \\iota_\\xi\\tau(\\alpha)$ and $\\tau(\\varTheta_A \\wedge \\beta) = \\varTheta \\wedge \\tau(\\beta)$, and composing the two gives $\\tau \\circ \\pi_V = (\\varTheta \\wedge \\iota_\\xi) \\circ \\tau$. This uses that $\\pi_V$ is the contact projection; the torus-weight projection $\\mathrm{wt}_{\\neq 0}$ of the <a1>weight decomposition</a1> would not do, since having nonzero weight and lying along $\\varTheta$ are different conditions on a general contact manifold."
+msgstr "La réalisation. Sous la <a0>réalisation spatiale</a0>, la forme de Frobenius est envoyée sur l'intégrale de contact $\\int_M \\alpha \\wedge (d\\varTheta)^n$, la forme de contact catégorique $\\varTheta_A$ sur $\\varTheta$, et le générateur $\\xi$ du :refterm[tore maximal]{#maximal-torus} sur le champ de Reeb, avec $\\iota_\\xi\\varTheta = 1$ et $\\iota_\\xi d\\varTheta = 0$. Comme $\\tau$ respecte la contraction et le produit extérieur, $\\tau(\\iota_\\xi\\alpha) = \\iota_\\xi\\tau(\\alpha)$ et $\\tau(\\varTheta_A \\wedge \\beta) = \\varTheta \\wedge \\tau(\\beta)$, et la composition des deux donne $\\tau \\circ \\pi_V = (\\varTheta \\wedge \\iota_\\xi) \\circ \\tau$. On utilise ici le fait que $\\pi_V$ est la projection de contact ; la projection sur les poids du tore $\\mathrm{wt}_{\\neq 0}$ de la <a1>décomposition en poids</a1> ne conviendrait pas, puisque être de poids non nul et être dirigé selon $\\varTheta$ sont des conditions différentes sur une variété de contact générale."
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-archimedean-bridge-proof.md:3
+msgid "The realisation. Under the <a0>spatial realisation</a0>, the Frobenius form goes to the contact integral $\\int_M \\alpha \\wedge (d\\varTheta)^n$, the generator $\\xi$ of the :refterm[maximal torus]{#maximal-torus} goes to the Reeb field, with $\\iota_\\xi\\varTheta = 1$ and $\\iota_\\xi d\\varTheta = 0$, and the :refterm[weight decomposition]{#weight-decomposition} $\\pi_H, \\pi_V$ goes to the splitting $\\Omega^k(M) = \\Omega^k_H(M) \\oplus \\varTheta \\wedge \\Omega^{k-1}_H(M)$, where $\\Omega_H$ consists of the forms annihilated by $\\iota_\\xi$. The last correspondence is the realisation hypothesis of the statement: being of nonzero weight under the torus and lying along $\\varTheta$ are different conditions on a general contact manifold, since a horizontal form can vary along the Reeb flow, so the identification of $\\tau(\\pi_V)$ with the projection onto $\\varTheta \\wedge \\Omega_H$ is an assumption about the realisation rather than a consequence of the weight decomposition, and the statement makes it explicitly."
+msgstr "La réalisation. Sous la <a0>réalisation spatiale</a0>, la forme de Frobenius est envoyée sur l'intégrale de contact $\\int_M \\alpha \\wedge (d\\varTheta)^n$, le générateur $\\xi$ du :refterm[tore maximal]{#maximal-torus} sur le champ de Reeb, avec $\\iota_\\xi\\varTheta = 1$ et $\\iota_\\xi d\\varTheta = 0$, et la :refterm[décomposition en poids]{#weight-decomposition} $\\pi_H, \\pi_V$ sur la décomposition $\\Omega^k(M) = \\Omega^k_H(M) \\oplus \\varTheta \\wedge \\Omega^{k-1}_H(M)$, où $\\Omega_H$ est formé des formes annulées par $\\iota_\\xi$. Cette dernière correspondance est l'hypothèse de réalisation de l'énoncé : être de poids non nul sous le tore et être dirigé selon $\\varTheta$ sont des conditions différentes sur une variété de contact générale, puisqu'une forme horizontale peut varier le long du flot de Reeb ; l'identification de $\\tau(\\pi_V)$ à la projection sur $\\varTheta \\wedge \\Omega_H$ est donc une hypothèse portant sur la réalisation et non une conséquence de la décomposition en poids, et l'énoncé la formule explicitement."
+
+#: folio/quantum-observable-universe/models-of-qous/spatial-realization-functor.md:12
+msgid "the Reeb derivation $\\xi$, the generator of the :refterm[maximal torus]{#maximal-torus} action."
+msgstr "la dérivation de Reeb $\\xi$, générateur de l'action du :refterm[tore maximal]{#maximal-torus}."
+
+#: folio/quantum-observable-universe/models-of-qous/spatial-realization-functor-remark.md:13
+msgid "The Reeb derivation. The generator $\\xi$ satisfies the Cartan relations $\\iota_\\xi \\varTheta_A = \\mathrm{id}_{\\mathbf{1}}$ and $\\iota_\\xi d\\varTheta_A = 0$ within the non-commutative differential calculus."
+msgstr "La dérivation de Reeb. Le générateur $\\xi$ satisfait les relations de Cartan $\\iota_\\xi \\varTheta_A = \\mathrm{id}_{\\mathbf{1}}$ et $\\iota_\\xi d\\varTheta_A = 0$ au sein du calcul différentiel non commutatif."
+
+#: folio/quantum-observable-universe/models-of-qous/reeb-decomposition.md:9
+msgid "The Reeb vector $\\xi$ also generates the $\\mathrm{U}(1)$-action (the :refterm[maximal torus]{#maximal-torus}), and that action gives a second, different split: the :refterm[weight decomposition]{#weight-decomposition} $\\alpha = \\mathrm{wt}_0\\alpha + \\mathrm{wt}_{\\neq 0}\\alpha$ into the $\\mathrm{U}(1)$-invariant part and the part of non-zero weight. The contact split records whether $\\alpha$ contains the $\\varTheta$ direction; the weight split records how $\\alpha$ transforms under the flow of $\\xi$. A horizontal form can carry non-zero weight, and a $\\mathrm{U}(1)$-invariant form can have a vertical component, for instance $\\varTheta$ itself."
+msgstr "Le vecteur de Reeb $\\xi$ engendre aussi la $\\mathrm{U}(1)$-action (le :refterm[tore maximal]{#maximal-torus}), et cette action fournit une seconde décomposition, différente : la :refterm[décomposition en poids]{#weight-decomposition} $\\alpha = \\mathrm{wt}_0\\alpha + \\mathrm{wt}_{\\neq 0}\\alpha$ en partie $\\mathrm{U}(1)$-invariante et partie de poids non nul. La décomposition de contact enregistre si $\\alpha$ contient la direction $\\varTheta$ ; la décomposition en poids enregistre la manière dont $\\alpha$ se transforme sous le flot de $\\xi$. Une forme horizontale peut porter un poids non nul, et une forme $\\mathrm{U}(1)$-invariante peut avoir une composante verticale, par exemple $\\varTheta$ elle-même."
+
+#: folio/quantum-observable-universe/models-of-qous/finite-field-realisation.md:5
+msgid "The regular representation provides the Frobenius–Hopf object $A$. The forgetful functor to $\\mathrm{Vect}_{\\mathbb{F}_p}$ provides the fibre functor $\\tau$. Semisimplicity of the fusion category guarantees the non-degeneracy of the Frobenius form $\\int_A$. The observability condition $\\mathrm{Hom}(\\mathbf{1}, \\mathrm{Ad}(A)) = 0$ holds for $q \\neq 1$, as the trivial representation does not appear as a summand of the adjoint representation."
+msgstr "La représentation régulière fournit l'objet de Frobenius–Hopf $A$. Le foncteur d'oubli vers $\\mathrm{Vect}_{\\mathbb{F}_p}$ fournit le foncteur fibre $\\tau$. La semi-simplicité de la catégorie de fusion garantit la non-dégénérescence de la forme de Frobenius $\\int_A$. La condition d'observabilité $\\mathrm{Hom}(\\mathbf{1}, \\mathrm{Ad}(A)) = 0$ est satisfaite pour $q \\neq 1$, car la représentation triviale n'apparaît pas comme facteur direct de la représentation adjointe."
+
+#: folio/quantum-observable-universe/models-of-qous/spatial-realization-base-generality.md:14
+msgid "The singular base. The one case the constructions exclude is a base whose Kähler module fails to be projective. The :refterm[affine cone]{#bring-cone-tetraplectic-structure} over Bring's curve is such a base: away from the vertex it is smooth, but at the vertex the fibre of $\\mathfrak{m}_{p}/\\mathfrak{m}_{p}^{2}$ jumps to the dimension of the ambient space, $\\Omega^{1}$ is not locally free, and the Hochschild–Kostant–Rosenberg identification fails. The link of that vertex — the boundary of a small neighbourhood of it — is a three-manifold fibred by circles over the curve with Euler number $2 - 2g = -6$ \\cite{orlik-wagreich1971}, whose fundamental group is infinite; a quaternionic model of the cone describes the smooth fibre near a point of the curve, not this link. The phrase \"ordinary smooth manifold\" therefore has a single function in the definition: it excludes the vertex. Stated as the categorical condition, that exclusion is a checkable hypothesis, and the generality of the previous paragraph follows without further work."
+msgstr "La base singulière. Le seul cas que les constructions excluent est celui d'une base dont le module de Kähler n'est pas projectif. Le :refterm[cône affine]{#bring-cone-tetraplectic-structure} sur la courbe de Bring est une telle base : hors du sommet il est lisse, mais au sommet la fibre de $\\mathfrak{m}_{p}/\\mathfrak{m}_{p}^{2}$ saute jusqu'à la dimension de l'espace ambiant, $\\Omega^{1}$ n'est pas localement libre, et l'identification de Hochschild–Kostant–Rosenberg tombe en défaut. Le link de ce sommet — le bord d'un petit voisinage de celui-ci — est une variété de dimension trois fibrée en cercles au-dessus de la courbe, de nombre d'Euler $2 - 2g = -6$ \\cite{orlik-wagreich1971}, dont le groupe fondamental est infini ; un modèle quaternionique du cône décrit la fibre lisse près d'un point de la courbe, et non ce link. L'expression « variété lisse ordinaire » n'a donc qu'une seule fonction dans la définition : exclure le sommet. Formulée comme condition catégorique, cette exclusion est une hypothèse vérifiable, et la généralité du paragraphe précédent s'ensuit sans travail supplémentaire."
+
+#: folio/quantum-observable-universe/models-of-qous/symmetric-point-resolution-loss.md:1
+msgid "The specialisation $q = 1$ deletes no part of the mass tower. The weight spectrum of $\\mathrm{End}_{\\mathbf{C}}(A_n)$ remains semisimple. Every Plancherel weight $w_\\lambda(q) = [n]_q! \\,/\\, H_q(\\lambda)^2$ is strictly positive at $q = 1$ (the classical measure $d_\\lambda^2/n!$). The symmetric point loses resolution in two graded ways, collected into a stratification."
+msgstr "La spécialisation $q = 1$ ne supprime aucune partie de la tour des masses. Le spectre des poids de $\\mathrm{End}_{\\mathbf{C}}(A_n)$ reste semi-simple. Tout poids de Plancherel $w_\\lambda(q) = [n]_q! \\,/\\, H_q(\\lambda)^2$ est strictement positif en $q = 1$ (la mesure classique $d_\\lambda^2/n!$). Le point symétrique perd de la résolution de deux manières graduées, rassemblées en une stratification."
+
+#: folio/quantum-observable-universe/models-of-qous/symmetric-point-resolution-loss.md:14
+msgid "The stratification. Collecting these rates with the gap orders of the linear-vanishing identity gives a uniform picture of the infinitesimal neighbourhood $q = 1 + \\varepsilon$:"
+msgstr "La stratification. En rassemblant ces taux avec les ordres d'annulation du gap de l'identité d'annulation linéaire, on obtient une image uniforme du voisinage infinitésimal $q = 1 + \\varepsilon$ :"
+
+#: folio/quantum-observable-universe/models-of-qous/physicist-translation.md:7
+msgid "The three-term decomposition then reads"
+msgstr "La décomposition en trois termes s'écrit alors"
+
+#: folio/quantum-observable-universe/models-of-qous/main-commutative-diagram-interpretation.md:3
+msgid "The top row sends a jet to the Einstein-type field equation via the Euler–Lagrange operator. The left column evaluates a jet at a fibre point to produce a linearised section. The right column implements the coupling through the aether field $q$. The bottom row applies the parallel-transport equation whose linearisation is the Schrödinger equation."
+msgstr "La ligne supérieure envoie un jet sur l'équation de champ de type Einstein via l'opérateur d'Euler–Lagrange. La colonne de gauche évalue un jet en un point de la fibre pour produire une section linéarisée. La colonne de droite réalise le couplage par le champ d'éther $q$. La ligne inférieure applique l'équation de transport parallèle dont la linéarisation est l'équation de Schrödinger."
+
+#: folio/quantum-observable-universe/models-of-qous/archimedean-models-intro.md:6
+msgid "The unit circle bundle over :refterm[Bring's surface]{#brings-surface}: the Seifert fibration over the genus-four curve $\\Sigma_4$ ($\\chi(\\Sigma_4) = -6$) produces the canonical five-fold symmetric fibre geometry."
+msgstr "Le fibré en cercles unités au-dessus de la :refterm[surface de Bring]{#brings-surface} : la fibration de Seifert au-dessus de la courbe de genre quatre $\\Sigma_4$ ($\\chi(\\Sigma_4) = -6$) produit la géométrie de fibre canonique à symétrie d'ordre cinq."
+
+#: folio/quantum-observable-universe/models-of-qous/irreducible-connection.md:3
+msgid "The vanishing cohomology $H^0(M, \\mathrm{Ad}(P)) = 0$ provides the archimedean instance of $\\mathrm{Hom}_{\\mathbf{C}}(\\mathbf{1}, \\mathrm{Ad}(A)) = 0$. Concretely, a non-zero section $s \\in H^0(M, \\mathrm{Ad}(P))$ furnishes an $\\mathrm{Ad}$-invariant direction in $\\mathfrak{su}(2)$ at every point. This reduces the connection to $\\mathrm{U}(1)$. The QOU vanishing axiom forbids this, forcing the gauge orbit of $A$ to be free."
+msgstr "L'annulation de la cohomologie $H^0(M, \\mathrm{Ad}(P)) = 0$ fournit l'instance archimédienne de $\\mathrm{Hom}_{\\mathbf{C}}(\\mathbf{1}, \\mathrm{Ad}(A)) = 0$. Concrètement, une section non nulle $s \\in H^0(M, \\mathrm{Ad}(P))$ fournit une direction $\\mathrm{Ad}$-invariante dans $\\mathfrak{su}(2)$ en chaque point. Cela réduit la connexion à $\\mathrm{U}(1)$. L'axiome d'annulation des QOU l'interdit, ce qui force l'orbite de jauge de $A$ à être libre."
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-archimedean-bridge-proof.md:5
+msgid "The vertical projection is $\\varTheta \\wedge \\iota_\\xi$. Write a form as $\\omega = \\omega_H + \\varTheta \\wedge \\beta$ with $\\omega_H, \\beta$ horizontal. Since $\\iota_\\xi$ is an antiderivation with $\\iota_\\xi\\varTheta = 1$ and kills horizontal forms, $\\iota_\\xi\\omega = \\beta$, so $\\varTheta \\wedge \\iota_\\xi\\omega = \\varTheta \\wedge \\beta$ is exactly the vertical part of $\\omega$. Applied to $\\omega = d\\alpha$, this gives $\\tau(\\pi_V \\circ d)\\,\\alpha = \\varTheta \\wedge \\iota_\\xi d\\alpha$ for every $\\alpha$, which is the commuting square. Cartan's formula $\\mathcal{L}_\\xi = \\iota_\\xi d + d\\,\\iota_\\xi$ rewrites the bottom arrow as $\\varTheta \\wedge (\\mathcal{L}_\\xi - d\\,\\iota_\\xi)$."
+msgstr "La projection verticale est $\\varTheta \\wedge \\iota_\\xi$. Écrivons une forme sous la forme $\\omega = \\omega_H + \\varTheta \\wedge \\beta$ avec $\\omega_H, \\beta$ horizontales. Comme $\\iota_\\xi$ est une antidérivation avec $\\iota_\\xi\\varTheta = 1$ et annule les formes horizontales, $\\iota_\\xi\\omega = \\beta$, de sorte que $\\varTheta \\wedge \\iota_\\xi\\omega = \\varTheta \\wedge \\beta$ est exactement la partie verticale de $\\omega$. Appliqué à $\\omega = d\\alpha$, cela donne $\\tau(\\pi_V \\circ d)\\,\\alpha = \\varTheta \\wedge \\iota_\\xi d\\alpha$ pour tout $\\alpha$, ce qui est le carré commutatif. La formule de Cartan $\\mathcal{L}_\\xi = \\iota_\\xi d + d\\,\\iota_\\xi$ réécrit la flèche inférieure sous la forme $\\varTheta \\wedge (\\mathcal{L}_\\xi - d\\,\\iota_\\xi)$."
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-archimedean-bridge-proof.md:14
+msgid "The vertical projection is $\\varTheta \\wedge \\iota_\\xi$. Write a form as $\\omega = \\omega_H + \\varTheta \\wedge \\beta$ with $\\omega_H, \\beta$ horizontal. Since $\\iota_\\xi$ is an antiderivation with $\\iota_\\xi\\varTheta = 1$ and kills horizontal forms, $\\iota_\\xi\\omega = \\beta$, so $\\varTheta \\wedge \\iota_\\xi\\omega = \\varTheta \\wedge \\beta$ is exactly the vertical part of $\\omega$. Applied to $\\omega = d\\alpha$, with $\\tau$ commuting with $d$, this gives $\\tau(\\pi_V \\circ d)\\,\\alpha = \\varTheta \\wedge \\iota_\\xi d\\alpha$ for every $\\alpha$, which is the commuting square. Cartan's formula $\\mathcal{L}_\\xi = \\iota_\\xi d + d\\,\\iota_\\xi$ rewrites the bottom arrow as $\\varTheta \\wedge (\\mathcal{L}_\\xi - d\\,\\iota_\\xi)$."
+msgstr "La projection verticale est $\\varTheta \\wedge \\iota_\\xi$. Écrivons une forme sous la forme $\\omega = \\omega_H + \\varTheta \\wedge \\beta$ avec $\\omega_H, \\beta$ horizontales. Comme $\\iota_\\xi$ est une antidérivation avec $\\iota_\\xi\\varTheta = 1$ et annule les formes horizontales, $\\iota_\\xi\\omega = \\beta$, de sorte que $\\varTheta \\wedge \\iota_\\xi\\omega = \\varTheta \\wedge \\beta$ est exactement la partie verticale de $\\omega$. Appliqué à $\\omega = d\\alpha$, $\\tau$ commutant avec $d$, cela donne $\\tau(\\pi_V \\circ d)\\,\\alpha = \\varTheta \\wedge \\iota_\\xi d\\alpha$ pour tout $\\alpha$, ce qui est le carré commutatif. La formule de Cartan $\\mathcal{L}_\\xi = \\iota_\\xi d + d\\,\\iota_\\xi$ réécrit la flèche inférieure sous la forme $\\varTheta \\wedge (\\mathcal{L}_\\xi - d\\,\\iota_\\xi)$."
+
+#: folio/quantum-observable-universe/models-of-qous/gr-substrate-geometry.md:14
+msgid "The weight $q(p)$. The <a0>$q$-weighted curvature–Levi functional</a0> couples the :refterm[instanton]{#categorical-instanton} energy to the :refterm[aether]{#aether} by weighting the horizontal self-dual curvature by the local Levi-form magnitude $q(p)$. Regions where $F_A^+$ overlaps the Levi form $L_\\varTheta$ contribute more strongly."
+msgstr "Le poids $q(p)$. La <a0>fonctionnelle courbure–Levi pondérée en $q$</a0> couple l'énergie de l':refterm[instanton]{#categorical-instanton} à l':refterm[éther]{#aether} en pondérant la courbure autoduale horizontale par la grandeur locale de la forme de Levi $q(p)$. Les régions où $F_A^+$ chevauche la forme de Levi $L_\\varTheta$ contribuent plus fortement."
+
+#: folio/quantum-observable-universe/models-of-qous/skew-poisson-integration.md:7
+msgid "Then (Leitner, Theorem 3.7) $U$ is the distribution algebra $\\mathrm{Dist}(G)$ of a formal group $G$ over $k$, and $\\{H_i, G\\}$ is a geometric formal group."
+msgstr "Alors (Leitner, théorème 3.7) $U$ est l'algèbre des distributions $\\mathrm{Dist}(G)$ d'un groupe formel $G$ sur $k$, et $\\{H_i, G\\}$ est un groupe formel géométrique."
+
+#: folio/quantum-observable-universe/models-of-qous/main-commutative-diagram.md:6
+msgid "Then the following diagram commutes in this sense: the top-right path assigns to each jet the aether value $q$, and with it the solution space in the lower-right corner, and the left-bottom path sends the same jet to a section that lies in that solution space."
+msgstr "Alors le diagramme suivant commute au sens suivant : le chemin haut-droite associe à chaque jet la valeur d'éther $q$, et avec elle l'espace des solutions dans le coin inférieur droit, et le chemin gauche-bas envoie le même jet sur une section qui appartient à cet espace des solutions."
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-archimedean-bridge.md:4
+msgid "Then, under the fibre functor $\\tau$, the categorical vertical derivative $\\pi_V \\circ d$ corresponds to the geometric operation of differentiating, contracting with the Reeb vector field $\\xi$ and wedging with the contact form $\\varTheta$. This correspondence forms a commuting square:"
+msgstr "Alors, sous le foncteur fibre $\\tau$, la dérivée verticale catégorique $\\pi_V \\circ d$ correspond à l'opération géométrique consistant à différentier, contracter avec le champ de vecteurs de Reeb $\\xi$ et multiplier extérieurement par la forme de contact $\\varTheta$. Cette correspondance forme un carré commutatif :"
+
+#: folio/quantum-observable-universe/models-of-qous/crossing-energy-gap.md:7
+msgid "Then:"
+msgstr "Alors :"
+
+#: folio/quantum-observable-universe/models-of-qous/framing-arc-intro.md:9
+msgid "This chapter defines the vocabulary of the five-step pipeline and surveys the concrete models—Archimedean contact manifolds, Calabi–Yau and ALE spaces, $p$-adic quantum groups, and finite-field fusion categories—that satisfy the axioms across distinct arithmetic regimes."
+msgstr "Ce chapitre définit le vocabulaire de la chaîne en cinq étapes et passe en revue les modèles concrets — variétés de contact archimédiennes, espaces de Calabi–Yau et ALE, groupes quantiques $p$-adiques et catégories de fusion sur des corps finis — qui satisfont les axiomes dans des régimes arithmétiques distincts."
+
+#: folio/quantum-observable-universe/models-of-qous/ale.md:7
+msgid "This classification yields one quantum observable universe for each Dynkin type ($A_n$, $D_n$, $E_6$, $E_7$, $E_8$). The connection data derives from the :refterm[instanton]{#categorical-instanton} moduli space on $X$."
+msgstr "Cette classification fournit un univers observable quantique pour chaque type de Dynkin ($A_n$, $D_n$, $E_6$, $E_7$, $E_8$). Les données de connexion proviennent de l'espace de modules des :refterm[instantons]{#categorical-instanton} sur $X$."
+
+#: folio/quantum-observable-universe/models-of-qous/finite-fields-intro.md:7
+msgid "This compatibility sets up the rigidity-pairing narrative of the next section, which examines Mostow confinement and the archimedean wall."
+msgstr "Cette compatibilité prépare le récit de l'appariement de rigidité de la section suivante, qui examine le confinement de Mostow et le mur archimédien."
+
+#: folio/quantum-observable-universe/models-of-qous/outro-models-of-qous.md:1
+msgid "This completes the survey of concrete realizations of a :refterm[quantum observable universe]{#quantum-observable-universe} and of the Archimedean wall separating algebraic constructions over $\\mathbb{Z}[q, q^{-1}]$ from period evaluations over $\\mathbb{R}$ and $\\mathbb{C}$. The rigidity pairing at the wall—Mostow volume rigidity on the hyperbolic side, semidefinite Slater uniqueness and $p$-adic lifting obstructions on the algebraic side—determines which models admit a consistent numerical specialization."
+msgstr "Ceci achève le panorama des réalisations concrètes d'un :refterm[univers observable quantique]{#quantum-observable-universe} et du mur archimédien qui sépare les constructions algébriques sur $\\mathbb{Z}[q, q^{-1}]$ des évaluations de périodes sur $\\mathbb{R}$ et $\\mathbb{C}$. L'appariement de rigidité au mur — rigidité du volume de Mostow du côté hyperbolique, unicité semi-définie de Slater et obstructions au relèvement $p$-adique du côté algébrique — détermine quels modèles admettent une spécialisation numérique cohérente."
+
+#: folio/quantum-observable-universe/models-of-qous/calabi-yau.md:9
+msgid "This construction casts standard instanton moduli problems as special cases of the categorical framework."
+msgstr "Cette construction présente les problèmes de modules d'instantons standard comme des cas particuliers du cadre catégorique."
+
+#: folio/quantum-observable-universe/models-of-qous/enveloping-algebras.md:3
+msgid "This lifting problem is solved using the Lusztig integral form of $\\mathcal{U}_q(\\mathfrak{su}(2))$, its triangular decomposition, and the $q$-deformed Poincaré–Birkhoff–Witt (PBW) basis. The integral form and triangular decomposition factor the generators into component subalgebras. The $q$-deformed PBW basis provides an explicit ordered basis for the enveloping algebra. Together, these algebraic structures lift the infinitesimal $q$-commutation relations back to the aether."
+msgstr "Ce problème de relèvement est résolu au moyen de la forme intégrale de Lusztig de $\\mathcal{U}_q(\\mathfrak{su}(2))$, de sa décomposition triangulaire et de la base de Poincaré–Birkhoff–Witt (PBW) $q$-déformée. La forme intégrale et la décomposition triangulaire factorisent les générateurs en sous-algèbres composantes. La base PBW $q$-déformée fournit une base ordonnée explicite de l'algèbre enveloppante. Ensemble, ces structures algébriques relèvent les relations de $q$-commutation infinitésimales jusqu'à l'éther."
+
+#: folio/quantum-observable-universe/models-of-qous/webster-inner-product.md:9
+msgid "This notation makes several dualities visually transparent:"
+msgstr "Cette notation rend plusieurs dualités visuellement transparentes :"
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-differential-bridge-intro.md:3
+msgid "This section builds that metric by extracting the complex structure from the Levi form of the CR :refterm[aether]{#aether}, pairing it with the contact one-form to form the Tanaka–Webster inner product, and transporting the resulting Hilbert-space pairing back across the fibre functor $\\tau$. Readers concerned solely with algebraic identities over $\\mathbb{Z}[q, q^{-1}]$ may treat this differential bridge as an external evaluation map that becomes active only at the Archimedean wall."
+msgstr "Cette section construit cette métrique en extrayant la structure complexe de la forme de Levi de l':refterm[éther]{#aether} CR, en l'associant à la forme de contact pour former le produit scalaire de Tanaka–Webster, et en transportant l'accouplement hilbertien obtenu à travers le foncteur fibre $\\tau$. Les lecteurs qui ne s'intéressent qu'aux identités algébriques sur $\\mathbb{Z}[q, q^{-1}]$ peuvent traiter ce pont différentiel comme une application d'évaluation externe qui n'entre en jeu qu'au mur archimédien."
+
+#: folio/quantum-observable-universe/models-of-qous/main-commutative-diagram-interpretation.md:1
+msgid "This square exhibits the Einstein-type field equation and the Schrödinger evolution as two faces of a single commuting diagram. The :refterm[aether]{#aether} coupling $q$ ties the gravitational and quantum dynamics together."
+msgstr "Ce carré présente l'équation de champ de type Einstein et l'évolution de Schrödinger comme deux faces d'un même diagramme commutatif. Le couplage d':refterm[éther]{#aether} $q$ relie la dynamique gravitationnelle et la dynamique quantique."
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-archimedean-bridge.md:18
+msgid "This states that $\\tau(\\pi_V \\circ d) = \\varTheta \\wedge \\iota_\\xi \\circ d = \\varTheta \\wedge (\\mathcal{L}_\\xi - d\\,\\iota_\\xi)$, where $\\varTheta$ is the contact form and $\\mathcal{L}_\\xi$ is the Lie derivative along the Reeb vector field. On the horizontal forms $\\Omega^k_H(M)$ the bottom arrow is $\\varTheta \\wedge \\mathcal{L}_\\xi$, and there $\\tau(d_q) = q^{-1} d + (1 - q^{-1})\\varTheta \\wedge \\mathcal{L}_\\xi$ is the archimedean $q$-exterior derivative."
+msgstr "Cela signifie que $\\tau(\\pi_V \\circ d) = \\varTheta \\wedge \\iota_\\xi \\circ d = \\varTheta \\wedge (\\mathcal{L}_\\xi - d\\,\\iota_\\xi)$, où $\\varTheta$ est la forme de contact et $\\mathcal{L}_\\xi$ la dérivée de Lie le long du champ de vecteurs de Reeb. Sur les formes horizontales $\\Omega^k_H(M)$, la flèche inférieure est $\\varTheta \\wedge \\mathcal{L}_\\xi$, et là $\\tau(d_q) = q^{-1} d + (1 - q^{-1})\\varTheta \\wedge \\mathcal{L}_\\xi$ est la $q$-dérivée extérieure archimédienne."
+
+#. Title of example block "ex:finite-field-realisation"
+#: folio/quantum-observable-universe/models-of-qous/finite-field-realisation.ts:6
 msgctxt "title"
-msgid "Mostow confinement and the Archimedean wall"
-msgstr "Confinement de Mostow et mur archimédien"
+msgid "$\\mathbb{F}_\\pp$ realisation"
+msgstr "Réalisation sur $\\mathbb{F}_\\pp$"
+
+#. Title of note block "ex:p-adic-realisation"
+#: folio/quantum-observable-universe/models-of-qous/p-adic-realisation.ts:6
+msgctxt "title"
+msgid "$\\mathbb{Q}_\\pp$ realisation"
+msgstr "Réalisation sur $\\mathbb{Q}_\\pp$"
+
+#. Title of definition block "def:q-yang-mills-levi"
+#: folio/quantum-observable-universe/models-of-qous/q-yang-mills-levi.ts:6
+msgctxt "title"
+msgid "$q$-Weighted curvature--Levi functional"
+msgstr "Fonctionnelle courbure--Levi pondérée en $q$"
+
+#. Title of example block "ex:ale"
+#: folio/quantum-observable-universe/models-of-qous/ale.ts:6
+msgctxt "title"
+msgid "ALE links"
+msgstr "Liens ALE"
+
+#. Title of remark block "rem:c-aether-via-levi"
+#: folio/quantum-observable-universe/models-of-qous/c-substrate-via-levi.ts:7
+msgctxt "title"
+msgid "Archimedean aether via the Levi form"
+msgstr "Éther archimédien via la forme de Levi"
+
+#. Title of remark block "rem:observation-archimedean"
+#: folio/quantum-observable-universe/models-of-qous/observation-archimedean.ts:6
+msgctxt "title"
+msgid "Archimedean realisation of observation"
+msgstr "Réalisation archimédienne de l'observation"
+
+#. Title of remark block "rem:physicist-translation"
+#: folio/quantum-observable-universe/models-of-qous/physicist-translation.ts:6
+msgctxt "title"
+msgid "Archimedean realization of the categorical action"
+msgstr "Réalisation archimédienne de l'action catégorique"
+
+#. Title of caveat block "prop:categorical-archimedean-bridge"
+#: folio/quantum-observable-universe/models-of-qous/categorical-archimedean-bridge.ts:8
+msgctxt "title"
+msgid "Categorical--geometric correspondence"
+msgstr "Correspondance catégorique--géométrique"
+
+#. Title of remark block "rem:symmetric-point-channel-collapse"
+#: folio/quantum-observable-universe/models-of-qous/symmetric-point-channel-collapse-remark.ts:6
+msgctxt "title"
+msgid "Channel collapse across all three operator assignments"
+msgstr "Effondrement des canaux pour les trois affectations d'opérateurs"
+
+#. Title of proposition block "prop:symmetric-point-channel-collapse"
+#: folio/quantum-observable-universe/models-of-qous/symmetric-point-channel-collapse.ts:8
+msgctxt "title"
+msgid "Channel collapse at the symmetric point"
+msgstr "Effondrement des canaux au point symétrique"
+
+#. Title of prose block "prose:outro-models-of-qous"
+#: folio/quantum-observable-universe/models-of-qous/outro-models-of-qous.ts:5
+msgctxt "title"
+msgid "Chapter close — Models of QOUs"
+msgstr "Clôture du chapitre — Modèles de QOU"
+
+#. Title of remark block "rem:categorical-action-vs-chern-simons"
+#: folio/quantum-observable-universe/models-of-qous/categorical-action-vs-chern-simons.ts:6
+msgctxt "title"
+msgid "Comparison with the classical Chern--Simons action"
+msgstr "Comparaison avec l'action de Chern--Simons classique"
+
+#. Title of example block "ex:cosmological-limits"
+#: folio/quantum-observable-universe/models-of-qous/cosmological-limits.ts:6
+msgctxt "title"
+msgid "Cosmological limits of $q$"
+msgstr "Limites cosmologiques de $q$"
+
+#. Title of proposition block "prop:crossing-energy-gap"
+#: folio/quantum-observable-universe/models-of-qous/crossing-energy-gap.ts:5
+msgctxt "title"
+msgid "Crossing-energy gap positivity and $\\mu_2$-vanishing"
+msgstr "Positivité du gap d'énergie de croisement et annulation de $\\mu_2$"
+
+#. Title of remark block "rem:gr-aether-geometry"
+#: folio/quantum-observable-universe/models-of-qous/gr-substrate-geometry.ts:7
+msgctxt "title"
+msgid "General Relativity as the Aether Geometry"
+msgstr "La relativité générale comme géométrie de l'éther"
+
+#. Title of example block "ex:instanton"
+#: folio/quantum-observable-universe/models-of-qous/instanton.ts:6
+msgctxt "title"
+msgid "Instanton connection"
+msgstr "Connexion d'instanton"
+
+#. Title of refined-framing block "prop:skew-poisson-integration"
+#: folio/quantum-observable-universe/models-of-qous/skew-poisson-integration.ts:10
+msgctxt "title"
+msgid "Integration of skewed-Poisson structures"
+msgstr "Intégration des structures de Poisson gauches"
+
+#. Title of example block "ex:irreducible-connection"
+#: folio/quantum-observable-universe/models-of-qous/irreducible-connection.ts:6
+msgctxt "title"
+msgid "Irreducibility of the connection"
+msgstr "Irréductibilité de la connexion"
+
+#. Title of caveat block "prop:main-commutative-diagram"
+#: folio/quantum-observable-universe/models-of-qous/main-commutative-diagram.ts:8
+msgctxt "title"
+msgid "Main Commutative Diagram"
+msgstr "Diagramme commutatif principal"
+
+#. Title of chapter block "chap:models-qou"
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts:14
+msgctxt "title"
+msgid "Models of QOUs"
+msgstr "Modèles de QOU"
+
+#. Title of remark block "rem:unit-circle-photonic-sector"
+#: folio/quantum-observable-universe/models-of-qous/unit-circle-photonic-sector.ts:6
+msgctxt "title"
+msgid "Phase on the circle, mass off it"
+msgstr "La phase sur le cercle, la masse hors de celui-ci"
+
+#. Title of proof block "prf:symmetric-point-channel-collapse"
+#: folio/quantum-observable-universe/models-of-qous/symmetric-point-channel-collapse-proof.ts:5
+msgctxt "title"
+msgid "Proof of Channel collapse at the symmetric point"
+msgstr "Démonstration de l'effondrement des canaux au point symétrique"
+
+#. Title of proof block "prf:crossing-energy-gap"
+#: folio/quantum-observable-universe/models-of-qous/crossing-energy-gap-proof.ts:5
+msgctxt "title"
+msgid "Proof of crossing-energy gap positivity and monotonicity"
+msgstr "Démonstration de la positivité et de la monotonie du gap d'énergie de croisement"
+
+#. Title of proof block "prf:skew-poisson-integration"
+#: folio/quantum-observable-universe/models-of-qous/skew-poisson-integration-proof.ts:5
+msgctxt "title"
+msgid "Proof of Integration of skewed-Poisson structures"
+msgstr "Démonstration de l'intégration des structures de Poisson gauches"
+
+#. Title of note block "prf:main-commutative-diagram"
+#: folio/quantum-observable-universe/models-of-qous/main-commutative-diagram-proof.ts:5
+msgctxt "title"
+msgid "Proof of Main Commutative Diagram"
+msgstr "Démonstration du diagramme commutatif principal"
+
+#. Title of note block "prf:physical-units-gap-linear"
+#: folio/quantum-observable-universe/models-of-qous/physical-units-gap-linear-proof.ts:5
+msgctxt "title"
+msgid "Proof of the physically normalised gap vanishes linearly at $q = 1$"
+msgstr "Démonstration de ce que le gap physiquement normalisé s'annule linéairement en $q = 1$"
+
+#. Title of remark block "rem:main-commutative-diagram-interpretation"
+#: folio/quantum-observable-universe/models-of-qous/main-commutative-diagram-interpretation.ts:5
+msgctxt "title"
+msgid "Reading the main commutative diagram edge-by-edge"
+msgstr "Lecture du diagramme commutatif principal arête par arête"
+
+#. Title of example block "ex:calabi-yau"
+#: folio/quantum-observable-universe/models-of-qous/calabi-yau.ts:6
+msgctxt "title"
+msgid "Real hypersurface in a Calabi--Yau $2$-fold"
+msgstr "Hypersurface réelle dans une $2$-variété de Calabi--Yau"
+
+#. Title of example block "ex:reeb-decomposition"
+#: folio/quantum-observable-universe/models-of-qous/reeb-decomposition.ts:6
+msgctxt "title"
+msgid "Reeb decomposition"
+msgstr "Décomposition de Reeb"
+
+#. Title of remark block "rem:witt-lift-qou"
+#: folio/quantum-observable-universe/models-of-qous/witt-lift-qou.ts:6
+msgctxt "title"
+msgid "Role in the QOU lifting theorem"
+msgstr "Rôle dans le théorème de relèvement des QOU"
+
+#. Title of example block "ex:self-dual-curvature"
+#: folio/quantum-observable-universe/models-of-qous/self-dual-curvature.ts:6
+msgctxt "title"
+msgid "Self-duality of the curvature"
+msgstr "Autodualité de la courbure"
+
+#. Title of definition block "def:spatial-realization-functor"
+#: folio/quantum-observable-universe/models-of-qous/spatial-realization-functor.ts:9
+msgctxt "title"
+msgid "Spatial realization functor"
+msgstr "Foncteur de réalisation spatiale"
+
+#. Title of prose block "sec:webster-inner-product"
+#: folio/quantum-observable-universe/models-of-qous/webster-inner-product.ts:5
+msgctxt "title"
+msgid "Tanaka–Webster inner product notation"
+msgstr "Notation du produit scalaire de Tanaka–Webster"
+
+#. Title of status block "rem:spatial-realization-base-generality"
+#: folio/quantum-observable-universe/models-of-qous/spatial-realization-base-generality.ts:5
+msgctxt "title"
+msgid "The base of the spatial realisation: the properties used and the case excluded"
+msgstr "La base de la réalisation spatiale : les propriétés utilisées et le cas exclu"
+
+#. Title of proposition block "prop:physical-units-gap-linear"
+#: folio/quantum-observable-universe/models-of-qous/physical-units-gap-linear.ts:8
+msgctxt "title"
+msgid "The physically normalised gap vanishes linearly at $q = 1$"
+msgstr "Le gap physiquement normalisé s'annule linéairement en $q = 1$"
+
+#. Title of remark block "rem:spatial-realization-functor-remark"
+#: folio/quantum-observable-universe/models-of-qous/spatial-realization-functor-remark.ts:6
+msgctxt "title"
+msgid "The spatial realization as a contact manifold"
+msgstr "La réalisation spatiale comme variété de contact"
+
+#. Title of note block "rem:symmetric-point-resolution-loss"
+#: folio/quantum-observable-universe/models-of-qous/symmetric-point-resolution-loss.ts:6
+msgctxt "title"
+msgid "The symmetric point loses resolution, not spectrum"
+msgstr "Le point symétrique perd de la résolution, non du spectre"
+
+#. Title of refined-framing block "def:witt-vector-lift"
+#: folio/quantum-observable-universe/models-of-qous/witt-vector-lift.ts:10
+msgctxt "title"
+msgid "Witt vector lift of a formal group"
+msgstr "Relèvement de Witt d'un groupe formel"
+
+#: folio/quantum-observable-universe/models-of-qous/p-adic-realisation.md:1
+msgid "To show that the :refterm[aether parameter]{#aether-parameter} and the surrounding categorical apparatus are not tied to an archimedean base field, the archimedean tuple is realised over a $p$-adic base. Let $k = \\mathbb{Q}_p$ and let $\\mathbf{C}$ be the category of $F$-isocrystals over $\\mathbb{Q}_p$. This is a $\\mathbb{Q}_p$-linear :refterm[rigid monoidal category]{#rigid-monoidal-category}. The :refterm[quantum group]{#quantum-su2} $\\mathcal{O}_q(\\mathrm{SU}(2))$ base-changed to $\\mathbb{Q}_p$ provides a Frobenius–Hopf object $A$, where the Frobenius form $\\int_A$ arises from the $p$-adic Haar measure. The Frobenius endomorphism $\\varphi$ on $\\mathbf{C}$ plays the role of the Levi-form contraction. The categorical aether parameter specialises to $q = p^{-v_p(\\det\\varphi)} \\in \\mathrm{End}(\\mathbf{1}) \\cong \\mathbb{Q}_p$. The fibre functor $\\tau$ is the forgetful functor to $\\mathrm{Vect}_{\\mathbb{Q}_p}$. The observability condition $\\mathrm{Hom}(\\mathbf{1}, \\mathrm{Ad}(A)) = 0$ amounts to the irreducibility of the associated $F$-crystal, generalising irreducible connection to the $p$-adic setting."
+msgstr "Pour montrer que le :refterm[paramètre d'éther]{#aether-parameter} et l'appareil catégorique qui l'entoure ne sont pas liés à un corps de base archimédien, on réalise le n-uplet archimédien sur une base $p$-adique. Soit $k = \\mathbb{Q}_p$ et soit $\\mathbf{C}$ la catégorie des $F$-isocristaux sur $\\mathbb{Q}_p$. C'est une :refterm[catégorie monoïdale rigide]{#rigid-monoidal-category} $\\mathbb{Q}_p$-linéaire. Le :refterm[groupe quantique]{#quantum-su2} $\\mathcal{O}_q(\\mathrm{SU}(2))$, après changement de base à $\\mathbb{Q}_p$, fournit un objet de Frobenius–Hopf $A$, où la forme de Frobenius $\\int_A$ provient de la mesure de Haar $p$-adique. L'endomorphisme de Frobenius $\\varphi$ sur $\\mathbf{C}$ joue le rôle de la contraction par la forme de Levi. Le paramètre d'éther catégorique se spécialise en $q = p^{-v_p(\\det\\varphi)} \\in \\mathrm{End}(\\mathbf{1}) \\cong \\mathbb{Q}_p$. Le foncteur fibre $\\tau$ est le foncteur d'oubli vers $\\mathrm{Vect}_{\\mathbb{Q}_p}$. La condition d'observabilité $\\mathrm{Hom}(\\mathbf{1}, \\mathrm{Ad}(A)) = 0$ équivaut à l'irréductibilité du $F$-cristal associé, ce qui généralise la connexion irréductible au cadre $p$-adique."
+
+#: folio/quantum-observable-universe/models-of-qous/instanton.md:1
+msgid "To verify that the categorical formalism recovers the classical gauge-theoretic object, the formalism is specialised to the archimedean setting. In the archimedean :refterm[quantum universe]{#quantum-universe}, a :refterm[categorical instanton]{#categorical-instanton} specialises to an :refterm[instanton]{#categorical-instanton} connection on $P$. This is a connection $A$ whose curvature $F_A$, restricted to $H = \\ker\\varTheta$, is self-dual: $F_A|_H = {*_H}F_A|_H$. The $q$-Hodge star $\\star_q$ specialises to the Tanaka–Webster Hodge star $*_H$ on $\\Lambda^2 H^*$ \\cite{tanaka1975,webster1978,dragomir-tomassini2006}. Consequently, $\\star_q$-self-duality recovers classical $*_H$-self-duality."
+msgstr "Pour vérifier que le formalisme catégorique retrouve l'objet classique de la théorie de jauge, on spécialise le formalisme au cadre archimédien. Dans l':refterm[univers quantique]{#quantum-universe} archimédien, un :refterm[instanton catégorique]{#categorical-instanton} se spécialise en une connexion d':refterm[instanton]{#categorical-instanton} sur $P$. Il s'agit d'une connexion $A$ dont la courbure $F_A$, restreinte à $H = \\ker\\varTheta$, est autoduale : $F_A|_H = {*_H}F_A|_H$. L'étoile de Hodge $q$-déformée $\\star_q$ se spécialise en l'étoile de Hodge de Tanaka–Webster $*_H$ sur $\\Lambda^2 H^*$ \\cite{tanaka1975,webster1978,dragomir-tomassini2006}. Par conséquent, la $\\star_q$-autodualité redonne la $*_H$-autodualité classique."
+
+#: folio/quantum-observable-universe/models-of-qous/main-commutative-diagram-proof.md:3
+msgid "Top-right path. Start from a jet $j^1_p\\sigma$. The Euler–Lagrange operator of $\\mathfrak{S}_q$ turns it into the field equation $\\mathrm{Ric}_{g_\\varTheta} = T^{(q)}$, and a solution of that equation is a Levi form $L_\\varTheta$. The right-hand column evaluates the coupling $q(p) = 1 + \\lvert\\langle L_\\varTheta, F_A^+\\rangle\\rvert$ on that Levi form. Once $q$ is known, so are $\\hbar_q = 1 - q^{-1}$, the $q$-Reeb field $\\xi_q$ and the Hamiltonian $\\hat{H}_q = -\\tfrac{1}{2}\\hbar_q\\Delta_q + V_q$, and these are exactly the coefficients of the transport equation $J\\hbar_q\\iota_{\\xi_q}D_A\\psi = \\hat{H}_q\\psi$. So the output of the top-right path is the solution space of that equation at the aether value determined by the jet."
+msgstr "Chemin haut-droite. On part d'un jet $j^1_p\\sigma$. L'opérateur d'Euler–Lagrange de $\\mathfrak{S}_q$ le transforme en l'équation de champ $\\mathrm{Ric}_{g_\\varTheta} = T^{(q)}$, et une solution de cette équation est une forme de Levi $L_\\varTheta$. La colonne de droite évalue le couplage $q(p) = 1 + \\lvert\\langle L_\\varTheta, F_A^+\\rangle\\rvert$ sur cette forme de Levi. Une fois $q$ connu, le sont aussi $\\hbar_q = 1 - q^{-1}$, le champ de Reeb $q$-déformé $\\xi_q$ et le hamiltonien $\\hat{H}_q = -\\tfrac{1}{2}\\hbar_q\\Delta_q + V_q$, et ce sont exactement les coefficients de l'équation de transport $J\\hbar_q\\iota_{\\xi_q}D_A\\psi = \\hat{H}_q\\psi$. La sortie du chemin haut-droite est donc l'espace des solutions de cette équation à la valeur d'éther déterminée par le jet."
+
+#: folio/quantum-observable-universe/models-of-qous/categorical-action-vs-chern-simons.md:18
+msgid "Trace"
+msgstr "Trace"
+
+#: folio/quantum-observable-universe/models-of-qous/spatial-realization-functor-remark.md:34
+msgid "Under $\\tau$, these algebraic objects map to their geometric counterparts. $\\varTheta_A$ becomes the global contact $1$-form $\\varTheta$. $\\xi$ becomes the Reeb vector field. Non-degeneracy of $\\int_A$ guarantees that $d\\varTheta$ is maximally non-degenerate on $\\ker\\varTheta$, which defines a contact manifold."
+msgstr "Sous $\\tau$, ces objets algébriques sont envoyés sur leurs analogues géométriques. $\\varTheta_A$ devient la $1$-forme de contact globale $\\varTheta$. $\\xi$ devient le champ de vecteurs de Reeb. La non-dégénérescence de $\\int_A$ garantit que $d\\varTheta$ est maximalement non dégénérée sur $\\ker\\varTheta$, ce qui définit une variété de contact."
+
+#: folio/quantum-observable-universe/models-of-qous/physical-units-gap-linear-proof.md:12
+msgid "Vanishing orders. Put $h = q - 1$. The right-hand side is $\\tfrac12(1 + h)\\,h\\,(2 + h) = h + \\tfrac32 h^2 + \\tfrac12 h^3$, so the normalised gap vanishes to first order in $h$ with leading coefficient $1$. The bound itself is $\\Delta_q = \\tfrac12(q - q^{-1})h^2$, and $q - q^{-1} = h(2 + h)/(1 + h)$ vanishes to first order, so $\\Delta_q = h^3 + O(h^4)$ vanishes to third order. Both expressions extend continuously by $0$ to $q = 1$."
+msgstr "Ordres d'annulation. Posons $h = q - 1$. Le membre de droite vaut $\\tfrac12(1 + h)\\,h\\,(2 + h) = h + \\tfrac32 h^2 + \\tfrac12 h^3$, de sorte que le gap normalisé s'annule au premier ordre en $h$ avec coefficient dominant $1$. La borne elle-même est $\\Delta_q = \\tfrac12(q - q^{-1})h^2$, et $q - q^{-1} = h(2 + h)/(1 + h)$ s'annule au premier ordre, de sorte que $\\Delta_q = h^3 + O(h^4)$ s'annule au troisième ordre. Les deux expressions se prolongent continûment par $0$ en $q = 1$."
+
+#: folio/quantum-observable-universe/models-of-qous/spatial-realization-base-generality.md:12
+msgid "What can therefore replace \"smooth manifold\". Any base on which $\\Omega^{1}(A)$ is dualisable of constant rank: a smooth affine variety over a field, which is the case of the finite-field models of a later section of this chapter; a formal scheme, when $A$ is completed at a point; a smooth rigid-analytic space, for the $p$-adic models; a supermanifold, when $A$ is $\\mathbb{Z}/2$-graded; or a quotient stack $[M/G]$ when $A$ carries the action of a finite group such as the $S_{5}$ of Bring's curve, in which case the categorical points of the invariant subalgebra are the orbits. The proofs of this chapter go through verbatim in each case, because they never leave the category $\\mathbf{C}$. The word \"manifold\" fixes the real-analytic case for exposition and is the case in which the physical interpretation is made; it is not what the theorems require."
+msgstr "Ce qui peut donc remplacer « variété lisse ». Toute base sur laquelle $\\Omega^{1}(A)$ est dualisable de rang constant : une variété affine lisse sur un corps, ce qui est le cas des modèles sur corps finis d'une section ultérieure de ce chapitre ; un schéma formel, lorsque $A$ est complété en un point ; un espace rigide-analytique lisse, pour les modèles $p$-adiques ; une supervariété, lorsque $A$ est $\\mathbb{Z}/2$-gradué ; ou un champ quotient $[M/G]$ lorsque $A$ porte l'action d'un groupe fini tel que le $S_{5}$ de la courbe de Bring, auquel cas les points catégoriques de la sous-algèbre invariante sont les orbites. Les démonstrations de ce chapitre s'appliquent mot pour mot dans chaque cas, car elles ne quittent jamais la catégorie $\\mathbf{C}$. Le mot « variété » fixe le cas analytique réel pour l'exposition, et c'est dans ce cas que l'interprétation physique est faite ; ce n'est pas ce qu'exigent les théorèmes."
+
+#: folio/quantum-observable-universe/models-of-qous/spatial-realization-base-generality.md:3
+msgid "What is used. Four properties, each a property of the algebra $A$ in $\\mathbf{C}$ rather than of a manifold."
+msgstr "Ce qui est utilisé. Quatre propriétés, chacune étant une propriété de l'algèbre $A$ dans $\\mathbf{C}$ plutôt que d'une variété."
+
+#: folio/quantum-observable-universe/models-of-qous/c-substrate-via-levi.md:10
+msgid "When the connection is classical ($F_A^+ = 0$), $q = 1$. In the deep-quantum regime, $q \\to \\infty$."
+msgstr "Lorsque la connexion est classique ($F_A^+ = 0$), $q = 1$. Dans le régime profondément quantique, $q \\to \\infty$."
+
+#: folio/quantum-observable-universe/models-of-qous/reeb-decomposition.md:7
+msgid "where $\\alpha_H := \\pi_H\\alpha = \\alpha - \\varTheta \\wedge \\iota_\\xi\\alpha$ is the horizontal component ($\\iota_\\xi\\alpha_H = 0$) and $\\alpha_V := \\pi_V\\alpha = \\varTheta \\wedge \\iota_\\xi\\alpha$ is the vertical component. The horizontal forms are those that vanish on $\\xi$; in degree one they are the forms annihilating the Reeb direction, dual to the distribution $H = \\ker\\varTheta$."
+msgstr "où $\\alpha_H := \\pi_H\\alpha = \\alpha - \\varTheta \\wedge \\iota_\\xi\\alpha$ est la composante horizontale ($\\iota_\\xi\\alpha_H = 0$) et $\\alpha_V := \\pi_V\\alpha = \\varTheta \\wedge \\iota_\\xi\\alpha$ est la composante verticale. Les formes horizontales sont celles qui s'annulent sur $\\xi$ ; en degré un, ce sont les formes qui annulent la direction de Reeb, duales de la distribution $H = \\ker\\varTheta$."
+
+#: folio/quantum-observable-universe/models-of-qous/q-yang-mills-levi.md:9
+msgid "where $q(p) = 1 + \\lvert\\langle L_\\varTheta, F_A^+\\rangle\\rvert(p)$."
+msgstr "où $q(p) = 1 + \\lvert\\langle L_\\varTheta, F_A^+\\rangle\\rvert(p)$."
+
+#: folio/quantum-observable-universe/models-of-qous/main-commutative-diagram-proof.md:9
+msgid "Where the hypotheses enter. Hypothesis 1 is used in the matching of $q$: the field equation and the coupling are not shown to have a joint solution, and the statement assumes that the aether datum is one. Hypothesis 2 is the transport property of the bottom row. Everything else is the variational origin of the two equations in the single functional $\\mathfrak{S}_q$. $\\square$"
+msgstr "Où interviennent les hypothèses. L'hypothèse 1 est utilisée dans l'ajustement de $q$ : il n'est pas démontré que l'équation de champ et le couplage ont une solution commune, et l'énoncé suppose que la donnée d'éther en est une. L'hypothèse 2 est la propriété de transport de la ligne inférieure. Tout le reste est l'origine variationnelle des deux équations dans la fonctionnelle unique $\\mathfrak{S}_q$. $\\square$"
+
+#: folio/quantum-observable-universe/models-of-qous/main-commutative-diagram-proof.md:7
+msgid "Why the two paths meet. The only coefficient that could differ between the two paths is $q$. The statement fixes the aether field of the archimedean universe as a datum, and by hypothesis 1 the coupling in the right-hand column is a relation that this datum satisfies on solutions of the field equation; so the $q$ computed along the top row is the $q$ used in the transport along the bottom row. The two equations come from one functional: by the <a0>variational equations</a0>, varying $\\mathfrak{S}_q$ in $L_\\varTheta$ gives the field equation of the top row and varying it in $\\psi$ gives $D_\\nabla\\psi = 0$, the transport condition of the bottom row. The non-degeneracy of the <a1>Frobenius pairing</a1> is what turns the vanishing of each first variation into the vanishing of the corresponding equation. With $q$ matched, the section produced by the left-bottom path lies in the solution space selected by the top-right path."
+msgstr "Pourquoi les deux chemins se rejoignent. Le seul coefficient qui pourrait différer entre les deux chemins est $q$. L'énoncé fixe le champ d'éther de l'univers archimédien comme une donnée, et, par l'hypothèse 1, le couplage de la colonne de droite est une relation que cette donnée satisfait sur les solutions de l'équation de champ ; ainsi le $q$ calculé le long de la ligne supérieure est le $q$ utilisé dans le transport le long de la ligne inférieure. Les deux équations proviennent d'une seule fonctionnelle : par les <a0>équations variationnelles</a0>, faire varier $\\mathfrak{S}_q$ en $L_\\varTheta$ donne l'équation de champ de la ligne supérieure, et la faire varier en $\\psi$ donne $D_\\nabla\\psi = 0$, la condition de transport de la ligne inférieure. C'est la non-dégénérescence de l'<a1>accouplement de Frobenius</a1> qui transforme l'annulation de chaque variation première en l'annulation de l'équation correspondante. Une fois $q$ ajusté, la section produite par le chemin gauche-bas appartient à l'espace des solutions sélectionné par le chemin haut-droite."
+
+#: folio/quantum-observable-universe/models-of-qous/symmetric-point-resolution-loss.md:12
+msgid "with the linear term excluded by the bar-invariance $w_\\lambda(q) = w_\\lambda(q^{-1})$."
+msgstr "le terme linéaire étant exclu par l'invariance par barre $w_\\lambda(q) = w_\\lambda(q^{-1})$."

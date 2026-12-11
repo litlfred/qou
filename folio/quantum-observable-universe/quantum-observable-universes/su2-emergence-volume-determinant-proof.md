@@ -11,9 +11,8 @@ functor $\tau$. An element $g \in G$ assigns an invertible linear map
 $g_X \colon \tau(X) \to \tau(X)$ to every object $X \in \mathbf{C}$.
 
 Because $g$ is a natural transformation, it commutes with all morphisms
-in $\mathbf{C}$, including the volume constraint
-$\epsilon \colon \Lambda^2 V \to \mathbf{1}$
-[volume constraint](#eq:categorical-volume-constraint). Applying $\tau$ yields the
+in $\mathbf{C}$, including the [volume constraint](#eq:categorical-volume-constraint)
+$\epsilon \colon \Lambda^2 V \to \mathbf{1}$. Applying $\tau$ yields the
 commutative diagram of $R$-modules
 
 ```tex
