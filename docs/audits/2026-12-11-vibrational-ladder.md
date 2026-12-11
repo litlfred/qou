@@ -1,0 +1,59 @@
+# qou-zf3c result: anharmonic vibrational ladder (Dec 11 2026)
+
+Preregistrations and run outputs: docs/audits/2026-12-11-vibrational-ladder/. Scripts: computations/probes/zero-fit/. Lean: QOU/Molecular/VibrationalLadder.lean (sign theorem, BM ladder, twist ladder shape; axioms propext, Classical.choice, Quot.sound).
+
+## Verdict per route (every preregistered route reported)
+| Route | O1 sign of D2(0) | O2 shape S = D2(1)/D2(0) (obs H2 0.979, D2 0.982) |
+|---|---|---|
+| R1 q-oscillator [v]+[v+1] at real q0 | FAIL (+, overtones above harmonic) | FAIL (1.68) |
+| R1b Chebyshev crossing coefficients at q0 | FAIL (+) | FAIL (0.45) |
+| R2 q-oscillator on the unit circle, e^{i theta} | PASS (−) | FAIL (S >= 1.56 for theta <= pi/10, -> 5/3) |
+| R3 finite su(2) irrep ladder j^2 - (j-v)^2 (Morse/vibron) | PASS (−) | PASS (exactly 1, miss 0.02) |
+
+O3 isotopologue (Born–Oppenheimer hypothesis, masses): anharmonic ratio D2/H2 pred 0.5002 obs 0.5062 (+1.2 %), fundamental ratio pred 0.7073 obs 0.7194 (+1.7 %). Both PASS the 2 % test. This tests BO, not QOU masses.
+O4 water: R3 local-mode gives (4−20r)/(1−2r) < 4 for every j (sign PASS); the value needs j, which nothing derives. Not computed as a prediction.
+
+## Mathematics (sign and twist-ladder shape now in Lean)
+1. Sign theorem. For real q > 0, q != 1, x -> [x]_q = sinh(xh)/sinh(h) is strictly convex on x >= 0, so any ladder E_v = f([v]_q, [v+1]_q) that is a positive sum of q-numbers has D2 > 0. So no real-q deformation (q0 included) gives the observed sign. For q = e^{i theta}, [x] = sin(x theta)/sin(theta) is strictly concave on [0, pi/theta], so the sign is right.
+2. Shape theorem. The unit-circle ladder sin((v+1/2)theta) has no quadratic term; its second difference grows like (v+3/2), so S -> 5/3 for every small theta. The observed S ~ 0.98 says the ladder is quadratic in v to 2 %, i.e. a Casimir / weight-squared ladder (R3), not a q-number ladder.
+3. Scaling no-go. O3 passing means the anharmonicity ratio scales as mu^(-1/2). So the depth j of R3 cannot be a pure topological integer: j + 1/2 must carry sqrt(mu/m_e) times a number from the electronic potential (sqrt(2 D_e)/a in atomic units). A zero-fit j needs a derived bond potential (depth D_e/E_h and range a·a0) plus QOU's m_p/m_e.
+
+
+## Addendum A: spectral relations across Hecke <-> U_q(sl2) duality (preregistered before computing)
+Level k = second-row length of the two-row block (n-k,k), spin block L(m), m = n-2k.
+| Route | O1 sign | O2 shape S | anharmonicity D2(0)/(E1-E0) (obs H2 -0.057) |
+|---|---|---|---|
+| R4a twist ladder, -m(m+2)/2 (jmProd_twist, q-free integer exponent) | PASS | PASS (exactly 1, Morse form) | -2/(n+2), so omega_e x_e/omega_e = 1/(n+2) exactly |
+| R4b Casimir / JM power-sum ladder at real q0, -cas(n-2k) | PASS (the duality fixes R1's wrong sign at real q0) | PASS n=4..9 (0.958..0.878), FAIL n>=10 (-> q0^-2 = 0.812) | always <= -(1-q0^-2) = -0.188 for every n: 3.3x too anharmonic for H2 at any depth (n-free no-go) |
+| R4c Casimir ladder on the unit circle | PASS (after sign flip) | FAIL in all tested cases (1.08..1.26) | - |
+
+Reading: the twist ladder R4a is the QOU-native form of the Morse/su(2) ladder R3. It is exactly quadratic, has the right sign and shape at every depth, and gives omega_e x_e/omega_e = 1/(n+2) with n a strand count. What stays open is n: no derivation gives it, H2 would need n+2 ~ 36 (not chosen, information only), and the isotopologue scaling (O3) says the depth grows like sqrt(mu/m_e), so n must carry the nuclear mass ratio.
+
+## Side findings (doc bugs, not fixed here)
+- def:chebyshev-torus-coefficients says c_n = U_{n-1}((q − q^{-1})/2). False: the Lean recurrence gives c_2 = 1 + q − q^{-1} = 1.209, but U_1 = q − q^{-1} = 0.209.
+- tbl:torus-knot-shell-binding-table1 lists c_3 = 1.463, d_2 = 1.000; the Lean recurrence gives c_3 = 2.462 (c_6 = 13.28, c_8 = 41.79 vs table 4.42, 9.71).
+
+## What this unblocks / next
+- zf1e (water): sign settled (R3); value blocked on j for O–H.
+- zf1f (C2 Swan): same ladder form; blocked on j and excited states.
+- New zero-fit integer target: number of bound J=0 levels, H2 = 15 (v = 0..14), D2 = 22.
+- Research path: read R3 as minus the squared Cartan weight m = j − v on a spin-j block (the twist exponent is quadratic, as in prop:rydberg-content-ladder). Derive j from a bond potential.
+
+Literature: Biedenharn 1989, Macfarlane 1989 (q-oscillator); Bonatsos, Daskaloyannis et al. (q-oscillators for vibrational spectra need q on the unit circle; nucl-th/9510042, quant-ph/9701025); Alhassid–Iachello–Levine vibron model (Morse = finite su(2) irrep, omega_e x_e/omega_e = 1/(N+1)); Komasa et al. JCTC 7, 3105 (2011) for H2/D2 levels.
+
+## Addendum B: harmonic normal-mode ratios from the spring-network Laplacian (bean qou-zf3d)
+Preregistration: preregistration-zf3d-harmonic.md. Script harmonic.py, output harmonic-output.txt.
+Within a symmetry block, the product of squared frequencies is det F · det G. F (force constants) cancels between
+isotopologues, which is a Schur-complement / Kron statement on the mass-weighted Laplacian (Teller–Redlich).
+- H1 CO2 13C/12C, nu3 and nu2: pred 0.97154, miss +0.053 % and +0.014 %. PASS (masses only, no force constant).
+- H2 D2O/H2O nu3: pred 0.7328 (QOU angle 104.7195) / 0.7342 (tetrahedral), miss +1.29 % / +1.09 %. PASS. The angle moves it only 0.2 %.
+- H3 D2O/H2O (nu1 nu2) product: det G = 2 mu_H (mu_H + 2 mu_O), so the angle drops out. Pred 0.5276, miss +2.31 %. FAIL at the preregistered 2 % against fundamentals. The miss is the anharmonic shift of two H modes added together, which is the job of the ladder above, not of the Laplacian.
+- H4 CO2 nu3/nu1 with a bare spring chain: pred 1.915 vs 1.757, miss −8.2 %. FAIL. A bond-bond interaction constant is needed and it is not derived.
+Electrical-network reading for the depth question: the path-graph Laplacian (ladder network) has eigenvalues
+2 − 2cos(k pi/(n+1)), i.e. unit-circle q-numbers at a root of unity. That is the R2 shape, which already failed, so it does not give the depth n.
+
+## Addendum C: Morse potential with the QOU bond energy (preregistration-C-morse-depth.md, morse.py, morse-output.txt)
+Depth D from QOU (H-H 4.50243 eV, O-H 4.74119 eV, Conditional). Range a NOT derived. Two candidate ranges, both UNADOPTED:
+- M1 a = 1/a0: H2 omega +5.7 % FAIL, x −3.9 % PASS, D2(0)/(E1−E0) −7.1 % PASS; OH omega +19.9 % FAIL, x +11.5 % FAIL; D2O/H2O nu3 +0.131 % PASS (was +1.29 %). Depth n: H2 32.9, OH 47.1.
+- M2 a = 2/a0: fails every test (−40 to −56 %).
+Neither range is promoted; no choice is made by miss. Next target: derive the Morse range a (equivalently the bond curvature k = 2 D a^2) from QOU.

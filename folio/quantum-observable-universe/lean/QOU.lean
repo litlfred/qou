@@ -1870,6 +1870,7 @@ import QOU.MathlibExt.PL
 import QOU.MathlibInfra.ConfinementLayerTower
 import QOU.Molecular.AtomicBraidTraceFactorization
 import QOU.Molecular.OrganicConfinementAndToolbox
+import QOU.Molecular.VibrationalLadder
 import QOU.Nuclear.A3AntiSelfAdjointLift
 import QOU.Nuclear.A3OffBlockDerivation
 import QOU.Nuclear.AdmissibleAgreementDeterminesClass
