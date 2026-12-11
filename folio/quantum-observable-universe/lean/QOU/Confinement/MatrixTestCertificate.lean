@@ -106,13 +106,12 @@ theorem qf_sum_smul_le {ι : Type*} (s : Finset ι) (c N : ι → R)
     (A : ι → Matrix n n R) (v : n → R)
     (hA : ∀ l ∈ s, |qf (A l) v| ≤ N l * lenSq v) :
     |qf (∑ l ∈ s, c l • A l) v| ≤ (∑ l ∈ s, |c l| * N l) * lenSq v := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simp [qf]
-  | insert a s ha ih =>
-    rw [Finset.sum_insert ha, Finset.sum_insert ha, qf_add, qf_smul, add_mul]
-    have hs := ih fun l hl => hA l (Finset.mem_insert_of_mem hl)
-    have ha' := hA a (Finset.mem_insert_self a s)
+  | cons a s ha ih =>
+    rw [Finset.sum_cons, Finset.sum_cons, qf_add, qf_smul, add_mul]
+    have hs := ih fun l hl => hA l (Finset.mem_cons_of_mem hl)
+    have ha' := hA a (Finset.mem_cons_self a s)
     calc |c a * qf (A a) v + qf (∑ l ∈ s, c l • A l) v|
         ≤ |c a * qf (A a) v| + |qf (∑ l ∈ s, c l • A l) v| := abs_add_le _ _
       _ ≤ |c a| * N a * lenSq v + (∑ l ∈ s, |c l| * N l) * lenSq v := by

@@ -1018,6 +1018,36 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: three label references replaced by titles; Step 3 still rests on a 50-digit numerical witness in a conjecture block. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] Step 3 is \"theorem-level\" on the strength of a 50-dps numerical check in a **conjecture** block (`conj:bring-figure-eight-depth-2-witness`); a numerical match is not a proof. Step 4 cites Murakami–Murakami 2001 for the 4₁ volume limit; that paper shows Kashaev invariant = J_N(e^{2πi/N}); the 4₁ asymptotic is Ekholm / Andersen–Hansen 2006. Step 1 relies on the depth-2 row below, which has its own gap. Vol(4₁) = 2Cl₂(π/3) = 2.0298832128 ✓."
+      },
+      {
+        "field_hash": {
+          "md": "2c65828c0e90",
+          "ts": "74f5c02a44c8"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:16:43.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "notes": "Rewritten so the inference is explicit: Bloch-Suslin + Borel give a one-dimensional depth-2 line Q*D(zeta_6) (proved), Thurston/Milnor give Vol(4_1)=2D(zeta_6), Andersen-Hansen/Murakami now cited for the 4_1 asymptotic. The Markov-trace evaluation 2D(zeta_6) (Step 3) is still not derived; the proof now says it is conditional on it and that the Lean context assumes depth=2 and non-vanishing. Statement 'theorem-level' overclaims: owner item."
+      },
+      {
+        "field_hash": {
+          "md": "3cfdc8c3765a",
+          "ts": "74f5c02a44c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:53:35.000Z",
+        "reviewed_sha": "4e35f7e9f9d34112c36a79318165236811706d58",
+        "notes": "The statement now assumes the Markov-trace evaluation 2D(zeta_6); the proof derives the depth-2 line from Bloch-Suslin and Borel rank 1 and places the element on it from that hypothesis, so every step follows from the stated premises."
       }
     ],
     "da-lean-narrative-divergence": [

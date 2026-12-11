@@ -294,7 +294,7 @@ if __name__ == "__main__":
         Z, N = int(e["Z"]), int(e["N"])
         E_, F_, T_, H_, C_, _ = terms(ev, Z, N)
         Sv = E_ + F_ + T_ + H_
-        Cc = F(coulomb_energy_mev(Z, Z + N))
+        Cc = F(coulomb_energy_mev(Z, Z + N, cell="one"))
         w = wit[(Z, N)]
         worst = max(worst, abs(Sv - Cc - F(w["B_pred_MeV"])))
         out.append({"Z": Z, "N": N, "A": Z + N, "S": Sv, "C": C_, "Cc": Cc, "Su": uncapped_strong(ev, Z, N),
@@ -316,7 +316,7 @@ if __name__ == "__main__":
     ddnp = (F(s["m_n_pred_MeV"]) - F(s["m_p_pred_MeV"])) - DNP_EXP
     W["composite_qbeta"] = [qbeta_block(byzn, ddnp, "Bp"), qbeta_block(byzn, ddnp, "Bb")]
     r4 = ev.evaluate(2, 2)
-    a_err_p = r4["b_strong_MeV"] - F(coulomb_energy_mev(2, 4)) - F("28.29566")
+    a_err_p = r4["b_strong_MeV"] - F(coulomb_energy_mev(2, 4, cell="one")) - F("28.29566")
     a_err_b = r4["b_pred_beta_MeV"] - F("28.29566")
     W["derived_qalpha"] = [qalpha_block(byzn, a_err_p, "Bp"), qalpha_block(byzn, a_err_b, "Bb")]
     W["precision_rows"] = precision_rows(q0, F("9.213e-13"))

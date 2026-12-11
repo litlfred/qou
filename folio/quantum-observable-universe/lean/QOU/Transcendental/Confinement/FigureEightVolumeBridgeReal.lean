@@ -27,7 +27,7 @@ variable {M : Type*} [HyperbolicVolumeBridge M]
 /-- Two regular ideal tetrahedra, each contributing `Cl₂(π/3)`. -/
 theorem vol_eq_two_clausen_of_realises (m : M)
     (h : HyperbolicVolumeBridge.Realises figureEightTriangulation m) :
-    HyperbolicVolumeBridge.vol m = 2 * QOU.Archimedean.Cl_2 (π / 3) :=
+    HyperbolicVolumeBridge.vol m = 2 * ClausenFunctionMathlibFiller.Cl_2 (π / 3) :=
   vol_eq_VOL_4_1_of_realises m h
 
 end QOU.Encounter.FigureEightVolumeBridge

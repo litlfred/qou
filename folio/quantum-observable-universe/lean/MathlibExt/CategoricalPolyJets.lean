@@ -726,6 +726,23 @@ theorem coeff_quadDecimate_expSeries (n : ℕ) :
     PowerSeries.coeff n (quadDecimate expSeries) = 1 / ((2 * n).factorial : ℚ) := by
   simp [coeff_quadDecimate, expSeries, PowerSeries.coeff_mk]
 
+/-- Denominator-free form of `expSeries`: `n! · [Xⁿ] exp = 1`. In the
+divided-power (Hurwitz) basis `X^{[n]} = Xⁿ / n!` the exponential has every
+coefficient equal to `1` (`expDP` in `DividedPowerHurwitzRing`), so the `ℚ`
+form here is a comparison bridge, not the definition (bean qou-dk7p). -/
+theorem coeff_expSeries_mul_factorial (n : ℕ) :
+    PowerSeries.coeff n expSeries * (n.factorial : ℚ) = 1 := by
+  have hne : (n.factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr n.factorial_ne_zero
+  simp only [expSeries, PowerSeries.coeff_mk, one_div]
+  exact inv_mul_cancel₀ hne
+
+/-- Denominator-free form of the decimated exponential:
+`(2n)! · [Xⁿ] quadDecimate exp = 1`. -/
+theorem coeff_quadDecimate_expSeries_mul_factorial (n : ℕ) :
+    PowerSeries.coeff n (quadDecimate expSeries) * ((2 * n).factorial : ℚ) = 1 := by
+  have hne : ((2 * n).factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (2 * n).factorial_ne_zero
+  rw [coeff_quadDecimate_expSeries, one_div, inv_mul_cancel₀ hne]
+
 theorem expSeries_not_quadDecimate_eigenjet :
     ¬ ∃ μ : ℚ, quadDecimate expSeries = μ • expSeries := by
   rintro ⟨μ, hμ⟩

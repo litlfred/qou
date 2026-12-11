@@ -187,6 +187,7 @@ import BraidKnotOctonion.AJFigureEight
 import BraidKnotOctonion.AJFigureEightCertificate
 import BraidKnotOctonion.AJFigureEightTelescope
 import BraidKnotOctonion.AJFigureEightAnnihilation
+import BraidKnotOctonion.AJFiveTwoAnnihilation
 import BraidKnotOctonion.AJTrefoil
 import BraidKnotOctonion.AJTrefoilAnnihilation
 import QOU.BraidsAndKnots.DeuteronWitness
@@ -208,7 +209,6 @@ import QOU.BraidsAndKnots.PeriodicTableUniqueness
 import QOU.BraidsAndKnots.AllKnownIsotopesUniqueness
 import QOU.BraidsAndKnots.PerNucleusMassDerivation
 import TwistedFrobeniusHopf.frobenius_antipode_unifies
-import QOU.BraidsAndKnots.CommutativeCrossingEnergy
 -- Sibling-import cluster wire-in (2026-06-01): content-tree extracts
 -- migrated into the Lake build (see
 -- docs/audits/2026-06-01-sibling-import-cluster-wire-in-plan.md).

@@ -1,0 +1,11 @@
+{
+ "hw_base_MeV": "27.72896",
+ "ten_pct_change": "-0.046537",
+ "round_trip_vs_avg": "0.00034579",
+ "checks": {
+  "M2_ten_pct_gives_4p7pct": true,
+  "M3_roundtrip_under_0p1pct": true
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "plain MeV mass-premise sensitivity; never reads q0"
+}

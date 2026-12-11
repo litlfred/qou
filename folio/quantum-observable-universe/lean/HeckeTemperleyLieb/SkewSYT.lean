@@ -1003,9 +1003,10 @@ noncomputable def branchingFraction
     the fraction of "new" Wedderburn weight is O(1/k),
     and the q-deformation contributes O(h²) per new level.
 
-    FITTED INPUT (owner ruling 2026-12-04, "Label as fitted; derive
-    later"; bean qou-alds): the value below was sized to data, not
-    derived. The value C_q ≈ h² × [2]_q ≈ 0.088 at q₀ ≈ 1.110, with the
+    HISTORICAL FITTED VALUE (owner ruling 2026-12-04, "Label as fitted;
+    derive later"; bean qou-alds; kept as a record, not used): the value
+    below was sized to data, not derived, and is not used by any
+    derivation. The value C_q ≈ h² × [2]_q ≈ 0.088 at q₀ ≈ 1.110, with the
     k = 8 bound 0.088/5 = 0.018, has no support: the weights
     d_q(lam)² / [k]_q! are not coherent across levels (at q = 2,
     f_{(3)}^{(k)} = 4/33, 457/2085, 150893/690697 for k = 3, 4, 5), so
@@ -1013,7 +1014,11 @@ noncomputable def branchingFraction
     coherent Kerov / Féray–Méliot weights the fraction is exactly
     constant in k, so |f_μ^{(k)} - f_μ^{(0)}| = 0 with no C_q
     (`QOU.Archimedean.CoherentBranching.fraction_exact`,
-    `kerovFraction4_eq`, HeckeTemperleyLieb/CoherentBranchingFraction.lean). -/
+    `kerovFraction4_eq`, HeckeTemperleyLieb/CoherentBranchingFraction.lean).
+    For the Markov-trace (Ocneanu) weights this holds at **every** level and
+    every `z`, on the whole Young graph: `QOU.MassTheory.OcneanuCoherentTower`
+    (`ocneanuFraction_exact`, `ocneanuConvergenceBound`, bean `qou-alds`), so
+    for the trace weights the sharp constant is `C_q = 0`. -/
 -- Ref: [vershik-kerov1977] https://doi.org/10.1007/BF01106153 — classical
 --       Plancherel concentration / limit-shape argument being q-adapted
 -- Mathlib gap: q-Plancherel analysis (Kerov-Vershik q-analogue).
@@ -1041,7 +1046,11 @@ instance convergenceBound_refl (k : ℕ) (hk : k ≥ 4) (C_q : ℝ) (hC : C_q > 
   have : ((k : ℝ) - 3) ≥ 0 := by linarith
   positivity
 
-/-- Per-instance form. -/
+/-- Per-instance form.
+
+    Not derived here: this returns the class field
+    `ConvergenceBound.bound` as it is, so the content is carried by that
+    hypothesis. A derivation is pending (§3b placeholder). -/
 theorem convergence_bound (k : ℕ) (hk : k ≥ 4) (C_q : ℝ) (hC : C_q > 0)
     (f_k f_inf : ℝ)
     [hi : ConvergenceBound k hk C_q hC f_k f_inf] :

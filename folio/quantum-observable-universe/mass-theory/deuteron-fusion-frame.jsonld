@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-three-strand-color-winding-rigidity",
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-toroidal-ladder-locus"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-deuteron-fusion-frame"
+  ],
   "cites": [
     "references/jones1987",
     "references/wenzl1988c"
@@ -30,7 +33,7 @@
     "quantum-dimension",
     "channel-projection"
   ],
-  "leanRef": "qou:QOU.MassTheory.DeuteronFusion.fusion_identity",
+  "leanRef": "qou:QOU.MassTheory.Backing.DeuteronFusionFrame.deuteron_fusion_frame",
   "text": "deuteron-fusion-frame.md",
   "leanSource": "deuteron-fusion-frame.lean",
   "provenance": "authored"

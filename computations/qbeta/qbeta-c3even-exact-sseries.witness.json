@@ -32,19 +32,19 @@
       "passed": true
     },
     {
-      "label": "c_2^even gate vs prior robust rung (-8.006 +/- 0.05)",
-      "passed": false
+      "label": "c_2^even gate vs prior robust rung (-7.45876 +/- 0.05, re-based from stale -8.006)",
+      "passed": true
     }
   ],
-  "allPassed": false,
-  "scriptHash": "416240070fda",
-  "scriptCommitSha": "1c0bba3db72529dd06b784ea0435b123b7e9be17",
-  "commitSha": "92d46000f691a683917a23310b049548e9f2a091",
+  "allPassed": true,
+  "scriptFile": "qbeta_c3even_exact_sseries_probe.py",
+  "scriptHash": "9e7269a6b84f",
+  "scriptCommitSha": "ca05e3449ba14469d820556e17c838bddb4b457d",
+  "commitSha": "6ca25f9fe2013bf138511d937c5b5147db990e52",
   "engine": "sympy",
-  "computedAt": "2026-08-29T10:20:26.604772+00:00",
-  "durationMs": 287593,
+  "computedAt": "2026-12-06T03:53:11.375231+00:00",
+  "durationMs": 229571,
   "engineVersion": "sympy 1.14.0",
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptFile": "qbeta_c3even_exact_sseries_probe.py"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

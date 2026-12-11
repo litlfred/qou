@@ -22,6 +22,7 @@ export default remark({
     "def:photon",
     "def:breit-wheeler-pair-production",
   ],
+  cites: ["baez-fong2018"],
   authorNotes: [
     {
       kind: "note",

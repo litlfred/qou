@@ -87,6 +87,9 @@ from pyhecke.constants import pn_interface_offset_from_h as _pn_d  # noqa: E402
 
 
 
+# OWNER CARD 2026-12-07 (option A, "Report D beside, switch nothing"): the paper's tower
+# (-Li_2^q(-x)) has no pole on convention-D volumes; only Phi_q does. The convention-D column
+# is reported beside this mixture by computations/vhat_convention_d_beside.py. No number moves.
 VHAT_WEIGHTS_LABEL = (
     "pre-convention-D mixture (q-Plancherel W_sym/W_std/W_alt), kept by owner "
     "ruling 2026-11-20 until the Phi_q pole (qou-2tuv) is resolved; "

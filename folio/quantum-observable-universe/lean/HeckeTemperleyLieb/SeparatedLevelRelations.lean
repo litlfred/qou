@@ -1,4 +1,5 @@
 import HeckeTemperleyLieb.HeckeMonodromy
+import HeckeTemperleyLieb.SchurWeyl.HeckeAlgebra
 
 /-!
 # Relations pulled back through a separating family of level maps
@@ -14,7 +15,12 @@ agree under every high enough `φ m` are equal.
 * `markov_param_dichotomy_of_tl` — with `e_i = q − g_i`: if `e₀ e₁ e₀ = e₀` and the Hecke
   quadratic holds for `g₀`, the Markov parameter satisfies
   `(q − z)((q + q⁻¹)(q − z) − 1) = 0`. (So `z = q`, or `z = q³/(q² + 1)` once `q² + 1` is a unit.)
-* `conjHom` — conjugation of square matrices by a unit, as a ring map.
+* `conjHom` — conjugation of square matrices by a unit, as a ring map; `eq_conjHom_of_intertwines`.
+* `heckeMonodromy_of_heckeImages`, `tl_of_heckeImages`, `markov_param_dichotomy_of_heckeImages` —
+  the same pull-backs when every level acts through `χ : R → S` and each generator acts as the
+  image of a Hecke generator under an `S`-algebra map `ρ m : H_m(Q) → M m`. These are the whole
+  algebraic content of the KZ Step-2 class: the KZ files supply only `ρ m = kzHeckeC` and the
+  generator identity (the archimedean step).
 
 The transcendental files use these with `M m = End((ℂ²)^{⊗(m+1)})` and `φ m` the KZ monodromy; the
 one analytic input there is that the generators act as KZ local monodromies.
@@ -194,6 +200,100 @@ theorem conjHom_algebraMap (W : (Matrix ι ι S)ˣ) (r : S) :
   rw [conjHom_apply, Algebra.algebraMap_eq_smul_one, mul_smul_comm, smul_mul_assoc, mul_one,
     Units.inv_mul]
 
+theorem eq_conjHom_of_intertwines (W : (Matrix ι ι S)ˣ) {X Y : Matrix ι ι S}
+    (h : W.val * X = Y * W.val) : X = conjHom W Y := by
+  rw [conjHom_apply, mul_assoc, ← h, ← mul_assoc, Units.inv_mul, one_mul]
+
 end Conj
+
+/-! ## Levels that act through Hecke images -/
+
+section HeckeImages
+
+open QOU.SchurWeyl
+
+variable {T : MarkovTrace R A} {S : Type*} [CommRing S] {M : ℕ → Type*} [∀ m, Ring (M m)]
+  [∀ m, Algebra S (M m)] {φ : ∀ m : ℕ, T.H m →+* M m}
+
+/-- The trivial ring map to `PUnit`, a shadow used only to read off relations. -/
+def toPUnit (X : Type*) [Ring X] : X →+* PUnit.{1} where
+  toFun _ := PUnit.unit
+  map_one' := rfl
+  map_mul' _ _ := rfl
+  map_zero' := rfl
+  map_add' _ _ := rfl
+
+/-- **Hecke images give `HeckeMonodromy`.** If the levels separate, act on scalars through
+`χ : R → S` with `χ q = Q`, and each generator acts as the image of the Hecke generator under an
+`S`-algebra map `ρ m : H_m(Q, Q⁻¹) → M m`, then the generators satisfy the Hecke relations. -/
+theorem heckeMonodromy_of_heckeImages (hsep : Separates T φ) (q : Rˣ) {B : Type*} [Ring B]
+    (ε : A →+* B) (hshadow : ε (algebraMap R A q) = 1) (χ : R →+* S)
+    (hscalar : ∀ m (r : R), φ m (algebraMap R (T.H m) r) = algebraMap S (M m) (χ r))
+    {Q Qi : S} (hQ : χ q = Q) (hQi : χ ((q⁻¹ : Rˣ) : R) = Qi) (hQQi : Q * Qi = 1)
+    (ρ : ∀ m, Hecke S Q Qi m →ₐ[S] M m)
+    (hgen : ∀ m (j : Fin m), φ m (genAt T j) = ρ m (Hecke.σ S Q Qi m j)) :
+    HeckeMonodromy T q ε := by
+  have hsmul : ∀ m (r : R) (a : T.H m), φ m (r • a) = χ r • φ m a := fun m r a => by
+    rw [Algebra.smul_def, map_mul, hscalar, Algebra.algebraMap_eq_smul_one, smul_mul_assoc,
+      one_mul]
+  refine heckeMonodromy_of_separates hsep q ε hshadow (fun m j => ?_)
+    (fun m i hi => ?_) (fun m i j hij hj => ?_)
+  · have hq := congrArg (ρ m) (Hecke.σ_quadratic_qou (K := S) (q := Q) (qi := Qi) (n := m) hQQi j)
+    rw [map_mul, map_add, map_smul, map_one] at hq
+    rw [map_mul, map_add, map_one, hsmul, map_sub, hQ, hQi, hgen]
+    exact hq
+  · have hbr := congrArg (ρ m) (Hecke.σ_braid S Q Qi m ⟨i, by omega⟩ hi)
+    simp only [map_mul] at hbr
+    rw [map_mul, map_mul, map_mul, map_mul, hgen, hgen]
+    exact hbr
+  · have hc := congrArg (ρ m) (Hecke.σ_commute S Q Qi m ⟨j, hj⟩ ⟨i, by omega⟩ hij)
+    simp only [map_mul] at hc
+    rw [map_mul, map_mul, hgen, hgen]
+    exact hc.symm
+
+/-- **`e₀ e₁ e₀ = e₀` pulls back from the level images.** -/
+theorem tl_of_heckeImages (hsep : Separates T φ) (q : Rˣ) (χ : R →+* S)
+    (hscalar : ∀ m (r : R), φ m (algebraMap R (T.H m) r) = algebraMap S (M m) (χ r))
+    {Q Qi : S} (hQ : χ q = Q) (ρ : ∀ m, Hecke S Q Qi m →ₐ[S] M m)
+    (hgen : ∀ m (j : Fin m), φ m (genAt T j) = ρ m (Hecke.σ S Q Qi m j))
+    (htl : ∀ m (hm : 2 ≤ m),
+      ρ m (algebraMap S _ Q - Hecke.σ S Q Qi m ⟨0, by omega⟩) *
+          ρ m (algebraMap S _ Q - Hecke.σ S Q Qi m ⟨1, by omega⟩) *
+          ρ m (algebraMap S _ Q - Hecke.σ S Q Qi m ⟨0, by omega⟩) =
+        ρ m (algebraMap S _ Q - Hecke.σ S Q Qi m ⟨0, by omega⟩)) :
+    eA T q 0 * eA T q 1 * eA T q 0 = eA T q 0 := by
+  have hφ : ∀ m i (hi : i < m), φ m ⟨eA T q i, eA_mem i m hi⟩ =
+      ρ m (algebraMap S _ Q - Hecke.σ S Q Qi m ⟨i, hi⟩) := fun m i hi => by
+    rw [eA_level, map_sub, hscalar, hQ, hgen, map_sub, AlgHom.commutes]
+  have ha : eA T q 0 * eA T q 1 * eA T q 0 ∈ T.H 2 :=
+    mul_mem (mul_mem (eA_mem 0 2 (by omega)) (eA_mem 1 2 (by omega))) (eA_mem 0 2 (by omega))
+  refine hsep 2 _ _ ha (eA_mem 0 2 (by omega)) ⟨2, fun m hnm _ => ?_⟩
+  have e1 : (⟨eA T q 0 * eA T q 1 * eA T q 0, T.H_mono hnm ha⟩ : T.H m) =
+      ⟨eA T q 0, eA_mem 0 m (by omega)⟩ * ⟨eA T q 1, eA_mem 1 m (by omega)⟩ *
+        ⟨eA T q 0, eA_mem 0 m (by omega)⟩ := rfl
+  have e2 : (⟨eA T q 0, T.H_mono hnm (eA_mem 0 2 (by omega))⟩ : T.H m) =
+      ⟨eA T q 0, eA_mem 0 m (by omega)⟩ := rfl
+  rw [e1, e2, map_mul, map_mul, hφ m 0 (by omega), hφ m 1 (by omega)]
+  exact htl m hnm
+
+/-- **The Markov parameter of a Temperley–Lieb Hecke-image tower is two-valued**, after `χ`:
+`(Q − χ z)((Q + Q⁻¹)(Q − χ z) − 1) = 0`. -/
+theorem markov_param_dichotomy_of_heckeImages (hsep : Separates T φ) (q : Rˣ) (χ : R →+* S)
+    (hscalar : ∀ m (r : R), φ m (algebraMap R (T.H m) r) = algebraMap S (M m) (χ r))
+    {Q Qi : S} (hQ : χ q = Q) (hQi : χ ((q⁻¹ : Rˣ) : R) = Qi) (hQQi : Q * Qi = 1)
+    (ρ : ∀ m, Hecke S Q Qi m →ₐ[S] M m)
+    (hgen : ∀ m (j : Fin m), φ m (genAt T j) = ρ m (Hecke.σ S Q Qi m j))
+    (htl : ∀ m (hm : 2 ≤ m),
+      ρ m (algebraMap S _ Q - Hecke.σ S Q Qi m ⟨0, by omega⟩) *
+          ρ m (algebraMap S _ Q - Hecke.σ S Q Qi m ⟨1, by omega⟩) *
+          ρ m (algebraMap S _ Q - Hecke.σ S Q Qi m ⟨0, by omega⟩) =
+        ρ m (algebraMap S _ Q - Hecke.σ S Q Qi m ⟨0, by omega⟩)) :
+    (Q - χ T.z) * ((Q + Qi) * (Q - χ T.z) - 1) = 0 := by
+  have hm := heckeMonodromy_of_heckeImages hsep q (toPUnit A) rfl χ hscalar hQ hQi hQQi ρ hgen
+  have hd := congrArg χ (markov_param_dichotomy_of_tl (hm.quad 0)
+    (tl_of_heckeImages hsep q χ hscalar hQ ρ hgen htl))
+  simpa only [map_mul, map_sub, map_add, map_one, map_zero, hQ, hQi] using hd
+
+end HeckeImages
 
 end QOU.MathlibExt.SeparatedLevel

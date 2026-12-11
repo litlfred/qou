@@ -153,7 +153,7 @@ contributes `a·g_i + b` (then divided by the common area). The EM carriers have
 `4, 4` and must total `8`; the EW carriers have genera `1, 2, 3` and must total `12`. Then
 `a = 0` and `b = 4`: the contribution is independent of the carrier genus and equals
 `g(Σ₄) = 4`. -/
-theorem genusAffine_unique {K : Type*} [Field K] [CharZero K] (a b : K)
+theorem genusAffine_unique {K : Type*} [CommRing K] [IsDomain K] [CharZero K] (a b : K)
     (hem : (a * 4 + b) + (a * 4 + b) = 8)
     (hew : (a * 1 + b) + (a * 2 + b) + (a * 3 + b) = 12) : a = 0 ∧ b = 4 := by
   have h12 : (12 : K) * a = 0 := by linear_combination 3 * hem - 2 * hew

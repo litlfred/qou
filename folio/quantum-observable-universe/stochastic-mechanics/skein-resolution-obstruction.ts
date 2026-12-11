@@ -34,6 +34,6 @@ export default definition({
     "conj:wigner-axiom",
     "conj:qou-obstruction-reduction",
     "rem:kummer-filtration-obstruction",
-    "prop:ns-obstruction-tower",
+    "conj:ns-obstruction-tower",
   ],
 });

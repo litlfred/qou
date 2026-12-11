@@ -151,6 +151,21 @@
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c",
         "severity": "minor",
         "evidence": "folio/quantum-observable-universe/models-of-qous/physical-units-gap-linear-proof.md:4: are easily conflated and leaving a physical-units mass gap at first"
+      },
+      {
+        "field_hash": {
+          "md": "a26579fe1c37",
+          "ts": "4528fb0cd515"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:28:27.000Z",
+        "reviewed_sha": "fa3866476572e6ed743b8db2fde9259603e8097f",
+        "notes": "Rewritten: the 'easily conflated' / 'buys back' framing is gone; the proof opens with the factor count (three vanishing factors, two cancelled by hbar_q^2), gives the identity, and computes both vanishing orders in h explicitly."
       }
     ],
     "voice-scholarly-default": [
@@ -1395,6 +1410,21 @@
         "severity": "major",
         "evidence": "The block opened by narrating the significance of its own result before proving it: 'THE POINT OF THE IDENTITY IS THAT the archimedean normalisation 1/hbar_q^2 ... buys back exactly two of the three vanishing orders of Delta_q, no more - separating two rates that are easily conflated ...'. The 'the point of X is that' frame announces the emphasis instead of placing it, and the same sentence carried a load-bearing em-dash. The content underneath is correct and worth keeping.",
         "notes": "FIXED: 'The point of the identity is that the archimedean normalisation $1/\\hbar_q^2$ in the mass formula buys back exactly two of the three vanishing orders of $\\Delta_q$, no more - separating two rates that are easily conflated and leaving a physical-units mass gap at first order in $h$.' -> 'The archimedean normalisation $1/\\hbar_q^2$ in the mass formula buys back exactly two of the three vanishing orders of $\\Delta_q$, and no more. It separates two rates that are easily conflated, and leaves a physical-units mass gap at first order in $h$.' Same content, meta frame and em-dash removed, math untouched; delimiters re-checked (even $$ count, even single-$ count, braces balanced)."
+      },
+      {
+        "field_hash": {
+          "md": "a26579fe1c37",
+          "ts": "4528fb0cd515"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:28:27.000Z",
+        "reviewed_sha": "fa3866476572e6ed743b8db2fde9259603e8097f",
+        "notes": "No sentence narrates the significance of the result; the opening states the mechanism (which factors cancel) and the rest is computation of the identity and of the orders h and h^3."
       }
     ],
     "trap-thesis-restatement": [

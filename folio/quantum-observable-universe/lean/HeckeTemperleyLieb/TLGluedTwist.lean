@@ -33,7 +33,7 @@ open QOU.HeckeTemperleyLieb.TLRectHom QOU.HeckeTemperleyLieb.TLGlued
 open QOU.HeckeTemperleyLieb.TLQuotientBraiding
 
 variable {K : Type*} [Field K] {δ ε A : K} (T : MarkovTower δ ε) (hε : δ * ε = 1)
-  (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2)
+  (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2)
 
 local notation "⟪" f "⟫" => Submodule.Quotient.mk f
 

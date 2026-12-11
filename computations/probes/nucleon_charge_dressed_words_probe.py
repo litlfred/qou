@@ -168,7 +168,7 @@ def at_anchor(q0):
         out[f"gibbs_cell_c0_{tag}"] = cell0
         out[f"gibbs_slope_dc_{tag}"] = slope
         try:
-            c_diag = mp.findroot(lambda cc: cell(cc) - DM_NP_EXP, (DM_NP_EXP - cell0) / slope)
+            c_diag = mp.findroot(lambda cc: cell(cc) - DM_NP_EXP, (DM_NP_EXP - cell0) / slope)  # measured-inverse: target is the measured Delta m_np
         except (ValueError, ZeroDivisionError):
             c_diag = mp.nan
         out[f"diag_c_for_dm_np_{tag}"] = c_diag

@@ -25,7 +25,7 @@ namespace QOU.Brings.ChainTrace
 
 open Finset
 
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 
 /-- The chain `a 0 * ⋯ * a (n−1)`. -/
 def chain (a : ℕ → A) : ℕ → A
@@ -90,15 +90,18 @@ theorem chain_paired_prod (τ : A →ₗ[K] K) (hone : τ 1 = 1)
 
 end Star
 
-/-- **Two chains that differ only on the pieces in `S` have trace ratio `∏_{i ∈ S}`.** -/
+/-- **Two chains that differ only on the pieces in `S` have trace ratio `∏_{i ∈ S}`**, stated
+without division: `τ(chain a) · ∏_{i ∈ S} τ(b i) = τ(chain b) · ∏_{i ∈ S} τ(a i)`. Over a field
+with every `τ (b i) ≠ 0` this is `τ(chain a)/τ(chain b) = ∏_{i ∈ S} τ(a i)/τ(b i)`. -/
 theorem chain_ratio (τ : A →ₗ[K] K) (hone : τ 1 = 1) (a b : ℕ → A) (Ha : Cuts τ a)
     (Hb : Cuts τ b) (n : ℕ) (S : Finset ℕ) (hS : S ⊆ range n)
-    (hagree : ∀ i ∈ range n, i ∉ S → a i = b i)
-    (hnz : ∀ i ∈ range n, τ (b i) ≠ 0) :
-    τ (chain a n) / τ (chain b n) = ∏ i ∈ S, τ (a i) / τ (b i) := by
-  rw [chain_trace_prod τ hone a Ha, chain_trace_prod τ hone b Hb, ← prod_div_distrib]
-  rw [← prod_subset hS]
-  intro i hi hiS
-  rw [hagree i hi hiS, div_self (hnz i hi)]
+    (hagree : ∀ i ∈ range n, i ∉ S → a i = b i) :
+    τ (chain a n) * ∏ i ∈ S, τ (b i) = τ (chain b n) * ∏ i ∈ S, τ (a i) := by
+  rw [chain_trace_prod τ hone a Ha, chain_trace_prod τ hone b Hb, ← prod_sdiff hS,
+    ← prod_sdiff (f := fun i => τ (b i)) hS]
+  have e : ∏ i ∈ range n \ S, τ (a i) = ∏ i ∈ range n \ S, τ (b i) :=
+    prod_congr rfl fun i hi => by
+      rw [mem_sdiff] at hi; rw [hagree i hi.1 hi.2]
+  rw [e]; ring
 
 end QOU.Brings.ChainTrace

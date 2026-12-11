@@ -44,7 +44,7 @@ LaTeX label: `thm:ocneanu-trace-faithful`
 
 namespace QOU.SchurWeyl
 
-open YoungDiagram Finset QOU.Mathlib
+open YoungDiagram Finset QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio _root_.PermInversion
 open Polynomial (C X eval)
 
 variable {K : Type*} [Field K]

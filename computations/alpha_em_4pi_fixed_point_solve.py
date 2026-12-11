@@ -147,18 +147,17 @@ def main() -> int:
     # 1 = T·α + α²·H - h²·H·α³
     # h²·H·α³ - H·α² - T·α + 1 = 0
     # mpmath polyroots wants coefficients of highest power first:
-    coefsB = [h2*H, -H, -T, mpf(1)]
-    rootsB = mp.polyroots(coefsB)
-    # Pick the positive real root closest to 1/137 ≈ 0.0073
-    real_rootsB = [r for r in rootsB
-                   if abs(mp.im(r)) < mpf("1e-30")]
-    real_rootsB = [mp.re(r) for r in real_rootsB]
-    pos_rootsB = [r for r in real_rootsB if r > 0]
-    alpha_B = min(pos_rootsB, key=lambda r: abs(r - mpf("0.00730")))
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[0]))
+    from exact_algebraic import certified_real_root, schwinger_branch  # certified cut, perturbative branch (qou-sdx8)
+    # The perturbative branch: the root continuing the tree value 1/T, isolated
+    # by a certified interval (sign change + monotone). Previously the root
+    # "closest to 1/137" was picked, i.e. selected by the measured value.
+    alpha_B = schwinger_branch(T, H, h2)
     results["B_cubic_schwinger"] = report(
         "Form B — cubic with -h²·α correction (Schwinger)",
         alpha_B,
-        "α³·h²·H - α²·H - T·α + 1 = 0  ⇒  α from polyroots"
+        "α³·h²·H - α²·H - T·α + 1 = 0  ⇒  α on the perturbative branch (certified cut)"
     )
 
     # ── Form C: quartic with -h²·α + h⁴·α² correction ────────
@@ -168,15 +167,14 @@ def main() -> int:
     # -h⁴·H·α⁴ + h²·H·α³ - H·α² - T·α + 1 = 0
     # Multiply by -1: h⁴·H·α⁴ - h²·H·α³ + H·α² + T·α - 1 = 0
     coefsC = [h2**2 * H, -h2*H, H, T, mpf(-1)]
-    rootsC = mp.polyroots(coefsC)
-    real_rootsC = [mp.re(r) for r in rootsC if abs(mp.im(r)) < mpf("1e-30")]
-    pos_rootsC = [r for r in real_rootsC if r > 0]
+    _eC = 4 * H / T**2 + 4 * h2 / T
+    pos_rootsC = [certified_real_root(coefsC, (1 - _eC) / T, (1 + _eC) / T)]
     if pos_rootsC:
-        alpha_C = min(pos_rootsC, key=lambda r: abs(r - mpf("0.00730")))
+        alpha_C = pos_rootsC[0]
         results["C_quartic_schwinger_extended"] = report(
             "Form C — quartic with -h²·α + h⁴·α² correction",
             alpha_C,
-            "h⁴·H·α⁴ - h²·H·α³ + H·α² + T·α - 1 = 0  ⇒  α from polyroots"
+            "h⁴·H·α⁴ - h²·H·α³ + H·α² + T·α - 1 = 0  ⇒  α on the perturbative branch (certified cut)"
         )
     else:
         print("  Form C: no positive real root found.")

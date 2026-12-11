@@ -1,6 +1,6 @@
 {
   "$schema": "block-qa/v1",
-  "label": "prf:q-bessel-c-k-recurrence-cfinite",
+  "label": "rem:q-bessel-c-k-recurrence-cfinite",
   "kind": "proof",
   "paths": {
     "ts": "folio/quantum-observable-universe/mass-theory/q-bessel-c-k-recurrence-cfinite.ts",
@@ -944,6 +944,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "parent statement q-beta-c-k-recursion-from-habiro-q-difference.md:9-13 'c_{k+1} = Σ_{j=1}^d a_j(q_0)·c_{k+1−j}' (constant coefficients) vs proof :48 'its coefficient sequence therefore admits no low-order constant-coefficient recurrence … no constant-coefficient recurrence of order at most 4 fits them'; Step 4 uses calibrated ladder numerics (u ≈ 0.00852, 117.4)",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: binding"
+      },
+      {
+        "field_hash": {
+          "md": "e004fe574a69",
+          "ts": "fa350210ebdc"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:19:59.000Z",
+        "reviewed_sha": "82bcd2fbb4bb38956dfdf194d4ba6855d66b9d07",
+        "evidence": "The calibrated ladder numerics are gone from Step 4, but the proof still does not prove its statement and cannot without new mathematics or a statement change. Statement (conj:q-beta-c-k-recursion-from-habiro-q-difference) asserts a depth-d recursion with k-independent coefficients a_j(q) for the ladder c_k; the proof establishes only the first-order q-holonomic recurrence of the Hahn-Exton coefficients (Steps 1-2, correct), its identification with the ladder is a hypothesis (Step 4 asserts it), and Step 3-4 conclude that such a sequence admits no constant-coefficient recurrence, the opposite of the statement. The 'never C-finite' claim of Step 3 is also asserted, not proved. Owner: restate the proposition (q-holonomic recurrence in k, conditional on the q-Bessel identification) or move it to a conjecture/remark."
       }
     ],
     "da-lean-narrative-divergence": [

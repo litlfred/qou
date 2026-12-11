@@ -12,7 +12,7 @@ namespace QOU.BraidKnot
 
 /-- `catalanG` is definitionally `Cl_2 (π / 2)` (no decimal truncation). -/
 theorem catalanG_eq_cl2_pi_div_two :
-    catalanG = QOU.Archimedean.Cl_2 (Real.pi / 2) := rfl
+    catalanG = ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 2) := rfl
 
 /-- Archimedean `ℝ` specialisation of `SubstrateEWDerivations` at
 `piSym := Real.pi` and `logCardS3Sym := Real.log (cardS3 : ℝ)`. -/

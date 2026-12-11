@@ -1253,11 +1253,36 @@ class WitnessBuilder:
 
 # ── CLI ──────────────────────────────────────────────────────────
 
+def q0_stamped(payload, anchor="proton", reason=None):
+    """Return a copy of a hand-rolled witness payload with the top-level q0 stamp.
+
+    ``anchor="proton"`` records the standing default pin (``q0Anchor`` plus
+    ``q0Value``). ``anchor="independent"`` records that the producer never
+    reads q0 and requires ``reason``; it carries no ``q0Value``. The stamp is
+    top-level on purpose: readers look at ``body["q0Anchor"]``.
+    """
+    if not isinstance(payload, dict):
+        raise TypeError("q0_stamped needs a dict payload")
+    out = dict(payload)
+    if anchor == "proton":
+        from qou_substrate.constants import Q_50_DIGIT_STR
+        out["q0Anchor"] = "proton"
+        out["q0Value"] = Q_50_DIGIT_STR
+    elif anchor == "independent":
+        if not reason:
+            raise ValueError("an independent q0 stamp needs a reason")
+        out["q0Anchor"] = "independent"
+        out["q0AnchorReason"] = reason
+    else:
+        raise ValueError(f"unsupported anchor {anchor!r}")
+    return out
+
 
 # The public API of this module: what `from qou_substrate.witness import *`
 # exports and what the API pages document. Names that start with an
 # underscore are private. tests/test_public_api.py checks this list.
 __all__ = [
+    "q0_stamped",
     "q0_comparison",
     "apply_q0_comparison",
     "resolve_q0_anchor",

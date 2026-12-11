@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-otsuka-monopole-tensor-iron-peak",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:otsuka-monopole-tensor-iron-peak",
+  "kind": "proposition",
+  "title": "Pre-fibre Otsuka monopole tensor spin-saturation cancellation, $2 \\times 2$ doublet matrix factorisation, and cleared Wigner $T = 0$ quasideuteron pair decomposition across $A = 17\\dots 56$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-wigner-su4-from-spin-isospin",
+    "papers/quantum-observable-universe/blocks/prop-kashiwara-crystal-a3-d3-and-watson-fcc-coulomb",
+    "papers/quantum-observable-universe/blocks/prop-jucys-murphy-four-row-wigner-cusp"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-otsuka-monopole-tensor-iron-peak"
+  ],
+  "cites": [
+    "references/otsuka2005",
+    "references/teichmann-wigner1952"
+  ],
+  "tags": [
+    "otsuka-tensor-force",
+    "monopole-shift",
+    "spin-saturation",
+    "iron-peak",
+    "pf-shell",
+    "quasideuteron-pairing",
+    "wigner-casimir"
+  ],
+  "leanRef": "qou:QOU.Nuclear.OtsukaMonopoleTensor.otsuka_monopole_tensor_iron_peak_package",
+  "text": "otsuka-monopole-tensor-iron-peak.md",
+  "leanSource": "otsuka-monopole-tensor-iron-peak.lean",
+  "provenance": "authored"
+}

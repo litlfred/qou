@@ -3,10 +3,11 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:explicit-alpha-k-h3",
   title: "Explicit $\\alpha_k$ at $H_3(R, q)$: closed-form structural prefactors",
-  lean: { ref: "qou:QOU.BraidsAndKnots.explicit_alpha_k_h3",
+  lean: { ref: "qou:QOU.MassTheory.Backing.ExplicitAlphaKH3.explicit_alpha_k_h3",
     validation: "leanok",
   },
   uses: ["prop:spectral-sequence-h3-explicit"],
+  proofs: ["prf:explicit-alpha-k-h3"],
   tags: [
     "spectral-sequence",
     "alpha-k",

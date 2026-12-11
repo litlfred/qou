@@ -1,26 +1,11 @@
-**Proof.** Steps 1 and 2 prove the proposition. Step 3 records how far the argument reaches toward the non-vanishing modulo $\mathcal{P}_{n-1}$, which is not claimed.
+**Argument.** The conjecture makes two claims: a lower bound on the rank of $K_{2n-1}^{\mathrm{ind}}(F)$ for every $n \ge 2$, and the non-vanishing of the depth-2 regulator at $z_K$. The first is a count of places fed into Borel's rank theorem; the second is the geometric fact that the Bloch--Wigner dilogarithm measures the volume of an ideal tetrahedron.
 
-*Step 1 (Borel).* Let $F = \mathbb{Q}(z_K)$ with $r_1$ real and $r_2$ complex places. Since $z_K$ is non-real, $r_2 \geq 1$. By [Borel's theorem partially discharges the depth correspondence's sharpness target — explicit dimensions](#prop:borel-partial-resolution),
-$\dim_\mathbb{Q} K_{2n-1}^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ equals $r_2$ for $n$ even and $r_1 + r_2$ for $n \geq 3$ odd, hence is at least $1$ for every $n \geq 2$. The Borel regulator
+*The rank bound.* Let $F = \mathbb{Q}(z_K)$ have $r_1$ real and $r_2$ complex places. The embedding of $F$ into $\mathbb{C}$ that sends $z_K$ to itself has non-real image, because $z_K$ is non-real, so it is one of a complex-conjugate pair and $r_2 \ge 1$. Borel's theorem \cite{borel1974, borel1986} computes $\dim_\mathbb{Q} K_{2n-1}(F) \otimes \mathbb{Q}$ for $n \ge 2$ as $r_2$ when $n$ is even and $r_1 + r_2$ when $n$ is odd, and the indecomposable part has the same rank (rationally, the decomposable part is spanned by products involving the even groups $K_{2m}(F)$, $m \ge 1$, which are torsion for a number field). In either parity the rank is at least $r_2 \ge 1$. For the totally imaginary fields $\mathbb{Q}(\zeta_5)$, $\mathbb{Q}(\zeta_6)$ and $\mathbb{Q}(i)$ one has $r_1 = 0$, so both parities give $r_2$, which are the values listed among the [explicit Borel dimensions](#prop:borel-partial-resolution); the argument here needs only $r_2 \ge 1$.
 
-$$
-  K_{2n-1}^{\mathrm{ind}}(F) \otimes \mathbb{R}
-  \;\xrightarrow{\;\sim\;}\;
-  \mathbb{R}^{d_n},
-  \qquad
-  d_n = \dim_\mathbb{Q} K_{2n-1}^{\mathrm{ind}}(F) \otimes \mathbb{Q},
-$$
+*The depth-2 regulator.* At $n = 2$ the [depth-2 identification](#conj:depth-2-identification-bloch-suslin), granted here, matches the depth-2 component of $\tau_{\mathrm{arch}}(\mathrm{Li}_2^q(z_K))$, modulo $\mathcal{P}_1$, with the class of $[z_K]$ in $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$, and its real regulator at the chosen complex place is the Bloch--Wigner value $D(z_K)$ \cite{suslin1991, bloch2000}. So the claim reduces to $D(z_K) \ne 0$.
 
-whose coordinates are the single-valued polylogarithm $D_n$ evaluated at the embeddings of $F$ (one per complex place, and one per real place when $n$ is odd), is an isomorphism (Borel 1977, Theorem 12.3).
+For $\mathrm{Im}\, z > 0$, $D(z)$ is the hyperbolic volume of the ideal tetrahedron $\Delta(z)$ with vertices $0, 1, \infty, z$ \cite{milnor1982}. That tetrahedron is non-degenerate exactly when its four vertices are not on a common circle, that is, when $z \notin \mathbb{R}$, so its volume is strictly positive. The identity $D(\bar z) = -D(z)$ then gives $D(z) < 0$ for $\mathrm{Im}\, z < 0$. Either way $D(z_K) \ne 0$. The same picture explains the boundary of the statement: for real $z$ the tetrahedron is flat and $D(z) = 0$, so no non-vanishing holds there.
 
-*Step 2 (non-vanishing at $n = 2$).* The Bloch–Wigner dilogarithm $D = D_2$ satisfies $D(z) = \mathrm{Vol}(\Delta(z)) > 0$ for $\mathrm{Im}\, z > 0$, where $\Delta(z)$ is the ideal hyperbolic tetrahedron of shape $z$, and $D(\bar z) = -D(z)$. Hence $D(z_K) \neq 0$ for non-real $z_K$. The function $D$ vanishes identically on $\mathbb{R} \setminus \{0, 1\}$, so for real $z_K$ the statement at $n = 2$ is not reached by this argument. For $n \geq 3$ no general non-vanishing of $D_n$ on algebraic arguments is available; the non-vanishing of $D_n(z_K)$ is not established.
+*What this does not give.* For $n \ge 3$ the rank bound produces a non-zero regulator target, but no general theorem says that $D_n(z_K) \ne 0$ at an arbitrary algebraic argument, and even a non-zero real value does not by itself show that $\tau_{\mathrm{arch}}(\mathrm{Li}_n^q(z_K))$ is non-zero in the formal quotient $\mathcal{P}_n/\mathcal{P}_{n-1}$: that needs the value not to be a period of depth at most $n-1$, which is a transcendence statement of period-conjecture type. This is why the statement stops at $n = 2$ for the regulator.
 
-*Step 3 (composition).* By [Uniqueness of the categorical Laplace transform](#prop:categorical-laplace-unique),
-
-$$
-  \tau_{\mathrm{arch}}(\mathrm{Li}_n^q(z_K))
-  \;\equiv\;
-  \mathrm{Li}_n(z_K) \pmod{\mathcal{P}_{n-1}},
-$$
-
-and $D_n(z_K)$ is the real or imaginary part of $\mathrm{Li}_n(z_K)$ corrected by products of $\log|z_K|$ with lower polylogarithms of $z_K$. Step 2 gives $D_n(z_K) \neq 0$ for $n = 2$. Concluding $\tau_{\mathrm{arch}}(\mathrm{Li}_n^q(z_K)) \not\equiv 0 \pmod{\mathcal{P}_{n-1}}$ from a non-zero real value would further require that $D_n(z_K)$ is not a period of depth at most $n-1$, and for $n \geq 3$ that $D_n(z_K) \neq 0$; neither is established here. $\square$
+The rank bound and the non-vanishing of $D$ off the real line are classical; the step that keeps the statement a conjecture is the identification of the depth-2 component with $[z_K]$, which is the [depth-2 identification](#conj:depth-2-identification-bloch-suslin).

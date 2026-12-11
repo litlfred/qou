@@ -1,6 +1,8 @@
 /-
 Copyright (c) 2026 QOU Contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
+
+Archimedean step: T2 abs_sum_Icc_tilted_sub_le (the tilted Gaussian window sum).
 -/
 import MathlibExt.GaussianWindowSum
 import QOU.Transcendental.MathlibExt.GaussianTiltedSum

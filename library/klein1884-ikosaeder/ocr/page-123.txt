@@ -1,0 +1,51 @@
+114 I,5. Allgemeine Theoreme und Gesichtspunkte.
+
+als eine besonders bemerkenswerthe, geschlossene Gruppe auftreten.
+In dieser Hinsicht werde ich in $ 3 des Folgenden die einfachen Ent-
+wickelungen erbringen, vermöge deren man zeigt, dass sich mit Hülfe
+unserer Fundamentalgleichungen alle linearen, homogenen Differential-
+gleichungen zweiter Ordnung mit rationalen Coefficienten, welche durchaus
+algebraische Integrale haben, mit leichter Mühe aufstellen lassen. Uebrigens
+aber verweise ich, was die analoge Bedeutung unserer Fundamental-
+gleichungen für die linearen, homogenen Differentialgleichungen
+m“ Ordnung mit rationalen Coefficienten angeht, auf die bereits
+genannte Abhandlung von Halphen*); was ferner die Rolle betrifft,
+die unsere Fundamentalgleichungen in der Theorie der elliptischen
+Modulfunctionen und dementsprechend in der zahlentheoretischen Unter-
+suchung der binären quadratischen Formen spielen, auf meine eigenen
+Untersuchungen**) und diejenigen von Hrn. Gierster***).
+
+Inzwischen können wir unsere Fragestellung in doppeltem Sinne
+verallgemeinern.
+
+Einmal werden wir an Stelle der Variabelen z,, 2, eine grössere
+Zahl homogener Veränderlicher: &,, & 2, in Betracht ziehen und
+nach den endlichen Gruppen linearer Substitutionen fragen können,
+die bei ihnen bestehen mögen. Ich will dies sogleich (in $ 4, 5) noch
+näher ausführen und hier nur hervorheben, dass in Folge der dabei
+zu Tage tretenden Gesichtspunkte die Entwickelungen des zweiten
+hier folgenden Abschnitts als einzelner Beitrag zu einer allgemeinen
+Theorie erscheinen, welche die gesammte Gleichungstheorie in sich
+befasst.
+
+Unsere zweite Verallgemeinerung geht nach anderer Richtung:
+
+wir werden an der einen Veränderlichen 2 = a festhalten, dafür aber
+
+unendliche Gruppen linearer Substitutionen in Betracht ziehen. Hier öffnet
+sich jenes grosse Gebiet der eindeutigen transcendenten Funckonen mit
+linearen Transformationen in sich selbst, auf welche neuerdings von ver-
+schiedenen Seiten her, und insbesondere durch Hrn. Poincare, die all-
+gemeine Aufmerksamkeit gelenkt worden isty). Ich kann auf die hier
+*) Sur la reduction des equations differentielles lineaires aux formes integrables,
+Memoires presentes etc. XXVII, 1. (1880-83).
+
+**) Vergl. insbesondere Bd. XIV der Math&matischen Annalen, pag. 148-160
+1878).
+‘ = Ueber Relationen zwischen Classenzahlen binärer quadratischer Formen von
+negativer Determinante, Erste Note (Göttinger Nachrichten vom 4. Juni 1879, oder
+
+auch Math. Annalen Bd. XVII, pag. 71 ff.).
++) Man vergleiche die zahlreichen Mittheilungen von Poincare i in den Comptes
+Rendus de l’Academie des Sciences, sowie seine Abhandlungen in Bd. XIX der Mathem.
+

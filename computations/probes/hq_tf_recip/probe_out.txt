@@ -1,0 +1,90 @@
+PASS [q=2] explicit Markov trace is cyclic on H_3
+PASS [q=2] tr(x sigma_(n-1)) = z tr(x) on H_3
+PASS [q=2] explicit Markov trace is cyclic on H_4
+PASS [q=2] tr(x sigma_(n-1)) = z tr(x) on H_4
+PASS [q=2] Q1 tr(P1^sym) = [n+1]/[2]^n  1
+PASS [q=2] Q1 tr(P1^alt) = e_1(p+,p-)  1
+PASS [q=2] Q1 tr(P2^sym) = [n+1]/[2]^n  21/25
+PASS [q=2] Q1 tr(P2^alt) = e_2(p+,p-)  4/25
+PASS [q=2] Q1 tr(P3^sym) = [n+1]/[2]^n  17/25
+PASS [q=2] Q1 tr(P3^alt) = e_3(p+,p-)  0
+PASS [q=2] Q1 tr(P4^sym) = [n+1]/[2]^n  341/625
+PASS [q=2] Q1 tr(P4^alt) = e_4(p+,p-)  0
+PASS [q=2] Q1 tr(P5^sym) = [n+1]/[2]^n  273/625
+PASS [q=2] Q1 tr(P5^alt) = e_5(p+,p-)  0
+PASS [q=2] P3^sym idempotent
+PASS [q=2] sigma P3^sym = q P3^sym
+PASS [q=2] Q2 tr(x s)-tr(x s^-1) = h tr(x), n=2
+PASS [q=2] Q2 tr(x s^-1) = zb tr(x), n=2
+PASS [q=2] Q2 tr(x s)-tr(x s^-1) = h tr(x), n=3
+PASS [q=2] Q2 tr(x s^-1) = zb tr(x), n=3
+PASS [q=2] Q2 tr(b d_2..d_(1+k)) = (-h)^k tr(b), k=1
+PASS [q=2] Q2 tr(b d_2..d_(1+k)) = (-h)^k tr(b), k=2
+PASS [q=2] Q3 P_2 = P_(n-1) (sum q^m sigma..)/Q_n
+PASS [q=2] Q3 rho_2 = y_n/y_(n-1) = z/q + (1-z/q)/Q_n = [n+1]/([2][n])
+PASS [q=2] Q3 P_3 = P_(n-1) (sum q^m sigma..)/Q_n
+PASS [q=2] Q3 rho_3 = y_n/y_(n-1) = z/q + (1-z/q)/Q_n = [n+1]/([2][n])
+PASS [q=2] Q3 P_4 = P_(n-1) (sum q^m sigma..)/Q_n
+PASS [q=2] Q3 rho_4 = y_n/y_(n-1) = z/q + (1-z/q)/Q_n = [n+1]/([2][n])
+PASS [q=2] Q3 rho_n not constant (rho_2 != rho_3), [2][4] = [3]^2 - 1
+PASS [q=2] Q4 h(-1/q) = h(q)
+PASS [q=2] Q4 z(q') = -zb(q), zb(q') = -z(q)
+PASS [q=2] Q4 s(q') = s(q)
+PASS [q=2] Q4 bar flips s: s(1/q) = -s(q)
+PASS [q=2] Q4 tr_D(q) o tau = tr_D(-1/q) on all basis elements, n=2
+PASS [q=2] Q4 tr_D(q) o tau = tr_D(-1/q) on all basis elements, n=3
+PASS [q=2] Q4 tr_D(q) o tau = tr_D(-1/q) on all basis elements, n=4
+PASS [q=2] Q4 tau(P^alt) = P^sym
+PASS [q=2] Q4 Sym series at q equals Sym series at q' (rows)
+PASS [q=3] explicit Markov trace is cyclic on H_3
+PASS [q=3] tr(x sigma_(n-1)) = z tr(x) on H_3
+PASS [q=3] explicit Markov trace is cyclic on H_4
+PASS [q=3] tr(x sigma_(n-1)) = z tr(x) on H_4
+PASS [q=3] Q1 tr(P1^sym) = [n+1]/[2]^n  1
+PASS [q=3] Q1 tr(P1^alt) = e_1(p+,p-)  1
+PASS [q=3] Q1 tr(P2^sym) = [n+1]/[2]^n  91/100
+PASS [q=3] Q1 tr(P2^alt) = e_2(p+,p-)  9/100
+PASS [q=3] Q1 tr(P3^sym) = [n+1]/[2]^n  41/50
+PASS [q=3] Q1 tr(P3^alt) = e_3(p+,p-)  0
+PASS [q=3] Q1 tr(P4^sym) = [n+1]/[2]^n  7381/10000
+PASS [q=3] Q1 tr(P4^alt) = e_4(p+,p-)  0
+PASS [q=3] P3^sym idempotent
+PASS [q=3] sigma P3^sym = q P3^sym
+PASS [q=3] Q2 tr(x s)-tr(x s^-1) = h tr(x), n=2
+PASS [q=3] Q2 tr(x s^-1) = zb tr(x), n=2
+PASS [q=3] Q2 tr(x s)-tr(x s^-1) = h tr(x), n=3
+PASS [q=3] Q2 tr(x s^-1) = zb tr(x), n=3
+PASS [q=3] Q2 tr(b d_2..d_(1+k)) = (-h)^k tr(b), k=1
+PASS [q=3] Q2 tr(b d_2..d_(1+k)) = (-h)^k tr(b), k=2
+PASS [q=3] Q3 P_2 = P_(n-1) (sum q^m sigma..)/Q_n
+PASS [q=3] Q3 rho_2 = y_n/y_(n-1) = z/q + (1-z/q)/Q_n = [n+1]/([2][n])
+PASS [q=3] Q3 P_3 = P_(n-1) (sum q^m sigma..)/Q_n
+PASS [q=3] Q3 rho_3 = y_n/y_(n-1) = z/q + (1-z/q)/Q_n = [n+1]/([2][n])
+PASS [q=3] Q3 P_4 = P_(n-1) (sum q^m sigma..)/Q_n
+PASS [q=3] Q3 rho_4 = y_n/y_(n-1) = z/q + (1-z/q)/Q_n = [n+1]/([2][n])
+PASS [q=3] Q3 rho_n not constant (rho_2 != rho_3), [2][4] = [3]^2 - 1
+PASS [q=3] Q4 h(-1/q) = h(q)
+PASS [q=3] Q4 z(q') = -zb(q), zb(q') = -z(q)
+PASS [q=3] Q4 s(q') = s(q)
+PASS [q=3] Q4 bar flips s: s(1/q) = -s(q)
+PASS [q=3] Q4 tr_D(q) o tau = tr_D(-1/q) on all basis elements, n=2
+PASS [q=3] Q4 tr_D(q) o tau = tr_D(-1/q) on all basis elements, n=3
+PASS [q=3] Q4 tr_D(q) o tau = tr_D(-1/q) on all basis elements, n=4
+PASS [q=3] Q4 tau(P^alt) = P^sym
+PASS [q=3] Q4 Sym series at q equals Sym series at q' (rows)
+PASS S1 p+ + p- = 1, p+ p- = [2]^-2
+PASS S2 z = q p+, zb = p-/q ... i.e. q zb = p-
+PASS S3 rho_n = z/q + (1-z/q)/Q_n = [n+1]/([2][n]), n <= 12 (generic q)
+PASS S4 [2][4] - [3]^2 = -1 (generic q)
+PASS S5 Koszul: Y(s) E(-s) = 1 to order 14
+PASS S6 E(h) = 1 + h + o^2 and H_q = 1/E(h)
+PASS S7 (1 - s p+)(1 - s p-) = E(-s), so Y(s) = 1/((1-s p+)(1-s p-))
+PASS S8 h(-1/q) = h(q); {p+,p-}(-1/q) = {p-,p+}
+PASS S2b z*zb = [2]^-2 (so (z zb)^(-1/2) = [2]) and zb/z = q^-4
+q=2: H_q 50/143  (1+o)^-2 25/64  D10 2/5  D11 143/50  D12 -7/50  D13 625/1036  D14 5/11
+PASS S9 H_q(2) = 50/143
+PASS S10 decoys D10..D14 all differ from H_q and (1+o)^-2 at q=2 and pairwise
+PASS S11 geometric Markov tower sum_k (-h)^k = 1/(1+h) != H_q
+PASS S12 Y(-h) partial sum (60 terms) -> H_q at q=3/2 (|err|<1e-12)
+
+87 pass, 0 fail

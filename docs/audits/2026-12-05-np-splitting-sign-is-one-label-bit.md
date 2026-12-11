@@ -122,3 +122,91 @@ MeV against 1.293 (×1.36 short), and then `Q_β = 0.437` MeV against 0.782. In 
 sector normalisation, `Q_β = 0.948` MeV (+21 %, the known C9-H excess). These are the existing
 cell numbers. The size gap is the strong unit, as in #11311. No normalisation is adopted.
 Choosing one would change `def:sector-labelled-mass` and needs the owner's card.
+
+## Size, with the model's own EM term (Dec 5, comparison only)
+
+**Correction to the table above.** "×1.36 short" compares the strong cell with the whole measured
+`m_n − m_p`. That treats the EM part as zero. The model has its own EM part, and it has the
+opposite sign (neutron lighter from EM):
+
+| EM row (recorded, not adopted) | EM(n−p), MeV | model total, MeV | strong part needed, MeV | strong cell short by |
+|---|---|---|---|---|
+| H-cell, arm A `c = 1` (np_em_shared_cell) | −0.456 | 0.492 | 1.749 | ×1.84 |
+| H-cell, arm B `c³ = 3/2` | −0.398 | 0.550 | 1.691 | ×1.78 |
+| own cloud, pair only (#11052) | −0.367 | 0.581 | 1.660 | ×1.75 |
+| own cloud, total density (#11052) | −0.551 | 0.397 | 1.844 | ×1.94 |
+
+The strong cell is the per-state value 0.948 MeV. The needed values are measured `m_n − m_p` minus
+the EM row, so they are comparison numbers only. This matches the earlier strong-unit probe
+(`computations/probes/np_strong_unit/`): every strong target needs a unit of at least 15 `m_e`, and
+no derived unit is within 10 % of one. So the size gap is about ×1.8–1.9 in the strong part, not
+×1.36.
+
+**One consistency fact.** The per-state normalisation the owner tapped for
+`def:sector-labelled-mass` (÷ `dim W_s`) is the same rule as criterion N of the EM probe
+(`np_em_shared_cell/PREREGISTRATION.md`). Criterion N excluded the `[2]³` row because at `q = 1` it
+does not give the classical pair sum. So the strong and EM parts of `m_n − m_p` now use one
+normalisation: the expectation in the nucleon's own sector. Before the tap they used two.
+
+**Not used.** The arm-A Coulomb split `ΔE_C(³He − ³H) = 0.9482` MeV is numerically close to the
+strong cell (0.9483 to 0.9485 MeV). The EM length uses the measured pion mass (CAL-3), so this is a
+coincidence between a measured scale and a model scale, not an identity. It is not used.
+
+## Strong unit from the sector: a no-go (Dec 5, owner card "Strong unit from the sector")
+
+**Question.** Can a reading inside the nucleon's own sector change the strong count, so that the
+per-state value moves from 0.95 MeV toward the 1.66–1.84 MeV the strong part needs?
+
+**Answer: no.** On `W_p` (one `d` strand), `V³` has determinant 1, eigenvalue 1 on the q-symmetric
+line, and `λ, λ⁻¹` on the `(2,1)` block with `λ + λ⁻¹ = t − 1`. The exact identity
+
+`t = tr_{W_p} V³ = 3 − h⁴ [3]_q`, cleared: `q⁶(3 − t) = (q² − 1)⁴ (q⁴ + q² + 1)`
+
+gives `t ≤ 3`, so `|λ| = 1` and `Re λ = (t − 1)/2 = 1 − h⁴[3]/2`. Every spectral per-state reading
+of `V³` (any mixture of the block projections) lies in `[1 − h⁴[3]/2, 1]`. At `q₀` the per-state
+`m_n − m_p` with the canonical unit lies in `[0.9474, 0.9502]` MeV. Letting `n` and `p` sit in
+different sector states widens this only to `[0.936, 0.962]` MeV. The sector fixes the classical
+count at 2 (because `V³ = 1` on the sector at `q = 1`) and moves it only at fourth order in `h`.
+
+So the strong-size gap is in the energy unit `U(q₀)`, as #11311 found. It is not in the sector
+reading, and no per-state choice can close it. Lean: `QOU/Nuclear/NucleonSectorCountRigidity.lean`
+(`polyP_add_three`, `three_sub_trace`, `trace_le_three`, `block_real_part_le_one`,
+`trace_classical`; comm ring and ordered comm ring). Probe:
+`computations/probes/np_sector_count_probe.py` (5/5).
+
+## The EM length uses the pion mass: a calibration, not a gap (Dec 5)
+
+The EM rows use `λ̄_π = ħc/m_π`. In the corpus `m_π` is CAL-3, one of the three named calibrations
+(`docs/audits/2026-05-31-cal-3-equals-m-pi-empirical-corroboration.md`). That audit tested about 100
+candidate formulas for `m_π` from `(m_e, q₀)` and found none. So removing the measured scale from
+the EM length means deriving CAL-3, which is a separate open problem. It is not part of the n–p
+size.
+
+**Status of the size.** Open. The sign is derived. The strong count is fixed at 2 by the sector
+(proved above). The size depends on the unit `U(q₀)` (electron-mass / E₀ thread) and on the EM
+length (CAL-3). Nothing is adopted.
+
+## Which normalisation the β reading must use (Dec 5, for the Q_β ladder thread)
+
+**Result: conditionally derived. Per-state (÷ dim W = 3) is forced once a mass is a state on its
+sector. The Markov ÷[2]³ is refuted as a sector state.**
+
+1. Read a nucleon mass as a state on its sector algebra `End(W)`, `dim W = 3`: a functional that is
+   linear, tracial (conjugation invariant) and unital (`φ(1_W) = 1`). Any such functional is
+   `tr(·)/3` (`sector_state_eq`, from `CentreAveragingRing.tracial_state_eq`).
+2. The Markov trace `Tr(K^{⊗3}·)/[2]³` restricted to the sector is tracial, because `K^{⊗3}` is the
+   scalar `q` on `W`. It is not unital: it gives `1_W` the value `3q/[2]³`, which is `3/8` at `q = 1`
+   (`markovRestriction_one_classical`). It is unital only if `5 = 0` in the ring
+   (`markovRestriction_not_unital_classical`). So `3/8 = C(3,1)/2³` is the share of `W_p` in the
+   maximally mixed 3-strand state, not a property of the nucleon.
+3. The Markov normalisation is forced only by stabilisation, meaning invariance under Markov moves
+   across strand number (M4 #11692 narrowed "[2]³ forced" to that case). `Q_β = m_n − m_p − m_e`
+   compares two states at fixed `n = 3` and uses no stabilisation. So nothing forces `[2]³` here.
+
+**What it rests on.** One premise: a mass is a state on the particle's sector. That is the owner's
+per-state ruling for `def:sector-labelled-mass` (card 01:43Z Dec 5, PR #11699). This section does not
+prove the premise. With it, the classical value becomes `R(0) = 2` (from 3/4), and the scored `Q_β`
+at `q₀` becomes 0.948 MeV (+21 %, the known C9-H excess). This is reported, not chosen: the per-state
+value overshoots, so the fit gives it no advantage. Nothing is wired. Lean:
+`QOU/Nuclear/BetaReadingNormalisationForced.lean` (`sector_state_eq`, `markovRestriction_one`,
+`markovRestriction_one_classical`, `markovRestriction_not_unital_classical`; comm ring).

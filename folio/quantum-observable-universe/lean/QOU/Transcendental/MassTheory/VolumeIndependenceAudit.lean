@@ -32,6 +32,8 @@ hyperbolic geometry (Thurston; Adams 1985) these three numbers are `Vol(4₁)`, 
 open QOU.KnotTheory QOU.KnotRegistry
 
 namespace QOU.Archimedean
+open _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.ConstantOffOnePoint
+open _root_.BlochWignerLobachevsky
 
 /-- The figure-eight literal is a rational number. -/
 theorem vol_4_1_eq_ratCast :

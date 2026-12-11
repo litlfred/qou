@@ -1,0 +1,50 @@
+180 II, 2. Geometrische Interpretation.
+
+zwei Arten: entweder, sie führen jedes der beiden Erzeugendensysteme in
+sich selbst über, oder sie verlauschen die beiden Systeme. Im ersteren
+Falle entspricht jeder Erzeugenden A vermöge der vorausgesetzten
+Collineation eine und nur eine Erzeugende # und umgekehrt, ebenso
+jedem u ein u’. Daher hat man nach functionentheoretischen Grund-
+sätzen einer solchen Collineation entsprechend nothwendig Formeln der
+folgenden Gestalt:
+‚ ar +b , a’ v
+
+8 vi, re
+Im anderen Falle wird analog A’ eine lineare Function von u, u
+eine solche von A sein. — Ich verweile nicht dabei, zu zeigen, dass
+man diese Sätze auch umkehren kann, dass man also eine zugehörige
+Raumcollineation erhält, wenn man die Formeln (37) [oder die ent-
+sprechenden, in denen A, u vertauscht sind] ganz beliebig hinschreibt.
+
+Wir bemerken ferner, dass die A, u eine Coordinatenbestimmung
+für die Punkte auf unserer Fläche ergeben*). In der That schneiden
+sich ja in jedem Punkte eine Erzeugende erster und eine Erzeugende
+zweiter Art, deren A, wu wir auf den Punkt übertragen können. Es
+ist dabei zweckmässig, homogen machend A durch A,:A,, u durch
+u: 4, zu ersetzen. Eine algebraische Gleichung:
+(88) fa, A; u m) 0,
+homogen vom Grade ! in den A,, A,, vom Grade m in der m, %
+stellt dann eine auf der Fläche verlaufende Curve von der (l + m)ter
+Ordnung dar, welche m-mal jede Erzeugende erster Art, I-mal jede
+Erzeugende zweiter Art schneidet. Wir können (34), (85) jetzt in
+folgender Weise zusammenfassen:
+(39) K:Xg: X: X, — Ay: — Aytı : Ayla: Agtig-
+Indem wir diese Werthe der X in die Gleichung einer Fläche
+n®* Ordnung eintragen:
+(40) F(&, X, X, X)-0,
+erkennen wir, dass unsere Fläche zweiten Grades von (40) in einer
+Curve geschnitten wird, die, in der Form (38) geschrieben, sowohl in
+den A als in den u den n*" Grad darbietet. Umgekehrt wird durch
+Benutzung der Formeln (39) auch jede Curve (38), die gleichen
+Grades in den A, u ist, als vollständiger Schnitt der Fläche zweiten
+Grades mit einer zutretenden Fläche (40) dargestellt werden können**).
+
+*) Man sehe Plücker in Crelle’s Journal t. 36 (1847). Die Discussion der
+Curven (38) wurde in systematischer Weise fast gleichzeitig von Hrn. Cayley
+und von Chasles aufgenommen (1861, siehe Philosophical Magazine, Bd. 22, sowie
+Comptes Rendus, Bd. 53).
+
+=*) Wenn ich hier eine Bemerkung zufügen darf, die in den Zusammenhang
+des Textes zwar nicht unmittelbar hinein gehört, dafür aber auf die Entwicke-
+
+r

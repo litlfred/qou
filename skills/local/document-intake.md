@@ -457,6 +457,30 @@ Lead with the papers that changed something. Group the papers that changed nothi
 at the end. Check the open threads (`list_threads`) and the open gaps (register, beans) before
 writing, not only the thread that asked for the ingest.
 
+## Re-scan the library for every new question (owner 2026-12-04)
+
+Owner, 2026-12-04: "some of it ingested long ago w/o 'is it useful' and for only very
+specific context. Update the research skills ... so that the Library can be re-looked at
+whenever there is a new question to see if there's anything relevant."
+
+A document is ingested for one question; it must stay findable for the next. So:
+
+1. **On every new question** (a research thread, a gap, a derivation route), run
+   `scripts/library-question-scan.py "<question terms>"` before any new ingest. It scores
+   every held document, full or referenced, on what the library already holds about it, with
+   no network. Batch form: `--questions FILE`, one `label: terms` per line.
+2. **Open the top hits and give each a verdict** (on point / background / not relevant) in
+   the audit doc's literature section. The score is topical proximity, not relevance.
+3. **Write for the next question at ingest time.** The scan can only find what the record
+   says, so give each new entry a brief, a manifest narrative or candidate statements written
+   in the general terms of its results, not only in the words of the question that brought
+   it in. A referenced (fair-use) entry carries its result index for the same reason.
+4. **Report what the re-scan found** in the usefulness report below, as "re-found": an old
+   document that helps the new question counts the same as a new one.
+
+The process is `processes/content/evidence-gathering-and-provenance.bpmn`
+(`Task_RescanLibrary` first, `Task_UsefulnessReport` last).
+
 ## Integration with Other Skills
 
 | Skill | Integration point |

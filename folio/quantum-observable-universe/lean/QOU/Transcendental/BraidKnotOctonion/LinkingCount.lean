@@ -66,7 +66,7 @@ theorem iota_eventually_zero_of_disjoint {X : Type*} [TopologicalSpace X]
     (s := {p t, q t}) (t := {a t, b t, c t}) (pair_sub h1 h2) (triple_sub h3 h4 h5)
   rwa [convexHull_pair] at key
 
-variable (P Q : Polygon E3)
+variable (P Q : Polygon ℝ E3)
 
 /-- The cone count is locally constant where every term is stable. -/
 lemma lkConeV_eventually_of_stable {c : Idx P.n Q.n → E3}

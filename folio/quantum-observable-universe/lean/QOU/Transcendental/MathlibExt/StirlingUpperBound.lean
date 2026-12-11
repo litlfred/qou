@@ -18,6 +18,8 @@
   Archimedean (ℝ): genuinely archimedean — `Real.exp`, `Real.sqrt`, ordering.
 
   -- Ref: [leitner2026] bean el8w tranche 5 — Watson uniqueness brick 1
+
+Archimedean step: T2 factorial_le_stirling_upper (Stirling upper bound).
 -/
 
 import Mathlib.Analysis.SpecialFunctions.Stirling

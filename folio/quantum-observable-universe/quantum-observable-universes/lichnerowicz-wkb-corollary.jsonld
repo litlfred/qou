@@ -12,9 +12,10 @@
   ],
   "label": "rem:lichnerowicz-wkb-corollary",
   "kind": "remark",
-  "title": "Lichnerowicz identity reduces the $\\Phi_q$-WKB conjecture",
+  "title": "Conditional reduction of the $\\Phi_q$-WKB conjecture by the Lichnerowicz identity",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-categorical-lichnerowicz",
+    "papers/quantum-observable-universe/blocks/conj-categorical-lichnerowicz",
     "papers/quantum-observable-universe/blocks/def-categorical-instanton"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-categorical-lichnerowicz",

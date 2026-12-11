@@ -1,8 +1,6 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Combinatorics.Enumerative.Partition
 import Mathlib.Tactic
 import HeckeTemperleyLieb.Common
-import QOU.BraidsAndKnots.QSubstrate
 import HeckeTemperleyLieb.QIntegerCanonical
 
 /-!
@@ -22,13 +20,13 @@ where:
 
 ## What this module provides
 
-- `qInteger k q` — the q-integer `[k]_q`
+- `qInteger k t` — the q-integer `[k]` in the half-power variable `t` (`q = t²`)
 - `partsList` / `rowLen` / `colLen` — row and column lengths of `λ`,
   computed from `Nat.Partition.parts`
 - `cellContent` / `cellHookLength` — **definitions** (`c = j − i`;
   `h = arm + leg + 1`), with `cellContent_diag`, `cellContent_swap` and
   `cellHookLength_corner` as proved sanity lemmas
-- `wenzlClosedForm λ q` — the closed-form expression for `y_λ`, written out
+- `wenzlClosedForm λ t` — the closed-form expression for `y_λ`, written out
   as a product over the cells of `λ`
 - `JonesMarkovCoefficient_eq_wenzl` — the one genuine external input
   (Wenzl 1988 Lemma 3.2), identifying the abstract `y_λ` with that product
@@ -38,31 +36,20 @@ three were opaque `axiom`s, which left the identification an equation between
 two unconstrained functions — no content whatsoever, while the module header
 advertised "the Wenzl 1988 §3 closed form".
 
-## Base ring (AGENTS.md §7c) — `ℝ` here is required, not a gratuitous specialisation
+## Base ring (AGENTS.md §7c) — generic over a field, in the half-power variable `t`
 
-Every `q` in this module carries a **half-integer exponent**: the q-integer is
-`[k]_q = (q^{k/2} − q^{−k/2}) / (q^{1/2} − q^{−1/2})` and the Markov parameter is
-`z = 1/(q^{1/2} + q^{−1/2})`.  A square root of `q` does not exist in a generic
-`CommRing`, so these are `Real.rpow` applications (hence the
-`Mathlib.Analysis.SpecialFunctions.Pow.Real` import) and the module is
-archimedean by construction — it sits on the observation side of the
-substrate→archimedean wall.
+Everything here is stated in the variable `t` with `q = t²`, over an arbitrary
+`{K : Type*} [Field K]`. The q-integer is the balanced bracket
+`[k] = (t^k − t^{−k}) / (t − t⁻¹)` (`QOU.QInteger.qIntBal`), the Markov
+parameter (convention D, `z = q³/(q²+1)`) is `t⁶/(t⁴+1)`, and the content weight
+`q^{n·c}` is the integer power `t^{2·n·c}`. No square root, no real power and no
+order structure appears, so the module sits **on the category side** of the
+substrate→archimedean wall. Until 2026-12-05 it was stated over `ℝ` in the
+variable `q` with `Real.rpow` half-powers; the owner ruled it be restated over
+`t` (owner ruling 2026-12-05, `docs/coordination/owner-rulings.md`).
 
-**The generic content is not missing; it lives elsewhere and this module is its
-archimedean realisation.** The base-ring-generic q-integer is
-`QOU.QInteger.qIntBal` in `QOU.MathlibExt.QIntegerCanonical`, and the bridge is
-proved here as `qInteger_eq_canonical`:
-
-    qInteger k q = QOU.QInteger.qIntBal (q ^ ((1 : ℝ) / 2)) k     (for 0 ≤ q)
-
-i.e. this file is exactly `qIntBal` instantiated at the **real** square root of
-the substrate parameter.  Rewriting it over `{R : Type*} [CommRing R]` would be
-unfaithful — there is no `√q` to instantiate at, and the Wenzl closed form would
-have to be restated in a variable meaning `q^{1/2}`, which is what `qIntBal`
-already is.
-
-Recorded so §7c sweeps stop re-flagging this file: a bare grep sees ~26 `ℝ`s in
-a `HeckeAlgebra` module and scores it a base-ring candidate, which it is not.
+The one real input — a real `t₀` with `t₀² = q₀` — is supplied from behind the
+cut by `QOU.Transcendental.BraidsAndKnots.QSubstrateSqrt` (`substrateRoot`).
 
 ## Categorical content
 
@@ -92,70 +79,36 @@ type-level interface; concrete computation is deferred.
 
 namespace QOU.HeckeAlgebra.JonesMarkovWenzl
 
-open QOU.HeckeAlgebra QOU.HeckeAlgebra.QSubstrate
+open QOU.HeckeAlgebra
 
-/-- The q-integer `[k]_q := (q^{k/2} - q^{-k/2}) / (q^{1/2} - q^{-1/2})`.
-    Equivalent to the standard `[k]_q = 1 + q + q² + ... + q^{k-1}`
-    when `q ≠ 1`.  Defined for real `q > 0`. -/
-noncomputable def qInteger (k : ℕ) (q : ℝ) : ℝ :=
-  if k = 0 then 0
-  else (q ^ ((k : ℝ) / 2) - q ^ (-(k : ℝ) / 2)) /
-       (q ^ ((1 : ℝ) / 2) - q ^ (-(1 : ℝ) / 2))
+variable {K : Type*} [Field K]
 
-/-- **Bridge to the canonical balanced bracket — this is not a third
-convention.**
+/-- The q-integer in the half-power variable `t` (`q = t²`):
+    `[k] := (t^k − t^{−k}) / (t − t⁻¹)`, the canonical balanced bracket.
+    Equals `1 + q + ⋯ + q^{k−1}` up to the unit `t^{1−k}` when `t² ≠ 1`. -/
+noncomputable def qInteger (k : ℕ) (t : K) : K := QOU.QInteger.qIntBal t k
 
-The half-powers make this site look like a separate `[k]` from both `qIntBal`
-and `qIntGeo`, and an earlier census set it aside on exactly that reading.  It
-is not: substituting `v = q^{1/2}` gives `v^k = q^{k/2}` and
-`v⁻¹ = q^{-1/2}`, so the whole expression is the *balanced* bracket in the
-half-power variable.
+/-- Unfolding equation: `qInteger` *is* the canonical balanced bracket, with no
+    side condition (it used to be a bridge theorem over `ℝ` needing `0 ≤ q`). -/
+theorem qInteger_eq_canonical (t : K) (k : ℕ) :
+    qInteger k t = QOU.QInteger.qIntBal t k := rfl
 
-That makes it the mirror of `qIntegerRescaled`: one site is the canonical
-bracket at `q²`, this one at `q^{1/2}`, and both are instances of the single
-twist `qIntBal_eq_twist_canonical` rather than new conventions.  Here the `k = 0`
-guard is again redundant — `qIntBal v 0 = 0` already.
-
-`0 ≤ q` is the real content of the hypothesis: it is what lets `rpow` powers
-compose (`(q^{1/2})^k = q^{k/2}`), and it is the file's own standing assumption
-("Defined for real `q > 0`"). -/
-theorem qInteger_eq_canonical (q : ℝ) (hq : 0 ≤ q) (k : ℕ) :
-    qInteger k q = QOU.QInteger.qIntBal (q ^ ((1 : ℝ) / 2)) k := by
-  have hv : ∀ m : ℕ, (q ^ ((1 : ℝ) / 2)) ^ m = q ^ ((m : ℝ) / 2) := by
-    intro m
-    rw [← Real.rpow_natCast (q ^ ((1 : ℝ) / 2)) m, ← Real.rpow_mul hq]
-    ring_nf
-  have hinv : ∀ m : ℕ, ((q ^ ((1 : ℝ) / 2))⁻¹) ^ m = q ^ (-(m : ℝ) / 2) := by
-    intro m
-    rw [← Real.rpow_neg hq, ← Real.rpow_natCast (q ^ (-((1 : ℝ) / 2))) m,
-      ← Real.rpow_mul hq]
-    ring_nf
+/-- `[1] = 1` when the denominator `t − t⁻¹` is nonzero (`t² ≠ 1`). -/
+theorem qInteger_one (t : K) (h_denom : t - t⁻¹ ≠ 0) : qInteger 1 t = 1 := by
   unfold qInteger
   rw [QOU.QInteger.qIntBal_def]
-  split_ifs with h
-  · subst h; simp
-  · rw [hv k, hinv k, show (-1 : ℝ) / 2 = -((1 : ℝ) / 2) by ring, Real.rpow_neg hq]
-
-/-- `[1]_q = 1` whenever the denominator `q^{1/2} - q^{-1/2}` is
-    non-zero (i.e. for `q ≠ 1`).  At `q = 1` the formula gives
-    `0/0 = 0` by Lean's division convention; the `[1]_q = 1`
-    identity is the limit, which Mathlib does not transport
-    automatically.  This is the "generic-q" form. -/
-theorem qInteger_one (q : ℝ)
-    (h_denom : q ^ ((1 : ℝ) / 2) - q ^ (-(1 : ℝ) / 2) ≠ 0) :
-    qInteger 1 q = 1 := by
-  unfold qInteger
-  rw [if_neg Nat.one_ne_zero]
-  -- (1 : ℕ) cast to ℝ is 1, so numerator = denominator = q^{1/2} - q^{-1/2}.
-  simp only [Nat.cast_one]
+  simp only [pow_one]
   exact div_self h_denom
 
-/-- The q-integer `[0]_q = 0` (by convention; consistent with
-    `[k]_q = (q^{k/2} - q^{-k/2}) / (q^{1/2} - q^{-1/2})` having
-    a zero numerator at `k = 0`). -/
-theorem qInteger_zero (q : ℝ) : qInteger 0 q = 0 := by
+/-- `[0] = 0`. -/
+theorem qInteger_zero (t : K) : qInteger 0 t = 0 := by
   unfold qInteger
+  rw [QOU.QInteger.qIntBal_def]
   simp
+
+/-- **Markov parameter, convention D, in the half-power variable:**
+    `z = q³/(q²+1)` with `q = t²`, i.e. `t⁶/(t⁴+1)`. -/
+def markovZ (t : K) : K := t ^ 6 / (t ^ 4 + 1)
 
 /-! ## Partition combinatorics — computed, not axiomatised
 
@@ -221,10 +174,9 @@ theorem cellHookLength_corner {n : ℕ} (lam : Nat.Partition n) :
 /-- **Wenzl closed form** for the Jones-Markov coefficient `y_λ(q)`
     (Wenzl 1988 Lemma 3.2):
 
-        y_λ(q) = z^{n-1} · ∏_{(i,j) ∈ λ} [h_{(i,j)}^λ]_q⁻¹ · q^{|λ|·c_{(i,j)}^λ}
+        y_λ(t) = z(t)^{n-1} · ∏_{(i,j) ∈ λ} [h_{(i,j)}^λ]⁻¹ · t^{2·|λ|·c_{(i,j)}^λ}   (q = t²)
 
-    with `z = QSubstrate.markovParameter` the Markov parameter and `[k]_q` the
-    `qInteger` above. The product runs over the cells of `λ`: rows
+    with `z = markovZ` the Markov parameter and `[k]` the `qInteger` above. The product runs over the cells of `λ`: rows
     `i < (partsList λ).length`, and within each row columns `j < λ_i`.
 
     **Transcription note.** The formula is transcribed from this module's own
@@ -235,14 +187,14 @@ theorem cellHookLength_corner {n : ℕ} (lam : Nat.Partition n) :
     identification below into a checkable claim; verifying the convention
     against the source is the remaining task in bean `qou-t7zg`. -/
 -- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457 Lemma 3.2 (closed form for y_λ(q))
-noncomputable def wenzlClosedForm {n : ℕ} (lam : Nat.Partition n) (q : ℝ) : ℝ :=
-  markovParameter ^ (n - 1) *
+noncomputable def wenzlClosedForm {n : ℕ} (lam : Nat.Partition n) (t : K) : K :=
+  markovZ t ^ (n - 1) *
     (List.range (partsList lam).length).foldl
       (fun acc i =>
         acc * (List.range (rowLen lam i)).foldl
           (fun a j =>
-            a * (qInteger (cellHookLength lam i j) q)⁻¹
-              * q ^ ((n : ℝ) * (cellContent lam i j : ℝ)))
+            a * (qInteger (cellHookLength lam i j) t)⁻¹
+              * t ^ (2 * (n : ℤ) * cellContent lam i j))
           1)
       1
 
@@ -250,8 +202,8 @@ noncomputable def wenzlClosedForm {n : ℕ} (lam : Nat.Partition n) (q : ℝ) : 
     cell product is empty, so `y_∅(q) = z^{0-1} = z⁻¹`… but `n = 0` here, and
     `0 - 1 = 0` in `ℕ`, so the prefactor is `z^0 = 1`. A sanity check that the
     fold bottoms out rather than a statement about Wenzl's formula. -/
-@[simp] theorem wenzlClosedForm_empty (lam : Nat.Partition 0) (q : ℝ) :
-    wenzlClosedForm lam q = 1 := by
+@[simp] theorem wenzlClosedForm_empty (lam : Nat.Partition 0) (t : K) :
+    wenzlClosedForm lam t = 1 := by
   -- `Nat.Partition 0` has no parts: each part is positive and they sum to `0`.
   have : partsList lam = [] := by simp [partsList]
   simp [wenzlClosedForm, this]

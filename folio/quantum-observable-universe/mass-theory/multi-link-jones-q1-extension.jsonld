@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-ck-extraction-from-algebraic-rules"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-q-beta-categorical-precision-ladder",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-q-beta-categorical-precision-ladder",
   "cites": [
     "references/jones1985",
     "references/habiro2002",

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kondo-saito2009",
+  "type": "article",
+  "title": "Indecomposable decomposition of tensor products of modules over the restricted quantum universal enveloping algebra associated to $\\mathfrak{sl}_2$",
+  "author": [
+    {
+      "family": "Kondo",
+      "given": "Hiroki"
+    },
+    {
+      "family": "Saito",
+      "given": "Yoshihisa"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/0901.4221",
+  "note": "arXiv:0901.4221"
+}

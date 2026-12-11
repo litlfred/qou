@@ -25,7 +25,7 @@ one-term trace. The strand charges are the "C-lep" assumption, entered here as t
 
 No numerical value enters.
 
--- Ref: [manuscript] prop:ilp-covalent-bond; issue #8821; PR #8743
+-- Ref: [manuscript] rem:ilp-covalent-bond; issue #8821; PR #8743
 -/
 
 namespace QOU.Molecular.H2RuledElectron

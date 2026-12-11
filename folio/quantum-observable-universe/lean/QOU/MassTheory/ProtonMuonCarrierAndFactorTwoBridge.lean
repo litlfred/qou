@@ -125,14 +125,14 @@ variable {F : Type*} [Field F]
 /-- Field specialization of $h_q = (q + 1)\hbar_q$ linking `QOU.Core.MassInRing.hQ` and `hbarQ`. -/
 theorem hQ_eq_q_add_one_mul_hbarQ {q : F} (hq : q ≠ 0) :
     hQ q = (q + 1) * hbarQ q := by
-  unfold hQ hbarQ QOU.Core.QStep.stepTwo QOU.Core.QStep.stepBwd
+  unfold hQ hbarQ QStep.stepTwo QStep.stepBwd
   field_simp [hq]
   ring
 
 /-- Field specialization of $q\,\hbar_q^2 = q + q^{-1} - 2$ for `QOU.Core.MassInRing.hbarQ`. -/
 theorem q_mul_hbarQ_sq_eq_chord {q : F} (hq : q ≠ 0) :
     q * (hbarQ q) ^ 2 = q + q⁻¹ - 2 := by
-  unfold hbarQ QOU.Core.QStep.stepBwd
+  unfold hbarQ QStep.stepBwd
   field_simp [hq]
   ring
 
@@ -241,6 +241,24 @@ theorem coeff_qInvSeries (n : ℕ) :
   change PowerSeries.coeff n (PowerSeries.rescale (-1 : ℚ) (PowerSeries.exp ℚ)) = _
   rw [PowerSeries.coeff_rescale, PowerSeries.coeff_exp]
   simp
+
+/-- Denominator-free form of `qInvSeries = exp(-X)`: `n! · [Xⁿ] = (-1)ⁿ`
+(the Hurwitz series `expDPScaled (-1)`; bean qou-dk7p). -/
+theorem coeff_qInvSeries_mul_factorial (n : ℕ) :
+    PowerSeries.coeff n qInvSeries * (n.factorial : ℚ) = (-1 : ℚ) ^ n := by
+  have hne : (n.factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr n.factorial_ne_zero
+  rw [coeff_qInvSeries, one_div, mul_assoc, inv_mul_cancel₀ hne, mul_one]
+
+/-- Denominator-free form of `ahatInvSqSeries`: `(n+2)! · [Xⁿ] = 2` in even
+degree and `0` in odd degree (bean qou-dk7p). -/
+theorem coeff_ahatInvSqSeries_mul_factorial (n : ℕ) :
+    PowerSeries.coeff n ahatInvSqSeries * ((n + 2).factorial : ℚ) =
+      if n % 2 = 0 then 2 else 0 := by
+  have hne : ((n + 2).factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (n + 2).factorial_ne_zero
+  simp only [ahatInvSqSeries, PowerSeries.coeff_mk]
+  split_ifs
+  · exact div_mul_cancel₀ _ hne
+  · exact zero_mul _
 
 /-- All-orders formal series identity $X^2\,\widehat{A}(X)^{-2} = q(X) + q(X)^{-1} - 2$ in `PowerSeries ℚ`. -/
 theorem X_sq_mul_ahatInvSqSeries_eq_chord :

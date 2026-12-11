@@ -73,10 +73,10 @@ theorem segment_inter_segment_subset_of_mem_openSegment {a b c : E} (hab : a ≠
 
 namespace Polygon
 
-variable (P : Polygon E)
+variable (P : Polygon ℝ E)
 
 /-- The last vertex and the first are distinct in a simple polygon. -/
-lemma IsSimple.v_last_ne_v_zero {P : Polygon E} (h : P.IsSimple) :
+lemma IsSimple.v_last_ne_v_zero {P : Polygon ℝ E} (h : P.IsSimple) :
     P.v (Fin.last P.n) ≠ P.v 0 := by
   intro he
   have := h.1 he
@@ -89,7 +89,7 @@ end Polygon
 
 namespace PolygonalLink
 
-variable (L : PolygonalLink E)
+variable (L : PolygonalLink ℝ E)
 
 variable {L} in
 lemma insertCollinear_hca {m : Fin L.k} {c : E}
@@ -116,7 +116,7 @@ lemma insertCollinear_htri {m : Fin L.k} {c : E}
 /-- **Inserting a collinear vertex.** A point `c` strictly inside the closing edge `[a, b]` of
 component `m` can be inserted as a new vertex: the conditions of `deltaMove` all hold. -/
 noncomputable def insertCollinear (m : Fin L.k) (c : E)
-    (hc : c ∈ openSegment ℝ ((L.comp m).v (Fin.last _)) ((L.comp m).v 0)) : PolygonalLink E :=
+    (hc : c ∈ openSegment ℝ ((L.comp m).v (Fin.last _)) ((L.comp m).v 0)) : PolygonalLink ℝ E :=
   L.deltaMove m c (insertCollinear_hca hc) (insertCollinear_hcb hc)
     (segment_inter_segment_subset_of_mem_openSegment (L.simple m).v_last_ne_v_zero hc)
     (insertCollinear_htri hc)

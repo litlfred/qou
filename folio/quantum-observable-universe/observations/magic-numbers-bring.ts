@@ -20,7 +20,8 @@ export default conjecture({
     "conj:homological-shell-condensation",
   ],
   cites: [
-    "klein1888",
+    "klein1884ikosaeder",
+    "riera-rodriguez-1992",
     "kassel1995",
     "geckpfeiffer2000",
   ],

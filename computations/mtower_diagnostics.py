@@ -33,6 +33,7 @@ mp.mp.dps = WORK_DPS
 
 from _li_2_q_util import load_q_50dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+from closed_form_cuts import geometric_bracket_sum  # noqa: E402
 
 PRODUCTION = REPO / "computations" / "mtower-colour-fidelity.witness.json"
 
@@ -107,7 +108,9 @@ def main() -> int:
     pdata = prod["data"]
     K = int(prod["parameters"]["K"])
     tau = [br(k + 1) / br(2) ** k for k in range(0, K + 1)]          # tau(P_0) = 1
-    markov_total = mp.nsum(lambda k: br(k + 1) / br(2) ** k, [0, mp.inf])
+    # Σ_k [k+1] t^k at t = 1/[2] in closed form 1/((1 − qt)(1 − t/q)) (the
+    # generating function of the q-integers), not an extrapolated sum.
+    markov_total = geometric_bracket_sum(q)
     recompute_dev = mp.mpf(0)
     for nm, pc in pdata["pieces"].items():
         rh = [mp.mpf(v) for v in pc["R_hat_by_k"]]
@@ -130,7 +133,14 @@ def main() -> int:
     xdev = max(abs(D_p - mp.mpf(g20["Dp"])), abs(D_n - mp.mpf(g20["Dn"])))
     k0["cross_check_F10o_K20"] = {"D_p_this": fmt(D_p, 20), "D_p_F10o": g20["Dp"], "D_n_this": fmt(D_n, 20),
                                   "D_n_F10o": g20["Dn"], "max_dev": fmt(xdev, 5), "source": f"{f10o.relative_to(REPO)} "
-                                  f"(sha {sha12(f10o)})", "K": K, "Sum_k1_to_K_tau": fmt(s_tau, 20)}
+                                  f"(sha {sha12(f10o)})", "K": K, "Sum_k1_to_K_tau": fmt(s_tau, 20),
+                                  "reading": "RECORD ONLY (the equality check production_D_masses_match_F10o_K20, tol 1e-13, is "
+                                  "retired 2026-12-05): the F10o reference was computed on the former herm chart (fixed "
+                                  "presentations, doubled word W^+ W, per-piece bond reference), where it agreed with production "
+                                  "to 4.6e-15. Production has been the centre chart (E_Z conjugation average) with the common "
+                                  "strand space bond reference since 2026-12-04 (owner cards), so max_dev is a chart difference, "
+                                  "not an error. Backup reproduction: QOU_MTOWER_CHART=herm QOU_MTOWER_BOND_REF=per_piece.",
+                                  "same_sign_of_Delta_D": bool((D_n - D_p > 0) and (mp.mpf(g20["dnp"]) > 0))}
 
     # ---- (3) diagnostic binding routes (UNSCORED) -----------------------------------------------------
     diag = []
@@ -257,8 +267,11 @@ def main() -> int:
                      tolerance="1e-15", source="computations/mtower-colour-fidelity.witness.json R^_k (20 digits)")
     wb.add_assertion("markov_state_total_is_bracket2_squared", computed=fmt(abs(markov_total - br(2) ** 2), 5),
                      expected="0", tolerance="1e-60", source="Sum_k>=0 [k+1]/[2]^k = [2]^2")
-    wb.add_assertion("production_D_masses_match_F10o_K20", computed=fmt(xdev, 5), expected="0", tolerance="1e-13",
-                     source="F10o f10o_highk_probe.out.txt K = 20 row (15 printed digits)")
+    # RETIRED 2026-12-05: production_D_masses_match_F10o_K20 (|D_this - D_F10o| <= 1e-13). The F10o reference is the herm
+    # chart; production is the centre chart (2026-12-04), so the two differ by design (0.684 at K = 20). Replaced by the
+    # chart-robust statement the F10o reference still supports: both charts give D(n) > D(p) at K = 20.
+    wb.add_assertion("production_and_F10o_agree_neutron_heavier_at_K20", computed=1 if k0["cross_check_F10o_K20"]["same_sign_of_Delta_D"] else 0,
+                     expected=1, tolerance=0, source="F10o f10o_highk_probe.out.txt K = 20 row (herm chart) vs production (centre chart)")
     wb.add_assertion("q_koide_split_exact", computed=fmt(abs(Qk - mp.mpf(2) / 3 - split), 5), expected="0",
                      tolerance="1e-90", source="KoideQVersion.koide_pivotal_split")
     wb.add_assertion("q_koide_closed_forms_agree", computed=fmt(koide_forms_dev, 5), expected="0",

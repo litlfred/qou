@@ -35,7 +35,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 
 mp.mp.dps = 60
 Q0 = mp.mpf(Q_50_DIGIT_STR)
-F_REQUIRED = mp.mpf("0.78233341") / mp.mpf("0.325433929")
+F_REQUIRED = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV)) / mp.mpf("0.325433929")
 RESULTS: list[tuple[str, bool, str]] = []
 
 

@@ -95,7 +95,7 @@ self-contained and does not depend on a block's `.lean` staying put. -/
 noncomputable def markovZC (q : ℝ) : ℝ := 1 / (Real.sqrt q + (Real.sqrt q)⁻¹)
 
 /-- `h = q − q⁻¹`. -/
-noncomputable def heckeH (q : ℝ) : ℝ := QOU.Core.QStep.stepTwo q q⁻¹
+noncomputable def heckeH (q : ℝ) : ℝ := QStep.stepTwo q q⁻¹
 
 /-- The asserted single-wrap eigenphase `α = (z−1)h/2`. -/
 noncomputable def eigenphase (q : ℝ) : ℝ := (markovZC q - 1) * heckeH q / 2

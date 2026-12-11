@@ -150,7 +150,7 @@ theorem bondOfTz_even_iff (q : ℝ) :
 
 /-- `h(q) = q − q⁻¹` vanishes exactly at `q = 1`, among positive `q`. -/
 theorem hq_eq_zero_iff {q : ℝ} (hq0 : 0 < q) : hq q = 0 ↔ q = 1 := by
-  unfold hq QOU.Core.QStep.stepTwo
+  unfold hq QStep.stepTwo
   constructor
   · intro h
     have hne : q ≠ 0 := ne_of_gt hq0
@@ -171,7 +171,7 @@ theorem bondOfTz_even_iff_classical {q : ℝ} (hq0 : 0 < q) :
 /-- `1 < q` forces a strictly positive Hecke deformation. -/
 theorem hq_pos_of_one_lt {q : ℝ} (hq1 : 1 < q) : 0 < hq q := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  unfold hq QOU.Core.QStep.stepTwo
+  unfold hq QStep.stepTwo
   have : q⁻¹ < 1 := by
     rw [inv_lt_one_iff₀]
     right; exact hq1

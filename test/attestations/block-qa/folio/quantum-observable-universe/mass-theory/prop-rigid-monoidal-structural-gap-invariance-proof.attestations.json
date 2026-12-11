@@ -244,6 +244,23 @@
         "reviewed_at": "2026-11-21T08:18:24.327Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: labels and Python function names replaced by plain descriptions (Markov peel, Wenzl bridge at 50 dps, magic-shell conjecture). No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: prop-rigid-monoidal-structural-gap-invariance.md:4 'Δ_cat := B_AME(𝔥) − m_e·ρ·|τ(β)|'; md:11 unification claims unproved"
+      },
+      {
+        "field_hash": {
+          "md": "a4ef4b101b4a",
+          "ts": "83ae90426817"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:17:24.000Z",
+        "reviewed_sha": "81e9cda847c50b12ffcf28afae2d8afea4b04ca5",
+        "evidence": "Objection no longer applies: the statement now defines Delta_{F,G} with convention-independent F, G (B_AME and m_e rho appear only in the instance remark, not in the proof) and the unification claims are gone. Proof: Step 1 uniqueness of the M1-M3 trace at z (Jones, Wenzl); Step 2 each of the six convention families changes only the tower regularizer and applies an M1-M3 functional to the braid; Step 3 substitution. Added an opening paragraph naming the idea and stating that only the definitions of the convention families, not conj:brane-tower-z-habiro, are used; Step 3 now cites both steps explicitly. Lean RigidMonoidalStructuralGapInvariance proves convention uniqueness over CommRing R with no sorry."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -676,6 +693,23 @@
         "severity": "minor",
         "evidence": "Typographic shouting in falsifiable prediction 1: 'the resulting Delta_cat should be ATOM-DEPENDENT but CONVENTION-INDEPENDENT'.",
         "notes": "FIXED inline (case change only, no math, no meaning change): now 'should be atom-dependent but convention-independent'. $$ count re-checked even. SEPARATE, NOT fixed (reported to the coordinating session): prediction 2 reads 'vary by orders of magnitude across the six canonical evaluation families', where Step 2 calls the same six objects 'brane-tower convention families'. 'canonical evaluation families' fits the chapter's confirmed 'canonical'-for-'numerical' token substitution; restoring the original word is a sweep-repair task, not a trap fix."
+      },
+      {
+        "field_hash": {
+          "md": "a4ef4b101b4a",
+          "ts": "83ae90426817"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:17:24.000Z",
+        "reviewed_sha": "81e9cda847c50b12ffcf28afae2d8afea4b04ca5",
+        "evidence": "No capitalised shouting or superlatives remain; the 'ATOM-DEPENDENT but CONVENTION-INDEPENDENT' prediction text is gone. Em-dash asides were also replaced by plain clauses."
       }
     ],
     "trap-nonspeakable": [

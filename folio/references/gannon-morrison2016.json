@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gannon-morrison2016",
+  "type": "article-journal",
+  "title": "Modular data for the extended Haagerup subfactor",
+  "author": [
+    {
+      "family": "Gannon",
+      "given": "Terry"
+    },
+    {
+      "family": "Morrison",
+      "given": "Scott"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2016
+      ]
+    ]
+  },
+  "number": "arXiv:1606.07165",
+  "note": "ACCESS: arXiv open page; PDF read for this ingest 2026-12-05 from an owner-supplied copy, not placed in library/ or redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages and DOI (authors, title, year and arXiv number from the PDF itself). Recalled venue (UNVERIFIED): Communications in Mathematical Physics 2017. Verdict at full-read depth: S and T matrices from rank, dimensions and SL(2,Z) representation theory; S entries in a cyclotomic field, Galois orbit of the unit. Method model for pinning modular data from few inputs; the Galois-unit lemma is the tool for the S5 Galois question, as analogy only."
+}

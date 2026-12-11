@@ -27,6 +27,8 @@
 
   -- Ref: [leitner2026] QOU/OneLoopPrefactorInvariance.lean
   -- Ref: [leitner2026] QOU/Knot/KashaevAsymptoticBounds.lean
+
+Archimedean step: T2 cSigma_saddle (the one-loop constant 3^{-1/4} at the saddle).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevAsymptoticBounds
 import QOU.Transcendental.MathlibExt.OneLoopPrefactorInvariance
@@ -129,9 +131,10 @@ first.  What CAN be pinned here is the target: -/
 
 /-- **The number `hτ` has to produce.**  `|cot θ*|/2 = √3/2`.
 
-Stated so the remaining gap is a definite claim in Lean rather than prose:
-`hτ` asserts `|τ_DG(4₁)| = √3/2`, which is Dimofte–Garoufalidis' own worked
-figure-eight example and is, in this corpus, a numerical result only. -/
+Stated so the target value is explicit in Lean: `hτ` asserts
+`|τ_DG(4₁)| = √3/2`, matching Dimofte–Garoufalidis' worked figure-eight example
+and proved over `[CommRing R]` in `QOU.BraidsAndKnots.AdjointTorsionSaddlePrefactors`
+(`(twoTauDgMu41 ω)² = -3` at the exact saddle root `ω² - ω + 1 = 0`, `θ* = 5π/6`). -/
 theorem abs_cot_saddle_div_two :
     |Real.cos (5 * π / 6) / Real.sin (5 * π / 6)| / 2 = Real.sqrt 3 / 2 := by
   rw [cot_five_pi_div_six, abs_neg, abs_of_nonneg (Real.sqrt_nonneg 3)]

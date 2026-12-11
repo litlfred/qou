@@ -50,9 +50,9 @@ namespace QOU.Core.MassInRing
 variable {F : Type*} [Field F]
 
 /-- `h = q − q⁻¹`. -/
-def hQ (q : F) : F := QOU.Core.QStep.stepTwo q q⁻¹
+def hQ (q : F) : F := QStep.stepTwo q q⁻¹
 /-- `ℏ_q = 1 − q⁻¹`. -/
-def hbarQ (q : F) : F := QOU.Core.QStep.stepBwd q⁻¹
+def hbarQ (q : F) : F := QStep.stepBwd q⁻¹
 
 /-- `[3]_q! = [3]_q [2]_q [1]_q` with balanced `q`-integers `[2] = q + q⁻¹`, `[3] = q² + 1 + q⁻²`. -/
 def qFact3 (q : F) : F := (q ^ 2 + 1 + q⁻¹ ^ 2) * (q + q⁻¹)

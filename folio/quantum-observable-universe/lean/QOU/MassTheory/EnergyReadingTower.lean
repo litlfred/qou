@@ -7,7 +7,7 @@ import Mathlib.RingTheory.PowerSeries.Inverse
 
 `QOU.MassTheory.EnergyReadingTangent` works to first order, in `K[ε]/(ε²)`. Here the same map
 is taken to all orders. The formal completion of `G_m` at `q = 1` is `K⟦t⟧` with `q = 1 + t`,
-and the group law in this coordinate is `QOU.FormalGroups.multiplicative`. The invariant vector
+and the group law in this coordinate is `FormalGroups.multiplicative`. The invariant vector
 field `q ∂_q` of `G_m` becomes `(1 + t) d/dt`. So the energy reading `q ∂_q log m`, expanded at
 `q = 1`, is the power series
 

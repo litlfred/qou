@@ -1,5 +1,4 @@
-import QOU.Transcendental.MassTheory.KohnoAssembly
-import HeckeTemperleyLieb.HeckeMonodromy
+import QOU.Transcendental.MassTheory.KZMonodromyTower.ChiQInv
 
 /-!
 # `KZMonodromyTower` — a Step-2 class that carries the connection
@@ -58,77 +57,22 @@ over `ℂ`, where the connection lives.
 -- Ref: [kohno1987] Kohno, Ann. Inst. Fourier 37 (1987), Thm 1.2.8 — KZ monodromy factors through
 --      `H_n(q)`; held copy `library/kohno1987-aif`.
 -- Ref: [drinfeld1991] Drinfeld, Quasi-Hopf algebras; held copy `library/drinfeld1991-quasitriangular`.
+
+The earlier steps of this file are a chain of modules under `KZMonodromyTower/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 heckeMonodromy
 -/
 
 namespace QOU.Mass.KZGeom
-
-open QOU.Mass.KohnoAssembly QOU.Mass.KZHolonomy QOU.MathlibExt.Braid
+open QOU.Mass.KohnoAssembly _root_.KZHolonomy QOU.MathlibExt.Braid
 open QOU.MathlibExt.OcneanuTrace QOU.SchurWeyl
 open Complex
-
 attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
-
-/-- `End(V^{⊗(m+1)})`, `V = ℂ²`. -/
-abbrev Mat (m : ℕ) : Type := Matrix (Fin (m + 1) → Fin 2) (Fin (m + 1) → Fin 2) ℂ
-
-/-- The local monodromy read off a transport `U` along the half-turn `γ_j`: `P_{j,j+1} · U(1)`. -/
-noncomputable def localMonodromy {m : ℕ} (U : ℝ → Mat m) (j : Fin m) : Mat m :=
-  permRep (R := ℂ) (k := m + 1) (adjSwap j) * U 1
-
-/-- **Uniqueness of transport.** Any transport of the KZ form along `γ_j` has local monodromy
-`kzBraidRep(σ_j)`. -/
-theorem localMonodromy_eq {m : ℕ} (κ c : ℂ) (j : Fin m) {U : ℝ → Mat m}
-    (hU : IsTransport (kzForm (permRep (R := ℂ) (k := m + 1)) κ c) (genPath j) (genPath' j) U) :
-    localMonodromy U j = ((kzBraidRep (permRep (R := ℂ) (k := m + 1)) κ c (σ j) : (Mat m)ˣ) :
-      Mat m) := by
-  rw [localMonodromy, kzBraidRep_σ]
-  congr 1
-  exact IsFundSol.eqOn (continuousOn_genCoeff (permRep (R := ℂ) (k := m + 1)) κ c j) hU
-    (genFund_spec (permRep (R := ℂ) (k := m + 1)) κ c j) ⟨zero_le_one, le_rfl⟩
-
-/-- **Step 2 with the connection in the fields.** See the module docstring. -/
-class KZMonodromyTower {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
-    (T : MarkovTrace R A) (q : Rˣ) {B : Type*} [Ring B] (ε : A →+* B) (χ : R →+* ℂ)
-    (κ c : ℂ) (φ : ∀ m : ℕ, A →+* Mat m) (U : ∀ m : ℕ, Fin m → ℝ → Mat m) : Prop where
-  /-- `U m j` is the parallel transport of the flat KZ connection along the half-turn `γ_j`. -/
-  transport : ∀ m (j : Fin m),
-    IsTransport (kzForm (permRep (R := ℂ) (k := m + 1)) κ c) (genPath j) (genPath' j) (U m j)
-  /-- The tower generator acts at level `m` as the rescaled local monodromy. -/
-  gen : ∀ m (j : Fin m),
-    φ m (T.g (j : ℕ)) = Complex.exp (2 * κ * (Real.pi * I) * c) • localMonodromy (U m j) j
-  /-- `φ m` is `R`-linear through `χ`. -/
-  scalar : ∀ m (r : R), φ m (algebraMap R A r) = algebraMap ℂ (Mat m) (χ r)
-  /-- The deformation parameter is `e^{2πiκ}`. -/
-  χ_q : χ (q : R) = qC κ
-  /-- The levels separate the points of `A`. -/
-  separating : ∀ a b : A, (∃ N, ∀ m, N ≤ m → φ m a = φ m b) → a = b
-  /-- The shadow lies over `q ↦ 1` (not geometric; as in `HeckeMonodromy`). -/
-  shadow_at_one : ε (algebraMap R A q) = 1
-
 namespace KZMonodromyTower
-
 variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
 variable {T : MarkovTrace R A} {q : Rˣ} {B : Type*} [Ring B] {ε : A →+* B} {χ : R →+* ℂ}
 variable {κ c : ℂ} {φ : ∀ m : ℕ, A →+* Mat m} {U : ∀ m : ℕ, Fin m → ℝ → Mat m}
-
-/-- The Hecke generator `σ_j ∈ H_{m+1}(e^{2πiκ})`. -/
-noncomputable abbrev hσ (κ : ℂ) (m : ℕ) (j : Fin m) : Hecke ℂ (qC κ) (qC κ)⁻¹ m :=
-  Hecke.σ ℂ (qC κ) (qC κ)⁻¹ m j
-
-/-- **The generator is the KZ Hecke image.** -/
-theorem gen_eq_kzHeckeC [h : KZMonodromyTower T q ε χ κ c φ U] (m : ℕ) (j : Fin m) :
-    φ m (T.g (j : ℕ)) = kzHeckeC m c κ (hσ κ m j) := by
-  rw [h.gen m j, localMonodromy_eq κ c j (h.transport m j), kzHeckeC_σ]
-
-theorem map_smul' [h : KZMonodromyTower T q ε χ κ c φ U] (m : ℕ) (r : R) (a : A) :
-    φ m (r • a) = χ r • φ m a := by
-  rw [Algebra.smul_def, map_mul, h.scalar, Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]
-
-theorem χ_q_inv [h : KZMonodromyTower T q ε χ κ c φ U] : χ ((q⁻¹ : Rˣ) : R) = (qC κ)⁻¹ := by
-  have h1 : χ (q : R) * χ ((q⁻¹ : Rˣ) : R) = 1 := by
-    rw [← map_mul, Units.mul_inv, map_one]
-  rw [h.χ_q] at h1
-  exact eq_inv_of_mul_eq_one_right h1
 
 /-- **The class implies `HeckeMonodromy`.** Every relation is pulled back from the KZ Hecke
 representation `kzHeckeC` through the separating family `φ`. -/

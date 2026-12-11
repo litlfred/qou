@@ -1,4 +1,4 @@
-| $\mathfrak{K}$ | Knot | Alexander–Briggs | Particle ($+$) | Antiparticle ($-$) |
+| $\mathfrak{K}$ | Knot | Alexander–Briggs | Particle ($+$) | Mirror ($-$) |
 |:-:|------|:-:|:-:|:-:|
 | $\mathfrak{K}_\nu$ | unknot $0_1$ | $0_1$ | :refterm[neutrino]{#neutrino-knot} $\nu$ | $\nu^{\sigma}$ |
 | $\mathfrak{K}_g$ | Hopf link | $L2a1$ | gluon | (self) |

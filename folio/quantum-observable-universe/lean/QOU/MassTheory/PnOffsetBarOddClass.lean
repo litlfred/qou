@@ -117,16 +117,16 @@ set_option linter.unusedSectionVars false
 variable {K : Type*} [Field K] [CharZero K]
 
 /-- The Markov parameter in convention D, `z = q³/(q²+1)`. -/
-noncomputable def markovZ (q : K) : K := q ^ 3 / (q ^ 2 + 1)
+def markovZ (q : K) : K := q ^ 3 / (q ^ 2 + 1)
 
 /-- The Hecke skein parameter, `h = q - q⁻¹`. -/
-noncomputable def heckeH (q : K) : K := QOU.Core.QStep.stepTwo q q⁻¹
+def heckeH (q : K) : K := QStep.stepTwo q q⁻¹
 /-- The proven leading flavour split, `δ = (q-1)²·(1 - q⁻⁴)/3`. -/
-noncomputable def flavorDelta (q : K) : K := (q - 1) ^ 2 * (1 - (q ^ 4)⁻¹) / 3
+def flavorDelta (q : K) : K := (q - 1) ^ 2 * (1 - (q ^ 4)⁻¹) / 3
 
 /-- The weighted p-n interface factor with offset `ε`:
 `f_pn = (1/2 + ε)·z + (1/2 - ε)·(z - h) = z - (1/2 - ε)·h`. -/
-noncomputable def fPN (q ε : K) : K := markovZ q - (1 / 2 - ε) * heckeH q
+def fPN (q ε : K) : K := markovZ q - (1 / 2 - ε) * heckeH q
 
 /-! ## §1. The repair class `ε = q·δ·E/4` -/
 
@@ -164,7 +164,7 @@ theorem weightForm_cubic_factor (q E : K) (hq : q ≠ 0) :
 
 /-- Constant term of the p-n bond element `σ + d·1` whose Markov trace is
 `f_pn`: from `f_pn = z + d` and `f_pn = z - (1/2 - ε)·h`, `d = -(1/2 - ε)·h`. -/
-noncomputable def bondConst (h ε : K) : K := -(1 / 2 - ε) * h
+def bondConst (h ε : K) : K := -(1 / 2 - ε) * h
 
 /-- `f_pn` is the trace `z + d` of the bond, as
 `QOU.Hecke.ClosedForm.interfaceFactor_eq_bond_expectation` has it for the

@@ -39,7 +39,7 @@ checks.append(("tau(J) at z = q is 1", sp.simplify(tauJ.subs(z, q) - 1) == 0))
 from qou_substrate.constants import q_at
 q0 = mp.mpf(str(q_at()))
 me = mp.mpf("0.51099895069")      # CODATA 2022, comparison only
-Qc = mp.mpf("0.78233341")         # CODATA Q_beta, comparison only
+Qc = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))         # CODATA Q_beta, comparison only
 h = q0 - 1/q0
 b2 = q0 + 1/q0
 E0 = me/(q0*(q0 - 1))

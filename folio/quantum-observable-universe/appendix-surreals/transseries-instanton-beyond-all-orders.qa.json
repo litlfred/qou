@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1b13a8bdeb40",
+          "ts": "d79a5292c519",
+          "lean": "2f0660497a0f",
+          "lean_statement": "2bd385b5fd32"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:55:42.768Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "notes": "abs_instanton_lt: for 0<a in V, any n,m, any c and d!=0, |toLex(mono a n c)| < |toLex(mono 0 m d)| in lexicographic HahnSeries (V x_lex Z) R. Exactly the statement; proof via exp_lt_powers (lex exponent comparison) then abs_lt_abs_of_orderTop_ofLex, with the c=0 case split, as in the narrative. Sorry-free, standard axioms."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:55:42.768Z"
+}

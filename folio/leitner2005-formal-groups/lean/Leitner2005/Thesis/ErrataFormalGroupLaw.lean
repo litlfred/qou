@@ -13,7 +13,7 @@ constant term (`printedInverseCondition_vacuous`). The intended condition is
 
 namespace Leitner2005.Thesis
 
-open MvPowerSeries QOU.FormalGroups
+open MvPowerSeries FormalGroups
 
 variable {R : Type*} [CommRing R] {ι : Type*} [Finite ι]
 

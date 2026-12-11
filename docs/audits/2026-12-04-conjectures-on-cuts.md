@@ -53,6 +53,17 @@ RH thread: one RH statement, not two.
   real-number statement (transcendence of `Vol(4₁)`, `Vol(Borromean)`;
   algebraic independence of `π` with `S`, `G`; `1, π², S` linearly independent).
 
+### Volume conjecture batch (owner 21:56Z: algebraic stays algebraic)
+- `Core/AlgebraicRootCut.lean`: algebraic numbers as root-isolation cuts
+  (rational bisection, rate `(b−a)/2ⁿ`); realisation: the real point is a root.
+- `Core/PolynomialCut.lean`: `P(c)` for `P ∈ ℚ[X]`; realisation `P(x)`.
+- `Core/VolumeConjectureCuts.lean`: `cosCut N` (largest root of Chebyshev
+  `U`/fourth-kind on `[1 − 25/N², 1]`), `kashaevCut N` (`J_N(4₁)` as an integer
+  polynomial in it), and `VolumeConjectureFourOneCut`: for `2πa < Vol < 2πb`,
+  eventually `exp(Na) < J_N < exp(Nb)`, compared by rational probes. No log, no √.
+  Next: identify `cosCut N` with `cos(2π/N)` (realisation) and derive the cut
+  statement from the proved `tendsto_log_kashaev_vol`.
+
 ### Still to do (waiting on bridges)
 
 Coev: none of these needs `[Coev]`. Where no rate is known the statement is a
@@ -68,6 +79,14 @@ plain `Prop` (that *is* the conjecture); where a rate is known it is a theorem.
 - **P3.** Volume conjecture: `CutsConverge (kashaevLevelCut K) (volCut K)`.
   4₁, Whitehead chain, Borromean: `CutsConvergeRate` theorems from the level
   cuts (#11408, #11452, #11492). General hyperbolic knot: rate-free `Prop`.
+  *Status (cos-root-cut branch):* the 4₁ case is a **theorem** on cuts:
+  `Bridges/Periods/VolumeConjectureFourOne.volumeConjectureFourOneCut`
+  (eventually `exp(Na) < J_N < exp(Nb)` by rational probes when
+  `2πa < Vol(4₁) < 2πb` on probe boxes), derived from the proved real limit
+  `tendsto_log_kashaev_vol`. The inputs are `realise (cosCut N) = cos(2π/N)`, N ≥ 4
+  (`Bridges/Exponential/CosRootOfUnity`, Chebyshev `U` sign change plus
+  `sin(Nθ/2)` zeros), and `Realisation/CutOrderRealisation` (probe order and
+  probe-box positivity at the real point).
 
 ### Exponential: Schanuel
 - **E1.** `SchanuelConjecture` (real form): if `LinIndepCuts z` then some
@@ -78,6 +97,16 @@ plain `Prop` (that *is* the conjecture); where a rate is known it is a theorem.
 - **G1.** `RohrlichLangConjecture` (#11515) becomes: admissible `v` with
   `IsAlgebraicCut (gammaMonomialCut v)` lies in the saturation. Needs the
   Γ-at-rationals bridge (Gauss product, tnz1).
+  *Status (rohrlich-lang-cuts branch):* the hypothesis side is done.
+  `Core/MonomialAlgebraicCut` (`MonomialAlgebraicCut f c`: a Laurent monomial in
+  cuts is algebraic, via the homogenised polynomial, no division) with
+  `Realisation/MonomialAlgebraicRealisation.monomialAlgebraicCut_iff`;
+  `Core/GammaMonomialCuts` (`gammaCut`, `piGammaCuts`, `GammaMonomialAlgebraicCut b a m`
+  for positive rational arguments, squared to clear `π^{1/2}`) with
+  `Bridges/Gamma/GammaMonomial.gammaMonomialAlgebraicCut_iff`
+  (↔ `IsAlgebraic ℚ (√π^b ∏ Γ(aⱼ)^{mⱼ})`). The final assembly against
+  `RohrlichLangConjecture` waits on #11515 (translation reduces admissible
+  arguments to `(0,1]`).
 
 ### Liouville: no governing conjecture
 - **L1.** Only `IsIrrationalCut` plus an approximation-speed shape (irrationality

@@ -624,7 +624,7 @@
           "in_degree": 0,
           "cone_size": 1,
           "depth": 1,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -921,6 +921,40 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] Library `nucleon_borromean_topology` is a tautology over hypothesised values: from `Vol_Hopf = 0`, `mass_volume = Vol_Hopf·c` and `mass_total = mass_volume + mass_skein` it concludes `mass_total = mass_skein`. The sibling is a trivial `∃` (picks `vol_hopf_link := 0` and `n_up+n_down = 3`). **Topological error in md and prf:** the Borromean rings 6₂³ have every 2-component sublink **unlinked** (that is what \"Borromean\" means), so they are not \"internally bound by Hopf links\"; a Hopf sublink would make it a different link. The prf repeats the statement and adds \"representing the strong colour-exchange interaction\" (physics identification)."
+      },
+      {
+        "field_hash": {
+          "md": "57402615d3d0",
+          "ts": "7c991a899309"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:16:34.000Z",
+        "reviewed_sha": "81e9cda847c50b12ffcf28afae2d8afea4b04ca5",
+        "evidence": "The proof no longer restates the model or makes a physics identification. Its one inference is justified: the Hopf-link complement is T^2 x (0,1), Seifert fibred, hence simplicial volume 0, so the volume term vanishes for any c. The proof states that it uses only the decomposition and Hopf-link topology. The remaining defect is in the statement's modelling premise (Borromean rings have unlinked 2-component sublinks, so they are not 'internally bound by Hopf links'); reported as a statement change for the owner. Lean sibling is a tautology over hypothesised values (Vol_Hopf := 0)."
+      },
+      {
+        "field_hash": {
+          "md": "c081a8238f14",
+          "ts": "7c991a899309"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:47:32.000Z",
+        "reviewed_sha": "99e788d9c66ce237083b05d18ae686dc66412627",
+        "evidence": "Owner-approved premise fix applied: the pair binding is a separate Hopf link (closure of sigma_1^2), consistent with the Borromean sublinks being unlinked. The single inference stands: the Hopf complement is T^2 x (0,1), Seifert fibred, simplicial volume 0, so the volume term vanishes for any c. The closing sentence says how the Borromean premise enters."
       }
     ],
     "da-lean-narrative-divergence": [

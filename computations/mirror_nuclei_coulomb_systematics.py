@@ -95,7 +95,7 @@ def split_ame(Z1, Z2, A):
 
 def main() -> int:
     print("  Canonical Coulomb ΔE_C (Z(Z−1), shape_factor(A,'derived'): 0s q-Hankel at A≤4, "
-          "uniform ball at A≥5; R = λ̄_π·A^{1/3}; computations/coulomb_energy.py).\n")
+          "uniform ball at A≥5; R = q₀²·λ̄_π·A^{1/3} (cell c = q₀², owner 2026-12-04); computations/coulomb_energy.py).\n")
     print(f"  {'pair':<11}{'A':>3}{'split_AME':>10}{'ΔE_C':>9}{'split/ΔE_C':>12}")
     ratios = []
     rows = []
@@ -168,7 +168,7 @@ def main() -> int:
             "using the repo's canonical Coulomb displacement (Z(Z−1) self-energy, "
             "coulomb_energy.shape_factor(A, 'derived') — derived 0s q-Hankel f = 0.520011 at "
             "A <= 4, derived p-shell f(Z) for 5 <= A <= 16, classical uniform ball (3/5)^{3/2} above, bean qou-mm2j — with "
-            "R = λ̄_π·A^{1/3}, λ̄_π = ℏc/m_π; coefficient 1 on λ̄_π is a SELECTION and A^{1/3} "
+            "R = q₀²·λ̄_π·A^{1/3}, λ̄_π = ℏc/m_π; cell c = q₀² (owner ruling 2026-12-04, Conditional on CellFibreSteps) and A^{1/3} "
             "an ASSUMPTION), the ratio split_AME/ΔE_C has mean "
             f"{mp.nstr(mean_r, 3)} ± {mp.nstr(rms_dev, 2)} across A=3–39. "
             "THE RATIO IS NOT CONSTANT: it rises monotonically with A — "
@@ -200,7 +200,7 @@ def main() -> int:
         wb.add_assertion(
             name="mirror_split_proportional_to_canonical_coulomb_all_A",
             computed=str(int(rms_dev / mean_r < mp.mpf("0.15"))), expected="1", tolerance=0,
-            source=(f"split_AME/ΔE_C(canonical shape_factor(A,'derived'), R=λ̄_π·A^{{1/3}}) = "
+            source=(f"split_AME/ΔE_C(canonical shape_factor(A,'derived'), R=q₀²·λ̄_π·A^{{1/3}}) = "
                     f"{mp.nstr(mean_r, 4)} ± {mp.nstr(rms_dev, 3)} ({mp.nstr(pct_spread, 2)}% spread) "
                     "across 8 mirror pairs A=3–39 ⇒ the split is proportional to Coulomb ⇒ "
                     "the strong kernel must be charge-symmetric."))

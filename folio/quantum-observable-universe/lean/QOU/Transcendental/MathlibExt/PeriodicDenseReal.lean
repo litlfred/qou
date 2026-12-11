@@ -24,7 +24,8 @@ Verified `lean`-direct against pinned Mathlib (exit 0).
 
 open Complex
 
-namespace QOU.Common
+namespace PeriodicDenseReal
+open _root_.PeriodicDense
 
 /-- A continuous `r : ℂ → ℂ` that is `c`-periodic on a **dense** set is
 `c`-periodic everywhere: `r(·+c)` and `r` are continuous and agree on a dense
@@ -123,4 +124,4 @@ theorem dense_primaryPole_compl {b : ℂ} (hb : b ≠ 0) :
   rw [hgoal]
   exact dense_compl_of_countable hcount
 
-end QOU.Common
+end PeriodicDenseReal

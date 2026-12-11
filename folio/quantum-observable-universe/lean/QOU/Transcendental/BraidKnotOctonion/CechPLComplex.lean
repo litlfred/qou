@@ -39,7 +39,7 @@ open Topology TopologicalSpace
 
 set_option linter.unusedSectionVars false
 
-namespace QOU.CentralExtension.Cech.PL
+namespace CentralExtension.Cech.PL
 
 variable {V : Type} [Fintype V] [DecidableEq V] (F : Finset (Finset V))
 
@@ -250,4 +250,4 @@ theorem connFamily_star : ConnFamily (star F) where
   pre2 i j := by
     rw [star_inter2]; exact piece_isPreconnected F (by simp) (admissible_empty _)
 
-end QOU.CentralExtension.Cech.PL
+end CentralExtension.Cech.PL

@@ -34,7 +34,8 @@ q_of_t = t**2
 h_of_t = t**2 - 1/t**2
 t0 = sp.sqrt(sp.Float(str(Q0), 50))
 
-BOR = [(0, "sigma"), (1, "sigma_inv")] * 3
+import named_braid_words as NBW  # noqa: E402
+BOR = NBW.borromean_core("gen_name")
 PARTS = [(3,), (2, 1), (1, 1, 1)]
 DIMS = {(3,): 1, (2, 1): 2, (1, 1, 1): 1}
 

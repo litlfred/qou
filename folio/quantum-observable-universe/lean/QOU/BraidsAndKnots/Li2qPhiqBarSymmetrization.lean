@@ -52,7 +52,7 @@ theorem qInteger_eq_canonical (q : ℝ) (n : ℕ) :
   · subst h0; simp
   · subst h0; simp
   · rfl
-  · simp [QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal, zpow_neg,
+  · simp [QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div, zpow_neg,
       zpow_natCast, inv_pow]
 
 /-- The n-th coefficient of the symmetric Li_2^q series:

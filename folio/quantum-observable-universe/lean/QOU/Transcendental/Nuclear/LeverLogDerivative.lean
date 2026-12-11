@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import QOU.Core.LeverLogDerivative
 
 set_option autoImplicit false
 
@@ -20,6 +21,10 @@ form* of that decomposition so the gate is not re-derived by hand.  No
 numerical value is used or wired; the statement is generic real calculus.
 
 -- Ref: [leitner2026] computations/qbeta/qbeta-c3-phib-mq-logderivative-constraint.witness.json
+
+The algebra (`cube_lever_gate_form` and `cube_lever_static_recovery`) is in `QOU.Core.LeverLogDerivative`, over any commutative ring.
+
+Archimedean step: T1 hasDerivAt_div_pow_three
 -/
 
 namespace QOU.QBeta.LeverLogDerivative
@@ -37,23 +42,5 @@ theorem hasDerivAt_div_pow_three {f u : ℝ → ℝ} {f' u' q : ℝ}
   simp only [Pi.pow_apply]
   field_simp
   ring
-
-/-- The decomposition rewritten in gate form: the *un-levered* derivative of
-the ratio recovers `f′` up to the log-derivative correction —
-`u³·(d/dq)(f/u³) = f′ − 3(u′/u)·f`.  This is the identity behind
-"`u³·d[Im 𝔙(m(q))]/dq ≈ A′` at an anchor". -/
-theorem cube_lever_gate_form {f u : ℝ → ℝ} (f' u' q : ℝ) (hu0 : u q ≠ 0) :
-    u q ^ 3 * (f' / u q ^ 3 - 3 * (u' / u q) * (f q / u q ^ 3))
-      = f' - 3 * (u' / u q) * f q := by
-  field_simp
-
-/-- **Static derivative recovery from the cube-lever slope (`thb7`).**
-Adding the logarithmic-derivative correction `3 * (u' / u q) * f q` to the
-rescaled cube-lever slope `u q ^ 3 * (f' / u q ^ 3 - 3 * (u' / u q) * (f q / u q ^ 3))`
-recovers the bare numerator derivative `f'` whenever `u q ≠ 0`. -/
-theorem cube_lever_static_recovery {f u : ℝ → ℝ} (f' u' q : ℝ) (hu0 : u q ≠ 0) :
-    u q ^ 3 * (f' / u q ^ 3 - 3 * (u' / u q) * (f q / u q ^ 3)) + 3 * (u' / u q) * f q
-      = f' := by
-  rw [cube_lever_gate_form f' u' q hu0, sub_add_cancel]
 
 end QOU.QBeta.LeverLogDerivative

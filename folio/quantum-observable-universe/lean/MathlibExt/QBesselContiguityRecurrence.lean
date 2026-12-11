@@ -43,7 +43,7 @@ import Mathlib.Tactic.LinearCombination
 
 open scoped BigOperators
 
-namespace QOU.QBeta
+namespace QBesselContiguityRecurrence
 
 variable {K : Type*} [CommRing K]
 
@@ -259,17 +259,4 @@ theorem lever1_habiro_closed_form (q a : K) (D : ℕ → K)
   -- Follows identically since lever1HabiroRatio is qbesselRatio
   exact qbessel_coeff_closed_form q a D hD hrec k
 
-end QOU.QBeta
-
-namespace QOU.Nuclear.QBeta
-export QOU.QBeta (
-  first_order_solution qbesselRatio qbessel_coeff_closed_form
-  geometric_of_constant_ratio qbessel_second_order_factor qbessel_second_order_recurrence
-  qPochhammer qPochhammer_zero qPochhammer_succ
-  jacksonFirstCoeff jacksonFirstCoeff_recurrence
-  qbesselFirstKindRatio qbessel_first_kind_coeff_closed_form
-  jacksonSecondCoeff jacksonSecondCoeff_recurrence
-  qbesselSecondKindRatio qbessel_second_kind_coeff_closed_form
-  lever1HabiroRatio lever1_habiro_closed_form
-)
-end QOU.Nuclear.QBeta
+end QBesselContiguityRecurrence

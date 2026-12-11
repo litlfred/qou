@@ -47,7 +47,7 @@ def mul (h : K) (x y : K × K) : K × K :=
 def tr (z : K) (x : K × K) : K := x.1 + x.2 * z
 
 /-- `h = q − q⁻¹`. -/
-noncomputable def hq (q : K) : K := QOU.Core.QStep.stepTwo q (Ring.inverse q)
+noncomputable def hq (q : K) : K := QStep.stepTwo q (Ring.inverse q)
 
 /-- Convention-D Ocneanu parameter `z_D = q³/(q²+1)`. -/
 noncomputable def zD (q : K) : K := q ^ 3 * Ring.inverse (q ^ 2 + 1)
@@ -66,7 +66,7 @@ theorem tr_piPlus (q : K) (hq0 : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
     tr (zD q) (mul (hq q) (0, 1) (0, 1)) = (q ^ 4 + 1) * Ring.inverse (q ^ 2 + 1) := by
   have e1 := Ring.mul_inverse_cancel _ hq0
   have eA := Ring.mul_inverse_cancel _ hq2
-  simp only [tr, mul, zD, hq, QOU.Core.QStep.stepTwo]
+  simp only [tr, mul, zD, hq, QStep.stepTwo]
   linear_combination (-(Ring.inverse (q ^ 2 + 1))*q^2) * e1 + (-1) * eA
 
 theorem tr_piMinus (q : K) (hq0 : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
@@ -74,7 +74,7 @@ theorem tr_piMinus (q : K) (hq0 : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
       (q ^ 4 + 1) * Ring.inverse (q ^ 2 * (q ^ 2 + 1)) := by
   have e1 := Ring.mul_inverse_cancel _ hq0
   have eA := Ring.mul_inverse_cancel _ hq2
-  simp only [tr, mul, zD, hq, sigInv, QOU.Core.QStep.stepTwo, Ring.mul_inverse_rev,
+  simp only [tr, mul, zD, hq, sigInv, QStep.stepTwo, Ring.mul_inverse_rev,
     ← Ring.inverse_pow]
   linear_combination (-(Ring.inverse q)*(Ring.inverse (q ^ 2 + 1))*q^3 +
       (Ring.inverse q)*(Ring.inverse (q ^ 2 + 1))*q + (Ring.inverse (q ^ 2 + 1)) - 2) * e1 +
@@ -98,7 +98,7 @@ theorem tr_piZero (q : K) (z : K) (hq0 : IsUnit q) (h2 : IsUnit (2 : K)) :
   have hi4 : Ring.inverse (4 : K) = Ring.inverse 2 ^ 2 :=
     inverse_eq_of_mul_eq_one (by linear_combination (2 * Ring.inverse (2 : K) + 1) * e2)
   rw [piZero_scalar q h2]
-  simp only [tr, hq, QOU.Core.QStep.stepTwo, Ring.mul_inverse_rev, ← Ring.inverse_pow, hi4]
+  simp only [tr, hq, QStep.stepTwo, Ring.mul_inverse_rev, ← Ring.inverse_pow, hi4]
   linear_combination (-(Ring.inverse 2)^2*(Ring.inverse q)*q^3 - 2*(Ring.inverse 2)^2*(Ring.inverse q)*q - (Ring.inverse 2)^2*q^2 - 4*(Ring.inverse 2)^2) * e1 +
       (-2*(Ring.inverse 2) - 1) * e2
 
@@ -115,7 +115,7 @@ theorem zD_inv (q : K) (hq0 : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
     inverse_eq_of_mul_eq_one <| by
       linear_combination ((Ring.inverse q)*(Ring.inverse (q ^ 2 + 1))*q + (Ring.inverse (q ^ 2 +
           1))) * e1 + (1) * eA
-  simp only [zD, hq, QOU.Core.QStep.stepTwo, hi]
+  simp only [zD, hq, QStep.stepTwo, hi]
   linear_combination ((Ring.inverse q)^2*(Ring.inverse (q ^ 2 + 1))*q +
       (Ring.inverse q)*(Ring.inverse (q ^ 2 + 1)) - (Ring.inverse (q ^ 2 + 1))*q) * e1 +
       ((Ring.inverse q) - q) * eA

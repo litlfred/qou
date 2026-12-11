@@ -179,7 +179,10 @@ def main():
     w = WitnessBuilder("shell-coulomb-attribution-kruppa-radius", engine="mpmath")
     w.set_description("D11: continuum-safe (Kruppa) Strutinsky for the folded-Yukawa well with corpus C, "
                       "at the production radius and at the fitted literature radius (Reading); nothing wired.")
-    for k, v in P._fmt(out).items():
+    # float64-intentional: level positions come from a float64 finite-difference radial solve
+    # (grid h = 1/12 fm); the discretisation error dominates float64 rounding, so the witness
+    # values are diagnostic level-structure numbers, never exact or scored quantities.
+    for k, v in P._fmt(out).items():  # float64-intentional (see comment above)
         w.add_data(k, v)
     for k, v in preds.items():
         w.add_assertion(f"prediction_{k}", 1 if v else 0, 1, tolerance=0,

@@ -45,6 +45,8 @@ and building them is the expensive part of Gap 5. This file is the part that doe
 need them, isolated so the cost of the part that does is visible.
 
 Archimedean (ℝ, ℂ).
+
+Archimedean step: T2 tendsto_log_div_of_sandwich (an exponential growth rate from a sandwich).
 -/
 
 namespace MathlibExt
@@ -60,25 +62,6 @@ theorem tendsto_log_natCast_div_atTop :
 theorem tendsto_const_div_natCast_atTop (c : ℝ) :
     Tendsto (fun N : ℕ => c / (N : ℝ)) atTop (𝓝 0) :=
   tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop
-
-/-- **Asymptotic equivalence preserves the exponential growth rate.**
-
-If `f N / g N → 1` then `(log‖f N‖ − log‖g N‖)/N → 0`. The `(1 + o(1))` factor of an
-asymptotic expansion is invisible at this resolution — which is the entire reason a
-volume conjecture can be read off an expansion whose subleading terms nobody has
-computed. -/
-theorem tendsto_log_norm_sub_div_atTop {f g : ℕ → ℂ}
-    (hf : ∀ᶠ N in atTop, f N ≠ 0) (hg : ∀ᶠ N in atTop, g N ≠ 0)
-    (h : Tendsto (fun N => f N / g N) atTop (𝓝 1)) :
-    Tendsto (fun N : ℕ => (Real.log ‖f N‖ - Real.log ‖g N‖) / (N : ℝ)) atTop (𝓝 0) := by
-  have hnorm : Tendsto (fun N : ℕ => ‖f N / g N‖) atTop (𝓝 1) := by
-    simpa using h.norm
-  have hlog : Tendsto (fun N : ℕ => Real.log ‖f N / g N‖) atTop (𝓝 0) := by
-    have := (Real.continuousAt_log (one_ne_zero)).tendsto.comp hnorm
-    simpa using this
-  refine Tendsto.congr' ?_ (hlog.div_atTop tendsto_natCast_atTop_atTop)
-  filter_upwards [hf, hg] with N hfN hgN
-  rw [norm_div, Real.log_div (norm_ne_zero_iff.mpr hfN) (norm_ne_zero_iff.mpr hgN)]
 
 /-- **The model's growth rate is `Re ζ`.**
 
@@ -135,6 +118,24 @@ theorem tendsto_log_norm_div_of_tendsto_one {f : ℕ → ℂ} {ζ ω : ℂ} (hω
       (fun N : ℕ => f N / (Complex.exp ((N : ℂ) * ζ) * (((N : ℝ) ^ p : ℝ) : ℂ) * ω))
       atTop (𝓝 1)) :
     Tendsto (fun N : ℕ => Real.log ‖f N‖ / (N : ℝ)) atTop (𝓝 ζ.re) := by
+  /- **Asymptotic equivalence preserves the exponential growth rate.**
+
+  If `f N / g N → 1` then `(log‖f N‖ − log‖g N‖)/N → 0`. The `(1 + o(1))` factor of an
+  asymptotic expansion is invisible at this resolution — which is the entire reason a
+  volume conjecture can be read off an expansion whose subleading terms nobody has
+  computed. -/
+  have tendsto_log_norm_sub_div_atTop {f g : ℕ → ℂ}
+      (hf : ∀ᶠ N in atTop, f N ≠ 0) (hg : ∀ᶠ N in atTop, g N ≠ 0)
+      (h : Tendsto (fun N => f N / g N) atTop (𝓝 1)) :
+      Tendsto (fun N : ℕ => (Real.log ‖f N‖ - Real.log ‖g N‖) / (N : ℝ)) atTop (𝓝 0) := by
+    have hnorm : Tendsto (fun N : ℕ => ‖f N / g N‖) atTop (𝓝 1) := by
+      simpa using h.norm
+    have hlog : Tendsto (fun N : ℕ => Real.log ‖f N / g N‖) atTop (𝓝 0) := by
+      have := (Real.continuousAt_log (one_ne_zero)).tendsto.comp hnorm
+      simpa using this
+    refine Tendsto.congr' ?_ (hlog.div_atTop tendsto_natCast_atTop_atTop)
+    filter_upwards [hf, hg] with N hfN hgN
+    rw [norm_div, Real.log_div (norm_ne_zero_iff.mpr hfN) (norm_ne_zero_iff.mpr hgN)]
   set g : ℕ → ℂ := fun N => Complex.exp ((N : ℂ) * ζ) * (((N : ℝ) ^ p : ℝ) : ℂ) * ω with hg
   have hgne : ∀ᶠ N : ℕ in atTop, g N ≠ 0 := by
     filter_upwards [eventually_gt_atTop 0] with N hN

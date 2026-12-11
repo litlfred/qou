@@ -13,6 +13,7 @@ export default paper({
     "Speculative Formulations of Classical Open Problems in the Quantum Observable Universe",
   authors: ["Frederick Carl Leitner"],
   affiliations: [],
+  emails: ["frederick.leitner@gmail.com"],
   date: "2026-11-28",
   abstract:
     "This companion paper collects the speculative formulations of five classical " +
@@ -49,6 +50,7 @@ export default paper({
     chapterRef({ dir: "p-vs-np-framing" }),
     chapterRef({ dir: "collatz-framing" }),
     chapterRef({ dir: "q-geometric-langlands" }),
+    chapterRef({ dir: "vol41-transcendence-framing" }),
     chapterRef({ dir: "cross-problem-unification" }),
   ],
 });

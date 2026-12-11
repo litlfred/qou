@@ -8,16 +8,16 @@
   "result": {
     "rows_A_ge_16": 2484,
     "b_pair_MeV": "2.27828018651",
-    "P1_edge_per_A_relative_spread": "0.0683252",
+    "P1_edge_per_A_relative_spread": "0.0663788",
     "P1_pass": false,
-    "P2_w_per_contact_MeV": "0.577486",
-    "P2_R2_contacts": "0.980137",
-    "P2_w_per_nucleon_MeV": "2.64349",
-    "P2_R2_A": "0.978976",
+    "P2_w_per_contact_MeV": "0.5663",
+    "P2_R2_contacts": "0.984946",
+    "P2_w_per_nucleon_MeV": "2.58759",
+    "P2_R2_A": "0.981338",
     "P2_pass": true,
-    "P2_w_over_b_pair": "0.253474",
-    "P3_mV_MeV": "3.98176",
-    "P3_mS_MeV": "7.16434",
+    "P2_w_over_b_pair": "0.248565",
+    "P3_mV_MeV": "3.8574",
+    "P3_mS_MeV": "6.82472",
     "P3_pass": true,
     "bands": {
       "16-40": {
@@ -27,28 +27,28 @@
       },
       "41-100": {
         "n": 598,
-        "mean_R_per_contact_MeV": "0.584967",
-        "mean_R_per_A_MeV": "2.38128"
+        "mean_R_per_contact_MeV": "0.570059",
+        "mean_R_per_A_MeV": "2.31808"
       },
       "101-160": {
         "n": 760,
-        "mean_R_per_contact_MeV": "0.583283",
-        "mean_R_per_A_MeV": "2.58518"
+        "mean_R_per_contact_MeV": "0.573282",
+        "mean_R_per_A_MeV": "2.54389"
       },
       "161-300": {
         "n": 934,
-        "mean_R_per_contact_MeV": "0.580996",
-        "mean_R_per_A_MeV": "2.69565"
+        "mean_R_per_contact_MeV": "0.567112",
+        "mean_R_per_A_MeV": "2.6278"
       }
     },
     "note": "Diagnostic shape measurement against AME2020 (comparison boundary). Not a fit that enters anything."
   },
   "scriptFile": "extensive_term_contact_probe.py",
-  "scriptHash": "db2274a7728a",
-  "scriptCommitSha": "ffb44d037dc54bd9f25290e5391d55a9f735d5f3",
-  "commitSha": "4aed7a5cdb357544dc06212bfe51898127c47d8b",
+  "scriptHash": "c31e2b2e056d",
+  "scriptCommitSha": "4dc868cc3ebed3690945a9b394a53174c7bbde1a",
+  "commitSha": "4dac080a39729ec3128ea9ea21a42f16f8fedfff",
   "engine": "python",
-  "computedAt": "2026-12-04T15:10:49.317753+00:00",
+  "computedAt": "2026-12-05T11:09:37.244998+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",

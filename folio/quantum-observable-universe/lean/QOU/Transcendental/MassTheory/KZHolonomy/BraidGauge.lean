@@ -37,7 +37,7 @@ it is proved for `m ≥ 1` in `ArtinGeneration` (`artin_generation`, `kz_gauge_o
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
-namespace QOU.Mass.KZHolonomy
+namespace KZHolonomy
 
 open Set CategoryTheory QOU.MathlibExt _root_.MathlibExt QOU.MathlibExt.Braid
 
@@ -166,4 +166,4 @@ theorem kz_gauge_of_braid_conj (ρ : Equiv.Perm (Fin (m + 1)) →* A) (κ c : �
   rw [baseGauge_val ρ ρ₂ c₀ (π := 1) rfl]
   simp
 
-end QOU.Mass.KZHolonomy
+end KZHolonomy

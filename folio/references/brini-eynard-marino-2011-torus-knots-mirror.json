@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "brini-eynard-marino-2011-torus-knots-mirror",
+  "type": "article-journal",
+  "title": "Torus knots and mirror symmetry",
+  "author": [
+    {
+      "family": "Brini",
+      "given": "Andrea"
+    },
+    {
+      "family": "Eynard",
+      "given": "Bertrand"
+    },
+    {
+      "family": "Mariño",
+      "given": "Marcos"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "number": "arXiv:1105.2012",
+  "note": "ACCESS: arXiv open page; PDF read (abstract, contents) for this ingest 2026-12-05 from an owner-supplied copy (v1, 10 May 2011), not placed in library/ or redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages, DOI (recalled: Ann. Henri Poincare 13 (2012)). B-model spectral curve for torus knots and links; topological recursion generates colored HOMFLY invariants. Verdict: background (torus knot sigma0^3 is the electron backup word); no QOU gap closed."
+}

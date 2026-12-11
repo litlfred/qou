@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "sambataro-sandulescu2015-four-body",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/1501.04017v1.pdf",
+  "sha256": "10990a95a2f88030b2c6de5b02dd36a6802841016f5371570b967abed3639b8c"
+ },
+ "provenance": {
+  "title": "Four-body correlations in nuclei",
+  "year": 2015
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

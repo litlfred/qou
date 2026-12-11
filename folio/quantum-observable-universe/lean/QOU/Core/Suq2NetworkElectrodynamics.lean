@@ -335,10 +335,10 @@ theorem cross3_lagrange_identity (u v : Fin 3 → R) :
   simp [dot3, cross3]; ring
 
 /-- Fundamental `4 × 4` Jimbo braiding matrix `Ř(q)` on `V₀ ⊗ V₀`, routed through
-`QOU.Core.QStep.stepTwo`. -/
+`QStep.stepTwo`. -/
 def rCheckFund (q qinv : R) : Matrix (Fin 4) (Fin 4) R :=
   !![q, 0, 0, 0;
-     0, QOU.Core.QStep.stepTwo q qinv, 1, 0;
+     0, QStep.stepTwo q qinv, 1, 0;
      0, 1, 0, 0;
      0, 0, 0, q]
 
@@ -346,7 +346,7 @@ def rCheckFund (q qinv : R) : Matrix (Fin 4) (Fin 4) R :=
 def rCheckFundInv (q qinv : R) : Matrix (Fin 4) (Fin 4) R :=
   !![qinv, 0, 0, 0;
      0, 0, 1, 0;
-     0, 1, -QOU.Core.QStep.stepTwo q qinv, 0;
+     0, 1, -QStep.stepTwo q qinv, 0;
      0, 0, 0, qinv]
 
 /-- `Ř(q) Ř⁻¹(q) = 1` whenever `q * q⁻¹ = 1`. -/
@@ -354,7 +354,7 @@ theorem rCheckFund_mul_inv {q qinv : R} (hq : q * qinv = 1) :
     rCheckFund q qinv * rCheckFundInv q qinv = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [rCheckFund, rCheckFundInv, QOU.Core.QStep.stepTwo, Matrix.mul_apply, Fin.sum_univ_four, hq]
+    simp [rCheckFund, rCheckFundInv, QStep.stepTwo, Matrix.mul_apply, Fin.sum_univ_four, hq]
 
 /-- Hecke eigenvalue equation `(Ř - q · 1)(Ř + q⁻¹ · 1) = 0` (`+q` on `V₁`, `-q⁻¹` on `Λ²_q V₀`). -/
 theorem rCheckFund_hecke {q qinv : R} (hq : q * qinv = 1) :
@@ -362,16 +362,16 @@ theorem rCheckFund_hecke {q qinv : R} (hq : q * qinv = 1) :
       (rCheckFund q qinv + qinv • (1 : Matrix (Fin 4) (Fin 4) R)) = 0 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [rCheckFund, QOU.Core.QStep.stepTwo, Matrix.mul_apply, Fin.sum_univ_four] <;>
+    simp [rCheckFund, QStep.stepTwo, Matrix.mul_apply, Fin.sum_univ_four] <;>
     linear_combination -hq
 
 /-- **Clasp skein difference (`Ř - Ř⁻¹ = stepTwo(q, q⁻¹) · 1`):** positive vs. negative crossings
 differ by the canonical two-sided step `h(q) = q - q⁻¹`. -/
 theorem rCheckFund_clasp_diff (q qinv : R) :
     rCheckFund q qinv - rCheckFundInv q qinv =
-      QOU.Core.QStep.stepTwo q qinv • (1 : Matrix (Fin 4) (Fin 4) R) := by
+      QStep.stepTwo q qinv • (1 : Matrix (Fin 4) (Fin 4) R) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [rCheckFund, rCheckFundInv, QOU.Core.QStep.stepTwo]
+  fin_cases i <;> fin_cases j <;> simp [rCheckFund, rCheckFundInv, QStep.stepTwo]
 
 /-- **Hopf–Ampère Linking Law (`[CommRing R]`):**
 Weighting `V₀ ⊗ V₀` by the Cartan `K ⊗ K` diagonal `(q², 1, 1, q⁻²)`, the quantum trace of the
@@ -384,16 +384,16 @@ theorem hopf_ampere_quantum_trace (q qinv : R) :
     let hopfDiff := rCheckFund q qinv * rCheckFund q qinv -
       rCheckFundInv q qinv * rCheckFundInv q qinv
     (∑ a : Fin 4, hopfQuantumWeights q qinv a * hopfDiff a a) =
-      (q + qinv) * (q ^ 2 + qinv ^ 2) * QOU.Core.QStep.stepTwo q qinv := by
+      (q + qinv) * (q ^ 2 + qinv ^ 2) * QStep.stepTwo q qinv := by
   intro hopfDiff
-  simp [hopfDiff, hopfQuantumWeights, rCheckFund, rCheckFundInv, QOU.Core.QStep.stepTwo,
+  simp [hopfDiff, hopfQuantumWeights, rCheckFund, rCheckFundInv, QStep.stepTwo,
     Fin.sum_univ_four]
   ring
 
 /-- Mirror inversion `(q, q⁻¹) ↦ (q⁻¹, q)` reverses the sign of `stepTwo(q, q⁻¹)`. -/
 theorem heckeDiff_mirror_neg (q qinv : R) :
-    QOU.Core.QStep.stepTwo qinv q = -QOU.Core.QStep.stepTwo q qinv := by
-  unfold QOU.Core.QStep.stepTwo
+    QStep.stepTwo qinv q = -QStep.stepTwo q qinv := by
+  unfold QStep.stepTwo
   ring
 
 end SpatialCrossProduct
@@ -445,19 +445,19 @@ def gyratorMat (γ : R) : Matrix (Fin 2) (Fin 2) R :=
 theorem capMat_det (qinv : R) : (capMat qinv).det = qinv := by
   simp [capMat, Matrix.det_fin_two_of]
 
-/-- Cleared `[CommRing R]` decomposition of `E_std` via `QOU.Core.QStep.stepBwd`:
+/-- Cleared `[CommRing R]` decomposition of `E_std` via `QStep.stepBwd`:
 `2 • E_std(q⁻¹) = stepBwd(q⁻¹) • σ_x + G_{1 + q⁻¹}`. -/
 theorem capMat_two_smul_decomp (qinv : R) :
-    (2 : R) • capMat qinv = QOU.Core.QStep.stepBwd qinv • symExchMat + gyratorMat (1 + qinv) := by
+    (2 : R) • capMat qinv = QStep.stepBwd qinv • symExchMat + gyratorMat (1 + qinv) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [capMat, symExchMat, gyratorMat, QOU.Core.QStep.stepBwd] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [capMat, symExchMat, gyratorMat, QStep.stepBwd] <;> ring
 
 /-- Exact `[Field K]` decomposition `E_std(q⁻¹) = (stepBwd(q⁻¹)/2) • σ_x + G_{(1 + q⁻¹)/2}`. -/
 theorem capMat_sym_gyrator_decomp {K : Type*} [Field K] (h2 : (2 : K) ≠ 0) (q : K) :
-    capMat q⁻¹ = (QOU.Core.QStep.stepBwd q⁻¹ / 2) • symExchMat + gyratorMat ((1 + q⁻¹) / 2) := by
+    capMat q⁻¹ = (QStep.stepBwd q⁻¹ / 2) • symExchMat + gyratorMat ((1 + q⁻¹) / 2) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [capMat, symExchMat, gyratorMat, QOU.Core.QStep.stepBwd] <;> field_simp [h2] <;> ring
+    simp [capMat, symExchMat, gyratorMat, QStep.stepBwd] <;> field_simp [h2] <;> ring
 
 /-- Gyrator constitutive equations with Faraday–Lenz opposing sign:
 `v₀ = +γ i₁` and `v₁ = -γ i₀`. -/
@@ -665,6 +665,90 @@ theorem skein_cycle_weight_super_additive {q : K} (hq0 : 0 < q) (hq1 : q ≠ 1) 
   refine ⟨cycleRank_K2, cycleRank_K3, cycleRank_K4, h2q, ?_, ?_⟩
   · simpa [cycleRank_K4] using hsup
   · simpa [cycleRank_K4] using h8
+
+/-! ## The full statement, item by item
+
+`suq2_network_electrodynamics_package` above is a summary: it fixes `q > 1` and keeps one clause
+per item. The theorem below states every clause of
+`prop:suq2-kirchhoff-gyrator-right-hand-rule` in the generality the proposition asserts: the
+algebraic clauses over every commutative ring `R`, the sign clauses over every ordered field `K` (the section variable)
+with `q > 0` (and `q > 1` only for the right-hand rule). Each conjunct is one of the theorems of
+§§1–4. -/
+
+/-- **`prop:suq2-kirchhoff-gyrator-right-hand-rule`, all four items.** -/
+theorem suq2_network_electrodynamics_full
+    (R : Type*) [CommRing R] :
+    -- Item 1: Tellegen, orthogonality, boundary KCL, Clebsch–Gordan selection
+    (∀ {V E : Type*} [Fintype V] [DecidableEq V] [Fintype E]
+        (G : DirectedOpenGraph V E) (φ : V → R) (J : E → R),
+        (∑ e : E, J e * edgeVoltage G φ e) = - ∑ v : V, φ v * nodalNetCurrent G J v ∧
+        ((∀ v : V, nodalNetCurrent G J v = 0) → (∑ e : E, J e * edgeVoltage G φ e) = 0) ∧
+        (CartanWeightConserving G J →
+          (∑ v ∈ univ.filter (fun v => G.isInternal v = false), nodalNetCurrent G J v) = 0)) ∧
+    (∀ j1 j2 j3 : ℕ, (∃ k ≤ min j1 j2, j3 + 2 * k = j1 + j2) ↔
+        (j1 ≤ j2 + j3 ∧ j2 ≤ j1 + j3 ∧ j3 ≤ j1 + j2 ∧ (j1 + j2 + j3) % 2 = 0)) ∧
+    -- Item 2: sl₂(R) ≅ R³, the bracket, so(3), the Jimbo braiding, Hopf–Ampère, chirality
+    Nonempty (sl2Submodule R ≃ₗ[R] (Fin 3 → R)) ∧
+    (∀ X Y Z : Matrix (Fin 2) (Fin 2) R,
+        (sl2Bracket X Y).trace = 0 ∧ (X * sl2Bracket X Y).trace = 0 ∧
+        (Y * sl2Bracket X Y).trace = 0 ∧
+        sl2Bracket X (sl2Bracket Y Z) + sl2Bracket Y (sl2Bracket Z X) +
+          sl2Bracket Z (sl2Bracket X Y) = 0 ∧
+        (X.trace = 0 → Y.trace = 0 → sl2Bracket X Y * sl2Bracket X Y =
+          (((X * Y).trace) ^ 2 - (X * X).trace * (Y * Y).trace) •
+            (1 : Matrix (Fin 2) (Fin 2) R))) ∧
+    (∀ u v : Fin 3 → R,
+        hat3 u * hat3 v - hat3 v * hat3 u = hat3 (cross3 u v) ∧
+        dot3 u (cross3 u v) = 0 ∧ dot3 v (cross3 u v) = 0 ∧
+        dot3 (cross3 u v) (cross3 u v) + (dot3 u v) ^ 2 = dot3 u u * dot3 v v) ∧
+    (∀ q qinv : R, q * qinv = 1 →
+        rCheckFund q qinv * rCheckFundInv q qinv = 1 ∧
+        (rCheckFund q qinv - q • (1 : Matrix (Fin 4) (Fin 4) R)) *
+          (rCheckFund q qinv + qinv • (1 : Matrix (Fin 4) (Fin 4) R)) = 0 ∧
+        rCheckFund q qinv - rCheckFundInv q qinv =
+          QStep.stepTwo q qinv • (1 : Matrix (Fin 4) (Fin 4) R) ∧
+        (∑ a : Fin 4, hopfQuantumWeights q qinv a *
+          (rCheckFund q qinv * rCheckFund q qinv -
+            rCheckFundInv q qinv * rCheckFundInv q qinv) a a) =
+          (q + qinv) * (q ^ 2 + qinv ^ 2) * QStep.stepTwo q qinv ∧
+        QStep.stepTwo qinv q = -QStep.stepTwo q qinv) ∧
+    (∀ q : K, 1 < q → 0 < q - q⁻¹) ∧
+    -- Item 3: the cap pairing, the lossless gyrator, the capacitive load
+    (∀ qinv : R, (2 : R) • capMat qinv = QStep.stepBwd qinv • symExchMat + gyratorMat (1 + qinv)) ∧
+    (∀ q : K, capMat q⁻¹ = (QStep.stepBwd q⁻¹ / 2) • symExchMat + gyratorMat ((1 + q⁻¹) / 2)) ∧
+    (∀ (γ : R) (i : Fin 2 → R), i 0 * (gyratorMat γ *ᵥ i) 0 + i 1 * (gyratorMat γ *ᵥ i) 1 = 0) ∧
+    (∀ γ s C i0 i1 v0 v1 : R, v0 = γ * i1 → v1 = -γ * i0 → i1 = -s * C * v1 →
+        v0 = (γ ^ 2 * C) * s * i0) ∧
+    (∀ α s C i0 i1 v0 v1 : R, v0 = α * i1 → v1 = α * i0 → i1 = -s * C * v1 →
+        v0 = -(α ^ 2 * C) * s * i0) ∧
+    (∀ q C C1 C2 : K, 0 < q → 0 < C → 0 < C1 → 0 < C2 →
+        0 < emergentInductance q C ∧ 0 < (gyratorModulus q ^ 2 * C1 * C2)⁻¹) ∧
+    -- Item 4: cycle rank and Temperley–Lieb loop amplification
+    (∀ A : ℕ, completeGraphCycleRank (A + 1) = A * (A - 1) / 2) ∧
+    (∀ (δ : R) (β1 : ℕ), tlSignedLoopWeight δ (β1 + 1) = (-δ) * tlSignedLoopWeight δ β1) ∧
+    (∀ q : K, 0 < q → q ≠ 1 →
+        2 < q + q⁻¹ ∧ (∀ β1 : ℕ, 1 + (β1 : K) * ((q + q⁻¹) - 1) ≤ (q + q⁻¹) ^ β1) ∧
+        1 + 3 * ((q + q⁻¹) - 1) < (q + q⁻¹) ^ completeGraphCycleRank 4 ∧
+        8 < (q + q⁻¹) ^ completeGraphCycleRank 4) := by
+  refine ⟨fun G φ J => ⟨tellegen_power_balance G φ J, fun h => tellegen_orthogonality G φ h,
+      fun hJ => boundary_kcl_of_intertwiner hJ⟩,
+    clebsch_gordan_triangle_iff, ⟨sl2EquivVec3 R⟩,
+    fun X Y Z => ⟨sl2Bracket_trace_zero X Y, trace_mul_sl2Bracket_self_left X Y,
+      trace_mul_sl2Bracket_self_right X Y, sl2Bracket_jacobi X Y Z,
+      fun hX hY => sl2Bracket_sq_eq_trace_det hX hY⟩,
+    fun u v => ⟨hat3_commutator_eq_cross3 u v, dot3_cross3_self_left u v,
+      dot3_cross3_self_right u v, cross3_lagrange_identity u v⟩,
+    fun q qinv h => ⟨rCheckFund_mul_inv h, rCheckFund_hecke h, rCheckFund_clasp_diff q qinv,
+      hopf_ampere_quantum_trace q qinv, heckeDiff_mirror_neg q qinv⟩,
+    fun q hq => right_hand_clasp_pos hq,
+    capMat_two_smul_decomp, fun q => capMat_sym_gyrator_decomp two_ne_zero q,
+    gyrator_power_zero, gyrator_capacitive_load_is_inductor,
+    symmetric_capacitive_load_is_negative,
+    fun q C C1 C2 hq hC hC1 hC2 => ⟨emergent_inductance_pos hq hC,
+      lc_gyrator_eigenfreq_pos hq hC1 hC2⟩,
+    cycleRank_complete, tlSignedLoopWeight_succ, fun q hq0 hq1 => ?_⟩
+  obtain ⟨-, -, -, h2, h3, h8⟩ := skein_cycle_weight_super_additive hq0 hq1
+  exact ⟨h2, tlLoopWeight_bernoulli_lower (le_of_lt (lt_trans one_lt_two h2)), h3, h8⟩
 
 end OrderedLoop
 

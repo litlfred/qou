@@ -6,6 +6,8 @@ import QOU.Transcendental.MassTheory.MTower.ContactSpectralFunctionalReal
 # Archimedean `Real.log` Caps for `FaceTerms` (`ℝ`)
 
 Archimedean boundary half (§7c / `qou-dk7p`) of `QOU/MassTheory/MTower/FaceTerms.lean`.
+
+Archimedean step: T2 `hodge_faces_caps`
 -/
 
 set_option linter.unusedSectionVars false

@@ -30,6 +30,8 @@ on `φ'`, not a summation formula.
 
 This file proves the exact telescope, sorry-free.  It is genuinely exact —
 no asymptotics, no hypothesis on `n`, valid for every grid spacing `h > 0`.
+
+Archimedean step: T2 log_cell_telescope (the singular part ∫ log over cells).
 -/
 
 /-

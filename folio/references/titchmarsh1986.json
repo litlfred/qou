@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "titchmarsh1986",
+  "type": "book",
+  "title": "The Theory of the Riemann Zeta-Function",
+  "author": [
+    {
+      "family": "Titchmarsh",
+      "given": "Edward Charles"
+    }
+  ],
+  "publisher": "Oxford University Press",
+  "edition": "2nd, revised by D. R. Heath-Brown",
+  "issued": {
+    "date-parts": [
+      [
+        1986
+      ]
+    ]
+  },
+  "note": "Section 14.25: the Mertens-function criterion for RH."
+}

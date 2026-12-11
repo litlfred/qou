@@ -38,11 +38,11 @@ It does not apply the Lebesgue number lemma or name the genus-4 surface; that is
 -- Ref: [leitner2026] lifting-and-descent, route R3, surface step S3/S4
 -/
 open CategoryTheory TopologicalSpace
-open QOU.CentralExtension.CechGerbe
+open CentralExtension.CechGerbe
 
 set_option linter.unusedSectionVars false
 
-namespace QOU.CentralExtension.Cech.PL
+namespace CentralExtension.Cech.PL
 
 /-! ### Compactness of a realisation -/
 
@@ -160,14 +160,12 @@ noncomputable def subdiv {a b : S.T.V} (hab : a ≠ b) : GTri Ω where
 def Bounded (M : ℝ) : Prop :=
   ∀ f ∈ S.T.F, ∀ x ∈ f, ∀ y ∈ f, e2 (S.P x - S.P y) ≤ M
 
-open Classical in
 /-- Ordered edges longer than `c`. -/
 noncomputable def longs (c : ℝ) : Finset (S.T.V × S.T.V) :=
   Finset.univ.filter fun xy => (∃ f ∈ S.T.F, xy.1 ∈ f ∧ xy.2 ∈ f) ∧ c < e2 (S.P xy.1 - S.P xy.2)
 
 theorem mem_longs {c : ℝ} {x y : S.T.V} :
     (x, y) ∈ S.longs c ↔ (∃ f ∈ S.T.F, x ∈ f ∧ y ∈ f) ∧ c < e2 (S.P x - S.P y) := by
-  classical
   simp [longs]
 
 theorem subdiv_P_some {a b : S.T.V} (hab : a ≠ b) (w : S.T.V) :
@@ -190,7 +188,6 @@ theorem bounded_subdiv {M : ℝ} (hB : S.Bounded M) {a b : S.T.V} (hab : a ≠ b
     (hl : (a, b) ∈ S.longs (9 * M / 10)) :
     (S.subdiv hab).Bounded M ∧
       ((S.subdiv hab).longs (9 * M / 10)).card < (S.longs (9 * M / 10)).card := by
-  classical
   obtain ⟨⟨f₀, hf₀, ha₀, hb₀⟩, hl'⟩ := (S.mem_longs).1 hl
   -- pairs of the new complex
   have key : ∀ g ∈ (S.subdiv hab).T.F, ∀ x ∈ g, ∀ y ∈ g,
@@ -342,4 +339,4 @@ theorem dist_lt_of_mem_fam {r δ : ℝ} (hr : 0 ≤ r) (hB : S.Bounded (r ^ 2)) 
 
 end GTri
 
-end QOU.CentralExtension.Cech.PL
+end CentralExtension.Cech.PL

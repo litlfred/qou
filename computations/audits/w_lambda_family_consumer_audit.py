@@ -425,14 +425,21 @@ def main() -> int:
         "per_n": ratio_spread,
     })
 
+    _subset = len(buckets["PLANCHEREL"]) + len(buckets["BOTH"])
+    b.add_data("blast_radius_counts", {
+        "files_the_qou_oots_choice_can_move": _subset,
+        "raw_grep_count_quoted_as_blast_radius": int(total),
+        "note": "These are EXPECTED TO DIFFER; both numbers are recorded side "
+                "by side. Previously recorded as an assertion with expected=total "
+                "and no tolerance, which could only ever read as a failure.",
+    })
     b.add_assertion(
         "planchereL_subset_is_smaller_than_the_raw_grep",
-        computed=str(len(buckets["PLANCHEREL"]) + len(buckets["BOTH"])),
-        expected=str(total), tolerance=None,
-        source="Files the qou-oots choice can move, vs the raw grep count that "
-               "was quoted as the blast radius. These are EXPECTED TO DIFFER -- "
-               "the assertion records both numbers side by side rather than "
-               "testing equality; read the values, not the pass/fail.",
+        computed=int(_subset < int(total)),
+        expected=1, tolerance=0,
+        source="The Plancherel-sensitive subset (%d files) is strictly smaller "
+               "than the raw grep count quoted as the blast radius (%d)."
+               % (_subset, int(total)),
     )
     b.save()
 

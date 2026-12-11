@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-03T19:21:18.513020+00:00",
-  "commitSha": "d9f40a348befd690a160d6c4d1808023f4a0e521",
+  "computedAt": "2026-12-04T09:17:46.495573+00:00",
+  "commitSha": "58e58aa3d19062b5e0344eb667274c3996b4ca38",
   "assertions": [
     {
       "name": "provenance_pairing_beats_stem_pairing",
@@ -48,11 +48,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14380,
+  "durationMs": 12838,
   "computation": "muon-anchor-reader-invisible-staleness",
   "scriptFile": "muon_anchor_reader_invisible_staleness_audit.py",
   "scriptHash": "57efcfb37f7d",
-  "scriptCommitSha": "24a2a1b2c9e0791f60dd36575164330b9c0a626e",
+  "scriptCommitSha": "970d06ba89cc8ef6b62881f2e71f1684b241c3b4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -62,8 +62,13 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "cvxpy": "absent"
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "ec613d8db16cfd3d"
   },
   "invocation": {
     "argv": [

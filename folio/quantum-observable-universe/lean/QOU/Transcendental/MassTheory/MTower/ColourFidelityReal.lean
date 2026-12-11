@@ -1,6 +1,4 @@
-import QOU.MassTheory.MTower.ColourFidelity
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal.VermaWeightsHasSum
 
 /-!
 # The mass tower in the colour–fidelity chart — Archimedean Evaluation Layer (`ℝ`)
@@ -13,24 +11,15 @@ Carries `slotF`, `towerMass`, `towerMassSubtracted`, `colourWeight_hasSum`,
 `towerMass_nonneg`, `towerMass_le`, `slotF_summable`, `slotF_mono`, `towerMassD`,
 `towerMassD_vacuum`, `towerMassD_bounds`, `towerMassS`, `towerMassS_eq_neg_D`,
 `towerMassS_vacuum`, `towerMassS_bounds`. No `sorry`, no axiom.
+
+The earlier steps of this file are a chain of modules under `ColourFidelityReal/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 towerMassS_bounds
 -/
 
 set_option autoImplicit false
-
 namespace QOU.MTower.ColourFidelity
-
-/-- Over `ℝ` the ring colour weight at `qi = q⁻¹` is the quotient
-`((q^{k+1} − q^{−(k+1)})/(q − q⁻¹))/(q + q⁻¹)^k`. -/
-theorem colourWeight_eq_div (q : ℝ) (k : ℕ) :
-    colourWeight q q⁻¹ k = ((q ^ (k + 1) - q⁻¹ ^ (k + 1)) / (q - q⁻¹)) / (q + q⁻¹) ^ k := by
-  simp only [colourWeight, Ring.inverse_eq_inv', div_eq_mul_inv]
-
-theorem colourWeight_pos_real {q : ℝ} (hq : 1 < q) (k : ℕ) : 0 < colourWeight q q⁻¹ k := by
-  have hq0 : 0 < q := by linarith
-  have hqi : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-  have hqi0 : 0 < q⁻¹ := inv_pos.mpr hq0
-  exact colourWeight_pos (mul_inv_cancel₀ hq0.ne') hq
-    (isUnit_iff_ne_zero.mpr (by linarith)) (isUnit_iff_ne_zero.mpr (by linarith)) k
 
 /-- The slot functional `f(x) = h Σ_m ln(1 + x q^{−(2m+1)}) = −Li₂^q(−x)`. -/
 noncomputable def slotF (q x : ℝ) : ℝ :=
@@ -43,46 +32,6 @@ noncomputable def towerMass (q : ℝ) (x : ℕ → ℝ) : ℝ :=
 /-- The vacuum-subtracted variant `M − f(1) Σ_k w_k = Σ_k w_k (f(x_k) − f(1))`. -/
 noncomputable def towerMassSubtracted (q : ℝ) (x : ℕ → ℝ) : ℝ :=
   towerMass q x - slotF q 1 * (q + q⁻¹) ^ 2
-
-theorem colourWeight_hasSum {q : ℝ} (hq : 1 < q) :
-    HasSum (colourWeight q q⁻¹) ((q + q⁻¹) ^ 2) := by
-  rw [show colourWeight q q⁻¹ = fun k => ((q ^ (k + 1) - q⁻¹ ^ (k + 1)) / (q - q⁻¹)) /
-    (q + q⁻¹) ^ k from funext (colourWeight_eq_div q)]
-  have hq0 : 0 < q := by linarith
-  have hqi : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-  have hqi0 : 0 < q⁻¹ := inv_pos.mpr hq0
-  have hb : 0 < q + q⁻¹ := by linarith
-  have hh : q - q⁻¹ ≠ 0 := by linarith
-  set b := q + q⁻¹ with hbdef
-  have r1lt : q / b < 1 := by rw [div_lt_one hb]; linarith
-  have r2lt : q⁻¹ / b < 1 := by rw [div_lt_one hb]; linarith
-  have g1 := (hasSum_geometric_of_lt_one (by positivity) r1lt).mul_left (q / (q - q⁻¹))
-  have g2 := (hasSum_geometric_of_lt_one (by positivity) r2lt).mul_left (q⁻¹ / (q - q⁻¹))
-  have hs := g1.sub g2
-  convert hs using 1
-  · funext k
-    rw [div_pow, div_pow, pow_succ, pow_succ]
-    field_simp
-  · have e1 : 1 - q / b ≠ 0 := by linarith
-    have e2 : 1 - q⁻¹ / b ≠ 0 := by linarith
-    have e3 : q ^ 2 - 1 ≠ 0 := by nlinarith
-    have e4 : -1 + q ^ 2 ≠ 0 := by nlinarith
-    rw [hbdef] at e1 e2 ⊢
-    field_simp
-    ring
-
-theorem verma_weights_hasSum {q : ℝ} (hq : 1 < q) :
-    HasSum (fun m : ℕ => (q ^ (2 * m + 1))⁻¹) (1 / (q - q⁻¹)) := by
-  have hq0 : 0 < q := by linarith
-  have hr0 : 0 ≤ (q ^ 2)⁻¹ := by positivity
-  have hr1 : (q ^ 2)⁻¹ < 1 := inv_lt_one_of_one_lt₀ (one_lt_pow₀ hq (by norm_num))
-  have hg := (hasSum_geometric_of_lt_one hr0 hr1).mul_left q⁻¹
-  have hfun : (fun m : ℕ => q⁻¹ * ((q ^ 2)⁻¹) ^ m) = fun m : ℕ => (q ^ (2 * m + 1))⁻¹ := by
-    funext m; rw [inv_pow, ← pow_mul, pow_succ, mul_inv, mul_comm]
-  rw [hfun] at hg
-  convert hg using 1
-  have hq2 : q ^ 2 - 1 ≠ 0 := by nlinarith
-  field_simp
 
 theorem slotF_nonneg {q : ℝ} (hq : 1 < q) {x : ℝ} (hx : 0 ≤ x) : 0 ≤ slotF q x := by
   have hq0 : 0 < q := by linarith

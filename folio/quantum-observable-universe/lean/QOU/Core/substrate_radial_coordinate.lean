@@ -28,7 +28,7 @@ Reeb-flow generator against an abstract `SubstrateRadialContext`.
 namespace QOU
 
 /-- The quantum Planck constant `ℏ_q = 1 − q⁻¹`. -/
-noncomputable def quantumPlanck (q : ℝ) : ℝ := QOU.Core.QStep.stepBwd q⁻¹
+noncomputable def quantumPlanck (q : ℝ) : ℝ := QStep.stepBwd q⁻¹
 
 /-- Abstract context for the Reeb-rotation eigenvalue equation. -/
 class SubstrateRadialContext where

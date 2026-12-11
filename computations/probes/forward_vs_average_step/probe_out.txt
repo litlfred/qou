@@ -1,0 +1,33 @@
+q0 1.10997858275138 lambda 0.10434072 o 0.10396371 F_req 0.82494537
+exact: (1+o)/(1-o)-q^2 = 0.0  trapezoid x=o is exact bilinear transform
+
+Anchoring with Q' = Q (1+o)^-2 (Delta' = 1.289136528 ):
+  forward (m_p pinned)                 m_p     -0.00 ppm  m_n     -4.46 ppm  M_N 938.9166577
+  midpoint (M_N held)                  m_p    +90.70 ppm  m_n    +86.11 ppm  M_N 939.001761
+  midpoint (M_N' = m_p+Delta'/2 held)  m_p     -0.00 ppm  m_n     -4.46 ppm  M_N 938.9166577
+  backward (m_n scored held)           m_p   +181.40 ppm  m_n   +176.69 ppm  M_N 939.0868643
+  scored (F=1) m_p/m_n offsets: -0.00 +176.69 ppm
+
+F_req 0.82494537 ; analogues (percent from F_req):
+  fwd Euler 1/(1+2*sinh)                 0.82708861   +0.260 %
+  fwd Euler 1/(1+2*2 sinh(lambda/2))     0.82728306   +0.283 %
+  fwd Euler 1/(1+2*lambda)               0.82734786   +0.291 %
+  fwd Euler 1/(1+2*o)                    0.82786431   +0.354 %
+  fwd Euler (1+o)^-2                     0.82052233   -0.536 %
+  fwd Euler (1+lambda)^-2                0.81996219   -0.604 %
+  fwd Euler (1+2 sinh(lambda/2))^-2       0.8198919   -0.613 %
+  fwd Euler (1+sinh)^-2                  0.81968097   -0.638 %
+  exp(-2 o)                              0.81226599   -1.537 %
+  trapezoid ((1-o/2)/(1+o/2))^2          0.81211363   -1.555 %
+  exp(-2 lambda)                         0.81165375   -1.611 %
+  exp(-2 2 sinh(lambda/2))               0.81157691   -1.621 %
+  trapezoid ((1-lambda/2)/(1+lambda/2))^2   0.81149985   -1.630 %
+  trapezoid ((1-2 sinh(lambda/2)/2)/(1+2 sinh(lambda/2)/2))^2   0.81142281   -1.639 %
+  exp(-2 sinh)                           0.81134631   -1.648 %
+  trapezoid ((1-sinh/2)/(1+sinh/2))^2    0.81119162   -1.667 %
+  bwd Euler (1-o)^2                      0.80288103   -2.675 %
+  bwd Euler (1-lambda)^2                 0.80220555   -2.757 %
+  bwd Euler (1-2 sinh(lambda/2))^2       0.80212075   -2.767 %
+  bwd Euler (1-sinh)^2                   0.80186625   -2.798 %
+
+analogues within 1 %: 8 of 20; decoy rate (random x in [0.02,0.4], k in 1..3, 3 forms): 0.037 per candidate, expected 0.75 hits

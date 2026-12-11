@@ -1,6 +1,7 @@
 import MathlibExt.AlgebraTowerColimit
 import BraidKnotOctonion.JimboKernelGeneric
 import HeckeTemperleyLieb.OcneanuTrace
+import HeckeTemperleyLieb.SeparatedLevelRelations
 
 /-!
 # The Jimbo image tower and its convention-D Markov trace
@@ -84,7 +85,7 @@ theorem step_jr (n : ℕ) (y : Hecke K q q⁻¹ n) :
     rw [jimbo_heckeIncl])
 
 /-- The colimit of the image tower. -/
-noncomputable abbrev A : Type _ := Lim (GT q hq) (step q hq)
+abbrev A : Type _ := Lim (GT q hq) (step q hq)
 
 /-- Level `n` of the Hecke tower, through `ρ_n`, into the colimit. -/
 noncomputable def ψ (n : ℕ) : Hecke K q q⁻¹ n →ₐ[K] A q hq :=
@@ -250,6 +251,64 @@ theorem ψ_σ (j m : ℕ) (hjm : j < m) :
           heckeIncl K q q⁻¹ k (Hecke.σ K q q⁻¹ k ⟨j, hk⟩) := by
         rw [heckeIncl_σ]; rfl
       rw [hσ, ψ_incl, ih]
+
+/-! ### The generators satisfy the Hecke relations -/
+
+theorem gA_quad (i : ℕ) : gA q hq i * gA q hq i = (q - q⁻¹) • gA q hq i + 1 := by
+  rw [gA, ← map_mul, Hecke.σ_quadratic_qou (K := K) (q := q) (qi := q⁻¹) (n := i + 1)
+    (mul_inv_cancel₀ hq), map_add, map_smul, map_one]
+
+theorem gA_braid (i : ℕ) :
+    gA q hq i * gA q hq (i + 1) * gA q hq i = gA q hq (i + 1) * gA q hq i * gA q hq (i + 1) := by
+  rw [← ψ_σ q hq i (i + 2) (by omega), ← ψ_σ q hq (i + 1) (i + 2) (by omega), ← map_mul,
+    ← map_mul, ← map_mul, ← map_mul]
+  exact congrArg _ (Hecke.σ_braid K q q⁻¹ (i + 2) ⟨i, by omega⟩ (by simp))
+
+theorem gA_far_comm (i j : ℕ) (hij : i + 2 ≤ j) :
+    gA q hq i * gA q hq j = gA q hq j * gA q hq i := by
+  rw [← ψ_σ q hq i (j + 1) (by omega), ← ψ_σ q hq j (j + 1) (by omega), ← map_mul, ← map_mul]
+  exact congrArg _ (Hecke.σ_commute K q q⁻¹ (j + 1) ⟨j, by omega⟩ ⟨i, by omega⟩ (by simpa using hij)).symm
+
+/-- **The Jimbo image tower satisfies `HeckeMonodromy`** for every shadow over `q ↦ 1`. Purely
+algebraic: the generators are images of Hecke generators. -/
+theorem tower_heckeMonodromy (hq21 : q ^ 2 + 1 ≠ 0) {B : Type*} [Ring B] (ε : A q hq →+* B)
+    (hε : ε (algebraMap K (A q hq) q) = 1) :
+    QOU.Mass.HeckeMonodromy (tower q hq hq21) (Units.mk0 q hq) ε where
+  quad i := by
+    simp only [Units.val_inv_eq_inv_val, Units.val_mk0]
+    exact gA_quad q hq i
+  braid i := gA_braid q hq i
+  far_comm i j hij := gA_far_comm q hq i j hij
+  shadow_at_one := hε
+
+/-! ### Conjugated level maps -/
+
+open QOU.MathlibExt.SeparatedLevel QOU.SchurWeyl.TraceQuotGeneric in
+/-- Level `m` of the tower, read back in `End((K²)^{⊗(m+1)})` and conjugated by `W m`. -/
+noncomputable def φW [CharZero K] (hq2 : GenericParameter.NotRootOfUnity q)
+    (W : ∀ m : ℕ, (MatT (K := K) m)ˣ) (m : ℕ) :
+    (tower q hq (hq21_of_notRootOfUnity hq2)).H m →+* MatT (K := K) m :=
+  (conjHom (W m)).comp ((ι q hq m).toRingHom.comp (levelEquiv q hq hq2 m).symm.toAlgHom.toRingHom)
+
+open QOU.MathlibExt.SeparatedLevel in
+theorem φW_ψ [CharZero K] (hq2 : GenericParameter.NotRootOfUnity q)
+    (W : ∀ m : ℕ, (MatT (K := K) m)ˣ) (m : ℕ) (y : Hecke K q q⁻¹ m) (h) :
+    φW q hq hq2 W m ⟨ψ q hq m y, h⟩ = conjHom (W m) (jimbo q hq m y) := by
+  change conjHom _ (ι q hq m ((levelEquiv q hq hq2 m).symm ⟨_, h⟩)) = _
+  rw [levelEquiv_symm_ψ]
+  rfl
+
+open QOU.MathlibExt.SeparatedLevel in
+theorem φW_algebraMap [CharZero K] (hq2 : GenericParameter.NotRootOfUnity q)
+    (W : ∀ m : ℕ, (MatT (K := K) m)ˣ) (m : ℕ) (r : K) :
+    φW q hq hq2 W m (algebraMap K _ r) = algebraMap K (MatT (K := K) m) r := by
+  change conjHom _ (ι q hq m ((levelEquiv q hq hq2 m).symm (algebraMap K _ r))) = _
+  rw [AlgEquiv.commutes, AlgHom.commutes, conjHom_algebraMap]
+
+open QOU.MathlibExt.SeparatedLevel in
+theorem φW_injective [CharZero K] (hq2 : GenericParameter.NotRootOfUnity q)
+    (W : ∀ m : ℕ, (MatT (K := K) m)ˣ) (m : ℕ) : Function.Injective (φW q hq hq2 W m) :=
+  (conjHom_injective _).comp (Subtype.val_injective.comp (levelEquiv q hq hq2 m).symm.injective)
 
 end Tower
 

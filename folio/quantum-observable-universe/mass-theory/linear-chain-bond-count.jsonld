@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-jet-filtration-binding-extensive"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-linear-chain-bond-count"
+  ],
   "tags": [
     "binding",
     "jet-filtration",

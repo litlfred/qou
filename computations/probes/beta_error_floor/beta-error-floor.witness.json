@@ -1,0 +1,130 @@
+{
+ "engine": "python",
+ "computation": "beta-error-floor",
+ "scriptFile": "beta_error_floor_probe.py",
+ "scriptHash": "abc8d8d22ac7",
+ "computedAt": "2026-12-06T15:12:32.985740+00:00",
+ "q0Anchor": "proton",
+ "description": "Irreducible error floor of beta-minus Q from AME2020 uncertainties and CODATA 2022 calibration inputs; model error uses AME Q_n so only binding enters. Measured values are scoring inputs only.",
+ "assertions": [
+  {
+   "name": "E1_F1_med_below_1pct_A_lt_151",
+   "passed": true
+  },
+  {
+   "name": "E2_F2_much_smaller_than_F1",
+   "passed": true
+  },
+  {
+   "name": "E4_irreducible_share_lt_1e-3",
+   "passed": true
+  }
+ ],
+ "allPassed": true,
+ "data": {
+  "S_q0_assumed": 10,
+  "eps_me": "3.131e-10",
+  "eps_q0": "8.3e-13",
+  "bands": {
+   "A=1 free n": {
+    "Q_keV": "782.347",
+    "F1": "5.1128208e-7",
+    "amp_Qn": "1",
+    "F2_me": "3.131e-10",
+    "F2_q0": "8.3e-12"
+   },
+   "2-16": {
+    "N": 31,
+    "amp_B_over_Q_med": "3.7628871",
+    "amp_Qn_over_Q_med": "0.04888406",
+    "amp_B_over_Q_p16": "1.8981776",
+    "amp_B_over_Q_p84": "10.983566",
+    "F1_med": "0.00059831674",
+    "F1_p16": "1.957839e-5",
+    "F1_p84": "0.0047651722",
+    "F1_below_1pct": "0.96774194",
+    "F1_below_0p1pct": "0.58064516",
+    "F2_q0_med": "3.1231963e-11",
+    "F2_me": "3.131e-10",
+    "F3_e_binding_med": "1.3718944e-5",
+    "req_binding_for_1pct_med": "0.0026575339",
+    "req_binding_for_1pct_p16": "0.00091066181",
+    "N_model": 27,
+    "model_err_med": "0.70815012",
+    "irreducible_share_sq": "7.1385769e-7"
+   },
+   "17-56": {
+    "N": 175,
+    "amp_B_over_Q_med": "34.604269",
+    "amp_Qn_over_Q_med": "0.090144159",
+    "amp_B_over_Q_p16": "13.646858",
+    "amp_B_over_Q_p84": "112.12841",
+    "F1_med": "0.0017434089",
+    "F1_p16": "0.00017471594",
+    "F1_p84": "0.01121863",
+    "F1_below_1pct": "0.82285714",
+    "F1_below_0p1pct": "0.41142857",
+    "F2_q0_med": "2.8721543e-10",
+    "F2_me": "3.131e-10",
+    "F3_e_binding_med": "0.00016980125",
+    "req_binding_for_1pct_med": "0.00028898169",
+    "req_binding_for_1pct_p16": "8.9187936e-5",
+    "N_model": 175,
+    "model_err_med": "0.76608884",
+    "irreducible_share_sq": "5.1789322e-6"
+   },
+   "57-150": {
+    "N": 514,
+    "amp_B_over_Q_med": "178.45111",
+    "amp_Qn_over_Q_med": "0.15049568",
+    "amp_B_over_Q_p16": "84.012553",
+    "amp_B_over_Q_p84": "573.09454",
+    "F1_med": "0.001567361",
+    "F1_p16": "0.0004828099",
+    "F1_p84": "0.0067631859",
+    "F1_below_1pct": "0.89494163",
+    "F1_below_0p1pct": "0.3463035",
+    "F2_q0_med": "1.4811442e-9",
+    "F2_me": "3.131e-10",
+    "F3_e_binding_med": "0.001229536",
+    "req_binding_for_1pct_med": "5.6038634e-5",
+    "req_binding_for_1pct_p16": "1.7449155e-5",
+    "N_model": 514,
+    "model_err_med": "1.1021144",
+    "irreducible_share_sq": "2.0224825e-6"
+   },
+   ">=151": {
+    "N": 293,
+    "amp_B_over_Q_med": "810.04033",
+    "amp_Qn_over_Q_med": "0.40004741",
+    "amp_B_over_Q_p16": "354.23219",
+    "amp_B_over_Q_p84": "2754.7611",
+    "F1_med": "0.0040135317",
+    "F1_p16": "0.00087625572",
+    "F1_p84": "0.016509481",
+    "F1_below_1pct": "0.7337884",
+    "F1_below_0p1pct": "0.18088737",
+    "F2_q0_med": "6.7233347e-9",
+    "F2_me": "3.131e-10",
+    "F3_e_binding_med": "0.0073542213",
+    "req_binding_for_1pct_med": "1.2345064e-5",
+    "req_binding_for_1pct_p16": "3.6301981e-6",
+    "N_model": 293,
+    "model_err_med": "3.0105557",
+    "irreducible_share_sq": "1.7772972e-6"
+   }
+  },
+  "all": {
+   "N": 1013,
+   "F1_med": "0.002087344",
+   "F1_below_1pct": "0.83810464",
+   "model_err_med": "1.2141037",
+   "N_model": 1009
+  },
+  "checks": {
+   "E1_F1_med_below_1pct_A_lt_151": true,
+   "E2_F2_much_smaller_than_F1": true,
+   "E4_irreducible_share_lt_1e-3": true
+  }
+ }
+}

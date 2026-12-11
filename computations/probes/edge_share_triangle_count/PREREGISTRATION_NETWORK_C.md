@@ -1,0 +1,6 @@
+# Preregistration C: response-matrix (Coulomb lattice) readout, scope (a)
+Written and committed before any response quantity was computed. Same arithmetic and rules.
+Literature: Watson 1939 / Joyce 1998 / Cserti 2000 FCC lattice Green function (as used in PRs 12006, 12016: fcc_lattice_green_exact.WatsonFccExactEvaluator, I_fcc). Kron reduction (Schur complement) of a grounded network; for a response matrix M, the reduced Laplacian is K = M^-1 and the effective resistance between nodes i, j is R_ij = M_ii + M_jj - 2 M_ij.
+Readout: for the A sites of the complex (build_fcc_shell_ordering(430, layers=False)[:A], verified to reproduce edge_caps exactly), M_ij = I_fcc(r_i - r_j), K = M^-1 (arb), conductance of a bonded pair c_ij = -K_ij, direct fraction d_ij = c_ij R_ij (scale invariant, so the unknown normalisation of I_fcc drops out). Sanity check S0 declared: (12 G(r) - sum_nn G(r+nn)) is zero for r != 0 to 1e-60.
+Candidates: CL: s_e = d_ij. CZ1: s_e = z_D^(1 - d_ij). Shares weighted by b_e.
+Predictions: PC0: S0 holds. PC1: K_ij <= 0 for every bonded pair (a physical network). PC2: the response network has the environment as parallel route, so d_ij is small for A >= 8: mean CL share below 0.5 at A = 16 and above, and CL whole-population median signed error below -10 %. PC3: CZ1 not supported by the verdict rule.

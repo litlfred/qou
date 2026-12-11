@@ -99,6 +99,7 @@
 import HeckeTemperleyLieb.QHookDimension
 import HeckeTemperleyLieb.QHookDimensionBalanced
 import HeckeTemperleyLieb.QIntegerBarParity
+import HeckeTemperleyLieb.RingZpow
 
 namespace QOU.QInteger
 
@@ -106,7 +107,7 @@ namespace QOU.QInteger
 
 Bar-even, the `U_q(sl₂)` quantum dimension, and the form matching AGENTS.md §7a's
 Hecke normalisation.  Use this unless your variable means `q²` — see `qIntGeo`. -/
-noncomputable abbrev qIntBal {R : Type*} [Field R] (q : R) (n : ℕ) : R :=
+noncomputable abbrev qIntBal {R : Type*} [CommRing R] (q : R) (n : ℕ) : R :=
   QOU.Mass.QHookDimensionBalanced.qIntBal q n
 
 /-- **The geometric quantum integer** `∑_{i<n} qⁱ = (qⁿ − 1)/(q − 1)`.
@@ -123,7 +124,8 @@ proof that did `unfold <local>` — the unfold now stops at the alias.  With thi
 lemma `simp [<local>]` reaches the formula again, so a migration needs no edits
 to existing proofs. -/
 @[simp] theorem qIntBal_def {R : Type*} [Field R] (q : R) (n : ℕ) :
-    qIntBal q n = (q ^ n - q⁻¹ ^ n) / (q - q⁻¹) := rfl
+    qIntBal q n = (q ^ n - q⁻¹ ^ n) / (q - q⁻¹) :=
+  QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div q n
 
 /-- Defining equation for the geometric form, same purpose. -/
 @[simp] theorem qIntGeo_def {R : Type*} [CommRing R] (q : R) (n : ℕ) :
@@ -167,14 +169,6 @@ section IntegerIndex
 
 variable {R : Type*} [CommRing R]
 
-/-- Integer powers of `q` over a commutative ring, through the ring inverse: `q^k` for
-`k ≥ 0` and `(q⁻¹)^{−k}` for `k < 0`, with `q⁻¹ = Ring.inverse q`.  At a unit `q` this is
-the group power; over a field it is `zpow` (`ringZpow_eq_zpow`). -/
-noncomputable def ringZpow (q : R) (k : ℤ) : R :=
-  if 0 ≤ k then q ^ k.toNat else Ring.inverse q ^ (-k).toNat
-
-@[simp] theorem ringZpow_zero (q : R) : ringZpow q 0 = 1 := by simp [ringZpow]
-
 /-- **The canonical quantum integer at integer index**,
 `[k]_q = (q^k − q^{−k})/(q − q⁻¹)` for `k : ℤ`, over a commutative ring: the powers are
 `ringZpow` and the denominator is inverted by `Ring.inverse` (owner card 2026-12-04,
@@ -201,14 +195,6 @@ section IntegerIndexField
 
 variable {R : Type*} [Field R]
 
-/-- Over a field `ringZpow` is `zpow`. -/
-theorem ringZpow_eq_zpow (q : R) (k : ℤ) : ringZpow q k = q ^ k := by
-  unfold ringZpow
-  split_ifs with h
-  · rw [← zpow_natCast, Int.toNat_of_nonneg h]
-  · rw [Ring.inverse_eq_inv', inv_pow, ← zpow_natCast, Int.toNat_of_nonneg (by omega), ← zpow_neg,
-      neg_neg]
-
 /-- Defining equation over a field, exposed for the same `simp`-after-migration reason as
 `qIntBal_def`. -/
 @[simp] theorem qIntBalZ_def (q : R) (k : ℤ) :
@@ -222,7 +208,7 @@ definition, and it is the lemma a migration needs when a ℤ-indexed site meets 
 ℕ-indexed lemma. -/
 @[simp] theorem qIntBalZ_natCast (q : R) (n : ℕ) :
     qIntBalZ q (n : ℤ) = qIntBal q n := by
-  simp [qIntBalZ_def, qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal, zpow_neg, inv_pow]
+  rw [qIntBalZ_def, qIntBal_def, zpow_neg, zpow_natCast, inv_pow]
 
 /-- **The ℤ form is bar-even too** — the defining property survives the
 extension, so a signed index does not break the bar-parity bookkeeping. -/
@@ -278,9 +264,14 @@ them — in characteristic `2` the locus `{1, −1}` is a single point and the t
 forms coincide, so the distinction this module draws is a
 characteristic-`≠ 2` phenomenon. -/
 
-section ClassicalExtended
+section ClassicalExtendedRing
 
-variable {R : Type*} [Field R]
+/-! `qIntBalCl` and its two defining lemmas need no division: `qIntBal` is defined over a
+commutative ring (through `Ring.inverse`), and the guard is a decidable equality.  They are
+stated here over `[CommRing R]` (ring-first, AGENTS.md §7c), so a ring-level consumer can use
+the classical-extended form without a field step (bean `qou-k7rb` item 7). -/
+
+variable {R : Type*} [CommRing R]
 
 open scoped Classical in
 /-- **Classical-extended balanced q-integer**: `qIntBal` away from `q = 1`, and
@@ -288,23 +279,29 @@ its removable-singularity value `n` at `q = 1`. -/
 noncomputable def qIntBalCl (q : R) (n : ℕ) : R :=
   if q = 1 then (n : R) else qIntBal q n
 
-open scoped Classical in
-/-- **Classical-extended geometric q-integer** (the Jackson bracket): `qIntGeo`
-away from `q = 1`, and `n` at `q = 1`. -/
-noncomputable def qIntGeoCl (q : R) (n : ℕ) : R :=
-  if q = 1 then (n : R) else qIntGeo q n
-
 @[simp] theorem qIntBalCl_one (n : ℕ) : qIntBalCl (1 : R) n = (n : R) := by
   simp [qIntBalCl]
-
-@[simp] theorem qIntGeoCl_one (n : ℕ) : qIntGeoCl (1 : R) n = (n : R) := by
-  simp [qIntGeoCl]
 
 /-- **Away from the singularity the guard is invisible** — the bridge a guarded
 site needs in order to reuse any unguarded `qIntBal` lemma. -/
 theorem qIntBalCl_of_ne_one {q : R} (h : q ≠ 1) (n : ℕ) :
     qIntBalCl q n = qIntBal q n := by
   simp [qIntBalCl, h]
+
+end ClassicalExtendedRing
+
+section ClassicalExtended
+
+variable {R : Type*} [Field R]
+
+open scoped Classical in
+/-- **Classical-extended geometric q-integer** (the Jackson bracket): `qIntGeo`
+away from `q = 1`, and `n` at `q = 1`. -/
+noncomputable def qIntGeoCl (q : R) (n : ℕ) : R :=
+  if q = 1 then (n : R) else qIntGeo q n
+
+@[simp] theorem qIntGeoCl_one (n : ℕ) : qIntGeoCl (1 : R) n = (n : R) := by
+  simp [qIntGeoCl]
 
 theorem qIntGeoCl_of_ne_one {q : R} (h : q ≠ 1) (n : ℕ) :
     qIntGeoCl q n = qIntGeo q n := by
@@ -314,7 +311,7 @@ theorem qIntGeoCl_of_ne_one {q : R} (h : q ≠ 1) (n : ℕ) :
 to `0` (Lean's `x / 0 = 0`), not to `n`.  This is the lemma that makes
 "guarded → unguarded is a behaviour change" checkable rather than asserted. -/
 theorem qIntBal_one_eq_zero (n : ℕ) : qIntBal (1 : R) n = 0 := by
-  simp [qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal]
+  simp [qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div]
 
 open scoped Classical in
 /-- **Singular-locus-guarded balanced q-integer**: `qIntBal` away from the whole
@@ -377,7 +374,7 @@ collapsed to one point.  `(-1 : R) ≠ 1` says exactly "the characteristic is no
 theorem qIntBalCl_neg_one_eq_zero (h : (-1 : R) ≠ 1) (n : ℕ) :
     qIntBalCl (-1 : R) n = 0 := by
   rw [qIntBalCl_of_ne_one h]
-  simp [qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal]
+  simp [qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div]
 
 @[simp] theorem qIntBalClSing_neg_one (n : ℕ) :
     qIntBalClSing (-1 : R) n = (n : R) := by

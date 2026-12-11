@@ -3,7 +3,7 @@ Let $\mathbf{C}$ be a :refterm[braided monoidal category]{#braided-monoidal-cate
 1. **Algebra structure:** The morphisms $\mu \colon A \otimes A \to A$ and $\eta \colon \mathbf{1} \to A$ make $A$ an associative unital algebra object in $\mathbf{C}$.
 2. **Coalgebra structure and antipode:** The morphisms $\Delta \colon A \to A \otimes A$ and $\varepsilon \colon A \to \mathbf{1}$ make $A$ a coassociative counital coalgebra object.
 
-   The antipode $S \colon A \to A$ is an *involutive anti-automorphism of the whole structure*:
+   The antipode $S \colon A \to A$ is an *anti-automorphism of the whole structure*:
 
 ```tex
 \[
@@ -12,11 +12,12 @@ Let $\mathbf{C}$ be a :refterm[braided monoidal category]{#braided-monoidal-cate
   &\qquad \Delta \circ S &= (S \otimes S) \circ \beta_{A,A} \circ \Delta, \\
   S \circ \eta &= \eta,
   &\qquad \varepsilon \circ S &= \varepsilon, \\
-  S \circ S &= \mathrm{id}_A,
-  &\qquad \lambda \circ S &= \lambda.
+  \lambda \circ S &= \lambda.
 \end{aligned}
 \]
 ```
+
+   The antipode is not required to be an involution. The classical antipode of a group algebra $k[G]$, $g \mapsto g^{-1}$, squares to the identity, as does the antipode of every commutative or cocommutative Hopf algebra; the antipodes of the Taft algebra $H_4$ and of $\mathcal{O}_q(\mathrm{SU}(2))$ at $q \neq \pm 1$ do not.
 
 3. **Frobenius relation:** The Frobenius form $\lambda$ satisfies $\mu \circ \Delta = (\Delta \otimes \mathrm{id}) \circ \alpha \circ (\mathrm{id} \otimes \mu)$, where $\alpha$ is the associator in $\mathbf{C}$.
 4. **Non-degeneracy:** Write $\mathrm{ev} = \lambda \circ \mu \colon A \otimes A \to \mathbf{1}$ for the bilinear pairing $\langle a, b \rangle_F = \lambda(\mu(a \otimes b))$. There is a morphism $\mathrm{coev} \colon \mathbf{1} \to A \otimes A$ satisfying both [snake identities](#def:snake-identity):

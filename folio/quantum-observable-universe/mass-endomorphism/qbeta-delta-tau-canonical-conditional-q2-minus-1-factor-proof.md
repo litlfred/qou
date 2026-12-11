@@ -1,4 +1,4 @@
-By the [per-block character closed forms](qbeta-per-block-chi-closed-forms.md), each per-block character satisfies $\chi_\lambda(q) = (q^2 - 1) P_\lambda(q)$ for $q > 0$. Substituting these into the weighted sum and factoring out $(q^2 - 1)$ yields the claim.
+This proof is conditional on the conjectured [per-block character closed forms](qbeta-per-block-chi-closed-forms.md), by which each per-block character satisfies $\chi_\lambda(q) = (q^2 - 1) P_\lambda(q)$ for $q > 0$. Substituting these into the weighted sum and factoring out $(q^2 - 1)$ yields the claim.
 
 ## Limitations
 

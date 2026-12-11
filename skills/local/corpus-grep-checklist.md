@@ -17,9 +17,12 @@ output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.sc
 Look at the literature first, always, before deriving anything or exploring a
 gap. Before the first Lean scaffold, probe or derivation:
 
-1. Search what the corpus already holds: `library/INDEX.md`, then
-   `library/*/sections/` **and** `library/*/ocr/` (path 5 below), and
-   `corpus_search` (path 0) with `--provenance ingested`.
+1. Search what the corpus already holds. Start with
+   `scripts/library-question-scan.py "<question terms>"`, which re-reads the whole
+   library against the new question (owner, 2026-12-04: much of it was ingested
+   "for only very specific context"), then `library/*/sections/` **and**
+   `library/*/ocr/` (path 5 below), and `corpus_search` (path 0) with
+   `--provenance ingested`. Record a verdict for each top hit.
 2. Search outside it when the held library is silent: the databases in
    [`evidence-gathering-and-provenance`](evidence-gathering-and-provenance.md)
    (arXiv, zbMATH, MathSciNet, OEIS, KnotInfo, LMFDB), and ingest what is on
@@ -594,3 +597,5 @@ is cheap and decisive, just run the probe — this rule targets
 wide/expensive searches, not every one-off check. Full protocol +
 precedent table:
 [`.claude/skills/local/compute-author.md §3.3`](compute-author.md#formalize-first).
+
+**Strand counts.** Strands, crossings and folds are different numbers; take the count from the word, never guess: see [`docs/coordination/strand-count-determination.md`](../../docs/coordination/strand-count-determination.md).

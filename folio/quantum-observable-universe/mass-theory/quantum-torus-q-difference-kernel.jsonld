@@ -19,7 +19,7 @@
     "inner-derivation",
     "difference-equation"
   ],
-  "leanRef": "qou:QOU.Machinery.QuantumTorus.twistedComm_eq_zero_iff_const",
+  "leanRef": "qou:QuantumTorus.twistedComm_eq_zero_iff_const",
   "text": "quantum-torus-q-difference-kernel.md",
   "provenance": "authored"
 }

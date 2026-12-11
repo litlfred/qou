@@ -20,57 +20,56 @@ corpus does not derive:
   `ℳ₁(x) = (1 + x)/(1 − x)³` taken at the linear argument `x = q⁻¹` (not, e.g., `q⁻²`), times the
   one-slot Markov bond coefficient `b₁`.
 
-Each is a primary conjecture (§3b-cond): a `Prop` class with no instance. Proved here, under the
-classes: the share of a nucleon of degree `≤ 3` is `1`, every nucleon's total bond share is at
+`LinearSpectralMeasure` is a primary conjecture (§3b-cond): a `Prop` class with no instance.
+`ThreeStrandPortCap` is restated over natural degrees (owner card 2026-12-07) and has an instance
+derived from three placement premises (`QOU.Nuclear.ThreeStrandPortCapDerivation`). Proved here,
+under the classes: the share of a nucleon of degree `1..3` is `1`, every nucleon's total bond share is at
 most `3`, and the pair weight is `m_e·(1 + q)/ħ_q³·b₁`. The value of `b₁` and of `q₀` are not
-part of this file, which is generic over a field.
+part of this file, which is generic over a commutative ring.
 -/
 
 namespace QOU.Nuclear.ProductionBindingHypotheses
 
 open QOU.Nuclear.CKMWebPortCapAndModeSum QOU.MassTheory.MTower.SpectralLoopCurrent
 
-/-- **Conjecture (no instance): the three-strand port cap.** `share d` is the share of a degree-`d`
-nucleon's binding budget given to each of its bonds; the conjecture is that it is the cap of
-three quark-strand ports, `min(1, 3/d)`. -/
-class ThreeStrandPortCap (K : Type*) [Field K] [LinearOrder K] (share : K → K) : Prop where
-  share_eq : ∀ d : K, share d = cap3Strand d
+/-- **Conjecture: the three-strand port cap** (restated over natural degrees, owner card
+2026-12-07). `share d` is the share of a degree-`d` nucleon's binding budget given to each of its
+bonds; the conjecture is that it is the cap of three quark-strand ports, `min(1, 3/d)`.
+An instance is derived in `QOU.Nuclear.ThreeStrandPortCapDerivation` from the placement premises
+`SymmetricSaturatedStrandPlacement` (one strand pair per bond, saturation, permutation
+invariance), which carry no instance; so the class is conditional on those premises. -/
+class ThreeStrandPortCap (K : Type*) [CommRing K] [LinearOrder K] (share : ℕ → K) : Prop where
+  share_eq : ∀ d : ℕ, share d = cap3Strand (d : K)
 
-/-- Under the port cap, a nucleon with at most three bonds gives each bond its full weight. -/
-theorem share_eq_one_of_le_three {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {share : K → K} [h : ThreeStrandPortCap K share] {d : K} (hd : d ≤ 3) : share d = 1 := by
+/-- Under the port cap, a nucleon with between one and three bonds gives each bond its full
+weight. -/
+theorem share_eq_one_of_le_three {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] {share : ℕ → K} [h : ThreeStrandPortCap K share] {d : ℕ}
+    (hu : IsUnit (d : K)) (hd1 : 1 ≤ d) (hd : d ≤ 3) : share d = 1 := by
   rw [h.share_eq d]
   unfold cap3Strand
-  split_ifs with h0
-  · rfl
-  · have hd0 : 0 < d := lt_of_not_ge h0
-    have : 1 ≤ 3 / d := by rw [le_div_iff₀ hd0]; linarith
-    exact min_eq_left this
+  have hd0 : (0 : K) < d := by exact_mod_cast hd1
+  rw [if_neg (not_le.mpr hd0)]
+  exact min_eq_left (one_le_mul_inverse hu hd0 (by exact_mod_cast hd))
 
-/-- Under the port cap, the total share a nucleon of degree `d ≥ 0` hands out is at most `3`. -/
-theorem total_share_le_three {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {share : K → K} [h : ThreeStrandPortCap K share] {d : K} (hd : 0 ≤ d) : d * share d ≤ 3 := by
+/-- Under the port cap, the total share a nucleon of degree `d` hands out is at most `3`. -/
+theorem total_share_le_three {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {share : ℕ → K} [h : ThreeStrandPortCap K share] (d : ℕ) : (d : K) * share d ≤ 3 := by
   rw [h.share_eq d]
-  unfold cap3Strand
-  split_ifs with h0
-  · have : d = 0 := le_antisymm h0 hd
-    subst this; norm_num
-  · have hd0 : 0 < d := lt_of_not_ge h0
-    calc d * min 1 (3 / d) ≤ d * (3 / d) := mul_le_mul_of_nonneg_left (min_le_right _ _) hd
-      _ = 3 := by field_simp
+  exact mul_cap3Strand_le_three (Nat.cast_nonneg d)
 
 /-- **Conjecture (no instance): the linear spectral measure.** The pair weight `pairWeight` of the
 production binding is `m_e · q·ℳ₁(q⁻¹) · b₁`: the cubic spectral pole at the linear argument
-`q⁻¹`, times the one-slot Markov bond coefficient `b₁`. -/
-class LinearSpectralMeasure (K : Type*) [Field K] (q me b1 pairWeight : K) : Prop where
-  pair_eq : pairWeight = me * (q * spectralMultiplierM1 q⁻¹) * b1
+`q⁻¹` (`Ring.inverse q`), times the one-slot Markov bond coefficient `b₁`. -/
+class LinearSpectralMeasure (K : Type*) [CommRing K] (q me b1 pairWeight : K) : Prop where
+  pair_eq : pairWeight = me * (q * spectralMultiplierM1 (Ring.inverse q)) * b1
 
 /-- Under the linear spectral measure, the pair weight is `m_e·(1 + q)/ħ_q³·b₁`
 (from `spectral_pole_enhances_k1_by_inv_hbar_cubed`). -/
-theorem pairWeight_eq {K : Type*} [Field K] {q me b1 pairWeight : K}
+theorem pairWeight_eq {K : Type*} [CommRing K] {q me b1 pairWeight : K}
     [h : LinearSpectralMeasure K q me b1 pairWeight]
-    (hq0 : q ≠ 0) (hq1 : q ≠ 1) (hqm : q ≠ -1) (hq2 : 1 + q ^ 2 ≠ 0) :
-    pairWeight = me * ((1 + q) / (hbarQ q) ^ 3) * b1 := by
-  rw [h.pair_eq, (spectral_pole_enhances_k1_by_inv_hbar_cubed.2.1 hq0 hq1 hqm hq2).2.1]
+    (hq0 : IsUnit q) (h1q : IsUnit (1 - q)) (hpq : IsUnit (1 + q)) (hq2 : IsUnit (1 + q ^ 2)) :
+    pairWeight = me * ((1 + q) * Ring.inverse ((hbarQ q) ^ 3)) * b1 := by
+  rw [h.pair_eq, (spectral_pole_enhances_k1_by_inv_hbar_cubed.2.1 hq0 h1q hpq hq2).2.1]
 
 end QOU.Nuclear.ProductionBindingHypotheses

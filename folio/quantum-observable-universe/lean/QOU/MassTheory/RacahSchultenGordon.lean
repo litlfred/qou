@@ -158,22 +158,29 @@ def racahSumB (q : Rˣ) (j₁ j₂ j₃ j₄ j₅ j₆ : ℕ) : R :=
   ∑ z ∈ Icc (lo j₁ j₂ j₃ j₄ j₅ j₆) (hi j₁ j₂ j₃ j₄ j₅ j₆),
     (-1 : R) ^ z * racahTermB q j₁ j₂ j₃ j₄ j₅ j₆ z
 
-/-- **Semantic bridge.** Over a field in which no balanced quantum factorial vanishes,
-`racahSumB` is the classical Racah sum of quotients of quantum factorials. -/
-theorem racahSumB_eq_quotients {K : Type*} [Field K] (q : Kˣ)
-    (hq : ∀ n, qfactB q n ≠ 0) (j₁ j₂ j₃ j₄ j₅ j₆ : ℕ) :
+private theorem isUnit_list_prod_map {f : ℕ → R} (hf : ∀ n, IsUnit (f n)) :
+    ∀ l : List ℕ, IsUnit (l.map f).prod
+  | [] => by simp
+  | a :: l => by
+    rw [List.map_cons, List.prod_cons]
+    exact (hf a).mul (isUnit_list_prod_map hf l)
+
+/-- **Semantic bridge.** When every balanced quantum factorial is a unit (over a field: none
+vanishes), `racahSumB` is the classical Racah sum of quotients of quantum factorials
+(`Ring.inverse` for division). -/
+theorem racahSumB_eq_quotients (q : Rˣ)
+    (hq : ∀ n, IsUnit (qfactB q n)) (j₁ j₂ j₃ j₄ j₅ j₆ : ℕ) :
     racahSumB q j₁ j₂ j₃ j₄ j₅ j₆ =
       ∑ z ∈ Icc (lo j₁ j₂ j₃ j₄ j₅ j₆) (hi j₁ j₂ j₃ j₄ j₅ j₆),
-        (-1 : K) ^ z * (qfactB q (z + 1)
-          / ((parts j₁ j₂ j₃ j₄ j₅ j₆ z).map (qfactB q)).prod) := by
+        (-1 : R) ^ z * (qfactB q (z + 1)
+          * Ring.inverse ((parts j₁ j₂ j₃ j₄ j₅ j₆ z).map (qfactB q)).prod) := by
   unfold racahSumB
   refine Finset.sum_congr rfl fun z hz => ?_
-  have hne : ((parts j₁ j₂ j₃ j₄ j₅ j₆ z).map (qfactB q)).prod ≠ 0 := by
-    refine List.prod_ne_zero ?_
-    simp only [List.mem_map, not_exists, not_and]
-    intro n _ h
-    exact hq n h
-  rw [eq_div_iff hne |>.mpr (racahTermB_mul_denominators q _ _ _ _ _ _ _ hz)]
+  have hu := isUnit_list_prod_map hq (parts j₁ j₂ j₃ j₄ j₅ j₆ z)
+  have e := Ring.mul_inverse_cancel _ hu
+  have h := racahTermB_mul_denominators q _ _ _ _ _ _ _ hz
+  rw [← h]
+  linear_combination (-(-1 : R) ^ z * racahTermB q j₁ j₂ j₃ j₄ j₅ j₆ z) * e
 
 /-! ## §2. The q-Schulten–Gordon recursion (Taylor–Woodward Prop. 4.1.1), Racah form -/
 
@@ -234,24 +241,25 @@ def QSchultenGordon (q : Rˣ) : Prop :=
 
 /-! ## §3. Leonard column: the recursion makes the Racah column an overlap column -/
 
-/-- The recursion data started at the bottom edge `j₀`, as units/elements of a field. -/
-def colA {K : Type*} [Field K] (q : Kˣ) (hq : ∀ n, 0 < n → qintB q n ≠ 0)
+/-- The recursion data started at the bottom edge `j₀`, as units (every `[n]`, `n ≥ 1`, a unit;
+over a field: non-zero). -/
+noncomputable def colA (q : Rˣ) (hq : ∀ n, 0 < n → IsUnit (qintB q n))
     (j₀ j₂ j₃ j₅ j₆ : ℕ) (hj₀ : 1 ≤ j₀) (h23 : j₃ ≤ j₀ + j₂ ∧ j₂ ≤ j₀ + j₃)
-    (h56 : j₆ ≤ j₀ + j₅ ∧ j₅ ≤ j₀ + j₆) : ℕ → Kˣ :=
-  fun n => Units.mk0 (coefUp q (j₀ + n) j₂ j₃ j₅ j₆) (by
+    (h56 : j₆ ≤ j₀ + j₅ ∧ j₅ ≤ j₀ + j₆) : ℕ → Rˣ :=
+  fun n => IsUnit.unit (a := coefUp q (j₀ + n) j₂ j₃ j₅ j₆) (by
     unfold coefUp upF
-    refine mul_ne_zero (mul_ne_zero (hq _ (by omega))
-      (mul_ne_zero (hq _ (by omega)) (hq _ (by omega))))
-      (mul_ne_zero (hq _ (by omega)) (hq _ (by omega))))
+    exact ((hq _ (by omega)).mul ((hq _ (by omega)).mul (hq _ (by omega)))).mul
+      ((hq _ (by omega)).mul (hq _ (by omega))))
 
 /-- **Leonard column theorem (conditional on `QSchultenGordon`).** Fix the edges
 `j₂ … j₆` (faces `(j₂,j₄,j₆)`, `(j₃,j₄,j₅)` admissible) and let `j₀ ≥ 1` be the bottom of
-the admissible range of the edge `j`. Over a field where every `[n]`, `n ≥ 1`, is non-zero,
+the admissible range of the edge `j`. Over a commutative ring where every `[n]`, `n ≥ 1`, is a
+unit (over a field: non-zero),
 each admissible value `S(j₀+n)` of the Racah column equals `S(j₀)` times the overlap
 column `overlapColumn a b c 0 n` of the tridiagonal data
 `a n = coefUp(j₀+n)`, `b n = midP(j₀+n)`, `c n = coefDn(j₀+n)`. -/
-theorem racahCol_eq_overlap {K : Type*} [Field K] (q : Kˣ)
-    (hSG : QSchultenGordon q) (hq : ∀ n, 0 < n → qintB q n ≠ 0)
+theorem racahCol_eq_overlap {K : Type*} [CommRing K] (q : Kˣ)
+    (hSG : QSchultenGordon q) (hq : ∀ n, 0 < n → IsUnit (qintB q n))
     (j₀ j₂ j₃ j₄ j₅ j₆ : ℕ) (h246 : Tri j₂ j₄ j₆) (h345 : Tri j₃ j₄ j₅)
     (hj₀ : 1 ≤ j₀) (hbot : Tri j₀ j₂ j₃ ∧ Tri j₀ j₅ j₆)
     (hbelow : ¬ (Tri (j₀ - 1) j₂ j₃ ∧ Tri (j₀ - 1) j₅ j₆)) :

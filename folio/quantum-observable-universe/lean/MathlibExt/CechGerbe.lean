@@ -60,9 +60,9 @@ With `β = 1` this recovers the T2b torsor statement.
 
 universe w' w v u
 
-namespace QOU.CentralExtension.CechGerbe
+namespace CentralExtension.CechGerbe
 
-open CategoryTheory Opposite QOU.CentralExtension
+open CategoryTheory Opposite _root_.CentralExtension
 
 /-! ### Algebraic core with a central twist -/
 
@@ -514,4 +514,4 @@ theorem exists_iso_lift_iff (hsurj : ∀ i, Function.Surjective (X.π.app (op (U
 end CentralGerbeExtension
 
 
-end QOU.CentralExtension.CechGerbe
+end CentralExtension.CechGerbe

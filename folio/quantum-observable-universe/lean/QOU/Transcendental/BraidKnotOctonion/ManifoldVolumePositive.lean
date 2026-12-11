@@ -36,7 +36,7 @@ import QOU.Transcendental.BraidKnotOctonion.ManifoldVolumeBridge
 
 namespace QOU.MathlibExt.ManifoldVolumePositive
 
-open QOU.MathlibExt QOU.Archimedean
+open QOU.MathlibExt QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint
 
 /-- **A nonempty ideal triangulation has strictly positive volume.**
 

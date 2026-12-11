@@ -31,7 +31,7 @@ check("W1 = W2 (sigma1 <-> sigma2 symmetry of tau_D)", sp.simplify(R["W1 J(s1)"]
 check("W3 = 1/y_D exactly", sp.simplify(R["W3 J(s1)J(s2)"] - 1/yD[0]) == 0)
 check("W1 closed form", sp.simplify(R["W1 J(s1)"] - (q**8 + 2*q**6 + 4*q**4 + 2*q**2 + 1)/((q**2 + 1)**2*(q**4 + 1))) == 0)
 check("W4, W5 closed forms", sp.simplify(R["W4 subst W_L"] + (q**6 - q**4 - q**2 - 3)/(q**2 + 1)**3) == 0 and sp.simplify(R["W5 subst W_R"] - (q**6 - q**4 + 3*q**2 + 1)/(q**2 + 1)**3) == 0)
-mp.mp.dps=40; qq=mp.mpf(str(q_at())); me=mp.mpf("0.51099895069"); Qc=mp.mpf("0.78233341")
+mp.mp.dps=40; qq=mp.mpf(str(q_at())); me=mp.mpf("0.51099895069"); Qc=mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
 pref=(qq-1/qq)*(qq+1/qq)/2; E00=me/(qq*(qq-1)); E0t=E00/(1-(1-1/qq)**2)
 for k,y in R.items():
     v=sp.lambdify(q,y,"mpmath")(qq)

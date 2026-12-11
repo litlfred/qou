@@ -34,3 +34,16 @@ bond) bounds the edge weight by the ARITHMETIC mean `(cap_i + cap_j)/2`; product
 geometric mean `sqrt(cap_i cap_j)` (≤ arithmetic). Reading tested: P = 3 with the arithmetic mean
 on edges (faces, tets and hinges unchanged). Prediction: bulk unchanged (equal caps), surface
 edges gain, so heavy nuclei improve by a few percent and light nuclei get MORE overbound.
+
+## Addendum (2026-12-04 16:45Z, before running): the min rule (thread "Test the nuclear binding conjectures")
+
+Owner asked for the impact of moving every simplex weight (edges, faces, tetrahedra, hinges) from the
+geometric mean of the vertex caps to their minimum, the per-nucleon-budget rule proved maximal in
+`QOU/Nuclear/NuclearBindingConjectures.lean` (`min_rule_budget`, `min_rule_maximal`). P = 3 unchanged.
+
+Predictions (written before the run):
+- Bulk simplices (all degree 12) unchanged; only simplices with a lower-degree vertex lose weight.
+  A ≤ 4 unchanged (every cap is 1).
+- Strong part falls by roughly the edge-sum ratio measured on the clusters (8–14 %), more at small A.
+- Production already under-binds on the strong side, so the mean binding error rises; the reading is
+  reported, not adopted, and the choice stays the owner's (card in the thread).

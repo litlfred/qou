@@ -116,7 +116,7 @@ noncomputable def wenzlWeight (r : ℕ) (Q : R) (mu : YoungDiagram) : R :=
   schurPrincipal r Q mu / levelBracket r Q ^ mu.cells.card
 
 theorem wenzlWeight_bot (r : ℕ) (Q : R) : wenzlWeight r Q (⊥ : YoungDiagram) = 1 := by
-  simp [wenzlWeight, schurPrincipal, nPart]
+  simp [wenzlWeight, schurPrincipal_def, nPart]
 
 /-- **The vanishing criterion at a general level.**
 

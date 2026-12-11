@@ -213,7 +213,7 @@ open QOU.Machinery.H3
 variable {K : Type*} [CommRing K] (q : Kˣ)
 
 /-- `h = q − q⁻¹`. -/
-noncomputable def hh : K := QOU.Core.QStep.stepTwo (q : K) ↑q⁻¹
+def hh : K := QStep.stepTwo (q : K) ↑q⁻¹
 
 /-- `N = (1 + q²)(1 + q² + q⁴) = Σ_w q^{2ℓ(w)}` over `S₃`. -/
 def N3 : K := (1 + (q : K) ^ 2) * (1 + (q : K) ^ 2 + (q : K) ^ 4)
@@ -229,9 +229,9 @@ noncomputable def P2v : Fin 6 → K :=
 noncomputable def Q3v : Fin 6 → K := P2v q - P3v q
 
 /-- `v · L₂`, `L₂ = σ₀σ₀`. -/
-noncomputable def L2 (v : Fin 6 → K) : Fin 6 → K := mulσ₀ (hh q) (mulσ₀ (hh q) v)
+def L2 (v : Fin 6 → K) : Fin 6 → K := mulσ₀ (hh q) (mulσ₀ (hh q) v)
 /-- `v · L₃`, `L₃ = σ₁σ₀σ₀σ₁` (a palindrome, so left and right actions agree). -/
-noncomputable def L3 (v : Fin 6 → K) : Fin 6 → K :=
+def L3 (v : Fin 6 → K) : Fin 6 → K :=
   mulσ₁ (hh q) (mulσ₀ (hh q) (mulσ₀ (hh q) (mulσ₁ (hh q) v)))
 
 variable (h2 : IsUnit (1 + (q : K) ^ 2)) (h3 : IsUnit (1 + (q : K) ^ 2 + (q : K) ^ 4))
@@ -239,7 +239,7 @@ include h2 h3
 
 macro "h3calc" : tactic =>
   `(tactic| (funext i; fin_cases i <;>
-    simp [P3v, P2v, Q3v, L2, L3, hh, QOU.Core.QStep.stepTwo, mulNF, mulσ₀, mulσ₁, Pi.sub_apply,
+    simp [P3v, P2v, Q3v, L2, L3, hh, QStep.stepTwo, mulNF, mulσ₀, mulσ₁, Pi.sub_apply,
       Pi.smul_apply]))
 
 theorem N3_isUnit : IsUnit (N3 q) := h2.mul h3

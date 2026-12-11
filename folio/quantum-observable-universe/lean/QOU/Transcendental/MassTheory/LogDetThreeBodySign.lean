@@ -10,13 +10,13 @@ The connected cumulants are `b₂ = f(2) = log(1 + 2r)` and `b₃ = f(3) − 3 b
 log((1 + 3r)² / (1 + 2r)³)`. This file proves `(1 + 3r)² < (1 + 2r)³` for `r > 0`, so `b₃ < 0 < b₂`.
 Under either overall sign of the binding, `b₂` and `b₃` have opposite signs. Scope (a): this
 family (uniform complete graph) only. Heat-equation gap sweep, issue #11048.
+
+Archimedean step: T2 `b3_neg_b2_pos`
 -/
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import QOU.Core.LogDetThreeBodySignAlgebra
 
 namespace QOU.MassTheory.LogDetThreeBodySign
-
-theorem det_ratio_lt (r : ℝ) (hr : 0 < r) : (1 + 3 * r) ^ 2 < (1 + 2 * r) ^ 3 := by
-  nlinarith [sq_nonneg r, mul_pos hr hr, mul_pos (mul_pos hr hr) hr]
 
 /-- `b₃ < 0 < b₂` for the log-det assembly on `K₃`. -/
 theorem b3_neg_b2_pos (r : ℝ) (hr : 0 < r) :

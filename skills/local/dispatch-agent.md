@@ -71,7 +71,7 @@ Even during **foreground discussion mode**, the foreground session MUST stay ope
    - **(a) Expected duration (ETA)** (e.g. "~2–3 minutes"), and
    - **(b) Potential outcomes** and what each outcome implies for the decision or next step.
 3. **Ask for clarifications up front** (via a structured `AskUserQuestion` card prefixed with `🟡` and mirrored in full in chat prose, per `AGENTS.md` §User accessibility) whenever an ambiguity can be resolved in parallel while waiting.
-4. **Update the user promptly** as soon as the subagent reports back, presenting concrete evidence and any resulting decision card.
+4. **Update the user promptly** as soon as the subagent reports back, presenting concrete evidence and any resulting decision card (built per [`author-decision-card`](author-decision-card.md): multi-select where options combine, with the non-excluded options tried as backups after the answer, owner 2026-12-06).
 
 ## 0d. Niche continuity & cross-fertilization across persistent research agents (owner directive 2026-11-28, STRICT)
 

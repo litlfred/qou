@@ -8,8 +8,14 @@ acting on V_c by θ_c/(θ_a θ_b), θ_n = q^{n(n+2)/2}, the framed two-colour tr
   J = Σ_{j ≤ b} Σ_{i ≤ c} q^{E(j,i)},  E(j,i) = c − 2i + k·(C_c − C_a − C_b)/2,  C_n = n(n+2).
 
 The unlink value [a+1][b+1] is the multiset {a − 2i + b − 2j}. The identification of J with the
-R-matrix trace of the braid σ₀^{2k} is checked in sympy
-(computations/probes/lepton_two_colour); it is not proved here. This file proves, for all
+R-matrix trace of the braid σ₀^{2k} is the Rosso–Jones formula for torus links, a cited
+published theorem and not proved here
+(Ref: [rosso-jones1993] https://doi.org/10.1142/S0218216593000064). It is also checked in sympy
+against an explicit R-matrix (computations/probes/lepton_two_colour).
+
+Lepton reading (owner card 2026-12-04, τ = σ₀⁶σ₁⁻¹): e, μ, τ close to T(2,2), T(2,4), T(2,6),
+so k = lk = 1, 2, 3. The Markov destabilisation from the 3-braid word to T(2,2k) is checked
+in sympy (agreement through h⁴), not in Lean. This file proves, for all
 b, d, k, the first four power sums of both multisets. Hence the cumulant differences
 
   K₂(J) − K₂(U) = k²·C_a·C_b/3,   K₃(J) − K₃(U) = −2(k³ − k)·C_a·C_b/3.

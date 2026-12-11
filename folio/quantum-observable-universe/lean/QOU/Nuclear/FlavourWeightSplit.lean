@@ -57,24 +57,31 @@ weight space / line `0`; under the ruling that space is the **neutron** and line
 so the physical `m_n − m_p` is `−ε_flavour(V³) > 0` and `β⁻` is the positive crossing.
 -/
 
+noncomputable section
+
 namespace QOU.QBeta.FlavourWeightSplit
 
 open Matrix
 open QOU.BraidsAndKnots.NucleonWeightSpaceTraces
 open QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 
-section Generic
+section Defs
 
-variable {R : Type*} [Field R]
+/-! The trace components are defined over any commutative ring, with `q⁻¹` and `x / y` read as
+`Ring.inverse q` and `x * Ring.inverse y`. Over a field these are `q⁻¹` and `x / y`
+(`qd2_eq`, `epsP_eq`, `epsN_eq` below); the theorems are stated over a field. -/
+
+variable {R : Type*} [CommRing R]
 
 /-- The quantum dimension `[2]_q = q + q⁻¹` of one strand. -/
-def qd2 (q : R) : R := q + q⁻¹
+def qd2 (q : R) : R := q + Ring.inverse q
 
 /-- Proton (`T³ = +½`) component of the convention-D trace: `K^{⊗3}` acts by `q`. -/
-def epsP (q : R) (M : Matrix (Fin 3) (Fin 3) R) : R := q * trace M / qd2 q ^ 3
+def epsP (q : R) (M : Matrix (Fin 3) (Fin 3) R) : R := q * trace M * Ring.inverse (qd2 q ^ 3)
 
 /-- Neutron (`T³ = −½`) component of the convention-D trace: `K^{⊗3}` acts by `q⁻¹`. -/
-def epsN (q : R) (M : Matrix (Fin 3) (Fin 3) R) : R := q⁻¹ * trace M / qd2 q ^ 3
+def epsN (q : R) (M : Matrix (Fin 3) (Fin 3) R) : R :=
+  Ring.inverse q * trace M * Ring.inverse (qd2 q ^ 3)
 
 /-- The flavour functional on the γγ base: `ε_n(V³) − ε_p(V³)`. -/
 def epsFlavourV3 (q : R) : R := epsN q (borromeanV3B q) - epsP q (borromeanV3A q)
@@ -82,11 +89,28 @@ def epsFlavourV3 (q : R) : R := epsN q (borromeanV3B q) - epsP q (borromeanV3A q
 /-- The palindromic polynomial in `tr(V³) = −P(q)/q⁶`. -/
 def polyP (q : R) : R := q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1
 
+end Defs
+
+section Generic
+
+variable {R : Type*} [Field R]
+
+/-- Field form of `qd2`. -/
+theorem qd2_eq (q : R) : qd2 q = q + q⁻¹ := by simp [qd2]
+
+/-- Field form of `epsP`. -/
+theorem epsP_eq (q : R) (M : Matrix (Fin 3) (Fin 3) R) :
+    epsP q M = q * trace M / qd2 q ^ 3 := by simp [epsP, div_eq_mul_inv]
+
+/-- Field form of `epsN`. -/
+theorem epsN_eq (q : R) (M : Matrix (Fin 3) (Fin 3) R) :
+    epsN q M = q⁻¹ * trace M / qd2 q ^ 3 := by simp [epsN, div_eq_mul_inv]
+
 /-- The closed form of `ε_flavour(V³)`. -/
 def fV3 (q : R) : R := (q ^ 2 - 1) * polyP q / (q ^ 4 * (q ^ 2 + 1) ^ 3)
 
 theorem qd2_ne_zero (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) : qd2 q ≠ 0 := by
-  unfold qd2
+  simp only [qd2_eq]
   intro h
   apply hq2
   have : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
@@ -95,8 +119,10 @@ theorem qd2_ne_zero (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) : qd2 q ≠ 0
 /-- **The flavour functional on `V³`, closed form.** -/
 theorem epsFlavour_V3_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     epsFlavourV3 q = fV3 q := by
-  unfold epsFlavourV3 epsN epsP fV3 polyP qd2
-  rw [trace_borromeanV3A q hq, trace_borromeanV3B q hq]
+  unfold epsFlavourV3 fV3 polyP
+  simp only [epsN_eq, epsP_eq, qd2_eq]
+  rw [trace_borromeanV3A q hq.isUnit, trace_borromeanV3B q hq.isUnit]
+  simp only [Ring.inverse_eq_inv']
   have e2 : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp; try ring
   rw [e2]
   field_simp
@@ -107,8 +133,9 @@ theorem epsFlavour_V3_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
 theorem epsP_bar_eq_epsN (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     epsP q⁻¹ (borromeanV3A q⁻¹) = epsN q (borromeanV3B q) := by
   have hqi : q⁻¹ ≠ 0 := inv_ne_zero hq
-  unfold epsP epsN qd2
-  rw [trace_borromeanV3A q⁻¹ hqi, trace_borromeanV3B q hq, inv_inv]
+  simp only [epsP_eq, epsN_eq, qd2_eq]
+  rw [trace_borromeanV3A q⁻¹ hqi.isUnit, trace_borromeanV3B q hq.isUnit, inv_inv]
+  simp only [Ring.inverse_eq_inv']
   have e1 : q⁻¹ + q = (q ^ 2 + 1) / q := by field_simp; try ring
   have e2 : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp; try ring
   rw [e1, e2]
@@ -131,7 +158,7 @@ theorem epsFlavour_V3_bar_odd (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
 weight space by its own dimension leaves the plain traces, which are equal. -/
 theorem normalised_split_V3_eq_zero (q : R) (hq : q ≠ 0) :
     trace (borromeanV3B q) / 3 - trace (borromeanV3A q) / 3 = 0 := by
-  rw [trace_borromeanV3A q hq, trace_borromeanV3B q hq, sub_self]
+  rw [trace_borromeanV3A q hq.isUnit, trace_borromeanV3B q hq.isUnit, sub_self]
 
 /-- The antipode image `σ ↦ σ⁻¹` of `V = σ₁σ₂⁻¹` on `W_p`: `σ₁⁻¹σ₂`. -/
 def mirrorVA (q : R) : Matrix (Fin 3) (Fin 3) R := A₁Inv q * A₂ q
@@ -142,7 +169,7 @@ def invVA (q : R) : Matrix (Fin 3) (Fin 3) R := A₂ q * A₁Inv q
 /-- **The mirror of `V³` has the same weight-space trace.** -/
 theorem trace_mirror_V3A (q : R) (hq : q ≠ 0) :
     trace (mirrorVA q * mirrorVA q * mirrorVA q) = trace (borromeanV3A q) := by
-  rw [trace_borromeanV3A q hq]
+  rw [trace_borromeanV3A q hq.isUnit]
   simp [mirrorVA, A₁Inv, A₂, Matrix.trace_fin_three]
   field_simp
   ring
@@ -150,7 +177,7 @@ theorem trace_mirror_V3A (q : R) (hq : q ≠ 0) :
 /-- **`V⁻³` has the same weight-space trace as `V³`.** -/
 theorem trace_inv_V3A (q : R) (hq : q ≠ 0) :
     trace (invVA q * invVA q * invVA q) = trace (borromeanV3A q) := by
-  rw [trace_borromeanV3A q hq]
+  rw [trace_borromeanV3A q hq.isUnit]
   simp [invVA, A₁Inv, A₂, Matrix.trace_fin_three]
   field_simp
   ring

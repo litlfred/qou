@@ -8,7 +8,7 @@ See [Table 1](#tbl:linking-relations-table-table1-data).
 
 ## Table 2: Skein crossing change $K^{\sigma}$
 
-The Skein crossing change reverses one crossing. Applied globally, it acts as the mirror operation mapping particle to antiparticle. Applied locally at one crossing, it transmutes quark flavour.
+The Skein crossing change reverses one crossing. Applied globally, it acts as the mirror operation, which is parity, the word part of the [antiparticle](#def:antiparticle); the antiparticle also dualises the strand weights. Applied locally at one crossing, it transmutes quark flavour.
 
 See [Table 2](#tbl:linking-relations-table-table2-data).
 
@@ -32,4 +32,4 @@ The $L_0^{\pm}$ smoothing at a crossing in a braid word replaces the crossing wi
 
 See [Table 5](#tbl:linking-relations-table-table5-data).
 
-In each case, the $L_0^{\pm}$ smoothing produces exactly one charged lepton ($e^-$ or $e^+$, closing to the positive or negative Hopf link) and one (anti)neutrino (unknot or mirror unknot). This construction ensures that lepton number is conserved.
+In each case, the $L_0^{\pm}$ smoothing produces exactly one charged lepton ($e^-$ or $e^+$, one word closing to the Hopf link, with dual weights) and one (anti)neutrino (unknot or mirror unknot). This construction ensures that lepton number is conserved.

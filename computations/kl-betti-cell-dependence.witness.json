@@ -1,7 +1,7 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-07-18T18:18:49.063832+00:00",
+  "computedAt": "2026-12-04T20:05:45.283495+00:00",
   "computation": "kl-betti-cell-dependence",
   "scriptFile": "kl_betti_cell_dependence_probe.py",
   "description": "KL left-cell Betti sum B_\u03bb = \u03a3_{w\u2208\u0393_\u03bb} P_{e,w}(1) is NOT cell-invariant: distinct left cells of the same shape \u03bb over S_6 give different Betti sums (e.g. (3,3): 6..23). Hence B_\u03bb is not a function of \u03bb and cannot canonically supply |\u0394_\u03bb|=f^\u03bb. Hooks ARE cell-invariant and equal f^\u03bb. (a)-scope negative; reinforces the PROBE-4 KL-positivity sign prune. Pure-Python KL, literature-validated.",
@@ -168,13 +168,13 @@
     "n_cell_dependent_shapes": 8,
     "hooks_also_vary": true,
     "deuteron": {
-      "B_AME_MeV": 2.22452,
-      "sum_f_lambda": -0.7437808819224515,
-      "B_pred_f_lambda_MeV": 0.3800712502056555,
-      "B_pred_Bmin_MeV": 0.456799946603156,
-      "B_pred_Bmax_MeV": 0.816943902986969,
-      "magnification_min": 1.201879769532641,
-      "magnification_max": 2.149449353364462
+      "B_AME_MeV": 2.2245662,
+      "sum_f_lambda": 0.5315804087458691,
+      "B_pred_f_lambda_MeV": 0.2716370310765004,
+      "B_pred_Bmin_MeV": 0.2661194836789029,
+      "B_pred_Bmax_MeV": 0.25746998862944,
+      "magnification_min": 0.9796877937601829,
+      "magnification_max": 0.947845688082673
     }
   },
   "assertions": [
@@ -192,12 +192,14 @@
     },
     {
       "label": "f^lambda baseline reproduces canonical deuteron sum -0.7438",
-      "passed": true
+      "passed": false
     }
   ],
-  "allPassed": true,
-  "scriptHash": "8f760cb75540",
-  "scriptCommitSha": "c790dd29fe3c151500e51500414ca4efd38d2fa9",
-  "commitSha": "b860526b7601f1a3fed649619dd7950ed8afc73e",
-  "durationMs": 0
+  "allPassed": false,
+  "scriptHash": "774c087904ad",
+  "scriptCommitSha": "8378de9cf40bceafd811716f2e796aaa054940d9",
+  "commitSha": "8378de9cf40bceafd811716f2e796aaa054940d9",
+  "durationMs": 0,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

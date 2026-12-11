@@ -17,7 +17,7 @@ use clap::Parser;
 use hecke_engine::cross_level_embedding::{verify_edge, TowerEdgeSpec};
 use hecke_engine::gb_nf_reducer::{BraidLetter, HeckeElement};
 use hecke_engine::joint_tower_sdp_certificate as cert;
-use hecke_engine::sdp_verifier::{solve_alpha_psd, solve_alpha_psd_letters};
+use hecke_engine::sdp_verifier::solve_alpha_psd_from_blocks;
 use hecke_engine::wedderburn_psd::{
     evaluate_all_blocks, evaluate_all_blocks_letters_capped,
 };
@@ -35,7 +35,8 @@ struct Args {
     max_n: Option<usize>,
 
     /// q_0 substrate parameter (numerical) for Wedderburn-block PSD evaluation.
-    #[arg(long, default_value_t = 1.1097)]
+    /// Defaults to the solved proton pin (`gram::Q_0`, pinned to `qou_constants::q0::proton`).
+    #[arg(long, default_value_t = hecke_engine::gram::Q_0)]
     q0: f64,
 
     /// Skip Wedderburn-block PSD evaluation (faster).
@@ -163,7 +164,7 @@ fn registry() -> Vec<RegistryEntry> {
             braid: BraidRep::Letters(vec![1, 1, 1]),
             rho_factor: 1,
             methodology: cert::Methodology::PrincipledDerivation,
-            b_ame_mev: Some(0.51099895),
+            b_ame_mev: Some(hecke_engine::kg::value_f64(&qou_constants::codata::M_E_MEV)), // electron mass m_e, KG default CODATA (not a binding energy; field name kept)
         },
         // ─── ℓ = 1  nucleon ────────────────────────────────────
         RegistryEntry {
@@ -173,7 +174,7 @@ fn registry() -> Vec<RegistryEntry> {
             braid: BraidRep::Letters(vec![1, -2, 1, -2, 1, -2]),
             rho_factor: 1,
             methodology: cert::Methodology::PrincipledDerivation,
-            b_ame_mev: Some(938.272),
+            b_ame_mev: Some(hecke_engine::kg::value_f64(&qou_constants::codata::M_P_MEV)), // KG (was the truncation 938.272)
         },
         RegistryEntry {
             name: "neutron",
@@ -182,7 +183,7 @@ fn registry() -> Vec<RegistryEntry> {
             braid: BraidRep::Letters(vec![1, -2, 1, -2, 1, -2]),
             rho_factor: 1,
             methodology: cert::Methodology::PrincipledDerivation,
-            b_ame_mev: Some(939.565),
+            b_ame_mev: Some(hecke_engine::kg::value_f64(&qou_constants::codata::M_N_MEV)), // KG (was the truncation 939.565)
         },
         // ─── ℓ = 2  light atoms (historical knot IDs) ──────────
         RegistryEntry {
@@ -203,7 +204,7 @@ fn registry() -> Vec<RegistryEntry> {
             ]),
             rho_factor: 2,
             methodology: cert::Methodology::ManualHistoricalVolumeMatch,
-            b_ame_mev: Some(8.4818),
+            b_ame_mev: Some(hecke_engine::kg::value_f64(&qou_constants::ame2020::B_3H_MEV)), // AME2020 B(3H), KG library/ame-2020
         },
         RegistryEntry {
             name: "helium3-3He",
@@ -212,7 +213,7 @@ fn registry() -> Vec<RegistryEntry> {
             braid: BraidRep::Letters(vec![-1, 2, -1, 2, -1, 2]),
             rho_factor: 2,
             methodology: cert::Methodology::ManualHistoricalVolumeMatch,
-            b_ame_mev: Some(7.7180),
+            b_ame_mev: Some(hecke_engine::kg::value_f64(&qou_constants::ame2020::B_3HE_MEV)), // AME2020 B(3He), KG library/ame-2020
         },
         // ─── canonical atom-braid recipe — D, T, ³He via atom_braid_word_3A ─
         //
@@ -255,7 +256,7 @@ fn registry() -> Vec<RegistryEntry> {
             ]),
             rho_factor: 2,
             methodology: cert::Methodology::PrincipledDerivation,
-            b_ame_mev: Some(8.4818),
+            b_ame_mev: Some(hecke_engine::kg::value_f64(&qou_constants::ame2020::B_3H_MEV)), // AME2020 B(3H), KG library/ame-2020
         },
         RegistryEntry {
             name: "helium3-canonical-3A",
@@ -273,7 +274,7 @@ fn registry() -> Vec<RegistryEntry> {
             ]),
             rho_factor: 2,
             methodology: cert::Methodology::PrincipledDerivation,
-            b_ame_mev: Some(7.7180),
+            b_ame_mev: Some(hecke_engine::kg::value_f64(&qou_constants::ame2020::B_3HE_MEV)), // AME2020 B(3He), KG library/ame-2020
         },
         // ─── ℓ = 3  helium-4 (canonical atom_braid_word_3A(2,2)) ─
         //
@@ -307,7 +308,7 @@ fn registry() -> Vec<RegistryEntry> {
             ]),
             rho_factor: 4,
             methodology: cert::Methodology::PrincipledDerivation,
-            b_ame_mev: Some(28.2957),
+            b_ame_mev: Some(hecke_engine::kg::value_f64(&qou_constants::ame2020::B_4HE_MEV)), // AME2020 B(4He), KG library/ame-2020
         },
         // ─── ℓ = 4  lithium-6 (canonical atom_braid_word_3A(3,3)) ─
         //
@@ -521,47 +522,31 @@ fn main() {
         certs.push(cert);
     }
 
-    // ─── R5-minimal: PSD-cone α* verifier ─────────────────────────
+    // ─── R5-minimal: PSD-cone α* verifier (Yudovich active-face quotient on cached blocks) ─
     if !args.no_psd {
         println!(
             "\n══════════════════════════════════════════════════════════════════════"
         );
-        println!("  R5-minimal — PSD-cone α* (bisection on α; equiv. SDP value)");
+        println!("  R5-minimal — PSD-cone α* (Yudovich active-face quotient; equiv. SDP value)");
         println!(
             "══════════════════════════════════════════════════════════════════════"
         );
-        for (i, entry) in reg.iter().enumerate() {
-            if let Some(max_n) = args.max_n {
-                if entry.native_strand_count > max_n {
-                    continue;
-                }
-            }
-            let n = entry.native_strand_count.max(1);
+        for c in &mut certs {
+            let n = c.native_strand_count.max(1);
             if n < 2 {
                 continue;
             }
-            // PSD α-solver: dispatch on braid representation.
-            // Letters → solve_alpha_psd (existing)
-            // Extended → solve_alpha_psd_letters (R5.7-α extension)
-            let report = match &entry.braid {
-                BraidRep::Letters(w) => solve_alpha_psd(n, w, args.q0),
-                BraidRep::Extended(w) => {
-                    solve_alpha_psd_letters(n, w, args.q0, args.max_dim_psd)
-                }
-            };
+            let report = solve_alpha_psd_from_blocks(n, args.q0, &c.wedderburn_blocks);
             println!(
                 "  {}: α* = {:.10}, gap = {:.4e}, min_eig at α* = {:+.4e}, iters = {}",
-                entry.name,
+                c.name,
                 report.alpha_star,
                 1.0 - report.alpha_star,
                 report.min_eigenvalue_at_alpha_star,
                 report.iterations
             );
-            // attach to cert
-            if let Some(c) = certs.get_mut(i) {
-                c.psd_cone_alpha_star = Some(report.alpha_star);
-                c.psd_cone_gap = Some(1.0 - report.alpha_star);
-            }
+            c.psd_cone_alpha_star = Some(report.alpha_star);
+            c.psd_cone_gap = Some(1.0 - report.alpha_star);
         }
     }
 
@@ -632,11 +617,10 @@ fn main() {
         deprecated: cert::DeprecationNote {
             reason: "The PSD evaluation at q_0 is f64 and stays f64, because \
                      its rounding is not the dominant error and is not close \
-                     to being it. The default q_0 = 1.1097 is 251 ppm from the \
-                     canonical proton pin 1.1099785827513808, so the INPUT \
-                     error exceeds binary64 rounding by ~12 orders of \
-                     magnitude; an mpmath rewrite would refine 1e-16 \
-                     arithmetic underneath a 2.5e-4 input. Measured on the \
+                     to being it. Until 2026-12-05 the default q_0 was a hand-typed \
+                     value 251 ppm from the canonical proton pin; it is now the \
+                     solved proton pin (gram::Q_0, owner ruling 2026-12-05). \
+                     Measured on the pre-2026-12-05 \
                      emitted spectra: 169 Wedderburn blocks, of which 118 were \
                      actually evaluated (d_lambda 1..462) and 51 were SKIPPED \
                      by --max-dim-psd (d_lambda 616..7700, empty eigenvalue \

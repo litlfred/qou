@@ -17,7 +17,7 @@ for e in ame:
     Z, Nn = int(e["Z"]), int(e["N"])
     k = L.comps(ev, Z, Nn)
     rows.append(dict(Z=Z, N=Nn, A=A, B=mp.mpf(str(e["binding_energy_total_keV"])) / 1000,
-                     C=mp.mpf(L.coulomb_energy_mev(Z, A)), **k))
+                     C=mp.mpf(L.coulomb_energy_mev(Z, A, cell="one")), **k))
 # like-edge and pn-edge weights
 for r in rows:
     r["S"] = r["E"] + r["F"] + r["T"] + r["H"]

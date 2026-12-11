@@ -1,0 +1,17 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-linear-chain-bond-count-palindromic-closure-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:linear-chain-bond-count-palindromic-closure-intro",
+  "kind": "prose",
+  "text": "linear-chain-bond-count-palindromic-closure-intro.md",
+  "provenance": "authored"
+}

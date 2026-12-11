@@ -14,10 +14,10 @@ the list cannot silently break the pointers.
 | $A_2$ Cartan datum is independent of $q$ under Drinfeld--Jimbo quantisation | **standard** ([deformation theorem](#prop:quantum-weight-multiplicities)) | [$q$-deformation](#rem:q-deformation-weight-lattice) |
 | Serre exponent; root-angle ratio; the "two $2$s" separation (the Serre coefficient $[2]_q$ *moves* with $q$ while the Cartan datum does not) | proved | [$q$-deformation](#rem:q-deformation-weight-lattice) |
 | Root/weight lattices, Weyl group, Kazhdan–Lusztig multiplicities are $q$-independent | standard ([deformation theorem](#prop:quantum-weight-multiplicities)) | [$q$-deformation](#rem:q-deformation-weight-lattice) |
-| Quantum Schur–Weyl duality $\mathcal{U}_q(\mathfrak{gl}_N) \leftrightarrow H_n(q)$ | standard, [Jimbo's theorem](#prop:quantum-schur-weyl-duality) \cite{jimbo1986}; of the duality only its row-cap consequence is proved | [Schur–Weyl](#prop:schur-weyl-eightfold) |
-| $\mathbf{3} \otimes \bar{\mathbf{3}} = \mathbf{8} \oplus \mathbf{1}$; $\dim \mathrm{Sym}^3(W_3^*) = \binom{5}{3} = 10$; quantum $[3]_q^3 = (q^2 + q^{-2})[5]_q + 2[2]_q[4]_q + 1$; weight tables | traceless/scalar vector-space split, polynomial-module dimension $10 \neq 4$, and generic-$q$ quantum dimension balance **proved**; $\mathrm{SU}(3)_{\mathrm{f}}$ equivariance and applicability **conditional on $N = 3$** | [meson octet](#prop:meson-octet-decomposition), [decuplet](#prop:borromean-decuplet) |
-| $N = 2$ cannot host the eightfold-way decomposition | **standard**, with a proved *arithmetic* instance: $\dim V_{(1^3)}$ is taken to be $\binom{N}{3}$, and $\binom{N}{3} = 0 \iff N < 3$ is proved. For the singlet channel the row cap is now **proved on the actual module**: the alternating part of $(\mathbb{Q}^N)^{\otimes 3}$ is zero if and only if $N < 3$ (pigeonhole one way, a determinant witness the other), with no hook-content formula. The general row cap $\ell(\lambda) \le N$ and the hook-content dimensions of the other channels stay cited, and the $q$-deformed statement rests on the cited flatness, as in the $q$-deformation row | [Schur–Weyl](#prop:schur-weyl-eightfold) |
-| $\dim V = N = 3$ for the flavour fundamental | **postulated**: the framework supplies $\dim V = 2$ and no $q$ raises the row cap, so $N = 3$ enters as the axiom datum $W$ of [the flavoured definition](#def:flavoured-quantum-observable-universe) ($\Lambda^3 W \cong \mathbf{1}$, $W$ not self-dual). The *obstruction* is proved; a *construction* of $W$ from the :refterm[aether]{#aether} is still missing | item *The $N = 3$ problem* |
+| Quantum Schur–Weyl duality $\mathcal{U}_q(\mathfrak{gl}_N) \leftrightarrow H_n(q)$ | standard, [Jimbo's theorem](#prop:quantum-schur-weyl-duality) \cite{jimbo1986}; at generic $q$ over a field the trace side is **proved**: the Markov trace of the Jimbo action is the level-$N$ Wenzl sum $\sum_\lambda w_\lambda \chi_\lambda$ (`JimboGL.jimboTrace_eq_wenzl`), its kernel is the trace radical (`ker_jimbo_eq_traceRadicalIdeal`), and each multiplicity space has trace $s_\lambda(1, q^2, \dots, q^{2(N-1)})$, the $q$-Weyl character (`JimboGLWeyl.qtr_jimbo_blockIdempotent`). The double centraliser is **proved** in both halves: over a linearly ordered field, for every $q$ that is not a root of unity (`QuantumGLCommutant.range_jimbo_eq_commutant`, `QuantumGLGenericField.commutant_strandBraid_eq_adjoin_gens_ordered`), and over any field of characteristic zero for $q$ transcendental over $\mathbb{Q}$ (`QuantumGLGenericField.range_jimbo_eq_commutant_generic`, `QuantumGLGenericField.commutant_strandBraid_eq_adjoin_gens_generic`). Open: algebraic $q$ off the real line that is not a root of unity | [Schur–Weyl](#prop:schur-weyl-eightfold) |
+| $\mathbf{3} \otimes \bar{\mathbf{3}} = \mathbf{8} \oplus \mathbf{1}$; $\dim \mathrm{Sym}^3(W_3^*) = \binom{5}{3} = 10$; quantum $[3]_q^3 = (q^2 + q^{-2})[5]_q + 2[2]_q[4]_q + 1$; weight tables | traceless/scalar vector-space split, polynomial-module dimension $10 \neq 4$, and generic-$q$ quantum dimension balance **proved**; the decuplet weight is the Markov trace of the three-strand cable symmetriser at the $\mathfrak{sl}_3$ parameter, $[3]^3 \operatorname{tr}(P_{(3)}) = [4][5]/[2]$ (the hook-content dimension, $10$ at $q = 1$) (`ColourWeightFromTrace.tr_sym_hook_content`, $N = 3$, $k = 2$), and the colour singlet $(1,1,1)$ has $\operatorname{tr}(P_{(1^3)}) = 1/[3]^3$ (`tr_singlet`); $\mathrm{SU}(3)_{\mathrm{f}}$ equivariance and applicability **conditional on $N = 3$** | [meson octet](#prop:meson-octet-decomposition), [decuplet](#prop:borromean-decuplet) |
+| $N = 2$ cannot host the eightfold-way decomposition | **standard**, with a proved *arithmetic* instance: $\dim V_{(1^3)}$ is taken to be $\binom{N}{3}$, and $\binom{N}{3} = 0 \iff N < 3$ is proved. For the singlet channel the row cap is now **proved on the actual module**: the alternating part of $(\mathbb{Q}^N)^{\otimes 3}$ is zero if and only if $N < 3$ (pigeonhole one way, a determinant witness the other), with no hook-content formula. The general row cap $\ell(\lambda) \le N$ is **proved** for the Jimbo action at generic $q$ (`JimboGL.jimbo_eq_zero_iff_rowCap_blocks_vanish`) and for the Wenzl weights (`wenzlWeight_eq_zero_iff`), and from the Markov rule alone for the antisymmetriser: at $[N] z = q^N$ the antisymmetriser on $N+1$ or more strands has trace $0$ (`ColourWeightFromTrace.tr_alt_rowCap`). The quantum dimensions are the principal specialisations $s_\lambda(1, q^2, \dots)$ (`qtr_jimbo_blockIdempotent`); for the one-row shapes the hook-content form is derived from the Markov trace of the cable symmetriser (`ColourWeightFromTrace.tr_sym_hook_content`) | [Schur–Weyl](#prop:schur-weyl-eightfold) |
+| $\dim V = N = 3$ for the rank-three fundamental $W$ (colour triple since the 2026-12-05 ruling) | **postulated**: the framework supplies $\dim V = 2$ and no $q$ raises the row cap, so $N = 3$ enters as the axiom datum $W$ of [the flavoured definition](#def:flavoured-quantum-observable-universe) ($\Lambda^3 W \cong \mathbf{1}$, $W$ not self-dual). The *obstruction* is proved; a *construction* of $W$ from the :refterm[aether]{#aether} is still missing | item *The $N = 3$ problem* |
 | No object of the single-fibre category reaches $\dim W = 3$ through the $\mathrm{Sym}^2$ gate | **proved**, and at *object* level rather than only for irreducible summands: the Frobenius--Schur count forces a passing $W$ to be a sum of pairwise *distinct* even-dimensional irreps, so $\dim W$ is even, and $3$ is odd | item *The $N = 3$ problem* |
 | Inequivalent fibre functors of the single-fibre category | **standard** \cite{bichon2003}: they exist at every dimension $n \ge 2$ and are real at $q_0$; and **proved** that none of them supplies a one-dimensional summand of $V^{\otimes 3}$ --- the spin-$0$ object is absent by Clebsch--Gordan parity, so the fusion rules, which every fibre functor preserves, exclude $\mathbf{10} \oplus \mathbf{8} \oplus \mathbf{8} \oplus \mathbf{1}$ at every $n$ | item *The $N = 3$ problem* |
 | Writhe-to-isospin map $w \mapsto I_3$ on the nucleon doublet | derived, scale-free, no fitted parameters, for the writhe of the inter-nucleon arc; the nucleon braid word has writhe $0$ for both nucleons | [flavour charges](#rem:flavor-charge-assignments) |
@@ -31,12 +31,12 @@ the list cannot silently break the pointers.
 | Octonionic $\mathbf{3}$ passes the $\mathrm{Sym}^2$ gate | **proved**: at dimension three, passing the gate forces a complex-type summand, and the Günaydin--Gürsey triple is complex type --- every $J_6$-compatible $\mathfrak{su}(3)$-invariant bilinear form on the colour triplet vanishes, so $\mathrm{Sym}^2(\mathbf{3})$ has no singlet and $\mathbf{3} \not\cong \bar{\mathbf{3}}$ | [Schur–Weyl](#prop:schur-weyl-eightfold) |
 | The octonion algebra $\mathbb{O}$ and $G_2 = \mathrm{Aut}(\mathbb{O})$ | **established**: [definition](#def:octonion-algebra) in [the colour-algebra section](#sec:color-algebra), with $\mathrm{Der}(\mathbb{O}) = \mathfrak{g}_2$ (\cite{baez2002}) and the Baez-convention multiplication | [definition](#def:octonion-algebra) |
 | Continuous $G_2$ completion ($S^6 = G_2/\mathrm{SU}(3)_{\mathrm{c}}$) | Lie-algebra level **proved**: $\dim \mathrm{Der}(\mathbb{O}) = 14$ and the stabilizer of a unit imaginary has $\dim = 8$, so $\dim \mathfrak{g}_2 - \dim \mathfrak{su}(3) = 6 = \dim S^6$. **Open**: the continuous Lie group $G_2$ and the coset $S^6$ themselves — an infrastructure gap, not a structural one | item *Continuous $G_2$ completion* |
-| Flavour vs. colour ($\mathrm{SU}(3)_{\mathrm{f}}$ vs. $\mathrm{SU}(3)_{\mathrm{c}}$) | **open**: whether same, different, or groupoid-dual | item *Flavour versus colour separation* |
+| Flavour vs. colour ($\mathrm{SU}(3)_{\mathrm{f}}$ vs. $\mathrm{SU}(3)_{\mathrm{c}}$) | **shared**: one $W$ serves both roles; $\mathrm{SU}(3)_{\mathrm{f}}$ is approximate and an exact flavour object is Open \cite{greenberg1964} | item *Flavour versus colour separation* |
 | Gell-Mann–Okubo has no discriminating power | **proved**: $4m_K^2 - 3m_\eta^2 - m_\pi^2 = 0$ identically for *any* first-order octet breaking | [meson mass splitting](#rem:meson-mass-splitting) |
 | :refterm[Meson]{#categorical-meson} mass splitting; the GMO **deviation** | **partially resolved** (sign), **open** (magnitude): rational quantum Casimir gives $(4M_K - 3M_\eta - M_\pi)/(M_\pi - M_\eta) = -((q-1)/(q+1))^2$ (**proved**, matching both meson $+$ and baryon $-$ signs at $q_0$), but accounts for only $1.21\%$ of the $6.43\%$ meson deviation; $\eta$--$\eta'$ mixing remains open | [meson mass splitting](#rem:meson-mass-splitting), item *The Gell-Mann--Okubo deviation* |
 | Spin–flavour–colour selection of the Young symmetriser | **reduced to two labelled inputs**: given Fermi statistics and a colour singlet, the spin $\otimes$ flavour factor is forced symmetric, and at $N_c = 3$ the colour singlet is unique up to scale (**proved**). **Open**: deriving either input from the braid structure; the Cauchy pairing of spin $3/2$ with the decuplet stays cited | item *Spin--flavour--colour selection rule* |
-| Truncation ("freeze-out") mechanism | **open**: heuristic, no derivation | item *Truncation mechanism* |
-| Three generations | **reduced to one labelled premise**: if a lepton $T(2,n)$ must bound its minimal Seifert surface inside $\Sigma_4$ along an *essential* curve, the admissible windings are exactly $n \in \{3,5,7\}$, $g(\Sigma_4) - 1 = 3$ of them; the same criterion removes $n = 1$ and $n = 9$ (**proved** downstream of the cited curve classification). **Open**: deriving the essentiality premise; and the count is of *sided* curves, since up to the complement involution $k \mapsto 4-k$ there are $2$ types | item *Three generations* |
+| Truncation ("freeze-out") mechanism | **open**: heuristic, no derivation; the Müger-centre reading is excluded at generic $q$ and gives only $\mathrm{SU}(2)$ at $q \to 1$ | item *Truncation mechanism* |
+| Three generations | **superseded as the generation assignment** ([named choice](#sec:introduction-named-choices) N5): the charged leptons are the even ladder $T(2,2g)$, $g = 1,2,3$, and the count of three is [proved on that ladder](#prop:three-generations-even-ladder) (*Conditional* on null-homologous components). The odd-winding filter $n \in \{3,5,7\}$ from an essential Seifert boundary (former N39, retired) is kept below as a record of the earlier route; it feeds nothing current | item *Three generations* |
 
 The chapter cannot do without **$N = 3$**: the meson octet, the baryon
 multiplets, and every quark row of the dictionary are conditional on a
@@ -60,8 +60,8 @@ Gell-Mann--Nishijima relation.
    (the alternating channel
    $\binom{N}{3}$ vanishes iff $N < 3$, and the decuplet dimension forces
    $N = 3$) --- so the obstruction is settled and only the construction is
-   missing.  In [the flavoured definition](#def:flavoured-quantum-observable-universe), the flavour fundamental is
-   *postulated* as the axiom datum $W$ of
+   missing.  In [the flavoured definition](#def:flavoured-quantum-observable-universe), the rank-three fundamental is
+   *postulated* as the axiom datum $W$ (read as the colour triple since 2026-12-05; flavour is derived) of
    [the flavoured definition](#def:flavoured-quantum-observable-universe), with
    condition (iii) kept for $V$; results that use $W$ are consequences of the
    extended axioms, not derivations from the original ones.  *Open:* construct a
@@ -225,6 +225,16 @@ Gell-Mann--Nishijima relation.
    This is an infrastructure obstruction, not a structural one.
 
 4. **Flavour versus colour separation.**
+   *Ruled (owner, 2026-12-05).* The two are distinct. One object $W$
+   gives only the one-dimensional $\Lambda^3 W$, while a totally
+   antisymmetric three-quark state needs the colour singlet
+   $\Lambda^3 C$ tensored with the symmetric flavour part
+   $\mathrm{Sym}^3 F$ \cite{greenberg1964}. The axiom datum $W$ is
+   therefore read as the colour triple, and the flavour triple $u, d, s$
+   is derived (the two weights of $V$ and the generation-two down
+   strand), so flavour $\mathrm{SU}(3)$ is approximate. The discussion
+   below records why the $\mathrm{Sym}^2$ gate alone could not decide it.
+
    The octonionic $\mathrm{SU}(3)_{\mathrm{c}}$ is colour.  The eightfold-way
    classification requires flavour $\mathrm{SU}(3)_{\mathrm{f}}$.  Whether these
    are the same, different, or related by a groupoid-level duality
@@ -290,8 +300,20 @@ Gell-Mann--Nishijima relation.
    Lie group rather than the full groupoid symmetry?  Root-of-unity
    truncation is a candidate (T4), but no derivation of the specific
    root of unity from QOU axioms exists.
+   The Müger-centre reading has been tested on the subcategory generated
+   by $V$ \cite{muger2000-galois}: the transparent objects are only the
+   unit at generic $q$ and at every root of unity up to level $24$ (where
+   the largest symmetric piece is $\langle V_0, V_k\rangle$, giving at most
+   $\mathbb{Z}/2$), and they are everything only at $q \to 1$, where the
+   reconstructed group is $\mathrm{SU}(2)$. So neither root-of-unity
+   truncation nor de-equivariantisation by the Müger centre produces a
+   larger Lie group from $V$ alone.
 
 6. **Three generations.**
+   *Superseded as the generation assignment by the even lepton ladder
+   $T(2,2g)$ (named choice N5); the odd-winding
+   reduction below is kept as the record of the earlier route, and former
+   N39 (essential boundary) is retired.*
    The $A_2$ root system and eightfold-way classification are
    generation-independent.  Why there are exactly three generations
    of fermions is a separate open problem (T6), not addressed here.
@@ -385,5 +407,15 @@ Gell-Mann--Nishijima relation.
    $z_2(q) - z_3(q) = q^3 / ((q^2+1)(q^4+q^2+1)) \neq 0$ ($0.1634$ at
    $q_0$) and induce non-proportional Ocneanu weight vectors on $H_3(q)$
    ($w_{(1^3)}(q, z_2) = 0$ whereas $w_{(1^3)}(q, z_3) = [3]_q^{-3} \neq
-   0$).  *Open:* constructing the categorical rank-$3$ object $W_3$ that
-   instantiates the $r = 3$ level (T3f).
+   0$).  These are the Markov ratios of one braiding on two modules, so they do
+   not conflict.  On $V^{\otimes n}$ the ratio is $z_2$, also when $V^{\otimes n}$
+   is read inside $W^{\otimes n}$ for the Levi object $W = V \oplus \det^{-1}$
+   (the $z_3$ pivotal restricts to convention D there).  On $W^{\otimes n}$, with
+   the $\mathfrak{gl}_3$ braiding datum `LeviColourGl3Braiding`, the ratio is $z_3$.
+   The weight $w_{(1^3)}$ is the column cap at $z_2$ (`tr_alt_rowCap`, $N = 2$)
+   and the colour singlet at $z_3$ (`tr_singlet`); the difference
+   $z_2 - z_3$ is `z2_sub_z3`.  An exact check at $q = 3/2$ confirms all three for
+   $n \le 4$ ([audit](https://github.com/litlfred/qou/blob/main/docs/audits/2026-12-07-colour-antisymmetriser-n30-factor.md)).
+   *Open:* an instance of `LeviColourGl3Braiding` inside the aether, which is
+   what constructing the rank-$3$ object $W_3$ at the $r = 3$ level (T3f) now
+   means.

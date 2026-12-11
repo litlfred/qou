@@ -11,6 +11,7 @@ export default proposition({
     "prop:torus-embeddable-complete",
     "prop:bar-t-duality-aether",
   ],
+  proofs: ["prf:weak-spectral-completeness"],
   tags: [
     "tier:S",
     "electroweak",

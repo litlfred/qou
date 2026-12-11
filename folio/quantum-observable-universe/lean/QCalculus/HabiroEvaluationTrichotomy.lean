@@ -127,7 +127,7 @@ theorem qPoch_eq_zero_of_pow_eq_one {R : Type*} [CommRing R] (q : R) (N : ℕ)
     (hN : 1 ≤ N) (hq : q ^ N = 1) : ∀ n, N ≤ n → qPoch q n = 0 := by
   intro n hn
   induction n with
-  | zero => omega
+  | zero => exact absurd hn (by omega)
   | succ m ih =>
       rcases Nat.lt_or_ge m N with hm | hm
       · -- then `m + 1 = N`, and the new factor is `1 - q^N = 0`

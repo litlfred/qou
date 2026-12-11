@@ -362,6 +362,23 @@ def main():
         "chance_at_least_one_within_10pct": fmt(1 - (1 - p11) ** len(errs11), 6),
         "note": "Readings only.",
     }
+    # ---- round 12: anchor read by the release's own functional ----
+    lam_r1 = me / release_R1
+    qb_r1 = lam_r1 * release_R1
+    r2_steps = {str(u): fmt(mp.log(te[u] / te[u + 1])) for u in range(3)}
+    r2_steps_dim = {str(u): fmt(mp.log((te[u] / mp.binomial(3, u)) / (te[u + 1] / mp.binomial(3, u + 1))))
+                    for u in range(3)}
+    r2_steps_qdim = {str(u): fmt(mp.log((te[u] / qbinom(3, u, q)) / (te[u + 1] / qbinom(3, u + 1, q))))
+                     for u in range(3)}
+    res["round12"] = {
+        "preregistration": "docs/audits/2026-12-05-c9-lambda-round12-same-functional-anchor-preregistration.md",
+        "R1_same_functional": {"Lambda_over_me": fmt(lam_r1 / me), "Q_beta_MeV": fmt(qb_r1, 20),
+                               "rel_err_pct": fmt(100 * (qb_r1 / qb_exp - 1), 8)},
+        "R2_electron_unit_steps_ln": r2_steps,
+        "R2_electron_unit_steps_dim_normalised_ln": r2_steps_dim,
+        "R2_electron_unit_steps_qdim_normalised_ln": r2_steps_qdim,
+        "note": "R2 central step u=1->2 is the one-unit charge step of the electron; all-sector trace constancy makes it 0.",
+    }
     out = _HERE.with_name("qbeta-c9-lambda-release-rule.witness.json")
     atomic_write_json(out, res, indent=1)
     print(out)
@@ -376,6 +393,7 @@ def main():
     print("round9", res["round9"])
     print("round10", res["round10"])
     print("round11", res["round11"])
+    print("round12", res["round12"])
     print("within10", res["round7"]["selection_check"]["cells_within_10pct"])
 
 

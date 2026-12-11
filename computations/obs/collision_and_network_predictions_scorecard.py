@@ -387,15 +387,18 @@ def main() -> int:
         mirror_33_over_dd_ame = dq_33_ame_mev / dq_dd_ame_mev
 
         # Zero-fit QOU electrostatic evaluations of the single internal pp pair in 3He:
-        # (i) FCC uniform-sphere nuclear radius R(3He) = r0_FCC * 3^{1/3}, E_C = (3/5) alpha_FormB hbar*c / R(3He)
+        # (i) FCC uniform-sphere nuclear radius R(3He) = r0_FCC * 3^{1/3}. The uniform-sphere law
+        # E_C = (3/5) Z(Z-1) alpha hbar c / R is Z(Z-1)/2 pairs at 6/(5R) each, so the one pp pair of
+        # 3He (Z = 2) carries (6/5) alpha hbar c / R. Corrected 2026-12-04 from (3/5), which is half
+        # the pair (conj:uniform-sphere-fcc-charge; Lean UniformSphereFccCharge.he3).
         r_3he_fcc_fm = r0_fcc_fm * mp.cbrt(three)
-        dq_dd_qou_fcc_mev = (three / five) * alpha_q * hbar_c_mev_fm / r_3he_fcc_fm
+        dq_dd_qou_fcc_mev = (two * three / five) * alpha_q * hbar_c_mev_fm / r_3he_fcc_fm
         dq_dd_fcc_rel_err = (dq_dd_qou_fcc_mev - dq_dd_ame_mev) / dq_dd_ame_mev
         dq_dd_fcc_pull = (dq_dd_qou_fcc_mev - dq_dd_ame_mev) / dq_dd_ame_unc_mev
 
-        # (ii) Pion-Compton single-pair radius R = r_pi * 3^{1/3}: E_C = (3/5) alpha_FormB hbar*c / (r_pi * 3^{1/3})
+        # (ii) Pion-Compton single-pair radius R = r_pi * 3^{1/3}: one pair, E_C = (6/5) alpha_FormB hbar*c / (r_pi * 3^{1/3})
         r_3he_rpi_fm = r_pi_fm * mp.cbrt(three)
-        dq_dd_qou_rpi_pair_mev = (three / five) * alpha_q * hbar_c_mev_fm / r_3he_rpi_fm
+        dq_dd_qou_rpi_pair_mev = (two * three / five) * alpha_q * hbar_c_mev_fm / r_3he_rpi_fm
 
         # (iii) Cross-check existing repo witnesses (`charge-coulomb-tn3he-derived` & `mirror-nuclei`)
         cc_data = json.loads(

@@ -44,7 +44,7 @@ variable {k : Type u} {A : Type w} [CommRing k] [Algebra ℚ k] [Ring A] [Algebr
 namespace CasimirData
 
 /-- The cyclic leg permutation `(a ⊗ b) ⊗ c ↦ (b ⊗ c) ⊗ a`. -/
-noncomputable def cycl : T3 k A →ₐ[k] T3 k A :=
+def cycl : T3 k A →ₐ[k] T3 k A :=
   (Algebra.TensorProduct.comm k A (A ⊗[k] A)).toAlgHom.comp
     (Algebra.TensorProduct.assoc k k A A A).toAlgHom
 
@@ -128,7 +128,7 @@ theorem tau12_tau12 (x : T3 k A) : tau12 (tau12 x) = x := by
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
 /-- The swap of the last two legs, `(a ⊗ b) ⊗ c ↦ (a ⊗ c) ⊗ b`. -/
-noncomputable def tau23 : T3 k A →ₐ[k] T3 k A :=
+def tau23 : T3 k A →ₐ[k] T3 k A :=
   (Algebra.TensorProduct.assoc k k A A A).symm.toAlgHom.comp
     ((Algebra.TensorProduct.map (AlgHom.id k A) (Algebra.TensorProduct.comm k A A).toAlgHom).comp
       (Algebra.TensorProduct.assoc k k A A A).toAlgHom)

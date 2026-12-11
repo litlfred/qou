@@ -75,13 +75,15 @@ theorem lap_torus (u v : Rˣ) (x : OqSU2 R q) :
 
 end Ring
 
-variable {K : Type*} [Field K] (q : Kˣ)
+section Haar
+
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
 local notation "T" => torusScaleAlgHom q q⁻¹ q⁻¹⁻¹
 
 section Budget
 
-variable (hq : ∀ n : ℕ, 0 < n → (q : K) ^ n ≠ 1)
+variable (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1))
 include hq
 
 /-- Integration by parts for `X₊` on the whole algebra. -/
@@ -117,7 +119,7 @@ theorem haarState_budget_full (a b : OqSU2 K q) :
 /-- `h(L u · u) = h(u · L(σ u))`. -/
 theorem haarState_lap_mul (u : OqSU2 K q) :
     haarState q (lap q u * u) = haarState q (u * lap q (modularAut q u)) := by
-  rw [haarState_modular q (fun k => (qSqNum_ne_zero_of_not_root q hq k).isUnit), modularAut, lap_torus]
+  rw [haarState_modular q (qSqNum_isUnit_of_not_root q hq), modularAut, lap_torus]
 
 /-- **Energy rate on the whole algebra.** For `u̇ = −νLu`,
 `h(u̇ u) + h(u u̇) = ν q² (h(X₊u · X₋(T u)) + h(X₊u · X₋(T σ u)))`. -/
@@ -139,6 +141,8 @@ theorem energy_rate_full_of_fixed (ν : K) (u : OqSU2 K q) (hT : T u = u)
 
 end Budget
 
+end Haar
+
 section Ordered
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (q : Kˣ)
@@ -149,9 +153,12 @@ theorem energy_rate_full_dissipates (hq : ∀ n : ℕ, 0 < n → (q : K) ^ n ≠
     (u : OqSU2 K q) (hu : compactStar q u = u)
     (hT : torusScaleAlgHom q q⁻¹ q⁻¹⁻¹ u = u) (hσ : modularAut q u = u) :
     haarState q ((-ν) • lap q u * u) + haarState q (u * ((-ν) • lap q u)) ≤ 0 := by
-  rw [energy_rate_full_of_fixed q hq ν u hT hσ]
-  exact mul_nonpos_of_nonneg_of_nonpos (by positivity)
-    (haarState_plusMinus_nonpos q hq0 hq1 s hs u hu)
+  have hneg := haarState_plusMinus_nonpos q hq0 hq1 s hs u hu
+  have hq' : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1) := fun n hn =>
+    (sub_ne_zero.2 (hq n hn)).isUnit
+  have h2 : (0 : K) ≤ 2 * ν * ((q : K) * q) := by positivity
+  exact (energy_rate_full_of_fixed q hq' ν u hT hσ).trans_le
+    (mul_nonpos_of_nonneg_of_nonpos h2 hneg)
 
 end Ordered
 

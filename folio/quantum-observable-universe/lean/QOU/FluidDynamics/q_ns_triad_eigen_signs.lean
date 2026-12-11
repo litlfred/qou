@@ -187,7 +187,7 @@ theorem haarState_pair_jacobi_self_ne_zero {n : ℕ} (hn : 0 < n) :
     have := lam_injective_of_not_root q hp hn
     rwa [lam_zero] at this
   exact mul_ne_zero (neg_ne_zero.mpr (mul_ne_zero hq0 hq0))
-    (mul_ne_zero hl (haarState_jacobiPoly_sq_ne_zero q hp n))
+    (mul_ne_zero hl (haarState_jacobiPoly_sq_ne_zero q (fun m => (sub_ne_zero.2 (Ne.symm (hp m))).isUnit) n))
 
 end Triangle
 

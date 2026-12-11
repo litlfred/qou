@@ -83,7 +83,7 @@ namespace AlphaEmConditionalReduction
 
 open QOU.Core.LawvereCut (Cut CutEvaluation)
 open QOU.QInteger (qIntBal)
-open QOU.QPochhammer (ArchimedeanLimit archimedeanLimit_zero LiTwo LiTwo_duplication)
+open _root_.QPochhammer (ArchimedeanLimit archimedeanLimit_zero LiTwo LiTwo_duplication)
 open QOU.Archimedean (bringTilingEuler bringTilingEuler_eq bringSurfaceArea
   bringZeroModeValue bringZeroMode_fully_tiling_derived firstBetti)
 open QOU.Archimedean.BringSchwingerNormalizationDerivation

@@ -1,15 +1,15 @@
-import QOU.MassTheory.HadronicMass
+import QOU.Transcendental.MassTheory.HadronicMassData
 
 
 /-!
 # QOU.HadronicMass.nucleon_borromean_topology
 
 The proton and neutron are each modelled as a Borromean
-configuration `(6_2^3)` of three quark vortices, bound internally
-by Hopf links `ℒ_Hopf` representing the strong force between each
-quark pair.  The nucleon mass functional therefore decomposes as a
-`QuarkFlavorFactor` times a topological-mass evaluation on
-`ℒ_Hopf`.
+configuration `(6_2^3)` of three quark vortices.  Any two components
+of `6_2^3` form an unlink, so the binding of a quark pair is not a
+sublink of the configuration; it is modelled by a separate
+two-component link, the Hopf link `ℒ_Hopf` (closure of `σ₁²`), whose
+hyperbolic volume is `0`.
 
 The Lake module [`lean/QOU/HadronicMass.lean`](../../lean/QOU/HadronicMass.lean)
 exposes `QuarkFlavorFactor` (the three-quark content) together with
@@ -33,8 +33,9 @@ namespace QOU.HadronicMass
 
     A nucleon's topological data consists of a `QuarkFlavorFactor`
     encoding its three quark content together with the Borromean
-    hyperbolic volume `vol_borromean` (external 3-link) and the
-    Hopf-link volume `vol_hopf_link` (internal pairwise binding).
+    hyperbolic volume `vol_borromean` (the three-component link) and
+    the volume `vol_hopf_link` of the separate two-component Hopf link
+    that models pairwise binding.
     The lemma packages the existence of a coherent datum: the Lake
     module's `proton_quarks` already realises one such instance,
     The existence statement holds. -/

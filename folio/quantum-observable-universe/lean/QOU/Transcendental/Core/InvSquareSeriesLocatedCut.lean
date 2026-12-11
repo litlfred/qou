@@ -6,34 +6,18 @@ import QOU.Transcendental.MathlibExt.DilogarithmArchimedeanLimit
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadVolumeConjecture
 import QOU.Transcendental.Confinement.WedderburnCatalanBridge
 import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements
+import QOU.Core.InvSquareSeriesLocatedCut
+import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements.SummableInvSuccSq
 
 /-!
-# Inverse-square series as located cuts, with an explicit rate
+# Inverse-square series as located cuts, with an explicit rate: the archimedean step
 
-Owner rulings 2026-11-27 (one non-constructive axiom, Lawvere `coev = 0`) and
-2026-11-30 ("push coev": no theorem takes `[Coev E]`; locatedness comes from an
-explicit rate). Strangler step of brief S-CV, drained by
-`scripts/coev-routing-audit.py`.
+The algebraic part of this module lives in `QOU.Core.InvSquareSeriesLocatedCut` (same namespace, same
+declaration names). This file keeps what needs the real place.
 
-A `tsum` is a limit whose existence is not witnessed. For a series dominated by
-`1/(k+1)²` the limit is replaced by its cut, with a rate:
+The real place enters through `hasSum_telescope_from` (kept with it, because their statements or proofs are analytic or use it: `convergesTo_of_rate`, `summable_of_abs_le_inv_sq`, `abs_partial_sub_tsum_le`, `convergesTo_tsum_of_abs_le_inv_sq`, `abs_cl2Term_le`, `Cl_2_convergesTo`, `LiTwo_convergesTo`, `catalanG_convergesTo`, `catalanDirichletSeries_convergesTo`, `catalanConstant_convergesTo`, `clausenPiThird_convergesTo`). Every declaration whose statement and proof are algebraic lives in Core.
 
-* `abs_partial_sub_tsum_le`: `|∑_{k<n} f k − ∑' k, f k| ≤ 2/(n+1)`, from
-  `1/(k+1)² ≤ 2/(k+1) − 2/(k+2)` telescoping;
-* `convergesTo_tsum_of_abs_le_inv_sq`: the sequence cut of the partial sums is
-  located and contains the sum (`QOU.Core.CutLimit.ConvergesTo`); the modulus is
-  `N > 2/ε` (`convergesTo_of_rate`).
-
-Applied to three transcendental quantities of the corpus:
-
-* the Clausen function `Cl₂ θ` (`QOU.Archimedean.Cl_2`), for every `θ`; Catalan's
-  `G = Cl₂(π/2)` and `Cl₂(π/3)` inherit the rate;
-* the dilogarithm `Li₂ x` (`QOU.QPochhammer.LiTwo`) on its closed disc `|x| ≤ 1`;
-* Catalan's constant `G = ∑ (−1)ⁿ/(2n+1)²` (`QOU.Knot.WhiteheadVC.catalanG`,
-  and its copy `QOU.Transcendental.Volumes.catalanConstant`);
-* `Cl₂(π/3)` as `QOU.Transcendental.Volumes.clausenPiThird`.
-
-No `[Coev E]`, no `axiom`, no empirical value.
+Archimedean step: T3 hasSum_telescope_from
 -/
 
 namespace QOU.Transcendental.InvSquareSeriesLocatedCut
@@ -60,14 +44,6 @@ theorem convergesTo_of_rate [Archimedean K] {a : ℕ → K} {L C : K}
   nlinarith
 
 end Rate
-
-/-- `1/(k+1)² ≤ 2/(k+1) − 2/(k+2)`: the telescoping majorant. -/
-theorem inv_sq_le_telescope (k : ℝ) (hk : 0 ≤ k) :
-    1 / (k + 1) ^ 2 ≤ 2 / (k + 1) - 2 / (k + 2) := by
-  have h1 : 0 < k + 1 := by linarith
-  have h2 : 0 < k + 2 := by linarith
-  rw [div_sub_div _ _ h1.ne' h2.ne', div_le_div_iff₀ (by positivity) (by positivity)]
-  nlinarith
 
 /-- The telescoping majorant sums to `2/(n+1)` from index `n` on. -/
 theorem hasSum_telescope_from (n : ℕ) :
@@ -136,8 +112,6 @@ theorem convergesTo_tsum_of_abs_le_inv_sq :
 
 end General
 
-/-! ### The Clausen function `Cl₂` -/
-
 theorem abs_cl2Term_le (θ : ℝ) (k : ℕ) :
     |Real.sin ((k + 1) * θ) / ((k : ℝ) + 1) ^ 2| ≤ 1 / ((k : ℝ) + 1) ^ 2 := by
   have hk : (0 : ℝ) < ((k : ℝ) + 1) ^ 2 := by positivity
@@ -148,32 +122,14 @@ theorem abs_cl2Term_le (θ : ℝ) (k : ℕ) :
 /-- **`Cl₂ θ` is a located cut, by the rate `2/(n+1)`, for every `θ`.** -/
 theorem Cl_2_convergesTo (θ : ℝ) :
     ConvergesTo (fun n => ∑ k ∈ Finset.range n, Real.sin ((k + 1) * θ) / ((k : ℝ) + 1) ^ 2)
-      (QOU.Archimedean.Cl_2 θ) :=
+      (ClausenFunctionMathlibFiller.Cl_2 θ) :=
   convergesTo_tsum_of_abs_le_inv_sq (abs_cl2Term_le θ)
-
-/-! ### The dilogarithm `Li₂` on its closed disc -/
-
-theorem abs_liTwoTerm_le {x : ℝ} (hx : |x| ≤ 1) (k : ℕ) :
-    |x ^ (k + 1) / ((k : ℝ) + 1) ^ 2| ≤ 1 / ((k : ℝ) + 1) ^ 2 := by
-  have hk : (0 : ℝ) < ((k : ℝ) + 1) ^ 2 := by positivity
-  rw [abs_div, abs_of_pos hk, abs_pow]
-  gcongr
-  exact pow_le_one₀ (abs_nonneg x) hx
 
 /-- **`Li₂ x` is a located cut on `|x| ≤ 1`, by the rate `2/(n+1)`.** -/
 theorem LiTwo_convergesTo {x : ℝ} (hx : |x| ≤ 1) :
     ConvergesTo (fun n => ∑ k ∈ Finset.range n, x ^ (k + 1) / ((k : ℝ) + 1) ^ 2)
-      (QOU.QPochhammer.LiTwo x) :=
+      (QPochhammer.LiTwo x) :=
   convergesTo_tsum_of_abs_le_inv_sq (abs_liTwoTerm_le hx)
-
-/-! ### Catalan's constant `G = ∑ (−1)ⁿ/(2n+1)²` -/
-
-theorem abs_catalanTerm_le (k : ℕ) :
-    |(-1 : ℝ) ^ k / (2 * k + 1) ^ 2| ≤ 1 / ((k : ℝ) + 1) ^ 2 := by
-  have hk : (0 : ℝ) < (2 * (k : ℝ) + 1) ^ 2 := by positivity
-  rw [abs_div, abs_of_pos hk, abs_pow, abs_neg, abs_one, one_pow]
-  gcongr
-  linarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
 
 /-- **Catalan's `G` is a located cut, by the rate `2/(n+1)`.** -/
 theorem catalanG_convergesTo :

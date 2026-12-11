@@ -206,7 +206,7 @@ theorem lift_iff_liftSolvableOver (K : Type*) [CommRing K] [Nontrivial K] [Algeb
 /-- **A `K`-associator kills the obstruction.** If a group-like `K`-associator modulo some
 `N ≥ d + 1` agrees with `1 ⊗ Φ` modulo `FFK d`, the obstruction of `Φ` at degree `d` lies in the
 image of `obsLin d` over `ℚ`. -/
-theorem obstruction_mem_range_of_groupLikeK {K : Type*} [Field K] [Algebra ℚ K] {d N : ℕ}
+theorem obstruction_mem_range_of_groupLikeK {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K] {d N : ℕ}
     (hd : 1 ≤ d) (hdN : d + 1 ≤ N) {E Φ : F2} (hE : FreeAlgebra.algebraMapInv E = 1)
     (hΦ : FreeAlgebra.algebraMapInv Φ = 1) {Ψ : K ⊗[ℚ] F2} (hK : AssocK K N E Ψ)
     (hGL : GLK K N Ψ) (hm : Ψ - (1 : K) ⊗ₜ Φ ∈ FFK K d) :

@@ -127,6 +127,9 @@ Notes
   `t_zero_alt_sym_magnitude`), so B/A simplifies algebraically.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import mpmath  # display-only: mpmath.nstr in f-strings (mpf has no float __format__ on mpmath 1.3.0)
 
 import sys as _sys
@@ -157,8 +160,16 @@ from codata_constants import M_E_MEV  # CODATA-2022 full precision
 # the fix is to read it from there rather than to bump the digits.
 from experimental_constants import ALPHA_EM_INV  # noqa: E402
 
+# This producer is float64 BY DESIGN (numpy.linalg eigenvalues, see the header).
+# Registry constants arrive as mpf; mixing an mpf with a float64 operand yields
+# an mpf that PRINTS 60 digits while carrying 53 bits, which the float64-padding
+# ratchet correctly calls fake precision. Convert once, here, so every derived
+# quantity is an honest float64.
+M_E_MEV = float(M_E_MEV)  # float64-intentional: archimedean-by-design producer
+ALPHA_EM_INV = float(ALPHA_EM_INV)  # float64-intentional: archimedean-by-design producer
+
 ALPHA_EM = 1.0 / ALPHA_EM_INV
-HBARC_MEV_FM = 197.3269804  # ℏc in MeV·fm (CODATA 2022)
+HBARC_MEV_FM = float(_NI.HBAR_C_MEV_FM_CODATA2022)  # float64-intentional  # ℏc in MeV·fm (CODATA 2022)
 R_0_FM = 1.2  # nuclear radius constant: R = r_0 · A^{1/3}
 
 # Hadronic energy unit, E_0 = m_e / (q_0 (q_0 - 1))
@@ -215,9 +226,9 @@ def crossing_counts_free(Z: int, N: int) -> tuple[int, int, int]:
 # Source: AME2020 atomic mass evaluation (Wang et al. 2021).
 # Total binding / mass number A.
 AME_BA = {
-    "4He": 7.07391420,
-    "12C": 7.68014481,
-    "40Ca": 8.55130323,
+    "4He": _NI.AME2020_BA_He4_MEV,
+    "12C": _NI.AME2020_BA_C12_MEV,
+    "40Ca": _NI.AME2020_BA_Ca40_MEV,
 }
 
 
@@ -308,7 +319,7 @@ def fit_c_s_to_4he() -> float:
     # Predicted = spec - surface(c_S) - coulomb  ⇒  surface = spec - coulomb - target
     surface_target = spec - coulomb - target
     ell2 = math.log(TWO_Q / 2.0)
-    c_S = surface_target / (E_0_MEV * ell2 * A ** (-1.0 / 3.0))
+    c_S = surface_target / (E_0_MEV * ell2 * A ** (-1.0 / 3.0))  # measured-inverse: c_S set so B/A(4He) equals AME2020 (bean qou-sdx13)
     return c_S
 
 
@@ -326,6 +337,22 @@ def predict_b_over_a(Z: int, N: int, c_S: float) -> dict:
 
 
 # --- Build the witness ---------------------------------------------
+def _f64_as_repr_strings(obj):
+    """Record every float64 as its shortest round-trip decimal STRING.
+
+    A string with <= 17 significant digits claims exactly the precision the
+    double carries; a raw JSON float is read by the raw-float64 ratchet as an
+    unqualified float64 and an mpf(float) expansion as 60 fake digits.
+    """
+    if isinstance(obj, float):
+        return repr(obj)
+    if isinstance(obj, dict):
+        return {k: _f64_as_repr_strings(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_f64_as_repr_strings(v) for v in obj]
+    return obj
+
+
 def build_witness() -> dict:
     c_S = fit_c_s_to_4he()
     nuclei = [
@@ -393,7 +420,7 @@ def main() -> int:
     sys.path.insert(0, str(HERE))
     from witness_base import WitnessBuilder  # noqa: E402
     (WitnessBuilder
-        .wrap_legacy("b-over-a", witness,
+        .wrap_legacy("b-over-a", _f64_as_repr_strings(witness),
                      script_path=__file__, engine="python",
                      start_time=start_time)
         .save())

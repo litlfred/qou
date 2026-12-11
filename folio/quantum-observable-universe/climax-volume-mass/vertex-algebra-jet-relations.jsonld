@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-vertex-algebra-relations",
     "papers/quantum-observable-universe/blocks/rem-prolongation-categorical"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-vertex-algebra-jet-relations"
+  ],
   "cites": [
     "references/kassel1995",
     "references/jones1987",

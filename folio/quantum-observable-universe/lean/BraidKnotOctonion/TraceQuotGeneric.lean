@@ -81,7 +81,7 @@ LaTeX label: `thm:trace-radical-generic-field`
 
 namespace QOU.SchurWeyl.TraceQuotGeneric
 
-open YoungDiagram QOU.Mathlib QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep
+open YoungDiagram QOU.Mathlib _root_.PermInversion QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep
 open QOU.QBeta.TemperleyLiebTower QOU.QBeta.MarkovTraceQuotient
 
 /-! ## The genericity hypotheses that are implied by `NotRootOfUnity q` -/

@@ -61,12 +61,12 @@ open QOU.Machinery.H3
 variable {R : Type*} [CommRing R]
 
 /-- The Hecke parameter `h = q − q⁻¹`. -/
-noncomputable def hD (q : R) : R := QOU.Core.QStep.stepTwo q (Ring.inverse q)
+noncomputable def hD (q : R) : R := QStep.stepTwo q (Ring.inverse q)
 /-- The convention-D Markov parameter `z_D = q³/(q² + 1)`. -/
 noncomputable def zD (q : R) : R := q ^ 3 * Ring.inverse (q ^ 2 + 1)
 
 /-- The crossing generator `σ ∈ H₂(q)`. -/
-noncomputable def sig (q : R) : H2A R (hD q) := ⟨0, 1⟩
+def sig (q : R) : H2A R (hD q) := ⟨0, 1⟩
 
 /-- The inverse crossing `σ⁻¹ = σ − h`. -/
 noncomputable def sigInv (q : R) : H2A R (hD q) := ⟨-(hD q), 1⟩
@@ -92,7 +92,7 @@ theorem zD_sub_hD (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
   have e1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
   have e2 : (q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ hq2
   unfold zD hD
-  simp only [QOU.Core.QStep.stepTwo]
+  simp only [QStep.stepTwo]
   · linear_combination (-q^3*Ring.inverse (q ^ 2 + 1) + q^2*Ring.inverse q*Ring.inverse (q ^ 2
       + 1) + q + Ring.inverse q*Ring.inverse (q ^ 2 + 1) - Ring.inverse q) * e1
       + (q*Ring.inverse q*(q - Ring.inverse q)) * e2
@@ -132,7 +132,7 @@ theorem kappaD_closed (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
   have e2 : (q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ hq2
   rw [kappaD_eq, Ring.mul_inverse_rev]
   unfold zD hD
-  simp only [QOU.Core.QStep.stepTwo]
+  simp only [QStep.stepTwo]
   · linear_combination (-2*q^3*Ring.inverse (q ^ 2 + 1) + q^2*Ring.inverse q*Ring.inverse (q ^ 2
       + 1) + q + Ring.inverse q*Ring.inverse (q ^ 2 + 1) - Ring.inverse q) * e1
       + (q*Ring.inverse q*(q - Ring.inverse q)) * e2
@@ -145,7 +145,7 @@ theorem q_mul_kappaD (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
   rw [kappaD_eq]
   simp [H2A.trace₂, sig]
   unfold zD hD
-  simp only [QOU.Core.QStep.stepTwo]
+  simp only [QStep.stepTwo]
   · linear_combination (-q^4*Ring.inverse (q ^ 2 + 1) + q^3*Ring.inverse q*Ring.inverse (q ^ 2
       + 1) + q^2 + q*Ring.inverse q*Ring.inverse (q ^ 2 + 1) - q*Ring.inverse q + 1) * e1
       + (q*Ring.inverse q*(q^2 - q*Ring.inverse q + 1)) * e2

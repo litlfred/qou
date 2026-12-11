@@ -144,7 +144,7 @@ def survivingQTrace (q : K) : K := qBracket4 q * 1 + qBracket2 q * (brunnianW3 q
 def deficitA3 (q : K) : K := 1 - survivingQTrace q / (qBracket2 q)^3
 
 /-- `h = q − q⁻¹`, the recursion variable. -/
-def hval (q : K) : K := QOU.Core.QStep.stepTwo q q⁻¹
+def hval (q : K) : K := QStep.stepTwo q q⁻¹
 /-- **THE BASE-CASE PAYOFF.** The concrete `(2,1)` Brunnian-word trace, fed through the Schur–Weyl
     two-row reconstruction and the deficit definition, reproduces **exactly** the certified closed
     form `D_A = (−1)^{A−3} h^{2(A−1)} (h²+2)^{A−3} (h²+3)/(h²+4)` at `A = 3`:

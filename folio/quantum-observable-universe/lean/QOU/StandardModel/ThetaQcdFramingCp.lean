@@ -84,33 +84,30 @@ variable {R : Type*}
 def IsCPEven [CommRing R] [BarInvolution R] (x : R) : Prop :=
   BarInvolution.bar x = x
 
-/-- `x` is a **pure phase**: its bar is its inverse (`x · x̄ = 1`,
-    unit modulus). For a `q`-power `Θ = qᵏ` this is automatic, since
-    `bar (qᵏ) = q⁻ᵏ = Θ⁻¹`. Physically: the keystone "framing-is-phase"
-    result, `|Θ| = 1` on the substrate circle. (Requires `Inv`, so it is
-    stated over a `Field`; `BarInvolution` needs only the `CommRing`
-    that every `Field` provides.) -/
-def IsPurePhase [Field R] [BarInvolution R] (x : R) : Prop :=
-  BarInvolution.bar x = x⁻¹
+/-- `x` is a **pure phase**: `x̄ · x = 1` (unit modulus), so `x` is a unit
+    and its bar is its inverse. For a `q`-power `Θ = qᵏ` this is automatic,
+    since `bar (qᵏ) = q⁻ᵏ = Θ⁻¹`. Physically: the keystone "framing-is-phase"
+    result, `|Θ| = 1` on the substrate circle. Stated division-free over a
+    commutative ring (base-ring strangler, milestone `qou-ifwe`); over a field
+    it is `bar x = x⁻¹`. -/
+def IsPurePhase [CommRing R] [BarInvolution R] (x : R) : Prop :=
+  BarInvolution.bar x * x = 1
 
 /-! ## The proved core: CP-even pure phase squares to one -/
 
 section Core
-variable [Field R] [BarInvolution R]
+variable [CommRing R] [BarInvolution R]
 
 /-- **Reality step (algebraic).** A CP-even pure phase satisfies `Θ² = 1`.
 
     Read physically: `bar Θ = Θ⁻¹` (pure phase) and `bar Θ = Θ` (CP-even)
     give `Θ⁻¹ = Θ`, whence `Θ · Θ = Θ · Θ⁻¹ = 1`. This is
     "bar-symmetry ⟹ the phase is real". -/
-theorem framingPhase_sq_eq_one {Θ : R} (hΘ : Θ ≠ 0)
+theorem framingPhase_sq_eq_one {Θ : R} (_hΘ : Θ ≠ 0)
     (hpure : IsPurePhase Θ) (hcp : IsCPEven Θ) : Θ ^ 2 = 1 := by
   unfold IsPurePhase IsCPEven at *
-  have hinv : Θ⁻¹ = Θ := by rw [← hpure, hcp]
-  have hmul : Θ * Θ = 1 := by
-    calc Θ * Θ = Θ * Θ⁻¹ := by rw [hinv]
-    _ = 1 := mul_inv_cancel₀ hΘ
-  rw [sq]; exact hmul
+  rw [hcp] at hpure
+  rw [sq]; exact hpure
 
 /-- **`θ ∈ {0, π}`.** A CP-even pure phase is `+1` or `-1`.
 
@@ -119,7 +116,7 @@ theorem framingPhase_sq_eq_one {Θ : R} (hΘ : Θ ≠ 0)
     verified over any field. It does NOT assert that the colour sector
     *is* CP-even (that is the open `ColorSectorCPEven` conjecture), nor
     that `θ` is *small* (a discrete `{0,π}` value is not `<10⁻¹⁰`). -/
-theorem framingPhase_eq_pm_one {Θ : R} (hΘ : Θ ≠ 0)
+theorem framingPhase_eq_pm_one [NoZeroDivisors R] {Θ : R} (hΘ : Θ ≠ 0)
     (hpure : IsPurePhase Θ) (hcp : IsCPEven Θ) : Θ = 1 ∨ Θ = -1 := by
   have hsq : Θ ^ 2 = 1 := framingPhase_sq_eq_one hΘ hpure hcp
   have hfac : (Θ - 1) * (Θ + 1) = 0 := by linear_combination hsq
@@ -139,7 +136,7 @@ cancellation of writhe over the `9 = 3×3` tube structure of the
 
 section Conjecture
 variable (R)
-variable [Field R] [BarInvolution R]
+variable [CommRing R] [BarInvolution R]
 
 /-- **CONJECTURE (open, no instance).** The QCD colour-sector total
     framing phase `framingPhase` is a pure phase that is *additionally*
@@ -153,12 +150,12 @@ variable [Field R] [BarInvolution R]
     No `instance : ColorSectorCPEven R` is (or may be) supplied without a
     genuine derivation: an axiom asserting `θ = 0` is NOT a derivation
     (AGENTS.md, Anti-Laundering). -/
-class ColorSectorCPEven [Field R] [BarInvolution R] where
+class ColorSectorCPEven [CommRing R] [BarInvolution R] where
   /-- The colour-sector total framing phase `Θ = q^{Σ w·c}`. -/
   framingPhase : R
   /-- `Θ ≠ 0` (a phase is invertible). -/
   framing_nonzero : framingPhase ≠ 0
-  /-- Derived: `Θ` is a pure phase (`bar Θ = Θ⁻¹`) — keystone result. -/
+  /-- Derived: `Θ` is a pure phase (`bar Θ · Θ = 1`) — keystone result. -/
   framing_pure : IsPurePhase framingPhase
   /-- **OPEN**: `Θ` is CP-even. The colour-singlet writhe cancellation. -/
   framing_cp_even : IsCPEven framingPhase
@@ -173,7 +170,7 @@ class ColorSectorCPEven [Field R] [BarInvolution R] where
     carries the *hypotheses* (pure + CP-even) and this theorem *derives* a
     distinct conclusion, so it is a non-degenerate conditional, not a
     self-assuming projection. -/
-theorem theta_qcd_in_zero_pi [ColorSectorCPEven R] :
+theorem theta_qcd_in_zero_pi [NoZeroDivisors R] [ColorSectorCPEven R] :
     (ColorSectorCPEven.framingPhase : R) = 1 ∨
     (ColorSectorCPEven.framingPhase : R) = -1 :=
   framingPhase_eq_pm_one
@@ -193,26 +190,32 @@ that any `q`-power is automatically a pure phase, and that CP-evenness of
 (the fibre level) `q^{2n}=1` has nontrivial solutions — the
 fibre-vs-observable distinction (AGENTS.md). -/
 
+section ConcreteRing
+variable [CommRing R] [BarInvolution R]
+
+/-- `bar` commutes with powers: `bar (qⁿ) = (bar q)ⁿ`. -/
+theorem bar_pow (q : R) (n : ℕ) : BarInvolution.bar (q ^ n) = (BarInvolution.bar q) ^ n := by
+  induction n with
+  | zero => simp [BarInvolution.bar_one]
+  | succ k ih => rw [pow_succ, BarInvolution.bar_mul, ih, ← pow_succ]
+
+/-- A `q`-power framing phase is automatically a **pure phase**, given
+    only that `bar q · q = 1` (the defining action of bar on the substrate
+    parameter, `bar q = q⁻¹`). Uses `bar (qⁿ) = (bar q)ⁿ`; division-free. -/
+theorem purePhase_qpow {q : R} (hbarq : BarInvolution.bar q * q = 1)
+    (n : ℕ) : IsPurePhase (q ^ n) := by
+  unfold IsPurePhase
+  rw [bar_pow, ← mul_pow, hbarq, one_pow]
+
+end ConcreteRing
+
 section Concrete
 variable [Field R] [BarInvolution R]
 
-/-- A `q`-power framing phase is automatically a **pure phase**, given
-    only that `bar q = q⁻¹` (the defining action of bar on the substrate
-    parameter). Uses `bar (qⁿ) = (bar q)ⁿ`. -/
-theorem purePhase_qpow {q : R} (hbarq : BarInvolution.bar q = q⁻¹)
-    (n : ℕ) : IsPurePhase (q ^ n) := by
-  unfold IsPurePhase
-  induction n with
-  | zero => simp [BarInvolution.bar_one]
-  | succ k ih =>
-    rw [pow_succ, BarInvolution.bar_mul, ih, hbarq, ← mul_inv, ← pow_succ]
-
-/-- Auxiliary: `bar (qⁿ) = (qⁿ)⁻¹`, the pure-phase identity unpacked. -/
+/-- Auxiliary: `bar (qⁿ) = (qⁿ)⁻¹`, the pure-phase identity unpacked over a field. -/
 theorem bar_qpow {q : R} (hbarq : BarInvolution.bar q = q⁻¹) (n : ℕ) :
     BarInvolution.bar (q ^ n) = (q ^ n)⁻¹ := by
-  have h := purePhase_qpow hbarq n
-  unfold IsPurePhase at h
-  exact h
+  rw [bar_pow, hbarq, inv_pow]
 
 /-- **CP-evenness of `Θ = qⁿ` is exactly `q^{2n} = 1`.** Combined with
     `framingPhase_eq_pm_one`, this says: the writhe framing phase is

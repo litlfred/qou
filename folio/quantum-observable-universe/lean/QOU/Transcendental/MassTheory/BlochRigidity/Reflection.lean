@@ -1,4 +1,4 @@
-import QOU.Transcendental.MassTheory.BlochRigidity.Instance
+import QOU.Transcendental.MassTheory.BlochRigidity.Reflection.CDOneSub
 
 /-!
 # Reflection oddness of the Bloch–Wigner function
@@ -7,17 +7,16 @@ import QOU.Transcendental.MassTheory.BlochRigidity.Instance
 `D(1 − w) + D(w)` has zero derivative on the connected set `ℂ ∖ {0,1}`, because the
 derivative kernel `cD` is invariant under `w ↦ 1 − w`, and the sum vanishes at `w = 2`
 (both arguments are real).
+
+The earlier steps of this file are a chain of modules under `Reflection/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 blochD_one_sub
 -/
 
 open Complex
-
 namespace QOU.Archimedean.FiveTermProof
-
-/-- The derivative kernel is symmetric under `z ↦ 1 − z`. -/
-theorem cD_one_sub (z : ℂ) : cD (1 - z) = cD z := by
-  unfold cD
-  rw [show (1 : ℂ) - (1 - z) = z by ring]
-  ring
+open _root_.DilogReflection _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
 
 /-- **Reflection.** `D(1 − z) = −D(z)` on all of `ℂ`. -/
 theorem blochD_one_sub (z : ℂ) : blochD (1 - z) = -blochD z := by

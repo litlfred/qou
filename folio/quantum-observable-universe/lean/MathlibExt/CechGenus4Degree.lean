@@ -33,7 +33,7 @@ No topology here. Bean `qou-skn4`.
 -- Ref: [leitner2026] lifting-and-descent, route R3, surface step S2
 -/
 
-namespace QOU.CentralExtension.Cech.Genus4
+namespace CentralExtension.Cech.Genus4
 
 open NerveNormalize (V1 V2 w1 w2 u2 IsCocycle Simplicial)
 
@@ -320,4 +320,4 @@ theorem deg_Vg (g : A) : deg (Vg g) = g := by
         Vg_zero g hh hp hq hr) ma mb mc, V2_zero]
   · simp
 
-end QOU.CentralExtension.Cech.Genus4
+end CentralExtension.Cech.Genus4

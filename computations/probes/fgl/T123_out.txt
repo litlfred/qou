@@ -1,0 +1,31 @@
+T1
+ fw (1+o)^-2 (-2, 2, 1/4)
+ fw (1-o)^-2 (2, 2, 1/4)
+ fw (1+o)^-1 (-1, 1, 1/2)
+ fw (1-o)^-1 (1, 1, 1/2)
+ fw (1+o)^1 (1, -1, 2)
+ fw (1-o)^1 (-1, -1, 2)
+ fw (1+o)^2 (2, -2, 4)
+ fw (1-o)^2 (-2, -2, 4)
+ decoy 1/(1+2o) None
+ decoy 1+o^2 None
+ decoy 1+h None
+ decoy (1+o)/(2+o) None
+T2
+ fw (1+o)^-2 not bar-even
+ fw (1-o)^-2 not bar-even
+ fw (1+o)^-1 not bar-even
+ fw (1-o)^-1 not bar-even
+ fw (1+o)^1 not bar-even
+ fw (1-o)^1 not bar-even
+ fw (1+o)^2 not bar-even
+ fw (1-o)^2 not bar-even
+ LR product 1 True
+ LR product 2 True
+ decoy (1-o^2)^1 bar-even
+ decoy (1-o^2)^2 bar-even
+ decoy 1+o^2 bar-even
+T3
+ k=1 diff 0 | k=2 diff 2*q**4*(q - 1)**2*(q + 1)**2/((q**2 + 1)**2*(q**4 + 1)) | q->1 limit 0
+ report only at q0=1.1099785827513808 (not scored): 1.21873587311 1.20570407725
+{'T1': True, 'T2': True, 'T3': True}

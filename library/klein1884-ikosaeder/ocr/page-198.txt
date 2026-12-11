@@ -1,0 +1,51 @@
+IL, 3. Theorie der Hauptgleichungen. 189
+
+erhält man, wenn man die erwähnte Operation auf das w anwendet,
+nicht etwa wieder A, sonden — + Es ist dies derjenige Werth,
+
+der aus A vermöge der früher mit U bezeichneten Ikosaedersubstitu-
+tion entsteht. Ihr entspricht die gleichzeitige Vertauschung von y,
+mit y, und von y, mit 9,
+
+Wir wollen noch die Formel (39) von II, 2, 8 10 aufnehmen.
+Vermöge derselben haben wir jetzt, indem wir A durch A, : A,, & durch
+u, : 4, ersetzen:
+
+(16) Pi: Pa: 25:9 — Aa : — Ay : Ayltzi Ayle,
+oder unter Einführung eines Proportionalitätsfactors o:
+
+(17) mh — Et Aut” At HE" Aylıy.
+
+$ 4. Die Hauptresolvente der Ikosaedergleichung.
+
+Nachdem wir für eine beliebige Hauptgleichung fünften Grades
+die normalen Parameter A, u gefunden haben, werden wir unsere
+Formeln insbesondere bei der Hauptresolvente fünften Grades in An-
+wendung bringen, die wir früher (IV, 1, $ 12) construirt haben, indem
+wir eine beliebige Ikosaedergleichung
+
+(18) H? (z,, 2,)
+
+1728 f° (2, 25)
+als gegeben voraussetzten. Wir erhalten auf solche Weise ein ausser-
+ordentlich einfaches Resultat, das für den weiteren Fortschritt unserer
+Entwickelung von massgebender Bedeutung ist.
+Die Hauptresolvente war durch die Formeln definirt:
+
+(19) Y,=m-.w,+n:uv,
+wo
+
+12/2. % 12f- Wr
+(20) er ,
+
+unter f, H, T die Grundformen des Ikosaeders, unter i,, W, die wie-
+derholt genannten Formen sechster und achter Ordnung verstanden.
+Man beachte jetzt, dass man W, und t, W, in folgender Weise schrei-
+ben kann:
+
+m men) +)
++(®2 + 83) (Tara? — Por
+(22) WW, = (#2, — 82) (— 262° + 392° + 2, |
++@&2+8.2)(-a"+ 392,925 + 262°2).
+Hiernach nimmt Y, in Formel (19) folgende Gestalt an:
+(23) = (tt, —e2)R+ (ea + 8%) 8,

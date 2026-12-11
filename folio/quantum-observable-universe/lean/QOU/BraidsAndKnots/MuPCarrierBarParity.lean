@@ -59,7 +59,7 @@ variable {K : Type*} [Field K]
 
 /-- Substrate `ℏ_q = 1 − q⁻¹`, over a generic field. Agrees with the production
 `QOU.BraidKnot.hbarQ` on `ℝ` (see `MuPCarrierOrderWindow.hbarGen_eq_hbarQ`). -/
-def hbarQ (q : K) : K := QOU.Core.QStep.stepBwd q⁻¹
+def hbarQ (q : K) : K := QStep.stepBwd q⁻¹
 /-- `w := [2]_q − 2 = q + q⁻¹ − 2`, over a generic field. -/
 def wGen (q : K) : K := q + q⁻¹ - 2
 

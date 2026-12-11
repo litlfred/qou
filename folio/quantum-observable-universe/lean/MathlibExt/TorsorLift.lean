@@ -22,7 +22,7 @@ This file proves the torsor-to-cocycle half of that criterion:
 * `exists_liftAlong_iff`: **`P` has a reduction along `π` carrying sections to
   `s` iff the transition cocycle of `s` lifts to an `E`-cocycle.**
 
-Combined with `QOU.CentralExtension.PresheafCentralExtension.exists_lift_iff`
+Combined with `CentralExtension.PresheafCentralExtension.exists_lift_iff`
 (the cocycle lifts iff its obstruction is a coboundary), this is the torsor
 form of the lifting criterion, for torsors trivialised on a cover. The gerbe
 form (Definition 3.21 and the stack-level Theorem 4.17) is not done here. All

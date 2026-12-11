@@ -10,15 +10,19 @@ to the twist?** It is not merely related — it *is* the twist.
 
 ## `d_q` factors as a twist of `d`
 
-`Instanton.lean` defines
+`Instanton.lean` defines, in the paper's order (`π_V ∘ d`, diagrammatically
+`d ≫ π_V`; owner card 2026-12-07),
 
-    d_q = qinv • d + (1 − qinv) • (π_V ≫ d)
+    d_q = qinv • d + (1 − qinv) • (d ≫ π_V)
 
 and composition is bilinear, so this factors:
 
-    d_q = T_q ≫ d,      T_q := qinv • 𝟙 + (1 − qinv) • π_V
+    d_q = d ≫ T_q,      T_q := qinv • 𝟙 + (1 − qinv) • π_V
 
-`dq_eq_twist_comp` below. `T_q` interpolates between the identity (at
+i.e. the paper's `d_q = T_q ∘ d`: differentiate, then twist. `dq_eq_comp_twist`
+below. (Before 2026-12-07 `Instanton.lean` used the input-projection order
+`π_V ≫ d`, and this file factored it as `T_q ≫ d`; that is the paper's
+`d ∘ π_V`, not `d_q`. `QOU.QExtDeriv.dqSource` keeps it as documentation.) `T_q` interpolates between the identity (at
 `qinv = 1`, i.e. `q = 1`) and the vertical projector (at `qinv = 0`) — a
 **deformation of the identity by an idempotent**, which is what "twist" means
 here. `twist_classical` records that `q = 1` collapses it to `𝟙`, which is why
@@ -30,7 +34,7 @@ here. `twist_classical` records that `q = 1` collapses it to `𝟙`, which is wh
 
     T_q ≫ d = d ≫ T_q   and   d ≫ d = 0   ⟹   d_q ≫ d_q = 0
 
-because `d_q ≫ d_q = T d T d = T T d d = 0`. **No hypothesis on `q` at all.**
+because `d_q ≫ d_q = d T d T = d d T T = 0`. **No hypothesis on `q` at all.**
 
 That strictly generalises `CategoricalQExtDeriv.dq_classical`, which reaches
 the same conclusion only at `q = 1`, and it relocates the obstruction: `d_q²`
@@ -52,7 +56,7 @@ sentence to a theorem and shows the cross-term is the commutator obstruction.
 vanish. Writing `κ := d ≫ π_V − π_V ≫ d` for the projector commutator, and
 assuming only `d² = 0`:
 
-    d_q ≫ d_q = (1 − q⁻¹) • (T_q ≫ κ ≫ d)
+    d_q ≫ d_q = (q⁻¹ − 1) • (d ≫ κ ≫ T_q)
 
 Three things follow, and the third is the one the arc needs.
 
@@ -113,13 +117,32 @@ noncomputable def twist (cqd : QOU.CategoricalQExtDeriv C) :
   cqd.qinv • (CategoryTheory.CategoryStruct.id cqd.frobHopf.obj)
     + (1 - cqd.qinv) • cqd.proj_V
 
-/-- **`d_q` is `d` twisted**: `d_q = T_q ≫ d`.
+/-- **`d_q` is `d` twisted**: `d_q = d ≫ T_q`, the paper's `d_q = T_q ∘ d`
+    (differentiate, then twist the output).
 
     Composition is bilinear, so the definition in `Instanton.lean` factors. This
-    is what makes "twist" a literal description rather than an analogy. -/
-theorem dq_eq_twist_comp (cqd : QOU.CategoricalQExtDeriv C) :
-    cqd.dq = twist cqd ≫ cqd.d_classical := by
+    is what makes "twist" a literal description rather than an analogy.
+    Replaces `dq_eq_twist_comp` (`d_q = T_q ≫ d`), which held only for the
+    input-projection order `Instanton.lean` used before the owner's
+    2026-12-07 flip. -/
+theorem dq_eq_comp_twist (cqd : QOU.CategoricalQExtDeriv C) :
+    cqd.dq = cqd.d_classical ≫ twist cqd := by
   unfold QOU.CategoricalQExtDeriv.dq twist
+  simp [CategoryTheory.Preadditive.comp_add, CategoryTheory.Linear.comp_smul]
+
+/-- **The input-projection operator is twist-then-differentiate**:
+    `T_q ≫ d = qinv • d + (1 − qinv) • (π_V ≫ d)`.
+
+    This concerns the paper's `d ∘ π_V` form `q⁻¹ d + (1 − q⁻¹) d ∘ π_V`
+    (`QOU.QExtDeriv.dqSource`), **not** `d_q`. Until 2026-12-07 `Instanton.lean`
+    defined `d_q` with that order and this theorem read `cqd.dq = T_q ≫ d`;
+    after the owner's flip to the paper order (`π_V ∘ d`) the `d_q`
+    factorisation is `dq_eq_comp_twist`, and this name keeps the statement
+    that is still true of the old operator. -/
+theorem dq_eq_twist_comp (cqd : QOU.CategoricalQExtDeriv C) :
+    twist cqd ≫ cqd.d_classical
+      = cqd.qinv • cqd.d_classical + (1 - cqd.qinv) • (cqd.proj_V ≫ cqd.d_classical) := by
+  unfold twist
   simp [CategoryTheory.Preadditive.add_comp, CategoryTheory.Linear.smul_comp]
 
 /-- At `q = 1` the twist is the identity — which is why `dq_classical` holds. -/
@@ -138,7 +161,7 @@ theorem twist_classical (cqd : QOU.CategoricalQExtDeriv C) (hq : cqd.q = 1) :
     If the twist commutes with the differential and `d² = 0`, then `d_q² = 0` —
     with **no hypothesis on `q`**.
 
-    `d_q ≫ d_q = T ≫ d ≫ T ≫ d = T ≫ T ≫ d ≫ d = 0`.
+    `d_q ≫ d_q = d ≫ T ≫ d ≫ T = d ≫ d ≫ T ≫ T = 0`.
 
     So the obstruction to `d_q` being a differential is **non-commutation of the
     twist**, not non-classicality of the deformation parameter. This strictly
@@ -148,13 +171,13 @@ theorem dq_sq_eq_zero_of_twist_comm (cqd : QOU.CategoricalQExtDeriv C)
     (hcomm : twist cqd ≫ cqd.d_classical = cqd.d_classical ≫ twist cqd)
     (hd_sq : cqd.d_classical ≫ cqd.d_classical = 0) :
     cqd.dq ≫ cqd.dq = 0 := by
-  rw [dq_eq_twist_comp]
+  rw [dq_eq_comp_twist]
   simp only [CategoryTheory.Category.assoc]
   -- move the inner twist past the differential using commutation
-  have hcomm' : cqd.d_classical ≫ twist cqd ≫ cqd.d_classical
-      = twist cqd ≫ cqd.d_classical ≫ cqd.d_classical := by
-    rw [← CategoryTheory.Category.assoc, ← hcomm, CategoryTheory.Category.assoc]
-  rw [hcomm', hd_sq]
+  have hcomm' : twist cqd ≫ cqd.d_classical ≫ twist cqd
+      = cqd.d_classical ≫ twist cqd ≫ twist cqd := by
+    rw [← CategoryTheory.Category.assoc, hcomm, CategoryTheory.Category.assoc]
+  rw [hcomm', ← CategoryTheory.Category.assoc cqd.d_classical cqd.d_classical, hd_sq]
   simp
 
 /-- **The classical case, derived from commutation rather than by unfolding.**
@@ -181,7 +204,7 @@ theorem dq_sq_eq_zero_of_classical_via_twist (cqd : QOU.CategoricalQExtDeriv C)
     *"the vertical projection `π_V` does not commute with the classical
     differential `d`"* — and its `hcross` hypothesis is about it. Here it is
     the object rather than the sentence. -/
-noncomputable def projComm (cqd : QOU.CategoricalQExtDeriv C) :
+def projComm (cqd : QOU.CategoricalQExtDeriv C) :
     cqd.frobHopf.obj ⟶ cqd.frobHopf.obj :=
   cqd.d_classical ≫ cqd.proj_V - cqd.proj_V ≫ cqd.d_classical
 
@@ -218,7 +241,12 @@ theorem twist_comm_iff (cqd : QOU.CategoricalQExtDeriv C) :
 
     Assuming only `d² = 0`:
 
-        d_q ≫ d_q = (1 − q⁻¹) • (T_q ≫ κ ≫ d)
+        d_q ≫ d_q = (q⁻¹ − 1) • (d ≫ κ ≫ T_q)
+
+    (paper order `d_q = d ≫ T_q`; before the 2026-12-07 flip the input-order
+    operator had `(1 − q⁻¹) • (T_q ≫ κ ≫ d)`). Since `d² = 0`,
+    `d ≫ κ = −(d ≫ π_V ≫ d)`, so this is `QOU.QExtDeriv.dq_comp_dq`'s
+    `(1 − q⁻¹) • (d ≫ π_V ≫ d ≫ T_q)` written through the commutator.
 
     This is strictly stronger than every vanishing criterion above, which it
     implies. Two readings matter:
@@ -233,14 +261,19 @@ theorem twist_comm_iff (cqd : QOU.CategoricalQExtDeriv C) :
 theorem dq_sq_eq_curvature (cqd : QOU.CategoricalQExtDeriv C)
     (hd_sq : cqd.d_classical ≫ cqd.d_classical = 0) :
     cqd.dq ≫ cqd.dq
-      = (1 - cqd.qinv) • (twist cqd ≫ projComm cqd ≫ cqd.d_classical) := by
-  rw [dq_eq_twist_comp]
-  have h : (twist cqd ≫ cqd.d_classical) ≫ (twist cqd ≫ cqd.d_classical)
-      = twist cqd ≫ (cqd.d_classical ≫ twist cqd) ≫ cqd.d_classical := by
+      = (cqd.qinv - 1) • (cqd.d_classical ≫ projComm cqd ≫ twist cqd) := by
+  rw [dq_eq_comp_twist]
+  have h : (cqd.d_classical ≫ twist cqd) ≫ (cqd.d_classical ≫ twist cqd)
+      = cqd.d_classical ≫ (twist cqd ≫ cqd.d_classical) ≫ twist cqd := by
     simp only [CategoryTheory.Category.assoc]
-  rw [h, d_comp_twist]
-  simp [CategoryTheory.Preadditive.add_comp, CategoryTheory.Linear.smul_comp,
-    CategoryTheory.Linear.comp_smul, CategoryTheory.Category.assoc, hd_sq]
+  have hT : twist cqd ≫ cqd.d_classical
+      = cqd.d_classical ≫ twist cqd - (1 - cqd.qinv) • projComm cqd := by
+    rw [d_comp_twist]; abel
+  rw [h, hT]
+  simp only [CategoryTheory.Preadditive.sub_comp, CategoryTheory.Preadditive.comp_sub,
+    CategoryTheory.Linear.smul_comp, CategoryTheory.Linear.comp_smul,
+    CategoryTheory.Category.assoc, reassoc_of% hd_sq, CategoryTheory.Limits.zero_comp,
+    zero_sub, ← neg_smul, neg_sub]
 
 /-- **The sharp criterion**: a commuting vertical projector kills the curvature
     for **every** `q`, classical or not.

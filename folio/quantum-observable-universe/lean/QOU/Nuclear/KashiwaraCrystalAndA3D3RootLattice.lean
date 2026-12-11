@@ -466,9 +466,92 @@ theorem watson_cserti_harmonic_of_octahedral
 
 end WatsonCsertiHarmonic
 
+/-! ## §3a. Package: the three items of `prop:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb` -/
+
+section Package
+
+/-- **Package for `prop:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb`.** Bundles the three
+items over a commutative ring `R`:
+1. `a3ToD3LinearEquiv : Q(A₃) ≃ₗ[ℤ] D₃` acts as `a3ToD3Vec` with inverse `d3ToA3Vec`, which on
+   `x ∈ D₃` with `x₀ + x₁ + x₂ = 2s` is `(s, x₀ - s, x₁ - s, x₂ - s)`; it preserves the root
+   inner product (`a3ToD3_preserves_inner`); it maps the `12` roots bijectively onto the `12`
+   FCC nearest neighbours (`a3Roots_card`, `fccNearestNeighbors_card`,
+   `a3Roots_image_eq_fccNearestNeighbors`); and `(1,1,1) ∉ D₃` while `4ω₁ ↦ (2,2,2)`
+   (`bcc_odd_vector_not_mem_d3FccLattice`);
+2. the `𝔰𝔩₃` and `𝔰𝔩₄` crystal singlet counts (`sl3_smallest_colour_singlet_at_three_quarks`,
+   `sl4_antisymmetric_quartet_closes_at_four`);
+3. the Watson–Cserti identities, under constancy on the nearest neighbours
+   (`watson_cserti_harmonic_nn_identity`) and in particular under `O_h` symmetry
+   (`watson_cserti_harmonic_of_octahedral`). -/
+theorem kashiwara_crystal_a3_d3_and_watson_fcc_coulomb_package
+    (R : Type*) [CommRing R] :
+    -- Item 1: the root-lattice isometry and root–weight separation
+    ((∀ u : A3RootLattice, (a3ToD3LinearEquiv u).1 = a3ToD3Vec u.1) ∧
+      (∀ x : D3FccLattice, (a3ToD3LinearEquiv.symm x).1 = d3ToA3Vec x.1) ∧
+      (∀ x : Fin 3 → ℤ, ∀ s : ℤ, x 0 + x 1 + x 2 = 2 * s →
+        d3ToA3Vec x = ![s, x 0 - s, x 1 - s, x 2 - s]) ∧
+      (∀ u w : A3RootLattice,
+        (∑ j : Fin 3, (a3ToD3LinearEquiv u).1 j * (a3ToD3LinearEquiv w).1 j) =
+          ∑ i : Fin 4, u.1 i * w.1 i) ∧
+      a3Roots.card = 12 ∧ fccNearestNeighbors.card = 12 ∧
+      a3Roots.image a3ToD3Vec = fccNearestNeighbors ∧
+      ((![1, 1, 1] : Fin 3 → ℤ) ∉ D3FccLattice ∧
+        a3ToD3Vec ![3, -1, -1, -1] = ![2, 2, 2])) ∧
+    -- Item 2: crystal confinement and quartet closure
+    (((∀ b : Fin 3, ¬ IsCrystalSinglet sl3Crystal b) ∧
+        (∀ b : Fin 3 × Fin 3, ¬ IsCrystalSinglet sl3TwoQuarkCrystal b) ∧
+        (∀ b : (Fin 3 × Fin 3) × Fin 3,
+          IsCrystalSinglet sl3ThreeQuarkCrystal b ↔ b = ((0, 1), 2))) ∧
+      ((∀ a : Fin 4, ¬ IsCrystalSinglet sl4Crystal a) ∧
+        (∀ p : Fin 4 × Fin 4, p.1 < p.2 → ¬ IsCrystalSinglet sl4Tensor2 p) ∧
+        (∀ p : (Fin 4 × Fin 4) × Fin 4, p.1.1 < p.1.2 ∧ p.1.2 < p.2 →
+          ¬ IsCrystalSinglet sl4Tensor3 p) ∧
+        (∀ a b c d : Fin 4, a < b → b < c → c < d →
+          (IsCrystalSinglet sl4Tensor4 (((a, b), c), d) ↔
+            a = 0 ∧ b = 1 ∧ c = 2 ∧ d = 3)) ∧
+        ∀ A : ℕ, 5 ≤ A →
+          (Finset.univ.filter (fun s : Finset (Fin 4) => s.card = A)).card = 0)) ∧
+    -- Item 3: the Watson–Cserti identities
+    (∀ G I : (Fin 3 → ℤ) → R,
+      (∀ e ∈ fccNearestNeighbors, G e = G ![1, 1, 0]) →
+      12 * G 0 - ∑ e ∈ fccNearestNeighbors, G e = 1 →
+      (∀ v, I v = 4 * G v) →
+      12 * (G 0 - G ![1, 1, 0]) = 1 ∧
+        6 * (2 * (G 0 - G ![1, 1, 0])) = 1 ∧
+        3 * (I 0 - I ![1, 1, 0]) = 1) ∧
+    (∀ G I : (Fin 3 → ℤ) → R,
+      IsOctahedralSymmetric G →
+      12 * G 0 - ∑ e ∈ fccNearestNeighbors, G e = 1 →
+      (∀ v, I v = 4 * G v) →
+      12 * (G 0 - G ![1, 1, 0]) = 1 ∧
+        6 * (2 * (G 0 - G ![1, 1, 0])) = 1 ∧
+        3 * (I 0 - I ![1, 1, 0]) = 1) := by
+  refine ⟨⟨fun _ => rfl, fun _ => rfl, ?_, a3ToD3_preserves_inner, a3Roots_card,
+      fccNearestNeighbors_card, a3Roots_image_eq_fccNearestNeighbors,
+      bcc_odd_vector_not_mem_d3FccLattice⟩,
+    ⟨sl3_smallest_colour_singlet_at_three_quarks, sl4_antisymmetric_quartet_closes_at_four⟩,
+    fun G I h₁ h₂ h₃ => watson_cserti_harmonic_nn_identity G I h₁ h₂ h₃,
+    fun G I h₁ h₂ h₃ => watson_cserti_harmonic_of_octahedral G I h₁ h₂ h₃⟩
+  intro x s hs
+  have hdiv : (x 0 + x 1 + x 2) / 2 = s := by omega
+  simp only [d3ToA3Vec, hdiv]
+
+end Package
+
 /-! ## §4. `§3b-cond` Hypothesis Class `WatsonFccThomsonBlobCoulombClass` (`0` Global Instances) -/
 
 section ConditionalCoulombBridge
+
+/-- **Lattice facts, not conjectures** (owner card 2026-12-04, "Split the class"). The FCC lattice
+Green function satisfies the Watson normalisation `I = 4G`, is constant on the twelve nearest
+neighbours (octahedral symmetry), and satisfies the twelve-neighbour discrete Poisson equation at the
+origin (Watson 1939; Joyce, "On the exact evaluation of the face-centred cubic lattice Green
+function"). They are classical theorems about the actual Green function; they are carried as a class
+only because the Green function as a convergent lattice sum is not yet formalised here. -/
+class FccLatticeGreen {R : Type*} [CommRing R] (G_comb I_fcc : (Fin 3 → ℤ) → R) : Prop where
+  watson_comb_four_norm : ∀ v, I_fcc v = 4 * G_comb v
+  fcc_oh_nn_symm : ∀ e ∈ fccNearestNeighbors, G_comb e = G_comb ![1, 1, 0]
+  fcc_origin_poisson : 12 * G_comb 0 - ∑ e ∈ fccNearestNeighbors, G_comb e = 1
 
 /-- **`§3b-cond` Hypothesis Class (`0` Global Instances): Zero-Parameter Watson–FCC
 Thomson Electrostatic Ground-State & Annular `q₀⁻²` Blob Coulomb Bridge.**
@@ -481,14 +564,14 @@ Formalizes over `[CommRing R]` the conditional nuclear Coulomb bridge in which:
    blob factor `q_inv_sq` (`q₀⁻²`) and continuum-matched scale `scale_mev`
    (`α_EM ħc · 2√2 π / d_Bor`);
 3. The `d + d` mirror branch split `Q(d + d → t + p) - Q(d + d → ³He + n)` equals the
-   single internal `pp` pair energy `e_3he` (`1` vs. `0` internal `pp` pairs). -/
+   single internal `pp` pair energy `e_3he` (`1` vs. `0` internal `pp` pairs).
+
+Item 1 is not conjectural: it is `FccLatticeGreen` (lattice facts). Only items 2 and 3 are
+the conjecture `conj:watson-fcc-thomson-blob-coulomb` (owner card 2026-12-04, "Split the class"). -/
 class WatsonFccThomsonBlobCoulombClass
     {R : Type*} [CommRing R]
     (G_comb I_fcc : (Fin 3 → ℤ) → R)
-    (q_inv_sq scale_mev e_3he e_dd : R) : Prop where
-  watson_comb_four_norm : ∀ v, I_fcc v = 4 * G_comb v
-  fcc_oh_nn_symm : ∀ e ∈ fccNearestNeighbors, G_comb e = G_comb ![1, 1, 0]
-  fcc_origin_poisson : 12 * G_comb 0 - ∑ e ∈ fccNearestNeighbors, G_comb e = 1
+    (q_inv_sq scale_mev e_3he e_dd : R) : Prop extends FccLatticeGreen G_comb I_fcc where
   thomson_3he_nn_pair : e_3he = scale_mev * q_inv_sq * I_fcc ![1, 1, 0]
   dd_mirror_branch_eq_3he : e_dd = e_3he
 

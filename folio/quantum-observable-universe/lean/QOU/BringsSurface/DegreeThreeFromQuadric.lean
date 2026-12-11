@@ -92,7 +92,7 @@ theorem degree_three_least (d : ℕ) : 12 ≤ 2 * d * (d - 1) ↔ 3 ≤ d := by
 /-- At `d = 3` the ramification is exactly one 12-point orbit and the genus is 4. -/
 theorem degree_three_bring : 2 * 3 * (3 - 1) = 12 ∧ (3 - 1) ^ 2 = 4 := by norm_num
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **Unitarity picks the golden root.** Two positive solutions of `A² + A = 1` coincide. -/
 theorem fib_unitary_unique {A A' : K} (hA : A ^ 2 + A = 1) (hA' : A' ^ 2 + A' = 1)

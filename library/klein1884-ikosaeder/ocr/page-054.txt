@@ -1,0 +1,52 @@
+I, 2. Einführung von © + iy. 45
+
+die analogen Untersuchungen unseres ersten Kapitels zu verweisen.
+In der ‚That sind ja unsere nicht-homogenen Substitutionsgruppen mit
+den damals betrachteten Rotationsgruppen holoedrisch, die homogenen
+wenigstens hemiedrisch isomorph, wobei noch ausdrücklich bemerkt
+sei, dass unter den homogenen Substitutionen der „identischen“ Rotation
+allemal die beiden:
+
+"_ _
+a=% y=—%
+
+, ,
+2, =.) und A =)
+
+entsprechen.
+
+Hierüber hinaus aber wollen wir uns mit einer Frage von aller-
+dings verwandtem, aber doch nicht rein gruppentheoretischem Charakter
+beschäftigen, einer Frage, die wir schon oben andeuteten (8 4), und
+deren Beantwortung in der Folge für uns von prineipieller Bedeutung
+werden wird. Wir haben für eine Gruppe von N Drehungen jedesmal
+2N homogene Substitutionen gefunden. Wir fragen, ob wir unter
+diesen 2 N Substitutionen nicht derart N, die eine Gruppe bilden,
+‚herausgreifen können, dass holoedrischer Isomorphismus mit der Ro-
+tationsgruppe statt hat, — oder ob wir einen solchen Isomorphismus
+nicht wenigstens dadurch erreichen können, dass wir der einzelnen
+Substitutionsdeterminante, die wir bisher immer gleich + 1 genommen
+haben, irgend einen anderen Werth ertheilen.
+
+Wir beginnen mit den Wiederholungen einer einzigen Drehung,
+d. h. mit den cyclischen Gruppen, wobei wir, um die Untersuchung
+auch nicht scheinbar durch Einführung eines kanonischen Coordinaten-
+systems einzuschränken, ein ganz beliebiges Coordinatensystem zu
+Grunde legen wollen. Wir nehmen also etwa eine Drehung durch
+
+2e, bei welcher ein beliebiger Punkt &,n, & unserer Kugel fest bleibt.
+Der zugehörigen linearen Substitution (16):
+
+4 = (d+io)a — (b—ia)s,
+
+23 = (b-+ia)s + (d — ic)®
+haben wir bislang die Parameter:
+
+a=+$&sinz, b=+ysin?, c=+6sin“, d—+eos®
+
+beigelegt. Wir wollen statt ihrer, indem wir die Substitutionsdeter-
+minante gleich g° nehmen, jetzt schreiben:
+
+(34) 1 —eksin, bh —oqeint, = otsint, age #-
+
+Indem wir sodann auf die Zusammensetzungsformeln (17) recurriren,

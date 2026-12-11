@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-qbeta-c8-c10-silver-rationals"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-qbeta-c4-from-c3-c8-product-identity"
+  ],
   "tags": [
     "qbeta",
     "c-4",

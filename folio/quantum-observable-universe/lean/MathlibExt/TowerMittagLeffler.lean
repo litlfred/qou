@@ -363,6 +363,31 @@ theorem isShift_pTower_iff (p : ℤ) (hp : p ≠ 0) (c : ℕ → ℤ) :
     rw [e, ha n, h1, padicPartial]
     ring
 
+theorem padicPartial_mul (p d : ℤ) (c : ℕ → ℤ) :
+    ∀ m, padicPartial p (fun n => d * c n) m = d * padicPartial p c m
+  | 0 => by simp [padicPartial]
+  | m + 1 => by rw [padicPartial, padicPartial, padicPartial_mul p d c m]; ring
+
+/-- **Matching the Kummer tower.** `lim¹` of `ℤ ←×p ℤ` is `ℤ_p/ℤ`; the Kummer ideal tower
+`p^e ℤ_(p)` (PR #11487) has `lim¹ = ℤ_p/ℤ_(p)`. The natural map `ℤ_p/ℤ → ℤ_p/ℤ_(p)` kills
+exactly the classes whose `p`-adic sum is a rational with denominator prime to `p`. In tower
+terms: the class of `c` dies in `ℤ_p/ℤ_(p)` iff some multiple `d • c` with `p ∤ d` is a shift
+on `ℤ ←×p ℤ`, iff `z ≡ d · Σ_{j<m} p^j c_j (mod p^m)` for one integer `z` and all `m`, i.e.
+iff `Σ p^j c_j = z/d`. So the Kummer classes are the images of the `ℤ ←×p ℤ` (and Bost–Connes)
+classes, and the examples `two_adic_not_shift` (`−1/3`), `p_adic_not_shift` (`1/(1−p)`) and
+`bc_not_shift` are rational, so they die there: they live in the kernel `ℤ_(p)/ℤ`. -/
+theorem isShift_smul_pTower_iff (p : ℤ) (hp : p ≠ 0) (c : ℕ → ℤ) (d : ℤ) :
+    (∃ a : ℕ → ℤ, (fun n => d * c n) = shift (pTower p) a) ↔
+      ∃ z : ℤ, ∀ m, p ^ m ∣ z - d * padicPartial p c m := by
+  rw [isShift_pTower_iff p hp]
+  simp only [padicPartial_mul]
+
+/-- `p_adic_not_shift`'s sequence becomes a shift after multiplying by `p − 1` (prime to `p`):
+its `p`-adic sum `1/(1−p)` is rational, so its class dies in `ℤ_p/ℤ_(p)`. -/
+theorem p_adic_const_rational (p : ℤ) :
+    ∃ a : ℕ → ℤ, (fun _ => (p - 1) * (1 : ℤ)) = shift (pTower p) a :=
+  ⟨fun _ => -1, by funext n; simp [shift, pTower]; ring⟩
+
 /-! ### The Bost–Connes orbit-sum tower
 
 Let `ℤ/p^{n}` carry the action of `(ℤ/p^{n})ˣ`, and push group-ring elements forward along

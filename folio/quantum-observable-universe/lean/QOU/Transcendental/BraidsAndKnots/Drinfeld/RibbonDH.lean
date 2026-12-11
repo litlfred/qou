@@ -245,7 +245,7 @@ theorem qDim_V_eq_qint_two :
   have hd := end_unit_eq Ψ c (qDimTwistedWith (Vd Ψ c) (Vd Ψ c)ᘁ)
   set d := (qDimTwistedWith (Vd Ψ c) (Vd Ψ c)ᘁ).1 default default
   have hs := sV_ne_zero c
-  have ha : aV c ≠ 0 := Complex.exp_ne_zero _
+  have ha : aV c ≠ 0 := by rw [aV_eq]; exact pow_ne_zero 3 hs
   have h := ribbon_hecke_dimension_scaled (Vd Ψ c) (sV c) (qV c) (aV c) d ha (hecke_DH Ψ c)
     (twist_V Ψ c) hd
   have h0 : (qV c - (qV c)⁻¹) * d - (sV c * aV c - (sV c)⁻¹ * (aV c)⁻¹) = 0 := by

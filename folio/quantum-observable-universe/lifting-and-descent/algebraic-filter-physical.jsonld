@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Physical reading of the fermion/boson filter",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-algebraic-filter-classification"
+    "papers/quantum-observable-universe/blocks/def-algebraic-filter-classification"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-algebraic-filter-classification",
+  "interprets": "papers/quantum-observable-universe/blocks/def-algebraic-filter-classification",
   "tags": [
     "fermion",
     "boson",

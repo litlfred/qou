@@ -58,9 +58,9 @@ set_option autoImplicit false
 namespace CechChernGoodCoverLift
 
 open CategoryTheory Opposite TopologicalSpace Complex Filter Topology
-open QOU.CentralExtension
-open QOU.CentralExtension.Cech
-open QOU.CentralExtension.CechGerbe
+open _root_.CentralExtension
+open CentralExtension.Cech
+open CentralExtension.CechGerbe
 open _root_.MathlibExt.CechH2ColimitAndBundleClassification
 
 /-! ## §1. Null-Homotopic & Good-Cover Continuous Real Lifts (`IsRealLift`) -/
@@ -299,7 +299,7 @@ theorem continuous_localHomotopyLift {Y : Type*} [TopologicalSpace Y]
     havoid (clampedStep N k hN p.1) (clampedStep N (k + 1) hN p.1) p.2.1
       (by rw [dist_comm]; exact dist_clampedStep_succ_le N k hN p.1) p.2.2
   have hslit : (ratio p : ℂ) ∈ slitPlane :=
-    QOU.CentralExtension.Circle.mem_slitPlane_of_ne (ratio p) hne
+    CentralExtension.Circle.mem_slitPlane_of_ne (ratio p) hne
   exact ContinuousAt.comp (g := Complex.arg) (Complex.continuousAt_arg hslit)
     (continuous_subtype_val.comp hratio_cont).continuousAt
 

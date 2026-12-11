@@ -80,7 +80,7 @@ from qbeta_c3_habiro_3rung_crossanchor_rigidity_probe import (  # noqa: E402
 )
 
 # CODATA targets (MeV) + 1σ experimental.
-Q_BETA_CODATA = "0.78233341"
+Q_BETA_CODATA = str(__import__("codata_constants").Q_BETA_MEV)
 Q_BETA_SIGMA = "6.1e-7"
 M_E = M_E_MEV                  # 0.51099895069 (codata_constants)
 M_P_CODATA = M_P_MEV_VALIDATION  # 938.27208816 (codata_constants)  # noqa: P31 — comment; value from codata_constants.M_P_MEV_VALIDATION
@@ -90,8 +90,8 @@ DELTA_PN_SIGMA = "5.4e-7"  # dominated by m_n σ (m_p far better known)
 
 # Q_β ladder rung values from qbeta/qbeta-ck-cache.witness.json.
 Q_N2 = "0.782334410277840137760143636388"  # c_2 only, DERIVED
-Q_N3_CAL = "0.78233341"                     # c_3 cal-anchored
-C3_TARGET = "-2.06934257711516783787971951725"  # cal-anchored c_3
+Q_N3_CAL = str(__import__("codata_constants").Q_BETA_MEV)                     # c_3 cal-anchored
+C3_TARGET = __import__("qbeta_utils").c3_proton_str(50)  # cal-anchored c_3
 
 
 def quantum_int(n: int, q: mpf) -> mpf:

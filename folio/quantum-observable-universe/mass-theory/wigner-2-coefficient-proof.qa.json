@@ -975,7 +975,7 @@
           "in_degree": 0,
           "cone_size": 19,
           "depth": 11,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1312,6 +1312,23 @@
         "severity": "minor",
         "evidence": "The opening announces a decorative triple that does not match the proof: \"The argument has three steps: a pairing identity, a counting argument, and an algebraic simplification.\" The actual steps are labelled Paired sum identity, Conjugation pairing, Trace computation - only the first matches, and Step 3 is a trace computation rather than an algebraic simplification.",
         "notes": "proposed: delete the sentence (the three bold Step headers already announce the structure), or make the three names the step names."
+      },
+      {
+        "field_hash": {
+          "md": "31a97046a40e",
+          "ts": "df0381fc4add"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:28:44.000Z",
+        "reviewed_sha": "39f69a49a1e5b336179a0872107664ad5bc2680c",
+        "evidence": "The decorative three-item opening that did not match the steps is replaced by a short statement of the idea (diagonal entries in opposite-axial-distance pairs sum to h; transposition pairs the tableaux). Step 2's 'fixed-point-free on axes' is replaced by a correct argument (cells (1,2) and (2,1) swap), and the g-independence remark now refers to conjugacy in the braid group."
       }
     ],
     "trap-closing-aphorism": [

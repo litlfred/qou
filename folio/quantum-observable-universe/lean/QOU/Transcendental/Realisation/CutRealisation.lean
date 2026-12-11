@@ -170,4 +170,45 @@ theorem realise_applyMono (f : ℚ → Cut ℚ) {lo hi : ℚ} (hf : Cut.MonoOn f
   (exists_unique_real _ him).unique (realise_spec _ him)
     (realPoint_applyMono f hf hc hg hfg (realise_spec c hcl))
 
+/-! ### Every real number is a located cut
+
+`cutOf x` is the Dedekind cut of a real `x`. It is the glue that turns a statement
+`∀ q : ℝ, P q` into a statement about located cuts: apply the cut lemma to
+`cutOf q` and read it back with `realise_cutOf`. -/
+
+/-- The cut of a real number: rationals below and above it. -/
+def cutOf (x : ℝ) : Cut ℚ where
+  lower a := (a : ℝ) ≤ x
+  upper b := x ≤ (b : ℝ)
+  lower_down a a' h ha := le_trans (by exact_mod_cast h) ha
+  upper_up b b' h hb := le_trans hb (by exact_mod_cast h)
+  ev a b ha hb := by exact_mod_cast le_trans ha hb
+
+theorem cutOf_located (x : ℝ) : (cutOf x).Located := by
+  intro ε hε
+  have hε' : (0 : ℝ) < (ε : ℝ) / 2 := by
+    have : (0 : ℝ) < ε := by exact_mod_cast hε
+    linarith
+  obtain ⟨a, ha1, ha2⟩ := exists_rat_btwn (show x - (ε : ℝ) / 2 < x by linarith)
+  obtain ⟨b, hb1, hb2⟩ := exists_rat_btwn (show x < x + (ε : ℝ) / 2 by linarith)
+  refine ⟨a, b, ha2.le, hb1.le, ?_⟩
+  have : ((b - a : ℚ) : ℝ) ≤ ε := by push_cast; linarith
+  exact_mod_cast this
+
+theorem realPoint_cutOf (x : ℝ) : RealPoint (cutOf x) x :=
+  ⟨fun _ ha => ha, fun _ hb => hb⟩
+
+/-- **Round trip.** The real point of `cutOf x` is `x`. -/
+theorem realise_cutOf (x : ℝ) : realise (cutOf x) (cutOf_located x) = x :=
+  (exists_unique_real _ (cutOf_located x)).unique (realise_spec _ _) (realPoint_cutOf x)
+
+/-- A located cut is the cut of its real point, as far as probes go. -/
+theorem cutOf_realise_lower (c : Cut ℚ) (hc : c.Located) {a : ℚ} (ha : c.lower a) :
+    (cutOf (realise c hc)).lower a :=
+  (realise_spec c hc).1 a ha
+
+theorem cutOf_realise_upper (c : Cut ℚ) (hc : c.Located) {b : ℚ} (hb : c.upper b) :
+    (cutOf (realise c hc)).upper b :=
+  (realise_spec c hc).2 b hb
+
 end QOU.Transcendental.Realisation.CutRealisation

@@ -326,7 +326,7 @@ theorem not_plIsotopicToId_two_smul [FiniteDimensional ℝ E] [Nontrivial E] :
 
 /-- **A PL homeomorphism at bounded distance from the identity carrying `L` onto `L'` gives a PL
 ambient isotopy.** -/
-theorem PLAmbientIsotopic.of_bounded [FiniteDimensional ℝ E] {L L' : PolygonalLink E}
+theorem PLAmbientIsotopic.of_bounded [FiniteDimensional ℝ E] {L L' : PolygonalLink ℝ E}
     (h : E ≃ₜ E) (hPL : IsPL ℝ h) {B : ℝ} (hb : ∀ x, ‖h x - x‖ ≤ B) (e : Fin L.k ≃ Fin L'.k)
     (hfin : ∀ i, ∃ φ : ℝ → ℝ, OrientedReparam φ ∧
       ∀ t, h ((L.comp i).param t) = (L'.comp (e i)).param (φ t)) :

@@ -85,36 +85,48 @@ opaque wenzlNormalizationOfShape {R : Type*} [CommRing R] (n : ℕ) (Q X : R) : 
     `((1 − X)/(1 − Q))^n`, with `1 − Q` carried as the unit `u`. -/
 def telescopeRHS (n : ℕ) (X : R) (u : Rˣ) : R := ((1 - X) * (↑u⁻¹ : R)) ^ n
 
-/-- **External axiom (Stanley EC2 Cor. 7.12.5; Macdonald I.3 ex. 1).**
+/-- **Wenzl telescope data (named hypothesis class).**
 
-    The regular-representation Frobenius identity
-    `Σ_{λ ⊢ n} f_λ · s_λ = p_1^n` together with the principal
-    specialisation `p_1 ↦ (1 − q^r)/(1 − q)` and `X = Q^r` yields the
-    telescope identity for the Wenzl-bridge normalisation.
+    Two former `axiom`s, now the fields of one class so the assumption
+    is visible in every consumer's signature (`[WenzlTelescopeData R]`)
+    and nothing is postulated globally (strangler bean `qou-i6cn`):
 
-    Recorded as an axiom (per AGENTS.md §3b-cond pattern) since the
-    proof depends on the regular-representation Frobenius identity,
-    which is a deep Mathlib gap pending the symmetric-functions and
-    Schur-element infrastructure.  Symbolically verified for `n = 0,
-    …, 8` in `y_lambda_macdonald_telescope.py` (sympy.cancel reduces
-    the difference to 0); cross-checked numerically against the MPFR
-    Hoefsmit-matrix witness with max absolute deviation `≈ 2.5 ·
-    10⁻⁵¹` over 191 samples in `y-lambda-mpfr-witness.json`.
+    * `wenzlSchurElementValue` — the per-partition Wenzl Schur element
+      `s_{λ,X}(Q)` (Wenzl 1988, Invent. Math. 92, §3; full definition in
+      `y-lambda-closed-form-wenzl-bridge.lean`), abstracted here;
+    * `wenzlNormalizationOfShape_eq_telescope` — the principal
+      specialisation `p_1 ↦ (1 − Q^r)/(1 − Q)`, `X = Q^r`, of the
+      regular-representation Frobenius identity
+      `Σ_{λ ⊢ n} f_λ · s_λ = p_1^n` (Stanley EC2 Cor. 7.12.5;
+      Macdonald I.3 ex. 1).  A cited classical result whose Lean proof
+      needs symmetric-function and Schur-element infrastructure that
+      Mathlib does not yet have.
 
-    The axiom IS the conjectural input — see §3b-cond audit doc.
-    §7c: the old hypothesis `Q ≠ 1` is now the unit witness
-    `↑u = 1 − Q`, so the axiom is stated over `CommRing`. -/
+    Symbolically verified for `n = 0, …, 8` in
+    `y_lambda_macdonald_telescope.py`; that check is evidence only and
+    enters no proof.  §7c: the hypothesis `Q ≠ 1` is the unit witness
+    `↑u = 1 − Q`, so the class is stated over `CommRing`.  No instance
+    is declared here; no numbers depend on this file. -/
 -- Ref: [stanley1999] Enumerative Combinatorics II, Cor. 7.12.5
 -- Ref: [macdonald1995] Symmetric Functions and Hall Polynomials, I.3 ex. 1
-axiom wenzlNormalizationOfShape_eq_telescope {R : Type*} [CommRing R] :
-    ∀ (n : ℕ) (Q X : R) (u : Rˣ), (u : R) = 1 - Q →
+-- Ref: [wenzl1988] Hecke algebras of type A_n and subfactors, Invent. Math. 92
+class WenzlTelescopeData (S : Type*) [CommRing S] where
+  /-- Per-partition Wenzl Schur element value (abstracted). -/
+  wenzlSchurElementValue : S → S → (S → S → S) → S
+  /-- The telescope identity for the Wenzl-bridge normalisation. -/
+  wenzlNormalizationOfShape_eq_telescope :
+    ∀ (n : ℕ) (Q X : S) (u : Sˣ), (u : S) = 1 - Q →
       wenzlNormalizationOfShape n Q X = telescopeRHS n X u
+
+open WenzlTelescopeData
+
+variable [WenzlTelescopeData R]
 
 /-- **Macdonald hook-content telescope**:
 
       Z_n  =  ((1 - X) / (1 - Q))^n.
 
-    Proven from the external axiom
+    Conditional on the class field
     `wenzlNormalizationOfShape_eq_telescope`, which records the
     principal specialisation of the regular-representation Frobenius
     identity (Stanley EC2 Cor. 7.12.5; Macdonald I.3 ex. 1).
@@ -135,11 +147,8 @@ The Jones-Markov central coefficient is `y_λ = s_{λ,X}(Q) / Z_n`.
 The telescope replaces the awkward sum in the denominator with a
 single geometric factor, giving the canonical hook-content form. -/
 
-/-- Per-partition Wenzl Schur element value, abstracted (full
-    definition in `y-lambda-closed-form-wenzl-bridge.lean`). -/
--- Ref: [leitner2026] mass-theory/y-lambda-closed-form-wenzl-bridge
-axiom wenzlSchurElementValue {R : Type*} [CommRing R] (Q X : R)
-    (lamHookContent : R → R → R) : R
+-- `wenzlSchurElementValue` is now a field of `WenzlTelescopeData`
+-- (formerly an `axiom`; strangler bean `qou-i6cn`).
 
 /-- The clean closed form for `y_λ`: numerator is the Schur
     principal-specialisation product, denominator is the telescope.

@@ -1150,6 +1150,21 @@
         "reviewed_sha": "845e2f8200142fec69a10571d6695218dce8525e",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: the paragraph 'Quarks in this framework' was deleted; the even-n 'opposite vertical winding' step and the T(2,n)-on-Bring's-surface wording are unchanged. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: (S↔P column of prop:fermion-boson-knot-link row) Dangling ref: `QOU.Braiding.fermion_boson_knot_link` is declared nowhere. The sibling has no namespace and proves only gcd(2,n)=1 ↔ n odd. α_V and fermion/boson are not encoded. Proof: the even-n case asserts that the two components have \"opposite vertical winding ±1\". That is unargued, and for the standard torus-link orientation both components are parallel (n/2,1) curves. \"T(2,n) on Bring's surface\" is not defined (torus links live on a torus). The proof file carries a spin-statistics physics section after □"
+      },
+      {
+        "field_hash": {
+          "md": "4fb438ef83a2",
+          "ts": "295a1dd9fe7a"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T16:37:16.000Z",
+        "reviewed_sha": "f2e61282655d6b45615634055327708ae3b46ef8",
+        "notes": "Restated on the weight split: odd n uses that xi generates the T-action, so Reeb winding is a torus weight detected by wt_{≠0}; even n cancels opposite torus weights under the antiparallel orientation now fixed in the statement. The sketch says plainly that only the component count gcd(2,n) is proved (Lean fermion_iff_odd) and that the weight assignment of components and weight additivity across components are asserted."
       }
     ],
     "da-lean-narrative-divergence": [

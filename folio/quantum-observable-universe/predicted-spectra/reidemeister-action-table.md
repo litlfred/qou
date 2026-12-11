@@ -10,7 +10,7 @@ $$
   \underbrace{\mathfrak{S}_q^{\mathrm{matter}}}_{\text{matter (Pauli + pairing)}}.
 $$
 
-The gauge sector decomposes via the Iwahori–Hecke algebra: each crossing $\sigma_i$ contributes weight $q$ (positive), $q^{-1}$ (negative), or $(q + q^{-1})/2$ (mixed). Each Reidemeister, Markov, and Skein move acts on the three sectors, the hyperbolic volume, and the Markov trace as follows:
+The gauge sector decomposes via the Iwahori–Hecke algebra: each crossing $\sigma_i$ contributes weight $q$ (positive), $q^{-1}$ (negative), or $(q + q^{-1})/2$ (mixed). The table records how each Reidemeister, Markov and Skein move, and the Hecke relation, is booked in the three sectors, the hyperbolic volume and the Markov trace. The sector columns are bookkeeping of the action model; the volume and trace columns are facts about links and the Ocneanu trace, explained after the table.
 
 ```tex
 \begin{center}
@@ -25,20 +25,20 @@ The gauge sector decomposes via the Iwahori–Hecke algebra: each crossing $\sig
   \textbf{Vol} & \textbf{tr} \\
 \midrule
 R1 (self-twist) &
-  $\sigma_i \mapsto \sigma_i \sigma_n$ &
+  closure of $\beta \mapsto \beta \sigma_n^{\pm 1}$ &
   $0$ &
   $+q \text{ or } +q^{-1}$ &
   $0$ &
-  \textbf{changes} &
-  $\times z$ \\
+  preserved &
+  $\times z_{\pm}$ \\
 \midrule
-R2 ($q$-deformed) &
+Hecke relation &
   $\sigma_i^2 = (q{-}q^{-1})\sigma_i + 1$ &
   $0$ &
   \textbf{splits:} $(q{-}q^{-1})\sigma + 1$ &
   $0$ &
-  \textbf{changes} &
-  \textbf{changes} \\
+  n/a &
+  preserved \\
 \midrule
 R2 (classical) &
   $\sigma_i \sigma_i^{-1} = 1$ &
@@ -79,7 +79,7 @@ Markov II &
   $+q^{\pm 1}$ &
   $0$ &
   preserved &
-  $\times z$ \\
+  $\times z_{\pm}$ \\
 \midrule
 Skein ($\mathfrak{d} \to \mathfrak{u}$) &
   $q[L_+] - q^{-1}[L_-]$
@@ -94,3 +94,5 @@ Skein ($\mathfrak{d} \to \mathfrak{u}$) &
 \end{adjustbox}
 \end{center}
 ```
+
+**Why the volume and trace columns hold.** Reidemeister moves R1, R2 and R3, and the Markov moves, do not change the link type of the closure, so they preserve the hyperbolic volume of the complement. The Hecke relation is different in kind: it is an identity in $H_A(q)$ that rewrites $\sigma_i^2$ as a linear combination of other words, so it has no volume of its own. It leaves the Markov trace unchanged because both sides are the same algebra element; it only redistributes the trace among normal-form words. The Ocneanu trace is invariant under conjugation (Markov I) and satisfies $\mathrm{tr}(x\,\sigma_n) = z\,\mathrm{tr}(x)$ for $x \in H_n(q)$. Since $\sigma_n^{-1} = \sigma_n - (q - q^{-1})$, it also satisfies $\mathrm{tr}(x\,\sigma_n^{-1}) = \bigl(z - (q - q^{-1})\bigr)\mathrm{tr}(x)$. Writing $z_+ = z$ and $z_- = z - (q - q^{-1})$ gives the Markov II entry, and R1 on a closed braid is the same stabilisation. The Skein row uses the normalisation of [the crossing-energy definition](#def:crossing-energy), $q\,L_+ - q^{-1}L_- = (q^{1/2} - q^{-1/2})L_0$, which differs from the Hecke normalisation $\sigma_i - \sigma_i^{-1} = (q - q^{-1})$ used in the other rows.

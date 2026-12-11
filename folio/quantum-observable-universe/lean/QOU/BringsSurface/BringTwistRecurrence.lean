@@ -46,10 +46,9 @@ theorem twist_recurrence {R : Type*} [CommRing R] (a b d e : R) (he : e * e = d 
 
 /-- **The Kauffman values.** With `b = a⁻¹` and `d = −a² − a⁻²`, the second root of the
 quadratic is `a + a⁻¹ d = −a⁻³`. -/
-theorem kauffman_second_root {K : Type*} [Field K] (a : K) (ha : a ≠ 0) :
-    a + a⁻¹ * (-a ^ 2 - (a ^ 2)⁻¹) = -(a ^ 3)⁻¹ := by
-  field_simp
-  ring
+theorem kauffman_second_root {K : Type*} [CommRing K] (a : Kˣ) :
+    (a : K) + ↑a⁻¹ * (-(a : K) ^ 2 - (↑a⁻¹ : K) ^ 2) = -(↑a⁻¹ : K) ^ 3 := by
+  linear_combination (-(a : K)) * Units.mul_inv a
 
 open QOU.Brings.HarmonicTypes in
 /-- **Block sizes on the darts.** The degrees of the seven irreducible characters of `S₅`

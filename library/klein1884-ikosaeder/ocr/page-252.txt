@@ -1,0 +1,58 @@
+II, 5. Die allgemeinen Gleichungen fünften Grades. 243
+
+(k k 1 m. ‚ . .
+wo WW — W—, &y* und p', q', r’, s’ rationale Functionen der
+
+0, 09, a, db, c, d und der Quadratwurzel aus der Discriminante von
+(1) bezeichnen, die man mit Hülfe elementarer Methoden berechnet.
+Die Bestimmung des x, lässt sich dann so auffassen, dass man, geo-
+
+- metrisch zu reden, aus dem erstgefundenen Punkte y—= y® zunächst
+drei weitere covariante Punkte: 32, y®, y® ableitet und dann aus
+diesen den gesuchten Punkt ® invarianter Coeffieienten zu-
+sammensetzt*).
+
+Beachten wir, dass bei der so geschilderten Auflösungsmethode
+die Berechnung von x, aus der Wurzel A der schliesslich zu Grunde
+gelegten Ikosaedergleichung in zwei Schritte zerlegt ist: wir haben
+ursprünglich, in I, 3, die fünfwerthigen Functionen von A:
+
+12 f?()- tw (A) 12 (A) - Ws)
+De ee 77)
+
+benutzt, um aus ihnen, resp. aus v, und u,v,, die y, linear zusammen-
+zusetzen, wir haben sodann den Punkt x als lineare Combination der
+yd, ya, y®, y® dargestellt. Offenbar können wir diese beiden
+Schritte in einen Schritt zusammenziehen: wir können den Punkt x
+direct aus solchen vier Punkten componiren, die Covarianten der Irzeugen-
+den A sind. Die einfachsten rationalen Functionen von A, welche bei
+den Ikosaedersubstitutionen im Ganzen fünf Werthe annehmen, sind
+nach dem Früheren (I, 4) die folgenden:
+
+U, dr Md, Iy =
+
+we),
+ra
+
+Hier ist Zu = 2 = Zuv —=0, dagegen Er 2 0, so dass wir statt
+
+r, die Verbindung r, — + &ör einführen wollen. Dann ist:
+
+( = wHt+g u tr wu + s - (n, er Zr),
+
+wo 9”, q”, r”, s” Coeffieienten derselben Beschaffenheit sind, wie eben
+die p, gr, s’.
+
+Ich habe diese neue Umkehrformel wesentlich aus Gründen der
+Vollständigkeit zugefügt. In der That scheint mir gerade dieses der
+eigentliche Vorzug unserer ersten Methode zu sein, dass sie bei der
+durch (6) dargestellten Formulirung m zwei getrennte "Theile zerfällt,
+
+*) Die geometrische Ausdrucksweise des Textes ist natürlich nur dann ein
+Gegenbild des algebraischen Verfahrens, wenn man letzteres wieder so specialisirt,
+dass durchweg dem Gesetze der Homogeneität genügt wird, d. h. dass die Ver-
+hältnisse der y nur von den Verhältnissen der abhängen. Wir müssten eigent-
+lich die gleiche Bemerkung bei allen folgenden Entwickelungen wiederholen, was
+wir aber der Kürze wegen unterlassen.
+
+16*

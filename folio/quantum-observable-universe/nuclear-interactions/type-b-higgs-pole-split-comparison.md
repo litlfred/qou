@@ -1,0 +1,31 @@
+[The Type-B Hecke boundary pole proposition](#prop:type-b-higgs-pole-split) shows that coupling the three-strand Borromean nucleon core $V^3 = (\sigma_1\sigma_2^{-1})^3$ on strands $\{1, 2, 3\}$ to the Jucys--Murphy boundary pole $D_1 = \sigma_0^2$ on strand $0$ produces an operator $P_1 = (V^3 - 1)(D_1 - 1) \in H_3^B(q) \subset H_4(q)$ whose expansion vanishes identically at orders $1$, $h$, and $h^2$, and whose order-$h^3$ term $T_{s_1 s_2 s_0} - T_{s_2 s_1 s_0} = [T_{s_1 s_0}, \sigma_2]$ lies in the commutator subspace $[H_4(q), H_4(q)]$. Every cyclic trace functional therefore opens on $P_1$ cleanly at fourth order $h^4 = (q - q^{-1})^4$, without free parameters.
+
+## Strong $n\text{--}p$ isospin splitting against continuum lattice QCD
+
+At the proton-anchored modulus $q_0 \approx :val[type_b_q0_85dps]$, the standard three-dimensional character of $P_1$ has magnitude $\lvert\chi_{(3,1)}(P_1)\rvert = q_0^4 h_0^4 = (q_0^2 - 1)^4 \approx :val[type_b_abs_chi31_P1]$. Under the conditional strong-isospin reading multiplying this dimensionless fourth-order boundary-pole opening by the proton mass scale $\mathfrak{m}_p$, the strong nucleon splitting evaluates to
+$$
+\Delta\mathfrak{m}_{np}^{\mathrm{strong}} := \lvert\chi_{(3,1)}(P_1)\rvert\,\mathfrak{m}_p = (q_0^2 - 1)^4\,\mathfrak{m}_p \approx :val[type_b_dm_np_strong_MeV].
+$$
+At the empirical comparison boundary, continuum-extrapolated lattice QCD+QED finds an isospin-breaking strong nucleon splitting $\Delta m_{np}^{\mathrm{QCD}} = +2.52 \pm 0.17_{\mathrm{stat}} \pm 0.24_{\mathrm{syst}}\;\mathrm{MeV}$ \cite{borsanyi-et-al-2015} alongside a negative electromagnetic self-energy $\Delta E_{np}^{\mathrm{QED}} = -1.00 \pm 0.07_{\mathrm{stat}} \pm 0.14_{\mathrm{syst}}\;\mathrm{MeV}$ \cite{borsanyi-et-al-2015,cottingham1963}. The value $\Delta\mathfrak{m}_{np}^{\mathrm{strong}} \approx :val[type_b_dm_np_strong_MeV]$ differs from the lattice QCD central value by $+:val[type_b_dm_np_strong_rel_pct]\%$, corresponding to $+:val[type_b_dm_np_strong_pull_stat]\,\sigma_{\mathrm{stat}}$ against the statistical uncertainty alone and $+:val[type_b_dm_np_strong_pull_comb]\,\sigma_{\mathrm{comb}}$ against the quadrature-combined statistical-plus-systematic uncertainty ($0.294\;\mathrm{MeV}$). For complete transparency across the representation channels of Item 3 of [the Type-B boundary pole proposition](#prop:type-b-higgs-pole-split), the conjugate character difference $\bigl(\chi_{(2,1,1)}(P_1) - \chi_{(3,1)}(P_1)\bigr)\mathfrak{m}_p = (q_0^4 - q_0^{-4})h_0^4\,\mathfrak{m}_p$ evaluates to $\approx :val[type_b_dm_conj_strong_MeV]$ (which, paired with the close-packed $D_3$ uniform-sphere electrostatic shift $-0.2457\;\mathrm{MeV}$ of [the Cottingham and nine-strand comparison](#rem:neutron-proton-cottingham-kms-comparison), sums to $\approx 1.2942\;\mathrm{MeV}$ against the CODATA-2022 total difference $1.29333251(38)\;\mathrm{MeV}$ \cite{codata2022}), while the normalized flagpole sector difference $(1 + q_0^{-4})h_0^4\,\mathfrak{m}_p$ evaluates to $\approx :val[type_b_dm_flagpole_strong_MeV]$.
+
+## Proton--muon Type-B boundary counterterm and factor-$1000$ dimensional audit
+
+By Item 4 of [the Type-B boundary pole proposition](#prop:type-b-higgs-pole-split), the canonical four-strand Ocneanu--Markov trace at $z = q_0^3/(q_0^2 + 1)$ evaluates on $P_1$ to the negative fifth-order rational invariant
+$$
+\mathrm{tr}_M(P_1) = -\frac{(q_0^2 - 1)^5(q_0^4 + q_0^2 + 1)}{q_0^2(q_0^2 + 1)^3} \approx :val[type_b_trM4_P1].
+$$
+Dividing equally across the three core nucleon strands on the Borromean hyperbolic energy scale $\Lambda_q := 8 G\,m_e \approx :val[type_b_lambda_q_MeV]$ (where $G$ is Catalan's constant, so $\Lambda_q / m_e = 8 G$) defines the dimensionless per-quark boundary counterterm
+$$
+\delta k := -\frac{1}{3}\,\mathrm{tr}_M(P_1)\,(8 G) \approx :val[type_b_delta_k_dimless], \qquad 12 - \delta k \approx :val[type_b_twelve_minus_delta_k],
+$$
+and the corresponding dimensional energy shift on the proton mass identity
+$$
+\Delta\mathbf{E}_{\mathrm{pole}} := \delta k \cdot m_e = -\frac{1}{3}\,\mathrm{tr}_M(P_1)\,\Lambda_q \approx :val[type_b_delta_E_pole_keV] = :val[type_b_delta_E_pole_MeV].
+$$
+
+Two dimensional ratios govern how $\Delta\mathbf{E}_{\mathrm{pole}}$ enters the muon mass comparison:
+
+1. *Factor-$1000$ $\mathrm{keV}$-versus-$\mathrm{MeV}$ unit scale.* The shift $\Delta\mathbf{E}_{\mathrm{pole}} \approx :val[type_b_delta_E_pole_keV]$ equals $:val[type_b_delta_E_pole_MeV]$, four orders of magnitude below $m_e \approx 0.5110\;\mathrm{MeV}$. Treating the numerical figure $0.229873$ as $\mathrm{MeV}$ rather than $\mathrm{keV}$ would multiply $\delta k$ by $10^3$ and displace $\mathfrak{m}_\mu$ by $\approx 2.12 \times 10^5\;\mathrm{ppb}$.
+2. *Proton-to-muon Jacobian leverage.* In the conditional pole-corrected proton relation $2\bigl(\mathrm{Vol}(4_1)/\hbar_q^2\bigr)F_{\mathrm{Bor}}(q) - \bigl(12 - \delta k(q)\bigr) = m_p / m_e$, the shift $+\Delta\mathbf{E}_{\mathrm{pole}}$ sits on the proton side and divides through the Borromean amplification factor $2 F_{\mathrm{Bor}}(q_0) \approx 8.9383$ when solving for $q$. Solving this identity gives $q_0^{\mathrm{TypeB}} \approx :val[type_b_q0_shifted]$ (a relative modulus shift of $+:val[type_b_dq_ppb]\;\mathrm{ppb}$), which lowers the evaluated muon mass $\mathfrak{m}_\mu^{\mathrm{TypeB}} = m_e\,\mathrm{Vol}(4_1)/\hbar_{q_0^{\mathrm{TypeB}}}^2$ by $\approx :val[type_b_induced_mmu_shift_keV]$ to $\approx :val[type_b_m_mu_pred_MeV]$.
+
+Against the CODATA-2022 muon mass $105.6583755(23)\;\mathrm{MeV}$ \cite{codata2022}, the relative residual moves from $+:val[type_b_m_mu_bare_rel_ppb]\;\mathrm{ppb}$ at the bare proton modulus to $:val[type_b_m_mu_rel_ppb]\;\mathrm{ppb}$ ($:val[type_b_m_mu_pull_sigma]\,\sigma_{\mathrm{exp}}$, and $:val[type_b_m_mu_rel_ppb_ratio]\;\mathrm{ppb}$ against $m_e(m_\mu/m_e)_{\mathrm{CODATA}}$). Because the identification of $\delta k$ with the per-quark boundary pole trace on $\Lambda_q = 8 G\,m_e$ and the identification of $\Delta\mathfrak{m}_{np}^{\mathrm{strong}}$ with $\lvert\chi_{(3,1)}(P_1)\rvert\,\mathfrak{m}_p$ remain unproved physical readings, both comparisons are recorded as conditional rather than derived.

@@ -25,7 +25,7 @@ terminates at finite M (no truncation error). NOTE: the historical
 "precision-ladder c_k" are NOT in general the Taylor coefficients of
 this exact sum — the genuinely-derived expansion is low-order only,
 and the higher c_k used for ppb-level fits were tuned against
-experiment (see prop:tau-M-asymptotic-rep-theory §Status). Only the
+experiment (see conj:tau-M-asymptotic-rep-theory §Status). Only the
 a_m integrality is claimed here.
 
 Ref: [habiro2004] Habiro, "A unified Witten-Reshetikhin-Turaev invariant
@@ -164,7 +164,7 @@ theorem habiro_integral {R : Type*} [CommRing R]
     "precision-ladder c_k" equal these `a_m` evaluations.  That claim was
     REMOVED — false in general (the derived expansion is low-order only; the
     ppb-level c_k were tuned against experiment, not evaluated from the
-    `a_m`; see `prop:tau-M-asymptotic-rep-theory` §Status and
+    `a_m`; see `conj:tau-M-asymptotic-rep-theory` §Status and
     `docs/audits/2026-05-28-mu-p-tension-substrate-floor.md`).  Only the
     determinacy/integrality/finiteness of the `a_m` is claimed.  Replaces the
     prior placeholder `True`. -/

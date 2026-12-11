@@ -71,7 +71,7 @@ if __name__ == "__main__":
         k = comps(ev, Z, Nn)
         S = k["E"] + k["F"] + k["T"] + k["H"]
         assert abs(S - ev.evaluate(Z, Nn)["b_strong_MeV"]) < mp.mpf(10) ** -40
-        C = {sh: mp.mpf(coulomb_energy_mev(Z, A, sh)) for sh in ("derived", "uniform_ball")}
+        C = {sh: mp.mpf(coulomb_energy_mev(Z, A, sh, cell="one")) for sh in ("derived", "uniform_ball")}
         rows.append(dict(Z=Z, N=Nn, A=A, Bame=Bame, S=S, C=C["derived"], Cball=C["uniform_ball"], **k))
 
     def err(r, C=None, S=None):

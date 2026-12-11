@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-markov-trace-hecke-functional",
     "papers/quantum-observable-universe/blocks/prop-light-nuclei-a2-bond-tail"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-sequential-capture-variance-factor"
+  ],
   "cites": [
     "references/jones1987"
   ],
@@ -27,7 +30,7 @@
     "binding",
     "product-rule"
   ],
-  "leanRef": "qou:QOU.SequentialCapture.towerTr_mul_of_variance_zero",
+  "leanRef": "qou:QOU.SequentialCapture.sequential_capture_variance_factor",
   "text": "sequential-capture-variance-factor.md",
   "leanSource": "sequential-capture-variance-factor.lean",
   "provenance": "authored"

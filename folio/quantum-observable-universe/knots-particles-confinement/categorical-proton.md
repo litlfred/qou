@@ -6,4 +6,4 @@ $$
 
 *where:*
 
-- *$\mathcal{B}_3 = (\sigma_0\sigma_1^{-1})^3$ is the Borromean braid of three unknots threaded through color tubes $(r,g,b)$. All three unknots are matter strands with positive crossing orientation; two carry strand weight $T_3 = +\tfrac12$ ($\mathfrak{u}$) and one carries $T_3 = -\tfrac12$ ($\mathfrak{d}$). Positive crossings mark matter strands, forward in time; the strand weight separates up from down.*
+- *$\mathcal{B}_3 = (\sigma_0\sigma_1^{-1})^3$ is the Borromean braid of three unknots threaded through color tubes $(r,g,b)$. The word has three positive and three negative crossings, and no positive word closes to the Borromean rings. Two strands carry weight $T_3 = +\tfrac12$ ($\mathfrak{u}$) and one carries $T_3 = -\tfrac12$ ($\mathfrak{d}$); the antiproton is the mirror word with dual antiparticle weights, and the Borromean word is conjugate to its mirror, so its class coincides with the proton's.*

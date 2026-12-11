@@ -54,7 +54,7 @@ section, with obstruction in `H¹`). Gerbes proper (T3) and the general theorem
 
 universe w' w v u
 
-namespace QOU.CentralExtension
+namespace CentralExtension
 
 /-! ### Algebraic core over plain groups -/
 
@@ -328,4 +328,4 @@ theorem isCoboundary_pull {J : Type w'} {V : J → C} (r : J → I) (f : ∀ j, 
 
 end PresheafCentralExtension
 
-end QOU.CentralExtension
+end CentralExtension

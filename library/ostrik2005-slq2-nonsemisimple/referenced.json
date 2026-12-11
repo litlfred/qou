@@ -1,0 +1,40 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Module categories over representations of SL_q(2) in the non-semisimple case",
+    "version": "arXiv v2",
+    "document_number": "arXiv:math/0509530",
+    "date": "2005",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "litlfred/qou-private@80a37ade34bf:uploads/0509530v2.pdf",
+    "sha256": "d9ab5b10103c10035e4a76fc160a1e8c808913c7f54975deabb4ee636311caaa",
+    "bytes": 193963,
+    "mtime": "2026-12-04T18:20:00Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://github.com/litlfred/qou-private/blob/80a37ade34bf/uploads/0509530v2.pdf"
+      }
+    },
+    "note": "Text withheld; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Owner fair-use rule (2026-12-04): referenced sources keep identity, a link, and short statements of the results QOU formalises or cites, with attribution; no full text in the KG."
+  },
+  "links": [
+    {
+      "label": "Source (arXiv or publisher)",
+      "url": "https://arxiv.org/abs/math/0509530"
+    }
+  ]
+}

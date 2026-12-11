@@ -154,7 +154,7 @@ theorem chi21_T35 (q : K) (hq : q ≠ 0) :
 noncomputable def zD (q : K) : K := q ^ 3 / (q ^ 2 + 1)
 
 /-- Hecke parameter `h = q − q⁻¹`. -/
-noncomputable def hq (q : K) : K := QOU.Core.QStep.stepTwo q q⁻¹
+noncomputable def hq (q : K) : K := QStep.stepTwo q q⁻¹
 /-- Wedderburn weight of the trivial block `(3)`. -/
 noncomputable def yTriv (q : K) : K := (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2
 

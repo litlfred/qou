@@ -19,6 +19,9 @@
     "papers/quantum-observable-universe/blocks/prop-closed-braid-connected-sum",
     "papers/quantum-observable-universe/blocks/prop-milnor-total-curvature-bridge"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-canonical-closure-torus-chain"
+  ],
   "cites": [
     "references/milnor1950",
     "references/birman1974"

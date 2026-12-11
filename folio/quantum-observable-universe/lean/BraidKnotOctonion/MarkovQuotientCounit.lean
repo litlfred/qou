@@ -66,7 +66,7 @@ LaTeX label: `prop:categorical-mass-markov` (supporting file).
 
 namespace QOU.SchurWeyl.MarkovQuotientCounit
 
-open QOU.Mathlib QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep QOU.SchurWeyl.TraceQuotGeneric
+open QOU.Mathlib _root_.PermInversion QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep QOU.SchurWeyl.TraceQuotGeneric
 open QOU.QBeta.TemperleyLiebTower QOU.QBeta.MarkovTraceQuotient
 
 /-! ## The abstract collapse -/

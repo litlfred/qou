@@ -95,7 +95,7 @@ variable (δ A) in
 /-- Its inverse. -/
 noncomputable def crossInv (n m : ℕ) : TLFin K δ (n + m + 1) := Ci δ A (n + m + 1) 0 n m
 
-variable (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2)
+variable (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2)
 
 include hA hδ in
 theorem cross_mul_inv (n m : ℕ) : cross δ A n m * crossInv δ A n m = 1 :=
@@ -156,19 +156,19 @@ variable (δ A) in
 framing factor of one strand (`TLPositiveLoop.markov_curl`). -/
 noncomputable def twist (n : ℕ) : TLFin K δ n := (A ^ 3) ^ (n + 1) • Θ δ A n 0 n
 
-variable (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2)
+variable (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2)
 
 variable (δ A) in
 /-- The inverse of the framed twist. -/
 noncomputable def twistInv (n : ℕ) : TLFin K δ n := ((A ^ 3) ^ (n + 1))⁻¹ • Θi δ A n 0 n
 
 include hA in
-theorem twist_mul_inv (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (n : ℕ) : twist δ A n * twistInv δ A n = 1 := by
-  rw [twist, twistInv, smul_mul_smul_comm, Θ_mul_Θi hA hδ, mul_inv_cancel₀ (pow_ne_zero _ (pow_ne_zero _ hA)), one_smul]
+theorem twist_mul_inv (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) (n : ℕ) : twist δ A n * twistInv δ A n = 1 := by
+  rw [twist, twistInv, smul_mul_smul_comm, Θ_mul_Θi hA hδ, mul_inv_cancel₀ (pow_ne_zero _ (pow_ne_zero _ hA.ne_zero)), one_smul]
 
 include hA in
-theorem inv_mul_twist (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (n : ℕ) : twistInv δ A n * twist δ A n = 1 := by
-  rw [twist, twistInv, smul_mul_smul_comm, Θi_mul_Θ hA hδ, inv_mul_cancel₀ (pow_ne_zero _ (pow_ne_zero _ hA)), one_smul]
+theorem inv_mul_twist (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) (n : ℕ) : twistInv δ A n * twist δ A n = 1 := by
+  rw [twist, twistInv, smul_mul_smul_comm, Θi_mul_Θ hA hδ, inv_mul_cancel₀ (pow_ne_zero _ (pow_ne_zero _ hA.ne_zero)), one_smul]
 
 include hA hδ in
 /-- The twist is central in `TL_{n+1}`. -/
@@ -241,7 +241,7 @@ end Twist
 
 section Ribbon
 
-variable (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2)
+variable (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2)
 
 theorem incl_incl_eq_pl (n : ℕ) (x : TLFin K δ n) :
     incl δ (n + 1) (incl δ n x) = pl δ 0 n (by omega) (N := n + 1 + 1) x := by
@@ -275,13 +275,13 @@ theorem twist_capEmb (n : ℕ) (x : TLFin K δ n) :
       rw [pl_e]
       exact (X_comm_E (δ := δ) (A := A) (N := n + 1 + 1) (i := n + 1) (j := 0 + i)
         (by have := i.isLt; omega)).symm) x).symm
-  have hcurl : Xn * (Xn * ee) = (A⁻¹ ^ 3) ^ 2 • ee := by
+  have hcurl : Xn * (Xn * ee) = (Ring.inverse A ^ 3) ^ 2 • ee := by
     rw [X_mul_E_self hA hδ (by omega), mul_smul_comm, X_mul_E_self hA hδ (by omega), smul_smul]
     congr 1; ring
   have hlast : (e K δ adjFin (Fin.last (n + 1)) : TLFin K δ (n + 1 + 1)) = ee :=
     (E_of_lt (by omega : n + 1 < n + 1 + 1)).symm
   have key : Θ δ A (n + 1 + 1) 0 (n + 1 + 1) * (P * ee) =
-      (A⁻¹ ^ 3) ^ 2 • (Θ δ A (n + 1 + 1) 0 n * (P * ee)) := by
+      (Ring.inverse A ^ 3) ^ 2 • (Θ δ A (n + 1 + 1) 0 n * (P * ee)) := by
     rw [hb, hX]
     calc Θ δ A (n + 1 + 1) 0 n * (Xn * Xn) * C δ A (n + 1 + 1) 0 1 n *
           C δ A (n + 1 + 1) 0 n 1 * (P * ee)
@@ -301,6 +301,8 @@ theorem twist_capEmb (n : ℕ) (x : TLFin K δ n) :
     pl_Θ 0 n _ n 0 (by omega), mul_smul_comm, key]
   simp only [Nat.add_zero, smul_mul_assoc, smul_smul, mul_assoc]
   congr 1
+  have hA0 := hA.ne_zero
+  rw [Ring.inverse_eq_inv']
   field_simp
   ring
 

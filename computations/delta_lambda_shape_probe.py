@@ -25,6 +25,9 @@ r/g across the isotopes. CV ≈ 0 ⇒ that factor collapses the residual.
 Run:  python3 -u computations/delta_lambda_shape_probe.py 2>&1 | tee /tmp/dl.log
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402
 import math
@@ -154,7 +157,7 @@ def _test_option_e_delta_lambda(me: float) -> None:
     from q_parameter import Q as Q0
 
     iso = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2)]
-    b_ame = {"2H": AME_B_DEUTERON_MEV_VALIDATION, "3H": 8.481821, "3He": 7.718058, "4He": AME_B_HE4_MEV_VALIDATION}
+    b_ame = {"2H": AME_B_DEUTERON_MEV_VALIDATION, "3H": _NI.AME2020_B_H3_MEV, "3He": _NI.AME2020_B_He3_MEV, "4He": AME_B_HE4_MEV_VALIDATION}
 
     print("\n### option-e Δ_λ = sgn(w0^{S_λ'})·dim(V_λ) — does it recover A=3,4?")
     print("  B_Δ = m_e·Σ_λ y_λ X_λ Δ_λ;  X_λ = χ^λ_atom (gate) | χ^λ_free−χ^λ_atom (defect)")

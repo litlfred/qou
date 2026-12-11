@@ -16,8 +16,9 @@ export default definition({
   lean: { ref: "qou:QOU.Archimedean.Antineutrino",
     validation: "not_checked",
   },
-  uses: [],
+  uses: ["conj:helicity-conservation"],
   authorNotes: [
     { kind: "note", date: "2026-11-21", body: "Electron ruling (owner, 2026-11-21; owner chose 'rebuild on sigma_0 sigma_1 sigma_0'): the electron in the beta-decay products is the word e^- = sigma_0 sigma_1 sigma_0 (closure: Hopf link), the positron sigma_0^-1 sigma_1^-1 sigma_0^-1. The 3 + 0 + 7 crossing split is now a braid identity, (sigma_0 sigma_1)^5 = e^- (e^- (sigma_0 sigma_1)^2) in B_3, proved in QOU.BraidKnot.WeakVertexElectronFactor. Issue #8822." },
+    { kind: "note", date: "2026-12-07", body: "Owner ruling 2026-12-07 (card: 'A: unknot, framing \u00b11 (\u03c3\u2081^\u00b11)'): framing, not orientation alone, distinguishes nu and nu-bar; nu-bar is the closure of sigma_1^-1 in B_2 (Wr = -1, Tw = 0). Replaces the identity-braid-in-B_1 reading of this block." },
   ],
 });

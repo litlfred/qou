@@ -1,0 +1,48 @@
+I, 1. Historische Einleitung. 149
+
+Wir redueiren (16) auf diese Form, indem wir
+
+a7) y=2YDP.u.VI-R.t
+nehmen, der Coöffieient A wird dann folgendem Ausdrucke gleich:
+(18) 2 1+u° -=4,
+
+VE wa- wi
+und hier bestimmen wir u aus A um so leichter, als wir es mit
+Bezug auf u mit einer reciproken Gleichung zu thun haben. Hiernach
+ist durch die Formeln von Hermite die Auflösung einer beliebigen Bring-
+schen Gleichung und damit indirect die Auflösung der allgemeinen Glei-
+chung fünften Grades mit Hülfe elliptischer Functionen geleistet.
+Hermite’s Arbeit hat, wie aus diesem kurzen Bericht hervorgeht,
+in keiner Weise Beziehung zur algebraischen Theorie der Gleichungen
+fünften Grades. Vielmehr bewegt sie sich durchweg auf dem Gebiete
+der elliptischen Modulfunetionen, wie denn auch durch sie die Reihe wei-
+terer Untersuchungen, welche Hermite über die Theorie der Modular-
+gleichungen veröffentlicht hat, initiirt worden ist. Hierin liegt be-
+gründet, dass Hermite’s Auflösung der Gleichungen fünften Grades in
+unserer folgenden Darstellung immer nur beiläufg in Betracht kommen
+wird: denn der Gebrauch der elliptischen Functionen erscheint bei
+der Auffassung, die wir weiterhin festzuhalten haben, durchaus als
+secundär. Dies würde natürlich sofort anders werden, wenn wir den
+allgemeinen Ideen, die wir im Schlussparagraphen des vorigen Ab-
+schnitts formulirten, ausführlich Rechnung tragen wollten, was spä-
+teren Darstellungen vorbehalten bleiben muss. ‚
+Mit Hermite’s erster Arbeit zusammen erwähnen wir zweck-
+mässigerweise zwei Mittheilungen von Brioschi und Joubert, welche
+beide die Resolvente fünften Grades für die Multiplicatorgleichung
+sechsten Grades (also eine specielle Jacobi’sche Gleichung sechsten
+Grades) berechnen und dadurch ebenfalls die Gleichung (16) gewinnen *).
+Auch Hr. Kronecker hatte sich, wie er Hermite mittheilt**), ur-
+sprünglich mit derartigen Resolventenbildungen beschäftigt.
+
+$ 5. Die Jacobi’schen Gleichungen sechsten Grades.
+
+Im weiteren Fortschritte unseres Berichtes gedenken wir jetzt zu-
+nächst der Untersuchungen, welche die Herren Brioschi und Kronecker
+
+*) Brioschi: Sulla risoluzione delle equazioni di quinto grado (Annali ai
+Matematica, ser. I, t. 1, Juni 1858), Joubert in einer Mittheilung von Hermite im
+46. Bande der Comptes Rendus (Sur la resolution de Vequation du quatrieme degre,
+April 1858). Man sehe auch Joubert: Note sur la resolution de l’equation du cin-
+quieme degre in der Comptes Rendus, t. 48 (1859).
+
+**) Brief an Hermite vom Juni 1858, siehe Comptes Rendus t. 46.

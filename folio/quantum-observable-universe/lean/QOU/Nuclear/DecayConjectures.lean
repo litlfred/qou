@@ -54,6 +54,29 @@ open QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 open QOU.BraidsAndKnots.NucleonWeightSpaceTraces
 open QOU.QBeta.FlavourWeightSplit
 
+section Classes
+
+/-! The two conjecture classes are stated over any commutative ring (the trace components
+`epsP`, `epsN` and the elements `borromeanV3A/B` are defined there); the theorems below are
+over a field. -/
+
+variable {R : Type*} [CommRing R]
+
+/-- **Conjecture C1 (was a ruling).** The decay functional, evaluated on a proton element `Mp`
+(acting on `W_p`) and a neutron element `Mn` (acting on `W_n`), is the difference of the two
+`T³` components of the `U_q(sl₂)` quantum trace normalised by `[2]³`. -/
+class DecayFunctionalIsWeightTrace (q : R)
+    (ε : Matrix (Fin 3) (Fin 3) R → Matrix (Fin 3) (Fin 3) R → R) : Prop where
+  eq_weight_trace : ∀ Mp Mn, ε Mp Mn = epsN q Mn - epsP q Mp
+
+/-- **Conjecture C2 (was a ruling).** The proton and neutron elements are the γγ base `V³` on
+their weight spaces. -/
+class NucleonElementsAreGammaGammaBase (q : R) (Mp Mn : Matrix (Fin 3) (Fin 3) R) : Prop where
+  proton_eq : Mp = borromeanV3A q
+  neutron_eq : Mn = borromeanV3B q
+
+end Classes
+
 section Generic
 
 variable {R : Type*} [Field R]
@@ -73,19 +96,6 @@ theorem photonPair_trace_n_eq_p (q : R) (hq : q ≠ 0) (φ₀ φ₁ φ₀₁ ψ�
     Matrix.one_apply]
   field_simp
   ring
-
-/-- **Conjecture C1 (was a ruling).** The decay functional, evaluated on a proton element `Mp`
-(acting on `W_p`) and a neutron element `Mn` (acting on `W_n`), is the difference of the two
-`T³` components of the `U_q(sl₂)` quantum trace normalised by `[2]³`. -/
-class DecayFunctionalIsWeightTrace (q : R)
-    (ε : Matrix (Fin 3) (Fin 3) R → Matrix (Fin 3) (Fin 3) R → R) : Prop where
-  eq_weight_trace : ∀ Mp Mn, ε Mp Mn = epsN q Mn - epsP q Mp
-
-/-- **Conjecture C2 (was a ruling).** The proton and neutron elements are the γγ base `V³` on
-their weight spaces. -/
-class NucleonElementsAreGammaGammaBase (q : R) (Mp Mn : Matrix (Fin 3) (Fin 3) R) : Prop where
-  proton_eq : Mp = borromeanV3A q
-  neutron_eq : Mn = borromeanV3B q
 
 /-- Under C1 and C2 the decay functional takes the proved closed form. -/
 theorem decayFunctional_eq_fV3 (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
@@ -108,9 +118,9 @@ minus that of the proton sector `uud` (named choice N33). With that functional, 
 
 /-- **The adopted decay functional (N33)**: refined labelled mass of the `udd` sector minus that
 of the `uud` sector, colour factor `1`, normaliser `[2]⁻³`
-(`FlavourC1LabelledTrace.refinedDecay` with `qi = q⁻¹`). -/
-def sectorDecayFunctional (q : R) (Mp Mn : Matrix (Fin 3) (Fin 3) R) : R :=
-  QOU.QBeta.FlavourC1LabelledTrace.refinedDecay q q⁻¹ (qd2 q ^ 3)⁻¹ Mp Mn
+(`FlavourC1LabelledTrace.refinedDecay` with `qi = Ring.inverse q`). -/
+noncomputable def sectorDecayFunctional (q : R) (Mp Mn : Matrix (Fin 3) (Fin 3) R) : R :=
+  QOU.QBeta.FlavourC1LabelledTrace.refinedDecay q (Ring.inverse q) (Ring.inverse (qd2 q ^ 3)) Mp Mn
 
 /-- **C1 is derived**: the adopted sector-mass decay functional satisfies
 `DecayFunctionalIsWeightTrace`. (A theorem, not a global instance.) -/
@@ -126,10 +136,10 @@ theorem isWeightTrace_of_cartanRefined (q : R) (F : List QOU.MassTheory.Labelled
       List QOU.MassTheory.LabelledMassTrace.Letter → R) (w : List QOU.MassTheory.LabelledMassTrace.Letter)
     (hF : F QOU.QBeta.FlavourC1LabelledTrace.protonLabels w = 1)
     (ε : Matrix (Fin 3) (Fin 3) R → Matrix (Fin 3) (Fin 3) R → R)
-    [QOU.QBeta.FlavourC1LabelledTrace.CartanRefinedLabelledDecay q q⁻¹ (qd2 q ^ 3)⁻¹ F w ε] :
+    [QOU.QBeta.FlavourC1LabelledTrace.CartanRefinedLabelledDecay q (Ring.inverse q) (Ring.inverse (qd2 q ^ 3)) F w ε] :
     DecayFunctionalIsWeightTrace q ε :=
   ⟨fun Mp Mn => by
-    rw [QOU.QBeta.FlavourC1LabelledTrace.cartanRefined_C1 q q⁻¹ (qd2 q ^ 3)⁻¹ F w hF ε Mp Mn]
+    rw [QOU.QBeta.FlavourC1LabelledTrace.cartanRefined_C1 q (Ring.inverse q) (Ring.inverse (qd2 q ^ 3)) F w hF ε Mp Mn]
     simp only [QOU.QBeta.FlavourC1LabelledTrace.epsN', QOU.QBeta.FlavourC1LabelledTrace.epsP',
       epsN, epsP, div_eq_mul_inv]⟩
 

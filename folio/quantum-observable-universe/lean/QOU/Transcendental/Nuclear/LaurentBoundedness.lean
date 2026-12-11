@@ -80,10 +80,15 @@ Also: a **0-second** failure from the gap-cone script means the module's
 *source* is absent — i.e. it was renamed upstream — not that the build failed.
 `Mathlib.Analysis.SpecialFunctions.Polynomials` is such a case in this
 toolchain; the lemmas moved to `Mathlib.Analysis.Polynomial.Basic`.
+
+The algebra (`laurent_reflect` and `laurent_const_coeff`) is in `QOU.Core.LaurentBoundedness`, over any commutative ring.
+
+Archimedean step: T2 degree_le_of_bounded_div_pow
 -/
 
 import Mathlib.Analysis.Polynomial.Basic
 import Mathlib.Algebra.Polynomial.Reverse
+import QOU.Core.LaurentBoundedness
 
 open Polynomial Filter
 
@@ -116,18 +121,6 @@ theorem eq_const_of_bounded (P : ℝ[X]) (M : ℝ)
   conv_lhs => rw [hC]
   exact eval_C
 
-/-- **The reflection identity.**  `P(x)/x^m` IS an honest polynomial, read at
-`1/x`.  This is what removes the need for a second asymptotic argument at the
-`x → 0⁺` end. -/
-theorem laurent_reflect (P : ℝ[X]) (m : ℕ) (x : ℝ) (hx : x ≠ 0)
-    (hdeg : P.natDegree ≤ m) :
-    eval x P / x ^ m = eval x⁻¹ (reflect m P) := by
-  haveI : Invertible x := invertibleOfNonzero hx
-  have hkey := Polynomial.eval₂_reflect_mul_pow (RingHom.id ℝ) x m P hdeg
-  simp only [eval₂_id] at hkey
-  rw [invOf_eq_inv] at hkey
-  exact (div_eq_iff (pow_ne_zero m hx)).mpr hkey.symm
-
 /-- **A Laurent polynomial bounded on `(0, ∞)` is constant there.**
 
 The constant is named: it is `(reflect m P).coeff 0`, which is `P.coeff m`. -/
@@ -140,7 +133,9 @@ theorem laurent_const_of_bounded (P : ℝ[X]) (m : ℕ) (M : ℝ)
     exact h x hx
   have hnd : P.natDegree ≤ m := natDegree_le_iff_degree_le.mpr hdeg
   have hrefl : ∀ y : ℝ, y ≠ 0 → eval y P / y ^ m = eval y⁻¹ (reflect m P) :=
-    fun y hy => laurent_reflect P m y hy hnd
+    fun y hy => by
+      have h := laurent_reflect P m y (isUnit_iff_ne_zero.mpr hy) hnd
+      simpa only [Ring.inverse_eq_inv', ← div_eq_mul_inv] using h
   have hRb : ∀ᶠ y : ℝ in atTop, |eval y (reflect m P)| ≤ M := by
     filter_upwards [eventually_gt_atTop (0 : ℝ)] with y hy
     have hy' : (0 : ℝ) < y⁻¹ := inv_pos.mpr hy
@@ -151,11 +146,5 @@ theorem laurent_const_of_bounded (P : ℝ[X]) (m : ℕ) (M : ℝ)
   intro x hx
   rw [hrefl x (ne_of_gt hx)]
   exact hconst x⁻¹
-
-/-- The constant is `P.coeff m`, spelled without `reflect`. -/
-theorem laurent_const_coeff (P : ℝ[X]) (m : ℕ) :
-    (reflect m P).coeff 0 = P.coeff m := by
-  rw [coeff_reflect]
-  simp [revAt]
 
 end QOU.QBeta.LaurentBoundedness

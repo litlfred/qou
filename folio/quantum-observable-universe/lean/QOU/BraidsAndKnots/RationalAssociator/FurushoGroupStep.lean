@@ -56,7 +56,7 @@ open TensorProduct
 
 local notation "F2" => FreeAlgebra ℚ (Fin 2)
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
 
 /-! ### 1. The level invariant for an arbitrary associator modulo `d` -/
 

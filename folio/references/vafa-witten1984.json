@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "vafa-witten1984",
+  "type": "article-journal",
+  "title": "Parity Conservation in Quantum Chromodynamics",
+  "author": [
+    {
+      "family": "Vafa",
+      "given": "Cumrun"
+    },
+    {
+      "family": "Witten",
+      "given": "Edward"
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "53",
+  "issue": "6",
+  "page": "535-536",
+  "issued": {
+    "date-parts": [
+      [
+        1984
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevLett.53.535",
+  "URL": "https://doi.org/10.1103/PhysRevLett.53.535"
+}

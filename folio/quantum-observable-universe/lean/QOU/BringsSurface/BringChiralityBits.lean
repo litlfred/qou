@@ -110,7 +110,7 @@ never on the real cone. Conjugating the charge (`y ↦ -y`, which by
 matter) moves it to the other side. -/
 
 /-- A real point of Bring's quadric `p₂ = 0` is zero. -/
-theorem bring_no_real_points {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem bring_no_real_points {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (x : Fin 5 → K) (h : ∑ i, x i ^ 2 = 0) : x = 0 := by
   funext j
   have hle := Finset.single_le_sum (fun i _ => sq_nonneg (x i)) (Finset.mem_univ j)

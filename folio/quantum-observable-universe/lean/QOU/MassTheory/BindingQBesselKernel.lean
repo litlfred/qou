@@ -38,7 +38,8 @@ Ground ring: a generic field (the q-Bessel layer is **fibre-level / q-formal**, 
 
 namespace QOU.Mass.BindingQBesselKernel
 
-open QOU.QBeta
+open _root_.QBesselContiguityRecurrence
+open _root_.QBesselContiguityRecurrence
 
 variable {K : Type*} [Field K]
 

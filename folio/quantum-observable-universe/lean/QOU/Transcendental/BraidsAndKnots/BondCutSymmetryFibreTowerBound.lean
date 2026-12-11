@@ -93,11 +93,18 @@ quantities they name. The numbers above are measured in
 `computations/qbeta/qbeta_class_d_fibre_tower_probe.py` and are targets checked
 against, never search directions (AGENTS.md §NO FITTING).
 
+Archimedean step: T2 flavour_interface_le_two_log
+
+Per-theorem strangler (shard S1-nuclear): the geometric tail bounds (`geom_partial_*`,
+`tower_*`, `bounded_tower_lt_target`) are in `QOU.Core.BondCutSymmetryFibreTowerBound` over an
+ordered commutative ring, with `1/(1−h)` as `Ring.inverse (1 − h)` of a unit.
+
 Bean `qou-brng`.
 -/
 
 import QOU.Transcendental.BraidsAndKnots.BondCutSymmetryLogBound
 import QOU.BraidsAndKnots.BondCutSymmetryFibreTower
+import QOU.Core.BondCutSymmetryFibreTowerBound
 
 namespace QOU.Hecke.BondCutSymmetryFibreTowerBound
 
@@ -138,110 +145,7 @@ end Bridge
 
 section Tail
 
-/-- The partial geometric sum, in the form that needs no division. -/
-theorem geom_partial_eq (h : ℝ) (n : ℕ) :
-    (1 - h) * ∑ k ∈ Finset.range n, h ^ k = 1 - h ^ n := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-      rw [Finset.sum_range_succ, mul_add, ih, pow_succ]
-      ring
-
-/-- Every partial geometric sum is below the full one. -/
-theorem geom_partial_le {h : ℝ} (h0 : 0 ≤ h) (h1 : h < 1) (n : ℕ) :
-    ∑ k ∈ Finset.range n, h ^ k ≤ (1 - h)⁻¹ := by
-  have hpos : (0 : ℝ) < 1 - h := by linarith
-  have hn : (0 : ℝ) ≤ h ^ n := pow_nonneg h0 n
-  have heq := geom_partial_eq h n
-  rw [inv_eq_one_div, le_div_iff₀ hpos, mul_comm]
-  linarith
-
-/-- **A tower with bounded coefficients moves its quantity by at most
-`C·h/(1-h)`, at every truncation order.** The counting is one-sided in the
-direction that decides the question — the claim under test is that higher orders
-make `δ` *bigger* — and the bound is uniform in `n`, so no truncation choice
-evades it and no convergence question arises. -/
-theorem tower_partial_abs_le {h C : ℝ} (h0 : 0 ≤ h) (h1 : h < 1) {a : ℕ → ℝ}
-    (ha : ∀ k, |a k| ≤ C) (n : ℕ) :
-    |∑ k ∈ Finset.range n, h ^ (k + 1) * a k| ≤ C * h * (1 - h)⁻¹ := by
-  have hC : 0 ≤ C := le_trans (abs_nonneg (a 0)) (ha 0)
-  calc |∑ k ∈ Finset.range n, h ^ (k + 1) * a k|
-      ≤ ∑ k ∈ Finset.range n, |h ^ (k + 1) * a k| :=
-        Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ k ∈ Finset.range n, h ^ (k + 1) * C := by
-        refine Finset.sum_le_sum ?_
-        intro k _
-        rw [abs_mul, abs_of_nonneg (pow_nonneg h0 (k + 1))]
-        exact mul_le_mul_of_nonneg_left (ha k) (pow_nonneg h0 (k + 1))
-    _ = C * h * ∑ k ∈ Finset.range n, h ^ k := by
-        rw [Finset.mul_sum]
-        refine Finset.sum_congr rfl ?_
-        intro k _
-        rw [pow_succ]
-        ring
-    _ ≤ C * h * (1 - h)⁻¹ :=
-        mul_le_mul_of_nonneg_left (geom_partial_le h0 h1 n) (mul_nonneg hC h0)
-
-/-- **The bound that applies to a GEOMETRIC tower**, which is what the corpus's
-actually is. If the coefficients grow no faster than `r^{-k}` — i.e.
-`|a k|·r^{k+1} ≤ C`, a radius-of-convergence statement — then the tail is
-bounded by the same geometric expression in `h/r`. This is
-`tower_partial_abs_le` applied to `a k · r^{k+1}` at expansion parameter `h/r`,
-and it is the form to reach for whenever `max |a k|` is not finite or not small:
-the corpus's measured `r ≈ 0.8729`, `h/r ≈ 0.1135`, `C ≈ 1.524` give a tail
-bound of `0.1951`, which contains the measured `|δ| = 0.02176`. -/
-theorem tower_geometric_abs_le {h r C : ℝ} (h0 : 0 ≤ h) (hr : 0 < r)
-    (hlt : h < r) {a : ℕ → ℝ} (ha : ∀ k, |a k * r ^ (k + 1)| ≤ C) (n : ℕ) :
-    |∑ k ∈ Finset.range n, h ^ (k + 1) * a k|
-      ≤ C * (h / r) * (1 - h / r)⁻¹ := by
-  have hrne : r ≠ 0 := ne_of_gt hr
-  have hrw : ∀ k : ℕ, h ^ (k + 1) * a k
-      = (h / r) ^ (k + 1) * (a k * r ^ (k + 1)) := by
-    intro k
-    rw [div_pow]
-    field_simp
-  have hsum : ∑ k ∈ Finset.range n, h ^ (k + 1) * a k
-      = ∑ k ∈ Finset.range n, (h / r) ^ (k + 1) * (a k * r ^ (k + 1)) :=
-    Finset.sum_congr rfl fun k _ => hrw k
-  rw [hsum]
-  exact tower_partial_abs_le (div_nonneg h0 hr.le)
-    ((div_lt_one hr).mpr hlt) ha n
-
-/-- **Read backwards: the coefficient a tower would need.** If the whole tower
-is to carry the quantity from `base` to `target`, its coefficient bound is at
-least `(target - base)·(1-h)/h`. At the substrate `h = ℏ_q ≈ 0.0991`, closing
-`δ: -0.02176 → 1.8687` needs `C ≥ 17.19` at the close-packed degree and
-`C ≥ 102.1` at the chain degree.
-
-🛑 **Measured, the corpus's tower has `max_k |δ^{(k)}| = 26.14`**, so this
-decides the chain and NOT the close-packed degree. See the header; the numbers
-here are the *requirement*, not a demonstration that it is unmet. -/
-theorem tower_coefficient_lower_bound {h C base target : ℝ}
-    (h0 : 0 < h) (h1 : h < 1)
-    (hreach : target - base ≤ C * h * (1 - h)⁻¹) :
-    (target - base) * (1 - h) / h ≤ C := by
-  have hpos : (0 : ℝ) < 1 - h := by linarith
-  have hfac : (0 : ℝ) ≤ (1 - h) / h := div_nonneg hpos.le h0.le
-  have hid : C * h * (1 - h)⁻¹ * ((1 - h) / h) = C := by
-    field_simp
-  calc (target - base) * (1 - h) / h = (target - base) * ((1 - h) / h) := by ring
-    _ ≤ C * h * (1 - h)⁻¹ * ((1 - h) / h) :=
-        mul_le_mul_of_nonneg_right hreach hfac
-    _ = C := hid
-
-/-- **The exclusion, assembled: a bounded tower stays strictly below the
-target, at every truncation order.** Given that the whole tail `C·h/(1-h)` falls
-short of the gap `target - base`, no partial resummation reaches the target —
-for every coefficient sequence within the bound, every sign pattern, and every
-`n`. This is the class-D analogue of `MultiplicityNotExtensive`'s
-`multiplicity_not_extensive`: the channel is capped by counting, not by an
-estimate of what the corpus happens to produce. -/
-theorem bounded_tower_lt_target {h C base target : ℝ}
-    (h0 : 0 ≤ h) (h1 : h < 1) {a : ℕ → ℝ} (ha : ∀ k, |a k| ≤ C)
-    (hshort : C * h * (1 - h)⁻¹ < target - base) (n : ℕ) :
-    base + ∑ k ∈ Finset.range n, h ^ (k + 1) * a k < target := by
-  have hle := le_of_abs_le (tower_partial_abs_le h0 h1 ha n)
-  linarith
+/-! The tail bounds are in `QOU.Core.BondCutSymmetryFibreTowerBound` (ordered commutative ring). -/
 
 /-- **The exclusion has content.** At `h = 1/2`, `C = 1`, `base = 0`,
 `target = 2` the hypotheses hold — the whole tail is `1`, the gap is `2` — and
@@ -250,7 +154,8 @@ of AGENTS.md §"No trivial trues". -/
 example (n : ℕ) :
     (0 : ℝ) + ∑ k ∈ Finset.range n, (1 / 2 : ℝ) ^ (k + 1) * (1 : ℝ) < 2 := by
   refine bounded_tower_lt_target (h := 1 / 2) (C := 1) (base := 0) (target := 2)
-    (by norm_num) (by norm_num) (fun _ => by norm_num) ?_ n
+    (by norm_num) (by norm_num) (isUnit_iff_ne_zero.mpr (by norm_num)) (fun _ => by norm_num) ?_ n
+  rw [Ring.inverse_eq_inv']
   norm_num
 
 end Tail

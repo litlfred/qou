@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-level-3a-two-row-isobaric-parabola",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:level-3a-two-row-isobaric-parabola",
+  "kind": "proof",
+  "title": "Content-sum elimination, Abel binomial summation, parity four-colouring, and cleared Weyl Fermi cube identities",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-level-3a-two-row-isobaric-parabola",
+    "papers/quantum-observable-universe/blocks/prop-branching-qvalue-factorization"
+  ],
+  "leanRef": "qou:QOU.Nuclear.Level3ATwoRowIsobaricParabola.level_3a_two_row_isobaric_parabola_package",
+  "text": "level-3a-two-row-isobaric-parabola-proof.md",
+  "provenance": "authored"
+}

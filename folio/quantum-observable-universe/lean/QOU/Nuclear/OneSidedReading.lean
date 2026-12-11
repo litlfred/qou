@@ -62,18 +62,19 @@ end Generic
 theorem epsP_V3A_pos {q : ℝ} (hq1 : 1 < q) (hq2 : q ≤ 23 / 20) :
     0 < epsP q (borromeanV3A q) := by
   have hq : q ≠ 0 := by positivity
-  unfold epsP
-  rw [trace_borromeanV3A q hq]
+  simp only [epsP_eq]
+  rw [trace_borromeanV3A q hq.isUnit, Ring.inverse_eq_inv, inv_pow, ← div_eq_mul_inv]
   have hP := polyP_neg hq1 hq2
   unfold polyP at hP
-  have hd : 0 < qd2 q := by unfold qd2; positivity
+  have hd : 0 < qd2 q := by rw [qd2_eq]; positivity
   apply div_pos _ (by positivity)
   apply mul_pos (by positivity)
   apply div_pos (by linarith) (by positivity)
 
 /-- `f = q/[2]⁴ < 1` for `q > 1`. -/
 theorem leptonFactor_lt_one {q : ℝ} (hq1 : 1 < q) : leptonFactor q < 1 := by
-  unfold leptonFactor qd2
+  unfold leptonFactor
+  simp only [qd2_eq]
   have hq0 : 0 < q := by linarith
   have hgt : q < q + q⁻¹ := by have := inv_pos.mpr hq0; linarith
   have h4 : q ^ 4 < (q + q⁻¹) ^ 4 := by

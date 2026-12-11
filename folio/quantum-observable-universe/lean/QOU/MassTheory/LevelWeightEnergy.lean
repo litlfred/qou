@@ -44,7 +44,7 @@ variable {k F : Type*} [CommRing k] [CommRing F] [Algebra k F]
 noncomputable def energy (D : Derivation k F F) (q m : F) : F := -(q * D m * Ring.inverse m)
 
 /-- `ℏ_q = 1 − q⁻¹`. -/
-noncomputable def hbarQ (q : F) : F := QOU.Core.QStep.stepBwd (Ring.inverse q)
+noncomputable def hbarQ (q : F) : F := QStep.stepBwd (Ring.inverse q)
 
 /-- **`U` is additive on products** of unit factors. -/
 theorem energy_mul (D : Derivation k F F) (q : F) {m n : F} (hm : IsUnit m) (hn : IsUnit n) :
@@ -58,7 +58,7 @@ theorem energy_mul (D : Derivation k F F) (q : F) {m n : F} (hm : IsUnit m) (hn 
 /-- `ℏ_q = (q − 1) q⁻¹` is a unit when `q` and `q − 1` are. -/
 theorem hbar_isUnit {q : F} (hq0 : IsUnit q) (hq1 : IsUnit (q - 1)) : IsUnit (hbarQ q) := by
   have e : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq0
-  unfold hbarQ QOU.Core.QStep.stepBwd
+  unfold hbarQ QStep.stepBwd
   rw [show 1 - Ring.inverse q = (q - 1) * Ring.inverse q by linear_combination -e]
   exact hq1.mul hq0.ringInverse
 
@@ -76,7 +76,7 @@ theorem energy_hbar (D : Derivation k F F) {q : F} (hD : D q = 1) (hq0 : IsUnit 
     have := Ring.inverse_mul_cancel_left (1 - Ring.inverse q) (q * Ring.inverse (q - 1))
       (isUnit_of_mul_eq_one _ _ h)
     rwa [h, mul_one] at this
-  unfold energy hbarQ QOU.Core.QStep.stepBwd
+  unfold energy hbarQ QStep.stepBwd
   rw [map_sub, Derivation.map_one_eq_zero, hDi, hD, smul_eq_mul, hinv]
   linear_combination (-(Ring.inverse (q - 1) * (q * Ring.inverse q + 1))) * e
 

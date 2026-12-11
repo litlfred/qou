@@ -30,8 +30,10 @@ def solve(tree_pref, loop_hbar2, q):
     """N_v = 1/alpha_v for 1/a = T - a H (1 - loop_hbar2 a), root near 1/T."""
     T = tree_pref * (qbal(2, q) / 2) * qbal(4, q) * qbal(6, q) * qbal(8, q) + 1 / mp.pi
     H = qbal(2, q) / (8 * mp.pi)
-    f = lambda a: loop_hbar2 * H * a ** 3 - H * a ** 2 + T * a - 1  # noqa: E731
-    return 1 / mp.findroot(f, 1 / T)
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[2]))
+    from exact_algebraic import schwinger_branch  # certified cut, perturbative branch (qou-sdx8)
+    return 1 / schwinger_branch(T, H, loop_hbar2, s=-1)
 
 
 def main() -> None:

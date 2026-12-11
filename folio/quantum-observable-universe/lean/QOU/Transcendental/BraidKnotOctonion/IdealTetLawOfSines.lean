@@ -45,7 +45,8 @@ import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
 
 namespace QOU.Knot.IdealTet
 
-open Real Complex QOU.Archimedean
+open Real Complex _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
+open _root_.BlochWignerLobachevsky
 
 variable {z : ℂ}
 

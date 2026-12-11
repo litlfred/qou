@@ -25,7 +25,11 @@ Over a commutative ring in which `6` is a unit (`x / y` read as `x * Ring.invers
 The physical content — that a rank-(1,1) q-tensor operator exists whose spin-up
 nucleon matrix element is the same `G` in the magnetic and the axial channel — is
 not proved. It is the content of the conjecture class `SharedSpinIsospinElement`,
-which has no instance.
+which has no instance. That class asserts exact equality of the two channels'
+elements; large-`N_c` QCD supports equality only up to a relative `1/N_c²` correction,
+so the weaker class `SharedGWithinLargeNcBand` states that band, also with no instance.
+The axial row on the corpus uses `G = 5/3` and the moment row `G = 3 − 4/[3]_q`; the
+band class is the hypothesis under which the two forms of `g_A` are compatible.
 
 -- Ref: [leitner2026] Precision tests, lepton magnetic-moment item (open).
 -/
@@ -152,5 +156,49 @@ theorem gA_of_ratio [c : SharedSpinIsospinElement R] (h6 : IsUnit (6 : R)) :
   have key := G_of_ratio c.G_mag h6 c.nondeg
   rw [c.g_A_eq, ← c.shared, ← key]
   unfold gA; ring
+
+section LargeNcBand
+
+variable (K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- **Conjecture (open, no instance).** The two spin-isospin elements used in the corpus,
+`G_mag` (the magnetic row) and `G_ax` (the axial row), agree within the large-`N_c`
+relative correction `ε = 1/N_c²` (Dashen–Jenkins–Manohar, hep-ph/9405431): the ratio of
+isovector moments to axial couplings is `N_c`-exact only up to `O(1/N_c²)`. This is weaker
+than `SharedSpinIsospinElement`, which asserts `G_mag = G_ax`. Fields are hypotheses about
+given values; no measured number enters. -/
+class SharedGWithinLargeNcBand where
+  /-- Depletion factor of the axial channel. -/
+  d : K
+  /-- Spin-isospin element read by the magnetic operator. -/
+  G_mag : K
+  /-- Spin-isospin element read by the axial operator. -/
+  G_ax : K
+  /-- The relative large-`N_c` correction `1/N_c²`. -/
+  eps : K
+  /-- Number of colours. -/
+  Nc : K
+  Nc_eq : Nc = 3
+  eps_eq : eps * (Nc * Nc) = 1
+  /-- The band hypothesis (the content of the conjecture). -/
+  band : |G_mag - G_ax| ≤ eps * |G_ax|
+
+/-- Under the band hypothesis the two forms of `g_A` agree within the same relative
+correction. -/
+theorem gA_forms_within_band_of_G_band [c : SharedGWithinLargeNcBand K] :
+    |gA c.d c.G_mag - gA c.d c.G_ax| ≤ c.eps * |gA c.d c.G_ax| := by
+  unfold gA
+  have h : c.G_mag * c.d - c.G_ax * c.d = (c.G_mag - c.G_ax) * c.d := by ring
+  rw [h, abs_mul, abs_mul]
+  calc |c.G_mag - c.G_ax| * |c.d| ≤ (c.eps * |c.G_ax|) * |c.d| :=
+        mul_le_mul_of_nonneg_right c.band (abs_nonneg _)
+    _ = c.eps * (|c.G_ax| * |c.d|) := by ring
+
+/-- The band is a proper weakening: exact equality gives the band for every `ε ≥ 0`. -/
+theorem band_of_shared_eq (Gm Ga eps : K) (h : Gm = Ga) (he : 0 ≤ eps) :
+    |Gm - Ga| ≤ eps * |Ga| := by
+  rw [h, sub_self, abs_zero]; exact mul_nonneg he (abs_nonneg _)
+
+end LargeNcBand
 
 end QOU.StandardModel.NucleonMagneticMoment

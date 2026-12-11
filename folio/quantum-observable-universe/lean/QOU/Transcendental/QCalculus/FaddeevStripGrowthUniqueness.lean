@@ -28,6 +28,8 @@ Verified `lean`-direct against the pinned Mathlib `Meromorphic` cone + the merge
 `PhiBProd`. Sorry-free.
 
 -- Ref: [leitner2026] docs/workplans/2026-07-26-faddeev-growth-estimate-epic-scope.md
+
+Archimedean step: T1 faddeevPhi_proportional_of_stripGrowth
 -/
 
 open Complex Filter Topology

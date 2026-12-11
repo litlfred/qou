@@ -42,7 +42,7 @@ open QOU.Nuclear.CoulombIsospinChannel QOU.Nuclear.CoulombRingLedger
 variable {K : Type*} [CommRing K]
 
 /-- `h = q − q⁻¹`. -/
-def hq (q : Kˣ) : K := QOU.Core.QStep.stepTwo (q : K) ↑q⁻¹
+def hq (q : Kˣ) : K := QStep.stepTwo (q : K) ↑q⁻¹
 /-- The one-exchange EM ring factor `μ₁ = 1 − α h²`. -/
 def mu1 (α : K) (q : Kˣ) : K := 1 - α * hq q ^ 2
 
@@ -68,7 +68,7 @@ theorem euler_h (D : K → K) (hD : ∀ x y, D (x * y) = x * D y + y * D x)
     (hsub : ∀ x y, D (x - y) = D x - D y) (q : Kˣ) (hDq : D q = 1) :
     (q : K) * D (hq q) = q + ↑q⁻¹ := by
   unfold hq
-  rw [QOU.Core.QStep.stepTwo, hsub, hDq, leibniz_inv D hD q hDq]
+  rw [QStep.stepTwo, hsub, hDq, leibniz_inv D hD q hDq]
   have hqi : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
   · linear_combination ((↑q⁻¹ : K)) * hqi
 

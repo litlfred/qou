@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:shell-closure-stability",
   title:
-    "Shell closure stability: categorical shell closures are local terminal objects",
+    "Shell closure stability: monotone stability index and tight dual blocks at closures",
   lean: {
     ref: "qou:QOU.BraidKnot.shell_closure_terminality",
     validation: "leanok",

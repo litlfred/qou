@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of Pauling residual entropy of ice: $W_1 = 3/2$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-ice-pauling-residual"
+    "papers/quantum-observable-universe/blocks/prop-ice-pauling-residual",
+    "papers/quantum-observable-universe/blocks/def-h2o-molecular-braid"
   ],
   "text": "ice-pauling-residual-proof.md",
   "provenance": "authored"

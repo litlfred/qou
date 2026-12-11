@@ -15,7 +15,7 @@
   "title": "End-to-end derivation of atomic binding energies $B = \\nu_{\\mathrm{SDP}} \\cdot m_e \\cdot \\mathrm{Vol}_{\\mathrm{hyp}}(\\widehat{T_w})$ from the categorical action",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-alpha-k-derivation-procedure",
-    "papers/quantum-observable-universe/blocks/prop-recursive-atom-knot-atlas"
+    "papers/quantum-observable-universe/blocks/def-recursive-atom-knot-atlas"
   ],
   "tags": [
     "mass-derivation",

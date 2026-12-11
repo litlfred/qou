@@ -1,0 +1,91 @@
+{
+ "schema": "witness/v1",
+ "producer": "computations/probes/edge_share_triangle_count/tait_word_probe.py",
+ "audit_only": true,
+ "free_parameters": 0,
+ "result": [
+  {
+   "A": 3,
+   "n_e": 3,
+   "n_t": 1,
+   "n_tet": 0,
+   "tri_closed": true,
+   "tet_closed": true,
+   "word_len": 35,
+   "word_len_no_inter": 33,
+   "c_prod": 2
+  },
+  {
+   "A": 4,
+   "n_e": 6,
+   "n_t": 4,
+   "n_tet": 1,
+   "tri_closed": true,
+   "tet_closed": true,
+   "word_len": 47,
+   "word_len_no_inter": 44,
+   "c_prod": 3,
+   "d_e": 3,
+   "d_t": 3,
+   "d_tet": 1
+  },
+  {
+   "A": 5,
+   "n_e": 8,
+   "n_t": 5,
+   "n_tet": 1,
+   "tri_closed": true,
+   "tet_closed": true,
+   "word_len": 59,
+   "word_len_no_inter": 55,
+   "c_prod": 4,
+   "d_e": 2,
+   "d_t": 1,
+   "d_tet": 0
+  },
+  {
+   "A": 6,
+   "n_e": 11,
+   "n_t": 8,
+   "n_tet": 2,
+   "tri_closed": true,
+   "tet_closed": true,
+   "word_len": 71,
+   "word_len_no_inter": 66,
+   "c_prod": 5,
+   "d_e": 3,
+   "d_t": 3,
+   "d_tet": 1
+  },
+  {
+   "A": 7,
+   "n_e": 14,
+   "n_t": 10,
+   "n_tet": 2,
+   "tri_closed": true,
+   "tet_closed": true,
+   "word_len": 83,
+   "word_len_no_inter": 77,
+   "c_prod": 6,
+   "d_e": 3,
+   "d_t": 2,
+   "d_tet": 0
+  },
+  {
+   "A": 8,
+   "n_e": 18,
+   "n_t": 14,
+   "n_tet": 2,
+   "tri_closed": true,
+   "tet_closed": true,
+   "word_len": 95,
+   "word_len_no_inter": 88,
+   "c_prod": 7,
+   "d_e": 4,
+   "d_t": 4,
+   "d_tet": 0
+  }
+ ],
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

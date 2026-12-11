@@ -56,7 +56,7 @@ local notation "E3" => Fin 3 → ℝ
 
 section VertexMove
 
-variable (P Q : Polygon E3)
+variable (P Q : Polygon ℝ E3)
 
 /-- **Moving one vertex of `P` does not change `lk`** when both triangles of the move miss `Q`. -/
 theorem lk_setV (i : Fin (P.n + 1)) (z : E3) (h : Disjoint P.carrier Q.carrier)
@@ -177,9 +177,9 @@ structure SeifertSystem (k : ℕ) where
   f : V → E3
   embedded : K.Embedded f
   /-- The curves on the surface. -/
-  curve : Fin k → Polygon E3
+  curve : Fin k → Polygon ℝ E3
   /-- The push-offs. -/
-  pushoff : Fin k → Polygon E3
+  pushoff : Fin k → Polygon ℝ E3
   curve_on : ∀ i, (curve i).carrier ⊆ K.carrier f
   pushoff_off : ∀ i, Disjoint (pushoff i).carrier (K.carrier f)
 
@@ -209,7 +209,7 @@ theorem seifertMatrix_transpose_apply (i j : Fin k) :
   rw [Matrix.transpose_apply, seifertMatrix_apply, lk_symm]
 
 /-- The system with the `i`-th curve replaced by `P`, given that `P` lies on the surface. -/
-def setCurve (i : Fin k) (P : Polygon E3) (hP : P.carrier ⊆ S.K.carrier S.f) : SeifertSystem k :=
+def setCurve (i : Fin k) (P : Polygon ℝ E3) (hP : P.carrier ⊆ S.K.carrier S.f) : SeifertSystem k :=
   { S with
     curve := Function.update S.curve i P
     curve_on := fun j => by

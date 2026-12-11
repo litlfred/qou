@@ -19,7 +19,8 @@ export default remark({
     "def:Q-value-transition",
     "conj:q-integer-mass-formula",
     "prop:nuclear-groebner-reduction",
-    "prop:hadron-q-self-correction",
+    "def:hadron-q-self-correction",
+    "prop:hadron-q-self-correction-sign",
     "def:q-momentum",
   ],
 });

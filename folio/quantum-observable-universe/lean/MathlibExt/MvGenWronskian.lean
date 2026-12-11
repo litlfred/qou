@@ -148,7 +148,7 @@ section CoeffMinor
 variable {K : Type*} [Field K]
 
 /-- The matrix of coefficients of `f` at the multi-indices `α`. -/
-noncomputable def coeffMatrix {m : ℕ} (α : Fin m → (σ →₀ ℕ)) (f : Fin m → MvPolynomial σ K) :
+def coeffMatrix {m : ℕ} (α : Fin m → (σ →₀ ℕ)) (f : Fin m → MvPolynomial σ K) :
     Matrix (Fin m) (Fin m) K :=
   Matrix.of fun i j => coeff (α i) (f j)
 

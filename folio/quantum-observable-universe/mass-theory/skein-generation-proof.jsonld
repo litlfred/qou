@@ -14,8 +14,7 @@
   "kind": "proof",
   "title": "Proof of Skein generation",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-skein-generation",
-    "papers/quantum-observable-universe/blocks/lem-skein-mass-from-linking"
+    "papers/quantum-observable-universe/blocks/prop-skein-generation"
   ],
   "text": "skein-generation-proof.md",
   "provenance": "authored"

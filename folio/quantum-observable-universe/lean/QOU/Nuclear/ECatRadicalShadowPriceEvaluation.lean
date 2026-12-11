@@ -174,7 +174,7 @@ theorem inner_coxeterSymmetric_ne_zero_iff {q : F} (hq : q ≠ 0) (c0 c1 c2 c3 :
 def markovZ_D (q : F) : F := q ^ 3 / (q ^ 2 + 1)
 
 /-- Hecke quadratic-relation parameter `h(q) = q - q⁻¹`. -/
-def heckeH (q : F) : F := QOU.Core.QStep.stepTwo q q⁻¹
+def heckeH (q : F) : F := QStep.stepTwo q q⁻¹
 /-- Control cost C0: the Convention-D Markov trace vector
 `t_Hecke = (1, z_D, z_D, z_D², z_D², h z_D² + z_D)`. -/
 def heckeTraceCost (q : F) : Fin 6 → F :=

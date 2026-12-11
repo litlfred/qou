@@ -14,7 +14,9 @@
   "kind": "definition",
   "title": "Antiparticle",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-positron-knot"
+    "papers/quantum-observable-universe/blocks/def-positron-knot",
+    "papers/quantum-observable-universe/blocks/def-categorical-proton",
+    "papers/quantum-observable-universe/blocks/sec-introduction-named-choices"
   ],
   "tags": [
     "antiparticle",
@@ -24,7 +26,7 @@
   "defines": [
     "antiparticle"
   ],
-  "leanRef": "qou:QOU.StandardModel.Particles.antiparticle",
+  "leanRef": "qou:QOU.StandardModel.Particles.antiparticleCP",
   "text": "antiparticle.md",
   "provenance": "authored"
 }

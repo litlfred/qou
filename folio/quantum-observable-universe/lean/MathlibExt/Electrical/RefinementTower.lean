@@ -1,4 +1,6 @@
 import MathlibExt.Electrical.StellarMany
+import MathlibExt.Electrical.Harmonic
+import MathlibExt.DirichletInverseSystem
 
 /-!
 # Effective resistance along a Kron-exact refinement tower
@@ -13,6 +15,15 @@ import MathlibExt.Electrical.StellarMany
 Any refinement whose new vertices are eliminated exactly (`stellar_refine_exact`) therefore keeps
 every effective resistance of the coarse level; for Bring's graph (`bringNet`) this gives `29/60`
 between the ends of an original edge at every level (`QOU.Brings.Electrical.bring_tower_edge`).
+
+**The limit of the tower.** `Network.kron_energy`: the Dirichlet energy of a Kron reduction at
+`g` is the energy of the harmonic extension of `g`. Hence restriction down the tower never raises
+energy (`KronTower.Exact.energy_res_le`) and the harmonic lift keeps it
+(`KronTower.Exact.energy_lift`), so a Kron-exact tower is a `DirichletInverseSystem`
+(`KronTower.Exact.toDirichlet`) and its limit has the **trace property**
+(`KronTower.Exact.trace_property`): every compatible extension of level-`m` data has energy at
+least `E_m` at every higher level, and the harmonic tower attains `E_m` at every level (Kigami,
+*Analysis on Fractals*, CUP 2001, Ch. 2).
 -/
 
 set_option linter.unusedSectionVars false
@@ -109,6 +120,114 @@ theorem effRes_tower (a b : T.V 0) :
     rw [← effRes_tower a b n]
     exact (T.net (n + 1)).effRes_refine (X.liouville (n + 1)) (X.conn n) (X.hS n) (T.net n)
       (X.e n) (X.exact n) (X.ι n a) (X.ι n b)
+
+end KronTower
+
+/-! ## The limit of a Kron tower: energy identity and the trace property -/
+
+namespace Network
+
+variable {V W : Type*} [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]
+
+/-- **Isomorphic networks have the same Dirichlet energy.** -/
+theorem energy_equiv (N : Network V K) (M : Network W K) (e : V ≃ W)
+    (he : ∀ x y, M.c (e x) (e y) = N.c x y) (f : W → K) :
+    N.energy (f ∘ e) = M.energy f := by
+  unfold energy
+  refine Fintype.sum_equiv e _ _ fun x => ?_
+  rw [lap_equiv N M e he]
+  rfl
+
+variable (N : Network V K) {S : Finset V} (hL : N.Liouville) (hS : S.Nonempty)
+  (hN : N.Connected)
+
+/-- **Energy identity.** The Dirichlet energy of the Kron reduction at `g` is the energy of the
+harmonic extension of `g`. -/
+theorem kron_energy (g : S → K) :
+    (N.kron hL hS hN).energy g = N.energy (N.hext hL hS (liftS g)) := by
+  set φ := N.hext hL hS (liftS g) with hφ
+  unfold energy
+  have h0 : ∀ x ∈ (univ : Finset V), x ∉ S → φ x * N.lap φ x = 0 := fun x _ hx => by
+    rw [N.hext_harm hL hS _ x hx, mul_zero]
+  rw [← Finset.sum_subset (subset_univ S) h0, ← Finset.sum_coe_sort S]
+  refine sum_congr rfl fun a _ => ?_
+  have hga : φ a = g a := by
+    rw [hφ, N.hext_eq hL hS _ _ a.2]; simp [liftS]
+  rw [N.kron_lap hL hS hN, hga]
+  rfl
+
+/-- The harmonic extension depends only on the boundary values. -/
+theorem hext_liftS_restrict (ψ : V → K) :
+    N.hext hL hS (liftS (fun s : S => ψ s)) = N.hext hL hS ψ :=
+  N.hext_unique hL hS (fun x hx => by rw [N.hext_eq hL hS ψ x hx]; simp [liftS, hx])
+    (N.hext_harm hL hS ψ)
+
+end Network
+
+namespace KronTower
+
+variable {T : KronTower K} (X : T.Exact)
+
+/-- Restriction of a level-`(n+1)` function to level `n`, through the identification `e n`. -/
+def Exact.res (n : ℕ) (ψ : T.V (n + 1) → K) : T.V n → K := fun x => ψ (X.e n x)
+
+/-- The energy of a restriction is the energy of the harmonic extension of its values. -/
+theorem Exact.energy_res_eq_hext (n : ℕ) (ψ : T.V (n + 1) → K) :
+    (T.net n).energy (X.res n ψ) =
+      (T.net (n + 1)).energy ((T.net (n + 1)).hext (X.liouville (n + 1)) (X.hS n) ψ) := by
+  have h1 := Network.energy_equiv (T.net n)
+    ((T.net (n + 1)).kron (X.liouville (n + 1)) (X.hS n) (X.conn n)) (X.e n) (X.exact n)
+    (fun s : X.S n => ψ s)
+  rw [show X.res n ψ = (fun s : X.S n => ψ s) ∘ X.e n from rfl, h1,
+    Network.kron_energy, Network.hext_liftS_restrict]
+
+/-- **One step.** Restriction to the coarser level never raises the energy. -/
+theorem Exact.energy_res_le (n : ℕ) (ψ : T.V (n + 1) → K) :
+    (T.net n).energy (X.res n ψ) ≤ (T.net (n + 1)).energy ψ := by
+  rw [X.energy_res_eq_hext]
+  exact (T.net (n + 1)).dirichlet_principle (X.liouville (n + 1)) (X.hS n) ψ
+
+/-- The harmonic lift of level-`n` data to level `n + 1`. -/
+noncomputable def Exact.lift (n : ℕ) (v : T.V n → K) : T.V (n + 1) → K :=
+  (T.net (n + 1)).hext (X.liouville (n + 1)) (X.hS n)
+    (Network.liftS (fun s : X.S n => v ((X.e n).symm s)))
+
+theorem Exact.res_lift (n : ℕ) (v : T.V n → K) : X.res n (X.lift n v) = v := by
+  funext x
+  simp only [Exact.res, Exact.lift]
+  rw [(T.net (n + 1)).hext_eq (X.liouville (n + 1)) (X.hS n) _ _ (X.e n x).2]
+  simp [Network.liftS]
+
+/-- **The harmonic lift keeps the energy.** -/
+theorem Exact.energy_lift (n : ℕ) (v : T.V n → K) :
+    (T.net (n + 1)).energy (X.lift n v) = (T.net n).energy v := by
+  have h := X.energy_res_eq_hext n (X.lift n v)
+  rw [X.res_lift] at h
+  rw [h]
+  congr 1
+  exact ((T.net (n + 1)).hext_unique (X.liouville (n + 1)) (X.hS n) (fun _ _ => rfl)
+    ((T.net (n + 1)).hext_harm (X.liouville (n + 1)) (X.hS n) _)).symm
+
+/-- **A Kron-exact tower is a Dirichlet inverse system**: restriction is Kron reduction,
+the lift is harmonic extension. Its limit therefore has the trace property
+(`DirichletInverseSystem.trace_property`): the trace of the limit energy on every level is
+that level's energy. -/
+noncomputable def Exact.toDirichlet : DirichletInverseSystem K where
+  F n := T.V n → K
+  E n := (T.net n).energy
+  res := X.res
+  lift := X.lift
+  res_le := X.energy_res_le
+  res_lift := X.res_lift
+  energy_lift := X.energy_lift
+
+/-- **Trace property of the limit of a Kron tower.** -/
+theorem Exact.trace_property (m : ℕ) (v : T.V m → K) :
+    (∀ u : ∀ k, T.V (m + k) → K, u 0 = v → (∀ k, X.res (m + k) (u (k + 1)) = u k) →
+        ∀ k, (T.net m).energy v ≤ (T.net (m + k)).energy (u k)) ∧
+      (∀ k, X.res (m + k) (X.toDirichlet.harmTower m v (k + 1)) = X.toDirichlet.harmTower m v k) ∧
+      (∀ k, (T.net (m + k)).energy (X.toDirichlet.harmTower m v k) = (T.net m).energy v) :=
+  X.toDirichlet.trace_property m v
 
 end KronTower
 

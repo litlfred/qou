@@ -30,7 +30,7 @@
     "framing",
     "mirror"
   ],
-  "leanRef": "qou:QOU.Nuclear.TetrahedronMirrorInvariance.sixjSq_inv",
+  "leanRef": "qou:QOU.Nuclear.TetrahedronMirrorInvariance.tetrahedron_mirror_invariance_package",
   "text": "tetrahedron-mirror-invariance.md",
   "provenance": "authored"
 }

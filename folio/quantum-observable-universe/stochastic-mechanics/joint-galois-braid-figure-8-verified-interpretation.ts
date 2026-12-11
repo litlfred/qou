@@ -8,6 +8,6 @@ export default remark({
   uses: [
     "conj:joint-galois-braid-figure-8-verified",
     "conj:joint-galois-braid-action",
-    "prop:b1-figure-8-row-theorem",
+    "conj:b1-figure-8-row-theorem",
   ],
 });

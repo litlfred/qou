@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ee4493ff74d4",
+          "ts": "97e4d103ed77",
+          "lean": "df227b9fc87c",
+          "lean_statement": "1d7741bba7a3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-B-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:52.833Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "KronGroebnerElimination.lean kron_groebner_elimination_full, sorry-free: item 1 spoly in kclIdeal, all phi0-monomial coeffs zero, = clearedKronPoly (sum (d0*c_ij + c_i0*c_0j)(phi_i - phi_j) - d0*I_i) over CommRing without symmetry; item 2 C(d0)^-1 * spoly = normalizedKronPoly with kronConductance := c i j + ci0 i * c0 j / d0; item 3 series and star cleared polynomials over R plus field forms incl. Kennelly c'_ab = x; item 4 block elimination with any left inverse M. Narrative explains the cancellation of leading phi0 terms and the degree identity. The closing Hecke/Groebner-Shirshov table is interpretive framing, not a numbered claim."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:46:52.833Z"
+}

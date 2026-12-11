@@ -273,3 +273,21 @@ q = 1 value Q_β/m_e = 3/4?
   pairing of the spin and isospin (2,1) multiplicity spaces, and σ_z^(i) and τ₃^(i) compress to the
   same M_i on each. So ⟨Σσ_zτ₃⟩ = ½Σ tr(M_i²).
 * The q-deformation 3 − 4/[3] is not the corpus g_A⁽⁰⁾ = (5/3)(1 − [2]⁻²). It is recorded and not adopted.
+
+## 13. The Q-value functional must not carry the current insertion (Dec 5, request from the Q_β ladder thread, PR 11731)
+
+`QOU/Nuclear/QValueNoCurrentInsertion.lean` (CommRing, sorry-free, standard axioms). **Status: derived,
+conditional on the adopted N33 and def:mass-identity.**
+
+* The loop J commutes with both braid generators on both weight spaces (`J_comm_Ap1`, `J_comm_Ap2Inv`,
+  `J_comm_Bn1`, `J_comm_Bn2Inv`). So inserting it only re-weights the H₃ blocks, by ([2]², 1).
+* A Q-value is a mass difference, and under N33 a mass is a sector of the Markov trace. The sectors of
+  the identity sum to 1 (`refined_sectors_identity_sum`). On the identity, the inserted proton-sector
+  functional gives q(3 + [3])d, against the sector mass 3qd (`inserted_identity`, `sector_identity`).
+  So it is not a sector mass whenever q[3]d is a unit (`inserted_not_sector_mass`,
+  `inserted_ne_sector_mass`).
+* Hence the Q-value functional is `refinedDecay` = C1, and it differs from the inserted one by exactly
+  (q⁻¹ − q)[3]d (`qvalue_functional_is_C1`). The loop is bilinear in the transition block N (J = N²) and
+  carries g_A's depletion [3]/[2]², which puts it on the rate side.
+* Consequence for the Q_β gap: the element (C1 against current insertion) is not where the classical
+  factor lives. g(1) and U-1 are untouched, nothing is wired, and nothing was chosen by fit.

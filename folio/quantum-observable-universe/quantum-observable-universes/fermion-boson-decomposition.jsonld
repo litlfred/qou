@@ -14,7 +14,10 @@
   "kind": "definition",
   "title": "Fermion--Boson decomposition",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-q-harmonic-form"
+    "papers/quantum-observable-universe/blocks/def-q-harmonic-form",
+    "papers/quantum-observable-universe/blocks/def-weight-decomposition",
+    "papers/quantum-observable-universe/blocks/def-maximal-torus",
+    "papers/quantum-observable-universe/blocks/def-categorical-reeb"
   ],
   "tags": [
     "fermion",

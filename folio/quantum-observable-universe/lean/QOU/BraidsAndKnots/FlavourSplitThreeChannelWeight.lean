@@ -82,7 +82,7 @@ namespace QOU.Hecke.FlavourSplitThreeChannelWeight
 variable {R : Type*} [Field R]
 
 /-- `h = q - q⁻¹`. -/
-noncomputable def hOf (q : R) : R := QOU.Core.QStep.stepTwo q q⁻¹
+noncomputable def hOf (q : R) : R := QStep.stepTwo q q⁻¹
 /-- The convention-D Markov parameter `z_D = q³/(q²+1)`. -/
 noncomputable def zD (q : R) : R := q ^ 3 / (q ^ 2 + 1)
 

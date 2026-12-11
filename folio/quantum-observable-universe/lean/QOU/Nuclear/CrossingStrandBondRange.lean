@@ -1,5 +1,3 @@
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Algebra.Order.Field.Power
 import Mathlib.Tactic
 
 /-!
@@ -15,7 +13,7 @@ positive, and has dropped below `1` at the range `lam > 0`. Over `ℝ` the only 
 maps are `r ↦ exp(−r/λ)`, and with `lam = λ̄_π` this is the classical one-pion (Yukawa) range;
 that identification, and every `exp`, lives in
 `QOU/Transcendental/Nuclear/CrossingStrandBondRangeReal.lean`. Here everything is over a
-generic linearly ordered field `F`; no `ℝ`.
+generic linearly ordered commutative ring `F` (nothing here divides); no `ℝ`.
 
 Any compute row that uses this premise (a folded-Yukawa surface, a finite-range bond sum)
 may be wired only as **Conditional** on `CrossingStrandBondRangeHypothesis`, never Derived.
@@ -30,11 +28,11 @@ may be wired only as **Conditional** on `CrossingStrandBondRangeHypothesis`, nev
 
 namespace QOU.Nuclear.CrossingStrandBondRange
 
-variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+variable {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
 
 /-- **Named hypothesis (owner ruling 2026-12-04).** Each crossing strand's bond amplitude
 decays multiplicatively with separation, with range `lam`. -/
-class CrossingStrandBondRangeHypothesis (F : Type*) [Field F] [LinearOrder F]
+class CrossingStrandBondRangeHypothesis (F : Type*) [CommRing F] [LinearOrder F]
     [IsStrictOrderedRing F] (lam : F) where
   /-- Bond amplitude of one crossing strand at separation `r`. -/
   amp : F → F

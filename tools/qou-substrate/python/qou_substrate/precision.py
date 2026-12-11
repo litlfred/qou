@@ -250,6 +250,29 @@ def fmt(value: Any, dps: int | None = None, strip_zeros: bool = False) -> str:
 # these literals kept appearing: a producer with a legitimate infinity had no
 # sanctioned way to write it, so it wrote the bare literal.
 
+def f64_repr_strings(value: Any) -> Any:
+    """Return `value` with every float64 replaced by its shortest round-trip STRING.
+
+    For producers that are float64 by construction (timings, ratios, a numpy
+    eigenvalue): the string claims exactly the digits the double carries, so a
+    witness neither reads as a raw JSON float64 nor pads an mpf(float) expansion
+    out to 60 fake digits. Non-finite floats become the `json_safe_float`
+    markers. Dicts, lists and tuples are rebuilt; everything else is untouched.
+    """
+    import math as _math
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, float):
+        if _math.isnan(value) or _math.isinf(value):
+            return json_safe_float(value)
+        return repr(value)
+    if isinstance(value, dict):
+        return {k: f64_repr_strings(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [f64_repr_strings(v) for v in value]
+    return value
+
+
 NONFINITE_MARKERS = {"nan": "nan", "inf": "inf", "-inf": "-inf"}
 
 
@@ -346,6 +369,7 @@ __all__ = [
     "fmt",
     "NONFINITE_MARKERS",
     "json_safe_float",
+    "f64_repr_strings",
     "mpsin",
     "mpcos",
     "mpsqrt",

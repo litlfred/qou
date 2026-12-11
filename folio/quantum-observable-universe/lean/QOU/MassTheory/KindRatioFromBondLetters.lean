@@ -87,7 +87,7 @@ variable {R : Type*} [Field R] [CharZero R]
 noncomputable def zD (q : R) : R := q ^ 3 / (q ^ 2 + 1)
 
 /-- The Hecke quadratic constant `h = q − q⁻¹`. -/
-noncomputable def hq (q : R) : R := QOU.Core.QStep.stepTwo q q⁻¹
+noncomputable def hq (q : R) : R := QStep.stepTwo q q⁻¹
 /-- The substrate flavour split `δ = (q−1)²(1 − q⁻⁴)/3`. -/
 noncomputable def flavorDelta (q : R) : R := (q - 1) ^ 2 * (1 - (q ^ 4)⁻¹) / 3
 

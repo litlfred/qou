@@ -116,6 +116,46 @@ So of the towers in play, the room for a non-torsion functional equation sits in
 Bost–Connes direction (pushforward/trace), not the Habiro direction (projection). This links
 the lim¹ question to the Bost–Connes intake (`/mnt/project-files/bost-connes-intake-2026-12-04/gap-map.md`).
 
+## Matching the Kummer tower (PR #11487)
+
+The RH thread's Kummer tower is the ideal tower `p^e ℤ_(p) ⊂ ℚ`, with `lim¹ = ℤ_p/ℤ_(p)`; the
+tower here is `ℤ ←×p ℤ`, with `lim¹ = ℤ_p/ℤ`. They sit in one exact sequence
+
+    0 → ℤ_(p)/ℤ → ℤ_p/ℤ → ℤ_p/ℤ_(p) → 0.
+
+`isShift_smul_pTower_iff`: the class of `c` dies in `ℤ_p/ℤ_(p)` iff `d • c` is a shift for some
+`d` prime to `p`, iff the `p`-adic sum `Σ p^j c_j` is a rational `z/d`. So:
+
+* Every Kummer class is the image of a `ℤ ←×p ℤ` class (write the `p`-adic `ζ`-value in base
+  `p`); through the top orbit sum it is also hit from the Bost–Connes tower.
+* The explicit examples so far (`−1/3`, `1/(1−p)`, the Bost–Connes constant-1 class) are
+  rational: they lie in the kernel `ℤ_(p)/ℤ` and die in the Kummer tower
+  (`p_adic_const_rational`). They are denominator effects, not `ζ`.
+* A Kummer class is nonzero exactly when the Kubota–Leopoldt value is irrational, which is the
+  RH thread's statement. The two pictures agree; the Bost–Connes side adds the kernel
+  `ℤ_(p)/ℤ`, which is torsion and carries no `ζ` information.
+
+## SL₂(ℤ) on ℙ¹(ℚ)
+
+The energy argument does not apply. It needs finite-dimensional levels and, to make the
+levels trivial, a finite group. SL₂(ℤ) is infinite, and it does not have the congruence
+subgroup property, so its cohomology is not a limit over the finite quotients SL₂(ℤ/N). The
+room is at a single level, with no `lim¹` needed: for `V_{k−2}` (polynomials of degree
+`k−2`, finite-dimensional over `ℚ`), PSL₂(ℤ) = ℤ/2 * ℤ/3 and Mayer–Vietoris give
+
+    H¹(PSL₂(ℤ), V) = V / (V^S + V^U),   dim = dim V − dim V^S − dim V^U + dim V^G.
+
+This is a dimension count, the energy bookkeeping done exactly. The probe
+`computations/probes/sl2_eichler_shimura_count/` computes it with exact rational arithmetic
+for even `k = 4..38` and finds `2·dim S_k + 1` every time, which is Eichler–Shimura
+(`M_k ⊕ S_k`). The `+1` is the Eisenstein class, whose period polynomial is built from
+Bernoulli numbers (Kohnen–Zagier, *Modular forms with rational periods*, 1984), so `ζ` at
+negative integers enters here too, at a single level.
+
+So the two places where room exists are: the Bost–Connes / Kummer trace direction (`lim¹`,
+`p`-adic, nonzero exactly at irrational `p`-adic `ζ`-values), and SL₂(ℤ) on finite-dimensional
+`V_{k−2}` (single-level `H¹`, Eichler–Shimura). Neither touches the critical line. RH open.
+
 ## Not done
 
 * Gray's dichotomy in Lean.

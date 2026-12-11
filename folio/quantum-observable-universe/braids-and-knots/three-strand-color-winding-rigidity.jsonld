@@ -30,7 +30,7 @@
     "cayley-hamilton",
     "level-selection"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.threeStrand_cubes_to_one",
+  "leanRef": "qou:QOU.BraidsAndKnots.threeStrand_color_winding_rigidity",
   "text": "three-strand-color-winding-rigidity.md",
   "leanSource": "three-strand-color-winding-rigidity.lean",
   "provenance": "authored"

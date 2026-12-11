@@ -151,7 +151,12 @@ def main() -> int:
         return q0 ** (2 * n_val - 1) * (q0**2 - 1) / (q0 ** (2 * n_val) - 1)
 
     def rank_of_z(z_val):
-        return mp.findroot(lambda n: z_of_rank(n) - z_val, mp.mpf("2.5"))
+        # Closed form (qou-sdx8): with X = q^(2n), z = X (q - 1/q) / (X - 1), so
+        # X = z / (z - (q - 1/q)) and n = log X / (2 log q). No iteration.
+        X = z_val / (z_val - (q0 - 1 / q0))
+        n_val = mp.log(X) / (2 * mp.log(q0))
+        assert abs(z_of_rank(n_val) - z_val) < mp.mpf(10) ** (-mp.mp.dps + 10)
+        return n_val
 
     z_C_num = 1 / (mp.sqrt(q0) + 1 / mp.sqrt(q0))
     z_D_num = q0**3 / (q0**2 + 1)
@@ -211,12 +216,12 @@ def main() -> int:
         # assertion value out of float64. N_from_* come off mp.findroot at the
         # working precision and were being cut to 17 digits at the assertion.
         "implied_rank_of_z_D", mp.nstr(N_from_D, 30), "2.0",
-        tolerance="1e-40", source="mp.findroot on z_N(q_0)",
+        tolerance="1e-40", source="closed form N = log(z/(z - (q0 - 1/q0))) / (2 log q0)",
     )
     wb.add_assertion(
         "implied_rank_of_z_C", mp.nstr(N_from_C, 30), "2.5995155364001770",
         tolerance="1e-15",
-        source="mp.findroot on z_N(q_0); independent of #4766's N_eff",
+        source="closed form N = log(z/(z - (q0 - 1/q0))) / (2 log q0); independent of #4766's N_eff",
     )
     # Was add_assertion(name, 0, 0) -- `x == x`, with source="sympy exact" claiming a
     # computation it did not perform. The predicate is already evaluated above for

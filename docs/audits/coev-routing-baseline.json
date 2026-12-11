@@ -45,37 +45,6 @@
     "classical-choice"
    ]
   },
-  "BraidKnotOctonion/CechSplit.lean": {
-   "N3": [
-    "classical-choice"
-   ],
-   "N4": [
-    "classical-choice"
-   ],
-   "splitFam": [
-    "classical-choice"
-   ],
-   "splitR": [
-    "classical-choice"
-   ]
-  },
-  "BraidKnotOctonion/CechSubdivMesh.lean": {
-   "Bounded": [
-    "classical-choice"
-   ],
-   "compactSpace_pspace": [
-    "classical-choice"
-   ],
-   "e2": [
-    "classical-choice"
-   ],
-   "longs": [
-    "classical-choice"
-   ],
-   "subdiv": [
-    "classical-choice"
-   ]
-  },
   "BraidKnotOctonion/FiveTwoVolumeConstant.lean": {
    "realRoot": [
     "classical-choice"
@@ -119,11 +88,6 @@
     "classical-choice"
    ]
   },
-  "BraidsAndKnots/Cl3Zeta5PslqIndependence.lean": {
-   "clausenCos3": [
-    "limit-existence"
-   ]
-  },
   "BraidsAndKnots/FuchsianAnalytic.lean": {
    "series": [
     "limit-existence"
@@ -153,12 +117,6 @@
    ]
   },
   "HyperrealLimitTransfer.lean": {
-   "flatBirthday": [
-    "classical-choice"
-   ],
-   "hyperrealOfReal": [
-    "classical-choice"
-   ],
    "surrealBaseHyperreal": [
     "classical-choice"
    ],
@@ -167,11 +125,6 @@
    ],
    "surrealLimitTransferHyperreal": [
     "classical-choice"
-   ]
-  },
-  "MassTheory/AlphaEmFormCConditionalContent.lean": {
-   "deltaB3": [
-    "limit-existence"
    ]
   },
   "MassTheory/HyperbolicMetric.lean": {
@@ -216,9 +169,6 @@
     "limit-existence"
    ],
    "MaassWaveformHalf.periodic": [
-    "limit-existence"
-   ],
-   "eulerGamma": [
     "limit-existence"
    ],
    "type6": [
@@ -311,11 +261,6 @@
    ],
    "surrealLog": [
     "classical-choice"
-   ]
-  },
-  "QCalculus/ComplexDilogarithm.lean": {
-   "cLiTwo": [
-    "limit-existence"
    ]
   },
   "QCalculus/GaroufalidisWheelerFigureEight.lean": {

@@ -5,7 +5,8 @@ description: >-
   ratchet baseline, when merging a qou PR, when a lean-qa ratchet goes red on
   main, or when starting or closing a strangler migration (transcendental
   boundary, per-theorem transcendental, generic base ring, MathlibExt namespace,
-  divided powers, Coev routing). Runs every strict lean-qa ratchet diff-scoped, so only crossings the
+  divided powers, Coev routing, local classical use, pre-transcription functor
+  boundaries T0..T5). Runs every strict lean-qa ratchet diff-scoped, so only crossings the
   change itself adds are reported, and refuses baseline growth.
 ---
 
@@ -51,6 +52,13 @@ compares against an origin/main that is ahead of HEAD.
   2026-11-27). Repoint content-block siblings' imports.
 - **base-ring:** restate over a generic `CommRing R` (units where you divided);
   if the file is typed over ℝ/ℂ in substance, it belongs behind the boundary.
+  Ring first: a field-only step becomes a named hypothesis discharged in a
+  separate instantiation lemma (`qou-lean-rules` §7c).
+- **divided-power** (owner 2026-12-07, *"No fractions. Lots doing divided
+  powers. Follow corpus"*): no rational constant enters a ring statement as
+  `⅟n`, `Invertible n` or `Ring.inverse n`; clear the denominator or state it
+  with divided powers, following the corpus's divided-power files
+  (`qou-lean-rules` §7c).
 - **mathlibext-namespace:** use the namespace Mathlib would use, or move the
   file out of `MathlibExt/` if it is QOU-specific.
 - **transcendental-per-theorem** (owner 2026-12-04): move algebraic lemmas of the
@@ -61,6 +69,50 @@ compares against an origin/main that is ahead of HEAD.
 - **coev-routing** (once PR #11316 merges): route the non-constructive step
   through `Located` / `WithinResolution` / `AdicCut` / a named `[Coev]`
   conjecture.
+- **saddle-exactness** (milestone qou-sdx0): give the saddle location in exact
+  form (closed form over Q, Q(zeta), rational multiples of pi, radicals, or a
+  named root of an explicit Z-polynomial with a root selector such as the sign of
+  Im or a rational bracket) and prove the critical equation there. A decimal,
+  `Float`, or a location known only by compactness / choice / IVT is a hit; so is
+  a saddle docstring that says "numerically", "≈" or "truncated". If the point is
+  pinned exactly later in the same declaration, list the marker with that reason
+  in `scripts/saddle-exactness-exclusions.json`.
+- **nonexact-compute** (milestone qou-sdx0): compute the value exactly (ℚ(q), ℤ[ζ],
+  a named algebraic number, an exact rational) and only evaluate at the end as a
+  closed-form cut. A new root finder, fit, PSLQ identification, quadrature, series
+  truncation without a closed-form remainder, `mp.dps`, typed-in float with 4+
+  digits, or `f64`/`Float` is a hit. Empirical inputs go in a labelled input table.
+  A probe that only checks an already-proved exact value may be listed with that
+  reason in `scripts/nonexact-compute-exclusions.json`.
+- **local-classical** (epic qou-4ljd, owner card 2026-12-05 "Add Decidable
+  hypotheses"): do not add the `classical` tactic, `open Classical` or a
+  `Classical.*` / `Exists.choose` constant. If the proof decides an equality or
+  membership, take `[DecidableEq α]` / `[DecidablePred p]` as a hypothesis; if a
+  definition picks a witness, give it explicitly or search a finite set; use
+  `Finset.cons_induction` instead of `classical` + `Finset.induction_on`; and
+  write `exact absurd h (by omega)` rather than letting `omega` close a goal that
+  is not arithmetic (that reaches `Classical.choice`). After a drop, lower the
+  baseline with `scripts/local-classical-ratchet.py --shrink`.
+- **result-completeness** (owner 2026-12-07, issue #13032): every result is
+  proved here (statement, narrative proof, resolving `lean.ref`, a current
+  agreeing QA verdict), a conjecture with a bean, or `provedIn` an external
+  paper. The fix for each finding is in
+  [`result-completeness`](result-completeness.md). After a drop, lower the
+  baseline with `scripts/result-completeness-ratchet.py --update`.
+- **pre-transcription** (owner 2026-12-08, milestone `qou-5vkl` / `qou-pt00` /
+  `qou-pt01`): enforces the Bruguières–Bressler functor-boundary stratification
+  `T0 -> T1 -> T2 -> T3 -> T4 (-> T5)` across `QOU/`. Files under
+  `QOU/PreTranscription/T0*`, `T1*`, `T2*` must stay at or below their hard stage
+  ceiling (`T0`: zero rings/linearity/modules/matrices; `T1`: ring-free
+  `Setoid`/`Quotient`/`ObservableQuotient`; `T2`: `[CommRing R]` /
+  `[Preadditive D] [Linear R D]` / `[Ring E] [Algebra R E]` with zero
+  `Module`/`LinearMap`/`ModuleCat`/`TensorProduct`/`Matrix`/`[Field]`), and
+  existing tracked modules in `docs/audits/pre-transcription-baseline.json`
+  never regress to a higher stage (`GREW`). Fix a finding by uplifting the new
+  material to `[Preadditive D] [Linear R D]` / `[CommRing R]` (`T2`) or keeping
+  `ModuleCat` (`T3`) and `Matrix`/`[Field]` (`T4`) in post-transcription modules.
+  After uplifting an existing module to a lower stage, lock in the gain with
+  `python3 scripts/pre-transcription-audit.py --shrink`.
 - **baseline grew:** never absorb growth. The only legitimate growth is a
   designed admit (`base-ring-audit.py --shrink` admitting a module that left the
   transcendental baseline, `coev-routing-audit.py --admit-moved` on a git

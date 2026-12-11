@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-kummer-bloch-wigner-identity"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-rivin-concavity-one-tetrahedron"
+  ],
   "cites": [
     "references/thurston1978",
     "references/milnor1982"

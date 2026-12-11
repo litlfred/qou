@@ -25,6 +25,8 @@
 
   -- Ref: [sokal1980] https://doi.org/10.1063/1.524408
   -- Ref: [leitner2026] bean el8w tranche 5 — Watson uniqueness sector wiring
+
+Archimedean step: T1 watson_uniqueness_sector
 -/
 
 import QOU.Transcendental.MathlibExt.BorelWatsonSectorTransport

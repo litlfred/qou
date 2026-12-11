@@ -24,8 +24,88 @@ Mathematical & Lean backing:
 """
 from __future__ import annotations
 
+from collections import Counter
+from fractions import Fraction
 from functools import lru_cache
 import mpmath as mp
+
+
+# ── Exact radicals (2026-12-04, milestone qou-sdx0) ──────────────────────
+# A radical id names the real number r^(1/k) (k = 1: r itself), r = p/q ∈ Q_{>0} in lowest
+# terms; ids are interned small ints so exact counting stays cheap.  Integer
+# combinations of radicals are evaluated with Arb balls (python-flint) whose
+# radius is a proof, then rounded once to the working precision.
+# Port budget of a vertex cap, min(1, CAP_PORTS/deg) (Conditional "per-nucleon
+# port budget", owner card 2026-12-04).  Probes vary it by rebinding this name.
+CAP_PORTS = 3
+
+_RADICAL_IDS: dict = {}
+_RADICALS: list = []
+_RADICAL_BALLS: dict = {}
+_RADICAL_MPF: dict = {}
+
+
+def radical_id(k: int, p: int, q: int) -> int:
+    """Interned id of (p/q)^(1/k)."""
+    from math import gcd
+    g = gcd(p, q)
+    key = (k, p // g, q // g)
+    rid = _RADICAL_IDS.get(key)
+    if rid is None:
+        rid = len(_RADICALS)
+        _RADICALS.append(key)
+        _RADICAL_IDS[key] = rid
+    return rid
+
+
+def _radical_ball(rid: int, prec: int):
+    from flint import arb, fmpq
+    hit = _RADICAL_BALLS.get((rid, prec))
+    if hit is None:
+        k, p, q = _RADICALS[rid]
+        x = arb(fmpq(p, q))
+        hit = x if k == 1 else x.sqrt() if k == 2 else x.root(k)
+        _RADICAL_BALLS[(rid, prec)] = hit
+    return hit
+
+
+def radical_sum_ball(counts, prec: int):
+    """Σ n_id · radical(id) as an Arb ball at ``prec`` bits (exact integer counts)."""
+    from flint import arb
+    acc = arb(0)
+    for rid, n in counts.items():
+        if n:
+            acc += n * _radical_ball(rid, prec)
+    return acc
+
+
+def radical_sum(counts) -> mp.mpf:
+    """Σ n_id · radical(id), certified to the working precision."""
+    from flint import arb, ctx
+    from qou_substrate.exact import _certified, ball_to_mpf
+
+    items = [(rid, n) for rid, n in counts.items() if n]
+    if not items:
+        return mp.mpf(0)
+
+    def build():
+        acc = arb(0)
+        prec = ctx.prec
+        for rid, n in items:
+            acc += n * _radical_ball(rid, prec)
+        return acc
+
+    return ball_to_mpf(_certified(build, mp.mp.dps), mp.mp.dps)
+
+
+def radical_mpf(rid: int) -> mp.mpf:
+    """The radical as an mpf, certified to the working precision (cached)."""
+    key = (rid, mp.mp.dps)
+    v = _RADICAL_MPF.get(key)
+    if v is None:
+        v = radical_sum({rid: 1})
+        _RADICAL_MPF[key] = v
+    return v
 
 
 def _hahn_exton_raw(
@@ -103,231 +183,251 @@ def concentric_shell_shape_factor(radii: list[mp.mpf], weights: list[mp.mpf]) ->
     return e_sum * rms
 
 
-def compute_k2_slot1_invariants(q: mp.mpf, work_dps: int = 95) -> dict[str, mp.mpf]:
-    """Compute exact quantum-6j recoupling slot-1 K_2 invariants on 6-strand V^3 nucleons."""
-    with mp.workdps(max(mp.mp.dps, work_dps)):
-        q_w = +q
-        one = mp.mpf(1)
-        two = mp.mpf(2)
-        four = mp.mpf(4)
-        h = q_w - one / q_w
+def _k2_slot1_balls(qf: Fraction) -> dict:
+    """Arb enclosures of the slot-1 K_2 invariants at the rational point q = qf
+    (caller sets ``ctx.prec``).  The same formulas as the historical mpmath
+    body; every operation is ball arithmetic, the only infinite object (the
+    log-tower f(x) = h·Σ_{k≥0} log1p(x·q^{-1-2k})) is summed until its terms
+    are below 2^-(prec+16) and the rest is added as a ball [0, R] with the
+    proved bound R = t_K/(1 − q^{-2}) (log1p(t) ≤ t, geometric decay)."""
+    from flint import arb, ctx, fmpq
 
-        @lru_cache(maxsize=None)
-        def qint(m: int) -> mp.mpf:
-            return (q_w**m - q_w ** (-m)) / h
+    q_w = arb(fmpq(qf.numerator, qf.denominator))
+    zero, one, two, four = arb(0), arb(1), arb(2), arb(4)
+    h = q_w - one / q_w
 
-        @lru_cache(maxsize=None)
-        def qfact(m: int) -> mp.mpf:
-            out = one
-            for idx in range(1, m + 1):
-                out *= qint(idx)
-            return out
+    @lru_cache(maxsize=None)
+    def qint(m: int):
+        return (q_w**m - q_w ** (-m)) / h
 
-        def _tri(a: int, b: int, c: int) -> bool:
-            return (a + b + c) % 2 == 0 and abs(a - b) <= c <= a + b
+    @lru_cache(maxsize=None)
+    def qfact(m: int):
+        out = one
+        for idx in range(1, m + 1):
+            out *= qint(idx)
+        return out
 
-        def _delta(a: int, b: int, c: int) -> mp.mpf:
-            return mp.sqrt(
-                qfact((a + b - c) // 2)
-                * qfact((a - b + c) // 2)
-                * qfact((-a + b + c) // 2)
-                / qfact((a + b + c) // 2 + 1)
+    def _tri(a: int, b: int, c: int) -> bool:
+        return (a + b + c) % 2 == 0 and abs(a - b) <= c <= a + b
+
+    def _delta(a: int, b: int, c: int):
+        return (
+            qfact((a + b - c) // 2)
+            * qfact((a - b + c) // 2)
+            * qfact((-a + b + c) // 2)
+            / qfact((a + b + c) // 2 + 1)
+        ).sqrt()
+
+    @lru_cache(maxsize=None)
+    def sixj(j1, j2, j3, j4, j5, j6):
+        if not (_tri(j1, j2, j3) and _tri(j1, j5, j6) and _tri(j4, j2, j6) and _tri(j4, j5, j3)):
+            return zero
+        a1, a2 = (j1 + j2 + j3) // 2, (j1 + j5 + j6) // 2
+        a3, a4 = (j4 + j2 + j6) // 2, (j4 + j5 + j3) // 2
+        b1, b2, b3 = (j1 + j2 + j4 + j5) // 2, (j2 + j3 + j5 + j6) // 2, (j3 + j1 + j6 + j4) // 2
+        s_ = zero
+        for t in range(max(a1, a2, a3, a4), min(b1, b2, b3) + 1):
+            term = qfact(t + 1) / (
+                qfact(t - a1) * qfact(t - a2) * qfact(t - a3) * qfact(t - a4)
+                * qfact(b1 - t) * qfact(b2 - t) * qfact(b3 - t)
             )
+            s_ += -term if t % 2 else term
+        return _delta(j1, j2, j3) * _delta(j1, j5, j6) * _delta(j4, j2, j6) * _delta(j4, j5, j3) * s_
 
-        @lru_cache(maxsize=None)
-        def sixj(j1: int, j2: int, j3: int, j4: int, j5: int, j6: int) -> mp.mpf:
-            if not (
-                _tri(j1, j2, j3)
-                and _tri(j1, j5, j6)
-                and _tri(j4, j2, j6)
-                and _tri(j4, j5, j3)
-            ):
-                return mp.mpf(0)
-            a1 = (j1 + j2 + j3) // 2
-            a2 = (j1 + j5 + j6) // 2
-            a3 = (j4 + j2 + j6) // 2
-            a4 = (j4 + j5 + j3) // 2
-            b1 = (j1 + j2 + j4 + j5) // 2
-            b2 = (j2 + j3 + j5 + j6) // 2
-            b3 = (j3 + j1 + j6 + j4) // 2
-            s = mp.mpf(0)
-            for t in range(max(a1, a2, a3, a4), min(b1, b2, b3) + 1):
-                term = qfact(t + 1) / (
-                    qfact(t - a1)
-                    * qfact(t - a2)
-                    * qfact(t - a3)
-                    * qfact(t - a4)
-                    * qfact(b1 - t)
-                    * qfact(b2 - t)
-                    * qfact(b3 - t)
-                )
-                s += -term if t % 2 else term
-            return (
-                _delta(j1, j2, j3)
-                * _delta(j1, j5, j6)
-                * _delta(j4, j2, j6)
-                * _delta(j4, j5, j3)
-                * s
-            )
+    def lam1(c: int, sign: int):
+        v = q_w ** arb(fmpq(c * (c + 2), 4))
+        if ((2 - c) // 2) % 2:
+            v = -v
+        return v if sign == 1 else one / v
 
-        def lam1(c: int, sign: int) -> mp.mpf:
-            v = q_w ** (mp.mpf(c * (c + 2)) / four)
-            if ((2 - c) // 2) % 2:
-                v = -v
-            return v if sign == 1 else one / v
+    @lru_cache(maxsize=None)
+    def paths1(n: int):
+        ps = [(1,)]
+        for _ in range(n - 1):
+            ps = [p + (j,) for p in ps for j in range(abs(p[-1] - 1), p[-1] + 2, 2)]
+        out: dict = {}
+        for p in ps:
+            out.setdefault(p[-1], []).append(p)
+        return out
 
-        @lru_cache(maxsize=None)
-        def paths1(n: int) -> dict[int, list[tuple[int, ...]]]:
-            ps: list[tuple[int, ...]] = [(1,)]
-            for _ in range(n - 1):
-                ps = [
-                    p + (j,)
-                    for p in ps
-                    for j in range(abs(p[-1] - 1), p[-1] + 2, 2)
-                ]
-            out: dict[int, list[tuple[int, ...]]] = {}
-            for p in ps:
-                out.setdefault(p[-1], []).append(p)
-            return out
+    @lru_cache(maxsize=None)
+    def op_mat(n: int, g: int, sign: int, j_tot: int):
+        plist = paths1(n)[j_tot]
+        d = len(plist)
+        idx = {p: i for i, p in enumerate(plist)}
+        mat = [[zero for _ in range(d)] for _ in range(d)]
+        if g == 0:
+            for i, p in enumerate(plist):
+                mat[i][i] = lam1(p[1], sign)
+        else:
+            for i, p in enumerate(plist):
+                a, e, jr = p[g - 1], p[g], p[g + 1]
+                for e2 in range(abs(a - 1), a + 2, 2):
+                    if not _tri(e2, 1, jr):
+                        continue
+                    p2 = p[:g] + (e2,) + p[g + 1:]
+                    if p2 not in idx:
+                        continue
+                    val = zero
+                    for c in (0, 2):
+                        if not _tri(a, c, jr):
+                            continue
+                        ph = -one if ((a + 2 + jr) // 2) % 2 else one
+                        u1 = ph * (qint(e2 + 1) * qint(c + 1)).sqrt() * sixj(a, 1, e2, 1, jr, c)
+                        u0 = ph * (qint(e + 1) * qint(c + 1)).sqrt() * sixj(a, 1, e, 1, jr, c)
+                        val += u1 * lam1(c, sign) * u0
+                    mat[idx[p2]][i] = val
+        return mat
 
-        @lru_cache(maxsize=None)
-        def op_mat(n: int, g: int, sign: int, j_tot: int) -> list[list[mp.mpf]]:
-            plist = paths1(n)[j_tot]
+    kp = (qint(3) * lam1(2, 1) + qint(1) * lam1(0, 1)) / qint(2)
+    km = (qint(3) * lam1(2, -1) + qint(1) * lam1(0, -1)) / qint(2)
+    a_fr = one / (kp * km).sqrt()
+    b_fr = (km / kp).sqrt()
+    step = q_w ** (-2)
+    floor = arb(2) ** (-(ctx.prec + 16))
+
+    def f_tower(x):
+        tot, t = zero, x / q_w
+        while not (t < floor):
+            tot += t.log1p()
+            t *= step
+        # proved tail: Σ_{k≥K} log1p(t_k) ∈ [0, t_K/(1 − q^{-2})]
+        tail = t / (one - step)
+        return h * (tot + arb(0).union(tail))
+
+    f1 = f_tower(one)
+
+    def eval_word_m1(n: int, gens_signs, w_fn):
+        an, a2n = a_fr**n, a_fr ** (2 * n)
+        one_sum = tr_w_sum = tr_dw_sum = zero
+        for j_tot, plist in paths1(n).items():
+            wj = w_fn(j_tot)
+            if wj.is_zero():
+                continue
             d = len(plist)
-            idx = {p: i for i, p in enumerate(plist)}
-            mat = [[mp.mpf(0) for _ in range(d)] for _ in range(d)]
-            if g == 0:
-                for i, p in enumerate(plist):
-                    mat[i][i] = lam1(p[1], sign)
-            else:
-                for i, p in enumerate(plist):
-                    a, e, jr = p[g - 1], p[g], p[g + 1]
-                    for e2 in range(abs(a - 1), a + 2, 2):
-                        if not _tri(e2, 1, jr):
+            cur = [[one if r == c else zero for c in range(d)] for r in range(d)]
+            for g, sgn in gens_signs:
+                scale = b_fr if sgn == 1 else (one / b_fr)
+                m_op = op_mat(n, g, 1 if sgn == 1 else -1, j_tot)
+                nxt = [[zero for _ in range(d)] for _ in range(d)]
+                for r in range(d):
+                    for k in range(d):
+                        if m_op[r][k].is_zero():  # structural zero only (exact)
                             continue
-                        p2 = p[:g] + (e2,) + p[g + 1 :]
-                        if p2 not in idx:
-                            continue
-                        val = mp.mpf(0)
-                        for c in (0, 2):
-                            if not _tri(a, c, jr):
-                                continue
-                            ph = -one if ((a + 2 + jr) // 2) % 2 else one
-                            u1 = ph * mp.sqrt(qint(e2 + 1) * qint(c + 1)) * sixj(a, 1, e2, 1, jr, c)
-                            u0 = ph * mp.sqrt(qint(e + 1) * qint(c + 1)) * sixj(a, 1, e, 1, jr, c)
-                            val += u1 * lam1(c, sign) * u0
-                        mat[idx[p2]][i] = val
-            return mat
+                        v_rk = scale * m_op[r][k]
+                        for c in range(d):
+                            nxt[r][c] += v_rk * cur[k][c]
+                cur = nxt
+            one_sum += wj * d
+            tr_w_sum += wj * an * sum((cur[i][i] for i in range(d)), zero)
+            tr_dw_sum += wj * a2n * sum((cur[r][c] * cur[r][c] for r in range(d) for c in range(d)), zero)
+        r_val = one_sum * tr_dw_sum / (tr_w_sum * tr_w_sum)
+        return f_tower(one / r_val) - f1
 
-        kp = (qint(3) * lam1(2, 1) + qint(1) * lam1(0, 1)) / qint(2)
-        km = (qint(3) * lam1(2, -1) + qint(1) * lam1(0, -1)) / qint(2)
-        a_fr = one / mp.sqrt(kp * km)
-        b_fr = mp.sqrt(km / kp)
+    w_nuc = [(0, 1), (1, -1)] * 3
+    w_k2_appended = [(0, 1), (1, -1)] * 3 + [(3, 1), (4, -1)] * 3 + [(2, 1), (3, -1)] * 3
+    w_p2_chain = [(0, 1), (1, -1)] * 3 + [(2, 1), (3, -1)] * 3 + [(3, 1), (4, -1)] * 3
 
-        def f_tower(x: mp.mpf) -> mp.mpf:
-            tot, t, step = mp.mpf(0), x / q_w, q_w ** (-2)
-            thresh = mp.mpf(10) ** (-(mp.mp.dps + 4))
-            while True:
-                term = mp.log1p(t)
-                tot += term
-                if abs(term) < thresh:
-                    break
-                t *= step
-            return h * tot
+    markov_fn = lambda j: qint(j + 1)
+    weight_w0 = lambda j: one if (j >= 0 and j % 2 == 0) else zero
+    weight_w1 = lambda j: one if (j >= 1 and (j - 1) % 2 == 0) else zero
+    weight_w2 = lambda j: one if (j >= 2 and (j - 2) % 2 == 0) else zero
 
-        f1 = f_tower(one)
-
-        def eval_word_m1(n: int, gens_signs: list[tuple[int, int]], w_fn) -> mp.mpf:
-            an = a_fr**n
-            a2n = a_fr ** (2 * n)
-            one_sum = mp.mpf(0)
-            tr_w_sum = mp.mpf(0)
-            tr_dw_sum = mp.mpf(0)
-            for j_tot, plist in paths1(n).items():
-                wj = w_fn(j_tot)
-                if wj == 0:
-                    continue
-                d = len(plist)
-                cur = [[one if r == c else mp.mpf(0) for c in range(d)] for r in range(d)]
-                for g, sgn in gens_signs:
-                    scale = b_fr if sgn == 1 else (one / b_fr)
-                    m_op = op_mat(n, g, 1 if sgn == 1 else -1, j_tot)
-                    nxt = [[mp.mpf(0) for _ in range(d)] for _ in range(d)]
-                    for r in range(d):
-                        for k in range(d):
-                            v_rk = scale * m_op[r][k]
-                            if v_rk != 0:
-                                for c in range(d):
-                                    nxt[r][c] += v_rk * cur[k][c]
-                    cur = nxt
-                one_sum += wj * mp.mpf(d)
-                tr_w_sum += wj * an * mp.fsum(cur[i][i] for i in range(d))
-                tr_dw_sum += wj * a2n * mp.fsum(
-                    cur[r][c] * cur[r][c] for r in range(d) for c in range(d)
-                )
-            r_val = one_sum * tr_dw_sum / (tr_w_sum * tr_w_sum)
-            return f_tower(one / r_val) - f1
-
-        w_nuc = [(0, 1), (1, -1)] * 3
-        w_k2_appended = [(0, 1), (1, -1)] * 3 + [(3, 1), (4, -1)] * 3 + [(2, 1), (3, -1)] * 3
-        w_p2_chain = [(0, 1), (1, -1)] * 3 + [(2, 1), (3, -1)] * 3 + [(3, 1), (4, -1)] * 3
-
-        markov_fn = lambda j: qint(j + 1)
-        weight_w0 = lambda j: one if (j >= 0 and j % 2 == 0) else mp.mpf(0)
-        weight_w1 = lambda j: one if (j >= 1 and (j - 1) % 2 == 0) else mp.mpf(0)
-        weight_w2 = lambda j: one if (j >= 2 and (j - 2) % 2 == 0) else mp.mpf(0)
-
-        m1_nuc_markov = eval_word_m1(3, w_nuc, markov_fn)
-        m1_nuc_weight = eval_word_m1(3, w_nuc, weight_w1)
-
-        b1_k2_markov = two * m1_nuc_markov - eval_word_m1(6, w_k2_appended, markov_fn)
-        b1_p2_weight_pn = two * m1_nuc_weight - eval_word_m1(6, w_p2_chain, weight_w0)
-        b1_p2_weight_like = two * m1_nuc_weight - eval_word_m1(6, w_p2_chain, weight_w2)
-
+    m1_nuc_markov = eval_word_m1(3, w_nuc, markov_fn)
+    m1_nuc_weight = eval_word_m1(3, w_nuc, weight_w1)
+    b1_k2_markov = two * m1_nuc_markov - eval_word_m1(6, w_k2_appended, markov_fn)
+    b1_p2_weight_pn = two * m1_nuc_weight - eval_word_m1(6, w_p2_chain, weight_w0)
+    b1_p2_weight_like = two * m1_nuc_weight - eval_word_m1(6, w_p2_chain, weight_w2)
     return {
-        "b1_k2_markov": +b1_k2_markov,
-        "b1_p2_weight_pn": +b1_p2_weight_pn,
-        "b1_p2_weight_like": +b1_p2_weight_like,
-        "w_like_over_pn": +(b1_p2_weight_like / b1_p2_weight_pn),
+        "b1_k2_markov": b1_k2_markov,
+        "b1_p2_weight_pn": b1_p2_weight_pn,
+        "b1_p2_weight_like": b1_p2_weight_like,
+        "w_like_over_pn": b1_p2_weight_like / b1_p2_weight_pn,
     }
 
 
+def _rel_ok(b, dps: int) -> bool:
+    """Ball certifies ``dps`` digits (relative, or absolute near zero)."""
+    from flint import arb
+    if not b.is_finite():
+        return False
+    tol = arb(10) ** (-(dps + 5))
+    if b.contains(0):
+        return bool(b.rad() <= tol.lower())
+    return bool(b.rad() <= (abs(b) * tol).lower())
+
+
+def compute_k2_slot1_invariants(q: mp.mpf, work_dps: int = 95) -> dict[str, mp.mpf]:
+    """Exact quantum-6j recoupling slot-1 K_2 invariants on 6-strand V^3 nucleons.
+
+    EXACT (2026-12-04, milestone qou-sdx0): q is read as the rational it is,
+    the invariants are algebraic in q^{1/4} (6j symbols, square roots of
+    q-integers) except the log-tower, which is a series with a proved tail;
+    everything is one Arb computation whose radius is a proof (see
+    `_k2_slot1_balls`).  Returned mpfs carry max(mp.dps, work_dps) digits."""
+    from flint import ctx
+    from qou_substrate.exact import _bits, ball_to_mpf, to_fraction
+
+    dps = max(mp.mp.dps, work_dps)
+    qf = to_fraction(q)
+    prec = _bits(dps) + 64
+    for _ in range(6):
+        with ctx.workprec(prec):
+            balls = _k2_slot1_balls(qf)
+            ok = all(_rel_ok(b, dps) for b in balls.values())
+        if ok:
+            return {k: ball_to_mpf(b, dps) for k, b in balls.items()}
+        prec *= 2
+    raise ArithmeticError("slot-1 invariants: could not certify the requested digits")
+
+
+def _form_b_alpha_ball(qf: Fraction):
+    """Certified Form-B root at the rational q = qf (caller sets ctx.prec)."""
+    from flint import arb, fmpq
+    from qou_substrate.exact import certified_poly_root
+    qb = arb(fmpq(qf.numerator, qf.denominator))
+    h = qb - 1 / qb
+    q9 = (qb**9 - qb ** (-9)) / h
+    q10 = (qb**10 - qb ** (-10)) / h
+    pi = arb.pi()
+    t_term = qb * q9 * q10 + 2 / (3 * pi)
+    h_term = ((qb**2 - qb ** (-2)) / h) / (8 * pi)
+    a0 = (-t_term + (t_term * t_term + 4 * h_term).sqrt()) / (2 * h_term)
+    coeffs = [arb(-1), t_term, h_term, -h_term * h * h]
+    return certified_poly_root(coeffs, a0.mid(), abs(a0).upper() * arb(2) ** -20)
+
+
 def solve_form_b_alpha(q: mp.mpf) -> mp.mpf:
-    """Solve QOU Form-B Bring-Schwinger cubic for alpha_EM(q) in active workdps."""
-    one, two, three, four, eight = (
-        mp.mpf(1),
-        mp.mpf(2),
-        mp.mpf(3),
-        mp.mpf(4),
-        mp.mpf(8),
-    )
-    h = q - one / q
-    q9 = (q**9 - q ** (-9)) / h
-    q10 = (q**10 - q ** (-10)) / h
-    t_term = q * q9 * q10 + two / (three * mp.pi)
-    h_term = ((q**2 - q ** (-2)) / h) / (eight * mp.pi)
-    a_val = (-t_term + mp.sqrt(t_term * t_term + four * h_term)) / (two * h_term)
-    tol = mp.mpf(10) ** (-(mp.mp.dps - 3))
-    for _ in range(50):
-        fa = -h_term * (h**2) * (a_val**3) + h_term * (a_val**2) + t_term * a_val - one
-        dfa = -three * h_term * (h**2) * (a_val**2) + two * h_term * a_val + t_term
-        da = fa / dfa
-        a_val -= da
-        if abs(da) < tol:
-            break
-    return a_val
+    """QOU Form-B Bring-Schwinger cubic for alpha_EM(q), as a certified cut.
+
+        −H·h²·a³ + H·a² + T·a − 1 = 0,   T = q[9][10] + 2/(3π),  H = [2]·... /(8π)
+
+    T and H lie in Q(q) + Q(q)/π, so the root is algebraic over Q(q, 1/π).  The
+    quadratic root (h² term dropped) seeds an isolating interval; interval
+    Newton on Arb balls proves the simple root in it (was: 50 mpmath Newton
+    steps).  q is read as the rational it is; result at the active mp.dps."""
+    from flint import arb, ctx, fmpq
+    from qou_substrate.exact import _certified, ball_to_mpf, certified_poly_root, to_fraction
+
+    qf = to_fraction(q)
+    return ball_to_mpf(_certified(lambda: _form_b_alpha_ball(qf), mp.mp.dps), mp.mp.dps)
 
 
-def build_fcc_shell_ordering(max_a: int = 430, layers: bool = True) -> list[tuple[int, int, int]]:
+def build_fcc_shell_ordering(max_a: int = 430, layers: bool = False) -> list[tuple[int, int, int]]:
     """Deterministic FCC `{x + y + z even}` shell ordering around the tetrahedral hole `(1/2, 1/2, 1/2)`.
 
-    Production (owner, 2026-12-04, "change production to fold by layers"): sites are
-    grouped into tetrahedral LAYERS, the taxicab shells |2x-1| + |2y-1| + |2z-1| = 3, 5,
+    Production (owner card 2026-12-04, "Switch, as a Conditional row"): the RADIAL ordering
+    (Euclidean shells about the hole, closures 4, 16, 28, 44, 68, 80, ...), with shell
+    structure supplied once by the folded-Yukawa shell term (`nuclear_shell_term.py`). The
+    layer fold put shell structure into the placement, so adding the shell term on top of it
+    counted the shell twice (docs/audits/2026-12-04-finite-surface-and-coulomb-shape.md, D13-D14).
+
+    `layers=True` (owner, 2026-12-04 morning, "change production to fold by layers"; superseded
+    the same day): sites are grouped into tetrahedral LAYERS, the taxicab shells |2x-1| + |2y-1| + |2z-1| = 3, 5,
     7, ... about the hole. Their cumulative sizes are 4, 16, 40, 80, 140, 224, the
     oscillator closures (Cook's FCC model). Within a layer, partial layers fill compactly:
     nearest the hole first, then most contacts (F1; owner card 2026-12-04, "Switch to F1").
-    `layers=False` gives the previous radial ordering (Euclidean shells about
-    the hole, closures 4, 16, 28, 44, 68, 80, ...), kept for comparison.
+    The layer fold is kept for comparison.
     Audit: docs/audits/2026-12-04-tetra-fold-magic-shell.md.
     """
     cands: list[tuple[int, int, int, int]] = []
@@ -384,10 +484,23 @@ def build_fcc_shell_ordering(max_a: int = 430, layers: bool = True) -> list[tupl
     return ordered
 
 
+def build_fcc_shell_layers(max_a: int = 430) -> list[tuple[tuple[int, int, int], int]]:
+    """Layer-tracking companion of `build_fcc_shell_ordering(layers=True)` (bean qou-8d6i).
+
+    Returns `[(site, layer_index)]` in the same order as `build_fcc_shell_ordering(max_a, layers=True)`,
+    where the layer index n >= 1 is the tetrahedral layer, taxicab key |2x-1| + |2y-1| + |2z-1| = 2n + 1.
+    Cumulative layer sizes are 4, 16, 40, 80, 140 (QOU.Nuclear.FoldLevelLadder.three_mul_foldClosure).
+    Production placement is unchanged: this only reports the layer that `layers=True` discards. The
+    continuous index L(A) for the spacing families is `fold_level_spacing.fold_L`.
+    """
+    sites = build_fcc_shell_ordering(max_a, layers=True)
+    return [(pt, (abs(2 * pt[0] - 1) + abs(2 * pt[1] - 1) + abs(2 * pt[2] - 1) - 1) // 2) for pt in sites]
+
+
 def precompute_complex_for_a(
     a_val: int,
     fcc_pts: list[tuple[int, int, int]],
-    inv_d_cache: dict[int, mp.mpf],
+    inv_d_cache: dict[int, tuple],  # d² → (certified 1/dist mpf, radical id)
 ) -> dict:
     """Build edges, 2-facets, unit-cube q-tetrahedra, 2-vertex hinges, and 3-strand port caps."""
     one, two, three, four = mp.mpf(1), mp.mpf(2), mp.mpf(3), mp.mpf(4)
@@ -419,32 +532,33 @@ def precompute_complex_for_a(
                 tetrahedra.append((i, j, k, m))
 
     cap_v = [min(one, three / mp.mpf(max(1, deg[i]))) for i in range(a_val)]
-    # A cap depends on its vertices' degrees only, so each product-and-root is evaluated once
-    # per ordered degree tuple (same operands in the same order, so the same rounded value)
-    # instead of once per simplex: ~600k mpf powers per mass-table run become a few hundred.
-    eff = [max(3, deg[i]) for i in range(a_val)]
-    memo: dict[tuple, mp.mpf] = {}
+    # EXACT (2026-12-04, qou-sdx0): a cap is the k-th root of the rational
+    # Π cap_q, cap_q = min(1, CAP_PORTS/deg), an algebraic number named by an
+    # interned radical id.  Every sum below is an INTEGER combination of a few
+    # hundred such radicals: evaluate() counts ids exactly and turns the
+    # combination into a certified Arb ball once.  The mpf in each tuple is
+    # that radical's certified value, kept for the probes that read it.
+    cap_q = [min(Fraction(1), Fraction(CAP_PORTS, max(1, deg[i]))) for i in range(a_val)]
+    # cap_q[i] = CAP_PORTS/eff[i] exactly, with the integer eff = max(CAP_PORTS, deg)
+    eff = [max(CAP_PORTS, deg[i]) for i in range(a_val)]
+    memo: dict[tuple, int] = {}
 
-    def _root(key: tuple, idxs: tuple, expo: mp.mpf | None) -> mp.mpf:
-        val = memo.get(key)
-        if val is None:
-            prod = cap_v[idxs[0]]
-            for ix in idxs[1:]:
-                prod = prod * cap_v[ix]
-            val = mp.sqrt(prod) if expo is None else prod ** expo
-            memo[key] = val
-        return val
+    def _key(k: int, idxs: tuple) -> int:
+        mk = (k, *sorted(eff[ix] for ix in idxs))
+        rid = memo.get(mk)
+        if rid is None:
+            den = 1
+            for e in mk[1:]:
+                den *= e
+            rid = memo[mk] = radical_id(k, CAP_PORTS ** len(idxs), den)
+        return rid
 
-    third, quarter = one / three, one / four
-    edge_caps = [(u, v, _root((2, eff[u], eff[v]), (u, v), None)) for u, v in edges]
-    tri_caps = [
-        (i, j, k, _root((3, eff[i], eff[j], eff[k]), (i, j, k), third))
-        for i, j, k in triangles
-    ]
-    tet_caps = [
-        (i, j, k, m, _root((4, eff[i], eff[j], eff[k], eff[m]), (i, j, k, m), quarter))
-        for i, j, k, m in tetrahedra
-    ]
+    edge_keys = [_key(2, (u, v)) for u, v in edges]
+    tri_keys = [_key(3, (i, j, k)) for i, j, k in triangles]
+    tet_keys = [_key(4, (i, j, k, m)) for i, j, k, m in tetrahedra]
+    edge_caps = [(u, v, radical_mpf(ky)) for (u, v), ky in zip(edges, edge_keys)]
+    tri_caps = [(i, j, k, radical_mpf(ky)) for (i, j, k), ky in zip(triangles, tri_keys)]
+    tet_caps = [(i, j, k, m, radical_mpf(ky)) for (i, j, k, m), ky in zip(tetrahedra, tet_keys)]
 
     edge_tets: dict[tuple[int, int], list[tuple[int, int, int, int]]] = {
         e: [] for e in edges
@@ -457,24 +571,33 @@ def precompute_complex_for_a(
     hinge_caps: list[
         tuple[int, int, tuple[int, int, int, int], tuple[int, int, int, int], mp.mpf]
     ] = []
+    hinge_keys: list[tuple] = []
     for (u, v), tlist in edge_tets.items():
         if len(tlist) >= 2:
-            ch = _root((2, eff[u], eff[v]), (u, v), None)
+            hk = _key(2, (u, v))
+            ch = radical_mpf(hk)
             for idx1 in range(len(tlist)):
                 for idx2 in range(idx1 + 1, len(tlist)):
                     hinge_caps.append((u, v, tlist[idx1], tlist[idx2], ch))
+                    hinge_keys.append(hk)
 
     inv_dist_rows: list[list[mp.mpf]] = []
+    inv_d2_rows: list[list[int]] = []  # exact: 1/dist = √(2/d²), radical ids
     for i in range(a_val):
         xi, yi, zi = pts[i]
         row: list[mp.mpf] = []
+        dkey_row: list[int] = []
         for j in range(i + 1, a_val):
             xj, yj, zj = pts[j]
             d2 = (xi - xj) ** 2 + (yi - yj) ** 2 + (zi - zj) ** 2
-            if d2 not in inv_d_cache:
-                inv_d_cache[d2] = mp.sqrt(two / mp.mpf(d2))
-            row.append(inv_d_cache[d2])
+            hit = inv_d_cache.get(d2)
+            if hit is None:
+                rid = radical_id(2, 2, d2)
+                hit = inv_d_cache[d2] = (radical_mpf(rid), rid)
+            row.append(hit[0])
+            dkey_row.append(hit[1])
         inv_dist_rows.append(row)
+        inv_d2_rows.append(dkey_row)
 
     p_pref = [
         idx
@@ -488,19 +611,19 @@ def precompute_complex_for_a(
     ]
     p_order = p_pref + n_pref
     max_z = min(a_val, 120)
-    coul_steps: list[mp.mpf] = []
+    coul_by_z_exact: list[Counter] = [Counter()]
     for k in range(max_z):
         ik = p_order[k]
-        coul_steps.append(
-            mp.fsum(
-                inv_dist_rows[p_order[m]][ik - p_order[m] - 1]
-                if p_order[m] < ik
-                else inv_dist_rows[ik][p_order[m] - ik - 1]
-                for m in range(k)
-            )
+        step = Counter(
+            inv_d2_rows[p_order[m]][ik - p_order[m] - 1]
+            if p_order[m] < ik
+            else inv_d2_rows[ik][p_order[m] - ik - 1]
+            for m in range(k)
         )
-    coul_by_z = [mp.fsum(coul_steps[:z_c]) for z_c in range(max_z + 1)]
-    sum_all_ce = mp.fsum(ce for _, _, ce in edge_caps)
+        coul_by_z_exact.append(coul_by_z_exact[-1] + step)
+    coul_by_z = [radical_sum(c) for c in coul_by_z_exact]
+    sum_all_ce_exact = Counter(edge_keys)
+    sum_all_ce = radical_sum(sum_all_ce_exact)
 
     return {
         "A": a_val,
@@ -515,7 +638,14 @@ def precompute_complex_for_a(
         "tet_caps": tet_caps,
         "hinge_caps": hinge_caps,
         "inv_dist_rows": inv_dist_rows,
+        "inv_d2_rows": inv_d2_rows,
         "coul_by_z": coul_by_z,
+        "coul_by_z_exact": coul_by_z_exact,
+        "sum_all_ce_exact": sum_all_ce_exact,
+        "edge_keys": edge_keys,
+        "tri_keys": tri_keys,
+        "tet_keys": tet_keys,
+        "hinge_keys": hinge_keys,
         "p_pref": p_pref,
         "n_pref": n_pref,
     }
@@ -600,16 +730,14 @@ class TetrahedralSimplicialEvaluator:
         self.b_pair_mev = self.m_e_mev * self.q_m1_lin * self.b1_k2_markov
 
         self.alpha_em = solve_form_b_alpha(self.q0)
-        p_step = one / self.q0
-        q_str = mp.nstr(self.q0, max(mp.mp.dps, 85))
-        ks = list(range(-70, 70))
-        ws_raw = [
-            p_step ** (2 * k) * hahn_exton_on_lattice(one / two, k, q_str) ** 2
-            for k in ks
-        ]
-        self.f_s_hankel = concentric_shell_shape_factor(
-            [p_step**k for k in ks], ws_raw
-        )
+        # EXACT (2026-12-04, qou-sdx0): the q-Hankel 0s shape factor as a certified
+        # cut over the whole lattice k ∈ Z (qhankel_shape_exact: Σw = 1 and
+        # Σw·r² = 1 + p are identities, the rest has proved tails).  The old
+        # window k ∈ [−70, 70) dropped p^{3k} mass at k ≥ 70: 1.3e-8 relative.
+        from qhankel_shape_exact import qhankel_shape_factor_cached
+        from qou_substrate.exact import to_fraction
+        self.f_s_hankel = qhankel_shape_factor_cached(
+            Fraction(1, 2), to_fraction(self.q0), max(mp.mp.dps, 85))
 
         tau_e = (self.q0**3) * (self.q0**4 + one) / ((self.q0**2 + one) ** 2)
         c_der = one / (-mp.log(tau_e))
@@ -623,12 +751,80 @@ class TetrahedralSimplicialEvaluator:
 
         self.w_hinge = self.b_pair_mev * (self.rho_q1**2) * self.eta_tv
         self.q_two = self.q0 + one / self.q0
+        self._init_balls()
         self._belt_cache: dict[int, tuple[mp.mpf, mp.mpf]] = {}
 
         self._fcc_pts = build_fcc_shell_ordering(max_a)
-        self._inv_d_cache: dict[int, mp.mpf] = {}
+        self._inv_d_cache: dict[int, tuple] = {}
         self._comp_cache: dict[int, dict] = {}
         self._zn_cache: dict[tuple[int, int], dict[str, mp.mpf | int]] = {}
+
+    def _init_balls(self) -> None:
+        """EXACT (2026-12-04, milestone qou-sdx0): every evaluator constant as an
+        Arb ball from exact inputs — q₀ and the masses read as the rationals they
+        are; slot-1 invariants, Form-B α and the q-Hankel f as certified cuts.
+        evaluate() assembles each output in ball arithmetic and rounds once, so
+        its mpf outputs are certified to the working precision."""
+        from flint import arb, ctx, fmpq
+        from qou_substrate.exact import _bits, to_fraction
+
+        def fq(x):
+            f = to_fraction(x)
+            return arb(fmpq(f.numerator, f.denominator))
+
+        self._dps = max(mp.mp.dps, 85)
+        self._prec = _bits(self._dps) + 96
+        with ctx.workprec(self._prec):
+            q = fq(self.q0)
+            me, mpp = fq(self.m_e_mev), fq(self.m_p_mev)
+            h0 = q - 1 / q
+            hbar = 1 - 1 / q
+
+            def qn(n):
+                return (q**n - q ** (-n)) / h0
+
+            slot = _k2_slot1_balls(to_fraction(self.q0))
+            alpha = _form_b_alpha_ball(to_fraction(self.q0))
+            from qhankel_shape_exact import qhankel_shape_factor_ball
+            f_s = qhankel_shape_factor_ball(Fraction(1, 2), to_fraction(self.q0), self._prec)
+            rho = (qn(2) * qn(3) / qn(4)).sqrt()
+            eta = qn(2) ** 2 / (qn(3) ** 2 * qn(4))
+            b_pair = me * ((1 + q) / hbar**3) * slot["b1_k2_markov"]
+            b_like = b_pair * slot["w_like_over_pn"]
+            tau_e = q**3 * (q**4 + 1) / (q**2 + 1) ** 2
+            c_der = 1 / (-tau_e.log())
+            d_beta = (q**2 + q ** (-2)).log()
+            d_cas = (q**4 + q ** (-4)) - (q**2 + q ** (-2))
+            mp_me = mpp / me
+            rad_beta = (q / 2).sqrt() / ((c_der * d_beta) / mp_me).sqrt()
+            rad_cas = (q / 2).sqrt() / ((c_der * d_cas) / mp_me).sqrt()
+            w_hinge = b_pair * rho**2 * eta
+            self._B = {
+                "b_like": b_like,
+                "b_pn_minus_like": b_pair - b_like,
+                "w_face": b_pair * rho,
+                "w_tet": b_pair * rho**2,
+                "w_hinge": w_hinge,
+                "e_coul_cas": f_s * alpha * mpp / rad_cas,
+                "e_coul_beta": f_s * alpha * mpp / rad_beta,
+                "q_two": q + 1 / q,
+            }
+
+    def _belt_ball(self, x_count: int):
+        """Ball version of belt_roof_bonuses (integer shell counts × exact balls)."""
+        from flint import arb
+        if x_count < 28:
+            return arb(0), arb(0)
+        k_closed = 0
+        while belt_magic_closure(k_closed + 1) <= x_count:
+            k_closed += 1
+        if k_closed < 3:
+            return arb(0), arb(0)
+        v_val = x_count - belt_magic_closure(k_closed)
+        m_k = equatorial_belt_len(k_closed)
+        occ = max(0, m_k - v_val) * self._B["q_two"] * self._B["w_hinge"]
+        sharp = (m_k * self._B["w_hinge"]) if v_val == 0 else arb(0)
+        return occ, sharp
 
     def _belt_for(self, x_count: int) -> tuple[mp.mpf, mp.mpf]:
         res = self._belt_cache.get(x_count)
@@ -645,6 +841,44 @@ class TetrahedralSimplicialEvaluator:
             comp = precompute_complex_for_a(a_val, self._fcc_pts, self._inv_d_cache)
             self._comp_cache[a_val] = comp
         return comp
+
+    def strong_contact_budget_mev(self, z_val: int, n_val: int, bond_share=None) -> mp.mpf:
+        """Strong part with the contact-dependent bond budget (reading R-b, bean qou-h1e0).
+
+        CONDITIONAL on `QOU.Nuclear.BondShareIsContactCount` (conj:bond-share-is-contact-count;
+        class, no instance): each bond keeps the bulk share s = 1/2 of its pair weight at EVERY
+        contact (edges are NOT port-capped), while the face, tetrahedron and hinge cells keep the
+        production three-strand cap. Reading, not derived. Same placement, weights and counting
+        as `evaluate`; the production capped rule stays available as `evaluate()["b_strong_MeV"]`.
+        mpmath only (no float arithmetic)."""
+        a_val = z_val + n_val
+        if a_val < 2:
+            return mp.mpf(0)
+        s = mp.mpf(1) / 2 if bond_share is None else mp.mpf(bond_share)
+        comp = self.complex_for_a(a_val)
+        pp, npf = comp["p_pref"], comp["n_pref"]
+        # Mirror rule (owner rulings 2026-12-05 and 2026-12-07; Conditional on StrongChargeSymmetric,
+        # QOU/Nuclear/MirrorPlacementSymmetry.lean): the strong part is evaluated with min(Z, N)
+        # protons on the p_pref sites. Every strong count below depends only on like/unlike
+        # structure, so a nuclide and its mirror get the same strong part. First wired in PR 11776
+        # (5739ae4766), lost in 284522f70e; restored here, full-table score in
+        # computations/probes/odd_odd_nz_wire.
+        z_lab = min(z_val, n_val)
+        is_p = [False] * a_val
+        for idx in (pp[:z_lab] if z_lab <= len(pp) else pp + npf[: z_lab - len(pp)]):
+            is_p[idx] = True
+        b_like = self.b_pair_mev * self.w_like_ratio
+        w_face = self.b_pair_mev * self.rho_q1
+        w_tet = self.b_pair_mev * self.rho_q1 ** 2
+        e_uncapped = mp.fsum(self.b_pair_mev if is_p[u] != is_p[v] else b_like
+                             for u, v, _c in comp["edge_caps"])
+        cells = (
+            w_face * mp.fsum(c for i, j, k, c in comp["tri_caps"] if (is_p[i] + is_p[j] + is_p[k]) in (1, 2))
+            + w_tet * mp.fsum(c for i, j, k, m, c in comp["tet_caps"] if is_p[i] + is_p[j] + is_p[k] + is_p[m] == 2)
+            + self.w_hinge * mp.fsum(c for _u, _v, t1, t2, c in comp["hinge_caps"]
+                                     if sum(is_p[x] for x in t1) == 2 and sum(is_p[x] for x in t2) == 2)
+        )
+        return s * e_uncapped + cells
 
     def evaluate(self, z_val: int, n_val: int) -> dict[str, mp.mpf | int]:
         """Evaluate 3D q-tetrahedral + equatorial-belt binding for nuclide (Z, N)."""
@@ -683,68 +917,85 @@ class TetrahedralSimplicialEvaluator:
             for idx in n_pref[: (z_val - len(p_pref))]:
                 is_p[idx] = True
 
-        b_like = self.b_pair_mev * self.w_like_ratio
-        pn_ce = mp.fsum(
-            ce for u, v, ce in comp["edge_caps"] if is_p[u] != is_p[v]
-        )
-        e_sum = b_like * comp["sum_all_ce"] + (self.b_pair_mev - b_like) * pn_ce
+        # Exact: each sum is an integer combination of radicals (see
+        # precompute_complex_for_a): count the ids, then assemble every output in
+        # Arb ball arithmetic from the exact constants (_init_balls), round once.
+        from flint import ctx
+        from qou_substrate.exact import ball_to_mpf
 
-        w_face = self.b_pair_mev * self.rho_q1
-        f_sum = w_face * mp.fsum(
-            cf
-            for i, j, k, cf in comp["tri_caps"]
+        ek, tk, qk, hk = comp["edge_keys"], comp["tri_keys"], comp["tet_keys"], comp["hinge_keys"]
+        pn_cnt = Counter(
+            ek[n] for n, (u, v, _ce) in enumerate(comp["edge_caps"]) if is_p[u] != is_p[v]
+        )
+        f_cnt = Counter(
+            tk[n]
+            for n, (i, j, k, _cf) in enumerate(comp["tri_caps"])
             if (is_p[i] + is_p[j] + is_p[k]) in (1, 2)
         )
-
-        w_tet = self.b_pair_mev * (self.rho_q1**2)
-        t_sum = w_tet * mp.fsum(
-            ct
-            for i, j, k, m, ct in comp["tet_caps"]
+        t_cnt = Counter(
+            qk[n]
+            for n, (i, j, k, m, _ct) in enumerate(comp["tet_caps"])
             if (is_p[i] + is_p[j] + is_p[k] + is_p[m]) == 2
         )
-
-        h_sum = self.w_hinge * mp.fsum(
-            ch
-            for _u, _v, t1, t2, ch in comp["hinge_caps"]
+        h_cnt = Counter(
+            hk[n]
+            for n, (_u, _v, t1, t2, _ch) in enumerate(comp["hinge_caps"])
             if (is_p[t1[0]] + is_p[t1[1]] + is_p[t1[2]] + is_p[t1[3]]) == 2
             and (is_p[t2[0]] + is_p[t2[1]] + is_p[t2[2]] + is_p[t2[3]]) == 2
         )
-
-        coul_by_z = comp["coul_by_z"]
-        if z_val < len(coul_by_z):
-            coul_geom = coul_by_z[z_val]
+        coul_exact = comp["coul_by_z_exact"]
+        ball_cache = comp.setdefault("_ball_cache", {})
+        c_cnt = None
+        if z_val < len(coul_exact):
+            c_key = ("coul", z_val)
+            if c_key not in ball_cache:
+                with ctx.workprec(self._prec):
+                    ball_cache[c_key] = radical_sum_ball(coul_exact[z_val], self._prec)
         else:
+            c_key = None
             p_indices = [idx for idx in range(a_val) if is_p[idx]]
-            inv_rows = comp["inv_dist_rows"]
-            coul_geom = mp.mpf(0)
+            d2_rows = comp["inv_d2_rows"]
+            c_cnt = Counter()
             for ii in range(len(p_indices)):
                 i = p_indices[ii]
-                ri = inv_rows[i]
-                coul_geom += mp.fsum(
-                    ri[p_indices[jj] - i - 1] for jj in range(ii + 1, len(p_indices))
-                )
+                ri = d2_rows[i]
+                c_cnt.update(ri[p_indices[jj] - i - 1] for jj in range(ii + 1, len(p_indices)))
 
-        b_strong = e_sum + f_sum + t_sum + h_sum
-        coul_cas = self.e_coul_cas_mev * coul_geom
-        coul_beta = self.e_coul_beta_mev * coul_geom
-        occ_z, sharp_z = self._belt_for(z_val)
-        occ_n, sharp_n = self._belt_for(n_val)
-
-        b_cas = b_strong - coul_cas
-        b_beta = b_strong - coul_beta
+        B, P = self._B, self._prec
+        with ctx.workprec(P):
+            if "all_ce" not in ball_cache:
+                ball_cache["all_ce"] = radical_sum_ball(comp["sum_all_ce_exact"], P)
+            e_sum = (B["b_like"] * ball_cache["all_ce"]
+                     + B["b_pn_minus_like"] * radical_sum_ball(pn_cnt, P))
+            f_sum = B["w_face"] * radical_sum_ball(f_cnt, P)
+            t_sum = B["w_tet"] * radical_sum_ball(t_cnt, P)
+            h_sum = B["w_hinge"] * radical_sum_ball(h_cnt, P)
+            coul_geom = ball_cache[c_key] if c_key is not None else radical_sum_ball(c_cnt, P)
+            b_strong = e_sum + f_sum + t_sum + h_sum
+            coul_cas = B["e_coul_cas"] * coul_geom
+            coul_beta = B["e_coul_beta"] * coul_geom
+            occ_z, sharp_z = self._belt_ball(z_val)
+            occ_n, sharp_n = self._belt_ball(n_val)
+            b_beta = b_strong - coul_beta
+            balls = {
+                "b_strong_MeV": b_strong,
+                "coul_cas_MeV": coul_cas,
+                "coul_beta_MeV": coul_beta,
+                "b_pred_cas_MeV": b_strong - coul_cas,
+                "b_pred_beta_MeV": b_beta,
+                "b_pred_belt_occ_MeV": b_beta + occ_z + occ_n,
+                "b_pred_belt_sharp_MeV": b_beta + sharp_z + sharp_n,
+            }
+        for name, b in balls.items():
+            if not _rel_ok(b, mp.mp.dps):
+                raise ArithmeticError(f"{name} not certified at {mp.mp.dps} digits: {b}")
         out: dict[str, mp.mpf | int] = {
             "E": comp["E"],
             "F": comp["F"],
             "T": comp["T"],
             "H": comp["H"],
             "beta1": comp["beta1"],
-            "b_strong_MeV": b_strong,
-            "coul_cas_MeV": coul_cas,
-            "coul_beta_MeV": coul_beta,
-            "b_pred_cas_MeV": b_cas,
-            "b_pred_beta_MeV": b_beta,
-            "b_pred_belt_occ_MeV": b_beta + occ_z + occ_n,
-            "b_pred_belt_sharp_MeV": b_beta + sharp_z + sharp_n,
+            **{name: ball_to_mpf(b, mp.mp.dps) for name, b in balls.items()},
         }
         self._zn_cache[key] = out
         return out

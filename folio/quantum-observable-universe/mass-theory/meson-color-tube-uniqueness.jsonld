@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-meson-color-tube-uniqueness",
+  "@id": "papers/quantum-observable-universe/blocks/rem-meson-color-tube-uniqueness",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prop:meson-color-tube-uniqueness",
-  "kind": "proposition",
+  "label": "rem:meson-color-tube-uniqueness",
+  "kind": "remark",
   "title": "Meson $m_K/m_\\pi$ ratio uniqueness via the $\\alpha_{\\mathrm{shift}}$ universal chain",
   "cites": [
     "references/jones1987",

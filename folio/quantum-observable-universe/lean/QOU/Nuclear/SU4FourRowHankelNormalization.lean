@@ -238,7 +238,7 @@ def qIntBal (q : K) (k : ℕ) : K :=
 /-- **Bridge to the canonical balanced bracket (`qou-qint`).** -/
 theorem qIntBal_eq_canonical (q : K) (k : ℕ) :
     qIntBal q k = QOU.QInteger.qIntBal q k := by
-  simp [qIntBal, QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal, inv_pow]
+  simp [qIntBal, QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div, inv_pow]
 
 /-- Balanced quantum factorial `[m]_q! = [m]_q [m-1]_q ⋯ [1]_q`. -/
 def qFact (q : K) (m : ℕ) : K :=

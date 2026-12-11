@@ -1,0 +1,58 @@
+228 II, 4. Das Problem der A.
+
+Es wird zweckmässig sein, die entsprechende Problemstellung zu-
+nächst im binären Gebiete zu behandeln, wo wir sie in den früheren
+Kapiteln schon wiederholt berührt hatten. Es seien x,, #%, homogene,
+rationale (nicht nothwendig ganze) Funetionen von A,, Ay:
+
+(30) 4=9 (4, 4), = 9P(h, A),
+
+wir verlangen, 9, 9, so zu bestimmen, dass #,, % sich entweder
+cogredient oder contragredient ändern, wenn A,, A, den hömogenen
+Ikosaedersubstitutionen unterworfen werden. Zu dem Zwecke bilden
+wir uns die doppeltbinäre Form:
+
+(1) FA, Rs; un, 8) = Mr Pa(dı, A) — Ma Pıldı, A).
+
+Offenbar bleibt dieselbe, wenn wir die A,, A, den ursprünglichen, die u,, u,
+aber den zugeordneten (cogredienten oder contragredienten) Ikosaeder-
+substitutionen unterwerfen, invariant; denn sie ist gleich w,%, — Us%, ,
+und u,, üs, bez. %,, %, erfahren jeweils identische Substitutionen von
+der Determinante Eins. Umgekehrt, wenn wir eine in diesem Sinne
+invariante Form 7’ der A, u haben, die in den u linear, in den A,, A,
+homogen ist, wird:
+
+öF oF
+
+(32) HT an
+
+eine Lösung der gestellten Aufgabe sein. Es kommt also einzig darauf
+an, alle invarianten Formen F aufzustellen.
+
+Bemerken wir nunmehr Folgendes. Haben wir zwei Lösungs-
+systeme &,, #95 % , # von (30) gefunden, so bleibt die Determinante
+(#% — %9%,) bei sämmtlichen Ikosaedersubstitutionen invariant. Die-
+selbe ist aber gleich der Functionaldeterminante der zugehörigen
+Formen F, F':
+
+oF oF
+Mm
+or ar |’
+| m om |
+
+und diese muss also als rationale Function von A,, A, eine rationale
+Function der Ikosaederformen f(A,, A,), H(A,, A,), T(A,, A,) sein. Ich
+will jetzt annehmen, dass wir irgend zwei der gesuchten Formen:
+F,, F, von nicht verschwindender Functionaldeterminante kennen.
+Bringen wir dann die Identität zur Anwendung:
+
+F F, F,
+
+or om 0m,
+
+ET7E om m | =),
+
+oF om 0E,
+
+Otte 77 [77
+

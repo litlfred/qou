@@ -1,11 +1,18 @@
-Let $\tau$ be the Archimedean realisation functor (step 9 of the canonical chain). Applied to the surface-ordered multiplicative integral of the mass-identity connection--curvature pair over the :refterm[exceptional divisor]{#exceptional-divisor} $\mathcal{S}_c$, it decomposes as the sum over vertical (jet) degrees of the prolonged Seiberg--Witten periods:
+Let $\tau$ be the Archimedean realisation functor (step 9 of the canonical chain), a $\mathbb{C}$-linear map, and consider the surface-ordered multiplicative integral of the mass-identity connection--curvature pair over the :refterm[exceptional divisor]{#exceptional-divisor} $\mathcal{S}_c$, prolonged to a jet tower truncated at a finite order $N$. Fix a cycle $\gamma$ that avoids the poles of every $\lambda_{\mathrm{SW}}^{(n)}$, $n < N$, and bounds a region containing a pole set $E$ chosen independently of $n$. Assume:
+
+1. *(jet splitting)* the multiplicative integral is the sum of its $n$-jet components, $n < N$;
+2. *(per-piece identification)* for each $n < N$, $\tau$ of the $n$-jet component equals the prolonged Seiberg--Witten period $a_D^{(n)} = \oint_{\gamma}\lambda_{\mathrm{SW}}^{(n)}$, with its phase and not only its absolute value.
+
+Then
 
 $$
 \tau\!\left(\mathrm{MI}\!\!\int_{\mathcal{S}_c}\bigl(\nabla_A q,\,L\wedge F^+\bigr)\right)
 \;=\;
-\sum_{n\geq 0} a_D^{(n)}
+\sum_{n< N} a_D^{(n)}
 \;=\;
-\sum_{n\geq 0}\oint_{\mathcal{S}_c}\lambda_{\mathrm{SW}}^{(n)}.
+\sum_{n< N}\oint_{\gamma}\lambda_{\mathrm{SW}}^{(n)}
+\;=\;
+2\pi i\sum_{p\in E}\,\sum_{n<N}\mathrm{Res}_p\,\lambda_{\mathrm{SW}}^{(n)}.
 $$
 
-The $n=0$ term is the :refterm[electron]{#electron-knot} period $a_D^{(e)}$. Each higher term is the $n$-th prolonged period of [Abelianisation of the MI integral on exceptional divisors](#prop:mi-sw-abelianisation), which [The Seiberg–Witten period is an algebraic residue sum](#prop:sw-period-residue-sum) identifies as an algebraic residue sum. Consequently, the Seiberg--Witten differential **is the jet-graded decomposition of the Archimedean realisation**. The functor $\tau$ observes the entire prolongation tower simultaneously, and the vertical (jet/body) order $n$ indexes its graded pieces. This provides the structural counterpart, on the realisation side, of the "observe last" principle. The jet tower travels intact through the filtration, and $\tau$ collapses it to the graded sum only at observation.
+Under its abelianisation hypothesis, [Abelianisation of the MI integral on exceptional divisors](#prop:mi-sw-abelianisation) gives the Killing-form norm of each $n$-jet component as $\lvert a_D^{(n)}\rvert$; hypothesis 2 is the signed strengthening of that identity, and [The Seiberg–Witten period is an algebraic residue sum](#prop:sw-period-residue-sum) identifies each $a_D^{(n)}$ as an algebraic residue sum. The same identity over the full tower $n \geq 0$ holds if, in addition, the jet series converges in the target of $\tau$ and $\tau$ is continuous for that topology.

@@ -32,7 +32,7 @@
   That note was right about the mechanism and wrong about the
   conclusion: the opacity was a *choice made in this file*, not a
   constraint.  The corpus has a real, non-opaque Bloch–Wigner —
-  `QOU.Archimedean.BlochWigner_lob`, defined as `Λ(θ₁)+Λ(θ₂)+Λ(θ₃)`
+  `BlochWignerLobachevsky.BlochWigner_lob`, defined as `Λ(θ₁)+Λ(θ₂)+Λ(θ₃)`
   in `QOU/Archimedean/BlochWignerLobachevsky.lean` — and pointing at
   it turns both axioms into a definition and a theorem.
 
@@ -57,11 +57,11 @@ namespace QOU.ParticleInteractions
 /-- The Bloch-Wigner dilogarithm `D : ℂ → ℝ`.
 
     **No longer an axiom.**  This is the corpus's real Bloch–Wigner,
-    `QOU.Archimedean.BlochWigner_lob = Λ(θ₁)+Λ(θ₂)+Λ(θ₃)`, which
+    `BlochWignerLobachevsky.BlochWigner_lob = Λ(θ₁)+Λ(θ₂)+Λ(θ₃)`, which
     `QOU/Knot/KummerRadial.lean` proves equals
     `Im (Li₂ z) + log‖z‖ · arg(1−z)` on the upper half plane. -/
 -- Ref: [zagier1986] https://doi.org/10.1007/BF01388528 (Bloch-Wigner dilogarithm D(z))
-noncomputable def blochWigner : ℂ → ℝ := QOU.Archimedean.BlochWigner_lob
+noncomputable def blochWigner : ℂ → ℝ := BlochWignerLobachevsky.BlochWigner_lob
 
 /-- **Bloch-Wigner vanishes on the real line — now a theorem.**
 

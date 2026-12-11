@@ -12,11 +12,13 @@
   ],
   "label": "conj:colour-fidelity-bond-premise",
   "kind": "conjecture",
-  "title": "Colour-fidelity binding under the bond premise",
+  "title": "The colour-fidelity bond premise",
   "tags": [
-    "nuclear-binding"
+    "binding",
+    "colour-fidelity",
+    "mass-tower"
   ],
-  "leanRef": "qou:QOU.Observations.ConditionalRowConjectures.ColourFidelityBondPremise",
+  "leanRef": "qou:QOU.Nuclear.NuclearBindingConjectures.ColourFidelityBondPremise",
   "text": "colour-fidelity-bond-premise.md",
   "provenance": "authored"
 }

@@ -1,0 +1,49 @@
+I, 5. Allgemeine Theoreme und Gesichtspunkte. 117
+
+That, wenn wir in (1) statt x irgend ein »(x) substituiren, so ist,
+weil die % nach Voraussetzung eine Gruppe bilden, der Erfolg nur der,
+dass die Factoren im Zähler und ebenso die Factoren im Nenner der.
+linken Seite von (1) in gewisser Weise unter einander permutirt werden.
+Unsere Behauptung soll nun diese sein: dass wir die Gleichung (1)
+einfach dadurch in eine der bisher von uns betrachteten Fundamental-
+“ gleichungen werden überführen können, dass wir statt x, X geeignete
+lineare Functionen von x und X. substituiren:
+et „_eXHtb,
+yatö?’ cX-+d
+Zum Beweise fragen wir zunächst, für welche Werthe von X die
+Gleichung (1) mehrfache Wurzeln besitzen mag. Sicher ist, dass, wenn
+für einen Werth von X einmal v Wurzeln x zusammenfallen, dass
+dann alle zugehörigen Wurzeln x zu je v coincidiren. Es folgt dies aus
+der Betrachtung der Substitutionen Y» genau so, wie wir dasselbe
+Theorem im ersten Kapitel hinsichtlich der Rotationsgruppen und
+solcher Kugelpunkte, die bei einigen Rotationen fest bleiben, bewiesen
+haben. Wir wollen jetzt annehmen, dass den Werthen X=X,,X,,....
+in dem hiermit erläuterten Sinne lauter v,-fache, v,-fache, ... Wurzeln
+entsprechen mögen. Nach den Erläuterungen des $ 4 unseres dritten
+Kapitels haben wir dann für die Functionaldeterminante (2 N — 2)
+Grades, welche sich aus Zähler und Nenner der linken Seite von (1)
+berechnet [nachdem man beide, durch Multiplieiren mit den Nennern
+
+der %, in ganze Functionen von x verwandelt hat], x Wurzeln von
+1
+
+der Multiplieität (w, — 1), a Wurzeln von der Multiplieität (v, — 1), etc.
+2
+
+Daher ist:
+Iuwm-D-2N-2,
+
+oder, anders geschrieben:
+
+8. Bl-d)r-h
+
+Unsere Methode wird jetzt vorab die sein, dass wir diese Gleichung als
+eine diophantische Gleichung für die ganzen Zahlen v;, N befrachten und
+'ssämmtliche Lösungssysteme derselben aufsuchen.
+
+Das Letztere geschieht in äusserst einfacher Weise. Wir consta-
+tiren zunächst, dass die Anzahl der », nicht kleiner als 2 und nicht
+grösser als 3 sein kann (insofern wir N, wie selbstverständlich, > 1
+nehmen). Wäre nämlich die Anzahl der v; gleich 1, so wäre die linke
+Seite von (3) <1, während die rechte für N > 1 grösser oder gleich 1
+ist. Wäre aber die Anzahl der v‚534, so würde die linke Seite von

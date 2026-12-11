@@ -1,57 +1,13 @@
-*Item (1).*
-The quantised coordinate ring $A = \mathcal{O}_q(\mathrm{SU}(2))$ is a
-Hopf algebra over $R[q, q^{-1}]$ with antipode $S$, counit $\varepsilon$,
-and the Haar state $h_q \colon A \to R$ furnishing a non-degenerate
-Nakayama-twisted Frobenius form $\int_A = h_q$ with $h_q(ab) = h_q(b\,\nu(a))$
-and bimodule self-duality $A^{\vee} \cong {}_1 A_\nu$ (non-degeneracy follows
-from the faithfulness of the Haar state for compact quantum groups, while
-categorical traces on representations remain untwisted via the ribbon element).  The category
-$\mathbf{C} = \mathrm{Rep}(\mathrm{SU}_q(2))$ is $R$-linear, rigid
-monoidal (duals given by contragredient representations), and the forgetful
-functor $\tau \colon \mathbf{C} \to R\text{-}\mathrm{Mod}$ is exact,
-faithful, and monoidal.  The Woronowicz left-covariant $3D$ differential
-calculus \cite{woronowicz1987-twisted-su2}
-$\Omega^1(A) = \ker(\varepsilon) / \ker(\varepsilon)^2$ is a
-$3$-dimensional $A$-bimodule in $\mathbf{C}$, providing the differential
-calculus axiom; the left-covariant (not bi-covariant) $3D$
-calculus of \cite{woronowicz1987-twisted-su2} is used throughout.
+**Proof.** The route is through [the passage from a quantum universe to a quantum observable universe](#thm:qu-to-qou): a quantum universe that satisfies observability, and whose brane tower satisfies the quantum lifting condition, is a :refterm[quantum observable universe]{#quantum-observable-universe}. So it suffices to build a quantum universe from $\mathrm{SU}_q(2)$, check observability and the lifting condition, and then read off the Euler characteristic and the descent data of Bring's surface that the theorem attaches to it (items 1 to 3, then 4 and 5). The hypothesis $30\in R^\times$ is what makes the arithmetic work over a general ring: it makes $2$, $3$ and $5$ invertible, hence also $6$ and $120=2^3\cdot3\cdot5$, the order of the automorphism group $S_5$ of $\Sigma_4$. The other hypotheses of the statement (non-degeneracy of the Haar form, $[2]_q$ a unit, the gerbe property of the lifts) enter at the points named below.
 
-*Item (2).*
-The adjoint object of $\mathbf{C}$ is $\mathrm{Ad}(A) \cong V_1$, the simple
-object of spin $1$ and dimension $3$
-([spin labels](#prop:spin-labels)).  The quantum Casimir acts on $V_j$ by
-$[j]_q[j+1]_q$, so its eigenvalues on $V_0 = \mathbf{1}$ and on $V_1$ differ by
-$[1]_q[2]_q - [0]_q[1]_q = [2]_q = q + q^{-1}$.  This difference is a unit
-whenever $q + q^{-1}$ is invertible; at $q = 1$ it equals $2$, a unit since
-$30 \in R^{\times}$.  An intertwiner
-$\mathbf{1} \to V_1$ commutes with the Casimir, hence is annihilated by this
-difference, and therefore vanishes.  Thus
-$\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$.  (The full adjoint coaction of
-$A$ on itself, by contrast, decomposes as
-$\bigoplus_j \mathrm{End}(V_j)$ and contains one trivial summand for each
-$j$; the observability condition concerns the adjoint object $V_1$, not this
-coaction.)
+*Item (1): the algebra and its calculus.* Take $A=\mathcal{O}_q(\mathrm{SU}(2))$, a Hopf algebra over $R[q,q^{-1}]$, specialised at the chosen $q$, with antipode $S$ and counit $\varepsilon$, and $\mathbf{C}=\mathrm{Rep}(\mathrm{SU}_q(2))$, which is $R$-linear and rigid monoidal, with duals given by contragredient representations and an exact, faithful, monoidal forgetful functor to $R$-modules. The differential calculus is Woronowicz's left-covariant three-dimensional calculus \cite{woronowicz1987-twisted-su2}, $\Omega^1(A)=\ker\varepsilon/(\ker\varepsilon)^2$, a rank-$3$ $A$-bimodule in $\mathbf{C}$; three is the dimension of the quantum Lie algebra $\mathfrak{su}_q(2)$, one direction for each of $H,E_\pm$. The Frobenius form is the Haar state $h_q$, Nakayama-twisted, $h_q(ab)=h_q(b\,\nu(a))$, so that $A^\vee\cong{}_1A_\nu$ as bimodules. Its non-degeneracy is the faithfulness of the Haar state, a theorem for compact quantum groups at real $q$ \cite{woronowicz1987-twisted-su2}; over a general ring $R$ it is a hypothesis of the statement.
 
-*Item (3).*
-By [jet prolongation](#prop:jet-prolongation), each first-order jet space
-$J^1(A_n)$ is a split infinitesimal algebra extension of $A_n$ inside the
-tangent prolongation $T(A_n)$ (rather than a Frobenius--Hopf bialgebra),
-generating the :refterm[brane]{#brane} tower $\{A_n\}$.  Each transition
-$A_n \hookrightarrow A_{n+1}$ gives a central extension of gerbes banded by
-the centre $\mathcal{B} = Z(\mathrm{Aut}(A_n))$.  The obstruction class
-$\kappa_n \in H^2(\mathcal{S}, \mathcal{B})$ exists by the standard gerbe
-classification theorem, verifying the :refterm[Quantum lifting condition]{#yekutieli-lifting-condition}
-([quantum lifting](#prop:yekutieli-lifting)).
+*Item (2): observability.* The adjoint object of $\mathbf{C}$ is the spin-$1$ simple object $V_1$ of dimension $3$ ([spin labels](#prop:spin-labels)). The point is that a map $\mathbf{1}\to V_1$ must intertwine the quantum Casimir, which acts on $V_j$ by the scalar $[j]_q[j+1]_q$. On $V_0=\mathbf{1}$ the scalar is $0$ and on $V_1$ it is $[2]_q=q+q^{-1}$, so an intertwiner $\varphi$ satisfies $(q+q^{-1})\,\varphi=0$. Since $q+q^{-1}$ is a unit by hypothesis, this forces $\varphi=0$; at $q=1$ the scalar is $2$, already a unit because $30\in R^\times$. Hence $\mathrm{Hom}(\mathbf{1},\mathrm{Ad}(A))=0$. (The full adjoint coaction of $A$ on itself decomposes as $\bigoplus_j\mathrm{End}(V_j)$ and has a trivial summand for every $j$; the observability condition is about the adjoint object $V_1$, not about that coaction.)
 
-*Item (4).*
-The categorical Euler characteristic equals $-6$ on :refterm[Bring's surface]{#brings-surface}
-by ([Bring Euler-characteristic computation](#lem:brings-euler-characteristic)).
+*Item (3): the lifting condition.* By [jet prolongation](#prop:jet-prolongation), each $J^1(A_n)$ is a split infinitesimal extension of $A_n$, and these generate the :refterm[brane]{#brane} tower $A_n\hookrightarrow A_{n+1}$. Each step is a central extension of gerbes banded by $\mathcal{B}=Z(\mathrm{Aut}(A_n))$, and [quantum lifting](#prop:yekutieli-lifting) shows that such a tower satisfies the lifting condition: the obstruction to lifting from level $n$ to $n+1$ is a single class $\kappa_n\in H^2(\mathcal{S},\mathcal{B})$, and the lift exists exactly when it vanishes. That proposition assumes the stack of Hopf lifts is a gerbe banded by $\mathcal{B}$, and the statement makes the same assumption. Which classes vanish is a separate question, and it depends on the band. When the level-$n$ step is read as taking an $n$-th root of the Reeb circle bundle, with band $\mu_n$, the Kummer criterion recorded in [the passage to a quantum observable universe](#thm:qu-to-qou) applies: the root exists exactly when $n$ divides the Euler number $\chi$. (With the archimedean band $\mathcal{O}^\times$ every class vanishes on a surface, as [quantum lifting](#prop:yekutieli-lifting) notes, so the reading matters; the statement names it explicitly.) With $\chi=-6$ from item (4), the obstruction vanishes exactly for $n\in\{1,2,3,6\}$ and is nonzero at every other level.
 
-*Item (5).*
-A covering $\pi \colon \Sigma_4 \to \mathbb{P}(V) \cong \mathbb{P}^1$ of
-degree $4$ from the genus-$4$ source has total ramification
-$R_{\mathrm{tot}} = 14$ by
-([Riemann--Hurwitz for $\Sigma_4 \to \mathbb{P}(V)$](#lem:brings-riemann-hurwitz));
-the distribution of this ramification over $6$ branch points is the
-hypothesis of that lemma, compatible with two branch points of ramification contribution $3$ and four of contribution $2$, since $2 \cdot 3 + 4 \cdot 2 = 14$.
-$\square$
+*Item (4): Euler characteristic.* $\Sigma_4$ is the smooth complete intersection of a linear, a quadric and a cubic hypersurface in $\mathbb{P}^4$. By adjunction its canonical bundle is $\mathcal{O}(1+2+3-5)=\mathcal{O}(1)$ restricted to the curve, of degree $1\cdot2\cdot3=6$, so $2g-2=6$, $g=4$ and $\chi=2-2g=-6$, as in the [Euler-characteristic computation](#lem:brings-euler-characteristic).
+
+*Item (5): geometric descent.* For the degree-$4$ cover $\pi\colon\Sigma_4\to\mathbb{P}(V)\cong\mathbb{P}^1$, the Riemann--Hurwitz formula $2g-2=4(2\cdot0-2)+R_{\mathrm{tot}}$ gives $R_{\mathrm{tot}}=6+8=14$ ([Riemann--Hurwitz for $\Sigma_4\to\mathbb{P}(V)$](#lem:brings-riemann-hurwitz)). How the ramification is spread over the branch points is a hypothesis of that lemma; six branch points, two of contribution $3$ and four of contribution $2$, account for it, since $2\cdot3+4\cdot2=14$.
+
+With items (1) to (3) in hand, [the passage to a quantum observable universe](#thm:qu-to-qou) makes $(\mathbf{C},A,\tau)$ a quantum observable universe, and items (4) and (5) are its Euler-characteristic and branch-point data on $\Sigma_4$. $\square$

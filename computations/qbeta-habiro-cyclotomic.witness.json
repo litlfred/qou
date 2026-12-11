@@ -177,13 +177,13 @@
     "lean_z_analog": "QOU.MassEndomorphism.ZHabiroCauchy",
     "alpha_em_precedent": "PR #1511 ([2]_q\u00b7(1\u2212h\u00b2\u03b1))"
   },
+  "scriptFile": "qbeta_habiro_cyclotomic_probe.py",
   "scriptHash": "1bde52c3e1a1",
-  "scriptCommitSha": "c9c12648e419c9d4b2e75b4a6fbce9cb0471dda0",
-  "commitSha": "2cd62ed2eb1567d5a412fe894fa96dc444dff66d",
-  "computedAt": "2026-09-03T23:22:31.456635+00:00",
+  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "computedAt": "2026-12-06T04:48:47.959460+00:00",
   "durationMs": 0,
   "engineVersion": "sympy 1.14.0",
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptFile": "qbeta_habiro_cyclotomic_probe.py"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -42,12 +42,12 @@ namespace Rep
 variable {D : CasimirData k A} (W X Y Z : Rep.{u, w, v} D)
 
 /-- The action of `A^{⊗4}` on `((W ⊗ X) ⊗ Y) ⊗ Z`. -/
-noncomputable def action4 : T4 k A →ₐ[k] Module.End k (((W.V ⊗[k] X.V) ⊗[k] Y.V) ⊗[k] Z.V) :=
+def action4 : T4 k A →ₐ[k] Module.End k (((W.V ⊗[k] X.V) ⊗[k] Y.V) ⊗[k] Z.V) :=
   (Module.endTensorEndAlgHom (R := k) (S := k) (A := k)).comp
     (Algebra.TensorProduct.map (action3 W X Y) Z.ρ)
 
 /-- The action of `(A ⊗ A) ⊗ (A ⊗ A)` on `(W ⊗ X) ⊗ (Y ⊗ Z)`. -/
-noncomputable def action22 :
+def action22 :
     (A ⊗[k] A) ⊗[k] (A ⊗[k] A) →ₐ[k] Module.End k ((W.V ⊗[k] X.V) ⊗[k] (Y.V ⊗[k] Z.V)) :=
   (Module.endTensorEndAlgHom (R := k) (S := k) (A := k)).comp
     (Algebra.TensorProduct.map (pairAction W X) (pairAction Y Z))
@@ -130,7 +130,7 @@ theorem action4_face3 (y : T3 k A) :
   rfl
 
 /-- The linear isomorphism `((W ⊗ X) ⊗ Y) ⊗ Z → W ⊗ ((X ⊗ Y) ⊗ Z)`. -/
-noncomputable def assoc31 :
+def assoc31 :
     ((W.V ⊗[k] X.V) ⊗[k] Y.V) ⊗[k] Z.V →ₗ[k] W.V ⊗[k] ((X.V ⊗[k] Y.V) ⊗[k] Z.V) :=
   (TensorProduct.assoc k W.V (X.V ⊗[k] Y.V) Z.V).toLinearMap ∘ₗ
     TensorProduct.map (TensorProduct.assoc k W.V X.V Y.V).toLinearMap LinearMap.id

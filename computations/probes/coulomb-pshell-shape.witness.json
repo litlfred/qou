@@ -3,7 +3,7 @@
   "producer": "computations/probes/coulomb_pshell_shape/coulomb_pshell_shape_probe.py",
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "mp_dps": 70,
+  "mp_dps": 60,
   "data": {
     "selected": "primary n_p = 0",
     "f_s_shell": "0.52001056299485086246584010722661692367767289983174",

@@ -28,7 +28,7 @@ namespace QOU.MathlibExt.PL
 
 open Set
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {L L' : PolygonalLink E}
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {L L' : PolygonalLink ℝ E}
 
 namespace AmbientIsotopy
 

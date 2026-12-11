@@ -34,7 +34,7 @@ def run(layers: bool, rows, mp_pred):
     out = {}
     for i, (Z, N, Bame) in enumerate(rows):
         r = ev.evaluate(Z, N)
-        out[(Z, N)] = r["b_strong_MeV"] - mp.mpf(coulomb_energy_mev(Z, Z + N))
+        out[(Z, N)] = r["b_strong_MeV"] - mp.mpf(coulomb_energy_mev(Z, Z + N, cell="one"))
         if i % 500 == 0:
             print(f"[{time.time()-T0:6.1f}s] layers={layers} {i}/{len(rows)}", flush=True)
     return out

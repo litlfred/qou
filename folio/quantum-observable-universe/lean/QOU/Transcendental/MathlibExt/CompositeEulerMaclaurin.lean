@@ -38,6 +38,8 @@
 
   -- Ref: [leitner2026] QOU/MathlibExt/CorrectedTrapezoid.lean   (the one-cell rule)
   -- Ref: [leitner2026] QOU/Knot/KashaevEndpointSplit.lean       (where logSinc enters)
+
+Archimedean step: T2 abs_integral_sub_composite_le_osc (composite Euler–Maclaurin with an oscillation bound).
 -/
 import QOU.Transcendental.MathlibExt.CorrectedTrapezoid
 

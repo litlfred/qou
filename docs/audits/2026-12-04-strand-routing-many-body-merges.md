@@ -91,6 +91,26 @@ Plain statements of the added theorems, with the Mathlib definitions (`sign`, `c
    #(nontrivial cycles) + #(fixed strands), so this is the same merges as item 1, and
    `merges_word_le` states merges(word) ≤ 2L directly.
 
+## Confinement as block structure, and the computation (Lean `QOU/Nuclear/ConfinementBlockDecomposition.lean`)
+
+Owner question (2026-12-04): is the block-matrix structure the Gelfand–Tsetlin (seminormal)
+basis, and can confinement be used as subalgebra structure? Plain statements (any ring):
+
+7. `completeOrthogonalIdempotents_blockIdem`: if nucleon a carries a complete orthogonal family
+   of idempotents e_a (for H₃: p₃, p₂₁, p₁₁₁) and members of different nucleons commute, then
+   the products e₀(c₀)⋯e_{A−1}(c_{A−1}) form a complete orthogonal family.
+8. `eq_sum_blocks`, `commute_blockIdem`: an element commuting with every nucleon's family (the
+   nucleon prefix x is such an element) equals Σ_c E_c x E_c.
+9. `trace_mul_eq_sum_blocks`: for a cyclic functional τ, τ(x K) = Σ_c τ((E_c x E_c)(E_c K E_c)).
+   Only the diagonal blocks of the bond word K enter.
+
+Measured in the current code (GT basis): the nucleon prefix has at most 2·3^(A−1) nonzeros
+per column (54 at A = 4, 162 at A = 5) in blocks of size up to 2002. This is confinement seen
+in coordinates. Building it sparsely takes 1.8 s instead of 13.6 s at A = 4, and 81 s at A = 5.
+Only the first nucleon's blocks are coordinate blocks in the GT basis; the others need the
+nucleon-adapted basis change. Reading 3 uses every level m, and the nucleon blocks match the GT
+levels only at m divisible by 3. So using item 9 for reading 3 needs more than this file.
+
 ## A = 3 check: which q0-passing words route through long cycles
 
 Probe `computations/probes/strand_routing_cycle_type/` reads the 116 words that pass reading 3

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-01T21:51:12.613631+00:00",
-  "commitSha": "45739b8663e72e4796a5b35c3cc88ac1db385355",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-04T16:37:00.224398+00:00",
+  "commitSha": "bddc02d468bc504781d59b1d6302800c312b7a78",
   "assertions": [
     {
       "name": "bbn_mass5_and_mass8_tait_excess_zero_matches_unbound",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 3,
   "computation": "collision_and_network_predictions_scorecard",
   "scriptFile": "collision_and_network_predictions_scorecard.py",
-  "scriptHash": "614ac60b92f2",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "c8db4468c3d9",
+  "scriptCommitSha": "bddc02d468bc504781d59b1d6302800c312b7a78",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -58,15 +58,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -212,10 +209,10 @@
         "delta_Q_dd_AME2020_MeV": "0.763754976000000000000000000000000000000000000000000000000000",
         "delta_Q_dd_AME2020_unc_MeV": "0.000000451407797894542357893514597327958030802818306901103033500473",
         "R_3He_FCC_fm": "1.69040325303699513549595234682553274522871047600658467242372",
-        "delta_Q_dd_QOU_FCC_MeV": "0.511108060685043861158388784128158113908073477614382909359362",
-        "delta_Q_dd_FCC_rel_err": "-0.330795769918435384231933587915297439701298289656730289689972",
-        "delta_Q_dd_FCC_pull_sigma": "-559686.643636535877029782839794019081222131176382126888307994",
-        "delta_Q_dd_QOU_rpi_pair_MeV": "0.423710721658026419647706259264380358562521595295764978488636",
+        "delta_Q_dd_QOU_FCC_MeV": "1.02221612137008772231677756825631622781614695522876581871872",
+        "delta_Q_dd_FCC_rel_err": "0.338408460163129231536132824169405120597403420686539420620056",
+        "delta_Q_dd_FCC_pull_sigma": "572566.859889445847165079147828616235157010444960682704029650",
+        "delta_Q_dd_QOU_rpi_pair_MeV": "0.847421443316052839295412518528760717125043190591529956977272",
         "delta_Q_dd_topological_tanh_MeV": "0.0451659296279203476328091416119259857318392333961811279478883",
         "delta_Q_dd_mirror_sphere_MeV": "0.948167231719482305888236380197756488517204368310247167269790",
         "mirror_ratio_3He3He_tt_over_dd_pred": "2",

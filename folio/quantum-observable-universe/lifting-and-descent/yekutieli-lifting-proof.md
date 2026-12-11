@@ -1,37 +1,13 @@
-**Proof sketch.** This argument identifies the obstruction with $\kappa_n$ only after Steps 1 and 2 are granted: the [jet prolongation](#prop:jet-prolongation) provides at each level the Hopf algebra $T(A)$ with the splitting $r \circ \ell = \mathrm{id}_A$, which is not a quantum observable universe, so the stack of lifts in Step 1 is a stack of Hopf lifts over $T(A)$, and its banding by $\mathcal{B}$ in Step 2 is the hypothesis of the statement (proof in the case that the stack of Hopf lifts is a $\mathcal{B}$-banded gerbe).
+**Proof.** The proposition is an application of Yekutieli's lifting theorem for central extensions of gerbes \cite[Theorem 4.17]{yekutieli2010}. The work lies in seeing why the obstruction sits in $H^2$ and how the class decides the lift. The [jet prolongation](#prop:jet-prolongation) gives, at each level, the Hopf algebra $T(A)$ with its splitting $r \circ \ell = \mathrm{id}_A$; the statement assumes in addition that the stack $\mathfrak{G}_n$ of Hopf lifts over it is a gerbe banded by $\mathcal{B}$, with $\mathfrak{G}_{n+1} \to \mathfrak{G}_n$ a central extension, and that is exactly the input Yekutieli's theorem needs. The band $\mathcal{B} = \mathcal{O}_M^{\times}$ in the archimedean realisation is the choice made there.
 
-By \cite[Theorem 4.17]{yekutieli2010}, any central extension of gerbes
-banded by an abelian sheaf on a ringed space satisfies the lifting
-criterion: an object in the base gerbe admits a lift to the total gerbe
-if and only if its obstruction class in $H^2$ vanishes. One verifies that
-the :refterm[brane]{#brane} tower fits this setup.
+*Why the obstruction lies in $H^2$.* Fix an object $x$ of $\mathfrak{G}_n$ and consider its lifts to $\mathfrak{G}_{n+1}$. Because $\mathfrak{G}_{n+1} \to \mathfrak{G}_n$ is by hypothesis an extension of gerbes, lifts of $x$ exist locally, and any two local lifts are locally isomorphic over $x$. Because the extension is central with kernel $\mathcal{B}$, the automorphisms of a lift that induce the identity on $x$ are exactly the local sections of $\mathcal{B}$. These two facts say that the lifts of $x$ themselves form a gerbe on $M$ banded by $\mathcal{B}$. Gerbes with abelian band $\mathcal{B}$ are classified by $H^2(M, \mathcal{B})$, and a gerbe is neutral, that is, has a global object, exactly when its class vanishes \cite{yekutieli2010}. A global object of the gerbe of lifts is a global lift of $x$. So $x$ lifts if and only if the class $\kappa(x) \in H^2(M, \mathcal{B})$ vanishes. In Čech terms, choose local lifts and isomorphisms between them on overlaps; on triple overlaps the composite of these isomorphisms differs from the identity by a section of $\mathcal{B}$, this defect is a 2-cocycle, and changing the choices changes it by a coboundary. The degree is one higher than for torsors: the isomorphisms between two given lifts form a $\mathcal{B}$-torsor, classified in $H^1$, which measures the ambiguity of a lift once it exists, while $H^2$ measures whether one exists at all.
 
-**Step 1 (jet prolongation is a gerbe).** By
-[jet prolongation](#prop:jet-prolongation), the assignment
-$(\mathbf{C}, A, \tau) \mapsto (\mathbf{C}, J^1(A), \tau', q)$ sends
-level $n$ to level $n+1$, with the Hopf algebra $T(A)$ and the
-splitting $r \circ \ell = \mathrm{id}_A$ at each level. The stack of
-Hopf lifts over $T(A)$ is non-empty (constructed from $J^1(A)$), and
-two lifts differing by an automorphism of $J^1(A)$ over $A$ are
-2-isomorphic; this is the gerbe property assumed in the statement.
+The [quantum characteristic class](#def:quantum-characteristic-classes) $\kappa_n$ is defined as this obstruction for the transition from level $n$ to level $n+1$. So the extensions satisfy the [Quantum lifting condition](#def:yekutieli-lifting-condition), and the Hopf lift over $T(A)$ exists if and only if $\kappa_n = 0$.
 
-**Step 2 (banding by $\mathcal{B}$, the hypothesis of the
-statement).** The banding hypothesis says that the automorphisms of a
-Hopf lift over a fixed base are parameterised by the abelian sheaf
-$\mathcal{B}$ of
-[quantum characteristic classes](#def:quantum-characteristic-classes):
-an automorphism of $J^1(A)$ compatible with the Hopf structure over
-$T(A)$ is determined by a global section of $\mathcal{B}$. Granting
-this, the gerbe is banded by $\mathcal{B}$ in the
-sense of Yekutieli 2010 §1.3.
+*No obstruction on a closed surface with the archimedean band.* The exponential sequence $0 \to \mathbb{Z} \to \mathcal{O}_M \to \mathcal{O}_M^{\times} \to 1$ gives the exact segment
+$$
+  H^2(M, \mathcal{O}_M) \longrightarrow H^2(M, \mathcal{O}_M^{\times}) \longrightarrow H^3(M, \mathbb{Z}).
+$$
+On a closed surface $H^3(M, \mathbb{Z}) = 0$ for dimensional reasons, and $H^2(M, \mathcal{O}_M) = 0$: for smooth functions because the sheaf is fine, and for holomorphic functions because $H^2(M, \mathcal{O}_M) \cong H^{0,2}_{\bar\partial}(M)$ vanishes on a complex curve. Hence $H^2(M, \mathcal{O}_M^{\times}) = 0$, and every $\kappa_n$ vanishes. A nonzero obstruction on a surface therefore needs a band with nonzero $H^2$, such as $\mathbb{Z}$ or $\mathbb{Z}/2$, where $H^2(M; \mathbb{Z}) \cong \mathbb{Z}$ and $H^2(M; \mathbb{Z}/2) \cong \mathbb{Z}/2$.
 
-**Step 3 (obstruction matches $\kappa_n$).** Under the banding of
-Step 2, the Giraud obstruction class of the level-$(n{+}1)$ gerbe
-over the level-$n$ gerbe lives in $H^2(M; \mathcal{B})$ and coincides
-with the categorical characteristic class $\kappa_n$ of the brane
-tower at level $n$ — both arise from the same 2-cocycle classifying
-the $\mathcal{B}$-torsor structure on the set of lifts.
-
-**Conclusion.** \cite[Theorem 4.17]{yekutieli2010} applies with
-obstruction class $\kappa_n$; the lift exists iff $\kappa_n = 0$,
-which is precisely the categorical lifting condition.
+*Group-level reduction.* For a central group extension $1 \to A_n \to E_n \to G_n \to 1$ and a homomorphism $\varphi_n\colon H_n \to G_n$, the same mechanism takes place with one object. Choose a set-theoretic section $\sigma$ of $E_n \to G_n$; the failure of $g \mapsto \sigma(\varphi_n g)$ to be multiplicative is a function $c(g, h) \in A_n$, centrality makes it a 2-cocycle, and another section changes it by a coboundary. A lift exists exactly when $c$ is a coboundary, since dividing $\sigma \circ \varphi_n$ by the trivialising cochain makes it multiplicative, and conversely a lift exhibits $c$ as a coboundary. This is the argument given with the [Quantum lifting condition](#def:yekutieli-lifting-condition). If moreover $\kappa_0 \neq 0$ and non-vanishing passes from each level to the next, induction gives $\kappa_n \neq 0$ at every level; that persistence is a hypothesis, not a consequence of the lifting criterion. $\square$

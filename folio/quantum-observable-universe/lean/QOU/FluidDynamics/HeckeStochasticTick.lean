@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Data.Matrix.Basic
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Data.Fin.VecNotation
@@ -33,29 +33,32 @@ This file proves the pure algebra:
   `±(q−1)²/(2q(q²+1))`, which is non-zero for `q ≠ 1`.
 
 Nothing here selects `ν_q = ℏ_q/2`; the gaps are reported as found (anti-fit).
+
+Base ring (§7c): the braid, quadratic and determinant identities hold over any
+field `K`; only the sign statements need an ordered field. No `ℝ`.
 -/
 
 namespace QOU.FluidDynamics.HeckeStochasticTick
 
 open Matrix
 
-variable {q : ℝ}
+variable {K : Type*} [Field K] {q : K}
 
 /-- `σ₁ = q·T₁` on the one-particle sector of three sites (basis: particle at
 site 1, 2, 3; column = from, row = to). -/
-noncomputable def s1one (q : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
+noncomputable def s1one (q : K) : Matrix (Fin 3) (Fin 3) K :=
   !![0, q⁻¹, 0; q, q - q⁻¹, 0; 0, 0, q]
 
 /-- `σ₂ = q·T₂` on the one-particle sector. -/
-noncomputable def s2one (q : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
+noncomputable def s2one (q : K) : Matrix (Fin 3) (Fin 3) K :=
   !![q, 0, 0; 0, 0, q⁻¹; 0, q, q - q⁻¹]
 
 /-- `σ₁` on the two-particle sector (basis: hole at site 1, 2, 3). -/
-noncomputable def s1two (q : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
+noncomputable def s1two (q : K) : Matrix (Fin 3) (Fin 3) K :=
   !![q - q⁻¹, q, 0; q⁻¹, 0, 0; 0, 0, q]
 
 /-- `σ₂` on the two-particle sector. -/
-noncomputable def s2two (q : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
+noncomputable def s2two (q : K) : Matrix (Fin 3) (Fin 3) K :=
   !![q, 0, 0; 0, q - q⁻¹, q; 0, q⁻¹, 0]
 
 theorem sigma1_braid_one (hq : q ≠ 0) :
@@ -73,10 +76,10 @@ theorem sigma1_braid_two (hq : q ≠ 0) :
     first | (field_simp; done) | (field_simp; ring)
 
 /-- The stochastic bond block `T` (basis `10`, `01`; column = from). -/
-noncomputable def bondT (q : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+noncomputable def bondT (q : K) : Matrix (Fin 2) (Fin 2) K :=
   !![0, q⁻¹ ^ 2; 1, 1 - q⁻¹ ^ 2]
 
-theorem bondT_col_sums (q : ℝ) :
+theorem bondT_col_sums (q : K) :
     (bondT q 0 0 + bondT q 1 0 = 1) ∧ (bondT q 0 1 + bondT q 1 1 = 1) := by
   simp [bondT]
 
@@ -89,8 +92,12 @@ theorem bond_quadratic (hq : q ≠ 0) :
   all_goals first
     | (field_simp; done) | (field_simp; ring1) | (left; field_simp)
 
-theorem bond_det (q : ℝ) : (bondT q).det = -(q⁻¹ ^ 2) := by
+theorem bond_det (q : K) : (bondT q).det = -(q⁻¹ ^ 2) := by
   simp [bondT, Matrix.det_fin_two]
+
+section Ordered
+
+variable [LinearOrder K] [IsStrictOrderedRing K]
 
 theorem bond_det_neg (hq : q ≠ 0) : (bondT q).det < 0 := by
   rw [bond_det q]
@@ -102,7 +109,7 @@ theorem bond_det_neg (hq : q ≠ 0) : (bondT q).det < 0 := by
 theorem bgk_R2 (hq : q ≠ 0) :
     1 / (1 - (-(q⁻¹ ^ 2))) - 1 / 2 = (q ^ 2 - 1) / (2 * (q ^ 2 + 1)) := by
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
-  rw [show (1 : ℝ) - -(q⁻¹ ^ 2) = (q ^ 2 + 1) / q ^ 2 by field_simp; ring]
+  rw [show (1 : K) - -(q⁻¹ ^ 2) = (q ^ 2 + 1) / q ^ 2 by field_simp; ring]
   field_simp
   ring
 
@@ -127,5 +134,7 @@ theorem gap_ne_zero (hq : 0 < q) (h1 : q ≠ 1) :
   have hn : (q - 1) ^ 2 ≠ 0 := pow_ne_zero 2 (sub_ne_zero.mpr h1)
   have hd : 2 * q * (q ^ 2 + 1) ≠ 0 := by positivity
   exact div_ne_zero hn hd
+
+end Ordered
 
 end QOU.FluidDynamics.HeckeStochasticTick

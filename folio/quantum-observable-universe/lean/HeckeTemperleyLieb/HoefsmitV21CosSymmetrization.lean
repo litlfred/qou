@@ -141,7 +141,7 @@ def cosKernel {R : Type*} [Field R] (u : R) : R := u / (u ^ 2 + 1)
 def markovZ_D {R : Type*} [Field R] (q : R) : R := q ^ 2 * cosKernel q
 
 /-- Quantum-integer Hecke differential `h = q - q⁻¹`. -/
-def heckeH {R : Type*} [Field R] (q : R) : R := QOU.Core.QStep.stepTwo q q⁻¹
+def heckeH {R : Type*} [Field R] (q : R) : R := QStep.stepTwo q q⁻¹
 
 /-- Algebraic cosine `(ζ + ζ⁻¹) / 2` associated with a phase unit `ζ : R`. -/
 def algCosPhase {R : Type*} [Field R] (ζ : R) : R := (ζ + ζ⁻¹) / 2

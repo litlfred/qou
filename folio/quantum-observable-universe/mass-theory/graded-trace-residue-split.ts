@@ -9,6 +9,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: ["prop:schur-weyl-mass-decomposition"],
+  proofs: ["prf:graded-trace-residue-split"],
   tags: [
     "filtration",
     "graded-trace",

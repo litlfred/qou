@@ -96,6 +96,10 @@ matrix trace, one per column. -/
 theorem trace_lmul_matrix (M : Matrix ι ι K) :
     LinearMap.trace K (Matrix ι ι K) (Algebra.lmul K (Matrix ι ι K) M)
       = (Fintype.card ι : K) * M.trace := by
+  -- Explicit-basis instances, so that instance search does not reach `Module.Free.of_divisionRing`
+  -- (Zorn) for `ι → K` (bean `qou-wb99`).
+  letI : Module.Free K (ι → K) := Module.Free.of_basis (Pi.basisFun K ι)
+  letI : Module.Finite K (ι → K) := Module.Finite.of_basis (Pi.basisFun K ι)
   have hblock := colEquiv_lmul M
   have hpi := trace_piDiag (K := K) (ι := ι) (M := fun _ : ι => (ι → K))
     (fun _ => M.mulVecLin)
@@ -147,6 +151,9 @@ theorem regTraceGram_stdBasis_eq (K : Type*) [Field K] (ι : Type*) [Fintype ι]
     BilinForm.toMatrix (Matrix.stdBasis K ι ι) (regTraceBilin K (Matrix ι ι K))
       = (((Fintype.card ι : K) • (1 : Matrix (ι × ι) (ι × ι) K)).submatrix
           ⇑(Equiv.prodComm ι ι) _root_.id) := by
+  -- `K` over itself, without reaching `Module.instFiniteDimensionalOfIsReflexive` (Zorn).
+  letI : Module.Free K K := Module.Free.self K
+  letI : FiniteDimensional K K := Module.Finite.self K
   ext p q
   obtain ⟨i, j⟩ := p
   obtain ⟨k, l⟩ := q

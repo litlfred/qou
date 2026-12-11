@@ -81,7 +81,9 @@ DEBT = {
         r"|\bComplex\.arg\b|(?<=[\w)])\.arg\b|\barg_\w+|\bComplex\.abs\b"
         r"|\bLobachevsky\b|\bNormedSpace\.exp\b|\briemannZeta\b|\bpolylog\b|\bcLiTwo\b|\bGamma\b"
         r"|\bReal\.(exp|log|sin|cos|sinh|cosh|tan|pi)_\w+|\bexp_\w+|\blog_\w+|\bsin_\w+|\bcos_\w+"
-        r"|\bpi_(pos|ne_zero|nonneg|gt_\w+|lt_\w+|div_\w+|le_\w+)\b",
+        r"|\bpi_(pos|ne_zero|nonneg|gt_\w+|lt_\w+|div_\w+|le_\w+)\b"
+        r"|\b(?:Real\.|Complex\.|NNReal\.)?(?:rpow|cpow)_\w+"
+        r"|\^\s*\(\(?[^()\n]*:\s*[ℝℂ]\)",
     "limit": r"\bTendsto\b|\bnhds\b|\batTop\b|\blimUnder\b|\bCauchySeq\b|\bHasSum\b|\btsum\b|∑'|∏'"
         r"|\bSummable\b|\bMultipliable\b|\bHasProd\b|\bsummable_\w+|\btendsto_\w+|\bhasSum_\w+|\bFilter\.\w+",
     "calculus": r"\bderiv\b|\bHasDerivAt\b|\bHasDerivWithinAt\b|\bDifferentiable\w*|\bintervalIntegral\b|∫"
@@ -94,8 +96,11 @@ DEBT = {
         r"|‖[^‖\n]{1,40}‖\s*<\s*1\b",
 }
 RX = {k: re.compile(v) for k, v in DEBT.items()}
-OPEN_REAL = re.compile(r"^\s*open\b[^\n]*\bReal\b", re.M)
+OPEN_REAL = re.compile(r"^\s*open\b[^\n]*\b(?:Real|Complex)\b", re.M)
 BARE_PI = re.compile(r"(?<![\w.])π(?![\w])")
+# Under `open Real` / `open Complex` the functions are written bare: `sin θ`, `cos (π / m)`,
+# `exp x`. Counted only in a module that opens the namespace.
+BARE_TRIG = re.compile(r"(?<![\w.'])(?:sin|cos|tan|exp|log|arctan|arcsin|arccos|sinh|cosh|tanh|sqrt)(?![\w'₀-₉])")
 CARRIER = re.compile(r"ℝ|ℂ|\bReal\b|\bComplex\b")
 DECL = re.compile(
     r"^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|nonrec|partial|unsafe)\s+)*"
@@ -133,9 +138,12 @@ def strip_comments(src: str) -> str:
 
 def debts(text: str, open_real: bool) -> list[str]:
     cls = {k for k, rx in RX.items() if rx.search(text)}
-    if open_real and BARE_PI.search(text):
+    if open_real and (BARE_PI.search(text) or BARE_TRIG.search(text)):
         cls.add("transcendental")
     return sorted(cls)
+
+
+LET_BINDER = re.compile(r"\b(?:let|letI|haveI)\s+[^;:=]*(?::[^;=]*)?$")
 
 
 def split_statement(body: str) -> tuple[str, str]:
@@ -145,6 +153,8 @@ def split_statement(body: str) -> tuple[str, str]:
         if ch in "([{⟨": depth += 1
         elif ch in ")]}⟩": depth = max(depth - 1, 0)
         elif depth == 0 and body.startswith(":=", i):
+            if LET_BINDER.search(body[:i].rsplit("\n", 1)[-1]):
+                continue  # `letI t := …` inside the statement, not the proof's `:=`
             return body[:i], body[i + 2:]
         elif depth == 0 and body.startswith("\n  |", i):
             return body[:i], body[i:]
@@ -205,7 +215,42 @@ def uses_definition(text: str, defrx: re.Pattern, bound: set[str]) -> bool:
     return False
 
 
-def scan_module(p: Path, defrx: re.Pattern | None = None) -> dict:
+def analytic_short_defs(defrx: re.Pattern | None) -> dict[str, set[str]]:
+    """{module: 2-3 character all-lowercase analytic definitions it makes} (`sk`, `mu`, `phi`).
+    `_nameable` leaves these out because they look like bound variables; they count only in the
+    defining module and its direct importers, and only where the statement does not bind them."""
+    short: dict[str, set[str]] = {}
+    for p in sorted(TRANS.rglob("*.lean")):
+        rel = p.relative_to(LEAN).as_posix()
+        for d in scan_module(p, defrx)["decls"]:
+            n = d["name"].split(".")[-1]
+            if d["side"] == "def-analytic" and 2 <= len(n) < 4 and not _nameable(n):
+                short.setdefault(rel, set()).add(n)
+    return short
+
+
+IMPORT_T = re.compile(r"^import\s+(QOU\.Transcendental\.[\w.']+)", re.M)
+
+
+def short_rx(rel: str, raw: str, short: dict[str, set[str]]) -> re.Pattern | None:
+    names = set(short.get(rel, ()))
+    for m in IMPORT_T.findall(raw):
+        names |= short.get(m.replace(".", "/") + ".lean", set())
+    if not names:
+        return None
+    return re.compile(r"(?<![\w.'])(?:\w+\.)*(" + "|".join(map(re.escape, sorted(names, key=len, reverse=True)))
+                      + r")(?![\w'₀-₉])")
+
+
+def bound_in(stmt: str, name: str) -> bool:
+    """`name` is a binder of the statement (a hypothesis or variable), not the definition."""
+    n = re.escape(name) + r"(?![\w'₀-₉])"
+    ids = r"(?:[\w'₀-₉]+\s+)*"
+    return bool(re.search(r"[(\[{⦃]\s*" + ids + n + r"(?:\s+[\w'₀-₉]+)*\s*:", stmt)
+                or re.search(r"(?:∀|∃|fun|λ)\s*" + ids + n, stmt))
+
+
+def scan_module(p: Path, defrx: re.Pattern | None = None, shortrx: re.Pattern | None = None) -> dict:
     raw = p.read_text(encoding="utf-8", errors="replace")
     marks = [dict(primitive=m.group(1), decl=m.group(2)) for m in MARKER.finditer(raw)]
     code = strip_comments(raw)
@@ -226,6 +271,8 @@ def scan_module(p: Path, defrx: re.Pattern | None = None) -> dict:
             sd = ["via-definition"]
         if defrx is not None and kind not in ("theorem", "lemma") and not pd and uses_definition(proof, defrx, bound):
             pd = ["via-definition"]
+        if shortrx is not None and not sd and any(not bound_in(stmt, m.group(1)) for m in shortrx.finditer(stmt)):
+            sd = ["via-definition"]
         line = code.count("\n", 0, s) + 1
         if kind in ("theorem", "lemma"):
             side = "archimedean" if sd else ("analytic-proof" if pd else "algebraic")
@@ -256,10 +303,11 @@ def tally(mod: dict) -> dict:
 
 def scan_all() -> dict:
     defrx = _defrx(analytic_def_names())
+    short = analytic_short_defs(defrx)
     out = {}
     for p in sorted(TRANS.rglob("*.lean")):
         rel = p.relative_to(LEAN).as_posix()
-        out[rel] = scan_module(p, defrx)
+        out[rel] = scan_module(p, defrx, short_rx(rel, p.read_text(encoding="utf-8", errors="replace"), short))
     return out
 
 

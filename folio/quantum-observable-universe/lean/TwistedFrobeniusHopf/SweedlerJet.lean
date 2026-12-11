@@ -49,21 +49,21 @@ inductive SweedlerRel : FreeAlgebra k SweedlerGen → FreeAlgebra k SweedlerGen 
 /-- Sweedler's algebra `H₄ = k⟨g, x⟩ / (g² - 1, x², x g + g x)`. -/
 def Sweedler : Type _ := RingQuot (SweedlerRel k)
 
-noncomputable instance : Ring (Sweedler k) := RingQuot.instRing _
-noncomputable instance : Algebra k (Sweedler k) := RingQuot.instAlgebra _
+instance : Ring (Sweedler k) := RingQuot.instRing _
+instance : Algebra k (Sweedler k) := RingQuot.instAlgebra _
 
 namespace Sweedler
 
 /-- The quotient map from the free algebra. -/
-noncomputable def mk : FreeAlgebra k SweedlerGen →ₐ[k] Sweedler k := RingQuot.mkAlgHom k _
+def mk : FreeAlgebra k SweedlerGen →ₐ[k] Sweedler k := RingQuot.mkAlgHom k _
 
 theorem mk_surjective : Function.Surjective (mk k) := RingQuot.mkAlgHom_surjective k _
 
 /-- The group-like generator. -/
-noncomputable def G : Sweedler k := mk k (FreeAlgebra.ι k .g)
+def G : Sweedler k := mk k (FreeAlgebra.ι k .g)
 
 /-- The skew-primitive generator. -/
-noncomputable def X : Sweedler k := mk k (FreeAlgebra.ι k .x)
+def X : Sweedler k := mk k (FreeAlgebra.ι k .x)
 
 theorem G_mul_G : G k * G k = 1 := by
   rw [G, ← map_mul, ← map_one (mk k)]
@@ -91,7 +91,7 @@ theorem algHom_ext {B : Type*} [Semiring B] [Algebra k B] {f f' : Sweedler k →
 
 /-- The universal property: elements `a, b` of a `k`-algebra with `a² = 1`, `b² = 0`,
 `b a = -(a b)` define an algebra map `H₄ → B`. -/
-noncomputable def lift {B : Type*} [Ring B] [Algebra k B] (a b : B)
+def lift {B : Type*} [Ring B] [Algebra k B] (a b : B)
     (h1 : a * a = 1) (h2 : b * b = 0) (h3 : b * a = -(a * b)) : Sweedler k →ₐ[k] B :=
   RingQuot.liftAlgHom k (s := SweedlerRel k) ⟨FreeAlgebra.lift k (fun s => match s with | .g => a | .x => b),
     fun _ _ h => by
@@ -131,12 +131,12 @@ theorem comul_anti (k : Type*) [CommRing k] :
   abel
 
 /-- The comultiplication `Δ G = G ⊗ G`, `Δ X = X ⊗ 1 + G ⊗ X`. -/
-noncomputable def comul : Sweedler k →ₐ[k] Sweedler k ⊗[k] Sweedler k :=
+def comul : Sweedler k →ₐ[k] Sweedler k ⊗[k] Sweedler k :=
   lift (B := Sweedler k ⊗[k] Sweedler k) (G k ⊗ₜ[k] G k) (X k ⊗ₜ[k] 1 + G k ⊗ₜ[k] X k)
     (comulG_sq k) (comulX_sq k) (comul_anti k)
 
 /-- The counit `ε G = 1`, `ε X = 0`. -/
-noncomputable def counit : Sweedler k →ₐ[k] k :=
+def counit : Sweedler k →ₐ[k] k :=
   lift (1 : k) 0 (by simp) (by simp) (by simp)
 
 @[simp] theorem comul_G : comul (G k) = G k ⊗ₜ[k] G k := by simp [comul]
@@ -146,7 +146,7 @@ noncomputable def counit : Sweedler k →ₐ[k] k :=
 
 /-- **Sweedler's algebra is a bialgebra.** Coassociativity and both counit laws are
 checked on the generators; `algHom_ext` extends them. -/
-noncomputable instance instBialgebra : Bialgebra k (Sweedler k) :=
+instance instBialgebra : Bialgebra k (Sweedler k) :=
   Bialgebra.ofAlgHom comul counit
     (algHom_ext (by simp) (by simp [tmul_add, add_tmul, add_assoc, Algebra.TensorProduct.one_def]))
     (algHom_ext (by simp) (by simp))
@@ -219,7 +219,7 @@ variable (k)
 
 /-- The antipode as an algebra map to the opposite algebra:
 `S G = G`, `S X = -(G X)`. -/
-noncomputable def antipodeOp : Sweedler k →ₐ[k] (Sweedler k)ᵐᵒᵖ :=
+def antipodeOp : Sweedler k →ₐ[k] (Sweedler k)ᵐᵒᵖ :=
   lift (B := (Sweedler k)ᵐᵒᵖ) (MulOpposite.op (G k)) (MulOpposite.op (-(G k * X k)))
     (by rw [← MulOpposite.op_mul, G_mul_G, MulOpposite.op_one])
     (by rw [← MulOpposite.op_mul, neg_mul_neg, mul_assoc, X_mul_GX, mul_zero,
@@ -228,7 +228,7 @@ noncomputable def antipodeOp : Sweedler k →ₐ[k] (Sweedler k)ᵐᵒᵖ :=
           G_mul_GX, neg_mul, GX_mul_G, neg_neg])
 
 /-- The antipode `S : H₄ → H₄`, a `k`-linear anti-algebra map. -/
-noncomputable def antipode : Sweedler k →ₗ[k] Sweedler k :=
+def antipode : Sweedler k →ₗ[k] Sweedler k :=
   (MulOpposite.opLinearEquiv k).symm.toLinearMap ∘ₗ (antipodeOp k).toLinearMap
 
 theorem antipode_mul (a b : Sweedler k) : antipode k (a * b) = antipode k b * antipode k a := by
@@ -243,7 +243,7 @@ theorem antipode_mul (a b : Sweedler k) : antipode k (a * b) = antipode k b * an
 
 /-- **Sweedler's algebra is a Hopf algebra.** The antipode axioms are linear, so they are
 checked on the spanning set `{1, G, X, G X}` (`span_basisSet`). -/
-noncomputable instance instHopfAlgebra : HopfAlgebra k (Sweedler k) where
+instance instHopfAlgebra : HopfAlgebra k (Sweedler k) where
   antipode := antipode k
   mul_antipode_rTensor_comul := by
     refine LinearMap.ext_on (span_basisSet k) ?_
@@ -281,7 +281,7 @@ variable {A M : Type*} [Ring A] [Algebra k A] [AddCommGroup M] [Module k M] [Mod
   [Module Aᵐᵒᵖ M] [SMulCommClass A Aᵐᵒᵖ M] [IsScalarTower k A M] [IsScalarTower k Aᵐᵒᵖ M]
 
 /-- The map `H₄ → A ⋉ M`, `G ↦ inl g`, `X ↦ inr m`. -/
-noncomputable def toJet (g : A) (m : M) (hg : g * g = 1)
+def toJet (g : A) (m : M) (hg : g * g = 1)
     (hm : MulOpposite.op g • m = -(g • m)) : Sweedler k →ₐ[k] TrivSqZeroExt A M :=
   lift (TrivSqZeroExt.inl g) (TrivSqZeroExt.inr m)
     (by rw [← TrivSqZeroExt.inl_mul, hg, TrivSqZeroExt.inl_one])

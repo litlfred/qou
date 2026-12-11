@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of Fibre functors as an affine atlas with $G$-torsor transitions",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-fibre-functor-atlas"
+    "papers/quantum-observable-universe/blocks/prop-fibre-functor-atlas",
+    "papers/quantum-observable-universe/blocks/prop-reeb-u1-chart-swap"
   ],
   "text": "fibre-functor-atlas-proof.md",
   "provenance": "authored"

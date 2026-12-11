@@ -1,0 +1,54 @@
+unserer Fundamentalaufgaben. 97
+
+beachten) Z eine rationale Funetion zweiten Grades von Z,, dieses
+wieder eine rationale Funetion dritten Grades von Z,, Z, seinerseits
+eine rationale Function zweiten Grades von Z,, und Z, selbst, wie
+schon in (7) angegeben ist, eine rationale Function zweiten Grades
+von z. Ein Blick auf unsere früheren Formeln genügt, um diese ratio-
+nalen Functionen wirklich zu bilden. Wir finden der Reihe nach:
+
+_ RZ
+® w-m 02
+1+Y—3
+0) («= 14728),
+ZU: 5
+(10) Az,
+
+und endlich, wie selbstverständlich:
+
+a) (& ) 2.
+
+Ra
+
+‚Eben diese Formeln, in denen wir jetzt Z,, Zg, 7, und z der Reihe nach
+als Unbekannte betrachten, sind die gesuchten Hülfsgleichungen. Man
+wolle insbesondere beachten, dass die eubische Hülfsgleichung (9), wie
+wir es in Aussicht genommen hatten, zu ihrer Auflösung nur einer
+Cubikwurzel bedarf *).
+
+Die Tetraedergleichung ist mit diesen Formeln ohne Weiteres mit-
+erledigt. In der That brauchen wir, um sie zu behandeln, die Reihen-
+folge der Hülfsgleichungen nur mit (9) beginnen zu lassen. Aber auch
+die allgemeine Diedergleichung:
+
+2) _z
+(12) an Z
+macht keine Schwierigkeiten mehr; wir brauchen nur, um sie auf eine
+binomische Gleichung zu redueiren, genau so, wie wir es gerade bei
+der Vierergruppe thaten,
+(13) (= 1
+als neue Unbekannte einzuführen. Wir haben dann für Z, die quadra-
+tische Gleichung:
+(14) _ AU _
+
+12,
+
+und berechnen hernach a aus der binomischen Gleichung (14).
+2
+
+*) Wenn in (9), von den anderen Hülfsgleichungen abweichend, die Irratio-
+nalität & auftritt, so ist dies das Aequivalent dafür, dass man, um eine eyclische
+Gleichung 3, Grades auf die binomische Form zu redueiren, wie wir schon soeben
+bemerkten, in der That immer das « zu Hülfe nehmen muss.
+
+Klein, Gleichungen 5. Grades. 7

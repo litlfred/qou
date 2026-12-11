@@ -34,37 +34,19 @@ this by `1/(1 - ℏ_q²)`, `ℏ_q = 1 - t`. This file asks what that product cou
 * The order-zero reading (indicator `k ≥ 2`) and the tower reading (`1 − 2⁻ᵏ`, which
   is nonzero already at `k = 1`) are different weight functions. The tower total is
   therefore not "order zero plus positive jet corrections" word by word.
+
+The algebra (`towerFactor_eq_q_sq_chi`, `towerE0_ratio_closed` and `levelOne_coeff_neg`) is in `QOU.Core.E0TowerWordWeights`, over any commutative ring.
+
+Archimedean step: T2 towerE0_ratio_eq_tsum
 -/
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
+import QOU.Core.E0TowerWordWeights
 
 namespace QOU.QBeta.E0TowerWords
-
-section Generic
-
-variable {R : Type*} [Field R]
-
-/-- `1/(1 - ℏ_q²) = q²/(2q - 1)`: the tower factor is `q²·χ_q`. -/
-theorem towerFactor_eq_q_sq_chi (q : R) (hq0 : q ≠ 0) (h2q : 2 * q - 1 ≠ 0) :
-    (1 - (1 - 1 / q) ^ 2)⁻¹ = q ^ 2 * (1 / (2 * q - 1)) := by
-  have h : 1 - (1 - 1 / q) ^ 2 = (2 * q - 1) / q ^ 2 := by
-    field_simp
-    ring
-  rw [h]
-  field_simp
-
-/-- `E₀^tower/m_e = q·c_q·χ_q`, i.e. `1/(q(q-1)) · q²/(2q-1) = q/((q-1)(2q-1))`. -/
-theorem towerE0_ratio_closed (q : R) (hq0 : q ≠ 0) (hq1 : q - 1 ≠ 0)
-    (h2q : 2 * q - 1 ≠ 0) :
-    1 / (q * (q - 1)) * (1 - (1 - 1 / q) ^ 2)⁻¹
-      = q * (1 / (q - 1)) * (1 / (2 * q - 1)) := by
-  rw [towerFactor_eq_q_sq_chi q hq0 h2q]
-  field_simp
-
-end Generic
 
 section Archimedean
 
@@ -96,15 +78,6 @@ theorem towerE0_ratio_eq_tsum {q : ℝ} (hq : 1 < q) :
   have h2q' : -1 + q * 2 ≠ 0 := by linarith
   field_simp
   ring_nf
-  field_simp
-  ring
-
-/-- **The `n = 1` jet level is not a positive count.** Its generating function is
-`t²(1 - t) = t² - t³`: the coefficient of `t³` is `-1`. Stated as the polynomial
-identity that exhibits the sign. -/
-theorem levelOne_coeff_neg (t : ℝ) (ht : t ≠ 1) :
-    t ^ 2 * (1 - t) ^ 2 / (1 - t) = t ^ 2 + (-1) * t ^ 3 := by
-  have h : (1 - t) ≠ 0 := sub_ne_zero.mpr (Ne.symm ht)
   field_simp
   ring
 

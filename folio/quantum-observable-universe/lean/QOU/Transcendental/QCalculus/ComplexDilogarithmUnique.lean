@@ -49,6 +49,8 @@ So `cLiTwoExt` is not merely *an* analytic function extending the series — it 
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms. `qou-clx8` is explicit
 that closing it does not move the sum rule; Route 5 is a restatement, and even
 the whole chain leaves an unevaluated real integral.
+
+Archimedean step: T1 `eqOn_cLiTwoExt_of_eqOn_ball` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace QOU.MathlibExt

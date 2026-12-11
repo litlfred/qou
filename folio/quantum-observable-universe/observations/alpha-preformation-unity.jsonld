@@ -12,11 +12,13 @@
   ],
   "label": "conj:alpha-preformation-unity",
   "kind": "conjecture",
-  "title": "Full α preformation in ⁸Be",
+  "title": "The α-cluster formation probability is one",
   "tags": [
-    "nuclear-decay"
+    "alpha-decay",
+    "preformation",
+    "wkb"
   ],
-  "leanRef": "qou:QOU.Observations.ConditionalRowConjectures.AlphaPreformationUnity",
+  "leanRef": "qou:QOU.Nuclear.NuclearBindingConjectures.AlphaPreformationUnity",
   "text": "alpha-preformation-unity.md",
   "provenance": "authored"
 }

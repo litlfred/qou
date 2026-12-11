@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "wocjan-yard2006",
+  "type": "article-journal",
+  "title": "The Jones polynomial: quantum algorithms and applications in quantum complexity theory",
+  "author": [
+    {
+      "family": "Wocjan",
+      "given": "Pawel"
+    },
+    {
+      "family": "Yard",
+      "given": "Jon"
+    }
+  ],
+  "container-title": "Quantum Information and Computation",
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/quant-ph/0603069",
+  "note": "Jones polynomial at q=e^{2 pi i/l}; Markov trace weights follow from the root of unity. Cited in the q-deformation audit (PR 12147). Light ingest (owner 2026-12-04): bib entry only, no full text in qou. ACCESS: arXiv preprint, open to read; arxiv.org not reachable from the agent container, so journal venue and full author list are UNVERIFIED; read from the user's upload 2026-12-05."
+}

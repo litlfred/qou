@@ -1399,7 +1399,26 @@
         "reviewed_at": "2026-08-24T20:30:39.935Z",
         "reviewed_sha": "b52feb627d05fdc83ab9f20d89f11290b1717376"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b2c8575decdb",
+          "ts": "997fb6fd91c9",
+          "lean": "9de10e0e7b41",
+          "lean_statement": "b8c186ff72f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-drain-molecular-binding-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:42:51.682Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "Lean fiveTwo_dt_spectrum_split: for symmetric g, g(dt+,dt-)=g(swap) and dt+-dt- != 0, and no decoder h with h(g p)=p; matches statement and Steps 1-4. Matrices identical to the proof's. Minor: readings_all_distinct checks 4 of the 6 pairwise inequalities of Step 5 (Step 5 is not part of the bundled statement). Axioms: propext only."
+      }
     ]
   },
-  "updated_at": "2026-08-24T20:30:39.935Z"
+  "updated_at": "2026-12-07T23:42:51.682Z"
 }

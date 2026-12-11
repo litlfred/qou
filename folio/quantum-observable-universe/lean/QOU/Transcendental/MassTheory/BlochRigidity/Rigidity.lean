@@ -1,6 +1,4 @@
-import QOU.Transcendental.MassTheory.BlochRigidity.Holomorphic
-import QOU.Transcendental.MassTheory.BlochRigidity.Regularity
-import QOU.Transcendental.MassTheory.BlochSuslinComplex
+import QOU.Transcendental.MassTheory.BlochRigidity.Rigidity.EqZeroOfKEqZero
 
 /-!
 # Rigidity of the five-term relation
@@ -11,59 +9,19 @@ five-term relation is a real multiple of any one such function that is not ident
 The proof is a dimension count. To each solution `φ` the identity of `gamma_normSq_eq_mul_im`
 attaches a real number `k(φ)`, linear in `φ`. A solution with `k = 0` has `γ ≡ 0`, hence vanishes
 (`eq_zero_of_gamma_eq_zero`). So the solution space injects into `ℝ` by `k`.
--/
 
+The earlier steps of this file are a chain of modules under `Rigidity/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 eq_mul_of_fiveTerm
+-/
 open Complex
+open QOU.Core.BlochRigidityAlgebra (mem_compl_zero_one)
 
 namespace QOU.Archimedean.BlochRigidity
+open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 
 variable {φ D : ℂ → ℝ}
-
-/-- `ω` is linear in the function, at a point where both are differentiable. -/
-theorem omega_sub_mul {w : ℂ} (c : ℝ) (hφ : DifferentiableAt ℝ φ w)
-    (hD : DifferentiableAt ℝ D w) :
-    omega (fun v => φ v - c * D v) w = omega φ w - c * omega D w := by
-  have h : fderiv ℝ (fun v => φ v - c * D v) w = fderiv ℝ φ w - c • fderiv ℝ D w := by
-    rw [fderiv_fun_sub hφ (hD.const_mul c), fderiv_const_mul hD c]
-  simp only [omega, h, ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply,
-    smul_eq_mul]
-  push_cast
-  ring
-
-/-- `γ` is linear in the function, on `{0,1}ᶜ`, for smooth functions. -/
-theorem gamma_sub_mul (c : ℝ) (hφ : ContDiffOn ℝ (⊤ : ℕ∞) φ {0, 1}ᶜ)
-    (hD : ContDiffOn ℝ (⊤ : ℕ∞) D {0, 1}ᶜ) {z : ℂ} (h0 : z ≠ 0) (h1 : z ≠ 1) :
-    gamma (fun v => φ v - c * D v) z = gamma φ z - c * gamma D z := by
-  have hev : omega (fun v => φ v - c * D v) =ᶠ[nhds z]
-      fun v => omega φ v - (c : ℂ) * omega D v := by
-    filter_upwards [isOpen_U.mem_nhds (mem_U'.2 ⟨h0, h1⟩)] with v hv
-    obtain ⟨v0, v1⟩ := mem_U'.1 hv
-    exact omega_sub_mul c (differentiableAt_of_U hφ v0 v1) (differentiableAt_of_U hD v0 v1)
-  have hfd : fderiv ℝ (omega (fun v => φ v - c * D v)) z
-      = fderiv ℝ (omega φ) z - (c : ℂ) • fderiv ℝ (omega D) z := by
-    rw [hev.fderiv_eq, fderiv_fun_sub (differentiableAt_omega hφ h0 h1)
-      ((differentiableAt_omega hD h0 h1).const_mul _),
-      fderiv_const_mul (differentiableAt_omega hD h0 h1)]
-  simp only [gamma, hfd, ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply,
-    smul_eq_mul]
-  ring
-
-/-- A solution with vanishing constant `k` vanishes. -/
-theorem eq_zero_of_k_eq_zero (hφ : ContDiffOn ℝ (⊤ : ℕ∞) φ {0, 1}ᶜ) (hs : BlochSymmetric φ)
-    (h5 : SuslinFiveTerm φ)
-    (hk : ∀ z : ℂ, z ≠ 0 → z ≠ 1 → (gamma φ z).re * normSq z * normSq (1 - z) = 0) :
-    ∀ z : ℂ, z ≠ 0 → z ≠ 1 → φ z = 0 := by
-  refine eq_zero_of_gamma_eq_zero hφ h5 hs.inv
-    (fun z h0 h1 => one_sub_odd hs.inv hs.conj h5 h0 h1) ?_
-  intro z h0 h1
-  have hN : normSq z * normSq (1 - z) ≠ 0 :=
-    mul_ne_zero (normSq_eq_zero.not.2 h0) (normSq_eq_zero.not.2 (sub_ne_zero.2 (Ne.symm h1)))
-  have hre : (gamma φ z).re = 0 := by
-    have := hk z h0 h1
-    rw [mul_assoc] at this
-    exact (mul_eq_zero.1 this).resolve_right hN
-  exact Complex.ext hre (gamma_im hφ h0 h1)
-
 /-- **Rigidity.** Every continuous, Bloch-symmetric solution of the five-term relation on
 `ℂ ∖ {0,1}` is a real multiple of a fixed solution `D` that is not identically zero there. -/
 theorem eq_mul_of_fiveTerm (hDc : ContinuousOn D {0, 1}ᶜ) (hDs : BlochSymmetric D)

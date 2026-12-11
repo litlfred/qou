@@ -1,0 +1,17 @@
+validation n=12 OK (7 two-row shapes)
+sign=+1 E-last  t0: share=0.6126880371
+sign=+1 E-last  t1: share=0.6085335406
+sign=+1 E-last  t2: share=0.6122163152
+sign=+1 E-first t0: share=0.6126880371
+sign=+1 E-first t1: share=0.6063817056
+sign=+1 E-first t2: share=0.6119719853
+sign=-1 E-last  t0: share=0.4036277384
+sign=-1 E-last  t1: share=0.3940550219
+sign=-1 E-last  t2: share=0.4051255143
+sign=-1 E-first t0: share=0.4036277384
+sign=-1 E-first t1: share=0.3890968024
+sign=-1 E-first t2: share=0.4059012922
+ratio t2/t1 sign=+1 E-last: 1.006051884
+ratio t2/t1 sign=+1 E-first: 1.009219077
+ratio t2/t1 sign=-1 E-last: 1.028093773
+ratio t2/t1 sign=-1 E-first: 1.043188455

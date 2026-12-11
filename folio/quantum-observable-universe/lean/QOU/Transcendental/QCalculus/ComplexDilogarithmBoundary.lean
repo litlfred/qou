@@ -1,5 +1,4 @@
-import QOU.Transcendental.QCalculus.ComplexDilogarithmDeriv
-import QOU.Transcendental.MathlibExt.AlternatingZetaTwo
+import QOU.Transcendental.QCalculus.ComplexDilogarithmBoundary.ContinuousOnCLiTwoClosedBall
 
 /-!
 # Boundary values: `cLiTwoExt = cLiTwo` on the **closed** disc
@@ -40,30 +39,16 @@ sharper obstacle, and it stays open.
 
 **The 5₂ sum rule is PROVED**: `QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule`
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
+
+The earlier steps of this file are a chain of modules under `ComplexDilogarithmBoundary/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 cLiTwoExt_eq_cLiTwo_of_norm_le_one
 -/
 
 namespace QOU.MathlibExt
 
 open Complex Metric Filter Topology
-
-/-- **`cLiTwo` is continuous on the closed unit disc.** Weierstrass M-test with
-`1/(k+1)²`; this is the only place the boundary is touched. -/
-theorem continuousOn_cLiTwo_closedBall :
-    ContinuousOn cLiTwo (closedBall (0 : ℂ) 1) := by
-  refine continuousOn_tsum (u := fun k : ℕ => (1 : ℝ) / ((k : ℝ) + 1) ^ 2)
-    (fun k => ?_) Real.summable_one_div_succ_sq (fun k z hz => ?_)
-  · exact (continuous_pow (k + 1)).continuousOn.div_const _
-  · have hz1 : ‖z‖ ≤ 1 := by simpa using hz
-    have hnum : ‖z ^ (k + 1)‖ ≤ 1 := by
-      rw [norm_pow]
-      exact pow_le_one₀ (norm_nonneg _) hz1
-    have hden : ‖((k : ℂ) + 1) ^ 2‖ = ((k : ℝ) + 1) ^ 2 := by
-      rw [norm_pow]
-      congr 1
-      simpa using Complex.norm_natCast (k + 1)
-    rw [norm_div, hden]
-    have hD : (0 : ℝ) < ((k : ℝ) + 1) ^ 2 := by positivity
-    exact (div_le_div_iff_of_pos_right hD).mpr hnum
 
 /-- **Agreement extends to the closed disc, off the cut.**
 

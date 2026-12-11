@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-quark-top-row-from-weight-symmetry",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:quark-top-row-from-weight-symmetry",
+  "kind": "proposition",
+  "title": "The generation-3 up-type strand from the weight symmetry of the fibre",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quark-word-mass-determinant",
+    "papers/quantum-observable-universe/blocks/def-up-quark",
+    "papers/quantum-observable-universe/blocks/def-down-quark",
+    "papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary"
+  ],
+  "tags": [
+    "standard-model",
+    "quarks",
+    "strong-cp",
+    "generations"
+  ],
+  "leanRef": "qou:QOU.StandardModel.QuarkWords.up_mem_of_down_mem",
+  "text": "quark-top-row-from-weight-symmetry.md",
+  "provenance": "authored"
+}

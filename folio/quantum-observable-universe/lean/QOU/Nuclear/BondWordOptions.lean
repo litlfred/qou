@@ -38,7 +38,8 @@ All algebraic, permutation-combinatorial, and ordered-field sign/window results 
 
 namespace QOU.Nuclear.BondWordOptions
 
-open Equiv Equiv.Perm QOU.MassTheory
+open Equiv Equiv.Perm _root_.OrbitCount
+open _root_.OrbitCount
 
 set_option maxRecDepth 20000
 

@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/prop-schur-weyl-eightfold"
   ],
+  "cites": [
+    "references/greenberg1964"
+  ],
   "tags": [
     "eightfold",
     "flavour",
@@ -25,7 +28,7 @@
   ],
   "defines": [
     "flavoured-quantum-observable-universe",
-    "flavour-fundamental"
+    "colour-fundamental"
   ],
   "leanRef": "qou:QOU.FlavouredQuantumObservableUniverse",
   "text": "flavoured-quantum-observable-universe.md",

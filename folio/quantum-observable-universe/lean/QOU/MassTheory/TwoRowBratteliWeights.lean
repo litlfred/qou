@@ -37,8 +37,10 @@ So `y_(a,b)` is a **theorem about the Markov trace**, not a postulate.  The Brat
 
 ## Base ring
 
-Generic field `K`; genericity hypotheses on `q` only (`q ≠ 0`, `q² + 1 ≠ 0`, `q²` not a root of
-unity).  Nothing archimedean.
+Any commutative ring `K`; genericity hypotheses on `q` only, as units: `q`, `q² + 1`, `q² − 1`
+and every `1 − q^{2i}` (`i > 0`) are units. Over a field these are `q ≠ 0`, `q² + 1 ≠ 0`,
+`q² ≠ 1` and `q²` not a root of unity, the original hypotheses (`isUnit_iff_ne_zero`).
+Division is `Ring.inverse`, which is `⁻¹` over a field. Nothing archimedean.
 
 LaTeX label: `thm:two-row-weights-derived`
 -/
@@ -47,59 +49,69 @@ namespace QOU.Mass.TwoRowBratteliWeights
 
 open QOU.SchurWeyl QOU.QBeta.WenzlWeight QOU.QInteger Finset
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The two-row weight `y_(a,b) = [a − b + 1]_q / [2]_q^{a+b}` (same formula as the content
-block's `jonesWeightD`). -/
+block's `jonesWeightD`; division is `Ring.inverse`, which is `⁻¹` over a field). -/
 noncomputable def y (q : K) (a b : ℕ) : K :=
-  qIntBalZ q ((a : ℤ) - b + 1) / (q + q⁻¹) ^ (a + b)
+  qIntBalZ q ((a : ℤ) - b + 1) * Ring.inverse ((q + Ring.inverse q) ^ (a + b))
 
 /-- The balanced bracket at `d + 1` is `q^{−d}(1 + q² + ⋯ + q^{2d})`. -/
-theorem qIntBalZ_succ_eq (q : K) (hq : q ≠ 0) (h1 : q ^ 2 ≠ 1) (d : ℕ) :
+theorem qIntBalZ_succ_eq (q : K) (hq : IsUnit q) (h1 : IsUnit (q ^ 2 - 1)) (d : ℕ) :
     q ^ d * qIntBalZ q ((d : ℤ) + 1) = ∑ i ∈ range (d + 1), (q ^ 2) ^ i := by
-  have hgeom : (∑ i ∈ range (d + 1), (q ^ 2) ^ i) * (q ^ 2 - 1) = (q ^ 2) ^ (d + 1) - 1 :=
-    geom_sum_mul _ _
-  have hq21 : q ^ 2 - 1 ≠ 0 := sub_ne_zero.mpr h1
-  have hqq : q - q⁻¹ ≠ 0 := by
-    intro h
-    apply hq21
-    have : q * (q - q⁻¹) = q ^ 2 - 1 := by field_simp
-    rw [← this, h, mul_zero]
-  rw [qIntBalZ_def]
-  have hz : q ^ ((d : ℤ) + 1) - q ^ (-((d : ℤ) + 1)) = ((q ^ 2) ^ (d + 1) - 1) / q ^ (d + 1) := by
-    rw [show ((d : ℤ) + 1) = ((d + 1 : ℕ) : ℤ) by push_cast; ring, zpow_neg, zpow_natCast]
-    field_simp
-    ring
-  rw [hz, ← hgeom]
-  field_simp
-  ring
+  set S := ∑ i ∈ range (d + 1), (q ^ 2) ^ i with hS
+  have hgeom : S * (q ^ 2 - 1) = (q ^ 2) ^ (d + 1) - 1 := geom_sum_mul _ _
+  set u := Ring.inverse q with hu
+  have e : q * u = 1 := Ring.mul_inverse_cancel q hq
+  have hqu : IsUnit (q - u) := by
+    have : q - u = (q ^ 2 - 1) * u := by linear_combination (-q) * e
+    rw [this]; exact h1.mul hq.ring_inverse
+  have eI := Ring.mul_inverse_cancel _ hqu
+  have hpos : ringZpow q ((d : ℤ) + 1) = q ^ (d + 1) := by
+    rw [show ((d : ℤ) + 1) = ((d + 1 : ℕ) : ℤ) by push_cast; ring, ringZpow_natCast]
+  have hneg : ringZpow q (-((d : ℤ) + 1)) = u ^ (d + 1) := by
+    unfold ringZpow
+    rw [if_neg (by omega), neg_neg, show ((d : ℤ) + 1) = ((d + 1 : ℕ) : ℤ) by push_cast; ring,
+      Int.toNat_natCast]
+  have hdu : q ^ d * u ^ (d + 1) = u := by
+    rw [pow_succ, ← mul_assoc, ← mul_pow, e, one_pow, one_mul]
+  have key : q ^ d * (q ^ (d + 1) - u ^ (d + 1)) = S * (q - u) := by
+    have h2 : q ^ d * (q ^ (d + 1) - u ^ (d + 1)) = q ^ (2 * d + 1) - u := by
+      rw [mul_sub, hdu]; ring
+    rw [h2]
+    linear_combination (-u) * hgeom + (S * q - q ^ (2 * d + 1)) * e
+  unfold qIntBalZ
+  rw [hpos, hneg, ← mul_assoc, key, mul_assoc, eI, mul_one]
 
 /-- **The two-row Ocneanu weight at convention D is `y_(m,k)`.** -/
-theorem twoRow_weight_eq_y (q : K) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0) (h1 : q ^ 2 ≠ 1)
-    (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : K) ^ i ≠ 1) {m k : ℕ} (h : k ≤ m) :
-    ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (twoRow m k h) = y q m k := by
-  rw [ocneanuWeight_conventionD_eq_schurPrincipal q hq hq21, card_twoRow,
-    schurPrincipal_twoRow (q ^ 2) hgen h, y]
+theorem twoRow_weight_eq_y (q : K) (hq : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1))
+    (h1 : IsUnit (q ^ 2 - 1)) (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2 : K) ^ i))
+    {m k : ℕ} (h : k ≤ m) :
+    ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (twoRow m k h) = y q m k := by
+  rw [ocneanuWeight_conventionD_eq_schurPrincipal_ring q hq hq21, card_twoRow,
+    schurPrincipal_twoRow_ring (q ^ 2) hgen h, y]
   obtain ⟨d, rfl⟩ : ∃ d, m = k + d := ⟨m - k, by omega⟩
   rw [show k + d - k = d by omega,
     show ((↑(k + d) : ℤ) - k + 1) = (d : ℤ) + 1 by push_cast; ring]
   have hb := qIntBalZ_succ_eq q hq h1 d
-  have h2 : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
-  rw [h2, div_pow, ← hb]
-  have hqd : q ^ (k + (k + d)) ≠ 0 := pow_ne_zero _ hq
-  have hp : (q ^ 2 + 1) ^ (k + (k + d)) ≠ 0 := pow_ne_zero _ hq21
-  rw [show k + d + k = k + (k + d) by ring]
-  field_simp
+  set u := Ring.inverse q with hu
+  have e : q * u = 1 := Ring.mul_inverse_cancel q hq
+  have hinvu : Ring.inverse u = q := by
+    obtain ⟨Q, rfl⟩ := hq
+    rw [hu, Ring.inverse_unit, Ring.inverse_unit, inv_inv]
+  have hsplit : q + u = (q ^ 2 + 1) * u := by linear_combination (-q) * e
+  rw [hsplit, mul_pow, Ring.mul_inverse_rev, inverse_pow u, hinvu]
+  rw [← hb]
   ring
 
 /-- **The Bratteli recursion, read off the trace tower.**  Restricting the convention-D Markov
 trace from `H_{n+1}` to `H_n` gives `y_(m,k) = y_(m+1,k) + y_(m,k+1)` (`k < m`). -/
-theorem y_bratteli (q : K) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0) (h1 : q ^ 2 ≠ 1)
-    (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : K) ^ i ≠ 1) {m k : ℕ} (hk : k < m) :
+theorem y_bratteli (q : K) (hq : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1)) (h1 : IsUnit (q ^ 2 - 1))
+    (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2 : K) ^ i)) {m k : ℕ} (hk : k < m) :
     y q m k = y q (m + 1) k + y q m (k + 1) := by
   rw [← twoRow_weight_eq_y q hq hq21 h1 hgen hk.le,
     ← twoRow_weight_eq_y q hq hq21 h1 hgen (by omega : k ≤ m + 1),
     ← twoRow_weight_eq_y q hq hq21 h1 hgen (by omega : k + 1 ≤ m)]
-  exact ocneanuWeight_twoRow_branching q hq hq21 hgen hk
+  exact ocneanuWeight_twoRow_branching_ring q hq hq21 hgen hk
 
 end QOU.Mass.TwoRowBratteliWeights

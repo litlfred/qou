@@ -88,7 +88,8 @@ theorem pivotal_trace_diff_eq_epsFlavourV3 (q : R) :
     (trace (Kn q * borromeanV3B q) - trace (Kp q * borromeanV3A q)) / (q + q⁻¹) ^ 3 =
       epsFlavourV3 q := by
   rw [trace_Kn_mul, trace_Kp_mul]
-  unfold epsFlavourV3 epsN epsP qd2
+  unfold epsFlavourV3
+  simp only [epsN_eq, epsP_eq, qd2_eq]
   ring
 
 /-- **Reshetikhin–Turaev pivotal quantum-trace identity (`uud - udd` sign convention):**
@@ -99,7 +100,8 @@ theorem pivotal_proton_minus_neutron_eq_neg_epsFlavourV3 (q : R) :
       -epsFlavourV3 q ∧
     (q⁻¹ * trace (borromeanV3B q) - q * trace (borromeanV3A q)) / (q + q⁻¹) ^ 3 =
       epsFlavourV3 q := by
-  unfold epsFlavourV3 epsN epsP qd2
+  unfold epsFlavourV3
+  simp only [epsN_eq, epsP_eq, qd2_eq]
   exact ⟨by ring, by ring⟩
 
 /-- Skew-Howe parameter mirror `q ↦ -q⁻¹` preserves the Hecke linear parameter `h = q - q⁻¹`. -/

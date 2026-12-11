@@ -1,0 +1,10 @@
+{
+ "N": 100,
+ "hits": {
+  "Morse_hw_half*1/8": "1.733125"
+ },
+ "n_hits": 1,
+ "null_expected": "0.7599718929943984311609110243209853903287",
+ "null_2sigma_bound": "2.503499229165986457416612255990580029272",
+ "label": "comparison only; scope (a); nothing wired"
+}

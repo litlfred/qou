@@ -27,7 +27,7 @@ for e in ame:
     if int(e["A"]) < 2 or e.get("binding_energy_per_A_estimated") or e.get("binding_energy_per_A_keV") is None: continue
     Z, N = int(e["Z"]), int(e["N"]); A = Z + N
     r = ev.evaluate(Z, N); B = mp.mpf(str(e["binding_energy_total_keV"])) / 1000
-    R = B + mp.mpf(coulomb_energy_mev(Z, A)) - r["b_strong_MeV"]
+    R = B + mp.mpf(coulomb_energy_mev(Z, A, cell="one")) - r["b_strong_MeV"]
     rows.append(dict(Z=Z, N=N, A=A, E=int(r["E"]), R=R, e=edge_part(Z, N)))
 
 big = [x for x in rows if x["A"] >= 16]

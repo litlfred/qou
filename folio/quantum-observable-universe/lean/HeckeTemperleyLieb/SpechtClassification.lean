@@ -88,6 +88,14 @@ the pinned v4.24.0 oleans.
 - [fulton1997] Fulton, *Young Tableaux* (partitions and Young diagrams).
 -/
 
+/- Prefer the instances that do not use Zorn's lemma (bean `qou-wb99`): `K` is free and finite
+over itself by `Module.Free.self` / `Module.Finite.self`, and a module over a division ring has
+no zero smul divisors by `GroupWithZero.toNoZeroSMulDivisors`. Otherwise instance search can
+reach these through `Module.Free.of_divisionRing` or `Module.instFiniteDimensionalOfIsReflexive`,
+which choose a basis by Zorn's lemma. -/
+attribute [local instance high] Module.Free.self Module.Finite.self
+  GroupWithZero.toNoZeroSMulDivisors
+
 open scoped BigOperators
 
 namespace QOU.BraidKnot.SpechtClassification

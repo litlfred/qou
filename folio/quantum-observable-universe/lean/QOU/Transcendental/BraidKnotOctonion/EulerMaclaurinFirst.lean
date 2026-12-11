@@ -28,6 +28,8 @@ does the rest.
 Nothing here is QOU-specific; it is stated in Mathlib style for a general `f`
 and is a candidate for upstreaming.  Authored under the owner's standing
 authorisation to add Mathlib infrastructure rather than route around a gap.
+
+Archimedean step: T2 grid_defect_bracket (first-order Euler–Maclaurin bracket on a grid).
 -/
 
 /-
@@ -55,10 +57,14 @@ not run before declaring the gap):
 
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import QOU.Core.KashaevLevelProduct
 
 namespace QOU.Knot
 
 open Real MeasureTheory
+
+-- `cell_defect_width_nonneg` lives in `QOU.Core.KashaevLevelProduct` (any ordered field).
+export QOU.Core.KashaevLevelProduct (cell_defect_width_nonneg)
 
 /-- The mean-value bracket for an antitone derivative: on `u ≤ b`,
     `(b−u)·f′(b) ≤ f b − f u ≤ (b−u)·f′(u)`. -/
@@ -187,18 +193,6 @@ theorem grid_defect_bracket {f f' : ℝ → ℝ} {h : ℝ} (hh : 0 < h) {n : ℕ
     exact Finset.sum_le_sum fun i hi => (hcell i hi).1
   · rw [Finset.mul_sum]
     exact Finset.sum_le_sum fun i hi => (hcell i hi).2
-
-/-- **Non-negativity of the per-cell Euler–Maclaurin bracket width (`qou-shrp`):**
-For `f'` antitone on `[a, a + h]` with `0 < h`, the upper envelope minus the lower
-envelope `(h²/2)·(f'(a) - f'(a + h))` is non-negative. -/
-theorem cell_defect_width_nonneg {f' : ℝ → ℝ} {a h : ℝ} (hh : 0 < h)
-    (hanti : AntitoneOn f' (Set.Icc a (a + h))) :
-    0 ≤ h ^ 2 / 2 * (f' a - f' (a + h)) := by
-  have hab : a ≤ a + h := by linarith
-  have hfa : f' (a + h) ≤ f' a :=
-    hanti ⟨le_rfl, hab⟩ ⟨hab, le_rfl⟩ hab
-  have hh2 : 0 ≤ h ^ 2 / 2 := by positivity
-  exact mul_nonneg hh2 (sub_nonneg.mpr hfa)
 
 /-- **Midpoint refinement of the per-cell Euler–Maclaurin bracket (`qou-shrp`):**
 The trapezoidal average `(h²/4)·(f'(a) + f'(a + h))` of the two endpoint envelopes

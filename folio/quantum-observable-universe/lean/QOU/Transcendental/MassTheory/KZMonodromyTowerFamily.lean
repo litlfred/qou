@@ -15,8 +15,9 @@ at `κ` acts on it through evaluation `χ : R → ℂ`, `q ↦ e^{2πiκ}`.
   Level `m` acts by: read the element in the tower over the fraction field, evaluate its matrix
   entries at `q = e^{2πiκ}`, conjugate by a Kohno intertwiner. The generators act as the KZ
   local monodromies.
-* `heckeMonodromy_family` — so `HeckeMonodromy` holds for the `R`-tower with a nontrivial shadow,
-  because its generators are KZ monodromies.
+* `HeckeMonodromy` for the `R`-tower with any shadow over `q ↦ 1` is algebraic:
+  `JimboImageTower.Laurent.towerR_heckeMonodromy`. From the KZ side it is also `kzFamilyInstance`
+  + `gen_eq_kzHeckeC` + `SeparatedLevel.heckeMonodromy_of_heckeImages`.
 * Both take any shadow `ε` over `q ↦ 1`. Two are built algebraically: `εAR` (to `ℤ[1/2]`, the
   trivial character) and `εP` (`JimboImageTowerPermShadow`: to the permutation tower at `q = 1`,
   every generator ↦ the flip of two tensor factors, an involution `≠ 1`: the transposition).
@@ -26,8 +27,8 @@ separating. It holds for all but countably many `κ` (Lindemann–Weierstrass ma
 example, at every algebraic `κ ∉ ℚ`); nothing here picks a `κ`.
 
 With `εP` the shadow of each generator is a transposition, as Picard–Lefschetz predicts for a
-simple branch point; that the colour-cubic monodromy is that transposition is still the separate,
-measured fact (`colour_cubic_branch_monodromy_probe.py`). The aether connection is
+simple branch point; that the colour-cubic monodromy is that transposition is proved algebraically in
+`ColourCubicSquareRootModel` up to the cited Puiseux step. The aether connection is
 not identified with KZ (`qou-d0qq`); nothing is wired; `q₀` is not touched.
 
 Archimedean step: T2 `kzFamilyInstance` (KZ transport and the Kohno comparison). The `R`-tower,
@@ -40,7 +41,7 @@ its trace, its shadow and the evaluation maps are algebraic and live in
 
 namespace QOU.Mass.KZGeom.Family
 
-open QOU.Mass.KZGeom QOU.Mass.KZGeom.Instance QOU.Mass.KohnoAssembly QOU.Mass.KZHolonomy
+open QOU.Mass.KZGeom QOU.Mass.KZGeom.Instance QOU.Mass.KohnoAssembly _root_.KZHolonomy
 open QOU.MathlibExt.Braid QOU.MathlibExt.OcneanuTrace QOU.SchurWeyl QOU.SchurWeyl.HeckeInclusion
 open QOU.SchurWeyl.JimboActionKernel AlgebraTowerColimit QOU.SchurWeyl.JimboImageTower
 open QOU.SchurWeyl.JimboImageTower.Laurent QOU.Mass.LaurentHecke QOU.MathlibExt.SeparatedLevel
@@ -67,7 +68,8 @@ theorem kzFamilyInstance {W : ∀ m : ℕ, (Mat m)ˣ} (hW : IsKohno κ c W) {Bε
   transport m j := genFund_spec (permRep (R := ℂ) (k := m + 1)) κ c j
   gen m j := by
     have hg : φ κ hκ W m (genAt towerR j) = kzHeckeC m c κ (Hecke.σ ℂ (qC κ) (qC κ)⁻¹ m j) := by
-      rw [kzHeckeC_eq hW]
+      rw [eq_conjHom_of_intertwines (W m) (X := kzHeckeC m c κ _)
+        (by rw [hW m, jimboRep_eq_jimbo])]
       change conjHom _ ((χK (qC κ) hκ).mapMatrix (ι _ _ m
         ((levelEquiv _ _ qK_notRootOfUnity m).symm (inclLevel m (genAt towerR j))))) = _
       rw [inclLevel_genAt, levelEquiv_symm_ψ]
@@ -90,12 +92,5 @@ theorem kzFamilyInstance {W : ∀ m : ℕ, (Mat m)ˣ} (hW : IsKohno κ c W) {Bε
     exact congrArg Subtype.val (inclLevel_injective _
       ((levelEquiv _ _ qK_notRootOfUnity _).symm.injective (Subtype.val_injective h2)))
   shadow_at_one := hε
-
-include hκ in
-/-- **`HeckeMonodromy` with a nontrivial shadow, because the generators are KZ monodromies.** -/
-theorem heckeMonodromy_family {Bε : Type*} [Ring Bε] (ε : AR →+* Bε)
-    (hε : ε (algebraMap R AR (qU : R)) = 1) : HeckeMonodromy towerR qU ε := by
-  obtain ⟨W, hW⟩ := exists_isKohno κ 0 (notRootOfUnity_of_transcendental _ hκ)
-  exact KZMonodromyTowerLevel.heckeMonodromy (h := kzFamilyInstance κ 0 hκ hW ε hε)
 
 end QOU.Mass.KZGeom.Family

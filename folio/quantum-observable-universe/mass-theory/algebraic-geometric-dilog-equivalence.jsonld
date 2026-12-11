@@ -34,7 +34,7 @@
     "algebraic-geometric",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.QPochhammer.algebraic_geometric_equivalence",
+  "leanRef": "qou:QPochhammer.algebraic_geometric_equivalence",
   "text": "algebraic-geometric-dilog-equivalence.md",
   "leanSource": "algebraic-geometric-dilog-equivalence.lean",
   "provenance": "authored"

@@ -36,12 +36,14 @@
   -- Ref: [leitner2026] QOU/Knot/KashaevPeakValue.lean
   -- Ref: [leitner2026] QOU/Knot/LobTaylorSaddle.lean
   -- Ref: [leitner2026] QOU/MathlibExt/GaussianThetaBound.lean
+
+Archimedean step: T2 abs_log_kashaevProd_ratio_gaussian (the Gaussian expansion of the term ratio).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevPeakValue
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real QOU.Archimedean
+open Real QOU.Archimedean _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky
 
 /-- The error bound of `log_kashaevProd_asymptotic`, named. -/
 noncomputable def logKashaevErr (N k : ℕ) : ℝ :=

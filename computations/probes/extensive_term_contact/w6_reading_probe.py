@@ -19,8 +19,8 @@ def edge6(Z, N):
 out = []
 for x in P.rows:
     Z, N, A = x["Z"], x["N"], x["A"]
-    B = x["R"] + ev.evaluate(Z, N)["b_strong_MeV"] - mp.mpf(coulomb_energy_mev(Z, A))
-    bw6 = ev.evaluate(Z, N)["b_strong_MeV"] - x["e"] + edge6(Z, N) - mp.mpf(coulomb_energy_mev(Z, A))
+    B = x["R"] + ev.evaluate(Z, N)["b_strong_MeV"] - mp.mpf(coulomb_energy_mev(Z, A, cell="one"))
+    bw6 = ev.evaluate(Z, N)["b_strong_MeV"] - x["e"] + edge6(Z, N) - mp.mpf(coulomb_energy_mev(Z, A, cell="one"))
     out.append((A, B, bw6))
 res = {}
 rels = sorted(abs(b6-B)/B for A, B, b6 in out)

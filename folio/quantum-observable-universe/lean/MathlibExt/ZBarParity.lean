@@ -48,7 +48,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
-namespace QOU.QBeta
+namespace ZBarParity
 
 variable {R : Type*} [CommRing R]
 
@@ -384,4 +384,4 @@ theorem utilde_bar_even (q qi b : R) (h : q * qi = 1) :
     qi * (b * (1 - q) ^ 2) = q * (b * (1 - qi) ^ 2) := by
   linear_combination qi * b * hbar_sq_bar_even_twist q qi h + b * (1 - qi) ^ 2 * q * h
 
-end QOU.QBeta
+end ZBarParity

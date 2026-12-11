@@ -23,6 +23,9 @@ seminormal_mn at higher n.
 Outputs: ew-higgs-sdp-probe.witness.json
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 # Path bridge (subdirectory refactor — Phase 1, 2026-06-02).
 # Keeps flat-namespace imports (`from witness_base import …`)
@@ -35,7 +38,6 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
-import json
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -70,7 +72,7 @@ REGISTRY_EW_HIGGS = [
         "braid_word": [1, 1, 1, 1, 1, 1],   # σ_1^6 in B_2
         "braid_strand_count": 2,
         "genus": 2,
-        "mass_GeV": 91.188,
+        "mass_GeV": _NI.M_Z_GEV_PDG2024,
         "path": "α: non-Bring genus-2 torus link",
         "ref": "knot-particle-generation.md",
     },
@@ -81,7 +83,7 @@ REGISTRY_EW_HIGGS = [
         "braid_word": [1, 1, 1, 1, 1, 1, 1, 1],   # σ_1^8 in B_2
         "braid_strand_count": 2,
         "genus": 3,
-        "mass_GeV": 125.25,
+        "mass_GeV": _NI.M_H_GEV_PDG2022,
         "path": "α: non-Bring genus-3 torus link",
         "ref": "knot-particle-generation.md",
     },
@@ -92,7 +94,7 @@ REGISTRY_EW_HIGGS = [
         "braid_word": [1, 1, 1, 1],   # σ_1^4 in B_2
         "braid_strand_count": 2,
         "genus": 1,
-        "mass_GeV": 80.379,
+        "mass_GeV": _NI.M_W_GEV_PDG2020,
         "path": "α: non-Bring genus-1 torus link (lighter than Z)",
         "ref": "knot-particle-generation.md (analog)",
     },
@@ -118,7 +120,7 @@ REGISTRY_EW_HIGGS = [
         "braid_word": [1, -2, 1, -2],   # standard B_3 representation
         "braid_strand_count": 3,
         "genus": 1,
-        "mass_GeV": 125.25,
+        "mass_GeV": _NI.M_H_GEV_PDG2022,
         "path": "γ: non-torus hyperbolic knot",
         "ref": "topological-mass-trefoil.md",
     },
@@ -129,7 +131,7 @@ REGISTRY_EW_HIGGS = [
         "braid_word": [1, 1, 1, -2, 1, -2],   # standard B_3 representation
         "braid_strand_count": 3,
         "genus": 1,
-        "mass_GeV": 91.188,
+        "mass_GeV": _NI.M_Z_GEV_PDG2024,
         "path": "γ: non-torus hyperbolic knot",
         "ref": "speculative",
     },
@@ -140,7 +142,7 @@ REGISTRY_EW_HIGGS = [
         "braid_word": [1, 1, 1],   # σ_1^3 in B_2 → T(2,3)
         "braid_strand_count": 2,
         "genus": 1,
-        "mass_GeV": 80.379,
+        "mass_GeV": _NI.M_W_GEV_PDG2020,
         "path": "γ: trefoil (already used for electron — speculative reuse)",
         "ref": "speculative",
     },
@@ -272,17 +274,23 @@ def main():
             ),
         },
     }
-    with open(out_path, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=None)
-        json.dump(witness, f, indent=2, ensure_ascii=False, default=str)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=None)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out_path,
+        witness,
+        indent=2,
+        ensure_ascii=False,
+        default=str,
+    )
     print(f"\n→ wrote {out_path}")
     print(f"  PSD pass: {witness['summary']['psd_pass']} / "
           f"PSD fail: {witness['summary']['psd_fail']} / "

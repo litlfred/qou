@@ -187,9 +187,10 @@ theorem bring_signature_hyperbolic : (1 : ℚ) / 2 + 1 / 4 + 1 / 5 < 1 := by nor
 Rank-2 fusion rule `τ ⊗ τ = 1 ⊕ τ`, multiplicity free, gauge fixed so that every `F`-move
 with a unit leg is `1`. The unknowns are `F^{τττ}_τ = [[A, B], [C, D]]` (basis: intermediate
 `1`, `τ`) and `F^{τττ}_1 = E`. Expanding the pentagon over all `2⁹` label choices gives exactly the twelve
-polynomial equations of `FibPentagon` (`isPentagon_fibF_iff`, proved over all 512 cases). -/
+polynomial equations of `FibPentagon` (`isPentagon_fibF_iff`, proved over all 512 cases).
+Base ring (§7c): an integral domain; inverses are `Ring.inverse` (the field inverse over a field). -/
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] [IsDomain K]
 
 /-- The twelve pentagon equations for `τ ⊗ τ = 1 ⊕ τ`. -/
 structure FibPentagon (A B C D E : K) : Prop where
@@ -336,20 +337,22 @@ theorem fib_pentagon_sqrt_five {A B C D E : K} (h : FibPentagon A B C D E) :
   obtain ⟨-, hA, -, -⟩ := (fib_pentagon_iff A B C D E).mp h
   linear_combination 4 * hA
 
-/-- **The golden equation**: the quantum dimension `d = A⁻¹` satisfies `d² = d + 1`. -/
+/-- **The golden equation**: the quantum dimension `d = A⁻¹` satisfies `d² = d + 1`. Here
+`A (A + 1) = 1`, so `A` is a unit with inverse `A + 1`. -/
 theorem fib_pentagon_golden {A B C D E : K} (h : FibPentagon A B C D E) :
-    A⁻¹ ^ 2 = A⁻¹ + 1 := by
+    Ring.inverse A ^ 2 = Ring.inverse A + 1 := by
   obtain ⟨-, hA, -, -⟩ := (fib_pentagon_iff A B C D E).mp h
-  have hA0 : A ≠ 0 := by rintro rfl; norm_num at hA
-  have key : A⁻¹ ^ 2 - (A⁻¹ + 1) = A⁻¹ ^ 2 * (1 - (A ^ 2 + A)) := by
-    field_simp
-    ring
-  rw [hA, sub_self, mul_zero] at key
-  exact sub_eq_zero.mp key
+  have hmul : A * (A + 1) = 1 := by linear_combination hA
+  have hinv : Ring.inverse A = A + 1 := by
+    calc Ring.inverse A = Ring.inverse A * (A * (A + 1)) := by rw [hmul, mul_one]
+      _ = (Ring.inverse A * A) * (A + 1) := by ring
+      _ = A + 1 := by rw [Ring.inverse_mul_cancel _ (isUnit_of_mul_eq_one _ _ hmul), one_mul]
+  rw [hinv]
+  linear_combination hA
 
 /-- **Headline: Mac Lane's pentagon for `τ ⊗ τ = 1 ⊕ τ` forces `√5`.** -/
 theorem pentagon_forces_sqrt_five {A B C D E : K} (h : IsPentagon (fibF A B C D E)) :
-    (2 * A + 1) ^ 2 = 5 ∧ A⁻¹ ^ 2 = A⁻¹ + 1 :=
+    (2 * A + 1) ^ 2 = 5 ∧ Ring.inverse A ^ 2 = Ring.inverse A + 1 :=
   ⟨fib_pentagon_sqrt_five ((isPentagon_fibF_iff A B C D E).mp h),
     fib_pentagon_golden ((isPentagon_fibF_iff A B C D E).mp h)⟩
 
@@ -359,13 +362,14 @@ theorem fib_galois_swap {A B C D E : K} (h : FibPentagon A B C D E) (B' C' : K)
   obtain ⟨-, hA, -, -⟩ := (fib_pentagon_iff A B C D E).mp h
   exact (fib_pentagon_iff _ _ _ _ _).mpr ⟨rfl, by linear_combination hA, rfl, hBC'⟩
 
-/-- **Existence**: whenever `s² = 5` and `2 ≠ 0`, `A = (s − 1)/2` with `B = 1`, `C = A`
+/-- **Existence**: whenever `s² = 5` and `2` is a unit, `A = (s − 1)/2` with `B = 1`, `C = A`
 solves the pentagon. So the solutions exist exactly over fields containing `√5`. -/
-theorem fib_pentagon_exists (s : K) (hs : s ^ 2 = 5) (h2 : (2 : K) ≠ 0) :
-    FibPentagon ((s - 1) / 2) 1 ((s - 1) / 2) (-((s - 1) / 2)) 1 := by
+theorem fib_pentagon_exists (s : K) (hs : s ^ 2 = 5) (h2 : IsUnit (2 : K)) :
+    FibPentagon ((s - 1) * Ring.inverse 2) 1 ((s - 1) * Ring.inverse 2)
+      (-((s - 1) * Ring.inverse 2)) 1 := by
   refine (fib_pentagon_iff _ _ _ _ _).mpr ⟨rfl, ?_, rfl, by ring⟩
-  field_simp
-  linear_combination hs
+  have hr : (2 : K) * Ring.inverse 2 = 1 := Ring.mul_inverse_cancel _ h2
+  linear_combination (Ring.inverse (2 : K)) ^ 2 * hs + ((3 - s) * Ring.inverse (2 : K) + 1) * hr
 
 
 /-- **Bring's pentad gives the Fibonacci solution.** If `ζ` is a primitive fifth root of unity

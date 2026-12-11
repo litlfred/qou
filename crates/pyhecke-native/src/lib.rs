@@ -2166,13 +2166,14 @@ fn chi_lambda_all_partitions_f64(
 /// A string rather than an `f64`: the shift carries the substrate flavour
 /// split δ and must cross the boundary at the same precision as `q_str`.
 #[pyfunction]
-#[pyo3(signature = (n_strands, word, q_str, dps, avg_shifts=None))]
+#[pyo3(signature = (n_strands, word, q_str, dps, avg_shifts=None, max_rows=None))]
 fn chi_lambda_all_partitions_mpfr(
     n_strands: usize,
     word: Vec<(i32, u32)>,
     q_str: String,
     dps: u32,
     avg_shifts: Option<Vec<String>>,
+    max_rows: Option<usize>,
 ) -> Vec<(Vec<usize>, String)> {
     let word_with_averaged: Vec<wenzl_lr::CrossingPair> = word
         .iter()
@@ -2190,12 +2191,15 @@ fn chi_lambda_all_partitions_mpfr(
             (c, gen)
         })
         .collect();
-    wenzl_lr::chi_lambda_canonical_all_partitions_mpfr_shift(
+    // `max_rows=Some(2)` skips shapes the convention-D Markov trace gives
+    // zero weight (see `chi_lambda_canonical_partitions_max_rows_mpfr_shift`).
+    wenzl_lr::chi_lambda_canonical_partitions_max_rows_mpfr_shift(
         n_strands,
         &word_with_averaged,
         &q_str,
         dps,
         avg_shifts.as_deref(),
+        max_rows,
     )
 }
 

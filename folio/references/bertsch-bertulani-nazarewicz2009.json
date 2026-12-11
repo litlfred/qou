@@ -1,0 +1,41 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bertsch-bertulani-nazarewicz2009",
+  "type": "article-journal",
+  "title": "Odd-even mass differences from self-consistent mean field theory",
+  "author": [
+    {
+      "family": "Bertsch",
+      "given": "G. F."
+    },
+    {
+      "family": "Bertulani",
+      "given": "C. A."
+    },
+    {
+      "family": "Nazarewicz",
+      "given": "W."
+    },
+    {
+      "family": "Schunck",
+      "given": "N."
+    },
+    {
+      "family": "Stoitsov",
+      "given": "M. V."
+    }
+  ],
+  "container-title": "Physical Review C",
+  "volume": "79",
+  "page": "034306",
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevC.79.034306",
+  "URL": "https://arxiv.org/abs/0812.0747",
+  "note": "Self-consistent mean-field (HFB) analysis of odd-even mass differences; same conclusion as Satuła-Dobaczewski-Nazarewicz 1998 for the level-spacing part in light nuclei. Cited by docs/audits/2026-12-05-beta-isospin-step-anatomy.md (bean qou-r6r0). Title, journal, volume, article number and DOI checked 2026-12-05 by web search (APS link.aps.org/doi record and arXiv 0812.0747 record match). Five-author list and initials verified 2026-12-05 against the arXiv full text via ar5iv.labs.arxiv.org (G.F. Bertsch, C.A. Bertulani, W. Nazarewicz, N. Schunck, M.V. Stoitsov). arxiv.org and export.arxiv.org are blocked from the container (proxy 403) and export.arxiv.org is robots-disallowed for the fetch tool. ACCESS: open access on arXiv (0812.0747); APS version by subscription. Light ingest (owner 2026-12-04): citation only, no full text."
+}

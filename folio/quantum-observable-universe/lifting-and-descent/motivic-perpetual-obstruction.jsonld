@@ -12,10 +12,13 @@
   ],
   "label": "thm:motivic-perpetual-obstruction",
   "kind": "theorem",
-  "title": "Motivic perpetual obstruction: $\\chi^{\\mathrm{mot}}_A$ is non-trivial at almost every finite place when $\\chi(A) \\neq 0$",
+  "title": "Motivic perpetual obstruction: $\\chi^{\\mathrm{mot}}_A$ is non-trivial at almost every finite place under a Frobenius trace bound",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-motivic-galois-character",
     "papers/quantum-observable-universe/blocks/rem-kummer-tower"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-motivic-perpetual-obstruction"
   ],
   "cites": [
     "references/yekutieli2010"
@@ -28,7 +31,7 @@
     "kummer-tower",
     "frobenius"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.motivic_perpetual_obstruction_frobenius",
+  "leanRef": "qou:QOU.LiftingDescent.motivic_perpetual_obstruction_frobenius_ge",
   "text": "motivic-perpetual-obstruction.md",
   "provenance": "authored"
 }

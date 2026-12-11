@@ -51,12 +51,11 @@ theorem InId.sub {F H : MA G k} (hF : InId sys F) (hH : InId sys H) : InId sys (
 
 theorem InId.sum {ι : Type*} (s : Finset ι) (F : ι → MA G k) (h : ∀ i ∈ s, InId sys (F i)) :
     InId sys (∑ i ∈ s, F i) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simpa using (InId.zero : InId sys 0)
-  | insert i s hi ih =>
-    rw [Finset.sum_insert hi]
-    exact (h i (Finset.mem_insert_self _ _)).add (ih (fun j hj => h j (Finset.mem_insert_of_mem hj)))
+  | cons i s hi ih =>
+    rw [Finset.sum_cons]
+    exact (h i (Finset.mem_cons_self _ _)).add (ih (fun j hj => h j (Finset.mem_cons_of_mem hj)))
 
 theorem InId.ctx (a b : Monomial G) {F : MA G k} (h : InId sys F) :
     InId sys (ofW a * F * ofW b) := by
@@ -158,7 +157,7 @@ variable (F : FilteredData G k ord ι)
 
 /-- The same-block rules `a b ↦ μ(a, b)`: the presentation of the coordinate
     algebra `T' = TX / R` of Lemma 1.5. -/
-noncomputable def same : QuadData G k ord where
+def same : QuadData G k ord where
   pairs := {p | F.blk p.1 = F.blk p.2}
   pairs_ne := by
     obtain ⟨a⟩ := F.inhabited
@@ -273,12 +272,11 @@ theorem WtLt.sub {n : ℕ} {X Y : MA G k} (hX : WtLt wt n X) (hY : WtLt wt n Y) 
 
 theorem WtLt.sum {n : ℕ} {κ : Type*} (s : Finset κ) (X : κ → MA G k)
     (h : ∀ i ∈ s, WtLt wt n (X i)) : WtLt wt n (∑ i ∈ s, X i) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simpa using (WtLt.zero : WtLt wt n (0 : MA G k))
-  | insert i s hi ih =>
-    rw [Finset.sum_insert hi]
-    exact (h i (Finset.mem_insert_self _ _)).add (ih (fun j hj => h j (Finset.mem_insert_of_mem hj)))
+  | cons i s hi ih =>
+    rw [Finset.sum_cons]
+    exact (h i (Finset.mem_cons_self _ _)).add (ih (fun j hj => h j (Finset.mem_cons_of_mem hj)))
 
 theorem WtLt.termSum {n : ℕ} (X : MA G k) (Φ : List G → MA G k)
     (h : ∀ p ∈ X.support, WtLt wt n (Φ (FreeMonoid.toList p))) : WtLt wt n (termSum X Φ) :=
@@ -642,7 +640,7 @@ two order axioms of `FilteredData`/`BlockData`, and `swap_lt` whenever the rank
 increases with the block. -/
 
 /-- The weight-then-deg-lex order. -/
-noncomputable def weightedOrder (wt : G → ℕ) (rank : G → ℕ) (rank_inj : Function.Injective rank) :
+def weightedOrder (wt : G → ℕ) (rank : G → ℕ) (rank_inj : Function.Injective rank) :
     AdmissibleOrder G where
   lt a b := wsum wt a < wsum wt b ∨
     (wsum wt a = wsum wt b ∧ (mkDegLexOrder rank rank_inj).lt a b)

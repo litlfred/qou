@@ -35,7 +35,8 @@ is no harder than its `q = 1` shadow rather than harder.
 Generic `[Field F]`, inherited from `LagrangeCoeffSum`. No ordering, no `ℝ`, nothing archimedean.
 -/
 
-namespace QOU.Mathlib
+namespace LagrangeCornerNodeSum
+open _root_.LagrangeCoeffSum
 
 open Polynomial Finset
 
@@ -227,4 +228,4 @@ theorem sum_eq_one_of_corner_ratio_scaling {s : Finset ι} {v : ι → F} (hv : 
   rw [Finset.sum_congr rfl hw]
   exact sum_prod_qratio_corner hv hv0 hQ0 hQ1 hb hvb hne
 
-end QOU.Mathlib
+end LagrangeCornerNodeSum

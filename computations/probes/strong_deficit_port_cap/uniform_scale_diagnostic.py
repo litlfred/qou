@@ -14,7 +14,7 @@ out=[]
 for e in ame:
     if int(e["A"])<2 or e.get("binding_energy_per_A_estimated") or e.get("binding_energy_per_A_keV") is None: continue
     Z,N=int(e["Z"]),int(e["N"]);A=Z+N
-    out.append((A,ev.evaluate(Z,N)["b_strong_MeV"],mp.mpf(coulomb_energy_mev(Z,A)),mp.mpf(str(e["binding_energy_total_keV"]))/1000))
+    out.append((A,ev.evaluate(Z,N)["b_strong_MeV"],mp.mpf(coulomb_energy_mev(Z,A, cell="one")),mp.mpf(str(e["binding_energy_total_keV"]))/1000))
 def err(sc,sel): return mp.fsum(abs(sc*S_-C-B)/B for A,S_,C,B in sel)/len(sel)
 best=min((err(mp.mpf(k)/1000,out),k) for k in range(1000,1500,5))
 print("best uniform scale",best[1]/1000,"mean",mp.nstr(best[0],4))

@@ -564,7 +564,7 @@ def check_star_conditions(cr: PBWCrystal, box) -> int:
     return n
 
 
-def truncated_highest_weight(cr: PBWCrystal, lam: Sequence[int]) -> dict:
+def highest_weight_crystal_from_infinity(cr: PBWCrystal, lam: Sequence[int]) -> dict:
     """B(λ) ≅ {b ∈ B(∞) : ε*_i(b) ≤ λ_i}; returns weight multiplicities
     keyed by -wt(b) (simple-root coordinates)."""
     rs = cr.rs
@@ -627,7 +627,7 @@ def run_all(verbose: bool = True) -> dict:
         for lam in product(range(3), repeat=n):
             if sum(lam) == 0 or sum(lam) > 3:
                 continue
-            mult = truncated_highest_weight(cr, lam)
+            mult = highest_weight_crystal_from_infinity(cr, lam)
             got = sum(mult.values())
             want = weyl_dimension(rs, lam)
             assert got == want, (key, lam, got, want)
@@ -648,7 +648,7 @@ def run_all(verbose: bool = True) -> dict:
         agree = {}
         for lam in [(1, 0), (0, 1), (1, 1), (2, 0), (2, 1), (3, 0), (2, 2)]:
             shape = tuple(x for x in (lam[0] + lam[1], lam[1]) if x > 0)
-            mult_pbw = truncated_highest_weight(cr, lam)
+            mult_pbw = highest_weight_crystal_from_infinity(cr, lam)
             # SSYT weight (x1,x2,x3) ↦ depth below the top in simple-root coords
             mult_ssyt: dict = {}
             crystal = cb.crystal_B(shape, 3)

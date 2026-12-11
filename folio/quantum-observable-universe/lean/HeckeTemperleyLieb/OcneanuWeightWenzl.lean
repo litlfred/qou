@@ -94,6 +94,71 @@ theorem hookLength_eq_hook {mu : YoungDiagram} {x : ℕ × ℕ} (hx : x ∈ mu.c
   simp only [harm, hleg]
   omega
 
+section RingForm
+
+open QOU.QInteger
+
+variable {R : Type*} [CommRing R]
+
+/-- **Per-cell numerator, ring form.**  With `u = (q²+1)⁻¹` (as `Ring.inverse`), the numerator
+factor of the cell `(i,j)` at `z = q³u` is `(q^{2j+4} − q^{2i})·u`, given that `q² + 1` is a
+unit. -/
+theorem ocneanuNumFactor_conventionD_ring (q : R) (hq21 : IsUnit (q ^ 2 + 1)) (i j : ℕ) :
+    q ^ (2 * i) * (q ^ 2 - 1 - q * (q ^ 3 * Ring.inverse (q ^ 2 + 1)))
+        + q ^ (2 * j + 1) * (q ^ 3 * Ring.inverse (q ^ 2 + 1))
+      = (q ^ (2 * j + 4) - q ^ (2 * i)) * Ring.inverse (q ^ 2 + 1) := by
+  have hu : (q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ hq21
+  linear_combination (norm := ring1) (-(q ^ (2 * i)) * (q ^ 2 - 1)) * hu
+
+/-- **Per-cell `schurPrincipal` numerator, ring form**, for a unit `q`:
+`Q^i · (1 − Q^{2 + c(i,j)}) = q^{2i} − q^{2j+4}` with `Q = q²`. -/
+theorem schurPrincipalNumFactor_ring (q : R) (hq : IsUnit q) (i j : ℕ) :
+    (q ^ 2) ^ i * (1 - ringZpow (q ^ 2) ((2 : ℤ) + content (i, j)))
+      = q ^ (2 * i) - q ^ (2 * j + 4) := by
+  have hQ : IsUnit (q ^ 2) := hq.pow 2
+  have hc : (2 : ℤ) + content (i, j) = (j : ℤ) + 2 - i := by unfold content; ring
+  rw [hc]
+  rcases le_or_gt i (j + 2) with hij | hij
+  · obtain ⟨d, hd⟩ : ∃ d, j + 2 = i + d := ⟨j + 2 - i, by omega⟩
+    have : (j : ℤ) + 2 - i = (d : ℕ) := by omega
+    rw [this, ringZpow_natCast, mul_sub, mul_one, ← pow_add, ← hd, ← pow_mul, ← pow_mul,
+      show 2 * (j + 2) = 2 * j + 4 by ring]
+  · obtain ⟨d, rfl⟩ : ∃ d, i = j + 2 + d + 1 := ⟨i - (j + 2) - 1, by omega⟩
+    have hneg : ¬ (0 : ℤ) ≤ (j : ℤ) + 2 - ((j + 2 + d + 1 : ℕ) : ℤ) := by push_cast; omega
+    have htn : (-((j : ℤ) + 2 - ((j + 2 + d + 1 : ℕ) : ℤ))).toNat = d + 1 := by push_cast; omega
+    have hinv : q ^ 2 * Ring.inverse (q ^ 2) = 1 := Ring.mul_inverse_cancel _ hQ
+    unfold ringZpow
+    rw [if_neg hneg, htn]
+    have e : (q ^ 2) ^ (j + 2 + d + 1) * Ring.inverse (q ^ 2) ^ (d + 1)
+        = (q ^ 2) ^ (j + 2) * (q ^ 2 * Ring.inverse (q ^ 2)) ^ (d + 1) := by ring
+    rw [mul_sub, mul_one, e, hinv, one_pow, mul_one, ← pow_mul, ← pow_mul,
+      show 2 * (j + 2) = 2 * j + 4 by ring]
+
+/-- **The bridge, over a commutative ring.**  For a unit `q` with `q² + 1` a unit, the Ocneanu
+weight at convention D's Markov parameter `z = q³/(q²+1)` is the level-2 principal Schur
+specialisation over `(q²+1)^{|μ|}`; no hypothesis on the hook denominators.  Owner card
+2026-12-04 ("Yes, unit hypotheses").  The field form is
+`ocneanuWeight_conventionD_eq_schurPrincipal`. -/
+theorem ocneanuWeight_conventionD_eq_schurPrincipal_ring (q : R) (hq : IsUnit q)
+    (hq21 : IsUnit (q ^ 2 + 1)) (mu : YoungDiagram) :
+    ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) mu
+      = schurPrincipal 2 (q ^ 2) mu * Ring.inverse ((q ^ 2 + 1) ^ mu.cells.card) := by
+  rw [ocneanuWeight, schurPrincipal, nPart, ← Finset.prod_pow_eq_pow_sum,
+    inverse_pow, ← Finset.prod_const, inverse_prod, ← Finset.prod_mul_distrib,
+    ← Finset.prod_mul_distrib, ← Finset.prod_mul_distrib]
+  refine Finset.prod_congr rfl ?_
+  rintro ⟨i, j⟩ hx
+  have hhk : hookLength mu (i, j) = hook mu (i, j) := hookLength_eq_hook hx
+  rw [ocneanuNumFactor_conventionD_ring q hq21 i j, hhk]
+  have hsch := schurPrincipalNumFactor_ring q hq i j
+  have hneg : (1 : R) - (q ^ 2) ^ hook mu (i, j) = -(q ^ (2 * hook mu (i, j)) - 1) := by
+    rw [← pow_mul]; ring
+  rw [Nat.cast_ofNat, hneg, inverse_neg]
+  linear_combination (norm := ring1)
+    (Ring.inverse (q ^ (2 * hook mu (i, j)) - 1) * Ring.inverse (q ^ 2 + 1)) * hsch
+
+end RingForm
+
 variable {R : Type*} [Field R]
 
 /-- **The per-cell identity.**  At `z = q³/(q²+1)` the numerator factor of the cell `(i,j)`
@@ -131,22 +196,8 @@ theorem ocneanuWeight_conventionD_eq_schurPrincipal (q : R) (hq : q ≠ 0) (hq21
     (mu : YoungDiagram) :
     ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) mu
       = schurPrincipal 2 (q ^ 2) mu / (q ^ 2 + 1) ^ mu.cells.card := by
-  rw [ocneanuWeight_eq_div, ← Finset.prod_div_distrib, schurPrincipal, nPart,
-    ← Finset.prod_pow_eq_pow_sum, ← Finset.prod_mul_distrib, ← Finset.prod_const,
-    ← Finset.prod_div_distrib]
-  refine Finset.prod_congr rfl ?_
-  rintro ⟨i, j⟩ hx
-  have hsch := schurPrincipalNumFactor q hq i j
-  have hhk : hookLength mu (i, j) = hook mu (i, j) := hookLength_eq_hook hx
-  have hQh : ((q ^ 2 : R)) ^ hook mu (i, j) = q ^ (2 * hook mu (i, j)) := by
-    rw [← pow_mul]
-  simp only [hhk, hQh, Nat.cast_ofNat, ← mul_div_assoc, hsch]
-  rcases eq_or_ne (q ^ (2 * hook mu (i, j)) - 1) 0 with hz | hz
-  · rw [hz]
-    simp [sub_eq_zero.mp hz]
-  · have hz' : (1 : R) - q ^ (2 * hook mu (i, j)) ≠ 0 := fun h => hz (by linear_combination -h)
-    field_simp
-    ring
+  have h := ocneanuWeight_conventionD_eq_schurPrincipal_ring q (Ne.isUnit hq) (Ne.isUnit hq21) mu
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using h
 
 /-- **The two-row cap for the derived weight, as an `iff`.**
 

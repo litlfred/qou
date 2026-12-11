@@ -34,6 +34,7 @@ cited in two docs and had 0 Lean.
 | K8 | S-positivity (KO's modular-invariance step, cited: SZ = ZS with Z ≥ 0 forces (S a)_l ≥ 0). For a = e₀ + e_j the sum factors by sum-to-product into two sines at rational multiples of π, so its sign is combinatorial (`sinSign`, read off m mod 2M). Up to level 120, L₀ ⊕ L_j passes twist + S-positivity iff it is D_{2n} or E₆; every twist-only candidate (k = 13, 18, 19, 22, …) is removed. Numerically the same holds to level 399, also for all multi-label subsets (E₈ the only one). | `KirillovOstrikADE.lean` §5: `pairAlgebraLabels_13`, `pairAlgebraLabels_upto_120` | Derived (combinatorial) |
 | K9 | The one archimedean step: `sinSign M m` is the sign of the real sin(πm/M), and `PairPositive k j` ⟺ sin(πn/N) + sin(πn(j+1)/N) ≥ 0 for n = 1..k+1. | `QOU/Transcendental/HeckeTemperleyLieb/KirillovOstrikSPositivityReal.lean`: `kirillovOstrik_archimedean_step` (one theorem: sign bridge + PairPositive ⟺ real sums ≥ 0) | Derived (analytic, inside Transcendental/) |
 | K10 | E₈ at level 28 passes S-positivity: the row sum factors as 4 sin(πn/2) cos(3πn/10) cos(πn/6), a product of three combinatorial signs, ≥ 0 for n = 1..29. Each three-label sub-object {0,18,28}, {0,10,28}, {0,10,18} fails, at n = 2, 4, 3, where the E₈ sum vanishes and the dropped term is positive. With pairAlgebraLabels 28 = {28}, the twist + S-positivity list at k = 28 is exactly L₀, D₁₆, E₈. | `QOU/Transcendental/HeckeTemperleyLieb/KirillovOstrikE8PositivityReal.lean`: `e8_level28_positivity` (one theorem) | Derived |
+| K11 | **Classification to level 120.** For k ≤ 120 and S a nonempty set of nonzero trivial-twist labels, L₀ ⊕ ⨁_{j∈S} L_j has every S-row sum ≥ 0 iff it is D_{2n} (S = {k}, 4 ∣ k), E₆ (k = 10, S = {6}) or E₈ (k = 28, S = {10,18,28}): exactly KO's list. Candidates with ≥ 2 nonzero labels (51 of them, at k = 28, 40, 58, 64, 68, 76, 82, 88, 100, 103, 108, 112, 118) are refuted by sign certificates: group the sines into singletons and sum-to-product pairs, and exhibit an n where every group sign is ≤ 0 and one is < 0. Such a certificate exists for every candidate to level 399 (checked numerically). | `QOU/BringsSurface/KirillovOstrikHigherLevels.lean`: `higherCerts_valid`, `higherCerts_cover`; `QOU/Transcendental/HeckeTemperleyLieb/KirillovOstrikClassificationReal.lean`: `kirillovOstrik_classification_upto_120` (one theorem) | Derived |
 | K7 | McKay: Ẽ d = 2d with d the irrep dimensions of 2T, 2O, 2I; Σd² = 24, 48, 120; Σd = 12, 18, 30 = k + 2. | `mcKay_E6/E7/E8` | Derived |
 
 ## Links between unknowns
@@ -51,8 +52,8 @@ cited in two docs and had 0 Lean.
 
 ## Not done (open)
 
-- S-positivity for candidates with 3 or more labels at k = 40, 58, 64, … in Lean (k = 28 done, K10);
-  numerically only E₈ survives to level 399. The existence of Z for an
+- Levels above 120 in Lean (K11 covers k ≤ 120; certificates exist to 399 numerically). An all-k
+  argument would need a uniform choice of grouping and n. The existence of Z for an
   étale A (KO / Böckenhauer–Evans) is cited.
 - A proof for all k (not just k ≤ 120) of the two-label statement: a number-theoretic argument on
   the sign pattern; not attempted.

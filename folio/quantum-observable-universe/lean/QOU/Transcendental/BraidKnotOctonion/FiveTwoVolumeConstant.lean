@@ -76,7 +76,7 @@ import QOU.Transcendental.BraidKnotOctonion.IdealTriangulation
 
 namespace QOU.Knot.FiveTwoVolume
 
-open Real Complex QOU.Archimedean QOU.QBeta.FiveTwoComplexPentagon
+open Real Complex QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint QOU.QBeta.FiveTwoComplexPentagon
 
 /-! ### The shape -/
 
@@ -237,9 +237,8 @@ Reducing each `∏ z^a (z′)^b (z″)^c − 1` over `ℚ(y)`:
 * edge **1** is `(z·z′·z″)² = (−1)² = 1`, identically, needing no cubic at all.
 
 So the geometric gluing condition and the algebraic branch equation
-`y² = (1−y)³` that this entire lane is built on are **the same equation**.  That
-is not a coincidence noticed numerically — it is what the reduction below
-proves. -/
+`y² = (1−y)³` that this entire lane is built on are **the same equation** in
+`ℚ(y)`, proved directly by the exact rational-function reduction below. -/
 
 /-- SnapPy's three 5₂ edge-gluing equations, as exponent data. -/
 def fiveTwoGluing : QOU.MathlibExt.GluingData 3 3 :=
@@ -255,7 +254,7 @@ theorem one_sub_fiveTwoShape_ne_zero : (1 : ℂ) - fiveTwoShape ≠ 0 :=
 
 /-- The branch form of the cubic: `y² = (1−y)³`. -/
 theorem fiveTwoShape_sq_eq_cube : fiveTwoShape ^ 2 = (1 - fiveTwoShape) ^ 3 :=
-  (QOU.QBeta.FiveTwo.cubic_iff_sq_eq_cube _).mp fiveTwoShape_cubic
+  (FiveTwo.cubic_iff_sq_eq_cube _).mp fiveTwoShape_cubic
 
 /-- **Edge 0** reduces to the saddle cubic: `y²·z′·(z″)⁴ = 1` iff `y² = (1−y)³`. -/
 theorem edge_zero :

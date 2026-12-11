@@ -12,7 +12,7 @@ Hydrogen couples an electron to a small Borromean :refterm[proton]{#categorical-
 \end{tikzcd}
 ```
 
-The Borromean volume pins the massive proton in place. The Hopf link has no hyperbolic volume. The electron mass $m_e$ is the CAL-1 input, not derived here. The Hopf link $\oplus$ provides the electromagnetic binding.
+The Borromean volume pins the massive proton in place. The Hopf link has no hyperbolic volume. The electron mass $m_e$ is an input (CAL-1). The Hopf link $\oplus$ provides the electromagnetic binding.
 
 **Shell transitions as strand-adding curls.**
 

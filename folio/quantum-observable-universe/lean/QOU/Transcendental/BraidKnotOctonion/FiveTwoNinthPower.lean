@@ -205,16 +205,13 @@ squaring.  Each cofactor is exact — `(2Re)² − (2Im)²` is `(−2t² + 2t)` 
 `(−2t − 4)` times the cubic, and `3(2Im)² − (2Re)²` is `(8t² − 8t + 4)` plus
 `(8t + 8)` times it. -/
 
+/-- `Im z < Re z`: the Core inequality `t·s < t² − 2t + 2` read through the bridge
+`fiveTwoRootData` and the two part formulas. -/
 theorem zz_im_lt_re : zz.im < zz.re := by
-  have hd := disc_pos'
-  have hsq : Real.sqrt (3 * realRoot ^ 2 - 4 * realRoot + 8) ^ 2
-      = 3 * realRoot ^ 2 - 4 * realRoot + 8 := Real.sq_sqrt hd.le
-  have him := zz_im_eq
-  have hre := zz_re_eq
-  have hb := branch_upper
-  have hc := realRoot_cubic
-  have hpos := zz_im_pos
-  nlinarith [hsq, him, hre, hb, hc, hpos, zz_re_pos]
+  have h := fiveTwoRootData.t_mul_s_lt
+  dsimp only [fiveTwoRootData] at h
+  rw [zz_im_eq, zz_re_eq]
+  linarith
 
 theorem sqrt_three_mul_zz_im_gt_re : zz.re < Real.sqrt 3 * zz.im := by
   have hd := disc_pos'
@@ -318,7 +315,7 @@ dihedral angle, `tetAngle₃ y₁ = arg (1 − 1/y₁)`. -/
 /-- `arg z` is the third dihedral angle. -/
 theorem zz_arg_eq_angle₃ : zz.arg = fiveTwoTet.angle₃ := by
   simp [zz, fiveTwoTet, QOU.MathlibExt.IdealTetrahedron.angle₃,
-    QOU.Archimedean.tetAngle₃, one_div]
+    BlochWignerLobachevsky.tetAngle₃, one_div]
 
 /-- **The 5₂ tetrahedron's third dihedral angle exceeds `2π/9`.**
 
@@ -339,17 +336,13 @@ open Real Complex in
 theorem fiveTwoShape_re_pos : 0 < fiveTwoShape.re := by
   rw [fiveTwoShape_re]; have := realRoot_lt_one; linarith
 
-open Real Complex in
-/-- `Im y₁ > Re y₁` — reduced, this is `2t² + 4 > 0`, unconditional. -/
+/-- `Im y₁ > Re y₁` — the Core inequality `2 − t < s` (reduced, `s² − (2 − t)² = 2t² + 4`)
+read through the bridge `fiveTwoRootData`. -/
 theorem fiveTwoShape_im_gt_re : fiveTwoShape.re < fiveTwoShape.im := by
-  have hd := disc_pos'
-  have hsq : Real.sqrt (3 * realRoot ^ 2 - 4 * realRoot + 8) ^ 2
-      = 3 * realRoot ^ 2 - 4 * realRoot + 8 := Real.sq_sqrt hd.le
-  have hre := fiveTwoShape_re_pos
-  rw [fiveTwoShape_re, fiveTwoShape_im] at *
-  refine lt_of_pow_lt_pow_left₀ 2 (by positivity) ?_
-  rw [div_pow, div_pow, hsq]
-  nlinarith [sq_nonneg realRoot]
+  have h := fiveTwoRootData.two_sub_t_lt_s
+  dsimp only [fiveTwoRootData] at h
+  rw [fiveTwoShape_re, fiveTwoShape_im]
+  linarith
 
 open Real Complex in
 /-- **`π/4 < angle₁`**, from `Im y₁ > Re y₁`. -/
@@ -365,7 +358,7 @@ theorem pi_div_four_lt_angle₁ : π / 4 < fiveTwoTet.angle₁ := by
   have : π / 4 < fiveTwoShape.arg := by
     rw [harg, ← Real.arctan_one]; exact Real.arctan_lt_arctan hgt
   simpa [fiveTwoTet, QOU.MathlibExt.IdealTetrahedron.angle₁,
-    QOU.Archimedean.tetAngle₁] using this
+    BlochWignerLobachevsky.tetAngle₁] using this
 
 open Real Complex in
 theorem angle₁_lt_pi_div_two : fiveTwoTet.angle₁ < π / 2 := by
@@ -374,7 +367,7 @@ theorem angle₁_lt_pi_div_two : fiveTwoTet.angle₁ < π / 2 := by
     Complex.abs_arg_lt_pi_div_two_iff.mpr (Or.inl hre)
   rw [abs_lt] at h
   simpa [fiveTwoTet, QOU.MathlibExt.IdealTetrahedron.angle₁,
-    QOU.Archimedean.tetAngle₁] using h.2
+    BlochWignerLobachevsky.tetAngle₁] using h.2
 
 open Real Complex in
 /-- **`π/4 < angle₂`** — from the angle sum, `angle₁ < π/2` and `angle₃ < π/4`. -/

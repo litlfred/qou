@@ -14,6 +14,11 @@ from __future__ import annotations
 import json, sys, time
 from pathlib import Path
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate.precision import f64_repr_strings  # noqa: E402
+from qou_substrate.witness import q0_stamped  # noqa: E402
+set_compute_dps(40)  # raise precision before any mpf is built
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -91,15 +96,15 @@ def main():
         fx2 = bound < F.tol
         r["FX1"], r["FX2"] = fx1, fx2
         ok &= fx1 and fx2
-        print(json.dumps(r), flush=True)
+        print(json.dumps(r, default=_mpf_json_default), flush=True)
         out.append(r)
     r = batch5()
     ok &= r["FX3"]
-    print(json.dumps(r), flush=True)
+    print(json.dumps(r, default=_mpf_json_default), flush=True)
     out.append(r)
     (HERE / "fixed-point-bench.witness.json").write_text(json.dumps(
-        {"producer": "computations/probes/nucleon_blocks/fixed_point_bench.py", "B_bits": 256, "runs": out,
-         "all_pass": ok}, indent=1) + "\n")
+        q0_stamped(f64_repr_strings({"producer": "computations/probes/nucleon_blocks/fixed_point_bench.py", "B_bits": 256, "runs": out,
+         "all_pass": ok}), "proton"), indent=1, default=_mpf_json_default) + "\n")
     return 0 if ok else 1
 
 

@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c1f8f0aaafa8",
+          "ts": "efb3147e75a5",
+          "lean": "7a91c701e65d",
+          "lean_statement": "aaea074ebf0f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:34.674Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "lean.ref names Tw_eps (lean/BraidKnotOctonion/QuantumWeylColourSwap.lean:61; actual namespace QOU.Braiding.QuantumWeylColourSwap, the ref says BraidKnotOctonion.QuantumWeylColourSwap) which states only item 2, 'Tw q (eps q) = eps q'. Items 1 and 3 are Tw_R12/Tw_R23 (:66,:71) and Tw_not_swap (:76), not referenced. Moreover T is defined in the statement as Lusztig's quantum Weyl element acting through the iterated coproduct, while Lean's Tw is a hand-entered 27-entry table; the file says 'That identification is the probe's; what this file proves is about Tw as defined here', so the identification of Tw with Lusztig's T is unformalised (computed by a Python probe).",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:52:34.674Z"
+}

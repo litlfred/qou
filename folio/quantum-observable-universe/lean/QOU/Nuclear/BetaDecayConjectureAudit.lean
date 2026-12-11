@@ -26,6 +26,8 @@ No measured value enters any statement below.
 -- Ref: [leitner2026] docs/audits/2026-12-04-beta-decay-conjecture-tests.md
 -/
 
+noncomputable section
+
 namespace QOU.Nuclear.BetaDecayConjectureAudit
 
 open QOU.Nuclear.NineStrandBetaAmplitude
@@ -72,7 +74,7 @@ section GammaGamma
 open QOU.QBeta.DecayConjectures QOU.QBeta.FlavourWeightSplit
 open QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- The weight-trace split, as a functional of the two elements. -/
 def weightTraceFunctional (q : R) :
@@ -127,9 +129,9 @@ end Tritium
 
 /-! ## §4 The electroweak fixed point is unique away from `q = 1` -/
 
-section ElectroweakUnique
+section CubicUnique
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **A cubic `aα³ − Hα² + Tα − 1` with `a > 0` and `H² < 3aT` is strictly increasing,** so it has
 at most one root. Proof: `f x − f y = (x − y)·g`, and `12a·g = (3a s − 2H)² + 3a²d² + 4(3aT − H²)`
@@ -153,6 +155,14 @@ theorem cubic_root_unique (a H T x y : K) (ha : 0 < a) (hdisc : H ^ 2 < 3 * a * 
   rcases mul_eq_zero.mp hprod with h | h
   · exact sub_eq_zero.mp h
   · exact absurd h hg.ne'
+
+end CubicUnique
+
+section ElectroweakUnique
+
+/- `ElectroweakVevFixedPointClassP` and `ewFixedPoint_iff_cubicP` are stated over a field
+upstream (`QOU.StandardModel.ElectroweakBringSchwingerBridge`); this section follows them. -/
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 open QOU.StandardModel in
 /-- **The electroweak fixed point is unique** when `ℏ_q² H > 0` and `H < 3ℏ_q²·T_EW`: two positive

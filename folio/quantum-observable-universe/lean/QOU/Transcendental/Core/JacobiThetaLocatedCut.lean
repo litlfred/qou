@@ -151,30 +151,11 @@ theorem exists_norm_thetaPartial_sub_le (ht : t ≠ 0) (hq0 : q ≠ 0) (hq : ‖
   exact (norm_add_le _ _).trans (add_le_add
     (norm_partial_sub_tsum_le hr0 hq ha hn) (norm_partial_sub_tsum_le hr0 hq hb hn))
 
-/-- From the geometric rate to the located cut, for any real projection that is
-`1`-Lipschitz for the norm. -/
-theorem convergesTo_of_geometric {s : ℕ → ℝ} {L r C : ℝ} {K : ℕ} (hr0 : 0 ≤ r) (hr : r < 1)
-    (h : ∀ n, K ≤ n → |s n - L| ≤ C * r ^ (n - K)) : ConvergesTo s L := by
-  refine convergesTo_of_tendstoEps fun ε hε => ?_
-  obtain ⟨N₀, hN₀⟩ := exists_pow_lt_of_lt_one (div_pos hε (by positivity : (0 : ℝ) < |C| + 1)) hr
-  refine ⟨N₀ + K, fun n hn => ?_⟩
-  have hpow : r ^ (n - K) ≤ r ^ N₀ := pow_le_pow_of_le_one hr0 hr.le (by omega)
-  have hC : C * r ^ (n - K) ≤ (|C| + 1) * r ^ N₀ := by
-    have h1 : C * r ^ (n - K) ≤ |C| * r ^ (n - K) :=
-      mul_le_mul_of_nonneg_right (le_abs_self C) (pow_nonneg hr0 _)
-    have h2 : |C| * r ^ (n - K) ≤ (|C| + 1) * r ^ N₀ :=
-      mul_le_mul (by linarith) hpow (pow_nonneg hr0 _) (by positivity)
-    linarith
-  have hlt : (|C| + 1) * r ^ N₀ < ε := by
-    rw [lt_div_iff₀ (by positivity)] at hN₀
-    linarith [mul_comm (r ^ N₀) (|C| + 1)]
-  exact lt_of_le_of_lt ((h n (by omega)).trans hC) hlt
-
 /-- **`Re θ(t; q)` is a located cut, by the geometric rate.** -/
 theorem jacobiTheta_re_convergesTo (ht : t ≠ 0) (hq0 : q ≠ 0) (hq : ‖q‖ < 1) :
     ConvergesTo (fun n => (thetaPartial t q n).re) (jacobiTheta t q).re := by
   obtain ⟨K, hK⟩ := exists_norm_thetaPartial_sub_le ht hq0 hq
-  refine convergesTo_of_geometric (C := 2 / (1 - ‖q‖)) (K := K) (norm_nonneg q) hq
+  refine convergesTo_of_geometric (C := 2 / (1 - ‖q‖)) (K₀ := K) (norm_nonneg q) hq
     fun n hn => ?_
   rw [← Complex.sub_re]
   refine (Complex.abs_re_le_norm _).trans ((hK n hn).trans (le_of_eq ?_))
@@ -184,7 +165,7 @@ theorem jacobiTheta_re_convergesTo (ht : t ≠ 0) (hq0 : q ≠ 0) (hq : ‖q‖ 
 theorem jacobiTheta_im_convergesTo (ht : t ≠ 0) (hq0 : q ≠ 0) (hq : ‖q‖ < 1) :
     ConvergesTo (fun n => (thetaPartial t q n).im) (jacobiTheta t q).im := by
   obtain ⟨K, hK⟩ := exists_norm_thetaPartial_sub_le ht hq0 hq
-  refine convergesTo_of_geometric (C := 2 / (1 - ‖q‖)) (K := K) (norm_nonneg q) hq
+  refine convergesTo_of_geometric (C := 2 / (1 - ‖q‖)) (K₀ := K) (norm_nonneg q) hq
     fun n hn => ?_
   rw [← Complex.sub_im]
   refine (Complex.abs_im_le_norm _).trans ((hK n hn).trans (le_of_eq ?_))

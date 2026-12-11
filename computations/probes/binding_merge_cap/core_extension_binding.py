@@ -14,6 +14,7 @@ from __future__ import annotations
 import json, sys
 from pathlib import Path
 import mpmath as mp
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 
 HERE = Path(__file__).resolve().parent
 A = int(sys.argv[1]); CK = sys.argv[2]
@@ -59,5 +60,5 @@ for w, d in zip(words, diags):
     if A == 4:
         rec["sw_trace_dev"] = mp.nstr(abs(b.sw_trace(x + K) / b.sw_trace(x) - r), 3)
     out.append(rec)
-    print(json.dumps(rec), flush=True)
-(HERE / CK.replace(".jsonl", "-binding.json")).write_text(json.dumps(out, indent=1) + "\n")
+    print(json.dumps(rec, default=_mpf_json_default), flush=True)
+(HERE / CK.replace(".jsonl", "-binding.json")).write_text(json.dumps(out, indent=1, default=_mpf_json_default) + "\n")

@@ -22,13 +22,13 @@
   {
    "name": "F3_scale_run_A56",
    "pass": true,
-   "detail": "A = 56 in 0.061 s (full route would need lambda of dim 214487... digits 49)"
+   "detail": "A = 56 in 0.067 s (full route would need lambda of dim 214487... digits 49)"
   }
  ],
  "scale_run": [
   {
    "A": 4,
-   "seconds": 0.004,
+   "seconds": "0.005",
    "two_row_blocks": 7,
    "markov_ratio_bonded_over_free": "0.2434340728720333796164733",
    "top_level_negative_twice_spins": [],
@@ -36,7 +36,7 @@
   },
   {
    "A": 8,
-   "seconds": 0.007,
+   "seconds": "0.007",
    "two_row_blocks": 13,
    "markov_ratio_bonded_over_free": "0.2434340728720333796164733",
    "top_level_negative_twice_spins": [],
@@ -44,7 +44,7 @@
   },
   {
    "A": 16,
-   "seconds": 0.012,
+   "seconds": "0.013",
    "two_row_blocks": 25,
    "markov_ratio_bonded_over_free": "0.2434340728720333796164733",
    "top_level_negative_twice_spins": [],
@@ -52,7 +52,7 @@
   },
   {
    "A": 56,
-   "seconds": 0.061,
+   "seconds": "0.067",
    "two_row_blocks": 85,
    "markov_ratio_bonded_over_free": "0.2434340728720333796164733",
    "top_level_negative_twice_spins": [],

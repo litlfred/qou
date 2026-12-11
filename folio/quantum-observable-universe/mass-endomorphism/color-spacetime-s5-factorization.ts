@@ -8,6 +8,7 @@ export default proposition({
     ref: "qou:QOU.MassEndomorphism.colorSpacetimeEmbed_injective",
     validation: "validated",
   },
+  proofs: ["prf:color-spacetime-s5-factorization"],
   uses: [
     "prop:cohomological-embedding",
     "rem:chirality-trefoil",

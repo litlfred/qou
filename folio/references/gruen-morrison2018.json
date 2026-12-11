@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gruen-morrison2018",
+  "type": "article-journal",
+  "title": "Computing modular data for pointed fusion categories",
+  "author": [
+    {
+      "family": "Gruen",
+      "given": "Angus"
+    },
+    {
+      "family": "Morrison",
+      "given": "Scott"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2018
+      ]
+    ]
+  },
+  "number": "arXiv:1808.05060",
+  "note": "ACCESS: arXiv open page; PDF read for this ingest 2026-12-05 from an owner-supplied copy, not placed in library/ or redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages and DOI (authors, title, year and arXiv number from the PDF itself). Recalled venue (UNVERIFIED). Verdict at full-read depth: Modular data of Z(Vec_G^omega) via quasi-Hopf D^omega G, code using Galois symmetry of S and T, database for dimension below 64. Explicit Galois-orbit pruning of S rows."
+}

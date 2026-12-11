@@ -44,7 +44,7 @@ instance charZeroK : CharZero K := by
   exact φ_injective.comp (algebraMap_injective.comp intCast_injective_L)
 
 /-- The Jimbo image tower over the fraction field. -/
-noncomputable abbrev AK : Type := A qK qK_ne_zero
+abbrev AK : Type := A qK qK_ne_zero
 
 noncomputable instance algRAK : Algebra R AK := Algebra.compHom AK (algebraMap R K)
 
@@ -211,6 +211,24 @@ noncomputable def towerR : MarkovTrace R AR where
 
 @[simp] theorem towerR_z : towerR.z = zD := rfl
 
+/-- **The `R`-tower satisfies `HeckeMonodromy`** for every shadow over `q ↦ 1`: its generators are
+those of the Jimbo image tower over `K`. Purely algebraic (no coupling, no KZ). -/
+theorem towerR_heckeMonodromy {Bε : Type*} [Ring Bε] (ε : AR →+* Bε)
+    (hε : ε (algebraMap R AR (qU : R)) = 1) : QOU.Mass.HeckeMonodromy towerR qU ε where
+  quad i := Subtype.ext (by
+    have hs : ((qU : R) - ((qU⁻¹ : Rˣ) : R)) • gA qK qK_ne_zero i =
+        (qK - qK⁻¹) • gA qK qK_ne_zero i := by
+      rw [← qiK_eq]
+      change (algebraMap R K ((qU : R) - ((qU⁻¹ : Rˣ) : R))) • (gA qK qK_ne_zero i : AK) = _
+      rw [map_sub]
+    change gA qK qK_ne_zero i * gA qK qK_ne_zero i =
+      ((qU : R) - ((qU⁻¹ : Rˣ) : R)) • gA qK qK_ne_zero i + 1
+    rw [hs]
+    exact gA_quad qK qK_ne_zero i)
+  braid i := Subtype.ext (gA_braid qK qK_ne_zero i)
+  far_comm i j hij := Subtype.ext (gA_far_comm qK qK_ne_zero i j hij)
+  shadow_at_one := hε
+
 /-! ## The highest-weight character is `R`-valued, and the shadow -/
 
 /-- The trivial character `σ ↦ q` over `R`. -/
@@ -295,7 +313,7 @@ theorem notRootOfUnity_of_transcendental : GenericParameter.NotRootOfUnity x := 
   simp [Nat.pos_iff_ne_zero.mp hm] at h2
 
 /-- `x` as a unit. -/
-noncomputable def xU : Fˣ := Units.mk0 x (ne_zero_of_transcendental x hx)
+def xU : Fˣ := Units.mk0 x (ne_zero_of_transcendental x hx)
 
 /-- Evaluation `ℤ[q, q⁻¹] → F` at `q = x`. -/
 noncomputable def evL : L →+* F := eval₂ (Int.castRingHom F) (xU x hx)

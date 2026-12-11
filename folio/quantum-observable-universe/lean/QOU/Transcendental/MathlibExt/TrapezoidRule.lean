@@ -50,6 +50,8 @@
 
   -- Ref: [leitner2026] QOU/Knot/KashaevReflectionTrapezoid.lean  (what consumes this)
   -- Ref: [leitner2026] computations/probes/kashaev_reflection_probe.py
+
+Archimedean step: T2 abs_trapezoid_sub_integral_le (the trapezoid rule error).
 -/
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import Mathlib.Analysis.Calculus.Deriv.Pow

@@ -1,0 +1,37 @@
+progress 0 2542 270 110 iters 1
+progress 200 2542 227 91 iters 2
+progress 400 2542 206 83 iters 5
+progress 600 2542 187 73 iters 9
+progress 800 2542 171 78 iters 5
+progress 1000 2542 156 69 iters 2
+progress 1200 2542 141 61 iters 0
+progress 1400 2542 125 57 iters 1
+progress 1600 2542 108 47 iters 0
+progress 1800 2542 92 44 iters 2
+progress 2000 2542 73 34 iters 0
+progress 2200 2542 51 20 iters 0
+progress 2400 2542 27 11 iters 0
+G_committed {"mean_abs_pct": "4.4772", "weighted_abs_pct": "3.25463", "signed_mean_pct_by_band": {"A_2_to_16": "26.362", "A_17_to_56": "5.1494", "A_57_to_150": "-2.6166", "A_151_plus": "-2.9997"}}
+U {"mean_abs_pct": "4.46795", "weighted_abs_pct": "3.24516", "signed_mean_pct_by_band": {"A_2_to_16": "26.406", "A_17_to_56": "5.1387", "A_57_to_150": "-2.607", "A_151_plus": "-2.9937"}}
+S {"mean_abs_pct": "5.4491", "weighted_abs_pct": "4.63352", "signed_mean_pct_by_band": {"A_2_to_16": "26.818", "A_17_to_56": "5.2428", "A_57_to_150": "-3.3005", "A_151_plus": "-5.0948"}}
+C {"mean_abs_pct": "5.3938", "weighted_abs_pct": "4.55565", "signed_mean_pct_by_band": {"A_2_to_16": "26.827", "A_17_to_56": "5.3102", "A_57_to_150": "-3.2445", "A_151_plus": "-4.9862"}}
+G_committed+ladder {"mean_abs_pct": "6.53725", "weighted_abs_pct": "6.45153", "signed_mean_pct_by_band": {"A_2_to_16": "3.6576", "A_17_to_56": "1.2161", "A_57_to_150": "-5.4029", "A_151_plus": "-7.0304"}}
+U+ladder {"mean_abs_pct": "6.52852", "weighted_abs_pct": "6.44307", "signed_mean_pct_by_band": {"A_2_to_16": "3.7011", "A_17_to_56": "1.2053", "A_57_to_150": "-5.3934", "A_151_plus": "-7.0244"}}
+S+ladder {"mean_abs_pct": "7.7281", "weighted_abs_pct": "8.04663", "signed_mean_pct_by_band": {"A_2_to_16": "4.1139", "A_17_to_56": "1.3095", "A_57_to_150": "-6.0868", "A_151_plus": "-9.1255"}}
+C+ladder {"mean_abs_pct": "7.66466", "weighted_abs_pct": "7.96391", "signed_mean_pct_by_band": {"A_2_to_16": "4.1228", "A_17_to_56": "1.3768", "A_57_to_150": "-6.0309", "A_151_plus": "-9.0169"}}
+{
+ "id": "strong-ground-state-coulomb",
+ "prereg": "PREREGISTRATION.md",
+ "n": 2542,
+ "E_C_208Pb_MeV": {
+  "uniform_on_strong_sites": "780.03588",
+  "strong_gs_placement": "825.2954",
+  "coulomb_aware_placement": "821.96171",
+  "site_sum_row (fcc_ball sites)": "781.0083"
+ },
+ "P3_C_ge_U_for_A>=100_fraction": "0.024",
+ "P2_S_lt_U_heavy_fraction": "1.0",
+ "uniform_vs_row_site_set_EC_rel_median": "0.0009701"
+}
+✓ Witness: strong-ground-state-coulomb.witness.json  (1 assertions, all passed)
+/home/claude/qou/computations/probes/strong_ground_state_coulomb/strong-ground-state-coulomb.witness.json

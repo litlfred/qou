@@ -39,6 +39,8 @@
   -- Ref: [leitner2026] QOU/MathlibExt/RootsOfUnityProduct.lean
   -- Ref: [leitner2026] QOU/Knot/Clausen.lean          (the O(log N) estimate)
   -- Ref: [leitner2026] computations/probes/one_loop_c_sigma_tetrahedral_probe.py
+
+Archimedean step: T2 kashaevProd_endpoint (∏ 2 sin(jπ/N) = N, the far endpoint).
 -/
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolume
 import QOU.Transcendental.MathlibExt.RootsOfUnityProduct

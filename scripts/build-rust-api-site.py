@@ -148,6 +148,20 @@ def chip_href(r: dict, link, repo: str) -> str | None:
     return f"https://github.com/{repo}/blob/main/{path}{anchor}"
 
 
+def chip_html(r: dict, link, repo: str) -> str:
+    """One source-link chip; also used by build-python-api-site.py."""
+    kind = "lean-ref" if r["kind"] in ("tag", "schema") else r["kind"]
+    ok = r.get("resolves") not in ("missing", "name-only")
+    label = r["ref"].partition(":")[2] if kind == "lean-ref" and ":" in r["ref"] else r["ref"]
+    role = f" ({r['role']})" if r.get("role") else ""
+    body = f'<span class="fa-chip-kind">{esc(kind)}</span> <code>{esc(label)}</code>{esc(role)}'
+    href = chip_href(r, link, repo)
+    cls = "fa-chip" + ("" if ok else " fa-chip-unresolved")
+    title = esc(f"{kind}: {r['ref']} — {r.get('resolves', '')}")
+    return (f'<a class="{cls}" href="{esc(href)}" title="{title}">{body}</a>' if href
+            else f'<span class="{cls}" title="{title}">{body}</span>')
+
+
 def source_rows(report: Path, link, repo: str) -> list[str]:
     """One row per tagged API item: its source-link tags as chips (issue #11069).
 
@@ -171,18 +185,7 @@ def source_rows(report: Path, link, repo: str) -> list[str]:
     for g in groups:
         path, line = key(g[0])
         src = f"https://github.com/{repo}/blob/main/{path}" + (f"#L{line}" if line else "")
-        chips = []
-        for r in g:
-            kind = "lean-ref" if r["kind"] in ("tag", "schema") else r["kind"]
-            ok = r.get("resolves") not in ("missing", "name-only")
-            label = r["ref"].partition(":")[2] if kind == "lean-ref" and ":" in r["ref"] else r["ref"]
-            role = f" ({r['role']})" if r.get("role") else ""
-            body = f'<span class="fa-chip-kind">{esc(kind)}</span> <code>{esc(label)}</code>{esc(role)}'
-            href = chip_href(r, link, repo)
-            cls = "fa-chip" + ("" if ok else " fa-chip-unresolved")
-            title = esc(f"{kind}: {r['ref']} — {r.get('resolves', '')}")
-            chips.append(f'<a class="{cls}" href="{esc(href)}" title="{title}">{body}</a>' if href
-                         else f'<span class="{cls}" title="{title}">{body}</span>')
+        chips = [chip_html(r, link, repo) for r in g]
         rows.append(f'<tr><td><a href="{esc(src)}"><code>{esc(path)}:{line}</code></a></td>'
                     f'<td class="fa-chips">{" ".join(chips)}</td></tr>')
     return rows

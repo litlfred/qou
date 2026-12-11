@@ -4,7 +4,8 @@ export default proposition({
   label: "prop:qou-canonical-action",
   title: "Canonical action of a quantum observable universe",
   tags: ["action", "canonical", "dirac", "lagrangian", "decomposition"],
-  lean: { ref: "qou:QOU.Core.qou_canonical_action",
+  proofs: ["prf:qou-canonical-action"],
+  lean: { ref: "qou:QOU.CanonicalAction.qou_canonical_action",
     validation: "not_checked",
   },
   uses: [

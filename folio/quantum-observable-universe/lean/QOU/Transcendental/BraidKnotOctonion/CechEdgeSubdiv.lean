@@ -32,7 +32,7 @@ open Topology TopologicalSpace
 
 set_option linter.unusedSectionVars false
 
-namespace QOU.CentralExtension.Cech.PL
+namespace CentralExtension.Cech.PL
 
 variable {V : Type} [Fintype V] [DecidableEq V]
 
@@ -274,4 +274,4 @@ theorem bwd_some_pos {w : V} (ha : w ≠ a) (hb : w ≠ b) {p : V → ℝ} :
     0 < bwd a b p (some w) ↔ 0 < p w := by
   simp [bwd, hw_other ha hb]
 
-end QOU.CentralExtension.Cech.PL
+end CentralExtension.Cech.PL

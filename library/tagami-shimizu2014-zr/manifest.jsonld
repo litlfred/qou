@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/tagami-shimizu2014-zr",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "Tetrahedral symmetry in Zr nuclei: calculations of low-energy excitations with Gogny interaction",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "licenceRecord": {
+    "status": "unknown",
+    "basis": "arXiv 1410.6540v1; licence not recorded (export.arxiv.org blocked here). Uploaded copy in litlfred/qou-private uploads/ (owner ruling 2026-11-25 \"pdfs stay in qou-private, derived KG is fair use\").",
+    "written_by": "Library backlog review thread (session_01VQDpPcVmxJCjApg3PxVTna)"
+  },
+  "meta": {
+    "doc_id": "tagami-shimizu2014-zr",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "litlfred/qou-private@80a37ade34bf:uploads/1410.6540v1.pdf",
+    "source_sha256": "a9571293745ebf83a5f18a32e4a5b864a365d5db43d4907bae926473cc22e870",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

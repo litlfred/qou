@@ -6,7 +6,7 @@
   function `Λ` on top of the existing `Cl₂`".  Most of that already exists and
   the bean's note that the corpus has "no Lobachevsky function" is stale:
 
-    * `QOU.Archimedean.Lob t = Cl_2 (2*t) / 2`         (BlochWignerLobachevsky)
+    * `BlochWignerLobachevsky.Lob t = Cl_2 (2*t) / 2`         (BlochWignerLobachevsky)
     * `Lob_neg`, `Lob_zero`, `Lob_pi_div_two`, `Lob_pi`          (same file)
     * `QOU.Knot.hasDerivAt_Cl_2_series` — `Cl₂'(θ) = −log(2 sin(θ/2))` on
       `(0, 2π)`, sorry-free                                     (Knot/Clausen)
@@ -46,6 +46,8 @@
 
   -- Ref: [thurston1978] Ch. 7 (Λ and the ideal-simplex volume)
   -- Ref: [milnor1982] https://doi.org/10.1090/S0273-0979-1982-14958-8
+
+Archimedean step: T1 `hasDerivAt_Lob` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 import Mathlib.Tactic
@@ -53,6 +55,8 @@ import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
 import QOU.Transcendental.BraidKnotOctonion.Clausen
 
 namespace QOU.Archimedean
+open _root_.ClausenFunctionMathlibFiller
+open _root_.BlochWignerLobachevsky
 
 open Real
 

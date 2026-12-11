@@ -12,7 +12,7 @@
   ],
   "label": "conj:p-from-braid-mirror",
   "kind": "conjecture",
-  "title": "Parity $P$ as mirror reflection of the braid diagram (writhe sign flip)",
+  "title": "The braid-diagram mirror (writhe sign flip) is parity",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-cpt-d6-d7-d8-closure",
     "papers/quantum-observable-universe/blocks/def-bar-involution",

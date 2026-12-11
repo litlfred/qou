@@ -90,7 +90,7 @@ theorem exists_thin_triangle_disjoint {a b : E} {K : Set E} (hK : IsClosed K)
 /-- **A Δ-move's triangle is disjoint from every other component**, by the hypothesis `htri`
 of `Move.delta`: the triangle meets the link only in the closing edge of component `m`, which
 lies in component `m`, and distinct components are disjoint. -/
-theorem deltaTriangle_disjoint_comp (L : PolygonalLink E) (m : Fin L.k) (c : E)
+theorem deltaTriangle_disjoint_comp (L : PolygonalLink ℝ E) (m : Fin L.k) (c : E)
     (htri : convexHull ℝ {(L.comp m).v (Fin.last _), (L.comp m).v 0, c} ∩ L.carrier =
       segment ℝ ((L.comp m).v (Fin.last _)) ((L.comp m).v 0))
     (i : Fin L.k) (hi : i ≠ m) :
@@ -108,7 +108,7 @@ theorem deltaTriangle_disjoint_comp (L : PolygonalLink E) (m : Fin L.k) (c : E)
 
 /-- The same, phrased for a `Move.delta`: the triangle of the move misses every component of
 the moved link other than the moved one. -/
-theorem Move.delta_triangle_disjoint {L L' : PolygonalLink E} (e : Fin L.k ≃ Fin L'.k)
+theorem Move.delta_triangle_disjoint {L L' : PolygonalLink ℝ E} (e : Fin L.k ≃ Fin L'.k)
     (m : Fin L.k) (c : E)
     (hother : ∀ i, i ≠ m → L'.comp (e i) = L.comp i)
     (htri : convexHull ℝ {(L.comp m).v (Fin.last _), (L.comp m).v 0, c} ∩ L.carrier =

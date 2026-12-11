@@ -59,7 +59,7 @@ namespace QOU.FluidDynamics.HaarTriadWeight
 open QOU.AlgebraicSubstrate QOU.AlgebraicSubstrate.OqSU2
 open QOU.FluidDynamics.HaarFieldInvarianceFull QOU.FluidDynamics.HaarBudgetFull
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
 /-- `y` has torus weight `(a, m)`: `θ_{u,v} y = u^a v^m y`. -/
 def IsWeight (y : OqSU2 K q) (a m : ℤ) : Prop :=
@@ -98,18 +98,8 @@ theorem IsWeight.fieldZero {y : OqSU2 K q} {a m : ℤ} (hy : IsWeight q y a m) :
   intro u v
   rw [torus_fieldZero, hy, map_smul]
 
-variable (hq : ∀ n : ℕ, 0 < n → (q : K) ^ n ≠ 1)
+variable (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1))
 include hq
-
-theorem zpow_ne_one (a : ℤ) (ha : a ≠ 0) : ((q ^ a : Kˣ) : K) ≠ 1 := by
-  obtain ⟨n, rfl | rfl⟩ := Int.eq_nat_or_neg a
-  · have hn : 0 < n := by omega
-    rw [zpow_natCast, Units.val_pow_eq_pow_val]
-    exact hq n hn
-  · have hn : 0 < n := by omega
-    rw [zpow_neg, zpow_natCast, Units.val_inv_eq_inv_val, Units.val_pow_eq_pow_val]
-    intro h
-    exact hq n hn (inv_eq_one.1 h)
 
 /-- **The Haar state vanishes off weight `(0, 0)`.** -/
 theorem haarState_eq_zero_of_isWeight {y : OqSU2 K q} {a m : ℤ} (hy : IsWeight q y a m)
@@ -117,10 +107,10 @@ theorem haarState_eq_zero_of_isWeight {y : OqSU2 K q} {a m : ℤ} (hy : IsWeight
   rcases hne with ha | hm
   · refine haarState_eq_zero_of_torus q q 1 _ ?_ y (hy q 1)
     rw [one_zpow, mul_one]
-    exact zpow_ne_one hq a ha
+    exact zpow_sub_one_isUnit q hq ha
   · refine haarState_eq_zero_of_torus q 1 q _ ?_ y (hy 1 q)
     rw [one_zpow, one_mul]
-    exact zpow_ne_one hq m hm
+    exact zpow_sub_one_isUnit q hq hm
 
 /-! ## Selection rules -/
 
@@ -179,7 +169,7 @@ theorem coupling_plus_twisted_skew {x y : OqSU2 K q} {a m b n : ℤ} (hx : IsWei
       -((q ^ (n - b - 2 * (a + 1)) : Kˣ) : K) * haarState q (y * fieldPlus q x) := by
   have h1 := haarState_ibp_plus q hq x y
   rw [hy, mul_smul_comm, map_smul, smul_eq_mul] at h1
-  have h2 := haarState_modular q (fun k => (qSqNum_ne_zero_of_not_root q hq k).isUnit) (fieldPlus q x) y
+  have h2 := haarState_modular q (qSqNum_isUnit_of_not_root q hq) (fieldPlus q x) y
   have h3 : modularAut q (fieldPlus q x) =
       (((q⁻¹ ^ 2) ^ (a + 1) * (1 : Kˣ) ^ (m - 1) : Kˣ) : K) • fieldPlus q x :=
     hx.fieldPlus (q⁻¹ ^ 2) 1
@@ -202,7 +192,7 @@ theorem coupling_minus_twisted_skew {x y : OqSU2 K q} {a m b n : ℤ} (hx : IsWe
       -((q ^ (n - b - 2 * (a - 1)) : Kˣ) : K) * haarState q (y * fieldMinus q x) := by
   have h1 := haarState_ibp_minus q hq x y
   rw [hy, mul_smul_comm, map_smul, smul_eq_mul] at h1
-  have h2 := haarState_modular q (fun k => (qSqNum_ne_zero_of_not_root q hq k).isUnit) (fieldMinus q x) y
+  have h2 := haarState_modular q (qSqNum_isUnit_of_not_root q hq) (fieldMinus q x) y
   have h3 : modularAut q (fieldMinus q x) =
       (((q⁻¹ ^ 2) ^ (a - 1) * (1 : Kˣ) ^ (m + 1) : Kˣ) : K) • fieldMinus q x :=
     hx.fieldMinus (q⁻¹ ^ 2) 1
@@ -225,7 +215,7 @@ theorem coupling_zero_twisted_skew {x y : OqSU2 K q} {a m b n : ℤ} (hx : IsWei
       -((q ^ (n - b - 2 * (a)) : Kˣ) : K) * haarState q (y * fieldZero q x) := by
   have h1 := haarState_ibp_zero q hq x y
   rw [hy, mul_smul_comm, map_smul, smul_eq_mul] at h1
-  have h2 := haarState_modular q (fun k => (qSqNum_ne_zero_of_not_root q hq k).isUnit) (fieldZero q x) y
+  have h2 := haarState_modular q (qSqNum_isUnit_of_not_root q hq) (fieldZero q x) y
   have h3 : modularAut q (fieldZero q x) =
       (((q⁻¹ ^ 2) ^ (a) * (1 : Kˣ) ^ (m) : Kˣ) : K) • fieldZero q x :=
     hx.fieldZero (q⁻¹ ^ 2) 1

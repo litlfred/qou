@@ -9,7 +9,7 @@ Infrastructure for the Habiro ring `ℤ[q]^ = lim_← ℤ[q]/((q;q)_n)` at the l
 actually needed by `def:qou-motivic-galois-instance` (bean `qou-lwyo`): the
 evaluation of a cyclotomic series `Σ_m a_m (q;q)_m` at a root of unity.
 
-`QOU.Common.qPochDiag` and `cyclotomic_value_truncates` already existed and are
+`CyclotomicValueTruncates.qPochDiag` and `cyclotomic_value_truncates` already existed and are
 reused; this file supplies the three things they did not have.
 
 ## 1. The bridge from roots of unity
@@ -72,7 +72,8 @@ Ref: [leitner2026] def:motivic-galois-character
 
 open Finset
 namespace QOU.Habiro
-open QOU.Common
+open _root_.CyclotomicValueTruncates
+open _root_.CyclotomicValueTruncates
 variable {R : Type*} [CommRing R]
 
 theorem qPochDiag_eq_zero_of_pow_eq_one (u : R) {N : ℕ} (hN : 0 < N) (hu : u ^ N = 1) :

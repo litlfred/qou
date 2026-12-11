@@ -1,20 +1,9 @@
-The argument decomposes into four steps.  By
-([genus from Hecke completeness](#lem:genus-from-hecke-completeness)),
-$g = 4$ is the least genus at which the embeddable
-torus knots number at least the five irreducibles of
-$H_2(q) \oplus H_3(q)$ -- a count, not a spanning statement
-([the block-rank remark](#rem:torus-evaluation-block-rank)), so
-$g = 4$ is taken as given here.  By
-([Chebyshev degree = Seifert genus](#lem:chebyshev-degree-genus)),
-the Hecke recurrence $a_{n+1} = s\,a_n + a_{n-1}$ produces
-$\deg_u a_p = (p-1)/2 = g(T_{2,p})$ in the variable $u = s^2$,
-with leading coefficient $1$.  By
-([genus-filtration ideal characterisation](#lem:genus-ideal-characterisation)),
-the truncation $\pi_4 \colon \mathbb{Z}[u] \to \mathbb{Z}[u]/(u^5)$
-has kernel $\mathfrak{I}_4 = (u^5)$, identified with the Seifert
-cycles that have no target in $H_1(\Sigma_4)$.  Finally, by
-([Yekutieli leading coefficient](#lem:yekutieli-leading-coefficient)),
-the obstruction $\kappa(T_{2,p})$ at level $n = 5$
-equals the leading Chebyshev coefficient $c_{(p-1)/2} = 1$, which
-is nonzero for $q \neq 1$.  Both characterisations therefore
-agree.  $\square$
+**Proof.** The idea is that two tests for whether $T_{2,p}$ fits on $\Sigma_4$ are the same test. The topological one compares the Seifert genus $(p-1)/2$ with $4$. The algebraic one asks whether the Hecke coefficient $a_p$, written as a polynomial in $u=s^2$, has any part in the ideal $\mathfrak{I}_4=(u^5)$. Both come down to the $u$-degree of $a_p$, and the ideal sees that degree because the top coefficient of $a_p$ never vanishes.
+
+*The genus is an input.* By [genus from Hecke completeness](#lem:genus-from-hecke-completeness), $g=4$ is the least genus at which the torus knots with $r\in\{2,3\}$ number at least five, the count of irreducibles of $H_2(q)\oplus H_3(q)$. A count is not a spanning statement: [the block-rank remark](#rem:torus-evaluation-block-rank) shows the six evaluations at $g=4$ have rank at most $4$. So nothing here derives $g=4$; the argument fixes $g=4$ and asks which $T_{2,p}$ it admits.
+
+*Degree equals genus.* By [Chebyshev degree = Seifert genus](#lem:chebyshev-degree-genus), the recurrence $a_{n+1}=s\,a_n+a_{n-1}$ with $a_0=0$, $a_1=1$ gives, for odd $p$, a polynomial in $s$ with only even powers, of degree $p-1$ and leading coefficient $1$. In $u=s^2$ it has degree $(p-1)/2=g(T_{2,p})$ and is monic. The coefficients are integers and do not involve $q$, so this holds for every $q$.
+
+*The ideal test.* By [the genus-ideal characterisation](#lem:genus-ideal-characterisation), $\mathfrak{I}_4=(u^5)$ is the kernel of $\pi_4\colon\mathbb{Z}[u]\to\mathbb{Z}[u]/(u^5)$. Every polynomial splits uniquely as $f=f_{\le4}+f_{\ge5}$, a part of degree at most $4$ and a part in $\mathfrak{I}_4$, and $f_{\ge5}$ is exactly what $\pi_4$ discards. The ideal does not annihilate $a_p$: its low part $(a_p)_{\le4}$ survives, with constant term $1$ for odd $p$. What the ideal detects is whether $(a_p)_{\ge5}$ is nonzero, that is, whether $\pi_4$ loses information about $a_p$. Since $a_p$ is monic of $u$-degree $(p-1)/2$, its top monomial $u^{(p-1)/2}$ has coefficient $1$, and that monomial lies in $\mathfrak{I}_4$ exactly when $(p-1)/2\ge5$. So $(a_p)_{\ge5}\neq0$ if and only if $(p-1)/2\ge5$, and because the top coefficient is $1$ there is no cancellation that could make the tail vanish.
+
+*The two tests agree.* $T_{2,p}$ fits on $\Sigma_4$ exactly when $(p-1)/2\le4$, that is $p\le9$; and $a_p$ has no part in $\mathfrak{I}_4$ exactly when its degree $(p-1)/2$ is at most $4$, the same condition. For every prime $p\ge11$ both fail: the Seifert genus is at least $5$, and $(a_p)_{\ge5}$ contains $u^{(p-1)/2}$ with coefficient $1$. This is the obstruction of the statement. [The Yekutieli leading coefficient](#lem:yekutieli-leading-coefficient) further identifies the level-$5$ lifting obstruction $\kappa(T_{2,p})$ with this top coefficient; that identification is the content of that lemma, and the present argument uses only the degree comparison. $\square$

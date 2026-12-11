@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "satula-dobaczewski-nazarewicz1998",
+  "type": "article-journal",
+  "title": "Odd-even staggering of nuclear masses: pairing or shape effect?",
+  "author": [
+    {
+      "family": "Satuła",
+      "given": "W."
+    },
+    {
+      "family": "Dobaczewski",
+      "given": "J."
+    },
+    {
+      "family": "Nazarewicz",
+      "given": "W."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "81",
+  "page": "3599",
+  "issued": {
+    "date-parts": [
+      [
+        1998
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevLett.81.3599",
+  "URL": "https://arxiv.org/abs/nucl-th/9804060",
+  "note": "In light nuclei the three-point odd-even mass filter at even centres carries a large single-particle (mean-field level-spacing) part, not only pairing. Cited by docs/audits/2026-12-05-beta-isospin-step-anatomy.md (light band A 17-56 of the T=1 pairing row, bean qou-r6r0). Title, journal, volume, first page, year and DOI checked 2026-12-05 by web search (APS link.aps.org/doi record and arXiv abstract record match); Authors verified 2026-12-05 against the arXiv full text via ar5iv.labs.arxiv.org (printed as W. Satuła, J. Dobaczewski, W. Nazarewicz; initials only). arxiv.org and export.arxiv.org are blocked from the container (proxy 403) and export.arxiv.org is robots-disallowed for the fetch tool. ACCESS: open access on arXiv (nucl-th/9804060); APS version by subscription. Light ingest (owner 2026-12-04): citation only, no full text."
+}

@@ -1,0 +1,269 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-06T03:34:37.311767+00:00",
+  "commitSha": "c905ea6f38dea12b75f19dd0524ba8fe7c0e4df6",
+  "assertions": [
+    {
+      "name": "prediction_P1",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md"
+    },
+    {
+      "name": "prediction_P2",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md"
+    },
+    {
+      "name": "prediction_P3",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 16,
+  "computation": "shell-knot-volume",
+  "scriptFile": "shell_knot_volume_probe.py",
+  "scriptHash": "bcd34db5cec7",
+  "scriptCommitSha": "c905ea6f38dea12b75f19dd0524ba8fe7c0e4df6",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/shell_knot_volume/shell_knot_volume_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/shell_knot_volume/shell_knot_volume_probe.py"
+  },
+  "description": "Does the fold-chain knot volume mark the shell closures? 6 preregistered trials; nothing wired.",
+  "data": {
+    "result": {
+      "closures": [
+        4,
+        10,
+        14,
+        20,
+        25,
+        35,
+        41,
+        63
+      ],
+      "T_at_closures": {
+        "4": 7,
+        "10": 29,
+        "14": 51,
+        "20": 81,
+        "25": 109,
+        "35": 163,
+        "41": 199,
+        "63": 323
+      },
+      "T2_at_closures": {
+        "4": 7,
+        "10": 29,
+        "14": 51,
+        "20": 81,
+        "25": 109,
+        "35": 163,
+        "41": 199,
+        "63": 323
+      },
+      "trials": {
+        "M1_T_minus_1": {
+          "k_at_closures": {
+            "4": 6,
+            "10": 28,
+            "14": 50,
+            "20": 80,
+            "25": 108,
+            "35": 162,
+            "41": 198,
+            "63": 322
+          },
+          "volume_at_closures": {
+            "4": "7.32772475342",
+            "10": "55.6258019928",
+            "14": "100.812166836",
+            "20": "161.963729297",
+            "25": "218.910997699",
+            "35": "328.630088229",
+            "41": "0.0",
+            "63": "0.0"
+          },
+          "comps_at_closures": {
+            "4": 3,
+            "10": 1,
+            "14": 1,
+            "20": 1,
+            "25": 3,
+            "35": 3,
+            "41": 3,
+            "63": 1
+          },
+          "nonhyperbolic_at_closures": [
+            41,
+            63
+          ],
+          "V_closures_in_top12": [
+            35
+          ],
+          "V_pass": false,
+          "L_changes_at_closures": {
+            "4": true,
+            "10": false,
+            "14": false,
+            "20": false,
+            "25": true,
+            "35": true,
+            "41": true,
+            "63": false
+          },
+          "L_change_fraction_W": "0.7097",
+          "L_pass": false
+        },
+        "M2_T2_minus_1": {
+          "k_at_closures": {
+            "4": 6,
+            "10": 28,
+            "14": 50,
+            "20": 80,
+            "25": 108,
+            "35": 162,
+            "41": 198,
+            "63": 322
+          },
+          "volume_at_closures": {
+            "4": "7.32772475342",
+            "10": "55.6258019928",
+            "14": "100.812166836",
+            "20": "161.963729297",
+            "25": "218.910997699",
+            "35": "328.630088229",
+            "41": "0.0",
+            "63": "0.0"
+          },
+          "comps_at_closures": {
+            "4": 3,
+            "10": 1,
+            "14": 1,
+            "20": 1,
+            "25": 3,
+            "35": 3,
+            "41": 3,
+            "63": 1
+          },
+          "nonhyperbolic_at_closures": [
+            41,
+            63
+          ],
+          "V_closures_in_top12": [
+            14
+          ],
+          "V_pass": false,
+          "L_changes_at_closures": {
+            "4": true,
+            "10": false,
+            "14": true,
+            "20": false,
+            "25": true,
+            "35": true,
+            "41": true,
+            "63": false
+          },
+          "L_change_fraction_W": "0.6935",
+          "L_pass": false
+        },
+        "M3_n": {
+          "k_at_closures": {
+            "4": 4,
+            "10": 10,
+            "14": 14,
+            "20": 20,
+            "25": 25,
+            "35": 35,
+            "41": 41,
+            "63": 63
+          },
+          "volume_at_closures": {
+            "4": "2.02988321282",
+            "10": "17.085709483",
+            "14": "26.0544015073",
+            "20": "38.9156410182",
+            "25": "48.7461229716",
+            "35": "69.4400266966",
+            "41": "81.7641597702",
+            "63": "126.716480289"
+          },
+          "comps_at_closures": {
+            "4": 1,
+            "10": 1,
+            "14": 1,
+            "20": 1,
+            "25": 2,
+            "35": 2,
+            "41": 2,
+            "63": 2
+          },
+          "nonhyperbolic_at_closures": [],
+          "V_closures_in_top12": [
+            10,
+            14,
+            20
+          ],
+          "V_pass": false,
+          "L_changes_at_closures": {
+            "4": true,
+            "10": true,
+            "14": true,
+            "20": true,
+            "25": true,
+            "35": true,
+            "41": true,
+            "63": true
+          },
+          "L_change_fraction_W": "1.0",
+          "L_pass": false
+        }
+      },
+      "control": {
+        "T": {
+          "closures_in_top12": [
+            35
+          ]
+        },
+        "T2": {
+          "closures_in_top12": [
+            14
+          ]
+        }
+      },
+      "predictions": {
+        "P1": true,
+        "P2": true,
+        "P3": true
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

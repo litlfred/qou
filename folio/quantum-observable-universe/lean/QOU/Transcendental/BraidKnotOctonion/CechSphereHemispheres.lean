@@ -32,7 +32,7 @@ cover, not over all open covers of `S²`. That this cover computes the full `Ȟ�
 -- Ref: [manuscript] lifting-and-descent, route R3, surface step C1
 -/
 
-namespace QOU.CentralExtension.Cech
+namespace CentralExtension.Cech
 open TopologicalSpace CechGerbe
 
 /-- An open convex cone not containing `0` meets the unit sphere in a
@@ -181,4 +181,4 @@ noncomputable def kummerSurfaceData_sphereHemi (n : ℕ) [NeZero n] :
     KummerSurfaceData S2 n (· = tetCover hemi) :=
   kummerSurfaceData_tet tetCover_hemi n
 
-end QOU.CentralExtension.Cech
+end CentralExtension.Cech

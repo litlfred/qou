@@ -3,7 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 
 # When a Hahn–Exton q-Bessel series is one heat mode
 
-`prop:q-beta-c-k-recursion-from-habiro-q-difference` writes the fibre object as the
+`conj:q-beta-c-k-recursion-from-habiro-q-difference` writes the fibre object as the
 Hecke heat trace `Σ_λ d_λ exp_q(−μ_λ t)` and takes "it is a Hahn–Exton q-Bessel
 function" as a hypothesis. A single heat mode `exp_q(−μ t)` (symmetric q-integers)
 has coefficients `(−μ)^k / [k]_q!`, i.e. `c_k · [k]_q!` is geometric.
@@ -30,7 +30,8 @@ import Mathlib.Tactic.LinearCombination
 
 namespace QOU.MassTheory.QBesselHeatTraceSingleMode
 
-open QOU.QBeta
+open _root_.QBesselContiguityRecurrence
+open _root_.QBesselContiguityRecurrence
 
 variable {K : Type*} [CommRing K]
 

@@ -172,19 +172,18 @@ theorem triFun_one (s0 sp sm : R) : triFun q s0 sp sm (1 : OqSU2 R q) = 0 := by
 
 end Ring
 
-/-! ## Over a field -/
+/-! ## Uniqueness and invariance (commutative ring, `q` not a root of unity) -/
 
-section Field
+section Uniqueness
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
 local notation "qi" => (((q⁻¹ : Kˣ) : K))
 local notation "tw" => torusScaleAlgHom q q⁻¹ q⁻¹⁻¹
 
-theorem jk_inv_ne_zero (k : ℕ) (h : qSqNum q k ≠ 0) : jk (qi * qi) (k + 1) ≠ 0 := by
-  rw [jk_inv_eq, qi_eq_inv, ← qSqNum_eq_jk]
-  have hq0 : (q : K)⁻¹ ≠ 0 := inv_ne_zero q.ne_zero
-  exact mul_ne_zero (pow_ne_zero _ (mul_ne_zero hq0 hq0)) h
+theorem jk_inv_isUnit (k : ℕ) (h : IsUnit (qSqNum q k)) : IsUnit (jk (qi * qi) (k + 1)) := by
+  rw [jk_inv_eq, ← qSqNum_eq_jk]
+  exact (((q⁻¹).isUnit.mul (q⁻¹).isUnit).pow k).mul h
 
 /-- A functional killed by `X₊` satisfies the moment recursion on the block `ζ^k`. -/
 theorem lap_recursion (g : OqSU2 K q →ₗ[K] K) (hp : ∀ x, g (fieldPlus q x) = 0) (k : ℕ) :
@@ -195,7 +194,7 @@ theorem lap_recursion (g : OqSU2 K q →ₗ[K] K) (hp : ∀ x, g (fieldPlus q x)
   rw [qSqNum_eq_jk, qSqNum_eq_jk]
   exact h
 
-variable (hq : ∀ n : ℕ, 0 < n → (q : K) ^ n ≠ 1)
+variable (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1))
 include hq
 
 /-- **Uniqueness.** A functional killed by `X₊`, `X₋` and `X₀` is `g(1)` times the Haar
@@ -211,15 +210,12 @@ theorem eq_smul_haarState (g : OqSU2 K q →ₗ[K] K) (hp : ∀ x, g (fieldPlus 
   have D0 : ∀ x, D (fieldZero q x) = 0 := fun x => by
     simp [hD, h0, haarState_fieldZero_eq_zero q hq]
   have D1 : D 1 = 0 := by simp [hD, haarState_one]
-  have hq1 : (1 : K) - qi ≠ 0 := by
-    rw [sub_ne_zero, ne_comm, qi_eq_inv, inv_ne_one]
-    simpa using hq 1 one_pos
   -- `D` is fixed by the twist
   have Dtw : ∀ x, D (tw x) = D x := fun x => by
     have h := congrArg D (fieldZero_eq q x)
     rw [map_smul, D0, smul_zero, map_sub] at h
     exact (sub_eq_zero.1 h.symm).symm
-  have hns := qSqNum_ne_zero_of_not_root q hq
+  have hns := qSqNum_isUnit_of_not_root q hq
   suffices h : D = 0 from sub_eq_zero.1 h
   refine (pbwBasis q).ext fun i => ?_
   obtain ⟨a, b, c⟩ := i
@@ -231,9 +227,8 @@ theorem eq_smul_haarState (g : OqSU2 K q →ₗ[K] K) (hp : ∀ x, g (fieldPlus 
     rw [pbwMono_neg_nat]
     have h := Dm (monoD q n b (c + 1))
     rw [fieldMinus_monoD, map_smul, smul_eq_mul] at h
-    refine (mul_eq_zero.1 h).resolve_left ?_
-    refine mul_ne_zero (mul_ne_zero (pow_ne_zero _ (Units.ne_zero _)) ?_)
-      (pow_ne_zero _ q.ne_zero)
+    refine (IsUnit.mul_right_eq_zero ?_).mp h
+    refine (((Units.isUnit _).pow _).mul ?_).mul ((Units.isUnit q).pow _)
     rw [← qSqNum_eq_jk]; exact hns c
   · by_cases hbc : b = c
     · -- the block `ζ^c`
@@ -245,25 +240,22 @@ theorem eq_smul_haarState (g : OqSU2 K q →ₗ[K] K) (hp : ∀ x, g (fieldPlus 
       | succ k ih =>
         have h := lap_recursion q D Dp k
         rw [ih, mul_zero, zero_add] at h
-        exact (mul_eq_zero.1 h).resolve_left
-          (mul_ne_zero (jk_inv_ne_zero q k (hns k)) (hns (k + 1)))
+        exact (IsUnit.mul_right_eq_zero ((jk_inv_isUnit q k (hns k)).mul (hns (k + 1)))).mp h
     · -- weight `b − c ≠ 0` under the twist
       have hw := torus_pbwMono (R := K) q q⁻¹ q⁻¹⁻¹ (0, b, c)
       have h := Dtw (pbwMono q (0, b, c))
       rw [hw, map_smul, smul_eq_mul, inv_inv, zpow_zero, one_mul] at h
       have h' : ((((q ^ ((b : ℤ) - c) : Kˣ)) : K) - 1) * D (pbwMono q (0, b, c)) = 0 := by
         linear_combination h
-      exact (mul_eq_zero.1 h').resolve_left
-        (sub_ne_zero.2 (zpow_ne_one q hq (by omega)))
+      exact (zpow_sub_one_isUnit q hq (by omega)).mul_right_eq_zero.mp h'
   · -- `a > 0`: the monomial is in the image of `X₊`
     obtain ⟨n, hn⟩ : ∃ n : ℕ, a = ((n + 1 : ℕ) : ℤ) := ⟨(a - 1).toNat, by omega⟩
     subst hn
     rw [pbwMono_nat]
     have h := Dp (monoA q n (b + 1) c)
     rw [fieldPlus_monoA, map_smul, smul_eq_mul] at h
-    refine (mul_eq_zero.1 h).resolve_left ?_
-    exact mul_ne_zero (mul_ne_zero (pow_ne_zero _ q.ne_zero) (jk_inv_ne_zero q b (hns b)))
-      (pow_ne_zero _ (Units.ne_zero _))
+    refine (IsUnit.mul_right_eq_zero ?_).mp h
+    exact (((Units.isUnit q).pow _).mul (jk_inv_isUnit q b (hns b))).mul ((Units.isUnit _).pow _)
 
 omit hq in
 /-- Coordinate functionals separate points. -/
@@ -294,9 +286,9 @@ theorem haarState_pbwMono_eq_zero (i : MonoIdx) (hi : i.1 ≠ 0 ∨ (i.2.1 : ℤ
     haarState q (pbwMono q i) = 0 := by
   rcases hi with ha | hs
   · refine haarState_eq_zero_of_torus q q 1 _ ?_ _ (torus_pbwMono q q 1 i)
-    rw [one_zpow, mul_one]; exact zpow_ne_one q hq ha
+    rw [one_zpow, mul_one]; exact zpow_sub_one_isUnit q hq ha
   · refine haarState_eq_zero_of_torus q 1 q _ ?_ _ (torus_pbwMono q 1 q i)
-    rw [one_zpow, one_mul]; exact zpow_ne_one q hq hs
+    rw [one_zpow, one_mul]; exact zpow_sub_one_isUnit q hq hs
 
 /-- The Haar state is transpose invariant. -/
 theorem haarState_transpose (x : OqSU2 K q) : haarState q (transpose q x) = haarState q x := by
@@ -328,9 +320,19 @@ theorem eq_smul_haarState_of_leftConv (g : OqSU2 K q →ₗ[K] K)
     rw [field, pair_leftInvOp, hg, map_smul, triFun_one, smul_zero]
   exact eq_smul_haarState q hq g (gX 0 1 0) (gX 0 0 1) (gX 1 0 0)
 
-omit hq
+end Uniqueness
 
-/-! ## Roots of unity -/
+/-! ## Roots of unity (integral domain) -/
+
+section Domain
+
+variable {K : Type*} [CommRing K] [IsDomain K] (q : Kˣ)
+
+local notation "qi" => (((q⁻¹ : Kˣ) : K))
+
+theorem jk_inv_ne_zero (k : ℕ) (h : qSqNum q k ≠ 0) : jk (qi * qi) (k + 1) ≠ 0 := by
+  rw [jk_inv_eq, ← qSqNum_eq_jk]
+  exact mul_ne_zero (pow_ne_zero _ (mul_ne_zero (q⁻¹).ne_zero (q⁻¹).ne_zero)) h
 
 /-- **No-go.** If some functional with `g(1) ≠ 0` is killed by `X₊`, then every
 `[n+1]_{q²}` is nonzero. -/
@@ -377,6 +379,6 @@ theorem not_leftConv_invariant_of_root {N : ℕ} (h : (q : K) ^ (2 * (N + 1)) = 
   show g (leftInvOp q (triFun q 0 1 0) x) = 0
   rw [pair_leftInvOp, hg, map_smul, triFun_one, smul_zero]
 
-end Field
+end Domain
 
 end QOU.FluidDynamics.HaarCoproductInvariance

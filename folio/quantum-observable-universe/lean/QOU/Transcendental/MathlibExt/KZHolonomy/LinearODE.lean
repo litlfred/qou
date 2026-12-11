@@ -30,7 +30,7 @@ multiplication) satisfies `(L U)' = 0`, so `L U = 1`; and `Z = U L` solves
 
 open Set NNReal
 
-namespace QOU.Mass.KZHolonomy
+namespace KZHolonomy
 
 section General
 
@@ -274,4 +274,4 @@ theorem IsFundSol.isUnit {X U : ℝ → A} (hX : ContinuousOn X (Icc 0 1)) (hU :
   intro t ht
   exact ⟨⟨U t, L t, (hL t ht).2, (hL t ht).1⟩, rfl⟩
 
-end QOU.Mass.KZHolonomy
+end KZHolonomy

@@ -86,20 +86,20 @@ def p12 : Matrix T T k := Matrix.of fun a b => if a = (b.2.1, b.1, b.2.2) then 1
 def p23 : Matrix T T k := Matrix.of fun a b => if a = (b.1, b.2.2, b.2.1) then 1 else 0
 
 /-- `exp(x/2)` truncated at degree `N`: `Σ_{i<N} x^i / (2^i i!)`. -/
-noncomputable def expHalfT {R : Type*} [Ring R] [Algebra ℚ R] (N : ℕ) (x : R) : R :=
+def expHalfT {R : Type*} [Ring R] [Algebra ℚ R] (N : ℕ) (x : R) : R :=
   ∑ i ∈ Finset.range N, ((2 ^ i * i.factorial : ℕ) : ℚ)⁻¹ • x ^ i
 
 /-- `q = e^{h/2}` modulo `h^N`, at `h = c`. -/
-noncomputable def qh (N : ℕ) (c : k) : k := expHalfT N c
+def qh (N : ℕ) (c : k) : k := expHalfT N c
 
 /-- `q⁻¹ = e^{−h/2}` modulo `h^N`, at `h = c`. -/
-noncomputable def qhInv (N : ℕ) (c : k) : k := expHalfT N (-c)
+def qhInv (N : ℕ) (c : k) : k := expHalfT N (-c)
 
 /-- The first Drinfeld generator `P₁₂ · E_N(c P₁₂)`. -/
-noncomputable def dSigma1 (N : ℕ) (c : k) : Matrix T T k := p12 * expHalfT N (c • p12)
+def dSigma1 (N : ℕ) (c : k) : Matrix T T k := p12 * expHalfT N (c • p12)
 
 /-- The second Drinfeld generator `Φ(c P₂₃, c P₁₂) · P₂₃ E_N(c P₂₃) · Φ(c P₁₂, c P₂₃)`. -/
-noncomputable def dSigma2 (N : ℕ) (Φ : FreeAlgebra ℚ (Fin 2)) (c : k) : Matrix T T k :=
+def dSigma2 (N : ℕ) (Φ : FreeAlgebra ℚ (Fin 2)) (c : k) : Matrix T T k :=
   eval (c • p23) (c • p12) Φ * (p23 * expHalfT N (c • p23)) * eval (c • p12) (c • p23) Φ
 
 /-- The weight of a basis vector: the number of tensor factors equal to `e₁`. -/

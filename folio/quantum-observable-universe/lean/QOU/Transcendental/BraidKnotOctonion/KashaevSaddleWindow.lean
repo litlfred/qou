@@ -25,6 +25,8 @@
 
   -- Ref: [leitner2026] QOU/Knot/KashaevWindowAssembly.lean
   -- Ref: [leitner2026] QOU/Knot/KashaevRatioExpansion.lean
+
+Archimedean step: T2 abs_sum_kashaevProd_saddle_window_le (the saddle-window sum).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevWindowAssembly
 

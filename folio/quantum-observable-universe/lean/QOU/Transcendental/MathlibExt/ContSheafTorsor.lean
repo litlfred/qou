@@ -47,7 +47,7 @@ strangler-boundary audit (`scripts/transcendental-boundary-audit.py`) classes
 
 open CategoryTheory Opposite TopologicalSpace StackGerbe
 
-namespace QOU.CentralExtension
+namespace CentralExtension
 
 namespace Cech
 
@@ -183,4 +183,4 @@ end Chern
 
 end Cech
 
-end QOU.CentralExtension
+end CentralExtension
