@@ -1369,6 +1369,23 @@
         "reviewed_at": "2026-12-11T20:27:56.783Z",
         "reviewed_sha": "cabf9608c530424eefc9acf45a82b1c6305a51b2",
         "evidence": "head cabf9608c530. .lean:127-133 topological_mass_formula_algebraic: hc (c w in Z[h]) + hbeta (trM = sum_{w in s} c w * t w) = .md item 1 hyp (i) (finite Z[h]-combination of T_w + linearity of tr_M); ht (t w in Z[z,h], z=q^3 u^-1, h=q-q^-1) = hyp (ii) = conj:full-pole-structure-mass-trace item 1 minus its degree bound (unused); ht only for w in s, implied by the .md 'every T_w'; hu: u=q^2+1 is the invertibility the target ring presupposes. Nothing else assumed; conclusion trM in preTauRing = Z[q,q^-1,(q^2+1)^-1] (l.90) is not a hypothesis. Item 2 = algebraicMass_unique. prf step 1 explains the Lean: expansion, linearity, Z[h] in Z[z,h] (adjoin_mono), Subalgebra.sum_mem/mul_mem. Compiles exit 0, no sorry; axioms propext, Classical.choice, Quot.sound. Non-vacuous: scratch instance over Q with q=2,u=5,s={()},c=h,t=z compiles. r6 fail resolved."
+      },
+      {
+        "field_hash": {
+          "md": "dbd08fb183dc",
+          "ts": "129bb0203577",
+          "lean": "9e0985841e27",
+          "lean_statement": "5d32f721e3d5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-r10-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T23:20:06.129Z",
+        "reviewed_sha": "6751c6111354c811fa6772cf7befa50345b465dd",
+        "evidence": "topological-mass-formula-algebraic.lean:166-178 topological_mass_formula_algebraic compiles (MarkovTracePoleStructure olean built in private overlay), #print axioms = propext, Classical.choice, Quot.sound. Statement matches: hz (q^2+1)z=q^3 and hu u=q^2+1 are the .md's z=q^3/(q^2+1) with q^2+1 inverted; coeffRing q q^-1 = Z[q-q^-1, q*q^-1] = Z[h] since q*q^-1=1, so Algebra.adjoin (coeffRing) (range sigma) is exactly 'beta in H_n(q) with coefficients in Z[h]' (contains every T_w and, as sigma_i^-1 = sigma_i - h, every braid image); any Markov trace T (unique given z, existence ocneanuMarkovTrace) = tr_M; preTauRing = Z[q,q^-1,u^-1] = Z[q^{+-1}][(q^2+1)^-1]. Item 1 now derived from markovTrace_mem_zSpan (prop:full-pole-structure-mass-trace, proposition, lean.ref full_pole_structure_mass_trace) via markovTrace_mem_preTau :131-158 (z = q^3 u^-1, Z[h] subset L, closure induction): no hidden or self-assuming hypotheses. Item 2 = algebraicMass_unique (w unit plays hbar_q^2); the archimedean Phi_1 = ln|Vol_{q0}| clause is definitional, not a Lean claim. Proof .md item 1 explains Jones recursion (tr_incl / tr_coset steps keep or multiply by z, degree <= n-1 = m), preTau_mem with u=q^2+1, induction over the sum; item 2 explains uniqueness by multiplying by the inverse. Non-blocking nits: Lean module doc :14 still says Vol_q in Z[q^{+-1/2}]; proof list item '2. The specialisation' is not statement item 2; 'forall m : R' shadows m : N."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2888,6 +2905,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-11T20:27:56.783Z",
+  "updated_at": "2026-12-11T23:20:06.129Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
