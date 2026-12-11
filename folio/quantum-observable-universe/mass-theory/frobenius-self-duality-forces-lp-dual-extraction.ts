@@ -28,7 +28,7 @@ export default conjecture({
   label: "conj:frobenius-self-duality-forces-lp-dual-extraction",
   tracking: ["qou-zyed"],
   authorNotes: [
-    { kind: "status", date: "2026-12-11", body: "Kind change proposition -> conjecture (owner card 2026-12-11, \"Apply all\"). Open: that the trace pairing on TL_n(q) is unimodular over R (not only non-degenerate over the fraction field), and that tau-extraction gives the LP shadow prices rather than being renamed as them. Bean qou-zyed. The argument is kept as rem:frobenius-self-duality-forces-lp-dual-extraction-argument." },
+    { kind: "status", date: "2026-12-11", body: "Kind change proposition -> conjecture (owner card 2026-12-11, \"Apply all\"). Open: that the trace pairing on TL_n(q) is unimodular over R (not only non-degenerate over the fraction field), and that tau-extraction gives the LP shadow prices rather than being renamed as them. Bean qou-zyed. The argument is kept in the proof block `prf:frobenius-self-duality-forces-lp-dual-extraction`, which opens by saying it supports and does not prove the conjecture (the merge with origin/main kept main's block, so the planned label rem:frobenius-self-duality-forces-lp-dual-extraction-argument was not created)." },
     {
       kind: "status",
       date: "2026-12-11",

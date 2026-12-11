@@ -16,7 +16,7 @@ export default conjecture({
     {
       kind: "status",
       date: "2026-12-11",
-      body: "Kind changed proposition -> definition (owner card 2026-12-11, \"Apply all\"): the block defines Phi_k and the residue m^{>=4}; it asserts no property, and the Lean plancherel_term_7 is a definition. The former proof block, which checks well-definedness, is now the remark rem:plancherel-term-7-well-defined.",
+      body: "Kind changed proposition -> definition (owner card 2026-12-11, \"Apply all\"): the block defines Phi_k and the residue m^{>=4}; it asserts no property, and the Lean plancherel_term_7 is a definition. The former proof block, which checks well-definedness, is now the remark rem:plancherel-term-7-well-defined. (Not applied, 2026-12-11 merge review: the merge with origin/main kept main's kind, conjecture `conj:plancherel-term-7-formulation` tracked by qou-j4cz, and main's proof block `prf:plancherel-term-7-formulation`, which now carries the well-definedness text; the definition label and the remark were not created. Which kind stands is for the owner: both changes cite rulings of 2026-12-11.)",
     },
     {
       kind: "status",

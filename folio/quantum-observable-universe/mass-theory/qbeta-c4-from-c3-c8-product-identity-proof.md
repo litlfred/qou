@@ -1,4 +1,4 @@
-This remark shows that the [product identity conjecture](#conj:qbeta-c4-from-c3-c8-product-identity) is conditional on two closed forms. It assumes the closed form $c_4 = c_3\,b^4$ of
+This sketch shows that the [product identity conjecture](#conj:qbeta-c4-from-c3-c8-product-identity) is conditional on two closed forms. It assumes the closed form $c_4 = c_3\,b^4$ of
 [the $c_k$ closed-form conjecture](#conj:qbeta-c-k-closed-forms) and the closed form
 $c_8 = c_3^2\,b^4$ recorded with
 [the silver-ratio values of $c_8, c_9, c_{10}$](#prop:qbeta-c8-c10-silver-rationals).

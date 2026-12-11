@@ -28,7 +28,7 @@ export default conjecture({
     {
       kind: "status",
       date: "2026-12-11",
-      body: "Kind changed proposition -> conjecture (owner card 2026-12-11, \"Apply all\"): the Lean placement_depth is a constant lookup table and proves nothing about the operations, so the result is not proved in the sense of the three-way rule. The argument is kept as the remark rem:knot-indexed-convolution-grid-argument. Formalisation bean qou-55ub.",
+      body: "Kind changed proposition -> conjecture (owner card 2026-12-11, \"Apply all\"): the Lean placement_depth is a constant lookup table and proves nothing about the operations, so the result is not proved in the sense of the three-way rule. The argument is kept in the proof block `prf:knot-indexed-convolution-grid` (the merge with origin/main kept main's block, so the planned label rem:knot-indexed-convolution-grid-argument was not created). Formalisation bean qou-55ub.",
     },
     {
       kind: "status",

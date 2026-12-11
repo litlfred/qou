@@ -38,7 +38,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-11",
-      body: "Non-vanishing formalised: `QOU.MassEndomorphism.PhiQConvergence.quantumDilog_converges_pos` proves `Multipliable` and `0 < ∏'` (module `QuantumDilogPositive.lean`; factors positive by `quantumDilog_denom_pos` in `QOU/Core/QuantumDilogDenomPos.lean`, over a strictly ordered commutative ring with `u = q⁻¹`; log-summability from the geometric terms `summable_quantumDilog_terms` via `Real.summable_log_one_add_of_summable`; value `exp(∑ log) > 0` by `Real.rexp_tsum_eq_tprod`). The lean.ref now names it; `quantumDilog_multipliable` is kept.",
+      body: "Non-vanishing formalised: `QOU.MassEndomorphism.PhiQConvergence.quantumDilog_converges_pos` proves `Multipliable` and `0 < ∏'` (module `QuantumDilogPositive.lean`; factors positive by `quantumDilog_denom_pos` in `QOU/Core/QuantumDilogDenomPos.lean`, over a strictly ordered commutative ring with `u = q⁻¹`; log-summability from the geometric terms `summable_quantumDilog_terms` via `Real.summable_log_one_add_of_summable`; value `exp(∑ log) > 0` by `Real.rexp_tsum_eq_tprod`). It is a supporting theorem, not the lean.ref: the lean.ref `quantumDilog_converges_ne_zero` proves the statement as it stands (multipliable, value non-zero). This theorem proves more, that the value is positive, so the statement could say \"positive\" (2026-12-11 merge review: offered to the owner). `quantumDilog_multipliable` is kept.",
     },
   ],
 });

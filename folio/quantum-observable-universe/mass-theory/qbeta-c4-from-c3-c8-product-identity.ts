@@ -30,7 +30,7 @@ export default conjecture({
     {
       kind: "status",
       date: "2026-12-11",
-      body: "Kind changed proposition -> conjecture (owner card 2026-12-11, \"Apply all\"): the identity c_8 = c_3 c_4 for all b follows only from the closed forms c_4 = c_3 b^4 (conj:qbeta-c-k-closed-forms) and c_8 = c_3^2 b^4, so it is conditional on a conjecture; the Lean checks only the silver-ratio arithmetic. The former proof block is now the remark rem:qbeta-c4-from-c3-c8-conditional-derivation. Tracking bean qou-eflf.",
+      body: "Kind changed proposition -> conjecture (owner card 2026-12-11, \"Apply all\"): the identity c_8 = c_3 c_4 for all b follows only from the closed forms c_4 = c_3 b^4 (conj:qbeta-c-k-closed-forms) and c_8 = c_3^2 b^4, so it is conditional on a conjecture; the Lean checks only the silver-ratio arithmetic. The former proof block keeps its label `prf:qbeta-c4-from-c3-c8-product-identity` and now opens by saying the identity is conditional (the merge with origin/main kept main's block, so the planned label rem:qbeta-c4-from-c3-c8-conditional-derivation was not created). Tracking bean qou-eflf.",
     },
     {
       kind: "status",
