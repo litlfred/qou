@@ -168,14 +168,6 @@
     "classical-choice"
    ]
   },
-  "MathlibExt/MultipleZetaReal.lean": {
-   "compConst": [
-    "limit-existence"
-   ],
-   "mzv": [
-    "limit-existence"
-   ]
-  },
   "Nuclear/C1ConnectionAnalyticDischarge.lean": {
    "infSideSeries": [
     "limit-existence"
