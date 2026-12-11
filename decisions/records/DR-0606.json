@@ -1,0 +1,72 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0606",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The Watson FCC mirror probe uses the exact lattice Green table over Q and a multi-start Thomson search; its scored ACCURACY.md row moves (median 6.07 % -> 5.69 %, 39K/39Ca split…",
+  "decides": "Switch the Watson probe to the exact table, moving a scored row?",
+  "statement": "The Watson FCC mirror probe uses the exact lattice Green table over Q and a multi-start Thomson search; its scored ACCURACY.md row moves (median 6.07 % -> 5.69 %, 39K/39Ca split 7.835 -> 7.719 MeV, the lower-energy state).",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "accuracy"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Switch, multi-start search",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L743",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L743",
+      "quote": "Switch, multi-start search"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11190",
+      "url": "https://github.com/litlfred/qou/pull/11190"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#11191",
+      "url": "https://github.com/litlfred/qou/pull/11191"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 743"
+    }
+  ]
+}

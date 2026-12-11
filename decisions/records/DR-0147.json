@@ -1,0 +1,64 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0147",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Research swarm fronts that may need the owner run as interactive child sessions, not background agents",
+  "decides": "Research swarm fronts that may need the owner run as interactive child sessions, not background agents",
+  "statement": "Research swarm fronts that may need the owner run as interactive child sessions, not background agents.",
+  "topics": [
+    "pull-requests",
+    "nuclear",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L385",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L385",
+      "quote": "If you are swarming a process around research that might require interaction with the author or owner then that should be a proper child sibling that is interactive not a spawning process that you can't engage in. You too child siblings you just launched right now are not interactive so I cannot help steer your questions around derivation or research topics. This should be a general practice unless it's known that the swarm activities very mechanical and does not need any human attraction. Update skills and tools and process."
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-2k68"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-mi15"
+    }
+  ],
+  "decidedAt": "2026-11-25",
+  "raisedAt": "2026-11-25",
+  "history": [
+    {
+      "at": "2026-11-25",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 385"
+    }
+  ]
+}

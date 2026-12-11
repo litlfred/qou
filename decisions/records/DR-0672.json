@@ -1,0 +1,83 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0672",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Bond terms are read on a common strand space (b = L)",
+  "decides": "Read production bond terms on a common strand space under the centre chart?",
+  "statement": "Bond terms are read on a common strand space (b = L).",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "nuclear",
+    "mass",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Yes, common strand space (b = L)",
+      "chosen": true
+    },
+    {
+      "label": "Add as a Conditional row only",
+      "chosen": false
+    },
+    {
+      "label": "Keep per-piece reading",
+      "chosen": false
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L812",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L812",
+      "quote": "Yes, common strand space (b = L) … Add as a Conditional row only … Keep per-piece reading"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM5b14PGe7UurfMxYtS4ShsZ"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11613",
+      "url": "https://github.com/litlfred/qou/pull/11613"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 812"
+    }
+  ]
+}

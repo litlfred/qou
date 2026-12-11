@@ -1,0 +1,68 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0432",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The lead merges tonight's queue (one-time exception to never-self-merge)",
+  "decides": "The lead merges tonight's queue (one-time exception to never-self-merge)",
+  "statement": "The lead merges tonight's queue (one-time exception to never-self-merge).",
+  "topics": [
+    "lean",
+    "merge",
+    "decision-cards",
+    "site",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "You (lead) merge now",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L605",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L605",
+      "quote": "You (lead) merge now"
+    }
+  ],
+  "decidedAt": "2026-11-30",
+  "raisedAt": "2026-11-30",
+  "history": [
+    {
+      "at": "2026-11-30",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 605"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0751",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Rank two is carried by named choice N46, polynomial growth of the fibre ranks of the simple objects (equivalently finite GK dimension of τ(A)); the axioms do not force the rank",
+  "decides": "Which hypothesis should carry rank two, now that the axioms provably can't?",
+  "statement": "Rank two is carried by named choice N46, polynomial growth of the fibre ranks of the simple objects (equivalently finite GK dimension of τ(A)); the axioms do not force the rank.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "named-choices",
+    "conjectures",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "A: Growth (G) named choice, PR",
+      "chosen": true
+    },
+    {
+      "label": "B: Rank-naturality named choice",
+      "chosen": false
+    },
+    {
+      "label": "C: Rank two as an axiom",
+      "chosen": false
+    },
+    {
+      "label": "D: Only fix N-table wording",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L59",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L59",
+      "quote": "A: Growth (G) named choice, PR"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-07-rank-two-gap-growth-route.md`; block `conj:fibre-polynomial-growth`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 59"
+    }
+  ]
+}

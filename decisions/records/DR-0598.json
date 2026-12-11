@@ -1,0 +1,83 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0598",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Strengthen `KZPullbackGenerators` (n = 3): tie `k` to `kzBraidRep`",
+  "decides": "What should happen to the KZPullbackGenerators class now?",
+  "statement": "Strengthen `KZPullbackGenerators` (n = 3): tie `k` to `kzBraidRep`.",
+  "topics": [
+    "decision-cards",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Strengthen: tie k to kzBraidRep",
+      "chosen": true
+    },
+    {
+      "label": "Keep as is",
+      "chosen": false
+    },
+    {
+      "label": "Retire to fsh-guts",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L144",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L144",
+      "quote": "Strengthen: tie k to kzBraidRep … Keep as is … Retire to fsh-guts"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11169",
+      "url": "https://github.com/litlfred/qou/pull/11169"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#11174",
+      "url": "https://github.com/litlfred/qou/pull/11174"
+    },
+    {
+      "kind": "file",
+      "ref": "thread 'Construct n=3 KZ pullback generators'; issue #11169, PR #11174"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 144"
+    }
+  ]
+}

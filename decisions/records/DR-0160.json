@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0160",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Relayed: library `sections/` is public, as derived KG; PDFs stay in qou-private",
+  "decides": "Relayed: library `sections/` is public, as derived KG; PDFs stay in qou-private",
+  "statement": "Relayed: library `sections/` is public, as derived KG; PDFs stay in qou-private.",
+  "topics": [
+    "decision-cards",
+    "knowledge-graph",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L398",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L398"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#9428",
+      "url": "https://github.com/litlfred/qou/pull/9428"
+    }
+  ],
+  "decidedAt": "2026-11-25",
+  "raisedAt": "2026-11-25",
+  "history": [
+    {
+      "at": "2026-11-25",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 398"
+    }
+  ]
+}

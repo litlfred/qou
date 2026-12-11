@@ -1,0 +1,81 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0889",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The Markov conditional expectation vs non-abelian Kron reduction theorems go to a PR and the merge steward",
+  "decides": "Open a PR for the Markov trace and Kron reduction theorems?",
+  "statement": "The Markov conditional expectation vs non-abelian Kron reduction theorems go to a PR and the merge steward.",
+  "topics": [
+    "lean",
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Yes, open PR for the steward",
+      "chosen": true
+    },
+    {
+      "label": "Also add a paper remark",
+      "chosen": false
+    },
+    {
+      "label": "Not yet, I will read the branch",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L954",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L954",
+      "quote": "Yes, open PR for the steward"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgRzexjgZkCN6Fo7anq2Jk7J"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "thread \"Prove Markov trace commutes with Kron reduction\"; `MathlibExt/Electrical/MarkovKron.lean`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 954"
+    }
+  ]
+}

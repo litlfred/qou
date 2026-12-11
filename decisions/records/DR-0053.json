@@ -1,0 +1,65 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0053",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Calibration inputs and refutations that use measured values stay in Lean",
+  "decides": "Calibration inputs and refutations that use measured values stay in Lean",
+  "statement": "Calibration inputs and refutations that use measured values stay in Lean.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L318",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L318"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#8917",
+      "url": "https://github.com/litlfred/qou/pull/8917"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#8916",
+      "url": "https://github.com/litlfred/qou/pull/8916"
+    }
+  ],
+  "decidedAt": "2026-11-21",
+  "raisedAt": "2026-11-21",
+  "history": [
+    {
+      "at": "2026-11-21",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 318"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0028",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The γγ word is selected by whole-word linking neutrality",
+  "decides": "The γγ word is selected by whole-word linking neutrality",
+  "statement": "The γγ word is selected by whole-word linking neutrality",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "nuclear",
+    "conjectures",
+    "knots",
+    "terminology",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L238",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L238"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#8835",
+      "url": "https://github.com/litlfred/qou/pull/8835"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-99qc"
+    },
+    {
+      "kind": "file",
+      "ref": "`QOU/PhotonU1NeutralCut.lean` (table, writhe); `computations/probes/gg_photon_cut/u1_neutral_cut_probe.py` + `u1-neutral-cut-d2.witness.json` (selection); bean `qou-99qc`; PR #8835"
+    }
+  ],
+  "decidedAt": "2026-11-21",
+  "raisedAt": "2026-11-21",
+  "history": [
+    {
+      "at": "2026-11-21",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 238"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0702",
+  "status": "duplicate",
+  "kind": "working-instruction",
+  "title": "The antiparticle is the dual-weight map; crossing reversal is time reversal (Route A)",
+  "decides": "With both routes written up, which gives way: crossings or Borromean?",
+  "statement": "The antiparticle is the dual-weight map; crossing reversal is time reversal (Route A). The Borromean proton stays.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "mass",
+    "named-choices",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Route A: weights flip",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L843",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L843",
+      "quote": "Route A: weights flip … Research both first"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11720",
+      "url": "https://github.com/litlfred/qou/pull/11720"
+    }
+  ],
+  "decidedAt": "2026-12-05",
+  "raisedAt": "2026-12-05",
+  "history": [
+    {
+      "at": "2026-12-05",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 843"
+    }
+  ],
+  "duplicateOf": "DR-0702"
+}

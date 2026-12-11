@@ -1,0 +1,77 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0953",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The typed constants of the production nuclear arm (#13354 arm_4) are registered as named choices N50–N54 (Nilsson l² coefficient 11/500; chamber point (400, 26, 10) with gaps…",
+  "decides": "The typed constants of the production nuclear arm (#13354 arm_4) are registered as named choices N50–N54 (Nilsson l² coefficient 11/500; chamber point (400, 26, 10) with gaps…",
+  "statement": "The typed constants of the production nuclear arm (#13354 arm_4) are registered as named choices N50–N54 (Nilsson l² coefficient 11/500; chamber point (400, 26, 10) with gaps 27/26 and 33/26 E_TD; A_ref = 150; gap-ratio cap 23/20; preformation factor 1/20 at N = 126), with their measured spreads; the four arm_4 dashboard rows name them; no number changes.",
+  "topics": [
+    "decision-cards",
+    "nuclear",
+    "named-choices",
+    "accuracy",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Named choices, no number change",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L989",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L989",
+      "quote": "Named choices, no number change … try derive fitted … make sure tracked"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMN12BgxL5syEQfCgF99BAPj"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13354",
+      "url": "https://github.com/litlfred/qou/pull/13354"
+    },
+    {
+      "kind": "file",
+      "ref": "docs/audits/2026-12-11-production-nuclear-constants.md"
+    }
+  ],
+  "decidedAt": "2026-12-11",
+  "raisedAt": "2026-12-11",
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 989"
+    }
+  ]
+}

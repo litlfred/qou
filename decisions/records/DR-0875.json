@@ -1,0 +1,81 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0875",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Mass theory: approve the restated `prop:gb-residue-spectral-sum` (with new `def:cyclotomic-principal-part`) and `prop:knot-operator-transition` (unknot at A=3, Hopf link at A=4)…",
+  "decides": "Approve the two restated mass-theory propositions and three small fixes in #13017?",
+  "statement": "Mass theory: approve the restated `prop:gb-residue-spectral-sum` (with new `def:cyclotomic-principal-part`) and `prop:knot-operator-transition` (unknot at A=3, Hopf link at A=4), plus three small statement fixes (volume-tower-decomposition: hyperbolic knots; operator-valued-combiner-convergence: finite telescoping product; averaging-resonance-rule: wrap depends on the braid).",
+  "topics": [
+    "decision-cards",
+    "paper",
+    "mass",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Approve all as drafted",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L940",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L940",
+      "quote": "Approve all as drafted"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgMstAhp2wYfP31pxNzQy96j"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13017",
+      "url": "https://github.com/litlfred/qou/pull/13017"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-uisz"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #13017; bean qou-uisz"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 940"
+    }
+  ]
+}

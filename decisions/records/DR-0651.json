@@ -1,0 +1,73 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0651",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The q-walk's preference (drift q − q⁻¹, bar-odd) is read as a candidate for the open chirality bit χ, as a conjecture only",
+  "decides": "Which sign should the walk's preference q − q⁻¹ correspond to?",
+  "statement": "The q-walk's preference (drift q − q⁻¹, bar-odd) is read as a candidate for the open chirality bit χ, as a conjecture only.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "mass",
+    "conjectures",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Chirality bit χ",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L788",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L788",
+      "quote": "Chirality bit χ … 2 is a normalisation → [2]_q as part of probabolity like reading? … of two choices gives a preferences, prefences is what cooreponds to dlex sign. … two braid steps to define something that closes to loop (like neutrino)"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMGZxpXGoWqhLeXvkefEHfzc"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11470",
+      "url": "https://github.com/litlfred/qou/pull/11470"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 788"
+    }
+  ]
+}

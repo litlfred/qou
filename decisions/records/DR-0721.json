@@ -1,0 +1,70 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0721",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "No standalone α / lepton paper: keep the results inside the main volume with honest labels",
+  "decides": "No standalone α / lepton paper: keep the results inside the main volume with honest labels",
+  "statement": "No standalone α / lepton paper: keep the results inside the main volume with honest labels.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "mass",
+    "alpha-em",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L849",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L849",
+      "quote": "why stnadalone? … keep the results inside the main volume with honest label"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11859",
+      "url": "https://github.com/litlfred/qou/pull/11859"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#11858",
+      "url": "https://github.com/litlfred/qou/pull/11858"
+    }
+  ],
+  "decidedAt": "2026-12-05",
+  "raisedAt": "2026-12-05",
+  "history": [
+    {
+      "at": "2026-12-05",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 849"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0619",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Neutrino lepton number stays open; keep researching",
+  "decides": "The neutrino is its own antiparticle as a word. Where should its lepton number come from?",
+  "statement": "Neutrino lepton number stays open; keep researching.",
+  "topics": [
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "mass",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Keep open, research more",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L756",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L756",
+      "quote": "Keep open, research more"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11308",
+      "url": "https://github.com/litlfred/qou/pull/11308"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-kl39"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 756"
+    }
+  ]
+}

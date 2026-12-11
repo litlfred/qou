@@ -1,0 +1,72 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0668",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Deuteron trefoil factor: keep both readings open, wire neither",
+  "decides": "Which reading of the trefoil factor should deuteron binding use?",
+  "statement": "Deuteron trefoil factor: keep both readings open, wire neither.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "nuclear",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Keep both open, wire neither",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L808",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L808",
+      "quote": "Keep both open, wire neither"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM3F49xjyZWFsP8rafzMCdus"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11448",
+      "url": "https://github.com/litlfred/qou/pull/11448"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 808"
+    }
+  ]
+}

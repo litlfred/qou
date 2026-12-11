@@ -1,0 +1,70 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0526",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "G2: the base curve carries the full S5 symmetry, as a named choice (Conditional)",
+  "decides": "G2: the base curve carries the full S5 symmetry, as a named choice (Conditional)",
+  "statement": "G2: the base curve carries the full S5 symmetry, as a named choice (Conditional).",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "named-choices",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L134",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L134",
+      "quote": "A, but is there soemthign.... maybe both covers exist and intefact and we ar e missing the intreaction so fat."
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11138",
+      "url": "https://github.com/litlfred/qou/pull/11138"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-khmu"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Close the Bring surface gaps\"; PR #11138; bean `qou-khmu`"
+    }
+  ],
+  "decidedAt": "2026-12-03",
+  "raisedAt": "2026-12-03",
+  "history": [
+    {
+      "at": "2026-12-03",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 134"
+    }
+  ]
+}

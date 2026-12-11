@@ -1,0 +1,92 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0741",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Five mass-theory Lean backings land over a field with a strangler admit: hecke-radical-is-tl-kernel, knot-factor-spectral-derivation, wenzl-qmn-synergy, wigner-2-coefficient…",
+  "decides": "How should the 5 held proofs land, given the field-only library is 90 modules?",
+  "statement": "Five mass-theory Lean backings land over a field with a strangler admit: hecke-radical-is-tl-kernel, knot-factor-spectral-derivation, wenzl-qmn-synergy, wigner-2-coefficient, y-lambda-closed-form-wenzl-bridge. Their Lean needs the Field-only seminormal / Ocneanu / TL-kernel cone (90 modules, about 33,000 lines); the five files move to a commutative ring with that cone (bean qou-tnz3).",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "mass",
+    "transcendental",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Open the PR now with an admit",
+      "chosen": true
+    },
+    {
+      "label": "Migrate the library to rings first",
+      "chosen": false
+    },
+    {
+      "label": "Keep them held",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L49",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L49",
+      "quote": "Open the PR now with an admit"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgAuuDcH47AA2UeidJmtpEei"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13135",
+      "url": "https://github.com/litlfred/qou/pull/13135"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-tnz3"
+    },
+    {
+      "kind": "file",
+      "ref": "bean qou-tnz3; issue #13135"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 49"
+    }
+  ]
+}

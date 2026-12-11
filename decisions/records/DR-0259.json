@@ -1,0 +1,61 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0259",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The categorical Yang–Mills equation is `d_∇ ⋆_q F_∇ = ⋆_q J_ψ`, an equation of (n−1)-forms with `J_ψ ∈ Ω¹(A)`; the old `q·[F, ⋆_q F]` term (degree n) is dropped, and a…",
+  "decides": "The categorical Yang–Mills equation is `d_∇ ⋆_q F_∇ = ⋆_q J_ψ`, an equation of (n−1)-forms with `J_ψ ∈ Ω¹(A)`; the old `q·[F, ⋆_q F]` term (degree n) is dropped, and a…",
+  "statement": "The categorical Yang–Mills equation is `d_∇ ⋆_q F_∇ = ⋆_q J_ψ`, an equation of (n−1)-forms with `J_ψ ∈ Ω¹(A)`; the old `q·[F, ⋆_q F]` term (degree n) is dropped, and a degree-(n−1) q-correction is recorded as open.",
+  "topics": [
+    "decision-cards",
+    "paper",
+    "terminology",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L260",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L260",
+      "quote": "Apply, keep a q-term as open"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "prop:variational-equations"
+    }
+  ],
+  "decidedAt": "2026-11-29",
+  "raisedAt": "2026-11-29",
+  "history": [
+    {
+      "at": "2026-11-29",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 260"
+    }
+  ]
+}

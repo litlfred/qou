@@ -1,0 +1,74 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0625",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Named choices N1–N29: three closures; register condensed and grouped",
+  "decides": "Which N1–N29 closures should I apply to the register?",
+  "statement": "Named choices N1–N29: three closures; register condensed and grouped.",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "mass",
+    "named-choices",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "All three",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L762",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L762",
+      "quote": "All three … condense N1-29 table"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM2DyLeGY3uQxbWv6hx62Vo8"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11326",
+      "url": "https://github.com/litlfred/qou/pull/11326"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 762"
+    }
+  ]
+}

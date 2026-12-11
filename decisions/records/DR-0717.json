@@ -1,0 +1,77 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0717",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Redundant `noncomputable` keywords are dropped in every batch without asking again: remove the keyword, compile with lean-direct, restore it only where Lean reports a…",
+  "decides": "Redundant `noncomputable` keywords are dropped in every batch without asking again: remove the keyword, compile with lean-direct, restore it only where Lean reports a…",
+  "statement": "Redundant `noncomputable` keywords are dropped in every batch without asking again: remove the keyword, compile with lean-direct, restore it only where Lean reports a noncomputable dependency.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "beans",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Yes, all batches",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L842",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L842",
+      "quote": "Yes, all batches … Go ahead with dropping redundant noncomputable keywords (PR 11797)?"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11795",
+      "url": "https://github.com/litlfred/qou/pull/11795"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#11797",
+      "url": "https://github.com/litlfred/qou/pull/11797"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-8h7w"
+    }
+  ],
+  "decidedAt": "2026-12-05",
+  "raisedAt": "2026-12-05",
+  "history": [
+    {
+      "at": "2026-12-05",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 842"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0462",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Formalise the su_q(2)-valued multi-dimensional mass functional in the paper",
+  "decides": "Formalise the su_q(2)-valued multi-dimensional mass functional in the paper",
+  "statement": "Formalise the su_q(2)-valued multi-dimensional mass functional in the paper.",
+  "topics": [
+    "lean",
+    "paper",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L635",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L635",
+      "quote": "can we fornaluize in paper in useful way? ulti-dimensional mass functional th. w/ the suq2 or so"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10607",
+      "url": "https://github.com/litlfred/qou/pull/10607"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#10576",
+      "url": "https://github.com/litlfred/qou/pull/10576"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#10616",
+      "url": "https://github.com/litlfred/qou/pull/10616"
+    }
+  ],
+  "decidedAt": "2026-12-01",
+  "raisedAt": "2026-12-01",
+  "history": [
+    {
+      "at": "2026-12-01",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 635"
+    }
+  ]
+}

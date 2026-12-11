@@ -1,0 +1,70 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0138",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "§1 of `categorical-mass-markov-proof`: the pairing on `H_n(q)/rad` is non-degenerate, not positive definite",
+  "decides": "§1 of `categorical-mass-markov-proof`: the pairing on `H_n(q)/rad` is non-degenerate, not positive definite",
+  "statement": "§1 of `categorical-mass-markov-proof`: the pairing on `H_n(q)/rad` is non-degenerate, not positive definite.",
+  "topics": [
+    "decision-cards",
+    "mass",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "A: 'non-degenerate'",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L258",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L258",
+      "quote": "A: 'non-degenerate'"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-ssf9"
+    },
+    {
+      "kind": "file",
+      "ref": "bean `qou-ssf9`"
+    }
+  ],
+  "decidedAt": "2026-11-25",
+  "raisedAt": "2026-11-25",
+  "history": [
+    {
+      "at": "2026-11-25",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 258"
+    }
+  ]
+}

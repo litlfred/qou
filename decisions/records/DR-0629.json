@@ -1,0 +1,57 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0629",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Updating the KG is a standing process for every swarm agent, packaged as a skill with a contract",
+  "decides": "Updating the KG is a standing process for every swarm agent, packaged as a skill with a contract",
+  "statement": "Updating the KG is a standing process for every swarm agent, packaged as a skill with a contract.",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "knowledge-graph",
+    "paper",
+    "site",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L766",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L766",
+      "quote": "standing process for swarm agent - update KG. should be skill w/ contract"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 766"
+    }
+  ]
+}

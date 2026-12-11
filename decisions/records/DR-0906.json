@@ -1,0 +1,76 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0906",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The observations agreement reviews and the Wenzl-weight Lean lemma ship as a second PR after #13206 merges",
+  "decides": "The observations agreement reviews and the Wenzl-weight Lean lemma ship as a second PR after #13206 merges",
+  "statement": "The observations agreement reviews and the Wenzl-weight Lean lemma ship as a second PR after #13206 merges",
+  "topics": [
+    "lean",
+    "merge",
+    "pull-requests",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "New PR after 13206 merges",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L46",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L46",
+      "quote": "New PR after 13206 merges … Yes, open the PR"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13206",
+      "url": "https://github.com/litlfred/qou/pull/13206"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-dtrs"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #13206; bean `qou-dtrs`"
+    }
+  ],
+  "decidedAt": "2026-12-08",
+  "raisedAt": "2026-12-08",
+  "history": [
+    {
+      "at": "2026-12-08",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 46"
+    }
+  ]
+}

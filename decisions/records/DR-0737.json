@@ -1,0 +1,58 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0737",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Where a card had several options, siblings also try the other options as backups; use multi-select where options are not exclusive",
+  "decides": "Where a card had several options, siblings also try the other options as backups; use multi-select where options are not exclusive",
+  "statement": "Where a card had several options, siblings also try the other options as backups; use multi-select where options are not exclusive.",
+  "topics": [
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L887",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L887"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "row above (2026-12-06)"
+    }
+  ],
+  "decidedAt": "2026-12-06",
+  "raisedAt": "2026-12-06",
+  "history": [
+    {
+      "at": "2026-12-06",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 887"
+    }
+  ]
+}

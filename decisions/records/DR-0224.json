@@ -1,0 +1,68 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0224",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Under Form B the two-loop measure is one factor: `μ₂ = μ₁`, so the slot is `−h²[2]_q α²/(8π)` as Form B is written",
+  "decides": "Under Form B the two-loop measure is one factor: `μ₂ = μ₁`, so the slot is `−h²[2]_q α²/(8π)` as Form B is written",
+  "statement": "Under Form B the two-loop measure is one factor: `μ₂ = μ₁`, so the slot is `−h²[2]_q α²/(8π)` as Form B is written. The squared measure (`μ₂ = μ₁²`) and the θ-graph measure stay labelled fallbacks.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "mass",
+    "alpha-em"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L429",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L429",
+      "quote": "One factor, as Form B is written"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#9865",
+      "url": "https://github.com/litlfred/qou/pull/9865"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-l4t2"
+    }
+  ],
+  "decidedAt": "2026-11-28",
+  "raisedAt": "2026-11-28",
+  "history": [
+    {
+      "at": "2026-11-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 429"
+    }
+  ]
+}

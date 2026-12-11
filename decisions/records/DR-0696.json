@@ -1,0 +1,72 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0696",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "q-NS Part A studies the cascade of Temam's skew-symmetrised advection B̃, defined beside the corpus B of def:q-navier-stokes (unchanged); B − B̃ is kept as a separate dissipative…",
+  "decides": "q-NS Part A studies the cascade of Temam's skew-symmetrised advection B̃, defined beside the corpus B of def:q-navier-stokes (unchanged); B − B̃ is kept as a separate dissipative…",
+  "statement": "q-NS Part A studies the cascade of Temam's skew-symmetrised advection B̃, defined beside the corpus B of def:q-navier-stokes (unchanged); B − B̃ is kept as a separate dissipative term.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "D: skew form B̃",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L820",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L820",
+      "quote": "D: skew form B̃"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMXjBQcQJrJoT1VgmehzErSi"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11719",
+      "url": "https://github.com/litlfred/qou/pull/11719"
+    }
+  ],
+  "decidedAt": "2026-12-05",
+  "raisedAt": "2026-12-05",
+  "history": [
+    {
+      "at": "2026-12-05",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 820"
+    }
+  ]
+}

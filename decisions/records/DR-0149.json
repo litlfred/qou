@@ -1,0 +1,89 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0149",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Publish the folio-assistant-sci harness site with the Documents landing now, as foreground priority",
+  "decides": "Publish the folio-assistant-sci harness site with the Documents landing now, as foreground priority",
+  "statement": "Publish the folio-assistant-sci harness site with the Documents landing now, as foreground priority.",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "site",
+    "q0"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Merge + re-pin",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L387",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L387",
+      "quote": "is litlfred.github.io/qou rerendered? please do that foreground as priority … i want the propeer folio-asst-sci harness with landing page as descibed previosuly. please make sure its done … Merge + re-pin"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#9396",
+      "url": "https://github.com/litlfred/qou/pull/9396"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#9397",
+      "url": "https://github.com/litlfred/qou/pull/9397"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#9399",
+      "url": "https://github.com/litlfred/qou/pull/9399"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#222",
+      "url": "https://github.com/litlfred/qou/pull/222"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#874",
+      "url": "https://github.com/litlfred/qou/pull/874"
+    }
+  ],
+  "decidedAt": "2026-11-25",
+  "raisedAt": "2026-11-25",
+  "history": [
+    {
+      "at": "2026-11-25",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 387"
+    }
+  ]
+}

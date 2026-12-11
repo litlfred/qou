@@ -1,0 +1,74 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0796",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Spectral-measure prefactor: record the no-go, keep the row",
+  "decides": "How should the spectral measure's prefactor be handled, now the Dirac law refutes it?",
+  "statement": "Spectral-measure prefactor: record the no-go, keep the row.",
+  "topics": [
+    "decision-cards",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Record the no-go, keep the row",
+      "chosen": true
+    },
+    {
+      "label": "Restate with the unit named",
+      "chosen": false
+    },
+    {
+      "label": "Score the Dirac law (impact only)",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L106",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L106",
+      "quote": "Record the no-go, keep the row"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`QOU/Nuclear/LinearSpectralMeasureReduction.lean` (`not_linearSpectralMeasure_of_dirac_law`); `docs/audits/2026-12-07-port-cap-spectral-measure.md`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 106"
+    }
+  ]
+}

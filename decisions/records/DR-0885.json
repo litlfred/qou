@@ -1,0 +1,73 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0885",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Braids-and-knots: restate `prop:self-dual-higgs-real-volume` so that CS(4₁) = 0 follows from amphichirality (orientation reversal negates CS mod π²) plus Neumann's computed value…",
+  "decides": "How should I handle the self-dual Higgs (41) real-volume statement before writing its proof?",
+  "statement": "Braids-and-knots: restate `prop:self-dual-higgs-real-volume` so that CS(4₁) = 0 follows from amphichirality (orientation reversal negates CS mod π²) plus Neumann's computed value, not from J_N symmetry (which needs the volume conjecture); move the Q_β and saddle sentences to a remark; then prove it.",
+  "topics": [
+    "decision-cards",
+    "paper",
+    "nuclear",
+    "conjectures",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Fix the derivation, then prove",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L950",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L950",
+      "quote": "Fix the derivation, then prove"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgBDkcPr2DK56oeaXu6oSeyd"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "braids-and-knots proofs PR"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 950"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0181",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The ruled-pipeline deuteron row goes into scorecard Table 3.2a beside the $K_A$ rows, and on the dashboard beside the $K_A$ deuteron",
+  "decides": "The ruled-pipeline deuteron row goes into scorecard Table 3.2a beside the $K_A$ rows, and on the dashboard beside the $K_A$ deuteron",
+  "statement": "The ruled-pipeline deuteron row goes into scorecard Table 3.2a beside the $K_A$ rows, and on the dashboard beside the $K_A$ deuteron.",
+  "topics": [
+    "decision-cards",
+    "nuclear",
+    "accuracy",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L405",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L405",
+      "quote": "dispatch siblings to do all"
+    }
+  ],
+  "decidedAt": "2026-11-27",
+  "raisedAt": "2026-11-27",
+  "history": [
+    {
+      "at": "2026-11-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 405"
+    }
+  ]
+}

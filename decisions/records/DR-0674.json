@@ -1,0 +1,70 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0674",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "descended-level-zero: the counted-once telescoping becomes prop:descended-counted-once (proved); the literal display stays as conj:descended-level-zero, restated as tracelessness…",
+  "decides": "Restate descended-level-zero (3d49) as the proved telescoping identity?",
+  "statement": "descended-level-zero: the counted-once telescoping becomes prop:descended-counted-once (proved); the literal display stays as conj:descended-level-zero, restated as tracelessness of the transients.",
+  "topics": [
+    "pull-requests",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Telescoping + named conj",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L815",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L815",
+      "quote": "Telescoping + named conj"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMQ3swxAbURou5brHhR4fSsX"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11621",
+      "url": "https://github.com/litlfred/qou/pull/11621"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 815"
+    }
+  ]
+}

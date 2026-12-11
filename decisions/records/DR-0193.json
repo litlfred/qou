@@ -1,0 +1,78 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0193",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The nucleon mass split uses the framing-corrected trace of `def:mass-identity`; a down-letter curl (fork G1) contributes 0",
+  "decides": "The nucleon mass split uses the framing-corrected trace of `def:mass-identity`; a down-letter curl (fork G1) contributes 0",
+  "statement": "The nucleon mass split uses the framing-corrected trace of `def:mass-identity`; a down-letter curl (fork G1) contributes 0.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "nuclear",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Yes, curl reading (G1)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L417",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L417",
+      "quote": "Yes, curl reading (G1) … A. Corrected mass, G1 gives 0"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#9628",
+      "url": "https://github.com/litlfred/qou/pull/9628"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-myts"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-99qc"
+    }
+  ],
+  "decidedAt": "2026-11-27",
+  "raisedAt": "2026-11-27",
+  "history": [
+    {
+      "at": "2026-11-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 417"
+    }
+  ]
+}

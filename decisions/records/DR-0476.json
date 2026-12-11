@@ -1,0 +1,70 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0476",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "New content block \"introduction\": the first block of a section, chapter or paper, allowed forward references without flags",
+  "decides": "New content block \"introduction\": the first block of a section, chapter or paper, allowed forward references without flags",
+  "statement": "New content block \"introduction\": the first block of a section, chapter or paper, allowed forward references without flags.",
+  "topics": [
+    "decision-cards",
+    "paper"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L649",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L649",
+      "quote": "need new content block called \"intrdouction\" that exists as first of section/chapter/paper and is allowed forward refs/ w/o flags"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10647",
+      "url": "https://github.com/litlfred/qou/pull/10647"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-d4kh"
+    }
+  ],
+  "decidedAt": "2026-12-01",
+  "raisedAt": "2026-12-01",
+  "history": [
+    {
+      "at": "2026-12-01",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 649"
+    }
+  ]
+}

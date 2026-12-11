@@ -1,0 +1,88 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0761",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "`conj:borromean-quark` is restated as `def:borromean-quark` (the colour-tube realisation of `def:borromean-baryon`; up/down as strand weight); the mass paragraph ($m =…",
+  "decides": "How should conj:borromean-quark be restated (block 5 of 5)?",
+  "statement": "`conj:borromean-quark` is restated as `def:borromean-quark` (the colour-tube realisation of `def:borromean-baryon`; up/down as strand weight); the mass paragraph ($m = \\mathrm{Vol}/\\hbar_q^2$, superseded scalar density) goes to fsh-guts (`retired-blocks/predicted-spectra/2026-12-07/`). Citing blocks keep their own hypothesis classes.",
+  "topics": [
+    "decision-cards",
+    "mass",
+    "conjectures",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Definition, mass paragraph to bin",
+      "chosen": true
+    },
+    {
+      "label": "Keep conjecture, mass paragraph to bin",
+      "chosen": false
+    },
+    {
+      "label": "Retire the whole block to fsh-guts",
+      "chosen": false
+    },
+    {
+      "label": "Keep it as is with the caveat",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L69",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L69",
+      "quote": "Definition, mass paragraph to bin"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgCH5xFqgE9aTiKUKjerrvcp"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-z4ti"
+    },
+    {
+      "kind": "file",
+      "ref": "bean `qou-z4ti`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 69"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0019",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The scoreboard and all β-decay routes use the two-term Lagrangian trace",
+  "decides": "The scoreboard and all β-decay routes use the two-term Lagrangian trace",
+  "statement": "The scoreboard and all β-decay routes use the two-term Lagrangian trace",
+  "topics": [
+    "nuclear",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L229",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L229"
+    }
+  ],
+  "decidedAt": "2026-11-21",
+  "raisedAt": "2026-11-21",
+  "history": [
+    {
+      "at": "2026-11-21",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 229"
+    }
+  ]
+}

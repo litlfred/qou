@@ -1,0 +1,74 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0729",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "CI design A: only the merge guard and the index.json/jsonld publish check block a merge; all other tests and gates run after merge on main as one actionable QA report",
+  "decides": "CI design A: only the merge guard and the index.json/jsonld publish check block a merge; all other tests and gates run after merge on main as one actionable QA report",
+  "statement": "CI design A: only the merge guard and the index.json/jsonld publish check block a merge; all other tests and gates run after merge on main as one actionable QA report.",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "knowledge-graph",
+    "site"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "A: minimal gate, QA after merge",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L857",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L857",
+      "quote": "A: minimal gate, QA after merge … Which CI design should the platform repos and qou move to?"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11995",
+      "url": "https://github.com/litlfred/qou/pull/11995"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#11994",
+      "url": "https://github.com/litlfred/qou/pull/11994"
+    }
+  ],
+  "decidedAt": "2026-12-05",
+  "raisedAt": "2026-12-05",
+  "history": [
+    {
+      "at": "2026-12-05",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 857"
+    }
+  ]
+}

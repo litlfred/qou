@@ -1,0 +1,87 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0774",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "`conj:weak-symmetric-normalization` is restated as `def:weak-symmetric-normalization` (the polynomial $(q^4+q^6+q^8)/3$, unconditional algebra) plus…",
+  "decides": "How should conj:weak-symmetric-normalization be restated (block 1 of 5)?",
+  "statement": "`conj:weak-symmetric-normalization` is restated as `def:weak-symmetric-normalization` (the polynomial $(q^4+q^6+q^8)/3$, unconditional algebra) plus `rem:weak-symmetric-normalization-reading` (the superseded electroweak reading).",
+  "topics": [
+    "decision-cards",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Make it a definition plus a remark",
+      "chosen": true
+    },
+    {
+      "label": "Retire it to fsh-guts",
+      "chosen": false
+    },
+    {
+      "label": "Keep it as is with the caveat",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L82",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L82",
+      "quote": "Make it a definition plus a remark"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgMNrSFKs5PywFnHk4BKCyHe"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12932",
+      "url": "https://github.com/litlfred/qou/pull/12932"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-z4ti"
+    },
+    {
+      "kind": "file",
+      "ref": "bean `qou-z4ti`; PR #12932"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 82"
+    }
+  ]
+}

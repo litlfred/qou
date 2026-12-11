@@ -1,0 +1,59 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0263",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Extracted figures are shown under the licence the library entry records (arXiv non-exclusive), unless CC BY is confirmed",
+  "decides": "Extracted figures are shown under the licence the library entry records (arXiv non-exclusive), unless CC BY is confirmed",
+  "statement": "Extracted figures are shown under the licence the library entry records (arXiv non-exclusive), unless CC BY is confirmed.",
+  "topics": [
+    "merge",
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L443",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L443"
+    }
+  ],
+  "decidedAt": "2026-11-29",
+  "raisedAt": "2026-11-29",
+  "history": [
+    {
+      "at": "2026-11-29",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 443"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0285",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "𝔖_q zero point: the ideal-gas boundary correction uses the excess action over the vacuum, ⟨tr_M(ρ(β))⟩ − 1 (the unknot/unlink trace)",
+  "decides": "𝔖_q zero point: the ideal-gas boundary correction uses the excess action over the vacuum, ⟨tr_M(ρ(β))⟩ − 1 (the unknot/unlink trace)",
+  "statement": "𝔖_q zero point: the ideal-gas boundary correction uses the excess action over the vacuum, ⟨tr_M(ρ(β))⟩ − 1 (the unknot/unlink trace). 𝔖_q itself stays tr_M everywhere, so the masses are untouched.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "nuclear",
+    "mass",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L150",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L150",
+      "quote": "𝔖_q zero point ... Which fix should I draft? … Excess over vacuum"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10495",
+      "url": "https://github.com/litlfred/qou/pull/10495"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-11-30-qns-nu-q-derivation-options.md` §6"
+    }
+  ],
+  "decidedAt": "2026-11-30",
+  "raisedAt": "2026-11-30",
+  "history": [
+    {
+      "at": "2026-11-30",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 150"
+    }
+  ]
+}

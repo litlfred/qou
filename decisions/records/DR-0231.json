@@ -1,0 +1,68 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0231",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Organize the Lean code by mathematical topic, the way Mathlib is, not by paper chapter",
+  "decides": "Organize the Lean code by mathematical topic, the way Mathlib is, not by paper chapter",
+  "statement": "Organize the Lean code by mathematical topic, the way Mathlib is, not by paper chapter. There are two libraries: a qou-specific one and a \"mathlib-contrib\" one that builds on mathlib4. The Lean render goes under `en/`, links each declaration back to the paper, and hides empty modules.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Approve all, render fixes first",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L436",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L436",
+      "quote": "i owuld have hope lean rendering linked back to paper refernces. also why so many empty modules? and why modules organized by chapter (e.g. intro)? it should be more aout semanatic/topics … also shoul dbe localied under en/ … there needs to be the qou specific lirbary and the the \"mathlib-contrib\" library that builds on mathlib4. … Approve all, render fixes first"
+    }
+  ],
+  "decidedAt": "2026-11-28",
+  "raisedAt": "2026-11-28",
+  "history": [
+    {
+      "at": "2026-11-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 436"
+    }
+  ]
+}

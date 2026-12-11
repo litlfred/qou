@@ -1,0 +1,80 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0246",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The graph-theory view of the Bring map is a section of the Bring chapter, not a chapter of its own; the four-colour remarks are corrected (A, B, E picked; the rest filed as work…",
+  "decides": "Where should the graph-theory view of the Bring map live?",
+  "statement": "The graph-theory view of the Bring map is a section of the Bring chapter, not a chapter of its own; the four-colour remarks are corrected (A, B, E picked; the rest filed as work items).",
+  "topics": [
+    "lean",
+    "beans",
+    "decision-cards",
+    "paper"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "A: Section in Bring chapter",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L159",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L159",
+      "quote": "A: Section in Bring chapter … A B … y … bean up rest for later epxloration if needed"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10407",
+      "url": "https://github.com/litlfred/qou/pull/10407"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-tpzf"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-p2fx"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #10407; `docs/audits/2026-11-29-bring-icosahedral-volume-options.md`; work items `qou-tpzf`, `qou-p2fx`"
+    }
+  ],
+  "decidedAt": "2026-11-29",
+  "raisedAt": "2026-11-29",
+  "history": [
+    {
+      "at": "2026-11-29",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 159"
+    }
+  ]
+}

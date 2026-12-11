@@ -1,0 +1,79 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0563",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Particle-definition drift fixed to the rulings; top stays deprecated; the kaon/pion Seifert ratio is superseded",
+  "decides": "Should the dictionary list a generation-3 up-type quark?",
+  "statement": "Particle-definition drift fixed to the rulings; top stays deprecated; the kaon/pion Seifert ratio is superseded.",
+  "topics": [
+    "decision-cards",
+    "mass",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "No, keep top deprecated",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L720",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L720",
+      "quote": "Fix all six … No, keep top deprecated … Mark it superseded"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11072",
+      "url": "https://github.com/litlfred/qou/pull/11072"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#11071",
+      "url": "https://github.com/litlfred/qou/pull/11071"
+    }
+  ],
+  "decidedAt": "2026-12-03",
+  "raisedAt": "2026-12-03",
+  "history": [
+    {
+      "at": "2026-12-03",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 720"
+    }
+  ]
+}

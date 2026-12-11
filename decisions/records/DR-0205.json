@@ -1,0 +1,67 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0205",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Restore `unital-groebner-bases` to the paper, and move the extras into QOU",
+  "decides": "Restore `unital-groebner-bases` to the paper, and move the extras into QOU",
+  "statement": "Restore `unital-groebner-bases` to the paper, and move the extras into QOU.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "paper",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Restore to paper, move extras",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L174",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L174",
+      "quote": "Restore to paper, move extras"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`folio/unital-groebner-bases/`; `folio/quantum-observable-universe/lifting-and-descent/`; branch `claude/unital-groebner-restore-2026-11-28`; audit `/mnt/project-files/library-papers-2026-11-28/unital-groebner-divergence.md`"
+    }
+  ],
+  "decidedAt": "2026-11-28",
+  "raisedAt": "2026-11-28",
+  "history": [
+    {
+      "at": "2026-11-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 174"
+    }
+  ]
+}

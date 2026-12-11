@@ -1,0 +1,72 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0763",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "N32 reinstated as a named readout rule: antiparticles (the CP image) are read at q⁻¹",
+  "decides": "The CP image breaks equal antiparticle masses. How should N32 be handled?",
+  "statement": "N32 reinstated as a named readout rule: antiparticles (the CP image) are read at q⁻¹. Under the CP image the mass at q is the particle's mass at q⁻¹ (`massCP_eq_bar`; electron ratio q⁶), so equal masses are not derived. Active named choices 18 → 19.",
+  "topics": [
+    "decision-cards",
+    "mass",
+    "named-choices",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Reinstate N32 as the 1/q readout",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L71",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L71",
+      "quote": "Reinstate N32 as the 1/q readout"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12973",
+      "url": "https://github.com/litlfred/qou/pull/12973"
+    },
+    {
+      "kind": "file",
+      "ref": "docs/audits/2026-12-07-antiparticle-cp-image.md; PR #12973"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 71"
+    }
+  ]
+}

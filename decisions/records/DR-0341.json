@@ -1,0 +1,67 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0341",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Nucleus bond graph: keep the chain, record that graph topology is not the ⁴He lever (refuted-(a)), Lean-prove the C1 Kron identity, and probe the k = 3 leakage",
+  "decides": "Nucleus bond graph: keep the chain, record that graph topology is not the ⁴He lever (refuted-(a)), Lean-prove the C1 Kron identity, and probe the k = 3 leakage",
+  "statement": "Nucleus bond graph: keep the chain, record that graph topology is not the ⁴He lever (refuted-(a)), Lean-prove the C1 Kron identity, and probe the k = 3 leakage.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "nuclear",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L514",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L514",
+      "quote": "Chain + C1 Lean (Recommended)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-mfx2"
+    }
+  ],
+  "decidedAt": "2026-11-30",
+  "raisedAt": "2026-11-30",
+  "history": [
+    {
+      "at": "2026-11-30",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 514"
+    }
+  ]
+}

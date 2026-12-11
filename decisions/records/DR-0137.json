@@ -1,0 +1,72 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0137",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Photon-jet / hearing-the-shape follow-ups: all four approved",
+  "decides": "Photon-jet / hearing-the-shape follow-ups: all four approved",
+  "statement": "Photon-jet / hearing-the-shape follow-ups: all four approved.",
+  "topics": [
+    "lean",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L206",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L206",
+      "quote": "1y, 2y, 3y, W is tangent = y"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#9415",
+      "url": "https://github.com/litlfred/qou/pull/9415"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-yidh"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-asw0"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-11-25-photon-jet-and-hearing-the-shape.md` §7–§8; PR #9415; beans `qou-yidh`, `qou-asw0`"
+    }
+  ],
+  "decidedAt": "2026-11-25",
+  "raisedAt": "2026-11-25",
+  "history": [
+    {
+      "at": "2026-11-25",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 206"
+    }
+  ]
+}

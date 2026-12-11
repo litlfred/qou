@@ -1,0 +1,70 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0905",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The volume-conjecture sentence in `prop:crossing-energy-decomposition` is cited as an open conjecture",
+  "decides": "The volume-conjecture sentence in `prop:crossing-energy-decomposition` is cited as an open conjecture",
+  "statement": "The volume-conjecture sentence in `prop:crossing-energy-decomposition` is cited as an open conjecture",
+  "topics": [
+    "decision-cards",
+    "paper",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Yes, cite it as a conjecture",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L45",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L45",
+      "quote": "Yes, cite it as a conjecture"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-dtrs"
+    },
+    {
+      "kind": "file",
+      "ref": "`observations/crossing-energy-decomposition.md`; bean `qou-dtrs`"
+    }
+  ],
+  "decidedAt": "2026-12-08",
+  "raisedAt": "2026-12-08",
+  "history": [
+    {
+      "at": "2026-12-08",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 45"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0507",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Palatini action: register it as a named choice and put it in the paper, because the paper already uses it implicitly",
+  "decides": "Palatini action: register it as a named choice and put it in the paper, because the paper already uses it implicitly",
+  "statement": "Palatini action: register it as a named choice and put it in the paper, because the paper already uses it implicitly.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "paper",
+    "named-choices"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "are we using it impleict? if so register and put in paper. if not then leave out and wait until in paper/dependent lean",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L680",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L680",
+      "quote": "are we using it impleict? if so register and put in paper. if not then leave out and wait until in paper/dependent lean"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10767",
+      "url": "https://github.com/litlfred/qou/pull/10767"
+    }
+  ],
+  "decidedAt": "2026-12-01",
+  "raisedAt": "2026-12-01",
+  "history": [
+    {
+      "at": "2026-12-01",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 680"
+    }
+  ]
+}

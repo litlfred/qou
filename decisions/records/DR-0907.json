@@ -1,0 +1,88 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0907",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The five molecular and binding-algorithm blocks whose prose says more than their Lean get Lean added where it can reach, and are narrowed elsewhere, in one math PR",
+  "decides": "Open a math PR fixing the 5 overclaiming blocks?",
+  "statement": "The five molecular and binding-algorithm blocks whose prose says more than their Lean get Lean added where it can reach, and are narrowed elsewhere, in one math PR.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "nuclear",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Add Lean, then narrow the rest",
+      "chosen": true
+    },
+    {
+      "label": "Narrow statements only",
+      "chosen": false
+    },
+    {
+      "label": "Hold",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L965",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L965",
+      "quote": "Add Lean, then narrow the rest … Add Lean for the q-sum identity, Hecke scalar map and trace-field algebra; narrow Gröbner–Shirshov item 1; move the CO dative sentence to a remark. One draft PR."
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgSjye8AJ96cZ1dGSDrWm3j3"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-jaqj"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-jc2t"
+    },
+    {
+      "kind": "file",
+      "ref": "beans `qou-jaqj`, `qou-jc2t`"
+    }
+  ],
+  "decidedAt": "2026-12-08",
+  "raisedAt": "2026-12-08",
+  "history": [
+    {
+      "at": "2026-12-08",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 965"
+    }
+  ]
+}

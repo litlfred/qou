@@ -1,0 +1,112 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0791",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Statement problems found while writing the group C narrative proofs (about 45: false statements, imprecise ones, Lean that assumes the claim, data-only results) are drafted as…",
+  "decides": "How should I handle the 45 statement problems the proofs found?",
+  "statement": "Statement problems found while writing the group C narrative proofs (about 45: false statements, imprecise ones, Lean that assumes the claim, data-only results) are drafted as fixes, one PR per chapter: false results become conjectures or remarks, old text is retired to fsh-guts, and the owner reviews each PR before merge.",
+  "topics": [
+    "lean",
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "nuclear",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Draft all fixes as PRs",
+      "chosen": true
+    },
+    {
+      "label": "Only the clearly false ones",
+      "chosen": false
+    },
+    {
+      "label": "One card per item",
+      "chosen": false
+    },
+    {
+      "label": "Change nothing now",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L101",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L101",
+      "quote": "Draft all fixes as PRs"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgJ2sudTydqw3G8yR66EpQMV"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12907",
+      "url": "https://github.com/litlfred/qou/pull/12907"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12911",
+      "url": "https://github.com/litlfred/qou/pull/12911"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12912",
+      "url": "https://github.com/litlfred/qou/pull/12912"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12914",
+      "url": "https://github.com/litlfred/qou/pull/12914"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12915",
+      "url": "https://github.com/litlfred/qou/pull/12915"
+    },
+    {
+      "kind": "file",
+      "ref": "issue #12907; proof PRs #12911, #12912, #12914, #12915; `/mnt/project-files/narrative-proofs-2026-12-07/group-c-owner-items.md`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 101"
+    }
+  ]
+}

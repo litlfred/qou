@@ -1,0 +1,71 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0496",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "β-stability line, dictionary alignment, meson, Turaev upload; uploaded PDFs private",
+  "decides": "β-stability line, dictionary alignment, meson, Turaev upload; uploaded PDFs private",
+  "statement": "β-stability line, dictionary alignment, meson, Turaev upload; uploaded PDFs private.",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "site",
+    "nuclear",
+    "mass",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Wire twist, regenerate (Rec.)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L669",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L669",
+      "quote": "Wire twist, regenerate (Rec.) … Fix all to rulings (Rec.) … Keep open (Rec.) … ill try to find and put... … only ipload into qou-private!!! … can we use those pdfs... can get requested- not open acess"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#9685",
+      "url": "https://github.com/litlfred/qou/pull/9685"
+    }
+  ],
+  "decidedAt": "2026-12-01",
+  "raisedAt": "2026-12-01",
+  "history": [
+    {
+      "at": "2026-12-01",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 669"
+    }
+  ]
+}

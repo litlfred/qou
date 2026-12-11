@@ -1,0 +1,67 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0708",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The sign of the hypercharge Y (bean qou-h0zz) is a convention, not a gap: it is recorded as the named convention that the positive-crossing charged lepton has charge −1 (Q_e = −1)",
+  "decides": "The sign of the hypercharge Y (bean qou-h0zz) is a convention, not a gap: it is recorded as the named convention that the positive-crossing charged lepton has charge −1 (Q_e = −1)",
+  "statement": "The sign of the hypercharge Y (bean qou-h0zz) is a convention, not a gap: it is recorded as the named convention that the positive-crossing charged lepton has charge −1 (Q_e = −1).",
+  "topics": [
+    "beans",
+    "decision-cards",
+    "mass",
+    "terminology",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L832",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L832"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-h0zz"
+    }
+  ],
+  "decidedAt": "2026-12-05",
+  "raisedAt": "2026-12-05",
+  "history": [
+    {
+      "at": "2026-12-05",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 832"
+    }
+  ]
+}

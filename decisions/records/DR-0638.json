@@ -1,0 +1,83 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0638",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Antiparticles are read at q⁻¹ (named choice N32), so every antiparticle has its particle's mass",
+  "decides": "Read antiparticle masses at 1/q so they equal the particle's?",
+  "statement": "Antiparticles are read at q⁻¹ (named choice N32), so every antiparticle has its particle's mass.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "nuclear",
+    "mass",
+    "named-choices",
+    "q0"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Yes, antiparticles read at 1/q",
+      "chosen": true
+    },
+    {
+      "label": "Keep; antiparticles differ",
+      "chosen": false
+    },
+    {
+      "label": "Record only, research more",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L775",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L775",
+      "quote": "Yes, antiparticles read at 1/q … Keep; antiparticles differ … Record only, research more"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMBvg83yorMkVPNqzvpefgi8"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11489",
+      "url": "https://github.com/litlfred/qou/pull/11489"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 775"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0523",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "One-Voice timeless-present rule: never narrate older/superseded prototypes or failures of this paper (external literature distinct)",
+  "decides": "One-Voice timeless-present rule: never narrate older/superseded prototypes or failures of this paper (external literature distinct)",
+  "statement": "One-Voice timeless-present rule: never narrate older/superseded prototypes or failures of this paper (external literature distinct).",
+  "topics": [
+    "paper",
+    "nuclear",
+    "mass",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L696",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L696",
+      "quote": "nobody cares: improving on an earlier one-dimensional chain that under-predicted heavy binding by $69\\%$), ---> this is one voice failure. dont need to know about older fialures of current paper (external failure different - can remark) fix voice skills"
+    }
+  ],
+  "decidedAt": "2026-12-01",
+  "raisedAt": "2026-12-01",
+  "history": [
+    {
+      "at": "2026-12-01",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 696"
+    }
+  ]
+}

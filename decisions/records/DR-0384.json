@@ -1,0 +1,68 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0384",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "B\\* observations O1–O3: all four drafted blocks are approved as recommended",
+  "decides": "B\\* observations O1–O3: all four drafted blocks are approved as recommended",
+  "statement": "B\\* observations O1–O3: all four drafted blocks are approved as recommended.",
+  "topics": [
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "nuclear",
+    "knots",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L557",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L557",
+      "quote": "Apply as drafted (Recommended) … Apply all three (Recommended) … Apply both (Recommended) … A: disambiguate only (Recommended)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10500",
+      "url": "https://github.com/litlfred/qou/pull/10500"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-fcsn"
+    }
+  ],
+  "decidedAt": "2026-11-30",
+  "raisedAt": "2026-11-30",
+  "history": [
+    {
+      "at": "2026-11-30",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 557"
+    }
+  ]
+}

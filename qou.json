@@ -140,6 +140,26 @@
       "description": "qou's BPMN processes, grouped by concern (processes/processes.json). First: content/witness-refresh.bpmn, the owner-gated refresh of computation witnesses (story TOOLS T6, bean qou-kumy)."
     },
     {
+      "id": "decision-log",
+      "path": "decisions/",
+      "graphTypologies": [
+        "todo-items",
+        "decision-log"
+      ],
+      "description": "The decision log: one decision-record/1.0.0 file per decision (records/DR-0042.json), open and closed items in one list, and the viewer index.html over index.json. A decision record is a todo kind, so anything that reads todos reads these. Contract and process: cat-harness skill decision-log, Process_DecisionLog.",
+      "coverage": {
+        "visualiser": [
+          {
+            "ref": "decisions/index.html",
+            "title": "Decision log",
+            "writer": [
+              "scripts/decision-log/build_index.py"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "qa",
       "path": "test/results/",
       "graphTypologies": [

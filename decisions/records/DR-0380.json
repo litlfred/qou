@@ -1,0 +1,60 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0380",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "F9 write-up outline: a new section in Mass Analysis right after the section holding prop:mass-endomorphism-tower; move the probe Lean files that back PROVED claims into the…",
+  "decides": "F9 write-up outline: a new section in Mass Analysis right after the section holding prop:mass-endomorphism-tower; move the probe Lean files that back PROVED claims into the…",
+  "statement": "F9 write-up outline: a new section in Mass Analysis right after the section holding prop:mass-endomorphism-tower; move the probe Lean files that back PROVED claims into the library so blocks can cite them; dimensionless B/A diagnostics in remarks only.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L553",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L553",
+      "quote": "New section after (Recommended) … Move into library (Recommended) … Remarks only (Recommended)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-mfx2"
+    }
+  ],
+  "decidedAt": "2026-11-30",
+  "raisedAt": "2026-11-30",
+  "history": [
+    {
+      "at": "2026-11-30",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 553"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0845",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Refresh the four stale Standard Model open-problem rows (faithful Hecke realisation, SU(3) colour, δ_CKM, hypercharge) to cite last week's results; every row stays open, no number…",
+  "decides": "Refresh the four stale Standard Model open-problem rows?",
+  "statement": "Refresh the four stale Standard Model open-problem rows (faithful Hecke realisation, SU(3) colour, δ_CKM, hypercharge) to cite last week's results; every row stays open, no number moves; the hypercharge sentence waits for PR #12788.",
+  "topics": [
+    "pull-requests",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Hecke and colour rows only",
+      "chosen": false
+    },
+    {
+      "label": "Three rows, skip hypercharge",
+      "chosen": false
+    },
+    {
+      "label": "Change nothing",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L908",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L908",
+      "quote": "Refresh all four rows … Hecke and colour rows only … Three rows, skip hypercharge … Change nothing"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgWtMHEZyUEWS3qzc6b1kbpG"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12788",
+      "url": "https://github.com/litlfred/qou/pull/12788"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Refresh the stale Standard Model rows\"; card prose /mnt/project-files/sm-stale-rows-2026-12-07/card-prose.md"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 908"
+    }
+  ]
+}

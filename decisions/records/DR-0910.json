@@ -1,0 +1,82 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0910",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "SM-36 operator catalogue (Rows 28–36): names, multi-index and write-up",
+  "decides": "SM-36 operator catalogue (Rows 28–36): names, multi-index and write-up",
+  "statement": "SM-36 operator catalogue (Rows 28–36): names, multi-index and write-up.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "knots",
+    "terminology",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L30",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L30",
+      "quote": "go with the recommended cleaned 2-3 word terms … $q$-tetrahedral star–mesh --> quantum star-mesh coupling … q-tetrahederta star mesh? use quantum spressure gradient, not skietn trieest resitence … Chiral quantum-pressure step -> Chiral quantum-pressure … option 1... can we also state waht braid relation, tetrahreadra operation is for each? make a table to connect different ones? also we need things like transfer materix etc fully complte? we keep a phsycial and mathecial calssication of each term. use quantim pressure for the reeb term D … lean prove all assertions and write up … go with these"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13366",
+      "url": "https://github.com/litlfred/qou/pull/13366"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13342",
+      "url": "https://github.com/litlfred/qou/pull/13342"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13357",
+      "url": "https://github.com/litlfred/qou/pull/13357"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-full"
+    },
+    {
+      "kind": "file",
+      "ref": "`introduction/intro-sm-completeness-synopsis.md` (defined terms, `defines[]`); `appendix-standard-model/qou-full-tower-uv-and-curved-incompleteness-of-sm27.md`; `appendix-standard-model/gqou-multiindex-transfer-and-quantum-pressure-unification.md`; PRs #13342–#13357 and the SM-36 glossary PR"
+    }
+  ],
+  "decidedAt": "2026-12-09",
+  "raisedAt": "2026-12-09",
+  "history": [
+    {
+      "at": "2026-12-09",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 30"
+    }
+  ]
+}

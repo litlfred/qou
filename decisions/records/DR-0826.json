@@ -1,0 +1,94 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0826",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The one-sided vertex column (1+o)^-2 keeps its place as a labelled comparison and gets the label \"handed, not reversal-consistent as a factor on Q\"; the next neutron effort goes…",
+  "decides": "What should happen to the wired (1+o)^-2 neutron column next?",
+  "statement": "The one-sided vertex column (1+o)^-2 keeps its place as a labelled comparison and gets the label \"handed, not reversal-consistent as a factor on Q\"; the next neutron effort goes to the ruled E0 links (tower mode k = 1 and jet coordinate, class unit U-1).",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "mass",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Label it + attack E0 links",
+      "chosen": true
+    },
+    {
+      "label": "Move q^-2 into the E0 unit",
+      "chosen": false
+    },
+    {
+      "label": "Retire to fsh-guts",
+      "chosen": false
+    },
+    {
+      "label": "Leave as is",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L889",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L889",
+      "quote": "Label it + attack E0 links … A: static reading test (+B) … Yes, draft PR"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgFoJNYymXFre1mM7c32esQ3"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12602",
+      "url": "https://github.com/litlfred/qou/pull/12602"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12595",
+      "url": "https://github.com/litlfred/qou/pull/12595"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-07-neutron-static-reading.md`; issue #12595"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 889"
+    }
+  ]
+}

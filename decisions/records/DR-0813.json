@@ -1,0 +1,61 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0813",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The photon's unobserved wave is q-spherical in the sense of U_q(𝔰𝔩₂)-invariant shells",
+  "decides": "The photon's unobserved wave is q-spherical in the sense of U_q(𝔰𝔩₂)-invariant shells",
+  "statement": "The photon's unobserved wave is q-spherical in the sense of U_q(𝔰𝔩₂)-invariant shells.",
+  "topics": [
+    "decision-cards",
+    "q0",
+    "terminology",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L123",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L123",
+      "quote": "3. U_q(sl2)-invariant shells"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`QOU/StandardModel/PhotonWave.lean`, `PhotonWaveInvariant.lean`; doc https://claude.ai/artifact/CCqqoL5Qtn7YuaaNDqjvDW"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 123"
+    }
+  ]
+}

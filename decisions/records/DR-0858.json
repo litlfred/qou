@@ -1,0 +1,64 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0858",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The paper keeps no history of its own construction",
+  "decides": "The paper keeps no history of its own construction",
+  "statement": "The paper keeps no history of its own construction.",
+  "topics": [
+    "pull-requests",
+    "paper",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L921",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L921",
+      "quote": "We don't need things in the paper that were historical only relative to the construction of the paper itself. Those are more like audit logs. It's only historical if it's referencing external as prior art or something like that"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-6qu2"
+    },
+    {
+      "kind": "file",
+      "ref": "bean qou-6qu2; skill `fsh-guts-recycle-bin`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 921"
+    }
+  ]
+}

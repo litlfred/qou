@@ -1,0 +1,71 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0857",
+  "status": "duplicate",
+  "kind": "standing-rule",
+  "title": "Swarm manager merge grant extended 12 hours, to about 01:30Z 2026-12-08",
+  "decides": "Swarm manager merge grant extended 12 hours, to about 01:30Z 2026-12-08",
+  "statement": "Swarm manager merge grant extended 12 hours, to about 01:30Z 2026-12-08.",
+  "topics": [
+    "lean",
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "knowledge-graph",
+    "transcendental",
+    "accuracy",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L926",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L926",
+      "quote": "Merge 12866, extend 12 hours"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12866",
+      "url": "https://github.com/litlfred/qou/pull/12866"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Take over the swarm from the handover\"; PR #12866"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 926"
+    }
+  ],
+  "duplicateOf": "DR-0857"
+}

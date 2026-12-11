@@ -1,0 +1,62 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0558",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Definition drift is a glossary-QA finding, and each term has one defining block",
+  "decides": "Definition drift is a glossary-QA finding, and each term has one defining block",
+  "statement": "Definition drift is a glossary-QA finding, and each term has one defining block.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L715",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L715",
+      "quote": "we also have been having defn drift … Yes, one home per term … Yes, but not baryon … i think we need them all in lean, we are proving theromems about them as mathemtical object, if we cant define them properly we have a problemt"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11068",
+      "url": "https://github.com/litlfred/qou/pull/11068"
+    }
+  ],
+  "decidedAt": "2026-12-03",
+  "raisedAt": "2026-12-03",
+  "history": [
+    {
+      "at": "2026-12-03",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 715"
+    }
+  ]
+}

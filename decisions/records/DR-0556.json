@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0556",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Knot operators on the graph tower: state the interaction as gluing of electrical networks (activation / rebound energy) in mathematical terms only, and Lean-prove it explicitly",
+  "decides": "Knot operators on the graph tower: state the interaction as gluing of electrical networks (activation / rebound energy) in mathematical terms only, and Lean-prove it explicitly",
+  "statement": "Knot operators on the graph tower: state the interaction as gluing of electrical networks (activation / rebound energy) in mathematical terms only, and Lean-prove it explicitly.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L713",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L713",
+      "quote": "can we make all of this explict and lean prove? … Only a reading: that a physical collision is this gluing of q-spheres. --> not physcial, but you can talk abuot electrical networks and activation/rebound enegy etc. everything but making the claim in the physcial realm. just make sure all terms exist in math ontology,"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11066",
+      "url": "https://github.com/litlfred/qou/pull/11066"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#11067",
+      "url": "https://github.com/litlfred/qou/pull/11067"
+    }
+  ],
+  "decidedAt": "2026-12-03",
+  "raisedAt": "2026-12-03",
+  "history": [
+    {
+      "at": "2026-12-03",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 713"
+    }
+  ]
+}

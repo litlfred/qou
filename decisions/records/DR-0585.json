@@ -1,0 +1,58 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0585",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Decision cards carry full context (decided, blast radius, default, recommendation, per option means/costs/risks/commits, one Recommended, prose first)",
+  "decides": "Decision cards carry full context (decided, blast radius, default, recommendation, per option means/costs/risks/commits, one Recommended, prose first)",
+  "statement": "Decision cards carry full context (decided, blast radius, default, recommendation, per option means/costs/risks/commits, one Recommended, prose first). Every card raised in the main chat comes with a post linking the originating thread (2026-12-05 09:49Z).",
+  "topics": [
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L879",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L879"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "skill `author-decision-card`"
+    }
+  ],
+  "decidedAt": "2026-12-03",
+  "raisedAt": "2026-12-03",
+  "history": [
+    {
+      "at": "2026-12-03",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 879"
+    }
+  ]
+}

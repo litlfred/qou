@@ -1,0 +1,69 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0715",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The 13 lemmas that are classical only because they test equality or membership on a general type get an explicit `[DecidableEq _]` / `[DecidablePred _]` hypothesis (or a…",
+  "decides": "Add decidability hypotheses to the 13 remaining classical lemmas?",
+  "statement": "The 13 lemmas that are classical only because they test equality or membership on a general type get an explicit `[DecidableEq _]` / `[DecidablePred _]` hypothesis (or a `Decidable` field), and their callers supply the instance.",
+  "topics": [
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Add Decidable hypotheses",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L840",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L840",
+      "quote": "Add Decidable hypotheses"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11784",
+      "url": "https://github.com/litlfred/qou/pull/11784"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-4ljd"
+    }
+  ],
+  "decidedAt": "2026-12-05",
+  "raisedAt": "2026-12-05",
+  "history": [
+    {
+      "at": "2026-12-05",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 840"
+    }
+  ]
+}

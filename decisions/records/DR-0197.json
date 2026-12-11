@@ -1,0 +1,71 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0197",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "`prop:yekutieli-lifting`: retire the self-assuming carrier with a conditional restatement now, and keep building stack-level Yekutieli Thm 4.17",
+  "decides": "`prop:yekutieli-lifting`: retire the self-assuming carrier with a conditional restatement now, and keep building stack-level Yekutieli Thm 4.17",
+  "statement": "`prop:yekutieli-lifting`: retire the self-assuming carrier with a conditional restatement now, and keep building stack-level Yekutieli Thm 4.17.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L421",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L421"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#9755",
+      "url": "https://github.com/litlfred/qou/pull/9755"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-lx8f"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-533l"
+    }
+  ],
+  "decidedAt": "2026-11-27",
+  "raisedAt": "2026-11-27",
+  "history": [
+    {
+      "at": "2026-11-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 421"
+    }
+  ]
+}

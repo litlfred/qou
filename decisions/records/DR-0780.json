@@ -1,0 +1,95 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0780",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Strong-binding shortfall on the site-sum base: run all three probes, light first (light over-binding, ground-state placement with Coulomb on the actual proton sites, heavy volume…",
+  "decides": "Which strong-shortfall probe should I run next?",
+  "statement": "Strong-binding shortfall on the site-sum base: run all three probes, light first (light over-binding, ground-state placement with Coulomb on the actual proton sites, heavy volume residual), each preregistered.",
+  "topics": [
+    "decision-cards",
+    "paper",
+    "site",
+    "nuclear",
+    "mass",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Do all of these, light first",
+      "chosen": true
+    },
+    {
+      "label": "Light over-binding (+26 %)",
+      "chosen": false
+    },
+    {
+      "label": "Ground state with Coulomb",
+      "chosen": false
+    },
+    {
+      "label": "Heavy volume residual (3 %)",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L88",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L88",
+      "quote": "Do all of these, light first"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgBRjJvpQY9iMQuFXmcLDZhE"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12901",
+      "url": "https://github.com/litlfred/qou/pull/12901"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12900",
+      "url": "https://github.com/litlfred/qou/pull/12900"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #12901; issue #12900; `docs/audits/2026-12-07-strong-*.md`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 88"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0520",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Non-open-access PDFs stay on `qou-private`; scholarly fair-use excerpts / cited-result snapshots in `qou/` KG are permitted",
+  "decides": "Non-open-access PDFs stay on `qou-private`; scholarly fair-use excerpts / cited-result snapshots in `qou/` KG are permitted",
+  "statement": "Non-open-access PDFs stay on `qou-private`; scholarly fair-use excerpts / cited-result snapshots in `qou/` KG are permitted.",
+  "topics": [
+    "knowledge-graph",
+    "site",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L693",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L693",
+      "quote": "(non open access on qou-private is ok. there are sources out there,... fair use in ingest KG on qou/ is ok) / fair use = directly cited result / then get the snapshot around that result from pdf (in skills)"
+    }
+  ],
+  "decidedAt": "2026-12-01",
+  "raisedAt": "2026-12-01",
+  "history": [
+    {
+      "at": "2026-12-01",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 693"
+    }
+  ]
+}

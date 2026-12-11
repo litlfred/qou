@@ -1,0 +1,65 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0011",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The canonical α_em form stays open (qou-aemx); no form is chosen by its residual",
+  "decides": "The canonical α_em form stays open (qou-aemx); no form is chosen by its residual",
+  "statement": "The canonical α_em form stays open (qou-aemx); no form is chosen by its residual.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "alpha-em",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L215",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L215"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-aemx"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-11-21-alpha-em-which-form-is-canonical.md`; `QOU/AlphaEM/FormBVersusCSTowerClassicalLimit.lean`"
+    }
+  ],
+  "decidedAt": "2026-11-21",
+  "raisedAt": "2026-11-21",
+  "history": [
+    {
+      "at": "2026-11-21",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 215"
+    }
+  ]
+}

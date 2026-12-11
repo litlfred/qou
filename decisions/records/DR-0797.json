@@ -1,0 +1,75 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0797",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Open the port-cap PR and restate the port-cap class over natural degrees, with an instance from the three placement premises",
+  "decides": "Open a PR with the port-cap derivation and spectral-measure reduction?",
+  "statement": "Open the port-cap PR and restate the port-cap class over natural degrees, with an instance from the three placement premises.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "PR plus restate the port-cap class",
+      "chosen": true
+    },
+    {
+      "label": "Open the PR as is",
+      "chosen": false
+    },
+    {
+      "label": "Hold, keep on the branch",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L107",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L107",
+      "quote": "PR plus restate the port-cap class"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`QOU/Nuclear/ThreeStrandPortCapDerivation.lean`; `docs/audits/2026-12-07-port-cap-spectral-measure.md`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 107"
+    }
+  ]
+}

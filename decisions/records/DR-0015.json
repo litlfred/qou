@@ -1,0 +1,71 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0015",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The derived n–p cell (2E₀·ln q = 0.8735 MeV) is not yet assigned to an observable",
+  "decides": "The derived n–p cell (2E₀·ln q = 0.8735 MeV) is not yet assigned to an observable",
+  "statement": "The derived n–p cell (2E₀·ln q = 0.8735 MeV) is not yet assigned to an observable",
+  "topics": [
+    "decision-cards",
+    "nuclear",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Reevaluate lepton placement.",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L220",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L220",
+      "quote": "Reevaluate lepton placement."
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#8904",
+      "url": "https://github.com/litlfred/qou/pull/8904"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-11-21-qbeta-energy-map-spectator.md` §12–13; PR #8904"
+    }
+  ],
+  "decidedAt": "2026-11-21",
+  "raisedAt": "2026-11-21",
+  "history": [
+    {
+      "at": "2026-11-21",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 220"
+    }
+  ]
+}

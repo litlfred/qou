@@ -1,0 +1,59 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0609",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Only the markdown `message` root lives in bootstrap; the other three cores stay in cat-harness",
+  "decides": "Only the markdown `message` root lives in bootstrap; the other three cores stay in cat-harness",
+  "statement": "Only the markdown `message` root lives in bootstrap; the other three cores stay in cat-harness.",
+  "topics": [
+    "pull-requests",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Move the 4 shared cores into bootstrap",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L746",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L746",
+      "quote": "Move the 4 shared cores into bootstrap … what 4 cores in bootsterap? keep minimium there"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 746"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0911",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Compute the square of the categorical Dirac operator q⁻¹N + (1−q⁻¹)P when the parameter is a central unit section of the aether, exactly, at ring level",
+  "decides": "Compute the square of the categorical Dirac operator q⁻¹N + (1−q⁻¹)P when the parameter is a central unit section of the aether, exactly, at ring level",
+  "statement": "Compute the square of the categorical Dirac operator q⁻¹N + (1−q⁻¹)P when the parameter is a central unit section of the aether, exactly, at ring level.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Prove (𝒟^q)² for central q (Recommended)",
+      "chosen": true
+    },
+    {
+      "label": "Add ι A-linear hypothesis + generalise Lean (Recommended)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L17",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L17",
+      "quote": "Prove (𝒟^q)² for central q (Recommended) … Add ι A-linear hypothesis + generalise Lean (Recommended)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13361",
+      "url": "https://github.com/litlfred/qou/pull/13361"
+    },
+    {
+      "kind": "file",
+      "ref": "`prop:dirac-square-varying-parameter`; Lean `QOU/PreTranscription/T2DiracVaryingParameter.lean`; branch `claude/dirac-square-varying-q-2026-12-10` (stacked on #13361)"
+    }
+  ],
+  "decidedAt": "2026-12-10",
+  "raisedAt": "2026-12-10",
+  "history": [
+    {
+      "at": "2026-12-10",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 17"
+    }
+  ]
+}

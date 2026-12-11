@@ -1,0 +1,78 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0665",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The u/d sector mass goes in beside the mass identity; the β-decay functional is the neutron-sector mass minus the proton-sector mass (N33), so C1 is a theorem",
+  "decides": "Add the u/d sector mass beside mass-identity, making C1 derived?",
+  "statement": "The u/d sector mass goes in beside the mass identity; the β-decay functional is the neutron-sector mass minus the proton-sector mass (N33), so C1 is a theorem.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "nuclear",
+    "mass",
+    "named-choices",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Add sector mass beside it",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L802",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L802",
+      "quote": "Add sector mass beside it … Keep as tapped (4 sectors)"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMVVqLJfTQDbT1k9gQL59oUk"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMEEL3vjsJrdrDpWBrgqAt7h"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11643",
+      "url": "https://github.com/litlfred/qou/pull/11643"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 802"
+    }
+  ]
+}

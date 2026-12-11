@@ -1,0 +1,70 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0250",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Narrative proofs: every voice finding is fixed by an agent swarm, and each proof is checked against its result statement and its Lean declaration",
+  "decides": "Narrative proofs: every voice finding is fixed by an agent swarm, and each proof is checked against its result statement and its Lean declaration",
+  "statement": "Narrative proofs: every voice finding is fixed by an agent swarm, and each proof is checked against its result statement and its Lean declaration.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "paper",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L163",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L163",
+      "quote": "fix all voice wantings dispatch. also esnure aligned to lean … and result statmet … swarm multi agents"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10343",
+      "url": "https://github.com/litlfred/qou/pull/10343"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-uisz"
+    },
+    {
+      "kind": "file",
+      "ref": "issue #10343; `/mnt/project-files/narrative-proofs-2026-11-29/`; epic `qou-uisz`"
+    }
+  ],
+  "decidedAt": "2026-11-29",
+  "raisedAt": "2026-11-29",
+  "history": [
+    {
+      "at": "2026-11-29",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 163"
+    }
+  ]
+}

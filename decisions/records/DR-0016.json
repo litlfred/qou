@@ -1,0 +1,64 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0016",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The p–n colour-weighting ruling is relaxed to a working conjecture; explore and derive",
+  "decides": "The p–n colour-weighting ruling is relaxed to a working conjecture; explore and derive",
+  "statement": "The p–n colour-weighting ruling is relaxed to a working conjecture; explore and derive.",
+  "topics": [
+    "nuclear",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L221",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L221",
+      "quote": "Relax ruling on p-n....explore.possobilities. need to derive things, not assert"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#8904",
+      "url": "https://github.com/litlfred/qou/pull/8904"
+    },
+    {
+      "kind": "file",
+      "ref": "`computations/probes/qbeta_energy_map/PREREGISTRATION.md` Addendum 9; audit `docs/audits/2026-11-21-qbeta-energy-map-spectator.md` §18; PR #8904"
+    }
+  ],
+  "decidedAt": "2026-11-21",
+  "raisedAt": "2026-11-21",
+  "history": [
+    {
+      "at": "2026-11-21",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 221"
+    }
+  ]
+}

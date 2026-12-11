@@ -1,0 +1,89 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0778",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Strong shortfall, next: add the site-sum + Pauli-ladder Conditional row first, then probe the bulk cell weights, then flag the surface geometric-mean finding to the port-cap work",
+  "decides": "What should I do next on the strong shortfall?",
+  "statement": "Strong shortfall, next: add the site-sum + Pauli-ladder Conditional row first, then probe the bulk cell weights, then flag the surface geometric-mean finding to the port-cap work.",
+  "topics": [
+    "decision-cards",
+    "site",
+    "nuclear",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Do all of these, row first",
+      "chosen": true
+    },
+    {
+      "label": "Add the Pauli ladder row",
+      "chosen": false
+    },
+    {
+      "label": "Probe the bulk cell weights",
+      "chosen": false
+    },
+    {
+      "label": "Stop and hand off",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L86",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L86",
+      "quote": "Do all of these, row first"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgMs6QJL7kyrbjzWD87hnZdM"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12901",
+      "url": "https://github.com/litlfred/qou/pull/12901"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #12901; `docs/audits/2026-12-07-strong-cell-cap.md`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 86"
+    }
+  ]
+}

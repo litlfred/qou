@@ -1,0 +1,60 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0211",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Persistent niche-specialist research agents and selective cross-fertilization",
+  "decides": "Persistent niche-specialist research agents and selective cross-fertilization",
+  "statement": "Persistent niche-specialist research agents and selective cross-fertilization.",
+  "topics": [],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L180",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L180",
+      "quote": "updates skills: if you have queue of research agents, generally keep them researching deep into niche topic areas. so related questions go to same agent. occasionally, if hints of cross-fertilization, ask questions of multiple agents to see if connections can be made"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-crwk"
+    },
+    {
+      "kind": "file",
+      "ref": "`AGENTS.md` §User accessibility; `.claude/skills/local/dispatch-agent.md` §0d; bean `qou-crwk`"
+    }
+  ],
+  "decidedAt": "2026-11-28",
+  "raisedAt": "2026-11-28",
+  "history": [
+    {
+      "at": "2026-11-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 180"
+    }
+  ]
+}

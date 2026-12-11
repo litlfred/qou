@@ -1,0 +1,69 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0892",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "`prop:neutron-proton-mass-splitting` becomes `def:neutron-proton-mass-splitting` (the model splitting Δm under H_α) plus the comparison remark, where the measured value is…",
+  "decides": "`prop:neutron-proton-mass-splitting` becomes `def:neutron-proton-mass-splitting` (the model splitting Δm under H_α) plus the comparison remark, where the measured value is…",
+  "statement": "`prop:neutron-proton-mass-splitting` becomes `def:neutron-proton-mass-splitting` (the model splitting Δm under H_α) plus the comparison remark, where the measured value is labelled an input; measured values and the 50-digit q₀ pin leave the proof and the Lean (proof block and numeric theorems retired to fsh-guts).",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "mass",
+    "q0",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Definition plus comparison remark",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L957",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L957",
+      "quote": "Definition plus comparison remark"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "branch `claude/knots-obs-rekind-1207`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 957"
+    }
+  ]
+}

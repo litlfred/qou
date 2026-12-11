@@ -1,0 +1,63 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0035",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The summed-trace ruling is relaxed to a working assumption",
+  "decides": "The summed-trace ruling is relaxed to a working assumption",
+  "statement": "The summed-trace ruling is relaxed to a working assumption.",
+  "topics": [
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L246",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L246",
+      "quote": "Rulled summed trace can be relaxed.... Working assumption. Work folding conjectures"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#8774",
+      "url": "https://github.com/litlfred/qou/pull/8774"
+    },
+    {
+      "kind": "file",
+      "ref": "`computations/probes/bridge_b/h14_result.md` (PR #8774)"
+    }
+  ],
+  "decidedAt": "2026-11-21",
+  "raisedAt": "2026-11-21",
+  "history": [
+    {
+      "at": "2026-11-21",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 246"
+    }
+  ]
+}

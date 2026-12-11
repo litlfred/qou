@@ -1,0 +1,83 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0908",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Fluid-dynamics and quantum-networks results whose Lean proves less than the statement are fixed by the mixed route: bundle existing Lean lemmas into one theorem where they exist…",
+  "decides": "How should I fix the 23 fluid and network results whose Lean proves less than the statement?",
+  "statement": "Fluid-dynamics and quantum-networks results whose Lean proves less than the statement are fixed by the mixed route: bundle existing Lean lemmas into one theorem where they exist, narrow the statement where formalising is a project, and restate as a conjecture with a tracking bean where the Lean only returns class fields.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "paper",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Mixed: bundle, narrow, or conjecture",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L967",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L967",
+      "quote": "Mixed: bundle, narrow, or conjecture … Lean-only bundling for 8, narrowed statements for 11, 5 restated as conjectures with beans. Two math PRs (one per chapter), each re-reviewed independently."
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgWoJBvtDaiHpX6iog1eNLsG"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13200",
+      "url": "https://github.com/litlfred/qou/pull/13200"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-hdub"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #13200; epic `qou-hdub`"
+    }
+  ],
+  "decidedAt": "2026-12-08",
+  "raisedAt": "2026-12-08",
+  "history": [
+    {
+      "at": "2026-12-08",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 967"
+    }
+  ]
+}

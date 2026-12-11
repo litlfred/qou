@@ -1,0 +1,67 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0893",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "`atom-knot-exists` and `stable-atom-decidable` stay as stated, and real Lean is funded for both",
+  "decides": "`atom-knot-exists` and `stable-atom-decidable` stay as stated, and real Lean is funded for both",
+  "statement": "`atom-knot-exists` and `stable-atom-decidable` stay as stated, and real Lean is funded for both.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Keep, fund real Lean",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L958",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L958",
+      "quote": "Keep, fund real Lean … oops. do as recommended … Keep, fund real Lean"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "thread \"Back knots, observation and fluid proofs with Lean\""
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 958"
+    }
+  ]
+}

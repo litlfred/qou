@@ -1,0 +1,74 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0773",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Applied here: `rem:weak-symmetric-normalization-reading` (row below) is retired to fsh-guts, since it recorded only the paper's own earlier reading; later superseded-block cards…",
+  "decides": "Applied here: `rem:weak-symmetric-normalization-reading` (row below) is retired to fsh-guts, since it recorded only the paper's own earlier reading; later superseded-block cards…",
+  "statement": "Applied here: `rem:weak-symmetric-normalization-reading` (row below) is retired to fsh-guts, since it recorded only the paper's own earlier reading; later superseded-block cards do not offer a historical remark.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "paper"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L81",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L81",
+      "quote": "We don't need things in the paper that were historical only relative to the construction of the paper itself. Those are more like audit logs. It's only historical if it's referencing external as prior art or something like that"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12945",
+      "url": "https://github.com/litlfred/qou/pull/12945"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12932",
+      "url": "https://github.com/litlfred/qou/pull/12932"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-z4ti"
+    },
+    {
+      "kind": "file",
+      "ref": "bean `qou-z4ti`; PR #12932"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 81"
+    }
+  ]
+}

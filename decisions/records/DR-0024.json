@@ -1,0 +1,72 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0024",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Physics claims are scoped to what is proved (cards on issue #8810)",
+  "decides": "Physics claims are scoped to what is proved (cards on issue #8810)",
+  "statement": "Physics claims are scoped to what is proved (cards on issue #8810).",
+  "topics": [
+    "decision-cards",
+    "mass",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L234",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L234"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#8810",
+      "url": "https://github.com/litlfred/qou/pull/8810"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-3fjn"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-n1ks"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-11-21-physics-claim-scope-recheck.md`"
+    }
+  ],
+  "decidedAt": "2026-11-21",
+  "raisedAt": "2026-11-21",
+  "history": [
+    {
+      "at": "2026-11-21",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 234"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0125",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "`gram-matrix-dual` reports its eigenvalues with the symmetric solver",
+  "decides": "`gram-matrix-dual` reports its eigenvalues with the symmetric solver",
+  "statement": "`gram-matrix-dual` reports its eigenvalues with the symmetric solver.",
+  "topics": [
+    "beans",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "A: switch",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L369",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L369",
+      "quote": "A: switch"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#9395",
+      "url": "https://github.com/litlfred/qou/pull/9395"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-ssf9"
+    }
+  ],
+  "decidedAt": "2026-11-24",
+  "raisedAt": "2026-11-24",
+  "history": [
+    {
+      "at": "2026-11-24",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 369"
+    }
+  ]
+}

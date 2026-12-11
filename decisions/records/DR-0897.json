@@ -1,0 +1,76 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0897",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The three network theorems (tetrahedron-plaquette-hinge-spectral-bridge, spectral-loop-current-scale-bridge, tetrahedral-simplicial-network-saturation) stay symbolic in q; the…",
+  "decides": "Handle the q₀ window inside the three network theorems how?",
+  "statement": "The three network theorems (tetrahedron-plaquette-hinge-spectral-bridge, spectral-loop-current-scale-bridge, tetrahedral-simplicial-network-saturation) stay symbolic in q; the numerical bounds that sat under the window 110997/100000 ≤ q ≤ 110998/100000 move to an \"Evaluation at the input q₀\" paragraph, with no Lean.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "q0",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Move numbers to a q₀ remark",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L962",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L962",
+      "quote": "Move numbers to a q₀ remark … Theorems stay symbolic in q; the bounds like 1954 < M₁ < 1955 move to a remark labelled as evaluation at the input q₀, no Lean."
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgChRSzySvHP7uAcu2iiDU62"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13112",
+      "url": "https://github.com/litlfred/qou/pull/13112"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #13112"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 962"
+    }
+  ]
+}

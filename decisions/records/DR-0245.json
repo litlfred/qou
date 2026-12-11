@@ -1,0 +1,68 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0245",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Incoming work: threads open PRs without asking, and the single merge train merges each one once it is green and ready",
+  "decides": "Incoming work: threads open PRs without asking, and the single merge train merges each one once it is green and ready",
+  "statement": "Incoming work: threads open PRs without asking, and the single merge train merges each one once it is green and ready.",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L158",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L158",
+      "quote": "Open PR's merge when green and ready for anything that is incoming … Merged train so things don't collide. Okay to suspend checks briefly"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgR6eqV5a2VkVTFXDtedjPFo"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg8KmxomRRocaSBu8RR835XL"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "project chat cmsg_01H9cBvdoT3vcjHkS7QAyTqgR6eqV5a2VkVTFXDtedjPFo; cmsg_01H9cBvdoT3vcjHkS7QAyTqg8KmxomRRocaSBu8RR835XL"
+    }
+  ],
+  "decidedAt": "2026-11-29",
+  "raisedAt": "2026-11-29",
+  "history": [
+    {
+      "at": "2026-11-29",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 158"
+    }
+  ]
+}

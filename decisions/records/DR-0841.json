@@ -1,0 +1,82 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0841",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "pzsi (braid word to curve on Bring) takes the surface-braid route: σ₀, σ₁ to Dehn twists on Bring, research first and preregistered, no paper text",
+  "decides": "Which route should pzsi (braid word to curve on Bring) take next?",
+  "statement": "pzsi (braid word to curve on Bring) takes the surface-braid route: σ₀, σ₁ to Dehn twists on Bring, research first and preregistered, no paper text.",
+  "topics": [
+    "decision-cards",
+    "paper",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Surface braids on Bring",
+      "chosen": true
+    },
+    {
+      "label": "Free-group word to trace",
+      "chosen": false
+    },
+    {
+      "label": "Park pzsi",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L904",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L904",
+      "quote": "Surface braids on Bring"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg4TMjzjM5ZM22RfyEmcwzAD"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-pzsi"
+    },
+    {
+      "kind": "file",
+      "ref": "bean `qou-pzsi`; `computations/probes/bring_surface_braids/`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 904"
+    }
+  ]
+}
