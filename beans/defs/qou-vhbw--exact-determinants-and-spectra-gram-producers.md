@@ -9,7 +9,7 @@ tags:
     - exact-solutions
     - compute-accuracy
 created_at: 2026-12-11T18:00:00Z
-updated_at: 2026-12-11T20:50:00Z
+updated_at: 2026-12-11T21:00:00Z
 parent: qou-n72n
 ---
 
@@ -41,3 +41,11 @@ Found by the qou-zxm2 runtime call count (2026-12-11, main 143504f39); see qou-z
 computations/exact_gram_h3.py: the H_3 Gram over Q(q). Its spectrum is exact: 0 (×1), W (×3), −W (×1) and (q⁸+q⁶+2q⁴+q²+1)/(q²+1) (×1), where W = (q⁴+q²+1)/(q²+1)². G is indefinite. The quotient inverse (G+P)⁻¹ − P is exact.
 - Done: gram-matrix-dual and confinement-operator-selection (det exactly 0).
 - Open: molecular-frobenius-lp, whose Gram spectrum print and svd can take the same exact spectrum; binding_k_solver, where the block dets are ±q^k (as in PR 13549) but the symmetric spectra are big; borromean-axial-coupling, whose LP can read gram_*_exact fields; the (3,2,1) spectrum in close_321; and making `pyhecke.gram.G_PINV` lazy (computations/substrate/hecke_core.py imports it).
+
+## Progress 3 (2026-12-11, PRs 13620, 13635, 13654)
+
+- molecular-frobenius-lp: the closed-form Gram spectrum replaces eigvals, and the LP uses the exact certificate (PR 13620).
+- pyhecke.gram G_PINV is lazy, through PEP 562; the hecke_core re-exports are lazy too (PR 13635).
+- binding_k_solver: det ρ_λ(β) = (−1)^{e·m₋} q^{e·χ_λ(τ)} by the content formula, with no LU (PR 13635).
+- close_321: the (3,2,1) spectrum is computed in Young's rational seminormal form, with the charpoly over Q at the pin and certified roots (PR 13654). The charpoly is anti-reciprocal, so the spectrum pairs λ ↔ −1/λ; the old comment's (a, 1/a) pairing was wrong. Over Q(q) the charpoly is irreducible of degree 16, with coefficients in Z[q] after scaling by q¹¹².
+- Still open: the symmetric-part spectra in binding_k (eigvalsh, blocks up to dim 216), which have no structure. Certified interval enclosures would be the route.

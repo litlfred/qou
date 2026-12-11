@@ -9,7 +9,7 @@ tags:
     - exact-solutions
     - compute-accuracy
 created_at: 2026-12-11T18:00:00Z
-updated_at: 2026-12-11T20:30:00Z
+updated_at: 2026-12-11T21:00:00Z
 parent: qou-n72n
 ---
 
@@ -27,3 +27,8 @@ Found by the qou-zxm2 runtime call count (2026-12-11, main 143504f39); see qou-z
 ## Note (2026-12-11)
 
 Not started. The float runs take about 10 min (atom tower) and 8 min (staircase, 87k sparse matmuls plus ARPACK). mpf object matrices cost about 642x (mass_at_3A_proper note), so an exact route needs structure: traces of word products from SYT-path sums, or block-diagonal characters via Murnaghan-Nakayama-type q-formulas, rather than dense products.
+
+## Triage (2026-12-11)
+
+- **atom_level_wedderburn_tower:** do not rewrite it. Its witness records an owner ruling of 2026-08-15: "retired rather than rewritten in mpmath ... a leaf nobody reads". Production tr_M goes through the lossless transfer matrix (tr_m_atom_via_transfer). Retiring the script to fsh-guts is the consistent next step, and it needs a card.
+- **staircase_ew_residual_conjecture:** for ρ_3, the exact route from close_321 (PR 13654) applies as is: Young's rational seminormal form, the charpoly over Q at the pin, and certified roots. ρ_2 is trivial. ρ_4 has dim 768, which is too big for a charpoly over Q at 50-digit rationals; certified enclosures would be needed. The ρ_5 sparse ARPACK sweep stays numeric.
