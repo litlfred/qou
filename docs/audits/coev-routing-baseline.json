@@ -156,11 +156,6 @@
     "limit-existence"
    ]
   },
-  "Nuclear/C1ConnectionPoles.lean": {
-   "qThetaC": [
-    "limit-existence"
-   ]
-  },
   "Nuclear/PressureRadiusGrowth.lean": {
    "lam0": [
     "limit-existence"
