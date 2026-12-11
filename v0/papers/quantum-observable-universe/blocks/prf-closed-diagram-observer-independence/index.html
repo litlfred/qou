@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:closed-diagram-observer-independence</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-closed-diagram-observer-independence",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:closed-diagram-observer-independence",
+  "kind": "proof",
+  "title": "Proof that closed diagrams read out the same",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-closed-diagram-observer-independence",
+    "papers/quantum-observable-universe/blocks/prop-vacuum-monoid"
+  ],
+  "text": "closed-diagram-observer-independence-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-closed-diagram-observer-independence/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:closed-diagram-observer-independence</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-closed-diagram-observer-independence</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:closed-diagram-observer-independence">en/quantum-observable-universe/#prf:closed-diagram-observer-independence</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that closed diagrams read out the same.</strong> The only part of a monoidal natural transformation that sees the unit object is its unit axiom, <code class="language-math math-inline">\eta_{\mathbf{1}} \circ \varepsilon_F = \varepsilon_G</code>: the transformation must carry <code class="language-math math-inline">F</code>'s identification of the unit to <code class="language-math math-inline">G</code>'s. Everything follows from this together with naturality.</p>
+<p><em>Item 1.</em> For <code class="language-math math-inline">G = F</code> the unit axiom reads <code class="language-math math-inline">\gamma_{\mathbf{1}} \circ \varepsilon_F = \varepsilon_F</code>, and <code class="language-math math-inline">\varepsilon_F</code> is invertible, so <code class="language-math math-inline">\gamma_{\mathbf{1}} = \mathrm{id}</code>.</p>
+<p><em>Item 2.</em> <code class="language-math math-inline">\hat F</code> conjugates <code class="language-math math-inline">F(s)</code> by a fixed isomorphism, and <code class="language-math math-inline">F</code> preserves identities and composition, so <code class="language-math math-inline">\hat F</code> does too.</p>
+<p><em>Item 3.</em> Solving the unit axiom for <code class="language-math math-inline">\varepsilon_G^{-1}</code> gives <code class="language-math math-inline">\varepsilon_G^{-1} \circ \eta_{\mathbf{1}} = \varepsilon_F^{-1}</code>. Naturality of <code class="language-math math-inline">\eta</code> at <code class="language-math math-inline">s</code> is <code class="language-math math-inline">\eta_{\mathbf{1}} \circ F(s) = G(s) \circ \eta_{\mathbf{1}}</code>. Hence</p>
+<pre><code class="language-math math-display">  \hat G(s) = \varepsilon_G^{-1}\, G(s)\, \varepsilon_G = \varepsilon_G^{-1}\, G(s)\, \eta_{\mathbf{1}}\, \varepsilon_F = \varepsilon_G^{-1}\, \eta_{\mathbf{1}}\, F(s)\, \varepsilon_F = \varepsilon_F^{-1}\, F(s)\, \varepsilon_F = \hat F(s).</code></pre>
+<p>The same naturality square at an open <code class="language-math math-inline">f \colon X \to X</code> is the intertwining relation; there is no unit axiom at <code class="language-math math-inline">X</code>, so nothing removes <code class="language-math math-inline">\eta_X</code> from it.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/closed-diagram-observer-independence-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/closed-diagram-observer-independence-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:closed-diagram-observer-independence</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that closed diagrams read out the same</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-closed-diagram-observer-independence</li><li>papers/quantum-observable-universe/blocks/prop-vacuum-monoid</li></ul></dd>
+<dt>text</dt><dd>closed-diagram-observer-independence-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -24,7 +24,7 @@
   "kind": "definition",
   "title": "Aether parameter",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-categorical-reeb"
+    "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category"
   ],
   "examples": [
     "papers/quantum-observable-universe/blocks/ex-aether-parameter-su2"
@@ -40,7 +40,7 @@
   "defines": [
     "aether-parameter"
   ],
-  "leanRef": "qou:QOU.AetherParameter",
+  "leanRef": "qou:QOU.AetherParameterRing.aether_parameter_ring",
   "text": "substrate-parameter.md",
   "leanSource": "substrate-parameter.lean",
   "provenance": "authored"
@@ -77,9 +77,11 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-aether-parameter</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">en/quantum-observable-universe/#def:aether-parameter</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition I.2.40</span> <strong>Aether parameter.</strong> The non-commutative de Rham complex carries two canonical endomorphisms: the full differential <code class="language-math math-inline">d</code> and the vertical differential <code class="language-math math-inline">\pi_V \circ d</code>. These span a one-parameter family of first-order operators:</p>
-<pre><code class="language-math math-display">  d_q =  q^{-1}d +  (1 - q^{-1})\pi_V \circ d.</code></pre>
-<p>The <strong><dfn class="defterm" id="term-aether-parameter">aether parameter</dfn></strong> <code class="language-math math-inline">q \in \mathrm{End}(\mathbf{1})</code> is the unique value for which <code class="language-math math-inline">d_q</code> acts as <code class="language-math math-inline">q^{-1}d</code> on horizontal forms and as <code class="language-math math-inline">d</code> on vertical forms.</p>
+<p><span class="fa-block-kind">Definition I.2.40</span> <strong>Aether parameter.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring and let <code class="language-math math-inline">\mathbf{C}</code> be an <a href="../../../../../en/quantum-observable-universe/#def:rigid-monoidal-category"><code class="language-math math-inline">R</code>-linear category</a>. A <em>vertical splitting</em> of an object <code class="language-math math-inline">Y</code> is an idempotent <code class="language-math math-inline">\pi_V \in \mathrm{End}(Y)</code>, <code class="language-math math-inline">\pi_V \circ \pi_V = \pi_V</code>, with horizontal complement <code class="language-math math-inline">\pi_H = \mathrm{id}_Y - \pi_V</code>. Given a morphism <code class="language-math math-inline">d \colon X \to Y</code> and a vertical splitting of <code class="language-math math-inline">Y</code>, each unit <code class="language-math math-inline">q</code> of <code class="language-math math-inline">R</code> gives the first-order operator</p>
+<pre><code class="language-math math-display">  d_q = q^{-1}d + (1 - q^{-1})\,\pi_V \circ d \colon X \to Y .</code></pre>
+<p>The <strong><dfn class="defterm" id="term-aether-parameter">aether parameter</dfn></strong> is the unit <code class="language-math math-inline">q \in R^{\times}</code> indexing this family. The operator <code class="language-math math-inline">d_q</code> is the unique morphism that scales the horizontal component of <code class="language-math math-inline">d</code> by <code class="language-math math-inline">q^{-1}</code> and fixes the vertical one,</p>
+<pre><code class="language-math math-display">  \pi_H \circ d_q = q^{-1}\,\pi_H \circ d, \qquad \pi_V \circ d_q = \pi_V \circ d ;</code></pre>
+<p>it satisfies the fraction-free relation <code class="language-math math-inline">q\,d_q = \pi_H \circ d + q\,\pi_V \circ d</code>, it equals <code class="language-math math-inline">d</code> at <code class="language-math math-inline">q = 1</code>, and when <code class="language-math math-inline">r\,(\pi_H \circ d) = 0</code> forces <code class="language-math math-inline">r = 0</code> in <code class="language-math math-inline">R</code> it determines <code class="language-math math-inline">q</code>. When <code class="language-math math-inline">R</code> is identified with <code class="language-math math-inline">\mathrm{End}(\mathbf{1})</code>, the aether parameter is a unit of <code class="language-math math-inline">\mathrm{End}(\mathbf{1})</code>. The definition uses only the ring, the splitting and <code class="language-math math-inline">d</code>: no Reeb generator, torus, transcription functor or ordering of <code class="language-math math-inline">R</code>.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -90,12 +92,12 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>def:aether-parameter</dd>
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Aether parameter</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-categorical-reeb</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-rigid-monoidal-category</dd>
 <dt>examples</dt><dd>papers/quantum-observable-universe/blocks/ex-aether-parameter-su2</dd>
 <dt>cites</dt><dd>references/lusztig1993</dd>
 <dt>tags</dt><dd><ul><li>substrate</li><li>deformation</li><li>fibre-coordinate</li></ul></dd>
 <dt>defines</dt><dd>aether-parameter</dd>
-<dt>leanRef</dt><dd>qou:QOU.AetherParameter</dd>
+<dt>leanRef</dt><dd>qou:QOU.AetherParameterRing.aether_parameter_ring</dd>
 <dt>text</dt><dd>substrate-parameter.md</dd>
 <dt>leanSource</dt><dd>substrate-parameter.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

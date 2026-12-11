@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:wedderburn-functional-atomic-reading</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-wedderburn-functional-atomic-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:wedderburn-functional-atomic-reading",
+  "kind": "remark",
+  "title": "The three-invariant Wedderburn functional read as an atomic mass",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula",
+    "papers/quantum-observable-universe/blocks/def-atomic-braid",
+    "papers/quantum-observable-universe/blocks/def-categorical-proton",
+    "papers/quantum-observable-universe/blocks/def-categorical-neutron",
+    "papers/quantum-observable-universe/blocks/conj-binding-scale-catalan",
+    "papers/quantum-observable-universe/blocks/prop-frobenius-s-classification",
+    "papers/quantum-observable-universe/blocks/cor-commutative-chirality-vanishes",
+    "papers/quantum-observable-universe/blocks/def-atomic-mass-gb-nf"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula",
+  "tags": [
+    "wedderburn",
+    "mass-formula",
+    "atomic-mass",
+    "naming"
+  ],
+  "text": "wedderburn-functional-atomic-reading.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-wedderburn-functional-atomic-reading/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:wedderburn-functional-atomic-reading</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-wedderburn-functional-atomic-reading</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:wedderburn-functional-atomic-reading">en/quantum-observable-universe/#rem:wedderburn-functional-atomic-reading</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>The three-invariant Wedderburn functional read as an atomic mass.</strong> <strong>The atom as an instance.</strong> Take for <code class="language-math math-inline">\beta</code> the <a href="../../../../../en/quantum-observable-universe/#def:atomic-braid">atomic braid</a> <code class="language-math math-inline">\mathcal{A} \in H_{A+Z}(q)</code> of a neutral atom <code class="language-math math-inline">(Z, N)</code>, <code class="language-math math-inline">A = Z + N</code>, built from <code class="language-math math-inline">Z</code> <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">protons</a>, <code class="language-math math-inline">N</code> <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutrons</a> and <code class="language-math math-inline">Z</code> electrons. Adding the constituent masses to the <a href="../../../../../en/quantum-observable-universe/#thm:wedderburn-mass-formula">three-invariant Wedderburn functional</a> of <code class="language-math math-inline">\mathcal{A}</code> gives the <strong>three-invariant atomic mass</strong></p>
+<pre><code class="language-math math-display">  \mathfrak{m}(Z, N)
+  =
+  Z \cdot m_{\mathfrak{p}}
+  + N \cdot m_{\mathfrak{n}}
+  + Z \cdot m_e
+  + \mathcal{W}_\alpha(\mathcal{A}),
+  \qquad
+  \alpha = m_e \times 8G .</code></pre>
+<p>The reading adds one named input to the choice (W) of the theorem:</p>
+<ul>
+<li>(C) the scale <code class="language-math math-inline">\alpha = m_e \times 8G</code> is the archimedean evaluation of the algebraic binding scale <code class="language-math math-inline">m_e \cdot \mathrm{Vol}_q(\mathcal{B}_3)</code>, with <code class="language-math math-inline">\mathrm{Vol}(\mathcal{B}_3) = 8G</code> the Borromean volume, and is conditional on the <a href="../../../../../en/quantum-observable-universe/#conj:binding-scale-catalan">binding-scale conjecture</a>.</li>
+</ul>
+<p>Given (W) and (C), every quantity in <code class="language-math math-inline">\mathfrak{m}(Z, N)</code> is fixed by <code class="language-math math-inline">q_0</code> and <code class="language-math math-inline">m_e</code>, and the formula has no fitted parameter. The binding term <code class="language-math math-inline">\mathcal{W}_\alpha(\mathcal{A})</code> is the weighted sum of the three extremal-block invariants of the atomic braid; the block correspondence of the theorem holds for it unconditionally, and only the value of <code class="language-math math-inline">\alpha</code> rests on (C).</p>
+<p><strong>The weights in this reading.</strong> The determinant weight <code class="language-math math-inline">\beta_2 = -2[3]_q</code> is the degree-two baryon weight of the mass-formula chapter: the three colour channels give the pair count <code class="language-math math-inline">\binom{3}{2} = 3</code>, <code class="language-math math-inline">q</code>-deformed to <code class="language-math math-inline">[3]_q</code>, with the sign fixed by the determinant sign accumulation and the factor <code class="language-math math-inline">2</code> by the <code class="language-math math-inline">\mathfrak{p}\mathfrak{n}</code> crossing-doubling convention. The chirality weight <code class="language-math math-inline">h_{\mathrm{A}}^2</code> is the minimal even power of the Hecke parameter compatible with the <code class="language-math math-inline">S</code>-parity classification of the three terms (<a href="../../../../../en/quantum-observable-universe/#prop:frobenius-s-classification"><code class="language-math math-inline">S</code>-classification</a>) and with the vanishing of the chirality contribution in the commutative limit (<a href="../../../../../en/quantum-observable-universe/#cor:commutative-chirality-vanishes">commutative chirality</a>): <code class="language-math math-inline">h_{\mathrm{A}} \to 0</code> as <code class="language-math math-inline">q \to 1</code>, so <code class="language-math math-inline">h_{\mathrm{A}}^2 \Phi_3 \to 0</code> and the classical mass formula retains no chirality term. The factor <code class="language-math math-inline">2</code> and the exponent of <code class="language-math math-inline">h_{\mathrm{A}}</code> are consistent with these constraints but not consequences of them.</p>
+<p><strong>Strand groups are nucleons.</strong> In the atomic braid the strand groups of the theorem are the <code class="language-math math-inline">A</code> nucleons. The adjacent-chain bridges <code class="language-math math-inline">M_1, \dots, M_{A-1}</code> join neighbouring nucleons, and for <code class="language-math math-inline">A \ge 3</code> there are strictly fewer of them than the <code class="language-math math-inline">A(A-1)/2</code> nucleon pairs, since <code class="language-math math-inline">2(A-1) &#x3C; A(A-1)</code> exactly when <code class="language-math math-inline">A > 2</code>. The functional therefore reads adjacent bridges only, not all pairs.</p>
+<p><strong>A second mass expression.</strong> The same atom carries the <a href="../../../../../en/quantum-observable-universe/#def:atomic-mass-gb-nf">Gröbner–Shirshov mass expression</a>, which is evaluated on the electron-free nuclear core <code class="language-math math-inline">\mathcal{B}_K \in H_{3A}(q)</code>, not on <code class="language-math math-inline">\mathcal{A}</code>. The two expressions read different braids of the same atom.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/wedderburn-functional-atomic-reading.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/wedderburn-functional-atomic-reading.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:wedderburn-functional-atomic-reading</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>The three-invariant Wedderburn functional read as an atomic mass</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula</li><li>papers/quantum-observable-universe/blocks/def-atomic-braid</li><li>papers/quantum-observable-universe/blocks/def-categorical-proton</li><li>papers/quantum-observable-universe/blocks/def-categorical-neutron</li><li>papers/quantum-observable-universe/blocks/conj-binding-scale-catalan</li><li>papers/quantum-observable-universe/blocks/prop-frobenius-s-classification</li><li>papers/quantum-observable-universe/blocks/cor-commutative-chirality-vanishes</li><li>papers/quantum-observable-universe/blocks/def-atomic-mass-gb-nf</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula</dd>
+<dt>tags</dt><dd><ul><li>wedderburn</li><li>mass-formula</li><li>atomic-mass</li><li>naming</li></ul></dd>
+<dt>text</dt><dd>wedderburn-functional-atomic-reading.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

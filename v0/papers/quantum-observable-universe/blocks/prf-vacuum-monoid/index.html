@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:vacuum-monoid</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-vacuum-monoid",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:vacuum-monoid",
+  "kind": "proof",
+  "title": "Proof that closed diagrams commute and act on every hom-set",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-vacuum-monoid",
+    "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category"
+  ],
+  "text": "vacuum-monoid-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-vacuum-monoid/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:vacuum-monoid</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-vacuum-monoid</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:vacuum-monoid">en/quantum-observable-universe/#prf:vacuum-monoid</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that closed diagrams commute and act on every hom-set.</strong> The whole proposition rests on one picture: a closed diagram has no strands, so it can be slid anywhere in the plane without crossing anything.</p>
+<p><em>Commutativity (Eckmann–Hilton).</em> Two closed diagrams <code class="language-math math-inline">s, t</code> can be drawn side by side as <code class="language-math math-inline">s \otimes t</code>. Sliding <code class="language-math math-inline">s</code> down past <code class="language-math math-inline">t</code> reads the picture as <code class="language-math math-inline">t</code> after <code class="language-math math-inline">s</code>; sliding it up reads it as <code class="language-math math-inline">s</code> after <code class="language-math math-inline">t</code>. Algebraically this is the interchange law <code class="language-math math-inline">(s \otimes \mathrm{id}) \circ (\mathrm{id} \otimes t) = (\mathrm{id} \otimes t) \circ (s \otimes \mathrm{id})</code> on <code class="language-math math-inline">\mathbf{1} \otimes \mathbf{1}</code>, together with naturality of the unitors and the coherence fact <code class="language-math math-inline">\lambda_{\mathbf{1}} = \rho_{\mathbf{1}}</code>, which turn <code class="language-math math-inline">s \otimes \mathrm{id}_{\mathbf{1}}</code> and <code class="language-math math-inline">\mathrm{id}_{\mathbf{1}} \otimes t</code> back into <code class="language-math math-inline">s</code> and <code class="language-math math-inline">t</code>. The same computation, read with <code class="language-math math-inline">t</code> in place of the identity, shows that composition of closed diagrams equals their tensor product.</p>
+<p><em>The action.</em> Placing <code class="language-math math-inline">s</code> beside the source strand of <code class="language-math math-inline">f</code> and then applying <code class="language-math math-inline">f</code> defines <code class="language-math math-inline">s \cdot f</code>. Placing nothing (<code class="language-math math-inline">s = \mathrm{id}_{\mathbf{1}}</code>) changes nothing, and placing <code class="language-math math-inline">t</code> and then <code class="language-math math-inline">s</code> beside the same strand is placing their composite, because whiskering by <code class="language-math math-inline">X</code> is a functor: <code class="language-math math-inline">(s \circ t) \otimes \mathrm{id}_X = (s \otimes \mathrm{id}_X) \circ (t \otimes \mathrm{id}_X)</code>.</p>
+<p><em>Balance.</em> The key fact is that a closed diagram slides along any morphism: <code class="language-math math-inline">f \circ \lambda_X (s \otimes \mathrm{id}_X) \lambda_X^{-1} = \lambda_Y (s \otimes \mathrm{id}_Y) \lambda_Y^{-1} \circ f</code>. This is the interchange law for <code class="language-math math-inline">s \otimes f</code> followed by naturality of <code class="language-math math-inline">\lambda</code>. Balance of composition is this sliding applied on either side of the composite.</p>
+<p><em>Braided case.</em> The braiding <code class="language-math math-inline">c_{X, \mathbf{1}}</code> carries the right unitor to the left one, <code class="language-math math-inline">\lambda_X \circ c_{X,\mathbf{1}} = \rho_X</code>, and is natural in its second slot, so it moves <code class="language-math math-inline">\mathrm{id}_X \otimes s</code> to <code class="language-math math-inline">s \otimes \mathrm{id}_X</code>. Without a braiding there is no such move, which is why the left and right actions are only identified in the braided case.</p>
+</div>
+<div class="fa-block fa-block-corollary" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/vacuum-monoid-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/vacuum-monoid-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:vacuum-monoid</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that closed diagrams commute and act on every hom-set</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-vacuum-monoid</li><li>papers/quantum-observable-universe/blocks/def-rigid-monoidal-category</li></ul></dd>
+<dt>text</dt><dd>vacuum-monoid-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
