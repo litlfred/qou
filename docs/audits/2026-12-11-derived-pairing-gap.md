@@ -48,7 +48,8 @@ none fixes G(A) from the model.
 ## 3. What is derived (new Lean, ring-first, 0 sorry)
 
 `folio/quantum-observable-universe/lean/QOU/Nuclear/QuasiSpinSeniorityStaggering.lean`, over
-any commutative ring R and R-module M, from only
+any commutative ring R, with the operators in any R-algebra E (states are elements of E in the
+left regular representation, so the module stays at pre-transcription stage T2), from only
 
 - `[S₋, S₊] = Ω − N̂` and `[N̂, S₊] = 2 S₊`,
 - a seniority-v state φ: `S₋ φ = 0`, `N̂ φ = v φ`:
