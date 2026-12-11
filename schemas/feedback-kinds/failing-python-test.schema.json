@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/litlfred/qou/blob/main/schemas/feedback-kinds/failing-python-test.schema.json",
+  "title": "Failing Python test",
+  "description": "A wrong number, precision loss or broken producer, shown by a minimal failing test. The record a `.github/ISSUE_TEMPLATE/failing-python-test.yml` issue is read into.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "target",
+    "test",
+    "output"
+  ],
+  "properties": {
+    "target": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Path under computations/, or the block label, the test exercises. The panel prefills the block label."
+    },
+    "test": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Minimal script or pytest test, runnable from the repository root on main; mpmath, not float64, for numerical claims."
+    },
+    "output": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The command and its failing output."
+    },
+    "content": {
+      "type": "string",
+      "description": "The document's slug (prefilled by the panel)."
+    },
+    "section": {
+      "type": "string",
+      "description": "The section's heading (prefilled)."
+    },
+    "url": {
+      "type": "string",
+      "description": "The block's address on the site (prefilled)."
+    }
+  },
+  "x-issue-form": ".github/ISSUE_TEMPLATE/failing-python-test.yml",
+  "x-issue-label": "evidence:python"
+}
