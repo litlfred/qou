@@ -337,7 +337,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-11 (commit \href{https://github.com/litlfred/qou/commit/04f86a540bf3779d8c51d6e42109b5898165c362}{\texttt{04f86a540}})}
+\date{2026-12-11 (commit \href{https://github.com/litlfred/qou/commit/bd00c203d80313c7b785b8348d53295f716acb19}{\texttt{bd00c203d}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -356,7 +356,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-11 (commit \href{https://github.com/litlfred/qou/commit/04f86a540bf3779d8c51d6e42109b5898165c362}{\texttt{04f86a540}})}
+{\large 2026-12-11 (commit \href{https://github.com/litlfred/qou/commit/bd00c203d80313c7b785b8348d53295f716acb19}{\texttt{bd00c203d}})}
 \end{center}
 
 \vspace{0.8em}
@@ -2218,6 +2218,33 @@ The only part of a monoidal natural transformation that sees the unit object is 
 The same naturality square at an open $f \colon X \to X$ is the intertwining relation; there is no unit axiom at $X$, so nothing removes $\eta_X$ from it.
 \end{proof}
 
+\begin{corollary}[{Closed diagrams are frame-coinvariant}]
+  \label{cor:closed-diagram-frame-coinvariant}
+  \blockannot[compiled]{cor:closed-diagram-frame-coinvariant}{QOU.PreTranscription.T0FrameCoinvariance.closed_frame_coinvariant}{quantum-observable-universe/quantum-universes/closed-diagram-frame-coinvariant.md}
+  \uses{def:quantum-universe, prop:closed-diagram-observer-independence}
+Let $(\mathbf{C}, A)$ be a \hyperref[def:quantum-universe]{quantum universe} with unit $\eta_A \colon \mathbf{1} \to A$, and suppose that
+
+\begin{enumerate}
+  \item the frame coaction $\delta \colon \mathrm{Id}_{\mathbf{C}} \Rightarrow A \otimes \mathrm{Id}_{\mathbf{C}}$ is natural for \textbf{every} morphism of $\mathbf{C}$, including morphisms into $\mathbf{1}$, and
+  \item on the monoidal unit it is the unit coaction, $\delta_{\mathbf{1}} =\allowbreak{} (\eta_A \otimes \mathrm{id}_{\mathbf{1}}) \circ \lambda_{\mathbf{1}}^{-1}$.
+\end{enumerate}
+
+Then for every closure $f \colon X \to \mathbf{1}$,
+$(\mathrm{id}_A \otimes f) \circ \delta_X \;=\allowbreak{}\; (\eta_A \otimes f) \circ \lambda_X^{-1} \colon X \longrightarrow A \otimes \mathbf{1}.$
+So the frame sees a closed diagram only through the unit of $A$: closed diagrams are frame-coinvariant. Both hypotheses hold for the canonical coaction of the coend $A = \int^{Y} Y^{*} \otimes Y$, written on the side its convention fixes (the right-coaction form is in \hyperref[prop:coend-ribbon-functional]{the ribbon-functional proposition}). Its components are built from the universal dinatural family $\iota_X$ of the coend and the coevaluations, so they are natural in $X$ for all morphisms. Its component at $\mathbf{1}$ is $\iota_{\mathbf{1}}$, which is the unit of the coend \cite{lyubashenko1995, majid1995}.
+\end{corollary}
+
+\begin{proof}[{Proof that closed diagrams are frame-coinvariant}]
+  \label{prf:closed-diagram-frame-coinvariant}
+  \blockannot[drafted]{prf:closed-diagram-frame-coinvariant}{}{quantum-observable-universe/quantum-universes/closed-diagram-frame-coinvariant-proof.md}
+  \uses{cor:closed-diagram-frame-coinvariant}
+The point is that a closure is itself a morphism of $\mathbf{C}$. The frame coaction must commute with it, which moves the coaction from $X$ onto the unit object, where the second hypothesis fixes it.
+
+Naturality of $\delta$ at the morphism $f \colon X \to \mathbf{1}$ is the square
+$(\mathrm{id}_A \otimes f) \circ \delta_X =\allowbreak{} \delta_{\mathbf{1}} \circ f.$
+Substituting the unit coaction gives $(\eta_A \otimes \mathrm{id}_{\mathbf{1}}) \circ \lambda_{\mathbf{1}}^{-1} \circ f$. Naturality of the left unitor turns $\lambda_{\mathbf{1}}^{-1} \circ f$ into $(\mathrm{id}_{\mathbf{1}} \otimes f) \circ \lambda_X^{-1}$, and the interchange law combines $\eta_A \otimes \mathrm{id}_{\mathbf{1}}$ with $\mathrm{id}_{\mathbf{1}} \otimes f$ into $\eta_A \otimes f$. Nothing about the Hopf structure of $A$, its Haar integral or a ground ring is used; only the two hypotheses and monoidal coherence enter. The formal check is \texttt{closed\_\allowbreak{}frame\_\allowbreak{}coinvariant}, which rewrites with the naturality square, the hypothesis on $\delta_{\mathbf{1}}$ and Mathlib's \texttt{left\allowbreak{}Unitor\_\allowbreak{}inv\_\allowbreak{}naturality}. It holds in any monoidal category. $\blacksquare$
+\end{proof}
+
 \begin{definition}[{Braid closure as a categorical trace}]
   \label{def:braid-closure}
   \blockannot[compiled]{def:braid-closure}{QOU.PreTranscription.T0BraidClosureMarkov.braidClosure}{quantum-observable-universe/quantum-universes/braid-closure.md}
@@ -2333,7 +2360,27 @@ The argument has a braid part and a twist part.
 \emph{Action on morphisms.} Naturality of $\theta$ at $f$ is $f \circ \theta_{(A\otimes B)\otimes C} =\allowbreak{} \theta_D \circ f$; substituting into $f \circ \Delta^2$ gives the second formula.
 \end{proof}
 
-\section{The Quantum Universe}
+\begin{proposition}[{The ribbon twist as a cocentral functional on the coend}]
+  \label{prop:coend-ribbon-functional}
+  \blockannot[drafted]{prop:coend-ribbon-functional}{}{quantum-observable-universe/quantum-universes/coend-ribbon-functional.md}
+  \uses{def:quantum-universe, prop:full-twist-twists, prop:self-dual-loop-sign}
+Let $\tau \colon \mathbf{C} \to\allowbreak{} R\text{-}\mathbf{Mod}$ be a transcription of a ribbon category into finitely generated projective modules over a commutative ring $R$. Let $A_\tau =\allowbreak{} \mathrm{Coend}(\tau) =\allowbreak{} \int^{X} \tau(X)^{*} \otimes \tau(X)$, with universal maps $\iota_X \colon \tau(X)^{*} \otimes \tau(X) \to\allowbreak{} A_\tau$. Then $A_\tau$ is a dual-quasitriangular (co-ribbon) Hopf algebra with universal form $r \colon A_\tau \otimes A_\tau \to\allowbreak{} R$. Each $\tau(X)$ is a right $A_\tau$-comodule through
+$\delta_X =\allowbreak{} (\mathrm{id}_X \otimes \iota_X) \circ (\mathrm{id}_X \otimes \mathrm{coev}_X) \colon \tau(X) \to\allowbreak{} \tau(X) \otimes \tau(X)^{*} \otimes \tau(X) \to\allowbreak{} \tau(X) \otimes A_\tau,$
+where $\mathrm{coev}_X \colon R \to\allowbreak{} \tau(X)^{*} \otimes \tau(X)$. Write $\delta_X(x) =\allowbreak{} x_{(0)} \otimes x_{(1)}$, and take the braiding to act on comodules by $c_{X,Y}(x \otimes y) =\allowbreak{} y_{(0)} \otimes x_{(0)}\, r(x_{(1)}, y_{(1)})$. The following are proved in \cite{majid1995}, Ch. 9; see also \cite{lyubashenko1995}.
+
+\begin{enumerate}
+  \item \textbf{(Endomorphisms.)} The rule $\varphi \mapsto\allowbreak{} \bigl((\mathrm{id} \otimes \varphi) \circ \delta_X\bigr)_X$ is an isomorphism from the algebra of functionals $A_\tau \to R$ under convolution to the algebra of natural endomorphisms of $\tau$. If $\varphi$ is \emph{cocentral}, $\varphi(a_{(1)})\, a_{(2)} =\allowbreak{} a_{(1)}\, \varphi(a_{(2)})$, each component is a comodule map. When $\mathbf{C}$ is recovered as the comodules of $A_\tau$ (Tannaka reconstruction: $R$ a field, $\mathbf{C}$ abelian, $\tau$ exact and faithful), the natural endomorphisms of $\mathrm{Id}_{\mathbf{C}}$ correspond to the cocentral functionals. Cocentrality is what makes the components comodule maps. Naturality alone does not.
+  \item \textbf{(Twist.)} Under this correspondence a twist $\theta$ of $\mathbf{C}$ is a convolution-invertible cocentral functional $\tau_\theta$ with $\theta_X =\allowbreak{} (\mathrm{id}_X \otimes \tau_\theta) \circ \delta_X$.
+  \item \textbf{(Balancing and duality.)} The balancing axiom $\theta_{X \otimes Y} =\allowbreak{} c_{Y,X} c_{X,Y} (\theta_X \otimes \theta_Y)$ holds exactly when
+$\tau_\theta(ab) =\allowbreak{} r(b_{(1)}, a_{(1)})\, r(a_{(2)}, b_{(2)})\, \tau_\theta(a_{(3)})\, \tau_\theta(b_{(3)}),$
+that is, when $\tau_\theta$ is multiplicative up to the double-braiding form $r_{21} * r$. The duality axiom $\theta_{X^{*}} = (\theta_X)^{*}$ holds exactly when $\tau_\theta \circ S = \tau_\theta$.
+  \item \textbf{(After transcription.)} If $A_\tau$ is paired with a ribbon Hopf algebra $U$ (for example $\mathcal{O}_q(G)$ with $U_q(\mathfrak{g})$), then $\tau_\theta(a) =\allowbreak{} \langle a, v \rangle$, where $v$ is the central ribbon element by which $\theta$ acts and $u v^{-1}$ is the pivotal element, with $u$ the Drinfeld element \cite{kassel1995}.
+\end{enumerate}
+
+\emph{Caveats.} Before transcription there is no $R$-module coend. The coend $\int^{X} X^{*} \otimes X$ then lives in $\mathrm{Ind}(\mathbf{C})$ as a braided Hopf algebra (Majid's braided group, \cite{majid1995} Ch. 10; \cite{lyubashenko1995}). There the double braiding is part of the structure rather than a form on $A_\tau$, and items 1–4 are statements about the transcribed shadow. When $X$ is identified with $X^{*}$ through a self-duality with snake sign $\nu$, the coevaluation written through that identification picks up the factor $\nu$. With qou's symplectic choice $\nu = -1$, this sign enters the pairing used to write matrix coefficients of $X$ and hence every formula for $\tau_\theta$ on them, as in the loop value $-\nu(A^2 + A^{-2})$ of the \hyperref[prop:self-dual-loop-sign]{self-dual loop sign}.
+\end{proposition}
+
+\phantomsection\label{rem:frame-vs-framing}\section{The Quantum Universe}
 \label{sec:quantum-universe}
 \sectionannot{sec:quantum-universe}
 \phantomsection\label{sec:quantum-universe-intro}
@@ -2440,7 +2487,71 @@ Rigidity and inner-product structures are not required here. Duals for arbitrary
 \textbf{On the counting ring.} A model $(\mathbf{C}, A, \tau)$ requires of $R$ only that it be a commutative ring, with no field assumption and no distinguished parameter carried as primitive data. Along any ring homomorphism $\varphi \colon R \to S$, scalar extension defines specialization morphisms $(R, \tau) \to (S, \tau')$ between models.
 \end{definition}
 
-\phantomsection\label{rem:trace-monoid-braid-words}\begin{proposition}[{Existence of quantum universes}]
+\begin{proposition}[{Prefixes of traces form a causal site}]
+  \label{prop:trace-prefix-causal-site}
+  \blockannot[compiled]{prop:trace-prefix-causal-site}{QOU.PreTranscription.T0PrefixCausalSite.PrefixPresheaf.isJoinSheaf_iff}{quantum-observable-universe/quantum-universes/trace-prefix-causal-site.md}
+  \uses{def:quantum-universe}
+Let $\Sigma$ be a finite alphabet and $I \subseteq \Sigma \times \Sigma$ a symmetric, irreflexive \emph{independence} relation. The \emph{trace monoid} $M = M(\Sigma, I)$ is the free monoid on $\Sigma$ modulo the relations $ab = ba$ for $(a, b) \in I$; its elements are \emph{traces}. Write $u \leq w$, and call $u$ a \emph{prefix} of $w$, when $uv = w$ for some $v \in M$, and write $\downarrow w = \{u : u \leq w\}$.
+
+\begin{enumerate}
+  \item \textbf{(Monoid.)} $M$ is left and right cancellative and has no units other than $1$. The prefix relation is a partial order, and any two traces $u, w$ have a greatest common prefix $u \wedge w$.
+  \item \textbf{(Prefix lattices.)} For each trace $w$, $\downarrow w$ is a finite distributive lattice. It is isomorphic to the lattice of order ideals of the \emph{dependence poset} of $w$ (the letter occurrences of $w$, each below every later occurrence of a dependent letter). Its meet is $\wedge$ and its join $u_1 \vee u_2$ is the least common extension of $u_1$ and $u_2$ inside $w$.
+  \item \textbf{(Causal coverage.)} Let $\mathcal{B}_+$ be the category with one object for each trace and one arrow $u \to w$ exactly when $u \leq w$. A sieve on $w$ is a down-closed subset of $\downarrow w$. Declare that a sieve $S$ on $w$ \emph{covers} $w$, written $S \in J_{CF}(w)$, when $S$ contains finitely many traces $u_1, \dots, u_p$ with $u_1 \vee \dots \vee u_p = w$ in $\downarrow w$. Then $J_{CF}$ is a Grothendieck topology on $\mathcal{B}_+$. In particular the empty family covers the empty trace $1$.
+  \item \textbf{(Sheaves.)} A presheaf $F : \mathcal{B}_+\allowbreak{}^{\mathrm{op}} \to\allowbreak{} \mathbf{Set}$ is a $J_{CF}$-sheaf if and only if
+\begin{itemize}
+  \item $F(1)$ is a singleton, and
+  \item for all prefixes $u_1, u_2$ of a common trace $w$, restriction gives a bijection
+$F(u_1 \vee u_2) \;\xrightarrow{\ \cong\ }\; F(u_1) \times_{F(u_1 \wedge u_2)} F(u_2).$
+\end{itemize}
+In particular every $J_{CF}$-sheaf has a unique initial state: $F(1)$ is a point.
+\end{enumerate}
+
+The sheaf condition thus needs only two pieces at a time, but it must hold for \emph{all} pairs of prefixes of a common trace, not only for single letters.
+\end{proposition}
+
+\begin{proof}[{Proof that prefixes of traces form a causal site}]
+  \label{prf:trace-prefix-causal-site}
+  \blockannot[drafted]{prf:trace-prefix-causal-site}{}{quantum-observable-universe/quantum-universes/trace-prefix-causal-site-proof.md}
+  \uses{prop:trace-prefix-causal-site}
+The idea is that a trace is a finite partial order of events, and its prefixes are the down-closed sets of events. Down-closed sets form a distributive lattice, and distributivity is exactly what lets a covering family be cut down to any smaller prefix. That gives the topology. The sheaf condition then reduces to two pieces at a time, because the overlap of one new piece with a join of old pieces is itself a join of smaller overlaps, and the old pieces already glue there.
+
+\emph{Part 1 (cited).} Cancellativity on both sides is the basic combinatorics of partially commutative monoids \cite{cartier-foata1969, diekert1990}. The length of a trace is a homomorphism to $(\mathbb{N}, +)$, so $uv = 1$ forces $u = v = 1$. The prefix relation is reflexive ($v = 1$) and transitive. It is antisymmetric: if $uv = w$ and $wv' = u$, then $uvv' = u$, so $vv' = 1$ by left cancellation, hence $v = 1$. Greatest common prefixes exist in every trace monoid \cite{diekert1990, diekert-rozenberg1995}.
+
+\emph{Part 2 (cited).} A trace $w$ is determined by its dependence poset, and its prefixes correspond exactly to the order ideals of that poset: a prefix is a set of occurrences closed under "must happen before" \cite{diekert-rozenberg1995}. This is the configuration lattice of a conflict-free event structure \cite{nielsen-plotkin-winskel1981}. The order ideals of a finite poset, under intersection and union, form a finite distributive lattice, and by Birkhoff's representation theorem every finite distributive lattice arises this way \cite{birkhoff1937}. Intersection of ideals is the greatest common prefix, and union is the join in $\downarrow w$.
+
+Two facts about these lattices are used below. First, for $v \leq w$, the set $\downarrow v$ is a down-closed subset of $\downarrow w$. A join in $\downarrow w$ of prefixes of $v$ is the union of ideals inside the ideal of $v$, so it is again a prefix of $v$. Joins computed in $\downarrow v$ therefore agree with those computed in $\downarrow w$, and meets are greatest common prefixes in both. So "$\bigvee u_i = w$" means the same thing in every $\downarrow w'$ that contains the $u_i$ and $w$. Second, all the arguments below take place inside a single $\downarrow w$. The Lean core works in an arbitrary distributive lattice with a least element and applies to each $\downarrow w$.
+
+\emph{Part 3: the three axioms.} A sieve on $w$ lies inside the distributive lattice $\downarrow w$, so it is enough to check the axioms there.
+
+\begin{itemize}
+  \item \emph{Maximal sieve.} All of $\downarrow w$ contains $w$, and the one-element family $\{w\}$ has join $w$ (\texttt{covers\_\allowbreak{}top}).
+  \item \emph{Stability under pullback.} Let $S$ contain $u_1, \dots, u_p$ with $\bigvee u_i = w$, and let $v \leq w$. The pulled-back sieve is $S \cap \downarrow v$. It contains each $u_i \wedge v$, since $S$ is down-closed. Distributivity gives
+$\bigvee_i (u_i \wedge v) =\allowbreak{} \Big(\bigvee_i u_i\Big) \wedge v =\allowbreak{} w \wedge v =\allowbreak{} v,$
+so the pullback covers $v$ (\texttt{covers\_\allowbreak{}pullback}). This is the only place distributivity enters the topology. Without it the meets of a cover need not cover; the remark below gives an example.
+  \item \emph{Local character.} Let $S$ cover $w$ through $u_1, \dots, u_p$, and let $R$ be a sieve whose pullback to each $u_i$ covers $u_i$, through finitely many $u_{i1}, \dots, u_{iq_i} \in R$ with join $u_i$. All the $u_{ij}$ together are finitely many members of $R$, and their join is $\bigvee_i u_i = w$. So $R$ covers $w$ (\texttt{covers\_\allowbreak{}trans}; the Lean proof collects the families by induction on the cover, with no choice of witnesses).
+\end{itemize}
+
+For $w = 1$ the empty family has join $1$, the least element, so the empty sieve covers $1$.
+
+\emph{Part 4: the sheaf condition.} Since $\mathcal{B}_+$ is a poset, a matching family for a sieve generated by $u_1, \dots, u_p$ is the same as a choice of $x_i \in F(u_i)$ that agree on every overlap, $x_i\vert _{u_i \wedge u_j} =\allowbreak{} x_j\vert _{u_i \wedge u_j}$. Any common lower bound of $u_i$ and $u_j$ factors through $u_i \wedge u_j$.
+
+\emph{Finite families suffice.} Suppose $F$ glues uniquely along every finite family with join $w$, and let $S$ cover $w$ through $u_1, \dots, u_p$. A matching family $(s_v)_{v \in S}$ restricts to a compatible family on the $u_i$, which glues to a unique $x \in F(w)$. For any $v \in S$, the traces $v \wedge u_i$ lie in $S$ and have join $v$ (pullback stability). Both $x\vert _v$ and $s_v$ restrict to $s_{v \wedge u_i}$ on each of them. By uniqueness of gluing on $v$ they are equal. So $F$ is a sheaf. The converse is immediate, because a finite family with join $w$ generates a covering sieve.
+
+\emph{Necessity.} The empty family covers $1$, and the empty family has exactly one matching family. Unique gluing for it says $F(1)$ has exactly one element. For two prefixes $u_1, u_2$ of a common $w$, the family $\{u_1, u_2\}$ covers $u_1 \vee u_2$, and gluing for it is the stated bijection (\texttt{unique\allowbreak{}Initial\_\allowbreak{}of\_\allowbreak{}is\allowbreak{}Join\allowbreak{}Sheaf}, \texttt{binary\allowbreak{}Gluing\_\allowbreak{}of\_\allowbreak{}is\allowbreak{}Join\allowbreak{}Sheaf}).
+
+\emph{Sufficiency, by induction on the number $p$ of pieces.} Assume $F(1)$ is a point and binary gluing holds. We show that for every $p$, every trace $w$ and every compatible family on $u_1, \dots, u_p$ with $\bigvee u_i = w$ there is exactly one amalgamation in $F(w)$.
+
+\begin{itemize}
+  \item $p = 0$: then $w = 1$, and the unique element of $F(1)$ is the unique amalgamation of the empty family.
+  \item $p \geq 1$: put $a = u_1 \vee \dots \vee u_{p-1}$ and $b = u_p$, so $w = a \vee b$. By the induction hypothesis the first $p - 1$ sections glue to a unique $x_a \in F(a)$. To glue $x_a$ with $x_p$ by binary gluing, they must agree on $a \wedge b$. Distributivity gives
+$a \wedge u_p =\allowbreak{} \bigvee_{i < p} (u_i \wedge u_p),$
+a join of $p - 1$ pieces. On each piece $u_i \wedge u_p$, $x_a$ restricts to $x_i$ and then to $x_i\vert _{u_i \wedge u_p}$, which equals $x_p\vert _{u_i \wedge u_p}$ by compatibility. The two sections $x_a\vert _{a \wedge b}$ and $x_p\vert _{a \wedge b}$ therefore have the same restrictions to a cover of $a \wedge b$ by $p - 1$ pieces. By the uniqueness half of the induction hypothesis, applied at $a \wedge b$, they are equal. Binary gluing now gives a unique $y \in F(w)$ restricting to $x_a$ and $x_p$. It restricts to every $x_i$, through $x_a$. Any other amalgamation $z$ restricts on $a$ to an amalgamation of the first $p - 1$ sections, so $z\vert _a = x_a$ by uniqueness at $a$. Binary uniqueness then gives $z = y$.
+\end{itemize}
+
+The induction uses the hypothesis twice: at the join $a$ of the old pieces, and at their overlap $a \wedge u_p$ with the new one. This is why binary gluing is needed for all pairs of prefixes, not only for single letters. The overlap $a \wedge u_p$ is in general not a letter. The Lean statement \texttt{is\allowbreak{}Join\allowbreak{}Sheaf\_\allowbreak{}iff} proves this equivalence for presheaves of types on any distributive lattice with a least element. Its induction runs over finite index sets and adds one piece at a time, using the same distributive identity \texttt{Finset.\allowbreak{}sup\_\allowbreak{}inf\_\allowbreak{}distrib\_\allowbreak{}left}. Applied to $\downarrow w$, with Part 2 supplying the lattice, it gives Part 4. The unique initial state is the case $p = 0$. $\blacksquare$
+\end{proof}
+
+\phantomsection\label{rem:trace-monoid-braid-words}\phantomsection\label{rem:haar-integral-hypotheses}\begin{proposition}[{Existence of quantum universes}]
   \label{prop:quantum-universe-exists}
   \blockannot[compiled]{prop:quantum-universe-exists}{QOU.QuantumUniverse.exists_instance}{quantum-observable-universe/quantum-universes/quantum-universe-exists.md}
   \uses{def:quantum-universe, ex:rigid-monoidal-vect}
@@ -95172,7 +95283,7 @@ symbol: $\vert \mathrm{dem}\vert $.} In prose, \emph{deficit-free}, \emph{defici
 symbol is always $\vert \mathrm{dem}\vert $ and never $\vert \mathrm{def}\vert $.
 
 \phantomsection\label{prose:notation-sources}
-The symbol register above is the primary notation index. Notation that a chapter fixes for its own use is introduced where it is used. This list links all 22 of those places, grouped by volume, so the register and the chapters can be read together.
+The symbol register above is the primary notation index. Notation that a chapter fixes for its own use is introduced where it is used. This list links all 23 of those places, grouped by volume, so the register and the chapters can be read together.
 
 \subparagraph{Volume 0: Prolegomena}\mbox{}\par
 
@@ -95194,6 +95305,7 @@ Physics notation and partially applied slot operators & \hyperref[prose:intro-ph
 Notation & Where & Chapter \\
 \midrule
 Notation: group schemes and projective spaces over $R$ & \hyperref[sec:scheme-notation]{sec} & \hyperref[chap:qu]{Quantum Universes} \\
+Frame and framing & \hyperref[rem:frame-vs-framing]{rem} & \hyperref[chap:qu]{Quantum Universes} \\
 Notation: the forgetful functor $\tau$ & \hyperref[sec:tau-notation]{sec} & \hyperref[chap:qu]{Quantum Universes} \\
 Notation: $\dagger$, $\ast$, and the physicist's adjoint & \hyperref[rem:dagger-notation]{rem} & \hyperref[chap:qu]{Quantum Universes} \\
 Integral notation and the Frobenius form & \hyperref[sec:frobenius-integration]{sec} & \hyperref[chap:qou]{Quantum Observable Universes} \\
@@ -97053,7 +97165,7 @@ Label & Title & Chapter & Lean \\
 \end{adjustbox}
 
 \phantomsection\label{prose:volume-index-i}
-This volume covers \hyperref[chap:qu]{Quantum Universes}, \hyperref[chap:qou]{Quantum Observable Universes}, \hyperref[chap:models-qou]{Models of QOUs}, \hyperref[chap:torsion]{Lifting and Descent}, \hyperref[app:surreals]{Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations}. It has 103 definitions and 9 notation blocks. The \hyperref[sec:glossary-monoidal]{glossary} and the \hyperref[sec:definition-index]{index of definitions} cover the whole paper.
+This volume covers \hyperref[chap:qu]{Quantum Universes}, \hyperref[chap:qou]{Quantum Observable Universes}, \hyperref[chap:models-qou]{Models of QOUs}, \hyperref[chap:torsion]{Lifting and Descent}, \hyperref[app:surreals]{Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations}. It has 103 definitions and 10 notation blocks. The \hyperref[sec:glossary-monoidal]{glossary} and the \hyperref[sec:definition-index]{index of definitions} cover the whole paper.
 
 \subparagraph{Definitions}\mbox{}\par
 
@@ -97177,6 +97289,7 @@ Definition & Title & Chapter & Lean \\
 Notation & Where & Chapter \\
 \midrule
 Notation: group schemes and projective spaces over $R$ & \hyperref[sec:scheme-notation]{sec} & Quantum Universes \\
+Frame and framing & \hyperref[rem:frame-vs-framing]{rem} & Quantum Universes \\
 Notation: the forgetful functor $\tau$ & \hyperref[sec:tau-notation]{sec} & Quantum Universes \\
 Notation: $\dagger$, $\ast$, and the physicist's adjoint & \hyperref[rem:dagger-notation]{rem} & Quantum Universes \\
 Integral notation and the Frobenius form & \hyperref[sec:frobenius-integration]{sec} & Quantum Observable Universes \\
@@ -97985,6 +98098,11 @@ Sundance~O. Bilson-Thompson, Fotini Markopoulou, and Lee Smolin.
 \newblock {Quantum gravity and the standard model}.
 \newblock {\em Classical and Quantum Gravity}, 24(16):3975--3993, 2007.
 
+\bibitem{birkhoff1937}
+Garrett Birkhoff.
+\newblock {Rings of sets}.
+\newblock {\em Duke Mathematical Journal}, 3(3):443--454, 1937.
+
 \bibitem{birman1974}
 Joan~S. Birman.
 \newblock {\em {Braids, Links, and Mapping Class Groups}}.
@@ -98241,6 +98359,12 @@ Robert Cardona, Eva Miranda, Daniel Peralta-Salas, and Francisco Presas.
 \newblock {Constructing Turing complete Euler flows in dimension 3}.
 \newblock {\em Proceedings of the National Academy of Sciences},
   118(19):e2026818118, 2021.
+
+\bibitem{cartier-foata1969}
+Pierre Cartier and Dominique Foata.
+\newblock {\em {Probl{\`e}mes combinatoires de commutation et
+  r{\'e}arrangements}}.
+\newblock Number~85 in Lecture Notes in Mathematics. Springer, 1969.
 
 \bibitem{caswell1974}
 William~E. Caswell.
@@ -98543,6 +98667,16 @@ Persi Diaconis and Arun Ram.
 \newblock {Analysis of systematic scan Metropolis algorithms using
   Iwahori-Hecke algebra techniques}.
 \newblock {\em Michigan Mathematical Journal}, 48(1):157--190, 2000.
+
+\bibitem{diekert1990}
+Volker Diekert.
+\newblock {\em {Combinatorics on Traces}}.
+\newblock Number 454 in Lecture Notes in Computer Science. Springer, 1990.
+
+\bibitem{diekert-rozenberg1995}
+Volker Diekert and Grzegorz Rozenberg, editors.
+\newblock {\em {The Book of Traces}}.
+\newblock World Scientific, 1995.
 
 \bibitem{dietrich-buchecker-sauvage1989}
 Christiane~O. Dietrich-Buchecker and Jean-Pierre Sauvage.
@@ -100509,6 +100643,11 @@ Liviu~I. Nicolaescu.
   manifolds}.
 \newblock {\em Differential Geometry and its Applications}, 22(3):355--378,
   2005.
+
+\bibitem{nielsen-plotkin-winskel1981}
+Mogens Nielsen, Gordon Plotkin, and Glynn Winskel.
+\newblock {Petri nets, event structures and domains, part I}.
+\newblock {\em Theoretical Computer Science}, 13(1):85--108, 1981.
 
 \bibitem{nilsson1955}
 S.~G. Nilsson.
