@@ -59,7 +59,7 @@ Closure requires an off-diagonal approach or an additive form. The additive Brin
 ## Implications
 
 **The correction is a genuine two-loop effect.**
-The additive photon zero-mode $2/(3\pi)$ has arithmetic weight $1$. It derives from $b_1/\mathrm{Area}$ and brings the residual to $-4.2\;\mathrm{ppm}$. The remaining $\mathcal{O}(\alpha^2)$ correction has arithmetic weight $3$. Its home is $\zeta(3)$. Quantum electrodynamics first requires a two-loop diagram at this rung. Classical categorical or tree-level routes have weight $\le 2$. The parameter-free prediction is complete to $\approx 4\;\mathrm{ppm}$. The finer $\mathcal{O}(\alpha^2)$ correction is a genuine two-loop vacuum-polarisation effect. It is not a categorical-level closed form.
+The additive photon zero-mode $2/(3\pi)$ has arithmetic weight $1$. It is $b_1/\mathrm{Area}$, and its identification as the zero-mode shift is conjectural ([photon IR zero-mode](#conj:photon-ir-zero-mode-bring)); it brings the residual to $-4.2\;\mathrm{ppm}$. The remaining $\mathcal{O}(\alpha^2)$ correction has arithmetic weight $3$. Its home is $\zeta(3)$. Quantum electrodynamics first requires a two-loop diagram at this rung. Classical categorical or tree-level routes have weight $\le 2$. Conditionally on that conjecture, the parameter-free prediction is complete to $\approx 4\;\mathrm{ppm}$. The finer $\mathcal{O}(\alpha^2)$ correction is a genuine two-loop vacuum-polarisation effect. It is not a categorical-level closed form.
 
 ## Promising lead: additive QED-style correction
 
@@ -82,7 +82,7 @@ $$
 | $+ \alpha/(4\pi)$ | 137.036007 | $+5.7 \times 10^{-8}$ |
 | CODATA 2022 | $137.035999177(21)$ | — |
 
-The first correction is derived ([Photon IR zero-mode on Bring's surface](#conj:photon-ir-zero-mode-bring)). It is the photon infrared zero-mode on the 2-surface $M_{\text{Bring}}$. The harmonic $1$-form sector $b_1(M_g) = 2g$ normalises by the Gauss–Bonnet area $4\pi(g-1)$:
+The first correction is conjectural ([Photon IR zero-mode on Bring's surface](#conj:photon-ir-zero-mode-bring)). The conjecture identifies it with the photon infrared zero-mode on the 2-surface $M_{\text{Bring}}$. The harmonic $1$-form sector $b_1(M_g) = 2g$ normalises by the Gauss–Bonnet area $4\pi(g-1)$:
 
 $$
   \frac{2}{3\pi}

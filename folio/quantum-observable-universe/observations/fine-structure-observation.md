@@ -10,8 +10,8 @@ $$
 
 The force-carrier generators $T_{2,9}$ and $T_{3,5}$ ([force identification](#rem:force-knot-identification)) dictate the crossing numbers $9$ and $10$. The Descartes aether parameter fixes the $q$-integers.
 
-**Derived correction.**
-The leading correction to the bare formula is additive. It derives from the :refterm[photon]{#photon} infrared zero-mode on :refterm[Bring's surface]{#brings-surface} ([photon IR zero-mode](#conj:photon-ir-zero-mode-bring)):
+**Conjectured correction.**
+The leading correction to the bare formula is additive. Conditionally on the conjectured identification of the :refterm[photon]{#photon} infrared zero-mode on :refterm[Bring's surface]{#brings-surface} ([photon IR zero-mode](#conj:photon-ir-zero-mode-bring)), it is the zero-mode density of Bring's surface:
 
 $$
   \alpha_{\mathrm{EM}}^{-1}(q) = q \cdot [9]_q \cdot [10]_q + \frac{2}{3\pi},
