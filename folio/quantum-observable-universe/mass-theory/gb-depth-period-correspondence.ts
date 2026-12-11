@@ -24,6 +24,9 @@ export default conjecture({
     "bloch2000",
     "suslin1991",
     "neumann-zagier1985",
+    "gangl2016-weight4",
+    "lewin1981",
+    "goncharov1995",
   ],
   tags: [
     "tier:keystone",

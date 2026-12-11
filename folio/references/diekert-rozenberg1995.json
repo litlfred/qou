@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "diekert-rozenberg1995",
+  "type": "book",
+  "title": "The Book of Traces",
+  "editor": [
+    {
+      "family": "Diekert",
+      "given": "Volker"
+    },
+    {
+      "family": "Rozenberg",
+      "given": "Grzegorz"
+    }
+  ],
+  "publisher": "World Scientific",
+  "publisher-place": "Singapore",
+  "issued": {
+    "date-parts": [
+      [
+        1995
+      ]
+    ]
+  },
+  "DOI": "10.1142/2563",
+  "URL": "https://doi.org/10.1142/2563",
+  "note": "Verified 2026-12-10 by web search (doi.org unreachable from the sandbox); DOI matches the World Scientific landing page. Prefix order, dependence graphs and prefixes as order ideals; chapter locators unverified."
+}
