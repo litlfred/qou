@@ -63,7 +63,9 @@ namespace QOU.SchurWeyl
 
 open YoungDiagram Finset QOU.QBeta.WenzlWeight
 
-variable {R : Type*} [Field R] {r : ℕ}
+section RingForm
+
+variable {R : Type*} [CommRing R]
 
 /-! ## The level bracket -/
 
@@ -86,6 +88,16 @@ theorem one_sub_pow_eq_mul_levelBracket (r : ℕ) (Q : R) :
       simp [levelBracket, Finset.sum_range_succ]
     rw [hstep, mul_add, ← ih]
     ring
+
+/-- **The normalised Wenzl weight over a commutative ring**:
+`s_μ(1, Q, …, Q^{r−1}) · ([r]_Q^{|μ|})⁻¹` with the ring inverse. Over a field it is `wenzlWeight`
+(`wenzlWeight_eq_wenzlWeightR`). -/
+noncomputable def wenzlWeightR (r : ℕ) (Q : R) (mu : YoungDiagram) : R :=
+  schurPrincipal r Q mu * Ring.inverse (levelBracket r Q ^ mu.cells.card)
+
+end RingForm
+
+variable {R : Type*} [Field R] {r : ℕ}
 
 /-- A `Q` that is not a root of unity is not `1`. -/
 theorem ne_one_of_gen {Q : R} (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) : Q ≠ 1 :=
@@ -114,6 +126,11 @@ The normalisation is the one that makes `∑_{μ ⊢ n} f^μ w_μ = tr(1) = 1`: 
 contributes one factor of `[r]_Q`, which is exactly what the branching identity consumes. -/
 noncomputable def wenzlWeight (r : ℕ) (Q : R) (mu : YoungDiagram) : R :=
   schurPrincipal r Q mu / levelBracket r Q ^ mu.cells.card
+
+/-- Over a field the ring form of the weight is the displayed quotient. -/
+theorem wenzlWeight_eq_wenzlWeightR (r : ℕ) (Q : R) (mu : YoungDiagram) :
+    wenzlWeight r Q mu = wenzlWeightR r Q mu := by
+  rw [wenzlWeight, wenzlWeightR, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 theorem wenzlWeight_bot (r : ℕ) (Q : R) : wenzlWeight r Q (⊥ : YoungDiagram) = 1 := by
   simp [wenzlWeight, schurPrincipal_def, nPart]

@@ -43,7 +43,7 @@ LaTeX label: `thm:seminormal-corner-trace`
 
 namespace QOU.SchurWeyl
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 namespace SeminormalRep
 
 open QOU.Mathlib QOU.SchurWeyl.TableauCells QOU.SchurWeyl.Seminormal QOU.SchurWeyl.HeckeInclusion
@@ -83,6 +83,36 @@ theorem axialDist_insertMax_top {m : ℕ} (hN : μ.cells.card = m + 2)
 /-- **The block trace as a sum over corners.**  Splitting the diagonal sum by the cell carrying the
 top entry replaces `SYT μ` by `Σ_{c corner} SYT (μ ∖ c)`; on each block the matrix is the downstairs
 one and the Hoefsmit parameter is evaluated at `c(c) − c(r_S)`. -/
+theorem trace_heckeIncl_mul_lastGen_corner_of_isUnit {q : K} (qi : K) (hqi : q * qi = 1) (hq2 : GenericParameter.GenericUnits q)
+    {m : ℕ} (hN : μ.cells.card = m + 2) (y : Hecke K q qi m) :
+    ((seminormalRepOf q qi hqi hq2 (m + 1) hN (heckeIncl K q qi m y))
+        * genMat q (m + 1) (by omega) (by omega)).trace
+      = ∑ c : {c : ℕ × ℕ // IsCornerCell μ c},
+          ∑ S : StandardYoungTableau (eraseCorner μ c.1 c.2),
+            (seminormalRepOf q qi hqi hq2 m (card_eraseCorner_of_card c.1 c.2 hN) y) S S
+              * seminormalParam q (axialDistance (cellOf S (m + 1)) c.1) := by
+  classical
+  have hμ : 0 < μ.cells.card := by omega
+  rw [trace_heckeIncl_mul_lastGen_of_isUnit qi hqi hq2 m hN y]
+  rw [← Equiv.sum_comp (branchEquiv (μ := μ) hμ)]
+  rw [Fintype.sum_sigma]
+  refine Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun S _ => ?_
+  have hcomp := compress_seminormalRepOf_heckeIncl qi hqi hq2 m hN c.1 c.2
+    (card_eraseCorner_of_card c.1 c.2 hN) y
+  have hentry := congrArg (fun M => M S S) hcomp
+  simp only at hentry
+  rw [show (branchEquiv (μ := μ) hμ ⟨c, S⟩) = insertMax c.1 c.2 S from rfl]
+  rw [axialDist_insertMax_top hN c.1 c.2 S, ← hentry]
+  rfl
+
+
+/-! ### Over a field: the statements at `qi = q⁻¹` -/
+
+section Field
+
+variable {K : Type*} [Field K]
+
+/-- Field form of `trace_heckeIncl_mul_lastGen_corner_of_isUnit` (at `qi = q⁻¹`). -/
 theorem trace_heckeIncl_mul_lastGen_corner {q : K} (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
     {m : ℕ} (hN : μ.cells.card = m + 2) (y : Hecke K q q⁻¹ m) :
     ((seminormalRep q hq0 hq2 (m + 1) hN (heckeIncl K q q⁻¹ m y))
@@ -90,20 +120,11 @@ theorem trace_heckeIncl_mul_lastGen_corner {q : K} (hq0 : q ≠ 0) (hq2 : Generi
       = ∑ c : {c : ℕ × ℕ // IsCornerCell μ c},
           ∑ S : StandardYoungTableau (eraseCorner μ c.1 c.2),
             (seminormalRep q hq0 hq2 m (card_eraseCorner_of_card c.1 c.2 hN) y) S S
-              * seminormalParam q (axialDistance (cellOf S (m + 1)) c.1) := by
-  classical
-  have hμ : 0 < μ.cells.card := by omega
-  rw [trace_heckeIncl_mul_lastGen hq0 hq2 m hN y]
-  rw [← Equiv.sum_comp (branchEquiv (μ := μ) hμ)]
-  rw [Fintype.sum_sigma]
-  refine Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun S _ => ?_
-  have hcomp := compress_seminormalRep_heckeIncl hq0 hq2 m hN c.1 c.2
-    (card_eraseCorner_of_card c.1 c.2 hN) y
-  have hentry := congrArg (fun M => M S S) hcomp
-  simp only at hentry
-  rw [show (branchEquiv (μ := μ) hμ ⟨c, S⟩) = insertMax c.1 c.2 S from rfl]
-  rw [axialDist_insertMax_top hN c.1 c.2 S, ← hentry]
-  rfl
+              * seminormalParam q (axialDistance (cellOf S (m + 1)) c.1) :=
+  trace_heckeIncl_mul_lastGen_corner_of_isUnit q⁻¹ (mul_inv_cancel₀ hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) hN y
+
+end Field
 
 end SeminormalRep
 end QOU.SchurWeyl
