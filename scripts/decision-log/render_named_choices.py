@@ -49,6 +49,44 @@ def render_hierarchy() -> list[str]:
     return out
 
 
+TOP_LEVEL_LIMIT = 19  # owner, 2026-12-11: past 19 top-level open questions, the rest goes behind "see more" / to an appendix
+APPENDIX = "folio/quantum-observable-universe/appendix-open-questions/appendix-named-choices-continued.md"
+
+
+def split_overflow(table: list[str], limit: int = TOP_LEVEL_LIMIT):
+    """Keep the header and the first `limit` open (non-Retired) rows inline;
+    move the rest, and every retired row, to an overflow table for the website's
+    "see more" and the PDF appendix. Returns (inline, overflow); overflow is
+    empty when there are at most `limit` open rows."""
+    head, body = table[:2], table[2:]
+    group, rows = None, []
+    for line in body:
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if cells[0]:
+            group = cells[0]
+        is_open = ":defterm[" in cells[1] and not (group or "").startswith("Retired")
+        rows.append((group, cells, is_open))
+    open_idx = [i for i, r in enumerate(rows) if r[2]]
+    if len(open_idx) <= limit:
+        return table, []
+    keep = set(open_idx[:limit])
+    inline, overflow = list(head), list(head)
+    last = {True: None, False: None}
+    for i, (g, cells, is_open) in enumerate(rows):
+        side = i in keep or (not is_open and ":defterm[" not in cells[1])  # milestone/header rows stay inline
+        if ":defterm[" in cells[1] and not cells[0] and last[side] != g:
+            cells = [g] + cells[1:]
+        if ":defterm[" in cells[1]:
+            last[side] = g
+        (inline if side else overflow).append("| " + " | ".join(cells) + " |")
+    open_rows = open_idx
+    more = len(open_rows) - limit
+    inline.append("| | | " + f"{more} more open questions and the retired choices: see more on the website, "
+                  f"or the appendix [Named choices (continued)](#appendix-named-choices-continued) in the PDF. | | |"
+                  + (" |" if head[0].count("|") > 5 else ""))
+    return inline, overflow
+
+
 def split(lines):
     s = next(i for i, l in enumerate(lines) if l.startswith("| Group | ID |"))
     e = s
@@ -67,7 +105,14 @@ def main(argv) -> int:
     s, e = split(lines)
     new = render_hierarchy() if "--hierarchy" in argv else render()
     if "--write" in argv:
-        REG.write_text("\n".join(lines[:s] + new + lines[e:]))
+        inline, overflow = split_overflow(new)
+        REG.write_text("\n".join(lines[:s] + inline + lines[e:]))
+        if overflow:
+            app = ROOT / APPENDIX
+            app.parent.mkdir(parents=True, exist_ok=True)
+            app.write_text("Named choices beyond the first open ones shown in the introduction, generated from the "
+                           "decision log (milestone qou-nt00). On the website this table sits behind the register's "
+                           "\"see more\".\n\n" + "\n".join(overflow) + "\n")
         return 0
     if "--check" in argv:
         old = lines[s:e]
