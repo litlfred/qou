@@ -37,6 +37,9 @@ which `cable_cut` already cuts.
   question left open in PR #12643: the per-interface factor is `[n+1]` for a cable of `n` strands,
   the same `[k+1]` that `chart_chain_normalised` uses per shared strand at colour `k`.
 
+* `cable_paired_chain`: the same for a chain of any length glued along cables of any colours,
+  one factor `tr(P_i) μ_i` per interface (the paired analogue of `CableCut.cable_chain`).
+
 All statements are division-free; `tr(P)`, `μ`, `[2]` appear multiplied out.
 -/
 
@@ -144,5 +147,72 @@ theorem colour_chart_cut_conventionD [BraidedTower T] (OE : OcneanuExpectation T
   -- hD : [2]^{k+2} tr(P) = [k+3] c_{k+1}
   linear_combination (-(r₀ * r₁ * T.tr (a₀ * Sym T q b (k + 1) * a₁) ^ 2
     * T.tr (Sym T q b (k + 1)))) * hD + qint q qi 2 ^ (k + 2) * hc
+
+open Finset in
+/-- The reversed (paired) chain: `X̃ 0 = b 0`, `X̃ (m+1) = b (m+1) · P m · X̃ m`. -/
+def rcableChain (b P : ℕ → A) : ℕ → A
+  | 0 => b 0
+  | m + 1 => b (m + 1) * P m * rcableChain b P m
+
+open Finset in
+/-- **The paired chain cuts through every cable.** With `P i · P i = μ i • P i` and the windows of
+`CableCut.cable_chain` for both the pieces `a` and the paired pieces `b`, the closed paired word
+`E_m = tr(P_m X̃_m X_m P_m)` satisfies
+`E_m · Π_{i<m} tr(P_i) μ_i = tr(P₀ b₀ a₀ P₀) · Π_{i<m} tr(P_{i+1} b_{i+1} P_i P_i a_{i+1} P_{i+1})`:
+one factor `tr(P_i) μ_i` per interface. -/
+theorem cable_paired_chain [BraidedTower T] (OE : OcneanuExpectation T) (a b P : ℕ → A)
+    (n L : ℕ → ℕ) (μ : ℕ → R)
+    (hnL : ∀ i, n i ≤ L i + 1) (hn : Monotone n) (hL : Monotone L)
+    (hP : ∀ i, P i ∈ shiftedUpTo T (n i) (L i))
+    (habs : ∀ i, ∀ y ∈ shiftedUpTo T (n i) (L i), ∃ c : R, P i * y = c • P i)
+    (hμ : ∀ i, P i * P i = μ i • P i)
+    (ha0 : a 0 ∈ shiftedUpTo T 0 (L 0)) (hb0 : b 0 ∈ shiftedUpTo T 0 (L 0))
+    (ha : ∀ i, a (i + 1) ∈ shiftedUpTo T (n i) (L (i + 1)))
+    (hb : ∀ i, b (i + 1) ∈ shiftedUpTo T (n i) (L (i + 1))) :
+    ∀ m, cableChain a P m ∈ shiftedUpTo T 0 (L m) ∧ rcableChain b P m ∈ shiftedUpTo T 0 (L m) ∧
+      T.tr (P m * rcableChain b P m * cableChain a P m * P m) *
+          ∏ i ∈ range m, (T.tr (P i) * μ i)
+        = T.tr (P 0 * b 0 * a 0 * P 0) *
+          ∏ i ∈ range m, T.tr (P (i + 1) * b (i + 1) * P i * P i * a (i + 1) * P (i + 1))
+  | 0 => ⟨ha0, hb0, by simp [cableChain, rcableChain]⟩
+  | m + 1 => by
+    obtain ⟨hY, hY', ih⟩ := cable_paired_chain OE a b P n L μ hnL hn hL hP habs hμ ha0 hb0 ha hb m
+    have hLm : L m ≤ L (m + 1) := hL (Nat.le_succ m)
+    have hnm : n m ≤ n (m + 1) := hn (Nat.le_succ m)
+    have hPw : P (m + 1) ∈ shiftedUpTo T (n m) (L m + (L (m + 1) - L m)) := by
+      rw [Nat.add_sub_cancel' hLm]; exact window_mono hnm le_rfl (hP (m + 1))
+    have ha1 : a (m + 1) * P (m + 1) ∈ shiftedUpTo T (n m) (L m + (L (m + 1) - L m)) := by
+      refine (shiftedUpTo T _ _).mul_mem ?_ hPw
+      rw [Nat.add_sub_cancel' hLm]; exact ha m
+    have hb1 : P (m + 1) * b (m + 1) ∈ shiftedUpTo T (n m) (L m + (L (m + 1) - L m)) := by
+      refine (shiftedUpTo T _ _).mul_mem hPw ?_
+      rw [Nat.add_sub_cancel' hLm]; exact hb m
+    have hcut := cable_paired_cut OE (n m) (L m) (L (m + 1) - L m) (hnL m) (P m) (hP m) (habs m)
+      (μ m) (hμ m) (cableChain a P m) (rcableChain b P m) hY hY'
+      (a (m + 1) * P (m + 1)) (P (m + 1) * b (m + 1)) ha1 hb1
+    have hPm : P m ∈ shiftedUpTo T 0 (L (m + 1)) :=
+      window_mono (Nat.zero_le _) hLm (hP m)
+    refine ⟨?_, ?_, ?_⟩
+    · exact (shiftedUpTo T 0 _).mul_mem ((shiftedUpTo T 0 _).mul_mem
+        (window_mono le_rfl hLm hY) hPm) (window_mono (Nat.zero_le _) le_rfl (ha m))
+    · exact (shiftedUpTo T 0 _).mul_mem ((shiftedUpTo T 0 _).mul_mem
+        (window_mono (Nat.zero_le _) le_rfl (hb m)) hPm) (window_mono le_rfl hLm hY')
+    · have e1 : P (m + 1) * rcableChain b P (m + 1) * cableChain a P (m + 1) * P (m + 1)
+          = (P (m + 1) * b (m + 1) * P m * rcableChain b P m) *
+            (cableChain a P m * P m * (a (m + 1) * P (m + 1))) := by
+        simp only [cableChain, rcableChain]; noncomm_ring
+      have e2 : (P m * rcableChain b P m) * (cableChain a P m * P m)
+          = P m * rcableChain b P m * cableChain a P m * P m := by noncomm_ring
+      have e3 : (P (m + 1) * b (m + 1) * P m) * (P m * (a (m + 1) * P (m + 1)))
+          = P (m + 1) * b (m + 1) * P m * P m * a (m + 1) * P (m + 1) := by noncomm_ring
+      rw [e2, e3] at hcut
+      rw [e1, prod_range_succ, prod_range_succ]
+      calc T.tr ((P (m + 1) * b (m + 1) * P m * rcableChain b P m) *
+            (cableChain a P m * P m * (a (m + 1) * P (m + 1)))) *
+            ((∏ i ∈ range m, (T.tr (P i) * μ i)) * (T.tr (P m) * μ m))
+          = (T.tr ((P (m + 1) * b (m + 1) * P m * rcableChain b P m) *
+              (cableChain a P m * P m * (a (m + 1) * P (m + 1)))) * T.tr (P m) * μ m) *
+              ∏ i ∈ range m, (T.tr (P i) * μ i) := by ring
+        _ = _ := by rw [hcut, mul_right_comm, ih]; ring
 
 end QOU.MassTheory.MTower.ColourCableChart
