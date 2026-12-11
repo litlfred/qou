@@ -99,16 +99,37 @@ export const meqouVolumes: MeqouVolume[] = [
   {
     number: "III",
     title: "The Gauge Category and its Standard-Model Representations",
-    // No chapters in the paper yet. Planned chapters (directory in
-    // parentheses), from the Standard-Model volume plan of 2026-12-10; the
-    // pull requests that add them list each directory here when it lands.
-    chapters: [],
+    // Owner card 2026-12-10: "Approve the plan (Recommended)". Built from the
+    // gauge category alone: the particle chapters of Volume IV cite this
+    // volume, and it cites none of them. The completeness theorem that reads
+    // it through the particle layer stays in the Standard Model appendix.
+    // The chapters hold their section openers; the blocks arrive section by
+    // section (SM-2 to SM-10).
+    chapters: [
+      "sm-crossings-gauge",
+      "sm-strands-chirality",
+      "sm-hypercharge-orientation",
+      "sm-flavour-generations",
+      "sm-couplings-mixing",
+    ],
     outline: [
-      "III.1 Crossings and their gauge realisation (sm-crossings-gauge)",
-      "III.2 Strands, exchange and chirality (sm-strands-chirality)",
-      "III.3 Hypercharge as an orientation (sm-hypercharge-orientation)",
-      "III.4 Flavour multiplets and generations (sm-flavour-generations)",
-      "III.5 Couplings and mixing as structure (sm-couplings-mixing)",
+      "III.1 Crossings and their gauge realisation",
+      "III.1.1 Crossing data",
+      "III.1.2 Hecke realisation and the hypercharge invariant",
+      "III.2 Strands, exchange and chirality",
+      "III.2.1 Exchange channels",
+      "III.2.2 Generations from strand counts",
+      "III.3 Hypercharge as an orientation",
+      "III.3.1 The sign problem",
+      "III.3.2 Strands as elliptic quotients",
+      "III.3.3 Slots",
+      "III.4 Flavour multiplets and generations",
+      "III.4.1 Multiplets",
+      "III.4.2 Generations",
+      "III.5 Couplings and mixing as structure",
+      "III.5.1 Couplings",
+      "III.5.2 Mixing",
+      "III.5.3 Scales",
     ],
   },
   {

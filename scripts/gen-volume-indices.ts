@@ -189,10 +189,14 @@ if (unmapped.length) {
 }
 
 const outputs: [string, string][] = [["notation-sources.md", notationSources(all)]];
-// A volume with chapters but no definitions and no notation gets no index. A
-// volume with no chapters in the paper keeps its index block, which says so.
+// A volume with chapters but no definitions and no notation gets no index,
+// unless notation/ already holds its index block (a volume whose chapters are
+// written before its definitions arrive, as Volume III's section openers are):
+// that block then lists the chapters. A volume with no chapters in the paper
+// keeps its index block, which says so.
 const indexed = (n: string) =>
-  all.some((e) => chapterOrder(n).includes(e.chapter) && (e.kind === "definition" || isNotation(e)));
+  all.some((e) => chapterOrder(n).includes(e.chapter) && (e.kind === "definition" || isNotation(e))) ||
+  (chapterOrder(n).length > 0 && existsSync(join(outDir, `${volumeSlug(n)}.ts`)));
 for (const v of parts)
   if (indexed(v.number)) outputs.push([`${volumeSlug(v.number)}.md`, volumeIndex(v.number, all)]);
   else if (!v.chapters.length)
