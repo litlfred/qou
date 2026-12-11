@@ -216,7 +216,7 @@ theorem qInt_neg_ofNat (q : Rˣ) (n : ℕ) : qInt q (-(n : ℤ)) = -qIntNat q n 
 theorem qInt_neg (q : Rˣ) (m : ℤ) : qInt q (-m) = -qInt q m := by
   cases m with
   | ofNat n =>
-      simpa [Int.ofNat_eq_coe] using qInt_neg_ofNat q n
+      simpa [Int.ofNat_eq_coe, qInt_ofNat] using qInt_neg_ofNat q n
   | negSucc n =>
       have h1 : -(Int.negSucc n) = ((n + 1 : ℕ) : ℤ) := rfl
       rw [h1, qInt_ofNat]

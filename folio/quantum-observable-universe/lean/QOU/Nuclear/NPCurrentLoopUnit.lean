@@ -52,7 +52,7 @@ theorem loopOnOne_eq_one_iff (w : R) (h3 : (3 : R) ≠ 0) : loopOnOne w = 1 ↔ 
   · intro h
     have : w + 2 = 3 := by field_simp at h; exact h
     rw [eq_sub_of_add_eq this]; norm_num
-  · intro h; subst h; norm_num; exact div_self h3
+  · intro h; subst h; norm_num; first | exact h3 | exact div_self h3
 
 /-- Classical point `w = [2]² = 4`, `t = 3`: the unnormalised loop is twice the per-state C1
 value `t/3`, and the factor is the non-unitality `tr J / 3 = 2`. -/

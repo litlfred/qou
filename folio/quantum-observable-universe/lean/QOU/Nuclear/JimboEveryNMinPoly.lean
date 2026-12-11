@@ -211,7 +211,7 @@ theorem aeval_mul_eq_zero_of_two_roots (x w : B) (a b : S) (hab : IsUnit (a - b)
     (hw : aeval x ((X - C a) * (X - C b)) * w = 0) (P : S[X]) (ha : P.eval a = 0)
     (hb : P.eval b = 0) : aeval x P * w = 0 := by
   have hmon : ((X - C a) * (X - C b)).Monic := (monic_X_sub_C a).mul (monic_X_sub_C b)
-  have hdiv := modByMonic_add_div P hmon
+  have hdiv := modByMonic_add_div P ((X - C a) * (X - C b))
   have hrem : P %ₘ ((X - C a) * (X - C b)) = 0 := by
     cases subsingleton_or_nontrivial S with
     | inl _ => exact Subsingleton.elim _ _
@@ -425,12 +425,12 @@ theorem tensorV_F_nil (ρ : UqRep q A) {k : ℕ} (h : ρ.F ^ k = 0) : ρ.tensorV
 
 theorem tower_E_nil (n : ℕ) : (tower q n).ρ.E ^ (n + 1) = 0 := by
   induction n with
-  | zero => show (0 : R) ^ 1 = 0; simp
+  | zero => exact (pow_one _).trans rfl
   | succ n ih => exact tensorV_E_nil _ ih
 
 theorem tower_F_nil (n : ℕ) : (tower q n).ρ.F ^ (n + 1) = 0 := by
   induction n with
-  | zero => show (0 : R) ^ 1 = 0; simp
+  | zero => exact (pow_one _).trans rfl
   | succ n ih => exact tensorV_F_nil _ ih
 
 section KWeights
@@ -492,6 +492,7 @@ theorem nodal_wPts_comp_down (n : ℕ) :
   simp only [e, Finset.prod_mul_distrib]
   exact Dvd.intro_left _ rfl
 
+set_option backward.isDefEq.respectTransparency false in
 theorem tower_K_nodal (n : ℕ) :
     aeval (tower q n).ρ.K (Lagrange.nodal Finset.univ (wPts q n)) = 0 := by
   induction n with
