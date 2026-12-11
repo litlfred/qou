@@ -5,17 +5,25 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-transfer-matrix-level-independence",
+  "@id": "papers/quantum-observable-universe/blocks/prop-transfer-matrix-level-independence",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:transfer-matrix-level-independence",
-  "kind": "conjecture",
+  "label": "prop:transfer-matrix-level-independence",
+  "kind": "proposition",
   "title": "Transfer matrix level independence",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-transfer-matrix",
-    "papers/quantum-observable-universe/blocks/def-bundle-isotopy-equivalence"
+    "papers/quantum-observable-universe/blocks/def-bundle-isotopy-equivalence",
+    "papers/quantum-observable-universe/blocks/prop-markov-theorem"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-transfer-matrix-level-independence"
+  ],
+  "cites": [
+    "references/birman1974",
+    "references/jones1987"
   ],
   "tags": [
     "transfer-matrix",
@@ -24,7 +32,7 @@
     "markov-trace",
     "level-independence"
   ],
-  "leanRef": "qou:QOU.transfer_matrix_level_independence_of_derived",
+  "leanRef": "qou:QOU.MathlibExt.MarkovMoveInvariance.transfer_matrix_level_independence",
   "text": "transfer-matrix-level-independence.md",
   "leanSource": "transfer-matrix-level-independence.lean",
   "provenance": "authored"

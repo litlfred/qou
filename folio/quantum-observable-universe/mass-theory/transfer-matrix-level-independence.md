@@ -29,10 +29,11 @@ Then:
    $\widehat{\mathcal{T}}(T_1) = \widehat{\mathcal{T}}(T_2)$, where
    $\widehat{\mathcal{T}}$ is computed with the normalised trace
    $\widehat{\mathrm{tr}}_M(\rho(\beta)) = (z\,z_{-})^{-(N-1)/2}\,(z/z_{-})^{-e(\beta)/2}\,\mathrm{tr}_M(\rho(\beta))$
-   for $\beta \in B_N$ of exponent sum $e(\beta)$, with $z_{-} = z - (q - q^{-1})$ the value of the trace on $\sigma_i^{-1}$. Braid words related
-   by conjugation alone give equal unnormalised traces.  In particular, the
-   specific sequence of crossing changes within the exceptional
-   divisor $\mathcal{S}_p$ does not affect the result --- only the
+   for $\beta \in B_N$ of exponent sum $e(\beta)$, with $z_{-} = z - (q - q^{-1})$ the value of the trace on $\sigma_i^{-1}$; with square roots $s^2 = z$, $t^2 = z_-$ chosen as units of the coefficient ring, the normalising factor is $s^{-(N-1+e)}\,t^{-(N-1-e)}$. Braid words related
+   by conjugation alone give equal unnormalised traces.  In particular, when
+   the braiding takes place within the exceptional divisor $\mathcal{S}_p$
+   (as [vertex operators factor through $\mathcal{S}_p$](#conj:vertex-is-exceptional-divisor) proposes), the
+   specific sequence of crossing changes there does not affect the result --- only the
    equivalence class of the final configuration matters.
 
 3. **Well-definedness.**  The writhe-normalised categorical transfer matrix
