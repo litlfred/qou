@@ -2842,6 +2842,7 @@ import QOU.Transcendental.FrechetShohat
 import QOU.Transcendental.FrobeniusNorm
 import QOU.Transcendental.HeckeTemperleyLieb.BarWeightFamily
 import QOU.Transcendental.HeckeTemperleyLieb.ChannelRangeGrowthClassReal
+import QOU.Transcendental.HeckeTemperleyLieb.CoxeterGeometricRepresentationReal
 import QOU.Transcendental.HeckeTemperleyLieb.ForcedLinkBondCounting
 import QOU.Transcendental.HeckeTemperleyLieb.HeckeH2WedderburnReal
 import QOU.Transcendental.HeckeTemperleyLieb.MarkovConventionSeparation

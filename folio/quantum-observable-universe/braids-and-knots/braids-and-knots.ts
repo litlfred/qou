@@ -78,6 +78,7 @@ export default chapter({
             "coxeter-tits-residue-collapse-proof",
             "coxeter-geometric-representation",
             "coxeter-geometric-representation-proof",
+            "coxeter-geometric-representation-real",
             "coxeter-geometric-representation-real-form",
             "tau-assignment-tower-square",
             "tau-assignment-tower-square-proof",
