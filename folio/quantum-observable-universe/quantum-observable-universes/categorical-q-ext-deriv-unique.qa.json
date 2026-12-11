@@ -1279,6 +1279,22 @@
         "reviewed_at": "2026-12-08T00:35:54.201Z",
         "reviewed_sha": "47c818485d6209e4532f9f3f50969759a344f290",
         "notes": "Compared .md (R-linear preadditive C, d:X->Y, pi_V idempotent; d_q unique D with pi_H∘D = q^-1 pi_H∘d and pi_V∘D = pi_V∘d) with QOU.QExtDeriv.existsUnique_dq (QExtDerivUniversal.lean): same conditions in diagrammatic order (D ≫ horiz πV, D ≫ πV), Lean slightly more general (qinv arbitrary). Proof explains the split via pi_H + pi_V = id and the idempotence check, matching eq_dq_of / dq_comp_horiz / dq_comp_vert. De Rham 'in particular' is a parameter instance, conditional on idempotence; post-QED remarks on classical idempotence and the R^3 example are unformalised side remarks (minor)."
+      },
+      {
+        "field_hash": {
+          "md": "76ba777d8879",
+          "ts": "cd0f587f0978",
+          "lean": "45d16ab5efff"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-pretranscription-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:24:00.634Z",
+        "reviewed_sha": "4c3f6a3fc0af68358b4a626fa544e4e135012cdb",
+        "evidence": "lean.ref QOU.QExtDeriv.existsUnique_dq (lean/QOU/Core/QExtDerivUniversal.lean, compiled clean): under πV≫πV=πV, ∃! D, D≫horiz πV = qinv•(d≫horiz πV) ∧ D≫πV = d≫πV, with witness dq qinv d πV (dq_universal gives the iff; eq_dq_of shows uniqueness needs no idempotence, matching the narrative's remark). qinv : R arbitrary generalises q⁻¹. The 'in particular' for any vertical projection on Ω^{k+1}(A) is the specialisation X=Ω^k, Y=Ω^{k+1}."
       }
     ],
     "proof-rater-strategy-clarity": [

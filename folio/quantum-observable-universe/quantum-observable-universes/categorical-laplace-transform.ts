@@ -10,6 +10,6 @@ export default definition({
   },
   uses: [
     "def:q-exponential",
-    "thm:markov-trace-ring-level",
+    "def:categorical-trace",
   ],
 });

@@ -15,7 +15,7 @@
   "title": "Categorical Laplace transform",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-exponential",
-    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level"
+    "papers/quantum-observable-universe/blocks/def-categorical-trace"
   ],
   "tags": [
     "hopf-algebra",

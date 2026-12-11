@@ -5,7 +5,7 @@ import QOU.Core.QDifferentialGeometry
 /-!
 # QOU.CategoricalQConnection.unique — `∇_q` characterised by its scaling law
 
-Write `Θ = ι_ξ∇ ≫ θ_∇ : A → A ⊗ Ω¹` for the Reeb-flow term. A morphism
+Write `Θ = ι_ξ∇ ≫ θ_∇ : A → A ⊗ Ω¹` for the vertical term. A morphism
 `∇_q : A → A ⊗ Ω¹` obeys the **scaling law** when its deviation from `Θ` is the
 deviation of `∇` from `Θ` scaled by `q⁻¹`, written without an inverse:
 

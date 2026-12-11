@@ -1329,6 +1329,22 @@
         "reviewed_at": "2026-12-08T01:07:38.202Z",
         "reviewed_sha": "cfc1c8ecbfb0f4b9db9da179f30ae9e3c5b370c8",
         "notes": "lean.ref QOU.QExtDeriv.dq_conditions (lean/QOU/Core/QExtDerivUniversal.lean:138) proves, for d : X ⟶ Y and idempotent πV in an arbitrary R-linear preadditive category, dq ≫ horiz πV = qinv • (d ≫ horiz πV) ∧ dq ≫ πV = d ≫ πV, with dq = qinv•d + (1-qinv)•(d ≫ πV), i.e. the paper's q^{-1}d + (1-q^{-1}) π_V∘d in diagrammatic order: exactly .md items (1),(2). Lean needs no unit hypothesis on q (more general); the de Rham instance is a parameter specialisation, flagged as such in the Lean header. Narrative proof proves (2) by idempotence then (1) from π_H = id - π_V, as dq_comp_vert/dq_comp_horiz do, and explains the role of idempotence. Not compiled in this review."
+      },
+      {
+        "field_hash": {
+          "md": "e8225d61a79c",
+          "ts": "4a8276f4ce50",
+          "lean": "9ab0e9346587"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-pretranscription-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:24:00.634Z",
+        "reviewed_sha": "4c3f6a3fc0af68358b4a626fa544e4e135012cdb",
+        "evidence": "lean.ref QOU.QExtDeriv.dq_conditions (lean/QOU/Core/QExtDerivUniversal.lean, compiled clean): for a CommRing R, R-linear preadditive C, d : X ⟶ Y, πV with πV≫πV=πV, conjunct 1 dq≫horiz πV = qinv•(d≫horiz πV) backs item (1) and conjunct 2 dq≫πV = d≫πV backs item (2) (diagrammatic order). Lean takes qinv : R arbitrary, a harmless generalisation of q⁻¹ for a unit q. The de Rham instance with an arbitrary vertical (idempotent) projection is a direct specialisation, consistent with the restated block."
       }
     ],
     "proof-rater-strategy-clarity": [
