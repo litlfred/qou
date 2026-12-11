@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - 8f-atomicity
 created_at: 2026-07-25T20:32:48Z
-updated_at: 2026-12-07T13:33:27Z
+updated_at: 2026-12-11T14:06:00Z
 parent: qou-8lxd
 ---
 
@@ -32,3 +32,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-07 — closed on merge (thread "Derive the Standard Model scope", qou-0uga triage)
 
 PR #11307 merged 2026-12-05; `QOU/Confinement/AtomicitySelfDualChain.lean` on main. Completion condition ("completes when the PR merges") met. Open inputs stay the named hypotheses hEmbed and hRankSp (T3/T4/T6 beans).
+
+## 2026-12-11 — completed
+Landed with PR #11307 (merged 2026-12-05).

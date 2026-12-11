@@ -10,7 +10,7 @@ tags:
     - reorg-2026-10-04
     - split-from-nmib
 created_at: 2026-10-10T08:27:45Z
-updated_at: 2026-12-07T13:33:28Z
+updated_at: 2026-12-11T14:06:00Z
 parent: qou-8lxd
 ---
 
@@ -102,3 +102,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-07 — closed on merge (thread "Derive the Standard Model scope", qou-0uga triage)
 
 PR #11307 merged 2026-12-05 (its body: "Beans: qou-3oi0, qou-atsd-t2 (they complete when this merges)"). `QOU/EightfoldWay/FlavourFundamentalMultiplets.lean`: dim Sym³W = 10, decuplet weights, Ω⁻ = sss unique, on the owner-ruled datum W (qou-j3w6 option A). The unblock condition (j3w6 decided) was met 2026-11-27.
+
+## 2026-12-11 — completed
+Landed with PR #11307 (merged 2026-12-05).

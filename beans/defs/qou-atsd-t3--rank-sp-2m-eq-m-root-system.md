@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - 8f-atomicity
 created_at: 2026-07-26T00:55:56Z
-updated_at: 2026-12-07T13:33:28Z
+updated_at: 2026-12-11T14:06:00Z
 parent: qou-8lxd
 ---
 
@@ -52,3 +52,6 @@ General-m `rank Sp(2m)=m` is no longer on the atomicity critical path. Close on 
 ## 2026-12-07 — closed on merge (thread "Derive the Standard Model scope", qou-0uga triage)
 
 PR #11307 merged 2026-12-05; `QOU/Confinement/AtomicityLieChain.lean` on main, 0 sorry. The entry above says "Close on merge": T3 is bypassed on the Lie route, general-m rank Sp(2m)=m is off the critical path. Remaining inputs are T4 (`qou-atsd-t4`) and T6 (`qou-atsd-t6-premise-triage`).
+
+## 2026-12-11 — completed
+Landed with PR #11307 (merged 2026-12-05).

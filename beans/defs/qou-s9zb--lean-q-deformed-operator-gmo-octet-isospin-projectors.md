@@ -9,7 +9,7 @@ tags:
     - 8f-flavour
     - 8f-lean
 created_at: 2026-12-04T15:30:00Z
-updated_at: 2026-12-07T13:33:27Z
+updated_at: 2026-12-11T14:06:00Z
 parent: qou-8lxd
 ---
 
@@ -27,3 +27,6 @@ Opened by S1 of the stability epic (`qou-5vkl`), gap map `docs/audits/2026-12-04
 ## 2026-12-07 — closed on merge (thread "Derive the Standard Model scope", qou-0uga triage)
 
 PR #11307 merged 2026-12-05T10:04Z; `QOU/EightfoldWay/MurphyOctetQDeformedGmo.lean` is on main, 0 sorry. The bean's own completion condition ("completes when the PR merges") is met.
+
+## 2026-12-11 — completed
+Landed with PR #11307 (merged 2026-12-05).
