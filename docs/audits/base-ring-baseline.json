@@ -2196,14 +2196,6 @@
   "QOU/Confinement/BalancedIndexCharacter.lean": {
    "field-class": 1
   },
-  "QOU/Confinement/BetaEntangledSectorTrace.lean": {
-   "field-class": 1,
-   "field-tactic": 5
-  },
-  "QOU/Confinement/CartanEnergyTransport.lean": {
-   "field-class": 1,
-   "field-tactic": 7
-  },
   "QOU/Confinement/ChiralityPairBit.lean": {
    "field-class": 1
   },
@@ -2287,8 +2279,7 @@
    "field-tactic": 3
   },
   "QOU/Confinement/NucleonStateWeightedSelection.lean": {
-   "field-class": 2,
-   "field-tactic": 8
+   "field-class": 1
   },
   "QOU/Confinement/OneSidedWeakVertex.lean": {
    "field-class": 1
@@ -3563,10 +3554,6 @@
   "QOU/Nuclear/DTIndexAmplitudeE.lean": {
    "field-class": 5
   },
-  "QOU/Nuclear/DecayBlockCarrier.lean": {
-   "field-class": 1,
-   "field-tactic": 8
-  },
   "QOU/Nuclear/DecayConjectures.lean": {
    "field-class": 1,
    "field-tactic": 1
@@ -3820,10 +3807,6 @@
   "QOU/Nuclear/ParityMapCandidates.lean": {
    "field-class": 4,
    "field-tactic": 2
-  },
-  "QOU/Nuclear/ParityModulatedRatio.lean": {
-   "field-class": 1,
-   "field-tactic": 7
   },
   "QOU/Nuclear/PauliLockSpinIsospinDiagnostic.lean": {
    "field-class": 15,
