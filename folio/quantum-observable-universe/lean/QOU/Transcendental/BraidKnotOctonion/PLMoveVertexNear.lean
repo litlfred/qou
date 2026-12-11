@@ -169,10 +169,11 @@ variable {N : ℕ} (V : Fin (N + 3) → E)
 
 lemma polyOf_next_iA : (polyOf V).next (iA N) = Fin.last (N + 2) := by
   have := (polyOf V).next_castSucc_lt (Fin.last (N + 1))
-  simpa [iA] using this
+  exact this.trans (Fin.ext rfl)
 
 lemma polyOf_next_last : (polyOf V).next (Fin.last (N + 2)) = 0 := (polyOf V).next_last
 
+set_option backward.isDefEq.respectTransparency false in
 lemma polyOf_next_core (k : Fin (N + 1)) :
     (polyOf V).next k.castSucc.castSucc = k.succ.castSucc := by
   have := (polyOf V).next_castSucc_lt k.castSucc
@@ -209,6 +210,7 @@ lemma corner_adj (hP : (polyOf V).IsSimple) :
   have := hP.adj (iA N)
   rwa [polyOf_next_iA, polyOf_edge_iA, polyOf_edge_last] at this
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The closing edge meets the first core edge only at `V 0`. -/
 lemma corner_adj_zero (hP : (polyOf V).IsSimple) :
     segment ℝ (V (Fin.last (N + 2))) (V 0) ∩ segment ℝ (V 0) (V 1) = {V 0} := by
@@ -226,6 +228,7 @@ lemma corner_adj_core (hP : (polyOf V).IsSimple) :
   have e : (Fin.last N).succ.castSucc = iA N := by simp [iA]
   rwa [polyOf_next_core, polyOf_edge_core, e, polyOf_edge_iA] at this
 
+set_option backward.isDefEq.respectTransparency false in
 lemma corner_disj_iA (hP : (polyOf V).IsSimple) {k : Fin (N + 1)} (hk : k ≠ Fin.last N) :
     Disjoint (segment ℝ (V k.castSucc.castSucc) (V k.succ.castSucc))
       (segment ℝ (V (iA N)) (V (Fin.last (N + 2)))) := by
@@ -236,6 +239,7 @@ lemma corner_disj_iA (hP : (polyOf V).IsSimple) {k : Fin (N + 1)} (hk : k ≠ Fi
     intro h; exact hk (Fin.ext (by simp; omega))
   · rw [polyOf_next_iA]; exact core_ne_last k
 
+set_option backward.isDefEq.respectTransparency false in
 lemma corner_disj_last (hP : (polyOf V).IsSimple) {k : Fin (N + 1)} (hk : k ≠ 0) :
     Disjoint (segment ℝ (V k.castSucc.castSucc) (V k.succ.castSucc))
       (segment ℝ (V (Fin.last (N + 2))) (V 0)) := by
@@ -245,6 +249,7 @@ lemma corner_disj_last (hP : (polyOf V).IsSimple) {k : Fin (N + 1)} (hk : k ≠ 
   · rw [polyOf_next_last]
     intro h; exact hk (Fin.ext (by have := congrArg Fin.val h; simpa using this))
 
+set_option backward.isDefEq.respectTransparency false in
 lemma corner_v_notMem_core (hP : (polyOf V).IsSimple) (k : Fin (N + 1)) :
     V (Fin.last (N + 2)) ∉ segment ℝ (V k.castSucc.castSucc) (V k.succ.castSucc) := by
   rw [← polyOf_edge_core]

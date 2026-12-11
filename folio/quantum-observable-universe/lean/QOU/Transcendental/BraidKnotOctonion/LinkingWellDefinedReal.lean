@@ -82,7 +82,7 @@ lemma lkConeV_eventually {c : Idx P.n Q.n → E3} (hc : GeneralPosition c) :
   exact Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ => hc' j i
 
 lemma isCompact_segment' (a b : E3) : IsCompact (segment ℝ a b) := by
-  rw [← convexHull_pair]; exact (Set.toFinite _).isCompact_convexHull
+  rw [← convexHull_pair]; exact ((Set.toFinite _).isCompact_convexHull ℝ)
 
 lemma exists_edge_thickenings (h : Disjoint P.carrier Q.carrier) :
     ∃ ε > 0, ∀ i j, Disjoint (thickening ε (P.edge i)) (thickening ε (Q.edge j)) := by

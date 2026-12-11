@@ -67,9 +67,9 @@ theorem lk_setV (i : Fin (P.n + 1)) (z : E3) (h : Disjoint P.carrier Q.carrier)
   obtain ⟨ε1, hε1, s1⟩ := lk_spec P Q h
   obtain ⟨ε2, hε2, s2⟩ := lk_spec _ Q h'
   obtain ⟨δ1, hδ1, hT1⟩ := t1.exists_thickenings
-    (Set.toFinite _).isCompact_convexHull Q.isClosed_carrier
+    ((Set.toFinite _).isCompact_convexHull ℝ) Q.isClosed_carrier
   obtain ⟨δ2, hδ2, hT2⟩ := t2.exists_thickenings
-    (Set.toFinite _).isCompact_convexHull Q.isClosed_carrier
+    ((Set.toFinite _).isCompact_convexHull ℝ) Q.isClosed_carrier
   set η := min (min ε1 ε2) (min δ1 δ2) with hη
   have hη0 : 0 < η := lt_min (lt_min hε1 hε2) (lt_min hδ1 hδ2)
   have hη1 : η ≤ ε1 := (min_le_left _ _).trans (min_le_left _ _)

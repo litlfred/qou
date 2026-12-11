@@ -150,7 +150,7 @@ theorem Triangulates.isCompact {K : SimplicialComplex ℝ E} {P : Set E} (h : Tr
   have : K.space = ⋃ s ∈ K.faces, convexHull ℝ (s : Set E) := by
     ext x; simp [SimplicialComplex.mem_space_iff]
   rw [this]
-  exact hfin.isCompact_biUnion fun s _ => s.finite_toSet.isCompact_convexHull
+  exact hfin.isCompact_biUnion fun s _ => s.finite_toSet.isCompact_convexHull ℝ
 
 theorem IsCompactPolyhedron.isCompact {P : Set E} (h : IsCompactPolyhedron ℝ P) : IsCompact P :=
   let ⟨_, hK⟩ := h; hK.isCompact
@@ -161,7 +161,7 @@ theorem simplicialNbhd_mem_nhdsWithin {K L : SimplicialComplex ℝ E} (hK : K.fa
   set Z := ⋃ s ∈ {s | s ∈ K.faces ∧ convexHull ℝ (s : Set E) ∩ L.space = ∅},
     convexHull ℝ (s : Set E) with hZ
   have hZc : IsClosed Z := (hK.subset fun s hs => hs.1).isClosed_biUnion fun s _ =>
-    s.finite_toSet.isCompact_convexHull.isClosed
+    (s.finite_toSet.isCompact_convexHull ℝ).isClosed
   have hxZ : x ∉ Z := by
     rw [hZ, mem_iUnion₂]
     rintro ⟨s, hs, hxs⟩
@@ -193,7 +193,7 @@ theorem IsLinearOn.continuousOn [FiniteDimensional ℝ E]
     simp [SimplicialComplex.space]
   rw [hsp]
   refine (locallyFinite_of_finite _).continuousOn_iUnion
-    (fun s => s.1.finite_toSet.isCompact_convexHull.isClosed) fun s => ?_
+    (fun s => (s.1.finite_toSet.isCompact_convexHull ℝ).isClosed) fun s => ?_
   obtain ⟨A, hA⟩ := hf s.1 s.2
   exact (continuous_affineMap A).continuousOn.congr hA
 

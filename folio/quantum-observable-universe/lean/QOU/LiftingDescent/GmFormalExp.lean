@@ -90,6 +90,8 @@ noncomputable section
 
 variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
+local instance hasUniqueDiv_of_rat_exp : HasUniqueDiv K := HasUniqueDiv.of_module_rat K
+
 attribute [local instance] noZeroSMulDivisors_nat
 
 /-! #### Derivative zero means constant; `log` is injective on `1 + t K⟦t⟧` -/

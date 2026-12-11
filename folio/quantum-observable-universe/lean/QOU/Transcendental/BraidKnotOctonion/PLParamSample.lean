@@ -36,6 +36,12 @@ list** `Q.sampleVerts S` lists `Q.param s` for `s ∈ S` in increasing order.
 
 namespace QOU.MathlibExt.PL
 
+/-- Mathlib's former `eq_of_perm_of_sorted` (removed in v4.35), restated. -/
+private theorem eq_of_perm_of_sorted {α : Type*} {r : α → α → Prop} [Std.Antisymm r]
+    {l₁ l₂ : List α} (hp : l₁.Perm l₂) (hs₁ : l₁.Pairwise r) (hs₂ : l₂.Pairwise r) :
+    l₁ = l₂ :=
+  List.Perm.eq_of_pairwise' hs₁ hs₂ hp
+
 open Set
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -97,12 +103,12 @@ lemma length_sampleVerts (S : Finset ℝ) : (Q.sampleVerts S).length = S.card :=
 
 lemma sort_vertexTimes : Q.vertexTimes.sort (· ≤ ·) = List.ofFn Q.vtime := by
   have hinj := Q.vtime_strictMono.injective
-  apply List.eq_of_perm_of_sorted (r := (· ≤ ·))
+  apply eq_of_perm_of_sorted (r := (· ≤ ·))
   · rw [List.perm_ext_iff_of_nodup (Finset.sort_nodup _ _) (List.nodup_ofFn.mpr hinj)]
     intro a
     rw [Finset.mem_sort, List.mem_ofFn]
     simp [vertexTimes]
-  · exact Finset.sort_sorted _ _
+  · exact Finset.pairwise_sort _ _
   · exact List.pairwise_ofFn.mpr fun i j h => (Q.vtime_strictMono h).le
 
 lemma sampleVerts_vertexTimes : Q.sampleVerts Q.vertexTimes = List.ofFn Q.v := by
@@ -139,7 +145,7 @@ theorem refines_insert (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1)
     (hV : Q.vertexTimes ⊆ S) {σ : ℝ} (hσ : σ ∉ S) (hσ0 : 0 ≤ σ) (hσ1 : σ < 1) :
     Refines (Q.sampleVerts S) (Q.sampleVerts (insert σ S)) := by
   set l := S.sort (· ≤ ·) with hl
-  have hlt : l.Pairwise (· < ·) := Finset.sort_sorted_lt S
+  have hlt : l.Pairwise (· < ·) := (Finset.sortedLT_sort S).pairwise
   set l₁ := l.filter (fun x => decide (x < σ))
   set l₂ := l.filter (fun x => decide (σ < x))
   have hmem1 : ∀ x, x ∈ l₁ ↔ x ∈ S ∧ x < σ := fun x => by simp [l₁, l]
@@ -151,7 +157,7 @@ theorem refines_insert (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1)
   have hne_σ : ∀ x ∈ S, x ≠ σ := fun x hx h => hσ (h ▸ hx)
   -- `l = l₁ ++ l₂`
   have hsplit : l = l₁ ++ l₂ := by
-    apply List.eq_of_perm_of_sorted (r := (· < ·)) _ hlt
+    apply eq_of_perm_of_sorted (r := (· < ·)) _ hlt
     · exact List.pairwise_append.mpr ⟨hs1, hs2, hcross⟩
     · rw [List.perm_ext_iff_of_nodup (hlt.nodup)
         (List.pairwise_append.mpr ⟨hs1, hs2, hcross⟩).nodup]
@@ -172,7 +178,7 @@ theorem refines_insert (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1)
       rcases List.mem_cons.mp hb with rfl | hb
       · exact ((hmem1 a).mp ha).2
       · exact hcross a ha b hb
-    apply List.eq_of_perm_of_sorted (r := (· < ·)) _ (Finset.sort_sorted_lt _) hsorted
+    apply eq_of_perm_of_sorted (r := (· < ·)) _ (Finset.sortedLT_sort _).pairwise hsorted
     rw [List.perm_ext_iff_of_nodup (Finset.sort_nodup _ _) hsorted.nodup]
     intro x
     rw [Finset.mem_sort, Finset.mem_insert, List.mem_append, List.mem_cons, hmem1, hmem2]
@@ -353,7 +359,7 @@ theorem refines_reparam (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1) {
   have hz1 : φ 0 < z + 1 := Int.lt_floor_add_one _
   set p : ℝ → Bool := fun s => decide (φ s < z + 1)
   set l := S.sort (· ≤ ·) with hl
-  have hlt : l.Pairwise (· < ·) := Finset.sort_sorted_lt S
+  have hlt : l.Pairwise (· < ·) := (Finset.sortedLT_sort S).pairwise
   have hlS : ∀ s ∈ l, s ∈ S := fun s hs => (Finset.mem_sort _).mp hs
   have hfa : ∀ s ∈ S, p s = true → f s = φ s - z := by
     intro s hs hp
@@ -377,7 +383,7 @@ theorem refines_reparam (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1) {
     have := hφ.strictMono.monotone h
     linarith [ha.2, hb.2]
   have hsplit : l = la ++ lb := by
-    apply List.eq_of_perm_of_sorted (r := (· < ·)) _ hlt
+    apply eq_of_perm_of_sorted (r := (· < ·)) _ hlt
     · exact List.pairwise_append.mpr ⟨hlt.filter _, hlt.filter _, hcross⟩
     · exact (List.filter_append_perm p l).symm
   -- the sorted sample at `S'`
@@ -404,7 +410,7 @@ theorem refines_reparam (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1) {
       have := hrange a (hlS a ha'.1)
       have := hrange b (hlS b hb'.1)
       linarith
-    apply List.eq_of_perm_of_sorted (r := (· < ·)) _ (Finset.sort_sorted_lt _) hsorted
+    apply eq_of_perm_of_sorted (r := (· < ·)) _ (Finset.sortedLT_sort _).pairwise hsorted
     rw [List.perm_ext_iff_of_nodup (Finset.sort_nodup _ _) hsorted.nodup]
     intro x
     rw [Finset.mem_sort, Finset.mem_image, List.perm_append_comm.mem_iff, ← List.map_append,

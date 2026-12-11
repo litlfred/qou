@@ -100,7 +100,7 @@ theorem jm_eigen_colSuperstandard_commRing {k : Type} [CommRing k]
         = ((cellContent ((colSuperstandard μ s : ℕ × ℕ)) *
               (Specht.polytabloid (k := ℤ) (colSuperstandard μ)) x : ℤ) : ℚ) := by
     have h := congrArg (fun f : Specht.Mtab (k := ℚ) μ => f x) hQ
-    dsimp only at h
+    (try dsimp only at h)
     rw [jm_polytabloid_apply_eq_intCast (R := ℚ) μ s (colSuperstandard μ) x,
         Finsupp.smul_apply,
         SpechtBaseChange.polytabloid_apply_eq_intCast (S := ℚ) (colSuperstandard μ) x,

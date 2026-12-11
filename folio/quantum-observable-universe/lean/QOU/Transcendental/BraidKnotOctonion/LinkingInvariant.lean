@@ -211,7 +211,7 @@ theorem lk_subdivideLast (z : E3) (h : Disjoint P.carrier Q.carrier)
   obtain ⟨ε1, hε1, s1⟩ := lk_spec P Q h
   obtain ⟨ε2, hε2, s2⟩ := lk_spec _ Q h'
   obtain ⟨δ, hδ, hT⟩ := htri.exists_thickenings
-    (Set.toFinite _).isCompact_convexHull Q.isClosed_carrier
+    ((Set.toFinite _).isCompact_convexHull ℝ) Q.isClosed_carrier
   have hε : 0 < min (min ε1 ε2) δ := lt_min (lt_min hε1 hε2) hδ
   obtain ⟨c', hc', nc'⟩ := exists_generic_near (P.subdivideLast z) Q hε
   have hvc : ∀ i : Fin (P.n + 1), (P.subdivideLast z).v i.castSucc = P.v i := fun i => by

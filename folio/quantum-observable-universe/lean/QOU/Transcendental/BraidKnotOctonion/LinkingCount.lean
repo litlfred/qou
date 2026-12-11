@@ -41,7 +41,7 @@ def ConeStable (p q a b c : E3) : Prop :=
   ConeGen p q a b c ∨ Disjoint (segment ℝ p q) (convexHull ℝ {a, b, c})
 
 lemma isCompact_hull3 (a b c : E3) : IsCompact (convexHull ℝ {a, b, c}) :=
-  (Set.toFinite _).isCompact_convexHull
+  ((Set.toFinite _).isCompact_convexHull ℝ)
 
 /-- **A disjoint segment and triangle stay disjoint nearby**, so their crossing number is
 eventually `0`. -/
