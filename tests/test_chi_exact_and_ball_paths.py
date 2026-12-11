@@ -93,3 +93,26 @@ def test_tr_m_atom_ball_matches_mpf(Z, N):
         for m, b in ((a, ba), (f, bf)):
             mid = mp.mpf(b.mid().str(80, radius=False))
             assert abs(mp.mpf(m) - mid) <= mp.mpf(10) ** -46 * abs(mid)
+
+
+@pytest.mark.parametrize("zs", ["-0.15", "0.15", "-0.9", "0.98"])
+def test_li_2_q_ball_matches_series(zs):
+    from _li_2_q_util import li_2_q, li_2_q_ball
+    zf = Fraction(zs)
+    with flint.ctx.workprec(400):
+        b = li_2_q_ball(flint.arb(flint.fmpq(zf.numerator, zf.denominator)), flint.arb(Q_EXACT))
+    assert b.rad() < flint.arb(10) ** -100
+    with mp.workdps(90):
+        m = li_2_q(mp.mpf(zs), mp.mpf(Q_50_DIGIT_STR))
+        assert abs(m - mp.mpf(b.mid().str(90, radius=False))) < mp.mpf(10) ** -75
+
+
+def test_deuteron_tower_ball_matches_mpf():
+    from per_braid_tower import deuteron_tower, deuteron_tower_ball
+    b = deuteron_tower_ball()["_ball"]
+    with mp.workdps(60):
+        m = deuteron_tower(50)["_mpf"]
+        for k, v in m.items():
+            mid = mp.mpf(b[k].mid().str(80, radius=False))
+            assert abs(v - mid) <= mp.mpf(10) ** -46 * abs(mid)
+            assert b[k].rad() < flint.arb(10) ** -100
