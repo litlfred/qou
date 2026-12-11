@@ -51,6 +51,6 @@ theorem mapDomain_centralC2 {a b : ℕ} (h : a = b) :
   refine Finset.sum_equiv (finCongr h)
     (fun i => by simp only [Finset.mem_filter, Finset.mem_univ, true_and,
       finCongr_apply, Fin.coe_cast]) (fun i _ => ?_)
-  rw [MonoidAlgebra.mapDomainAlgHom_apply, Finsupp.mapDomain_single, transportPermHom_swap]
+  rw [MonoidAlgebra.mapDomainAlgHom_apply, MonoidAlgebra.mapDomain_single, transportPermHom_swap]
 
 end QOU.BraidKnot.CentralC2Transport

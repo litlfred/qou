@@ -114,6 +114,7 @@ theorem six_mul_top_numerator (r : ℕ) :
       have := congrArg (fun z : ℤ => (z : ℝ)) hhinge
       push_cast at this
       convert this using 2
+      (try rw [show r + 2 - 1 - i = r + 1 - i by omega])
     have hstep : (6 : ℝ) * ((((r + 1).choose i : ℕ) : ℝ) ^ 2 *
           (omega3 (r + 2) ((i + 1) :: List.replicate (r + 2 - 1 - i) 1) : ℝ))
         = (((r + 1).choose i : ℕ) : ℝ) ^ 2 *
