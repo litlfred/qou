@@ -67,7 +67,7 @@ theorem prolonged_periods_fixed_depth [Nontrivial R] [Module.Free R V] [Module.F
     φ ((M ^ (n + finrank R V)) v₀)
       = ∑ j : Fin (finrank R V), kernel M j * φ ((M ^ (n + (j : ℕ))) v₀) := by
   rw [operator_recurrence M _ (kernel M) (exists_fixed_depth M) n]
-  simp only [LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.smul_apply, map_sum, map_smul,
+  simp only [LinearMap.sum_apply, LinearMap.smul_apply, map_sum, map_smul,
     smul_eq_mul]
 
 end QOU.MassTheory.Backing.ProlongedPeriodsFixedDepth

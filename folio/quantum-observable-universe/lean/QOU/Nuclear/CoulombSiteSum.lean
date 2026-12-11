@@ -29,8 +29,8 @@ namespace QOU.Nuclear.CoulombSiteSum
 theorem pairProb_mul (A Z : ℕ) :
     Nat.choose (A + 2) (Z + 2) * ((Z + 2) * (Z + 1)) =
       Nat.choose A Z * ((A + 2) * (A + 1)) := by
-  have h1 := Nat.succ_mul_choose_eq (A + 1) (Z + 1)
-  have h2 := Nat.succ_mul_choose_eq A Z
+  have h1 := Nat.add_one_mul_choose_eq (A + 1) (Z + 1)
+  have h2 := Nat.add_one_mul_choose_eq A Z
   -- h1 : (A+2) * C(A+1, Z+1) = C(A+2, Z+2) * (Z+2)
   -- h2 : (A+1) * C(A, Z)     = C(A+1, Z+1) * (Z+1)
   calc Nat.choose (A + 2) (Z + 2) * ((Z + 2) * (Z + 1))

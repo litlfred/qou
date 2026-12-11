@@ -1,6 +1,7 @@
 import QOU.Nuclear.OctahedralCellTerm
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # Which cell rule gives the octahedral weight `b·ρ⁴` (Conditional, no instance)

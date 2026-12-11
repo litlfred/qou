@@ -5,6 +5,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Ring
 
 /-!
 # The per-cell factor `q^(−1/2)` from link-locality (follow-up to qou#12781)

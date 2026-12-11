@@ -250,7 +250,7 @@ theorem aeval_blockMap (hf : ∀ i, Commute f (e i)) (i : I) (p : K[X]) (x : blo
   | monomial n a =>
     simp only [aeval_monomial, Module.End.mul_apply, Module.algebraMap_end_apply, SetLike.val_smul]
     rw [blockMap_pow hf i n]
-    simp [LinearMap.restrict_apply]
+    rfl
 
 /-- **The annihilating ideal is read off the blocks:** `p(f) = 0 ↔ ∀ i, p(fᵢ) = 0`. -/
 theorem aeval_eq_zero_iff (he : CompleteOrthogonalIdempotents e) (hf : ∀ i, Commute f (e i))

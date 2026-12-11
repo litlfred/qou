@@ -50,7 +50,7 @@ noncomputable def addComul : k[X] →ₐ[k] k[X] ⊗[k] k[X] :=
   Polynomial.aeval (X ⊗ₜ[k] (1 : k[X]) + (1 : k[X]) ⊗ₜ[k] X)
 
 /-- The algebra map `k[X] → k[ε]`, `X ↦ ε`. -/
-def evEps : k[X] →ₐ[k] k[ε] := Polynomial.aeval ε
+noncomputable def evEps : k[X] →ₐ[k] k[ε] := Polynomial.aeval ε
 
 /-- `evEps ⊗ id`. -/
 noncomputable def evEpsTensor : k[X] ⊗[k] k[X] →ₐ[k] k[ε] ⊗[k] k[X] :=

@@ -181,7 +181,6 @@ theorem discrete_abel_kato_boundary_telescoping {R : Type*} [CommRing R]
           (∑ t ∈ Finset.range N, iterFwdDiff (m + 1) V t * u (t + (m + 1))) by
           refine Finset.sum_congr rfl fun t _ => by rw [Nat.add_assoc]]
     rw [hsum_scale, hbulk_mul, hstep, halign]
-    dsimp only
     rw [show 0 + (m + 1) = m + 1 by omega,
       Finset.sum_range_succ _ (m + 1), Nat.sub_self (m + 1), pow_zero, pow_succ (-1 : R) (m + 1),
       show (∑ t ∈ Finset.range N, iterFwdDiff (m + 1 + 1) V t * u (t + (m + 1) + 1)) =

@@ -132,7 +132,7 @@ theorem ringFlatBirthday_le_one {R : Type u} [CommRing R] (x : R) :
     ringFlatBirthday x ≤ 1 := by
   unfold ringFlatBirthday
   split
-  · exact Ordinal.zero_le 1
+  · exact zero_le ..
   · exact le_rfl
 
 theorem ringFlatBirthday_zero {R : Type u} [CommRing R] :
@@ -151,7 +151,7 @@ theorem ringFlatBirthday_add_le {R : Type u} [CommRing R] (x y : R) :
     ringFlatBirthday (x + y) ≤ Ordinal.nadd (ringFlatBirthday x) (ringFlatBirthday y) := by
   by_cases hxy : x + y = 0
   · rw [hxy, ringFlatBirthday_zero]
-    exact Ordinal.zero_le _
+    exact zero_le ..
   · have hne : x ≠ 0 ∨ y ≠ 0 := by
       by_contra hc
       push_neg at hc
@@ -173,7 +173,7 @@ theorem ringFlatBirthday_midpoint_le_vacuous {R : Type u} [CommRing R] (m x y : 
   refine (ringFlatBirthday_le_one m).trans ?_
   calc (1 : Ordinal.{u}) = 0 + 1 := (zero_add 1).symm
     _ ≤ Ordinal.nadd (ringFlatBirthday x) (ringFlatBirthday y) + 1 :=
-        add_le_add_right (Ordinal.zero_le _) 1
+        add_le_add_left zero_le 1
 
 /-- Every nontrivial commutative ring admits the two-valued `RingBirthday` model (`def`, never
 a global `instance`). -/
@@ -256,7 +256,7 @@ theorem birthday_dyadicElem_one_le [RingBirthday R] (u2 : Rˣ) (hu2 : (u2 : R) =
       rw [RingBirthday.birthday_zero, Ordinal.zero_nadd] at hstep
       have ih := birthday_dyadicElem_one_le u2 hu2 k
       have hadd : RingBirthday.birthday (dyadicElem u2 1 k) + 1 ≤ ((k + 1 : ℕ) : Ordinal) + 1 :=
-        add_le_add_right ih 1
+        add_le_add_left ih 1
       have hcast : ((k + 1 : ℕ) : Ordinal) + 1 = ((k + 1 + 1 : ℕ) : Ordinal) := by
         push_cast; rfl
       exact hstep.trans (hadd.trans_eq hcast)
@@ -574,7 +574,7 @@ theorem ratConwayBirthday_of_not_dyadic {q : ℚ} (hq : ¬ IsRatDyadic q) :
 theorem ratConwayBirthday_le_omega (q : ℚ) : ratConwayBirthday q ≤ Ordinal.omega0 := by
   by_cases hq : IsRatDyadic q
   · rw [ratConwayBirthday_of_dyadic hq]
-    exact (Ordinal.nat_lt_omega0 _).le
+    exact (Ordinal.natCast_lt_omega0 _).le
   · rw [ratConwayBirthday_of_not_dyadic hq]
 
 private theorem omega_le_nadd_rat {x y : ℚ} (h : ¬ (IsRatDyadic x ∧ IsRatDyadic y)) :

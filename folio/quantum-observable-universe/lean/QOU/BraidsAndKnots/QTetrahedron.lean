@@ -92,8 +92,8 @@ def FaceGlue.symm {T T' : QTet} {v v' : Fin 4} (g : FaceGlue T T' v v') :
     have hi' : g.f.symm i ≠ v := fun h => hi (by simpa [g.hv] using congrArg g.f h)
     have hj' : g.f.symm j ≠ v := fun h => hj (by simpa [g.hv] using congrArg g.f h)
     have := g.hcol (g.f.symm i) (g.f.symm j) hi' hj'
-    simp only [Sym2.map_pair_eq, Equiv.apply_symm_apply] at this
-    simp only [Sym2.map_pair_eq]
+    simp only [Sym2.map_mk, Equiv.apply_symm_apply] at this
+    simp only [Sym2.map_mk]
     exact this.symm
 
 /-- Face gluings compose. -/
@@ -106,7 +106,7 @@ def FaceGlue.trans {T T' T'' : QTet} {v v' v'' : Fin 4} (g : FaceGlue T T' v v')
     have hj' : g.f j ≠ v' := fun h => hj (g.f.injective (h.trans g.hv.symm))
     have h1 := g'.hcol (g.f i) (g.f j) hi' hj'
     have h2 := g.hcol i j hi hj
-    simp only [Sym2.map_pair_eq, Equiv.trans_apply] at h1 h2 ⊢
+    simp only [Sym2.map_mk, Equiv.trans_apply] at h1 h2 ⊢
     rw [h1, h2]
 
 end QTet

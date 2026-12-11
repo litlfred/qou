@@ -492,7 +492,6 @@ theorem bilateral_rothe_units {R : Type*} [CommRing R] (u : R) (x : Rˣ) (N : �
       ∑ r ∈ range (2 * N + 1),
         u ^ (((r : ℤ) - N).natAbs ^ 2) * qBinom (u ^ 2) (2 * N) r * ((x ^ ((r : ℤ) - N) : Rˣ) : R) := by
   have hpoly := congrArg (fun y : R => y * ((x ^ (-(N : ℤ)) : Rˣ) : R)) (bilateral_rothe_poly u (x : R) N)
-  dsimp only at hpoly
   have hxinv : (x : R) * (↑x⁻¹ : R) = 1 := Units.mul_inv x
   have hL : ((∏ m ∈ range N, ((x : R) + u ^ (2 * m + 1))) *
         (∏ m ∈ range N, (1 + u ^ (2 * m + 1) * (x : R)))) * ((x ^ (-(N : ℤ)) : Rˣ) : R) =
@@ -684,7 +683,6 @@ theorem bilateral_rothe_gw_units {R : Type*} [CommRing R] (p : R) (t : Rˣ) (N :
       ∑ r ∈ range (2 * N + 1),
         (-1 : R) ^ (r + N) * (p ^ triNat r N * qBinom p (2 * N) r) * ((t ^ ((r : ℤ) - N) : Rˣ) : R) := by
   have hpoly := congrArg (fun y : R => y * ((t ^ (-(N : ℤ)) : Rˣ) : R)) (bilateral_rothe_gw_poly p (t : R) N)
-  dsimp only at hpoly
   have htinv : (t : R) * (↑t⁻¹ : R) = 1 := Units.mul_inv t
   have hL : ((∏ m ∈ range N, ((t : R) - p ^ m)) *
         (∏ m ∈ range N, (1 - p ^ (m + 1) * (t : R)))) * ((t ^ (-(N : ℤ)) : Rˣ) : R) =

@@ -44,15 +44,15 @@ theorem birthday_axioms_underdetermine :
   refine ⟨⟨by simp [beta], by simp [beta], fun x => by simp [beta, neg_eq_zero],
     fun x y => ?_, fun x y => ?_, fun r => ?_⟩, by simp [beta], fun n => ?_, ?_⟩
   · by_cases hxy : x + y = 0
-    · rw [hxy, show beta 0 = 0 by simp [beta]]; exact Ordinal.zero_le _
+    · rw [hxy, show beta 0 = 0 by simp [beta]]; exact zero_le ..
     · have hne : x ≠ 0 ∨ y ≠ 0 := by
         by_contra hc; push_neg at hc; apply hxy; rw [hc.1, hc.2, add_zero]
       exact (beta_le_one _).trans (one_le_nadd hne)
   · refine (beta_le_one _).trans ?_
     calc (1 : Ordinal) = 0 + 1 := by simp
-      _ ≤ Ordinal.nadd (beta x) (beta y) + 1 := add_le_add_right (Ordinal.zero_le _) 1
+      _ ≤ Ordinal.nadd (beta x) (beta y) + 1 := add_le_add_left zero_le 1
   · exact (beta_le_one _).trans Ordinal.one_lt_omega0.le
-  · have h : ((n : ℝ) : ℝ*) < Hyperreal.omega := Hyperreal.infinitePos_omega (n : ℝ)
+  · have h : ((n : ℝ) : ℝ*) < Hyperreal.omega := Hyperreal.coe_lt_omega (n : ℝ)
     exact_mod_cast h
   · rw [show beta Hyperreal.omega = 1 by simp [beta, Hyperreal.omega_ne_zero]]
     exact Ordinal.one_lt_omega0

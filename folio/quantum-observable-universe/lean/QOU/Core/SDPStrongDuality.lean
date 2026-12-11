@@ -183,7 +183,7 @@ lemma exists_sub_smul_one_posSemidef {S : Matrix (Fin n) (Fin n) ℝ} (hS : S.Po
     have := hS.1.spectral_theorem
     rw [show RCLike.ofReal ∘ ev = ev from funext fun _ => rfl] at this
     exact this
-  have hU : U * star U = 1 := unitary.mul_star_self_of_mem hS.1.eigenvectorUnitary.2
+  have hU : U * star U = 1 := Unitary.mul_star_self_of_mem hS.1.eigenvectorUnitary.2
   have hle : ∀ i, ε ≤ ev i := by
     intro i
     have h1 : 1 / ev i ≤ T :=
@@ -394,7 +394,7 @@ lemma exists_smul_one_add_smul_posSemidef {E : Matrix (Fin n) (Fin n) ℝ} (hE :
     have := hE.spectral_theorem
     rw [show RCLike.ofReal ∘ ev = ev from funext fun _ => rfl] at this
     exact this
-  have hU : U * star U = 1 := unitary.mul_star_self_of_mem hE.eigenvectorUnitary.2
+  have hU : U * star U = 1 := Unitary.mul_star_self_of_mem hE.eigenvectorUnitary.2
   have hle : ∀ i, 0 ≤ L + c * ev i := by
     intro i
     have h1 : |ev i| ≤ L :=

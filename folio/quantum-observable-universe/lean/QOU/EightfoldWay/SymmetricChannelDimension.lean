@@ -99,7 +99,7 @@ noncomputable def wdEquivSym (N n : ℕ) : ↥(weightDiagram N n) ≃ Sym (Fin N
     rw [Finsupp.card_toMultiset]
     exact Iff.rfl)
 
-instance : Fintype ↥(weightDiagram N n) := Fintype.ofEquiv _ (wdEquivSym N n).symm
+noncomputable instance : Fintype ↥(weightDiagram N n) := Fintype.ofEquiv _ (wdEquivSym N n).symm
 
 /-- **Stars and bars.**  The weight diagram has `C(N + n - 1, n)` points. -/
 theorem card_weightDiagram : Fintype.card ↥(weightDiagram N n) = (N + n - 1).choose n := by

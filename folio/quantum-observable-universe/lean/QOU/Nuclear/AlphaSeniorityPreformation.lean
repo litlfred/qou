@@ -427,7 +427,6 @@ theorem omega_mul_orbitalCreate_eq_pairCreate {k : ℕ} (hk1 : 1 ≤ k) (α₀ :
         intro x hx
         exact Finset.mem_erase.mpr ⟨(Finset.mem_erase.mp hx).1, Finset.mem_univ x⟩
       · intro J₁ hJ₁ J₂ hJ₂ hEq
-        dsimp at hEq
         have h1 := ((Finset.mem_filter.mp hJ₁).2).1
         have h2 := ((Finset.mem_filter.mp hJ₂).2).1
         calc

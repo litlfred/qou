@@ -9,6 +9,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.RingTheory.PowerSeries.Exp
 
 set_option autoImplicit false
 
@@ -385,7 +386,7 @@ theorem coeff_ahatSqSeries_low :
   have hmul := ahatInvSqSeries_mul_ahatSqSeries
   have hc0 : PowerSeries.coeff 0 ahatSqSeries = 1 := by
     have h0 := congrArg (PowerSeries.coeff 0) hmul
-    simp only [PowerSeries.coeff_mul, Finset.antidiagonal_zero, Finset.sum_singleton,
+    simp only [PowerSeries.coeff_mul, Finset.Nat.antidiagonal_zero, Finset.sum_singleton,
       PowerSeries.coeff_one, ↓reduceIte, ha0, one_mul] at h0
     exact h0
   have hc1 : PowerSeries.coeff 1 ahatSqSeries = 0 := by
