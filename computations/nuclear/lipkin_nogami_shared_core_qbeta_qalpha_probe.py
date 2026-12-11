@@ -1238,7 +1238,24 @@ def main() -> int:
             }
 
         q_208pb = eval_q_alpha_neutral(82, 126)
+        # Six beta^- benchmarks of cor:spectral-decomposition-qvalue, scored on this
+        # arm's own binding (bean qou-sq2r, 2026-12-11). Comparison only.
+        bench6_beta: dict[str, dict[str, str]] = {}
+        qe_by_zn = {(za_, na_): qe_ for za_, na_, _aa, _l, qe_, _in in beta_1013}
+        for nm_b, zb, nb_ in (("3H", 1, 2), ("14C", 6, 8), ("60Co", 27, 33),
+                              ("90Sr", 38, 52), ("137Cs", 55, 82), ("210Bi", 83, 127)):
+            if (zb + 1, nb_ - 1) not in bmap or (zb, nb_) not in bmap:
+                bench6_beta[nm_b] = {"status": "nuclide not in binding map"}
+                continue
+            qp_b = eval_q_beta_neutral(zb, nb_)
+            row_b = {"Q_pred_MeV": fmt(qp_b)}
+            if (zb, nb_) in qe_by_zn:
+                qe_b = qe_by_zn[(zb, nb_)]
+                row_b["Q_ground_to_ground_AME2020_MeV"] = fmt(qe_b)
+                row_b["err_pct"] = fmt((qp_b - qe_b) / qe_b * hundred)
+            bench6_beta[nm_b] = row_b
         arms_out[arm_name] = {
+            "benchmarks_6_beta_ground_to_ground": bench6_beta,
             "binding_2548_median_pct": fmt(_median(rels_2548)),
             "binding_2548_mean_pct": fmt(_mean(rels_2548)),
             "rest_mass_2548_median_pct": fmt(_median(mass_rels_2548)),
