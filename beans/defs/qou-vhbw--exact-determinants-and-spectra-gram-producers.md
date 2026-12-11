@@ -2,14 +2,14 @@
 # qou-vhbw
 $schema: bean/1.0.0
 title: 'Exact determinants, pseudo-inverses and spectra in 5 Gram/eigen producers (binding_k_solver, close_321_weinberg_gap, molecular-frobenius-lp, gram-matrix-dual, confinement-operator-selection)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - exact-solutions
     - compute-accuracy
 created_at: 2026-12-11T18:00:00Z
-updated_at: 2026-12-11T18:00:00Z
+updated_at: 2026-12-11T20:50:00Z
 parent: qou-n72n
 ---
 
@@ -35,3 +35,9 @@ Found by the qou-zxm2 runtime call count (2026-12-11, main 143504f39); see qou-z
 - binding_k_solver: the crash is fixed (PR 13546). Its determinants can use the same monomial rule; its symmetric spectra are still float.
 - Exact 6×6 NF Gram over Q(q): the closed form now lives in `option_e_phase1_h3_cross_check.py` (PR 13546). Reuse it for gram-matrix-dual, confinement-operator-selection and the molecular-frobenius-lp spectrum.
 - Making `G_PINV` lazy also needs `computations/substrate/hecke_core.py` (it imports G_PINV at module load).
+
+## Progress 2 (2026-12-11, PR 13613)
+
+computations/exact_gram_h3.py: the H_3 Gram over Q(q). Its spectrum is exact: 0 (×1), W (×3), −W (×1) and (q⁸+q⁶+2q⁴+q²+1)/(q²+1) (×1), where W = (q⁴+q²+1)/(q²+1)². G is indefinite. The quotient inverse (G+P)⁻¹ − P is exact.
+- Done: gram-matrix-dual and confinement-operator-selection (det exactly 0).
+- Open: molecular-frobenius-lp, whose Gram spectrum print and svd can take the same exact spectrum; binding_k_solver, where the block dets are ±q^k (as in PR 13549) but the symmetric spectra are big; borromean-axial-coupling, whose LP can read gram_*_exact fields; the (3,2,1) spectrum in close_321; and making `pyhecke.gram.G_PINV` lazy (computations/substrate/hecke_core.py imports it).
