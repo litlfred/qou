@@ -1,0 +1,20 @@
+---
+# qou-wsqv
+$schema: bean/1.0.0
+title: 'Prove or refute existence of the universal categorical connection in a braided abelian setting'
+status: todo
+type: task
+priority: normal
+tags:
+    - result-completeness
+    - lean-formalisation
+created_at: 2026-12-11T15:50:00Z
+updated_at: 2026-12-11T15:50:00Z
+related: [qou-h0v1]
+---
+
+Filed by the Vol I–II result-completeness drain (owner standing rule 2026-12-11; qou PR #13484). Block: folio/quantum-observable-universe/quantum-universes/categorical-connection-exists-braided (conjecture). prop:categorical-connection-exists is now proved for commutative algebras via Kähler differentials (exists_kaehler_universal). The braided, non-commutative statement is the conjecture. prop:categorical-connection-unique uses the narrowed proposition for non-emptiness; check it still reads correctly.
+
+## Done when
+
+Proof (Lean) or counterexample for the braided statement; conjecture status updated.
