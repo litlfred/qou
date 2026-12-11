@@ -1,0 +1,98 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0194",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Mass-table β-decay binding: free baseline subtracted (the 2026-11-25 log law) and the pp/nn bond letter replaced by its T_z-even part `z_D − h/2`; pn unchanged",
+  "decides": "Mass-table β-decay binding: free baseline subtracted (the 2026-11-25 log law) and the pp/nn bond letter replaced by its T_z-even part `z_D − h/2`; pn unchanged",
+  "statement": "Mass-table β-decay binding: free baseline subtracted (the 2026-11-25 log law) and the pp/nn bond letter replaced by its T_z-even part `z_D − h/2`; pn unchanged.",
+  "topics": [
+    "decision-cards",
+    "nuclear",
+    "mass",
+    "accuracy",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L418",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L418"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#9675",
+      "url": "https://github.com/litlfred/qou/pull/9675"
+    }
+  ],
+  "decidedAt": "2026-11-27",
+  "raisedAt": "2026-11-27",
+  "history": [
+    {
+      "at": "2026-11-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 418"
+    }
+  ],
+  "summary": "Mass-table β-decay binding: free baseline subtracted (the 2026-11-25 log law) and the pp/nn bond letter replaced by its T_z-even part `z_D − h/2`; pn unchanged",
+  "createdAt": "2026-11-27",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L418",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "9675",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

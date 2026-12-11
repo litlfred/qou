@@ -1,0 +1,88 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0738",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Working premise: the one-sided weak vertex factor (1+o)^-2, o = tanh(ln q), is the default weak-vertex normalisation unless it fails in compute or Lean (PR 12419)",
+  "decides": "Working premise: the one-sided weak vertex factor (1+o)^-2, o = tanh(ln q), is the default weak-vertex normalisation unless it fails in compute or Lean (PR 12419)",
+  "statement": "Working premise: the one-sided weak vertex factor (1+o)^-2, o = tanh(ln q), is the default weak-vertex normalisation unless it fails in compute or Lean (PR 12419). \"Retire anything unless it's potentially useful.\" Old c_3 values (-2.0693, AME Q) are removed from live text with a drift guard.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "nuclear"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L888",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L888"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "PRs 12419, 12502"
+    }
+  ],
+  "decidedAt": "2026-12-06",
+  "raisedAt": "2026-12-06",
+  "history": [
+    {
+      "at": "2026-12-06",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 888"
+    }
+  ],
+  "summary": "Working premise: the one-sided weak vertex factor (1+o)^-2, o = tanh(ln q), is the default weak-vertex normalisation unless it fails in compute or Lean (PR 12419)",
+  "createdAt": "2026-12-06",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L888",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

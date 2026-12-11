@@ -1,27 +1,17 @@
-By \cite[Theorem 1.4]{wenzl1988}, $H_{n+m}(q)$ is semisimple with Wedderburn decomposition:
-$$
-H_{n+m}(q) \;\cong\; \bigoplus_{\lambda \vdash n+m} \mathrm{End}(V_\lambda)
-$$
-This holds whenever $q$ is generic. In particular, it holds for every real $q > 0$.
+The identity is cyclicity of the trace combined with one observation: in the branched basis the two outer factors commute past each other into a single block-diagonal operator, and a block-diagonal operator only sees the diagonal blocks of whatever it is multiplied with. Nothing about the interface element $I$ is used; it is an arbitrary matrix.
 
-The branching for the inclusion $H_n(q) \otimes H_m(q) \hookrightarrow H_{n+m}(q)$ on irreducibles is:
-$$
-\mathrm{Res}^{H_{n+m}}_{H_n \otimes H_m} V_\lambda
-\;\cong\;
-\bigoplus_{\substack{\mu \vdash n \\ \nu \vdash m}}
-\bigl(V_\mu \boxtimes V_\nu\bigr)^{\oplus c^\lambda_{\mu,\nu}},
-$$
-where $c^\lambda_{\mu,\nu}$ are the Littlewood–Richardson coefficients. For generic $q$, Tits' deformation theorem gives isomorphisms $H_k(q) \cong \mathbb{C}S_k$ that carry $V_\lambda$ to the Specht module $S^\lambda$ and are compatible with the parabolic subalgebra $H_n(q) \otimes H_m(q)$, so restriction multiplicities agree with those for $S_n \times S_m \subset S_{n+m}$ \cite{geckpfeiffer2000}; for the symmetric groups the multiplicity of $S^\mu \boxtimes S^\nu$ in $\mathrm{Res}\,S^\lambda$ is $c^\lambda_{\mu,\nu}$ \cite{macdonald1995}. One chooses the branching isomorphism that respects the Hoefsmit seminormal basis on each $V_\mu \otimes V_\nu$ component.
+Write $M_1, M_I, M_2$ for the matrices of $\rho_\lambda(\beta_1), \rho_\lambda(I), \rho_\lambda(\beta_2)$ in the branched basis, so that $\mathrm{tr}\,\rho_\lambda(\beta_1 I \beta_2) = \mathrm{tr}(M_1 M_I M_2)$.
 
-An interface element $I \in H_{n+m}(q)$ acts on $V_\lambda$. Restricting to the $(\mu, \nu)$-isotypic component and writing the resulting endomorphism in the LR-multiplied basis defines the operator-valued matrix coefficient:
-$$
-A^\lambda_{\mu,\nu}(I) \;\in\; \mathrm{End}(V_\mu \otimes V_\nu)^{\oplus c^\lambda_{\mu,\nu}}.
-$$
+*Step 1 (cyclicity).* The trace is invariant under cyclic permutation, so $\mathrm{tr}(M_1 M_I M_2) = \mathrm{tr}(M_I\,M_2 M_1)$. This moves both outer factors to the same side of $M_I$.
 
-Let $P_{\mu,\nu}$ be the projection of $V_\lambda$ onto its $(\mu,\nu)$-isotypic component $W_{\mu,\nu} \cong (V_\mu \otimes V_\nu) \otimes \mathbb{C}^{c^\lambda_{\mu,\nu}}$. It is the image of a central idempotent of $H_n(q) \otimes H_m(q)$, so it commutes with $\beta_1$ and $\beta_2$, and on $W_{\mu,\nu}$ the product $\beta_1\beta_2 = \beta_2\beta_1$ acts as $\rho_\mu(\beta_1) \otimes \rho_\nu(\beta_2) \otimes \mathrm{id}$. Since $\sum P_{\mu,\nu} = \mathrm{id}$ with $P_{\mu,\nu}P_{\mu',\nu'} = 0$ for distinct pairs, the trace of any operator $X$ on $V_\lambda$ is $\sum_{\mu,\nu} \mathrm{tr}(P_{\mu,\nu} X P_{\mu,\nu})$. For $X = \rho_\lambda(\beta_1 I \beta_2)$, cyclicity of the trace gives
+*Step 2 (the outer factors combine block by block).* By hypothesis $M_1$ and $M_2$ are block diagonal with blocks $\rho_\mu(\beta_1) \otimes 1$ and $1 \otimes \rho_\nu(\beta_2)$. Block-diagonal matrices multiply block by block, and on each block the mixed-product rule for Kronecker products gives
 $$
-\mathrm{tr}(P_{\mu,\nu}\,\beta_1 I \beta_2\,P_{\mu,\nu})
-= \mathrm{tr}\bigl((P_{\mu,\nu} I P_{\mu,\nu})\,\beta_2\beta_1\bigr)
-= \mathrm{tr}\Bigl(P_{\mu,\nu} I P_{\mu,\nu}\,\bigl(\rho_\mu(\beta_1) \otimes \rho_\nu(\beta_2) \otimes \mathrm{id}\bigr)\Bigr).
+\bigl(1 \otimes \rho_\nu(\beta_2)\bigr)\bigl(\rho_\mu(\beta_1) \otimes 1\bigr) = \rho_\mu(\beta_1) \otimes \rho_\nu(\beta_2).
 $$
-The operator $\rho_\mu(\beta_1) \otimes \rho_\nu(\beta_2) \otimes \mathrm{id}$ is block diagonal for the decomposition $W_{\mu,\nu} = (V_\mu \otimes V_\nu)^{\oplus c^\lambda_{\mu,\nu}}$, so only the $c^\lambda_{\mu,\nu}$ diagonal blocks of $P_{\mu,\nu} I P_{\mu,\nu}$ contribute; these are the components of $A^\lambda_{\mu,\nu}(I)$, and the last trace is $\mathrm{tr}_{V_\mu \otimes V_\nu}\bigl(A^\lambda_{\mu,\nu}(I) \cdot (\rho_\mu(\beta_1) \otimes \rho_\nu(\beta_2))\bigr)$ summed over those blocks. Summing over $(\mu,\nu)$ yields the claimed identity. ∎
+So $D := M_2 M_1$ is block diagonal with block $\rho_\mu(\beta_1) \otimes \rho_\nu(\beta_2)$ at $p$. This is the algebraic form of the fact that $H_n(q)$ and $H_m(q)$ act on disjoint strands.
+
+*Step 3 (only diagonal blocks contribute).* For any matrix $X$ and any block-diagonal $D = \mathrm{diag}(C_p)$, the diagonal entry of $XD$ at a position in block $p$ is a sum over the columns of block $p$ only, because $D$ vanishes off the diagonal blocks. Hence $\mathrm{tr}(XD) = \sum_p \mathrm{tr}(X_{pp} C_p)$, where $X_{pp}$ is the diagonal block of $X$ at $p$. Applied to $X = M_I$, whose diagonal block at $p$ is $A_p(I)$ by definition, and $C_p = \rho_\mu(\beta_1)\otimes\rho_\nu(\beta_2)$, this is the first identity.
+
+*Step 4 (the character).* For $\beta_1 = \beta_2 = 1$ every block of $D$ is $1 \otimes 1 = 1$, so $D$ is the identity and Step 3 gives $\mathrm{tr}\,M_I = \sum_p \mathrm{tr}\,A_p(I)$, which is $\chi^\lambda(I)$.
+
+The argument holds over any commutative ring and for any $I$, so the only input beyond linear algebra is the branched basis itself, which the statement assumes. Lean: `QOU.MassEndomorphism.hecke_branching_trace_decomposition`, from `trace_mul_blockDiagonal'` (Step 3) and `branch_trace_of_branching` (Steps 1 and 2). $\blacksquare$
