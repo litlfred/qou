@@ -167,3 +167,11 @@ The vertex-dispersion thread's balance in operator form (quantum pressure = grap
 - TEST: Delta G_1/2(H2+) 2192.02 cm^-1 vs measured 2191.126614(17) (arXiv:2401.09194): +0.041 % PASS (BO leaves about 1 cm^-1 of adiabatic/nonadiabatic correction).
 - Info: Morse read-off Delta = k R_e^2/(2 D_e) = 1.999 for H2+; S = D2(1)/D2(0) = 0.967.
 - Status: the bond curve and r_e come out of QOU once the named hypothesis PressureGreenCoulomb is granted; for one electron that is exactly standard QM, so this is a consistency check. H2 itself needs the two-electron operator problem (correlation), not run.
+
+## Addendum T: R28, operator balance with two electrons: H2 (preregistered; Conditional on PressureGreenCoulomb)
+ECG basis (N = 250, stochastic variational, refined at R = 1.4 a0; centres scale with R, one fixed basis for the whole curve), BO curve R = 0.70-3.60 a0, nuclear FD.
+- Implementation check: E(1.4) = −1.1744582 vs BO −1.1744757 (diff 1.75e-5, inside 2e-5). R_e 1.4011 a0, D_e 0.17446 E_h.
+- H2: nu1 4164.43 vs 4161.17 (+0.078 %), omega x 116.81 vs 117.67 (−0.73 %), D0 36108.6 vs 36118.1 (−0.026 %): all PASS. S = 0.972 (obs 0.979).
+- D2: nu1 +0.033 %, omega x −0.047 %, D0 −0.017 %; ratio nu1(D2)/nu1(H2) −0.046 %: all PASS.
+- Info: Morse read-off Delta = k R_e^2/(2 D_e) = 2.077 (R14's measured Sutherland Delta 2.078).
+- Status: the whole H2 ladder, r_e and curve follow from the operator balance under the named hypothesis; for H2 this is standard BO QM on QOU's a0, E_h (consistency check). The remaining ~3 cm^-1 in nu1 is the BO approximation (adiabatic/nonadiabatic) plus basis error.

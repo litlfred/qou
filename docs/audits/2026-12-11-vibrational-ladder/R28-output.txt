@@ -1,0 +1,14 @@
+implementation check: E(1.4) = -1.1744582 vs BO -1.1744757: diff 1.75e-05 OK
+R_e = 1.4011 a0, E(R_e) = -1.1744585, D_e = 0.1744585 E_h
+H2
+  (T1) nu1: pred 4164.432 obs 4161.166 miss +0.078 % PASS
+  (T2) omega x = -D2(0)/2: pred 116.810 obs 117.665 miss -0.726 % PASS
+  (T4) D0: pred 36108.569 obs 36118.070 miss -0.026 % PASS
+  info: S = D2(1)/D2(0) = 0.9716
+D2
+  (T1) nu1: pred 2994.598 obs 2993.617 miss +0.033 % PASS
+  (T2) omega x = -D2(0)/2: pred 59.529 obs 59.557 miss -0.047 % PASS
+  (T4) D0: pred 36742.286 obs 36748.363 miss -0.017 % PASS
+  info: S = D2(1)/D2(0) = 0.9813
+  (T3) nu1(D2)/nu1(H2): pred 0.719 obs 0.719 miss -0.046 % PASS
+info: Morse read-off Delta = k R_e^2/(2 D_e) = 2.0774 (vs omega_e x_e/B_e 1.994)
