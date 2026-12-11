@@ -282,13 +282,13 @@ blocks and block domination holds, i.e. every newly opened block accepts `u₀` 
 `0`, then the extension of `u` by `0` is feasible at the larger step, so its objective `n u₀`
 is at most the optimum `σ_next` of the larger problem. -/
 theorem dual_lift_le_optimum {R B : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    [DecidableEq B]
     (old new : Finset B) (ok : B → R → R → Prop) (n u0 σnext : R) (u : B → R)
     (hu : ∀ b, 0 ≤ u b) (hold : ∀ b ∈ old, ok b u0 (u b))
     (hdom : ∀ b ∈ new, b ∉ old → ok b u0 0)
     (hopt : ∀ (v0 : R) (v : B → R), (∀ b, 0 ≤ v b) → (∀ b ∈ new, ok b v0 (v b)) →
       n * v0 ≤ σnext) :
     n * u0 ≤ σnext := by
-  classical
   refine hopt u0 (fun b => if b ∈ old then u b else 0) (fun b => ?_) (fun b hb => ?_)
   · by_cases h : b ∈ old
     · simp only [h, if_true]; exact hu b
@@ -303,7 +303,7 @@ theorem dual_lift_le_optimum {R B : Type*} [CommRing R] [LinearOrder R] [IsStric
 exceeds both neighbours, `σ_F` still rises through the closure while its second difference
 there is negative. -/
 theorem shell_closure_stability_statement {R B : Type*} [CommRing R] [LinearOrder R]
-    [IsStrictOrderedRing R] :
+    [IsStrictOrderedRing R] [DecidableEq B] :
     (∀ (old new : Finset B) (ok : B → R → R → Prop) (n u0 σnext : R) (u : B → R),
       (∀ b, 0 ≤ u b) → (∀ b ∈ old, ok b u0 (u b)) → (∀ b ∈ new, b ∉ old → ok b u0 0) →
       (∀ (v0 : R) (v : B → R), (∀ b, 0 ≤ v b) → (∀ b ∈ new, ok b v0 (v b)) →
