@@ -1,8 +1,8 @@
 {
   "engine": "numpy",
-  "engineVersion": "numpy 2.4.6",
-  "computedAt": "2026-08-30T07:17:18.670023+00:00",
-  "commitSha": "4ced5d1ff9021a11e7d20adf42c204b7b1ced28c",
+  "engineVersion": "numpy 2.5.5",
+  "computedAt": "2026-12-11T21:09:19.069251+00:00",
+  "commitSha": "3d1ffa04f6874174d4d4390e111cbee655017a54",
   "assertions": [
     {
       "name": "k3_residual_matches_q_one_fifth",
@@ -42,11 +42,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 316905,
+  "durationMs": 314932,
   "computation": "staircase-ew-residual-conjecture",
   "scriptFile": "staircase_ew_residual_conjecture.py",
-  "scriptHash": "6b7c348356a7",
-  "scriptCommitSha": "6af337c6c1c60d1a91d6d167eec9a08d1644739d",
+  "scriptHash": "c1821d96388c",
+  "scriptCommitSha": "3d1ffa04f6874174d4d4390e111cbee655017a54",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -54,14 +54,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "4d25408e46482f36"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -122,33 +123,36 @@
     "empirical_results": {
       "2": {
         "skipped": true,
+        "spectrum_method": "exact: charpoly over Q at the pin + certified roots",
         "reason": "insufficient positive eigenvalues (1)",
         "n_real_pos_eigs": 1,
         "predicted_q_power_inv_hc": 1.0353921461282078
       },
       "3": {
-        "best_ratio_value": 1.0920785798883728,
+        "spectrum_method": "exact: charpoly over Q at the pin + certified roots",
+        "best_ratio_value": 1.0920785798883716,
         "best_ratio_indices": [
-          8,
+          10,
           9
         ],
-        "log_distance": 0.06721469027457812,
-        "relative_error": 0.06952507015911588,
+        "log_distance": 0.0672146902745771,
+        "relative_error": 0.0695250701591148,
         "predicted_q_power_inv_hc": 1.021087406325035,
         "n_real_pos_eigs": 8,
-        "top_two_ratio": 1.7831507148237866
+        "top_two_ratio": 1.783150714823785
       },
       "4": {
-        "best_ratio_value": 1.0135740205390367,
+        "spectrum_method": "numeric: np.linalg.eigvals (dim too large for exact charpoly)",
+        "best_ratio_value": 1.0135740205390391,
         "best_ratio_indices": [
-          241,
-          182
+          239,
+          176
         ],
-        "log_distance": 0.0014230983731690783,
-        "relative_error": 0.0014220862488536423,
+        "log_distance": 0.0014230983731666688,
+        "relative_error": 0.0014220862488512358,
         "predicted_q_power_inv_hc": 1.015017462915395,
         "n_real_pos_eigs": 384,
-        "top_two_ratio": 1.0000000000000033
+        "top_two_ratio": 1.0000000000000002
       }
     },
     "k5_matrix_free_sweep": {
@@ -176,48 +180,48 @@
       ],
       "eig_sample_size": 256,
       "target_q_pow_inv_hc": 1.011660877446512,
-      "eigs_runtime_seconds": 266.18308782577515,
+      "eigs_runtime_seconds": 263.50998973846436,
       "leading_real_eigenvalues": [
-        139.29398469226754,
-        139.29398469226717,
-        139.293984692267,
+        139.29398469226672,
+        139.29398469226666,
+        139.2939846922666,
+        139.29398469226646,
         139.29398469226643,
-        139.29398469226638,
-        139.29398469226638,
+        139.29398469226632,
+        139.29398469226624,
         139.2939846922662,
-        139.29398469226618,
-        139.29398469226615,
-        139.29398469226606,
         139.293984692266,
-        139.2939846922658,
-        139.29398469226575,
-        139.29398469226572,
-        139.2939846922657,
-        139.2939846922657,
+        139.293984692266,
+        139.29398469226598,
+        139.2939846922659,
+        139.29398469226584,
+        139.29398469226578,
+        139.29398469226555,
+        139.29398469226552,
         139.2939846922655,
-        139.29398469226538,
+        139.2939846922654,
+        139.2939846922654,
         139.29398469226535,
-        139.2939846922653,
+        139.29398469226533,
         139.29398469226527,
-        139.29398469226524,
-        139.2939846922652,
-        139.29398469226513,
+        139.29398469226516,
+        139.2939846922651,
         139.29398469226504,
-        139.29398469226498,
+        139.29398469226493,
         139.2939846922649,
         139.29398469226487,
         139.2939846922648,
-        139.29398469226476,
+        139.29398469226467,
         139.29398469226464,
-        139.29398469226453
+        139.29398469226464
       ],
       "best_pairwise_ratio_match": {
-        "ratio": 1.0000000000462235,
-        "relative_error": 0.011526468661831747,
+        "ratio": 1.0000000000002065,
+        "relative_error": 0.011526468707318303,
         "numerator_index": 119,
         "denominator_index": 180,
-        "numerator_eigenvalue": 102.96924633462145,
-        "denominator_eigenvalue": 102.96924632986185
+        "numerator_eigenvalue": 102.96924632986611,
+        "denominator_eigenvalue": 102.96924632984484
       }
     },
     "k2_skipped_due_to_degeneracy": true
