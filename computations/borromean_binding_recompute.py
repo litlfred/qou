@@ -490,12 +490,19 @@ def main() -> int:
             tolerance=0,
             source="0 < P_lambda^{(4)}(q_0) = W_lambda / Z_{3A}^{(4)}(q_0) < 1 across 2H..238U",
         )
+        # RETIRED CLAIM (owner card 2026-12-11, "Retire the 5% claim", bean qou-x5pc): the old
+        # assertion `simplex_3d_eliminates_heavy_f_nn_blowup` claimed |B_3d - B_AME|/B_AME < 5%
+        # for every A >= 12 benchmark. It fails (12C +6.7% .. 40Ca +10.8%: the simplex
+        # over-binds every heavy benchmark by 7-11%). It is kept as a recorded refutation, so
+        # the witness stays honest; no coefficient is tuned toward AME.
         wb.add_assertion(
-            "simplex_3d_eliminates_heavy_f_nn_blowup",
-            computed=int(heavy_simplex_accurate),
+            "simplex_3d_heavy_5pct_claim_refuted",
+            computed=int(not heavy_simplex_accurate),
             expected=1,
             tolerance=0,
-            source="3D tetrahedral alpha-simplex |B_3d - B_AME|/B_AME < 5% across all A >= 12 benchmarks (12C..238U)",
+            source="RETIRED claim (owner card 2026-12-11, bean qou-x5pc): 3D tetrahedral alpha-simplex "
+                   "|B_3d - B_AME|/B_AME < 5% across all A >= 12 benchmarks (12C..238U) is FALSE; "
+                   "this records the refutation (B_3d_rel_err_pct per benchmark in ten_nuclide).",
         )
         wb.add_assertion(
             "two_term_qed_all_pairs_v3_connected_zero",
