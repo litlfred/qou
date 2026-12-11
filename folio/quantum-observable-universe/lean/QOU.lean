@@ -1302,6 +1302,7 @@ import QOU.EightfoldWay.MesonEmEndpointNotQDim
 import QOU.EightfoldWay.MesonFusionReadingNotSelected
 import QOU.EightfoldWay.MesonGammaGammaRatioEquivalence
 import QOU.EightfoldWay.StrangeDownRatioFromGenerationWords
+import QOU.EightfoldWay.StrangeDownRatioAnyWord
 import QOU.EightfoldWay.MesonH4StrandPairAndUvGate
 import QOU.EightfoldWay.MesonJonesTraceUnitRatio
 import QOU.EightfoldWay.MesonLabelEmbeddings
