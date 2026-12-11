@@ -16,11 +16,12 @@ the dual graph (Mumford 1972, Schottky uniformisation; near each node the curve 
 whose vanishing cycle carries the period `∮ dq/q = 2πi`). Owner ruling 2026-12-04 21:15Z: Φ's
 period share reads the Kohno form `dx/y`, equal in norm to `dq/q`, so each cycle contributes `2π`.
 
-* `graphPeriodSum`, `graphPeriodSum_eq`: the sum over `Fin b₁(Γ)` of the `G_m` period is
+* `graphPeriodSum`: the sum over `Fin b₁(Γ)` of the `G_m` period; by definition it is
   `vanishingPeriodSum b₁(Γ)`.
-* `graphPeriodSum_bring`: for a totally degenerate stable graph of arithmetic genus `g(Bring)`
-  (genus from the `(2,4,5)` tiling), this is `vanishingPeriodSum 4`; the `4` comes from the
-  graph and the tiling, not from a literal.
+* For a totally degenerate stable graph of arithmetic genus `g(Bring)` (genus from the
+  `(2,4,5)` tiling), this is `vanishingPeriodSum 4`; the `4` comes from the graph and the
+  tiling, not from a literal. That count is algebraic and is stated in Core for every value
+  `p` (`QOU.Core.BringCycleCount.graphCycleSum_bring`).
 * `bettiMeasure_eq_inv_graphPeriod`: the Betti `μ₁ = 1/(π · b₁(Bring surface))` is
   `1/‖graphPeriodSum Γ‖`. Two independent counts meet: `b₁(surface) = 8` from the tiling and
   `2 · b₁(graph) = 8` from the graph.
@@ -36,62 +37,35 @@ hypothesis `GermDegenerationIsMumford` (prose only; no Lean class, no axiom).
 -- Ref: [baker-norine2007] M. Baker, S. Norine, Adv. Math. 215 (2007) 766–788.
 -- Ref: [clemens1980] C. H. Clemens, A Scrapbook of Complex Curve Theory, Plenum 1980, Ch. 2.
 No measured value enters.
+
+Archimedean step: T2 norm_graphPeriodSum
+
+The other archimedean statements of this file are one per module in the `BringDegenerationVanishingPeriods/` chain; import `QOU.Transcendental.MassTheory.BringDegenerationVanishingPeriods.PhiEquationK33` for all of them.
 -/
 
 set_option autoImplicit false
-
 namespace QOU.Archimedean
 namespace BringDegenerationVanishingPeriods
-
 open Complex Real
 open PhiVanishingCyclePeriod HeatKernelLeadingCoeffGaussian
 open QOU.MassTheory.EmPerLoopMeasureConditional
 open QOU.MassTheory.PerLoopMeasureBettiRoute
 open QOU.MassTheory.BringMaximalDegeneration
-
 variable {V H : Type*} [Fintype V] [Fintype H] [DecidableEq V]
 
-/-- **One `G_m` loop per independent cycle of the dual graph.** -/
+/-- **One `G_m` loop per independent cycle of the dual graph.**
+
+The count is `QOU.Core`'s `graphCycleSum` at the value `gmPeriod`; by definition
+`graphPeriodSum Γ = vanishingPeriodSum (cycleCount Γ)`, and Core's `graphCycleSum_bring` at
+`p = gmPeriod` gives `graphPeriodSum Γ = vanishingPeriodSum 4` for a totally degenerate graph of
+Bring's genus. -/
 noncomputable def graphPeriodSum (Γ : StableGraph V H) : ℂ :=
-  ∑ _c : Fin (cycleCount Γ), gmPeriod
-
-theorem graphPeriodSum_eq (Γ : StableGraph V H) :
-    graphPeriodSum Γ = vanishingPeriodSum (cycleCount Γ) := rfl
-
-/-- **The graph feeds `vanishingPeriodSum` with `g = b₁(Γ) = g(Bring)`.** -/
-theorem graphPeriodSum_bring (Γ : StableGraph V H) (hT : Γ.IsTotallyDegenerate)
-    (hg : Γ.arithGenus = bringGenus) : graphPeriodSum Γ = vanishingPeriodSum 4 := by
-  rw [graphPeriodSum_eq, cycleCount_eq_four Γ hT hg]
+  graphCycleSum gmPeriod Γ
 
 /-- `‖Σ‖ = π · 2 b₁(Γ)`. -/
 theorem norm_graphPeriodSum (Γ : StableGraph V H) :
     ‖graphPeriodSum Γ‖ = π * firstBettiP ((cycleCount Γ : ℕ) : ℝ) :=
   norm_vanishingPeriodSum _
-
-/-- **The tiling Betti route and the graph agree.** `μ₁ = 1/(π · b₁(surface))` equals
-`1/‖graphPeriodSum Γ‖` for every totally degenerate stable graph of Bring's genus. -/
-theorem bettiMeasure_eq_inv_graphPeriod (Γ : StableGraph V H) (hT : Γ.IsTotallyDegenerate)
-    (hg : Γ.arithGenus = bringGenus) :
-    bettiMeasure (π : ℝ) = 1 / ‖graphPeriodSum Γ‖ := by
-  rw [graphPeriodSum_bring Γ hT hg]; exact bettiMeasure_eq_inv_vanishingPeriod
-
-/-- **Φ equation ⇔ the graph has Bring's genus.** For a totally degenerate stable graph with at
-least one cycle, `channelCount · (1/‖graphPeriodSum Γ‖) = a₀` iff `arithGenus Γ = g(Bring)`.
-An equation about the vanishing-cycle reading of `μ₁`; not the class `GermPeriodShare`. -/
-theorem phi_equation_iff_arithGenus (Γ : StableGraph V H) (hT : Γ.IsTotallyDegenerate)
-    (hpos : 0 < Γ.b1) (t : ℝ) (ht : 0 < t) :
-    (channelCount : ℝ) * (1 / ‖graphPeriodSum Γ‖) = leadingCoeff t ↔
-      Γ.arithGenus = bringGenus := by
-  have hne : cycleCount Γ ≠ 0 := by unfold cycleCount; omega
-  rw [graphPeriodSum_eq, phi_equation_iff_four _ hne t ht, Γ.arithGenus_eq_b1 hT, bringGenus_eq]
-  unfold cycleCount
-  omega
-
-/-- The equation holds on `K₃,₃` (an example graph, not claimed to be Bring's reduction). -/
-theorem phi_equation_k33 (t : ℝ) (ht : 0 < t) :
-    (channelCount : ℝ) * (1 / ‖graphPeriodSum k33‖) = leadingCoeff t :=
-  (phi_equation_iff_arithGenus k33 k33_isTotallyDegenerate (by rw [k33_b1]; norm_num) t ht).mpr
-    k33_arithGenus
 
 end BringDegenerationVanishingPeriods
 end QOU.Archimedean

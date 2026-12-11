@@ -74,6 +74,7 @@ export default chapter({
         "local-shadow-ordering",
         "shadow-price-continuity",
         "shadow-price-continuity-proof",
+        "shadow-price-rationality-remark",
         "phase-boundary-variety",
         "phase-boundary-variety-proof",
         "confinement-local-constancy",

@@ -12,8 +12,9 @@ export default remark({
     "borromean",
     "chirality",
   ],
-  uses: ["prop:h3-markov-wenzl-weights"],
+  uses: ["prop:h3-markov-wenzl-weights", "conj:fibre-polynomial-growth"],
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Owner card tap 22:10:21Z 2026-12-07, verbatim \"All fixes, rely on the N46 link\" on \"Apply the rank-two fixes now that Lean derives rank two from N46?\". The Ocneanu-parameter reading of the rank is a consistency check, not a derivation: z is selected at rank two, which is derived given named choice N46 (conj:fibre-polynomial-growth). Record: docs/audits/2026-12-07-qou-ihvf-rank-two-status.md §4, fix C5." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): `lem:feynman-eigenbasis-decomposition` puts the row cap ..., and `markovWeights_eq_jones_of_threeRow_eq_zero` then makes $z = q^3/(q^2+1)$ the unique faithful normalised Markov trace. ... entering as `trM_borromean` $\\to$ `F_Bor` $\\to$ `canonical_mass`." },
     {
       kind: "deprecated",

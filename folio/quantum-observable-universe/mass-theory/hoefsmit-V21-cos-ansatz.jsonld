@@ -12,22 +12,19 @@
   ],
   "label": "rem:hoefsmit-V21-cos-ansatz",
   "kind": "remark",
-  "title": "The cosine ansatz on $V_{(2,1)}$: $\\chi^{(2,1),\\mathrm{symm}}_q(\\beta) = \\mathrm{tr}\\,\\rho_{(2,1)}(\\beta)\\cdot\\cos((z-1)h/2)$",
+  "title": "The cosine-symmetrisation ansatz for the $V_{(2,1)}$ character",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-V21-cos-symmetrization",
-    "papers/quantum-observable-universe/blocks/prop-hecke-1d-irrep-closed-form-character"
+    "papers/quantum-observable-universe/blocks/def-borromean-quark"
   ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-hoefsmit-V21-cos-symmetrization",
   "cites": [
-    "references/wenzl1988",
     "references/codata2022"
   ],
   "tags": [
-    "hecke-algebra",
-    "hoefsmit-seminormal",
-    "V_(2,1)",
-    "markov-symmetrization",
-    "cos-resummation",
-    "ansatz"
+    "hoefsmit",
+    "eigenphase-ansatz",
+    "markov-trace"
   ],
   "text": "hoefsmit-V21-cos-ansatz.md",
   "provenance": "authored"

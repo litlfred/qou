@@ -33,7 +33,7 @@ theorem gibbs_mass_split_eq {q c E c₀ : ℝ} (hq1 : 1 < q) (hcq : 3 * c * q < 
     exact pos_of_mul_pos_right hp hqpos.le
   have hk : 0 < 1 - 3 * c * q := by linarith
   have hN : tauN q c x = q⁻¹ * (1 - 3 * c * q) * trace (rhoA q x) := by
-    rw [tauN_eq q c hq0 hq2]
+    rw [tauN_eq q c hq0.isUnit hq2.isUnit, Ring.inverse_eq_inv']
     field_simp
   rw [hN, tauP_eq, Real.log_mul (by positivity) ht.ne', Real.log_mul (by positivity) hk.ne',
     Real.log_mul hq0 ht.ne', Real.log_inv]

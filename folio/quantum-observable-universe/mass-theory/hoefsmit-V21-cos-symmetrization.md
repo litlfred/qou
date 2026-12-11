@@ -1,17 +1,17 @@
-The 1-d Hecke irreps use the universal closed form in [Universal closed form for 1-d Hecke irrep characters](#prop:hecke-1d-irrep-closed-form-character). The 2-d irrep $V_{(2,1)}$ of $H_3(q)$ requires the **Hoefsmit seminormal action**:
+*Let $R$ be a field and $q \in R$ with $q \neq 0$ and $q^2 + 1 \neq 0$. On the $2$-dimensional irreducible representation $V_{(2,1)}$ of $H_3(q)$ take Hoefsmit's seminormal matrices*
 
 $$
   \rho_{(2,1)}(\sigma_0) \;=\; \begin{pmatrix} q & 0 \\ 0 & -q^{-1} \end{pmatrix},
   \quad
-  \rho_{(2,1)}(\sigma_1) \;=\; \begin{pmatrix} d_1 & b \\ c & d_2 \end{pmatrix},
+  \rho_{(2,1)}(\sigma_1) \;=\; \begin{pmatrix} d_1 & b \\ b & d_2 \end{pmatrix},
+  \qquad
+  d_1 = \frac{q^3}{q^2 + 1}, \quad d_2 = -\frac{q^{-1}}{q^2 + 1}, \quad b^2 = d_1 d_2 + 1 .
 $$
 
-where the matrix entries derive from Hoefsmit's standard Young tableau formulas:
+*Then:*
 
-$$
-  d_1 = \frac{q^3}{q^2 + 1}, \qquad d_2 = -\frac{q^{-1}}{q^2 + 1}, \qquad b = c = \sqrt{d_1 \cdot d_2 + 1}.
-$$
+1. *both matrices satisfy the Hecke quadratic $M^2 = (q - q^{-1})\,M + I$;*
+2. *$\operatorname{tr}\rho_{(2,1)}(\sigma_1) = q - q^{-1}$ and $\det\rho_{(2,1)}(\sigma_1) = -1$;*
+3. *if moreover $2 \neq 0$ in $R$, then for $\zeta \in R^\times$ put $\cos_{\mathrm{alg}}(\zeta) = (\zeta + \zeta^{-1})/2$; the symmetrised character $t \cdot \cos_{\mathrm{alg}}(\zeta)$ is unchanged under $\zeta \mapsto \zeta^{-1}$, for every $t \in R$.*
 
-Both matrices satisfy the matrix-level Hecke quadratic $M^2 = (q - q^{-1}) \cdot M + I$. The trace equals $q - q^{-1}$ and the determinant equals $-1$. Cayley-Hamilton on $\mathbb{R}^{2 \times 2}$ verifies the off-diagonal identity.
-
-These are identities between explicit $2 \times 2$ matrices with entries in $\mathbb{Q}(q, b)$, $b^2 = d_1 d_2 + 1$; no physical input enters. The cosine-symmetrised character built on them is an ansatz, recorded in [the cosine ansatz on $V_{(2,1)}$](#rem:hoefsmit-V21-cos-ansatz).
+*The 1-d Hecke irreps use the closed form of [the 1-d irrep characters](#prop:hecke-1d-irrep-closed-form-character). The eigenphase ansatz built on item 3, and the decomposition of the Markov trace it suggests, are in [the cosine-symmetrisation ansatz](#rem:hoefsmit-V21-cos-ansatz).*

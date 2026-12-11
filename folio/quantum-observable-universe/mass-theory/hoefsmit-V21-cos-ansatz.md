@@ -1,4 +1,4 @@
-**Remark (the cosine ansatz on $V_{(2,1)}$).** This remark records an ansatz built on the [Hoefsmit matrices](#prop:hoefsmit-V21-cos-symmetrization). It is not a consequence of the Markov trace. The Markov trace weights $V_{(2,1)}$ by $y_{(2,1)}\,\chi^{(2,1)}_q(\beta)$, and $\chi^{(2,1)}_q(\beta)\cos\alpha$ is a trace times a scalar, not the trace of an operator on $V_{(2,1)}$.
+This remark records an ansatz built on [the Hoefsmit $V_{(2,1)}$ matrices](#prop:hoefsmit-V21-cos-symmetrization). It is conditional on [quarks as Borromean-linked unknots in the exceptional divisor](#def:borromean-quark) and is not proved.
 
 For a typed braid $\beta$ on $V_{(2,1)}$, the posited Markov-traced character symmetrizes over two conjugate eigenphases $\{e^{+i\alpha}, e^{-i\alpha}\}$ of the single-wrap transfer operator:
 

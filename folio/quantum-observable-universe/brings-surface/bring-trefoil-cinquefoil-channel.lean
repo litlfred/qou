@@ -1,6 +1,9 @@
+import Mathlib.Data.Fintype.Perm
 import Mathlib.Data.Complex.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.RingTheory.RootsOfUnity.Complex
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.GroupTheory.GroupAction.Quotient
 
 
 /-!
@@ -112,5 +115,70 @@ theorem quintic_gauss_sum_sq_eq_five :
     rw [h, h5, one_pow, one_mul]
   rw [e9, e16]
   linear_combination (4 * zeta5 ^ 3 + 8) * h5 + 4 * hsum
+
+theorem zeta5_add_pow_four : zeta5 + zeta5 ^ 4 = 2 * (Real.cos (2 * Real.pi / 5) : ℂ) := by
+  have hz : zeta5 = Complex.exp (((2 * Real.pi / 5 : ℝ) : ℂ) * Complex.I) := by
+    unfold zeta5; congr 1; push_cast; ring
+  have h4 : zeta5 ^ 4 = Complex.exp (-(((2 * Real.pi / 5 : ℝ) : ℂ) * Complex.I)) := by
+    have : zeta5 ^ 4 * Complex.exp (((2 * Real.pi / 5 : ℝ) : ℂ) * Complex.I) = 1 := by
+      rw [← hz, ← pow_succ, zeta5_pow_five]
+    rw [Complex.exp_neg]
+    exact eq_inv_of_mul_eq_one_left this
+  rw [h4, Complex.ofReal_cos, Complex.cos, hz, neg_mul]
+  ring
+
+theorem cos_two_pi_div_five : Real.cos (2 * Real.pi / 5) = (Real.sqrt 5 - 1) / 4 := by
+  have h : 2 * Real.pi / 5 = 2 * (Real.pi / 5) := by ring
+  rw [h, Real.cos_two_mul, Real.cos_pi_div_five]
+  have h5 : Real.sqrt 5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
+  nlinarith [h5]
+
+/-- **The sign: `g = +√5`.** `g = 1 + 2(ζ₅ + ζ₅⁴) = 1 + 4 cos(2π/5)` and
+`cos(2π/5) = (√5 − 1)/4`. -/
+theorem quintic_gauss_sum_eq_sqrt_five :
+    1 + zeta5 ^ 1 + zeta5 ^ 4 + zeta5 ^ 9 + zeta5 ^ 16 = (Real.sqrt 5 : ℂ) := by
+  have h5 := zeta5_pow_five
+  have e9 : zeta5 ^ 9 = zeta5 ^ 4 := by
+    have h : zeta5 ^ 9 = zeta5 ^ 5 * zeta5 ^ 4 := by ring
+    rw [h, h5, one_mul]
+  have e16 : zeta5 ^ 16 = zeta5 := by
+    have h : zeta5 ^ 16 = (zeta5 ^ 5) ^ 3 * zeta5 := by ring
+    rw [h, h5, one_pow, one_mul]
+  rw [e9, e16, pow_one]
+  have hs := zeta5_add_pow_four
+  rw [cos_two_pi_div_five] at hs
+  have : (1 : ℂ) + zeta5 + zeta5 ^ 4 + zeta5 ^ 4 + zeta5 = 1 + 2 * (zeta5 + zeta5 ^ 4) := by ring
+  rw [this, hs]; push_cast; ring
+
+/-- **A group of order `5` acts trivially on any three-point set**: an orbit has size dividing
+`5` and at most `3`, so size `1`; equivalently, the permutation it induces has order dividing
+both `5` and `|S₃| = 6`. -/
+theorem order_five_acts_trivially_on_three {G X : Type*} [Group G] [Fintype G] [MulAction G X]
+    [Fintype X] [DecidableEq X] (hG : Fintype.card G = 5) (hX : Fintype.card X = 3) (g : G) (x : X) :
+    g • x = x := by
+  -- The permutation `x ↦ g • x` satisfies `σ⁵ = 1` (since `g⁵ = 1`) and `σ⁶ = 1`
+  -- (since `|Perm X| = 3! = 6`), hence `σ = 1`.
+  have h5 : g ^ 5 = 1 := hG ▸ pow_card_eq_one
+  have hp : Fintype.card (Equiv.Perm X) = 6 := by rw [Fintype.card_perm, hX]; rfl
+  have h6 : (MulAction.toPermHom G X g) ^ 6 = 1 := hp ▸ pow_card_eq_one
+  have h5' : (MulAction.toPermHom G X g) ^ 5 = 1 := by rw [← map_pow, h5, map_one]
+  have h1 : MulAction.toPermHom G X g = 1 := by
+    rw [pow_succ, h5', one_mul] at h6; exact h6
+  have := congrArg (fun σ : Equiv.Perm X => σ x) h1
+  simpa using this
+
+/-- **`prop:bring-trefoil-cinquefoil-channel`, as stated.** (1) the genus chain of the two torus
+knots; (2) a group of order `5` fixes every point of a three-point set; (3) the quadratic Gauss
+sum of `ℤ₅` is `+√5`, so its square is `5`. -/
+theorem bring_trefoil_cinquefoil_channel_statement :
+    (torusKnotGenus 2 3 = 1 ∧ torusKnotGenus 2 5 = 2 ∧
+      torusKnotGenus 2 3 ≤ bringsGenus ∧ torusKnotGenus 2 5 ≤ bringsGenus ∧
+      torusKnotGenus 2 3 ≠ torusKnotGenus 2 5)
+    ∧ (∀ {G X : Type} [Group G] [Fintype G] [MulAction G X] [Fintype X] [DecidableEq X],
+        Fintype.card G = 5 → Fintype.card X = 3 → ∀ (g : G) (x : X), g • x = x)
+    ∧ (1 + zeta5 ^ 1 + zeta5 ^ 4 + zeta5 ^ 9 + zeta5 ^ 16 = (Real.sqrt 5 : ℂ))
+    ∧ (1 + zeta5 ^ 1 + zeta5 ^ 4 + zeta5 ^ 9 + zeta5 ^ 16) ^ 2 = 5 :=
+  ⟨bring_trefoil_cinquefoil_channel, fun hG hX g x => order_five_acts_trivially_on_three hG hX g x,
+    quintic_gauss_sum_eq_sqrt_five, quintic_gauss_sum_sq_eq_five⟩
 
 end QOU.BringChiralCinquefoil

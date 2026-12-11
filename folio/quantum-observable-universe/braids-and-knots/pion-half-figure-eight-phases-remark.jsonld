@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-pion-half-figure-eight-phases",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:pion-half-figure-eight-phases",
+  "kind": "remark",
+  "title": "Eigenvalue phases of $\\rho(\\beta_6) = \\rho(\\sigma_1\\sigma_2^{-1})$ for real $q$, and the meson word",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-pion-half-figure-eight"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-pion-half-figure-eight",
+  "tags": [
+    "figure-eight",
+    "eigenvalue-phase",
+    "meson"
+  ],
+  "text": "pion-half-figure-eight-phases-remark.md",
+  "provenance": "authored"
+}

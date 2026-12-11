@@ -1,4 +1,5 @@
 import HeckeTemperleyLieb.HoefsmitRep
+import HeckeTemperleyLieb.GenericParameter
 
 /-!
 # `QOU.SchurWeyl.SeminormalParam` — the axial-distance parameter of the seminormal block
@@ -67,106 +68,152 @@ open Hecke Matrix
 
 namespace Seminormal
 
-variable {K : Type*} [Field K] (q : K)
+open GenericParameter (rzpow rzpow_add rzpow_isUnit rzpow_mul_neg inverse_eq_of_mul_eq_one)
+
+/-! ### Over a commutative ring
+
+`q` is a unit and each pole `1 - q^{-2d}` that the formula divides by is a unit
+(`GenericParameter.GenericUnits`); inverses are `Ring.inverse`.  The field statements are the
+specialisation (section `Field` below). -/
+
+variable {K : Type*} [CommRing K] (q : K)
 
 /-- **The axial-distance parameter of the seminormal block.**  For an `s_i`-orbit whose
 axial distance is `d`, the `(0,0)` entry of the seminormal matrix of `σ_i` is
 
-  `a(d) = (q - q⁻¹) / (1 - q^{-2d})`.
+  `a(d) = (q - q⁻¹) / (1 - q^{-2d})`,
 
-At `d = 1` (entries in the same row) this is `q`; at `d = -1` (same column) it is `-q⁻¹`;
-at `d = -2` it is the `(0,0)` entry of the hand-built `(2,1)` matrix `S1`. -/
-noncomputable def seminormalParam (d : ℤ) : K := (q - q⁻¹) / (1 - q ^ (-2 * d))
+written over a commutative ring with `Ring.inverse` (over a field it is that quotient for
+every `q`: `seminormalParam_eq_div`).  At `d = 1` (entries in the same row) this is `q`;
+at `d = -1` (same column) it is `-q⁻¹`; at `d = -2` it is the `(0,0)` entry of the
+hand-built `(2,1)` matrix `S1`. -/
+noncomputable def seminormalParam (d : ℤ) : K :=
+  (q - Ring.inverse q) * Ring.inverse (1 - rzpow q (-2 * d))
+
+/-- **Same-row orbit**: axial distance `1` gives the eigenvalue `q`. -/
+theorem seminormalParam_one_of_isUnit (hq : IsUnit q) (h : IsUnit (1 - rzpow q (-2 * 1))) :
+    seminormalParam q 1 = q := by
+  have hi := Ring.mul_inverse_cancel q hq
+  have hu := Ring.mul_inverse_cancel _ h
+  have hx : rzpow q (-2 * 1) = Ring.inverse q ^ 2 := GenericParameter.rzpow_neg_natCast q 2
+  rw [hx] at hu
+  rw [seminormalParam, hx]
+  linear_combination q * hu + Ring.inverse q * Ring.inverse (1 - Ring.inverse q ^ 2) * hi
+
+/-- **Same-column orbit**: axial distance `-1` gives the eigenvalue `-q⁻¹`. -/
+theorem seminormalParam_neg_one_of_isUnit (hq : IsUnit q) (h : IsUnit (1 - rzpow q (-2 * -1))) :
+    seminormalParam q (-1) = -Ring.inverse q := by
+  have hi := Ring.mul_inverse_cancel q hq
+  have hu := Ring.mul_inverse_cancel _ h
+  have hx : rzpow q (-2 * -1) = q ^ 2 := GenericParameter.rzpow_natCast q 2
+  rw [hx] at hu
+  rw [seminormalParam, hx]
+  linear_combination (-Ring.inverse q) * hu - q * Ring.inverse (1 - q ^ 2) * hi
+
+/-- **The two diagonal entries of a size-`2` orbit are `a(d)` and `a(-d)`**, and they sum
+to `q - q⁻¹` — exactly the trace of `seminormalBlock`.  Only the pole at `d` is assumed a
+unit: the pole at `-d` is then one too (`1 - x⁻¹ = -x⁻¹(1 - x)`). -/
+theorem seminormalParam_add_neg_of_isUnit (d : ℤ) (hq : IsUnit q)
+    (h : IsUnit (1 - rzpow q (-2 * d))) :
+    seminormalParam q d + seminormalParam q (-d) = q - Ring.inverse q := by
+  have hu := Ring.mul_inverse_cancel _ h
+  have hxy : rzpow q (-2 * d) * rzpow q (-2 * -d) = 1 := by
+    rw [show (-2 : ℤ) * -d = -(-2 * d) by ring]; exact rzpow_mul_neg hq _
+  have hv : Ring.inverse (1 - rzpow q (-2 * -d))
+      = -(rzpow q (-2 * d) * Ring.inverse (1 - rzpow q (-2 * d))) :=
+    inverse_eq_of_mul_eq_one (by linear_combination hu + Ring.inverse (1 - rzpow q (-2 * d)) * hxy)
+  rw [seminormalParam, seminormalParam, hv]
+  linear_combination (q - Ring.inverse q) * hu
+
+/-- **At a scalar distance the block degenerates: `a(1)·a(-1) = -1`.** -/
+theorem seminormalParam_mul_neg_one_of_isUnit (hq : IsUnit q)
+    (h1 : IsUnit (1 - rzpow q (-2 * 1))) (h2 : IsUnit (1 - rzpow q (-2 * -1))) :
+    seminormalParam q 1 * seminormalParam q (-1) = -1 := by
+  rw [seminormalParam_one_of_isUnit q hq h1, seminormalParam_neg_one_of_isUnit q hq h2]
+  linear_combination -(Ring.mul_inverse_cancel q hq)
+
+/-- **The three parameters of a `⟨s_k, s_{k+1}⟩`-orbit satisfy one relation**
+
+  `a(p+r)·(a(p) + a(r) - (q - q⁻¹)) = a(p)·a(r)`,
+
+over a commutative ring, the three poles being units. -/
+theorem seminormalParam_rel_of_isUnit (p r : ℤ) (hq : IsUnit q)
+    (hp : IsUnit (1 - rzpow q (-2 * p))) (hr : IsUnit (1 - rzpow q (-2 * r)))
+    (hpr : IsUnit (1 - rzpow q (-2 * (p + r)))) :
+    seminormalParam q (p + r) * (seminormalParam q p + seminormalParam q r - (q - Ring.inverse q))
+      = seminormalParam q p * seminormalParam q r := by
+  have hsplit : rzpow q (-2 * (p + r)) = rzpow q (-2 * p) * rzpow q (-2 * r) := by
+    rw [← rzpow_add hq]; congr 1; ring
+  have hu := Ring.mul_inverse_cancel _ hp
+  have hv := Ring.mul_inverse_cancel _ hr
+  have hw := Ring.mul_inverse_cancel _ hpr
+  rw [hsplit] at hw
+  rw [seminormalParam, seminormalParam, seminormalParam, hsplit]
+  set x := rzpow q (-2 * p)
+  set y := rzpow q (-2 * r)
+  set u := Ring.inverse (1 - x)
+  set v := Ring.inverse (1 - y)
+  set w := Ring.inverse (1 - x * y)
+  set c := q - Ring.inverse q
+  -- `w (u + v - 1) = u v`: multiply through by `(1-x)(1-y)(1-xy)`.
+  have key : w * (u + v - 1) = u * v := by
+    linear_combination (-(v * w * y)) * hu + (-(w * (u - 1))) * hv + (u * v) * hw
+  linear_combination c ^ 2 * key
+
+section Field
+
+variable {K : Type*} [Field K] (q : K)
+
+/-- Over a field `seminormalParam` is the quotient `(q - q⁻¹) / (1 - q^{-2d})`, for every
+`q` (no hypothesis). -/
+theorem seminormalParam_eq_div (d : ℤ) :
+    seminormalParam q d = (q - q⁻¹) / (1 - q ^ (-2 * d)) := by
+  rw [seminormalParam, GenericParameter.rzpow_eq_zpow, Ring.inverse_eq_inv, Ring.inverse_eq_inv,
+    div_eq_mul_inv]
+
+private theorem isUnit_pole {q : K} (h : q ^ 2 ≠ 1) (e : ℤ) (he : e = 2 ∨ e = -2) :
+    IsUnit (1 - rzpow q e) := by
+  rw [GenericParameter.rzpow_eq_zpow, isUnit_iff_ne_zero, sub_ne_zero]
+  rcases he with rfl | rfl
+  · rw [zpow_ofNat]; exact Ne.symm h
+  · rw [zpow_neg, zpow_ofNat]; intro h'; exact h (by rw [← inv_inv (q ^ 2), ← h', inv_one])
+
+private theorem isUnit_pole' {q : K} {e : ℤ} (h : q ^ e ≠ 1) : IsUnit (1 - rzpow q e) := by
+  rw [GenericParameter.rzpow_eq_zpow, isUnit_iff_ne_zero, sub_ne_zero]; exact Ne.symm h
 
 /-- **Same-row orbit**: axial distance `1` gives the eigenvalue `q`. -/
 theorem seminormalParam_one (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
-    seminormalParam q 1 = q := by
-  have hne : q ^ 2 - 1 ≠ 0 := sub_ne_zero.mpr hq2
-  have hz : q ^ (-2 * (1 : ℤ)) = (q ^ 2)⁻¹ := by
-    norm_num [zpow_neg, ← zpow_natCast]
-  have h1 : (1 : K) - q ^ (-2 * (1 : ℤ)) = (q ^ 2 - 1) / q ^ 2 := by
-    rw [hz]; field_simp
-  rw [seminormalParam, h1]
-  field_simp
+    seminormalParam q 1 = q :=
+  seminormalParam_one_of_isUnit q (isUnit_iff_ne_zero.mpr hq) (isUnit_pole hq2 _ (by norm_num))
 
 /-- **Same-column orbit**: axial distance `-1` gives the eigenvalue `-q⁻¹`. -/
 theorem seminormalParam_neg_one (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
     seminormalParam q (-1) = -q⁻¹ := by
-  have hne : (1 : K) - q ^ 2 ≠ 0 := sub_ne_zero.mpr (Ne.symm hq2)
-  have h1 : (1 : K) - q ^ (-2 * (-1 : ℤ)) = 1 - q ^ 2 := by
-    norm_num [← zpow_natCast]
-  rw [seminormalParam, h1]
-  field_simp
-  ring
+  rw [seminormalParam_neg_one_of_isUnit q (isUnit_iff_ne_zero.mpr hq)
+    (isUnit_pole hq2 _ (by norm_num)), Ring.inverse_eq_inv]
 
-/-- Algebraic core of `seminormalParam_add_neg`: `c/(1-x) + c/(1-x⁻¹) = c`, since
-`1 - x⁻¹ = -(1-x)/x` turns the second summand into `-cx/(1-x)`. -/
-private theorem add_inv_aux {c x : K} (hx0 : x ≠ 0) (hx1 : x ≠ 1) :
-    c / (1 - x) + c / (1 - x⁻¹) = c := by
-  have h1 : (1 : K) - x ≠ 0 := sub_ne_zero.mpr (Ne.symm hx1)
-  have h2 : (1 : K) - x⁻¹ ≠ 0 := by
-    rw [sub_ne_zero]
-    intro hcon
-    exact hx1 (by rw [← inv_inv x, ← hcon, inv_one])
-  rw [div_add_div _ _ h1 h2, div_eq_iff (mul_ne_zero h1 h2)]
-  field_simp
-  ring
-
-/-- **The two diagonal entries of a size-`2` orbit are `a(d)` and `a(-d)`**, and they sum
-to `q - q⁻¹` — exactly the trace of `seminormalBlock`.  So a size-`2` orbit is the block
-`seminormalBlock q (a d)`, whose lower-right entry `(q - q⁻¹) - a d` is `a (-d)`: the same
-formula read from the partner tableau, whose axial distance is `-d`. -/
+/-- **`a(d) + a(-d) = q - q⁻¹`** (field form). -/
 theorem seminormalParam_add_neg (d : ℤ) (hq : q ≠ 0) (h : q ^ (-2 * d) ≠ 1) :
     seminormalParam q d + seminormalParam q (-d) = q - q⁻¹ := by
-  have hx0 : q ^ (-2 * d) ≠ 0 := zpow_ne_zero _ hq
-  have hpow : q ^ (-2 * -d) = (q ^ (-2 * d))⁻¹ := by
-    rw [show (-2 : ℤ) * -d = -(-2 * d) by ring, zpow_neg]
-  rw [seminormalParam, seminormalParam, hpow]
-  exact add_inv_aux hx0 h
+  rw [seminormalParam_add_neg_of_isUnit q d (isUnit_iff_ne_zero.mpr hq) (isUnit_pole' h),
+    Ring.inverse_eq_inv]
 
-/-- **At a scalar distance the block degenerates: `a(1)·a(-1) = -1`.**
-
-The two size-`1` eigenvalues `q` and `-q⁻¹` multiply to `-1`, so `1 + a(d)a(-d)` — the
-off-diagonal factor of `seminormalBlock`, and the `d < 0` branch of
-`SeminormalRep.offDiag` — **vanishes** exactly at `d = ±1`.
-
-This is what makes the smaller orbits consistent.  A size-`1` orbit is a `1 × 1` block
-sitting inside the same uniform entry rule as every other; the rule would supply an
-off-diagonal entry `1 + a(d)a(-d)` for it, and the whole construction only coheres because
-that entry is zero.  Equivalently: `seminormalBlock` at `a = q` has determinant `-1` and
-trace `q - q⁻¹`, and is already diagonal. -/
+/-- **`a(1)·a(-1) = -1`** (field form). -/
 theorem seminormalParam_mul_neg_one (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
-    seminormalParam q 1 * seminormalParam q (-1) = -1 := by
-  rw [seminormalParam_one q hq hq2, seminormalParam_neg_one q hq hq2]
-  field_simp
+    seminormalParam q 1 * seminormalParam q (-1) = -1 :=
+  seminormalParam_mul_neg_one_of_isUnit q (isUnit_iff_ne_zero.mpr hq)
+    (isUnit_pole hq2 _ (by norm_num)) (isUnit_pole hq2 _ (by norm_num))
 
-/-- **The three parameters of a `⟨s_k, s_{k+1}⟩`-orbit satisfy one relation.**
-
-At distances `p`, `r` and their sum — the only distances that occur across such an orbit
-(`TableauCells.axialDist_succ_swapTableau`, `axialDist_swapTableau_word_left`) — the three
-values are not independent:
-
-  `a(p+r)·(a(p) + a(r) - (q - q⁻¹)) = a(p)·a(r)`
-
-This is `Orbit6.seminormalParam_mul_rel` stated directly on `seminormalParam` rather than on
-the multiplicative coordinates `x = q^{-2p}`, `y = q^{-2r}`, so it can be used where the
-distances are read off tableaux rather than chosen.  It is the sole algebraic input the
-braid relation needs beyond `seminormalParam_add_neg`. -/
+/-- **The three-parameter relation** (field form). -/
 theorem seminormalParam_rel (p r : ℤ) (hq : q ≠ 0) (hp : q ^ (-2 * p) ≠ 1)
     (hr : q ^ (-2 * r) ≠ 1) (hpr : q ^ (-2 * (p + r)) ≠ 1) :
     seminormalParam q (p + r) * (seminormalParam q p + seminormalParam q r - (q - q⁻¹))
       = seminormalParam q p * seminormalParam q r := by
-  have hsplit : q ^ (-2 * (p + r)) = q ^ (-2 * p) * q ^ (-2 * r) := by
-    rw [← zpow_add₀ hq]
-    congr 1
-    ring
-  have h1 : (1 : K) - q ^ (-2 * p) ≠ 0 := sub_ne_zero.mpr (Ne.symm hp)
-  have h2 : (1 : K) - q ^ (-2 * r) ≠ 0 := sub_ne_zero.mpr (Ne.symm hr)
-  have h3 : (1 : K) - q ^ (-2 * p) * q ^ (-2 * r) ≠ 0 := by
-    rw [← hsplit]; exact sub_ne_zero.mpr (Ne.symm hpr)
-  rw [seminormalParam, seminormalParam, seminormalParam, hsplit]
-  field_simp
-  ring
+  rw [← Ring.inverse_eq_inv]
+  exact seminormalParam_rel_of_isUnit q p r (isUnit_iff_ne_zero.mpr hq) (isUnit_pole' hp)
+    (isUnit_pole' hr) (isUnit_pole' hpr)
+
+end Field
 
 end Seminormal
 
