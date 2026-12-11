@@ -10,6 +10,7 @@ export default remark({
     "def:quantum-universe",
     "def:categorical-connection",
     "def:aether-parameter",
+    "prop:dirac-square-varying-parameter",
   ],
   tags: ["dirac", "coaction", "connection", "first-order-calculus", "heuristic"],
   authorNotes: [
