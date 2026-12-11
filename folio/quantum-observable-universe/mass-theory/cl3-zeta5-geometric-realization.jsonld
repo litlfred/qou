@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-cl3-zeta5-geometric-realization",
+  "@id": "papers/quantum-observable-universe/blocks/rem-cl3-zeta5-geometric-realization",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "conj:cl3-zeta5-geometric-realization",
-  "kind": "conjecture",
+  "label": "rem:cl3-zeta5-geometric-realization",
+  "kind": "remark",
   "title": "Geometric realisation of $\\mathrm{Cl}_3(2\\pi/5)$ as a Bring-natural depth-3 invariant",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-transcendental-accounting"
@@ -35,7 +35,6 @@
     "graded-mikusinski",
     "open-problem"
   ],
-  "leanRef": "qou:BraidKnotOctonion.Cl3Zeta5GeometricRealization",
   "text": "cl3-zeta5-geometric-realization.md",
   "provenance": "authored"
 }

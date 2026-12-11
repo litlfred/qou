@@ -22,6 +22,11 @@ export default proposition({
   },
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Restated (owner card 2026-12-11, \"Apply all\"): the degeneracy section no longer says the optimal value is identically zero. It says the optimal value is >= 0 (row 1 of G is the objective), with equality iff some feasible point has t.x = 0; the equality case is exhibited at n = 3 by the exact witness. The 2026-08-24 caveat's 'identically 0 for every n' is superseded by this.",
+    },
+    {
       kind: "caveat",
       date: "2026-11-29",
       body: "The Lean declaration operator_selection_lp derives optimality of $x^*$ by weak duality from assumed feasibility of $x^*$ and an assumed zero duality gap; the existence of a minimiser and of the dual certificate for the Hecke program are not formalised.",

@@ -1,4 +1,4 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
 /**
  * The canonical atomic word, once its averaged letters are resolved to a
@@ -13,22 +13,17 @@ import { proposition } from "../../schema/builders";
  * theorem are classical and cited; the chain form itself is verified exactly
  * for A ≤ 12 by `the_canonical_closure_is_a_chain_of_torus_links_probe.py`.
  */
-export default proposition({
-  label: "prop:canonical-closure-torus-chain",
+export default conjecture({
+  label: "conj:canonical-closure-torus-chain",
+  renamedFrom: ["conj:canonical-closure-torus-chain"],
   title:
     "The canonical closure is a chain of $(2,\\mathrm{odd})$-torus knots: bridge number $2A+1$ and total curvature $2\\pi(2A+1)$",
-  lean: {
-    ref: "qou:QOU.Mass.TorusKnotPages.curvature_floor",
-    sorryFree: true,
-    validation: "not_checked",
-  },
   uses: [
     "def:atomic-braid",
     "def:canonical-braid-interface-composition",
     "prop:closed-braid-connected-sum",
     "prop:milnor-total-curvature-bridge",
   ],
-  proofs: ["prf:canonical-closure-torus-chain"],
   cites: ["milnor1950", "birman1974"],
   tags: [
     "mass-theory",
@@ -37,10 +32,11 @@ export default proposition({
     "bridge-number",
     "total-curvature",
     "fary-milnor",
-    "lean-formalised",
+    "open-conjecture",
     "draft",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Kind changed proposition -> conjecture (owner card 2026-12-11, \"Apply all\"). The former lean.ref `curvature_floor` (in `lean/BraidKnotOctonion/TorusKnotPages.lean`) is `omega` on the hypotheses $\\mu = A+1$, $\\#\\text{knotted} = A$, $\\mu + \\#\\text{knotted} \\le b$: it assumes every topological input and proves only the arithmetic, so the ref is cleared. The argument is kept as rem:canonical-closure-torus-chain-sketch. Bean qou-72du tracks a proof (chain form for all A, component identification, and the cited topology)." },
     {
       kind: "note",
       date: "2026-11-24",

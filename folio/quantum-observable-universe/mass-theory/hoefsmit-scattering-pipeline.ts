@@ -7,7 +7,7 @@ export default conjecture({
   lean: { ref: "qou:QOU.BraidKnot.hoefsmit_pipeline_conditional",
     validation: "not_checked",
   },
-  uses: ["conj:geom-yekutieli-alignment"],
+  uses: ["conj:geom-yekutieli-alignment", "prop:hoefsmit-seminormal-form", "conj:hyperbolic-volume-transcendence"],
   cites: ["hoefsmit1974", "wenzl1988"],
   tags: [
     "hoefsmit",

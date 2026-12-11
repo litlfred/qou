@@ -5,20 +5,21 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prf-knot-indexed-convolution-grid",
+  "@id": "papers/quantum-observable-universe/blocks/rem-knot-indexed-convolution-grid-argument",
   "@type": [
-    "folio-assistant-sci:Proof",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prf:knot-indexed-convolution-grid",
-  "kind": "proof",
-  "title": "Proof that the Markov trace, the Hoefsmit pairing and the interface coupling sit at depth 0",
+  "label": "rem:knot-indexed-convolution-grid-argument",
+  "kind": "remark",
+  "title": "Why the Markov trace, the Hoefsmit pairing and the interface coupling should sit at depth 0",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-knot-indexed-convolution-grid",
+    "papers/quantum-observable-universe/blocks/conj-knot-indexed-convolution-grid",
     "papers/quantum-observable-universe/blocks/def-hq-bi-filtration",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
   ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-knot-indexed-convolution-grid",
   "cites": [
     "references/jones1987",
     "references/hoefsmit1974",

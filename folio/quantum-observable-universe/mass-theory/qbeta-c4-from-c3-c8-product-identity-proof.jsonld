@@ -5,19 +5,20 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prf-qbeta-c4-from-c3-c8-product-identity",
+  "@id": "papers/quantum-observable-universe/blocks/rem-qbeta-c4-from-c3-c8-conditional-derivation",
   "@type": [
-    "folio-assistant-sci:Proof",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prf:qbeta-c4-from-c3-c8-product-identity",
-  "kind": "proof",
-  "title": "Proof of the product identity $c_3 \\cdot c_4 = c_8$",
+  "label": "rem:qbeta-c4-from-c3-c8-conditional-derivation",
+  "kind": "remark",
+  "title": "The product identity $c_3 \\cdot c_4 = c_8$ follows from the closed forms",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-qbeta-c4-from-c3-c8-product-identity",
+    "papers/quantum-observable-universe/blocks/conj-qbeta-c4-from-c3-c8-product-identity",
     "papers/quantum-observable-universe/blocks/prop-qbeta-c8-c10-silver-rationals",
     "papers/quantum-observable-universe/blocks/conj-qbeta-c-k-closed-forms"
   ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-qbeta-c4-from-c3-c8-product-identity",
   "text": "qbeta-c4-from-c3-c8-product-identity-proof.md",
   "provenance": "authored"
 }

@@ -143,3 +143,31 @@ theorem knot_operator_selection_iii (q : ℝ) :
     rw [Matrix.mulVec_smul, gramMatrixD_mulVec_radical, smul_zero]
 
 end QOU.Archimedean.KnotOperatorSelection
+
+namespace QOU.Archimedean.KnotOperatorSelection
+
+open scoped BigOperators
+
+/-- **Part (i) of `prop:knot-operator-selection`: isotypic decomposition.**
+    In any ring `A`, let `e_λ` (`λ ∈ s`) be central idempotents summing to `1`
+    (for semisimple `H_r(q)`, the Wedderburn central idempotents). Then every
+    `Φ ∈ A` is the sum of its isotypic pieces `Φ_λ = e_λ Φ e_λ`, with no
+    weight, and any additive functional `tr` (the Markov trace in particular)
+    is the sum of its values on the pieces. That these values are
+    `d_λ(q) · tr_λ(Φ_λ)` is the Markov-weight statement of
+    `prop:rj-canonical-inner-product`, used and not reproved here. -/
+-- Ref: [leitner2026] quantum-observable-universe/predicted-spectra/knot-operator-selection.md
+theorem knot_operator_selection_i {A M ι : Type*} [Ring A] [AddCommMonoid M]
+    (s : Finset ι) (e : ι → A) (hcentral : ∀ i, ∀ x : A, e i * x = x * e i)
+    (hidem : ∀ i, e i * e i = e i) (hsum : ∑ i ∈ s, e i = 1)
+    (tr : A →+ M) (Φ : A) :
+    Φ = ∑ i ∈ s, e i * Φ * e i ∧ tr Φ = ∑ i ∈ s, tr (e i * Φ * e i) := by
+  have hpiece : ∀ i, e i * Φ * e i = Φ * e i := by
+    intro i; rw [hcentral i Φ, mul_assoc, hidem]
+  have hdec : Φ = ∑ i ∈ s, e i * Φ * e i := by
+    simp_rw [hpiece, ← Finset.mul_sum, hsum, mul_one]
+  refine ⟨hdec, ?_⟩
+  conv_lhs => rw [hdec]
+  exact map_sum tr _ _
+
+end QOU.Archimedean.KnotOperatorSelection

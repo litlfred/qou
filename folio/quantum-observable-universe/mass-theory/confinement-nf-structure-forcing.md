@@ -9,5 +9,3 @@ $$
   \qquad
   |\Delta| \;\leq\; \mathrm{duality\_gap}(\beta).
 $$
-
-Empirical benchmarking on a 6-compound test set consistently returned an exact zero duality gap. The maximizer rigidly falls into the active set every time. The deviation bounded structurally to small expected length scales in all instances. The test outputs conform strictly to the continuous strong-duality theorem predictions.

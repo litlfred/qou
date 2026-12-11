@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:plancherel-term-7-formulation",
+export default definition({
+  label: "def:plancherel-term-7-formulation",
+  renamedFrom: ["prop:plancherel-term-7-formulation"],
   title:
     "Universal residue at curvature-rank $k \\geq 4$ (Molien-weighted log functional)",
   lean: {
@@ -12,6 +13,11 @@ export default proposition({
     "prop:spectral-sequence-collapse",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Kind changed proposition -> definition (owner card 2026-12-11, \"Apply all\"): the block defines Phi_k and the residue m^{>=4}; it asserts no property, and the Lean plancherel_term_7 is a definition. The former proof block, which checks well-definedness, is now the remark rem:plancherel-term-7-well-defined.",
+    },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration plancherel_term_7 is a definition of the sum of curvature-rank log functionals over $k \\ge 4$; no property of the residue functional stated in the proposition is formalised." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): **One caution on citing the identity.** `molienSum_eq_qFactorial` is $" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): it remains valid within a single $n$, by `QOU.BraidKnot.WLambdaNormalizationInvariance.ratio_invariant`." },

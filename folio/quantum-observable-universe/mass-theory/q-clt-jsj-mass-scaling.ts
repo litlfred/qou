@@ -6,9 +6,9 @@ import { remark } from "../../schema/builders";
 // so absent from the rendered paper, ever since.
 //
 // The .md's own front-matter titled it "Remark: …", and its subject is exactly
-// `conj:jsj-decomposition-linearity` ("JSJ additivity of nucleon braids") — the
+// `prop:jsj-decomposition-linearity` ("JSJ additivity of nucleon braids") — the
 // leading mass term being linear in (Z, N) because hyperbolic volume is
-// additive under torus gluing. A `remark` may interpret a conjecture freely
+// additive under torus gluing. A `remark` may interpret a proposition freely
 // (AGENTS.md §3b); it makes no logical claim of its own.
 //
 // The YAML front-matter and H1 the .md carried were stripped: 0 of 400 sampled
@@ -18,7 +18,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:q-clt-jsj-mass-scaling",
   title: "q-CLT / JSJ volume scaling for heavy isotopes",
-  interprets: "conj:jsj-decomposition-linearity",
+  interprets: "prop:jsj-decomposition-linearity",
   tags: [
     "q-clt",
     "jsj",
@@ -26,7 +26,7 @@ export default remark({
     "heavy-isotopes",
     "binding",
   ],
-  uses: ["conj:jsj-decomposition-linearity"],
+  uses: ["prop:jsj-decomposition-linearity"],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): 1. **`m_symbolic`**: the exact\n\n2. **`m_qCLT_approx`**: the JSJ-additive\n\nstep is an unproved Lean stub)\n\n See the computational witness `m-qclt-approx.witness.json`." },
   ],

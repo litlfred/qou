@@ -13,9 +13,15 @@ export default proposition({
   uses: [
     "def:categorical-transfer-matrix",
     "def:bundle-isotopy-equivalence",
+    "conj:vertex-is-exceptional-divisor",
   ],
   proofs: ["prf:transfer-matrix-level-independence"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Part 2 made conditional (owner card 2026-12-11, \"Apply all\"): path independence on S_p now assumes conj:vertex-is-exceptional-divisor, which its proof uses to record a braiding operation as a braid word; that conjecture is added to uses. Parts 1 and 3 are unconditional. The Lean (transfer_matrix_level_independence_of_derived) still covers only part 1; parts 2 and 3 and the conditional-class encoding of part 2 are not formalised.",
+    },
     { kind: "status", date: "2026-12-01", body: "Statement clause \"Conditional on crystal-graph-realization\" dropped (owner card 2026-12-01, \"fix remainign\"): the proof does not use it. Wording change only." },
     { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:crystal-graph-realization` from uses: the proof of parts 1 to 3 uses the constituent-composite lemma, Markov's theorem and the Markov trace product, and never the crystal-graph realisation; the conditional banner in the prose is now stronger than the proof needs." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration transfer_matrix_level_independence_of_derived proves that configurations with equal constituent polynomials have equal composite, given that the composite is the product of the constituents (a field of DerivedComposite); the derivation of the composite Markov trace from the constituent insertion points is not formalised." },

@@ -1,11 +1,7 @@
-**Proposition (conditional on
-[Algebraic independence of QOU hyperbolic volumes](#conj:hyperbolic-volume-transcendence)
-and
-the baryon period-ratio remark).**
-*The piecewise geometric invariant
+*Assume [algebraic independence of QOU hyperbolic volumes](#conj:hyperbolic-volume-transcendence). The piecewise geometric invariant
 $\mathrm{Geom}(K)$
 ([topological mass formula](#conj:topological-mass-formula))
-is the evaluation of the Yekutieli :refterm[rigid dualizing complex]{#rigid-dualizing-complex}
+is conjectured to be the evaluation of the Yekutieli :refterm[rigid dualizing complex]{#rigid-dualizing-complex}
 $\omega_A^\bullet$ on the algebraic stratification of the braid
 $\beta$ with closure $K = \widehat\beta$ (the $\tau$-image of this evaluation is the geometric reading on
 $S^3 \setminus K$, classified by Thurston's geometrization at the
@@ -28,8 +24,7 @@ $$
 pairing induced by the rigid dualizing complex, and
 $\hbar_q = 1 - 1/q$ is the :refterm[quantum Planck constant]{#quantum-planck-constant}.*
 
-*Proof.*
-The argument has three parts.
+**Heuristic argument.** The following three parts explain why the identification is expected. They are not a proof: Part 1 assumes that the pairing exists on the knot complement, and Part 2 postulates the closed form for the evaluation rather than deriving it.
 
 **Part 1: the rigid dualizing complex mediates duality.**
 The Frobenius--Hopf algebra $A$ at the :refterm[aether parameter]{#aether-parameter} $q$
@@ -107,29 +102,19 @@ $$
   reflecting the empty cohomology of the trivial element of
   $H_n(R, q)$ against $\omega_A^\bullet$.
 
-**Part 3: the Frobenius self-pairing is unitary (algebraic).**
-For any braid $\beta$ and its mirror $\beta^*$ (obtained by
-reversing each $\sigma_i \mapsto \sigma_i^{-1}$), the Frobenius
-pairing satisfies
+**Part 3: behaviour under mirror image.**
+For a braid $\beta$ and its mirror $\beta^*$ (each $\sigma_i \mapsto \sigma_i^{-1}$), the algebraic quantum volume is unchanged, $\mathrm{Vol}_q(\beta^*) = \mathrm{Vol}_q(\beta)$, while the Chern--Simons invariant changes sign, $\mathrm{CS}_q(\beta^*) = -\mathrm{CS}_q(\beta)$. In the closed form of Part 2 the two regimes therefore behave differently. In the algebraic-hyperbolic regime $\mathrm{Geom}(\beta^*) = \mathrm{Geom}(\beta)$, a mirror-symmetric value. In the algebraic-torus regime, where the Chern--Simons term carries the value and $\mathrm{CS}_q(\beta) \ne 0$,
 
 $$
-  \langle \beta, \beta^* \rangle_{\mathrm{Frob}}
-  = \mathrm{Geom}(\beta) \cdot \mathrm{Geom}(\beta^*)^{-1}
-  = 1,
+  \mathrm{Geom}(\beta) \cdot \mathrm{Geom}(\beta^*)^{-1} = -1,
 $$
 
-since $\mathrm{Vol}_q(\beta^*) = \mathrm{Vol}_q(\beta)$ in
-$\mathbb{Z}[q^{\pm 1/2}]$ (algebraic quantum volume is invariant
-under mirror image, by inspection of the Markov-trace product
-formula) and $\mathrm{CS}_q(\beta^*) = -\mathrm{CS}_q(\beta)$
-(the Chern-Simons phase changes sign on mirror — direct
-consequence of the $q \mapsto q^{-1}$ involution on the relevant
-braid representation).
+so a torus knot and its mirror have opposite geometric invariants.
 
-For **amphicheiral** knots ($K = K^*$, e.g. the figure-eight
-$4_1$), the self-pairing is manifestly real.  This explains why
+For **amphicheiral** hyperbolic knots ($K = K^*$, e.g. the figure-eight
+$4_1$), the value is mirror-symmetric, and
 the figure-eight BW modification factors
-are both real algebraic expressions in $q$:
+being real algebraic expressions in $q$ is consistent with this:
 $1 - h^2 = 4 - [3]_q$ and $h[2]_q = q^2 - q^{-2}$.
 
 **Connection to transcendence.**
@@ -137,11 +122,10 @@ If the obstruction classes satisfy $\kappa_n \neq 0$
 at every Kummer level $n \nmid \chi(A)$ of the :refterm[brane]{#brane} tower, as the
 [motivic perpetual obstruction conjecture, Euler form](#conj:motivic-perpetual-obstruction-euler)
 predicts from the :refterm[aether]{#aether}'s :refterm[motivic Galois character]{#motivic-galois-character} at every
-finite place $p \nmid \chi(A)$, they ensure that the evaluation $\mathrm{Geom}(K)$ for
+finite place $p \nmid \chi(A)$, they would ensure that the evaluation $\mathrm{Geom}(K)$ for
 distinct hyperbolic knots produces algebraically independent
 values. A polynomial relation among the
 $\mathrm{Vol}(K_i)/\hbar_q^2$ would force the tower to collapse
 at finite height, contradicting place-by-place non-vanishing of
 the motivic Galois character
 ([hyperbolic volume transcendence](#conj:hyperbolic-volume-transcendence)).
-$\square$

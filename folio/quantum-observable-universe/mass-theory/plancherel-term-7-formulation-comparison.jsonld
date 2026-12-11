@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Comparison of the curvature-rank residue with measurement",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-plancherel-term-7-formulation"
+    "papers/quantum-observable-universe/blocks/def-plancherel-term-7-formulation"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-plancherel-term-7-formulation",
+  "interprets": "papers/quantum-observable-universe/blocks/def-plancherel-term-7-formulation",
   "text": "plancherel-term-7-formulation-comparison.md",
   "provenance": "authored"
 }

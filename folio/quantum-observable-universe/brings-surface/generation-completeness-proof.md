@@ -1,5 +1,5 @@
 Let $K$ be a knot with $g(K) \leq 4$. Every knot has a finite
-unknotting number $u(K)$: some diagram of $K$ becomes a diagram of the
+unknotting number $u(K)$ \cite{lickorish1997}: some diagram of $K$ becomes a diagram of the
 unknot $0_1 = T_{1,0}$ after $u(K)$ crossing changes. A crossing change
 is an involution on diagrams, so performing the same $u(K)$ crossing
 changes on that diagram of $T_{1,0}$ returns the diagram of $K$. Since

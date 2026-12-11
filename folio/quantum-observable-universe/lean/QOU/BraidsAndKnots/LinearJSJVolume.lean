@@ -1,7 +1,7 @@
 import QOU.MassTheory.TriangulationBlochClass
 
 /-!
-# `conj:jsj-decomposition-linearity` — the atom-knot volume law on actual braid words
+# `prop:jsj-decomposition-linearity` — the atom-knot volume law on actual braid words
 
 Re-encoded 2026-12-11 (owner ruling "Re-encode 3 Lean files"). The previous file took an
 opaque `Vol`, an opaque `AtomicKnot Z N` and a class `AtomicJSJDecomposition` whose fields

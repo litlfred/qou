@@ -7,7 +7,7 @@ export default proof({
   uses: [
     "prop:photon-ir-zero-mode-bring",
     "def:brings-surface",
-    "conj:archimedean-functor-uniqueness",
+    "prop:archimedean-functor-uniqueness",
   ],
   lean: {
     ref: "qou:QOU.Archimedean.PhotonIRZeroMode.photonZeroModeShiftP_eq",

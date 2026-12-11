@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:transfer-matrix-identities",
   lean: { ref: "qou:QOU.Confinement.transfer_matrix_identities_ring", validation: "not_checked" },
-  title: "Transfer matrix identities: $T_{pp}T_{nn} = I$ and $T_{pn}^2 = [2]_q^2/4 \\cdot I$",
+  title: "Transfer matrix identities: $T_{pp}T_{nn} = I$ and $(2T_{pn})^2 = [2]_q^2 \\cdot I$",
   uses: [
     "prop:beta-decay-transfer-matrix",
     "def:typed-crossing-operator",
@@ -16,6 +16,11 @@ export default proposition({
     "binding",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Restated (owner card 2026-12-11, \"Apply all\"): (ii) is now the cleared form (2T_pn)^2 = [2]_q^2 I over any commutative ring with q a unit, matching twoT_pnR_sq; T_pn^2 = [2]_q^2/4 I is stated only when 2 is a unit (Z[1/2][q^{+-1}]), matching T_pnR_sq.",
+    },
     {
       kind: "caveat",
       date: "2026-12-11",

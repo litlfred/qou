@@ -4,10 +4,10 @@ import Mathlib.GroupTheory.Abelianization.Defs
 import Mathlib.Tactic
 
 /-!
-# `conj:poincare-lefschetz-borromean` — Poincaré–Lefschetz on the Borromean complement
+# `prop:poincare-lefschetz-borromean` — Poincaré–Lefschetz on the Borromean complement
 
 Sibling for content block
-[`conj:poincare-lefschetz-borromean`](poincare-lefschetz-borromean.md).
+[`prop:poincare-lefschetz-borromean`](poincare-lefschetz-borromean.md).
 
 ## What is computed here, on the actual link
 

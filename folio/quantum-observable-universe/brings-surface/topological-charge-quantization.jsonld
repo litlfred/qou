@@ -26,8 +26,6 @@
     "quantization",
     "algebraic-residue"
   ],
-  "leanRef": "qou:QOU.AlgebraicSubstrate.topological_charge_quantization",
   "text": "topological-charge-quantization.md",
-  "leanSource": "topological-charge-quantization.lean",
   "provenance": "authored"
 }

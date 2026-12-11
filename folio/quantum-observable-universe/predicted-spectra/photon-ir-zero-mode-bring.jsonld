@@ -17,7 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-em-coupling-bring-zero-mode",
     "papers/quantum-observable-universe/blocks/prop-force-carrier-bring-uniqueness",
     "papers/quantum-observable-universe/blocks/prop-jet-sw-tau-decomposition",
-    "papers/quantum-observable-universe/blocks/prop-alpha-em-habiro-bar-involution"
+    "papers/quantum-observable-universe/blocks/prop-alpha-em-habiro-bar-involution",
+    "papers/quantum-observable-universe/blocks/prop-archimedean-functor-uniqueness",
+    "papers/quantum-observable-universe/blocks/conj-dilogarithm-archimedean-limit"
   ],
   "tags": [
     "alpha-em",

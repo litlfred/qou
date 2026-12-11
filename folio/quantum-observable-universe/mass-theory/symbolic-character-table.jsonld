@@ -12,12 +12,17 @@
   ],
   "label": "prop:symbolic-character-table",
   "kind": "proposition",
-  "title": "Symbolic character table $\\chi_\\lambda(\\sigma)$ for all partitions $H_2$--$H_7$",
+  "title": "Single-generator character $\\chi_\\lambda(\\sigma_1) = c_\\lambda h$ of the self-conjugate shapes up to $H_7$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-symbolic-character-table"
+  ],
+  "cites": [
+    "references/hoefsmit1974",
+    "references/sagan2001",
+    "references/geckpfeiffer2000"
   ],
   "tags": [
     "character",

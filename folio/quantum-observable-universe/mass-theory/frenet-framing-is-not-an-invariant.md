@@ -1,4 +1,4 @@
-*The [chain result](#prop:canonical-closure-torus-chain) fixed the curvature
+*The [chain result](#conj:canonical-closure-torus-chain) fixed the curvature
 half of Călugăreanu for the canonical closure: Milnor's infimum of total
 curvature over the isotopy class is $2\pi(2A+1)$. The refrain of the same
 thread was that the binding gap needs the* other *half -- a fractional framing

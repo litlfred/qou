@@ -12,7 +12,7 @@
   ],
   "label": "prf:symbolic-character-table",
   "kind": "proof",
-  "title": "Proof of the symbolic single-generator and pair character table",
+  "title": "Proof of the single-generator characters of the self-conjugate shapes",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-symbolic-character-table"
   ],

@@ -5,21 +5,15 @@ export default lemma({
   lean: { ref: "qou:QOU.TopologicalMass.CatDescended.cat_descended_trace_eq_of_descent",
     validation: "not_checked",
   },
-  title: "Descended term equals the base-level mass",
+  title: "Trace of the descended term is the base-level trace",
   tags: ["descent", "categorical-trace", "ascent-embedding", "mass"],
-  uses: ["lem:topological-mass-cat-eigenspace"],
+  uses: ["lem:topological-mass-cat-eigenspace", "def:descent-involution"],
   proofs: ["prf:topological-mass-cat-descended"],
   authorNotes: [
     {
-      kind: "note",
-      date: "2026-08-08",
-      body:
-        "**§7c base-ring note (archimedean specialisation).** " +
-        "The Lean module `lean/QOU/TopologicalMass/cat_descended_is_base_mass.lean` " +
-        "carries `baseMass` and `baseTrace` as physical quantities. " +
-        "The `ℝ` is therefore forced by the statement itself rather than " +
-        "chosen, so the block sits on the archimedean side of the §7c wall " +
-        "by construction.",
+      kind: "status",
+      date: "2026-12-11",
+      body: "Restated to what the proof proves (owner card 2026-12-11, \"Apply all\"): the descent identification $\\mathfrak{d}_{n+1}(\\alpha) = \\alpha_0$ is now a hypothesis, and the conclusion is the trace identity, matching `cat_descended_trace_eq_of_descent` (generic commutative ring, finite free modules). The former conclusion $\\lVert \\mathrm{tr}(\\hat{\\tau}_n(\\alpha)) \\rVert = \\mathfrak{m}(\\varrho_0)$ is not well formed, since the mass carries no trace and no norm; deriving the descent identification and relating the trace to the mass is bean qou-y6b1.",
     },
   ],
 

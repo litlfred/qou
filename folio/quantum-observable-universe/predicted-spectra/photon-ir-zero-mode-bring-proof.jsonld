@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-photon-ir-zero-mode-bring",
     "papers/quantum-observable-universe/blocks/def-brings-surface",
-    "papers/quantum-observable-universe/blocks/conj-archimedean-functor-uniqueness"
+    "papers/quantum-observable-universe/blocks/prop-archimedean-functor-uniqueness"
   ],
   "leanRef": "qou:QOU.Archimedean.PhotonIRZeroMode.photonZeroModeShiftP_eq",
   "text": "photon-ir-zero-mode-bring-proof.md",

@@ -236,13 +236,13 @@ theorem interface_knot_markov_z_negative
     lives at the archimedean realisation) is `z - h/2`.  Together with the
     positive (`z`) and negative (`z - h`) identities above, this shows all
     THREE interface factors are forced by **one** Markov move
-    `τ_M(α·σ) = z·τ_M(α)` plus the skein — no fit (cf. `prop:averaging-resonance-rule`).
+    `τ_M(α·σ) = z·τ_M(α)` plus the skein — no fit (cf. `conj:averaging-resonance-rule`).
 
     Stated division-free over a generic `CommRing R` (the 1/2 is deferred to
     the archimedean step, per AGENTS.md §7c base-ring convention). -/
 -- Ref: [jones1987] Hecke algebra representations of braid groups
 -- Ref: [leitner2026] prop:interface-knot-markov-z §"Averaged (bar-invariant) interface"
--- Ref: prop:averaging-resonance-rule.md
+-- Ref: conj:averaging-resonance-rule.md
 theorem interface_knot_markov_z_bar_symmetric
     {R : Type*} [CommRing R] [inst : MarkovHeckeSkeinAlgebra R]
     (alpha sigma : R)

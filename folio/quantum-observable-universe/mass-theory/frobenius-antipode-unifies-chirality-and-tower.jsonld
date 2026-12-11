@@ -5,31 +5,29 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-frobenius-antipode-unifies-chirality-and-tower",
+  "@id": "papers/quantum-observable-universe/blocks/lem-frobenius-antipode-unifies-chirality-and-tower",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Lemma",
     "doco:Section"
   ],
-  "label": "conj:frobenius-antipode-unifies-chirality-and-tower",
-  "kind": "conjecture",
-  "title": "Frobenius antipode $S\\colon \\sigma \\leftrightarrow \\sigma^{-1}$ unifies chirality (Term 5) and neutron-tower closure",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/prop-chirality-dual-space-derivation",
-    "papers/quantum-observable-universe/blocks/def-six-term-mass-expression"
+  "label": "lem:frobenius-antipode-unifies-chirality-and-tower",
+  "kind": "lemma",
+  "title": "The inverse-generator antipode on $H_n(R, q)$ is bar-semilinear, never $R$-linear",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-frobenius-antipode-unifies-chirality-and-tower"
   ],
   "cites": [
+    "references/kazhdan-lusztig1979",
     "references/kassel1995"
   ],
   "tags": [
     "frobenius",
     "antipode",
-    "chirality",
-    "neutron-tower",
-    "alpha-blend",
-    "catalan",
-    "unification"
+    "hecke-algebra",
+    "bar-involution",
+    "kazhdan-lusztig"
   ],
-  "leanRef": "qou:TwistedFrobeniusHopf.frobenius_antipode_unifies",
+  "leanRef": "qou:QOU.BraidKnot.hecke_inv_antipode_lemma",
   "text": "frobenius-antipode-unifies-chirality-and-tower.md",
   "provenance": "authored"
 }

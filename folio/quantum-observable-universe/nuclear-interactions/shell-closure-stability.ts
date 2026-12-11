@@ -23,6 +23,11 @@ export default proposition({
     "multi-operator-binding",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Made conditional (owner card 2026-12-11, \"Apply all\"): claims 1 and 3 now assume the shadow-price inequality u0*(before) <= u0*(after), the field dual_lift_shadow_le of the Lean class ShellClosureMonotone; block domination is stated as a sufficient condition for it, which is argued in the proof but not formalised.",
+    },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration shell_closure_terminality proves the stability inequalities from the hypotheses ShellClosureMonotone and NobleGasMultiOperator, which encode them; the monotonicity of the Frobenius stability index along the dressing chain is not formalised." },
     {
       kind: "note",

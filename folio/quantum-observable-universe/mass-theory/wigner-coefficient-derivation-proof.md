@@ -1,4 +1,4 @@
-**Proof sketch.** The isospin Casimir $T^2$ is central in $H_5(R, q)$, so by Schur's lemma it acts by a scalar $c_\lambda$ on each irreducible $V_\lambda$, and
+This remark gives the argument behind the [Wigner coefficient conjecture](#conj:wigner-coefficient-derivation) and names the step it lacks. The isospin Casimir $T^2$ is central in $H_5(R, q)$, so by Schur's lemma it acts by a scalar $c_\lambda$ on each irreducible $V_\lambda$, and
 $$
   \mathrm{tr}_M(T^2) = \sum_{\lambda \vdash 5} w_\lambda\, c_\lambda .
 $$

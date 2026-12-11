@@ -15,7 +15,8 @@
   "title": "Transfer matrix level independence",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-transfer-matrix",
-    "papers/quantum-observable-universe/blocks/def-bundle-isotopy-equivalence"
+    "papers/quantum-observable-universe/blocks/def-bundle-isotopy-equivalence",
+    "papers/quantum-observable-universe/blocks/conj-vertex-is-exceptional-divisor"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-transfer-matrix-level-independence"

@@ -26,26 +26,25 @@ $$
 
 ## Degeneracy of this program
 
-Two properties of the program as stated, both proved and neither previously
-recorded. They are stated here because downstream blocks have read the program
+Two properties of the program as stated. They are stated here because downstream blocks have read the program
 as a *selection principle*, which it is not.
 
-**The optimal value is identically zero.** The NF basis begins with the empty
+**The optimal value is non-negative, and zero exactly when the identity constraint can be made tight.** The NF basis begins with the empty
 word, so $b_1 = \mathbf{1}$ and hence
 
 $$G_{1j} \;=\; \mathrm{tr}_M(\mathbf{1}\cdot b_j) \;=\; t_j .$$
 
 The first row of the Gram matrix is the objective vector, so the Frobenius
-positivity constraint at $i = 1$ reads $\sum_j t_j x_j \geq 0$ — the objective
-itself, bounded below by zero. The program therefore minimises $t\cdot x$
-subject to $t\cdot x \geq 0$, and its optimal value is $0$ whenever it is
-feasible. This requires only that the basis contain the identity, so it holds
-for every $n$, every $q$, and every trace convention. By strong duality
+positivity constraint at $i = 1$ reads $\sum_j t_j x_j \geq 0$: the objective
+itself, bounded below by zero. So the optimal value of a feasible program is $\geq 0$, and it
+equals $0$ if and only if some feasible point has $t \cdot x = 0$, that is, if and only if the
+positivity constraint at the identity is tight somewhere on the feasible set. This uses only that the basis contains the identity, so it holds
+for every $n$, every $q$, and every trace convention. At $n = 3$ the equality case occurs: exact computation over $\mathbb{Q}(q)$ exhibits feasible vertices with $t \cdot x = 0$. When the optimal value is $0$ and no box constraint is active, strong duality gives
 $n_{\mathrm{target}}\cdot y_0^* = 0$ with $n_{\mathrm{target}} > 0$, so
 $y_0^* = 0$: the net constraint carries no shadow price, and
-$n_{\mathrm{target}}$ cannot influence the objective.
+$n_{\mathrm{target}}$ does not influence the optimal value.
 
-**The set of minimisers is not a point.** It is
+**In the equality case the set of minimisers is not a point.** It is then
 $\{x : \sum_i x_i = n_{\mathrm{target}},\; (Gx)_1 = 0,\; (Gx)_i \geq 0\ (i \geq 2)\}$,
 a positive-dimensional face. At $n = 3$ it carries at least six vertices, all at
 objective $0$, occurring in mirror pairs under $\sigma_0 \leftrightarrow \sigma_1$.
@@ -93,7 +92,7 @@ $$
 The inequality form $y_0 + \sum_i G_{ij} y_i \le t_j$ is the dual of the
 program with $x \ge 0$, not of this one. Because $G_{1j} = t_j$ for
 $b_1 = 1$, the point $y_0 = 0$, $y = e_1$, $w = 0$ is dual-feasible with
-value $0$, which matches the primal optimum above.
+value $0$; it is optimal exactly in the equality case above.
 
 ## Strong duality
 

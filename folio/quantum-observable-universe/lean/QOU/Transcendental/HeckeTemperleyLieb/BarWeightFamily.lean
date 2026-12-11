@@ -5,7 +5,7 @@ The p-n interface is built as a convex combination of the two like-species
 crossings, `f_pn = w·b_pp + (1-w)·b_nn`, and the corpus takes `w = 1/2 + δ/4`
 (`bring_color_weighted`). The stated justification for the `1/2` is bar
 invariance: `σ_avg = (σ + σ⁻¹)/2` is the bar-symmetric projection
-(`prop:averaging-resonance-rule`). `QOU/Hecke/SymmetrySignAmGm.lean` then shows
+(`conj:averaging-resonance-rule`). `QOU/Hecke/SymmetrySignAmGm.lean` then shows
 that choice is what makes the symmetry energy come out with the wrong sign.
 
 **This file shows bar invariance does not force `1/2`.** Under `q ↦ 1/q` the

@@ -34,6 +34,11 @@ export default proposition({
   ],
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Made conditional (owner card 2026-12-11, \"Apply all\"): the channel decomposition of the Markov trace, which the Lean nucleon_ordering_factorization_of_wedderburn takes as hdecomp, is now a hypothesis of the statement; it holds at generic q by Wedderburn-Artin, which is not formalised.",
+    },
+    {
       kind: "caveat",
       date: "2026-11-29",
       body: "The Lean declaration nucleon_ordering_factorization defines the three-channel decomposition as a proposition, and the file derives ordering independence of the trace from it; the decomposition itself and the $2 \\times 2$ transfer-matrix structure of items (ii) to (iv) are not formalised.",

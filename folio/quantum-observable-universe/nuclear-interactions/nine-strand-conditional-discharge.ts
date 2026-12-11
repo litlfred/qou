@@ -44,6 +44,11 @@ export default proposition({
   ],
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Restated (owner card 2026-12-11, \"Apply all\"): item 5 now defines V_lo and V_hi (borromeanLeibnizLo3/Hi3, the three-pair rational bounds on 8G); item 7 states the unconditional reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul and makes the value 2 Lambda L(q) - Delta E_Coul conditional on the energy-balance postulate C9-H (NineStrandEnergyBalance), as the Lean assumes.",
+    },
+    {
       kind: "caveat",
       date: "2026-12-03",
       body:

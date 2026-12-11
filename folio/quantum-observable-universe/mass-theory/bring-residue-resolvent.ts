@@ -1,14 +1,16 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:bring-residue-resolvent",
+export default conjecture({
+  label: "conj:bring-residue-resolvent",
+  renamedFrom: ["prop:bring-residue-resolvent"],
   title: "Bring residue to canonical resolvent form $1/(1 - h_q \\cdot q^{\\alpha_{\\mathrm{shift}}})$",
   cites: ["suslin1991", "thurston1978"],
   uses: [],
   defines: [],
-  tags: ["normalization", "no-fitting", "uniqueness", "bring", "residue"],
+  tags: ["normalization", "no-fitting", "uniqueness", "bring", "residue", "open-conjecture"],
   lean: { ref: "qou:QOU.BraidKnot.bring_residue_equation" },
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Kind changed proposition -> conjecture (owner card 2026-12-11, \"Apply all\"): no proof is given. The Lean `bring_residue_equation` proves only the resolvent algebra $(1 - h_q q^n) F_n(q) = 1$ given $1 - h_q q^n \\neq 0$; it does not identify the Bring residue with $F_n$. Bean qou-e7uk tracks the algebraic identification of the residue." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The scaffolded open math, the Lean structure, the class-instance\nclosure, and the downstream consequence" },
     {
       kind: "note",

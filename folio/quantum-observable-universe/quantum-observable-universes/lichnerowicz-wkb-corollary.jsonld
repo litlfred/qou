@@ -14,11 +14,11 @@
   "kind": "remark",
   "title": "Conditional reduction of the $\\Phi_q$-WKB conjecture by the Lichnerowicz identity",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-lichnerowicz",
+    "papers/quantum-observable-universe/blocks/rem-categorical-lichnerowicz",
     "papers/quantum-observable-universe/blocks/conj-categorical-lichnerowicz",
     "papers/quantum-observable-universe/blocks/def-categorical-instanton"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-categorical-lichnerowicz",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-categorical-lichnerowicz",
   "tags": [
     "lichnerowicz",
     "q-laplacian",

@@ -1,8 +1,8 @@
 *(From [Frobenius S-classification](#prop:frobenius-s-classification) applied in the [commutative QOU](#def:commutative-qou) limit.)*
-*In the commutative specialisation $q \to 1$, the chirality term
-$h_{\mathrm{A}}^2 \Phi_3$ in the Wedderburn mass formula
-([Wedderburn mass formula](#thm:wedderburn-mass-formula)) vanishes
-identically:*
+*Suppose the chirality functional $\Phi_3$ of the Wedderburn mass
+formula ([Wedderburn mass formula](#thm:wedderburn-mass-formula)) has a
+finite limit as $q \to 1$. Then in the commutative specialisation
+$q \to 1$ the chirality term $h_{\mathrm{A}}^2 \Phi_3$ vanishes:*
 
 $$
   \lim_{q \to 1} h_{\mathrm{A}}^2 \cdot \Phi_3 = 0.

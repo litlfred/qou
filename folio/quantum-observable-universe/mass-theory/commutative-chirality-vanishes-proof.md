@@ -1,14 +1,16 @@
-**Proof sketch.** What is missing, mathematically, is a proof that $\Phi_3$ has a finite limit as $q \to 1$, i.e. that every alternating character value $\chi^{\mathrm{alt}}_i$ entering $\Phi_3$ stays bounded away from $0$ near $q = 1$; the argument below states this in a parenthesis. Given that limit, the rest is complete.
+**Proof.** The statement assumes that $\Phi_3$ has a finite limit $L$ as $q \to 1$. That assumption is the whole analytic content: it says every alternating character value $\chi^{\mathrm{alt}}_i$ entering $\Phi_3$ stays away from $0$ near $q = 1$, which is not proved here. Given it, the vanishing is forced by the prefactor alone.
 
 By [Frobenius S-classification](#prop:frobenius-s-classification),
 $h_{\mathrm{A}} = q - q^{-1}$ has $S$-eigenvalue $-1$, so
 $h_{\mathrm{A}}^2$ has eigenvalue $+1$. As $q \to 1$, $h_{\mathrm{A}} \to 0$ continuously,
 hence $h_{\mathrm{A}}^2 \to 0$. The chirality functional
 $\Phi_3 = \sum_i \log\lvert\chi^{\mathrm{sym}}_i / \chi^{\mathrm{alt}}_i\rvert$
-remains finite (each per-factor ratio approaches $\pm 1$ classically;
-the sum of logs approaches $0$ for any chain whose primitive factors
-include at least one ud crossing, and it approaches a finite limit
-otherwise). The product $h_{\mathrm{A}}^2 \Phi_3 \to 0 \cdot \Phi_3 = 0$.
+tends to $L$ by hypothesis. A product of two functions with finite
+limits tends to the product of the limits, so
+$h_{\mathrm{A}}^2 \Phi_3 \to 0 \cdot L = 0$. Without the hypothesis the
+argument does not apply: if some $\chi^{\mathrm{alt}}_i \to 0$, then
+$\Phi_3$ diverges, and the limit of the product depends on how fast
+$\chi^{\mathrm{alt}}_i$ vanishes.
 
 For the quantum 3-integer:
 $\lim_{q \to 1}[3]_q = \lim_{q \to 1}(q^2 + 1 + q^{-2}) = 3$.

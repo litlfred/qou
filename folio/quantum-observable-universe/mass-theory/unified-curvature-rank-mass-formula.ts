@@ -17,5 +17,5 @@ export default conjecture({
     ref: "qou:QOU.WedderburnMass.unified_curvature_rank_mass",
     validation: "not_checked",
   },
-  uses: ["prop:plancherel-term-7-formulation"],
+  uses: ["def:plancherel-term-7-formulation"],
 });

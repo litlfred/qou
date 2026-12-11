@@ -21,7 +21,7 @@ relation: $T_{pp}$ encodes $\sigma$ (crossing coefficient
 $d = 0$) and $T_{nn}$ encodes $\sigma^{-1}$ (coefficient
 $d = -h$), so $T_{pp} \cdot T_{nn} = \sigma \cdot \sigma^{-1} = \mathbf{1}$.
 
-**(ii)** The matrix $T_{pn}$ has the half-integer entries $\pm h/2$, so the computation is cleanest on the integral matrix $2T_{pn}$, which lies in $\mathrm{M}_2(\mathbb{Z}[q^{\pm 1}])$:
+**(ii)** The matrix $T_{pn}$ has the half-integer entries $\pm h/2$, so the computation is cleanest on the integral matrix $2T_{pn}$, which has entries in the ring whether or not $2$ is invertible:
 
 $$
   \begin{pmatrix} h & 2 \\ 2 & -h \end{pmatrix}^2
@@ -37,7 +37,7 @@ $$
   h^2 + 4 = q^2 - 2qq^{-1} + q^{-2} + 4 = q^2 + 2 + q^{-2} = (q + q^{-1})^2 = [2]_q^2 ,
 $$
 
-using $qq^{-1} = 1$ twice. So $(2T_{pn})^2 = [2]_q^2\, I$ holds over $\mathbb{Z}[q^{\pm 1}]$ with no division. Dividing by $4$, which requires $2$ to be invertible (that is, working over $\mathbb{Z}[\tfrac12][q^{\pm 1}]$, where $T_{pn}$ itself lives), gives
+using $qq^{-1} = 1$ twice. So $(2T_{pn})^2 = [2]_q^2\, I$ holds over any commutative ring in which $q$ is a unit, with no division. When $2$ is also a unit, $T_{pn} = \tfrac12 (2T_{pn})$ has entries in the ring and $(2T_{pn})^2 = 4\,T_{pn}^2$; dividing by $4$ gives
 
 $$
   T_{pn}^2 = \frac{[2]_q^2}{4}\, I . \qquad\square

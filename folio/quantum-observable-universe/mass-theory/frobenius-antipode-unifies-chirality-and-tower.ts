@@ -1,32 +1,24 @@
-import { conjecture } from "../../schema/builders";
+import { lemma } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:frobenius-antipode-unifies-chirality-and-tower",
+export default lemma({
+  label: "lem:frobenius-antipode-unifies-chirality-and-tower",
+  renamedFrom: ["conj:frobenius-antipode-unifies-chirality-and-tower"],
   title:
-    "Frobenius antipode $S\\colon \\sigma \\leftrightarrow \\sigma^{-1}$ unifies chirality (Term 5) and neutron-tower closure",
+    "The inverse-generator antipode on $H_n(R, q)$ is bar-semilinear, never $R$-linear",
   lean: {
-    ref: "qou:TwistedFrobeniusHopf.frobenius_antipode_unifies",
+    ref: "qou:QOU.BraidKnot.hecke_inv_antipode_lemma",
     validation: "not_checked",
   },
-  uses: [
-    "prop:chirality-dual-space-derivation",
-    "def:six-term-mass-expression",
-  ],
-  cites: ["kassel1995"],
+  proofs: ["prf:frobenius-antipode-unifies-chirality-and-tower"],
+  cites: ["kazhdan-lusztig1979", "kassel1995"],
   tags: [
     "frobenius",
     "antipode",
-    "chirality",
-    "neutron-tower",
-    "alpha-blend",
-    "catalan",
-    "unification",
+    "hecke-algebra",
+    "bar-involution",
+    "kazhdan-lusztig",
   ],
   authorNotes: [
-    {
-      kind: "status",
-      date: "2026-11-20",
-      body: "**Demoted to `conjecture` (owner, 2026-11-20, bean `qou-6qbv`; W8, full cascade).** `terms-2-6-higher-operations` and `spectral-sequence-h3-explicit` (formerly `prop:`) state open research claims (the Term 2/6 Wedderburn/residue identifications; the explicit $d_1, d_2$ on $H_3$) whose Lean siblings carried them on context-class fields any instance could satisfy. Both were demoted, and by the conjectural-propagation rule (AGENTS.md §3b) so was every provable block whose `uses[]` cone reaches them. The owner chose the full cascade over dropping citational edges. Label prefix changed to `conj:`. Nothing in the mathematics or the Lean of this block changed.",
-    },
+    { kind: "status", date: "2026-12-11", body: "Split (owner card 2026-12-11, \"Apply all\"): the proved obstruction is this lemma; the unification reading (chirality factor and neutron-tower closure through one operator S) is rem:frobenius-antipode-unifies-chirality-and-tower-reading." },
   ],
 });

@@ -19,16 +19,7 @@ import { conjecture } from "../../schema/builders";
  *     (b) shift_NF(β) = α_shift(I) + Δ(β₁, β₂; A) with
  *         |Δ| bounded by the LP duality gap.
  *
- * Empirical evidence — witness.
- *   Across 6 test compounds at n ∈ {3, 4} the witness records:
- *     - confinement holds (|A|/n! ∈ {2/6, 4/24});
- *     - maximizer-in-active 6/6;
- *     - LP duality gap = 0 in all cases (strong-duality verified);
- *     - Δ_observed bounded by the heuristic compound-length scale.
- *
- * Status.
- *   conjecture (no Lean proof attempted; the witness compares
- *   predicted vs observed NF support across a small bench).
+ * Status. conjecture; benchmark in rem:confinement-nf-structure-forcing-benchmark.
  *
  * @see prop:operator-selection-lp — provides the LP/SDP framework
  * @see prop:alpha-shift-torus-knot — establishes α_shift(I) for torus interfaces
@@ -39,24 +30,11 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   authorNotes: [
     { kind: "note", date: "2026-12-07", body: "Tracking: bean qou-cj05 holds the open work on this conjecture (result-completeness case (b), issue #13032)." },
-    {
-      kind: "note",
-      date: "2026-08-08",
-      body:
-        "**§7c base-ring note.** The Lean class " +
-        "`ConfinementNfStructureForcing` carries `shiftNF`, `alphaShift`, " +
-        "`delta` and `dualityGap`, all `ℝ`. The conjecture's second half is a " +
-        "**duality-bounded** claim — the structural NF shift decomposes as " +
-        "`shift_NF(β) = α_shift(I) + Δ(β₁,β₂;A)` with the deviation bounded " +
-        "by the LP/SDP duality gap — so the content is an inequality between " +
-        "magnitudes, which has no generic-`CommRing` form. `dualityGap` is " +
-        "moreover a solver-reported numerical quantity. `ℝ` is load-bearing.",
-    },
+    { kind: "status", date: "2026-12-11", body: "Owner card 2026-12-11 (\"Apply all\"): the benchmark paragraph moved out of the statement into rem:confinement-nf-structure-forcing-benchmark. The Lean carrier `ConfinementNfStructureForcing` (a class of free real fields with the conjecture as its axioms, no instance) and its only consumer `WedderburnCatalanConfinementBridge` were retired to fsh-guts. Bean qou-cj05 tracks defining NF shift, active set and duality gap on real compound braids." },
   ],
   label: "conj:confinement-nf-structure-forcing",
   title:
     "Confinement → NF-structure forcing: $\\mathrm{shift}_{\\mathrm{NF}}(\\beta_1 \\star I \\star \\beta_2) = \\alpha_{\\mathrm{shift}}(I) + \\Delta$ with $|\\Delta|$ bounded by the LP duality gap",
-  lean: { ref: "qou:QOU.BraidsAndKnots.ConfinementNfStructureForcing", validation: "stub" },
   uses: ["prop:alpha-shift-torus-knot"],
   computation: {
     engine: "scipy",
@@ -68,7 +46,6 @@ export default conjecture({
     status: "verified",
     requires: ["scipy", "sympy", "numpy", "mpmath"],
   },
-  // No Lean stub: this is a conjecture (AGENTS.md §3b).
   tags: [
     "tier:S",
     "conjecture",

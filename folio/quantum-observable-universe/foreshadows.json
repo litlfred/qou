@@ -30,7 +30,7 @@
         "conj:proton-borromean-assembly"
       ]
     },
-    "conj:archimedean-functor-uniqueness": {
+    "prop:archimedean-functor-uniqueness": {
       "derived": [],
       "declared": [
         "conj:dilogarithm-archimedean-limit"

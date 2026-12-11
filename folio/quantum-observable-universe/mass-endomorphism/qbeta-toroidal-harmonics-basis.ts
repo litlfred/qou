@@ -1,4 +1,4 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
 /**
  * Rewritten 2026-08-21 (bean qou-6y28). The original manifest imported
@@ -23,9 +23,13 @@ import { proposition } from "../../schema/builders";
  * it to the paper now would introduce an unscoped C-frame claim. The
  * wiring decision belongs after that re-derivation, or after review.
  */
-export default proposition({
-  label: "prop:qbeta-toroidal-harmonics-basis",
+export default conjecture({
+  label: "conj:qbeta-toroidal-harmonics-basis",
+  renamedFrom: ["prop:qbeta-toroidal-harmonics-basis"],
   title: "Toroidal harmonics global basis",
+  authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Kind changed proposition -> conjecture (owner card 2026-12-11, \"Apply all\"): none of the three steps is proved. Bean qou-0ctx." },
+  ],
   tags: ["qbeta", "toroidal-harmonics", "habiro", "continuum-limit"],
   uses: [
     "rem:q-beta-categorical-precision-ladder",

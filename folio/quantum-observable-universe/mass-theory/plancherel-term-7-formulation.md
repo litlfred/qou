@@ -1,4 +1,4 @@
-*Define the curvature-rank-$k$ residue functional using the Molien (fake-degree) weight*
+*The curvature-rank-$k$ residue functional is defined using the Molien (fake-degree) weight*
 
 $$
   w_\lambda(q) \;=\; \frac{f^\lambda \, q^{-\kappa_\lambda} \, \dim_q V_\lambda}{[n]_q!},
@@ -15,7 +15,7 @@ $$
   w_\lambda(q) \cdot \log\Bigl|\!\int_{A_\lambda}\! \rho(\beta_\mathcal{K}) \cdot \mathcal{T}\Bigr|.
 $$
 
-*The universal residue extracts the high-tower contribution as:*
+*The* universal residue *is the high-tower contribution*
 
 $$
   \mathfrak{m}^{\geq 4}_{q,\mathcal{K}}(\mathcal{T})

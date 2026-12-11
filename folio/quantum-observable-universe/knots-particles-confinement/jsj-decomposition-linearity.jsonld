@@ -5,17 +5,20 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-jsj-decomposition-linearity",
+  "@id": "papers/quantum-observable-universe/blocks/prop-jsj-decomposition-linearity",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:jsj-decomposition-linearity",
-  "kind": "conjecture",
+  "label": "prop:jsj-decomposition-linearity",
+  "kind": "proposition",
   "title": "JSJ additivity of nucleon braids",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-atom-knot",
     "papers/quantum-observable-universe/blocks/prop-thurston-volume-additivity"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-jsj-decomposition-linearity"
   ],
   "cites": [
     "references/thurston1978",
@@ -28,7 +31,7 @@
     "hyperbolic-volume",
     "atomic-knot",
     "volume-additivity",
-    "open-conjecture"
+    "conditional"
   ],
   "leanRef": "qou:QOU.BraidsKnots.JSJ_volume_additivity",
   "text": "jsj-decomposition-linearity.md",

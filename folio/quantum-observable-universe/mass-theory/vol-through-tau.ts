@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:vol-through-tau",
   title:
-    "$\\mathrm{Vol}(K)$ factors strictly through the fibre functor $\\tau$",
+    "$\\mathrm{Vol}(K)$ factors through the fibre functor $\\tau$",
   tags: ["fibre-functor", "knot-volume", "archimedean", "factorization"],
   foreshadows: ["conj:kashaev-volume-conjecture"],
   uses: [
@@ -17,6 +17,11 @@ export default proposition({
     validation: "not_checked",
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Restated (owner card 2026-12-11, \"Apply all\"): the computation rule (tau_arch of Vol_q(beta) is the Kashaev limit), which the Lean takes as hcomp, is now a hypothesis in the statement; the clause 'there is no other archimedean route' moved to a remark in the body and is marked as unproved interpretation.",
+    },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): **Proposition (conditional on [`conj:kashaev-volume-conjecture`](#conj:kashaev-volume-conjecture)).**\n\n([`conj:kashaev-volume-conjecture`](#conj:kashaev-volume-conjecture), Lean class `VolumeConjecture`, field `kvc_holds`)\n\n — this composition is the Lean-derived step (`vol_through_tau_of_volumeConjecture`), with the Kashaev identification consumed as the class hypothesis rather than asserted." },
     {
       kind: "refined-framing",

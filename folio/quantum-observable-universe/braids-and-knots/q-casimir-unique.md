@@ -1,3 +1,1 @@
-The $q$-Casimir element $C_q$ is the unique central element of $\mathcal{U}_q(\mathfrak{su}(2))$ of the form $FE + \phi(K, K^{-1})$ whose eigenvalue on the spin-$j$ irrep is $[j]_q [j+1]_q$. Any two such central elements differ by a scalar multiple of the identity.
-
-This uniqueness result regarding the Joseph--Letzter centre is standard.
+Let $q$ be generic (not a root of unity). The $q$-Casimir element $C_q$ is the unique central element of $\mathcal{U}_q(\mathfrak{su}(2))$ of the form $FE + \phi(K, K^{-1})$, with $\phi$ a Laurent polynomial, whose eigenvalue on the spin-$j$ irrep is $[j]_q [j+1]_q$ for every $j$: any central element of this form with these eigenvalues equals $C_q$.

@@ -1,12 +1,18 @@
 import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:symbolic-character-table",
-  title: "Symbolic character table $\\chi_\\lambda(\\sigma)$ for all partitions $H_2$--$H_7$",
+  title: "Single-generator character $\\chi_\\lambda(\\sigma_1) = c_\\lambda h$ of the self-conjugate shapes up to $H_7$",
+  cites: ["hoefsmit1974", "sagan2001", "geckpfeiffer2000"],
   lean: { ref: "qou:QOU.BraidKnot.symbolic_character_table", validation: "not_checked" },
   uses: ["prop:wedderburn-trace-identity"],
   proofs: ["prf:symbolic-character-table"],
   tags: ["character", "seminormal", "symbolic", "partition", "self-conjugate"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Narrowed (owner card 2026-12-11, \"Apply all\"): the statement is now chi_lambda(sigma_1) = c_lambda h for the four self-conjugate shapes, which is what symbolic_character_table proves. The rational form for every lambda of n <= 7 and the [3,1,1] pair/triple characters moved to a computation remark in the block body (probe-computed; class-constancy cited to geckpfeiffer2000).",
+    },
     {
       kind: "caveat",
       date: "2026-12-11",

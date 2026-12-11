@@ -6,8 +6,10 @@ import Mathlib.CategoryTheory.Monoidal.Category
 /-!
 # QOU.Torsion.vacuum_state — Existence and uniqueness of the vacuum state
 
-Given a QOU (𝒞, A, ω), the Frobenius trace on the direct limit algebra
-𝒜_∞ = lim End_𝒞(Aₙ) is the unique G_q-invariant R-linear functional.
+For a QOU (𝒞, A, τ) with `A = 𝒪(G)`, the unit–counit functional on the
+direct limit algebra 𝒜_∞ = lim End_𝒞(Aₙ) is descent-compatible and normalised
+(`unitCounit_descent_compatible`); when End_𝒞(A₀) is spanned by the identity,
+it is the unique such functional (`vacuum_functional_unique`).
 
 ## References
 
@@ -116,5 +118,31 @@ theorem vacuum_functional_unique
   induction n with
   | zero => intro x; rw [schur_of_spanned_by T ft u hspan hu (ψ 0) x, hnorm, one_mul]
   | succ k ih => intro x; rw [← ψ_compat k x, ih, ft.compatible k x]
+
+/-! ## Existence for `A = 𝒪(G)`: the unit–counit functional -/
+
+/-- **`prop:vacuum-state`, existence and normalisation.** Let `M n` be the
+    level-`n` objects with unit `η n : R → M n`, counit `ε n : M n → R`,
+    jet embedding `ℓ n` and retraction `r n`. When `ℓ` and `r` are Hopf maps
+    (`ℓ ∘ η = η`, `ε ∘ r = ε`, as for the jet tower of `A = 𝒪(G)`), the
+    unit–counit functionals `φ_n(α) = ε_n(α(η_n 1))` on `End(M n)` are
+    compatible with the descent `𝔡(α) = r ∘ α ∘ ℓ`, and `φ_0(id) = 1` when
+    `ε_0(η_0 1) = 1`. -/
+-- Ref: [leitner2026] lifting-and-descent/vacuum-state-proof.md (Existence)
+theorem unitCounit_descent_compatible
+    (M : ℕ → Type*) [∀ n, AddCommGroup (M n)] [∀ n, Module R (M n)]
+    (η : ∀ n, R →ₗ[R] M n) (ε : ∀ n, M n →ₗ[R] R)
+    (ℓ : ∀ n, M n →ₗ[R] M (n + 1)) (r : ∀ n, M (n + 1) →ₗ[R] M n)
+    (hη : ∀ n, ℓ n ∘ₗ η n = η (n + 1)) (hε : ∀ n, ε n ∘ₗ r n = ε (n + 1))
+    (hnorm : ε 0 (η 0 1) = 1) :
+    (∀ n (α : M (n + 1) →ₗ[R] M (n + 1)),
+        ε n ((r n ∘ₗ α ∘ₗ ℓ n) (η n 1)) = ε (n + 1) (α (η (n + 1) 1))) ∧
+      ε 0 ((LinearMap.id : M 0 →ₗ[R] M 0) (η 0 1)) = 1 := by
+  refine ⟨fun n α => ?_, by simpa using hnorm⟩
+  have h1 : ℓ n (η n 1) = η (n + 1) 1 := by
+    simpa using congrArg (fun f : R →ₗ[R] M (n + 1) => f 1) (hη n)
+  have h2 : ∀ y, ε n (r n y) = ε (n + 1) y := fun y => by
+    simpa using congrArg (fun f : M (n + 1) →ₗ[R] R => f y) (hε n)
+  simp only [LinearMap.comp_apply, h1, h2]
 
 end QOU.Torsion

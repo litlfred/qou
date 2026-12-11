@@ -175,4 +175,28 @@ theorem insertion_eq_zero_iff (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLe
     exact hL (by simpa [hh] using congrArg (fun x => (q - q⁻¹)⁻¹ • x) h0)
   · intro hh; rw [hh, zero_smul]
 
+/-- **`prop:weak-vertex-left-projector`, bundled.** For a letter `σ`
+(`σ² = hσ + 1`) with `q ≠ 0`, `[2]_q ≠ 0` and nonzero left line:
+the insertion is `W − σ = −(q − q⁻¹)·P_L`; (1) it kills the right line, acts on
+the left line by `−(q − q⁻¹)`, and vanishes iff `q − q⁻¹ = 0`; (2) `a + bσ`
+kills the right line iff it is a multiple of `P_L`; (3) weighting the crossing
+by its eigenvalue `t` of modulus `> 1` gives `t σ − t⁻¹ σ⁻¹ = (t − t⁻¹)(t + t⁻¹)·P_L`. -/
+-- Ref: [leitner2026] quantum-observable-universe/predicted-spectra/weak-vertex-left-projector.md
+theorem weak_vertex_left_projector (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q σ)
+    (hL : leftLine q σ ≠ 0) :
+    weakVertex q σ - σ = -((q - q⁻¹) • leftLine q σ) ∧
+    ((weakVertex q σ - σ) * rightLine q σ = 0 ∧
+      (weakVertex q σ - σ) * leftLine q σ = -((q - q⁻¹) • leftLine q σ) ∧
+      (weakVertex q σ - σ = 0 ↔ q - q⁻¹ = 0)) ∧
+    (∀ a b : K, (a • (1 : A) + b • σ) * rightLine q σ = 0 ↔
+      ∃ c : K, a • (1 : A) + b • σ = c • leftLine q σ) ∧
+    (∀ t : K, (t = q ∨ t = -q⁻¹) → 1 < |t| →
+      t • σ - t⁻¹ • Helicity.flip q σ = (t - t⁻¹) • ((t + t⁻¹) • leftLine q σ)) :=
+  ⟨weakVertex_sub_letter hq hq2 hs,
+    ⟨insertion_mul_rightLine hq hq2 hs,
+      insertion_mul_leftLine hq hq2 hs (leftLine_idem hq hq2 hs),
+      insertion_eq_zero_iff hq hq2 hs hL⟩,
+    one_sided_iff_smul_leftLine hq hq2 hs,
+    fun _ ht h1 => skein_dominant_root hq hq2 ht h1⟩
+
 end QOU.QuarkState.WeakVertexLeftProjector

@@ -3,7 +3,7 @@ import HeckeTemperleyLieb.KnotFactor
 /-!
 # QOU.BraidKnot.KnotFactorFrobeniusPairing
 
-The **braid-level** carrier of `conj:knot-factor-frobenius-pairing`: the Markov
+The **braid-level** carrier of `prop:knot-factor-frobenius-pairing`: the Markov
 trace factors through the Frobenius pairing with a canonical knot factor,
 
   `tr_M(x) = τ(x · κ)`.
@@ -26,7 +26,7 @@ functional on `QOU.Hecke.IwahoriHecke K q n`, so `ofHecke` is applied to it only
 once that definition exists.  The binding half (`binding = E₀ · trace defect`)
 is re-scoped in `QOU.Conjectures.KnotFactorFrobeniusPairing`.
 
-LaTeX label: `conj:knot-factor-frobenius-pairing`
+LaTeX label: `prop:knot-factor-frobenius-pairing`
 
 ## References
 

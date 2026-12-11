@@ -5,21 +5,18 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-knot-indexed-convolution-grid",
+  "@id": "papers/quantum-observable-universe/blocks/conj-knot-indexed-convolution-grid",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "prop:knot-indexed-convolution-grid",
-  "kind": "proposition",
+  "label": "conj:knot-indexed-convolution-grid",
+  "kind": "conjecture",
   "title": "Placement of the algebraic knot-indexed convolutions at depth 0 of the bi-filtration grid",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-hq-bi-filtration",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
-  ],
-  "proofs": [
-    "papers/quantum-observable-universe/blocks/prf-knot-indexed-convolution-grid"
   ],
   "tags": [
     "bi-filtration",

@@ -20,7 +20,7 @@ Do not quote a k = 3 knot conclusion without naming the family.
 Ref: docs/audits/2026-09-05-phi-k-weight-family.md
 Ref: docs/audits/2026-09-05-k3-weight-family-labelling.md
 
-The parenthetical "named in prop:plancherel-term-7-formulation" that used
+The parenthetical "named in def:plancherel-term-7-formulation" that used
 to sit on the k = 3 line is dropped: that block defines w_λ and names no
 knot, so it does not source the 4_1 identification.  The 4_1 result is
 PR #826's empirical test, at the textbook weight.

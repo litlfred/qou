@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-alpha-k-categorical-closure-measured",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:alpha-k-categorical-closure-measured",
+  "kind": "remark",
+  "title": "Measured comparison: the two $\\alpha_k$ closures against the calibrated energy scale",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-alpha-k-categorical-closure",
+    "papers/quantum-observable-universe/blocks/rem-beta-decay-energy-scale"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-alpha-k-categorical-closure",
+  "tags": [
+    "measured-comparison",
+    "alpha-k",
+    "CAL-3"
+  ],
+  "text": "alpha-k-categorical-closure-measured.md",
+  "provenance": "authored"
+}

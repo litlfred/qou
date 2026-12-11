@@ -40,6 +40,11 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
+      date: "2026-12-11",
+      body: "Restated (owner card 2026-12-11, \"Apply all\"): item 4 now carries the radiative factor r_rad = (1 + delta_R')(1 + Delta_R^V) > 0 (Lean radCorr, radCorr_pos in NeutronLifetimeWeakBridgeClass) in the rate relation and the conclusion; the empirical table and the order-of-magnitude paragraph moved to a measured-comparison remark outside the statement (its lifetime rows take r_rad = 1).",
+    },
+    {
+      kind: "status",
       date: "2026-12-02",
       body:
         "Proved sorry-free over `[CommRing R]`, `[Field F]`, and `[IsStrictOrderedRing R]` (`0` `ℝ`, `0` custom axioms, `0` global instances) in `QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean` (`qTwoUnit_sq_sub_one`, `axial_reflection_depletion_cleared`, `gAZero_eq_five_thirds_qThree_div_qTwo_sq`, `cabibbo_cayley_unitarity`, `isPassive_groundState`, `proton_groundState_exact_stability`, plus `§3b-cond` hypothesis classes `WeakAxialAndCabibboCayleyClass` and `NeutronLifetimeWeakBridgeClass` with constructive `ℚ` consistency witnesses). Certified 85-dps proton-pinned evaluation in `computations/probes/weak-kms-passivity-couplings-and-tau-n-probe.witness.json`.",

@@ -1,8 +1,7 @@
-The two hypotheses of the
-[archimedean functor uniqueness conjecture](#conj:archimedean-functor-uniqueness)
-are its only unproved inputs; both are well-established results in the
-literature (on the dilogarithm, the Bloch group and the Suslin map) and
-enter as cited inputs.
+The [archimedean functor uniqueness proposition](#prop:archimedean-functor-uniqueness)
+has one unproved input, the archimedean limit (L); its other hypothesis (C1)
+is structural, and the Bloch-Suslin rigidity theorem it uses is a cited
+result on the dilogarithm, the Bloch group and the Suslin map.
 
 ## Pre-archimedean / archimedean separation
 
@@ -18,8 +17,8 @@ $\tau_{\text{arch}}$.
 
 Two structural questions are settled simultaneously by Bloch-Suslin
 pentagon-uniqueness. (i) *Uniqueness of the exit*: any real-valued
-continuous functional on $B(\mathbb{C})$ respecting the 5-term
-pentagon identity is forced to coincide with $D$ up to a single
+continuous functional on $B(\mathbb{C})$ with the Bloch-Wigner
+symmetries that respects the five-term relation is forced to coincide with $D$ up to a single
 overall scalar; therefore the archimedean image of an aether
 motivic class is canonical. (ii) *Provenance of $\pi$*: any
 transcendental constant in a QOU observable is the

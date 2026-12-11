@@ -6,6 +6,11 @@ export default proposition({
   title: "Knot operator selection via Frobenius dual",
   uses: ["prop:rj-canonical-inner-product", "def:breit-wheeler-pair-production"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Restated (owner card 2026-12-11, \"Apply all\"): part (i) was false as written (Phi = sum d_lambda Phi_lambda); it now reads Phi = sum e_lambda Phi e_lambda with tr(Phi) = sum d_lambda tr_lambda(Phi_lambda). The decomposition and the additivity of the trace are proved in knot_operator_selection_i (sibling .lean); the d_lambda weights are cited from prop:rj-canonical-inner-product. The basis labels of (iii) are now the normal-form basis 1, s0, s1, s0s1, s1s0, s0s1s0 used by the Lean.",
+    },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration knot_operator_selection is a proposition naming the conjunction of the four claims over free data and is not proved; none of the spectral decomposition, channel sum, Frobenius non-degeneracy or minimum-action selection is formalised for H_r(q)." },
     {
       kind: "caveat",

@@ -1,8 +1,15 @@
-The Wedderburn--Artin decomposition of $H_3(q)$, combined with jet-descended confinement, factorizes the nuclear Markov trace. This factorization renders the ground-state ordering search trivial in two of the three channels.
+When the Markov trace of $H_3(q)$ decomposes by channel, as the Wedderburn--Artin theorem gives at generic $q$, the nuclear Markov trace factorizes. This factorization renders the ground-state ordering search trivial in two of the three channels.
 
 ## Statement
 
-*The Markov trace decomposes as:*
+*Let $\rho_{\mathrm{sym}}, \rho_{\mathrm{alt}}$ be the one-dimensional representations of $H_3(q)$ and $\rho_{\mathrm{std}}$ its two-dimensional standard representation. Assume that the Markov trace decomposes by channel: there are weights $W_{\mathrm{sym}}, W_{\mathrm{std}}, W_{\mathrm{alt}}$ with*
+
+$$
+  \mathrm{tr}_M(x) = W_{\mathrm{sym}}\,\rho_{\mathrm{sym}}(x) + W_{\mathrm{std}}\,\mathrm{tr}\bigl(\rho_{\mathrm{std}}(x)\bigr) + W_{\mathrm{alt}}\,\rho_{\mathrm{alt}}(x)
+  \qquad\text{for all } x \in H_3(q).
+$$
+
+*This hypothesis holds whenever $H_3(q)$ is semisimple (generic $q$), by the Wedderburn--Artin theorem. Under it, the Markov trace of a nucleus decomposes as:*
 
 $$
   \mathrm{tr}_M(\mathcal{N})

@@ -1,4 +1,4 @@
-The whole argument rests on one observation: the NF basis contains the identity $b_1 = \mathbf{1}$, so the first row of the Gram matrix is the objective vector, $G_{1j} = \mathrm{tr}_M(\mathbf{1} \cdot b_j) = t_j$. This supplies an explicit dual certificate directly and locates the common optimal value of the two programs. The price, recorded in the statement's degeneracy section, is that the bound the certificate gives is the constraint $t \cdot x \geq 0$ itself.
+The whole argument rests on one observation: the NF basis contains the identity $b_1 = \mathbf{1}$, so the first row of the Gram matrix is the objective vector, $G_{1j} = \mathrm{tr}_M(\mathbf{1} \cdot b_j) = t_j$. This supplies an explicit dual certificate of value $0$ and so a lower bound for the common optimal value of the two programs. The price, recorded in the statement's degeneracy section, is that the bound the certificate gives is the constraint $t \cdot x \geq 0$ itself.
 
 ## Feasibility and boundedness
 
@@ -47,10 +47,13 @@ The identity row shows where the common value sits. The point
 $y_0 = 0$, $y = e_1$, $w = 0$ satisfies the dual equality, since that equality
 reads $t_j = G_{1j}$, so the dual maximum is at least $0$. On the primal side
 the constraint at $i = 1$ says $t \cdot x = (Gx)_1 \geq 0$, so the primal
-minimum is also at least $0$. Whenever some feasible point has $t \cdot x = 0$,
-as the statement's degeneracy section shows, the two optima are both $0$ and
-this certificate is itself optimal. An optimal dual point with $w^* = 0$ then
-has $n_{\mathrm{target}}\, y_0^* = 0$, hence $y_0^* = 0$.
+minimum is also at least $0$. So both optima are $\geq 0$. They equal $0$ exactly when some feasible point
+has $t \cdot x = 0$: such a point attains the lower bound, and conversely a
+primal minimiser of value $0$ is such a point. In that case this certificate
+is itself optimal, and an optimal dual point with $w^* = 0$ has
+$n_{\mathrm{target}}\, y_0^* = 0$, hence $y_0^* = 0$. When no feasible point
+has $t \cdot x = 0$ the optimum is strictly positive and the certificate
+$y = e_1$ is not optimal.
 
 ## Complementary slackness
 
@@ -88,9 +91,8 @@ $H_n/\mathrm{rad}\,\mathrm{tr}_M \cong \mathrm{TL}_n$:
 
 Passing to the quotient removes the radical directions, which the trace cannot
 see, but not the degeneracy: the identity still lies in the basis, so the
-argument above applies unchanged and the minimisers still form a face at
-objective $0$. Feasibility, boundedness, strong duality and complementary
-slackness hold for every $n$; a distinguished minimiser does not.
+lower bound $t \cdot x \geq 0$ and its equality criterion apply unchanged. Feasibility, boundedness, strong duality and complementary
+slackness hold for every $n$.
 
 ## Relation to the spectral decomposition
 

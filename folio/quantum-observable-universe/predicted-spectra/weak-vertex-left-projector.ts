@@ -4,13 +4,18 @@ export default proposition({
   label: "prop:weak-vertex-left-projector",
   title: "The weak vertex insertion is proportional to the left projector",
   lean: {
-    ref: "qou:QOU.QuarkState.WeakVertexLeftProjector.weakVertex_sub_letter",
+    ref: "qou:QOU.QuarkState.WeakVertexLeftProjector.weak_vertex_left_projector",
     validation: "not_checked",
   },
   uses: ["rem:force-knot-identification"],
   cites: ["jones1987"],
   tags: ["weak", "chirality", "hecke-letter", "skein", "left-line", "scope-a"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Restated (owner card 2026-12-11, \"Apply all\"): the hypothesis P_L != 0 (Lean hL : leftLine q s != 0) is now in the statement; the Lean ref points to the bundled theorem weak_vertex_left_projector (identity plus consequences 1-3); the H_3 knot-level trace paragraph, its computation (moved from the proof) and the -9.33% at q0 are now a remark, not formalised.",
+    },
     {
       kind: "note",
       date: "2026-11-15",

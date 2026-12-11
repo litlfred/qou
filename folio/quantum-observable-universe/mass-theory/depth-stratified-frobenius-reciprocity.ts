@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Owner card 2026-12-11 (\"Apply all\"): the measured variance ranking (K_3* = 4_1 under the dim_q^2/[n]_q! weight) and the weight-family comparison moved out of the statement into rem:depth-stratified-frobenius-reciprocity-measured. The Lean sibling still encodes the 4_1 label and two empirical records; they are not part of the statement." },
     {
       kind: "refined-framing",
       date: "2026-11-15",
@@ -39,7 +40,7 @@ export default conjecture({
   },
   uses: [
     "cor:lr-tensor-character-bridge",
-    "prop:chirality-from-frobenius-self-pairing",
+    "conj:chirality-from-frobenius-self-pairing",
     "conj:unified-curvature-rank-mass-formula",
   ],
   cites: ["frobenius1898", "macdonald1995", "lewin1981"],

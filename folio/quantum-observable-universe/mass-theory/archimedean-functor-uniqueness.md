@@ -1,51 +1,37 @@
-**Conditional on [$(1{-}q)\,\log\Phi_n(x; q) \to \mathrm{Li}_2(x)$ under $\tau_{\mathrm{arch}}$](#conj:dilogarithm-archimedean-limit) and on the Bloch-Suslin pentagon-uniqueness theorem [`suslin1991`].**
 *Let $\tau_{\text{arch}} = \pi_\infty \circ \tau$ be the archimedean
 realization functor of the QOU :refterm[aether]{#aether}
 ([archimedean realization functor](#def:archimedean-realization-functor)),
-acting on motivic inputs assembled from braid / knot data. Under
-hypotheses (C1)–(C2) below, $\tau_{\text{arch}}$ is uniquely
-determined, up to a single multiplicative real scalar, by the
-requirement that*
+acting on motivic inputs assembled from braid / knot data, and let*
 
 $$
-  \lim_{q \to 1}\;\tau_{\text{arch}}\bigl(\Phi_q(z)\bigr)
-  \;=\;
-  D(z)
-  \;:=\;
-  \mathrm{Im}\,\mathrm{Li}_2(z) + \log|z|\,\arg(1-z)
+  D(z) \;:=\; \mathrm{Im}\,\mathrm{Li}_2(z) + \log|z|\,\arg(1-z)
 $$
 
-*equal the **Bloch-Wigner dilogarithm** on every shape parameter
-$z \in \mathbb{C} \setminus \{0,1\}$, where:*
+*be the **Bloch-Wigner dilogarithm** on $\mathbb{C} \setminus \{0,1\}$. Assume:*
 
-- *(C1) The aether's mass-formula state sum is pentagon-coherent:
-   $\tau_{\text{arch}}$ is a continuous, antisymmetric, real-valued
-   functional on $B(\mathbb{C})$ — the structural content provided by
-   the cosimplicial / :refterm[Yekutieli triple]{#yekutieli-triple} machinery
-   ([Cosimplicial crossed groupoid](#prop:cosimplicial-crossed-groupoid))
-   together with the archimedean limit assumed in the opening
-   banner.*
-- *(C2) Bloch-Suslin pentagon-uniqueness [`suslin1991`,
-   `bloch2000`]: any continuous antisymmetric pentagon-coherent
-   real-valued function on $\mathbb{C} \setminus \{0,1\}$ is a
-   constant scalar multiple of the Bloch-Wigner dilogarithm $D$.*
+- *(L) the archimedean limit of [the dilogarithm limit conjecture](#conj:dilogarithm-archimedean-limit): $\lim_{q \to 1}\tau_{\text{arch}}(\Phi_q(z)) = \tau_{\text{arch}}([z])$ for every shape parameter $z \in \mathbb{C} \setminus \{0,1\}$;*
+- *(C1) the aether's mass-formula state sum is pentagon-coherent:
+   $\tau_{\text{arch}}$ is a real-valued homomorphism on the Bloch group $B(\mathbb{C})$
+   whose values $f(z) = \tau_{\text{arch}}([z])$ on the symbols are continuous on
+   $\mathbb{C} \setminus \{0,1\}$ and have the two Bloch-Wigner symmetries
+   $f(1/z) = -f(z)$ and $f(\bar z) = -f(z)$. This is the structural content
+   provided by the cosimplicial / :refterm[Yekutieli triple]{#yekutieli-triple} machinery
+   ([Cosimplicial crossed groupoid](#prop:cosimplicial-crossed-groupoid)).*
 
-*The uniqueness reduces to the Bloch-Suslin pentagon
-characterisation: $D$ is the unique (up to a real scalar)
-continuous, antisymmetric, real-valued function on
-$\mathbb{C} \setminus \{0,1\}$ satisfying the 5-term pentagon
-identity*
+*Then $\tau_{\text{arch}}$ is a real multiple $c\,D$ of the Bloch-Wigner dilogarithm on $\mathbb{C} \setminus \{0,1\}$, and the requirement*
+
+$$
+  \lim_{q \to 1}\;\tau_{\text{arch}}\bigl(\Phi_q(z)\bigr) \;=\; D(z)
+$$
+
+*fixes $c = 1$, so $\tau_{\text{arch}} = D$ on $\mathbb{C} \setminus \{0,1\}$.*
+
+The uniqueness rests on the Bloch-Suslin rigidity theorem \cite{suslin1991, bloch2000}, written (C2): every continuous real-valued function on $\mathbb{C} \setminus \{0,1\}$ with the two Bloch-Wigner symmetries that satisfies the five-term relation, in Suslin's orientation,
 
 $$
   D(x) - D(y) + D\!\left(\tfrac{y}{x}\right)
-  - D\!\left(\tfrac{1-y^{-1}}{1-x^{-1}}\right)
-  + D\!\left(\tfrac{1-y}{1-x}\right) \;=\; 0.
+  - D\!\left(\tfrac{1-x^{-1}}{1-y^{-1}}\right)
+  + D\!\left(\tfrac{1-x}{1-y}\right) \;=\; 0,
 $$
 
-> **Conjecture (conditional on [$(1{-}q)\,\log\Phi_n(x; q) \to \mathrm{Li}_2(x)$ under $\tau_{\mathrm{arch}}$](#conj:dilogarithm-archimedean-limit)).**
-> The upstream archimedean-limit conjecture is taken as a hypothesis, and
-> the Bloch-Suslin pentagon-uniqueness theorem [`suslin1991`,
-> `bloch2000`] is likewise taken as a hypothesis (cited, not re-proved).
-> The uniqueness statement is derived from these two hypotheses alone;
-> because the first is an open conjecture, the statement is recorded
-> as a conjecture.
+is a constant real multiple of $D$. (C2) is a theorem, not a hypothesis of the proposition; only (L) and (C1) are assumed.

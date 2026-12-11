@@ -1,4 +1,4 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
 /**
  * Structural justification for the LP-dual formulation of mass.
@@ -12,21 +12,23 @@ import { proposition } from "../../schema/builders";
  * In the operator-selection LP, the primal variable is the
  * nuclear braid x ∈ H_n; the dual variable u ∈ H_n* lives in
  * the dual space. Frobenius self-duality identifies these two
- * spaces — strong duality is structural, not analytic.
+ * spaces — conjecturally, strong duality is structural, not analytic.
  *
  * Consequence: the Observation Frame (the τ-extraction of an
  * observable) does not "choose" between primal and dual — it
  * extracts both simultaneously. Each mass-formula coefficient
- * is therefore canonically a *shadow price*, not a primal
- * value. This is the structural reason every BW-style
+ * would then be canonically a *shadow price*, not a primal
+ * value. This would explain why every BW-style
  * coefficient at every filtration level ℓ is an LP-dual.
  *
- * This block is the foundation for
+ * Status: conjecture. This block is the intended foundation for
  * prop:mass-formula-iterative-lp-dual.
  */
-export default proposition({
-  label: "prop:frobenius-self-duality-forces-lp-dual-extraction",
+export default conjecture({
+  label: "conj:frobenius-self-duality-forces-lp-dual-extraction",
+  renamedFrom: ["prop:frobenius-self-duality-forces-lp-dual-extraction"],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Kind change proposition -> conjecture (owner card 2026-12-11, \"Apply all\"). Open: that the trace pairing on TL_n(q) is unimodular over R (not only non-degenerate over the fraction field), and that tau-extraction gives the LP shadow prices rather than being renamed as them. Bean qou-zyed. The argument is kept as rem:frobenius-self-duality-forces-lp-dual-extraction-argument." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration FrobeniusSelfDualityForcesLPDualExtraction is a structure carrying a cyclic, additive, non-degenerate trace; the radical I_n of the Markov trace at z = q³/(q²+1), the quotient H_n/I_n ≅ TL_n(q) and the extraction of the LP dual by Obs_τ are not formalised." },
   ],
   uses: ["prop:operator-selection-lp", "prop:wedderburn-trace-identity"],

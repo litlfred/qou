@@ -18,7 +18,7 @@ $H^3(\bar M, \partial \bar M; \mathbb{R})$ pairs with the relative
 fundamental class $[\bar M, \partial \bar M] \in H_3(\bar M, \partial
 \bar M)$, and the pairing is $\mathrm{Vol}(\mathcal{B}_3) = 8G$.*
 
-## What is proved and what is cited
+*Proof.* The duality is cited; the group it is applied to is computed.
 
 The group $H_1(\bar M) \cong \mathbb{Z}^3$ is computed from the link
 itself, not assumed. By Artin's theorem the complement of a closed braid
@@ -52,7 +52,7 @@ volume by definition. The value $\mathrm{Vol}(\mathcal{B}_3) = 8G$, with
 $G$ Catalan's constant, is the classical computation of the Borromean
 complement as two regular ideal octahedra \cite{thurston1978}. Every part
 of the statement is therefore either the cited duality, the computation
-of $H_1$ above, or the definition of the volume.
+of $H_1$ above, or the definition of the volume. $\square$
 
 ## Relationship to the Bloch-group route
 
@@ -79,10 +79,10 @@ topological-cohomological route, the Bloch group the K-theoretic one.
 - **Bar-symmetry**: bar-symmetric (the duality is independent of
   q-parameter; both sides are classical-topology constructions).
 
-## What remains open
+## A related open question
 
-No part of the statement above is open. The comparison with the
-Bloch-group route remains: show that the regulator $r_2$ and the
+The comparison with the
+Bloch-group route is not part of the proposition: show that the regulator $r_2$ and the
 Poincaré–Lefschetz pairing both produce $8G$ through the
 `vol-as-motivic-period` framing.
 
@@ -90,8 +90,6 @@ Poincaré–Lefschetz pairing both produce $8G$ through the
 
 - [Borromean rings represent a non-trivial element of $K_3(\mathbb{C})$ / Bloch group with regulator $r_2 = 8G$](borromean-bloch-group-element.md)
   — K-theoretic regulator route to the same $8G$
-- [Reeb-bundle complement is the JSJ-graded volume sum (Reeb-bundle face of mass-volume)](#conj:reeb-bundle-complement-equals-volume)
-  — Reeb-pairing volume route (third route to $8G$)
 - [$\mathrm{Vol}(K)$ as a motivic period: the Bloch--Wigner regulator reading of $\tau_{\mathrm{arch}}$](#rem:vol-as-motivic-period)
   — motivic framing tying all three routes together
 - [Lefschetz 1926; Neumann–Zagier 1985 for cusped 3-manifolds]

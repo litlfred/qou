@@ -1,6 +1,6 @@
-*The topological geometric core is unconditional. The heat-kernel zero-mode is a standard result. The $\tau_{\mathrm{arch}}$ uniqueness is the upstream conditional input.*
+*The formal content is the arithmetic of the two topological invariants; the identification of the infrared shift with their ratio is conditional on the archimedean functor uniqueness.*
 
-**Proposition (:refterm[photon]{#photon} infrared zero-mode on :refterm[Bring's surface]{#brings-surface}).** *Let $M_g$ be a closed orientable genus-$g$ hyperbolic surface of constant curvature $-1$. The photon infrared zero-mode contribution to $1/\alpha_{EM}$ at zero external momentum is the harmonic $1$-form sector $H^1(M_g)$ normalized by the surface area:*
+**Proposition (:refterm[photon]{#photon} infrared zero-mode on :refterm[Bring's surface]{#brings-surface}), conditional.** *Let $M_g$ be a closed orientable genus-$g$ hyperbolic surface of constant curvature $-1$, with $g \ge 2$. Assume the [archimedean functor uniqueness](#prop:archimedean-functor-uniqueness), which is itself conditional on the [dilogarithm limit conjecture](#conj:dilogarithm-archimedean-limit), so that the archimedean evaluation of the aether state sum lands on the Hodge datum of $M_g$, and the standard heat-kernel zero-mode identification, under which the photon infrared zero-mode contribution to $1/\alpha_{EM}$ at zero external momentum is the harmonic $1$-form sector $H^1(M_g)$ normalized by the surface area. Then*
 
 $$
   \delta\!\left(\tfrac{1}{\alpha_{EM}}\right)_{\mathrm{IR}}

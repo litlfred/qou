@@ -1,4 +1,7 @@
 import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Positivity
 
 /-!
 # QOU.Archimedean.borromean_hopf_energy_crossover
@@ -136,5 +139,56 @@ def borromean_hopf_energy_crossover (ctx : BorromeanHopfEnergyCrossoverContext) 
   ctx.M_B = 2 * ctx.V_B / ((ctx.q - 1) / ctx.q) ^ 2 ∧
   ctx.M_D = ctx.q + ctx.q⁻¹ ∧
   |ctx.E_D| > |ctx.E_B|
+
+/-- **Symbolic crossover thresholds (proved), `rem:borromean-hopf-energy-crossover`.**
+    Over any ordered field `K`, with `q > 1` and a free Borromean volume
+    `V_B > 0`, take the two phase masses and binding energies in the
+    denominator-free form of the remark
+    (`ħ_q = (q-1)/q`, so `V_B/ħ_q² = V_B q²/(q-1)²`):
+    `M_B (q-1)² = 2 V_B q²`, `M_D q = q² + 1`,
+    `E_B (q-1)² = -V_B q²`, `2 E_D q = -3 (q² + 1)`.
+    Then the diquark phase is lighter exactly when
+    `(q²+1)(q-1)² < 2 V_B q³`, and the Hopf binding exceeds the Borromean
+    binding exactly when `2 V_B q³ < 3 (q²+1)(q-1)²`. No value of `V_B` and
+    no measured input enters. -/
+-- Ref: [leitner2026] quantum-observable-universe/observations/borromean-hopf-energy-crossover.md
+theorem borromean_hopf_crossover_symbolic {K : Type*} [Field K] [LinearOrder K]
+    [IsStrictOrderedRing K] (q V_B M_B M_D E_B E_D : K)
+    (hq : 1 < q) (hV : 0 < V_B)
+    (hMB : M_B * (q - 1) ^ 2 = 2 * V_B * q ^ 2) (hMD : M_D * q = q ^ 2 + 1)
+    (hEB : E_B * (q - 1) ^ 2 = -(V_B * q ^ 2)) (hED : 2 * E_D * q = -(3 * (q ^ 2 + 1))) :
+    (M_D < M_B ↔ (q ^ 2 + 1) * (q - 1) ^ 2 < 2 * V_B * q ^ 3) ∧
+    (|E_B| < |E_D| ↔ 2 * V_B * q ^ 3 < 3 * (q ^ 2 + 1) * (q - 1) ^ 2) := by
+  have hq0 : 0 < q := by linarith
+  have hd : 0 < (q - 1) ^ 2 := by have : 0 < q - 1 := by linarith
+                                  positivity
+  have hc : 0 < q * (q - 1) ^ 2 := mul_pos hq0 hd
+  have hEBneg : E_B < 0 := by
+    by_contra h
+    push_neg at h
+    have : 0 ≤ E_B * (q - 1) ^ 2 := mul_nonneg h hd.le
+    have : 0 < V_B * q ^ 2 := by positivity
+    linarith
+  have hEDneg : E_D < 0 := by
+    by_contra h
+    push_neg at h
+    have : 0 ≤ 2 * E_D * q := by positivity
+    have : 0 < 3 * (q ^ 2 + 1) := by positivity
+    linarith
+  rw [abs_of_neg hEBneg, abs_of_neg hEDneg]
+  constructor
+  · have e1 : M_D * (q * (q - 1) ^ 2) = (q ^ 2 + 1) * (q - 1) ^ 2 := by
+      linear_combination (q - 1) ^ 2 * hMD
+    have e2 : M_B * (q * (q - 1) ^ 2) = 2 * V_B * q ^ 3 := by
+      linear_combination q * hMB
+    rw [← e1, ← e2]
+    exact (mul_lt_mul_iff_of_pos_right hc).symm
+  · have e1 : -E_B * (2 * q * (q - 1) ^ 2) = 2 * V_B * q ^ 3 := by
+      linear_combination (-2 * q) * hEB
+    have e2 : -E_D * (2 * q * (q - 1) ^ 2) = 3 * (q ^ 2 + 1) * (q - 1) ^ 2 := by
+      linear_combination (-(q - 1) ^ 2) * hED
+    have hc2 : 0 < 2 * q * (q - 1) ^ 2 := by positivity
+    rw [← e1, ← e2]
+    exact (mul_lt_mul_iff_of_pos_right hc2).symm
 
 end QOU.Archimedean

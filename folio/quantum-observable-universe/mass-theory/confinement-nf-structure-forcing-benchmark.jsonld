@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-confinement-nf-structure-forcing-benchmark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:confinement-nf-structure-forcing-benchmark",
+  "kind": "remark",
+  "title": "Numerical benchmark for confinement → NF-structure forcing",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-confinement-nf-structure-forcing"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-confinement-nf-structure-forcing",
+  "tags": [
+    "numerical-benchmark",
+    "confinement",
+    "lp-duality"
+  ],
+  "text": "confinement-nf-structure-forcing-benchmark.md",
+  "provenance": "authored"
+}

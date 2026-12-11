@@ -19,7 +19,7 @@
 # Both product identities reduce to ℚ-rational equalities closed by
 # `norm_num`.
 #
-# LaTeX label: `prop:qbeta-c4-from-c3-c8-product-identity`
+# LaTeX label: `conj:qbeta-c4-from-c3-c8-product-identity`
 -/
 
 import Mathlib.Data.Rat.Defs

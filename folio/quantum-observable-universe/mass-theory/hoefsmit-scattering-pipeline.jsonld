@@ -14,7 +14,9 @@
   "kind": "conjecture",
   "title": "From Hoefsmit scattering weights to physical mass via the observation frame",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-geom-yekutieli-alignment"
+    "papers/quantum-observable-universe/blocks/conj-geom-yekutieli-alignment",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form",
+    "papers/quantum-observable-universe/blocks/conj-hyperbolic-volume-transcendence"
   ],
   "cites": [
     "references/hoefsmit1974",

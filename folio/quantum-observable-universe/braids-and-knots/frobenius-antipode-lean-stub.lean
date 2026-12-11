@@ -5,7 +5,7 @@ import Mathlib.Tactic.Ring
 # Kazhdan–Lusztig bar-semilinear anti-involution `S: σ ↔ σ⁻¹` on `H_n(q)` (legacy scalar stub)
 
 **Scope note (`TN-6`):** The canonical formalisation of
-`conj:frobenius-antipode-unifies-chirality-and-tower` lives in
+`lem:frobenius-antipode-unifies-chirality-and-tower` lives in
 `QOU.BraidKnot.frobenius_antipode_unifies`. On `H_n(R, q)` (`σ_i² = h σ_i + 1`,
 `h = q - q⁻¹`), **no `R`-linear** anti-homomorphism sends `σ_i ↦ σ_i⁻¹` when
 `2h ≠ 0` (`(σ_i⁻¹)² - h σ_i⁻¹ - 1 = -2h σ_i⁻¹ ≠ 0`). Instead, `σ_i ↦ σ_i⁻¹`
@@ -26,7 +26,7 @@ see
 `no_rlinear_hecke_inv_antihom`, `kl_bar_preserves_hecke_quadratic`, and
 `markovZ_inv_crossing_eq_bar`.
 
-LaTeX label: conj:frobenius-antipode-unifies-chirality-and-tower
+LaTeX label: lem:frobenius-antipode-unifies-chirality-and-tower
 -/
 
 namespace QOU.BraidKnot
@@ -73,7 +73,7 @@ theorem antipode_anti_hom {R : Type*} [CommRing R] (n : ℕ) (q : R)
     On actual `H_n(R, q)`, `tr_{M,q}(σ_i⁻¹) = z_D(q) - h = q⁻⁴ z_D(q) = z_D(q⁻¹)`
     differs from `tr_{M,q}(σ_i) = z_D(q)` for `q⁴ ≠ 1`; see
     `QOU.BraidKnot.markovZ_inv_crossing_eq_bar`. -/
--- Ref: [leitner2026] conj:frobenius-antipode-unifies-chirality-and-tower
+-- Ref: [leitner2026] lem:frobenius-antipode-unifies-chirality-and-tower
 theorem antipode_on_generator {R : Type*} [CommRing R] (n : ℕ) (q : R) (i : ℕ) :
     markovTrace n q (antipodeS n q (heckeSigma n q i))
       = markovTrace n q (heckeSigma n q i) := rfl

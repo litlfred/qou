@@ -27,7 +27,7 @@
     "left-line",
     "scope-a"
   ],
-  "leanRef": "qou:QOU.QuarkState.WeakVertexLeftProjector.weakVertex_sub_letter",
+  "leanRef": "qou:QOU.QuarkState.WeakVertexLeftProjector.weak_vertex_left_projector",
   "text": "weak-vertex-left-projector.md",
   "provenance": "authored"
 }

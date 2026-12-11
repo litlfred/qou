@@ -5,17 +5,18 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prf-frobenius-self-duality-forces-lp-dual-extraction",
+  "@id": "papers/quantum-observable-universe/blocks/rem-frobenius-self-duality-forces-lp-dual-extraction-argument",
   "@type": [
-    "folio-assistant-sci:Proof",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prf:frobenius-self-duality-forces-lp-dual-extraction",
-  "kind": "proof",
-  "title": "Proof of Frobenius self-duality of $(H_n(R,q),\\tau)$ forces $\\tau$-extraction to produce LP-dual variables",
+  "label": "rem:frobenius-self-duality-forces-lp-dual-extraction-argument",
+  "kind": "remark",
+  "title": "Supporting argument: Frobenius self-duality of $(H_n(R,q),\\tau)$ forces $\\tau$-extraction to produce LP-dual variables",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-frobenius-self-duality-forces-lp-dual-extraction"
+    "papers/quantum-observable-universe/blocks/conj-frobenius-self-duality-forces-lp-dual-extraction"
   ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-frobenius-self-duality-forces-lp-dual-extraction",
   "text": "frobenius-self-duality-forces-lp-dual-extraction-proof.md",
   "provenance": "authored"
 }

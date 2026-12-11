@@ -12,21 +12,15 @@
   ],
   "label": "prop:vertex-algebra-relations",
   "kind": "proposition",
-  "title": "QU and QUO axioms as relations on Hecke generators",
+  "title": "Observability as a relation on Hecke generators",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-frobenius-relation",
-    "papers/quantum-observable-universe/blocks/prop-categorical-dq-squared",
-    "papers/quantum-observable-universe/blocks/rem-hodge-laplacian-relation",
-    "papers/quantum-observable-universe/blocks/prop-cohomological-embedding",
-    "papers/quantum-observable-universe/blocks/rem-instanton-on-shell"
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-vertex-algebra-relations"
   ],
   "cites": [
-    "references/kassel1995",
-    "references/jones1987",
-    "references/yekutieli2010"
+    "references/kassel1995"
   ],
   "tags": [
     "vertex-operator",
@@ -36,7 +30,7 @@
     "relations",
     "generators"
   ],
-  "leanRef": "qou:QOU.VertexAlgebra.descartes_genus",
+  "leanRef": "qou:QOU.VertexAlgebra.hecke_observability",
   "text": "vertex-algebra-relations.md",
   "leanSource": "vertex-algebra-relations.lean",
   "provenance": "authored"

@@ -4,8 +4,7 @@ generator into two complementary idempotents. It makes every power of a generato
 linear expression in the generator, so a high enough power can be inverted to recover
 the generator. And it fixes the eigenvalue of $\sigma_i^{2k}$ on each block. Items 1–3
 use only this and the fact that $\sigma_1, \sigma_3, \sigma_5$ act on disjoint strand
-pairs. Item 4 and the pure trace are finite counts in Young's seminormal basis, reducing
-directly to the symmetric group $S_6$ at $q = 1$.
+pairs.
 
 **Item 1 (exhaustion).** Each carrier $\sigma_1^4, \sigma_3^6, \sigma_5^8$ is a power
 of one of the generators, so it lies in $R\langle\sigma_1, \sigma_3, \sigma_5\rangle$.
@@ -47,56 +46,4 @@ some slot contain the factor $e^+(\sigma_i)e^-(\sigma_i) = 0$, so they are ortho
 Multiplying out
 $\prod_{i}\bigl(e^+(\sigma_i) + e^-(\sigma_i)\bigr) = \mathbf{1}$ gives
 $\sum_{a,b,c} E_{abc} = \mathbf{1}$. Each $E_{abc}$ is a polynomial in the generators,
-so by item 2 it lies in $\mathcal{A}_{\rm EW}$.
-
-**Item 4 (ranks).** Work over $\mathbb{Q}(q)$ in
-[Hoefsmit's seminormal form](#thm:hoefsmit-ew-cell-content) on
-$\bigoplus_{\lambda\vdash 6} V_\lambda$. Every matrix entry is a rational function
-whose denominator is a product of $q$-integers $[d]_q$. Each such factor equals $d \ne 0$
-at $q = 1$, so the matrices of $E_{abc}$ can be specialised at $q = 1$. The trace of an
-idempotent matrix over a field of characteristic zero is its rank. So
-$\mathrm{tr}\,E_{abc}$ is an integer constant in $\mathbb{Q}(q)$, and it equals its own
-value at $q = 1$. At $q = 1$ the generators become the transpositions
-$s_1, s_3, s_5$, and $E_{abc}$ becomes the projector onto the $\chi_{abc}$-isotypic part
-for the subgroup $S_2^3 = \langle s_1, s_3, s_5\rangle$, where $\chi_{abc}$ is the
-character that is trivial in the $+$ slots and the sign character in the $-$ slots.
-Hence
-
-$$
-  \mathrm{rank}\,E_{abc}
-  \;=\; \frac18 \sum_{g\in S_2^3}\chi_{abc}(g)\sum_{\lambda\vdash 6}\chi_\lambda(g)
-  \;=\; \frac18 \sum_{g\in S_2^3}\chi_{abc}(g)\,\#\{x\in S_6 : x^2 = g\},
-$$
-
-by the Frobenius–Schur count, which applies because every irreducible character of
-$S_6$ is real with indicator $+1$. The number of square roots is $76$ for $g = 1$. It is
-$0$ for a single transposition and for the product of all three, since the square of a
-permutation has an even number of $2$-cycles. It is $4$ for each product of two of the transpositions: two $4$-cycles
-square to it, and each can be paired with either choice on the remaining pair. The three
-products of two transpositions all get sign $+1$ when $a = b = c$, which gives
-$(76 + 12)/8 = 11$. For a mixed pattern their signs are $+1, -1, -1$ in some order,
-which gives $(76 - 4)/8 = 9$. The total $76 = \sum_\lambda f_\lambda$ is the number of
-involutions in $S_6$, the $g = 1$ case of the same count.
-
-**Pure vectors and the trace.** In the seminormal basis $\{v_T\}$, $\sigma_i$ fixes the
-line through $v_T$ exactly when $i$ and $i+1$ lie in the same row of $T$ (eigenvalue
-$q$) or in the same column (eigenvalue $-q^{-1}$). So the pure vectors are the standard
-tableaux of size $6$ in which each of the pairs $\{1,2\}, \{3,4\}, \{5,6\}$ shares a row
-($+$) or a column ($-$). Listing them over the eleven shapes gives $20$ tableaux, with
-multiplicities
-
-$$
-  {+}{+}{+}: 4,\quad {+}{+}{-}: 3,\quad {+}{-}{+}: 1,\quad {+}{-}{-}: 2,\quad
-  {-}{+}{+}: 2,\quad {-}{+}{-}: 1,\quad {-}{-}{+}: 3,\quad {-}{-}{-}: 4,
-$$
-
-with the slots in the order $(\sigma_1, \sigma_3, \sigma_5)$. Read with the slot order
-reversed, this is the list $(4,2,1,3,3,1,2,4)$ of the statement. On a pure vector of
-pattern $(a,b,c)$, $\sigma_1^4\sigma_3^6\sigma_5^8$ acts by
-$q^{\pm 4}q^{\pm 6}q^{\pm 8}$, with signs from $a, b, c$. Summing gives
-$4q^{\pm18}$ from ${\pm}{\pm}{\pm}$, $2q^{\pm10}$ from ${\mp}{\pm}{\pm}$,
-$q^{\pm 6}$ from ${\pm}{\mp}{\pm}$, and $3q^{\pm 2}$ from ${\pm}{\pm}{\mp}$. This is the
-displayed trace. It is bar-self-dual for a structural reason. Transposing a tableau is
-a bijection between pure vectors that swaps rows with columns, so it sends pattern
-$(a,b,c)$ to its complement. Complementary patterns therefore have equal multiplicity,
-and $q \mapsto q^{-1}$ exchanges their eigenvalues. ∎
+so by item 2 it lies in $\mathcal{A}_{\rm EW}$. $\square$

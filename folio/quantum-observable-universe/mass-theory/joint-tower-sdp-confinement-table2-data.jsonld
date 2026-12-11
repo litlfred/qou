@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Evaluation stages of the joint Hecke-tower confinement semidefinite program",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-joint-tower-sdp-confinement"
+    "papers/quantum-observable-universe/blocks/rem-joint-tower-sdp-confinement"
   ],
   "tags": [
     "extracted-table"

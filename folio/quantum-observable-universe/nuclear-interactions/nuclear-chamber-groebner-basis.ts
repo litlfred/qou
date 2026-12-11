@@ -36,6 +36,11 @@ export default proposition({
     "hoyle-state",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Restated (owner card 2026-12-11, \"Apply all\"): the unproved parts of items 1-2 (the Graver / circuit / universal Gröbner / fan counts 28, 17, 27, 73, and the claim that the eleven binomials form the reduced Gröbner basis) moved to a computation remark in the body, backed by the exact enumeration witness. The proposition keeps the strict cost decrease of the eleven rules in the physical chamber (gPhys_strict_cost_decrease_of_chamber), the normal forms and the Hoyle / shell items; items renumbered 1-3.",
+    },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `gPhys_strict_cost_decrease_of_chamber` proves that each of the eleven binomials strictly decreases the cluster cost inside the physical chamber; the Graver, circuit, universal Gröbner and Gröbner-fan counts ($28$, $17$, $27$, $73$) and the reducedness of the eleven-element basis are not formalised by it." },
     {
       kind: "note",

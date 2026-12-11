@@ -1,8 +1,14 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:wigner-coefficient-derivation",
+export default conjecture({
+  label: "conj:wigner-coefficient-derivation",
+  renamedFrom: ["prop:wigner-coefficient-derivation"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Kind changed proposition -> conjecture (owner card 2026-12-11, \"Apply all\"): the step from tr_M(T^2) to the coefficient [5]_q! m_e is missing (the argument itself says so) and the Lean only unfolds the definition. The former proof sketch is the remark rem:wigner-coefficient-derivation-argument. Tracking bean qou-nvth.",
+    },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration wigner_coefficient proves that wignerCoefficient 5 unfolds to $[1]_q[2]_q[3]_q[4]_q[5]_q\\,m_e$; that this is the coefficient of the Wigner term of the mass formula is not formalised." },
     {
       kind: "caveat",
@@ -22,5 +28,6 @@ export default proposition({
     // (bean `qou-s3zd`). Not transitively reachable, so not redundant.
     "conj:q-integer-mass-formula","prop:wedderburn-trace-identity"
   ],
+  tracking: ["qou-nvth"],
   tags: ["wigner", "isospin", "casimir", "quantum-factorial", "frobenius-reciprocity"],
 });

@@ -12,10 +12,10 @@
   ],
   "label": "prop:variational-equations",
   "kind": "proposition",
-  "title": "Variational equations of the categorical action",
+  "title": "Variational equations of the categorical action: abelian gauge and transport",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-action",
-    "papers/quantum-observable-universe/blocks/prop-palatini-trace-reversal"
+    "papers/quantum-observable-universe/blocks/prop-positive-definite-dagger"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-variational-equations"

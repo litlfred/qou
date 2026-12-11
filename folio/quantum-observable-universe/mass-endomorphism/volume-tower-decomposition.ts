@@ -1,13 +1,14 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
+export default conjecture({
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Kind changed proposition -> conjecture (owner card 2026-12-11, \"Apply all\"): no proof is given. The Lean structure `VolumeTowerDecomposition` carries the decomposition as fields (a hypothesis carrier, not a proof). Bean qou-12ge." },
     {
       kind: "note",
       date: "2026-08-09",
       body:
         "Lean sibling: archimedean specialisation over $\\mathbb{R}$ " +
-        "(AGENTS.md §7c). The proposition is a *convergence* statement, so " +
+        "(AGENTS.md §7c). The conjecture is a *convergence* statement, so " +
         "there is no ring-generic form of it. " +
         "`QOU.Archimedean.VolumeTowerDecomposition` carries " +
         "`totalVolume : ℝ` with `0 < totalVolume`, a level series " +
@@ -40,7 +41,8 @@ export default proposition({
       see: "folio/quantum-observable-universe/lean/QOU/Archimedean/HyperbolicVolumeTranscendence.lean",
     },
   ],
-  label: "prop:volume-tower-decomposition",
+  label: "conj:volume-tower-decomposition",
+  renamedFrom: ["prop:volume-tower-decomposition"],
   title:
     "Tower-level decomposition of hyperbolic volume",
   tags: [
