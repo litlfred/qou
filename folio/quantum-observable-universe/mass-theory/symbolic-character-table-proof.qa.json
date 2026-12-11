@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5fd190031f1e",
+          "ts": "69fd41c662ce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R7-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T22:23:23.783Z",
+        "reviewed_sha": "2ee9ef8d3233b2e4a75d3c1d1e113829e9cd6eb8",
+        "evidence": "R7 review of 2ee9ef8d32 (CommRing port). Lean folio/quantum-observable-universe/lean/BraidKnotOctonion/SeminormalCharacterTable.lean:692 symbolic_character_table_hecke : [CommRing K] (q qi) (hqi : q*qi=1) (hGU : GenericParameter.GenericUnits q) — GenericUnits = IsUnit (1 - rzpow q m) for all m in Z, m != 0 (GenericParameter.lean:96), matching the .md 'q a unit, 1 - q^m a unit for every integer m != 0 (field: q not a root of unity)'; Hecke K q qi quadratic sigma^2=(q-qi)sigma+(q qi)1 (SchurWeyl/HeckeAlgebra.lean:100) = (sigma-q)(sigma+q^{-1})=0. (i) every shape: chi(sigma1)=r q - k qi (:581) and (q^2-1)chi=(r q^2-k)(q-qi) (:590); with q^2-1 a unit (GenericUnits m=2) this is c_lambda=(r q^2-k)/(q^2-1), a rational function of q^2 with integer coefficients, wording correct. (ii) self-conjugate column 1,3,8,10 (:600-645). (iii) eight [3,1,1] values h^2, h^2-2, -h (:648-688). Step 5 matches alg_* (:388-436): A(1-qi^{2d})=q-qi, B(1-q^{2d})=q-qi, IsUnit product hD, hD.mul_left_cancel + linear_combination: multiply by the unit factors and cancel, as narrated. Step 4 = genMat_mul_genMat(_mul_genMat)_diag via swapVal_*_min_ne. Hand-checked a_{+-2}, chi(s1s2), chi(s2s4), chi(s1s3) from the axial table. No hidden hypotheses, not vacuous; no Matrix literal/!![/field_simp/classical. Compiled via private overlay /tmp/R7/olean (GenericParameter, SeminormalParam, GenericParameterReal, SeminormalRep rebuilt from branch sources): 0 errors, 0 sorry; #print axioms: propext, Classical.choice, Quot.sound. No dependent blocks cite it."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T22:23:23.783Z"
+}

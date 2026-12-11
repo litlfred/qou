@@ -1,12 +1,9 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:transfer-matrix-level-independence",
-  renamedFrom: ["prop:transfer-matrix-level-independence"],
-  tracking: ["qou-8nrb"],
-  lean: { ref: "qou:QOU.transfer_matrix_level_independence_of_derived",
-    validation: "not_checked",
-  },
+export default proposition({
+  label: "prop:transfer-matrix-level-independence",
+  lean: { ref: "qou:QOU.MathlibExt.MarkovMoveInvariance.transfer_matrix_level_independence" },
+  proofs: ["prf:transfer-matrix-level-independence"],
   title: "Transfer matrix level independence",
   tags: [
     "transfer-matrix", "hadron", "vertex-operator",
@@ -15,9 +12,11 @@ export default conjecture({
   uses: [
     "def:categorical-transfer-matrix",
     "def:bundle-isotopy-equivalence",
+    "prop:markov-theorem",
   ],
+  cites: ["birman1974", "jones1987"],
   authorNotes: [
-    { kind: "status", date: "2026-12-11", body: "Restated as a conjecture (result-completeness standing rule 1, bean qou-8nrb): the Lean transfer_matrix_level_independence_of_derived only shows that configurations with equal constituent lists have equal fold, a structure-field rewrite; part 1 (agreement with the Markov trace of the composite), part 2 (path independence of the writhe-normalised trace) and part 3 (well-definedness on isotopy classes, via Markov's theorem) are not formalised. The argument is kept as rem:transfer-matrix-level-independence-argument." },
+    { kind: "status", date: "2026-12-11", body: "Upgraded back from conj:transfer-matrix-level-independence (bean qou-8nrb). `QOU.MathlibExt.MarkovMoveInvariance.transfer_matrix_level_independence` proves, for any Markov trace on a braided tower over a commutative ring (the Ocneanu trace on the Hecke tower is one): part 1 from `tr_chainWord` and trace cyclicity; conjugation invariance; and invariance of the normalised trace under both Markov moves, hence under Markov equivalence. The passage from isotopic closures to Markov equivalence is Markov's theorem (prop:markov-theorem, provedIn birman1974, its Lean tracked by bean 37dd). The normalisation is written with units s, t, s^2 = z, t^2 = z_-, so no square root is taken in the ring. The former lean.ref transfer_matrix_level_independence_of_derived is superseded." },
     { kind: "status", date: "2026-12-01", body: "Statement clause \"Conditional on crystal-graph-realization\" dropped (owner card 2026-12-01, \"fix remainign\"): the proof does not use it. Wording change only." },
     { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:crystal-graph-realization` from uses: the proof of parts 1 to 3 uses the constituent-composite lemma, Markov's theorem and the Markov trace product, and never the crystal-graph realisation; the conditional banner in the prose is now stronger than the proof needs." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration transfer_matrix_level_independence_of_derived proves that configurations with equal constituent polynomials have equal composite, given that the composite is the product of the constituents (a field of DerivedComposite); the derivation of the composite Markov trace from the constituent insertion points is not formalised." },

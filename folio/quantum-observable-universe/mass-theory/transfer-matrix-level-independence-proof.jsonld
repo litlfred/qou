@@ -5,21 +5,24 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/rem-transfer-matrix-level-independence-argument",
+  "@id": "papers/quantum-observable-universe/blocks/prf-transfer-matrix-level-independence",
   "@type": [
-    "folio-assistant-core:Remark",
+    "folio-assistant-sci:Proof",
     "doco:Section"
   ],
-  "label": "rem:transfer-matrix-level-independence-argument",
-  "kind": "remark",
+  "label": "prf:transfer-matrix-level-independence",
+  "kind": "proof",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-transfer-matrix-level-independence",
+    "papers/quantum-observable-universe/blocks/prop-transfer-matrix-level-independence",
     "papers/quantum-observable-universe/blocks/lem-tmli-constituent-composite-agreement",
     "papers/quantum-observable-universe/blocks/conj-vertex-is-exceptional-divisor",
     "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
-    "papers/quantum-observable-universe/blocks/thm-markov-trace-product"
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-product",
+    "papers/quantum-observable-universe/blocks/prop-markov-theorem"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-transfer-matrix-level-independence",
+  "cites": [
+    "references/birman1974"
+  ],
   "text": "transfer-matrix-level-independence-proof.md",
   "provenance": "authored"
 }
