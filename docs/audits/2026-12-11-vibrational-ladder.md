@@ -77,3 +77,13 @@ Structural lessons: bar-even quantities (flip coefficient lambda(q) = lambda(1/q
   Wang (exponent minimised): r_e 1.414 a0 (−0.9 % PASS), omega_e 4206 cm^-1 (+4.6 % PASS), D_e 3.78 eV (+25 % FAIL), omega_e x_e/B_e 2.36 (−15 % FAIL).
   So the equilibrium-Coulomb-energy route gives the bond length and harmonic frequency to ~5 %, and the shape number to 15 %.
 - R13 crossing count N per bond step, x = N ln q0: candidates 2, 3, 5, 10 (and the fitted label 12) give 0.04 to 1.57; all FAIL.
+
+## Addendum F: literature and R14 (UBER)
+References added to references.bib (bib only; no PDFs here, so no referenced L1 entries yet, and no full text):
+varshni1957, ferrante1983 (UBER for diatomics), rose1983, ruedenberg1962, kolos1964, kolos1968.
+Library rescan (scripts/library-question-scan.py, bond-potential terms): only pauling1932 is relevant; nothing on potential shapes.
+R14 (preregistered; UBER shape, QOU D, Wang k and r_e): Sutherland Delta = 2.037.
+- R14a UBER form with its 0.05 a*^3 term: omega_e x_e/B_e 2.351 (−15.2 %) FAIL.
+- R14b Rydberg form: 1.867 (+6.8 %) PASS.
+Two forms, one passes: neither is adopted (no choice by miss). Information only: the measured H2 Delta is 2.078, so the
+derived scale Delta (QOU depth with Wang curvature and length) is within 2 %; the remaining spread is the shape family.
