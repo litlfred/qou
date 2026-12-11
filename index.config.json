@@ -74,7 +74,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "1f1f33518578e6a441bd3d7a2626972b477c390d",
+          "ref": "3471ecf453c3383639772d168dc70aa94b92e613",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -99,7 +99,7 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-12-05",
-              "ref": "1f1f33518578e6a441bd3d7a2626972b477c390d",
+              "ref": "3471ecf453c3383639772d168dc70aa94b92e613",
               "evidence": "litlfred 2026-12-05T09:02Z tapped \"Yes, repin qou again\" on the card \"Repin qou again for tools 2635 and sci 280, landed after your tap?\" (cmsg_01CLiYvjTLE97k3bqmy2GDQMKgw7LXmqGvoQiXagqTh68s) in the project thread \"Land the platform chain\". Brings cat-harness-tools #2635 and folio-assistant-sci #280."
             }
           }
