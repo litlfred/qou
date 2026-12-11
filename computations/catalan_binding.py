@@ -87,20 +87,27 @@ w_sym, w_std, w_alt = w_sym / _W_TOT, w_std / _W_TOT, w_alt / _W_TOT
 
 
 class PhiDivergent(ValueError):
-    """Φ_q(z) has no value: |z| ≥ q0 lies outside the disc of convergence."""
+    """Φ_q(z) has no value: z is a pole q0^k (k ≥ 1) of the product."""
 
 
 def Phi_q(z_val, max_k=4000):
     """Φ_q(z) = ∏_{k≥1} (1 − q^{−k} z)^{−1} at mp.dps.
 
-    Raises outside the disc of convergence |z| < q0 instead of returning a
-    sentinel: the old float path clamped |z| to `q0 * 0.995` and turned any
-    failure into ln Φ = 0, which hid divergent inputs as zero contributions.
+    Since q0 > 1, Σ_k q0^{−k}|z| converges for every z, so the product
+    ∏_{k≥1}(1 − q0^{−k} z) converges for every z and its inverse is the
+    meromorphic function on all of ℂ with simple poles at z = q0^k (k ≥ 1).
+    Evaluating the product directly therefore IS the analytic continuation
+    past |z| = q0 that `tower-binding-energy.md` states; only the power series
+    in z stops at the first pole |z| = q0. Raises exactly at a pole. (The old
+    float path clamped |z| to `q0 * 0.995`; a later version refused |z| ≥ q0.
+    Both are gone.)
     """
     z_val = mp.mpf(z_val)
-    if abs(z_val) >= q0:
-        raise PhiDivergent(f"Phi_q: |z| = {mp.nstr(abs(z_val), 12)} >= q0, "
-                         "outside the disc of convergence")
+    qk = q0
+    while qk <= abs(z_val):
+        if z_val == qk:
+            raise PhiDivergent(f"Phi_q: z = {mp.nstr(z_val, 12)} is a pole q0^k")
+        qk *= q0
     product = mp.mpf(1)
     qi_pow = qi0
     tiny = mp.mpf(10) ** (-(mp.dps + 5))
@@ -135,10 +142,9 @@ def phi_atom_tower_per_block(Z: int, N: int,
     vols = atom_per_generator_volumes(Z, N, include_inter=include_inter)
 
     def _log_phi(v):
-        p = Phi_q(abs(mp.mpf(v)))
-        if p <= 0:
-            raise ValueError(f"Phi_q(|{mp.nstr(v, 12)}|) = {mp.nstr(p, 12)} <= 0")
-        return mp.log(p)
+        # ln|Φ_q|, as the formula is written: past the first pole q0 the
+        # product can be negative (one negative factor per pole below |V|).
+        return mp.log(abs(Phi_q(abs(mp.mpf(v)))))
     sym_sum = mp.fsum(_log_phi(v["sym"]) for v in vols)
     std_sum = mp.fsum(_log_phi(v["std"]) for v in vols)
     alt_sum = mp.fsum(_log_phi(v["alt"]) for v in vols)
