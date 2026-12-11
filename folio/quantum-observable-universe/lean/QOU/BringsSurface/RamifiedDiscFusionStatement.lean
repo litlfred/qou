@@ -43,7 +43,6 @@ theorem ramified_disc_fusion_statement (ζ : R) (hζ : ζ ^ 2 + ζ + 1 = 0) (c :
   have h5 : ζ ^ 5 = ζ ^ 2 := by linear_combination ζ ^ 2 * h3
   have h6 : ζ ^ 6 = 1 := by linear_combination (ζ ^ 3 + 1) * h3
   refine ⟨h3, ⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;>
-    simp only [w, cyc, t0, t1, t2, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons] <;>
+    simp [w, cyc, t0, t1, t2] <;>
     ring_nf <;> simp only [h3, h4, h5, h6] <;> ring
 end QOU.BringsSurface.RamifiedDiscFusion

@@ -121,7 +121,7 @@ theorem jz_two : jz 2 = 110592 / 739 := by unfold jz; norm_num
 
 /-- **`prop:color-elliptic`, the algebraic content.** -/
 theorem color_elliptic_statement :
-    (∀ {K : Type} [Field K] [CharZero K] (x : Fin 5 → K), pSum 1 x = 0 → pSum 2 x = 0 → pSum 3 x = 0 → h3 (x 2) (x 0) (x 1) = 0)
+    (∀ {K : Type} [CommRing K] (x : Fin 5 → K), IsUnit (6 : K) → pSum 1 x = 0 → pSum 2 x = 0 → pSum 3 x = 0 → h3 (x 2) (x 0) (x 1) = 0)
     ∧ (∀ {R : Type} [CommRing R] (X z : R), F X z = h3 X z 1)
     ∧ (∀ {R : Type} [CommRing R] (a b c : R), G50a1 (-a - b - 3 * c) (-3 * a + 2 * b + c) (2 * a + 2 * b + c) = 25 * h3 a b c)
     ∧ (∀ {R : Type} [CommRing R] (X Y Z : R), h3 (-Y + Z) (X + Y + 2 * Z) (-2 * X - Z) = 5 * G50a1 X Y Z)
@@ -130,12 +130,10 @@ theorem color_elliptic_statement :
         disc3 (z + 1) (z ^ 2 + z + 1) (z ^ 3 + z ^ 2 + z + 1) = -D z 1 ∧ D (1 : R) 0 = 16)
     ∧ (jz 0 = 128 ∧ jz 2 = 110592 / 739) := by
   refine ⟨?_, F_eq_h3, h3_to_50a1, G50a1_to_h3, curve50a1_invariants, disc_F, jz_zero, jz_two⟩
-  intro K _ _ x h1 h2 h3'
+  intro K _ x hu h1 h2 h3'
   have h := h3_mem_ideal x
   rw [h1, h2, h3'] at h
   have : (6 : K) * h3 (x 2) (x 0) (x 1) = 0 := by simpa using h
-  rcases mul_eq_zero.mp this with h6 | h6
-  · norm_num at h6
-  · exact h6
+  exact hu.mul_right_eq_zero.mp this
 
 end QOU.Brings.ColorEllipticStatement

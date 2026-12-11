@@ -1,3 +1,4 @@
+import Mathlib.Data.Fintype.Perm
 import Mathlib.Data.Complex.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.RingTheory.RootsOfUnity.Complex
@@ -150,27 +151,21 @@ theorem quintic_gauss_sum_eq_sqrt_five :
   rw [this, hs]; push_cast; ring
 
 /-- **A group of order `5` acts trivially on any three-point set**: an orbit has size dividing
-`5` and at most `3`, so size `1`. -/
+`5` and at most `3`, so size `1`; equivalently, the permutation it induces has order dividing
+both `5` and `|S₃| = 6`. -/
 theorem order_five_acts_trivially_on_three {G X : Type*} [Group G] [Fintype G] [MulAction G X]
     [Fintype X] [DecidableEq X] (hG : Fintype.card G = 5) (hX : Fintype.card X = 3) (g : G) (x : X) :
     g • x = x := by
-  classical
-  have hdvd : Fintype.card (MulAction.orbit G x) ∣ Fintype.card G := by
-    rw [← MulAction.card_orbit_mul_card_stabilizer_eq_card_group G x]
-    exact Dvd.intro _ rfl
-  have hle : Fintype.card (MulAction.orbit G x) ≤ 3 := by
-    rw [← hX]; exact Fintype.card_subtype_le _
-  rw [hG] at hdvd
-  have h1 : Fintype.card (MulAction.orbit G x) = 1 := by
-    rcases (Nat.dvd_prime Nat.prime_five).mp hdvd with h | h
-    · exact h
-    · omega
-  have hmem : g • x ∈ MulAction.orbit G x := MulAction.mem_orbit x g
-  have hself : x ∈ MulAction.orbit G x := MulAction.mem_orbit_self x
-  rw [Fintype.card_eq_one_iff] at h1
-  obtain ⟨y, hy⟩ := h1
-  have := (hy ⟨_, hmem⟩).trans (hy ⟨_, hself⟩).symm
-  exact congrArg Subtype.val this
+  -- The permutation `x ↦ g • x` satisfies `σ⁵ = 1` (since `g⁵ = 1`) and `σ⁶ = 1`
+  -- (since `|Perm X| = 3! = 6`), hence `σ = 1`.
+  have h5 : g ^ 5 = 1 := hG ▸ pow_card_eq_one
+  have hp : Fintype.card (Equiv.Perm X) = 6 := by rw [Fintype.card_perm, hX]; rfl
+  have h6 : (MulAction.toPermHom G X g) ^ 6 = 1 := hp ▸ pow_card_eq_one
+  have h5' : (MulAction.toPermHom G X g) ^ 5 = 1 := by rw [← map_pow, h5, map_one]
+  have h1 : MulAction.toPermHom G X g = 1 := by
+    rw [pow_succ, h5', one_mul] at h6; exact h6
+  have := congrArg (fun σ : Equiv.Perm X => σ x) h1
+  simpa using this
 
 /-- **`prop:bring-trefoil-cinquefoil-channel`, as stated.** (1) the genus chain of the two torus
 knots; (2) a group of order `5` fixes every point of a three-point set; (3) the quadratic Gauss
