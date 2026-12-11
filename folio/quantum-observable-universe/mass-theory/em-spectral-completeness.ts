@@ -2,16 +2,16 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `em_spectral_completeness` proves that over a ring with two eigenvalues whose difference is a unit there are two nonzero orthogonal idempotent $2 \\times 2$ matrices summing to the identity; that these are the central idempotents of $\\mathrm{End}_{\\mathbf{C}}(A \\otimes A)$, its freeness of rank $2$, the identification $V_- \\cong \\mathbf{1}$, and the spectral decomposition of $c_{A,A}$ are not formalised." },
+    { kind: "caveat", date: "2026-12-11", body: "The Lean declaration `em_spectral_completeness_hecke` proves, over any commutative ring $R$ with $q$ a unit and for any $R$-algebra element $\\sigma$ with $\\sigma^2 = (q - q^{-1})\\sigma + 1$: the cleared relations $U^2 = [2]_q U$, $\\sigma U = -q^{-1} U$, $\\sigma(\\sigma + q^{-1}) = q(\\sigma + q^{-1})$, $U(\\sigma + q^{-1}) = 0$, $U + (\\sigma + q^{-1}) = [2]_q$ and $[3]_q + 1 = [2]_q^2$; given $[2]_q$ a unit, the orthogonal idempotents $e_\\pm$ summing to $1$ with $[2]_q e_- = U$, $[2]_q e_+ = \\sigma + q^{-1}$ and $\\sigma = q e_+ - q^{-1} e_-$; and, as a non-vacuity witness, a $2 \\times 2$ matrix model with both idempotents non-zero. The uniqueness of the idempotents, the freeness of $\\mathrm{End}_{\\mathbf{C}}(A \\otimes A)$, the identification $V_- \\cong \\mathbf{1}$ and the values $\\mathrm{tr}_q(e_+) = [3]_q$, $\\mathrm{tr}_q(e_-) = 1$ are not formalised (`HeckeTwoStrand.trace_completeness` takes them as hypotheses)." },
   ],
   label: "thm:em-spectral-completeness",
   title:
     "Two-strand spectral completeness over a commutative ring $R$",
   lean: {
-    ref: "qou:QOU.Archimedean.em_spectral_completeness",
+    ref: "qou:QOU.Archimedean.em_spectral_completeness_hecke",
     validation: "not_checked",
   },
-  uses: ["prop:wedderburn-trace-identity"],
+  uses: ["prop:wedderburn-trace-identity", "prop:braiding-eigenvalue-extraction"],
   computation: {
     engine: "python",
     script: "computations/rt_c23_singlet_sign_core.py",
