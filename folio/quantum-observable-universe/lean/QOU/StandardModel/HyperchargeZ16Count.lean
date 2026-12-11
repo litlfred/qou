@@ -58,7 +58,10 @@ namespace QOU.StandardModel.HyperchargeZ16
 
 /-- The six left-handed multiplets of one generation with the neutral singlet. -/
 inductive Mult | Q | uc | dc | L | ec | nuc
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+instance : Fintype Mult :=
+  ⟨{.Q, .uc, .dc, .L, .ec, .nuc}, fun x => by cases x <;> decide⟩
 
 open Mult
 

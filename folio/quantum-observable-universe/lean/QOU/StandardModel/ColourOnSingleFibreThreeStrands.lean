@@ -297,7 +297,9 @@ theorem finrank_commutant_le_two : finrank ℚ commutant ≤ 2 := by
   calc finrank ℚ commutant ≤ finrank ℚ (Submodule.span ℚ ({B₀, B₁} : Set _)) :=
         Submodule.finrank_mono commutant_le_span
     _ ≤ ({B₀, B₁} : Finset _).card := by
-        simpa using finrank_span_finset_le_card ({B₀, B₁} : Finset (Matrix (Fin 8) (Fin 8) ℚ))
+        have h := finrank_span_finset_le_card (R := ℚ)
+          ({B₀, B₁} : Finset (Matrix (Fin 8) (Fin 8) ℚ))
+        rwa [Finset.coe_insert, Finset.coe_singleton] at h
     _ ≤ 2 := Finset.card_le_two
 
 open QOU.MathlibExt.OctonionDerivations in
