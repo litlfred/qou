@@ -1,0 +1,83 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0228",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Only Lean with a human semantic equivalent counts as proof (Mathlib and QOU definitions); the q-RH, q-NS, Collatz and P vs NP accounts are written as clear section intros, not…",
+  "decides": "Only Lean with a human semantic equivalent counts as proof (Mathlib and QOU definitions); the q-RH, q-NS, Collatz and P vs NP accounts are written as clear section intros, not…",
+  "statement": "Only Lean with a human semantic equivalent counts as proof (Mathlib and QOU definitions); the q-RH, q-NS, Collatz and P vs NP accounts are written as clear section intros, not separate write-ups.",
+  "topics": [
+    "lean",
+    "paper",
+    "rh"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L433",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L433",
+      "quote": "only lean is permitted if it has human semantic equivalent (mathlib and qou) … Not trying to prove RH, just what can you say about RH in QOU. Same lostur for NS … (and Kollatz and P va NP). Reevaluate p vs no stamenta in view of intent and cellular automata an inner vs outer automorphisms … Not separate Right-Ups just clear in the intros for the book in the respective section/chapters"
+    }
+  ],
+  "decidedAt": "2026-11-28",
+  "raisedAt": "2026-11-28",
+  "history": [
+    {
+      "at": "2026-11-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 433"
+    }
+  ],
+  "summary": "Only Lean with a human semantic equivalent counts as proof (Mathlib and QOU definitions); the q-RH, q-NS, Collatz and P vs NP accounts are written as clear section intros, not…",
+  "createdAt": "2026-11-28",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L433",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

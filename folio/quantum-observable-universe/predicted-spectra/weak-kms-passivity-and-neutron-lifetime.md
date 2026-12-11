@@ -39,21 +39,11 @@ Let $R$ be a commutative ring, let $q \in R^\times$ be a unit with balanced two-
    and the **Herman Feshbach** \cite{feshbach1958} open-channel decay set $\{i : E_i < E_0\}$ is empty, forcing exact vanishing of the proton decay width $\Gamma_p = \sum_{E_i < E_0} \gamma_i = 0$ for arbitrary partial channel weights $\gamma_i$.
 
 4. **Conditional free-neutron Fermi inverse-lifetime bridge.**
-   Over a strict ordered field $K$ equipped with period symbol $p > 0$, deformation unit $q > 0$, Bring--Schwinger electroweak ratio $\alpha_v = m_p / v > 0$ solving $1/\alpha_v = T_{\mathrm{EW}}(p, q) - \alpha_v H(p, q)(1 - \hbar_q^2 \alpha_v)$, positive mass and action scales $(m_e, m_p, \hbar)$, and relativistic phase-space integral $f > 0$ ([hadron half-life](#def:hadron-half-life)), the cleared Fermi rate relation $\Gamma_n (4p^3 \hbar m_p^4) = \alpha_v^4 m_e^5 V_{ud}(q)^2 (1 + 3g_A^{(0)}(q)^2) f$ and $\tau_n \Gamma_n = 1$ imply $\Gamma_n > 0$, $\tau_n > 0$, and
+   Over a strict ordered field $K$ equipped with period symbol $p > 0$, deformation unit $q > 0$, Bring--Schwinger electroweak ratio $\alpha_v = m_p / v > 0$ solving $1/\alpha_v = T_{\mathrm{EW}}(p, q) - \alpha_v H(p, q)(1 - \hbar_q^2 \alpha_v)$, positive mass and action scales $(m_e, m_p, \hbar)$, relativistic phase-space integral $f > 0$ ([hadron half-life](#def:hadron-half-life)), and radiative factor $r > 0$ (the QED factor $(1 + \delta_R')(1 + \Delta_R^V)$ of the rate law, an input like $f$), the cleared Fermi rate relation $\Gamma_n (4p^3 \hbar m_p^4) = \alpha_v^4 m_e^5 V_{ud}(q)^2 (1 + 3g_A^{(0)}(q)^2) f\,r$ and $\tau_n \Gamma_n = 1$ imply $\Gamma_n > 0$, $\tau_n > 0$, and
 
    $$
-     \tau_n\,\alpha_v^4\,m_e^5\,V_{ud}(q)^2\bigl(1 + 3g_A^{(0)}(q)^2\bigr)\,f
+     \tau_n\,\alpha_v^4\,m_e^5\,V_{ud}(q)^2\bigl(1 + 3g_A^{(0)}(q)^2\bigr)\,f\,r
      \;=\; 4\,p^3\,\hbar\,m_p^4.
    $$
 
-**Empirical comparison (zero fitted parameters).** Evaluating at the proton-anchored parameter $q_0 \approx 1.10997858275138$ ([calibration inputs](#rem:calibration-inputs)) with exact SI reduced Planck constant $\hbar = h / (2\pi e \cdot 10^6) \approx 6.58211957 \times 10^{-22}\;\mathrm{MeV\cdot s}$, derived Bring--Schwinger Fermi constant $G_F = \alpha_v^2 / (\sqrt{2}\,m_p^2) \approx 1.16637877 \times 10^{-5}\;\mathrm{GeV}^{-2}$ ($N_v \approx 262.418169$), and **Heinrich Behrens** and **Wolfgang Bühring** \cite{behrens-buhring1982} Dirac Coulomb phase space $f_C = 1.6887$ alongside bare relativistic phase space $f_0(W_0) \approx 1.636099$ ([transition energy](#def:Q-value-transition), [beta decay as crossing change](#def:beta-decay-skein)) yields:
-
-| Observable | Conditional expression | Value at $q_0$ | Experimental reference | Residual |
-|:---|:---|---:|---:|---:|
-| Axial-vector coupling $g_A^{(0)}$ | $\tfrac{5}{3}\bigl([3]_{q_0}/[2]_{q_0}^2\bigr)$ | $1.25450$ | $1.2754(13)$ | $-1.64\%$ |
-| Cabibbo matrix element $\|V_{ud}\|$ | $(1 + 4P_{q_0}^{\mathrm{coll}})^{-1/2}$ | $0.97906$ | $0.97373(31)$ | $+0.55\%$ |
-| Proton total decay width $\Gamma_p$ | $\sum_{E_i < E_0} \gamma_i$ ($B = 1$ ground state) | $0\;\mathrm{MeV}$ | $< 5.79 \times 10^{-66}\;\mathrm{MeV}$ | Exact ($0$) |
-| Neutron lifetime $\tau_n^{\mathrm{bare}}$ | $\hbar / \Gamma_n(f_0)$ (bare phase space $f_0$) | $959.71\;\mathrm{s}$ | $878.4(5)\;\mathrm{s}$ | $+9.26\%$ |
-| Neutron lifetime $\tau_n^{f_C}$ | $\hbar / \Gamma_n(f_C)$ (Coulomb phase space $f_C$) | $929.82\;\mathrm{s}$ | $878.4(5)\;\mathrm{s}$ | $+5.85\%$ |
-
-By contrast, an undressed ten-crossing power $(P_{q_0}^{\mathrm{coll}})^{10} \approx 2.18 \times 10^{-20}$ or half-angle power $(\tanh^2(\tfrac{1}{2}\ln q_0))^{10} \approx 2.19 \times 10^{-26}$ on $T_{3,5}$ differs by ten orders of magnitude from $(G_F m_p^2)^2 = 1/(2N_v^4) \approx 1.05 \times 10^{-10}$, isolating the Bring--Schwinger fixed point $N_v$ rather than a naive ten-fold power as the electroweak amplitude scale.
+The evaluation of these expressions at the proton-anchored parameter, and its comparison with measured values, is in [the empirical comparison remark](#rem:weak-kms-neutron-lifetime-comparison); it is not part of the statement.

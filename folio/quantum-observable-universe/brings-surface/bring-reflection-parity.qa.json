@@ -20,8 +20,23 @@
         "severity": "major",
         "evidence": "disagree: lean.ref hopf_trace_h1_reversing (BringReflectionParity.lean:186) is decide on literal vectors for the H1 sentence only; 'the full isometry group is S_5 x <c>, of order 240' (.md:1) is not formalised.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "99a1276ab8f2",
+          "ts": "0a6eac1b1e05"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:38:47.014Z",
+        "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
+        "evidence": "md items 1-4 vs BringReflectionParityStatement.lean reflection_parity_statement: T relations+uniqueness, c fixes no cell, chi(B/c)=-3, no real points, flag-triangle products/signs, Hopf trace on H1, vertex functions, parity split/unique, recovery via parity_types_from_quotient_spectra (quotient multiplicities defined by the invariant-dimension matrix, as the proof says). Aut=S5 is a stated cited input (riera-rodriguez-1992, bean qou-aguv). Axioms standard."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:35:44.313Z"
+  "updated_at": "2026-12-11T15:38:47.014Z"
 }

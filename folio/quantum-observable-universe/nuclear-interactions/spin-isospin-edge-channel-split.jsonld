@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-spin-isospin-edge-channel-split",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:spin-isospin-edge-channel-split",
+  "kind": "proposition",
+  "title": "The like and pn edge classes split by spin--isospin channel",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-spin-isospin-edge-channel-split"
+  ],
+  "cites": [
+    "references/wigner1937"
+  ],
+  "tags": [
+    "wigner-su4",
+    "spin-isospin",
+    "isospin",
+    "bond-network",
+    "pair-channel"
+  ],
+  "leanRef": "qou:QOU.Nuclear.SpinIsospinEdgeChannelSplit.channel_split",
+  "text": "spin-isospin-edge-channel-split.md",
+  "leanSource": "spin-isospin-edge-channel-split.lean",
+  "provenance": "authored"
+}

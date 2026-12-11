@@ -127,6 +127,27 @@ def tr_m_atom_zn(Z: int, N: int, *, m_pp: int = 1, m_pn: int = 1,
     serialise it (`by_partition`, `n_partitions`). `max_rows=2` caps it too,
     for trace-only callers; it refuses if a weight it would drop is nonzero.
     """
+    if type(q).__name__ == "arb":
+        # BALL PATH (bean qou-sdx10): certified balls, no working precision. y_λ are
+        # the exact convention-D rational functions on the ball; χ is the transfer
+        # in ball arithmetic. The word is the production word (its float d tags are
+        # re-identified in the ring of q by `chi_monotone_transfer._word_exact`).
+        from closed_form_tau_M import _y_lambda_ball
+        n = 3 * (Z + N)
+        y = _y_lambda_ball(n, q)
+        t0 = time.time()
+        chi_atom = chi_all_lambda_any(
+            atom_braid_word_3A(Z, N, m_pp=m_pp, m_pn=m_pn, m_nn=m_nn,
+                               include_inter=True), n, q=q)
+        chi_free = chi_all_lambda_any(
+            atom_braid_word_3A(Z, N, m_pp=m_pp, m_pn=m_pn, m_nn=m_nn,
+                               include_inter=False), n, q=q)
+        wall = time.time() - t0
+        zero = type(q)(0)
+
+        def _tr(chi):
+            return sum((y[l] * chi[l] for l in y if l in chi), zero)
+        return _tr(chi_atom), _tr(chi_free), chi_atom, wall
     if mp.mp.dps < dps:
         mp.mp.dps = dps
     n = 3 * (Z + N)
@@ -292,7 +313,7 @@ def main() -> int:
         )
     w.add_assertion(
         "free_chi_matches_parabolic_lr_50dps",
-        computed=free_lr_max, expected=0.0, tolerance=1e-40,
+        computed=free_lr_max, expected=0.0, tolerance=1e-40,  # float64-ok: witness tolerance tag, not a computed value
         source="chi_free_via_lr (independent parabolic-LR formula)",
     )
     w.save()

@@ -176,6 +176,55 @@ def borromean_binding(Z: int, N: int, dps: int = WORK_DPS) -> dict[str, Any]:
         }
 
 
+def borromean_binding_legacy_ball(Z: int, N: int, prec: int = 400) -> dict[str, Any]:
+    """The legacy keys `tau`, `B_can0`, `B_tower` of `borromean_binding` as Arb balls
+    (bean qou-sdx10).
+
+    Same formulas as `_params` + `borromean_binding`: q is the certified proton-pin
+    ball `qou_substrate.exact.q0_ball` (the cut `q_at` approximates), m_e its published
+    decimal (`certified_cut.src`), E0 = `qbeta_e0.canonical_scaled`, and Li_2^q
+    from `li_2_q_ball` (certified tail). No working precision is set; every
+    comparison downstream is a certified ball comparison.
+    """
+    from flint import arb, ctx, fmpq
+    from qou_substrate.exact import q0_ball
+    from certified_cut import src
+    from _li_2_q_util import li_2_q_ball
+
+    with ctx.workprec(prec):
+        q = +q0_ball(prec)
+        fe = src(M_E)
+        me = arb(fmpq(fe.numerator, fe.denominator))
+        h = q - 1 / q
+        e0 = _qbeta_e0.canonical_scaled(me, q)
+        z = q**3 / (q**2 + 1)
+        tau = (4 + h**2 - 3 * h**4 - h**6) / (h**2 + 4)
+        z2 = z * z
+        f_pp, f_pn, f_nn = z, z, z - h
+        one = arb(1)
+        ratio = (
+            (f_pp ** max(Z - 1, 0))
+            * (f_pn if Z and N else one)
+            * (f_nn ** max(N - 1, 0))
+        )
+        trf = tau ** (Z + N)
+        dtr = trf - trf * ratio
+
+        def g(x):
+            return -li_2_q_ball(-x, q)
+
+        pair = arb(0)
+        for cnt, fb in (
+            ((Z * (Z - 1)) // 2, f_pp),
+            (Z * N, f_pn),
+            ((N * (N - 1)) // 2, f_nn),
+        ):
+            if cnt:
+                pair += cnt * (g(tau * tau) - g(tau * tau * fb))
+        return {"Z": Z, "N": N, "A": Z + N, "tau": tau,
+                "B_can0": e0 * dtr, "B_tower": e0 * (dtr + z2 * pair)}
+
+
 def recompute(
     dps: int = WORK_DPS,
 ) -> tuple[mp.mpf, mp.mpf, mp.mpf, mp.mpf, mp.mpf, mp.mpf, mp.mpf, list[dict[str, Any]]]:

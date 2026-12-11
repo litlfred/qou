@@ -1,0 +1,102 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0616",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Third-party literature that is not open-licensed is light-ingested: bibliography entry plus access status, no full text; a snapshot of one result is added only when a derivation…",
+  "decides": "Third-party literature that is not open-licensed is light-ingested: bibliography entry plus access status, no full text; a snapshot of one result is added only when a derivation…",
+  "statement": "Third-party literature that is not open-licensed is light-ingested: bibliography entry plus access status, no full text; a snapshot of one result is added only when a derivation relies on that result.",
+  "topics": [
+    "pull-requests",
+    "beans",
+    "nuclear",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L753",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L753",
+      "quote": "Light ingest unless a particular result then snapshot"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11274",
+      "url": "https://github.com/litlfred/qou/pull/11274"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-zghj"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 753"
+    }
+  ],
+  "summary": "Third-party literature that is not open-licensed is light-ingested: bibliography entry plus access status, no full text; a snapshot of one result is added only when a derivation…",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L753",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11274",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

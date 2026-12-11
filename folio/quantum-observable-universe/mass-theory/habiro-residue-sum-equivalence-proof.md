@@ -1,5 +1,5 @@
 **Scope.** The identification of the principal parts below with the stratum residues
-of [the Gröbner–Shirshov residue spectral sum](#prop:gb-residue-spectral-sum) in its
+of [the Gröbner–Shirshov residue spectral sum](#conj:gb-residue-spectral-sum) in its
 formal reading, where they carry the quantum dilogarithm $\Phi_q$ and a formal Cauchy
 kernel, is not proved here; its [proton instance](#conj:gs-archimedean-agreement-residue)
 is a conjecture.
@@ -12,7 +12,7 @@ principal parts at its poles. Both are exact identities in $\mathbb{Q}(u)$, so t
 remain equal after evaluation at any $u_0$ that is not a pole.
 
 **Step 1: the trace is a rational function with known poles.** Fix $T_w \in H_n(q)$.
-By [the pole structure of the mass trace](#prop:full-pole-structure-mass-trace), which
+By [the pole structure of the mass trace](#conj:full-pole-structure-mass-trace), which
 rests on Jones's description of the Markov trace \cite{jones1987},
 $\mathrm{tr}_M(T_w)$ is a polynomial of degree at most $n-1$ in
 $z = q^3/(q^2+1)$ with coefficients in $\mathbb{Z}[h]$, $h = q - q^{-1}$. Substituting

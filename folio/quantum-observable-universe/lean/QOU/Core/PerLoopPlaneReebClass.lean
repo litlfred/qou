@@ -25,8 +25,8 @@ theorem reeb_fibreLine_agree_iff {q : ℝ} (hq : 0 < q) :
   · intro h
     have h2 := h.radial_unrescaled
     have : q ^ 2 = 1 := by
-      have hq0 : q ≠ 0 := hq.ne'
-      field_simp at h2; linarith
+      rw [inv_pow, inv_eq_one] at h2
+      exact h2
     nlinarith [sq_nonneg (q - 1), sq_nonneg (q + 1)]
   · rintro rfl; exact ⟨rfl, by norm_num⟩
 

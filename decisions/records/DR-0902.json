@@ -1,0 +1,129 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0902",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "knots-particles-confinement agreement fails: fix the Lean and the wording together, in one math PR",
+  "decides": "How should I fix the 21 knots-particles-confinement blocks whose Lean disagrees?",
+  "statement": "knots-particles-confinement agreement fails: fix the Lean and the wording together, in one math PR.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Lean and wording together",
+      "chosen": true
+    },
+    {
+      "label": "Lean backing first",
+      "chosen": false
+    },
+    {
+      "label": "Wording only",
+      "chosen": false
+    },
+    {
+      "label": "Hold",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L42",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L42",
+      "quote": "Lean and wording together"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg3YJs9nt3BwzyFMmqGGPe8K"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13199",
+      "url": "https://github.com/litlfred/qou/pull/13199"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-oef2"
+    },
+    {
+      "kind": "file",
+      "ref": "bean `qou-oef2`; QA verdicts PR #13199"
+    }
+  ],
+  "decidedAt": "2026-12-08",
+  "raisedAt": "2026-12-08",
+  "history": [
+    {
+      "at": "2026-12-08",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 42"
+    }
+  ],
+  "summary": "knots-particles-confinement agreement fails: fix the Lean and the wording together, in one math PR",
+  "createdAt": "2026-12-08",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L42",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13199",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}
