@@ -15,6 +15,17 @@ real-power facts about `q^{1/2}` and the false proton/neutron/deuteron Skein
 instantiation. Same namespace and names as before.
 -/
 
+namespace QOU.MassDerivation
+
+/-- The muon-pin decimal `q ≈ 1.1097` (stale; the production pin is the proton pin).
+    Moved here from `QOU.MassTheory.MassDerivation` on 2026-12-11 (owner card "Restate symbolic,
+    retire windows"): `MassDerivation` is now symbolic in the mass ratio, and this measured-data
+    file is the only remaining consumer. It is retired together with this file's measured-value
+    statements, which have their own audit (PR #13491). -/
+noncomputable def substrate_q : ℝ := 1.1097
+
+end QOU.MassDerivation
+
 open QOU.MassDerivation QOU.KnotRegistry
 open QOU.KnotTheory hiding vol_figure_eight
 
@@ -268,20 +279,6 @@ noncomputable def h_q_at_substrate : ℝ := quantum_planck substrate_q
 
 /-- The quantum Planck constant squared. -/
 noncomputable def h_q_sq_at_substrate : ℝ := h_q_at_substrate ^ 2
-
-/-- The electron-muon mass ratio is approximately recovered from the
-    figure-eight knot volume and the substrate parameter.
-
-    The residual δ ≈ 0.947 reflects that `substrate_q = 1.1097` is a
-    4-digit decimal approximation to the exact root of `Vol(4₁)/ℏ_q² = μ/e`.
-    The exact substrate parameter is `q = 1/(1 − √(Vol(4₁)/(μ/e))) ≈ 1.10998`,
-    for which the ratio would be exact by construction. -/
-theorem muon_electron_ratio_from_topology :
-    |topological_mass vol_figure_eight substrate_q / electron_mass_MeV
-     - experimental_mu_e_ratio| < 1 := by
-  unfold topological_mass vol_figure_eight substrate_q quantum_planck
-    electron_mass_MeV experimental_mu_e_ratio
-  norm_num
 
 /-- The Borromean rings volume relates to the nucleon mass scale.
     `Vol(6₂³) / ℏ_q² ≈ 746.3`, which is the nucleon mass in units

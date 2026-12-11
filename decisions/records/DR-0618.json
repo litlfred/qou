@@ -1,0 +1,121 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0618",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Within a tetrahedral layer, sites fill compactly (F1): nearest the hole first, then most contacts",
+  "decides": "Switch production to F1, compact layers?",
+  "statement": "Within a tetrahedral layer, sites fill compactly (F1): nearest the hole first, then most contacts.",
+  "topics": [
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "nuclear",
+    "q0",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Switch to F1",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L755",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L755",
+      "quote": "Switch to F1"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11289",
+      "url": "https://github.com/litlfred/qou/pull/11289"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#11287",
+      "url": "https://github.com/litlfred/qou/pull/11287"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-jn4w"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 755"
+    }
+  ],
+  "summary": "Within a tetrahedral layer, sites fill compactly (F1): nearest the hole first, then most contacts",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L755",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11289",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "11287",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

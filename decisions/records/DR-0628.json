@@ -1,0 +1,108 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0628",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The neutron mass stays AME-derived (939.56542179(60) MeV), labelled; it is not switched to CODATA 2022 direct (939.56542194(48) MeV)",
+  "decides": "Switch the neutron mass to CODATA 2022, overriding the Sept 30 choice?",
+  "statement": "The neutron mass stays AME-derived (939.56542179(60) MeV), labelled; it is not switched to CODATA 2022 direct (939.56542194(48) MeV).",
+  "topics": [
+    "decision-cards",
+    "nuclear",
+    "mass",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Keep AME value, add a label",
+      "chosen": true
+    },
+    {
+      "label": "Switch to CODATA 2022",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L765",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L765",
+      "quote": "Keep AME value, add a label … Switch to CODATA 2022"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11252",
+      "url": "https://github.com/litlfred/qou/pull/11252"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 765"
+    }
+  ],
+  "summary": "The neutron mass stays AME-derived (939.56542179(60) MeV), labelled; it is not switched to CODATA 2022 direct (939.56542194(48) MeV)",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L765",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11252",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

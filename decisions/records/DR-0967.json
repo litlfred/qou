@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0967",
+  "status": "raised",
+  "kind": "change-set",
+  "title": "paper: sweep superseded language and retired lettered conventions",
+  "decides": "Should PR #11106 land: paper: sweep superseded language and retired lettered conventions?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#11106",
+      "url": "https://github.com/litlfred/qou/pull/11106"
+    }
+  ],
+  "raisedAt": "2026-12-03T21:47:25Z",
+  "history": [
+    {
+      "at": "2026-12-03T21:47:25Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "draft PR"
+    }
+  ],
+  "summary": "paper: sweep superseded language and retired lettered conventions",
+  "createdAt": "2026-12-03T21:47:25Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#11106",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11106",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}
