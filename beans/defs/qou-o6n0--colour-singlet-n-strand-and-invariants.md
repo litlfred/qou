@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T15:50:00Z
-updated_at: 2026-12-11T15:50:00Z
+updated_at: 2026-12-11T22:31:31Z
 related: [qou-h0v1]
 ---
 
@@ -18,3 +18,7 @@ Filed by the Vol I–II result-completeness drain (owner standing rule 2026-12-1
 ## Done when
 
 Lean proves the n-strand statement and the invariant-subspace identification; the remark becomes a proved result or cites them.
+
+## Fill-lean 2026-12-11 (qou PR #13694, branch claude/fill-lean-F1-2026-12-11)
+
+Colour singlets of V^{x3} are exactly the U_q(gl3)-invariants over a comm ring (BraidKnotOctonion/JimboGl3Invariants.lean: invariants_eq_line); new prop:colour-singlet-invariants. Open: n >= 4 (relabelling to the jimboHeckeHom R-matrix and commutation with n-fold coproducts).

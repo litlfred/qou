@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T17:00:00Z
-updated_at: 2026-12-11T23:00:00Z
+updated_at: 2026-12-11T22:31:31Z
 ---
 
 prop:demazure-fiber-markov-trace (folio/quantum-observable-universe/mass-theory/demazure-fiber-markov-trace.ts) asserts that D_{w0}(lambda) is non-zero for q > 0. The current lean.ref is QOU.BraidsAndKnots.demazure_trace_at_w0_eq_y_of_ssyt_sum (fix round 3, commit 8d83aeb8c; it replaced demazure_at_w0_equals_y_lambda_of_tableau_sum and demazure_at_w0_equals_y_lambda_of_ssyt_sum, which worked under the DemazureModel class). It takes D, w0 and y_lambda as explicit arguments with no class, proves the non-emptiness of the tableau set from l(lambda) <= n (Mathlib highestWeight), and derives the non-vanishing (and the saturation T^Dem(lambda; w0) = y_lambda) from the hypothesis hD that D_{w0}(lambda), at x_i -> q^{i-1}, is a sum of powers of q over a finite set containing every semistandard tableau of the shape with entries < n. That hypothesis is the cited classical input: the Demazure character at the longest element is the character of V(lambda) (argued in Step 1 of the proof), which is the Schur polynomial (fulton-harris1991 Thm. 6.3 for the character of S_lambda C^n; the identification of S_lambda C^n as the irreducible of highest weight lambda is cited to fulton-harris1991 with no theorem number) and s_lambda is the sum over semistandard tableaux of shape lambda with entries in {1..n} (macdonald1995, I (5.12)); the set is non-empty when l(lambda) <= n. Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean". Found in the fix round of the Vol III-VI result-completeness drain (PR #13507).
@@ -21,3 +21,7 @@ The fulton-harris1991 locators have not been checked against the book (it is not
 ## Done when
 
 A Lean definition of the Demazure character D_w(lambda) by Demazure operators on MvPolynomial (Fin n) Z, a theorem that D_{w0}(lambda) equals the tableau generating function over SSYT(lambda, n), so that the hypothesis hD of demazure_trace_at_w0_eq_y_of_ssyt_sum is discharged (with D the Lean Demazure character and e the entry sum), optionally also an instance of DemazureModel; lean.ref repointed to the unconditional theorem. The fulton-harris1991 locators above are checked against the book.
+
+## Fill-lean 2026-12-11 (qou PR #13687, branch claude/fill-lean-A-2026-12-11)
+
+RESEARCH: Mathlib has no Schur polynomials, Demazure or divided-difference operators. Route: D_w on MvPolynomial (Fin n) Z, bialternant a_{lambda+delta}/a_delta matched to the tableau sum (LGV or Jacobi-Trudi). Multi-week. Locator lead for Fulton-Harris Prop 15.15: Grinberg note FH1515 (secondary support only).

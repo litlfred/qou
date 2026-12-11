@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:19:31Z
-updated_at: 2026-12-11T20:49:36Z
+updated_at: 2026-12-11T22:31:31Z
 ---
 
 Demoted from thm:averaging-resonance-rule by the result-completeness drain 2026-12-11 (owner standing rule, verbatim "Yes, standing rule (Recommended)", rule 1). The Lean (averaging-resonance-rule.lean) only defines kRes n w := n/2 + w and proves it by rfl, with the wrap indicator a free parameter; the resonance of sigma_avg, the cancellation above the half-fill floor, the uniqueness of the resonant rung and the magnitude 1/2 are not encoded or proved anywhere.
@@ -21,3 +21,7 @@ A definition of sigma_avg-resonance of a rung in the Markov-trace expansion of a
 
 
 2026-12-11: the content block now cites this work item as its tracking work item (owner card "Apply all", worker R1).
+
+## Fill-lean 2026-12-11 (qou PR #13688, branch claude/fill-lean-B1-2026-12-11)
+
+RESEARCH: the rung index is the Q_beta c_k ladder index (undefined, see qou-eflf); sigma_avg-resonance and the wrap indicator need definitions from the braid first. Blocked on qou-eflf.

@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T15:50:00Z
-updated_at: 2026-12-11T18:55:00Z
+updated_at: 2026-12-11T22:31:31Z
 related: [qou-h0v1]
 ---
 
@@ -22,3 +22,7 @@ Lean instantiates h₁, h₂ for the Hoefsmit module at generic q; the citation 
 ## Progress
 
 - 2026-12-11: the dead class HeckeBranchingTraceDecomposition (q : ℝ) and branch_trace / branch_trace_character removed from the Lean sibling; original archived at fsh-guts/retired-lean/hecke-branching-trace-decomposition-class-2026-12-11/ (qou branch claude/vol-i-ii-follow-ups-2026-12-11). Remaining: instantiate h₁, h₂ for the Hoefsmit module at generic q.
+
+## Fill-lean 2026-12-11 (qou PR #13694, branch claude/fill-lean-F1-2026-12-11)
+
+Instantiating h1, h2 for general (n, m) needs a Hecke LR branching basis (in the seminormal basis H_m acts on skew tableaux); only m = 1 is reachable now (compress_seminormalRep_heckeIncl). Dead-class retirement done in #13565.

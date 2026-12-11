@@ -10,7 +10,7 @@ tags:
     - citation-lean
     - brings-surface
 created_at: 2026-12-11T18:10:00Z
-updated_at: 2026-12-11T20:17:00Z
+updated_at: 2026-12-11T22:31:31Z
 ---
 
 Result-completeness drain vol3, 2026-12-11. cor:descartes-knot-eigenbasis is now provedIn jimbo1986 (main theorem at N = 2): for q not a root of unity, H_n(q) acts semisimply on V^{⊗n} (dim V = 2) and V^{⊗n} = ⊕_{λ ⊢ n, ℓ(λ) ≤ 2} V_λ ⊗ S_λ. Detection of each summand (identity braid, nonzero Markov weight) and spanning of the algebraic direct limit are argued in prf:descartes-knot-eigenbasis. The current Lean declaration descartes_knot_eigenbasis uses a placeholder trace and does not formalise any of this. Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean".
@@ -26,3 +26,7 @@ Also (prose-only steps of prf:descartes-knot-eigenbasis):
 Scope widened 2026-12-11 (vol3 fix round 2, after independent review rr-vol3 note 3): this work item covers the cited theorem AND the steps argued only in prose in the proof block, which have no Lean either.
 
 2026-12-11 (owner card "Cite + Lean bean", class-C apply): also tracks lem:feynman-eigenbasis-decomposition (folio/quantum-observable-universe/braids-and-knots/feynman-eigenbasis-decomposition), provedIn jimbo1986 at N = 2; its lean.ref QOU.FeynmanPathIntegrals.eigenbasis_decomposition only returns the summand-count field of its input and is relabelled a wrapper.
+
+## Fill-lean 2026-12-11 (qou PR #13693, branch claude/fill-lean-E-2026-12-11)
+
+RESEARCH: pieces exist (JimboGLWeyl.qtr_jimbo_blockIdempotent, WenzlWeightVanishing.schurPrincipal_eq_zero_iff, Hecke Wedderburn map). Missing: rank form of multiplicities, the H_n-module isomorphism, detection and direct-limit spanning. Est. 3-5 days.

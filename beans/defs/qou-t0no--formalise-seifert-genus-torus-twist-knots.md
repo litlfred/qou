@@ -10,7 +10,7 @@ tags:
     - citation-lean
     - brings-surface
 created_at: 2026-12-11T18:40:00Z
-updated_at: 2026-12-11T23:00:00Z
+updated_at: 2026-12-11T22:31:31Z
 ---
 
 Result-completeness drain vol3, 2026-12-11. thm:embeddability-closure now states only the genus bound g(K) <= 4, provedIn seifert1935 for g(T_{p,q}) = (p-1)(q-1)/2, with the twist-knot genus (4_1, 5_2 have genus 1) and the invariance of components under Hopf linking / colour-tube threading argued in prf:embeddability-closure. The Lean sibling embeddability-closure.lean stores the genus as a structure field. Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean".
@@ -24,3 +24,7 @@ Also (prose-only steps of prf:embeddability-closure):
 - *Twist knots*: 4_1 and 5_2 have Seifert genus exactly 1 (an explicit genus-1 Seifert surface from the standard twist-knot diagram, and non-triviality, e.g. by the Alexander polynomial).
 
 Scope widened 2026-12-11 (vol3 fix round 2, after independent review rr-vol3 note 3): this bean covers the cited theorem AND the steps argued only in prose in the proof block, which have no Lean either.
+
+## Fill-lean 2026-12-11 (qou PR #13693, branch claude/fill-lean-E-2026-12-11)
+
+RESEARCH: no Seifert surfaces/genus/Alexander polynomial in Mathlib or the repo; lower bound 2g >= deg Delta is topological. Multi-week.

@@ -2,14 +2,14 @@
 # qou-rpjz
 $schema: bean/1.0.0
 title: 'Formalise ring-first the matrix specialisation and B3 non-conjugacy for the braid-prime tests'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T15:50:00Z
-updated_at: 2026-12-11T15:50:00Z
+updated_at: 2026-12-11T22:31:31Z
 related: [qou-h0v1]
 ---
 
@@ -18,3 +18,7 @@ Filed by the Vol I–II result-completeness drain (owner standing rule 2026-12-1
 ## Done when
 
 A ring-first Lean (no Matrix / !![ ) proves both, passing the pre-transcription ratchet, and the remark cites it.
+
+## Fill-lean 2026-12-11 (qou PR #13695, branch claude/fill-lean-F2-2026-12-11)
+
+Proved ring-first: prop:braid-prime-matrix-specialisation-and-b3-nonconjugacy, Lean BraidPrimeFrobenius.braid_matrix_specialisation_and_nonconjugacy (2x2 matrices as the quaternion algebra; Burau traces 40/36).

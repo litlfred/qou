@@ -2,14 +2,14 @@
 # qou-dhn4
 $schema: bean/1.0.0
 title: 'Formalise that no scalar μ gives σ_iσ_{i+1} = μσ_{i+1}σ_i in H_3(q)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T15:50:00Z
-updated_at: 2026-12-11T15:50:00Z
+updated_at: 2026-12-11T22:31:31Z
 related: [qou-h0v1]
 ---
 
@@ -18,3 +18,7 @@ Filed by the Vol I–II result-completeness drain (owner standing rule 2026-12-1
 ## Done when
 
 Lean proves the non-commutation in H_3(q) over a comm ring with the needed unit/nonzero hypotheses; the remark cites it.
+
+## Fill-lean 2026-12-11 (qou PR #13694, branch claude/fill-lean-F1-2026-12-11)
+
+Proved: no_scalar_commutation, far_commute (HeckeTemperleyLieb/HeckeNoScalarCommutation.lean); new prop:hecke-no-scalar-commutation. Still argued: mu = 1 => q_B t^-1 = 1 and the odd-moment paragraph; Condition 2(1) not checked against the paper.
