@@ -1,0 +1,97 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0649",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Every ingest done for a research project ends with a usefulness report to the project: per paper, what it proved or unblocked, which open gaps and threads it helps, and its impact",
+  "decides": "Every ingest done for a research project ends with a usefulness report to the project: per paper, what it proved or unblocked, which open gaps and threads it helps, and its impact",
+  "statement": "Every ingest done for a research project ends with a usefulness report to the project: per paper, what it proved or unblocked, which open gaps and threads it helps, and its impact.",
+  "topics": [
+    "pull-requests",
+    "paper",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L786",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L786",
+      "quote": "update skills, ingestion agent should report back when part of reasrch projhect - was anythign usefuil"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11424",
+      "url": "https://github.com/litlfred/qou/pull/11424"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 786"
+    }
+  ],
+  "summary": "Every ingest done for a research project ends with a usefulness report to the project: per paper, what it proved or unblocked, which open gaps and threads it helps, and its impact",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L786",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11424",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

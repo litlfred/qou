@@ -67,7 +67,7 @@ from the topology of quark-binding links. -/
     - `m_plus`:  mass of the `L₊` resolution (positive crossing)
     - `m_minus`: mass of the `L₋` resolution (negative crossing)
     - `m_zero`:  mass of the `L₀` resolution (smoothing) -/
-structure SkeinMassRelation {K : Type*} [Field K] where
+structure SkeinMassRelation {K : Type*} [CommRing K] where
   /-- The half-power variable `t` of the substrate parameter (`q = t²`). -/
   t : K
   /-- Mass of the L₊ resolution. -/
@@ -78,7 +78,7 @@ structure SkeinMassRelation {K : Type*} [Field K] where
   m_zero : K
   /-- The Skein relation holds, in the half-power variable `t` (`q = t²`):
       `q·m₊ − q⁻¹·m₋ = (t − t⁻¹)·m₀`. -/
-  skein : t ^ 2 * m_plus - (t ^ 2)⁻¹ * m_minus = (t - t⁻¹) * m_zero
+  skein : t ^ 2 * m_plus - Ring.inverse (t ^ 2) * m_minus = (t - Ring.inverse t) * m_zero
 
 /-- The **quark flavor factor** `Q(q)` encodes the quark content of a
     hadron and its coupling to the substrate parameter `q`.
@@ -143,33 +143,33 @@ difference `μ_d − μ_u`, not the pair. -/
 noncomputable def pair_skein_mass (q μ_a μ_b : ℝ) : ℝ :=
   (q ^ 3 * μ_a + q⁻¹ * μ_b) / (q ^ 2 + 1)
 
-/-- Pair Skein mass for two up quarks: `𝒮_{uu}(q)`. -/
-noncomputable def S_uu (μ_u : ℝ) : ℝ := pair_skein_mass substrate_q μ_u μ_u
+/-- Pair Skein mass for two up quarks: `𝒮_{uu}(q)`, symbolic in `q`. -/
+noncomputable def S_uu (q μ_u : ℝ) : ℝ := pair_skein_mass q μ_u μ_u
 
-/-- Pair Skein mass for up-down quarks: `𝒮_{ud}(q)`. -/
-noncomputable def S_ud (μ_u μ_d : ℝ) : ℝ := pair_skein_mass substrate_q μ_u μ_d
+/-- Pair Skein mass for up-down quarks: `𝒮_{ud}(q)`, symbolic in `q`. -/
+noncomputable def S_ud (q μ_u μ_d : ℝ) : ℝ := pair_skein_mass q μ_u μ_d
 
-/-- Pair Skein mass for two down quarks: `𝒮_{dd}(q)`. -/
-noncomputable def S_dd (μ_d : ℝ) : ℝ := pair_skein_mass substrate_q μ_d μ_d
+/-- Pair Skein mass for two down quarks: `𝒮_{dd}(q)`, symbolic in `q`. -/
+noncomputable def S_dd (q μ_d : ℝ) : ℝ := pair_skein_mass q μ_d μ_d
 
 /-- The proton mass decomposes as `m_p = 𝒮_{uu} + 2 · 𝒮_{ud}`.
     This is the Skein recursion iterated across all three crossing pairs
     of the Borromean braid with quark content (u₁, u₂, d). -/
-noncomputable def proton_from_pair_skein (μ_u μ_d : ℝ) : ℝ :=
-  S_uu μ_u + 2 * S_ud μ_u μ_d
+noncomputable def proton_from_pair_skein (q μ_u μ_d : ℝ) : ℝ :=
+  S_uu q μ_u + 2 * S_ud q μ_u μ_d
 
 /-- The neutron mass decomposes as `m_n = 2 · 𝒮_{ud} + 𝒮_{dd}`.
     This is the Skein recursion iterated across all three crossing pairs
     of the Borromean braid with quark content (u, d₁, d₂). -/
-noncomputable def neutron_from_pair_skein (μ_u μ_d : ℝ) : ℝ :=
-  2 * S_ud μ_u μ_d + S_dd μ_d
+noncomputable def neutron_from_pair_skein (q μ_u μ_d : ℝ) : ℝ :=
+  2 * S_ud q μ_u μ_d + S_dd q μ_d
 
 /-- The proton--neutron mass difference from the pair Skein decomposition:
     `m_n − m_p = 𝒮_{dd} − 𝒮_{uu}`.
     Only the same-flavor crossing pair changes when swapping u ↔ d. -/
-theorem pair_skein_mass_splitting (μ_u μ_d : ℝ) :
-    neutron_from_pair_skein μ_u μ_d - proton_from_pair_skein μ_u μ_d
-      = S_dd μ_d - S_uu μ_u := by
+theorem pair_skein_mass_splitting (q μ_u μ_d : ℝ) :
+    neutron_from_pair_skein q μ_u μ_d - proton_from_pair_skein q μ_u μ_d
+      = S_dd q μ_d - S_uu q μ_u := by
   unfold neutron_from_pair_skein proton_from_pair_skein
   ring
 
@@ -178,9 +178,9 @@ theorem pair_skein_mass_splitting (μ_u μ_d : ℝ) :
 
     The factor `(q³ + q⁻¹)/(q² + 1) = κ = trace₂ z_D (σ + σ⁻¹)` is the
     convention-D splitting constant. -/
-theorem pair_skein_splitting_formula (μ_u μ_d : ℝ) :
-    S_dd μ_d - S_uu μ_u =
-      (substrate_q ^ 3 + substrate_q⁻¹) / (substrate_q ^ 2 + 1)
+theorem pair_skein_splitting_formula (q μ_u μ_d : ℝ) :
+    S_dd q μ_d - S_uu q μ_u =
+      (q ^ 3 + q⁻¹) / (q ^ 2 + 1)
       * (μ_d - μ_u) := by
   unfold S_dd S_uu pair_skein_mass
   ring
@@ -189,7 +189,7 @@ theorem pair_skein_splitting_formula (μ_u μ_d : ℝ) :
 /-! ## Section 10: Substrate-pure Flavor Split
 
 The proton-neutron mass splitting `Δm = m_n - m_p` admits a closed-form
-expression in substrate atoms (i.e. in `substrate_q` only, NOT in the
+expression in substrate atoms (i.e. in `q` only, NOT in the
 fitted `μ_u` / `μ_d`).  The closed form is
 
   `Δm / M_N = (q - 1)² · (1 - q⁻⁴) / 3`
@@ -214,41 +214,46 @@ Companion content blocks:
     integration -/
 
 /-- The Hecke crossing scale `h_q = q - q⁻¹`. -/
-def h_q_substrate {K : Type*} [Field K] (q : K) : K := QStep.stepTwo q q⁻¹
+noncomputable def h_q_substrate {K : Type*} [CommRing K] (q : K) : K :=
+  QStep.stepTwo q (Ring.inverse q)
 /-- The doublet quantum integer `[2]_q = q + q⁻¹`. -/
-def bracket_2_q {K : Type*} [Field K] (q : K) : K := q + q⁻¹
+noncomputable def bracket_2_q {K : Type*} [CommRing K] (q : K) : K := q + Ring.inverse q
 
 /-- The substrate Planck constant `ℏ_q = (q - 1)/q`. -/
-def hbarQ {K : Type*} [Field K] (q : K) : K := QStep.stepBwd q⁻¹
+noncomputable def hbarQ {K : Type*} [CommRing K] (q : K) : K := QStep.stepBwd (Ring.inverse q)
 /-- The substrate-pure formula for `Δm / M_N`, in closed polynomial form. -/
-def delta_m_over_M_N_substrate {K : Type*} [Field K] (q : K) : K :=
-  (q - 1)^2 * (q^4 - 1) / (3 * q^4)
+noncomputable def delta_m_over_M_N_substrate {K : Type*} [CommRing K] (q : K) : K :=
+  (q - 1)^2 * (q^4 - 1) * Ring.inverse (3 * q^4)
 
 /-- The substrate-pure formula for `Δm / μ_avg`, in factored Hecke-atom form. -/
-def delta_m_over_mu_avg_factored {K : Type*} [Field K] (q : K) : K :=
+noncomputable def delta_m_over_mu_avg_factored {K : Type*} [CommRing K] (q : K) : K :=
   hbarQ q ^ 2 * h_q_substrate q * bracket_2_q q
 
 /-- **Algebraic identity**: the factored Hecke-atom form for `Δm / μ_avg`
     coincides with `(q - 1)² · (q⁴ - 1) / q⁴` (the closed polynomial form).
 
     Proven by `field_simp` + `ring` after clearing the inverse. -/
-theorem delta_m_factored_eq_closed {K : Type*} [Field K] (q : K) (hq : q ≠ 0) :
-    delta_m_over_mu_avg_factored q = (q - 1)^2 * (q^4 - 1) / q^4 := by
+theorem delta_m_factored_eq_closed {K : Type*} [CommRing K] (q : K) (hq : IsUnit q) :
+    delta_m_over_mu_avg_factored q = (q - 1)^2 * (q^4 - 1) * Ring.inverse (q^4) := by
   unfold delta_m_over_mu_avg_factored hbarQ h_q_substrate bracket_2_q
-  field_simp
-  ring
+  simp only [QStep.stepBwd, QStep.stepTwo, ← Ring.inverse_pow]
+  have e := Ring.mul_inverse_cancel _ hq
+  · linear_combination (-q^5*Ring.inverse q^3
+      + 2*q^4*Ring.inverse q^3 - q^4*Ring.inverse q^2 - q^3*Ring.inverse q^3
+      + 2*q^3*Ring.inverse q^2 - q^3*Ring.inverse q - q^2*Ring.inverse q^2
+      + 2*q^2*Ring.inverse q - q^2 + q*Ring.inverse q^3 - 2*Ring.inverse q^3 + Ring.inverse q^2) * e
 
 /-- **Closed-to-factored identity**: the per-nucleon split is `1/3` of the
     per-quark factored form. -/
-theorem delta_m_over_M_N_eq_factored_over_3 {K : Type*} [Field K] (q : K) (hq : q ≠ 0) :
-    delta_m_over_M_N_substrate q = delta_m_over_mu_avg_factored q / 3 := by
+theorem delta_m_over_M_N_eq_factored_over_3 {K : Type*} [CommRing K] (q : K) (hq : IsUnit q) :
+    delta_m_over_M_N_substrate q = delta_m_over_mu_avg_factored q * Ring.inverse 3 := by
   unfold delta_m_over_M_N_substrate
-  rw [delta_m_factored_eq_closed q hq]
+  rw [delta_m_factored_eq_closed q hq, Ring.mul_inverse_rev]
   ring
 
 /-- **Substrate-pure flavor split** — the closed polynomial form of
     `Δm / M_N` is one third of the factored Hecke-atom form, for every
-    nonzero `q` in any field.
+    unit `q` in any commutative ring.
 
     The pair-Skein ansatz behind the formula (per-quark split
     `h_q² · ℏ_q / √q`, decomposition `Δm = (μ_d - μ_u) · [2]_q · z_mkv`)
@@ -256,8 +261,8 @@ theorem delta_m_over_M_N_eq_factored_over_3 {K : Type*} [Field K] (q : K) (hq : 
     identity between the two forms.
 
     LaTeX: `\label{prop:flavor-split-aether}` -/
-theorem flavor_split_aether {K : Type*} [Field K] (q : K) (hq : q ≠ 0) :
-    delta_m_over_M_N_substrate q = delta_m_over_mu_avg_factored q / 3 :=
+theorem flavor_split_aether {K : Type*} [CommRing K] (q : K) (hq : IsUnit q) :
+    delta_m_over_M_N_substrate q = delta_m_over_mu_avg_factored q * Ring.inverse 3 :=
   delta_m_over_M_N_eq_factored_over_3 q hq
 
 @[deprecated (since := "2026-11-27")] alias flavor_split_substrate := flavor_split_aether

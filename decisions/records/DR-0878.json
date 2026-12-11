@@ -1,0 +1,112 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0878",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Fix the five blocks outside group B that the group B statement fixes made stale (Baer-star corollary, shadow-ordering remark, antipode interpretation, phi-q truncation proof…",
+  "decides": "Fix the five blocks outside group B that the group B statement fixes made stale (Baer-star corollary, shadow-ordering remark, antipode interpretation, phi-q truncation proof…",
+  "statement": "Fix the five blocks outside group B that the group B statement fixes made stale (Baer-star corollary, shadow-ordering remark, antipode interpretation, phi-q truncation proof, zeta8 truncation rule) in one draft PR; merge needs the owner's tap.",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "rh"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Fix all five in one draft PR",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L943",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L943",
+      "quote": "Fix all five in one draft PR"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg1oo7kGGhZR2sGNZH2m7RGS"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12919",
+      "url": "https://github.com/litlfred/qou/pull/12919"
+    },
+    {
+      "kind": "file",
+      "ref": "issue #12919"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 943"
+    }
+  ],
+  "summary": "Fix the five blocks outside group B that the group B statement fixes made stale (Baer-star corollary, shadow-ordering remark, antipode interpretation, phi-q truncation proof…",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L943",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12919",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

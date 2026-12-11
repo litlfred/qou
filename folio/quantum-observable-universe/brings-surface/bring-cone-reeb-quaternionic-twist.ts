@@ -27,13 +27,20 @@ export default lemma({
   title:
     "Reeb quaternionic twist on the Bring-cone model: $[M_i, M_j] = 2M_k$ and cyclic",
   lean: {
-    ref: "qou:QOU.Tetraplectic.reeb_twist_ij",
+    ref: "qou:QOU.Tetraplectic.reeb_twist_compact_and_split",
     sorryFree: true,
     validation: "leanok",
   },
   uses: ["def:bring-cone-tetraplectic-structure"],
+  proofs: ["prf:bring-cone-reeb-quaternionic-twist"],
   cites: ["fothleitner2003"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body:
+        "Result-completeness drain (owner standing rule 2026-12-11, rule 3): the statement is narrowed to the quaternionic model, where the Lean proves it. The identification of the link with $UT(\\Sigma_4)$ and facts (i)–(iii), which no Lean here proves, move to `rem:bring-cone-link-unit-tangent-bundle`. lean.ref now names `reeb_twist_compact_and_split` (`QOU/BringsSurface/BringConeReebTwist.lean`), which bundles the three compact brackets, the three split brackets and their distinctness in characteristic zero; the old ref covered only $[M_i, M_j] = 2M_k$.",
+    },
     {
       kind: "status",
       date: "2026-10-10",

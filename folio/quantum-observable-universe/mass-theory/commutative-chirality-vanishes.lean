@@ -47,15 +47,16 @@ theorem H_A_sq_tends_to_zero :
   exact this
 
 /-- **Corollary (chirality vanishes in commutative limit).**
-    For any chirality function Φ₃ that is continuous at q = 1
-    (or merely tendsto a finite limit), the product H_A²·Φ₃ tends
-    to zero as q → 1. -/
+    For any chirality function Φ₃ with a finite limit `L` as `q → 1`,
+    `q ≠ 1` (a punctured limit: Φ₃ need not be defined or continuous
+    at `q = 1`), the product H_A²·Φ₃ tends to zero along the same
+    punctured filter. -/
 theorem commutative_chirality_vanishes
-    (Φ₃ : ℝ → ℝ) (L : ℝ) (h_lim : Filter.Tendsto Φ₃ (nhds 1) (nhds L)) :
-    Filter.Tendsto (fun q => (H_A q) ^ 2 * Φ₃ q) (nhds 1) (nhds 0) := by
-  -- (H_A q)^2 → 0 and Φ₃ → L, so product → 0 · L = 0.
-  have h_sq : Filter.Tendsto (fun q => (H_A q) ^ 2) (nhds 1) (nhds 0) :=
-    H_A_sq_tends_to_zero
+    (Φ₃ : ℝ → ℝ) (L : ℝ) (h_lim : Filter.Tendsto Φ₃ (nhdsWithin 1 {1}ᶜ) (nhds L)) :
+    Filter.Tendsto (fun q => (H_A q) ^ 2 * Φ₃ q) (nhdsWithin 1 {1}ᶜ) (nhds 0) := by
+  -- (H_A q)^2 → 0 along nhds 1, hence along the smaller punctured filter.
+  have h_sq : Filter.Tendsto (fun q => (H_A q) ^ 2) (nhdsWithin 1 {1}ᶜ) (nhds 0) :=
+    H_A_sq_tends_to_zero.mono_left nhdsWithin_le_nhds
   have := h_sq.mul h_lim
   -- This gives tendsto of (H_A q)^2 * Φ₃ q to 0 * L = 0.
   simpa using this

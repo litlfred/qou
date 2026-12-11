@@ -34,12 +34,25 @@ namespace QOU.Core.QPochhammerHornSplit
 
 open Finset
 
+section Ring
+
+variable {K : Type*} [CommRing K]
+
+/-- The slot's Euler divided power `e_n = p^{n²} / ∏_{i=1}^{n} (1 − p^{2i})`, over any
+commutative ring: the division is multiplication by `Ring.inverse` of the q-Pochhammer
+`(p²; p²)_n` (over a field, `slotCoeff_eq_div`). -/
+noncomputable def slotCoeff (p : K) (n : ℕ) : K := p ^ (n ^ 2) * Ring.inverse (qPochSelf (p ^ 2) n)
+
+end Ring
+
 section Order
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- The slot's Euler divided power `e_n = p^{n²} / ∏_{i=1}^{n} (1 − p^{2i})`. -/
-def slotCoeff (p : K) (n : ℕ) : K := p ^ (n ^ 2) / qPochSelf (p ^ 2) n
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- Over a field the slot coefficient is the quotient `p^{n²} / (p²; p²)_n`. -/
+theorem slotCoeff_eq_div (p : K) (n : ℕ) : slotCoeff p n = p ^ (n ^ 2) / qPochSelf (p ^ 2) n := by
+  rw [slotCoeff, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 /-- **Horn sandwich for the slot coefficients**, multiplied out (no factorial is inverted).
 For `0 ≤ p < 1`,
@@ -54,9 +67,10 @@ theorem slotCoeff_sandwich {p : K} (hp0 : 0 ≤ p) (hp1 : p < 1) (n : ℕ) :
         p ^ (n ^ 2) := by
   have hden := qPochSelf_sq_pos hp0 hp1 n
   have hS := qPochSelf_sq_sandwich hp0 hp1.le n
-  have he : 0 ≤ slotCoeff p n := div_nonneg (pow_nonneg hp0 _) hden.le
+  have he : 0 ≤ slotCoeff p n := by
+    rw [slotCoeff_eq_div]; exact div_nonneg (pow_nonneg hp0 _) hden.le
   have hmul : slotCoeff p n * qPochSelf (p ^ 2) n = p ^ (n ^ 2) := by
-    unfold slotCoeff
+    rw [slotCoeff_eq_div]
     exact div_mul_cancel₀ _ hden.ne'
   constructor
   · rw [← hmul]
@@ -71,7 +85,8 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- `e_{n+1} = e_n · r_n` (Euler's recurrence `(1 − p^{2n+2}) e_{n+1} = p^{2n+1} e_n`). -/
 theorem slotCoeff_succ (p : K) (n : ℕ) :
     slotCoeff p (n + 1) = slotCoeff p n * slotRatio p n := by
-  unfold slotCoeff slotRatio qPochSelf
+  rw [slotCoeff_eq_div, slotCoeff_eq_div]
+  unfold slotRatio qPochSelf
   rw [prod_range_succ, div_mul_div_comm, ← pow_add]
   congr 2
   ring
@@ -109,7 +124,7 @@ theorem slotRatio_nonneg {p : K} (hp0 : 0 ≤ p) (hp1 : p < 1) (n : ℕ) :
 
 theorem slotCoeff_nonneg {p : K} (hp0 : 0 ≤ p) (hp1 : p < 1) (n : ℕ) :
     0 ≤ slotCoeff p n :=
-  div_nonneg (pow_nonneg hp0 _) (qPochSelf_sq_pos hp0 hp1 n).le
+  slotCoeff_eq_div p n ▸ div_nonneg (pow_nonneg hp0 _) (qPochSelf_sq_pos hp0 hp1 n).le
 
 /-- Geometric domination of the tail terms: `e_{N+1+m} x^{N+1+m} ≤ e_{N+1} x^{N+1} ρ^m`
 with `ρ = x · r_{N+1}`. -/

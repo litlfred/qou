@@ -12,8 +12,8 @@ export default proposition({
     "even-A",
     "config-exclusion",
   ],
-  lean: { ref: "qou:TwistedFrobeniusHopf.frobenius_positivity_filter",
-    validation: "leanok",
+  lean: { ref: "qou:QOU.Nuclear.FrobeniusPositivityFilter.frobenius_positivity_filter_package",
+    validation: "not_checked",
   },
   uses: ["thm:parity-regime-selection"],
 });
