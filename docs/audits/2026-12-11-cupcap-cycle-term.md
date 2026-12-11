@@ -86,3 +86,14 @@ This uses the corpus quark-disjoint (Tait) route, where every strand carries exa
 
 ## Conclusion for qou-brng
 Under the ruled bond word and port rule P1, the bond network is additive. Trees and matchings read exactly one `ln[2]_q` per bond, and the cycle and cell corrections are at most about 0.1 `ln[2]_q` at A = 3 and 4, with either sign. So **the bonds supply no positive many-body binding term**. The data still need one. ³H comes out +5 % and ⁴He −38 %. AME's ratio B(⁴He)/B(³H) = 3.34, while bonds give 6/3 = 2. That leaves about 10.6 MeV at A = 4 that pair bonds cannot give. The earlier positive "cycle" term came only from routes that break P1. This many-body deficit is a four-body (or saturation) effect outside the bond network; compare the M1 coupler's four-body Brunnian letter (bound u₄ ≤ 1.97 MeV, too small to close it) and bean qou-h1e0 (strong deficit).
+
+## Addendum 4: spin-½ nucleon cells (owner "try closing", preregistered, Amendment 3)
+Each nucleon cell is the central idempotent P_(2,1) = 1 − p₃ (spin ½), with P_(3) (spin 3/2) as the contrast arm. The routes are the same P1 routes. Probe: `spin_half_cells.py`. With central cells, over and under agree exactly.
+
+| A | P_(2,1) (spin ½) | P_(3) | AME |
+|---|---|---|---|
+| 2 | 2.953 MeV (+32.8 %) | 2.953 | 2.225 |
+| 3 | 8.399 MeV (**−1.0 %**) | 9.343 (+10.1 %) | 8.482 |
+| 4 | 15.77 MeV (−44.3 %) | 19.33 (−31.7 %) | 28.296 |
+
+S1 (⁴He within 10 %) **fails**. With spin-½ cells ³H lands at −1.0 %. That was not a bar, it is reported as found, and nothing was tuned. The spin-½ projector lowers the per-bond readout at A = 3 (2.84 ln[2]_q for three bonds) and more at A = 4 (5.34 for six). So the ⁴He gap grows to about 12.5 MeV. Bonds plus nucleon cells cannot close it. Production closes ⁴He (29.3 MeV) only by adding four face cells and one tetrahedron cell to the six bonds. Under the cup–cap ruling the corresponding object is the closing-cell skein of the M1 coupler (PR 13469: τ(σ) = q² τ(e)). The open step is to evaluate the ⁴He tetrahedral network with spin-½ vertices exactly (a Kauffman–Lins Tet evaluation), not as a product of bond factors.
