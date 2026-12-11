@@ -1501,6 +1501,7 @@ import QOU.LiftingDescent.HomologicalCondensation
 import QOU.LiftingDescent.KnotParticleGeneration
 import QOU.LiftingDescent.LiftingDescentRoot
 import QOU.LiftingDescent.MotivicCharacterNonvanishing
+import QOU.LiftingDescent.QuToQou
 import QOU.LiftingDescent.NoncommJet
 import QOU.LiftingDescent.PAdicQuantumGroups
 import QOU.LiftingDescent.PBWMultiIndex
