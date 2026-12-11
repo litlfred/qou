@@ -25,6 +25,9 @@ open LieAlgebra Matrix
 
 variable {l R : Type*} [DecidableEq l] [Fintype l] [CommRing R]
 
+-- v4.35 port: `LieRing.ofAssociativeRing` is no longer a global instance.
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 /-- The duality pairing `ε(x, y) = x ⬝ᵥ (J *ᵥ y)`. -/
 def pairing (x y : l ⊕ l → R) : R := x ⬝ᵥ (Matrix.J l R *ᵥ y)
 

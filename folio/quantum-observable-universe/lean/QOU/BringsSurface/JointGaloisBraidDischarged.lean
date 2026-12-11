@@ -1,4 +1,5 @@
 import Mathlib.LinearAlgebra.TensorProduct.Basic
+import Mathlib.LinearAlgebra.TensorProduct.Map
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Tactic.Ring
 import BraidKnotOctonion.JointGaloisBraidAction

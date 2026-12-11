@@ -398,9 +398,9 @@ theorem hurwitzActWord_append {G : Type*} [Group G] (w₁ w₂ : List BraidGen3)
 theorem hurwitzStep_inv {G : Type*} [Group G] (g : BraidGen3) (τ : G × G × G) :
     hurwitzStep g.inv (hurwitzStep g τ) = τ := by
   rcases τ with ⟨a, b, c⟩
-  cases g <;> exact Prod.ext (by dsimp [BraidGen3.inv, hurwitzStep]; group)
-    (Prod.ext (by dsimp [BraidGen3.inv, hurwitzStep]; group)
-      (by dsimp [BraidGen3.inv, hurwitzStep]; group))
+  cases g <;> exact Prod.ext (by simp [BraidGen3.inv, hurwitzStep, mul_assoc])
+    (Prod.ext (by simp [BraidGen3.inv, hurwitzStep, mul_assoc])
+      (by simp [BraidGen3.inv, hurwitzStep, mul_assoc]))
 
 theorem hurwitzStep_inv_left {G : Type*} [Group G] (g : BraidGen3) (τ : G × G × G) :
     hurwitzStep g (hurwitzStep g.inv τ) = τ := by
@@ -630,7 +630,9 @@ via duplicate-free `Finset.map`. -/
 def A4PuncturedFiber : Finset (Dart × Dart × Dart) :=
   (A4Set ×ˢ A4Set).map
     ⟨fun p => (p.1, p.2, (p.1 * p.2)⁻¹ * boundaryHolonomyA4),
-     fun p q h => by
+     show Function.Injective
+         (fun p : Dart × Dart => (p.1, p.2, (p.1 * p.2)⁻¹ * boundaryHolonomyA4)) from
+       fun p q h => by
        cases p
        cases q
        simp only [Prod.mk.injEq] at h
@@ -649,7 +651,7 @@ private theorem a4Set_inv {a : Dart} (ha : a ∈ A4Set) : a⁻¹ ∈ A4Set := by
   rw [mem_a4Set_iff] at ha ⊢
   refine ⟨?_, ?_⟩
   · rw [Perm.sign_inv, ha.1]
-  · have h : a⁻¹ (a 4) = 4 := Perm.inv_apply_self a 4
+  · have h : a⁻¹ (a 4) = 4 := Equiv.symm_apply_apply a 4
     rwa [ha.2] at h
 
 private theorem boundaryHolonomyA4_mem : boundaryHolonomyA4 ∈ A4Set := by
@@ -731,11 +733,11 @@ private theorem slotPacked_packDart (g : Dart) (i : Fin 5) :
   have h4 := (g 4).isLt
   rcases i with ⟨i, hi⟩
   match i with
-  | 0 => dsimp [slotPacked, packDart]; omega
-  | 1 => dsimp [slotPacked, packDart]; omega
-  | 2 => dsimp [slotPacked, packDart]; omega
-  | 3 => dsimp [slotPacked, packDart]; omega
-  | 4 => dsimp [slotPacked, packDart]; omega
+  | 0 => show slotPacked (packDart g) 0 = (g 0).val; simp only [slotPacked, packDart]; omega
+  | 1 => show slotPacked (packDart g) 1 = (g 1).val; simp only [slotPacked, packDart]; omega
+  | 2 => show slotPacked (packDart g) 2 = (g 2).val; simp only [slotPacked, packDart]; omega
+  | 3 => show slotPacked (packDart g) 3 = (g 3).val; simp only [slotPacked, packDart]; omega
+  | 4 => show slotPacked (packDart g) 4 = (g 4).val; simp only [slotPacked, packDart]; omega
   | n + 5 => omega
 
 private theorem packDart_inj {g₁ g₂ : Dart} (h : packDart g₁ = packDart g₂) : g₁ = g₂ := by
@@ -827,11 +829,13 @@ private theorem a4HurwitzFixedCount_eq_packed (bw : List BraidGen3) :
   rw [Finset.filter_map, Finset.card_map]
   congr 1
   ext τ
-  simp only [Finset.mem_filter, Function.comp_apply, packTripleEmb, Function.Embedding.coeFn_mk]
+  rw [Finset.mem_filter, Finset.mem_filter]
   constructor
   · rintro ⟨hτ, hfix⟩
-    exact ⟨hτ, by rw [← packTriple_hurwitzActWord, hfix]⟩
+    exact ⟨hτ, show hurwitzActPacked bw (packTriple τ) = packTriple τ by
+      rw [← packTriple_hurwitzActWord, hfix]⟩
   · rintro ⟨hτ, hfix⟩
+    change hurwitzActPacked bw (packTriple τ) = packTriple τ at hfix
     rw [← packTriple_hurwitzActWord] at hfix
     exact ⟨hτ, packTripleEmb.inj' hfix⟩
 
@@ -924,7 +928,8 @@ theorem psiS5_conj (g y : Dart) : psiS5 (y * g * y⁻¹) = psiS5 g := by
   have hf : (univ.filter fun i : Fin 5 => (y * g * y⁻¹) i = i).card =
       (univ.filter fun i : Fin 5 => g i = i).card :=
     Finset.card_equiv (y⁻¹ : Dart) fun i => by
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Perm.mul_apply]
+      rw [Finset.mem_filter, Finset.mem_filter]
+      simp only [Finset.mem_univ, true_and, Perm.mul_apply]
       constructor
       · intro h; have := congrArg (y⁻¹ : Dart) h; simpa using this
       · intro h; rw [h]; simp
