@@ -127,25 +127,8 @@
     "limit-existence"
    ]
   },
-  "MassTheory/MTower/ColourFidelityReal.lean": {
-   "slotF": [
-    "limit-existence"
-   ],
-   "towerMass": [
-    "limit-existence"
-   ],
-   "towerMassD": [
-    "limit-existence"
-   ],
-   "towerMassS": [
-    "limit-existence"
-   ]
-  },
   "MassTheory/MTower/SuqHaarReal.lean": {
    "IsWoronowiczHaarSpectral": [
-    "limit-existence"
-   ],
-   "towerSum": [
     "limit-existence"
    ]
   },
@@ -170,17 +153,6 @@
     "limit-existence"
    ]
   },
-  "MathlibExt/BesselAiryReal.lean": {
-   "airyF": [
-    "limit-existence"
-   ],
-   "airyG": [
-    "limit-existence"
-   ],
-   "besselSeries": [
-    "limit-existence"
-   ]
-  },
   "MathlibExt/BorelLaplace.lean": {
    "borelSum": [
     "limit-existence"
@@ -194,14 +166,6 @@
   "MathlibExt/CechPrincipalCircleClassification.lean": {
    "paracompactCocycleChern": [
     "classical-choice"
-   ]
-  },
-  "MathlibExt/MultipleZetaReal.lean": {
-   "compConst": [
-    "limit-existence"
-   ],
-   "mzv": [
-    "limit-existence"
    ]
   },
   "Nuclear/C1ConnectionAnalyticDischarge.lean": {
@@ -222,11 +186,6 @@
   },
   "Nuclear/PressureRadiusGrowth.lean": {
    "lam0": [
-    "limit-existence"
-   ]
-  },
-  "Nuclear/QHankelOrthogonalityAndInversionReal.lean": {
-   "hahnExtonSeries": [
     "limit-existence"
    ]
   },
@@ -252,9 +211,6 @@
     "limit-existence"
    ],
    "Bser": [
-    "limit-existence"
-   ],
-   "E1": [
     "limit-existence"
    ],
    "f1": [

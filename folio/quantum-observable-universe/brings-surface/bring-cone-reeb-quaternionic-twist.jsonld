@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-bring-cone-tetraplectic-structure"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-bring-cone-reeb-quaternionic-twist"
+  ],
   "cites": [
     "references/fothleitner2003"
   ],
@@ -28,7 +31,7 @@
     "su2",
     "lean-formalised"
   ],
-  "leanRef": "qou:QOU.Tetraplectic.reeb_twist_ij",
+  "leanRef": "qou:QOU.Tetraplectic.reeb_twist_compact_and_split",
   "sorryFree": true,
   "text": "bring-cone-reeb-quaternionic-twist.md",
   "provenance": "authored"

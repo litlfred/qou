@@ -1,0 +1,96 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0682",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Agent-developed content gets blind round-trip QA; mechanical QA must have RUN before adjudication; messages are actionable; long lists get \"Show more\"; mockups are clean…",
+  "decides": "Agent-developed content gets blind round-trip QA; mechanical QA must have RUN before adjudication; messages are actionable; long lists get \"Show more\"; mockups are clean…",
+  "statement": "Agent-developed content gets blind round-trip QA; mechanical QA must have RUN before adjudication; messages are actionable; long lists get \"Show more\"; mockups are clean, before/after separate, shown before building.",
+  "topics": [],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L883",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L883"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#1467",
+      "url": "https://github.com/litlfred/qou/pull/1467"
+    },
+    {
+      "kind": "file",
+      "ref": "cat-harness#1466, #1467"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 883"
+    }
+  ],
+  "summary": "Agent-developed content gets blind round-trip QA; mechanical QA must have RUN before adjudication; messages are actionable; long lists get \"Show more\"; mockups are clean…",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L883",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "1467",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

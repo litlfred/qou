@@ -1,0 +1,90 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0509",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Derive the Einstein trace-reversal coefficient −½ rather than choose it: pursue all three routes, and keep the Palatini choice (N26) registered meanwhile",
+  "decides": "Derive the Einstein trace-reversal coefficient −½ rather than choose it: pursue all three routes, and keep the Palatini choice (N26) registered meanwhile",
+  "statement": "Derive the Einstein trace-reversal coefficient −½ rather than choose it: pursue all three routes, and keep the Palatini choice (N26) registered meanwhile.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "named-choices",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Bianchi route (Rec.),Keep N26 meanwhile (Rec.),Try Palatini = tr(q·R_∫)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L682",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L682",
+      "quote": "can we derive it? … Bianchi route (Rec.),Keep N26 meanwhile (Rec.),Try Palatini = tr(q·R_∫)"
+    }
+  ],
+  "decidedAt": "2026-12-01",
+  "raisedAt": "2026-12-01",
+  "history": [
+    {
+      "at": "2026-12-01",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 682"
+    }
+  ],
+  "summary": "Derive the Einstein trace-reversal coefficient −½ rather than choose it: pursue all three routes, and keep the Palatini choice (N26) registered meanwhile",
+  "createdAt": "2026-12-01",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L682",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

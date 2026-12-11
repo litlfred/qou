@@ -1,0 +1,91 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1128",
+  "status": "closed",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N16: Derived: the colour-$k$ slot is computed on the $k$-cable through $P_k$, so its weight is the Ocneanu–Jones ribbon trace of $P_k$ at level $k$, $\\tau(P_k) = [k+1]_q/[2]_q^{\\,k}$…",
+  "decides": "Can named choice N16 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N16: Derived: the colour-$k$ slot is computed on the $k$-cable through $P_k$, so its weight is the Ocneanu–Jones ribbon trace of $P_k$ at level $k$, $\\tau(P_k) = [k+1]_q/[2]_q^{\\,k}$; in rank two that level is the one-row channel, and summing the levels is the additivity of a state on $K_0$ ($K_0$-valued mass).",
+  "topics": [
+    "named-choices",
+    "retired"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L33",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L33"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 29"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 28,
+    "groupCell": "",
+    "group": "Retired",
+    "idCell": ":defterm[N16]{#named-choice-n16}",
+    "statementCell": "Derived: the colour-$k$ slot is computed on the $k$-cable through $P_k$, so its weight is the Ocneanu–Jones ribbon trace of $P_k$ at level $k$, $\\tau(P_k) = [k+1]_q/[2]_q^{\\,k}$; in rank two that level is the one-row channel, and summing the levels is the additivity of a state on $K_0$ ([$K_0$-valued mass](#def:mass-tower-su-q2-valued)).",
+    "restsOnCell": ":refterm[N46]{#named-choice-n46}",
+    "ids": [
+      "N16"
+    ],
+    "counted": false,
+    "epic": "qou-nt00"
+  },
+  "outcome": "derived",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
+  "context": "Rests on or refers to N46.",
+  "summary": "N16: Derived: the colour-$k$ slot is computed on the $k$-cable through $P_k$, so its weight is the Ocneanu–Jones ribbon trace of $P_k$ at level $k$, $\\tau(P_k) = [k+1]_q/[2]_q^{\\,k}$…",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L33",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

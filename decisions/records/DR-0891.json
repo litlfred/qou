@@ -1,0 +1,101 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0891",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "`prop:fermion-boson-knot-link` is split: the proposition keeps the proved topological part (the closure of σ₀ⁿ ∈ B₂ is a knot iff n is odd, a two-component link iff n is even…",
+  "decides": "`prop:fermion-boson-knot-link` is split: the proposition keeps the proved topological part (the closure of σ₀ⁿ ∈ B₂ is a knot iff n is odd, a two-component link iff n is even…",
+  "statement": "`prop:fermion-boson-knot-link` is split: the proposition keeps the proved topological part (the closure of σ₀ⁿ ∈ B₂ is a knot iff n is odd, a two-component link iff n is even; Lean `t2_knot_iff_odd_link_iff_even`), and the fermion/boson ↔ weight identification becomes `conj:fermion-boson-weight`; dependents that rely on the identification list the conjecture.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "conjectures",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Split it",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L956",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L956",
+      "quote": "Split it"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-9y6i"
+    },
+    {
+      "kind": "file",
+      "ref": "branch `claude/knots-obs-rekind-1207`; bean qou-9y6i"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 956"
+    }
+  ],
+  "summary": "`prop:fermion-boson-knot-link` is split: the proposition keeps the proved topological part (the closure of σ₀ⁿ ∈ B₂ is a knot iff n is odd, a two-component link iff n is even…",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L956",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -12,9 +12,9 @@
   ],
   "label": "prf:mi-sw-abelianisation",
   "kind": "proof",
-  "title": "Proof of Abelianisation of the MI integral on exceptional divisors",
+  "title": "Proof sketch (not a proof; the claim is a conjecture): Abelianisation of the MI integral on exceptional divisors",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-mi-sw-abelianisation",
+    "papers/quantum-observable-universe/blocks/conj-mi-sw-abelianisation",
     "papers/quantum-observable-universe/blocks/lem-mi-sw-abelianisation-cartan",
     "papers/quantum-observable-universe/blocks/prop-jet-prolongation"
   ],

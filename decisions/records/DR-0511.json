@@ -1,0 +1,103 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0511",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The gluon octet lies in the (3,1) block of H₄: the octet must be visible to the mass trace",
+  "decides": "The gluon octet lies in the (3,1) block of H₄: the octet must be visible to the mass trace",
+  "statement": "The gluon octet lies in the (3,1) block of H₄: the octet must be visible to the mass trace.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Adopt (3,1) (Rec.)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L684",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L684",
+      "quote": "Adopt (3,1) (Rec.)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10772",
+      "url": "https://github.com/litlfred/qou/pull/10772"
+    }
+  ],
+  "decidedAt": "2026-12-01",
+  "raisedAt": "2026-12-01",
+  "history": [
+    {
+      "at": "2026-12-01",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 684"
+    }
+  ],
+  "summary": "The gluon octet lies in the (3,1) block of H₄: the octet must be visible to the mass trace",
+  "createdAt": "2026-12-01",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L684",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10772",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}
