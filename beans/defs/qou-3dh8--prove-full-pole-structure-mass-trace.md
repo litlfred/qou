@@ -1,0 +1,19 @@
+---
+# qou-3dh8
+$schema: bean/1.0.0
+title: 'Prove or cite the Habiro completion of the cleared Markov trace (conj:full-pole-structure-mass-trace)'
+status: todo
+type: task
+priority: normal
+tags:
+    - result-completeness
+    - tracking
+created_at: 2026-12-11T14:38:11Z
+updated_at: 2026-12-11T14:38:11Z
+---
+
+Demoted from prop:full-pole-structure-mass-trace by the result-completeness drain 2026-12-11 (owner standing rule, verbatim "Yes, standing rule (Recommended)", rule 1). The lean.ref names the class HabiroCompletion, which assumes the cyclotomic expansion. Item 1 (tr_M(T_w) is a polynomial of degree <= n-1 in z over Z[h]) needs the Hecke standard basis and the Markov trace; it may be citable to jones1987 once a locator is checked. Item 2 needs the Habiro ring (not in Mathlib). Item 3 (z is not in the Habiro ring, by evaluation at q = i) is elementary and could be formalised for any ring with a ring map to Z[i] sending q to i.
+
+## Done when
+
+Item 1 proved in Lean or provedIn jones1987 with a checked locator plus a Lean bean; item 3 proved in Lean; item 2 proved or cited; then the block returns to a proposition.
