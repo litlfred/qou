@@ -17,7 +17,7 @@ platform for browsing, reviewing, and exploring the work.
 | | |
 |---|---|
 | **Web view** | [litlfred.github.io/qou](https://litlfred.github.io/qou/) |
-| **PDF** | [Full paper](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/quantum-observable-universe.pdf) (per-chapter PDFs in [Contents](#contents)) |
+| **PDF** | [Full paper](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/quantum-observable-universe.pdf) (per-chapter PDFs in [Contents](#contents)) · [build status](https://litlfred.github.io/qou/papers/status.html): which commit each PDF is from, and whether the latest build failed |
 | **Lean library** | [Rendered declarations and source](https://litlfred.github.io/qou/en/lean/) |
 | **QA reports** | [`qa-reports` branch](https://github.com/litlfred/qou/tree/cat/cat-harness/qa-reports), one report per commit |
 | **Workplan** | [Plans and work](https://litlfred.github.io/qou/en/beans/): the open work items, rendered (source: the [`cat/cat-harness/beans`](../../tree/cat/cat-harness/beans) branch) |
@@ -26,9 +26,10 @@ platform for browsing, reviewing, and exploring the work.
 | **License** | [CC BY 4.0](LICENSE) |
 | **Observational scorecard** | [ACCURACY.md](ACCURACY.md) (`1 ppQ` floor & CODATA / PDG / AME2020 comparison) |
 
-The PDF was rebuilt from `main` on 2026-11-24. The web view's front page and
-the Lean library render still date from July 2026; a rebuild of both is pending.
-The source in this repository is current.
+The PDF is rebuilt from `main` every hour when the paper changed; when a build
+fails, the last good PDF stays published and the
+[build status page](https://litlfred.github.io/qou/papers/status.html) says
+which commit it is from. The source in this repository is current.
 
 ## Content-Object Architecture
 
