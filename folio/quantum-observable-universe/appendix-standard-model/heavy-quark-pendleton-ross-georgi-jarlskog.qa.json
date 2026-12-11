@@ -17,8 +17,25 @@
         "reviewed_at": "2026-12-09T08:12:00.000Z",
         "reviewed_sha": "349705d66fe944ece93473d1817b66a1777a9e66",
         "evidence": "Verified 1-to-1 correspondence between Items 1-4 of prop:heavy-quark-pendleton-ross-georgi-jarlskog (and prf:heavy-quark-pendleton-ross-georgi-jarlskog) and the four conjuncts of QOU.StandardModel.HeavyQuarkGeorgiJarlskogClebsch.heavy_quark_georgi_jarlskog_clebsch_package (plus ordered-ring contraction in pendleton_ross_uv_contraction_and_focusing) over [CommRing R] at Stage T2 (0 sorry, 0 custom axioms, 0 [Field], 0 field_simp, 0 R/C, 0 Matrix, 0 ModuleCat, 0 classical)."
+      },
+      {
+        "field_hash": {
+          "md": "4509beddc7d8",
+          "ts": "e75b2136c6ac",
+          "lean": "d66eec4e02c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T18:31:17.029Z",
+        "reviewed_sha": "11159475817a85df904517cd5ba07a951880842b",
+        "evidence": "Diff of the .md against main 08df7223c5 is only the label rename 'aether parameter' -> 'aether deformation parameter' (checked character by character); statement, narrative proof and Lean are unchanged, so the earlier fresh agreement verdict still holds.",
+        "notes": "Rename-only re-review for PR #13530 (redo of #10305)."
       }
     ]
   },
-  "updated_at": "2026-12-09T08:12:00.000Z"
+  "updated_at": "2026-12-11T18:31:17.029Z"
 }

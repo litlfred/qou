@@ -101,6 +101,23 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Backing.H3MarkovWenzlWeights.h3_markov_wenzl_weights proves over any CommRing (q q^-1 = 1, [2] invertible) that the H3(q) Markov trace at the Jones-TL parameter z = q^3/(q^2+1) equals [4]/[2]^3 chi^(3) + 1/[2]^2 chi^(2,1) + 0 chi^(1^3) on all of H3, with chi^(2,1) the trace of a seminormal rep proved to satisfy Hecke+braid relations; weights unique when [3]_q is invertible; (1/2,1/4,0) at q=1. Sorry-free. The Lean proves the claim by direct computation rather than the narrative's Borromean-closed-form route."
+      },
+      {
+        "field_hash": {
+          "md": "da27798cf6cf",
+          "ts": "42005b2c16bf",
+          "lean": "0a5c4f57fcf4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T18:31:17.492Z",
+        "reviewed_sha": "11159475817a85df904517cd5ba07a951880842b",
+        "evidence": "Diff of the .md against main 08df7223c5 is only the label rename 'aether parameter' -> 'aether deformation parameter' (checked character by character); statement, narrative proof and Lean are unchanged, so the earlier fresh agreement verdict still holds.",
+        "notes": "Rename-only re-review for PR #13530 (redo of #10305)."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2170,6 +2187,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T18:38:19.491Z",
+  "updated_at": "2026-12-11T18:31:17.492Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

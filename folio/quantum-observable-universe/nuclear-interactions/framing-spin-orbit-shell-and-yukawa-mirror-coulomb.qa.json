@@ -18,8 +18,25 @@
         "reviewed_at": "2026-12-09T01:08:19.103Z",
         "reviewed_sha": "17512756514167e9821596b6258d2fde843b5e85",
         "evidence": "Verified 1-to-1 correspondence between Items 1-3 of prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb (and prf:framing-spin-orbit-shell-and-yukawa-mirror-coulomb) and the three conjuncts of QOU.Nuclear.FramingSpinOrbitShellAndYukawaMirrorCoulomb.framing_spin_orbit_shell_and_yukawa_mirror_coulomb_package over [CommRing R] at Stage T2 (0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat, 0 [Field], 0 classical, 0 R)."
+      },
+      {
+        "field_hash": {
+          "md": "a33bc22dcd82",
+          "ts": "c02fd78d4d89",
+          "lean": "6fd80e5d8b65"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T18:31:17.954Z",
+        "reviewed_sha": "11159475817a85df904517cd5ba07a951880842b",
+        "evidence": "Diff of the .md against main 08df7223c5 is only the label rename 'aether parameter' -> 'aether deformation parameter' (checked character by character); statement, narrative proof and Lean are unchanged, so the earlier fresh agreement verdict still holds.",
+        "notes": "Rename-only re-review for PR #13530 (redo of #10305)."
       }
     ]
   },
-  "updated_at": "2026-12-09T01:08:19.103Z"
+  "updated_at": "2026-12-11T18:31:17.954Z"
 }

@@ -1662,6 +1662,22 @@
         "reviewed_at": "2026-12-08T00:18:15.777Z",
         "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "evidence": "lean/QOU/Nuclear/GramSignature.lean:696 band_strictly_between takes exactly the two reduced inequalities and d in [-h,0] and concludes mu_- < z+d < mu_+ over an ordered field, for general z (statement's z=q^3/(q^2+1) is a special case); proof's floor/ceiling steps match. Findings: the q-polynomial reductions (q^3<q^2+1, q^5-q^4+q^3-q^2-1<0) in the proof are unformalised; the statement prose cites the empirical B_AME(2H) point (.md:40) - measured values should not sit in a proposition."
+      },
+      {
+        "field_hash": {
+          "md": "a29f78007011",
+          "ts": "07701ff79044"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T18:31:17.992Z",
+        "reviewed_sha": "11159475817a85df904517cd5ba07a951880842b",
+        "evidence": "Diff of the .md against main 08df7223c5 is only the label rename 'aether parameter' -> 'aether deformation parameter' (checked character by character); statement, narrative proof and Lean are unchanged, so the earlier fresh agreement verdict still holds.",
+        "notes": "Rename-only re-review for PR #13530 (redo of #10305)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2294,5 +2310,5 @@
       }
     ]
   },
-  "updated_at": "2026-12-08T00:18:15.777Z"
+  "updated_at": "2026-12-11T18:31:17.992Z"
 }

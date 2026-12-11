@@ -18,8 +18,25 @@
         "reviewed_at": "2026-12-09T05:46:55.218Z",
         "reviewed_sha": "7558df31cd8c98a95b1537e493e7e8907d9adacf",
         "evidence": "Verified 1-to-1 correspondence between Items 1-4 of thm:type-b-muon-equipartition-discharge (and prf:type-b-muon-equipartition-discharge) and the four conjuncts of QOU.StandardModel.TypeBMuonEquipartitionDischarge.type_b_muon_equipartition_discharge_package at Stage T2 over [CommRing R] (0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat/LinearMap, 0 [Field], 0 R)."
+      },
+      {
+        "field_hash": {
+          "md": "7521731aaea3",
+          "ts": "0bc9e1680e61",
+          "lean": "20c334e5c45a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T18:31:17.822Z",
+        "reviewed_sha": "11159475817a85df904517cd5ba07a951880842b",
+        "evidence": "Diff of the .md against main 08df7223c5 is only the label rename 'aether parameter' -> 'aether deformation parameter' (checked character by character); statement, narrative proof and Lean are unchanged, so the earlier fresh agreement verdict still holds.",
+        "notes": "Rename-only re-review for PR #13530 (redo of #10305)."
       }
     ]
   },
-  "updated_at": "2026-12-09T05:46:55.218Z"
+  "updated_at": "2026-12-11T18:31:17.822Z"
 }

@@ -33,8 +33,24 @@
         "reviewed_at": "2026-12-10T18:59:01.539Z",
         "reviewed_sha": "4509b7aeb89fdc3bb5d3d0740d7633f0e25ef6e9",
         "notes": "Independent agreement review (reviewer did not author). braidRestEnergy_eq_holonomyMass_div_sq_of_boost_equiv under [BraidBoostInertialEquivalence] (the conjecture's content, zero instances, 3b-cond): rest energy = m(beta) c_q^2 = m(beta)/(q-1)^2 for q > 1. Matches the conditional corollary; holonomyMass abstract in Lean (generalisation). Compiled here (lean-direct-cone -j 1: EnergyMomentumRelation 1/1, CategoricalHamiltonianLegendreReal cone 29/29; sibling mass-energy-equivalence.lean compiled directly, exit 0); no sorry. Reviewed at f6d07ad5bc; re-recorded after the byte-identical move to lifting-and-descent (4509b7aeb8)."
+      },
+      {
+        "field_hash": {
+          "md": "be9c2ce4f44f",
+          "ts": "44ab51bbe08d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T18:31:17.263Z",
+        "reviewed_sha": "11159475817a85df904517cd5ba07a951880842b",
+        "evidence": "Diff of the .md against main 08df7223c5 is only the label rename 'aether parameter' -> 'aether deformation parameter' (checked character by character); statement, narrative proof and Lean are unchanged, so the earlier fresh agreement verdict still holds.",
+        "notes": "Rename-only re-review for PR #13530 (redo of #10305)."
       }
     ]
   },
-  "updated_at": "2026-12-10T18:59:01.539Z"
+  "updated_at": "2026-12-11T18:31:17.263Z"
 }

@@ -34,9 +34,26 @@
         "reviewed_at": "2026-12-08T00:52:04.815Z",
         "reviewed_sha": "c61ec1d1366f43874b19102b0aed068eedaaa459",
         "evidence": "FramingSpinOrbitBeltScaleBridge.lean:371-399 covers item 1 (dressed ratio = (A^4)^(2l+1)), item 2 (m_l, m_{l-1}, difference 2, Casimir identity, [8,10,12,14], closures = [2..126]), item 3 (V0 homogeneity, cone/chamber invariance, 41/676<C/w<4/53, 1/53<D/w<11/430). q0 placement is explicitly outside the proposition (md:18)."
+      },
+      {
+        "field_hash": {
+          "md": "e9c457647a58",
+          "ts": "607ffbd560b5",
+          "lean": "48aa17a784e5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T18:31:17.937Z",
+        "reviewed_sha": "11159475817a85df904517cd5ba07a951880842b",
+        "evidence": "Diff of the .md against main 08df7223c5 is only the label rename 'aether parameter' -> 'aether deformation parameter' (checked character by character); statement, narrative proof and Lean are unchanged, so the earlier fresh agreement verdict still holds.",
+        "notes": "Rename-only re-review for PR #13530 (redo of #10305)."
       }
     ]
   },
-  "updated_at": "2026-12-08T00:52:04.815Z",
+  "updated_at": "2026-12-11T18:31:17.937Z",
   "source_hashes": null
 }

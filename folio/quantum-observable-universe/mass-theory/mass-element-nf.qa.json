@@ -1177,6 +1177,23 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "QOU.MassTheory.Backing.MassElementNF.mass_element_nf proves, over any CommRing R and any R-module with a 6-element normal-form basis permuted by an R-linear swap s, that Phi=Phi_desc+Phi_trans with Phi_desc in span{gamma}, Phi_trans in span of the other five words and s Phi = Phi gives Phi_desc=a0 gamma and Phi_trans=a1(s0+s1)+a3(L++L-)+a5 e-, exactly the statement's two hypotheses and conclusion."
+      },
+      {
+        "field_hash": {
+          "md": "5e76893d32f7",
+          "ts": "684c59746118",
+          "lean": "c5b0b2aaaf02"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T18:31:17.788Z",
+        "reviewed_sha": "11159475817a85df904517cd5ba07a951880842b",
+        "evidence": "Diff of the .md against main 08df7223c5 is only the label rename 'aether parameter' -> 'aether deformation parameter' (checked character by character); statement, narrative proof and Lean are unchanged, so the earlier fresh agreement verdict still holds.",
+        "notes": "Rename-only re-review for PR #13530 (redo of #10305)."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2164,6 +2181,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T18:33:14.066Z",
+  "updated_at": "2026-12-11T18:31:17.788Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
