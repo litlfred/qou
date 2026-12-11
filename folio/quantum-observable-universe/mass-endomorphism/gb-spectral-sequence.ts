@@ -5,9 +5,15 @@ export default proposition({
   title:
     "Length-filtration spectral sequence of the Hochschild complex of $H_n(R, q)$",
   lean: {
-    ref: "qou:QOU.BraidKnot.gb_spectral_sequence",
+    ref: "qou:QOU.BraidKnot.gb_spectral_sequence_filtration",
     validation: "not_checked",
   },
+  provedIn: {
+    cite: "weibel1994",
+    locator:
+      "Thm 5.4.1 (spectral sequence of a filtered complex, E_0 = F^p/F^{p+1}, E_1 = H(E_0)) and Classical Convergence Thm 5.5.1 (bounded filtration converges to H), stated for chain complexes and applied to cochains by reindexing; §9.1 (Hochschild complex, d o d = 0, HH^0 = centre) and §9.2 (separable algebras have HH^k = 0 for k >= 1). Part (1)'s filtration statements and part (2)'s weight window and page bound are proved in Lean.",
+  },
+  tracking: ["qou-qek8"],
   uses: ["def:hecke-normal-form"],
   cites: ["geckpfeiffer2000", "weibel1994", "lux-szoke2003", "lux-pahlings2010"],
   tags: [
@@ -21,9 +27,14 @@ export default proposition({
   ],
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Owner card 2026-12-11 (decision cmsg_01CLiYvjTLE97k3bqmy2GDQM1Kv2dogmNFURo64rUKqsQa), verbatim: \"Formalise part 1, cite Weibel\" / \"Prove the filtration part in Lean for any filtered algebra and cite Weibel §5.5 for existence and convergence; dependents stay proved.\" lean.ref is now QOU.BraidKnot.gb_spectral_sequence_filtration (QOU/BraidsAndKnots/GBSpectralSequenceFiltration.lean): multiplicativity of a filtration generated in degree one, preservation of F^p by the Hochschild coboundary over any multiplicatively filtered R-algebra, and the part (2) weight window and page bound (from NonKoszulLengthFiltrationStabilization). Existence and convergence of the spectral sequence, d o d = 0 and the separable vanishing are provedIn weibel1994 (Lean bean qou-qek8). The former part (2), E_1 = HH of the nil-Coxeter algebra, is neither formalised nor proved by the citation and moved to rem:gb-spectral-sequence-first-page (bean qou-6ks0). The dependents cor:hecke-length-limit-page-vanishing and prop:spectral-sequence-collapse use only the existence and convergence of the sequence, so they are unaffected. The legacy class GBSpectralSequence and its projection gb_spectral_sequence remain in GBSpectralSequence.lean and are no longer the lean.ref. Bean qou-liep.",
+    },
+    {
       kind: "caveat",
       date: "2026-11-29",
-      body: "The Lean declaration gb_spectral_sequence returns $d \\circ d = 0$ as a field of the structure it assumes; the length filtration on Hochschild cochains, its compatibility with $d$ and the page statements are not formalised.",
+      body: "Superseded 2026-12-11 (see the status note above). The Lean declaration gb_spectral_sequence returns $d \\circ d = 0$ as a field of the structure it assumes; the length filtration on Hochschild cochains, its compatibility with $d$ and the page statements are not formalised.",
     },
     { kind: "note", date: "2026-11-21", body: "Moved out of the prose by the voice-leak drain (qou-d4kh, W14b, 2026-11-21): the n = 3 example is computed by `computations/probes/gb_spectral_sequence_h3_probe.py`." },
     { kind: "note", date: "2026-12-04", body: "The n = 2, 3, 4 example is computed exactly over Q(q) by `computations/probes/gb_spectral_sequence_generic_exact_probe.py` (python-flint; result in `gb-spectral-sequence-generic-exact.result.json`). At n = 4 in cochain degree 2 the rational rank is pinned by the forcing argument; a direct rational rank was not computed. Audit: docs/audits/2026-12-04-gg-gap-gb-ss-and-bounds.md." },
