@@ -47,3 +47,23 @@ ratio gains ρ = [R_{2g9/2}(r_s)/R_{3p1/2}(r_s)]⁴ (oscillator orbits, ħω fro
 
 Oscillator orbits and ħω from the ball are the standard textbook construction (Bohr–Mottelson I), not a corpus object.
 The q-Bessel shells have no radial-node rule yet (PR #11336 D10), so a q-native version waits on that.
+
+## 3. Out-of-sample test on Rn and Ra: the touching-radius lead does not generalise
+
+Preregistered in [`PREREGISTRATION-rn-ra.md`](../../computations/probes/alpha_radial_overlap/PREREGISTRATION-rn-ra.md), which was
+committed before any Rn/Ra half-life was looked up. It uses the same neutron step N = 126 → 128, and the proton W cancels
+within each pair. Half-lives come from NNDC ENSDF/NuDat (comparison only, sources in the probe header). Probe `rn_ra_probe.py`,
+witness `rn-ra.witness.json`.
+
+| pair | empirical S ratio | quasi-spin alone (5) | 5ρ at touching radius |
+|---|---|---|---|
+| ²¹⁴Rn/²¹²Rn | 6.53 | −0.12 dex | +0.16 dex |
+| ²¹⁶Ra/²¹⁴Ra | 5.37 | −0.03 dex | +0.25 dex |
+| (²¹²Po/²¹⁰Po, in-sample) | 8.09 | −0.21 dex | +0.07 dex |
+
+* **N1 held,** but only barely: +0.16 and +0.25 dex against a ±0.25 limit.
+* **N2 failed:** on both new pairs the bare quasi-spin count is closer to the data than the count with the radial factor.
+* **Reading.** The radial factor ρ ≈ 1.9 fixes Po and overshoots Rn and Ra. The −0.21 dex gap is specific to Po, so it is not a
+  general particle-versus-hole radial effect. One Po-only effect that would do this is proton–neutron coherence that grows
+  with the proton count. Not adopted, scope (a). The quasi-spin rule W = N(Ω − N + 1) on its own now fits the four
+  N = 126 → 128 steps (Po, Rn, Ra) to within 0.21 dex.
