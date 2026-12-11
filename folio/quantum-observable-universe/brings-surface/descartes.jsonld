@@ -20,12 +20,16 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-descartes"
   ],
+  "cites": [
+    "references/riera-rodriguez-1992",
+    "references/edge1978"
+  ],
   "tags": [
     "archimedean-universe",
     "terminal-object",
     "brings-surface"
   ],
-  "leanRef": "qou:QOU.Archimedean.descartes",
+  "leanRef": "qou:QOU.Archimedean.descartes_elementary_steps",
   "text": "descartes.md",
   "leanSource": "descartes.lean",
   "provenance": "authored"
