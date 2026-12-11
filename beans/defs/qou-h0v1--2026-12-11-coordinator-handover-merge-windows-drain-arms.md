@@ -9,7 +9,7 @@ tags:
     - handover
     - swarm
 created_at: 2026-12-11T14:05:00Z
-updated_at: 2026-12-11T21:45:00Z
+updated_at: 2026-12-11T23:10:00Z
 related: [qou-n72n, qou-0wma, qou-dn2m, qou-9t44, qou-w1dk]
 ---
 
@@ -249,3 +249,28 @@ Carl asked at 21:36Z: *"start prepping for handover. do site pdf rebuild"*. Ever
 - **Site and PDF:** rebuild requested by Carl at 21:36Z; thread "Rebuild the site and paper PDF" owns it.
 - **Per-thread notes:** `/mnt/project-files/handover-2026-12-11/<slug>.md` (format `_TEMPLATE.md`, index `README.md`, regenerate with `python3 -I _tools/gen_index.py <dir>`). Threads were asked at ~21:45Z to refresh their notes and push all local branches.
 - **Fresh session:** read this bean, then the index README, then the note of the thread you resume.
+
+## Coordinator: late refresh (2026-12-11 ~23:10Z)
+
+Carl at 23:06Z: *"update hadover"*. Newer than the 21:45Z section where they differ.
+
+- **Landed 21:40Z–23:10Z (35 PRs).** Highlights:
+  - **Main paper PDF unblocked:** #13683 (5 missing bib entries) and #13697 (unclosed widom1963 entry broke every paper's bibliography).
+  - **ρ₄, ρ₅ exact:** #13696 computes the staircase ρ₂..ρ₅ spectra exactly; ρ₄ and ρ₅ by block split (qou-s53q).
+  - **Fill in Lean, first PRs:** #13687, #13688, #13689. Owner picks #13686 (gb-spectral-sequence, jet-prolongation-C, qu-to-qou). Shell-term Richardson h→0 extrapolation #13685 (owner card).
+  - **Seminormal-over-a-ring stack landed:** #13537, #13545, #13555, #13560, #13574, #13581, #13597.
+  - Also #13620 (exact LP certificate over Q(q)), #13664 (vertex-operator dispersion rows), #13666 (Rydberg balance, named hypothesis), #13670–#13680 queue batch, #13682 (MassTheory batch 4b), #13548, #13224, #13051, #12543, #13668, #13681 (the 21:45Z refresh).
+- **H₂ adopted as Conditional (Carl's tap 22:13Z, card cmsg_01CLiYvjTLE97k3bqmy2GDQM68b29k1uANA276Bn3E9f5n, "Yes, as Conditional").** R28, the two-electron H₂/D₂ Born–Oppenheimer ladder from the operator balance, is Conditional on the named hypothesis PressureGreenCoulomb and replaces R22 as the ladder for zf1e/zf1f. Preregistered tests: ν₁ +0.078 %, ωx −0.73 %, D₀ −0.026 % (H₂); D₂ all under 0.05 %; R_e 1.4011 a₀; Morse Δ 2.077. Beans qou-zf3e and qou-zf3g closed as Conditional on beans PR #13578; qou-zf3f left open. Code: PR #13600 (commit 51d6d5775), not merged yet.
+- **Open: PR #13699**, "B7 bridge: Hecke blocks have scalar centres (Wedderburn split → tower-graph hypothesis)", base main.
+- **Fill in Lean for the drain beans (thread "Fill in Lean for the Vol drain beans"):** of 42 beans, 15 fully proved, 12 partly proved (proved part split out, rest stays a conjecture), 15 open. PRs #13690–#13695 and beans #13698 are with the merge thread; #13691 goes in after #13509. Wave 3 running (Carl: "Keep going"): qou-wsqv, qou-qy9v, qou-ifuw/o6n0, qou-55ub, qou-aguv/w8z3.
+- **Seven beans need Carl's definitions before any Lean:**
+  - qou-e7uk: the residue integral on Bring's surface;
+  - qou-qkev: the peel weight w(A);
+  - qou-j9b5: the photon threading;
+  - qou-e9sy: the CMB datum of an aeon;
+  - qou-mgbh: the multiplicative integral;
+  - qou-eflf and qou-0744: the Q_β c_k ladder at the canonical z.
+  These are core definitions, so they need Carl's own wording. Agents must not pick one.
+- **Still waiting on Carl:** the degree-6 pentagon card in "Build rational associator tower forms" (each row needs more than 13.5 GB).
+- **Open PRs at 23:10Z:** 91.
+- **Per-thread notes:** 58 threads were asked (47 at 21:45Z, 11 at 22:42Z). The index `/mnt/project-files/handover-2026-12-11/README.md` was regenerated at 23:10Z.
