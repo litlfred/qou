@@ -37,8 +37,25 @@
         "severity": "major",
         "evidence": "disagree: depth_lower_bound (PhotonStoppingDepth.lean:62) proves an abstract lower bound with the Iwahori-Matsumoto facts as hypotheses; the upper bound n^2/4 is not formalised (.ts caveat admits it).",
         "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "5a8d4d4d2dc9",
+          "ts": "61631abd2980",
+          "lean": "c192da759fce",
+          "lean_statement": "a00353a9174a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-left-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:30:15.260Z",
+        "reviewed_sha": "2f3d54f59759c61894e655fe38d5c046ab894e54",
+        "evidence": "Statement md:1-9 with IM facts as hypotheses vs photon_depth_lower_bound (photon-filtration-depth-bounds.lean:24): monotone multiplicative C, 1 in C0, F1 <= C2, x notin C(N-1) => x in F1^k or F1^k = top gives ceil(N/2) <= k. The step F1 <= C2 is derived in the proof (sigma_i = T_si in C1, sigma^-1 = sigma - h) and is a hypothesis of the Lean. Upper bound in rem:photon-filtration-depth-upper-bound. Compiled, standard axioms. Note: existence of L(n) and L(n) <= N are elementary (T_w = product of l(w) sigmas lies in F_l(w)), so 'whenever it exists' and the dependents' 'argued, not proved' about photons spanning H_n are over-cautious."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:36:07.628Z"
+  "updated_at": "2026-12-11T16:30:15.260Z"
 }
