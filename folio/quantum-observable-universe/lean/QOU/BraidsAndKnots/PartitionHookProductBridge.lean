@@ -53,7 +53,7 @@ theorem foldl_mul_map {α : Type*} (f : α → ℕ) :
 /-- Dropping `k` rows removes exactly `k` cells from every column, because a
 weakly-decreasing `l` has each column's cells in a prefix of the rows. -/
 theorem colLen_drop (j : ℕ) :
-    ∀ (l : List ℕ), l.Sorted (· ≥ ·) → ∀ (k : ℕ),
+    ∀ (l : List ℕ), l.Pairwise (· ≥ ·) → ∀ (k : ℕ),
       IdentityI.colLen (l.drop k) j = IdentityI.colLen l j - k
   | l, _, 0 => by simp
   | [], _, _ + 1 => by simp [IdentityI.colLen]

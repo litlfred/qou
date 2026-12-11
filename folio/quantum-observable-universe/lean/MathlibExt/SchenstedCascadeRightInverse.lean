@@ -72,7 +72,7 @@ theorem rowInsert_of_forall_le : ∀ (r : List ℕ) (x : ℕ), (∀ a ∈ r, a �
 
 `List.pairwise_append` does not exist at this Mathlib pin; `List.Pairwise` unfolds to `List.Pairwise`,
 so `List.pairwise_append` is the lemma that applies. -/
-theorem dropLast_le_getLast {r : List ℕ} (hs : r.Sorted (· ≤ ·)) (h : r ≠ []) :
+theorem dropLast_le_getLast {r : List ℕ} (hs : r.Pairwise (· ≤ ·)) (h : r ≠ []) :
     ∀ a ∈ r.dropLast, a ≤ r.getLast h := by
   intro a ha
   have hsplit : r.dropLast ++ [r.getLast h] = r := List.dropLast_append_getLast h
@@ -81,7 +81,7 @@ theorem dropLast_le_getLast {r : List ℕ} (hs : r.Sorted (· ≤ ·)) (h : r �
   exact hcross a ha (r.getLast h) (List.mem_singleton_self _)
 
 /-- **Re-inserting into a shortened row rebuilds it.** -/
-theorem insert_dropLast {r : List ℕ} (hs : r.Sorted (· ≤ ·)) (h : r ≠ [])
+theorem insert_dropLast {r : List ℕ} (hs : r.Pairwise (· ≤ ·)) (h : r ≠ [])
     (T : List (List ℕ)) : insert (r.dropLast :: T) (r.getLast h) = r :: T := by
   have hall : ∀ a ∈ r.dropLast, a ≤ r.getLast h := dropLast_le_getLast hs h
   rw [insert, rowInsert_of_forall_le _ _ hall]
@@ -177,7 +177,7 @@ theorem insert_uninsert : ∀ (T : List (List ℕ)) (i : ℕ), RowsSorted T → 
     insert (uninsert T i).1 z = T
   | [], i, _, _, _, z, hz => by simp at hz
   | r :: T, 0, hs, hc, hne, z, hz => by
-      have hrs : r.Sorted (· ≤ ·) := hs r (List.mem_cons_self ..)
+      have hrs : r.Pairwise (· ≤ ·) := hs r (List.mem_cons_self ..)
       have hrne : r ≠ [] := hne r (List.mem_cons_self ..)
       have hz' : r.getLast? = some z := by rw [uninsert_zero] at hz; simpa using hz
       rw [uninsert_zero]
@@ -207,7 +207,7 @@ theorem insert_uninsert : ∀ (T : List (List ℕ)) (i : ℕ), RowsSorted T → 
         subst hzl
         exact insert_dropLast hrs hrne T
   | r :: T, i + 1, hs, hc, hne, z, hz => by
-      have hrs : r.Sorted (· ≤ ·) := hs r (List.mem_cons_self ..)
+      have hrs : r.Pairwise (· ≤ ·) := hs r (List.mem_cons_self ..)
       have hTs : RowsSorted T := fun row hrow => hs row (List.mem_cons_of_mem r hrow)
       have hTc : ColStrict T := colStrict_tail hc
       have hTne : NoEmptyRows T := fun row hrow => hne row (List.mem_cons_of_mem r hrow)

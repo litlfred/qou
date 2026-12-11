@@ -478,7 +478,7 @@ private theorem cellHook_eq_hookLength (lam : List ℕ) (i j : ℕ) (hj : j < (l
 
 
 open QOU.MathlibExt.WenzlSchurElementBridge in
-private theorem cellHook_eq_hook (lam : List ℕ) (hl : lam.Sorted (· ≥ ·)) (hpos : ∀ x ∈ lam, 0 < x)
+private theorem cellHook_eq_hook (lam : List ℕ) (hl : lam.Pairwise (· ≥ ·)) (hpos : ∀ x ∈ lam, 0 < x)
     (i j : ℕ) (hj : j < (lam[i]?).getD 0) :
     cellHook lam i j = QOU.QBeta.WenzlWeight.hook (YoungDiagram.ofRowLens lam hl) (i, j) := by
   rw [hook_ofRowLens_eq_hookLength lam hl hpos i j hj, cellHook_eq_hookLength lam i j hj]
@@ -542,7 +542,7 @@ open QOU.MathlibExt.WenzlSchurElementBridge in
 /-- The list recipe's `s_λ` is the Young-diagram `schurPrincipal` at level `r = 2`,
     `Q = q²` (`q ≠ 0`). -/
 theorem schurPrincipal_eq_wenzl {R : Type u} [Field R] (q : R) (hq : q ≠ 0)
-    (lam : List ℕ) (hl : lam.Sorted (· ≥ ·)) (hpos : ∀ x ∈ lam, 0 < x) :
+    (lam : List ℕ) (hl : lam.Pairwise (· ≥ ·)) (hpos : ∀ x ∈ lam, 0 < x) :
     schurPrincipal lam q
       = QOU.QBeta.WenzlWeight.schurPrincipal 2 (q ^ 2) (YoungDiagram.ofRowLens lam hl) := by
   have hQ : q ^ 2 ≠ 0 := pow_ne_zero 2 hq
@@ -566,7 +566,7 @@ theorem schurPrincipal_eq_wenzl {R : Type u} [Field R] (q : R) (hq : q ≠ 0)
 
 open QOU.MathlibExt.WenzlSchurElementBridge in
 /-- The list `hookDim` is the number of standard Young tableaux of the diagram. -/
-theorem hookDim_eq_numSYT (lam : List ℕ) (hl : lam.Sorted (· ≥ ·)) (hpos : ∀ x ∈ lam, 0 < x) :
+theorem hookDim_eq_numSYT (lam : List ℕ) (hl : lam.Pairwise (· ≥ ·)) (hpos : ∀ x ∈ lam, 0 < x) :
     hookDim lam = QOU.Mathlib.numStandardYoungTableaux (YoungDiagram.ofRowLens lam hl) := by
   set D := YoungDiagram.ofRowLens lam hl
   have hprod : (lam.zip (List.range lam.length)).foldr

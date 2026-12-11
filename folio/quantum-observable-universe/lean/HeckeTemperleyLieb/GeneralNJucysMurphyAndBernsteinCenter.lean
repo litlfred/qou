@@ -1042,7 +1042,7 @@ theorem sigma_comm_heckeJMPowerSum {q qi : R} (hqi : q * qi = 1) (n r : ℕ) (i 
   set P : Finset (Fin (n + 1)) := {i.castSucc, i.succ} with hP
   have hsub : P ⊆ Finset.univ := Finset.subset_univ P
   have hsplit := Finset.sum_sdiff (f := fun k : Fin (n + 1) => heckeJMFin R q qi n k ^ r) hsub
-  have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ i).ne
+  have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ (i := i)).ne
   have hpair :
       Hecke.σ R q qi n i * (∑ k ∈ P, heckeJMFin R q qi n k ^ r) =
         (∑ k ∈ P, heckeJMFin R q qi n k ^ r) * Hecke.σ R q qi n i := by

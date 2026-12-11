@@ -1032,7 +1032,7 @@ def sub {s : ℕ} (S : Finset (Fin (s + 1))) : List (Fin (s + 1)) := S.sort (· 
 theorem sub_filter {s : ℕ} (S : Finset (Fin (s + 1))) (q : Fin (s + 1) → Bool) :
     (sub S).filter q = sub (S.filter (fun x => q x = true)) := by
   have hnd : ((sub S).filter q).Nodup := (sort_nodup _ _).filter _
-  have hs : ((sub S).filter q).Sorted (· ≤ ·) := (sort_sorted _ _).filter _
+  have hs : ((sub S).filter q).Pairwise (· ≤ ·) := (sort_sorted _ _).filter _
   rw [← (List.toFinset_sort (· ≤ ·) hnd).mpr hs]
   unfold sub
   congr 1

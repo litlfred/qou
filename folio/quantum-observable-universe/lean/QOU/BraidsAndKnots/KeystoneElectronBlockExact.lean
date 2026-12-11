@@ -50,7 +50,7 @@ open QOU.MathlibExt.QPartitionCombinatorics QOU.BraidKnot.IdentityI
 /-- **Self-conjugate ⇒ zero content sum.**  The content sum is transpose-antisymmetric
 (`contentSum_conjugate`, `c(λ′) = − c(λ)`); on a self-conjugate block `λ′ = λ` this gives
 `c(λ) = − c(λ)`, so `c(λ) = 0`. -/
-theorem selfConj_contentSum_zero (l : List ℕ) (hl : l.Sorted (· ≥ ·))
+theorem selfConj_contentSum_zero (l : List ℕ) (hl : l.Pairwise (· ≥ ·))
     (hself : Partition.conjugate l = l) : contentSum l = 0 := by
   have h := contentSum_conjugate l hl
   rw [hself] at h
@@ -59,7 +59,7 @@ theorem selfConj_contentSum_zero (l : List ℕ) (hl : l.Sorted (· ≥ ·))
 /-- **The twist is trivial on a self-conjugate block: `θ_λ = 1` for every `q`.**  Immediate from
 `c(λ) = 0` (`selfConj_contentSum_zero`) and `q^0 = 1` — no `q₀ > 1`, no root-of-unity fibre. -/
 theorem theta_selfConj_eq_one {R : Type*} [GroupWithZero R] (q : R) (l : List ℕ)
-    (hl : l.Sorted (· ≥ ·)) (hself : Partition.conjugate l = l) : theta q l = 1 := by
+    (hl : l.Pairwise (· ≥ ·)) (hself : Partition.conjugate l = l) : theta q l = 1 := by
   unfold theta
   rw [selfConj_contentSum_zero l hl hself]
   exact zpow_zero q
@@ -70,7 +70,7 @@ all `f`, and `bwS0Concrete_of_twist_pow_one` gives `bwS0Concrete = S₀` with **
 continuation** — the framing obstruction that refutes the gate off-diagonal is absent here. -/
 theorem bwS0Concrete_selfConj_exact
     (q : ℝ) (hq : 1 < q) (P : Finset (List ℕ))
-    (hsorted : ∀ l ∈ P, l.Sorted (· ≥ ·))
+    (hsorted : ∀ l ∈ P, l.Pairwise (· ≥ ·))
     (hconj : ∀ l ∈ P, Partition.conjugate l ∈ P)
     (hP : P.Nonempty) (D : ℝ) (hD : 0 < D) (hDsq : D ^ 2 = ∑ m ∈ P, qDim q m ^ 2)
     (l : List ℕ) (hl : l ∈ P)
@@ -86,7 +86,7 @@ modular datum `S₀ = d_q/D` **exactly** — no continuation from the root-of-un
 value is `d_q([3,1,1]) = [3]_q[4]_q/[2]_q`, `KeystoneMcKayValueMap.qFactorial_shape_311`.) -/
 theorem bwS0Concrete_electron_block_exact
     (q : ℝ) (hq : 1 < q) (P : Finset (List ℕ))
-    (hsorted : ∀ l ∈ P, l.Sorted (· ≥ ·))
+    (hsorted : ∀ l ∈ P, l.Pairwise (· ≥ ·))
     (hconj : ∀ l ∈ P, Partition.conjugate l ∈ P)
     (hP : P.Nonempty) (D : ℝ) (hD : 0 < D) (hDsq : D ^ 2 = ∑ m ∈ P, qDim q m ^ 2)
     (hmem : [3, 1, 1] ∈ P) (f : ℤ) :

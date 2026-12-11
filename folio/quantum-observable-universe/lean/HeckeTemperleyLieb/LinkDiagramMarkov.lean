@@ -240,7 +240,7 @@ omit [Fintype E] [DecidableEq E] [DecidableEq P] in
 theorem univ_map_untouched {m : ℕ} (i : Fin m) (f : Fin (m + 1) → α) :
     (Finset.univ.val : Multiset (Fin (m + 1))).map f =
       {f i.castSucc, f i.succ} + (untouched i).val.map f := by
-  have hcs : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ i).ne
+  have hcs : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ (i := i)).ne
   have hrest : (Finset.univ.filter fun p : Fin (m + 1) => ¬ (p ≠ i.castSucc ∧ p ≠ i.succ)) =
       {i.castSucc, i.succ} := by
     ext p; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert,
@@ -536,7 +536,7 @@ the closure up to Reidemeister equivalence. -/
 theorem closureOf_cons_equiv_snoc (g : Fin L → Fin m × Bool) (i : Fin m) (b : Bool) :
     ReidemeisterEquiv ⟨_, closureOf (Fin.cons (i, b) g : Fin (L + 1) → Fin m × Bool)⟩
       ⟨_, closureOf (Fin.snoc g (i, b) : Fin (L + 1) → Fin m × Bool)⟩ := by
-  have hcs : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ i).ne
+  have hcs : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ (i := i)).ne
   have hmid : Function.Injective (midE (m := m) L) := fun p q h => (Prod.mk.inj h).2
   have hrow : (Fin.last (L + 1) : Fin (L + 1 + 1)) ≠ (Fin.last L).castSucc :=
     (Fin.castSucc_lt_last _).ne'
@@ -904,7 +904,7 @@ theorem closureOf_cancel (g : Fin L → Fin m × Bool) (i : Fin m) (b : Bool) :
   set R4 := Wg + Code.ofJs CL + Code.ofJs (chainJoins (rowA L) (rowB L) (rowC L) 0 0 (untouched i))
     with hR4
   have huo : uPos i b ≠ oPos i b := by
-    have hcs : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ i).ne
+    have hcs : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ (i := i)).ne
     cases b <;> simp [uPos, oPos, hcs, hcs.symm]
   have hu : uPos i b ∉ untouched i := by cases b <;> simp [uPos, untouched]
   have ho : oPos i b ∉ untouched i := by cases b <;> simp [oPos, untouched]
@@ -1092,10 +1092,10 @@ theorem closureOf_farComm (g : Fin L → Fin m × Bool) (i j : Fin m) (b c : Boo
     rcases hp with rfl | rfl <;> rcases hq with rfl | rfl <;>
       cases b <;> cases c <;> simp [ui, oi, uj, oj, uPos, oPos, Fin.ext_iff] <;> omega
   have hpi : ui ≠ oi := by
-    have hcs : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ i).ne
+    have hcs : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ (i := i)).ne
     cases b <;> simp [ui, oi, uPos, oPos, hcs, hcs.symm]
   have hpj : uj ≠ oj := by
-    have hcs : j.castSucc ≠ j.succ := (Fin.castSucc_lt_succ j).ne
+    have hcs : j.castSucc ≠ j.succ := (Fin.castSucc_lt_succ (i := j)).ne
     cases c <;> simp [uj, oj, uPos, oPos, hcs, hcs.symm]
   have hTi : ∀ p ∈ T, p ≠ ui ∧ p ≠ oi ∧ p ≠ uj ∧ p ≠ oj := by
     intro p hp

@@ -67,7 +67,7 @@ theorem content_eq_cellContent (i j : ℕ) :
 `i`-th list entry (`0` past the end) — `(ofRowLens lam hl).rowLen i = (lam[i]?).getD 0`.
 For `i` in range this is Mathlib's `rowLen_ofRowLens`; past the end both sides are
 `0` (no cell `(i, 0)` exists, so the row length vanishes). -/
-theorem rowLen_ofRowLens_getD (lam : List ℕ) (hl : lam.Sorted (· ≥ ·)) (i : ℕ) :
+theorem rowLen_ofRowLens_getD (lam : List ℕ) (hl : lam.Pairwise (· ≥ ·)) (i : ℕ) :
     (YoungDiagram.ofRowLens lam hl).rowLen i = (lam[i]?).getD 0 := by
   by_cases h : i < lam.length
   · have hr := YoungDiagram.rowLen_ofRowLens (w := lam) (hw := hl) ⟨i, h⟩
@@ -115,7 +115,7 @@ theorem schurElement_eq_finset_prod (Q X : ℝ) (lam : Partition) :
 /-- **Cells of `ofRowLens` as a disjoint union of rows.** Each row `i < length`
 contributes `{i} ×ˢ range(rowLenᵢ)`, and by `rowLen_ofRowLens_getD` the row
 length is `(lam[i]?).getD 0`. -/
-theorem cells_ofRowLens_eq_biUnion (lam : List ℕ) (hl : lam.Sorted (· ≥ ·)) :
+theorem cells_ofRowLens_eq_biUnion (lam : List ℕ) (hl : lam.Pairwise (· ≥ ·)) :
     (YoungDiagram.ofRowLens lam hl).cells
       = (Finset.range lam.length).biUnion
           (fun i => {i} ×ˢ Finset.range ((lam[i]?).getD 0)) := by
@@ -137,7 +137,7 @@ theorem cells_ofRowLens_eq_biUnion (lam : List ℕ) (hl : lam.Sorted (· ≥ ·)
 equals the row-by-row double product over `range (length)` and
 `range ((lam[i]?).getD 0)`. -/
 theorem prod_cells_ofRowLens {M : Type*} [CommMonoid M]
-    (lam : List ℕ) (hl : lam.Sorted (· ≥ ·)) (g : ℕ × ℕ → M) :
+    (lam : List ℕ) (hl : lam.Pairwise (· ≥ ·)) (g : ℕ × ℕ → M) :
     ∏ x ∈ (YoungDiagram.ofRowLens lam hl).cells, g x
       = ∏ i ∈ Finset.range lam.length,
           ∏ j ∈ Finset.range ((lam[i]?).getD 0), g (i, j) := by
@@ -169,7 +169,7 @@ theorem list_range_foldl_add {M : Type*} [AddCommMonoid M] (n : ℕ) (f : ℕ �
 /-- **`nPart` match (B4).** `nPart (ofRowLens lam hl) = nLambda lam`. Reindex
 `∑ x ∈ cells, x.1` by rows: each row `i` contributes `∑_{j} i = i·(row length)`,
 and the total is `nLambda`'s `∑ i · λᵢ`. -/
-theorem nPart_ofRowLens_eq_nLambda (lam : List ℕ) (hl : lam.Sorted (· ≥ ·)) :
+theorem nPart_ofRowLens_eq_nLambda (lam : List ℕ) (hl : lam.Pairwise (· ≥ ·)) :
     QOU.QBeta.WenzlWeight.nPart (YoungDiagram.ofRowLens lam hl) = nLambda lam := by
   unfold QOU.QBeta.WenzlWeight.nPart
   rw [cells_ofRowLens_eq_biUnion]
@@ -206,7 +206,7 @@ by `prod_cells_ofRowLens`, the content match (numerator, via
 `hhook` — i.e. `hook_ofRowLens_eq_hookLength` (B3, the sorted-list leg-length
 identity). -/
 theorem schurElement_eq_schurPrincipal_of_hook (r : ℕ) (Q : ℝ) (hQ0 : Q ≠ 0)
-    (lam : List ℕ) (hl : lam.Sorted (· ≥ ·))
+    (lam : List ℕ) (hl : lam.Pairwise (· ≥ ·))
     (hhook : ∀ i j, j < (lam[i]?).getD 0 →
       QOU.QBeta.WenzlWeight.hook (YoungDiagram.ofRowLens lam hl) (i, j)
         = Partition.hookLength lam i j) :
@@ -237,7 +237,7 @@ length is identified with the corpus list column length by
 leg identity `colLen l j = (i+1) + cnt (l.drop (i+1)) j`
 (`QOU.Mathlib.SYTBeta.colLen_eq_succ_add_cnt_drop`) supplies exactly the
 `hookLength` leg count `((lam.drop (i+1)).filter (· > j)).length`. -/
-theorem hook_ofRowLens_eq_hookLength (lam : List ℕ) (hl : lam.Sorted (· ≥ ·))
+theorem hook_ofRowLens_eq_hookLength (lam : List ℕ) (hl : lam.Pairwise (· ≥ ·))
     (hpos : ∀ x ∈ lam, 0 < x) (i j : ℕ) (hj : j < (lam[i]?).getD 0) :
     QOU.QBeta.WenzlWeight.hook (YoungDiagram.ofRowLens lam hl) (i, j)
       = Partition.hookLength lam i j := by
@@ -277,7 +277,7 @@ general Macdonald hook telescope is proved on the YoungDiagram carrier
 (`QOU.SchurWeyl.sum_dim_wenzlWeight_eq_one`), and this equality transports it to
 the List carrier. -/
 theorem schurElement_eq_schurPrincipal (r : ℕ) (Q : ℝ) (hQ0 : Q ≠ 0)
-    (lam : List ℕ) (hl : lam.Sorted (· ≥ ·)) (hpos : ∀ x ∈ lam, 0 < x) :
+    (lam : List ℕ) (hl : lam.Pairwise (· ≥ ·)) (hpos : ∀ x ∈ lam, 0 < x) :
     schurElement Q (Q ^ r) lam
       = QOU.QBeta.WenzlWeight.schurPrincipal r Q (YoungDiagram.ofRowLens lam hl) :=
   schurElement_eq_schurPrincipal_of_hook r Q hQ0 lam hl

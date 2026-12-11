@@ -14,7 +14,7 @@ open QOU.BraidsAndKnots.YoungDiagramKernel
 open QOU.BraidsAndKnots.YoungDiagramTransposeBridge
 
 /-- `ln ∏h` as a cell-set sum of hook logs (`hookProd_eq_prod_cells` + `Real.log_prod`). -/
-theorem log_hookProd_eq_sum_cells (l : List ℕ) (hs : l.Sorted (· ≥ ·)) :
+theorem log_hookProd_eq_sum_cells (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) :
     Real.log (hookProd l) = ∑ p ∈ cells l, Real.log (hookLen l p) := by
   rw [hookProd_eq_prod_cells l]
   show Real.log ((∏ p ∈ cells l, hookLen l p : ℕ) : ℝ) = _

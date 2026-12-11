@@ -44,7 +44,7 @@ theorem colLen_eq_countP (l : List ℕ) (j : ℕ) :
 `λ_i + λ'_j − j − i − 1` and `IdentityI`'s `(λ_i − j) + (colLen_j − i) − 1` compute the same hook
 at every genuine cell, because `j < λ_i` (cell bound) and `i < λ'_j` (staircase) make both
 ℕ-subtractions non-truncating. -/
-theorem hookProd_eq_prodHooks (l : List ℕ) (hs : l.Sorted (· ≥ ·)) :
+theorem hookProd_eq_prodHooks (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) :
     hookProd l = QOU.BraidKnot.IdentityI.prodHooks l := by
   unfold hookProd QOU.BraidKnot.IdentityI.prodHooks
   refine congrArg List.prod (List.map_congr_left fun i _ => ?_)
@@ -59,7 +59,7 @@ theorem hookProd_eq_prodHooks (l : List ℕ) (hs : l.Sorted (· ≥ ·)) :
 /-- **`sytDim` is the genuine `#SYT` count**: the kernel's hook-length dimension equals the
 enumeration count `numSYTenum` (sorted positive lists), via the hook-product bridge and the
 machine-checked FRT identity `numSYTenum · prodHooks = n!`. -/
-theorem sytDim_eq_numSYTenum (l : List ℕ) (hs : l.Sorted (· ≥ ·))
+theorem sytDim_eq_numSYTenum (l : List ℕ) (hs : l.Pairwise (· ≥ ·))
     (hpos : ∀ x ∈ l, 0 < x) :
     sytDim l = QOU.Mathlib.SYTEnum.numSYTenum l := by
   have hmul := QOU.Mathlib.SYTEnum.numSYTenum_mul_prodHooks l hs hpos
@@ -72,7 +72,7 @@ theorem sytDim_eq_numSYTenum (l : List ℕ) (hs : l.Sorted (· ≥ ·))
 
 /-- **Dimension positivity** (the pincer's hypothesis, proved): `0 < sytDim l` for sorted
 positive lists — `numSYTenum · prodHooks = n! > 0` forces `numSYTenum > 0`. -/
-theorem sytDim_pos (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (hpos : ∀ x ∈ l, 0 < x) :
+theorem sytDim_pos (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) (hpos : ∀ x ∈ l, 0 < x) :
     0 < sytDim l := by
   rw [sytDim_eq_numSYTenum l hs hpos]
   have hmul := QOU.Mathlib.SYTEnum.numSYTenum_mul_prodHooks l hs hpos

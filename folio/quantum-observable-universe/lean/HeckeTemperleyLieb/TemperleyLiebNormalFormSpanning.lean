@@ -493,21 +493,21 @@ theorem NFr_bot_lt_top : ∀ x : List (ℕ × ℕ), NFr x → ∀ q ∈ x, q.2 �
 
 /-- Tops strictly increasing in word order. -/
 theorem sorted_tops (x : List (ℕ × ℕ)) (hx : NFr x) :
-    ((x.map Prod.fst).reverse).Sorted (· < ·) := by
+    ((x.map Prod.fst).reverse).Pairwise (· < ·) := by
   rw [List.Pairwise, List.pairwise_reverse, List.pairwise_map]
   exact (NFr_pairwise x hx).imp fun h => h.1
 
 theorem sorted_bots (x : List (ℕ × ℕ)) (hx : NFr x) :
-    ((x.map Prod.snd).reverse).Sorted (· < ·) := by
+    ((x.map Prod.snd).reverse).Pairwise (· < ·) := by
   rw [List.Pairwise, List.pairwise_reverse, List.pairwise_map]
   exact (NFr_pairwise x hx).imp fun h => h.2
 
 /-- The `Fin M`-set of a list of naturals. -/
 def finSet (l : List ℕ) : Finset (Fin M) := Finset.univ.filter (fun y : Fin M => y.val ∈ l)
 
-theorem map_val_elems {l : List ℕ} (hs : l.Sorted (· < ·)) (hlt : ∀ k ∈ l, k < M) :
+theorem map_val_elems {l : List ℕ} (hs : l.Pairwise (· < ·)) (hlt : ∀ k ∈ l, k < M) :
     (elems (finSet (M := M) l)).map Fin.val = l := by
-  have hs' : ((elems (finSet (M := M) l)).map Fin.val).Sorted (· < ·) := by
+  have hs' : ((elems (finSet (M := M) l)).map Fin.val).Pairwise (· < ·) := by
     rw [List.Pairwise, List.pairwise_map]
     exact (List.pairwise_lt_finRange M).sublist List.filter_sublist
   apply List.Pairwise.eq_of_mem_iff hs' hs

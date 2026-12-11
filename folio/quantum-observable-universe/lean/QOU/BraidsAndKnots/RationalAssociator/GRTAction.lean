@@ -49,7 +49,7 @@ variable {R : Type*} [Ring R] [Algebra ℚ R]
 theorem commute_eval {a b x : R} (ha : Commute a x) (hb : Commute b x)
     (p : FreeAlgebra ℚ (Fin 2)) : Commute (eval a b p) x := by
   induction p using FreeAlgebra.induction with
-  | grade0 r => simpa using Algebra.commutes r x
+  | grade0 r => simpa using Algebra.commute_algebraMap_left r x
   | grade1 i => fin_cases i <;> simpa [eval] using (by assumption : Commute _ x)
   | mul p q hp hq => simpa [map_mul] using hp.mul_left hq
   | add p q hp hq => simpa [map_add] using hp.add_left hq

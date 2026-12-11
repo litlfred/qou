@@ -104,7 +104,7 @@ theorem filter_lt_succ_not_mem : ∀ (row : List ℕ) {t : ℕ}, t ∉ row →
 /-- **A timestamp joins its row at the end.** In a strictly increasing row every entry below `t`
 precedes `t`, so raising the horizon past `t` appends it. This is why the replay can use `qAppend`,
 which only ever writes at the end of a row. -/
-theorem filter_lt_succ_mem : ∀ (row : List ℕ), row.Sorted (· < ·) → ∀ {t : ℕ}, t ∈ row →
+theorem filter_lt_succ_mem : ∀ (row : List ℕ), row.Pairwise (· < ·) → ∀ {t : ℕ}, t ∈ row →
     row.filter (· < t + 1) = row.filter (· < t) ++ [t]
   | [], _, t, h => by simp at h
   | a :: rest, hs, t, h => by
@@ -176,7 +176,7 @@ top row survives and `t` is appended to it, the rows below being untouched becau
 Below the top row the argument recurses, with `exists_le_head` supplying the fact that the top row
 is still non-empty so the index has not shifted. -/
 theorem qAppend_qTrunc : ∀ (Q : List (List ℕ)) (r t : ℕ), ColStrict Q →
-    (∀ row ∈ Q, row.Sorted (· < ·)) → Q.flatten.Nodup → t ∈ Q.getD r [] →
+    (∀ row ∈ Q, row.Pairwise (· < ·)) → Q.flatten.Nodup → t ∈ Q.getD r [] →
     qAppend (qTrunc Q t) r t = qTrunc Q (t + 1)
   | [], r, t, _, _, _, ht => by rw [List.getD_nil] at ht; simp at ht
   | row :: rest, 0, t, hc, hst, hnd, ht => by
@@ -238,7 +238,7 @@ theorem qAppendSteps_append : ∀ (is : List ℕ) (Q : List (List ℕ)) (j s : �
 /-- **The replay is exact.** Appending the timestamps below `n` at the positions read off `Q`
 rebuilds `Q`'s truncation at `n`. -/
 theorem qAppendSteps_qPositions {Q : List (List ℕ)} (hc : ColStrict Q)
-    (hst : ∀ row ∈ Q, row.Sorted (· < ·)) (hnd : Q.flatten.Nodup) :
+    (hst : ∀ row ∈ Q, row.Pairwise (· < ·)) (hnd : Q.flatten.Nodup) :
     ∀ (n : ℕ), (∀ t, t < n → t ∈ Q.flatten) → qAppendSteps [] (qPositions Q n) 0 = qTrunc Q n
   | 0, _ => by simp [qPositions]
   | n + 1, hrange => by
@@ -252,7 +252,7 @@ theorem qAppendSteps_qPositions {Q : List (List ℕ)} (hc : ColStrict Q)
 /-- **The recording tableau is determined by its positions.** Once the horizon clears every entry,
 the replay is `Q` on the nose — the form the RSK inverse consumes. -/
 theorem qAppendSteps_qPositions_self {Q : List (List ℕ)} (hc : ColStrict Q)
-    (hst : ∀ row ∈ Q, row.Sorted (· < ·)) (hnd : Q.flatten.Nodup) (hne : NoEmptyRows Q) {n : ℕ}
+    (hst : ∀ row ∈ Q, row.Pairwise (· < ·)) (hnd : Q.flatten.Nodup) (hne : NoEmptyRows Q) {n : ℕ}
     (hrange : ∀ t, t < n → t ∈ Q.flatten) (hlt : ∀ a ∈ Q.flatten, a < n) :
     qAppendSteps [] (qPositions Q n) 0 = Q :=
   (qAppendSteps_qPositions hc hst hnd n hrange).trans (qTrunc_of_all_lt Q hne hlt)

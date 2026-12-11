@@ -110,8 +110,8 @@ theorem exists_block_adjacent_descent {c : Composition (n + 1)}
   · simp only at this
     omega
   · have hblk : c.index i.castSucc = c.index i.succ := by
-      have h1 := index_eq_of_between c hidx.symm hi (le_trans (le_of_lt (Fin.castSucc_lt_succ i)) hiq)
-      have h2 := index_eq_of_between c hidx.symm (le_trans hi (le_of_lt (Fin.castSucc_lt_succ i))) hiq
+      have h1 := index_eq_of_between c hidx.symm hi (le_trans (le_of_lt (Fin.castSucc_lt_succ (i := i))) hiq)
+      have h2 := index_eq_of_between c hidx.symm (le_trans hi (le_of_lt (Fin.castSucc_lt_succ (i := i)))) hiq
       rw [h1, h2]
     have := hcon i hblk
     omega

@@ -83,7 +83,7 @@ theorem staircaseList_le (k : ℕ) :
 
 /-- The staircase list is non-increasing. -/
 theorem staircaseList_sorted (k : ℕ) :
-    (staircaseList k).Sorted (· ≥ ·) := by
+    (staircaseList k).Pairwise (· ≥ ·) := by
   induction k with
   | zero      => simp [staircaseList]
   | succ k ih =>

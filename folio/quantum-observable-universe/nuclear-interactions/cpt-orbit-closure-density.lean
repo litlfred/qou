@@ -88,7 +88,7 @@ theorem partitionTranspose_not_involutive :
   intro h; exact absurd (h ([0] : Partition 0)) (by decide)
 
 /-- Genuine partition: weakly decreasing, positive parts. -/
-def IsGenuinePartition (l : List ℕ) : Prop := l.Sorted (· ≥ ·) ∧ ∀ p ∈ l, 0 < p
+def IsGenuinePartition (l : List ℕ) : Prop := l.Pairwise (· ≥ ·) ∧ ∀ p ∈ l, 0 < p
 
 private lemma pt_eq {n : ℕ} (l : Partition n) :
     partitionTranspose l = (List.range (l.foldr max 0)).map
@@ -101,7 +101,7 @@ private lemma pt_countP_zero_of_lt (t : List ℕ) (c : ℕ) (h : ∀ b ∈ t, b 
     t.countP (fun p => decide (c ≤ p)) = 0 := by
   rw [List.countP_eq_zero]; intro b hb; simpa using h b hb
 
-private lemma pt_countP_gt_iff (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (c i : ℕ)
+private lemma pt_countP_gt_iff (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) (c i : ℕ)
     (hi : i < l.length) :
     i < l.countP (fun p => decide (c ≤ p)) ↔ c ≤ l[i] := by
   induction l generalizing i with

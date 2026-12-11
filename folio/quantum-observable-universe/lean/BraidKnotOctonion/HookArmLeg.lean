@@ -37,7 +37,7 @@ theorem armF_subset (l : List ℕ) (p : ℕ × ℕ) : armF l p ⊆ cells l := by
   rw [mem_cells]
   exact (Finset.mem_Ico.mp hj').2
 
-theorem legF_subset (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (p : ℕ × ℕ) : legF l p ⊆ cells l := by
+theorem legF_subset (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) (p : ℕ × ℕ) : legF l p ⊆ cells l := by
   intro q hq
   obtain ⟨i', hi', rfl⟩ := Finset.mem_image.mp hq
   rw [mem_cells]
@@ -54,12 +54,12 @@ theorem armF_legF_disjoint (l : List ℕ) (p : ℕ × ℕ) : Disjoint (armF l p)
   have h1 := (Finset.mem_Ioo.mp hi').1
   omega
 
-theorem hookUnion_subset (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (p : ℕ × ℕ) :
+theorem hookUnion_subset (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) (p : ℕ × ℕ) :
     armF l p ∪ legF l p ⊆ cells l :=
   Finset.union_subset (armF_subset l p) (legF_subset l hs p)
 
 /-- **The hook's cardinality**: `|arm ∪ strict leg| = hookLen`. -/
-theorem card_hookUnion (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (p : ℕ × ℕ) (hp : p ∈ cells l) :
+theorem card_hookUnion (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) (p : ℕ × ℕ) (hp : p ∈ cells l) :
     (armF l p ∪ legF l p).card = hookLen l p := by
   have hinj1 : Function.Injective (fun j' : ℕ => (p.1, j')) := fun a b h => by
     simpa using congrArg Prod.snd h
@@ -82,7 +82,7 @@ union sits inside the `n`-cell set with `n − 1` elements, so its complement is
 the depth-1 carrier classification is then a case split on which cell that is. -/
 
 /-- **At `hookLen = n − 1` the complement of the hook is a singleton.** -/
-theorem card_sdiff_hookUnion_eq_one (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (p : ℕ × ℕ)
+theorem card_sdiff_hookUnion_eq_one (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) (p : ℕ × ℕ)
     (hp : p ∈ cells l) (heq : hookLen l p + 1 = l.sum) :
     ((cells l) \ (armF l p ∪ legF l p)).card = 1 := by
   rw [Finset.card_sdiff, Finset.inter_eq_left.mpr (hookUnion_subset l hs p), card_cells,
@@ -90,7 +90,7 @@ theorem card_sdiff_hookUnion_eq_one (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (
   omega
 
 /-- The missed cell, named: at `hookLen = n − 1` there is exactly one cell outside the hook. -/
-theorem exists_unique_missed_cell (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (p : ℕ × ℕ)
+theorem exists_unique_missed_cell (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) (p : ℕ × ℕ)
     (hp : p ∈ cells l) (heq : hookLen l p + 1 = l.sum) :
     ∃ c, (cells l) \ (armF l p ∪ legF l p) = {c} :=
   Finset.card_eq_one.mp (card_sdiff_hookUnion_eq_one l hs p hp heq)
@@ -136,7 +136,7 @@ theorem origin_not_mem_hookUnion (l : List ℕ) (p : ℕ × ℕ) (hp : p ≠ (0,
 the hook would miss *two* distinct cells — the corner `(0,0)` and `(0, p.2)` — contradicting
 `card_sdiff_hookUnion_eq_one`. Combined with the corner lemma this is the case split that pins the
 depth-1 carriers. -/
-theorem carrier_fst_or_snd_eq_zero (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (p : ℕ × ℕ)
+theorem carrier_fst_or_snd_eq_zero (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) (p : ℕ × ℕ)
     (hp : p ∈ cells l) (heq : hookLen l p + 1 = l.sum) : p.1 = 0 ∨ p.2 = 0 := by
   by_contra hcon
   push_neg at hcon
@@ -172,7 +172,7 @@ theorem carrier_fst_or_snd_eq_zero (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (p
 axis produces a *second* missed cell — `(0,1)` in the row case, `(1,0)` in the column case —
 contradicting the singleton. These are exactly the carriers of the second-instance audit's three
 shapes: two-corner `(a,2,1^c)` at `(0,0)`, row `(n)` at `(0,1)`, column `(1^n)` at `(1,0)`. -/
-theorem carrier_mem_three (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (p : ℕ × ℕ)
+theorem carrier_mem_three (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) (p : ℕ × ℕ)
     (hp : p ∈ cells l) (heq : hookLen l p + 1 = l.sum) :
     p = (0, 0) ∨ p = (0, 1) ∨ p = (1, 0) := by
   have hpc : p.2 < l.getD p.1 0 := by rw [mem_cells] at hp; exact hp
@@ -261,18 +261,18 @@ theorem countP_pos_replicate_one :
       rfl
 
 /-- The single-row partition `[n]` (`1 ≤ n`) is weakly decreasing. -/
-theorem sorted_singleRow (n : ℕ) (hn : 1 ≤ n) : ([n] : List ℕ).Sorted (· ≥ ·) :=
+theorem sorted_singleRow (n : ℕ) (hn : 1 ≤ n) : ([n] : List ℕ).Pairwise (· ≥ ·) :=
   sorted_hookShape n 0 hn
 
 /-- The single-column partition `List.replicate n 1` is weakly decreasing. -/
-theorem sorted_singleCol (n : ℕ) : (List.replicate n 1).Sorted (· ≥ ·) := by
+theorem sorted_singleCol (n : ℕ) : (List.replicate n 1).Pairwise (· ≥ ·) := by
   cases n with
   | zero => exact List.pairwise_nil
   | succ m => exact sorted_hookShape 1 m (Nat.le_refl 1)
 
 /-- A two-corner partition `a :: 2 :: List.replicate c 1` with `2 ≤ a` is weakly decreasing. -/
 theorem sorted_twoCorner (a c : ℕ) (ha : 2 ≤ a) :
-    (a :: 2 :: List.replicate c 1).Sorted (· ≥ ·) := by
+    (a :: 2 :: List.replicate c 1).Pairwise (· ≥ ·) := by
   rw [List.pairwise_cons]
   refine ⟨?_, sorted_hookShape 2 c (by omega)⟩
   intro b hb
@@ -290,7 +290,7 @@ theorem zero_one_mem_cells_singleRow (n : ℕ) (hn : 2 ≤ n) :
 /-- **Shape 1 (single row `[n]`), hook length**: `hookLen [n] (0, 1) = n − 1` for `2 ≤ n`. -/
 theorem hookLen_singleRow_zero_one (n : ℕ) (hn : 2 ≤ n) :
     hookLen [n] (0, 1) = n - 1 := by
-  have hs : ([n] : List ℕ).Sorted (· ≥ ·) := sorted_singleRow n (by omega)
+  have hs : ([n] : List ℕ).Pairwise (· ≥ ·) := sorted_singleRow n (by omega)
   unfold hookLen
   dsimp only
   rw [conj_getD [n] hs 1]
@@ -321,7 +321,7 @@ theorem one_zero_mem_cells_singleCol (n : ℕ) (hn : 2 ≤ n) :
 theorem hookLen_singleCol_one_zero (n : ℕ) (hn : 2 ≤ n) :
     hookLen (List.replicate n 1) (1, 0) = n - 1 := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩
-  have hs : (List.replicate (m + 2) 1).Sorted (· ≥ ·) := sorted_singleCol (m + 2)
+  have hs : (List.replicate (m + 2) 1).Pairwise (· ≥ ·) := sorted_singleCol (m + 2)
   unfold hookLen
   dsimp only
   rw [conj_getD (List.replicate (m + 2) 1) hs 0]
@@ -358,7 +358,7 @@ theorem zero_zero_mem_cells_twoCorner (a c : ℕ) (ha : 2 ≤ a) :
 `hookLen (a :: 2 :: List.replicate c 1) (0, 0) = a + c + 1` for `2 ≤ a`. -/
 theorem hookLen_twoCorner_zero_zero (a c : ℕ) (ha : 2 ≤ a) :
     hookLen (a :: 2 :: List.replicate c 1) (0, 0) = a + c + 1 := by
-  have hs : (a :: 2 :: List.replicate c 1).Sorted (· ≥ ·) := sorted_twoCorner a c ha
+  have hs : (a :: 2 :: List.replicate c 1).Pairwise (· ≥ ·) := sorted_twoCorner a c ha
   unfold hookLen
   dsimp only
   rw [conj_getD (a :: 2 :: List.replicate c 1) hs 0]

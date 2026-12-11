@@ -50,7 +50,7 @@ structure Partition (n : ℕ) where
   parts : List ℕ
   sum_eq : parts.sum = n
   positive : ∀ p ∈ parts, 0 < p
-  decreasing : parts.Sorted (· ≥ ·)
+  decreasing : parts.Pairwise (· ≥ ·)
 
 /-- **The block dimension `f^λ`, computed from the partition.**
 

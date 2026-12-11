@@ -138,8 +138,8 @@ theorem unshiftT_colStrict {Q : List (List ℕ)} (hc : ColStrict Q)
   have h := colStrict_adjacent hc (i := i) hi
   rwa [getD_row_eq (by omega), getD_row_eq hi] at h
 
-theorem unshiftT_rows_strict {Q : List (List ℕ)} (hs : ∀ row ∈ Q, row.Sorted (· < ·))
-    (hpos : ∀ a ∈ Q.flatten, 1 ≤ a) : ∀ row ∈ unshiftT Q, row.Sorted (· < ·) := by
+theorem unshiftT_rows_strict {Q : List (List ℕ)} (hs : ∀ row ∈ Q, row.Pairwise (· < ·))
+    (hpos : ∀ a ∈ Q.flatten, 1 ≤ a) : ∀ row ∈ unshiftT Q, row.Pairwise (· < ·) := by
   intro row hrow
   simp only [unshiftT, List.mem_map] at hrow
   obtain ⟨r, hr, rfl⟩ := hrow
@@ -170,7 +170,7 @@ theorem colStrict_toRecordingTableau (S : QOU.Mathlib.StandardYoungTableau μ) :
   unshiftT_colStrict (colStrict_toListTableau S) (pos_of_mem_flatten_toListTableau S)
 
 theorem rows_strict_toRecordingTableau (S : QOU.Mathlib.StandardYoungTableau μ) :
-    ∀ row ∈ toRecordingTableau S, row.Sorted (· < ·) :=
+    ∀ row ∈ toRecordingTableau S, row.Pairwise (· < ·) :=
   unshiftT_rows_strict (rows_strict_toListTableau S) (pos_of_mem_flatten_toListTableau S)
 
 theorem nodup_flatten_toRecordingTableau (S : QOU.Mathlib.StandardYoungTableau μ) :

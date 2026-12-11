@@ -594,11 +594,11 @@ def QuantumUniverse.gaugeGroup {R : Type w} [CommRing R]
   letI := QU.catInst
   letI := QU.monInst
   letI := QU.fibreMonoidal
-  { carrier := {e | CategoryTheory.NatTrans.IsMonoidal e.hom}
+  { carrier := {e | CategoryTheory.NatTrans.IsMonoidal e.asIso.hom}
     mul_mem' := by
       intro a b ha hb
       simp only [Set.mem_setOf_eq] at ha hb ⊢
-      change CategoryTheory.NatTrans.IsMonoidal (b.hom ≫ a.hom)
+      change CategoryTheory.NatTrans.IsMonoidal (b.asIso.hom ≫ a.asIso.hom)
       infer_instance
     one_mem' := by
       change CategoryTheory.NatTrans.IsMonoidal (𝟙 QU.fibreFunctor)
@@ -606,7 +606,7 @@ def QuantumUniverse.gaugeGroup {R : Type w} [CommRing R]
     inv_mem' := by
       intro a ha
       simp only [Set.mem_setOf_eq] at ha ⊢
-      change CategoryTheory.NatTrans.IsMonoidal a.inv
+      change CategoryTheory.NatTrans.IsMonoidal a.asIso.inv
       infer_instance }
 
 /-! ### Nakayama-twisted & pivotal Frobenius–Hopf generalizations (`TN-1`, `TN-2`)

@@ -152,7 +152,7 @@ theorem reflEnd_pair_pow_eq_one {i j : B} (hij : i ≠ j) {m : ℕ}
     have hsq0 : (ζ - ζ⁻¹) ^ 2 = 0 := by
       rw [hc] at h0
       linear_combination -2 * h0 - 4 * hζinv
-    have hsub : ζ - ζ⁻¹ = 0 := pow_eq_zero hsq0
+    have hsub : ζ - ζ⁻¹ = 0 := eq_zero_of_pow_eq_zero hsq0
     exact hω1 (by rw [hω_def]; linear_combination ζ * hsub + hζinv)
   set g := reflEnd M i * reflEnd M j with hg
   apply LinearMap.ext

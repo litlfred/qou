@@ -295,7 +295,7 @@ omit [CharZero K] [Fintype ι] in
 theorem levelMat_idModel (b : ι) (x : Fin m × Bool) :
     levelMat (idModel K b) x = permMat (K := K) (Equiv.swap x.1.castSucc x.1.succ) := by
   obtain ⟨i, t⟩ := x
-  have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ i).ne
+  have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ (i := i)).ne
   ext a c
   have key : (c = a ∘ Equiv.swap i.castSucc i.succ) ↔
       ((∀ p, p ≠ i.castSucc → p ≠ i.succ → a p = c p) ∧

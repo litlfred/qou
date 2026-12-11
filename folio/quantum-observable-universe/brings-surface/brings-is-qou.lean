@@ -193,7 +193,7 @@ theorem brings_jacobian_smoothness {K : Type*} [CommRing K] [IsDomain K]
         push_cast; rw [h4]; exact h2.mul h2
     have h5T_ne : (5 * (T.card : K)) ≠ 0 := (h5.mul hT_unit).ne_zero
     have hb2 : b ^ 2 = 0 := (mul_eq_zero.mp hkey).resolve_left h5T_ne
-    have hb0 : b = 0 := pow_eq_zero hb2
+    have hb0 : b = 0 := eq_zero_of_pow_eq_zero hb2
     rw [hb0, mul_zero, add_zero] at hs1
     have hS_unit : IsUnit (S.card : K) := by
       interval_cases hsc : S.card

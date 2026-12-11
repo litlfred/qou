@@ -1309,8 +1309,8 @@ theorem qExpTrunc_mul_of_dp_cauchy {A : Type*} [Ring A] [Algebra R A] {q : R}
   unfold qExpTrunc
   rw [sum_range_mul_sum_range_of_vanish
     (fun i => (c ^ i) • X.dp i) (fun j => (c ^ j) • Y.dp j) M N
-    (fun i hi => by dsimp only; rw [hX i hi, smul_zero])
-    (fun j hj => by dsimp only; rw [hY j hj, smul_zero])]
+    (fun i hi => by rw [hX i hi, smul_zero])
+    (fun j hj => by rw [hY j hj, smul_zero])]
   refine Finset.sum_congr rfl fun n _ => ?_
   rw [hZ n, Finset.smul_sum]
   refine Finset.sum_congr rfl fun k hk => ?_

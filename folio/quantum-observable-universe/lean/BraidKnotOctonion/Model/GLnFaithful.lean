@@ -189,7 +189,7 @@ theorem action_word (h : q * qi = 1) {m : ℕ} (d : Fin (m + 1) → Fin n) (hd :
       have hb1 := ninv_mul_word_le u (π * adjT i)
       have hb2 := ninv_mul_adjT_le π i
       have hasc : π i.castSucc < π i.succ := by
-        rcases lt_or_gt_of_ne (π.injective.ne (Fin.castSucc_lt_succ i).ne) with hl | hl
+        rcases lt_or_gt_of_ne (π.injective.ne (Fin.castSucc_lt_succ (i := i)).ne) with hl | hl
         · exact hl
         · have := ninv_mul_adjT_of_gt π i hl
           omega

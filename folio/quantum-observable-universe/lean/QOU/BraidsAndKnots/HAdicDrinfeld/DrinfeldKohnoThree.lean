@@ -619,7 +619,10 @@ theorem drinfeldJimboConj_of_isAssociatorMod {N : ℕ} {Φ : FreeAlgebra ℚ (Fi
     rc2_one_one (k := K) ▸ congC_of_affine (qh_congC hN c) (qhInv_congC hN c) (rc2_affine q qi)
   have cE : ∀ P : Matrix T T K, CongC c (expHalfT N (c • P)) 1 := fun P => by
     simpa [expHalfT_zero_arg hN] using (congC_cmul (c := c) P).expHalfT N
-  have cx : CongC c x p12 := by simpa using (congC_refl (c := c) (p12 : Matrix T T K)).mul (cE _)
+  have cx : CongC c x p12 := by
+    have h := (congC_refl (c := c) (p12 : Matrix T T K)).mul (cE p12)
+    rw [mul_one] at h
+    exact h
   have cφ : ∀ P Q : Matrix T T K, CongC c (eval (c • P) (c • Q) Φ) (algebraMap ℚ _ ε) :=
     fun P Q => by
       have := (congC_cmul (c := c) P).eval (congC_cmul (c := c) Q) Φ

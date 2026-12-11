@@ -409,7 +409,7 @@ theorem cap_sum_geom_tail_bound {c : ℕ → ℝ} {r : ℝ} {J : ℕ}
     (∑ j ∈ Finset.range (J + 1 + M), c j)
       ≤ (∑ j ∈ Finset.range (J + 1), c j) + c J * tailConst r := by
   rw [Finset.sum_range_add]
-  exact add_le_add_left (geom_tail_sum_le hcJ hr0 hr1 hdecay M) _
+  exact add_le_add_right (geom_tail_sum_le hcJ hr0 hr1 hdecay M) _
 
 /-- **Truncation is not an upper bound.**
 Whenever the next row cap `c (J + 1)` is strictly positive (as holds for every bottom-frame row in

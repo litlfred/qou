@@ -234,7 +234,7 @@ theorem chiralBurauStep_cubed_eq_one_iff_hbar_zero [IsDomain R] {q qi : R}
       rw [hsub]; rfl
     rw [chiralBurauStep_cubed_sub_one_entry10 q qi hq] at hentry
     rcases mul_eq_zero.mp hentry with hsq | hq2_zero
-    · exact pow_eq_zero hsq
+    · exact eq_zero_of_pow_eq_zero hsq
     · exact absurd hq2_zero hq2
   · intro hhbar
     have hbulk : qBulk q qi = 0 := by

@@ -134,7 +134,7 @@ theorem uninsert_insert : ∀ (T : List (List ℕ)), RowsSorted T → NoEmptyRow
   | [], _, _, x => by
       simp [insert, newRowIndex, uninsert_zero]
   | r :: T, hs, hne, x => by
-      have hrs : r.Sorted (· ≤ ·) := hs r (List.mem_cons_self ..)
+      have hrs : r.Pairwise (· ≤ ·) := hs r (List.mem_cons_self ..)
       have hTs : RowsSorted T := fun row hrow => hs row (List.mem_cons_of_mem r hrow)
       have hTne : NoEmptyRows T := fun row hrow => hne row (List.mem_cons_of_mem r hrow)
       have hr0 : r ≠ [] := hne r (List.mem_cons_self ..)

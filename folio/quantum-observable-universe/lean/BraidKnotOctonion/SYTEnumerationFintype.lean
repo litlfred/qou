@@ -116,7 +116,7 @@ theorem strictInc_iff_chain (r : List ℕ) : strictInc r = true ↔ List.IsChain
 /-- A `strictInc` row is strictly monotone on its indices. -/
 theorem strictInc_getElem (r : List ℕ) (h : strictInc r = true) (j1 j2 : ℕ) (hj : j1 < j2)
     (h2 : j2 < r.length) : r[j1]'(by omega) < r[j2]'h2 := by
-  have hs : r.Sorted (· < ·) := by rwa [strictInc_iff_chain, List.isChain_iff_pairwise] at h
+  have hs : r.Pairwise (· < ·) := by rwa [strictInc_iff_chain, List.isChain_iff_pairwise] at h
   exact hs.get_strictMono (show (⟨j1, by omega⟩ : Fin r.length) < ⟨j2, h2⟩ from hj)
 
 /-- `colsOK rows` gives strict column inequality between **adjacent** rows: for every `j` valid in

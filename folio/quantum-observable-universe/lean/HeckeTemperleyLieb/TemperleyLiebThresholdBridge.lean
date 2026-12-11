@@ -94,14 +94,14 @@ The `¬ (a ≤ x)` branch is where sortedness is used: if the head already excee
 `x` then so does everything after it, so the filter is empty and both sides are
 false. -/
 theorem sorted_getElem_le_iff :
-    ∀ (l : List (Fin m)), l.Sorted (· < ·) → ∀ (x : Fin m) (r : ℕ) (hr : r < l.length),
+    ∀ (l : List (Fin m)), l.Pairwise (· < ·) → ∀ (x : Fin m) (r : ℕ) (hr : r < l.length),
       (l[r]'hr ≤ x ↔ r + 1 ≤ (l.filter (fun y => decide (y ≤ x))).length) := by
   intro l
   induction l with
   | nil => intro _ _ r hr; simp at hr
   | cons a t ih =>
       intro hs x r hr
-      have hst : t.Sorted (· < ·) := hs.of_cons
+      have hst : t.Pairwise (· < ·) := hs.of_cons
       have hlt : ∀ y ∈ t, a < y := fun y hy => (List.pairwise_cons.mp hs).1 y hy
       by_cases hax : a ≤ x
       · simp only [List.filter_cons, decide_eq_true_eq, if_pos hax, List.length_cons]

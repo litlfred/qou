@@ -123,7 +123,7 @@ nonempty block set `P` given the global-dimension root `D` (`0 < D`, `D² = Σ d
 `qDim := d_q`, `S0 := d_q / D`. -/
 noncomputable def heckeVerlindeData
     (q : ℝ) (_hq : 1 < q) (P : Finset (List ℕ))
-    (hsorted : ∀ l ∈ P, l.Sorted (· ≥ ·))
+    (hsorted : ∀ l ∈ P, l.Pairwise (· ≥ ·))
     (hconj : ∀ l ∈ P, Partition.conjugate l ∈ P)
     (_hP : P.Nonempty) (D : ℝ) (hD : 0 < D) (hDsq : D ^ 2 = ∑ m ∈ P, qDim q m ^ 2) :
     VerlindeModularData ℝ where
@@ -142,7 +142,7 @@ noncomputable def heckeVerlindeData
 /-- **The Hecke Verlinde data reproduces the residual-(i) localization with the S-matrix explicit.** -/
 theorem heckeVerlindeData_loc
     (q : ℝ) (hq : 1 < q) (P : Finset (List ℕ))
-    (hsorted : ∀ l ∈ P, l.Sorted (· ≥ ·))
+    (hsorted : ∀ l ∈ P, l.Pairwise (· ≥ ·))
     (hconj : ∀ l ∈ P, Partition.conjugate l ∈ P)
     (hP : P.Nonempty) (D : ℝ) (hD : 0 < D) (hDsq : D ^ 2 = ∑ m ∈ P, qDim q m ^ 2)
     (p : List ℕ) (hp : p ∈ P) :
@@ -160,7 +160,7 @@ class BWVacuumRowIsHecke (q : ℝ) (P : Finset (List ℕ)) where
   /-- Substrate regime `q > 1` (positivity of the Hecke q-dimensions). -/
   hq : 1 < q
   /-- The blocks are weakly-decreasing partitions. -/
-  hsorted : ∀ l ∈ P, l.Sorted (· ≥ ·)
+  hsorted : ∀ l ∈ P, l.Pairwise (· ≥ ·)
   /-- The blocks are closed under transpose. -/
   hconj : ∀ l ∈ P, Partition.conjugate l ∈ P
   /-- The block set is nonempty. -/

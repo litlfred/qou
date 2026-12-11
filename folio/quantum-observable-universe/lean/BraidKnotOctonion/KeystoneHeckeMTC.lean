@@ -188,7 +188,7 @@ actually *is* this category (`bwse` / bean `bwhk`); that owner-gated identificat
 residual. -/
 noncomputable def heckeMTC
     (q : ℝ) (hq : 1 < q) (P : Finset (List ℕ))
-    (hsorted : ∀ l ∈ P, l.Sorted (· ≥ ·))
+    (hsorted : ∀ l ∈ P, l.Pairwise (· ≥ ·))
     (hconj : ∀ l ∈ P, Partition.conjugate l ∈ P)
     (hnil : [] ∈ P) (D : ℝ) (hD : 0 < D) (hDsq : D ^ 2 = ∑ m ∈ P, qDim q m ^ 2) :
     HeckeMTC ℝ where

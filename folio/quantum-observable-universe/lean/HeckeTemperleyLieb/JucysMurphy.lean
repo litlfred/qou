@@ -203,7 +203,7 @@ theorem centralC2_eq_sum_jucysMurphy_sq (n : ℕ) :
 ℂ-free core (`JucysMurphyCoeff.centralC2_coeff_one`), through the definitional equality above.
 Sorry-free.  (A non-vacuous sanity check that the JM packaging is wired to the proved coefficient
 identity; the *eigenvalue* form is the deep theorem stubbed below.) -/
-theorem centralC2_coeff_one (n : ℕ) : (centralC2 (k := k) n) 1 = (n.choose 2 : k) := by
+theorem centralC2_coeff_one (n : ℕ) : (centralC2 (k := k) n).coeff 1 = (n.choose 2 : k) := by
   rw [centralC2_eq_sum_jucysMurphy_sq]
   exact QOU.BraidKnot.RegularRepTrace.centralC2_coeff_one n
 
@@ -271,7 +271,6 @@ private theorem jm_inner_swap (n : ℕ) (a i j : Fin n)
       · simp [h1, h2]
   · intro b hb
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hb
-    dsimp only
     by_cases h1 : b = i
     · rw [if_pos h1, h1, swap_cross1 a i j haine hajne hijne]
     · by_cases h2 : b = a

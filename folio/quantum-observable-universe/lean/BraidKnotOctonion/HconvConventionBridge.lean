@@ -107,7 +107,7 @@ theorem schurElement_zero_eq (q : ℝ) (l : List ℕ) :
 /-- **The per-λ convention bridge `hconv`.** `q^{−κ_λ}/hookProd_q(λ) = schurElement(q²,0,λ)·(1−q²)^{|λ|}`,
 for a weakly-decreasing partition `λ` in the substrate regime `1 < q`. This is the last unproved input
 of the telescope closure `NormalizedSumClosure.normalizedSum_eq_one_of_convBridge`. -/
-theorem hconv (q : ℝ) (l : List ℕ) (hl : l.Sorted (· ≥ ·)) (hq : 1 < q) :
+theorem hconv (q : ℝ) (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) (hq : 1 < q) :
     q ^ (-(contentSum l)) / hookProd q l
       = WenzlSchurElement.schurElement (q ^ 2) 0 l * (1 - q ^ 2) ^ l.sum := by
   have hq0 : q ≠ 0 := ne_of_gt (lt_trans one_pos hq)

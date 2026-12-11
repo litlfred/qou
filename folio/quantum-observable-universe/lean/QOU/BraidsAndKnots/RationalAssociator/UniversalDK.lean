@@ -80,7 +80,8 @@ theorem dk4 (N : ℕ) : DK4 (t N 0) (t N 1) (t N 2) (t N 3) (t N 4) (t N 5) := b
 theorem word_eq_zero (N : ℕ) (w : List (Fin 6)) (hw : w.length = N) :
     (w.map (t N)).prod = 0 := by
   have := RingQuot.mkAlgHom_rel ℚ (Rel4.word (N := N) w hw)
-  simpa [t, map_list_prod, List.map_map, Function.comp_def] using this
+  simp only [map_list_prod, List.map_map, Function.comp_def, map_zero] at this
+  exact this
 
 section Lift
 

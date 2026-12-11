@@ -93,14 +93,14 @@ lemma trace_centralC2_regular_rep (n : ℕ) [SnWedderburnPartitionBridge.SnIsoty
 Here we state the equivalence between the representation-theoretic evaluation
 and the combinatorial formula `sumSqHooks_eq_sumSqContents_add_sq`. 
 The list `l` corresponds to the row lengths of the partition. -/
-lemma pieceA_hook_sq_eq_content_sq_add_n_sq (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
+lemma pieceA_hook_sq_eq_content_sq_add_n_sq (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) :
     IdentityI.sumSqHooks l = IdentityI.sumSqContents l + (IdentityI.sz l : ℤ) ^ 2 :=
   -- The combinatorial route already proves this outright (the representation-theoretic
   -- trace route and the combinatorial route converge on the same identity).
   IdentityI.sumSqHooks_eq_sumSqContents_add_sq l hl
 
 /-- Subtracting the sum of squared contents and squared size from the sum of squared hooks yields zero. -/
-theorem pieceA_hook_sq_sub_content_sq_add_n_sq_eq_zero (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
+theorem pieceA_hook_sq_sub_content_sq_add_n_sq_eq_zero (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) :
     IdentityI.sumSqHooks l - (IdentityI.sumSqContents l + (IdentityI.sz l : ℤ) ^ 2) = 0 := by
   rw [pieceA_hook_sq_eq_content_sq_add_n_sq l hl, sub_self]
 

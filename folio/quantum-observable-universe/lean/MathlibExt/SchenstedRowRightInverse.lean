@@ -64,7 +64,7 @@ recovers the original row, and bumps back the value that was pushed in.
 
 This is the mirror of `rowUninsert_rowInsert`: brick 1 undid an insertion, this redoes an undoing.
 -/
-theorem rowInsert_rowUninsert : ∀ (r : List ℕ), r.Sorted (· ≤ ·) → ∀ (y z : ℕ),
+theorem rowInsert_rowUninsert : ∀ (r : List ℕ), r.Pairwise (· ≤ ·) → ∀ (y z : ℕ),
     (rowUninsert r y).2 = some z → rowInsert (rowUninsert r y).1 z = (r, some y)
   | [], _, y, z, hz => by simp at hz
   | a :: r, hs, y, z, hz => by

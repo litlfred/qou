@@ -49,7 +49,7 @@ namespace QOU.BraidKnot.PSDTraceOrthogonality
 /-- A **partition** of `n` represented as a non-increasing list of
 positive natural numbers summing to `n`. -/
 def Partition (n : ℕ) : Type :=
-  { l : List ℕ // l.sum = n ∧ l.Sorted (· ≥ ·) ∧ ∀ k ∈ l, k > 0 }
+  { l : List ℕ // l.sum = n ∧ l.Pairwise (· ≥ ·) ∧ ∀ k ∈ l, k > 0 }
 
 /-- The number of rows of a partition. -/
 def Partition.numRows {n : ℕ} (p : Partition n) : ℕ := p.val.length

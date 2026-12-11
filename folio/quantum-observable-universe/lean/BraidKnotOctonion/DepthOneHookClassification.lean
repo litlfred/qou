@@ -58,18 +58,18 @@ theorem countP_pos_replicate_one :
       rfl
 
 /-- The single-row partition `[n]` (`1 ≤ n`) is weakly decreasing. -/
-theorem sorted_singleRow (n : ℕ) (hn : 1 ≤ n) : ([n] : List ℕ).Sorted (· ≥ ·) :=
+theorem sorted_singleRow (n : ℕ) (hn : 1 ≤ n) : ([n] : List ℕ).Pairwise (· ≥ ·) :=
   sorted_hookShape n 0 hn
 
 /-- The single-column partition `List.replicate n 1` is weakly decreasing. -/
-theorem sorted_singleCol (n : ℕ) : (List.replicate n 1).Sorted (· ≥ ·) := by
+theorem sorted_singleCol (n : ℕ) : (List.replicate n 1).Pairwise (· ≥ ·) := by
   cases n with
   | zero => exact List.pairwise_nil
   | succ m => exact sorted_hookShape 1 m (Nat.le_refl 1)
 
 /-- A two-corner partition `a :: 2 :: List.replicate c 1` with `2 ≤ a` is weakly decreasing. -/
 theorem sorted_twoCorner (a c : ℕ) (ha : 2 ≤ a) :
-    (a :: 2 :: List.replicate c 1).Sorted (· ≥ ·) := by
+    (a :: 2 :: List.replicate c 1).Pairwise (· ≥ ·) := by
   rw [List.pairwise_cons]
   refine ⟨?_, sorted_hookShape 2 c (by omega)⟩
   intro b hb
@@ -104,7 +104,7 @@ theorem zero_one_mem_cells_singleRow (n : ℕ) (hn : 2 ≤ n) :
 /-- `hookLen [n] (0, 1) = n − 1` for `2 ≤ n`. -/
 theorem hookLen_singleRow_zero_one (n : ℕ) (hn : 2 ≤ n) :
     hookLen [n] (0, 1) = n - 1 := by
-  have hs : ([n] : List ℕ).Sorted (· ≥ ·) := sorted_singleRow n (by omega)
+  have hs : ([n] : List ℕ).Pairwise (· ≥ ·) := sorted_singleRow n (by omega)
   unfold hookLen
   dsimp only
   rw [conj_getD [n] hs 1]
@@ -127,7 +127,7 @@ theorem one_zero_mem_cells_singleCol (n : ℕ) (hn : 2 ≤ n) :
 theorem hookLen_singleCol_one_zero (n : ℕ) (hn : 2 ≤ n) :
     hookLen (List.replicate n 1) (1, 0) = n - 1 := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩
-  have hs : (List.replicate (m + 2) 1).Sorted (· ≥ ·) := sorted_singleCol (m + 2)
+  have hs : (List.replicate (m + 2) 1).Pairwise (· ≥ ·) := sorted_singleCol (m + 2)
   unfold hookLen
   dsimp only
   rw [conj_getD (List.replicate (m + 2) 1) hs 0]
@@ -149,7 +149,7 @@ theorem zero_zero_mem_cells_twoCorner (a c : ℕ) (ha : 2 ≤ a) :
 /-- `hookLen (a :: 2 :: List.replicate c 1) (0, 0) = a + c + 1` for `2 ≤ a`. -/
 theorem hookLen_twoCorner_zero_zero (a c : ℕ) (ha : 2 ≤ a) :
     hookLen (a :: 2 :: List.replicate c 1) (0, 0) = a + c + 1 := by
-  have hs : (a :: 2 :: List.replicate c 1).Sorted (· ≥ ·) := sorted_twoCorner a c ha
+  have hs : (a :: 2 :: List.replicate c 1).Pairwise (· ≥ ·) := sorted_twoCorner a c ha
   unfold hookLen
   dsimp only
   rw [conj_getD (a :: 2 :: List.replicate c 1) hs 0]
@@ -165,7 +165,7 @@ theorem hookLen_twoCorner_zero_zero (a c : ℕ) (ha : 2 ≤ a) :
 /-- **D1, case `p = (0, 1)`**: if `(0, 1) ∈ cells l` has `hookLen l (0, 1) + 1 = l.sum` on a
 sorted positive partition `l`, then `(0, 0)` is the unique missed cell, so `(1, 0) ∉ cells l` and
 `l` is the single row `[l.sum]` with `2 ≤ l.sum`. -/
-theorem eq_singleRow_of_carrier_zero_one (l : List ℕ) (hs : l.Sorted (· ≥ ·))
+theorem eq_singleRow_of_carrier_zero_one (l : List ℕ) (hs : l.Pairwise (· ≥ ·))
     (hpos : ∀ x ∈ l, 0 < x) (hp : ((0 : ℕ), (1 : ℕ)) ∈ cells l)
     (heq : hookLen l (0, 1) + 1 = l.sum) :
     2 ≤ l.sum ∧ l = [l.sum] := by
@@ -210,7 +210,7 @@ theorem eq_singleRow_of_carrier_zero_one (l : List ℕ) (hs : l.Sorted (· ≥ �
 /-- **D1, case `p = (1, 0)`**: if `(1, 0) ∈ cells l` has `hookLen l (1, 0) + 1 = l.sum` on a
 sorted positive partition `l`, then `(0, 0)` is the unique missed cell, so `(0, 1) ∉ cells l` and
 `l` is the single column `List.replicate l.sum 1` with `2 ≤ l.sum`. -/
-theorem eq_singleCol_of_carrier_one_zero (l : List ℕ) (hs : l.Sorted (· ≥ ·))
+theorem eq_singleCol_of_carrier_one_zero (l : List ℕ) (hs : l.Pairwise (· ≥ ·))
     (hpos : ∀ x ∈ l, 0 < x) (hp : ((1 : ℕ), (0 : ℕ)) ∈ cells l)
     (heq : hookLen l (1, 0) + 1 = l.sum) :
     2 ≤ l.sum ∧ l = List.replicate l.sum 1 := by
@@ -274,7 +274,7 @@ theorem not_mem_hookUnion_origin_of_pos (l : List ℕ) (q : ℕ × ℕ)
     omega
 
 /-- Every cell of `cells l` in row 0 or column 0 belongs to `armF l (0, 0) ∪ legF l (0, 0)`. -/
-theorem mem_hookUnion_origin_of_fst_or_snd_zero (l : List ℕ) (hs : l.Sorted (· ≥ ·))
+theorem mem_hookUnion_origin_of_fst_or_snd_zero (l : List ℕ) (hs : l.Pairwise (· ≥ ·))
     (q : ℕ × ℕ) (hq : q ∈ cells l) (h0 : q.1 = 0 ∨ q.2 = 0) :
     q ∈ armF l (0, 0) ∪ legF l (0, 0) := by
   rw [mem_cells] at hq
@@ -295,7 +295,7 @@ theorem mem_hookUnion_origin_of_fst_or_snd_zero (l : List ℕ) (hs : l.Sorted (�
 /-- **D1, case `p = (0, 0)`**: if `(0, 0) ∈ cells l` has `hookLen l (0, 0) + 1 = l.sum` on a
 sorted positive partition `l`, then `(1, 1)` is the unique cell outside the corner hook, forcing
 `2 ≤ l.headD 0`, `2 ≤ l.length`, and `l = l.headD 0 :: 2 :: List.replicate (l.length − 2) 1`. -/
-theorem eq_twoCorner_of_carrier_zero_zero (l : List ℕ) (hs : l.Sorted (· ≥ ·))
+theorem eq_twoCorner_of_carrier_zero_zero (l : List ℕ) (hs : l.Pairwise (· ≥ ·))
     (hpos : ∀ x ∈ l, 0 < x) (hp : ((0 : ℕ), (0 : ℕ)) ∈ cells l)
     (heq : hookLen l (0, 0) + 1 = l.sum) :
     2 ≤ l.headD 0 ∧ 2 ≤ l.length ∧
@@ -377,7 +377,7 @@ of the three depth-1 carriers:
 - `(0, 0)` on a two-corner shape `a :: 2 :: 1^c` (`2 ≤ a`),
 - `(0, 1)` on the single row `[n]` (`2 ≤ n`),
 - `(1, 0)` on the single column `1^n` (`2 ≤ n`). -/
-theorem carrier_classification_depth_one (l : List ℕ) (hs : l.Sorted (· ≥ ·))
+theorem carrier_classification_depth_one (l : List ℕ) (hs : l.Pairwise (· ≥ ·))
     (hpos : ∀ x ∈ l, 0 < x) (p : ℕ × ℕ) (hp : p ∈ cells l)
     (heq : hookLen l p + 1 = l.sum) :
     (p = (0, 0) ∧ 2 ≤ l.headD 0 ∧ 2 ≤ l.length ∧
@@ -405,7 +405,7 @@ def isDepthOneShape (l : List ℕ) : Prop :=
 hook length `n − 1`. -/
 theorem hookCount_depthOne_singleRow (n : ℕ) (hn : 2 ≤ n) :
     hookCount [n] (n - 1) = 1 := by
-  have hs : ([n] : List ℕ).Sorted (· ≥ ·) := sorted_singleRow n (by omega)
+  have hs : ([n] : List ℕ).Pairwise (· ≥ ·) := sorted_singleRow n (by omega)
   have hpos : ∀ x ∈ ([n] : List ℕ), 0 < x := by
     intro x hx; rw [List.mem_singleton.mp hx]; omega
   unfold hookCount
@@ -430,7 +430,7 @@ theorem hookCount_depthOne_singleRow (n : ℕ) (hn : 2 ≤ n) :
 hook length `n − 1`. -/
 theorem hookCount_depthOne_singleCol (n : ℕ) (hn : 2 ≤ n) :
     hookCount (List.replicate n 1) (n - 1) = 1 := by
-  have hs : (List.replicate n 1).Sorted (· ≥ ·) := sorted_singleCol n
+  have hs : (List.replicate n 1).Pairwise (· ≥ ·) := sorted_singleCol n
   have hpos : ∀ x ∈ List.replicate n 1, 0 < x := by
     intro x hx; rw [List.eq_of_mem_replicate hx]; omega
   unfold hookCount
@@ -457,7 +457,7 @@ theorem hookCount_depthOne_singleCol (n : ℕ) (hn : 2 ≤ n) :
 theorem hookCount_depthOne_twoCorner (a c : ℕ) (ha : 2 ≤ a) :
     hookCount (a :: 2 :: List.replicate c 1) (a + c + 1) = 1 := by
   set l := a :: 2 :: List.replicate c 1
-  have hs : l.Sorted (· ≥ ·) := sorted_twoCorner a c ha
+  have hs : l.Pairwise (· ≥ ·) := sorted_twoCorner a c ha
   have hpos : ∀ x ∈ l, 0 < x := pos_twoCorner a c ha
   unfold hookCount
   rw [Finset.card_eq_one]
@@ -483,7 +483,7 @@ theorem hookCount_depthOne_twoCorner (a c : ℕ) (ha : 2 ≤ a) :
 
 /-- **D3 (non-carrier shapes)**: off the depth-1 carrier shapes, `N_{n−1}(l) = 0` for every sorted
 positive partition `l` with `1 ≤ l.sum`. -/
-theorem hookCount_sub_one_eq_zero_of_not_isDepthOneShape (l : List ℕ) (hs : l.Sorted (· ≥ ·))
+theorem hookCount_sub_one_eq_zero_of_not_isDepthOneShape (l : List ℕ) (hs : l.Pairwise (· ≥ ·))
     (hpos : ∀ x ∈ l, 0 < x) (hsum : 1 ≤ l.sum) (hnot : ¬ isDepthOneShape l) :
     hookCount l (l.sum - 1) = 0 := by
   unfold hookCount
@@ -743,7 +743,7 @@ theorem hookProd_twoCorner (a c : ℕ) (ha : 2 ≤ a) :
   obtain ⟨b, rfl⟩ : ∃ b, a = b + 2 := ⟨a - 2, by omega⟩
   simp only [Nat.add_sub_cancel]
   set l := (b + 2) :: 2 :: List.replicate c 1
-  have hsorted : l.Sorted (· ≥ ·) := sorted_twoCorner (b + 2) c (by omega)
+  have hsorted : l.Pairwise (· ≥ ·) := sorted_twoCorner (b + 2) c (by omega)
   have hcj0 : (conj l).getD 0 0 = c + 2 := by
     rw [conj_getD _ hsorted]
     simp [l, countP_pos_replicate_one c]

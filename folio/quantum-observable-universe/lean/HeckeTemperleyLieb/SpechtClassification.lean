@@ -162,7 +162,7 @@ theorem sorted_parts_pos (n : ℕ) (p : Nat.Partition n) :
   p.parts_pos (by rwa [Multiset.mem_sort] at hx)
 
 /-- `YoungDiagram.ofRowLens` depends only on the underlying list, not the sortedness proof. -/
-theorem ofRowLens_congr {w₁ w₂ : List ℕ} {h₁ : w₁.Sorted (· ≥ ·)} {h₂ : w₂.Sorted (· ≥ ·)}
+theorem ofRowLens_congr {w₁ w₂ : List ℕ} {h₁ : w₁.Pairwise (· ≥ ·)} {h₂ : w₂.Pairwise (· ≥ ·)}
     (hw : w₁ = w₂) : YoungDiagram.ofRowLens w₁ h₁ = YoungDiagram.ofRowLens w₂ h₂ := by
   subst hw; rfl
 

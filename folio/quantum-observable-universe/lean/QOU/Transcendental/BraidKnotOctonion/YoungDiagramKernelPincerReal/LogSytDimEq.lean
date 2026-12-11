@@ -35,7 +35,7 @@ PROVED). -/
 /-- **The FRT log identity** on enumerated partitions: `ln f = ln k! − ln ∏h` — the real form of
 `numSYTenum · prodHooks = n!` through the (proved) hook-product bridge and dimension
 positivity. -/
-theorem log_sytDim_eq (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (hpos : ∀ x ∈ l, 0 < x) :
+theorem log_sytDim_eq (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) (hpos : ∀ x ∈ l, 0 < x) :
     Real.log (sytDim l) = Real.log (l.sum).factorial - Real.log (hookProd l) := by
   have hph : 0 < hookProd l := by
     rw [YoungDiagramKernelDimPos.hookProd_eq_prodHooks l hs]

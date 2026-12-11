@@ -35,7 +35,7 @@ conflict with queued sibling PRs):
      inside `sRow3NatPartition k` by `(-1)^{∑_j C(λ'_j, 2)}`, the exact crossing-count parity of the
      product of positive half-twist braids on the columns of `λ` (`w₀^{S_{λ'}}`).
    - `diagramContentSum_eq_cell_sum` & `diagramContentSum_eq_rowHalfTwist_sub_colHalfTwist`: proves
-     for every partition `l` (`l.Sorted (· ≥ ·)`) that the ribbon-twist / Jucys–Murphy full-twist
+     for every partition `l` (`l.Pairwise (· ≥ ·)`) that the ribbon-twist / Jucys–Murphy full-twist
      Casimir exponent `c(λ) = ∑_{(i,j) ∈ λ} (j - i)` satisfies
      `c(λ) = ∑_i C(λ_i, 2) - n(λ) = ∑_i C(λ_i, 2) - ∑_j C(λ'_j, 2)`
      (`Macdonald` I.1 Ex. 3), locking the Springer grade `n(λ)` directly to the deficit between the
@@ -243,7 +243,7 @@ For every sorted partition `l`, the central full-twist / ribbon-twist exponent `
 difference between the Young row half-twist crossing count and the Young column half-twist crossing
 count, locking `n(λ) = ∑_i C(λ_i, 2) - c(λ)`. -/
 theorem diagramContentSum_eq_rowHalfTwist_sub_colHalfTwist
-    (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
+    (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) :
     diagramContentSum l = (sumChoose2 l : ℤ) - (sumChoose2 (conjugate l) : ℤ) := by
   rw [diagramContentSum_eq_rowHalfTwist_sub_nStat l, ← aStat_eq_sumChoose2_conjugate l hl]
   rfl

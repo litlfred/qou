@@ -46,7 +46,7 @@ A sorted list is determined by its multiset, so it suffices to exhibit the list
 and check it is sorted. -/
 theorem sort_eq_list {n : ℕ} (p : Nat.Partition n) (l : List ℕ)
     (hm : (p.parts : Multiset ℕ) = (l : Multiset ℕ))
-    (hs : l.Sorted (· ≥ ·)) :
+    (hs : l.Pairwise (· ≥ ·)) :
     p.parts.sort (· ≥ ·) = l := by
   have hq : ((p.parts.sort (· ≥ ·) : List ℕ) : Multiset ℕ) = (l : Multiset ℕ) := by
     rw [Multiset.sort_eq]; exact hm
@@ -56,7 +56,7 @@ theorem sort_eq_list {n : ℕ} (p : Nat.Partition n) (l : List ℕ)
 /-- `seminormalDim` from a pinned part list, via the hook-length formula. -/
 theorem seminormalDim_eq_dimHLF {n : ℕ} (p : Nat.Partition n) (l : List ℕ)
     (hm : (p.parts : Multiset ℕ) = (l : Multiset ℕ))
-    (hs : l.Sorted (· ≥ ·)) :
+    (hs : l.Pairwise (· ≥ ·)) :
     seminormalDim p = dimHLF l := by
   show QOU.Mathlib.dimSYT p = dimHLF l
   rw [dimSYT_eq_dimHLF, sort_eq_list p l hm hs]

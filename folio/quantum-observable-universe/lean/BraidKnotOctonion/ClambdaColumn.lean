@@ -22,7 +22,7 @@ open YoungDiagram QOU.Mathlib QOU.BraidKnot.SeminormalCharacterConnector
 
 /-- **`2·|R_row| = dimHLF`** for a self-conjugate `ofRowLens l`: composes the seminormal
     count `2·|R_row| = #SYT` with the proved list-form HLF `#SYT = dimHLF l`. -/
-theorem two_mul_card_rowClass_eq_dimHLF (l : List ℕ) (hl : l.Sorted (· ≥ ·))
+theorem two_mul_card_rowClass_eq_dimHLF (l : List ℕ) (hl : l.Pairwise (· ≥ ·))
     (hpos : ∀ a ∈ l, 0 < a)
     (hsc : (ofRowLens l hl).transpose = ofRowLens l hl)
     (hn : 2 ≤ (ofRowLens l hl).cells.card) :
@@ -57,7 +57,7 @@ theorem clambda_4111 : (rowClass (ofRowLens [4, 1, 1, 1] (by decide))).card = 10
   rw [show QOU.BraidKnot.IdentityI.dimHLF [4, 1, 1, 1] = 20 from by decide] at h; omega
 
 /-- Subtracting the hook-length dimension from twice the row-class cardinality cancels to zero (`qou-fs4r`). -/
-theorem two_mul_card_rowClass_sub_dimHLF_eq_zero (l : List ℕ) (hl : l.Sorted (· ≥ ·))
+theorem two_mul_card_rowClass_sub_dimHLF_eq_zero (l : List ℕ) (hl : l.Pairwise (· ≥ ·))
     (hpos : ∀ a ∈ l, 0 < a)
     (hsc : (ofRowLens l hl).transpose = ofRowLens l hl)
     (hn : 2 ≤ (ofRowLens l hl).cells.card) :

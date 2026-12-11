@@ -48,7 +48,7 @@ open QOU.MathlibExt.QPartitionCombinatorics
 /-- **A Young diagram is closed upward within a column.**  If `(r, c)` is a cell and `r > 0`, then
 `(r−1, c)` is a cell too — because the partition's rows are weakly decreasing, so row `r−1` is at
 least as long as row `r`. -/
-theorem mem_cells_pred_row {l : Partition} (hl : l.Sorted (· ≥ ·)) {r c : ℕ}
+theorem mem_cells_pred_row {l : Partition} (hl : l.Pairwise (· ≥ ·)) {r c : ℕ}
     (h : (r, c) ∈ cells l) (hr : 0 < r) : (r - 1, c) ∈ cells l := by
   rw [mem_cells] at h ⊢
   obtain ⟨hrow, hcol⟩ := h
@@ -89,7 +89,7 @@ theorem sum_content (T : StandardTableau l n) :
 /-- **Entry `0` sits in the first row.**  If it were in row `r > 0`, the cell directly above it
 would also be a cell (`mem_cells_pred_row`), its entry would share the column and sit in a strictly
 smaller row, and `col_incr` would make that entry `< 0` — impossible. -/
-theorem zero_row (hl : l.Sorted (· ≥ ·)) (T : StandardTableau l n) (h0 : 0 < n) :
+theorem zero_row (hl : l.Pairwise (· ≥ ·)) (T : StandardTableau l n) (h0 : 0 < n) :
     ((T.toEquiv ⟨0, h0⟩) : ℕ × ℕ).1 = 0 := by
   by_contra hne
   set z : Fin n := ⟨0, h0⟩ with hz
@@ -111,7 +111,7 @@ theorem zero_row (hl : l.Sorted (· ≥ ·)) (T : StandardTableau l n) (h0 : 0 <
 
 /-- **Entry `0` sits at the corner `(0,0)`** — hence its content is `0`, and the JM base case
 `L₁ = 1 = q^{2·0}` is *forced* by standardness rather than chosen. -/
-theorem zero_at_corner (hl : l.Sorted (· ≥ ·)) (T : StandardTableau l n) (h0 : 0 < n) :
+theorem zero_at_corner (hl : l.Pairwise (· ≥ ·)) (T : StandardTableau l n) (h0 : 0 < n) :
     ((T.toEquiv ⟨0, h0⟩) : ℕ × ℕ) = (0, 0) := by
   set z : Fin n := ⟨0, h0⟩ with hz
   have hrow : ((T.toEquiv z) : ℕ × ℕ).1 = 0 := zero_row hl T h0
@@ -138,7 +138,7 @@ theorem zero_at_corner (hl : l.Sorted (· ≥ ·)) (T : StandardTableau l n) (h0
 
 /-- **The spectral rule's base case is consistent.**  Entry `0` has content `0`, so the rule
 `eigenvalue of L₁ = q^{2·content}` gives `q⁰ = 1` — matching `jmRaw_zero : L₁ = 1` exactly. -/
-theorem zero_content (hl : l.Sorted (· ≥ ·)) (T : StandardTableau l n) (h0 : 0 < n) :
+theorem zero_content (hl : l.Pairwise (· ≥ ·)) (T : StandardTableau l n) (h0 : 0 < n) :
     cellContent ((T.toEquiv ⟨0, h0⟩) : ℕ × ℕ).1 ((T.toEquiv ⟨0, h0⟩) : ℕ × ℕ).2 = 0 := by
   rw [zero_at_corner hl T h0]
   simp [cellContent]

@@ -412,7 +412,7 @@ already-analyzed hook covariances. With them, every constraint and the target it
 statements **about ν alone**: `Σν_v = 0`, `Σv²ν_v = Var₂(ω₃) ≥ 0`, and [A2] ⇔ `Σln(v)·ν_v ≥ 0`. -/
 
 /-- Hooks are positive on genuine cells (cell bound + its staircase mirror). -/
-theorem hookLen_pos (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (p : ℕ × ℕ) (hp : p ∈ cells l) :
+theorem hookLen_pos (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) (p : ℕ × ℕ) (hp : p ∈ cells l) :
     0 < hookLen l p := by
   rw [mem_cells] at hp
   have hstair : p.1 < l.countP (fun x => decide (p.2 < x)) :=
@@ -428,7 +428,7 @@ its strict leg `{(i′,j) : i < i′ < λ′ⱼ}`, both inside the cell set; cou
 carrier method: the extreme case `h = n` forces the hook to *exhaust* the diagram, confining
 the carriers of `ν_n` to the hook shapes `(a, 1^{n−a})` — the containment proved here is the
 inequality whose equality analysis is that carrier lemma. -/
-theorem hookLen_le_sum (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (p : ℕ × ℕ)
+theorem hookLen_le_sum (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) (p : ℕ × ℕ)
     (hp : p ∈ cells l) : hookLen l p ≤ l.sum := by
   obtain ⟨i, j⟩ := p
   rw [mem_cells] at hp
@@ -482,7 +482,7 @@ means the arm ∪ strict-leg union *is* the cell set; testing the corner against
 `p = (0,0)`, and testing any cell `(i′,1)` with `i′ ≥ 1` (off row 0 and column 0) kills any
 non-hook row. This confines the carriers of the top hook statistic `N_n` to the `n` hook shapes
 — the Lean form of step 1 of the derived `ν_n` closed form (the (TAIL) first instance). -/
-theorem hookShape_of_hookLen_eq_sum (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (p : ℕ × ℕ)
+theorem hookShape_of_hookLen_eq_sum (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) (p : ℕ × ℕ)
     (hp : p ∈ cells l) (heq : hookLen l p = l.sum) :
     p = (0, 0) ∧ ∀ i', 1 ≤ i' → l.getD i' 0 ≤ 1 := by
   obtain ⟨i, j⟩ := p
@@ -568,7 +568,7 @@ theorem hookShape_of_hookLen_eq_sum (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (
 past the first) the corner's hook exhausts the diagram — `h(0,0) = a + λ′₀ − 1 = a + c = n`.
 Together with `hookShape_of_hookLen_eq_sum` this characterizes the carriers of the top hook
 statistic `N_n`: they are exactly the corner cells of the `n` hook shapes `(a, 1^{n−a})`. -/
-theorem hookLen_corner_of_hookShape (l : List ℕ) (hs : l.Sorted (· ≥ ·))
+theorem hookLen_corner_of_hookShape (l : List ℕ) (hs : l.Pairwise (· ≥ ·))
     (hpos : ∀ x ∈ l, 0 < x) (hne : l ≠ [])
     (hhook : ∀ i', 1 ≤ i' → l.getD i' 0 ≤ 1) :
     hookLen l (0, 0) = l.sum := by
@@ -604,7 +604,7 @@ theorem hookLen_corner_of_hookShape (l : List ℕ) (hs : l.Sorted (· ≥ ·))
 exactly `N_n = 1` — the corner is the *unique* cell of hook length `n` (existence by
 `hookLen_corner_of_hookShape`, uniqueness by the carrier lemma
 `hookShape_of_hookLen_eq_sum`). -/
-theorem hookCount_sum_of_hookShape (l : List ℕ) (hs : l.Sorted (· ≥ ·))
+theorem hookCount_sum_of_hookShape (l : List ℕ) (hs : l.Pairwise (· ≥ ·))
     (hpos : ∀ x ∈ l, 0 < x) (hne : l ≠ [])
     (hhook : ∀ i', 1 ≤ i' → l.getD i' 0 ≤ 1) :
     hookCount l l.sum = 1 := by
@@ -628,7 +628,7 @@ theorem hookCount_sum_of_hookShape (l : List ℕ) (hs : l.Sorted (· ≥ ·))
 /-- **Carrier confinement, count form (non-hook shape)**: off the hook shapes the top hook
 statistic vanishes, `N_n = 0` — a cell of hook length `n` would force the hook shape by the
 carrier lemma. -/
-theorem hookCount_sum_of_not_hookShape (l : List ℕ) (hs : l.Sorted (· ≥ ·))
+theorem hookCount_sum_of_not_hookShape (l : List ℕ) (hs : l.Pairwise (· ≥ ·))
     (hnot : ¬ ∀ i', 1 ≤ i' → l.getD i' 0 ≤ 1) :
     hookCount l l.sum = 0 := by
   unfold hookCount
@@ -685,7 +685,7 @@ theorem six_mul_sum_range_sq (m : ℕ) :
 
 /-- Hook shapes are weakly decreasing. -/
 theorem sorted_hookShape (a c : ℕ) (ha : 1 ≤ a) :
-    (a :: List.replicate c 1).Sorted (· ≥ ·) := by
+    (a :: List.replicate c 1).Pairwise (· ≥ ·) := by
   rw [List.pairwise_cons]
   refine ⟨fun b hb => le_trans (le_of_eq (List.eq_of_mem_replicate hb)) ha, ?_⟩
   induction c with
@@ -729,7 +729,7 @@ theorem hookProd_hookShape (a c : ℕ) (ha : 1 ≤ a) :
     hookProd (a :: List.replicate c 1) = (a + c) * (a - 1).factorial * c.factorial := by
   obtain ⟨b, rfl⟩ : ∃ b, a = b + 1 := ⟨a - 1, by omega⟩
   simp only [Nat.add_sub_cancel]
-  have hsorted : ((b + 1) :: List.replicate c 1).Sorted (· ≥ ·) :=
+  have hsorted : ((b + 1) :: List.replicate c 1).Pairwise (· ≥ ·) :=
     sorted_hookShape (b + 1) c (Nat.succ_le_succ (Nat.zero_le b))
   have hcj0 : (conj ((b + 1) :: List.replicate c 1)).getD 0 0 = c + 1 := by
     rw [conj_getD _ hsorted]
@@ -1029,7 +1029,7 @@ theorem six_mul_omega3_hookShape (k i : ℕ) (hi : i < k) :
 
 /-- `IdentityI.sumSqHooks` as a cell-set sum of the kernel-form hook (the two per-cell
 ℕ-subtraction forms agree on genuine cells, as in `hookProd_eq_prodHooks`). -/
-theorem sumSqHooks_eq_sum_cells (l : List ℕ) (hs : l.Sorted (· ≥ ·)) :
+theorem sumSqHooks_eq_sum_cells (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) :
     QOU.BraidKnot.IdentityI.sumSqHooks l = ∑ p ∈ cells l, (hookLen l p : ℤ) ^ 2 := by
   have hcells : (∑ p ∈ cells l, (hookLen l p : ℤ) ^ 2)
       = ∑ i ∈ Finset.range l.length, ∑ j ∈ Finset.range (l.getD i 0),
@@ -1154,7 +1154,7 @@ theorem sum_sq_nuV_nonneg (k : ℕ) :
 
 
 /-- No hooks of length zero: the `v = 0` fiber of the spectrum is empty. -/
-theorem hookCount_zero (l : List ℕ) (hs : l.Sorted (· ≥ ·)) : hookCount l 0 = 0 := by
+theorem hookCount_zero (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) : hookCount l 0 = 0 := by
   unfold hookCount
   rw [Finset.card_eq_zero]
   exact Finset.filter_eq_empty_iff.mpr fun p hp => (hookLen_pos l hs p hp).ne'

@@ -124,33 +124,33 @@ theorem Lop_comm_Rop (m : ℕ) (i j : Fin m) :
     have hw : adjT i * (w * adjT j) = w := by rw [← he, ← mul_assoc, adjT_mul_self, one_mul]
     have hw' : adjT i * w * adjT j = w := by rw [mul_assoc, hw]
     rcases hs with ⟨e1, e2⟩ | ⟨e1, e2⟩
-    · have hR : w j.castSucc < w j.succ := by rw [e1, e2]; exact Fin.castSucc_lt_succ i
+    · have hR : w j.castSucc < w j.succ := by rw [e1, e2]; exact Fin.castSucc_lt_succ (i := i)
       have hL : w⁻¹ i.castSucc < w⁻¹ i.succ := by
-        rw [← e1, ← e2, Perm.inv_apply_self, Perm.inv_apply_self]; exact Fin.castSucc_lt_succ j
+        rw [← e1, ← e2, Perm.inv_apply_self, Perm.inv_apply_self]; exact Fin.castSucc_lt_succ (i := j)
       have hR' : ¬ (adjT i * w) j.castSucc < (adjT i * w) j.succ := by
         rw [he, Perm.mul_apply, Perm.mul_apply]
         simp only [adjT, swap_apply_left, swap_apply_right, e1, e2, not_lt]
-        exact (Fin.castSucc_lt_succ i).le
+        exact (Fin.castSucc_lt_succ (i := i)).le
       have hL' : ¬ (w * adjT j)⁻¹ i.castSucc < (w * adjT j)⁻¹ i.succ := by
         rw [mul_inv_rev, adjT_inv, Perm.mul_apply, Perm.mul_apply, ← e1, ← e2,
           Perm.inv_apply_self, Perm.inv_apply_self]
         simp only [adjT, swap_apply_left, swap_apply_right, not_lt]
-        exact (Fin.castSucc_lt_succ j).le
+        exact (Fin.castSucc_lt_succ (i := j)).le
       simp only [hR, hL, hR', hL', if_true, if_false, Lop_single, Rop_single, hw, hw']
       simp only [he]
-    · have hR : ¬ w j.castSucc < w j.succ := by rw [e1, e2, not_lt]; exact (Fin.castSucc_lt_succ i).le
+    · have hR : ¬ w j.castSucc < w j.succ := by rw [e1, e2, not_lt]; exact (Fin.castSucc_lt_succ (i := i)).le
       have hL : ¬ w⁻¹ i.castSucc < w⁻¹ i.succ := by
         rw [← e1, ← e2, Perm.inv_apply_self, Perm.inv_apply_self, not_lt]
-        exact (Fin.castSucc_lt_succ j).le
+        exact (Fin.castSucc_lt_succ (i := j)).le
       have hR' : (adjT i * w) j.castSucc < (adjT i * w) j.succ := by
         rw [he, Perm.mul_apply, Perm.mul_apply]
         simp only [adjT, swap_apply_left, swap_apply_right, e1, e2]
-        exact Fin.castSucc_lt_succ i
+        exact Fin.castSucc_lt_succ (i := i)
       have hL' : (w * adjT j)⁻¹ i.castSucc < (w * adjT j)⁻¹ i.succ := by
         rw [mul_inv_rev, adjT_inv, Perm.mul_apply, Perm.mul_apply, ← e1, ← e2,
           Perm.inv_apply_self, Perm.inv_apply_self]
         simp only [adjT, swap_apply_left, swap_apply_right]
-        exact Fin.castSucc_lt_succ j
+        exact Fin.castSucc_lt_succ (i := j)
       simp only [hR, hL, hR', hL', if_true, if_false, map_add, map_smul, Lop_single, Rop_single,
         hw, hw']
       simp only [he]
@@ -186,7 +186,7 @@ theorem Lop_single_of_lt (m : ℕ) (i : Fin m) (w : Perm (Fin (m + 1)))
 theorem lt_of_ninv_mul_adjT {n : ℕ} (w : Perm (Fin (n + 1))) (j : Fin n)
     (h : ninv (w * adjT j) = ninv w + 1) : w j.castSucc < w j.succ := by
   by_contra hn
-  have hne : w j.castSucc ≠ w j.succ := w.injective.ne (Fin.castSucc_lt_succ j).ne
+  have hne : w j.castSucc ≠ w j.succ := w.injective.ne (Fin.castSucc_lt_succ (i := j)).ne
   have hlt : w j.succ < w j.castSucc := lt_of_le_of_ne (not_lt.mp hn) hne.symm
   have h' : (w * adjT j) j.castSucc < (w * adjT j) j.succ := by
     simpa [adjT, Perm.mul_apply, swap_apply_left, swap_apply_right] using hlt
@@ -251,7 +251,7 @@ theorem Lop_quadratic (m : ℕ) (i : Fin m) :
     rw [mul_inv_rev, adjT_inv, Perm.mul_apply, Perm.mul_apply]
     simp only [adjT, swap_apply_left, swap_apply_right]
   have hw : adjT i * (adjT i * w) = w := by rw [← mul_assoc, adjT_mul_self, one_mul]
-  have hne : w⁻¹ i.castSucc ≠ w⁻¹ i.succ := w⁻¹.injective.ne (Fin.castSucc_lt_succ i).ne
+  have hne : w⁻¹ i.castSucc ≠ w⁻¹ i.succ := w⁻¹.injective.ne (Fin.castSucc_lt_succ (i := i)).ne
   simp only [Module.End.mul_apply, LinearMap.add_apply, LinearMap.smul_apply, Module.End.one_apply,
     Lop_single]
   by_cases ha : w⁻¹ i.castSucc < w⁻¹ i.succ
@@ -285,7 +285,7 @@ theorem adjT_commute_test {n : ℕ} (i j : Fin n) (h : (j : ℕ) + 2 ≤ (i : �
 
 theorem Lop_one (m : ℕ) (i : Fin m) :
     Lop q qi m i (single 1 1) = single (adjT i) 1 := by
-  rw [Lop_single_of_lt q qi m i 1 (by simp only [inv_one, Perm.one_apply]; exact Fin.castSucc_lt_succ i),
+  rw [Lop_single_of_lt q qi m i 1 (by simp only [inv_one, Perm.one_apply]; exact Fin.castSucc_lt_succ (i := i)),
     mul_one]
 
 theorem Lop_braid (m : ℕ) (i : Fin m) (hi : (i : ℕ) + 1 < m) :

@@ -326,7 +326,7 @@ theorem embedPair_mul (hij : i ≠ j) (M N : Matrix (Fin 2 × Fin 2) (Fin 2 × F
   ext a b
   rw [Matrix.mul_apply]
   rw [sum_collapse hij a (fun c => embedPair i j M a c * embedPair i j N c b)
-    (fun c hc => by dsimp only; rw [embedPair_apply, if_neg hc, zero_mul])]
+    (fun c hc => by rw [embedPair_apply, if_neg hc, zero_mul])]
   simp only [embedPair_apply_update hij, embedPair_update_apply hij]
   by_cases hab : ∀ k, k ≠ i → k ≠ j → a k = b k
   · simp only [if_pos hab]
@@ -443,7 +443,7 @@ private theorem embedPair_mul_apply_of_disjoint (hij : i ≠ j) (hki : k ≠ i) 
   classical
   rw [Matrix.mul_apply,
     sum_collapse hij a (fun c => embedPair i j M a c * embedPair k l N c b)
-      (fun c hc => by dsimp only; rw [embedPair_apply, if_neg hc, zero_mul])]
+      (fun c hc => by rw [embedPair_apply, if_neg hc, zero_mul])]
   have hval : ∀ x : Fin 2 × Fin 2,
       embedPair i j M a (Function.update (Function.update a i x.1) j x.2)
           * embedPair k l N (Function.update (Function.update a i x.1) j x.2) b
@@ -597,7 +597,7 @@ theorem embedTriple_mul (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
   ext a b
   rw [Matrix.mul_apply,
     sum_collapse3 hij hik hjk a (fun c => embedTriple i j k M a c * embedTriple i j k N c b)
-      (fun c hc => by dsimp only; rw [embedTriple_apply, if_neg hc, zero_mul])]
+      (fun c hc => by rw [embedTriple_apply, if_neg hc, zero_mul])]
   simp only [embedTriple_apply_update hij hik hjk, embedTriple_update_apply hij hik hjk]
   by_cases hab : ∀ m, m ≠ i → m ≠ j → m ≠ k → a m = b m
   · simp only [if_pos hab]

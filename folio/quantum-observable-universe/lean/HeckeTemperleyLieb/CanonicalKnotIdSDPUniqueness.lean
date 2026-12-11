@@ -64,9 +64,9 @@ def heckeAsMatrix {n : ℕ} (x : HeckeElement n) :
     = (col x) i 0 · (col x) j 0 = x i · x j`. -/
 theorem heckeAsMatrix_posSemidef {n : ℕ} (x : HeckeElement n) :
     (heckeAsMatrix x).PosSemidef := by
-  -- Direct manual proof.  `Matrix.PosSemidef M := M.IsHermitian ∧
-  -- ∀ v, 0 ≤ star v ⬝ᵥ M.mulVec v`.  For real matrices `star = id`.
-  refine ⟨?_, ?_⟩
+  -- Direct manual proof: Hermitian, and `0 ≤ star v ⬝ᵥ M.mulVec v` for every `v`.
+  -- For real matrices `star = id`.
+  refine Matrix.PosSemidef.of_dotProduct_mulVec_nonneg ?_ ?_
   · -- IsHermitian: M.conjTranspose = M, i.e. Mᵀ = M for real.
     ext i j
     show (heckeAsMatrix x).conjTranspose i j = (heckeAsMatrix x) i j

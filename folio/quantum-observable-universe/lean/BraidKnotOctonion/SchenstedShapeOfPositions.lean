@@ -86,7 +86,7 @@ theorem count_qPositions_past {Q : List (List ℕ)} {n i : ℕ} (hi : Q.length �
 the count of row-`i` entries below the horizon — the row's whole length, once the horizon clears
 every entry. -/
 theorem addCellSteps_qPositions {Q : List (List ℕ)} (hQc : ColStrict Q)
-    (hQstrict : ∀ row ∈ Q, row.Sorted (· < ·)) (hQnd : Q.flatten.Nodup) (hQn : NoEmptyRows Q)
+    (hQstrict : ∀ row ∈ Q, row.Pairwise (· < ·)) (hQnd : Q.flatten.Nodup) (hQn : NoEmptyRows Q)
     {n : ℕ} (hrange : ∀ t, t < n → t ∈ Q.flatten) (hlt : ∀ a ∈ Q.flatten, a < n) :
     addCellSteps [] (qPositions Q n) = tableauShape Q := by
   have haa : AddableAlong [] (qPositions Q n) :=

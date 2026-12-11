@@ -60,7 +60,7 @@ theorem countLt_cons (a : ℕ) (t : List ℕ) (k : ℕ) :
   by_cases h : a < k <;> simp [h]
 
 /-- **In a strictly increasing row, the entries below `row[c]` are exactly the first `c`.** -/
-theorem countLt_getD : ∀ (row : List ℕ), row.Sorted (· < ·) → ∀ (c : ℕ), c < row.length →
+theorem countLt_getD : ∀ (row : List ℕ), row.Pairwise (· < ·) → ∀ (c : ℕ), c < row.length →
     countLt row (row.getD c 0) = c
   | [], _, c, hc => by simp at hc
   | a :: t, hs, 0, _ => by
@@ -82,7 +82,7 @@ theorem countLt_getD : ∀ (row : List ℕ), row.Sorted (· < ·) → ∀ (c : �
       rw [countLt_cons, if_pos (hs.1 _ hmem), countLt_getD t hs.2 c hct]
 
 /-- An entry strictly below `k` at index `c` forces more than `c` entries below `k`. -/
-theorem lt_countLt_of_getD_lt : ∀ (row : List ℕ), row.Sorted (· < ·) → ∀ (c k : ℕ),
+theorem lt_countLt_of_getD_lt : ∀ (row : List ℕ), row.Pairwise (· < ·) → ∀ (c k : ℕ),
     c < row.length → row.getD c 0 < k → c < countLt row k
   | [], _, c, _, hc, _ => by simp at hc
   | a :: t, hs, 0, k, _, hlt => by
@@ -107,7 +107,7 @@ Column-strictness supplies both halves: the entry directly above is smaller, and
 half of `StrictBelow` — that cell exists at all. Row `r` therefore has its first `c + 1` entries
 below the threshold, against exactly `c` in row `r + 1`. -/
 theorem countLt_above {Q : List (List ℕ)} (hcs : ColStrict Q)
-    (hstrict : ∀ row ∈ Q, row.Sorted (· < ·)) {r c : ℕ}
+    (hstrict : ∀ row ∈ Q, row.Pairwise (· < ·)) {r c : ℕ}
     (hr : r + 1 < Q.length) (hcc : c < (Q.getD (r + 1) []).length) :
     countLt (Q.getD (r + 1) []) ((Q.getD (r + 1) []).getD c 0)
       < countLt (Q.getD r []) ((Q.getD (r + 1) []).getD c 0) := by
@@ -142,7 +142,7 @@ theorem countLt_eq_zero {row : List ℕ} {k : ℕ} (h : ∀ b ∈ row, k ≤ b) 
 
 /-- **The column of an entry is its `countLt`.** Both halves at once, since the induction is shared:
 the count is a valid index, and reading there returns the entry. -/
-theorem countLt_lt_length_and_getD : ∀ (row : List ℕ), row.Sorted (· < ·) → ∀ (k : ℕ), k ∈ row →
+theorem countLt_lt_length_and_getD : ∀ (row : List ℕ), row.Pairwise (· < ·) → ∀ (k : ℕ), k ∈ row →
     countLt row k < row.length ∧ row.getD (countLt row k) 0 = k
   | [], _, k, hk => by simp at hk
   | a :: t, hs, k, hk => by
@@ -158,17 +158,17 @@ theorem countLt_lt_length_and_getD : ∀ (row : List ℕ), row.Sorted (· < ·) 
         rw [countLt_cons, if_pos hak]
         exact ⟨by simpa using hlen, by simpa using hget⟩
 
-theorem countLt_lt_length {row : List ℕ} (hs : row.Sorted (· < ·)) {k : ℕ} (hk : k ∈ row) :
+theorem countLt_lt_length {row : List ℕ} (hs : row.Pairwise (· < ·)) {k : ℕ} (hk : k ∈ row) :
     countLt row k < row.length := (countLt_lt_length_and_getD row hs k hk).1
 
-theorem getD_countLt {row : List ℕ} (hs : row.Sorted (· < ·)) {k : ℕ} (hk : k ∈ row) :
+theorem getD_countLt {row : List ℕ} (hs : row.Pairwise (· < ·)) {k : ℕ} (hk : k ∈ row) :
     row.getD (countLt row k) 0 = k := (countLt_lt_length_and_getD row hs k hk).2
 
 /-- **The bridge fact, keyed on membership.** If `k` occurs in row `r + 1`, row `r` holds strictly
 more entries below it. This is the form the assembly reaches: it needs only the row `qRowOf`
 returns, never a column. -/
 theorem countLt_above_mem {Q : List (List ℕ)} (hcs : ColStrict Q)
-    (hstrict : ∀ row ∈ Q, row.Sorted (· < ·)) {r k : ℕ}
+    (hstrict : ∀ row ∈ Q, row.Pairwise (· < ·)) {r k : ℕ}
     (hr : r + 1 < Q.length) (hk : k ∈ Q.getD (r + 1) []) :
     countLt (Q.getD (r + 1) []) k < countLt (Q.getD r []) k := by
   have hrowDn : Q.getD (r + 1) [] ∈ Q := by
@@ -224,7 +224,7 @@ theorem qRowOf_lt_length : ∀ (Q : List (List ℕ)) (t r : ℕ), qRowOf Q t = s
 `r` holds strictly more entries below `k` — which, read through brick 22's count shape, is exactly
 the addability of the cell `k` occupies. -/
 theorem countLt_above_qRowOf {Q : List (List ℕ)} (hcs : ColStrict Q)
-    (hstrict : ∀ row ∈ Q, row.Sorted (· < ·)) {r k : ℕ} (h : qRowOf Q k = some (r + 1)) :
+    (hstrict : ∀ row ∈ Q, row.Pairwise (· < ·)) {r k : ℕ} (h : qRowOf Q k = some (r + 1)) :
     countLt (Q.getD (r + 1) []) k < countLt (Q.getD r []) k :=
   countLt_above_mem hcs hstrict (qRowOf_lt_length Q k (r + 1) h) (mem_of_qRowOf Q k (r + 1) h)
 
@@ -365,7 +365,7 @@ theorem qPositions_succ (Q : List (List ℕ)) (n : ℕ) :
 `hnd` supplies exactness and duplicate-free rows, `hrange` supplies totality (without which an
 absent timestamp would read as row `0`), and `hcs` with `hstrict` supply the column comparison. -/
 theorem addableAlong_qPositions {Q : List (List ℕ)} (hcs : ColStrict Q)
-    (hstrict : ∀ row ∈ Q, row.Sorted (· < ·)) (hnd : Q.flatten.Nodup) :
+    (hstrict : ∀ row ∈ Q, row.Pairwise (· < ·)) (hnd : Q.flatten.Nodup) :
     ∀ (n : ℕ), (∀ t, t < n → t ∈ Q.flatten) → AddableAlong [] (qPositions Q n)
   | 0, _ => by simp [qPositions]
   | n + 1, hrange => by
@@ -422,7 +422,7 @@ here says the recovered word's *recording* tableau is `Q`, and `RSKBurnsideHolds
 stays open. -/
 theorem insertWord_uninsertSteps_of_standard {P Q : List (List ℕ)}
     (hPs : RowsSorted P) (hPc : ColStrict P) (hPn : NoEmptyRows P)
-    (hQc : ColStrict Q) (hQstrict : ∀ row ∈ Q, row.Sorted (· < ·)) (hQnd : Q.flatten.Nodup)
+    (hQc : ColStrict Q) (hQstrict : ∀ row ∈ Q, row.Pairwise (· < ·)) (hQnd : Q.flatten.Nodup)
     {n : ℕ} (hrange : ∀ t, t < n → t ∈ Q.flatten)
     (hshape : tableauShape P = addCellSteps [] (qPositions Q n)) :
     insertWord (uninsertSteps P (qPositions Q n)).2 = P := by

@@ -40,7 +40,7 @@ private theorem getD_eq_getElem {lam : Partition} {i : ℕ} (hi : i < lam.length
   rw [List.getElem?_eq_getElem hi]; rfl
 
 /-- For a weakly decreasing partition every row is bounded by the first. -/
-theorem row_le_numCols {lam : Partition} (hs : lam.Sorted (· ≥ ·))
+theorem row_le_numCols {lam : Partition} (hs : lam.Pairwise (· ≥ ·))
     {i : ℕ} (hi : i < lam.length) : (lam[i]?).getD 0 ≤ numCols lam := by
   have h0 : 0 < lam.length := Nat.lt_of_le_of_lt (Nat.zero_le i) hi
   rw [getD_eq_getElem hi, numCols, getD_eq_getElem h0]
@@ -69,7 +69,7 @@ theorem hasContentCell_of_lt_numCols {lam : Partition} {N : ℤ} (hN : 0 ≤ N)
     no sign hypothesis on `N` is needed here — it is only the *converse* that
     requires `0 ≤ N`. -/
 theorem lt_numCols_of_hasContentCell {lam : Partition} {N : ℤ}
-    (hs : lam.Sorted (· ≥ ·)) (h : HasContentCell lam N) :
+    (hs : lam.Pairwise (· ≥ ·)) (h : HasContentCell lam N) :
     N < (numCols lam : ℤ) := by
   obtain ⟨i, hi, j, hj, hc⟩ := h
   have hrow : (lam[i]?).getD 0 ≤ numCols lam := row_le_numCols hs hi
@@ -79,7 +79,7 @@ theorem lt_numCols_of_hasContentCell {lam : Partition} {N : ℤ}
 
 /-- **The `N ≥ 0` stratification (column form).** -/
 theorem hasContentCell_iff_lt_numCols {lam : Partition} {N : ℤ}
-    (hs : lam.Sorted (· ≥ ·)) (hN : 0 ≤ N) :
+    (hs : lam.Pairwise (· ≥ ·)) (hN : 0 ≤ N) :
     HasContentCell lam N ↔ N < (numCols lam : ℤ) :=
   ⟨fun h => lt_numCols_of_hasContentCell hs h, hasContentCell_of_lt_numCols hN⟩
 
@@ -121,7 +121,7 @@ stratification and needs no sign hypothesis at all. -/
 
 /-- A content-`N` cell forces both bounds simultaneously. -/
 theorem numCols_and_length_of_hasContentCell {lam : Partition} {N : ℤ}
-    (hs : lam.Sorted (· ≥ ·)) (h : HasContentCell lam N) :
+    (hs : lam.Pairwise (· ≥ ·)) (h : HasContentCell lam N) :
     N < (numCols lam : ℤ) ∧ -N < (lam.length : ℤ) :=
   ⟨lt_numCols_of_hasContentCell hs h, lt_length_of_hasContentCell h⟩
 
@@ -133,7 +133,7 @@ theorem numCols_and_length_of_hasContentCell {lam : Partition} {N : ℤ}
     with the cited `SchurElementCriterion`, the surviving Wedderburn blocks of
     `H_n(Q)` at `X = Q^{-N}` are exactly `{lam ⊢ n : lam₁ ≤ N}`. -/
 theorem schurElement_tl_ne_zero_iff_numCols_le {Q : ℝ} (hQ : 1 < Q) {N : ℤ}
-    (hN : 0 ≤ N) {lam : Partition} (hs : lam.Sorted (· ≥ ·)) :
+    (hN : 0 ≤ N) {lam : Partition} (hs : lam.Pairwise (· ≥ ·)) :
     schurElement Q (Q ^ (-N)) lam ≠ 0 ↔ (numCols lam : ℤ) ≤ N := by
   rw [Ne, schurElement_tl_eq_zero_iff hQ, hasContentCell_iff_lt_numCols hs hN]
   omega
@@ -141,7 +141,7 @@ theorem schurElement_tl_ne_zero_iff_numCols_le {Q : ℝ} (hQ : 1 < Q) {N : ℤ}
 /-- **Dropped blocks (`N ≥ 0`).**  The blocks removed at `X = Q^{-N}` are
     exactly those with strictly more than `N` columns. -/
 theorem schurElement_tl_eq_zero_iff_numCols_gt {Q : ℝ} (hQ : 1 < Q) {N : ℤ}
-    (hN : 0 ≤ N) {lam : Partition} (hs : lam.Sorted (· ≥ ·)) :
+    (hN : 0 ≤ N) {lam : Partition} (hs : lam.Pairwise (· ≥ ·)) :
     schurElement Q (Q ^ (-N)) lam = 0 ↔ N < (numCols lam : ℤ) := by
   rw [schurElement_tl_eq_zero_iff hQ, hasContentCell_iff_lt_numCols hs hN]
 

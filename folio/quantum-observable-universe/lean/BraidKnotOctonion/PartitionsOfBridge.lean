@@ -40,7 +40,7 @@ open QOU.Mathlib.PartitionListBridge
 /-- Every member of `partsFuel f t cap` is a weakly-decreasing list of parts in `[1, cap]`
 summing to `t`. -/
 theorem mem_partsFuel_sound {f : ℕ} : ∀ {t cap : ℕ} {l : List ℕ}, l ∈ partsFuel f t cap →
-    l.Sorted (· ≥ ·) ∧ (∀ a ∈ l, 0 < a ∧ a ≤ cap) ∧ l.sum = t := by
+    l.Pairwise (· ≥ ·) ∧ (∀ a ∈ l, 0 < a ∧ a ≤ cap) ∧ l.sum = t := by
   induction f with
   | zero =>
     intro t cap l hl
@@ -91,7 +91,7 @@ private theorem length_le_sum {l : List ℕ} (h : ∀ a ∈ l, 0 < a) : l.length
 /-- **Completeness.** Every weakly-decreasing list of parts in `[1, cap]` summing to `t`, of
 length at most the fuel, appears in `partsFuel f t cap`. -/
 theorem mem_partsFuel_complete {f : ℕ} : ∀ {t cap : ℕ} {l : List ℕ},
-    l.Sorted (· ≥ ·) → (∀ a ∈ l, 0 < a ∧ a ≤ cap) → l.sum = t → l.length ≤ f →
+    l.Pairwise (· ≥ ·) → (∀ a ∈ l, 0 < a ∧ a ≤ cap) → l.sum = t → l.length ≤ f →
     l ∈ partsFuel f t cap := by
   induction f with
   | zero =>
@@ -118,7 +118,7 @@ theorem mem_partsFuel_complete {f : ℕ} : ∀ {t cap : ℕ} {l : List ℕ},
         have := le_sum_of_mem (l := p :: tail) (a := p) (by simp)
         omega
       have hplimit : p ≤ min cap (t + 1) := le_min hpcap hpt
-      have hsorttail : tail.Sorted (· ≥ ·) := (List.pairwise_cons.mp hsort).2
+      have hsorttail : tail.Pairwise (· ≥ ·) := (List.pairwise_cons.mp hsort).2
       have hheadge : ∀ b ∈ tail, b ≤ p := fun b hb => (List.pairwise_cons.mp hsort).1 b hb
       refine ⟨min cap (t + 1) - p, by omega, tail, ?_, ?_⟩
       · have hcancel : min cap (t + 1) - (min cap (t + 1) - p) = p := by omega
@@ -167,7 +167,7 @@ theorem partsFuel_nodup {f : ℕ} : ∀ {t cap : ℕ}, (partsFuel f t cap).Nodup
 /-- **Membership in the enumerator.** `partitionsOf n` lists exactly the weakly-decreasing
 positive lists summing to `n` — the computable model of `Nat.Partition n`. -/
 theorem mem_partitionsOf {n : ℕ} {l : List ℕ} :
-    l ∈ partitionsOf n ↔ l.Sorted (· ≥ ·) ∧ (∀ a ∈ l, 0 < a) ∧ l.sum = n := by
+    l ∈ partitionsOf n ↔ l.Pairwise (· ≥ ·) ∧ (∀ a ∈ l, 0 < a) ∧ l.sum = n := by
   constructor
   · intro hl
     obtain ⟨hs, hb, hsum⟩ := mem_partsFuel_sound hl

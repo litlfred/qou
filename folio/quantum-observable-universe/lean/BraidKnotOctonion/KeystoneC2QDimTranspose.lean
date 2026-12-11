@@ -29,7 +29,7 @@ open Finset QOU.MathlibExt.QPartitionCombinatorics
 to `prodHooks_conj` with `qBracket q (·)` wrapping the hook — the conjugate's hook at `(r,c)` equals
 `λ`'s hook at `(c,r)` (`colLen_conj` + arm/leg commute), and `cell_fubini_prod` (at `M = ℝˣ`-style
 multiplicative `ℝ`) matches the cell sets. -/
-theorem qHookProd_conj (q : ℝ) (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
+theorem qHookProd_conj (q : ℝ) (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) :
     (∏ i ∈ Finset.range (conj l).length, ∏ j ∈ Finset.range ((conj l).getD i 0),
         qBracket q ((conj l).getD i 0 - j + (colLen (conj l) j - i) - 1))
       = ∏ i ∈ Finset.range l.length, ∏ j ∈ Finset.range (l.getD i 0),
@@ -57,7 +57,7 @@ theorem foldl_max_eq_of_le : ∀ (a : ℕ) (t : List ℕ), (∀ x ∈ t, x ≤ a
     exact foldl_max_eq_of_le a s (fun x hx => h x (List.mem_cons_of_mem _ hx))
 
 /-- For a weakly-decreasing partition, `Partition.maxPart l = λ_1` (the head). -/
-theorem maxPart_eq_headD (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
+theorem maxPart_eq_headD (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) :
     Partition.maxPart l = l.headD 0 := by
   unfold Partition.maxPart
   cases l with
@@ -71,7 +71,7 @@ theorem maxPart_eq_headD (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
 /-- **Bridge 1.** The `QPartitionCombinatorics` conjugate equals the merged `colLen`-conjugate on a
 weakly-decreasing partition: same range (`maxPart = headD`) and definitionally-equal map function
 (`(l.filter (· > j)).length = colLen l j`). -/
-theorem conjugate_eq_conj (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
+theorem conjugate_eq_conj (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) :
     Partition.conjugate l = conj l := by
   unfold Partition.conjugate conj
   rw [maxPart_eq_headD l hl]
@@ -81,7 +81,7 @@ theorem conjugate_eq_conj (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
 
 /-- For a weakly-decreasing partition with `λ_i > j` (so cell `(i,j)` exists), the leg count
 `#{i' > i : λ_{i'} > j}` equals `colLen l j − (i+1)`: the first `i+1` rows all exceed `j`. -/
-theorem leg_count (l : List ℕ) (hl : l.Sorted (· ≥ ·)) (i j : ℕ)
+theorem leg_count (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) (i j : ℕ)
     (hi : i < l.length) (hj : j < l.getD i 0) :
     colLen l j = (i + 1) + ((l.drop (i + 1)).filter (fun p => j < p)).length := by
   have htake : ∀ x ∈ l.take (i + 1), j < x := by
@@ -106,7 +106,7 @@ theorem leg_count (l : List ℕ) (hl : l.Sorted (· ≥ ·)) (i j : ℕ)
 
 /-- **Bridge 2.** `Partition.hookLength l i j` equals the merged `colLen`-hook
 `(λ_i − j) + (colLen j − i) − 1` for a genuine cell of a weakly-decreasing partition. -/
-theorem hookLength_eq (l : List ℕ) (hl : l.Sorted (· ≥ ·)) (i j : ℕ)
+theorem hookLength_eq (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) (i j : ℕ)
     (hi : i < l.length) (hj : j < l.getD i 0) :
     Partition.hookLength l i j = (l.getD i 0 - j) + (colLen l j - i) - 1 := by
   have hget : l[i]? = some (l.getD i 0) := by
@@ -133,7 +133,7 @@ theorem colLen_antitone (l : List ℕ) {j₁ j₂ : ℕ} (h : j₁ ≤ j₂) :
 
 /-- The merged conjugate `conj l` is itself weakly decreasing: its rows are the column lengths
 `colLen l j`, which decrease in `j` (`colLen_antitone`). -/
-theorem conj_sorted (l : List ℕ) : (conj l).Sorted (· ≥ ·) := by
+theorem conj_sorted (l : List ℕ) : (conj l).Pairwise (· ≥ ·) := by
   show List.Pairwise (· ≥ ·) (conj l)
   rw [List.pairwise_iff_getElem]
   intro i j _ _ hij
@@ -172,7 +172,7 @@ theorem qDim_eq_prod (q : ℝ) (l : List ℕ) :
 `sz_conj`, and the `qBracket`-weighted hook product by `qHookProd_conj` (rewriting each genuine
 cell's `Partition.hookLength` to the merged `colLen`-hook via `hookLength_eq`, on both `conj l`
 — sorted by `conj_sorted` — and `l`).  So the q-dimension is too. -/
-theorem qDim_conj (q : ℝ) (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
+theorem qDim_conj (q : ℝ) (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) :
     qDim q (Partition.conjugate l) = qDim q l := by
   have e1 : (∏ i ∈ Finset.range (conj l).length, ∏ j ∈ Finset.range ((conj l).getD i 0),
               qBracket q (Partition.hookLength (conj l) i j))
@@ -205,7 +205,7 @@ transpose-invariant — the direct corollary of `qDim_conj` (the q-dimension `d_
 invariant) and `sz_conj` (`|λ′| = |λ|`, so the `[n]_q!` normaliser is unchanged).  This is the
 keystone's chirality-blindness of the weight, now Lean-proved for the genuine q-weight at any real
 `q` (no fit, no `q₀`). -/
-theorem qPlancherelWeight_conj (q : ℝ) (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
+theorem qPlancherelWeight_conj (q : ℝ) (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) :
     qPlancherelWeight q (Partition.conjugate l) = qPlancherelWeight q l := by
   unfold qPlancherelWeight
   rw [qDim_conj q l hl, conjugate_eq_conj l hl,

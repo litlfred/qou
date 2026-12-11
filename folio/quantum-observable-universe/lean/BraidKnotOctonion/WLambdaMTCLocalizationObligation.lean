@@ -164,7 +164,7 @@ For `1 < q` it is discharged directly from positivity (`qBracket_pos`/`qFactoria
 `d_q > 0` ⇒ `Σ d_q² > 0`) — a clean follow-up; carried as a hypothesis here. -/
 noncomputable def heckeLocalization
     (q : ℝ) (P : Finset (List ℕ))
-    (hsorted : ∀ l ∈ P, l.Sorted (· ≥ ·))
+    (hsorted : ∀ l ∈ P, l.Pairwise (· ≥ ·))
     (hconj : ∀ l ∈ P, Partition.conjugate l ∈ P)
     (hD : (∑ m ∈ P, qDim q m ^ 2) ≠ 0) :
     BeasleyWittenLocalization ℝ where
@@ -229,7 +229,7 @@ theorem sum_qDimSq_pos {q : ℝ} (hq : 1 < q) {P : Finset (List ℕ)} (hP : P.No
 the last structural input is now *derived*, not assumed. -/
 noncomputable def heckeLocalizationOfPos
     (q : ℝ) (hq : 1 < q) (P : Finset (List ℕ))
-    (hsorted : ∀ l ∈ P, l.Sorted (· ≥ ·))
+    (hsorted : ∀ l ∈ P, l.Pairwise (· ≥ ·))
     (hconj : ∀ l ∈ P, Partition.conjugate l ∈ P)
     (hP : P.Nonempty) :
     BeasleyWittenLocalization ℝ :=
@@ -247,7 +247,7 @@ the localization must reproduce full support; a measure that zeroed a block coul
 strictly positive Plancherel weight: `loc p = d_q(p)²/D² > 0`. -/
 theorem heckeLocalizationOfPos_loc_pos
     (q : ℝ) (hq : 1 < q) (P : Finset (List ℕ))
-    (hsorted : ∀ l ∈ P, l.Sorted (· ≥ ·))
+    (hsorted : ∀ l ∈ P, l.Pairwise (· ≥ ·))
     (hconj : ∀ l ∈ P, Partition.conjugate l ∈ P)
     (hP : P.Nonempty) (p : List ℕ) :
     0 < (heckeLocalizationOfPos q hq P hsorted hconj hP).loc p := by
@@ -259,7 +259,7 @@ weight is exactly the full block set: no block is dropped (`full support`, the n
 necessary condition). -/
 theorem heckeLocalizationOfPos_full_support
     (q : ℝ) (hq : 1 < q) (P : Finset (List ℕ))
-    (hsorted : ∀ l ∈ P, l.Sorted (· ≥ ·))
+    (hsorted : ∀ l ∈ P, l.Pairwise (· ≥ ·))
     (hconj : ∀ l ∈ P, Partition.conjugate l ∈ P)
     (hP : P.Nonempty) :
     P.filter (fun p => (heckeLocalizationOfPos q hq P hsorted hconj hP).loc p ≠ 0) = P := by

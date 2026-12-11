@@ -176,7 +176,7 @@ theorem crossingEnergyGap_eq_zero_iff {q : ℝ} (hq : q ≠ 0) :
     unfold clearedCrossingGap at hcl
     rcases mul_eq_zero.mp hcl with hqp | hqm
     · exact Or.inr (by linarith)
-    · have hqm1 : q - 1 = 0 := pow_eq_zero hqm
+    · have hqm1 : q - 1 = 0 := eq_zero_of_pow_eq_zero hqm
       exact Or.inl (by linarith)
   · rintro (rfl | rfl)
     · exact crossingEnergyGap_at_one

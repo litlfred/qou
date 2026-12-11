@@ -240,12 +240,13 @@ noncomputable def sqInvSub : LaurentPolynomial ℤ →+* LaurentPolynomial ℤ :
 
 theorem sqInvSub_injective : Function.Injective sqInvSub := by
   intro f g h
-  exact AddMonoidAlgebra.mapDomain_injective
-    (fun a b hab => by simpa using hab) h
+  exact AddMonoidAlgebra.mapDomain_injective (R := ℤ)
+    (f := ((AddMonoidHom.mulLeft (-2 : ℤ)) : ℤ → ℤ))
+    (fun a b (hab : (-2 : ℤ) * a = -2 * b) => by simpa using hab) h
 
 theorem sqInvSub_T (n : ℤ) : sqInvSub (LaurentPolynomial.T n) = LaurentPolynomial.T (-2 * n) := by
   rw [sqInvSub, AddMonoidAlgebra.mapDomainRingHom_apply]
-  exact Finsupp.mapDomain_single
+  exact AddMonoidAlgebra.mapDomain_single
 
 
 /-! ### The generic Burau representation over `ℤ[t, t⁻¹]` is faithful on `B₃` -/

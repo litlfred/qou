@@ -638,7 +638,7 @@ theorem berry_holonomy_nonvanishing_iff {R : Type*} [CommRing R] [IsDomain R] (h
       rw [hzero]
       rfl
     rw [hentry] at h0
-    exact pow_eq_zero h0
+    exact eq_zero_of_pow_eq_zero h0
   · intro hh
     subst hh
     simp

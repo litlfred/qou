@@ -489,7 +489,7 @@ def AgreeOffPair {n d : ℕ} (k : Fin n) (c c' : ColorConfig n d) : Prop :=
 /-- Reading `(k.castSucc, k.succ)` off `updatePair k c p` recovers `p`. -/
 theorem updatePair_pair {n d : ℕ} (k : Fin n) (c : ColorConfig n d) (p : Fin d × Fin d) :
     (updatePair k c p k.castSucc, updatePair k c p k.succ) = p := by
-  have hne : k.succ ≠ k.castSucc := (Fin.castSucc_lt_succ k).ne'
+  have hne : k.succ ≠ k.castSucc := (Fin.castSucc_lt_succ (i := k)).ne'
   rcases p with ⟨a, b⟩
   simp [updatePair, hne]
 
@@ -1173,16 +1173,13 @@ theorem jimboHeckeHom_comm_weightDiag {q qi : R} (hqi : q * qi = 1) (d n : ℕ)
     (fun k => ?_)
     (fun a b ha hb => ?_)
     (fun a b ha hb => ?_) w
-  · dsimp only
-    rw [AlgHom.commutes, AlgHom.commutes]
+  · rw [AlgHom.commutes, AlgHom.commutes]
     exact (Algebra.commutes r (weightDiagMatrix q n d)).symm
-  · dsimp only
-    change weightDiagMatrix q n d * jimboHeckeHom R hqi d n (Hecke.σ R q qi n k) =
+  · change weightDiagMatrix q n d * jimboHeckeHom R hqi d n (Hecke.σ R q qi n k) =
       jimboHeckeHom R hqi d n (Hecke.σ R q qi n k) * weightDiagMatrix q n d
     rw [jimboHeckeHom_σ]
     exact jimboGen_comm_weightDiag R q qi d n k
-  · dsimp only at ha hb ⊢
-    rw [map_mul, map_mul, ← Matrix.mul_assoc, ha, Matrix.mul_assoc, hb, ← Matrix.mul_assoc]
+  · rw [map_mul, map_mul, ← Matrix.mul_assoc, ha, Matrix.mul_assoc, hb, ← Matrix.mul_assoc]
   · dsimp only at ha hb ⊢
     rw [map_add, map_add, Matrix.mul_add, Matrix.add_mul, ha, hb]
 

@@ -50,7 +50,7 @@ open _root_.QOU.Mathlib
 
 /-- **In a weakly-increasing row the last entry is the largest.** Brick 10's `dropLast_le_getLast`
 covers everything before the last cell; the last cell is `≤` itself. -/
-theorem le_getD_last_of_sorted {r : List ℕ} (hs : r.Sorted (· ≤ ·)) (hne : r ≠ []) :
+theorem le_getD_last_of_sorted {r : List ℕ} (hs : r.Pairwise (· ≤ ·)) (hne : r ≠ []) :
     ∀ v ∈ r, v ≤ r.getD (r.length - 1) 0 := by
   intro v hv
   rw [getD_length_sub_one hne]

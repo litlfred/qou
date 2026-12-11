@@ -479,7 +479,6 @@ theorem not_isEisensteinJet_of_prime_unit_div {f : PowerSeries ℚ} (p₀ : ℕ)
   have hDq0 : (D : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hD0
   have hclear_q : (A : ℚ) * (B : ℚ) ^ p * (ε : ℚ) = (m : ℚ) * (D : ℚ) := by
     have hmul := congr_arg (fun x : ℚ => x * (D : ℚ)) hm
-    dsimp only at hmul
     have hlhs : (A : ℚ) * (B : ℚ) ^ p * ((ε : ℚ) / (D : ℚ)) * (D : ℚ) =
         (A : ℚ) * (B : ℚ) ^ p * (((ε : ℚ) / (D : ℚ)) * (D : ℚ)) := by ring
     rw [hlhs, div_mul_cancel₀ _ hDq0] at hmul
@@ -1500,7 +1499,7 @@ theorem logSeries_transcendental : IsTranscendentalFormalJet logSeries := by
         simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_sub,
           Polynomial.eval_one, Polynomial.eval_X, Polynomial.eval_C, Polynomial.eval_pow,
           Polynomial.eval_zero, sub_self, zero_mul, zero_add] at hev
-        exact pow_eq_zero ((mul_eq_zero.mp hev).resolve_left hm_ne)
+        exact eq_zero_of_pow_eq_zero ((mul_eq_zero.mp hev).resolve_left hm_ne)
       have hk_pos : 1 ≤ k := by
         cases k with
         | zero =>

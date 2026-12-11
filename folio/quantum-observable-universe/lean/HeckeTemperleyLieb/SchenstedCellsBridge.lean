@@ -29,7 +29,7 @@ Pure combinatorics on `ℕ`; nothing archimedean.
 namespace Schensted
 open YoungDiagram Finset
 
-theorem rowLen_getD (L : List ℕ) (hsort : L.Sorted (· ≥ ·)) (i : ℕ) :
+theorem rowLen_getD (L : List ℕ) (hsort : L.Pairwise (· ≥ ·)) (i : ℕ) :
     (ofRowLens L hsort).rowLen i = L.getD i 0 := by
   by_cases hi : i < L.length
   · have h := rowLen_ofRowLens (w := L) (hw := hsort) ⟨i, hi⟩
@@ -44,7 +44,7 @@ theorem rowLen_getD (L : List ℕ) (hsort : L.Sorted (· ≥ ·)) (i : ℕ) :
     obtain ⟨hlt, _⟩ := hmem
     omega
 
-theorem cells_biUnion (L : List ℕ) (hsort : L.Sorted (· ≥ ·)) :
+theorem cells_biUnion (L : List ℕ) (hsort : L.Pairwise (· ≥ ·)) :
     (ofRowLens L hsort).cells = (Finset.range L.length).biUnion (ofRowLens L hsort).row := by
   ext ⟨i, j⟩
   simp only [mem_cells, mem_biUnion, mem_range, mem_row_iff]
@@ -99,7 +99,7 @@ theorem sum_range_getD (l : List ℕ) :
 /-- **The content bridge.**  The multiset of entries over the cells of the
     row-length diagram equals the tableau content. -/
 theorem content_eq_cells_map (Q : List (List ℕ))
-    (hsort : (tableauShape Q).Sorted (· ≥ ·)) :
+    (hsort : (tableauShape Q).Pairwise (· ≥ ·)) :
     ((ofRowLens (tableauShape Q) hsort).cells.val.map
         (fun c => (Q.getD c.1 []).getD c.2 0)) = content Q := by
   rw [val_map_eq_sum, cells_biUnion (tableauShape Q) hsort,

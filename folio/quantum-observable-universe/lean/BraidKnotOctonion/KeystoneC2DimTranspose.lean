@@ -46,7 +46,7 @@ theorem list_range_map_sum_gen {M : Type*} [AddCommMonoid M] (n : ℕ) (f : ℕ 
 
 /-- **Product cell-Fubini** (product analog of `cell_fubini`): a row-indexed cell product equals the
 column-indexed one, via the column-length duality `colLen_duality`. -/
-theorem cell_fubini_prod {M : Type*} [CommMonoid M] (l : List ℕ) (hl : l.Sorted (· ≥ ·))
+theorem cell_fubini_prod {M : Type*} [CommMonoid M] (l : List ℕ) (hl : l.Pairwise (· ≥ ·))
     (g : ℕ → ℕ → M) :
     ∏ i ∈ Finset.range l.length, ∏ j ∈ Finset.range (l.getD i 0), g i j
       = ∏ j ∈ Finset.range (l.headD 0), ∏ i ∈ Finset.range (colLen l j), g i j := by
@@ -62,7 +62,7 @@ theorem cell_fubini_prod {M : Type*} [CommMonoid M] (l : List ℕ) (hl : l.Sorte
 /-- **The hook-length product is transpose-invariant**: `∏_c h_c (λ') = ∏_c h_c (λ)`.  Product analog
 of `sumSqHooks_conj`: the conjugate's hook at `(r,c)` equals `l`'s hook at `(c,r)` (commute arm/leg
 via `colLen_conj`), and `cell_fubini_prod` matches the cell sets. -/
-theorem prodHooks_conj (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
+theorem prodHooks_conj (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) :
     prodHooks (conj l) = prodHooks l := by
   unfold prodHooks
   simp only []
@@ -81,19 +81,19 @@ theorem prodHooks_conj (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
     cell_fubini_prod l hl (fun i j => l.getD i 0 - j + (colLen l j - i) - 1)]
 
 /-- **Size is transpose-invariant**: `|λ'| = |λ|` — both count the cells (`Σ_j colLen l j = Σ_i λ_i`). -/
-theorem sz_conj (l : List ℕ) (hl : l.Sorted (· ≥ ·)) : sz (conj l) = sz l := by
+theorem sz_conj (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) : sz (conj l) = sz l := by
   rw [sz, conj, list_range_map_sum_gen, sum_colLen_eq_sum_parts l hl, sum_range_getD_eq_sz]
 
 /-- **C2 capstone (`q = 1`): the SYT dimension is transpose-invariant**, `f^λ = f^{λ'}`.
 `dimHLF λ = |λ|! / ∏_c h_c`; both `|λ|` (`sz_conj`) and `∏_c h_c` (`prodHooks_conj`) are
 transpose-invariant, so the Frame–Robinson–Thrall dimension is too.  This is the `q = 1`
 specialisation of the keystone weight symmetry `W_λ = W_{λ'}` (necessary condition C2). -/
-theorem dimHLF_conj (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
+theorem dimHLF_conj (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) :
     dimHLF (conj l) = dimHLF l := by
   rw [dimHLF, dimHLF, sz_conj l hl, prodHooks_conj l hl]
 
 /-- Subtracting the hook-length product of a sorted partition from that of its conjugate yields zero. -/
-theorem prodHooks_conj_sub_eq_zero (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
+theorem prodHooks_conj_sub_eq_zero (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) :
     prodHooks (conj l) - prodHooks l = 0 := by
   rw [prodHooks_conj l hl, Nat.sub_self]
 

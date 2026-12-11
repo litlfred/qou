@@ -27,7 +27,7 @@ namespace QOU.BraidKnot
 structure PartitionOfN (n : ℕ) where
   parts : List ℕ
   sum_eq : parts.sum = n
-  sorted : parts.Sorted (· ≥ ·)
+  sorted : parts.Pairwise (· ≥ ·)
 
 /-- The q-hook product `H_q(λ) = ∏_{x ∈ λ} [h_x]_q`.  Content-
     bearing via `n.factorial` (the row-partition hook product

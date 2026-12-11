@@ -153,7 +153,7 @@ theorem rk_mul_swap_cut (u : Perm (Fin (n + 1))) (j : Fin n) (m : ℕ) :
     · simp only [hP, and_true]
       by_cases hya : y = j.castSucc
       · subst hya
-        have hne : (j.castSucc : Fin (n + 1)) ≠ j.succ := Fin.castSucc_lt_succ j |>.ne
+        have hne : (j.castSucc : Fin (n + 1)) ≠ j.succ := Fin.castSucc_lt_succ (i := j) |>.ne
         simp [Equiv.swap_apply_left, Fin.val_succ, hne]
       · by_cases hyb : y = j.succ
         · subst hyb
@@ -639,7 +639,7 @@ theorem bruhatLe_of_rk_le_aux : ∀ (N : ℕ) (w u : Perm (Fin (n + 1))),
         push_neg at hex
         obtain ⟨j, hj⟩ := hex
         have hwdesc : w j.succ < w j.castSucc :=
-          lt_of_le_of_ne hj (fun hc => absurd (w.injective hc) (Fin.castSucc_lt_succ j).ne')
+          lt_of_le_of_ne hj (fun hc => absurd (w.injective hc) (Fin.castSucc_lt_succ (i := j)).ne')
         set s := (permCoxeterSystem n).simple j with hs
         have hsw : s = Equiv.swap j.castSucc j.succ := permCoxeterSystem_simple' n j
         have hnotasc : ¬ ((permCoxeterSystem n).length (w * s)
@@ -674,7 +674,7 @@ theorem bruhatLe_of_rk_le_aux : ∀ (N : ℕ) (w u : Perm (Fin (n + 1))),
           rwa [hs, mul_assoc, CoxeterSystem.simple_mul_simple_self, mul_one] at hfin
         · push_neg at hu
           have huasc : u j.castSucc < u j.succ :=
-            lt_of_le_of_ne hu (fun hc => absurd (u.injective hc) (Fin.castSucc_lt_succ j).ne)
+            lt_of_le_of_ne hu (fun hc => absurd (u.injective hc) (Fin.castSucc_lt_succ (i := j)).ne)
           have hrk : ∀ i m, rk (w * s) i m ≤ rk u i m := by
             rw [hsw]; exact fun i m => rk_mul_swap_le_of_asc u w j (Fin.lt_def.mp huasc) h i m
           exact QOU.IwahoriHecke.BruhatSubword.bruhatLe_trans_An (permCoxeterSystem n) (ih (w * s) u hlenw' hrk) hw'w

@@ -68,7 +68,7 @@ theorem stdElt_mul_σ (m : ℕ) (w : Perm (Fin (m + 1))) (i : Fin m) :
         else (q - qi) • stdElt m w + (q * qi) • stdElt m (w * adjT i) := by
   split_ifs with h
   · exact stdElt_mul_σ_of_lt m w i h
-  · have hne : w i.castSucc ≠ w i.succ := w.injective.ne (Fin.castSucc_lt_succ i).ne
+  · have hne : w i.castSucc ≠ w i.succ := w.injective.ne (Fin.castSucc_lt_succ (i := i)).ne
     exact stdElt_mul_σ_of_gt m w i (lt_of_le_of_ne (not_lt.mp h) hne.symm)
 
 /-! ## Left multiplication -/
@@ -126,7 +126,7 @@ theorem σ_mul_stdElt (m : ℕ) (w : Perm (Fin (m + 1))) (i : Fin m) :
         else (q - qi) • stdElt m w + (q * qi) • stdElt m (adjT i * w) := by
   split_ifs with h
   · exact σ_mul_stdElt_of_lt m w i h
-  · have hne : w⁻¹ i.castSucc ≠ w⁻¹ i.succ := w⁻¹.injective.ne (Fin.castSucc_lt_succ i).ne
+  · have hne : w⁻¹ i.castSucc ≠ w⁻¹ i.succ := w⁻¹.injective.ne (Fin.castSucc_lt_succ (i := i)).ne
     exact σ_mul_stdElt_of_gt m w i (lt_of_le_of_ne (not_lt.mp h) hne.symm)
 
 end HeckeCoset

@@ -26,7 +26,7 @@ open QOU.BraidsAndKnots.HookArmLeg (armF legF mem_armF_iff mem_legF_iff card_hoo
 /-! ## Missed cells -/
 
 /-- Rows of a sorted list get shorter going down. -/
-theorem getD_anti (l : List ℕ) (hs : l.Sorted (· ≥ ·)) {i i' : ℕ} (h : i' ≤ i) :
+theorem getD_anti (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) {i i' : ℕ} (h : i' ≤ i) :
     l.getD i 0 ≤ l.getD i' 0 := by
   by_cases hi : i < l.length
   · have hi' : i' < l.length := lt_of_le_of_lt h hi
@@ -38,7 +38,7 @@ theorem getD_anti (l : List ℕ) (hs : l.Sorted (· ≥ ·)) {i i' : ℕ} (h : i
     exact Nat.zero_le _
 
 /-- A cell up and to the left of a cell is a cell. -/
-theorem cell_mono (l : List ℕ) (hs : l.Sorted (· ≥ ·)) {i j i' j' : ℕ}
+theorem cell_mono (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) {i j i' j' : ℕ}
     (h : (i, j) ∈ cells l) (hi : i' ≤ i) (hj : j' ≤ j) : (i', j') ∈ cells l := by
   rw [mem_cells] at h ⊢
   dsimp only at h ⊢
@@ -56,7 +56,7 @@ theorem not_mem_hook (l : List ℕ) (p q : ℕ × ℕ) (h1 : q.1 ≠ p.1 ∨ q.2
     omega
 
 /-- At `hookLen = n − 2` the hook misses exactly two cells. -/
-theorem card_sdiff_two (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (p : ℕ × ℕ)
+theorem card_sdiff_two (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) (p : ℕ × ℕ)
     (hp : p ∈ cells l) (heq : hookLen l p + 2 = l.sum) :
     ((cells l) \ (armF l p ∪ legF l p)).card = 2 := by
   rw [Finset.card_sdiff, Finset.inter_eq_left.mpr (hookUnion_subset l hs p), card_cells,
@@ -64,7 +64,7 @@ theorem card_sdiff_two (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (p : ℕ × �
   omega
 
 /-- The hook of a depth-2 carrier cannot miss three distinct cells. -/
-theorem no_three (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (p : ℕ × ℕ)
+theorem no_three (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) (p : ℕ × ℕ)
     (hp : p ∈ cells l) (heq : hookLen l p + 2 = l.sum) (q1 q2 q3 : ℕ × ℕ)
     (h1 : q1 ∈ cells l) (h2 : q2 ∈ cells l) (h3 : q3 ∈ cells l)
     (n1 : q1 ∉ armF l p ∪ legF l p) (n2 : q2 ∉ armF l p ∪ legF l p)
@@ -83,7 +83,7 @@ theorem no_three (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (p : ℕ × ℕ)
   omega
 
 /-- A missed cell has a second missed cell beside it. -/
-theorem exists_other (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (p : ℕ × ℕ)
+theorem exists_other (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) (p : ℕ × ℕ)
     (hp : p ∈ cells l) (heq : hookLen l p + 2 = l.sum) (q : ℕ × ℕ) (hq : q ∈ cells l)
     (nq : q ∉ armF l p ∪ legF l p) :
     ∃ z, z ∈ cells l ∧ z ∉ armF l p ∪ legF l p ∧ z ≠ q := by
@@ -110,7 +110,7 @@ theorem eq_rep_of_getD_le_one (t : List ℕ) (hpos : ∀ x ∈ t, 0 < x)
 
 /-- A depth-2 carrier lies in row 0 within two columns of the corner, or in column 0 within two
 rows of it. -/
-theorem carrier_position (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (p : ℕ × ℕ)
+theorem carrier_position (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) (p : ℕ × ℕ)
     (hp : p ∈ cells l) (heq : hookLen l p + 2 = l.sum) :
     (p.1 = 0 ∧ p.2 ≤ 2) ∨ (p.2 = 0 ∧ p.1 ≤ 2) := by
   obtain ⟨i, j⟩ := p
@@ -146,7 +146,7 @@ theorem carrier_position (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (p : ℕ × 
 /-! ## The shape behind each carrier -/
 
 /-- Carrier `(0,2)`: the single row `[a]`, `a ≥ 3`. -/
-theorem shape_of_carrier_zero_two (l : List ℕ) (hs : l.Sorted (· ≥ ·))
+theorem shape_of_carrier_zero_two (l : List ℕ) (hs : l.Pairwise (· ≥ ·))
     (hpos : ∀ x ∈ l, 0 < x) (hp : ((0 : ℕ), (2 : ℕ)) ∈ cells l)
     (heq : hookLen l (0, 2) + 2 = l.sum) : ∃ a, 3 ≤ a ∧ l = [a] := by
   have h1 : l.getD 1 0 = 0 := by
@@ -167,7 +167,7 @@ theorem shape_of_carrier_zero_two (l : List ℕ) (hs : l.Sorted (· ≥ ·))
     omega
 
 /-- Carrier `(0,1)`: a two-row shape `[a, b]` with `b ≤ 2`. -/
-theorem shape_of_carrier_zero_one (l : List ℕ) (hs : l.Sorted (· ≥ ·))
+theorem shape_of_carrier_zero_one (l : List ℕ) (hs : l.Pairwise (· ≥ ·))
     (hpos : ∀ x ∈ l, 0 < x) (hp : ((0 : ℕ), (1 : ℕ)) ∈ cells l)
     (heq : hookLen l (0, 1) + 2 = l.sum) :
     ∃ a b, 2 ≤ a ∧ 1 ≤ b ∧ b ≤ 2 ∧ l = [a, b] := by
@@ -213,7 +213,7 @@ theorem shape_of_carrier_zero_one (l : List ℕ) (hs : l.Sorted (· ≥ ·))
     omega
 
 /-- Carrier `(2,0)`: the single column `1^m`, `m ≥ 3`. -/
-theorem shape_of_carrier_two_zero (l : List ℕ) (hs : l.Sorted (· ≥ ·))
+theorem shape_of_carrier_two_zero (l : List ℕ) (hs : l.Pairwise (· ≥ ·))
     (hpos : ∀ x ∈ l, 0 < x) (hp : ((2 : ℕ), (0 : ℕ)) ∈ cells l)
     (heq : hookLen l (2, 0) + 2 = l.sum) : ∃ m, 3 ≤ m ∧ l = List.replicate m 1 := by
   have h0 : l.getD 0 0 ≤ 1 := by
@@ -234,7 +234,7 @@ theorem shape_of_carrier_two_zero (l : List ℕ) (hs : l.Sorted (· ≥ ·))
   omega
 
 /-- Carrier `(1,0)`: the shape `(2, b, 1^c)` with `b ≤ 2`. -/
-theorem shape_of_carrier_one_zero (l : List ℕ) (hs : l.Sorted (· ≥ ·))
+theorem shape_of_carrier_one_zero (l : List ℕ) (hs : l.Pairwise (· ≥ ·))
     (hpos : ∀ x ∈ l, 0 < x) (hp : ((1 : ℕ), (0 : ℕ)) ∈ cells l)
     (heq : hookLen l (1, 0) + 2 = l.sum) :
     ∃ b c, 1 ≤ b ∧ b ≤ 2 ∧ l = 2 :: b :: List.replicate c 1 := by
@@ -291,7 +291,7 @@ theorem shape_of_carrier_one_zero (l : List ℕ) (hs : l.Sorted (· ≥ ·))
     exact ⟨b, t.length, hp, by omega, by rw [show a = 2 by omega, ← ht]⟩
 
 /-- Carrier `(0,0)`: the shape `(a, 3, 1^c)` with `a ≥ 3`, or `(a, 2, 2, 1^c)` with `a ≥ 2`. -/
-theorem shape_of_carrier_zero_zero (l : List ℕ) (hs : l.Sorted (· ≥ ·))
+theorem shape_of_carrier_zero_zero (l : List ℕ) (hs : l.Pairwise (· ≥ ·))
     (hpos : ∀ x ∈ l, 0 < x) (hp : ((0 : ℕ), (0 : ℕ)) ∈ cells l)
     (heq : hookLen l (0, 0) + 2 = l.sum) :
     (∃ a c, 3 ≤ a ∧ l = a :: 3 :: List.replicate c 1) ∨
@@ -406,7 +406,7 @@ def carrierOf (l : List ℕ) : ℕ × ℕ :=
 
 /-- A sorted positive list of size `n` is a partition in `partsOf n`. -/
 theorem mem_partsOf_of (n : ℕ) (l : List ℕ) (hsum : l.sum = n) (hpos : ∀ x ∈ l, 0 < x)
-    (hs : l.Sorted (· ≥ ·)) : l ∈ partsOf n :=
+    (hs : l.Pairwise (· ≥ ·)) : l ∈ partsOf n :=
   mem_partsFuel l n n n hsum hpos (fun _ hx => hsum ▸ List.le_sum_of_mem hx) hs
     (hsum ▸ length_le_sum l hpos)
 

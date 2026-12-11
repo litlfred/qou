@@ -56,7 +56,7 @@ theorem sum_range_getD_nat : ∀ (l : List ℕ), ∑ i ∈ Finset.range l.length
 
 /-- **A Young diagram has as many cells as its row lengths sum to.** The cells are the disjoint
 union of the rows, and a row is a singleton times a range. -/
-theorem card_cells_ofRowLens (L : List ℕ) (hsort : L.Sorted (· ≥ ·)) :
+theorem card_cells_ofRowLens (L : List ℕ) (hsort : L.Pairwise (· ≥ ·)) :
     (ofRowLens L hsort).cells.card = L.sum := by
   rw [Schensted.cells_biUnion L hsort,
     Finset.card_biUnion (fun i hi i' hi' hne =>
@@ -73,7 +73,7 @@ theorem card_cells_eq_rowLens_sum (μ : YoungDiagram) : μ.cells.card = μ.rowLe
   exact card_cells_ofRowLens μ.rowLens μ.rowLens_sorted
 
 /-- Sorting an already-sorted list returns it. -/
-theorem sort_coe_of_sorted {l : List ℕ} (h : l.Sorted (· ≥ ·)) :
+theorem sort_coe_of_sorted {l : List ℕ} (h : l.Pairwise (· ≥ ·)) :
     (↑l : Multiset ℕ).sort (· ≥ ·) = l :=
   List.eq_of_perm_of_sorted
     (Multiset.coe_eq_coe.mp (Multiset.sort_eq (· ≥ ·) (↑l : Multiset ℕ)))

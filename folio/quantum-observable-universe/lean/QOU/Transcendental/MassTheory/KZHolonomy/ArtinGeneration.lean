@@ -259,16 +259,16 @@ theorem generic_mem_some_region (hm : 0 < m) {z : Fin (m + 1) → ℂ} (hz : z �
       · exact h
       exfalso
       refine hg ⟨(σ k, σ l, σ j.castSucc, σ j.succ), σ.injective.ne hkl.ne,
-        σ.injective.ne (Fin.castSucc_lt_succ j).ne, ?_⟩ ⟨?_, ?_⟩
+        σ.injective.ne (Fin.castSucc_lt_succ (i := j)).ne, ?_⟩ ⟨?_, ?_⟩
       · rintro (⟨e1, e2⟩ | ⟨e1, e2⟩)
         · exact hns ⟨σ.injective e1, σ.injective e2⟩
         · have e1' := σ.injective e1
           have e2' := σ.injective e2
           rw [e1', e2'] at hkl
-          exact absurd hkl (not_lt.2 (Fin.castSucc_lt_succ j).le)
+          exact absurd hkl (not_lt.2 (Fin.castSucc_lt_succ (i := j)).le)
       · simp only [tieL_apply, h, sub_self]
       · simp only [tieL_apply, hj, sub_self]
-    · have hlt := hσ (Fin.castSucc_lt_succ j)
+    · have hlt := hσ (Fin.castSucc_lt_succ (i := j))
       simp only [Function.comp_apply] at hlt
       rw [lexKey_lt_iff] at hlt
       rcases hlt with h | h
@@ -278,7 +278,7 @@ theorem generic_mem_some_region (hm : 0 < m) {z : Fin (m + 1) → ℂ} (hz : z �
         linarith [h.2]
   · push_neg at ht
     have hre : ReSorted z σ := Fin.strictMono_iff_lt_succ.2 fun j =>
-      lt_of_le_of_ne (hσ.re_le (Fin.castSucc_lt_succ j).le) (ht j)
+      lt_of_le_of_ne (hσ.re_le (Fin.castSucc_lt_succ (i := j)).le) (ht j)
     exact ⟨(σ, ⟨0, hm⟩), (mem_region_of_reSorted hre _).1⟩
 
 /-- Every path through configurations in general position, closed up by the anchors of its ends,

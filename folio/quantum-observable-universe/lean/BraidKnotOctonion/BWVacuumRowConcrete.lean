@@ -157,7 +157,7 @@ root of unity for `c(λ) ≠ 0`), so for the physical forced framing `f ≠ 0` t
 `q₀` — the honest disposition.  The residue is the fibre root-of-unity form (`|q| = 1`), unaffected. -/
 theorem bwS0Concrete_eq_hecke_forces_trivial_twist
     (q : ℝ) (hq : 1 < q) (P : Finset (List ℕ))
-    (hsorted : ∀ l ∈ P, l.Sorted (· ≥ ·))
+    (hsorted : ∀ l ∈ P, l.Pairwise (· ≥ ·))
     (hconj : ∀ l ∈ P, Partition.conjugate l ∈ P)
     (hP : P.Nonempty) (D : ℝ) (hD : 0 < D) (hDsq : D ^ 2 = ∑ m ∈ P, qDim q m ^ 2) (f : ℤ)
     (hgate : ∀ l ∈ P,

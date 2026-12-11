@@ -132,7 +132,7 @@ lemma genPath_re_lt (j : Fin m) (t : ℝ) {k l : Fin (m + 1)} (hkl : k < l)
 
 lemma genPath_diff (j : Fin m) (t : ℝ) :
     genPath j t j.castSucc - genPath j t j.succ = -eArc t := by
-  have hne : j.castSucc ≠ j.succ := (Fin.castSucc_lt_succ j).ne
+  have hne : j.castSucc ≠ j.succ := (Fin.castSucc_lt_succ (i := j)).ne
   simp only [genPath, if_neg hne.symm, if_true]; ring
 
 lemma neg_eArc_not_mem_slit {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) : -eArc t ∉ slit := by
@@ -271,8 +271,8 @@ lemma ReSorted.lexSorted {z : Fin (m + 1) → ℂ} {σ : Equiv.Perm (Fin (m + 1)
 lemma mem_region_of_reSorted {z : Fin (m + 1) → ℂ} {σ : Equiv.Perm (Fin (m + 1))}
     (h : ReSorted z σ) (j : Fin m) :
     z ∈ region σ j ∧ z ∈ region (σ * Equiv.swap j.castSucc j.succ) j := by
-  have hne : j.castSucc ≠ j.succ := (Fin.castSucc_lt_succ j).ne
-  have hlt : (z (σ j.castSucc)).re < (z (σ j.succ)).re := h (Fin.castSucc_lt_succ j)
+  have hne : j.castSucc ≠ j.succ := (Fin.castSucc_lt_succ (i := j)).ne
+  have hlt : (z (σ j.castSucc)).re < (z (σ j.succ)).re := h (Fin.castSucc_lt_succ (i := j))
   refine ⟨⟨fun k l hkl _ => h hkl, fun hs => ?_⟩, ⟨fun k l hkl hns => ?_, fun hs => ?_⟩⟩
   · have := hs.1; rw [sub_re] at this; linarith
   · simp only [Equiv.Perm.coe_mul, Function.comp_apply]
@@ -322,6 +322,6 @@ theorem lexSorted_of_mem_region {τ : Equiv.Perm (Fin (m + 1))} {j : Fin m}
           have := congrArg (Equiv.swap j.castSucc j.succ) h2
           simpa using this
         rw [e1, e2] at hkl
-        exact absurd hkl (not_lt.2 (Fin.castSucc_lt_succ j).le)))
+        exact absurd hkl (not_lt.2 (Fin.castSucc_lt_succ (i := j)).le)))
 
 end KZHolonomy

@@ -1,4 +1,5 @@
 import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # The quasi-Yang–Baxter equation from one hexagon, by pure algebra
@@ -80,7 +81,7 @@ theorem quasiCocomm_leg12 (Δ : A →ₐ[k] A ⊗[k] A) (R : A ⊗[k] A)
     simp only [tau12, leg12, Algebra.TensorProduct.map_tmul, AlgHom.id_apply,
       AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, Algebra.TensorProduct.tmul_mul_tmul,
       mul_one, one_mul]
-    rw [hR a]
+    exact congrArg (· ⊗ₜ[k] b) (hR a)
   | add x y hx hy => rw [map_add, map_add, add_mul, mul_add, hx, hy]
 
 /-- **Quasi-Yang–Baxter from one hexagon.** If `Δᵒᵖ(a) R = R Δ(a)` for all `a` and

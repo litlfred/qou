@@ -109,7 +109,7 @@ theorem precision_ladder_N5_canonical_compat_root
       = Q_beta_categorical_alg (Q_beta_form_A q m_e) n1 b (hbarQ q) := by
   unfold Q_beta_precision_ladder_root Q_beta_categorical_alg Nk_factor_root
     N2_factor_alg N3_factor_alg N4_factor_alg N5_factor_alg
-  simp [Finset.prod_range_succ,
+  simp [Finset.prod_range_succ, QBetaPrecisionLadderCoefficients.c_k_at_q,
         qBetaPrecisionLadderCoeffsCanonical, jonesHopfClassicalLimit, ← hb]
   ring
 
