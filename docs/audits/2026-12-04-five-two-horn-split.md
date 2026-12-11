@@ -59,3 +59,13 @@ File `QOU/Transcendental/MassTheory/FiveTwoInnerMirror.lean` (sorry-free).
 - `horn_law_mirror_const_loss`: |F(ζ^{n+2})| ≤ |Π_{n+2}|·e^{5π/6}(|U₁| + 1.5|U₁−U₀| + 2.5n/N²) for 3(n+1) ≤ N, from F(ζ) alone.
 - Coverage now: i ≤ N/3 and i ≥ 2N/3 with constant loss e^{5π/6}; N/3 ≤ i ≤ N/2 with e^{√(πN)}. The band N/2 ≤ i ≤ 2N/3 needs the neutral mirror (same Gronwall, κ = 1); it contributes at rate ≤ 0.2916, below 0.4588.
 - Open: the boundary lemma |F(1)|, |F(ζ)| ≤ e^{o(N)}.
+
+## Follow-up 5: the two boundary values are strange functions (Dec 11)
+File `QOU/BraidsAndKnots/StrangeFineRootOfUnity.lean` (sorry-free, ring-first: `CommRing R`, ζt = 1, ζ^N = 1, no division).
+Write a_n = (ζ;ζ)_n and b_n = (ζ⁻¹;ζ⁻¹)_n. Reflection gives 1/a_j = conj(a_{N−1−j})/N, so
+F(ζ) = N⁻²·conj(Σ ζ^{n+1}a_n²) and F(1) = N⁻²·conj(Σ a_n²).
+- `bopr_root_of_unity`: Σ_{n<N} ζ^{n+1}a_n² = Σ_{n<N} b_n. This is Bryson–Ono–Pitman–Rhoades, PNAS 109 (2012), Thm 1.1 (U(−1;ζ) = F(ζ⁻¹)), proved by their polynomial method. Hence F(ζ) = F_KZ(ζ)/N², where F_KZ = Σ(q;q)_n is Kontsevich's strange function. Its growth |F_KZ(e^{2πi/N})| ~ N^{3/2} is Zagier's theorem (Topology 40 (2001); constant 1 by Hikami math/0303250 eq. (75), m = 1). So |F(ζ)| = O(N^{−1/2}), which matches the measured |F(ζ)|·√N → 1. This holds modulo that cited result.
+- `fine_root_of_unity` (new): Σ_{n<N} a_n² = Σ_{n<N} Ψ_n b_n, with Ψ_n = Σ_{c≤n}(−1)^c ζ^{c(c+1)/2} (partial false theta). It is a root-of-unity form of Fine's identity Σ q^{n²+n}/(q)_n² = (q)_∞⁻¹Σ(−1)^n q^{n(n+1)/2}; the formal identity was checked to O(q⁴⁰). Proof: the same polynomial method with weights Ψ_n, plus the Newton interpolation of 1/x at the nodes ζ^{−j} (`newton_inv`).
+- Exact check (`boundary_strange.py`, integer arithmetic in Z[x]/Φ_N): both identities hold for N = 2..40. Measured (floating-point, outside the probe) Σa_n² ≈ i·N²·e^{−iπN/6} and Σa_n² = F_KZ(ζ)²/N + O(N^{3/2}).
+- Literature: Hikami math/0303250 and math-ph/0305039 treat Σ(q)_n and torus links. The T(2,4) Kashaev invariant is N·Σ_{c<N}(−1)^cζ^{c(c+1)/2} = N·Ψ_{N−1}, the same false theta. Neither paper treats Σ(q)_n². Chen–Zhu arXiv 2307.13670 treat twist-knot colored Jones asymptotics by saddle point.
+- Open: a growth bound for Σ_n Ψ_n b_n (polynomial is expected, ≈ N²). It is a linear strange-type sum, a false-theta-weighted Kontsevich–Zagier sum, so the natural route is a strange identity / Eichler integral as in Zagier and Hikami. Elementary summation by parts fails: the step ratio r = (1−ζ^k)² has |1−r| ≥ 1, but a complex saddle at ζ^k = 2 limits the gain to e^{−0.11N} against term growth e^{0.32N}.
