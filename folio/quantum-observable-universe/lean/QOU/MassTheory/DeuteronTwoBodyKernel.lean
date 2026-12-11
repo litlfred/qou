@@ -49,16 +49,11 @@ cut `IsLogCut L` (zero `Real.log` or analytic imports).
   `z_D(q) − h(q)/2 = (q⁴+1)/(2q(q²+1))` over every ordered field `K`.
 * `bondL_strictMono` — `t ↦ L(q,t)` is **strictly increasing** on the
   admissible weight range for every `IsLogCut L` over `[Field K] [LinearOrder K] [IsStrictOrderedRing K]`.
-* `overshoot_core` / `deuteron_overbinds` — for `q` in the proton-pin interval,
-  `mₑ` in the CODATA interval, `0.6931471803 < L 2`, and **any** near-balanced
-  weight `t ∈ [0.499, ½]`, `E₀·L(q,t) > 1.25 · B_AME(²H)`.
-* `required_weight_far_from_balanced` — conversely, **any** `t` reproducing a
-  deuteron binding `≤ 2.4` satisfies `t ≤ 0.4`.
-* `derived_weight_near_balanced` — the derived rational weight satisfies
-  `t = ½ − δ/4 ∈ [0.4996, ½]` over every ordered field `K`.
-* `no_flavour_split_rescue` — combining the last two: the departure from
-  balance that the deuteron demands exceeds `250 ×` the derived flavour split
-  `δ/4`.
+* The overshoot `E₀·L(q₀,t) > 1.25 · B_AME(²H)` and its converse (`t ≤ 0.4`) are evaluations
+  at `q₀` and at measured `mₑ`, `B_AME(²H)`; they are retired from Lean (owner card 2026-12-11)
+  and stated in prose and in the overshoot probe (§5).
+* The bounds on the derived weight `t = ½ − δ/4` on the proton-pin interval are an evaluation
+  at the input `q₀`, retired from Lean (owner card 2026-12-11, "Extend the Dec 7 rule to all").
 
 ## Scope of the negative — scope (a), NOT scope (b)
 
@@ -114,19 +109,27 @@ def E0 (me q : K) : K := me / (q * (q - 1))
 
 end RationalKernel
 
-section OrderedFieldKernel
+section RingKernel
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K]
 
-/-- **The bar-symmetric p–n interface factor has a closed rational form.**
-`f = z_D(q) − h(q)/2 = (q⁴+1) / (2q(q²+1))` over every ordered field `K`. -/
-theorem interfaceFactor_half {q : K} (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    interfaceFactor q (1 / 2) = (q ^ 4 + 1) / (2 * q * (q ^ 2 + 1)) := by
-  unfold interfaceFactor zD hq QStep.stepTwo
-  field_simp
-  ring
+/-- Convention-D Markov parameter over a commutative ring: `z_D(q) = q³ · (q² + 1)⁻¹`, the
+inverse taken as `Ring.inverse`.  Over a field it is `zD` (`zDR_eq_zD`). -/
+noncomputable def zDR (q : K) : K := q ^ 3 * Ring.inverse (q ^ 2 + 1)
 
-/-- Algebraic logarithm-cut specification on the positive cone of an ordered field `K`
+/-- Hecke skein parameter `h(q) = q − q⁻¹` over a commutative ring (`Ring.inverse q`). -/
+noncomputable def hqR (q : K) : K := QStep.stepTwo q (Ring.inverse q)
+
+/-- Interface factor `f(q,t) = z_D(q) − h(q)·t` over a commutative ring. -/
+noncomputable def interfaceFactorR (q t : K) : K := zDR q - hqR q * t
+
+end RingKernel
+
+section OrderedRingKernel
+
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- Algebraic logarithm-cut specification on the positive cone of an ordered commutative ring `K`
 (`qou-dk7p`: multiplicative on `(0, ∞)`, strictly increasing on `(0, ∞)`, and bounded above by
 its tangent line `L x ≤ x - 1`). -/
 structure IsLogCut (L : K → K) : Prop where
@@ -139,12 +142,6 @@ theorem IsLogCut.map_one {L : K → K} (hL : IsLogCut L) : L 1 = 0 := by
   rw [mul_one] at h
   linarith
 
-theorem IsLogCut.map_inv {L : K → K} (hL : IsLogCut L) {x : K} (hx : 0 < x) :
-    L x⁻¹ = -L x := by
-  have h := hL.map_mul_pos hx (inv_pos.mpr hx)
-  rw [mul_inv_cancel₀ hx.ne', hL.map_one] at h
-  linarith
-
 theorem IsLogCut.neg_of_lt_one {L : K → K} (hL : IsLogCut L) {x : K}
     (hx0 : 0 < x) (hx1 : x < 1) : L x < 0 := by
   calc L x < L 1 := hL.strictMono_pos hx0 hx1
@@ -154,6 +151,59 @@ theorem IsLogCut.nonpos_of_le_one {L : K → K} (hL : IsLogCut L) {x : K}
     (hx0 : 0 < x) (hx1 : x ≤ 1) : L x ≤ 0 :=
   (hL.le_sub_one hx0).trans (by linarith)
 
+/-- Writhe-normalised per-bond log-suppression over an ordered commutative ring,
+`L_bond(q,t) = −L(f(q,t)) − (t − ½)·L(1 − h(q))` with `½ = Ring.inverse 2`.  Over an ordered
+field it is `bondL` (`bondLR_eq_bondL`). -/
+noncomputable def bondLR (L : K → K) (q t : K) : K :=
+  -L (interfaceFactorR q t) - (t - Ring.inverse 2) * L (1 - hqR q)
+
+/-- **The bond energy is strictly increasing in the colour weight `t`**, over any ordered
+commutative ring.  No unit hypothesis: the weight enters linearly. -/
+theorem bondLR_strictMono {L : K → K} (hL : IsLogCut L) {q : K}
+    (hh0 : 0 < hqR q) (hh1 : hqR q < 1)
+    {t₁ t₂ : K} (hlt : t₁ < t₂) (hpos : 0 < interfaceFactorR q t₂) :
+    bondLR L q t₁ < bondLR L q t₂ := by
+  have hlt' : interfaceFactorR q t₂ < interfaceFactorR q t₁ := by
+    unfold interfaceFactorR
+    nlinarith [mul_lt_mul_of_pos_left hlt hh0]
+  have hlog : L (interfaceFactorR q t₂) < L (interfaceFactorR q t₁) :=
+    hL.strictMono_pos hpos hlt'
+  have hlw : L (1 - hqR q) < 0 := hL.neg_of_lt_one (by linarith) (by linarith)
+  have hw : (t₂ - Ring.inverse 2) * L (1 - hqR q) < (t₁ - Ring.inverse 2) * L (1 - hqR q) :=
+    mul_lt_mul_of_neg_right (by linarith) hlw
+  unfold bondLR
+  linarith
+
+end OrderedRingKernel
+
+section OrderedFieldKernel
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- Over a field the ring Markov parameter is `zD`. -/
+theorem zDR_eq_zD (q : K) : zDR q = zD q := by
+  rw [zDR, zD, Ring.inverse_eq_inv', div_eq_mul_inv]
+
+theorem hqR_eq_hq (q : K) : hqR q = hq q := by
+  rw [hqR, hq, Ring.inverse_eq_inv']
+
+theorem interfaceFactorR_eq (q t : K) : interfaceFactorR q t = interfaceFactor q t := by
+  rw [interfaceFactorR, interfaceFactor, zDR_eq_zD, hqR_eq_hq]
+
+/-- **The bar-symmetric p–n interface factor has a closed rational form.**
+`f = z_D(q) − h(q)/2 = (q⁴+1) / (2q(q²+1))` over every ordered field `K`. -/
+theorem interfaceFactor_half {q : K} (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
+    interfaceFactor q (1 / 2) = (q ^ 4 + 1) / (2 * q * (q ^ 2 + 1)) := by
+  unfold interfaceFactor zD hq QStep.stepTwo
+  field_simp
+  ring
+
+theorem IsLogCut.map_inv {L : K → K} (hL : IsLogCut L) {x : K} (hx : 0 < x) :
+    L x⁻¹ = -L x := by
+  have h := hL.map_mul_pos hx (inv_pos.mpr hx)
+  rw [mul_inv_cancel₀ hx.ne', hL.map_one] at h
+  linarith
+
 /-- Writhe-normalised per-bond log-suppression
 `L_bond(q,t) = −L(f(q,t)) − (t − ½)·L(1 − h(q))`. -/
 def bondL (L : K → K) (q t : K) : K :=
@@ -161,6 +211,10 @@ def bondL (L : K → K) (q t : K) : K :=
 
 /-- The two-body deuteron binding `B_sym(²H) = E₀ · bondL L q t`. -/
 def BSymDeuteron (L : K → K) (me q t : K) : K := E0 me q * bondL L q t
+
+/-- **Over an ordered field the ring bond energy is `bondL`.** -/
+theorem bondLR_eq_bondL (L : K → K) (q t : K) : bondLR L q t = bondL L q t := by
+  rw [bondLR, bondL, interfaceFactorR_eq, hqR_eq_hq, Ring.inverse_eq_inv', one_div]
 
 /-! ## §2. Two elementary logarithm-cut bounds -/
 
@@ -206,236 +260,17 @@ theorem bondL_strictMono {L : K → K} (hL : IsLogCut L) {q : K}
   unfold bondL
   linarith
 
-/-! ## §5. The overshoot over any ordered field `K` -/
+/-! ## §5. The overshoot (evaluation, not Lean)
 
-/-- **Numerical core of the deuteron overshoot** over any ordered field `K`. -/
-theorem overshoot_core {L : K → K} (hL : IsLogCut L)
-    (hlog2 : (0.6931471803 : K) < L 2) {z hh E t B : K}
-    (hzlo : (0.6126879 : K) ≤ z) (hzhi : z ≤ 0.6126881)
-    (hhlo : (0.2090601 : K) ≤ hh) (hhhi : hh ≤ 0.2090604)
-    (hE : (4.185980 : K) ≤ E)
-    (htlo : (0.499 : K) ≤ t) (hthi : t ≤ 1 / 2)
-    (hB : B ≤ 2.2245666) :
-    1.25 * B < E * (-L (z - hh * t) - (t - 1 / 2) * L (1 - hh)) := by
-  have hht : (0.2090601 : K) * 0.499 ≤ hh * t :=
-    mul_le_mul hhlo htlo (by norm_num) (le_trans (by norm_num : (0 : K) ≤ 0.2090601) hhlo)
-  have hht' : hh * t ≤ 0.2090604 * (1 / 2) :=
-    mul_le_mul hhhi hthi (le_trans (by norm_num : (0 : K) ≤ 0.499) htlo)
-      (le_trans (by norm_num : (0 : K) ≤ 0.2090601) hhlo |>.trans hhhi |>.trans le_rfl)
-  have hfhi : z - hh * t ≤ 0.5083672 := by
-    have hc : (0.6126881 : K) - 0.2090601 * 0.499 ≤ 0.5083672 := by norm_num
-    linarith only [hzhi, hht, hc]
-  have hflo : (0.5081577 : K) ≤ z - hh * t := by
-    have hc : (0.5081577 : K) ≤ 0.6126879 - 0.2090604 * (1 / 2) := by norm_num
-    linarith only [hzlo, hht', hc]
-  have hfpos : 0 < z - hh * t := lt_of_lt_of_le (by norm_num) hflo
-  have h1 : L 2 + 1 - 2 * (z - hh * t) ≤ -L (z - hh * t) :=
-    neg_log_lower hL hfpos
-  have hneg : (0.6764127 : K) ≤ -L (z - hh * t) := by
-    have h2f : 2 * (z - hh * t) ≤ 2 * 0.5083672 :=
-      mul_le_mul_of_nonneg_left hfhi (by norm_num)
-    calc (0.6764127 : K)
-        ≤ 0.6931471803 + 1 - 2 * 0.5083672 := by norm_num
-      _ ≤ L 2 + 1 - 2 * (z - hh * t) := sub_le_sub (add_le_add_right hlog2.le 1) h2f
-      _ ≤ -L (z - hh * t) := h1
-  have hone : (0 : K) < 1 - hh := by
-    have hc : (0 : K) < 1 - 0.2090604 := by norm_num
-    linarith only [hhhi, hc]
-  have hinv : (1 - hh)⁻¹ ≤ 1.2643192 := by
-    rw [inv_le_comm₀ hone (by norm_num)]
-    have hc : (1.2643192 : K)⁻¹ ≤ 1 - 0.2090604 := by norm_num
-    linarith only [hhhi, hc]
-  have hlw : (-0.2643192 : K) ≤ L (1 - hh) := by
-    have hlog := log_ge_one_sub_inv hL hone
-    have hc : (-0.2643192 : K) ≤ 1 - 1.2643192 := by norm_num
-    linarith only [hlog, hinv, hc]
-  have hlwn : L (1 - hh) ≤ 0 :=
-    hL.nonpos_of_le_one hone (by
-      have hc : (1 : K) - 0.2090601 ≤ 1 := by norm_num
-      linarith only [hhlo, hc])
-  have hwrithe : (-0.0002644 : K) ≤ -(t - 1 / 2) * L (1 - hh) := by
-    have hsub_hi : 1 / 2 - t ≤ 0.001 := by
-      have hc : (1 : K) / 2 - 0.499 = 0.001 := by norm_num
-      linarith only [htlo, hc]
-    have hmul : (1 / 2 - t) * (-L (1 - hh)) ≤ 0.001 * 0.2643192 :=
-      mul_le_mul hsub_hi (by linarith only [hlw]) (by linarith only [hlwn]) (by norm_num)
-    have hc2 : (0.001 : K) * 0.2643192 ≤ 0.0002644 := by norm_num
-    have hrew : (1 / 2 - t) * (-L (1 - hh)) = (t - 1 / 2) * L (1 - hh) := by ring
-    linarith only [hmul, hc2, hrew]
-  have hbond : (0.6761480 : K) ≤
-      -L (z - hh * t) - (t - 1 / 2) * L (1 - hh) := by
-    have hc : (0.6761480 : K) ≤ 0.6764127 - 0.0002644 := by norm_num
-    linarith only [hneg, hwrithe, hc]
-  have hprod : (4.185980 : K) * 0.6761480 ≤
-      E * (-L (z - hh * t) - (t - 1 / 2) * L (1 - hh)) :=
-    mul_le_mul hE hbond (by norm_num) (le_trans (by norm_num : (0 : K) ≤ 4.185980) hE)
-  have hB_hi : 1.25 * B < (4.185980 : K) * 0.6761480 := by
-    have hc : (1.25 : K) * 2.2245666 < 4.185980 * 0.6761480 := by norm_num
-    have hBm : (1.25 : K) * B ≤ 1.25 * 2.2245666 :=
-      mul_le_mul_of_nonneg_left hB (by norm_num)
-    exact lt_of_le_of_lt hBm hc
-  exact lt_of_lt_of_le hB_hi hprod
-
-/-- **The two-body Markov-trace kernel over-binds the deuteron by more than 25 %.** -/
-theorem deuteron_overbinds {L : K → K} (hL : IsLogCut L)
-    (hlog2 : (0.6931471803 : K) < L 2) {me q t B : K}
-    (hzlo : (0.6126879 : K) ≤ zD q) (hzhi : zD q ≤ 0.6126881)
-    (hhlo : (0.2090601 : K) ≤ hq q) (hhhi : hq q ≤ 0.2090604)
-    (hE : (4.185980 : K) ≤ E0 me q)
-    (htlo : (0.499 : K) ≤ t) (hthi : t ≤ 1 / 2)
-    (hB : B ≤ 2.2245666) :
-    1.25 * B < BSymDeuteron L me q t := by
-  unfold BSymDeuteron bondL interfaceFactor
-  exact overshoot_core hL hlog2 hzlo hzhi hhlo hhhi hE htlo hthi hB
-
-/-! ## §6. The weight the deuteron would demand -/
-
-/-- **Any colour weight reproducing a deuteron binding of at most `2.4 MeV`
-lies at or below `0.4`.** -/
-theorem required_weight_far_from_balanced {L : K → K} (hL : IsLogCut L)
-    (hlog2 : (0.6931471803 : K) < L 2) {me q t : K}
-    (hzlo : (0.6126879 : K) ≤ zD q) (hzhi : zD q ≤ 0.6126881)
-    (hhlo : (0.2090601 : K) ≤ hq q) (hhhi : hq q ≤ 0.2090604)
-    (hE : (4.185980 : K) ≤ E0 me q)
-    (hthi : t ≤ 1 / 2)
-    (hbind : BSymDeuteron L me q t ≤ 2.4) :
-    t ≤ 0.4 := by
-  by_contra hcon
-  push_neg at hcon
-  set hh := hq q with hhdef
-  set z := zD q with hzdef
-  set E := E0 me q with hEdef
-  have hht : (0.2090601 : K) * 0.4 ≤ hh * t :=
-    mul_le_mul hhlo (le_of_lt hcon) (by norm_num) (le_trans (by norm_num : (0 : K) ≤ 0.2090601) hhlo)
-  have hht' : hh * t ≤ 0.2090604 * (1 / 2) :=
-    mul_le_mul hhhi hthi (le_trans (by norm_num : (0 : K) ≤ 0.4) (le_of_lt hcon))
-      (le_trans (by norm_num : (0 : K) ≤ 0.2090601) hhlo |>.trans hhhi |>.trans le_rfl)
-  have hfhi : z - hh * t ≤ 0.5290641 := by
-    have hc : (0.6126881 : K) - 0.2090601 * 0.4 ≤ 0.5290641 := by norm_num
-    linarith only [hzhi, hht, hc]
-  have hflo : (0.5081577 : K) ≤ z - hh * t := by
-    have hc : (0.5081577 : K) ≤ 0.6126879 - 0.2090604 * (1 / 2) := by norm_num
-    linarith only [hzlo, hht', hc]
-  have hfpos : (0 : K) < z - hh * t := lt_of_lt_of_le (by norm_num) hflo
-  have h1 : L 2 + 1 - 2 * (z - hh * t) ≤ -L (z - hh * t) :=
-    neg_log_lower hL hfpos
-  have hneg : (0.6350189 : K) ≤ -L (z - hh * t) := by
-    have h2f : 2 * (z - hh * t) ≤ 2 * 0.5290641 :=
-      mul_le_mul_of_nonneg_left hfhi (by norm_num)
-    calc (0.6350189 : K)
-        ≤ 0.6931471803 + 1 - 2 * 0.5290641 := by norm_num
-      _ ≤ L 2 + 1 - 2 * (z - hh * t) := sub_le_sub (add_le_add_right hlog2.le 1) h2f
-      _ ≤ -L (z - hh * t) := h1
-  have hone : (0 : K) < 1 - hh := by
-    have hc : (0 : K) < 1 - 0.2090604 := by norm_num
-    linarith only [hhhi, hc]
-  have hinv : (1 - hh)⁻¹ ≤ 1.2643192 := by
-    rw [inv_le_comm₀ hone (by norm_num)]
-    have hc : (1.2643192 : K)⁻¹ ≤ 1 - 0.2090604 := by norm_num
-    linarith only [hhhi, hc]
-  have hlw : (-0.2643192 : K) ≤ L (1 - hh) := by
-    have hlog := log_ge_one_sub_inv hL hone
-    have hc : (-0.2643192 : K) ≤ 1 - 1.2643192 := by norm_num
-    linarith only [hlog, hinv, hc]
-  have hlwn : L (1 - hh) ≤ 0 :=
-    hL.nonpos_of_le_one hone (by
-      have hc : (1 : K) - 0.2090601 ≤ 1 := by norm_num
-      linarith only [hhlo, hc])
-  have hwrithe : (-0.0264320 : K) ≤ -(t - 1 / 2) * L (1 - hh) := by
-    have hsub_hi : 1 / 2 - t ≤ 0.1 := by
-      have hc : (1 : K) / 2 - 0.4 = 0.1 := by norm_num
-      linarith only [hcon, hc]
-    have hmul : (1 / 2 - t) * (-L (1 - hh)) ≤ 0.1 * 0.2643192 :=
-      mul_le_mul hsub_hi (by linarith only [hlw]) (by linarith only [hlwn]) (by norm_num)
-    have hc2 : (0.1 : K) * 0.2643192 ≤ 0.0264320 := by norm_num
-    have hrew : (1 / 2 - t) * (-L (1 - hh)) = (t - 1 / 2) * L (1 - hh) := by ring
-    linarith only [hmul, hc2, hrew]
-  have hbond : (0.6085860 : K) ≤
-      -L (z - hh * t) - (t - 1 / 2) * L (1 - hh) := by
-    have hc : (0.6085860 : K) ≤ 0.6350189 - 0.0264320 := by norm_num
-    linarith only [hneg, hwrithe, hc]
-  have hprod : (4.185980 : K) * 0.6085860 ≤
-      E * (-L (z - hh * t) - (t - 1 / 2) * L (1 - hh)) :=
-    mul_le_mul hE hbond (by norm_num) (le_trans (by norm_num : (0 : K) ≤ 4.185980) hE)
-  unfold BSymDeuteron bondL interfaceFactor at hbind
-  rw [← hhdef, ← hzdef, ← hEdef] at hbind
-  have hc_end : (2.4 : K) < 4.185980 * 0.6085860 := by norm_num
-  linarith only [hbind, hprod, hc_end]
+The numerical overshoot `E₀·L(q₀,t) > 1.25 · B_AME(²H)` for `t ∈ [0.499, ½]`, and its converse
+(any `t` reproducing `≤ 2.4 MeV` has `t ≤ 0.4`), used windows on `z_D(q₀)`, `h(q₀)`, the CODATA
+`mₑ` and the measured `B_AME(²H)`. They are evaluations at the input `q₀` and at measured values,
+so they are retired from Lean (owner card 2026-12-11, "Extend the Dec 7 rule to all"; archived in
+fsh-guts, `retired-lean/deuteron-kernel-original-2026-12-11/`). The numbers live in
+`computations/deuteron_two_body_kernel_overshoot_probe.py` and in
+`docs/audits/2026-08-26-deuteron-two-body-kernel-parameter-free-failure.md`. -/
 
 /-! ## §7. Purely rational derived colour weight bounds over any ordered field `K` -/
-
-/-- The derived weight `t = ½ − δ(q)/4` is near-balanced over every ordered field `K`:
-on the proton-pin interval `0 ≤ δ(q) ≤ 0.001377`. -/
-theorem flavorDelta_small {q : K}
-    (hq1 : (1.1099785 : K) ≤ q) (hq2 : q ≤ 1.1099786) :
-    0 ≤ flavorDelta q ∧ flavorDelta q ≤ 0.001377 := by
-  have hq0 : (0 : K) < q := lt_of_lt_of_le (by norm_num) hq1
-  have hq4pos : (0 : K) < q ^ 4 := pow_pos hq0 4
-  have hq4hi : q ^ 4 ≤ 1.5180 := by
-    calc q ^ 4 ≤ (1.1099786 : K) ^ 4 := pow_le_pow_left₀ hq0.le hq2 4
-      _ ≤ 1.5180 := by norm_num
-  have hinvlo : (0.6587 : K) ≤ (q ^ 4)⁻¹ := by
-    rw [le_inv_comm₀ (by norm_num) hq4pos]
-    exact le_trans hq4hi (by norm_num)
-  have hq4lo : (1 : K) ≤ q ^ 4 := one_le_pow₀ (le_trans (by norm_num) hq1)
-  have hinvhi : (q ^ 4)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hq4lo
-  have hsub_nn : (0 : K) ≤ 1 - (q ^ 4)⁻¹ := sub_nonneg.mpr hinvhi
-  have hsub_hi : 1 - (q ^ 4)⁻¹ ≤ 1 - 0.6587 := sub_le_sub_left hinvlo 1
-  have hsq : (q - 1) ^ 2 ≤ 0.01209530 := by
-    have hq_sub_nn : (0 : K) ≤ q - 1 := by
-      have hc : (0 : K) ≤ 1.1099785 - 1 := by norm_num
-      linarith only [hq1, hc]
-    have hq_sub_hi : q - 1 ≤ 0.1099786 := by
-      have hc : (1.1099786 : K) - 1 = 0.1099786 := by norm_num
-      linarith only [hq2, hc]
-    calc (q - 1) ^ 2 ≤ (0.1099786 : K) ^ 2 := pow_le_pow_left₀ hq_sub_nn hq_sub_hi 2
-      _ ≤ 0.01209530 := by norm_num
-  have hsq0 : (0 : K) ≤ (q - 1) ^ 2 := sq_nonneg _
-  constructor
-  · unfold flavorDelta
-    positivity
-  · unfold flavorDelta
-    have hprod_sq : (q - 1) ^ 2 * (1 - (q ^ 4)⁻¹) ≤ 0.01209530 * (1 - 0.6587) :=
-      mul_le_mul hsq hsub_hi hsub_nn (by norm_num)
-    calc (q - 1) ^ 2 * (1 - (q ^ 4)⁻¹) / 3
-        ≤ 0.01209530 * (1 - 0.6587) / 3 := div_le_div_of_nonneg_right hprod_sq (by norm_num)
-      _ ≤ 0.001377 := by norm_num
-
-/-- **The derived colour weight is bar-balanced to one part in a thousand** over every
-ordered field `K`: `t = ½ − δ(q)/4 ∈ [0.4996, ½]` on `[1.1099785, 1.1099786]`. -/
-theorem derived_weight_near_balanced {q : K}
-    (hq1 : (1.1099785 : K) ≤ q) (hq2 : q ≤ 1.1099786) :
-    (0.4996 : K) ≤ tDerived q ∧ tDerived q ≤ 1 / 2 := by
-  obtain ⟨hd0, hdhi⟩ := flavorDelta_small hq1 hq2
-  constructor
-  · unfold tDerived
-    have h4 : flavorDelta q / 4 ≤ 0.001377 / 4 := div_le_div_of_nonneg_right hdhi (by norm_num)
-    calc (0.4996 : K) ≤ 1 / 2 - 0.001377 / 4 := by norm_num
-      _ ≤ 1 / 2 - flavorDelta q / 4 := sub_le_sub_left h4 (1 / 2)
-  · unfold tDerived
-    have h4 : (0 : K) ≤ flavorDelta q / 4 := div_nonneg hd0 (by norm_num)
-    linarith only [h4]
-
-/-- **The flavour split cannot rescue the deuteron.** -/
-theorem no_flavour_split_rescue {L : K → K} (hL : IsLogCut L)
-    (hlog2 : (0.6931471803 : K) < L 2) {me q t : K}
-    (hq1 : (1.1099785 : K) ≤ q) (hq2 : q ≤ 1.1099786)
-    (hzlo : (0.6126879 : K) ≤ zD q) (hzhi : zD q ≤ 0.6126881)
-    (hhlo : (0.2090601 : K) ≤ hq q) (hhhi : hq q ≤ 0.2090604)
-    (hE : (4.185980 : K) ≤ E0 me q)
-    (hthi : t ≤ 1 / 2)
-    (hbind : BSymDeuteron L me q t ≤ 2.4) :
-    250 * (flavorDelta q / 4) < tDerived q - t := by
-  have hle : t ≤ 0.4 :=
-    required_weight_far_from_balanced hL hlog2 hzlo hzhi hhlo hhhi hE hthi hbind
-  have hd := (derived_weight_near_balanced hq1 hq2).1
-  have hdhi := (flavorDelta_small hq1 hq2).2
-  have h250 : 250 * (flavorDelta q / 4) ≤ 250 * (0.001377 / 4) := by
-    have h4 : flavorDelta q / 4 ≤ 0.001377 / 4 := div_le_div_of_nonneg_right hdhi (by norm_num)
-    exact mul_le_mul_of_nonneg_left h4 (by norm_num)
-  have hc : (250 : K) * (0.001377 / 4) < 0.4996 - 0.4 := by norm_num
-  have hgap : (0.4996 : K) - 0.4 ≤ tDerived q - t := sub_le_sub hd hle
-  exact lt_of_le_of_lt h250 (lt_of_lt_of_le hc hgap)
 
 end OrderedFieldKernel
 

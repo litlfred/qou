@@ -1,0 +1,91 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1141",
+  "status": "closed",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N36: Moved to a cited premise (the exclusion principle, listed under cited premises below)",
+  "decides": "Can named choice N36 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N36: Moved to a cited premise (the exclusion principle, listed under cited premises below). Both colour-singlet $W$–$W$ pairs (by N34) and cup–cap bonded $V$–$V$ nucleon pairs lie in the $-q^{-1}$ channel without it, and mixed $W$–$V$ pairs have dimension $3 \\cdot 2 = 6$ in either channel; what the cited premise supplies is that the full two-strand pair content of a generation is $\\Lambda^2\\mathbf 5$ rather than $\\mathrm{Sym}^2\\mathbf 5$.",
+  "topics": [
+    "named-choices",
+    "retired"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L46",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L46"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 42"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 41,
+    "groupCell": "",
+    "group": "Retired",
+    "idCell": ":defterm[N36]{#named-choice-n36}",
+    "statementCell": "Moved to a cited premise (the exclusion principle, listed under cited premises below). Both colour-singlet $W$–$W$ pairs (by :refterm[N34]{#named-choice-n34}) and cup–cap bonded $V$–$V$ nucleon pairs lie in the $-q^{-1}$ channel without it, and mixed $W$–$V$ pairs have dimension $3 \\cdot 2 = 6$ in either channel; what the cited premise supplies is that the full two-strand pair content of a generation is $\\Lambda^2\\mathbf 5$ rather than $\\mathrm{Sym}^2\\mathbf 5$.",
+    "restsOnCell": ":refterm[N34]{#named-choice-n34}",
+    "ids": [
+      "N36"
+    ],
+    "counted": false,
+    "epic": "qou-nt00"
+  },
+  "outcome": "cited-premise",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
+  "context": "Rests on or refers to N34.",
+  "summary": "N36: Moved to a cited premise (the exclusion principle, listed under cited premises below)",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L46",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

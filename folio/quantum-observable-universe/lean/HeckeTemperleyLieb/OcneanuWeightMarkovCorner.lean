@@ -80,13 +80,13 @@ variable {m k : ℕ}
 
 theorem seminormalParam_neg_nat (q : K) (d : ℕ) :
     seminormalParam q (-(d : ℤ)) = (q - q⁻¹) / (1 - q ^ (2 * d)) := by
-  unfold seminormalParam
+  rw [seminormalParam_eq_div]
   congr 2
   rw [show (-2 : ℤ) * (-(d : ℤ)) = ((2 * d : ℕ) : ℤ) by push_cast; ring, zpow_natCast]
 
 theorem seminormalParam_pos_nat (q : K) (d : ℕ) :
     seminormalParam q ((d : ℤ)) = (q - q⁻¹) / (1 - (q ^ (2 * d))⁻¹) := by
-  unfold seminormalParam
+  rw [seminormalParam_eq_div]
   congr 2
   rw [show (-2 : ℤ) * (d : ℤ) = -((2 * d : ℕ) : ℤ) by push_cast; ring, zpow_neg, zpow_natCast]
 

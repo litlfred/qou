@@ -13,6 +13,14 @@ cos-resummation of `prop:q-beta-cos-resummation` is convention-C-specific: its
 stated justification is that bar sends `α ↦ -α`, which holds under C and fails
 under D.
 
+**Readout note (owner ruling 2026-12-11).** `tracedVolume = z·h + 1` below is the
+first-column readout `z·M₁₁ + M₂₁` of `T_pp`, which counts one crossing too many. The
+second-row readout `z·M₂₁ + M₂₂` of `prop:skein-polynomial-transfer-matrix` gives
+`V̂(pp) = z`, `V̂(nn) = z − h`, so `V_pp/V_nn = q⁴` and `conj:q-beta-spectral-bridge` is
+refuted as stated (`QOU.Interactions.CorrectedReadout.bridge_refuted`). The theorems in
+this file remain true algebra about `z·h + 1` and `(z-1)h/2`; they no longer describe the
+Q_β Form B.
+
 Everything is algebraic: stated over a generic `Field K` per AGENTS.md §7c, with
 no `ℝ` and no `Real.sqrt`. Convention C is carried in the square-root variable
 `u` (so `q = u^2`), which keeps it in the same generic setting.
@@ -44,18 +52,13 @@ noncomputable def zC (u : K) : K := u / (u ^ 2 + 1)
 /-- `h` in the square-root variable: `h = q - q⁻¹ = u² - (u²)⁻¹`. -/
 def hu (u : K) : K := u ^ 2 - (u ^ 2)⁻¹
 
-/-- The first-row (first-column) readout of the pp transfer matrix, `z·h + 1`
-(`z·M₁₁ + M₂₁` with `T_pp = [[h,1],[1,0]]`). This is `tr_M(σ·σ) = tr_M(hσ + 1)`,
-the traced volume of the chain `σ·X` with a bare `σ` in front of one pp
-crossing, i.e. of two pp crossings. It is NOT the traced volume of a single pp
-crossing under the second-row readout `z·M₂₁ + M₂₂` of
-`prop:skein-polynomial-transfer-matrix` (that value is `z`); the Q_β bridge
-that uses this definition still carries the old readout (fix round 2,
-2026-12-11: reported, value not changed here).
+/-- RETIRED first-column readout (see the module note). The Markov traced volume of the pp transfer matrix, `V̂ = z·h + 1`
+(`beta-decay-transfer-matrix-proof.md`: `V̂ = z·M₁₁ + M₂₁` with `T_pp = [[h,1],[1,0]]`).
 Carried with `z` FREE — a convention enters only when `z` is instantiated. -/
 def tracedVolume (z h : K) : K := z * h + 1
 
-/-- The Q_β bridge phase `α = (z-1)h/2`, again with `z` free. -/
+/-- The Q_β bridge phase `α = (z-1)h/2`, again with `z` free. It belongs to the
+refuted bridge (module note): the second-row readout has no such phase. -/
 def bridgePhase (z h : K) : K := (z - 1) * h / 2
 
 /-- Helper: `q ≠ 0` and `q² + 1 ≠ 0` give `(q⁻¹)² + 1 ≠ 0`, since
