@@ -30,6 +30,8 @@ summing to `1`). A pivot `α` commutes with `ι e` and with every `f λ`, and ac
 * `blockCentreScalar_of_endBlock`: if the block is the image of `End_k(V_μ)` on the path module
   (a multiplicative linear map from matrices onto the corner), the matrix units exist, so
   `BlockCentreScalar` holds.
+* `blockCentreScalar_of_wedderburn`: the same for every block of a `k`-algebra given with an
+  algebra isomorphism onto a product of matrix algebras (the Wedderburn split).
 * `edge_weight_exists` (under `BlockCentreScalar`): `E (ι e · f λ) = w λ • e` for a scalar `w λ`.
 * `pivot_on_block`: a pivot `a + b J`, with `J` commuting with the small algebra and acting on
   the block by `κ`, commutes with the block and acts on it by `Δ = a + b κ`.
@@ -155,6 +157,45 @@ theorem blockCentreScalar_of_endBlock {m : ℕ}
   · intro y
     obtain ⟨M, hM⟩ := hsurj y
     exact ⟨M, by rw [hM, hexp]⟩
+
+/-- **Every block of a split semisimple algebra has a scalar centre.** If `B ≅ ∏_λ End_k(k^(m λ + 1))`
+as `k`-algebras (the Wedderburn split, given as an algebra isomorphism `ψ` onto a product of matrix
+algebras), then the central idempotent `e_λ = ψ⁻¹(single λ 1)` of each block satisfies
+`BlockCentreScalar`. -/
+theorem blockCentreScalar_of_wedderburn {Λ : Type*} [DecidableEq Λ] (m : Λ → ℕ)
+    (ψ : B ≃ₐ[k] ((l : Λ) → Matrix (Fin (m l + 1)) (Fin (m l + 1)) k)) (l : Λ) :
+    BlockCentreScalar (k := k) B (ψ.symm (Pi.single l 1)) := by
+  set P : (l : Λ) → Matrix (Fin (m l + 1)) (Fin (m l + 1)) k := Pi.single l 1 with hP
+  have hPc : ∀ x : (l : Λ) → Matrix (Fin (m l + 1)) (Fin (m l + 1)) k, x * P = P * x := by
+    intro x; funext j
+    by_cases hj : j = l
+    · subst hj; simp [hP]
+    · simp [hP, Pi.single_eq_of_ne hj]
+  have hPP : P * P = P := by
+    funext j
+    by_cases hj : j = l
+    · subst hj; simp [hP]
+    · simp [hP, Pi.single_eq_of_ne hj]
+  refine blockCentreScalar_of_endBlock
+    (ψ.symm.toLinearMap ∘ₗ LinearMap.single k (fun l => Matrix (Fin (m l + 1)) (Fin (m l + 1)) k) l)
+    ?_ _ ?_ ?_ ?_ ?_
+  · intro M N
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.coe_single,
+      AlgEquiv.toLinearMap_apply, ← map_mul, Pi.single_mul]
+  · simp [hP]
+  · rw [← map_mul, hPP]
+  · intro x
+    rw [← ψ.symm_apply_apply x, ← map_mul, ← map_mul, hPc]
+  · intro y
+    refine ⟨ψ y l, ?_⟩
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.coe_single,
+      AlgEquiv.toLinearMap_apply]
+    rw [← ψ.symm_apply_apply y, ← map_mul, ← map_mul, ψ.symm_apply_apply y]
+    congr 1
+    funext j
+    by_cases hj : j = l
+    · subst hj; simp [hP]
+    · simp [hP, Pi.single_eq_of_ne hj]
 
 variable (ι : B →ₐ[k] A) (E : A →ₗ[k] B)
 
