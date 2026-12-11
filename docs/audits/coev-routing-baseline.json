@@ -115,11 +115,6 @@
     "limit-existence"
    ]
   },
-  "MassTheory/MobiusRegulator.lean": {
-   "regEnergy": [
-    "limit-existence"
-   ]
-  },
   "MathlibExt/CechChernGoodCoverLift.lean": {
    "nullHomotopicRealLift": [
     "classical-choice"
