@@ -118,8 +118,7 @@ compares against an origin/main that is ahead of HEAD.
   transcendental baseline, `coev-routing-audit.py --admit-moved` on a git
   rename), or a new file whose types come from a stack already excepted as
   field-bound, with the exception naming that stack's bean (owner card
-  2026-12-11, first case #13460 tied to hkmt; upstream-bound files that
-  merely *use* such a stack stay in the backlog). Say so in the PR body with a line `Strangler-admit: <ratchet> <n> —
+  2026-12-11, first case #13460 tied to hkmt). Say so in the PR body with a line `Strangler-admit: <ratchet> <n> —
   <reason>` so the merging agent can accept it.
 
 Never weaken a statement, add `sorry`, an `axiom`, a trivial `True` or
