@@ -26,10 +26,11 @@ export default proposition({
         "All parts are proved sorry-free in `QOU/Information/BoundaryPairing.lean`: " +
         "(a) `dq_eq_smul`, `boundaryPairing_eq_reweighted`, `boundaryPairing_classical`; " +
         "(b) `crossing_eq_flux_add_flux`; (c) `green_doubled`; " +
-        "(d) `terminal_response`, `screened_terminal_response`, `terminal_pairing`, " +
+        "(d) `terminal_response`, `terminal_pairing` (identities among corner blocks in any ring), " +
         "`energy_eq_terminal_flux`; (e) `energy_eq_madelung`; (f) `covCobound_one`, " +
         "`wilson_eq_curvature_product`, `trace_wilson`; order: `boundaryPairing_nonneg`, `boundaryPairing_le_classical`; " +
-        "Gaussian boundary action: `action_eq_interior_add_dtn`. " +
+        "Gaussian boundary action: `action_eq_interior_add_dtn` (ring with involution). " +
+        "Ring-first (2026-12-11): charges in an R-algebra with a bilinear `Pairing`, no Module or Matrix. " +
         "Axioms: propext, Classical.choice, Quot.sound.",
     },
   ],

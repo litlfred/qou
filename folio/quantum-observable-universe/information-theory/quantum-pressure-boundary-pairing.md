@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring containing $q^{-1}$, let $V$ be a finite set with symmetric conductances $\kappa \colon V \times V \to R$, and call some edges *vertical*: they run along the Reeb direction $\xi$, the others are *horizontal*. Let the charges take values in an $R$-module $H$ with an $R$-bilinear pairing $\langle\,\cdot\,,\,\cdot\,\rangle_A$; for $H = A$ this is the [Frobenius pairing](#def:frobenius-pairing) $\langle a, b\rangle_A = \int_A ab$. For $K \colon V \to H$ write $(dK)(x,y) = K_y - K_x$, let $\pi_V$ keep the vertical edges, and put
+Let $R$ be a commutative ring containing $q^{-1}$, let $V$ be a finite set with symmetric conductances $\kappa \colon V \times V \to R$, and call some edges *vertical*: they run along the Reeb direction $\xi$, the others are *horizontal*. Let the charges take values in an $R$-algebra $A$ with an $R$-bilinear pairing $\langle\,\cdot\,,\,\cdot\,\rangle_A$, for instance the [Frobenius pairing](#def:frobenius-pairing) $\langle a, b\rangle_A = \int_A ab$. For $K \colon V \to A$ write $(dK)(x,y) = K_y - K_x$, let $\pi_V$ keep the vertical edges, and put
 $$
   d_q K = q^{-1}\, dK + (1 - q^{-1})\, \pi_V\, dK ,
 $$
@@ -16,16 +16,16 @@ and the *flux* out of $U$ is $\Phi_U(K) = \sum_{x \in U} \sum_{y \notin U} \kapp
 
 *(c)* (Green, doubled) $\;2\sum_{x\in U} \langle K_x, (LK)_x\rangle_A = 2m^2 \sum_{x \in U}\langle K_x, K_x\rangle_A + E_U(K) + 2\,\Phi_U(K)$.
 
-*(d)* Split $V$ into terminals $S$ and interior $I$, and let $M$ be a left inverse of the interior block $L_{II}$. If $LK = J$ on $I$, then on $S$
+*(d)* Split $V$ into terminals $S$ and interior $I$, so that $L$ has corner blocks $L_{SS}, L_{SI}, L_{IS}, L_{II}$, and let $M$ be a left inverse of the interior block $L_{II}$. If $LK = J$ on $I$, then on $S$
 $$
   (LK)_S = \Lambda\, K_S + L_{SI}\, M\, J_I, \qquad \Lambda = L_{SS} - L_{SI}\, M\, L_{IS},
 $$
-where $\Lambda$ is the [Kron reduction](#prop:kron-reduction) of $L$ onto $S$, its Dirichlet-to-Neumann map. When $J_I = 0$, the doubled energy of $K$ is twice the Dirichlet-to-Neumann form of its boundary values:
+where $\Lambda$ is the [Kron reduction](#prop:kron-reduction) of $L$ onto $S$, its Dirichlet-to-Neumann map. This is an identity among the corner blocks and columns as elements of one ring (the operator ring of $V$ cut by the two complementary idempotents), so it holds in any ring. When $J_I = 0$, the doubled energy of $K$ is twice the Dirichlet-to-Neumann form of its boundary values:
 $$
   2m^2\sum_{x}\langle K_x, K_x\rangle_A + E_V(K) \;=\; 2\,\sum_{s\in S} \langle K_s, (\Lambda K_S)_s\rangle_A .
 $$
 
-*(e)* Take scalar charges ($H = R$, $\langle a, b\rangle = ab$), no shunt, and let $K$ be harmonic off $S$. If $K_s Q_s = -(\Delta K)_s$ at every terminal, so that $Q_s$ is the [discrete quantum pressure](#prop:discrete-quantum-pressure) when $K_s$ is a unit, then
+*(e)* Take scalar charges ($A = R$, $\langle a, b\rangle = ab$), no shunt, and let $K$ be harmonic off $S$. If $K_s Q_s = -(\Delta K)_s$ at every terminal, so that $Q_s$ is the [discrete quantum pressure](#prop:discrete-quantum-pressure) when $K_s$ is a unit, then
 $$
   E_V(K) = 2 \sum_{s \in S} K_s^2\, Q_s .
 $$
@@ -36,17 +36,18 @@ $$
 $$
 so for every additive $\tau \colon A \to R$, the class-function boundary term $\tau(2 - h - h^{-1})$ equals $\tau\bigl((h-1)(h^{-1}-1)\bigr)$, the pairing of the curvature $h - 1$ with the curvature of the reversed loop.
 
-*(g)* Let $R$ be any commutative ring, let $L = \begin{pmatrix} L_{SS} & L_{IS}^{\top} \\ L_{IS} & L_{II} \end{pmatrix}$ with $L_{II}$ symmetric and $L_{II} M = 1$, and let $h = -M L_{IS} f$ be the harmonic extension of boundary values $f$. For every interior $\varphi$,
+*(g)* In a ring with an involution $x \mapsto x^{\top}$ (for matrices, the transpose), let $L = \begin{pmatrix} L_{SS} & L_{IS}^{\top} \\ L_{IS} & L_{II} \end{pmatrix}$ with $L_{II}$ symmetric and $L_{II} M = 1$, and let $h = -M L_{IS} f$ be the harmonic extension of boundary values $f$. For every interior $\varphi$,
 $$
-  f^{\top} L_{SS} f + 2 f^{\top} L_{IS}^{\top}\varphi + \varphi^{\top} L_{II}\varphi \;=\; (\varphi - h)^{\top} L_{II} (\varphi - h) + f^{\top}\Lambda f .
+  f^{\top} L_{SS} f + f^{\top} L_{IS}^{\top}\varphi + \varphi^{\top} L_{IS} f + \varphi^{\top} L_{II}\varphi \;=\; (\varphi - h)^{\top} L_{II} (\varphi - h) + f^{\top}\Lambda f ,
 $$
+with $\Lambda = L_{SS} - L_{IS}^{\top} M L_{IS}$. Over commutative scalars the two cross terms are equal, giving $2 f^{\top} L_{IS}^{\top}\varphi$.
 So in a quadratic action, the whole dependence on the boundary values, after the interior is integrated out, is the Dirichlet-to-Neumann form of (d).
 
 *(h)* Over a linearly ordered ring, with $\kappa \geq 0$ and $\langle v, v\rangle_A \geq 0$, the boundary pairing $\oint_{\partial U}\langle d_qK, d_qK\rangle_A$ is $\geq 0$, and it is at most the classical one when $q^{-2} \leq 1$.
 
 All of (b)–(e) hold with $\kappa$ replaced by $\kappa^q$; by (a) that is the $d_q$ version.
 
-**Proof.** (a): on a vertical edge $q^{-1} + (1 - q^{-1}) = 1$; on a horizontal one $\pi_V$ kills the second term. (b): $\langle K_y - K_x, K_y - K_x\rangle_A = \langle K_x, K_x - K_y\rangle_A + \langle K_y, K_y - K_x\rangle_A$ by linearity in the first slot; exchange the sums and use $\kappa_{xy} = \kappa_{yx}$. (c): split $\sum_y$ into $y \in U$ and $y \notin U$; the second part is $\Phi_U$, and twice the first is $E_U$ by the identity in (b). (d): $M$ gives $K_I = M J_I - M L_{IS} K_S$; substitute in $(LK)_S = L_{SS}K_S + L_{SI}K_I$. For the energy, apply (c) to $U = V$, where $\Phi_V = 0$, and drop the interior vertices, where $LK = 0$. (e): put $m^2 = 0$ and $\langle a, b \rangle = ab$ in (d), and substitute $K_s (LK)_s = K_s^2 Q_s$. (f): expand $(h-1)(h^{-1}-1) = 1 - h - h^{-1} + 1$, then apply $\tau$. (g): with $g = L_{IS} f$, $L_{II} M g = g$; expand both sides and use the symmetry of $L_{II}$ and $f^{\top} L_{IS}^{\top} v = v^{\top} g$. (h): each term is $\kappa_{xy}\, w_q^2 \langle dK, dK\rangle_A$ by (a), and $w_q^2 \leq 1$. $\square$
+**Proof.** (a): on a vertical edge $q^{-1} + (1 - q^{-1}) = 1$; on a horizontal one $\pi_V$ kills the second term. (b): $\langle K_y - K_x, K_y - K_x\rangle_A = \langle K_x, K_x - K_y\rangle_A + \langle K_y, K_y - K_x\rangle_A$ by linearity in the first slot; exchange the sums and use $\kappa_{xy} = \kappa_{yx}$. (c): split $\sum_y$ into $y \in U$ and $y \notin U$; the second part is $\Phi_U$, and twice the first is $E_U$ by the identity in (b). (d): $M$ gives $K_I = M J_I - M L_{IS} K_S$; substitute in $(LK)_S = L_{SS}K_S + L_{SI}K_I$. For the energy, apply (c) to $U = V$, where $\Phi_V = 0$, and drop the interior vertices, where $LK = 0$. (e): put $m^2 = 0$ and $\langle a, b \rangle = ab$ in (d), and substitute $K_s (LK)_s = K_s^2 Q_s$. (f): expand $(h-1)(h^{-1}-1) = 1 - h - h^{-1} + 1$, then apply $\tau$. (g): with $g = L_{IS} f$, $L_{II} M g = g$, and transposing $L_{II} M = 1$ with $L_{II}$ symmetric gives $M^{\top} L_{II} = 1$, so $(Mg)^{\top} L_{II} = g^{\top}$; expand the right side and the four terms of the left appear, with $g^{\top} M g = f^{\top} L_{IS}^{\top} M L_{IS} f$ cancelling against $\Lambda$. (h): each term is $\kappa_{xy}\, w_q^2 \langle dK, dK\rangle_A$ by (a), and $w_q^2 \leq 1$. $\square$
 
 No division occurs: the factor $\tfrac12$ of a Dirichlet energy is never formed, which is why (c) and (d) are stated for the doubled energy, so they hold over $\mathbb{Z}[q, q^{-1}]$ and specialise along any ring map. The trace $\mathrm{tr}_M$ in the [boundary pressure](#def:quantum-pressure) is linear, so it passes through (d).
 
