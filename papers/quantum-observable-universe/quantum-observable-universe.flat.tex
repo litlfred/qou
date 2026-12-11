@@ -337,7 +337,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-11 (commit \href{https://github.com/litlfred/qou/commit/baf97bfe9f01efc709c2e8c6a5ca1eb4b4286cd3}{\texttt{baf97bfe9}})}
+\date{2026-12-11 (commit \href{https://github.com/litlfred/qou/commit/b33ca1eccc7d7207f4ffb621e11cc5948773f90c}{\texttt{b33ca1ecc}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -356,7 +356,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-11 (commit \href{https://github.com/litlfred/qou/commit/baf97bfe9f01efc709c2e8c6a5ca1eb4b4286cd3}{\texttt{baf97bfe9}})}
+{\large 2026-12-11 (commit \href{https://github.com/litlfred/qou/commit/b33ca1eccc7d7207f4ffb621e11cc5948773f90c}{\texttt{b33ca1ecc}})}
 \end{center}
 
 \vspace{0.8em}
@@ -4441,15 +4441,20 @@ read entrywise, where $u = (u_{ij})$. Then:
 
 \begin{definition}[{Aether parameter}]
   \label{def:aether-parameter}
-  \blockannot[compiled]{def:aether-parameter}{QOU.AetherParameter}{quantum-observable-universe/quantum-observable-universes/substrate-parameter.md}
-  \uses{def:categorical-reeb}
-The non-commutative de Rham complex carries two canonical endomorphisms: the full differential $d$ and the vertical differential $\pi_V \circ d$. These span a one-parameter family of first-order operators:
+  \blockannot[compiled]{def:aether-parameter}{QOU.AetherParameterRing.aether_parameter_ring}{quantum-observable-universe/quantum-observable-universes/substrate-parameter.md}
+  \uses{def:rigid-monoidal-category}
+Let $R$ be a commutative ring and let $\mathbf{C}$ be an \hyperref[def:rigid-monoidal-category]{$R$-linear category}. A \emph{vertical splitting} of an object $Y$ is an idempotent $\pi_V \in \mathrm{End}(Y)$, $\pi_V \circ \pi_V = \pi_V$, with horizontal complement $\pi_H = \mathrm{id}_Y - \pi_V$. Given a morphism $d \colon X \to Y$ and a vertical splitting of $Y$, each unit $q$ of $R$ gives the first-order operator
 
 \[
-  d_q =  q^{-1}d +  (1 - q^{-1})\pi_V \circ d.
+  d_q = q^{-1}d + (1 - q^{-1})\,\pi_V \circ d \colon X \to Y .
 \]
 
-The \textbf{\defterm{aether-parameter}{aether parameter}} $q \in \mathrm{End}(\mathbf{1})$ is the unique value for which $d_q$ acts as $q^{-1}d$ on horizontal forms and as $d$ on vertical forms.
+The \textbf{\defterm{aether-parameter}{aether parameter}} is the unit $q \in R^{\times}$ indexing this family. The operator $d_q$ is the unique morphism that scales the horizontal component of $d$ by $q^{-1}$ and fixes the vertical one,
+
+\[
+  \pi_H \circ d_q = q^{-1}\,\pi_H \circ d, \qquad \pi_V \circ d_q = \pi_V \circ d ;
+\]
+it satisfies the fraction-free relation $q\,d_q =\allowbreak{} \pi_H \circ d +\allowbreak{} q\,\pi_V \circ d$, it equals $d$ at $q = 1$, and when $r\,(\pi_H \circ d) = 0$ forces $r = 0$ in $R$ it determines $q$. When $R$ is identified with $\mathrm{End}(\mathbf{1})$, the aether parameter is a unit of $\mathrm{End}(\mathbf{1})$. The definition uses only the ring, the splitting and $d$: no Reeb generator, torus, transcription functor or ordering of $R$.
 \end{definition}
 
 \begin{proposition}[{The deviation from the classical point is a coordinate of the multiplicative formal group}]
@@ -4643,7 +4648,7 @@ measure. $\square$
 \begin{definition}[{The aether line bundle and the $\mathbb{G}_m$-family of differentials}]
   \label{def:aether-line-bundle}
   \blockannot[compiled]{def:aether-line-bundle}{SubstrateLineBundle}{quantum-observable-universe/quantum-observable-universes/substrate-line-bundle.md}
-  \uses{def:aether-parameter}
+  \uses{def:aether-parameter, def:categorical-reeb, def:weight-decomposition}
 Let $(\mathbf{C}, A, \tau)$ be a \hyperref[def:quantum-observable-universe]{QOU} equipped with \hyperref[def:weight-decomposition]{weight decomposition} $(\pi_H, \pi_V)$ and \hyperref[def:categorical-reeb]{Reeb derivation} $\xi$.
 
 The \textbf{\defterm{aether-line-bundle}{aether line bundle}} is the trivial $\mathbb{G}_m$-torsor
@@ -5127,7 +5132,7 @@ Conversely, if some charge-type step $\varphi_u$ returns a nonzero $a \in A_n$ t
 \begin{definition}[{Categorical $q$-Lie bracket}]
   \label{def:categorical-q-lie-bracket}
   \blockannot[compiled]{def:categorical-q-lie-bracket}{QOU.CategoricalQLieBracket}{quantum-observable-universe/quantum-observable-universes/categorical-q-lie-bracket.md}
-  \uses{def:aether-parameter}
+  \uses{def:aether-parameter, def:categorical-reeb}
 Let $(\mathbf{C}, A, \tau)$ be a \refterm{quantum-observable-universe}{quantum observable universe}. The \textbf{\defterm{categorical-q-lie-bracket}{$q$-deformed Lie bracket}} on derivations of $A$ is
 
 \[
@@ -34775,7 +34780,7 @@ the Standard Model are collected in
 \hyperref[rem:three-calibration-inputs-context]{the calibration-discipline context}.
 \end{conjecture}
 
-\begin{proposition}[{Wedderburn-Artin decomposition of $H_3(q)$ behind the three calibration parameters}]
+\begin{proposition}[{Wedderburn-Artin decomposition of $H_3(q)$}]
   \label{prop:three-parameters-wedderburn}
   \blockannot[compiled]{prop:three-parameters-wedderburn}{HeckeTemperleyLieb.three_parameters_wedderburn}{quantum-observable-universe/mass-theory/three-parameters-wedderburn.md}
   \uses{rem:calibration-inputs}
@@ -34857,7 +34862,7 @@ argument for all $A$, and the leptonic-sector cross-check are collected in
 \hyperref[rem:three-parameters-wedderburn-context]{the three-parameter context}.
 \end{proposition}
 
-\begin{proof}[{Proof of the Wedderburn decomposition of $H_3(q)$ behind the three calibration parameters}]
+\begin{proof}[{Proof of the Wedderburn decomposition of $H_3(q)$}]
   \label{prf:three-parameters-wedderburn}
   \blockannot[drafted]{prf:three-parameters-wedderburn}{}{quantum-observable-universe/mass-theory/three-parameters-wedderburn-proof.md}
   \uses{prop:three-parameters-wedderburn, rem:calibration-inputs}
@@ -35502,101 +35507,128 @@ saturated, most decay-like light binding, matching its $\beta$-threshold
 character — toward $1.00$ by ${}^6\mathrm{Li}$.
 \end{proposition}
 
-\begin{theorem}[{Three-invariant atomic mass formula}]
-  \label{thm:wedderburn-mass-formula}
-  \blockannot[compiled]{thm:wedderburn-mass-formula}{QOU.WedderburnMass.atomicMass}{quantum-observable-universe/mass-theory/wedderburn-mass-formula.md}
-  \uses{prop:three-parameters-wedderburn, def:atomic-mass-gb-nf, def:atomic-braid, conj:binding-scale-catalan}
-\emph{Let $(Z, N)$ be a neutral atom with atomic braid
-$\mathcal{A} \in H_{A+Z}(q)$
-(\hyperref[def:atomic-braid]{atomic braid}).
-For each generator $i$ of the braid, let $M_i$ denote the
-$2 \times 2$ \refterm{transfer-matrix-operator}{transfer matrix} obtained by chaining the crossing
-matrices of all strands $j > i$.  The \textbf{three-invariant atomic mass} is
-defined as}
+\begin{definition}[{Transfer Matrix Operator for Nuclear Braid Interactions}]
+  \label{def:transfer-matrix-operator}
+  \blockannot[compiled]{def:transfer-matrix-operator}{QOU.MassTheory.TransferMatrixOperator}{quantum-observable-universe/mass-theory/transfer-matrix-operator.md}
+Every particle interaction in the Descartes universe encodes as a \defterm{transfer-matrix-operator}{transfer matrix} $T_{K_1, K_2}(q) \in \mathrm{M}_2(\mathbb{Z}[q^{\pm 1/2}])$ acting on the Gröbner–Shirshov ideal of the Iwahori–Hecke algebra, with entries that are polynomials in $q$.
+
+Let $K_1, K_2$ be two building block knots meeting at a
+crossing in a braid word $\beta \in B_n$.  The \textbf{transfer
+matrix} of the crossing is:
 
 \[
-  \mathfrak{m}(Z, N)
+  T_{K_1, K_2}(q)
+  = 
+  \begin{pmatrix}
+    c(q - q^{-1}) + d & c \\
+    c & d
+  \end{pmatrix}
+\]
+where the \textbf{\refterm{chebyshev-torus-coefficients}{crossing coefficients}} $(c, d) \in \mathbb{Z}[q^{\pm 1/2}]^2$
+are determined by the knot types:
+
+\[
+  c_{K_1, K_2}
+  = 
+  \frac{J_{K_1}(q) \cdot J_{K_2}(q)}{J_{K_1 \# K_2}(q)},
+  \qquad
+  d_{K_1, K_2}
+  = 
+  -c \cdot \frac{q  s}{1 + J_{K_1}(q) \cdot J_{K_2}(q)}
+\]
+where $J_K(q)$ is the Jones polynomial of knot $K$ and
+$s = q^{1/2} - q^{-1/2}$ is the Skein amplitude.
+
+For the three nuclear crossing types (quarks as Borromean
+unknot components), this specializes to:
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l l l l l l}
+\toprule
+Crossing & $K_1$ & $K_2$ & $c$ & $d$ & Hecke element \\
+\midrule
+$\mathfrak{p}$-$\mathfrak{p}$ & $u$ & $u$ & $1$ & $0$ & $\sigma$ \\
+$\mathfrak{n}$-$\mathfrak{n}$ & $d$ & $d$ & $1$ & $-(q - q^{-1})$ & $\sigma^{-1}$ \\
+mixed & $u$ & $d$ & $1$ & $-\frac{1}{2}(q - q^{-1})$ & $\frac{1}{2}(\sigma + \sigma^{-1})$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{definition}
+
+\begin{theorem}[{Three-invariant Wedderburn functional of a transfer chain}]
+  \label{thm:wedderburn-mass-formula}
+  \blockannot[compiled]{thm:wedderburn-mass-formula}{QOU.WedderburnMass.Crossing.three_invariant_readouts}{quantum-observable-universe/mass-theory/wedderburn-mass-formula.md}
+  \uses{prop:three-parameters-wedderburn, def:transfer-matrix-operator}
+\emph{Let $R$ be a commutative ring, $q \in R$ a unit, $h_{\mathrm{A}} = q - q^{-1}$
+and $z \in R$. Let $A =\allowbreak{} R[\sigma]/\bigl((\sigma -\allowbreak{} q)(\sigma +\allowbreak{} q^{-1})\bigr)$ be
+the crossing algebra generated by one Hecke crossing, so that
+$\sigma^2 = h_{\mathrm{A}}\sigma + 1$, and let $\beta$ be a braid word whose
+generators carry typed crossing elements $X_1, \dots, X_m \in A$,
+$X_j = c_j \sigma + d_j$ (\hyperref[def:transfer-matrix-operator]{transfer matrix}).
+For each $i$ let $X_{(i)} = \prod_{j > i} X_j \in A$ be the chained element and
+$M_i = \prod_{j > i} T(X_j)$ the chained $2 \times 2$ transfer matrix, where
+$T(c\sigma +\allowbreak{} d) =\allowbreak{} \begin{pmatrix}c h_{\mathrm{A}}+ d&c \\ c&d\end{pmatrix}$.
+Write $\varepsilon^{\mathrm{sym}}, \varepsilon^{\mathrm{alt}} \colon A \to\allowbreak{} R$ for
+$\sigma \mapsto q$ and $\sigma \mapsto -q^{-1}$, the restrictions to each
+$R[\sigma_k] \subset H_n(R, q)$ of the one-dimensional representations $(n)$ and
+$(1^n)$, and $\tau_z(c\sigma + d) = cz + d$ for the restriction of a Markov trace
+with $\mathrm{tr}(1) = 1$, $\mathrm{tr}(\sigma_k) = z$. Set
+$\lambda_i^{\mathrm{sym}} =\allowbreak{} \varepsilon^{\mathrm{sym}}(X_{(i)})$ and
+$\lambda_i^{\mathrm{alt}} =\allowbreak{} \varepsilon^{\mathrm{alt}}(X_{(i)})$. Then:}
+
+\begin{enumerate}
+  \item \emph{$T$ is multiplicative, so $M_i = T(X_{(i)})$; and $\varepsilon^{\mathrm{sym}}$, $\varepsilon^{\mathrm{alt}}$ are characters of $A$.}
+  \item \emph{$\det M_i =\allowbreak{} \lambda_i^{\mathrm{sym}}\lambda_i^{\mathrm{alt}}$ and $\operatorname{tr} M_i =\allowbreak{} \lambda_i^{\mathrm{sym}} +\allowbreak{} \lambda_i^{\mathrm{alt}}$, so $\lambda_i^{\mathrm{sym}}$ and $\lambda_i^{\mathrm{alt}}$ are the eigenvalues of $M_i$.}
+  \item \emph{$\tau_z(X_{(i)}) =\allowbreak{} z\,(M_i)_{12} +\allowbreak{} (M_i)_{22}$.}
+\end{enumerate}
+
+\emph{At a real point ($R \to \mathbb{R}$) where all $\lambda_i^{\mathrm{sym}}, \lambda_i^{\mathrm{alt}}$ are nonzero, define}
+
+\[
+  \Phi_1 = \sum_i \ln\bigl\lvert z\,(M_i)_{12} + (M_i)_{22} \bigr\rvert,
+  \qquad
+  \Phi_2 = \sum_i \ln\bigl\lvert \det M_i \bigr\rvert,
+  \qquad
+  \Phi_3 = \sum_i \ln\left\lvert \frac{\lambda_i^{\mathrm{sym}}}{\lambda_i^{\mathrm{alt}}} \right\rvert .
+\]
+
+\emph{Then $\Phi_1 =\allowbreak{} \sum_i \ln\lvert\tau_z(X_{(i)})\rvert$ is the Markov-trace readout,
+$\Phi_2 =\allowbreak{} \sum_i \bigl(\ln\lvert\lambda_i^{\mathrm{sym}}\rvert +\allowbreak{} \ln\lvert\lambda_i^{\mathrm{alt}}\rvert\bigr)$
+is the sym $\times$ alt readout, and $\Phi_3$ is the sym $/$ alt readout; in particular
+$\Phi_2 +\allowbreak{} \Phi_3 =\allowbreak{} 2\sum_i \ln\lvert\lambda_i^{\mathrm{sym}}\rvert$ and
+$\Phi_2 -\allowbreak{} \Phi_3 =\allowbreak{} 2\sum_i \ln\lvert\lambda_i^{\mathrm{alt}}\rvert$, so
+$(\Phi_2, \Phi_3)$ determines the two one-dimensional extremal block readouts and
+conversely.}
+
+\emph{For a scale $\alpha$, the \textbf{three-invariant Wedderburn functional} of $\beta$ is}
+
+\[
+  \mathcal{W}_\alpha(\beta)
   =
-  Z \cdot m_{\mathfrak{p}}
-  + N \cdot m_{\mathfrak{n}}
-  + Z \cdot m_e
-  + \alpha\bigl(
+  \alpha\bigl(
       \Phi_1
       - 2[3]_q \cdot \Phi_2
       + h_{\mathrm{A}}^2 \cdot \Phi_3
     \bigr)
 \]
 
-\emph{where:}
+\emph{where $[3]_q = q^2 + 1 + q^{-2}$ is the quantum 3-integer,
+$[3]_q\,(q - q^{-1}) = q^3 - q^{-3}$.}
 
-\[
-  \Phi_1 = \sum_i \ln\bigl\lvert
-    z \cdot (M_i)_{12} + (M_i)_{22}
-  \bigr\rvert,
-  \qquad
-  \Phi_2 = \sum_i \ln\bigl\lvert
-    \det M_i
-  \bigr\rvert,
-  \qquad
-  \Phi_3 = \sum_i \ln\left\lvert
-    \frac{\lambda_i^{\mathrm{sym}}}
-         {\lambda_i^{\mathrm{alt}}}
-  \right\rvert.
-\]
+\emph{It rests on one named input, which the theorem does not derive:
+(W) the weights $\beta_2 = -2[3]_q$ of $\Phi_2$ and $\beta_3 = h_{\mathrm{A}}^2$ of
+$\Phi_3$ are choices. They satisfy $h_{\mathrm{A}}^2 = [3]_q - 3$, i.e.
+$2\beta_3 + \beta_2 + 6 = 0$, so the functional has one $q$-integer weight and
+no fitted parameter besides $\alpha$.}
 
-\emph{The formula rests on two named inputs, which the theorem does not derive:}
-
-\begin{itemize}
-  \item \emph{(W) the weights $-2[3]_q$ of $\Phi_2$ and $h_{\mathrm{A}}^2$ of $\Phi_3$
-are choices, fixed by a pair count and by the smallest even power of
-$h_{\mathrm{A}}$ that vanishes in the commutative limit, not consequences of
-a mass functional;}
-  \item \emph{(C) the scale $\alpha = m_e \times 8G$ is conditional on the
-\hyperref[conj:binding-scale-catalan]{binding-scale conjecture}.}
-\end{itemize}
-
-\emph{What the theorem proves is that the three invariants are the readouts of
-the three extremal Wedderburn blocks of $H_n(R, q)$:}
-
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{ll>{\raggedright\arraybackslash}p{0.423\linewidth}}
-\toprule
-Invariant & Wedderburn block & Matrix quantity \\
-\midrule
-$\Phi_1$ & standard (dim $n{-}1$) & trace of Markov-weighted product \\
-$\Phi_2$ & sym $\times$ alt & determinant (product of eigenvalues) \\
-$\Phi_3$ & sym $/$ alt & ratio of eigenvalues (chirality) \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-
-\emph{The three blocks are the \textbf{extremal} ones, associated with the symmetric $[n]$, standard
-$[n{-}1,1]$, and alternating $[1^n]$ representations.  These three
-extremal blocks exhaust the partition lattice if and only if $n \le 3$
-($p(1)=1$, $p(2)=2$, $p(3)=3$); already at $n = 4$ ($p(4)=5$), two
-non-extremal blocks $[2,2]$ and $[2,1,1]$ enter, and for $A \ge 3$ nucleons the
-adjacent-chain bridge count $A - 1$ grows strictly slower than the
-all-pairs count $A(A-1)/2$.
-The partition-by-partition computation evaluates
-all partitions exactly via Young's seminormal form in polynomial time.
-The mass functional uses the three extremal invariants as the
-leading-order formula; the full partition sum gives the exact Markov
-trace.}
-
-\emph{The coefficients are:}
-
-\begin{itemize}
-  \item \emph{$\alpha = m_e \times 8G$
-(\hyperref[conj:binding-scale-catalan]{binding scale}),}
-  \item \emph{$[3]_q = (q^3 - q^{-3})/(q - q^{-1})$, the quantum 3-integer,}
-  \item \emph{$h_{\mathrm{A}} = q - q^{-1}$, the Hecke parameter, satisfying the exact
-algebraic dependency $h_{\mathrm{A}}^2 = [3]_q - 3$, i.e.
-$2\beta_3 + \beta_2 + 6 = 0$ where $\beta_2 = -2[3]_q$ and
-$\beta_3 = h_{\mathrm{A}}^2$.}
-\end{itemize}
-
-\emph{Given (W) and (C), all quantities are fixed by $q_0$ and $m_e$, and
-the formula has no fitted parameter.}
+\emph{The blocks read here are the two one-dimensional \textbf{extremal} blocks $(n)$
+and $(1^n)$, through $\Phi_2$ and $\Phi_3$, together with the Markov-trace
+readout $\Phi_1$. For $n = 3$ the extremal blocks $(3)$, $(2,1)$, $(1^3)$ are
+all the Wedderburn blocks of $H_3(q)$
+(\hyperref[prop:three-parameters-wedderburn]{three-parameter decomposition}).
+For every $n \ge 4$ the blocks $(n)$, $(n-1,1)$, $(1^n)$ are not all of them: $(n-2, 2)$ and $(n-2, 1, 1)$ are further
+partitions of $n$, hence further blocks of the split semisimple $H_n(q)$ at
+generic $q$ \cite[Ch. 7–8]{geckpfeiffer2000}.}
 \end{theorem}
 
 \begin{definition}[{Motivic mass measure $\mu$ on the brane arc space}]
@@ -35906,205 +35938,42 @@ recovers a non-trivial $\mathrm{U}(1)$ phase.
 The commutative limit gives a structural test: a feature of the formula that persists as $q \to 1$ does not depend on the quantum deformation and lies in the classical representation theory of $\mathbb{C}[S_n] = H_n(1)$. In the strict limit the chirality term $h_{\mathrm{A}}^2\Phi_3$, the one $S$-odd carrier, vanishes, so the proton–neutron splitting it carries vanishes with it. A feature that survives the limit, such as the sign of the $\Phi_1$ contribution for $Z = N$ fully paired atoms, is therefore a property of the symmetric group algebra and not of the deformation. $\square$
 \end{proof}
 
-\begin{definition}[{Transfer Matrix Operator for Nuclear Braid Interactions}]
-  \label{def:transfer-matrix-operator}
-  \blockannot[compiled]{def:transfer-matrix-operator}{QOU.MassTheory.TransferMatrixOperator}{quantum-observable-universe/mass-theory/transfer-matrix-operator.md}
-Every particle interaction in the Descartes universe encodes as a \defterm{transfer-matrix-operator}{transfer matrix} $T_{K_1, K_2}(q) \in \mathrm{M}_2(\mathbb{Z}[q^{\pm 1/2}])$ acting on the Gröbner–Shirshov ideal of the Iwahori–Hecke algebra, with entries that are polynomials in $q$.
-
-Let $K_1, K_2$ be two building block knots meeting at a
-crossing in a braid word $\beta \in B_n$.  The \textbf{transfer
-matrix} of the crossing is:
-
-\[
-  T_{K_1, K_2}(q)
-  = 
-  \begin{pmatrix}
-    c(q - q^{-1}) + d & c \\
-    c & d
-  \end{pmatrix}
-\]
-where the \textbf{\refterm{chebyshev-torus-coefficients}{crossing coefficients}} $(c, d) \in \mathbb{Z}[q^{\pm 1/2}]^2$
-are determined by the knot types:
-
-\[
-  c_{K_1, K_2}
-  = 
-  \frac{J_{K_1}(q) \cdot J_{K_2}(q)}{J_{K_1 \# K_2}(q)},
-  \qquad
-  d_{K_1, K_2}
-  = 
-  -c \cdot \frac{q  s}{1 + J_{K_1}(q) \cdot J_{K_2}(q)}
-\]
-where $J_K(q)$ is the Jones polynomial of knot $K$ and
-$s = q^{1/2} - q^{-1/2}$ is the Skein amplitude.
-
-For the three nuclear crossing types (quarks as Borromean
-unknot components), this specializes to:
-
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{l l l l l l}
-\toprule
-Crossing & $K_1$ & $K_2$ & $c$ & $d$ & Hecke element \\
-\midrule
-$\mathfrak{p}$-$\mathfrak{p}$ & $u$ & $u$ & $1$ & $0$ & $\sigma$ \\
-$\mathfrak{n}$-$\mathfrak{n}$ & $d$ & $d$ & $1$ & $-(q - q^{-1})$ & $\sigma^{-1}$ \\
-mixed & $u$ & $d$ & $1$ & $-\frac{1}{2}(q - q^{-1})$ & $\frac{1}{2}(\sigma + \sigma^{-1})$ \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{definition}
-
-\begin{proof}[{Proof of Three-invariant atomic mass formula}]
+\begin{proof}[{Proof of Three-invariant Wedderburn functional of a transfer chain}]
   \label{prf:wedderburn-mass-formula}
   \blockannot[drafted]{prf:wedderburn-mass-formula}{}{quantum-observable-universe/mass-theory/wedderburn-mass-formula-proof.md}
   \uses{thm:wedderburn-mass-formula}
-The idea is that every $2 \times 2$ crossing matrix is the matrix of multiplication in one two-dimensional algebra, the algebra generated by a single Hecke crossing. A product of such matrices is then again a multiplication matrix, and its trace, determinant and eigenvalue ratio are read off from the two characters of that algebra and the Markov trace. Steps 1--3 carry this out and prove the content of the theorem: $\Phi_1, \Phi_2, \Phi_3$ are the readouts of the three extremal Wedderburn blocks. The mass formula itself is a definition built on the named inputs (W) and (C) of the statement; Step 4 records where the weights of (W) come from, and the scale is conditional on \hyperref[conj:binding-scale-catalan]{the binding-scale conjecture}.
+The idea is that a chain of crossings never leaves the two-dimensional algebra $A$ generated by a single Hecke crossing. Every $2 \times 2$ crossing matrix is the matrix of multiplication by an element of $A$, so a product of crossing matrices is again such a matrix. $A$ has exactly two characters, the restrictions of the symmetric and alternating representations, and they diagonalise multiplication. So the determinant, the trace and the eigenvalue ratio of a chained matrix are read off from those two characters, and the Markov trace is read off from the matrix entries. The logarithm turns these products and ratios into the sums $\Phi_2$ and $\Phi_3$. Steps 1–4 prove items 1–3 over the ring $R$; Step 5 passes to the log readouts; Step 6 proves the weight relation; Step 7 places the three extremal blocks among all blocks.
 
-Work over $R = \mathbb{Z}[q^{\pm 1/2}]$ at generic $q$, passing to
-the fraction field where inverses are required; write
-$h_{\mathrm{A}} = q - q^{-1}$ for the Hecke parameter and
-$z = q^{3}/(q^{2}+1)$ for the Markov weight, so that the
-Markov trace $\mathrm{tr}_M$ is the linear functional normalised by
-$\mathrm{tr}_M(1) = 1$ and $\mathrm{tr}_M(\sigma_i) = z$ (positive
-stabilisation).
-
-\textbf{Step 1 — extremal Wedderburn blocks and channel eigenvalues.}
-By the
-\hyperref[prop:three-parameters-wedderburn]{three-parameter decomposition},
-$H_3(R, q) \cong\allowbreak{} M_1(R) \oplus\allowbreak{} M_2(R) \oplus\allowbreak{} M_1(R)$, with blocks
-labelled by the partitions $(3)$, $(2,1)$, $(1,1,1)$; for general $n$
-the corresponding extremal blocks are the symmetric $[n]$, standard
-$[n-1, 1]$, and alternating $[1^n]$ representations. The Hecke
-relation $(\sigma_i -\allowbreak{} q)(\sigma_i +\allowbreak{} q^{-1}) =\allowbreak{} 0$ gives each generator
-the eigenvalue $q$ in the symmetric channel and $-q^{-1}$ in the
-alternating channel; since all $\sigma_i$ are conjugate, the two
-one-dimensional blocks are the algebra characters
-$\varepsilon^{\mathrm{sym}}(\sigma_i) =\allowbreak{} q$ and
-$\varepsilon^{\mathrm{alt}}(\sigma_i) =\allowbreak{} -q^{-1}$. A typed crossing
-element $X =\allowbreak{} c \cdot \sigma_i +\allowbreak{} d \cdot \mathbf{1}$
-(\hyperref[def:transfer-matrix-operator]{transfer matrix}) therefore
-evaluates in the two scalar channels as
+\textbf{Step 1 — the crossing algebra and its two characters.} The Hecke relation $(\sigma - q)(\sigma + q^{-1}) = 0$ expands to $\sigma^2 = h_{\mathrm{A}}\sigma + 1$, so $A$ is free over $R$ on $(\sigma, 1)$, and two elements multiply as
 
 \[
-\lambda^{\mathrm{sym}} = \varepsilon^{\mathrm{sym}}(X) = cq + d,
+(c\sigma + d)(c'\sigma + d') = (cc'h_{\mathrm{A}} + cd' + c'd)\,\sigma + (cc' + dd') .
+\]
+
+A map $A \to R$ that is $R$-linear with $1 \mapsto 1$ is a character exactly when it sends $\sigma$ to a root of $x^2 - h_{\mathrm{A}}x - 1$, and the two roots are $q$ and $-q^{-1}$. This gives $\varepsilon^{\mathrm{sym}}(c\sigma +\allowbreak{} d) =\allowbreak{} cq +\allowbreak{} d$ and $\varepsilon^{\mathrm{alt}}(c\sigma +\allowbreak{} d) =\allowbreak{} d -\allowbreak{} cq^{-1}$. In the product formula the only term that needs care is $cc'$, and it matches because $h_{\mathrm{A}}q + 1 = q^2$ and $-h_{\mathrm{A}}q^{-1} + 1 = q^{-2}$, both of which use only $qq^{-1} = 1$. The scalar assignments $\sigma_k \mapsto q$ and $\sigma_k \mapsto -q^{-1}$ for all $k$ satisfy the Hecke relation and, being scalars, the braid relations. They are therefore the one-dimensional representations $(n)$ and $(1^n)$ of $H_n(R, q)$, and $\varepsilon^{\mathrm{sym}}$, $\varepsilon^{\mathrm{alt}}$ are their restrictions to each $R[\sigma_k]$. Formal check: \texttt{eps\allowbreak{}Sym\_\allowbreak{}mul}, \texttt{eps\allowbreak{}Alt\_\allowbreak{}mul}.
+
+\textbf{Step 2 — the transfer matrix is the regular representation of $A$.} For $X = c\sigma + d$, left multiplication gives $X\sigma =\allowbreak{} c\sigma^2 +\allowbreak{} d\sigma =\allowbreak{} (ch_{\mathrm{A}} +\allowbreak{} d)\sigma +\allowbreak{} c$ and $X \cdot 1 = c\sigma + d$. In the basis $(\sigma, 1)$ the matrix of $Y \mapsto XY$ is therefore exactly $T(X)$. Left multiplication turns products into composites by associativity, so $T(XY) = T(X)\,T(Y)$, and $T(1)$ is the identity. Induction along the word gives $M_i =\allowbreak{} \prod_{j > i} T(X_j) =\allowbreak{} T(X_{(i)})$. In particular, if $X_{(i)} = c_{(i)}\sigma + d_{(i)}$, then $(M_i)_{12} = c_{(i)}$ and $(M_i)_{22} = d_{(i)}$. By Step 1 the characters are multiplicative too, so $\lambda_i^{\mathrm{sym}} =\allowbreak{} \prod_{j > i}\varepsilon^{\mathrm{sym}}(X_j)$, and likewise for alt. This proves item 1. The product is formed in $A$, one abstract crossing at a time. Products $\sigma_k\sigma_l$ of distinct generators of $H_n$ never occur, and the link to $H_n$ is only through the restrictions of Step 1. Formal check: \texttt{transfer\_\allowbreak{}mul}, \texttt{transfer\_\allowbreak{}chain}, \texttt{eps\allowbreak{}Sym\_\allowbreak{}chain}, \texttt{eps\allowbreak{}Alt\_\allowbreak{}chain}.
+
+\textbf{Step 3 — the eigenvalues are the two characters.} Directly,
+
+\[
+\det T(X) = (ch_{\mathrm{A}} + d)\,d - c^2 = (cq + d)(d - cq^{-1}),
 \qquad
-\lambda^{\mathrm{alt}} = \varepsilon^{\mathrm{alt}}(X)
-  = -c q^{-1} + d .
+\operatorname{tr} T(X) = ch_{\mathrm{A}} + 2d = (cq + d) + (d - cq^{-1}).
 \]
 
-\textbf{Step 2 — the transfer matrix is the regular representation of the
-crossing algebra.} A single crossing generates the two-dimensional
-commutative algebra
-$R[\sigma] =\allowbreak{} R[x] / \bigl((x -\allowbreak{} q)(x +\allowbreak{} q^{-1})\bigr)$, in which
-$\sigma^2 =\allowbreak{} h_{\mathrm{A}} \sigma +\allowbreak{} 1$. In the ordered basis $(\sigma, 1)$,
-multiplication by $X = c\sigma + d$ has matrix exactly the crossing
-(transfer) matrix of the statement,
+The first identity expands the right side, where $-c^2 qq^{-1} = -c^2$ and the two cross terms give $cd\,h_{\mathrm{A}}$. A $2 \times 2$ matrix with trace $s + t$ and determinant $st$ has characteristic polynomial $(x - s)(x - t)$. Applied to $M_i = T(X_{(i)})$, this proves item 2: the eigenvalues of $M_i$ are $\lambda_i^{\mathrm{sym}}$ and $\lambda_i^{\mathrm{alt}}$. Formal check: \texttt{det\_\allowbreak{}transfer}, \texttt{trace\_\allowbreak{}transfer}.
 
-\[
-T(X) =
-\begin{pmatrix}
-  c h_{\mathrm{A}} + d & c \\
-  c & d
-\end{pmatrix},
-\]
-since $X \cdot \sigma =\allowbreak{} c\sigma^2 +\allowbreak{} d\sigma =\allowbreak{} (ch_{\mathrm{A}} +\allowbreak{} d)\,\sigma +\allowbreak{} c$
-and $X \cdot 1 = c\sigma + d$. As a matrix of left multiplication,
-$T$ is an algebra homomorphism: $T(X)\,T(X') = T(XX')$, which one
-verifies directly — $XX' = c''\sigma + d''$ with
-$c'' = cc'h_{\mathrm{A}} + cd' + c'd$ and $d'' = cc' + dd'$, matching the entries
-of the matrix product. Consequently, for the chained element
-$X_i := \prod_{j > i} X_j$ of the crossings of all strands $j > i$,
-the transfer-matrix chain satisfies
-$M_i = \prod_{j > i} T(X_j) = T(X_i)$, and reading off the basis
-coefficients gives $(M_i)_{12} = (M_i)_{21} = c_i$ and
-$(M_i)_{22} = d_i$, where $X_i = c_i \sigma + d_i$. Moreover the
-eigenvalues of $M_i = T(X_i)$ are precisely the two character values
-$\lambda_i^{\mathrm{sym}} =\allowbreak{} \varepsilon^{\mathrm{sym}}(X_i)$ and
-$\lambda_i^{\mathrm{alt}} =\allowbreak{} \varepsilon^{\mathrm{alt}}(X_i)$, since
-the regular representation of $R[\sigma]$ diagonalises along its two
-characters. The chain never needs the product of distinct generators $\sigma_i\sigma_j$
-of $H_n$: by the \hyperref[def:transfer-matrix-operator]{definition of the transfer matrix}
-each crossing matrix is $T(c_j\sigma + d_j)$ for one abstract crossing
-$\sigma$, so the product $M_i$ is computed inside $R[\sigma]$, and the
-link to $H_n$ is only through the two characters of Step 1, which
-restrict to every $R[\sigma_k] \subset H_n$ in the same way. This
-reduction to one crossing algebra is what the $2 \times 2$ formula
-captures; for $n \ge 4$ the exact all-partitions computation goes
-beyond it, as the statement records.
+\textbf{Step 4 — the Markov readout.} A Markov trace is $R$-linear with $\mathrm{tr}(1) = 1$ and $\mathrm{tr}(\sigma_k) = z$, so on $R[\sigma_k]$ it is $\tau_z(c\sigma + d) = cz + d$. With the entries found in Step 2, $\tau_z(X_{(i)}) =\allowbreak{} z\,(M_i)_{12} +\allowbreak{} (M_i)_{22}$, which is item 3. The headline formal statement \texttt{three\_\allowbreak{}invariant\_\allowbreak{}readouts} bundles items 1–3 at every position $i$.
 
-\textbf{Step 3 — the three invariants are the three extremal block
-readouts.}
+\textbf{Step 5 — the log readouts.} At a real point, $\ln\lvert\cdot\rvert$ turns products of nonzero numbers into sums. By Step 4, the summand of $\Phi_1$ is $\ln\lvert\tau_z(X_{(i)})\rvert$. By Step 3, $\ln\lvert\det M_i\rvert =\allowbreak{} \ln\lvert\lambda_i^{\mathrm{sym}}\rvert +\allowbreak{} \ln\lvert\lambda_i^{\mathrm{alt}}\rvert$, which gives $\Phi_2$. By definition, the summand of $\Phi_3$ is $\ln\lvert\lambda_i^{\mathrm{sym}}\rvert -\allowbreak{} \ln\lvert\lambda_i^{\mathrm{alt}}\rvert$. Adding and subtracting gives $\Phi_2 \pm \Phi_3$ as twice the sum of the symmetric, respectively alternating, readouts. The formal statements are proved for any readout map $L$ into an additive group that sends products of nonzero elements to sums; $\ln\lvert\cdot\rvert$ is one such map. Formal check: \texttt{phi1\_\allowbreak{}eq}, \texttt{phi2\_\allowbreak{}eq}, \texttt{phi2\_\allowbreak{}add\_\allowbreak{}phi3}.
 
-\begin{enumerate}
-  \item \emph{Markov trace (standard block).} By linearity and the
-normalisation above,
-$\mathrm{tr}_M(X_i) =\allowbreak{} c_i\,z +\allowbreak{} d_i =\allowbreak{} z\,(M_i)_{12} +\allowbreak{} (M_i)_{22}$.
-Hence $\Phi_1 =\allowbreak{} \sum_i \ln\bigl\lvert z\,(M_i)_{12} +\allowbreak{} (M_i)_{22}\bigr\rvert =\allowbreak{} \sum_i \ln\lvert \mathrm{tr}_M(X_i)\rvert$
-is the Markov-weighted trace datum of the chain — the invariant
-attached to the standard (dim $n{-}1$) block in the
-correspondence table.
-  \item \emph{Determinant $=$ sym $\times$ alt.} Directly,
-$\det T(X) =\allowbreak{} (ch_{\mathrm{A}} +\allowbreak{} d)\,d -\allowbreak{} c^2 =\allowbreak{} cdh_{\mathrm{A}} +\allowbreak{} d^2 -\allowbreak{} c^2 =\allowbreak{} (cq +\allowbreak{} d)(-cq^{-1} +\allowbreak{} d) =\allowbreak{} \lambda^{\mathrm{sym}}\lambda^{\mathrm{alt}}$; equivalently this
-is the product of the two eigenvalues exhibited in Step 2. By
-multiplicativity of the determinant and of the characters,
-$\det M_i =\allowbreak{} \lambda_i^{\mathrm{sym}}\,\lambda_i^{\mathrm{alt}}$,
-so
-$\Phi_2 =\allowbreak{} \sum_i \bigl(\ln\lvert\lambda_i^{\mathrm{sym}}\rvert +\allowbreak{} \ln\lvert\lambda_i^{\mathrm{alt}}\rvert\bigr)$.
-  \item \emph{Ratio $=$ sym $/$ alt (chirality).}
-$\Phi_3 =\allowbreak{} \sum_i \bigl(\ln\lvert\lambda_i^{\mathrm{sym}}\rvert -\allowbreak{} \ln\lvert\lambda_i^{\mathrm{alt}}\rvert\bigr)$.
-\end{enumerate}
+\textbf{Step 6 — the weights.} Expanding, $(q^2 +\allowbreak{} 1 +\allowbreak{} q^{-2})(q -\allowbreak{} q^{-1}) =\allowbreak{} q^3 -\allowbreak{} q^{-3}$, because the middle terms cancel in pairs once $qq^{-1} = 1$. This is the defining property of $[3]_q$ as a quotient, stated without division. Squaring the Hecke parameter gives $h_{\mathrm{A}}^2 = q^2 - 2 + q^{-2}$, which differs from $[3]_q$ by exactly $3$. Hence $2\beta_3 +\allowbreak{} \beta_2 +\allowbreak{} 6 =\allowbreak{} 2[3]_q -\allowbreak{} 6 -\allowbreak{} 2[3]_q +\allowbreak{} 6 =\allowbreak{} 0$. The weights themselves are the choice (W), so nothing further is claimed about them. Formal check: \texttt{q\allowbreak{}Int3\_\allowbreak{}mul\_\allowbreak{}h}, \texttt{hecke\_\allowbreak{}sq}, \texttt{weights\_\allowbreak{}relation}, \texttt{wedderburn\allowbreak{}Functional\_\allowbreak{}eq}.
 
-From 2 and 3,
-$\ln\lvert\lambda_i^{\mathrm{sym}}\rvert$ and
-$\ln\lvert\lambda_i^{\mathrm{alt}}\rvert$ are recovered as half the
-sum and half the difference of the per-chain summands: the pair
-$(\Phi_2, \Phi_3)$ is an invertible linear repackaging of the two
-one-dimensional block evaluations, while $\Phi_1$ carries the
-standard-block Markov datum. The triple $(\Phi_1, \Phi_2, \Phi_3)$
-therefore carries exactly the evaluations of the three extremal
-Wedderburn blocks on the chain — no more and no fewer. This is the
-claimed completeness at the $2 \times 2$ transfer level: the chain
-data $(c_i, d_i) \in R^2$ of the two-dimensional crossing algebra
-support precisely the two characters and the Markov functional
-exhibited, and every block-respecting multiplicative invariant of
-$\{M_i\}$ is a function of these three. For $n \ge 4$ the
-non-extremal partitions contribute additional invariants, computed
-exactly by the full partition sum via Young's seminormal form, as
-stated.
-
-\textbf{Step 4 — the coefficients.} The overall scale
-$\alpha = m_e \times 8G$ is the archimedean evaluation of the
-algebraic binding scale $m_e \cdot \mathrm{Vol}_q(\mathcal{B}_3)$,
-with $\mathrm{Vol}(\mathcal{B}_3) = 8G$ the Borromean volume
-(\hyperref[conj:binding-scale-catalan]{binding scale}). The determinant
-weight $\beta_2 = -2[3]_q$ is a choice, fixed by the
-degree-$2$ baryon weight and motivated by a count: the three color
-channels give the pair count $\binom{3}{2} = 3$, $q$-deformed to
-$[3]_q$, with the sign fixed by the determinant sign accumulation and
-the factor $2$ by the $\mathfrak{p}\mathfrak{n}$ crossing-doubling
-convention established there. The chirality weight $h_{\mathrm{A}}^2$ is the
-minimal even power of the Hecke parameter compatible with the
-$S$-parity classification of the three terms
-(\hyperref[prop:frobenius-s-classification]{$S$-classification}) and with the
-vanishing of the chirality contribution in the commutative limit
-(\hyperref[cor:commutative-chirality-vanishes]{commutative chirality}):
-$h_{\mathrm{A}} \to 0$ as $q \to 1$, so $h_{\mathrm{A}}^2 \Phi_3 \to 0$ and the classical
-mass formula retains no chirality term. All three weights are
-functions of $q$ alone and the scale is fixed by $m_e$, so no
-parameter is fitted. The factor $2$ and the exponent of
-$h_{\mathrm{A}}$ are the choices (W), consistent with these constraints
-but not consequences of them.
-
-Assembling: the binding functional
-$\alpha\,(\Phi_1 -\allowbreak{} 2[3]_q\,\Phi_2 +\allowbreak{} h_{\mathrm{A}}^2\,\Phi_3)$ of the definition is the weighted
-sum of the three extremal-block invariants of the \refterm{atomic-braid}{atomic braid}
-established in Steps 1–3, with the weights of (W) and the scale of (C),
-added to the free constituent masses $Z \cdot m_{\mathfrak{p}} +\allowbreak{} N \cdot m_{\mathfrak{n}} +\allowbreak{} Z \cdot m_e$. The block correspondence is proved
-unconditionally; the value of $\alpha$ is conditional on the binding-scale
-conjecture. $\square$
+\textbf{Step 7 — extremal and further blocks.} For $n = 3$ the three-parameter decomposition $H_3(q) \cong\allowbreak{} M_1 \oplus\allowbreak{} M_2 \oplus\allowbreak{} M_1$ has exactly the blocks $(3)$, $(2,1)$, $(1,1,1)$. For $n \ge 4$, $(n-2, 2)$ is a partition of $n$ because $n - 2 \ge 2$. It is not $(n)$, since it has two parts. It is not $(n-1, 1)$, since its second part is $2$. It is not $(1^n)$, since it has $2 < n$ parts. Likewise $(n-2, 1, 1)$ has $3 < n$ parts and differs from $(n)$ and $(n-1, 1)$ in length. At generic $q$, $H_n(q)$ is split semisimple with one Wedderburn block for each partition of $n$ \cite[Ch. 7–8]{geckpfeiffer2000}, so both give further blocks. Formal check: \texttt{extra\_\allowbreak{}partitions\_\allowbreak{}of\_\allowbreak{}four\_\allowbreak{}le} (the partition facts; the block–partition correspondence is cited). $\square$
 \end{proof}
 
-\section{Chirality Vanishing, Hoefsmit Seminormal Form, and Light-Isotope Branching}
+\phantomsection\label{rem:wedderburn-functional-atomic-reading}\section{Chirality Vanishing, Hoefsmit Seminormal Form, and Light-Isotope Branching}
 \label{sec:mass-formula-derivation-commutative-chirality-vanishes}
 \sectionannot{sec:mass-formula-derivation-commutative-chirality-vanishes}
 \phantomsection\label{sec:mass-formula-derivation-commutative-chirality-vanishes-preamble}
@@ -48583,7 +48452,7 @@ What is proved is the algebra: \hyperref[thm:centre-cocentre-descent]{Centre–c
 
 \begin{itemize}
   \item The split is of an element of the algebra, not of the number $B(Z,N)$. A sum of $\ln\vert \cdot\vert $ terms is not a linear functional of an element, so writing $B=\allowbreak{}B^{\mathrm{desc}}+\allowbreak{}B^{\mathrm{trans}}$ has content only once $\mathfrak M$ and $\Phi$ are defined. Neither is defined in the corpus.
-  \item Every trace kills the commutator part (item 3 of the theorem). So if $\Phi$ were a trace, the contributions in item 2 would be zero. A nonzero surface, Coulomb or shell sector needs a non-linear $\Phi$, such as the $\ln\vert \cdot\vert $ form of \hyperref[thm:wedderburn-mass-formula]{Three-invariant atomic mass formula}.
+  \item Every trace kills the commutator part (item 3 of the theorem). So if $\Phi$ were a trace, the contributions in item 2 would be zero. A nonzero surface, Coulomb or shell sector needs a non-linear $\Phi$, such as the $\ln\vert \cdot\vert $ form of \hyperref[thm:wedderburn-mass-formula]{three-invariant Wedderburn functional}.
   \item The descent idempotent $\hat\tau_n=\allowbreak{}\ell_n\circ\mathfrak{d}_{n+1}$ of \hyperref[def:descent-involution]{descent projection} is not the central projection: its image contains $g_1$, which is not central in $H_{n+1}(q)$ for $n\ge2$ (item 7 of the theorem). In particular, the image of $\hat\tau_n$ is not contained in the centre $Z(H_{n+1}(q))$.
 \end{itemize}
 
@@ -50153,7 +50022,7 @@ intends is not settled here.
   \label{def:degree-two-baryon-weight}
   \blockannot[compiled]{def:degree-two-baryon-weight}{QOU.BaryonWeight.beta2_approx}{quantum-observable-universe/mass-theory/degree-two-baryon-weight.md}
   \uses{thm:wedderburn-mass-formula}
-\emph{The degree-2 baryon weight is the coefficient of $\Phi_2$ in the \hyperref[thm:wedderburn-mass-formula]{Wedderburn mass formula}, chosen to be}
+\emph{The degree-2 baryon weight is the coefficient of $\Phi_2$ in the \hyperref[thm:wedderburn-mass-formula]{three-invariant Wedderburn functional}, chosen to be}
 
 \[
   \beta_2 \;:=\; -2[3]_q
@@ -54170,7 +54039,7 @@ the baryon's internal Hecke algebra (3 quarks + gluon =
 \begin{conjecture}[{Seven-term atomic mass formula with $q$-integer coefficients}]
   \label{conj:q-integer-mass-formula}
   \blockannot[spec]{conj:q-integer-mass-formula}{QOU.Confinement.QIntegerMassFormula}{quantum-observable-universe/mass-theory/q-integer-mass-formula.md}
-  \uses{thm:wedderburn-mass-formula, prop:operator-selection-lp, conj:palindromicity-orbital-type}
+  \uses{rem:wedderburn-functional-atomic-reading, prop:operator-selection-lp, conj:palindromicity-orbital-type}
 \emph{The phenomenological Bethe-Weizsäcker liquid-drop coefficients emerge strictly as products of quantum integers $[n]_q$ evaluated at $q_0$.}
 
 \emph{The five standard coefficients, plus two Hecke-derived extensions, take the form:}
@@ -57520,7 +57389,7 @@ w_{\text{alt}}\, \lambda_i^{\text{alt}} \lambda_j^{\text{alt}},
 where:
 
 \begin{itemize}
-  \item $w_{\text{sym}}, w_{\text{std}}, w_{\text{alt}}$ denote Wedderburn–Markov weights from \href{../mass-theory/wedderburn-mass-formula.md}{Three-invariant atomic mass formula}.
+  \item $w_{\text{sym}}, w_{\text{std}}, w_{\text{alt}}$ denote Wedderburn–Markov weights from \href{../mass-theory/wedderburn-mass-formula.md}{three-invariant Wedderburn functional}.
   \item $\lambda_i^\bullet$ denote per-generator eigenvalues within each Wedderburn channel.
   \item $M_i$ denotes the per-generator $2 \times 2$ standard-representation transfer matrix.
 \end{itemize}
@@ -95480,7 +95349,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[def:adelic-base-ring]{def} & Adelic base ring $\mathbb{A}$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BringsSurface.AdelicSubstrate/QOU.AlgebraicSubstrate.AdelicBaseRing}{\texttt{QOU.\allowbreak{}Algebraic\allowbreak{}Substrate.\allowbreak{}Adelic\allowbreak{}Base\allowbreak{}Ring}} \\
 \hyperref[def:aeon]{def} & Aeon & Ch 21 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.InformationTheory.JetHorizon/QOU.Aeon}{\texttt{QOU.\allowbreak{}Aeon}} \\
 \hyperref[def:aeon-adjacency]{def} & Aeon adjacency & Ch 21 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/InformationTheory.AeonAdjacency/QOU.aeonAdjacent}{\texttt{QOU.\allowbreak{}aeon\allowbreak{}Adjacent}} \\
-\hyperref[def:aether-parameter]{def} & Aether parameter & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.SubstrateParameter/QOU.AetherParameter}{\texttt{QOU.\allowbreak{}Aether\allowbreak{}Parameter}} \\
+\hyperref[def:aether-parameter]{def} & Aether parameter & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.AetherParameterRing/QOU.AetherParameterRing.aether_parameter_ring}{\texttt{QOU.\allowbreak{}Aether\allowbreak{}Parameter\allowbreak{}Ring.\allowbreak{}aether\_\allowbreak{}parameter\_\allowbreak{}ring}} \\
 \hyperref[def:aether-parameter-planck]{def} & Aether parameter and quantum Planck constant & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.SubstrateParameterPlanck/QOU.AlgebraicSubstrate.AetherParameterPlanck}{\texttt{QOU.\allowbreak{}Algebraic\allowbreak{}Substrate.\allowbreak{}Aether\allowbreak{}Parameter\allowbreak{}Planck}} \\
 \hyperref[def:algebraic-primality]{def} & Algebraic primality of a strand count & Ch 13 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.AlgebraicPrimality/QOU.Interactions.AlgebraicPrimality.IsAlgebraicallyPrime}{\texttt{QOU.\allowbreak{}Interactions.\allowbreak{}Algebraic\allowbreak{}Primality.\allowbreak{}Is\allowbreak{}Algebraically\allowbreak{}Prime}} \\
 \hyperref[def:algebraic-quantum-volume]{def} & Algebraic quantum volume $\mathrm{Vol}_q(K)$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassEndomorphism.AlgebraicQuantumVolume/AlgebraicQuantumVolume}{\texttt{Algebraic\allowbreak{}Quantum\allowbreak{}Volume}} \\
@@ -95797,7 +95666,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[thm:explicit-central-idempotent-cross-checks]{thm} & The Murphy–Lagrange elements $e_\lambda$ are the central primitive idempotents of $H_n(q)$: sum to one, orthogonality, bar-invariance, conjugate pairing & Ch 10 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.ExplicitCentralIdempotentCentreBasis/QOU.BraidKnot.ExplicitCentralIdempotentCentreBasis.explicit_central_idempotent_cross_checks_all}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Explicit\allowbreak{}Central\allowbreak{}Idempotent\allowbreak{}Centre\allowbreak{}Basis.\allowbreak{}explicit\_\allowbreak{}central\_\allowbreak{}idempotent\_\allowbreak{}cross\_\allowbreak{}checks\_\allowbreak{}all}} \\
 \hyperref[thm:birthday-axioms-do-not-pin-the-birthday]{thm} & The six birthday axioms admit a two-valued model, so they bound birthday only from above & Surreal and Non-Archimedean Aether Lift and Continuum Boundary & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.BirthdayFaithful/QOU.AppendixSurreals.birthday_axioms_do_not_pin_the_birthday}{\texttt{QOU.\allowbreak{}Appendix\allowbreak{}Surreals.\allowbreak{}birthday\_\allowbreak{}axioms\_\allowbreak{}do\_\allowbreak{}not\_\allowbreak{}pin\_\allowbreak{}the\_\allowbreak{}birthday}} \\
 \hyperref[thm:hecke-radical-is-tl-kernel]{thm} & The trace radical of the Hecke algebra is the Temperley--Lieb kernel, up to the involution $\sigma_i \mapsto -\sigma_i^{-1}$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.Backing.HeckeRadicalIsTlKernel/QOU.MassTheory.Backing.HeckeRadicalIsTlKernel.hecke_radical_is_tl_kernel}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Backing.\allowbreak{}Hecke\allowbreak{}Radical\allowbreak{}Is\allowbreak{}Tl\allowbreak{}Kernel.\allowbreak{}hecke\_\allowbreak{}radical\_\allowbreak{}is\_\allowbreak{}tl\_\allowbreak{}kernel}} \\
-\hyperref[thm:wedderburn-mass-formula]{thm} & Three-invariant atomic mass formula & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.WedderburnMassFormula/QOU.WedderburnMass.atomicMass}{\texttt{QOU.\allowbreak{}Wedderburn\allowbreak{}Mass.\allowbreak{}atomic\allowbreak{}Mass}} \\
+\hyperref[thm:wedderburn-mass-formula]{thm} & Three-invariant atomic mass formula & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.WedderburnMassFormula/QOU.WedderburnMass.Crossing.three_invariant_readouts}{\texttt{QOU.\allowbreak{}Wedderburn\allowbreak{}Mass.\allowbreak{}Crossing.\allowbreak{}three\_\allowbreak{}invariant\_\allowbreak{}readouts}} \\
 \hyperref[thm:ns-singularity-descartes]{thm} & Topology of the Reeb bundle of the Descartes universe & Ch 19 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.FluidDynamics.ns_singularity_descartes/QOU.FluidDynamics.descartes_kummer_root_levels}{\texttt{QOU.\allowbreak{}Fluid\allowbreak{}Dynamics.\allowbreak{}descartes\_\allowbreak{}kummer\_\allowbreak{}root\_\allowbreak{}levels}} \\
 \hyperref[thm:borromean-character-fibre]{thm} & Two values of the standard character determine the Borromean conjugacy class & Ch 6 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.BorromeanSL2ZFibre/QOU.Mass.BorromeanSL2ZFibre.fibre_two_point}{\texttt{QOU.\allowbreak{}Mass.\allowbreak{}Borromean\allowbreak{}SL2\allowbreak{}ZFibre.\allowbreak{}fibre\_\allowbreak{}two\_\allowbreak{}point}} \\
 \hyperref[thm:flavor-mass-splitting-bound]{thm} & Two-sided aether bound on the dressed-quark splitting & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.EightfoldWay.FlavorMassSplittingBound/QOU.FlavorDressing.flavor_mass_splitting_bound}{\texttt{QOU.\allowbreak{}Flavor\allowbreak{}Dressing.\allowbreak{}flavor\_\allowbreak{}mass\_\allowbreak{}splitting\_\allowbreak{}bound}} \\
@@ -96907,7 +96776,7 @@ Definition & Title & Chapter & Lean \\
 \hyperref[def:q-resolvent]{def} & $q$-Resolvent (categorical) & Quantum Observable Universes & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.QAnalysis/QOU.QResolvent}{\texttt{QOU.\allowbreak{}QResolvent}} \\
 \hyperref[def:q-yang-mills-levi]{def} & $q$-Weighted curvature--Levi functional & Models of QOUs & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.VolumeForm/QOU.QYangMillsLevi}{\texttt{QOU.\allowbreak{}QYang\allowbreak{}Mills\allowbreak{}Levi}} \\
 \hyperref[def:adelic-base-ring]{def} & Adelic base ring $\mathbb{A}$ & Lifting and Descent & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BringsSurface.AdelicSubstrate/QOU.AlgebraicSubstrate.AdelicBaseRing}{\texttt{QOU.\allowbreak{}Algebraic\allowbreak{}Substrate.\allowbreak{}Adelic\allowbreak{}Base\allowbreak{}Ring}} \\
-\hyperref[def:aether-parameter]{def} & Aether parameter & Quantum Observable Universes & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.SubstrateParameter/QOU.AetherParameter}{\texttt{QOU.\allowbreak{}Aether\allowbreak{}Parameter}} \\
+\hyperref[def:aether-parameter]{def} & Aether parameter & Quantum Observable Universes & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.AetherParameterRing/QOU.AetherParameterRing.aether_parameter_ring}{\texttt{QOU.\allowbreak{}Aether\allowbreak{}Parameter\allowbreak{}Ring.\allowbreak{}aether\_\allowbreak{}parameter\_\allowbreak{}ring}} \\
 \hyperref[def:aether-parameter-planck]{def} & Aether parameter and quantum Planck constant & Quantum Observable Universes & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.SubstrateParameterPlanck/QOU.AlgebraicSubstrate.AetherParameterPlanck}{\texttt{QOU.\allowbreak{}Algebraic\allowbreak{}Substrate.\allowbreak{}Aether\allowbreak{}Parameter\allowbreak{}Planck}} \\
 \hyperref[def:arc-space]{def} & Arc space $\mathcal{L}(X)$ of the brane tower & Lifting and Descent & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.LiftingDescentRoot/QOU.LiftingDescent.ArcSpace}{\texttt{QOU.\allowbreak{}Lifting\allowbreak{}Descent.\allowbreak{}Arc\allowbreak{}Space}} \\
 \hyperref[def:birthday-grading]{def} & Birthday grading on a surreal-coefficient category & Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.BirthdayGrading}{\texttt{QOU.\allowbreak{}Observations.\allowbreak{}Birthday\allowbreak{}Grading}} \\
@@ -101324,7 +101193,7 @@ Every definition in the text, alphabetically (328 entries). Each term links to i
 \hangindent=1em\hyperref[def:adelic-base-ring]{Adelic base ring $\mathbb{A}$}\dotfill\ref{def:adelic-base-ring}, p.\,\pageref{def:adelic-base-ring}\,\folioleanhref{QOU.AlgebraicSubstrate.AdelicBaseRing}{$\forall$}\par
 \hangindent=1em\hyperref[def:aeon]{Aeon}\dotfill\ref{def:aeon}, p.\,\pageref{def:aeon}\,\folioleanhref{QOU.Aeon}{$\forall$}\par
 \hangindent=1em\hyperref[def:aeon-adjacency]{Aeon adjacency}\dotfill\ref{def:aeon-adjacency}, p.\,\pageref{def:aeon-adjacency}\,\folioleanhref{QOU.aeonAdjacent}{$\forall$}\par
-\hangindent=1em\hyperref[def:aether-parameter]{Aether parameter}\dotfill\ref{def:aether-parameter}, p.\,\pageref{def:aether-parameter}\,\folioleanhref{QOU.AetherParameter}{$\forall$}\par
+\hangindent=1em\hyperref[def:aether-parameter]{Aether parameter}\dotfill\ref{def:aether-parameter}, p.\,\pageref{def:aether-parameter}\,\folioleanhref{QOU.AetherParameterRing.aether_parameter_ring}{$\forall$}\par
 \hangindent=1em\hyperref[def:aether-parameter-planck]{Aether parameter and quantum Planck constant}\dotfill\ref{def:aether-parameter-planck}, p.\,\pageref{def:aether-parameter-planck}\,\folioleanhref{QOU.AlgebraicSubstrate.AetherParameterPlanck}{$\forall$}\par
 \hangindent=1em\hyperref[def:algebraic-primality]{Algebraic primality of a strand count}\dotfill\ref{def:algebraic-primality}, p.\,\pageref{def:algebraic-primality}\,\folioleanhref{QOU.Interactions.AlgebraicPrimality.IsAlgebraicallyPrime}{$\forall$}\par
 \hangindent=1em\hyperref[def:algebraic-quantum-volume]{Algebraic quantum volume $\mathrm{Vol}_q(K)$}\dotfill\ref{def:algebraic-quantum-volume}, p.\,\pageref{def:algebraic-quantum-volume}\,\folioleanhref{AlgebraicQuantumVolume}{$\forall$}\par
