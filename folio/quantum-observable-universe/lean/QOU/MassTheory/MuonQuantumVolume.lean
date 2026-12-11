@@ -11,11 +11,8 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Calculus.Deriv.Add
 
 /-!
 # QOU.MassTheory.MuonQuantumVolume — what a quantum volume can change in the muon row
@@ -183,51 +180,47 @@ theorem qPochhammer_succ {K : Type*} [CommRing K] (x p : K) (N : ℕ) :
   refine prod_congr rfl fun k _ => ?_
   ring
 
-/-! ## The energy readout
+/-! ## The energy readout, on polynomials
 
-`E(ħ) = −ħ²·∂_ħ(Q(ħ)/ħ) = Q(ħ) − ħ·Q'(ħ)` (`energyReadout_eq`). It removes the linear term of
-`Q` exactly (`energyReadout_quadratic`): for `Q = V + c₁ħ + c₂ħ²` it is `V − c₂ħ²`. So a
-first-order quantum correction to the volume never reaches the energy reading. -/
+`E(ħ) = Q(ħ) − ħ·Q'(ħ)`. On a polynomial `Q ∈ R[ħ]` the derivative is the formal one, so the
+readout is ring arithmetic (`energyReadoutPoly`). It removes the linear term of `Q` exactly
+(`energyReadoutPoly_quadratic`): for `Q = V + c₁ħ + c₂ħ²` it is `V − c₂ħ²`. So a first-order
+quantum correction to the volume never reaches the energy reading. The identification
+`Q − ħQ' = −ħ²(Q/ħ)'` for a differentiable real `Q` is the one archimedean step, in
+`QOU.Transcendental.MassTheory.MuonEnergyReadout`. -/
 
-/-- The energy readout `Q(ħ) − ħ·Q'(ħ)`. -/
-noncomputable def energyReadout (Q : ℝ → ℝ) (h : ℝ) : ℝ := Q h - h * deriv Q h
+open Polynomial
 
-/-- `Q − ħ·Q' = −ħ²·(Q/ħ)'` at `ħ ≠ 0`, for `Q` differentiable at `ħ`. -/
-theorem energyReadout_eq {Q : ℝ → ℝ} {h : ℝ} (hQ : DifferentiableAt ℝ Q h) (hh : h ≠ 0) :
-    energyReadout Q h = -h ^ 2 * deriv (fun t => Q t / t) h := by
-  have hd : HasDerivAt (fun t => Q t / t) ((deriv Q h * h - Q h * 1) / h ^ 2) h :=
-    HasDerivAt.div hQ.hasDerivAt (hasDerivAt_id' h) hh
-  rw [HasDerivAt.deriv hd, energyReadout, neg_mul, mul_div_cancel₀ _ (pow_ne_zero 2 hh)]
-  ring
+/-- The energy readout `Q − ħ·Q'` of a polynomial, with the formal derivative. -/
+noncomputable def energyReadoutPoly {R : Type*} [CommRing R] (Q : R[X]) : R[X] :=
+  Q - X * derivative Q
 
 /-- On a quadratic `Q = V + c₁ħ + c₂ħ²`, the energy readout is `V − c₂ħ²`: the linear term
 cancels exactly. -/
-theorem energyReadout_quadratic (V c₁ c₂ h : ℝ) :
-    energyReadout (fun t => V + c₁ * t + c₂ * t ^ 2) h = V - c₂ * h ^ 2 := by
-  have hd : deriv (fun t => V + c₁ * t + c₂ * t ^ 2) h = c₁ + c₂ * (2 * h) := by
-    have h1 : HasDerivAt (fun t => V + c₁ * t) (c₁ * 1) h :=
-      HasDerivAt.const_add V (HasDerivAt.const_mul c₁ (hasDerivAt_id' h))
-    have h2 : HasDerivAt (fun t => c₂ * t ^ 2) (c₂ * ((2 : ℕ) * h ^ (2 - 1))) h :=
-      HasDerivAt.const_mul c₂ (hasDerivAt_pow 2 h)
-    have h3 : HasDerivAt (fun t => V + c₁ * t + c₂ * t ^ 2) (c₁ * 1 + c₂ * ((2 : ℕ) * h ^ (2 - 1))) h :=
-      HasDerivAt.add h1 h2
-    rw [HasDerivAt.deriv h3]; push_cast; ring
-  simp only [energyReadout, hd]; ring
+theorem energyReadoutPoly_quadratic {R : Type*} [CommRing R] (V c₁ c₂ : R) :
+    energyReadoutPoly (C V + C c₁ * X + C c₂ * X ^ 2) = C V - C c₂ * X ^ 2 := by
+  simp only [energyReadoutPoly, derivative_add, derivative_C, derivative_mul, derivative_X,
+    derivative_X_pow, mul_one, zero_mul, zero_add, Nat.cast_ofNat]
+  ring_nf
+  simp only [map_ofNat]
+  ring
 
 /-! ## Higher energy readouts
 
-`E_n = Π_{k=1}^{n} (1 − ħ∂_ħ/k)`. One step multiplies `ħᵐ` by `1 − m/k`
-(`energyStep_monomial`), so `E_n` multiplies `ħᵐ` by `readoutFactor n m = Π_{k=1}^{n}(1 − m/k)`,
-which is `1` at `m = 0` and `0` for `1 ≤ m ≤ n` (`readoutFactor_zero`,
-`readoutFactor_eq_zero`): `E_n` keeps the constant term and removes orders `1, …, n` exactly. -/
+`E_n = Π_{k=1}^{n} (1 − ħ∂_ħ/k)`. One step `k − ħ∂_ħ` multiplies `ħᵐ` by `k − m`
+(`energyStep_monomial`, division-free), so `E_n` multiplies `ħᵐ` by
+`readoutFactor n m = Π_{k=1}^{n}(1 − m/k)`, which is `1` at `m = 0` and `0` for `1 ≤ m ≤ n`
+(`readoutFactor_zero`, `readoutFactor_eq_zero`): `E_n` keeps the constant term and removes
+orders `1, …, n` exactly. -/
 
-/-- One step `1 − ħ∂_ħ/k` on `ħᵐ` multiplies it by `1 − m/k`. -/
-theorem energyStep_monomial (k : ℝ) (m : ℕ) (h : ℝ) :
-    h ^ m - h * deriv (fun t => t ^ m) h / k = (1 - m / k) * h ^ m := by
-  rw [HasDerivAt.deriv (hasDerivAt_pow m h)]
+/-- One step `k − ħ∂_ħ` on `ħᵐ` multiplies it by `k − m` (formal derivative, division-free). -/
+theorem energyStep_monomial {R : Type*} [CommRing R] (k : R) (m : ℕ) :
+    C k * X ^ m - X * derivative (X ^ m : R[X]) = C (k - m) * X ^ m := by
   rcases m with _ | m
   · simp
-  · simp only [Nat.add_sub_cancel]; push_cast; rw [pow_succ h m]; ring
+  · rw [derivative_X_pow, map_sub, map_natCast]
+    simp only [Nat.add_sub_cancel]
+    rw [pow_succ X m]; push_cast; ring
 
 /-- The multiplier of `ħᵐ` under `E_n`. -/
 noncomputable def readoutFactor (n m : ℕ) : ℝ := ∏ k ∈ Finset.Icc 1 n, (1 - (m : ℝ) / k)

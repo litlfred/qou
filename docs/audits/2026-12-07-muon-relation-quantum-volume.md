@@ -112,7 +112,8 @@ Owner, verbatim: *"how can we use to close gaps?"*
 ### Energy readout (preregistered: `PREREGISTRATION-energy.md`; output `probe-energy.out.txt`)
 
 E(q) = −ħ_q²·∂_{ħ_q}(Q_J/ħ_q) = Q_J − ħ_q·∂_{ħ_q}Q_J. Lean: `energyReadout_eq` (the two forms
-agree) and `energyReadout_quadratic` (on V + c₁ħ + c₂ħ² it gives V − c₂ħ², so the linear term
+agree; the one archimedean step, `QOU/Transcendental/MassTheory/MuonEnergyReadout.lean`) and
+`energyReadoutPoly_quadratic` (formal derivative, any commutative ring) (on V + c₁ħ + c₂ħ² it gives V − c₂ħ², so the linear term
 cancels exactly). From 1/[n]_p = (1/n)(1 + (n − 1)ħ/2 + (n² − 1)ħ²/12 + …),
 c₂ = (√3/2 − Cl₂(π/3))/6, so E = Vol + 0.024819·ħ_q² + O(ħ³).
 
@@ -129,7 +130,7 @@ is disclosed there.
 
 ### The proton offset 12 (preregistered: `PREREGISTRATION-offset12.md`; output `probe-offset12.out.txt`)
 
-Idea: `energyReadout_quadratic` shows that an energy readout turns a second-order coefficient
+Idea: `energyReadoutPoly_quadratic` shows that an energy readout turns a second-order coefficient
 into a constant offset (E[Q]/ħ² = V/ħ² − c₂), so the pin's −12 might be such an offset. Test:
 replace the pin by m_p/m_e = E[G]/ħ_q², G = 2·V·F_Bor, with no fitted constant, and read off
 what it puts where production has 12.
