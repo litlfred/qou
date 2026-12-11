@@ -123,7 +123,7 @@ lemma traceInner_vecMulVec (M : Matrix (Fin n) (Fin n) ℝ) (v : Fin n → ℝ) 
 theorem posSemidef_of_traceInner_nonneg {M : Matrix (Fin n) (Fin n) ℝ} (hM : M.IsHermitian)
     (h : ∀ X : Matrix (Fin n) (Fin n) ℝ, X.PosSemidef → 0 ≤ traceInner M X) :
     M.PosSemidef := by
-  refine ⟨hM, fun v => ?_⟩
+  refine PosSemidef.of_dotProduct_mulVec_nonneg hM fun v => ?_
   have hv := h _ (posSemidef_vecMulVec_self_star v)
   simp only [star_trivial] at hv ⊢
   rwa [traceInner_vecMulVec] at hv
@@ -146,7 +146,7 @@ lemma quad_single (X : Matrix (Fin n) (Fin n) ℝ) (i j : Fin n) :
 
 lemma diag_nonneg {X : Matrix (Fin n) (Fin n) ℝ} (hX : X.PosSemidef) (i : Fin n) :
     0 ≤ X i i := by
-  have := hX.2 (Pi.single i 1)
+  have := hX.dotProduct_mulVec_nonneg (Pi.single i 1)
   simpa [star_trivial, quad_single] using this
 
 lemma diag_le_trace {X : Matrix (Fin n) (Fin n) ℝ} (hX : X.PosSemidef) (i : Fin n) :
@@ -159,8 +159,8 @@ lemma abs_entry_le_trace {X : Matrix (Fin n) (Fin n) ℝ} (hX : X.PosSemidef) (i
   have hsym : X j i = X i j := by
     have := congrFun (congrFun hX.1 i) j
     simpa [conjTranspose_apply, star_trivial] using this
-  have hp := hX.2 (Pi.single i 1 + Pi.single j 1)
-  have hm := hX.2 (Pi.single i 1 - Pi.single j 1)
+  have hp := hX.dotProduct_mulVec_nonneg (Pi.single i 1 + Pi.single j 1)
+  have hm := hX.dotProduct_mulVec_nonneg (Pi.single i 1 - Pi.single j 1)
   simp only [star_trivial, mulVec_add, mulVec_sub, dotProduct_add, add_dotProduct,
     dotProduct_sub, sub_dotProduct, quad_single, hsym] at hp hm
   have hi := diag_le_trace hX i
@@ -630,14 +630,14 @@ theorem strong_duality_of_primal_slater' [SlaterSeparation] (A : Fin m → Matri
   -- interior point from primal Slater
   -- (the projection onto `V` along `U` has range in `V`, so no surjectivity is needed)
   obtain ⟨r, hr, M, hM⟩ := exists_psd_preimage_near_of_linearMap A C hA
-    (Submodule.IsCompl.projection hVU) (fun v => by
+    (V.projection U hVU) (fun v => by
       obtain ⟨X, hX⟩ := (V.linearProjOfIsCompl U hVU v).2
       exact ⟨X, fun i => congrFun hX i⟩) hXbar
   have hball : ∀ u : Fin m → ℝ, ‖u‖ < r → ∀ t : ℝ, M - p < t → (u, t) ∈ G := by
     intro u hu t ht
     obtain ⟨X, hX, hXc, hXo⟩ := hM u hu
     have hsplit := Submodule.IsCompl.projection_add_projection_eq_self hVU u
-    refine ⟨X, hX, Submodule.IsCompl.projection hVU.symm u,
+    refine ⟨X, hX, U.projection V hVU.symm u,
       (U.linearProjOfIsCompl V hVU.symm u).2, fun i => ?_, by simp only; linarith⟩
     have := congrFun hsplit i
     simp only [Pi.add_apply] at this
@@ -927,7 +927,7 @@ theorem not_hasStrongDuality_unboundedSDP :
     ¬ HasStrongDuality unboundedSDP unboundedSDP_strictlyFeasible := by
   intro H
   obtain ⟨p⟩ := H.pair
-  have h := p.dual_feas.2 (fun _ => 1)
+  have h := p.dual_feas.dotProduct_mulVec_nonneg (fun _ => 1)
   simp [SDPPrimal.dualSlack, unboundedSDP] at h
   simp [dotProduct, Matrix.neg_mulVec, Matrix.one_mulVec] at h
   linarith

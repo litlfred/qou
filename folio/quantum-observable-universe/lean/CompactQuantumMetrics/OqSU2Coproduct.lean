@@ -1,6 +1,7 @@
 import CompactQuantumMetrics.OqSU2ModularNakayama
 import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.Tactic.Group
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # The coproduct of `O_q(SU(2))` and its left-invariant Cartan field

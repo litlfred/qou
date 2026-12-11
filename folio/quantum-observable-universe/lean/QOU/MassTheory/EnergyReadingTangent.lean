@@ -124,6 +124,7 @@ theorem tangent_T (k : ℤ) : tangent (T k : K[T;T⁻¹]) = 1 + (k : K) • ε :
   rw [eval₂_T]
   rcases Int.eq_nat_or_neg k with ⟨n, rfl | rfl⟩
   · rw [zpow_natCast, Units.val_pow_eq_pow_val]
+    show (1 + ε : DualNumber K) ^ n = _
     simpa using one_add_eps_pow (K := K) n
   · rw [zpow_neg, zpow_natCast, ← inv_pow, Units.val_pow_eq_pow_val]
     have : ((onePlusEps (K := K))⁻¹ : (DualNumber K)ˣ).val = 1 - ε := rfl

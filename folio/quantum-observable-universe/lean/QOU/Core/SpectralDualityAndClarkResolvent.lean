@@ -439,20 +439,18 @@ def clarkHerglotzJet {R : Type*} [CommRing R] (alpha : R) (theta : ℕ → R) : 
           theta (j.1 + 1) * clarkHerglotzJet alpha theta (m - j.1)
 termination_by n => n
 decreasing_by
-  simp_wf
-  omega
+  all_goals (simp_wf; try omega)
 
 lemma clarkHerglotzJet_zero {R : Type*} [CommRing R] (alpha : R) (theta : ℕ → R) :
     clarkHerglotzJet alpha theta 0 = 1 := by
-  unfold clarkHerglotzJet
-  rfl
+  rw [clarkHerglotzJet]
 
 lemma clarkHerglotzJet_succ {R : Type*} [CommRing R] (alpha : R) (theta : ℕ → R) (m : ℕ) :
     clarkHerglotzJet alpha theta (m + 1) =
       alpha * theta (m + 1) +
         alpha * ∑ j ∈ Finset.range (m + 1),
           theta (j + 1) * clarkHerglotzJet alpha theta (m - j) := by
-  conv_lhs => unfold clarkHerglotzJet
+  conv_lhs => rw [clarkHerglotzJet]
   rw [Finset.sum_attach (Finset.range (m + 1))
     (fun k => theta (k + 1) * clarkHerglotzJet alpha theta (m - k))]
 
