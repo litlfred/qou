@@ -94,6 +94,7 @@ export default chapter({
         "categorical-neutron-exists-proof",
         "categorical-neutron-unique",
         "categorical-neutron-unique-proof",
+        "borromean-closure-position-symmetry",
         "antiparticle-crossing-reversal",
         "antiparticle-crossing-reversal-proof",
         "antiparticle-mirror-volume",

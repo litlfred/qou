@@ -1,7 +1,9 @@
-The triple $(\mathfrak{u}, \mathfrak{u}, \mathfrak{d})$ and the Borromean braiding pattern $\mathcal{B}_3$ uniquely determine the [categorical proton](#def:categorical-proton) $\mathfrak{p}$ up to braid isotopy:
+For the fixed Borromean word $\mathcal{B}_3 = (\sigma_0\sigma_1^{-1})^3$ underlying the [categorical proton](#def:categorical-proton)
 
 $$
-\mathfrak{p} = \mathcal{B}_3(\mathfrak{u}, \mathfrak{u}, \mathfrak{d}) \in H_3(q).
+\mathfrak{p} = \mathcal{B}_3(\mathfrak{u}, \mathfrak{u}, \mathfrak{d}) \in H_3(q),
 $$
 
-For a fixed word, its :refterm[Hecke normal form]{#hecke-normal-form} in $H_3(q)$ is unique. The $S_3$ permutation symmetry of the Borromean components makes the closure independent of the position assignments up to isotopy of the closure; the normal form itself depends on the positions.
+the :refterm[Hecke normal form]{#hecke-normal-form} is unique: over a nontrivial commutative ring, any coordinate vector in the normal-form basis that evaluates to $(\sigma_0\sigma_1^{-1})^3$ in every algebra satisfying the Hecke quadratic and braid relations is the one computed from the word. The normal form depends on which strand carries which label: the generators $\sigma_0$ and $\sigma_1$ are conjugate, $\sigma_0\sigma_1\sigma_0 = \sigma_1(\sigma_0\sigma_1)$, yet their normal forms differ.
+
+That the position of the labels does not matter up to isotopy of the closure is discussed in [the Borromean position-symmetry remark](#rem:borromean-closure-position-symmetry).
