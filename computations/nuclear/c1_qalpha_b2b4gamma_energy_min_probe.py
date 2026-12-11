@@ -1109,7 +1109,32 @@ def main() -> int:
     # Strutinsky table de(M; grid point), units hw0:
     de_tab: list[dict[int, mp.mpf]] = []
     t_tab = time.monotonic_ns()
+    # Restart checkpoint (transient, never committed): rows keyed by a hash of the library
+    # source, the grid, the particle numbers and the precision, so a stale cache is ignored.
+    import hashlib  # noqa: E402
+
+    ck_key = hashlib.sha256(
+        (
+            (HERE / "triaxial_nilsson_strutinsky.py").read_text(encoding="utf-8")
+            + repr([(str(a), str(b), str(c)) for a, b, c in grid])
+            + repr(m_needed)
+            + str(WORK_DPS)
+            + str(c_kenyon_unit)
+        ).encode()
+    ).hexdigest()
+    ck_path = Path(os.environ.get("QOU_C1_CHECKPOINT", "/tmp/c1-de-table-checkpoint.jsonl"))
+    ck_rows: dict[int, dict[int, mp.mpf]] = {}
+    if ck_path.exists():
+        for line_ck in ck_path.read_text(encoding="utf-8").splitlines():
+            rec = json.loads(line_ck)
+            if rec.get("key") == ck_key:
+                ck_rows[int(rec["ig"])] = {int(k): mp.mpf(v) for k, v in rec["row"].items()}
+    n_from_ck = 0
     for ig, (b2v, gv, b4v) in enumerate(grid):
+        if ig in ck_rows:
+            de_tab.append(ck_rows[ig])
+            n_from_ck += 1
+            continue
         lv = tns.unit_spectrum(b2v, gv, b4v, e0_unit_of)
         row: dict[int, mp.mpf] = {}
         lam_prev = None
@@ -1122,6 +1147,8 @@ def main() -> int:
             m_prev = m_p
             row[m_p] = de_v
         de_tab.append(row)
+        with ck_path.open("a", encoding="utf-8") as fh_ck:
+            fh_ck.write(json.dumps({"key": ck_key, "ig": ig, "row": {str(k): mp.nstr(v, WORK_DPS) for k, v in row.items()}}) + "\n")
         if ig % 10 == 0:
             print(f"  grid {ig + 1}/174 ({(time.monotonic_ns() - t_tab) // 1_000_000_000} s)", flush=True)
 
@@ -1286,6 +1313,7 @@ def main() -> int:
         "beta4": [fmt(x) for x in b4_grid], "points": len(grid),
         "N_max": tns.N_MAX, "smoothing_width_hw": "1", "curvature_order_p": 2,
         "particle_numbers": m_needed,
+        "rows_restored_from_restart_checkpoint": n_from_ck,
     })
     wb.add_data("diagnostics", {
         "wigner_eckart_diagonal_resid": fmt(we_resid),
