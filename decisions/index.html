@@ -89,7 +89,7 @@ li.ms{padding:8px 0;font-size:20px;font-weight:800}
 <label class="toggle"><input type="checkbox" id="showq"> Show original words where kept</label>
 <p class="count" id="count">Loading…</p>
 <ul id="list"></ul>
-<button class="more" id="more" hidden>Show more</button>
+<button class="more" id="more" hidden>See more</button>
 </main>
 <script>
 {
@@ -98,7 +98,7 @@ const KIND={ruling:"Ruling","working-instruction":"Working instruction","standin
 const AUTH={"own-tap":"Own tap","own-words":"Own words","standing-rule":"Standing rule",delegated:"Delegated",gate:"Gate",unrecorded:"Anchor not recorded"};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
-let D=[],byId={},view="closed",week=null,shown=100,open=new Set();
+let D=[],byId={},view="closed",week=null,shown=19,open=new Set();
 const kinds=[];const color=k=>`var(--k${Math.max(0,kinds.indexOf(k))%5})`;
 const wkOf=d=>{const t=new Date(d+"T00:00:00Z");const day=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-day);return t.toISOString().slice(0,10)};
 function init(data){
@@ -174,10 +174,10 @@ function render(){
 document.addEventListener("click",e=>{
   const j=e.target.closest("[data-jump]");if(j){e.preventDefault();const id=j.dataset.jump;view="all";open.add(id);for(const s of["q","kind","topic","auth","stat","mile"])$(s).value="";week=null;const R=rows();shown=Math.max(shown,R.findIndex(r=>r.id===id)+20);drawStrip();render();location.hash=id;document.getElementById("r-"+id)?.scrollIntoView({block:"center"});return}
   const b=e.target.closest("li.r>button");if(b){const id=b.dataset.id;open.has(id)?open.delete(id):open.add(id);render();document.getElementById("r-"+id)?.querySelector("button").focus();return}
-  const w=e.target.closest(".wk");if(w){week=week===w.dataset.w?null:w.dataset.w;shown=100;drawStrip();render();return}
-  const t=e.target.closest(".tabs button");if(t){view=t.id.slice(2);shown=100;location.hash=view;render()}
+  const w=e.target.closest(".wk");if(w){week=week===w.dataset.w?null:w.dataset.w;shown=19;drawStrip();render();return}
+  const t=e.target.closest(".tabs button");if(t){view=t.id.slice(2);shown=19;location.hash=view;render()}
 });
-for(const s of["q","kind","topic","auth","stat","mile"])$(s).addEventListener("input",()=>{shown=100;render()});
+for(const s of["q","kind","topic","auth","stat","mile"])$(s).addEventListener("input",()=>{shown=19;render()});
 $("more").addEventListener("click",()=>{shown+=100;render()});
 $("showq").addEventListener("change",e=>document.body.classList.toggle("showq",e.target.checked));
 if(window.DECISIONS)init(window.DECISIONS);

@@ -48,6 +48,8 @@ Each row of the named-choices register (`intro-named-choices.md`) is a record of
 
 **Work items and hierarchy.** Each open row is also a bean (`qou-nq<N>`), nested milestone `qou-nt00` → group epic (`qou-nt02`…`qou-nt14`) → row, with `blocked_by` from its "Rests on" cell (`scripts/decision-log/sync_named_choice_beans.py <beans checkout>`); the record names it as `workItem`. Dependencies live in the beans, nowhere else. `render_named_choices.py --hierarchy` renders the table nested and indented with a Work item column (the ratchet parses it unchanged); the viewer nests the same way when filtered to the milestone.
 
+**Large tables.** Past 19 top-level open questions, a generated table shows the first 19 inline and the rest (with the closed rows) behind "see more" on the website and in an appendix in the PDF (`render_named_choices.py --write` writes the overflow to `appendix-open-questions/`; the ratchet must then read both). The viewer shows 19 at a time.
+
 **Reused viewers.** Every record also carries the `todo/1.0.0` fields (filled by `build_index.py`), and `decisions/` is declared with typology `todo-items`, so the platform's todos state-viewer and boards read the log; the beans viewer shows the work items.
 
 ## Pull requests are open questions
