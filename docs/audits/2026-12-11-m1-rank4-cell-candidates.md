@@ -58,7 +58,7 @@ Four nucleons on 3 quark strands each (12 spin-½ strands), with each nucleon th
 lowest-spin (singlet at four nucleons) channel. The preregistered prediction was that the cell equals T5 exactly. The
 reason: P_(2,1) is spin ½ with multiplicity 2, so the quark-level log closure differs from T5 by n(ln 2 − 2 ln[2]), and
 a term linear in n has no rank-4 Möbius part. Confirmed by direct multiplicity counting (`probe_quark12.out.txt`):
-difference 3e-50, cell **−32.41 MeV** at q₀. Without bonds the quark level adds nothing to T5; with cup–cap bonds it is
+difference below 1e-99 (ball arithmetic), cell **−32.42 MeV** at q₀. Without bonds the quark level adds nothing to T5; with cup–cap bonds it is
 the K4 web (C3, −0.44 MeV). The E₀·ln τ reading is unchanged here. Changing it would be a core-definition question for
 the owner.
 
