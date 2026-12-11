@@ -609,6 +609,15 @@ denominator, or state the quantity as a divided power (`x^[n] = xⁿ/n!` as the 
 the divided-power conventions already in the corpus. The `divided-power` strangler
 ratchet ([`strangler-guard`](strangler-guard.md)) holds the line.
 
+**No half-powers of q where a restatement exists (STRICT, owner 2026-12-11).**
+Owner: *"add to comm ring R/divided poweere strangulation milestone - where can restate
+w/o q^½ do so."* State Hecke / Temperley–Lieb / q-number results over ℤ[q^{±1}] (a unit
+`q : Rˣ`), not with a square root `q ^ (1/2 : ℝ)`, `Real.sqrt q`, a `qHalf` variable or a
+hypothesis `s ^ 2 = q`: change the parameter q^½ ↦ q, or clear the half-power factor.
+q^½ stays only where it is genuinely needed (comparison with classical Jones / Kauffman
+values, framing, modular-double b-parameters). The `half-power` strangler ratchet
+([`strangler-guard`](strangler-guard.md)) holds the line.
+
 **Measured values never enter a formal proof** (`req:content-lifecycle#no-measured-values-in-proofs`;
 the owner is a mathematician). The CODATA row of the table above is for a labelled
 input definition behind the archimedean wall, read only by compute and witnesses;

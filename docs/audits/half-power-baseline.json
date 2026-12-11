@@ -1,0 +1,666 @@
+{
+ "$comment": "Ratchet baseline for scripts/half-power-audit.py --check (owner ruling 2026-12-11, milestone qou-ifwe, epic qou-dk7p). Per-file counts of square roots of q. Drains only: lower with --shrink, never raise by hand.",
+ "schema": "half-power-audit/v1",
+ "files": {
+  "folio/quantum-observable-universe/appendix-knot-periodic-table/knot-periodic-table.md": {
+   "md-power": 3
+  },
+  "folio/quantum-observable-universe/appendix-mass-binding-algorithms/tm-general-form.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/appendix-mass-binding-algorithms/tm-heavy-atom-examples.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/appendix-mass-binding-algorithms/tm-interactions.md": {
+   "md-power": 3
+  },
+  "folio/quantum-observable-universe/appendix-mass-binding-algorithms/tm-knot-pairs-intro.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/appendix-mass-binding-algorithms/tm-knot-pairs.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/appendix-mass-binding-algorithms/tm-notation-table1-data.md": {
+   "md-power": 3
+  },
+  "folio/quantum-observable-universe/appendix-mass-binding-algorithms/tm-notation-table2-data.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/appendix-mass-binding-algorithms/tm-worked-examples.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/appendix-mass-binding-algorithms/witness-computation-method.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-comparison.md": {
+   "md-power": 1,
+   "md-sqrt": 1
+  },
+  "folio/quantum-observable-universe/appendix-standard-model/complex-skew-cayley-full-ckm-jarlskog-comparison.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/appendix-surreals/analytic-obstructions.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/appendix-surreals/categorical-sha-local-global.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/appendix-surreals/jones-birthday.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/appendix-surreals/surreal-appendix-intro.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/braids-and-knots/bar-involution-c5-algebraic-identities.md": {
+   "md-power": 7
+  },
+  "folio/quantum-observable-universe/braids-and-knots/braid-group-su2.md": {
+   "md-power": 4
+  },
+  "folio/quantum-observable-universe/braids-and-knots/feynman-eigenbasis.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/braids-and-knots/markov-axioms-primitive.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/braids-and-knots/q-casimir-exists-proof.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/brings-surface/approach-to-exceptional-divisor.md": {
+   "md-sqrt": 2
+  },
+  "folio/quantum-observable-universe/brings-surface/descartes-elliptic-curve-proof.md": {
+   "md-sqrt": 3
+  },
+  "folio/quantum-observable-universe/brings-surface/descartes-elliptic-curve.md": {
+   "md-power": 1,
+   "md-sqrt": 4
+  },
+  "folio/quantum-observable-universe/brings-surface/embeddability-closure-spectral-filter.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/brings-surface/fivefold-sheets-golden-ratio.md": {
+   "md-power": 4
+  },
+  "folio/quantum-observable-universe/brings-surface/thurston-relaxation.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/climax-volume-mass/commutative-crossing-energy.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/climax-volume-mass/q-angular-momentum-interpretation.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry-prop.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/eightfold-way/nonet-annular-singlet-and-borromean-discharge-comparison.md": {
+   "md-power": 6
+  },
+  "folio/quantum-observable-universe/fluid-dynamics/discrete-quantum-pressure.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/fluid-dynamics/half-twist-dihedral-framing-and-pion-sphere-ladder-benchmark.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/fluid-dynamics/tfcg-half-twist-k2-pion-sphere-unification.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/fluid-dynamics/tower-quantum-pressure.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/information-theory/g-q-closed-form.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/information-theory/golden-ratio-transport.md": {
+   "md-sqrt": 2
+  },
+  "folio/quantum-observable-universe/information-theory/skein-turing-machine.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/information-theory/substrate-computation.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/information-theory/swampland-emergent-coupling.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md": {
+   "md-sqrt": 1
+  },
+  "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md": {
+   "md-sqrt": 1
+  },
+  "folio/quantum-observable-universe/knots-particles-confinement/crossing-energy.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/knots-particles-confinement/knot-particle-generation-consequences.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/knots-particles-confinement/knot-particle-generation-interpretation.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/lean/BraidKnotOctonion/BraidGroupNStrand.lean": {
+   "lean-sq-eq": 1
+  },
+  "folio/quantum-observable-universe/lean/BraidKnotOctonion/PhiQTowerAlgebraicStratification.lean": {
+   "lean-sq-eq": 1
+  },
+  "folio/quantum-observable-universe/lean/BraidKnotOctonion/ThreeCalibrationInputs.lean": {
+   "lean-sq-eq": 1
+  },
+  "folio/quantum-observable-universe/lean/CompactQuantumMetrics/OqSU2BudgetAllDirections.lean": {
+   "lean-sq-eq": 2
+  },
+  "folio/quantum-observable-universe/lean/CompactQuantumMetrics/OqSU2BudgetHaar.lean": {
+   "lean-sq-eq": 2
+  },
+  "folio/quantum-observable-universe/lean/CompactQuantumMetrics/OqSU2BudgetSign.lean": {
+   "lean-sq-eq": 2
+  },
+  "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/QBetaPerBlockChiClosedForms.lean": {
+   "lean-sq-eq": 1
+  },
+  "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/QSubstrate.lean": {
+   "lean-sq-eq": 1
+  },
+  "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/volume_perturbation.lean": {
+   "lean-sq-eq": 1
+  },
+  "folio/quantum-observable-universe/lean/QOU/BringsSurface/ComplexifiedCartanModularDoubleHitchinBridge.lean": {
+   "lean-name": 194
+  },
+  "folio/quantum-observable-universe/lean/QOU/Core/C1ConnectionAlgebraicIdentities.lean": {
+   "lean-sq-eq": 2
+  },
+  "folio/quantum-observable-universe/lean/QOU/Core/C1SeriesCoeffs.lean": {
+   "lean-sq-eq": 1
+  },
+  "folio/quantum-observable-universe/lean/QOU/Core/ExteriorQuotientNormalisation.lean": {
+   "lean-sq-eq": 1
+  },
+  "folio/quantum-observable-universe/lean/QOU/Core/NamedChoiceWave2Closures.lean": {
+   "lean-name": 54,
+   "lean-sq-eq": 1
+  },
+  "folio/quantum-observable-universe/lean/QOU/EightfoldWay/FlavorSplitSubstrateMass.lean": {
+   "lean-name": 2
+  },
+  "folio/quantum-observable-universe/lean/QOU/EightfoldWay/NonetAnnularSingletAndBorromeanDischarge.lean": {
+   "lean-name": 49,
+   "lean-sq-eq": 4
+  },
+  "folio/quantum-observable-universe/lean/QOU/FluidDynamics/q_ns_block_viscous_dissipation.lean": {
+   "lean-sq-eq": 2
+  },
+  "folio/quantum-observable-universe/lean/QOU/FluidDynamics/q_ns_haar_budget_full.lean": {
+   "lean-sq-eq": 1
+  },
+  "folio/quantum-observable-universe/lean/QOU/MassTheory/EmSpectralCompleteness.lean": {
+   "lean-name": 19,
+   "lean-sq-eq": 1
+  },
+  "folio/quantum-observable-universe/lean/QOU/Nuclear/BorromeanDiquarkQuadrupoleSplit.lean": {
+   "lean-name": 65,
+   "lean-sq-eq": 4
+  },
+  "folio/quantum-observable-universe/lean/QOU/Nuclear/C1NewtonRamification.lean": {
+   "lean-sq-eq": 4
+  },
+  "folio/quantum-observable-universe/lean/QOU/Nuclear/DFrameClosedFormExponents.lean": {
+   "lean-sq-eq": 1
+  },
+  "folio/quantum-observable-universe/lean/QOU/Nuclear/EdgeLinkArcFactor.lean": {
+   "lean-sq-eq": 2
+  },
+  "folio/quantum-observable-universe/lean/QOU/Nuclear/HalfTwistDihedralFramingAndPionSphereLadder.lean": {
+   "lean-name": 135,
+   "lean-sq-eq": 1
+  },
+  "folio/quantum-observable-universe/lean/QOU/Nuclear/InterfaceScalar.lean": {
+   "lean-sq-eq": 1
+  },
+  "folio/quantum-observable-universe/lean/QOU/Nuclear/TetrahedronEdgeQWeylBridge.lean": {
+   "lean-name": 145
+  },
+  "folio/quantum-observable-universe/lean/QOU/Observations/RydbergContentLadder.lean": {
+   "lean-name": 5
+  },
+  "folio/quantum-observable-universe/lean/QOU/StandardModel/PostLandingSmClassDischarges.lean": {
+   "lean-name": 25,
+   "lean-sq-eq": 1
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/MarkovZNLegacy.lean": {
+   "lean-sq-eq": 1,
+   "lean-sqrt": 2
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCanonicalMarkovWeightsExplicitSpec.lean": {
+   "lean-sqrt": 6
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/MarkovParameterSymmetricForm.lean": {
+   "lean-sqrt": 7
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaQStarClosedFormExclusion.lean": {
+   "lean-sqrt": 2
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QSubstrateSqrt.lean": {
+   "lean-rpow": 2
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/HeckeTemperleyLieb/MarkovAxiomsPrimitiveReal.lean": {
+   "lean-sqrt": 2
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/HeckeTemperleyLieb/MarkovConventionSeparation.lean": {
+   "lean-sqrt": 3
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/BalancedMomentConfluenceReal/ContinuousQint.lean": {
+   "lean-sqrt": 1
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/GroundStateOrderingRefutationReal/ZCLtSelf.lean": {
+   "lean-sqrt": 1
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/GroundStateOrderingRefutationReal/ZCSqEq.lean": {
+   "lean-sqrt": 1
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/NuclearNormalForms.lean": {
+   "lean-rpow": 5
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/RpowAlgebra.lean": {
+   "lean-rpow": 3,
+   "lean-sqrt": 5
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/C1ConnectionAlgebraicIdentities.lean": {
+   "lean-rpow": 3
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/C1ConnectionAnalyticDischarge.lean": {
+   "lean-sq-eq": 2
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/DecayLadderConventionDPositivityReal.lean": {
+   "lean-sqrt": 4
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/EigenphaseCarrierVacuity.lean": {
+   "lean-sqrt": 2
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/HalfTwistDihedralFramingReal.lean": {
+   "lean-sqrt": 10
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/InterfaceScalarReal.lean": {
+   "lean-sqrt": 5
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/RpowSqrtHelpers.lean": {
+   "lean-rpow": 2,
+   "lean-sqrt": 2
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/Zeta/KowalskiWeylBeta.lean": {
+   "lean-sqrt": 2
+  },
+  "folio/quantum-observable-universe/mass-endomorphism/conj-qbeta-c-k-closed-forms-derivation.md": {
+   "md-sqrt": 4
+  },
+  "folio/quantum-observable-universe/mass-endomorphism/conj-qbeta-c-k-closed-forms.md": {
+   "md-sqrt": 2
+  },
+  "folio/quantum-observable-universe/mass-endomorphism/markov-trace-frobenius-selection-proof.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/mass-endomorphism/markov-z-reconciliation.md": {
+   "md-power": 7,
+   "md-sqrt": 2
+  },
+  "folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism-conjecture.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/mass-endomorphism/qbeta-canonical-markov-weights-explicit-instance-comparison.md": {
+   "md-sqrt": 1
+  },
+  "folio/quantum-observable-universe/mass-endomorphism/qbeta-canonical-markov-weights-explicit-instance-proof.md": {
+   "md-sqrt": 2
+  },
+  "folio/quantum-observable-universe/mass-endomorphism/qbeta-canonical-markov-weights-explicit-instance.md": {
+   "md-power": 2,
+   "md-sqrt": 2
+  },
+  "folio/quantum-observable-universe/mass-endomorphism/qbeta-per-block-chi-closed-forms-extensions.md": {
+   "md-sqrt": 2
+  },
+  "folio/quantum-observable-universe/mass-endomorphism/qou-motivic-galois-instance.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/algebraic-geometric-dilog-equivalence.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/mass-theory/alpha-basis-knot-delta-q-proof.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/alpha-basis-knot-delta-q.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/alpha-k-derivation-procedure-proof.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness-context.md": {
+   "md-power": 4
+  },
+  "folio/quantum-observable-universe/mass-theory/archimedean-image-table-table1-data.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation-proof.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/mass-theory/binding-genfun-qdifference.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/binding-scale-catalan.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/mass-theory/brane-tower-z-habiro.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/categorical-transfer-matrix-properties.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/delta-max-uniform-bound.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/deuteron-fusion-frame-proof.md": {
+   "md-sqrt": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/deuteron-fusion-frame.md": {
+   "md-sqrt": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/em-spectral-completeness.md": {
+   "md-power": 6
+  },
+  "folio/quantum-observable-universe/mass-theory/figure-8-archimedean-illustration.md": {
+   "md-power": 3
+  },
+  "folio/quantum-observable-universe/mass-theory/flavor-split-substrate-comparison.md": {
+   "md-power": 4,
+   "md-sqrt": 5
+  },
+  "folio/quantum-observable-universe/mass-theory/gb-residue-spectral-sum-proof.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/mass-theory/gb-residue-spectral-sum.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/mass-theory/geom-yekutieli-alignment.md": {
+   "md-power": 4
+  },
+  "folio/quantum-observable-universe/mass-theory/gs-archimedean-agreement-residue.md": {
+   "md-sqrt": 2
+  },
+  "folio/quantum-observable-universe/mass-theory/gs-archimedean-agreement-trace.md": {
+   "md-sqrt": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/habiro-pochhammer-bridge.md": {
+   "md-sqrt": 2
+  },
+  "folio/quantum-observable-universe/mass-theory/habiro-precision-ladder-equivalence.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/habiro-residue-sum-equivalence-proof.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/mass-theory/habiro-residue-sum-equivalence.md": {
+   "md-power": 3
+  },
+  "folio/quantum-observable-universe/mass-theory/hoefsmit-V21-cos-symmetrization.md": {
+   "md-sqrt": 2
+  },
+  "folio/quantum-observable-universe/mass-theory/hoefsmit-scattering-pipeline.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/hook-weight-derivation-proof.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/mass-theory/interface-knot-markov-z-numerical.md": {
+   "md-sqrt": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/ks-multiplicativity-via-markov.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/markov-pair-z2.md": {
+   "md-power": 4,
+   "md-sqrt": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/markov-trace-ratio-exact-proof.md": {
+   "md-power": 8
+  },
+  "folio/quantum-observable-universe/mass-theory/markov-trace-ratio-exact.md": {
+   "md-power": 4
+  },
+  "folio/quantum-observable-universe/mass-theory/mass-spectrum-generating-function.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/mass-table-z1-20.md": {
+   "md-power": 2,
+   "md-sqrt": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/operator-selection-lp-interpretation.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/pentagon-uv-commutation.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/phi-q-tower-algebraic-stratification.md": {
+   "md-power": 3
+  },
+  "folio/quantum-observable-universe/mass-theory/pre-tau-vs-post-tau.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/q-beta-c3-hopf-three-fold-markov-context.md": {
+   "md-sqrt": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/q-beta-categorical-precision-ladder-context.md": {
+   "md-sqrt": 2
+  },
+  "folio/quantum-observable-universe/mass-theory/q-beta-q-eq-one-shadow-gate-proof.md": {
+   "md-power": 6
+  },
+  "folio/quantum-observable-universe/mass-theory/q-beta-radius-of-convergence-gate.md": {
+   "md-sqrt": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/qbeta-z-recursion-to-ck-recursion-bridge-proof.md": {
+   "md-sqrt": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/quantum-dilogarithm-stratified-partial-argument.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/mass-theory/rem-qstar-decay-sector-q0.md": {
+   "md-sqrt": 8
+  },
+  "folio/quantum-observable-universe/mass-theory/square-series-multisummability-prior-art.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/three-calibration-inputs.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/transfer-matrix-operator.md": {
+   "md-power": 4
+  },
+  "folio/quantum-observable-universe/mass-theory/vhat-pair-commutation-trace-proof.md": {
+   "md-power": 3
+  },
+  "folio/quantum-observable-universe/mass-theory/vhat-pair-commutation-trace.md": {
+   "md-power": 3
+  },
+  "folio/quantum-observable-universe/mass-theory/y-lambda-cyclotomic-factorization.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/y-lambda-recipe-from-partition.md": {
+   "md-sqrt": 1
+  },
+  "folio/quantum-observable-universe/models-of-qous/jones-polynomials.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/notation/notation-collisions.md": {
+   "md-power": 3
+  },
+  "folio/quantum-observable-universe/notation/notation-register-table3-data.md": {
+   "md-power": 4
+  },
+  "folio/quantum-observable-universe/nuclear-interactions/audit/qbeta-trace-counit-convergence-probe.md": {
+   "md-sqrt": 2
+  },
+  "folio/quantum-observable-universe/nuclear-interactions/b3-local-minimum.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/nuclear-interactions/borromean-diquark-quadrupole-split-comparison.md": {
+   "md-power": 6
+  },
+  "folio/quantum-observable-universe/nuclear-interactions/borromean-diquark-quadrupole-split.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/nuclear-interactions/cottingham-np-split-comparison.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/nuclear-interactions/interface-band-between-isospin-weights.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/nuclear-interactions/jucys-murphy-four-row-wigner-cusp-benchmark.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/observations/atom-mass-full-hecke.md": {
+   "md-sqrt": 2
+  },
+  "folio/quantum-observable-universe/observations/borromean-diquark-quadrupole-split-conjecture.md": {
+   "md-power": 4
+  },
+  "folio/quantum-observable-universe/observations/building-block-knots-table3-data.md": {
+   "md-power": 12
+  },
+  "folio/quantum-observable-universe/observations/building-block-knots-table6-data.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/observations/building-block-knots.md": {
+   "md-power": 4
+  },
+  "folio/quantum-observable-universe/observations/elliptic-stability-locus.md": {
+   "md-sqrt": 1
+  },
+  "folio/quantum-observable-universe/observations/eos-borromean-cfl-proof.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/observations/feynman-qou-comparison.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/observations/hadron-half-life-verification-table1-data.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/observations/mu-p-residual-two-readings.md": {
+   "md-sqrt": 2
+  },
+  "folio/quantum-observable-universe/observations/qvalue-observation.md": {
+   "md-power": 4
+  },
+  "folio/quantum-observable-universe/observations/shell-threading-conjecture.md": {
+   "md-power": 4
+  },
+  "folio/quantum-observable-universe/observations/strangelet-double-beta.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/observations/trace-ratio-interpretation.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/observations/tritium-decay-knot-equation.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/predicted-spectra/alpha-em-categorical-trace-ratio.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/predicted-spectra/bar-t-duality-substrate-proof.md": {
+   "md-power": 2,
+   "md-sqrt": 1
+  },
+  "folio/quantum-observable-universe/predicted-spectra/beta-decay-skein-properties.md": {
+   "md-power": 15
+  },
+  "folio/quantum-observable-universe/predicted-spectra/chebyshev-torus-coefficients.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/predicted-spectra/e-hartree-categorical-derivation.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/predicted-spectra/em-completeness-interpretation.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/predicted-spectra/em-coupling-projection-discussion.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/predicted-spectra/em-coupling-projection-proof.md": {
+   "md-power": 5
+  },
+  "folio/quantum-observable-universe/predicted-spectra/em-coupling-projection.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/predicted-spectra/golden-ratio-degeneration.md": {
+   "md-sqrt": 1
+  },
+  "folio/quantum-observable-universe/predicted-spectra/golden-skew-dual-node.md": {
+   "md-sqrt": 1
+  },
+  "folio/quantum-observable-universe/predicted-spectra/gram-determinant-plancherel-ratio.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/predicted-spectra/groebner-nf-computation.md": {
+   "md-power": 3
+  },
+  "folio/quantum-observable-universe/predicted-spectra/hadron-half-life-proof.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/predicted-spectra/kummer-shell-closure.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/predicted-spectra/parity-violation-skein-proof.md": {
+   "md-power": 4
+  },
+  "folio/quantum-observable-universe/predicted-spectra/q-chromaticity.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/predicted-spectra/quantum-dilogarithm-volume-consequences.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/predicted-spectra/reidemeister-action-table.md": {
+   "md-power": 4
+  },
+  "folio/quantum-observable-universe/predicted-spectra/schrodinger-color-falsifiability.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/predicted-spectra/schwinger-measure-computational-time.md": {
+   "md-power": 1,
+   "md-sqrt": 2
+  },
+  "folio/quantum-observable-universe/predicted-spectra/skein-finiteness-bound-table1-data.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse-melt.md": {
+   "md-sqrt": 2
+  },
+  "folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse-prior-art.md": {
+   "md-sqrt": 1
+  },
+  "folio/quantum-observable-universe/predicted-spectra/topology-geometry-boundary-table-data.md": {
+   "md-power": 4
+  },
+  "folio/quantum-observable-universe/predicted-spectra/trace-ratio-observable-proof.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/braiding-conventions-intro.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/sign-as-spin-structure.md": {
+   "md-power": 1
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/sqrt-q-ribbon-structure.md": {
+   "md-power": 2
+  },
+  "folio/quantum-observable-universe/stochastic-mechanics/bar-involution-table3-data.md": {
+   "md-power": 2
+  }
+ }
+}

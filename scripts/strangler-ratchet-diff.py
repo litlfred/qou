@@ -54,8 +54,10 @@ def ratchets() -> dict:
             if g["mode"] == "strict" and g["cmd"][-1] == "--check" and g["cmd"][0] == "python3"}
 
 
-# Paths a ratchet reads. Only these are extracted for the merge base.
-TREE = ["folio/quantum-observable-universe/lean", "scripts", "docs/audits"]
+# Paths a ratchet reads. Only these are extracted for the merge base. The
+# content .md glob is for half-power-audit.py (it counts q^{1/2} in prose too).
+TREE = ["folio/quantum-observable-universe/lean", "scripts", "docs/audits",
+        ":(glob)folio/quantum-observable-universe/**/*.md"]
 
 FINDING = re.compile(r"^(NEW|GREW)\s+(\S+)\s*(.*)$")
 COUNT = re.compile(r"^(?:(?P<cls>[\w-]+):\s*)?\(?(?P<old>\d+)\s*->\s*(?P<new>\d+)\)?")
@@ -100,7 +102,7 @@ def run_ratchet(root: Path, script: str) -> tuple[dict, str] | None:
 
 def base_tree(sha: str) -> Path | None:
     """Extract the ratchet inputs at `sha` once, cached per sha."""
-    cache = Path(os.environ.get("TMPDIR", tempfile.gettempdir())) / f"strangler-ratchet-base-v2-{sha[:12]}"
+    cache = Path(os.environ.get("TMPDIR", tempfile.gettempdir())) / f"strangler-ratchet-base-v3-{sha[:12]}"
     if (cache / ".done").exists():
         return cache
     r = subprocess.run(["git", "archive", "--format=tar", sha, *TREE], cwd=ROOT,
@@ -171,7 +173,9 @@ def selftest() -> int:
     dp = parse("  NEW   a/Z.lean  | 67: def s := b n / n !\n  GREW  a/T.lean  (10 -> 11)\n")
     assert dp == {("a/Z.lean", ""): 1, ("a/T.lean", "count"): 11}, dp
     r = ratchets()
-    assert {"transcendental-boundary", "base-ring", "mathlibext-namespace"} <= set(r), r
+    assert {"transcendental-boundary", "base-ring", "mathlibext-namespace", "half-power"} <= set(r), r
+    hp = parse("NEW  a/X.md  md-power: 0 -> 3\nGREW b/Y.lean  lean-name: 2 -> 4\n")
+    assert hp == {("a/X.md", "md-power"): 3, ("b/Y.lean", "lean-name"): 4}, hp
     print("selftest ok")
     return 0
 
