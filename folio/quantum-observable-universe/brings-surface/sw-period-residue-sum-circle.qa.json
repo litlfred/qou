@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8386f71f415b",
+          "ts": "693f0277a348",
+          "lean": "093a36be143e",
+          "lean_statement": "63238dbe419c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R4-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T21:10:26.067Z",
+        "reviewed_sha": "d8d03ce41e70047a6de14f3329be308b7d23168c",
+        "evidence": "QOU/Transcendental/BringsSurface/SWResidueCircle.lean circleIntegral_principal_parts (one T3 decl, compiled, standard axioms): f = g + sum_p sum_{k<m} a p k (z-p)^-(k+1), g continuous on closed disc and differentiable in the open ball (weaker than the narrative's 'holomorphic on a neighbourhood'), no pole on the circle, R>0, m>=1 => circle integral = 2 pi i sum over enclosed p of a p 0 = Res_p. Matches the statement; proof explains linearity, Cauchy for g and outside simple poles, exact higher terms, 2 pi i for inside simple poles, as the Lean does. Nits (not equivalence): prf .ts has no of:/cites (md cites ahlfors1979, forster1981) and its title mentions the branch-locus algebra the proof does not treat."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T21:10:26.067Z"
+}
