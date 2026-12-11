@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6dd8a0220a3d",
+          "ts": "6534a7f20376"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:26:54.892Z",
+        "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
+        "notes": "Verified 1-to-1 against QOU.Information.JonesTractable.jvw_tractable_orders (QOU/InformationTheory/JonesTractableOrders.lean:112, sorry-free in CyclotomicField 12 Q): primitive root orders 1, 2, 4, 4, 3, 3 of {1, -1, i, -i, omega, omega^-1}, absence of primitive 6th roots among them, and 4 does not divide 6; repaired sentence-initial symbol and completed t = q^{+-2} step in jvw-tractable-orders-proof.md."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T23:26:54.892Z"
+}

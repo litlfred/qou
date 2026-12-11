@@ -27,7 +27,7 @@
     "idempotent",
     "memoryless"
   ],
-  "leanRef": "qou:QOU.Braiding.SpectralIdempotentData",
+  "leanRef": "qou:QOU.MassTheory.Backing.HeckeMarkovTransition.hecke_markov_transition",
   "text": "hecke-markov-transition.md",
   "leanSource": "hecke-markov-transition.lean",
   "provenance": "authored"

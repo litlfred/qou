@@ -110,16 +110,11 @@ def nucleon(kind: str, g0: int) -> list[tuple[int, str]]:
     Same construction as step 3's `nucleon_block`: beta_Bor = (sigma_0 sigma_1^-1)^3, then
     the three quark letters (colour-blind -h/2 averages), then two gluon sigma_0 crossings.
     """
-    g1 = g0 + 1
-    w: list[tuple[int, str]] = []
-    for _ in range(3):
-        w += [(g0, "sigma"), (g1, "sigma_inv")]
-    if kind == "p":
-        w += [(g0, "sigma"), (g0, "averaged"), (g1, "averaged")]
-    else:
-        w += [(g0, "averaged"), (g0, "averaged"), (g1, "sigma_inv")]
-    w += [(g0, "sigma"), (g0, "sigma")]
-    return w
+    # Derived from the canonical word, not re-listed (bean qou-odkf): a hand-
+    # copied ctype list cannot follow the canonical builder if it changes.
+    from canonical_braid_crossings import atom_canonical_crossings  # noqa: PLC0415
+    Z, N = (1, 0) if kind == "p" else (0, 1)
+    return [(g + g0, c) for g, c in atom_canonical_crossings(Z, N, include_inter=False)]
 
 
 def vertex_pow(name: str, m: int = 3) -> list[tuple[int, str]]:

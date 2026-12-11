@@ -2,7 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:photon-cartan-split-interpretation",
-  title: "What the photon Cartan split does and does not say",
+  title: "Scope of the photon Cartan split",
   interprets: "prop:photon-cartan-split",
   uses: ["prop:photon-cartan-split"],
   tags: ["photon", "isospin", "interpretation"],

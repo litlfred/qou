@@ -11,17 +11,17 @@
 import { resolve } from "path";
 import { realpathSync } from "fs";
 import { execFileSync } from "child_process";
-import { configureValueRegistry } from "../folio-assistant/cat-harness-tools/pipeline/value-registry-di";
-import { configureReferenceRegistry } from "../folio-assistant/cat-harness-tools/pipeline/references-registry-di";
+import { configureValueRegistry } from "../cat-harness-tools/pipeline/value-registry-di";
+import { configureReferenceRegistry } from "../cat-harness-tools/pipeline/references-registry-di";
 import { WITNESSED_VALUES, lookupValue, verifiedNames } from "../folio/values/registry";
-import { configureChapterProfiles } from "../folio-assistant/cat-harness-tools/pipeline/chapter-profile-registry-di";
+import { configureChapterProfiles } from "../cat-harness-tools/pipeline/chapter-profile-registry-di";
 import {
   CHAPTER_EXPECTED_REGIMES, CATEGORICAL_CHAPTERS, ARCHIMEDEAN_CHAPTERS,
   TERMS_NEEDING_DEFINITIONS, LEAN_MODULE_CHAPTERS,
 } from "../folio/values/chapter-profiles";
-import { configureLeanPackages } from "../folio-assistant/folio-assistant-sci/pipeline/lean-formal-ref";
+import { configureLeanPackages } from "../folio-assistant-sci/pipeline/lean-formal-ref";
 import { LEAN_PACKAGES } from "../schemas/lean-packages";
-import { validateObjects } from "../folio-assistant/cat-harness-tools/pipeline/validate";
+import { validateObjects } from "../cat-harness-tools/pipeline/validate";
 import { scanNarrativeBlock, walkNarrativeMarkdowns } from "../folio/pipeline/negative-voice-audience-audit";
 
 // Inject the domain-specific registries into the generic platform.

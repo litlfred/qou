@@ -1,0 +1,14 @@
+The :refterm[fermion--boson decomposition]{#fermion-boson-decomposition} coincides with the knot--link decomposition of the $T(2,n)$ torus family on :refterm[Bring's surface]{#brings-surface} ([component count](#prop:fermion-boson-knot-link)):
+
+- a **knot** (odd $n$, 1 component) is a **fermion**: $\alpha_{\neq 0} \neq 0$;
+- a **link** (even $n$, 2 components) is a **boson**: $\alpha_{\neq 0} = 0$.
+
+For even $n$ the two components of $T(2,n)$ are oriented antiparallel, so that their windings around the Reeb direction are opposite; with the parallel orientation of the standard torus link the two windings agree and the torus weights add rather than cancel.
+
+The conjecture concerns the two-strand torus family $T(2,n)$ only. In the primary model the :refterm[electron]{#electron-knot} is the three-strand braid $\sigma_0\sigma_1\sigma_0 \in B_3$, whose closure is the two-component positive Hopf link $T(2,2)$; its fermionic statistics are not decided by this component-parity rule and are pending (whereas the single-component trefoil alternative $T(2,3) = 3_1$ sits at odd $n = 3$). The resulting two-strand torus assignments cover $2 \le n \le 9$.
+
+**Supporting argument.** For odd $n$, $T(2,n)$ has one component, which winds around the Reeb direction with non-zero winding number. Since the [categorical Reeb generator](#def:categorical-reeb) $\xi$ generates the action of the maximal torus $T$, a winding number around the Reeb direction is a torus weight, and in the :refterm[weight decomposition]{#weight-decomposition} the projection $\mathrm{wt}_{\neq 0}$ would detect it, giving $\mathrm{wt}_{\neq 0}(\alpha) \neq 0$. For even $n$, each of the two components winds once around the meridian and $n/2$ times around the longitude; with the antiparallel orientation one winds $+1$ and the other $-1$ around the Reeb direction, and they are exchanged by the fiber adjoint involution. If the torus weight of a two-component configuration is the sum of the weights of its components, the weights cancel, the configuration is $T$-invariant and $\alpha_{\neq 0} = 0$.
+
+Read through spin--statistics, the rule becomes topological: a knot (one component) returns to its configuration only after a $4\pi$ rotation, its single strand winding through the Reeb flow with odd winding number, so the fiber adjoint involution has monodromy of order $2$ (half-integer spin); a link (two components) returns after a $2\pi$ rotation, its two strands exchanged by the fiber adjoint involution without changing the :refterm[link type]{#link-type} (integer spin).
+
+**What is pending.** The non-vanishing of $\mathrm{wt}_{\neq 0}(\alpha)$ for odd $n$ is not derived from the winding; the cancellation for even $n$ rests on the antiparallel orientation and on the additivity of torus weights over components; and the spin statements are a reading of the topology, not a derivation.

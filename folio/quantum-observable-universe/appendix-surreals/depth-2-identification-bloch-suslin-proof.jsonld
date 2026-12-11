@@ -12,9 +12,9 @@
   ],
   "label": "prf:depth-2-identification-bloch-suslin",
   "kind": "proof",
-  "title": "Proof of depth-2 identification (Bloch–Suslin)",
+  "title": "Argument for the depth-2 identification (Bloch–Suslin)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-depth-2-identification-bloch-suslin"
+    "papers/quantum-observable-universe/blocks/conj-depth-2-identification-bloch-suslin"
   ],
   "text": "depth-2-identification-bloch-suslin-proof.md",
   "provenance": "authored"

@@ -1,9 +1,10 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:six-term-mass-formula-complete",
+export default definition({
+  label: "def:six-term-mass-expression",
+  renamedFrom: ["conj:six-term-mass-formula-complete"],
   title:
-    "Six-term mass formula: derivation + computation index",
+    "Six-term mass expression",
   lean: {
     ref: "qou:BraidKnotOctonion.six_term_mass_formula_complete",
     validation: "not_checked",
@@ -30,9 +31,9 @@ export default conjecture({
   ],
   authorNotes: [
     {
-      kind: "caveat",
+      kind: "status",
       date: "2026-12-07",
-      body: "**Superseded (bean `qou-z4ti`).** Conjecture audit M2 (2026-11-28) found this to be a definition of the six terms rather than a conjecture, superseded by `def:mass-identity`. The statement is kept as written, pending a restatement decision by the owner.",
+      body: "Restated from `conj:six-term-mass-formula-complete` to a definition (owner card 2026-12-07 17:19Z, \"Make it a definition\"; bean `qou-z4ti`), following conjecture audit M2 (verdict NOT-A-CONJECTURE). The block now names the six-term sum $\\mathfrak{m}_6(\\varrho)$ and makes no claim that it equals the categorical mass of `def:mass-identity`; the three unsupported sentences about uniqueness, Markov invariance and the origin of isospin and parity violation were dropped with the claim.",
     },
     {
       kind: "note",

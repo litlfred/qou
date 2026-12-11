@@ -13,7 +13,7 @@ export default theorem({
     "jackson-chart",
   ],
   lean: {
-    ref: "qou:DividedPowers.mul_oneSubExpNeg_sq_eq_iff",
+    ref: "qou:QOU.AppendixSurreals.DividedPowerExpLog.divided_power_exp_log",
     validation: "leanok",
   },
   uses: ["thm:denominator-free-commring-formulations"],

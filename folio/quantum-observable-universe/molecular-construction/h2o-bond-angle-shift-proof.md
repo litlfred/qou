@@ -1,4 +1,4 @@
-A harmonic well has its lowest point at its centre. Adding a linear term tilts the well without changing its curvature, and a tilted parabola is the same parabola slid sideways. Completing the square tells us how far it slides.
+A harmonic well has its lowest point at its centre. Adding a linear term tilts the well without changing its curvature, and a tilted parabola is the same parabola slid sideways. Completing the square determines how far it slides.
 
 **Completing the square.** Let $a > 0$ and write the linear coefficient as $b = 2as$, that is $s = b/(2a)$, which is defined because $a \neq 0$. Expanding
 $$

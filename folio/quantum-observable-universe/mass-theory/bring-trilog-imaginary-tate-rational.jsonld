@@ -28,7 +28,7 @@
     "theorem-level",
     "50-dps-numerical"
   ],
-  "leanRef": "qou:QOU.BraidKnot.BringTrilogImaginaryTateRational.im_li3_zeta5_closed_form",
+  "leanRef": "qou:QOU.BraidKnot.BringTrilogImaginaryTateRational.im_li3_zeta5_hasSum",
   "text": "bring-trilog-imaginary-tate-rational.md",
   "provenance": "authored"
 }

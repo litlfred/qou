@@ -14,7 +14,7 @@ which is the negative Legendre–Fenchel transform of the crossing cost $c$ as a
 
 **Three bonded particles.** For the open chain of three particles with two bonds, the relaxation is degenerate: value $\approx 18.52$ against the integer value $30$, supported on unconfined mixtures. The Lagrangian height is flat across many states: 27 of its 35 local minima are unconfined, and the cost-30 integer optimum is not metastable. So the dual fixes the height of a single particle. For bound systems it fixes the multipliers at two particles, but its minima include the unconfined support of the relaxation, and at three particles it fixes neither. The many-body height is open.
 
-**Three bonded particles, matrix test.** On the same open chain with the matrix test on the live blocks $(9), (8,1), (7,2), (6,3), (5,4)$ of $H_9(q)$, $27$ states pass, every one with $k_i \in \{0, 3, 6\}$ and both bond powers $m = 2$. Of those with all three particles present, the cheapest is $(3,3,3;2,2)$ at cost $34$. The dual is certified exactly at the rational $\hat q$ given by the 50-digit pin ([certificate](#alg:collision-height-sdp-certificate)): rational $g_L \le g^\ast \le g_R$ with
+**Three bonded particles, matrix test.** On the same open chain with the matrix test on the live blocks $(9), (8,1), (7,2), (6,3), (5,4)$ of $H_9(q)$, $27$ states pass, every one with $k_i \in \{0, 3, 6\}$ and both bond powers $m = 2$. Of those with all three particles present, the cheapest is $(3,3,3;2,2)$ at cost $34$. The semidefinite dual is certified exactly at the rational $\hat q$ given by the 50-digit pin: rational $g_L \le g^\ast \le g_R$ with
 $$
 g^\ast \approx 23.40209222910499018502094308263782228667216, \qquad g_R - g_L \approx 1.06\times 10^{-44}.
 $$

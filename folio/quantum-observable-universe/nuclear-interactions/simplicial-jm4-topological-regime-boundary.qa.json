@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "89a04ca4b989",
+          "ts": "85555a91aaaa",
+          "lean": "5a947b48d7f7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:slot15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T07:40:46.331Z",
+        "reviewed_sha": "0d70ca3aa651d3c648b0412b58e7b1037a534d4d",
+        "notes": "Verified exact 4-item alignment between Stage-T2 QOU.Nuclear.SimplicialRegimeBoundary.simplicial_jm4_regime_boundary_package and One-Voice statement/proof."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T07:40:46.331Z"
+}

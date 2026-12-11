@@ -17,6 +17,7 @@ export default conjecture({
     "renormalization",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Open; tracked by bean qou-wcxu (prove or refute)." },
     {
       kind: "refined-framing",
       date: "2026-11-28",

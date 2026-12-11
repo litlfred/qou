@@ -113,12 +113,28 @@ def scan_source(root: Path) -> tuple[list[str], list[str], int]:
     return malformed, unresolved, checked
 
 
+# What a reader is MEANT to see literally, so not a placeholder left unresolved:
+# text in <code>/<pre> (a docstring, a workflow line, a bean quoting the syntax),
+# a GitHub Actions expression `${{ github.sha }}`, and a path written as a
+# pattern (`{{ qou.computations.<witness>.<json path> }}`, `{{ qou.library.… }}`),
+# whose path ends in a dot because the next segment is a stand-in.
+LITERAL = re.compile(r"<(pre|code)\b[^>]*>.*?</\1>", re.S | re.I)
+
+
+def _reader_text(raw: str) -> str:
+    return html.unescape(LITERAL.sub(" ", raw))
+
+
 def scan_site(site: Path) -> list[str]:
     out = []
     for p in sorted(site.rglob("*.html")):
-        text = html.unescape(p.read_text(encoding="utf-8", errors="replace"))
+        text = _reader_text(p.read_text(encoding="utf-8", errors="replace"))
         seen: dict[str, int] = {}
         for m in OPEN.finditer(text):
+            if m.start() > 0 and text[m.start() - 1] == "$":
+                continue  # ${{ … }}: a GitHub Actions expression
+            if m.group(0).endswith("."):
+                continue  # a pattern: the next segment is <name>, … or ...
             k = m.group(0)
             seen[k] = seen.get(k, 0) + 1
         for k, n in seen.items():
@@ -178,9 +194,19 @@ def self_test() -> int:
         if got[2] != 1:
             print(f"SELFTEST FAIL rendered: got {got}")
             bad += 1
+        for name, page in [
+            ("code", "<p>write <code>{{ qou.computations.acc.head.data.x }}</code></p>"),
+            ("pre", "<pre>run: x --files ${{ steps.changed.outputs.files }}</pre>"),
+            ("actions", "<td>${{ github.event.pull_request.base.sha }}</td>"),
+            ("pattern", "<td>as {{ qou.computations.&lt;witness&gt;.&lt;path&gt; }}</td>"),
+        ]:
+            got = case("x", page)
+            if got[2] != 0:
+                print(f"SELFTEST FAIL literal {name}: got {got}")
+                bad += 1
         if bad:
             return 1
-    print("SELFTEST PASS liquid-placeholders (6 cases)")
+    print("SELFTEST PASS liquid-placeholders (10 cases)")
     return 0
 
 

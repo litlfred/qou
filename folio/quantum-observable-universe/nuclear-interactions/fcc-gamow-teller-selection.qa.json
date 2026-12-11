@@ -1,0 +1,53 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "308da8028bb6",
+          "ts": "9e487ef2f0de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:slot04-fcc-gt-20261208",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T14:52:29.535Z",
+        "reviewed_sha": "7b3b3c30d684204a0b34895d40a5f487c9518911",
+        "notes": "Verified 1-to-1 item-by-item equivalence between prop:fcc-gamow-teller-selection, prf:fcc-gamow-teller-selection, and QOU.Nuclear.FccGamowTellerSelection.fcc_gamow_teller_selection_package."
+      },
+      {
+        "field_hash": {
+          "md": "308da8028bb6",
+          "ts": "9e487ef2f0de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:slot04-fcc-gt-20261208",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T14:52:53.004Z",
+        "reviewed_sha": "7b3b3c30d684204a0b34895d40a5f487c9518911",
+        "notes": "Verified 1-to-1 item-by-item equivalence between prop:fcc-gamow-teller-selection, prf:fcc-gamow-teller-selection, and QOU.Nuclear.FccGamowTellerSelection.fcc_gamow_teller_selection_package."
+      },
+      {
+        "field_hash": {
+          "md": "37335f032b98",
+          "ts": "9e487ef2f0de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:slot14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T14:00:37.664Z",
+        "reviewed_sha": "8ec7f2ade681d3d1a21c8342dba3d6c335ba2453",
+        "notes": "Verified narrative-Lean equivalence preserved unchanged under explicit carrier-object typing and :refterm{#categorical-bra-ket} linkage."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T14:00:37.664Z"
+}

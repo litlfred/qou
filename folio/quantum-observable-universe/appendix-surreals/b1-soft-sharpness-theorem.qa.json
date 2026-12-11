@@ -48,6 +48,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "43168135c865",
+          "ts": "bb637396962c",
+          "lean": "2578e99edb7f",
+          "lean_statement": "e3b5ad99300e"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:50:29.640Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "appendix-surreals/b1-soft-sharpness-theorem.md:1-4 'Then $\\dim_\\mathbb{Q} K_{2n-1}^{\\mathrm{ind}}(F) \\otimes \\mathbb{Q} \\geq 1$ for every $n \\geq 2$ ... D\\bigl(z_K\\bigr) \\;\\neq\\; 0' vs lean/QOU/Observations/B1SoftSharpnessTheorem.lean:31-33 'theorem b1_soft_sharpness [ctx : B1SoftSharpnessContext R] : ctx.depth_Mikusinski ≤ ctx.depth_Goncharov := ctx.depth_bound_of_nonvanishing ctx.lewin_nonvanishing'",
+        "notes": "Lean b1_soft_sharpness (QOU/Observations/B1SoftSharpnessTheorem.lean:31, sorry-free) applies one field of an uninstantiated class B1SoftSharpnessContext to another (lewin_nonvanishing, depth_bound_of_nonvanishing) to get depth_Mikusinski ≤ depth_Goncharov: the conclusion is assumed, and it is not the narrative claim (Borel rank ≥ 1 for F=Q(z_K) and D(z_K) ≠ 0 for non-real z_K). Fix: formalise D(z) ≠ 0 for Im z ≠ 0 (Bloch–Wigner on ℂ, e.g. via D(conj z) = -D(z) and positivity on the upper half-plane) and state the rank bound from r_2 ≥ 1 with Borel as a cited hypothesis, or move the block to provedIn/conjecture."
       }
     ],
     "proof-statement-integrity": [
@@ -2100,6 +2119,6 @@
       }
     ]
   },
-  "updated_at": "2026-08-15T21:15:41.696Z",
+  "updated_at": "2026-12-07T23:50:29.640Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

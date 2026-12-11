@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-fai-projector-coadjoint-orbit-conjecture",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:fai-projector-coadjoint-orbit-conjecture",
+  "kind": "conjecture",
+  "title": "Rank-1 projectors identify $\\mathbb{P}(V) \\cong G/T$ with a closed coadjoint orbit",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-fai-projector-coadjoint-orbit",
+    "papers/quantum-observable-universe/blocks/def-involutive-structure"
+  ],
+  "tags": [
+    "rank-one-projector",
+    "coadjoint-orbit",
+    "conditional"
+  ],
+  "text": "fai-projector-coadjoint-orbit-conjecture.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "frohlich-grandjean-recknagel1998",
+  "type": "article-journal",
+  "title": "Supersymmetric quantum theory and differential geometry",
+  "author": [
+    {
+      "family": "Fröhlich",
+      "given": "Jürg"
+    },
+    {
+      "family": "Grandjean",
+      "given": "Olivier"
+    },
+    {
+      "family": "Recknagel",
+      "given": "Andreas"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "193",
+  "issue": "3",
+  "page": "527-594",
+  "issued": {
+    "date-parts": [
+      [
+        1998
+      ]
+    ]
+  },
+  "DOI": "10.1007/s002200050339",
+  "URL": "https://doi.org/10.1007/s002200050339"
+}

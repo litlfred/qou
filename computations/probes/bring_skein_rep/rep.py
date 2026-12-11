@@ -62,6 +62,14 @@ def run(N):
           ":", iszero(Om - ((h**2 + h**-2) - Mb[0, 0] - 1/Mb[0, 0])*sp.eye(N)))
     cv = {v: sp.factor(redM(mono(*v))[0, 0]) for v in [(N, 0, 0), (0, N, 0), (0, 0, N), (2*N, 2*N, 2*N)]}
     print(f"N={N} P3 central values:", cv)
+    # P3 (corrected 2026-12-07): in terms of the single-letter central values x, y, z,
+    # T_N(rho(T_ef)) = -(x_e x_f + 1/(x_e x_f) + x_f/x_e) for odd N (h^{N^2} = -1), i.e. the classical
+    # shear trace with the Kauffman-bracket sign (A = -1 gives -tr).
+    xs = [cv[(N, 0, 0)], cv[(0, N, 0)], cv[(0, 0, N)]]
+    for name, M, (e, f) in (("ab", Tab, (0, 1)), ("bc", Tbc, (1, 2)), ("ca", Tca, (2, 0))):
+        xe, xf = xs[e], xs[f]
+        print(f"N={N} P3 T_N(rho(T_{name})) = -(x_e x_f + 1/(x_e x_f) + x_f/x_e) * I:",
+              iszero(cheb(M) + (xe*xf + 1/(xe*xf) + xf/xe)*sp.eye(N)))
     return al, be, ga, mono, redM
 
 for N in (3, 5):

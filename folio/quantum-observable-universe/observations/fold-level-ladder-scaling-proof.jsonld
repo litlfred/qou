@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-fold-level-ladder-scaling",
     "papers/quantum-observable-universe/blocks/conj-pauli-ladder-fermi-spacing"
   ],
+  "leanRef": "qou:QOU.Nuclear.FoldLevelLadder.fold_level_ladder_scaling",
   "text": "fold-level-ladder-scaling-proof.md",
   "provenance": "authored"
 }

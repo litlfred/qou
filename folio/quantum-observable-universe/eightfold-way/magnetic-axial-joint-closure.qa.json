@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "66f6b0bff4ed",
+          "ts": "9f128e0e88d2",
+          "lean": "5852808744fa",
+          "lean_statement": "a074002906a8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:42.755Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "notes": "Exposition: ok. both_close_iff (d r a) (h6 : IsUnit 6) (hr : IsUnit (r+1)) : (∃ G, IsUnit (1 - 3G) ∧ ratioOf G = r ∧ gA d G = a) ↔ a = d * ((r - 1) * Ring.inverse (3(r+1))). Over a char-0 field (the .md's setting) IsUnit 6 holds and IsUnit (r+1) ⟺ r ≠ -1, so the Lean is a strict generalisation of the stated proposition. Targets are variables; no measured value. Proof explains the Möbius inverse and the converse check 1 - 3G = 2/(r+1)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:36:42.755Z"
+}

@@ -2,6 +2,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import Mathlib.Topology.Algebra.InfiniteSum.Constructions
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.Ring
+import QOU.Core.ModularDoubleShiftCocycle
 
 /-!
 # Algebraic Modular-Double Index-Shift Cocycle (`qou-dk7p` Batch S2d)
@@ -30,67 +31,15 @@ Pure algebraic and monoid-level `tprod` backbone extracted from `PhiBProd`
      `(∏' k, (1 + q^{2k+1} (q⁻¹ w))) = (1 + w) * ∏' k, (1 + q^{2k+1} (q w))`.
    - Packages the modular-double quotient `modularDoubleRatio numF denF z = (∏' k, numF z k) / (∏' k, denF z k)`.
 
+The `[CommRing R]` part (section 1: `oddShiftFactor`, `evenShiftFactor` and the finite
+cocycles) lives in `QOU.Core.ModularDoubleShiftCocycle`, same namespace, same names. What stays
+here is the `tprod` index shift and the infinite-product cocycle.
+
 -- Ref: [faddeev1995] L. D. Faddeev, Lett. Math. Phys. 34 (1995) 249.
 -- Ref: [leitner2026] bean qou-dk7p (Batch S2d strangler split of PhiBProd)
 -/
 
 namespace QOU.MathlibExt.ModularDoubleShiftCocycle
-
-section CommRingCocycle
-
-variable {R : Type*} [CommRing R]
-
-/-- Odd-exponent multiplicative shift factor `1 + q^{2k+1} w` over `[CommRing R]`. -/
-def oddShiftFactor (q w : R) (k : ℕ) : R :=
-  1 + q ^ (2 * k + 1) * w
-
-/-- Even-exponent multiplicative shift factor `1 + q^{2k} w` over `[CommRing R]`. -/
-def evenShiftFactor (q w : R) (k : ℕ) : R :=
-  1 + q ^ (2 * k) * w
-
-@[simp]
-theorem evenShiftFactor_zero (q w : R) :
-    evenShiftFactor q w 0 = 1 + w := by
-  unfold evenShiftFactor
-  ring
-
-theorem evenShiftFactor_succ (q w : R) (k : ℕ) :
-    evenShiftFactor q w (k + 1) = oddShiftFactor q (q * w) k := by
-  unfold evenShiftFactor oddShiftFactor
-  ring
-
-/-- **Division-Free Finite Shift Cocycle (`[CommRing R]`, Formal `AdicCut` Truncation):**
-At every finite truncation cut `N : ℕ`,
-`∏_{k < N + 1} (1 + q^{2k} w) = (1 + w) * ∏_{k < N} (1 + q^{2k+1} (q w))`. -/
-theorem finProd_evenShiftFactor_succ (q w : R) (N : ℕ) :
-    (∏ k ∈ Finset.range (N + 1), evenShiftFactor q w k) =
-      (1 + w) * ∏ k ∈ Finset.range N, oddShiftFactor q (q * w) k := by
-  rw [Finset.prod_range_succ', evenShiftFactor_zero, mul_comm]
-  congr 1
-  exact Finset.prod_congr rfl fun k _ => evenShiftFactor_succ q w k
-
-end CommRingCocycle
-
-section UnitCocycle
-
-variable {R : Type*} [CommRing R]
-
-theorem oddShiftFactor_inv_mul (q : Rˣ) (w : R) (k : ℕ) :
-    oddShiftFactor (q : R) ((↑q⁻¹ : R) * w) k = evenShiftFactor (q : R) w k := by
-  unfold oddShiftFactor evenShiftFactor
-  rw [pow_succ, mul_assoc, Units.mul_inv_cancel_left]
-
-/-- **Multiplicative Finite Shift Cocycle (`[CommRing R]`, `q : Rˣ`):**
-`∏_{k < N + 1} (1 + q^{2k+1} (q⁻¹ w)) = (1 + w) * ∏_{k < N} (1 + q^{2k+1} (q w))`. -/
-theorem finProd_oddShiftFactor_shift (q : Rˣ) (w : R) (N : ℕ) :
-    (∏ k ∈ Finset.range (N + 1), oddShiftFactor (q : R) ((↑q⁻¹ : R) * w) k) =
-      (1 + w) * ∏ k ∈ Finset.range N, oddShiftFactor (q : R) ((q : R) * w) k := by
-  have hcongr : ∀ k ∈ Finset.range (N + 1),
-      oddShiftFactor (q : R) ((↑q⁻¹ : R) * w) k = evenShiftFactor (q : R) w k :=
-    fun k _ => oddShiftFactor_inv_mul q w k
-  rw [Finset.prod_congr rfl hcongr, finProd_evenShiftFactor_succ]
-
-end UnitCocycle
 
 section MonoidInfiniteShift
 

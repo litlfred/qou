@@ -644,8 +644,23 @@ def eps_flavour_v3_per_state(q=None) -> mp.mpf:
         return (q0 ** 2 + 1) ** 3 / (3 * q0 ** 3) * eps_flavour_v3(q0)
 
 
-def q_beta_scored_mev(q=None, m_e=None, normalisation: str = "per-state") -> mp.mpf:
-    """The SCORED Q_β (owner ruling D1 = A, 2026-11-20): |ε|·E₀.
+def q_beta_scored_mev(q=None, m_e=None, normalisation: str = "per-state",
+                      reading: str = "R2", unit: str = "covariant") -> mp.mpf:
+    """The SCORED Q_β.
+
+    ``unit="covariant"`` (default, owner rulings 2026-12-07: premise H, 20:15Z, and *"Wire K2,
+    quantum [2]²"*, 21:02Z): Λ = m_e·[2]²/m_rw·tower (``qbeta_e0.covariant_np_unit``), the
+    electron's rewrite channel read per state with the quantum count [2]². At the proton q₀:
+    m_n − m_p = 1.276089 MeV (−1.33 %), Q_β = 0.765090 MeV (−2.20 %). ``unit="u1"`` (backup):
+    the U-1 class unit ``qbeta_e0.canonical`` (m_n − m_p 0.948344 MeV, −26.7 %), which is degree 1
+    in class masses (Lean ``QOU.Nuclear.NPU1UnitCovariance.u1_degree_one``).
+
+    ``reading="R2"`` (default, owner card 2026-12-07 17:10Z, *"R2: it is m_n − m_p"*):
+    under N33 the functional ε is a difference of sector masses, so ``|ε|·Λ`` is
+    ``m_n − m_p`` and ``Q_β = |ε|·Λ − m_e``. Then ``m_n = m_p + Q_β + m_e = m_p + |ε|·Λ``.
+    Audit ``docs/audits/2026-12-07-weak-amplitude-e0-narrowing.md`` §3–§4.
+    ``reading="R1"`` (backup, the 2026-11-20 reading D1 = A): ``Q_β = |ε|·E₀``, kept
+    labelled for comparison. Below, "this number" is ``|ε|·Λ``.
 
     ``normalisation="per-state"`` (default, owner ruling 2026-12-05, PR #11699):
     ``ε = ([2]³/3)·ε_flavour(V³)`` (``eps_flavour_v3_per_state``).
@@ -672,7 +687,18 @@ def q_beta_scored_mev(q=None, m_e=None, normalisation: str = "per-state") -> mp.
             eps = eps_flavour_v3(q0)
         else:
             raise ValueError(f"unknown normalisation {normalisation!r}")
-        return abs(eps) * _qbeta_e0.canonical(q=q0, m_e=me)
+        if unit == "covariant":
+            lam = _qbeta_e0.covariant_np_unit(q=q0, m_e=me)
+        elif unit == "u1":
+            lam = _qbeta_e0.canonical(q=q0, m_e=me)
+        else:
+            raise ValueError(f"unknown unit {unit!r}")
+        cell = abs(eps) * lam
+        if reading == "R2":
+            return cell - me
+        if reading == "R1":
+            return cell
+        raise ValueError(f"unknown reading {reading!r}")
 
 
 class RetiredMixedBaseWarning(UserWarning):

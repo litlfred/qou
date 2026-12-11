@@ -31,7 +31,7 @@
     "trace-decomposition",
     "operator-valued"
   ],
-  "leanRef": "qou:QOU.MassEndomorphism.branch_trace",
+  "leanRef": "qou:QOU.MassEndomorphism.branch_trace_of_branching",
   "text": "hecke-branching-trace-decomposition.md",
   "leanSource": "hecke-branching-trace-decomposition.lean",
   "provenance": "authored"

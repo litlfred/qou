@@ -6,7 +6,6 @@ export default proof({
   uses: [
     "cor:spectral-decomposition-qvalue",
     "prop:beta-decay-transfer-matrix",
-    "prop:rj-canonical-inner-product",
     "def:beta-decay-skein",
     "rem:y-lambda-sign-pattern",
     "prop:cohomological-embedding",

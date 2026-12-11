@@ -473,6 +473,24 @@
         "reviewed_at": "2026-11-24T09:24:33.827Z",
         "reviewed_tree": "729a709e7cd0596513a84d479f9325d430d12344",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "e5d94729e541",
+          "ts": "4384aad064de",
+          "lean": "9f43030980c9",
+          "lean_statement": "33bc3e2189fd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:12:11.835Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "QOU.MassTheory.Backing.BrunnianBindingChannel.brunnian_binding_channel bundles the channel decomposition, Brunnian vanishing of the signed channel (energy = count channel = m(q - 1/q)), positivity and growth for q > 1, the multiplicity agreement criterion with Hopf/minimal-bond/cluster cases, and bar-parity: count channel bar-odd, q-integers bar-even, and a nonzero count channel equals no bar-even function. The statement's Scope paragraph (mass-deficit, tau = log) goes beyond what the proof claims and is not covered."
       }
     ],
     "proof-substantive": [
@@ -1909,5 +1927,5 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T09:24:33.827Z"
+  "updated_at": "2026-12-07T19:12:11.835Z"
 }

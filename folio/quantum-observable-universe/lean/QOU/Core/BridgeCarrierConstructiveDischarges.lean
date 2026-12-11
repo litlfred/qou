@@ -52,10 +52,11 @@ transcendental-boundary leakage**), while strictly preserving `AGENTS.md §3b-ta
      `G = ![![1, -1], ![-1, 2]]`, `t = ![3, 1]`), instantiating both `HasFiniteLPDuality`
      (`duality_gap = 0` at `x* = (1/2, 1/2)`, `y₀* = 2`, `y* = (1, 0)`) and Goldman–Tucker
      `HasStrictComplementarity`, plus `QOU.Shared.OperatorSelectionLPContext`.
-6. **Section 6 — Non-Degenerate `HasConfinementSDPData 2` & `HasConfinementSDPStrongDuality 2`:**
+6. **Section 6 — Non-Degenerate `HasConfinementSDPData 2`:**
    - Constructs `h2ConfinementSDPData` on $2 \times 2$ `R_q` matrices with Sylvester strict
-     positivity (`¬ PosDef 0` and `¬ Feasible 0`), Slater point `Φ = I_2`, and certified strong
-     duality `primalOpt = 4 = 2 * 2 = nTarget * y0Star`.
+     positivity (`¬ PosDef 0` and `¬ Feasible 0`), Slater point `Φ = I_2`, and the identity
+     `primalOpt = 4 = 2 * 2 = nTarget * y0Star`.  (The `HasConfinementSDPStrongDuality 2`
+     conjunct was retired with that class on 2026-12-07.)
 
 -- Ref: [schrijver1986theory] Schrijver, Theory of Linear and Integer Programming, Wiley (1986), §7.2, §7.4, §7.9
 -- Ref: [boyd-vandenberghe-2004] Boyd & Vandenberghe, Convex Optimization, CUP (2004), §5.2.3 & §5.3
@@ -469,20 +470,19 @@ theorem h2ConfinementSDP_slaterStrict :
   · change (1 : QOU.Archimedean.R_q) + 1 = 2
     norm_num
 
-/-- Certified `HasConfinementSDPStrongDuality 2` and optimal equality on `h2ConfinementSDPData`. -/
-theorem h2ConfinementSDP_strongDuality_and_projection :
-    @QOU.Interactions.HasConfinementSDPStrongDuality 2 h2ConfinementSDPData
-      h2ConfinementSDP_slaterStrict ∧
-      @QOU.Interactions.primalOpt 2 h2ConfinementSDPData =
-        @QOU.Interactions.nTarget 2 h2ConfinementSDPData *
-          @QOU.Interactions.y0Star 2 h2ConfinementSDPData := by
+/-- The optimal equality `primalOpt = nTarget * y0Star` on `h2ConfinementSDPData`.
+
+Until 2026-12-07 this theorem was `h2ConfinementSDP_strongDuality_and_projection` and
+also returned an instance of `HasConfinementSDPStrongDuality 2`; that class was retired
+to the Recycle Bin on the owner's card of 2026-12-07 ("Do all of these"), and the old
+statement is kept at `fsh-guts/retired-decls/2026-12-07-owner-proposals/`. -/
+theorem h2ConfinementSDP_optimal_identity :
+    @QOU.Interactions.primalOpt 2 h2ConfinementSDPData =
+      @QOU.Interactions.nTarget 2 h2ConfinementSDPData *
+        @QOU.Interactions.y0Star 2 h2ConfinementSDPData := by
   letI : QOU.Interactions.HasConfinementSDPData 2 := h2ConfinementSDPData
-  have heq :
-      QOU.Interactions.primalOpt 2 =
-        QOU.Interactions.nTarget 2 * QOU.Interactions.y0Star 2 := by
-    change (4 : QOU.Archimedean.R_q) = 2 * 2
-    norm_num
-  exact ⟨⟨heq⟩, heq⟩
+  change (4 : QOU.Archimedean.R_q) = 2 * 2
+  norm_num
 
 end NonDegenerateConfinementSDP
 

@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0e5f801701f6",
+          "ts": "b40351134d9c",
+          "lean": "efe8b6c710dd",
+          "lean_statement": "2cf40c524538"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:13.255Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Statement: 2Cl₂(π/3) < V_{5₂} = 3D(y₁). Lean VOL_4_1_lt_VOL_5_2 : VOL_4_1 < VOL_5_2, VOL_4_1 := 2Cl₂(π/3). The inline proof (Lobachevsky concavity along the chord from (π/3,π/3,π/3) to the 5₂ angles, nonzero direction from θ₃ < π/4) is the FiveTwoVolumeChord argument. Sorry-free.",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:38:13.255Z"
+}

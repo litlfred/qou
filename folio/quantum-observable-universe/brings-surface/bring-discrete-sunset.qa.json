@@ -1,0 +1,27 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "933dfdb5e071",
+          "ts": "d93a9bac3e6e",
+          "lean": "c7027f718f77",
+          "lean_statement": "18daab09257e"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:37.266Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "disagree: lean.ref discrete_sunset (BringDiscreteSunset.lean:649) proves item (iv) only; 'The other 25 unordered allowed triples ... are nonzero' and the 7- vs 6-dimensional commutant (.md:19-21) are formalised nowhere.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:35:37.266Z"
+}
