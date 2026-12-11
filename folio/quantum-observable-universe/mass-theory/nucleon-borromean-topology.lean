@@ -37,13 +37,14 @@ namespace QOU.HadronicMass
     the volume `vol_hopf_link` of the separate two-component Hopf link
     that models pairwise binding.
     The lemma packages the existence of a coherent datum: the Lake
-    module's `proton_quarks` already realises one such instance,
-    The existence statement holds. -/
+    module's `proton_quarks q` realises one such instance at every
+    substrate parameter `q`; the witness below takes `q = 1`, since the
+    statement concerns the quark content only. -/
 -- Ref: [leitner2026] §10 Observations / nucleon-borromean-topology
 theorem nucleon_borromean_topology :
     ∃ (qff : QuarkFlavorFactor) (v_borr v_hopf : ℝ),
       0 < v_borr ∧ v_hopf = 0 ∧ qff.n_up + qff.n_down = 3 := by
-  refine ⟨proton_quarks, vol_borromean, vol_hopf_link, ?_, ?_, ?_⟩
+  refine ⟨proton_quarks 1, vol_borromean, vol_hopf_link, ?_, ?_, ?_⟩
   · unfold vol_borromean; norm_num
   · rfl
   · rfl

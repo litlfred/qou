@@ -8,7 +8,7 @@ export default proof({
     {
       kind: "caveat",
       date: "2026-11-24",
-      body: "Formalisation refutation guard (`qou-x60n`, `qou-z9ws`): `2026-08-30-skein-mass-relation-is-false.lean` (`skein_pnd_identity_false_guard`) guards removal of the false `SkeinMassRelationHolds` class from `QOU.HadronicMass`.",
+      body: "Formalisation refutation guard (`qou-x60n`, `qou-z9ws`): `2026-08-30-skein-mass-relation-is-false.lean` (`skein_pnd_identity_false_guard`) guards removal of the false `SkeinMassRelationHolds` class from `QOU.HadronicMass`; since 2026-12-11 it checks the symbolic criterion `skein_pnd_identity_iff_quartic` (holds iff $q^{1/2}$ is a root of $m_p s^4 - m_d s^3 + m_d s - m_n$), the decimal-$q$ refutation being prose.",
       see: "docs/audits/2026-08-30-skein-mass-relation-is-false.lean",
     },
     {

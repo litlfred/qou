@@ -7,7 +7,7 @@ export default lemma({
     {
       kind: "note",
       date: "2026-11-24",
-      body: "Formalisation guard: imports `QOU.HadronicMass`, where `skein_pnd_identity_false` is guarded by `2026-08-30-skein-mass-relation-is-false.lean`.",
+      body: "Formalisation guard: imports `QOU.Transcendental.MassTheory.HadronicMassData`, whose exact criterion `skein_pnd_identity_iff_quartic` (symbolic in $q$ since 2026-12-11) is guarded by `2026-08-30-skein-mass-relation-is-false.lean`.",
       see: "docs/audits/2026-08-30-skein-mass-relation-is-false.lean",
     },
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },

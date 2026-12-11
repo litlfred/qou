@@ -15,16 +15,13 @@ real-power facts about `q^{1/2}` and the false proton/neutron/deuteron Skein
 instantiation. Same namespace and names as before.
 -/
 
-namespace QOU.MassDerivation
-
-/-- The muon-pin decimal `q ≈ 1.1097` (stale; the production pin is the proton pin).
-    Moved here from `QOU.MassTheory.MassDerivation` on 2026-12-11 (owner card "Restate symbolic,
-    retire windows"): `MassDerivation` is now symbolic in the mass ratio, and this measured-data
-    file is the only remaining consumer. It is retired together with this file's measured-value
-    statements, which have their own audit (PR #13491). -/
-noncomputable def substrate_q : ℝ := 1.1097
-
-end QOU.MassDerivation
+/- No decimal `q` lives here. The stale muon-pin literal `substrate_q := 1.1097` (moved
+   from `QOU.MassTheory.MassDerivation` earlier on 2026-12-11) is retired with the two
+   theorems that evaluated at it (owner card 2026-12-11, "Restate symbolic, retire windows").
+   Every definition below that used it takes the substrate parameter `q` as an argument; the
+   production `q₀` is the exact proton-pin cut, which the compute carries, not Lean. The
+   pre-symbolic file is archived in fsh-guts,
+   `retired-lean/hadronic-mass-data-2026-12-11/`. -/
 
 open QOU.MassDerivation QOU.KnotRegistry
 open QOU.KnotTheory hiding vol_figure_eight
@@ -110,8 +107,8 @@ noncomputable def topological_mass (vol : ℝ) (q : ℝ) : ℝ :=
 
 /-- Verify: the topological mass formula recovers the muon mass.
     `𝓜(4₁) = m_e · Vol(4₁) / ℏ_q² = m_e · (m_μ/m_e) = m_μ`. -/
-noncomputable def muon_mass_topological : ℝ :=
-  topological_mass vol_figure_eight substrate_q
+noncomputable def muon_mass_topological (q : ℝ) : ℝ :=
+  topological_mass vol_figure_eight q
 
 /-! ## Section 5: CODATA-pinned record of the former table
 
@@ -132,9 +129,9 @@ former reading. -/
 
 /-! ### Row 1: Proton (m_p) — Q(q) 𝓜(ℒ_Hopf)_uud -/
 
-/-- Proton quark content: 2 up quarks, 1 down quark. -/
-noncomputable def proton_quarks : QuarkFlavorFactor where
-  q := substrate_q
+/-- Proton quark content at substrate parameter `q`: 2 up quarks, 1 down quark. -/
+noncomputable def proton_quarks (q : ℝ) : QuarkFlavorFactor where
+  q := q
   n_up := 2
   n_down := 1
   value := proton_mass_MeV
@@ -144,18 +141,18 @@ noncomputable def proton_quarks : QuarkFlavorFactor where
 
     The proton mass arises from three quark tubes in Borromean
     configuration (6₂³), bound by the Hopf link strong force.
-    The quark flavor factor Q(q) for uud content at q = 1.1097
-    produces the observed proton mass.
+    The quark flavor factor Q(q) for uud content was read as
+    producing the observed proton mass. The recorded value does not depend on `q`.
     NIST CODATA 2022: 938.272 089 43(29) MeV/c².
 
     Ref: Manuscript Table "Terminal Resolution of Hadronic Mass", Row 1. -/
-noncomputable def proton_topological : ℝ := proton_quarks.value
+noncomputable def proton_topological : ℝ := proton_mass_MeV
 
 /-! ### Row 2: Neutron (m_n) — Q(q) 𝓜(ℒ_Hopf)_udd -/
 
-/-- Neutron quark content: 1 up quark, 2 down quarks. -/
-noncomputable def neutron_quarks : QuarkFlavorFactor where
-  q := substrate_q
+/-- Neutron quark content at substrate parameter `q`: 1 up quark, 2 down quarks. -/
+noncomputable def neutron_quarks (q : ℝ) : QuarkFlavorFactor where
+  q := q
   n_up := 1
   n_down := 2
   value := neutron_mass_MeV
@@ -170,7 +167,7 @@ noncomputable def neutron_quarks : QuarkFlavorFactor where
     NIST CODATA 2022: 939.565 421 94(48) MeV/c².
 
     Ref: Manuscript Table "Terminal Resolution of Hadronic Mass", Row 2. -/
-noncomputable def neutron_topological : ℝ := neutron_quarks.value
+noncomputable def neutron_topological : ℝ := neutron_mass_MeV
 
 /-! ### Row 3: Deuteron (m_D) — 𝓜(L₆) − Binding -/
 
@@ -196,8 +193,6 @@ noncomputable def deuteron_topological : ℝ :=
 
 theorem row3_deuteron_formula :
     deuteron_topological = proton_mass_MeV + neutron_mass_MeV - binding_energy_QOU := by
-  unfold deuteron_topological proton_topological neutron_topological
-  unfold proton_quarks neutron_quarks
   rfl
 
 /-! ### Row 4: Binding Energy — Δ Skein Polynomial -/
@@ -230,32 +225,12 @@ theorem row4_binding_from_skein :
 
 `proton_pair_skein_approx` and `neutron_pair_skein_approx` bounded the pair-Skein
 proton and neutron values against the CODATA masses.  They were removed (owner
-decision, PR #8917): this file states no comparison with measured values.  The
-lemma below, about the side hypothesis those bounds once carried, makes no
-such comparison and is kept. -/
-
-/-- **The denominator hypothesis the two former context classes bound is false.**
-`q^{1/2} + q^{-1/2} = 2.0027092783…` at `q = 1.1097`, so its distance from
-`2.00228` is `4.293e-4`, over four times the asserted `1e-4`. -/
-theorem pair_skein_denom_hypothesis_false :
-    ¬ (|substrate_q ^ (1/2 : ℝ) + substrate_q ^ (-(1/2 : ℝ)) - 2.00228| < 1e-4) := by
-  unfold substrate_q
-  have hxp : (0:ℝ) < 11097/10000 := by norm_num
-  have hx : (0:ℝ) ≤ 11097/10000 := by norm_num
-  rw [show (1.1097 : ℝ) = 11097/10000 by norm_num]
-  set s : ℝ := (11097/10000 : ℝ) ^ (1/2 : ℝ) with hsdef
-  have hs0 : 0 < s := Real.rpow_pos_of_pos hxp _
-  have hs2 : s * s = 11097/10000 := by rw [hsdef, ← Real.rpow_add hxp]; norm_num
-  have hneg : (11097/10000 : ℝ) ^ (-(1/2) : ℝ) = s⁻¹ := by
-    rw [hsdef, ← Real.rpow_neg hx]
-  rw [hneg]
-  have hub : s < 10535/10000 := by nlinarith
-  have hlb : 10534/10000 < s := by nlinarith
-  have hinv : s⁻¹ * s = 1 := inv_mul_cancel₀ (ne_of_gt hs0)
-  rw [abs_lt]
-  push_neg
-  intro _
-  nlinarith [hinv, hs0, hub, hlb, hs2]
+decision, PR #8917): this file states no comparison with measured values.  Their side
+hypothesis was the window `|q^{1/2} + q^{-1/2} − 2.00228| < 1e-4`. At the decimal
+`q = 1.1097` the left side is `4.293e-4`, so the window failed by a factor of four; at the
+production `q₀` it fails likewise. That evaluation is prose: the Lean lemma that proved it at
+the decimal (`pair_skein_denom_hypothesis_false`) is retired to fsh-guts with the decimal
+(owner card 2026-12-11, "Restate symbolic, retire windows"). -/
 
 /-! ## Section 6: Cross-Row Consistency Checks -/
 
@@ -270,21 +245,21 @@ theorem mass_sum_rule :
 
 /-! ## Section 7: Connection to Substrate Parameter
 
-These theorems connect the hadronic mass table back to the fundamental
-topological mass formula `m = Vol(K) / ℏ_q²` and the derived
-substrate parameter `q = 1.1097`. -/
+These definitions connect the hadronic mass table back to the fundamental
+topological mass formula `m = Vol(K) / ℏ_q²`, symbolic in the substrate
+parameter `q`. -/
 
-/-- The quantum Planck constant for the derived substrate parameter. -/
-noncomputable def h_q_at_substrate : ℝ := quantum_planck substrate_q
+/-- The quantum Planck constant at substrate parameter `q`. -/
+noncomputable def h_q_at_substrate (q : ℝ) : ℝ := quantum_planck q
 
 /-- The quantum Planck constant squared. -/
-noncomputable def h_q_sq_at_substrate : ℝ := h_q_at_substrate ^ 2
+noncomputable def h_q_sq_at_substrate (q : ℝ) : ℝ := h_q_at_substrate q ^ 2
 
-/-- The Borromean rings volume relates to the nucleon mass scale.
-    `Vol(6₂³) / ℏ_q² ≈ 746.3`, which is the nucleon mass in units
-    of electron mass (after Skein correction). -/
-noncomputable def borromean_mass_ratio : ℝ :=
-  vol_borromean / h_q_sq_at_substrate
+/-- The Borromean rings volume over `ℏ_q²`. Evaluated at the production `q₀` it
+    is the nucleon mass scale in units of the electron mass (before the Skein
+    correction); that evaluation is compute, not Lean. -/
+noncomputable def borromean_mass_ratio (q : ℝ) : ℝ :=
+  vol_borromean / h_q_sq_at_substrate q
 
 /-! ## Section 8: Summary Table (Lean Declarations, NIST CODATA 2022)
 
@@ -347,32 +322,36 @@ substituting the proton for `L₊`, the neutron for `L₋` and the deuteron for 
 
 ```lean
 class SkeinMassRelationHolds : Prop where
-  identity : substrate_q * proton_mass_MeV - substrate_q⁻¹ * neutron_mass_MeV
-           = (substrate_q ^ (1/2:ℝ) - substrate_q ^ (-(1/2:ℝ))) * deuteron_mass_MeV
+  identity : q * proton_mass_MeV - q⁻¹ * neutron_mass_MeV
+           = (q ^ (1/2:ℝ) - q ^ (-(1/2:ℝ))) * deuteron_mass_MeV
 ```
 
 plus a projection and a `def skein_mass_relation_proton_neutron
 [SkeinMassRelationHolds] : SkeinMassRelation` building the structure from it.
 
-**That instantiation is FALSE**, proved below. Three measurements, all at the
-constants this file defines (mpmath, 40 dps):
+**That instantiation is FALSE.** Lean proves the exact criterion below
+(`skein_pnd_identity_iff_quartic`): with `s = q^{1/2}`, the instantiation holds iff
+`s` is a root of the quartic `m_p s⁴ − m_d s³ + m_d s − m_n`. The evaluation at the
+measured masses is prose, not Lean (owner card 2026-12-11, "Restate symbolic, retire
+windows"; the decimal-`q` proof `skein_pnd_identity_false` is archived in fsh-guts,
+`retired-lean/hadronic-mass-data-2026-12-11/`). At the CODATA 2022 masses of Section 1
+(exact decimal arithmetic, 40 digits):
 
-| | |
-|---|---|
-| LHS `q·m_p − q⁻¹·m_n` | **194.516369** |
-| RHS `(√q − 1/√q)·m_d` | **195.320153** |
-| difference | **0.8038 MeV**, rel **0.41 %** |
+| | `q = 1.1097` (old decimal) | `q = 1.10997858…` (production `q₀`) |
+|---|---|---|
+| LHS `q·m_p − q⁻¹·m_n` | 194.516369 | 194.990256 |
+| RHS `(√q − 1/√q)·m_d` | 195.320153 | 195.791593 |
+| difference | −0.8038 MeV | −0.8013 MeV |
 
 For scale: the former CODATA-row lemmas of Section 5 treated `1e-3 MeV` as
 agreement, so the gap is ~800× that.
 
-**It is not a tolerance problem.** Two independent checks say the failure is
-structural, not a rounding artefact:
-
-- the `q` that would make it exact at these three masses is **1.17296190**, a
-  **5.7 %** shift from the substrate `1.1097` — and `q₀` is pinned to sub-ppb;
-- the `m_zero` that would make it exact at `q = 1.1097` is **1867.894 MeV**,
-  which is `m_d − 7.72 MeV` and matches no quantity in the framework.
+**It is not a tolerance problem.** The quartic has exactly two real roots,
+`s ≈ −1.000172` and `s ≈ 1.083034`. The only positive one gives
+`q ≈ 1.17296190`, a **5.7 %** shift from `q₀`; so the instantiation fails at every
+`q` near the substrate, whichever pin is used. Also, the `m_zero` that would make it
+exact at `q = 1.1097` is **1867.894 MeV**, which is `m_d − 7.72 MeV` and matches no
+quantity in the framework.
 
 **And the `.md` never claimed this instantiation.** The source block states the
 relation for `L₊ / L₋ / L₀` — the three resolutions of a *single* crossing. The
@@ -396,31 +375,35 @@ crossing is an open modelling question and is deliberately not answered here.
 
 Bean `qou-z9ws`; `docs/audits/2026-08-30-skein-mass-relation-is-false.lean`. -/
 
-/-- **The proton/neutron/deuteron Skein instantiation is false at the substrate.**
-`q·m_p − q⁻¹·m_n = 194.516369` against `(√q − 1/√q)·m_d = 195.320153`.
+/-- **The proton/neutron/deuteron Skein instantiation as a quartic, over any field.**
+With `s` a unit standing for `q^{1/2}`, the instantiation
+`s²·m_p − (s²)⁻¹·m_n = (s − s⁻¹)·m_d` holds iff `m_p s⁴ − m_d s³ + m_d s − m_n = 0`:
+multiply through by `s²`. No measured value enters; the masses are variables. -/
+theorem skein_pnd_iff_quartic {K : Type*} [Field K] (s mp mn md : K) (hs : s ≠ 0) :
+    s ^ 2 * mp - (s ^ 2)⁻¹ * mn = (s - s⁻¹) * md ↔
+      mp * s ^ 4 - md * s ^ 3 + md * s - mn = 0 := by
+  have key : s ^ 2 * mp - (s ^ 2)⁻¹ * mn - (s - s⁻¹) * md
+      = (mp * s ^ 4 - md * s ^ 3 + md * s - mn) / s ^ 2 := by
+    field_simp
+    ring
+  rw [← sub_eq_zero, key, div_eq_zero_iff]
+  simp [hs]
 
-The two `rpow` terms are eliminated rather than evaluated: with `s = q^{1/2}`,
-only `s > 0` and `s·s = q` are needed. The `norm_num` before the rewrite is
-load-bearing — without it the base is the decimal literal `1.1097` while the
-lemma is stated for `11097/10000`, and the rewrite finds no occurrence. -/
-theorem skein_pnd_identity_false :
-    substrate_q * proton_mass_MeV - substrate_q⁻¹ * neutron_mass_MeV ≠
-      (substrate_q ^ (1/2 : ℝ) - substrate_q ^ (-(1/2 : ℝ))) * deuteron_mass_MeV := by
-  intro h
-  rw [substrate_q, proton_mass_MeV, neutron_mass_MeV, deuteron_mass_MeV] at h
-  norm_num at h
-  have hx : (0:ℝ) ≤ 11097/10000 := by norm_num
-  have hxp : (0:ℝ) < 11097/10000 := by norm_num
-  set s : ℝ := (11097/10000 : ℝ) ^ (1/2 : ℝ) with hsdef
-  have hs0 : 0 < s := Real.rpow_pos_of_pos hxp _
-  have hs2 : s * s = 11097/10000 := by
-    rw [hsdef, ← Real.rpow_add hxp]; norm_num
-  have hneg : (11097/10000 : ℝ) ^ (-(1/2) : ℝ) = s⁻¹ := by
-    rw [hsdef, ← Real.rpow_neg hx]
-  rw [hneg] at h
-  have hsne : s ≠ 0 := ne_of_gt hs0
-  field_simp at h
-  nlinarith [hs2, hs0, h, sq_nonneg s, sq_nonneg (s - 1)]
+/-- **The Skein instantiation at a real substrate parameter `q > 0`.**
+`q·m_p − q⁻¹·m_n = (q^{1/2} − q^{-1/2})·m_d` holds iff `s = q^{1/2}` is a root of
+`m_p s⁴ − m_d s³ + m_d s − m_n`. Symbolic in `q` and the three masses. At the CODATA
+masses the only positive root is `q ≈ 1.17296`, not the substrate (prose above). -/
+theorem skein_pnd_identity_iff_quartic (q mp mn md : ℝ) (hq : 0 < q) :
+    q * mp - q⁻¹ * mn = (q ^ (1/2 : ℝ) - q ^ (-(1/2 : ℝ))) * md ↔
+      mp * (q ^ (1/2 : ℝ)) ^ 4 - md * (q ^ (1/2 : ℝ)) ^ 3 + md * q ^ (1/2 : ℝ) - mn = 0 := by
+  have hneg : q ^ (-(1/2 : ℝ)) = (q ^ (1/2 : ℝ))⁻¹ := Real.rpow_neg hq.le _
+  have hs2 : (q ^ (1/2 : ℝ)) ^ 2 = q := by
+    rw [← Real.sqrt_eq_rpow]; exact Real.sq_sqrt hq.le
+  have hs0 : q ^ (1/2 : ℝ) ≠ 0 := (Real.rpow_pos_of_pos hq _).ne'
+  have h := skein_pnd_iff_quartic (q ^ (1/2 : ℝ)) mp mn md hs0
+  rw [hs2] at h
+  rw [hneg]
+  exact h
 
 
 end QOU.HadronicMass
