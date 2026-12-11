@@ -117,6 +117,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/lean/QOU/Core/SixCanonicalKnotOperators.lean:236"
+      },
+      {
+        "field_hash": {
+          "md": "ec78381315c3",
+          "ts": "8c651fcfb398",
+          "lean": "c3078461845b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/SixCanonicalKnotOperators.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: The narrative proof's letter footprints, composition rule and distinctness match ReebLetter.footprint, wordFootprint, boundaryPerm_eq_wordFootprint, boundaryPerm_injective and canonical_braid_count_six, bundled in six_canonical_knot_operators; the table rows are computed from the letters.",
+        "reviewed_at": "2026-12-11T19:55:24.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Core/SixCanonicalKnotOperators.lean:236"
       }
     ],
     "proof-statement-integrity": [
@@ -165,6 +185,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "boundary_perm_realises_S3 (lean/QOU/Core/SixCanonicalKnotOperators.lean:164) states that CanonicalBraid.boundaryPerm is injective, each value bijective, and the six constructors are distinct; boundaryPerm is defined case by case (:45-61) on a six-constructor inductive, not computed as the image of β_w ∈ B3 under B3 → S3 or from concatenated letter trajectories as the .md asserts."
+      },
+      {
+        "field_hash": {
+          "md": "ec78381315c3",
+          "ts": "8c651fcfb398",
+          "lean": "c3078461845b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/SixCanonicalKnotOperators.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: The footprint of each word is computed from letter transpositions and checked against the table, not assumed. The flow reading is a stated hypothesis of the proposition. Non-vacuous.",
+        "reviewed_at": "2026-12-11T19:55:24.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Core/SixCanonicalKnotOperators.lean:205"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -697,6 +737,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "Strongest case: the .md's claim that each footprint is the image of β_w under B3 → S3 is exactly what a lookup table cannot establish; :164 proves only that six hand-entered permutations are distinct bijections, and no authorNote discloses this."
+      },
+      {
+        "field_hash": {
+          "md": "ec78381315c3",
+          "ts": "8c651fcfb398",
+          "lean": "c3078461845b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/SixCanonicalKnotOperators.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: 'Generates a trajectory ..., unique for each starting point' and 'realised as a Galois permutation' are not formalised. 'Exhaust S_3' is only implicit (six distinct bijections of a 3-set); no surjection onto Equiv.Perm is stated.",
+        "reviewed_at": "2026-12-11T19:55:24.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/brings-surface/six-canonical-knot-operators.md:2"
       }
     ],
     "da-citation-misuse": [

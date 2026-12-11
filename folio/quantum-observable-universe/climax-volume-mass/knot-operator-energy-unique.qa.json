@@ -1278,6 +1278,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/climax-volume-mass/knot-operator-energy-unique.lean: energy_unique, shadowPriceU_unique"
+      },
+      {
+        "field_hash": {
+          "md": "49eaaf9223f5",
+          "ts": "4ca3c44d34f4",
+          "lean": "20fd5adb5ecc"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: The inline proof's unique-solution argument (u [k]! = d - 1, cancel the unit) is shadowPriceU_unique, used in energy_unique.",
+        "reviewed_at": "2026-12-11T19:55:24.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/climax-volume-mass/knot-operator-energy-unique.lean:171, folio/quantum-observable-universe/climax-volume-mass/knot-operator-energy-unique.lean:188"
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1366,6 +1385,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "knot-operator-energy-unique.lean theorem KnotOperatorEnergy.shadowPrice_unique (E1 E2 : KnotOperatorEnergy dualValue partition q) : E1.shadowPrice = E2.shadowPrice := by rw [E1.shadowPrice_eq, E2.shadowPrice_eq]. The .md claims E(lambda,q) = |u_lambda(q)| is determined by lambda, q and |.|_v, and E_{v'} = E_v^s when |.|_{v'} = |.|_v^s; no absolute value, no u_lambda and no s-power statement appear."
+      },
+      {
+        "field_hash": {
+          "md": "49eaaf9223f5",
+          "ts": "4ca3c44d34f4",
+          "lean": "20fd5adb5ecc"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Clause (2) of energy_unique, energyAbs abv' = energyAbs abv ^ s, is proved by 'hs _': the hypothesis abv' x = abv x ^ s, restated at one point. That is self-assumption, not a derived fact, and s > 0 is not required. Clause (1) is genuine.",
+        "reviewed_at": "2026-12-11T19:55:24.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/climax-volume-mass/knot-operator-energy-unique.lean:188"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1696,6 +1734,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "Strongest objection: L(B) only says two records pinned to the same dualValue partition q agree, which holds for any function and is weaker than, and different from, S(B)'s dependence on the absolute value and its equivalence-class rule E_{v'} = E_v^s."
+      },
+      {
+        "field_hash": {
+          "md": "49eaaf9223f5",
+          "ts": "4ca3c44d34f4",
+          "lean": "20fd5adb5ecc"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: The .md presents 'E_{v'} = E_v^s' and the Ostrowski/normalised-representative remarks as results; in Lean the first is the hypothesis and the second is absent. Also see the duplicate-declaration note on knot-operator-energy-exists.lean.",
+        "reviewed_at": "2026-12-11T19:55:24.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/climax-volume-mass/knot-operator-energy-unique.md:7"
       }
     ],
     "da-citation-misuse": [

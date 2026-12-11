@@ -72,6 +72,70 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/lean/QOU/BringsSurface/QuaternionConjugationOrientation.lean:130"
+      },
+      {
+        "field_hash": {
+          "md": "674d9d001936",
+          "ts": "6a3aaa212264",
+          "lean": "8ea234944c8c",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BringsSurface/QuaternionConjugationOrientation.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: The inline proof's items match star_leftMul, star_spin4_swap, star_coord_det/leftMul_det, star_chiralGamma/star_chiralGammaU and leftMul_star_flips, bundled in quaternion_conjugation_orientation, which is ring-first over BringCone R.",
+        "reviewed_at": "2026-12-11T19:55:23.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/BringsSurface/QuaternionConjugationOrientation.lean:130"
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "674d9d001936",
+          "ts": "6a3aaa212264",
+          "lean": "8ea234944c8c",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BringsSurface/QuaternionConjugationOrientation.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Item 2's 'conjugation is diag(1,-1,-1,-1), of determinant -1' is bundled only as (Matrix.diagonal ![1,-1,-1,-1]).det = -1, a fact about a constant matrix with no link to star. The link, coord_star, exists in the file but is not in the bundle. Item 4's 'the composite also reverses orientation' (det of L_w o conj = -1) is not proved.",
+        "reviewed_at": "2026-12-11T19:55:23.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/BringsSurface/QuaternionConjugationOrientation.lean:59, folio/quantum-observable-universe/lean/QOU/BringsSurface/QuaternionConjugationOrientation.lean:133"
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "674d9d001936",
+          "ts": "6a3aaa212264",
+          "lean": "8ea234944c8c",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BringsSurface/QuaternionConjugationOrientation.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Strongest case: a reader of the bundled theorem cannot tell that the -1 determinant belongs to conjugation, and the orientation claim for L_w o conj in item 4 has no Lean. The interpretation paragraph's claims about Bring's reflection acting as -1 rest on other blocks.",
+        "reviewed_at": "2026-12-11T19:55:24.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/brings-surface/quaternion-conjugation-orientation.md:6, folio/quantum-observable-universe/brings-surface/quaternion-conjugation-orientation.md:7"
       }
     ]
   },

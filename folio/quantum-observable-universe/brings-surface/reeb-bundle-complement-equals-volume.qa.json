@@ -99,6 +99,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "The .md asserts, conditional on the mass-volume factorization, tr_M(ρ(β)) = Σ_{P_i hyperbolic} ρ_F(P_i) V_hyp(P_i) over the JSJ pieces of R_p ∖ ν(K_β), and that pure-rotation 3-cycles give V_hyp = 0. lean/QOU/BraidsAndKnots/ReebBundleComplementEqualsVolume.lean (namespace QOU.BraidsKnots): def ReebBundleComplementEqualsVolume {P} (hyperbolicPieces : Finset P) (rhoF volHyp : P → R) (markovTrace : R) : Prop := markovTrace = hyperbolicPieces.sum (fun p => rhoF p * volHyp p), with docstring \"Named, not asserted, and conditional on the mass-volume factorization (retired to fsh-guts 2026-12-07)\". The derived lemmas (markovTrace_eq_zero_of_no_hyperbolic_pieces, ..._of_volumes_vanish) only unfold the definition; nothing ties markovTrace to tr_M(ρ(β)) or volHyp to a hyperbolic volume."
+      },
+      {
+        "field_hash": {
+          "md": "15e09314abb6",
+          "ts": "7f09b076f968",
+          "lean": "446df4654843",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/ReebBundleComplementEqualsVolume.lean"
+        },
+        "result": "n/a",
+        "notes": "REREVIEW 2026-12-11: Conjecture with no proof. The Lean proves only consequences of the named predicate (markovTrace_eq_zero_of_no_hyperbolic_pieces, _of_volumes_vanish), not the conjecture.",
+        "reviewed_at": "2026-12-11T19:55:24.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/ReebBundleComplementEqualsVolume.lean:101"
       }
     ],
     "proof-statement-integrity": [
@@ -164,6 +184,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "def ReebBundleComplementEqualsVolume (lean/QOU/BraidsAndKnots/ReebBundleComplementEqualsVolume.lean:89) is markovTrace = Σ_{p ∈ hyperbolicPieces} rhoF p · volHyp p for arbitrary P, Finset, rhoF, volHyp, markovTrace. No Markov trace of ρ(β), knot complement, JSJ decomposition or Thurston volume is defined, so the conjecture is not stated; the two derived corollaries (:100, :114) are trivial sum facts."
+      },
+      {
+        "field_hash": {
+          "md": "15e09314abb6",
+          "ts": "7f09b076f968",
+          "lean": "446df4654843",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/ReebBundleComplementEqualsVolume.lean"
+        },
+        "result": "fail",
+        "notes": "REREVIEW 2026-12-11: ReebBundleComplementEqualsVolume is a Prop over caller-supplied free data (a Finset P, rhoF, volHyp : P -> R, markovTrace : R): it is the equation m = sum rhoF*volHyp for arbitrary values, encoding none of the Reeb bundle, K_beta, the JSJ pieces, the Thurston volume or tr_M(rho(beta)). This is a free-Prop carrier: the conjecture has no Lean statement. The docstring also calls it a 'Proposition' and conditions on conj:mass-volume-factorization, which was retired to fsh-guts on 2026-12-07.",
+        "reviewed_at": "2026-12-11T19:55:24.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/ReebBundleComplementEqualsVolume.lean:89"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -713,6 +753,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "Objection survives that L(B) (:89) is satisfiable by choosing markovTrace equal to the sum; mitigated because the status note says the Lean is 'the identity as a predicate, not a theorem', nothing is faked, and the premise conj:mass-volume-factorization has been retired (status note 2026-12-07)."
+      },
+      {
+        "field_hash": {
+          "md": "15e09314abb6",
+          "ts": "7f09b076f968",
+          "lean": "446df4654843",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/ReebBundleComplementEqualsVolume.lean"
+        },
+        "result": "fail",
+        "notes": "REREVIEW 2026-12-11: The .md conditions on the mass-volume factorization, retired 2026-12-07 (dangling premise). Its own consequence refutes it at face value: a pure-rotation 3-cycle sigma_1 sigma_2 closes to the unknot, whose complement has no hyperbolic piece, so the identity (markovTrace_eq_zero_of_no_hyperbolic_pieces) forces tr_M(rho(sigma_1 sigma_2)) = 0. But the Markov property gives tr_M(sigma_1 sigma_2) = z * tr(sigma_1) = z^2, nonzero at the Jones-Markov z = q^3/(q^2+1). The .md also says the observable 'equals the hyperbolic volume', dropping the rho_F weights.",
+        "reviewed_at": "2026-12-11T19:55:24.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/brings-surface/reeb-bundle-complement-equals-volume.md:1, folio/quantum-observable-universe/brings-surface/reeb-bundle-complement-equals-volume.md:10; folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/ReebBundleComplementEqualsVolume.lean:101"
       }
     ],
     "da-citation-misuse": [

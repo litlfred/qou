@@ -59,6 +59,70 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "lean/QOU/BraidsAndKnots/BraidClosureGeometry.lean braid_closure_geometry"
+      },
+      {
+        "field_hash": {
+          "md": "054c58a75727",
+          "ts": "c493bebc6e01",
+          "lean": "b7bb78597aa5",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/BraidClosureGeometry.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: The narrative proof follows braid_closure_geometry item by item: sum_componentLengths, lcm_componentLengths and period_iff (item 1), rotor_pair_dist and spectator_clear (item 2, same |d| >= 3h bound), seifert_genus (item 3), and three_strand_period with sign_strandPerm/odd_word_two_components/odd_word_genus (item 4). It names the two cited inputs that the Lean takes as definition or hypothesis.",
+        "reviewed_at": "2026-12-11T19:55:21.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/BraidClosureGeometry.lean:214"
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "054c58a75727",
+          "ts": "c493bebc6e01",
+          "lean": "b7bb78597aa5",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/BraidClosureGeometry.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Sorry-free, ring-first (rotor over CommRing, spectator over an ordered ring). The component-cycle identification is the definition of componentLengths and chi = n - L is a hypothesis of seifert_genus, both disclosed. No measured values.",
+        "reviewed_at": "2026-12-11T19:55:21.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/BraidClosureGeometry.lean:52, folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/BraidClosureGeometry.lean:122"
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "054c58a75727",
+          "ts": "c493bebc6e01",
+          "lean": "b7bb78597aa5",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/BraidClosureGeometry.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Strongest case: item 3 is linear arithmetic on an assumed chi. The .md says so ('chi = n - L' comes from Seifert's algorithm, cited) and calls the genus an upper bound, not an invariant. No divergence found.",
+        "reviewed_at": "2026-12-11T19:55:21.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/BraidClosureGeometry.lean:122"
       }
     ]
   },

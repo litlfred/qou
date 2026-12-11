@@ -1471,6 +1471,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/lean/QOU/StandardModel/ColourBridge.lean:46-50; folio/quantum-observable-universe/appendix-standard-model/sm-colour-stabilizer-action.md:1 ('deliberately omitted from the class')"
+      },
+      {
+        "field_hash": {
+          "md": "fdd616619af8",
+          "ts": "c1cbe29ae8dc",
+          "lean": "85bbeb47a249",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/ColourBridge.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Conjecture with no proof block. Its 'What is proved' paragraph matches the Lean exactly: ColourBridge.q_eq_one_of_e01_mem (E_01 in the image forces q = 1) and colourBridge_gl3_one (gl_3(K), Phi = id satisfies the class at q = 1).",
+        "reviewed_at": "2026-12-11T19:55:21.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/StandardModel/ColourBridge.lean:54, folio/quantum-observable-universe/lean/QOU/StandardModel/ColourBridge.lean:72"
       }
     ],
     "proof-statement-integrity": [
@@ -1513,6 +1533,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/lean/QOU/StandardModel/ColourBridge.lean:23-25, 46-57, 70-71"
+      },
+      {
+        "field_hash": {
+          "md": "fdd616619af8",
+          "ts": "c1cbe29ae8dc",
+          "lean": "85bbeb47a249",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/ColourBridge.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Class ColourBridge is a genuine strengthening: a LieHom g -> gl_3(K), injective, commuting with rCheckN q q^-1 on primitive coproducts. It is not vacuous (colourBridge_gl3_one) and not trivially satisfiable at generic q (q_eq_one_of_e01_mem). No instance is claimed for the conjecture, so nothing is self-proved.",
+        "reviewed_at": "2026-12-11T19:55:21.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/StandardModel/ColourBridge.lean:46"
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1555,6 +1595,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/lean/QOU/StandardModel/ColourBridge.lean:15, 46-50; folio/quantum-observable-universe/appendix-standard-model/sm-colour-stabilizer-action.md:1; sm-colour-stabilizer-action.ts:66-79"
+      },
+      {
+        "field_hash": {
+          "md": "fdd616619af8",
+          "ts": "c1cbe29ae8dc",
+          "lean": "85bbeb47a249",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/ColourBridge.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: The Lean names the class, not the conjecture: the intended statement ColourBridge Q(i) (su3 e (x) Q(i)) 1 is never written as a Prop, because complexification of su3 e is not formalised. The .md also generalises 'contains E_01' to 'for any Phi whose image contains a root vector'; the Lean covers only the specific matrix e01.",
+        "reviewed_at": "2026-12-11T19:55:21.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/appendix-standard-model/sm-colour-stabilizer-action.md:17; folio/quantum-observable-universe/lean/QOU/StandardModel/ColourBridge.lean:54"
       }
     ]
   },

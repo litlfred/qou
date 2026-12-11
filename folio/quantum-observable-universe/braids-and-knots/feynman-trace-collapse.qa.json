@@ -1321,6 +1321,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/lean/QOU/StandardModel/FeynmanPathIntegrals.lean:128 (twoRowPartitions), :151 (eigenbasisAmplitude), :163 (trace_collapse, card = n/2+1 by card_image_of_injective); .md: sum over λ ⊢ n, ℓ(λ) ≤ 2 with ⌊n/2⌋+1 partitions"
+      },
+      {
+        "field_hash": {
+          "md": "61db5a41ddaf",
+          "ts": "e7d8912491c8",
+          "lean": "6f47b2f1a74e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/FeynmanPathIntegrals.lean"
+        },
+        "result": "n/a",
+        "notes": "REREVIEW 2026-12-11: Definition with no proof block.",
+        "reviewed_at": "2026-12-11T19:55:22.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/StandardModel/FeynmanPathIntegrals.lean:151"
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1410,6 +1430,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "trace_collapse (decomp : SchurWeylDecomposition) : decomp.partitions.length ≤ decomp.n / 2 + 1 := eigenbasis_decomposition decomp (lean/QOU/StandardModel/FeynmanPathIntegrals.lean:136), i.e. the structure field partitions_length. The block is a definition of ⟨ψ_f|ψ_i⟩ := Σ w_λ tr_{S_λ}(ρ(β)); the only asserted fact (finitely many two-row sectors) is projected, and the amplitude is not defined."
+      },
+      {
+        "field_hash": {
+          "md": "61db5a41ddaf",
+          "ts": "e7d8912491c8",
+          "lean": "6f47b2f1a74e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/FeynmanPathIntegrals.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: trace_collapse derives #twoRowPartitions n = n/2 + 1 from the filter definition (injective k -> (n-k, k)), not from a structure field. eigenbasisAmplitude is an honest weighted sum over any CommRing, with the sector traces as data.",
+        "reviewed_at": "2026-12-11T19:55:22.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/StandardModel/FeynmanPathIntegrals.lean:163"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2002,6 +2042,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "Strongest objection: the finiteness clause the note says is proved is the input field partitions_length passed through, and no Lean object is the defined amplitude. Objection survives."
+      },
+      {
+        "field_hash": {
+          "md": "61db5a41ddaf",
+          "ts": "e7d8912491c8",
+          "lean": "6f47b2f1a74e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/FeynmanPathIntegrals.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: The .md asserts more than the Lean defines or proves: semisimplicity of H_n(R,q) away from roots of unity, d_(n-k,k) = C(n,k) - C(n,k-1), and V_lambda != 0 only for two-row lambda. The sector traces tr_{S_lambda}(rho(beta)) are free data t in eigenbasisAmplitude. The neighbouring eigenbasis_decomposition reads its bound off the structure field partitions_length (self-assumption).",
+        "reviewed_at": "2026-12-11T19:55:22.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/StandardModel/FeynmanPathIntegrals.lean:151, folio/quantum-observable-universe/lean/QOU/StandardModel/FeynmanPathIntegrals.lean:117"
       }
     ],
     "milnor-amalgamated-flow": [

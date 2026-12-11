@@ -198,6 +198,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean:89-111, 130-142, 155-213"
+      },
+      {
+        "field_hash": {
+          "md": "372664c9f12b",
+          "ts": "7ab556b19ec5",
+          "lean": "d277b734cb89",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: The narrative proof's polynomial-division moments match centred_sq/centred_cube. The cleared forms match centred_sq_conventionD and the hcube certificate in blitvicMoments_of. The positivity argument matches centred_sq_pos_conventionD, and the Markov-trace restriction matches ofMarkovTraceUnit. q = 2 gives -357/250, checked.",
+        "reviewed_at": "2026-12-11T19:55:22.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean:214, folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean:257"
       }
     ],
     "proof-statement-integrity": [
@@ -253,6 +273,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean:180-187 (ref), 203-213 (centred_sq_pos_conventionD)"
+      },
+      {
+        "field_hash": {
+          "md": "372664c9f12b",
+          "ts": "7ab556b19ec5",
+          "lean": "d277b734cb89",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Ring-first over an ordered CommRing with q*qi = 1 and z(q^2+1) = q^3, no division. Non-vacuous: ofMarkovTraceUnit instantiates HeckeGenTrace from any Markov trace family. No measured values.",
+        "reviewed_at": "2026-12-11T19:55:22.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean:231"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -731,6 +771,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean:180-187, 203-213; md item 2 and Remark"
+      },
+      {
+        "field_hash": {
+          "md": "372664c9f12b",
+          "ts": "7ab556b19ec5",
+          "lean": "d277b734cb89",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: The lean.ref centred_sq_pos_conventionD proves only tr(sigma~^2) > 0. The two displayed moment formulas, the cleared third moment, tr(sigma~^3) < 0 and -357/250 are in hecke_satisfies_blitvic_hypothesis (same file), not in the ref. The owner set this ref on 2026-12-11.",
+        "reviewed_at": "2026-12-11T19:55:22.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean:214, folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean:293"
       }
     ],
     "da-citation-misuse": [

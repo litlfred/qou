@@ -1709,6 +1709,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/CoxeterGeometricRepresentationFull.lean:122-124, 286-297; folio/quantum-observable-universe/lean/HeckeTemperleyLieb/CoxeterGeometricRepresentation.lean:90-93; proof md '*Order 3 <= m*' paragraph"
+      },
+      {
+        "field_hash": {
+          "md": "3c84cda2d57b",
+          "ts": "2ed6de9a76ba",
+          "lean": "27e99bdb0cdb",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/CoxeterGeometricRepresentationFull.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: The narrative proof (involution, the m = 2 case, a Chebyshev recursion with Laurent periodicity, vanishing of S_x and S_y via det 2(2 - 2c^2) != 0, distinctness from the alpha_i coefficient) is the structure of reflEnd_pair_apply, formLin_i_pair/formLin_j_pair, periodic_of_two_step_laurent, reflEnd_pair_pow_eq_one and simple_injective, bundled in coxeter_geometric_representation.",
+        "reviewed_at": "2026-12-11T19:55:22.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/CoxeterGeometricRepresentationFull.lean:350"
       }
     ],
     "proof-statement-integrity": [
@@ -1751,6 +1771,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/CoxeterGeometricRepresentationFull.lean:256-297"
+      },
+      {
+        "field_hash": {
+          "md": "3c84cda2d57b",
+          "ts": "2ed6de9a76ba",
+          "lean": "27e99bdb0cdb",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/CoxeterGeometricRepresentationFull.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Full bond-order statement over AlgebraicClosure Q with an IsPrimitiveRoot witness; (f_i f_j)^{M i j} = 1 for all i, j and injectivity of cs.simple. Sorry-free. The real-cosine form is honestly excluded in the module docstring.",
+        "reviewed_at": "2026-12-11T19:55:22.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/CoxeterGeometricRepresentationFull.lean:350"
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1793,6 +1833,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/CoxeterGeometricRepresentation.lean:52-93 (GeomField, primRootTwoMul, bilinCoeff); coxeter-geometric-representation.ts:9-24"
+      },
+      {
+        "field_hash": {
+          "md": "3c84cda2d57b",
+          "ts": "2ed6de9a76ba",
+          "lean": "27e99bdb0cdb",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/CoxeterGeometricRepresentationFull.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Strongest case: the coefficient is a Galois conjugate of -cos(pi/m), not -cos(pi/m). The .md defines it through an arbitrary primitive zeta_{2m}, which matches the Lean exactly.",
+        "reviewed_at": "2026-12-11T19:55:22.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/CoxeterGeometricRepresentationFull.lean:33"
       }
     ]
   },

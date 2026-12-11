@@ -1213,6 +1213,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/brings-surface/cohomological-embedding.lean:169"
+      },
+      {
+        "field_hash": {
+          "md": "4a5566786498",
+          "ts": "291786af47e2",
+          "lean": "a4b19e12ebc4"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Class B: (ii) is argued in the proof (k_max from monotonicity in k), and cohomological_embedding_forced has no counterpart for it. (iii) is proved only for an arbitrary matrix with the stated block support; the narrative's input 'evaluation of T_{r,s} lives in H_r(q)' is a hypothesis in Lean, which says so. (iv) matches embeddable_genus_four_iff and the g = 4 derivation.",
+        "reviewed_at": "2026-12-11T19:55:23.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/brings-surface/cohomological-embedding.lean:169"
       }
     ],
     "milnor-amalgamated-flow": [
@@ -1266,6 +1285,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "cohomological_embedding (cohomological-embedding.lean:109) states only ∃ ce : CohomologicalEmbedding, ce.genus = 4, proved by building ce with genus := 4, genus_eq := rfl. Item (iv) (T_{2,3}, T_{2,9} embeddable and T_{2,11} not ⇒ g = 4, exactly six knots) is not derived; only rank ≤ 4 (iii) via TorusEvaluationBlockRank and t211_not_embeddable (:132) carry content."
+      },
+      {
+        "field_hash": {
+          "md": "4a5566786498",
+          "ts": "291786af47e2",
+          "lean": "a4b19e12ebc4"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: (iii) never defines the Jones evaluations: the rank bound holds for every 6x5 matrix with that zero pattern, so it says nothing about the knots. The older cohomological_embedding (exists ce, ce.genus = 4, with genus_eq := rfl) is near-vacuous. The CohomologicalEmbedding docstring is stale and contradicts (iii): it says the knots' 'Jones polynomials span the space'.",
+        "reviewed_at": "2026-12-11T19:55:23.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/brings-surface/cohomological-embedding.lean:61, folio/quantum-observable-universe/brings-surface/cohomological-embedding.lean:109, folio/quantum-observable-universe/brings-surface/cohomological-embedding.lean:174"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1546,6 +1584,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "Strongest case: the existential in cohomological_embedding (:109) is satisfied by picking the answer, and no theorem takes the three embeddability hypotheses of (iv) to g = 4 or proves exhaustiveness of the six knots. The authorNotes discuss only the corrected item (iii)."
+      },
+      {
+        "field_hash": {
+          "md": "4a5566786498",
+          "ts": "291786af47e2",
+          "lean": "a4b19e12ebc4"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: The .md (iii) says 'The Jones evaluations ... form a block matrix of rank at most 4 for every q', but the Lean assumes the block support instead of computing any evaluation. (ii) is stated as a result with no Lean. Seifert rank uses truncating Nat division; this is safe for coprime r, s but not noted.",
+        "reviewed_at": "2026-12-11T19:55:23.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/brings-surface/cohomological-embedding.md:13; folio/quantum-observable-universe/brings-surface/cohomological-embedding.lean:174"
       }
     ],
     "da-citation-misuse": [

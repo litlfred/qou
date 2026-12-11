@@ -1196,6 +1196,27 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "md: each u_lambda(q) is a rational function of q with denominator [k]_q! d_lambda(q), continuous on the generic locus over R, Q_p and F_p, and strict |y_l1| < |y_l2| gives lambda1 <=_q lambda2 on a neighbourhood. Lean: theorem ShadowPriceContinuity (shadow-price-continuity.lean:27) takes arbitrary w d cl : R -> R with hw hd hc ContinuousAt hypotheses and proves ContinuousAt (fun q => w q / d q - cl q) q0 by (hw.div hd hne).sub hc. The rationality (from which continuity should follow) is replaced by an assumption, only the real case is covered, and the ordering clause of the statement and proof has no Lean counterpart."
+      },
+      {
+        "field_hash": {
+          "md": "5242b053715a",
+          "ts": "d64875841b13",
+          "lean": "59050d088244",
+          "lean_ref": "ce33a4db76a9",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ShadowPriceContinuity.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: The narrative proof's common-denominator identity, uniqueness, polynomial-quotient continuity and eventually_lt neighbourhood argument are the two halves of shadow_price_continuity.",
+        "reviewed_at": "2026-12-11T19:55:24.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ShadowPriceContinuity.lean:37"
       }
     ],
     "proof-statement-integrity": [
@@ -1230,6 +1251,27 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "shadow-price-continuity.lean:18 theorem ShadowPriceContinuity (w d cl : R -> R) (q0) (hw hd hc : ContinuousAt ...) (hne : d q0 != 0) : ContinuousAt (fun q => w q / d q - cl q) q0 := (hw.div hd hne).sub hc. The .md claims u_lambda is a rational function with denominator [k]_q! d_lambda(q), continuous on the generic locus over R, Q_p and F_p, and that strict |y_l1| < |y_l2| gives lambda1 <=_q lambda2 on a neighbourhood; only the real continuity step, with continuity assumed for arbitrary w, d, cl, is stated."
+      },
+      {
+        "field_hash": {
+          "md": "5242b053715a",
+          "ts": "d64875841b13",
+          "lean": "59050d088244",
+          "lean_ref": "ce33a4db76a9",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ShadowPriceContinuity.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: The statement is honestly generic: the algebraic half is for any ring elements with unit witnesses, and the topological half is for any polynomial quotients over a normed field. The .md states the rational-function form of y_lambda as a hypothesis ('suppose ... are quotients of polynomials'). Non-vacuous.",
+        "reviewed_at": "2026-12-11T19:55:24.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ShadowPriceContinuity.lean:37"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1510,6 +1552,27 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "Strongest objection: L(B) takes the continuity S(B) is supposed to derive from rationality as hypotheses, covers only the archimedean realisation, and omits the neighbourhood-ordering consequence entirely; nothing in the .md discloses the restriction."
+      },
+      {
+        "field_hash": {
+          "md": "5242b053715a",
+          "ts": "d64875841b13",
+          "lean": "59050d088244",
+          "lean_ref": "ce33a4db76a9",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ShadowPriceContinuity.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Strongest case: nothing ties w, d, F to the knot operator energy. The .md states this as the supposition. Separately, the stale sibling climax-volume-mass/shadow-price-continuity.lean (an R-only theorem that assumes continuity of w, d and cl) is the superseded ref and should be retired to fsh-guts.",
+        "reviewed_at": "2026-12-11T19:55:24.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/climax-volume-mass/shadow-price-continuity.lean:27"
       }
     ],
     "da-citation-misuse": [

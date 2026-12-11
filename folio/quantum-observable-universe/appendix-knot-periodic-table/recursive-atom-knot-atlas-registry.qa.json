@@ -1168,7 +1168,7 @@
           "in_degree": 0,
           "cone_size": 62,
           "depth": 23,
-          "pagerank": 0.000076,
+          "pagerank": 7.6e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1199,7 +1199,7 @@
           "in_degree": 0,
           "cone_size": 62,
           "depth": 23,
-          "pagerank": 0.000075,
+          "pagerank": 7.5e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -2322,6 +2322,24 @@
         },
         "reviewed_tree": "f47eb8a2b5b4f73e843cbb504223604eead07e84",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "f8316acb384d",
+          "ts": "f32ce78fe096"
+        },
+        "result": "n/a",
+        "notes": "REREVIEW 2026-12-11: Remark with no lean.ref; nothing formal to compare. Its prose contains code identifiers (hp_volume_of_link_closure(...), methodology tags such as principled-gb-nf), a voice leak.",
+        "reviewed_at": "2026-12-11T19:55:21.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas-registry.md:11"
       }
     ],
     "da-citation-misuse": [
@@ -2547,6 +2565,46 @@
           "def_hash": "f0a866b13629"
         },
         "reviewed_tree": "f47eb8a2b5b4f73e843cbb504223604eead07e84"
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f8316acb384d",
+          "ts": "f32ce78fe096"
+        },
+        "result": "n/a",
+        "notes": "REREVIEW 2026-12-11: Remark with no lean.ref; nothing formal to compare. Its prose contains code identifiers (hp_volume_of_link_closure(...), methodology tags such as principled-gb-nf), a voice leak.",
+        "reviewed_at": "2026-12-11T19:55:21.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas-registry.md:11"
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "f8316acb384d",
+          "ts": "f32ce78fe096"
+        },
+        "result": "n/a",
+        "notes": "REREVIEW 2026-12-11: Remark with no lean.ref; nothing formal to compare. Its prose contains code identifiers (hp_volume_of_link_closure(...), methodology tags such as principled-gb-nf), a voice leak.",
+        "reviewed_at": "2026-12-11T19:55:21.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas-registry.md:11"
       }
     ]
   },

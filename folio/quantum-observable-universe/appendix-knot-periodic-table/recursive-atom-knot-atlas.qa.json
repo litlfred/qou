@@ -1182,6 +1182,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "The .md defines each entry as the Markov class [K]_M = [closure of T_w], T_w ∈ H_{n_0}(q_0), w ∈ B_{n_0}, with confinement certified by the confinement SDP. The sibling .lean def atomKnotAtlas : List AtlasEntry stores braid_word := \"σ_1 σ_2 σ_1\" and closure_knot := \"T(2,3) = 3_1 (trefoil)\" as Strings, with m_AME_MeV := 938.27208943 (CODATA 2022) and a neutron m_pred_MeV := 411.227 with err_pct 56.2; no Hecke algebra, Markov equivalence or SDP certificate appears. Its theorems (atlas_witness_derived: length ≥ 1; principled_path_for_atom_knot: filter = id by rfl; filtration_certificate_format_specified: braid_word ≠ \"\") are bookkeeping, not the definition's content. Also the closure of σ1σ2σ1 ∈ B3 is Markov-equivalent to σ1² ∈ B2, the Hopf link (cf. the electron σ0σ1σ0 Hopf-link ruling), not the trefoil the string asserts."
+      },
+      {
+        "field_hash": {
+          "md": "3af2c14cfc3c",
+          "ts": "934101d7c233",
+          "lean": "4b8ae6a5d565"
+        },
+        "result": "n/a",
+        "notes": "REREVIEW 2026-12-11: Definition with no proof block; nothing to compare.",
+        "reviewed_at": "2026-12-11T19:55:21.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas.lean:89"
       }
     ],
     "proof-statement-integrity": [
@@ -1216,6 +1235,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "def atomKnotAtlas : List AtlasEntry (recursive-atom-knot-atlas.lean:98) stores braid_word := \"σ_1 σ_2 σ_1\" and closure_knot := \"T(2,3) = 3_1 (trefoil)\" as strings with m_AME_MeV := 938.27208943 (CODATA 2022) and a neutron m_pred_MeV := 411.227. The .md defines entries as Markov classes [closure of T_w], T_w ∈ H_{n0}(q0), with SDP-certified confinement; no Hecke element, Markov equivalence or certificate appears. Fake numeric/string wrapper carrying measured values."
+      },
+      {
+        "field_hash": {
+          "md": "3af2c14cfc3c",
+          "ts": "934101d7c233",
+          "lean": "4b8ae6a5d565"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: The three theorems are shallow regression guards: atlas_witness_derived is length >= 1 by decide, principled_path_for_atom_knot is rfl, filtration_certificate_format_specified checks the braid_word strings are non-empty. closure_knot and binding_link are unchecked String fields, so nothing ties an entry's knot to its braid word.",
+        "reviewed_at": "2026-12-11T19:55:21.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas.lean:149, folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas.lean:196, folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas.lean:220"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1496,6 +1534,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "Strongest objection: L(B) is a record list (recursive-atom-knot-atlas.lean:98) of string braid words and CODATA masses; nothing in it is a Hecke element T_w, a Markov class or the confinement SDP the .md definition requires. The block text gives no rebuttal. Objection survives."
+      },
+      {
+        "field_hash": {
+          "md": "3af2c14cfc3c",
+          "ts": "934101d7c233",
+          "lean": "4b8ae6a5d565"
+        },
+        "result": "fail",
+        "notes": "REREVIEW 2026-12-11: The .md says each entry is identified by the Markov class of the closure of T_w. The Lean seed entries label the closure of sigma_1 sigma_2 sigma_1 'T(2,3) = 3_1 (trefoil)' and of sigma_1 sigma_2^-1 sigma_1 'mirror trefoil'. Both are 3-letter words in B_3, and QOU.BraidsAndKnots.BraidClosure.odd_word_two_components proves every odd-length B_3 word closes to two components. Both close to the Hopf link (conjugate to sigma_1^2 sigma_2^{+-1}, then destabilise), not a knot. The record's closure data contradicts the corpus's own Lean.",
+        "reviewed_at": "2026-12-11T19:55:21.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas.lean:104, folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas.lean:112; folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/BraidClosureGeometry.lean:159"
       }
     ],
     "da-citation-misuse": [
