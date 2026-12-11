@@ -238,6 +238,11 @@ def main() -> int:
     w_hinge = w_tet * eta_tv
     w_oct = b_pair * (rho_q1 ** 4)
     e_td_mev = (h_skein ** 2) * (m_pi ** 2) / (two * m_p_pred)
+    # Pairing scale, label only (owner card 2026-12-11, "A: relabel arm_4 row honestly"):
+    #   shape: theorem on one shell -- quasi-spin seniority, Delta = G*Omega/2 at every filling
+    #          (prop:quasi-spin-pairing-gap, Lean QOU.Nuclear.QuasiSpinSeniorityStaggering);
+    #   strength: NOT derived -- the gap used below, (3/2) w_tet(q0)/sqrt(A), is the empirical
+    #          1/sqrt(A) form with the model w_tet scale (docs/audits/2026-12-11-derived-pairing-gap.md).
     kramers_scale = (three * w_tet) / two
 
     delta_e3_mev = three * e_td_mev
