@@ -98,3 +98,11 @@ which is the same shape as the GMOR equivalence.
 Verdict: on the γγ word the strands route collapses into the quark-scale route.
 `[3][4]` follows only from an independent `μ_s`, and the quark scales are open
 inputs. This is scope (a), so the row stays Selected.
+
+## 5. The corpus generation-word reading of μ_s/μ_d (2026-12-11)
+
+Section 4 reduced every γγ and GMOR route to the single condition μ_s/μ_d = 2[3][4] − 1. The corpus reading of a quark (`QuarkWordMassDeterminant.lean`) splits the quark mass into a word part m_k, inherited from the lepton link T(2,2k), and a weight part on the Cartan line K = q^{2T₃}. Since s and d sit on the same weight line, the reading gives μ_s/μ_d = m_2/m_1, up to a jet weight ℏ_q^j with ℏ_q = (q − 1)/q.
+
+`StrangeDownRatioFromGenerationWords.lean` closes this reading. The two-strand ring mass of σ₁ⁿ is [3]q⁻ⁿ + (−1)ⁿq^{−3n}, which at q = 1 equals 3 + (−1)ⁿ, that is 2 or 4. Any ratio of two such masses is therefore 1/2, 1 or 2 at q = 1, whereas 2[3][4] − 1 is 23 there. Clearing denominators, `no_ring_ratio_eq_target` shows that no ratio of ring masses times a power of q equals the target, and `no_ring_ratio_jet_up` and `no_ring_ratio_jet_down` show that a net jet weight (q − 1)^{j+1} on either side cannot repair it, since it vanishes at q = 1 while both sides of the comparison do not. The proofs evaluate at q = 1 only; no measured value enters.
+
+Scope (a): within the corpus quark reading, the strange-to-down ratio that would derive m_K²/m_π² = [3][4] is not produced. The row stays **Selected**. What remains open is a quark word part that does not descend from T(2,2k), or a mass functional other than the trace (a change to def:mass-identity, which needs the owner's own decision).
