@@ -15,7 +15,7 @@ namespace QOU.BraidsKnots
 
     Composite of the topological realization (motivic class →
     integer Euler characteristic, or refined Hodge invariant) and
-    the archimedean projection π_∞ : 𝔸 → ℝ of the adelic substrate.
+    the archimedean projection π_∞ : 𝔸 → ℝ of the adelic aether.
 
     Maps a motivic mass μ(X) ∈ M̂ to a real-valued physical
     observable Obs_ℝ(X) = R_top(∫ dμ). -/

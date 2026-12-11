@@ -38,16 +38,16 @@ namespace QOU.BraidKnot
 universe u
 
 /-- The braid datum a confinement level is taken at: a closed braid (by its NF
-    permutation index) with a strand count, at a substrate parameter. -/
+    permutation index) with a strand count, at an aether parameter. -/
 structure BraidDatum (R : Type u) [CommRing R] where
   /-- The closed braid (encoded by its NF permutation index). -/
   braidIndex : ℕ
   /-- Number of strands `n(K)`. -/
   nStrands : ℕ
-  /-- Substrate parameter. -/
+  /-- Aether parameter. -/
   q : R
 
-/-- **Confinement level** of a closed braid at substrate parameter `q`.
+/-- **Confinement level** of a closed braid at aether parameter `q`.
 
     `valid` is the filtration predicate `fun d ℓ => T_w(d) ∈ J^ℓ(d.q)`, carried
     as a parameter — a function of the datum — so that `level` is determined by
@@ -114,7 +114,7 @@ theorem ConfinementLevel.le_of_filtration_imp {R : Type u} [CommRing R]
 /-- **Local constancy of the confinement level on a phase stratum**
     ([`prop:confinement-local-constancy`], bean `g5t4`).
     Whenever two braid data `d₁, d₂` (e.g. the same closed braid `(idx, n)` at
-    two substrate parameters `q₁, q₂` within a single phase stratum where the
+    two aether parameters `q₁, q₂` within a single phase stratum where the
     shadow-price ordering of the `ℓ` cheapest operators is invariant) have
     equivalent filtration membership `∀ ℓ, valid d₁ ℓ ↔ valid d₂ ℓ`, their
     confinement levels coincide (`L₁.level = L₂.level`). -/
@@ -128,7 +128,7 @@ theorem ConfinementLevel.local_constancy {R : Type u} [CommRing R]
     (ConfinementLevel.le_of_filtration_imp L₂ L₁ (fun ℓ h => (h_stratum ℓ).mpr h))
     (ConfinementLevel.le_of_filtration_imp L₁ L₂ (fun ℓ h => (h_stratum ℓ).mp h))
 
-/-- Concrete figure-eight (`4₁`, 3-strand) braid datum at substrate parameter `q`. -/
+/-- Concrete figure-eight (`4₁`, 3-strand) braid datum at aether parameter `q`. -/
 def figureEightBraidDatum (q : ℤ) : BraidDatum ℤ :=
   { braidIndex := 1, nStrands := 3, q := q }
 

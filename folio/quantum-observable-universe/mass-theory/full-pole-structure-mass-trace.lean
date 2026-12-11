@@ -149,11 +149,11 @@ noncomputable def HabiroCompletion.trivialOf (p : Polynomial ℤ) :
     Pochhammer factor `|(q; q)_N|` is monotonically decreasing in
     `N`, since each new factor `(1 - q^{N+1})` lies in `(0, 1)`.
 
-    Scope: this lemma is stated for `q ∈ (0, 1)`. The QOU substrate
+    Scope: this lemma is stated for `q ∈ (0, 1)`. The QOU aether
     sits at `q₀ ≈ 1.110 > 1`, so this bound does **not** apply
-    directly at the substrate value: for `q > 1` the factor
+    directly at the aether value: for `q > 1` the factor
     `|1 - q^{N+1}|` grows with `N` and `|(q;q)_N|` is monotone
-    *increasing*. Truncation control at the substrate uses the
+    *increasing*. Truncation control at the aether uses the
     `q ↔ q⁻¹` duality of the Hecke algebra (so that `q₀⁻¹ ≈ 0.901`
     falls in the `(0, 1)` regime where this lemma applies); the
     duality bridge itself is left to `prop:full-pole-structure-mass-trace`
@@ -173,7 +173,7 @@ theorem habiro_truncation_bound
     linarith
   exact mul_le_of_le_one_right (abs_nonneg _) h_factor_lt_one
 
-/-- **Supercritical truncation bound** (q > 1, the QOU substrate
+/-- **Supercritical truncation bound** (q > 1, the QOU aether
     regime).  At `q₀ ≈ 1.110 > 1` the original `habiro_truncation_bound`
     does not apply directly — each new factor `|1 - q^{N+1}|` exceeds
     1.  Bridges via the Habiro `q ↔ q⁻¹` involution: `q > 1` implies

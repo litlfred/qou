@@ -87,7 +87,7 @@ Generic `{R : Type*} [CommRing R]` throughout.  No `ℝ`, no ordering, no
 `Real.*`, no archimedean construct: the cubics, the period differential, the
 2-form and the kernel weight are pure `CommRing` algebra.  Any archimedean
 Seiberg–Witten-period specialisation lives downstream, past the
-substrate→archimedean wall.
+aether→archimedean wall.
 
 ## References
 

@@ -37,7 +37,7 @@ namespace QOU.PhiQJSJ
 
 open PhiQPiece QOU.Kashaev
 
-/-- The substrate density `ρ_q = 1/ℏ_q²`, with `ℏ_q = (q-1)/q`. -/
+/-- The aether density `ρ_q = 1/ℏ_q²`, with `ℏ_q = (q-1)/q`. -/
 noncomputable def rho (q : ℝ) : ℝ := (q / (q - 1)) ^ 2
 
 theorem rho_pos {q : ℝ} (hq : 1 < q) : 0 < rho q := by

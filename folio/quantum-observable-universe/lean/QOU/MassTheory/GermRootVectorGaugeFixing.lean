@@ -16,7 +16,7 @@ a point, and the point is `0`.
 ## The two conventions
 
 1. **Germ.** `def:germ-commutator-q-curvature` defines `δq_i` as a *germ-level
-   increment of the substrate parameter `q`* — the logarithmic `q`-derivative
+   increment of the aether parameter `q`* — the logarithmic `q`-derivative
    `q·(∂_q σ_i)·σ_i⁻¹`, not `log σ_i` (which is the braid-direction connection
    1-form, whose commutator is the *inter-crossing Magnus* object, already known
    to vanish identically on a single-generator word). In the 2-dim Hecke

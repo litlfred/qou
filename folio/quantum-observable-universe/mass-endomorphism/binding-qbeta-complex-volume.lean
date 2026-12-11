@@ -122,7 +122,7 @@ involution, per AGENTS.md §7c. -/
     Re/Im of *one* fibre object.  This is the conjectural input; the
     unification theorem above is proved unconditionally. -/
 class ComplexVolumeMatch (K : Type*) where
-  /-- substrate energy scale `E₀`. -/
+  /-- aether energy scale `E₀`. -/
   E0 : ℝ
   /-- the complexified convolution-defect `tr_M((Π_free−1)∘𝓜)(K) ∈ ℂ` (fibre-level). -/
   trDefect : ℂ

@@ -39,7 +39,7 @@ carries the decay. Since convention D also annihilates the 3-row block
 block — the two-row cap takes the carrier from 2 blocks to 1, not from 3 to 2.
 
 Base ring: generic `[Field R]` per AGENTS.md §7c. Nothing here is archimedean —
-no ordering, no `Real.sqrt`, no substrate pin.
+no ordering, no `Real.sqrt`, no aether pin.
 
 -- Ref: [leitner2026] bean `qou-cds1`; probe
 --      computations/qbeta/qbeta_d_frame_two_block_forced_weights_probe.py

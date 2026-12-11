@@ -16,7 +16,7 @@ given by Littlewood–Richardson coefficients.
 Provable from Wenzl 1988 (semisimplicity of `H_n(q)` in the
 Wenzl-positivity regime `q^{1/2} + q^{-1/2} > 2`) + the standard
 branching rule for the Iwahori–Hecke inclusion (Halverson–Ram 1998,
-Hoefsmit 1974). The substrate parameter `q_0 ≈ 1.11` is comfortably
+Hoefsmit 1974). The aether parameter `q_0 ≈ 1.11` is comfortably
 inside the regime.
 
 Mathlib does not yet carry the Hoefsmit seminormal basis or the

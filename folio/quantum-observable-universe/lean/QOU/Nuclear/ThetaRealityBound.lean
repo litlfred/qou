@@ -15,7 +15,7 @@ and the T4 crux probe back-solved `ϑ_K` at the two anchors under the
 constant `A = A_ω = 3`, reporting two checks: **both ϑ real**, and the
 **boost/spin diagonal crossed** (`ϑ_μ < ln q₀ < ϑ_p`). The channel audit
 of 2026-08-01 (`docs/audits/2026-08-01-3bp8-entirety-and-channel-correctness.md`)
-then measured the substrate deformation of the σ₁σ₂ Stokes entry and
+then measured the aether deformation of the σ₁σ₂ Stokes entry and
 compared candidate values of `A` against those two checks.
 
 This file settles, by proof rather than by numerical substitution, **what

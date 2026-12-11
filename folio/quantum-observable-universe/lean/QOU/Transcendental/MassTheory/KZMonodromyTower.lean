@@ -44,7 +44,7 @@ absorbed into `φ m`, so no separate gauge field is needed.
   makes the KZ monodromies commute. `KZMonodromyTowerLevel` is the level-wise repair
   (`KZMonodromyTowerLevel.ofGlobal` maps this class into it).
 * It gives **no instance**. An instance needs a tower `A` that embeds in the KZ monodromy algebras
-  of all levels, and it needs the substrate ("aether") connection to *be* this KZ connection. The
+  of all levels, and it needs the aether ("aether") connection to *be* this KZ connection. The
   second is the open content of beans `qou-d0qq` (P1–P3 for the aether connection, triple-collision
   residues for `n ≥ 4`) and of `KZPullbackGeneratorsKZ` at `n = 3`.
 * It says nothing about the colour cubic. The KZ connection here lives on `Conf_{m+1}(ℂ)`; the

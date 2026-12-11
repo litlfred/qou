@@ -15,7 +15,7 @@ the `H₉` cabled-Borromean cluster with the **q-Plancherel proxy**
 `r_raw = c₃(W^{raw})/c₃(y_λ) = 52.62` vs the needed `r* = μ₃/v_y ≈ 1.585` — a
 **33× overshoot, WALL(scope-a)**.
 
-But at the substrate `q₀ ≈ 1.10998` (real `> 1`, growth regime) the sum of that proxy
+But at the aether `q₀ ≈ 1.10998` (real `> 1`, growth regime) the sum of that proxy
 is `Σ_λ d_q²/[n]_q! = D²/[n]_q! = 1.1109 ≠ 1` (witnessed). So `d_q²/[n]_q!` is **not a
 probability measure** — it is the genuine measure scaled by that sum.
 
@@ -64,7 +64,7 @@ to a specific `μ₃`-determined value, i.e. `c` is inverted from the target.
 values below are forward-evaluated by
 `computations/deltalambda/s5so3_geometric_wlambda_borromean_lift_probe.py`.
 
-Base ring (§7c): `ℝ` — archimedean magnitude / ratio facts at the substrate anchor.
+Base ring (§7c): `ℝ` — archimedean magnitude / ratio facts at the aether anchor.
 -/
 import Mathlib.Tactic
 

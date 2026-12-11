@@ -7,7 +7,7 @@ Computational verification (10⁻¹² precision at q_0):
   computations/delta-q-decoration.witness.json
 
 Base ring (AGENTS.md §7c). The whole identity is Laurent in `q, q⁻¹`:
-the substrate modulus is carried as a **unit** `q : Rˣ` over a generic
+the aether modulus is carried as a **unit** `q : Rˣ` over a generic
 `{R : Type*} [CommRing R]`, so `↑q⁻¹` is a `Units` coercion, not a ring
 inverse. Two consequences:
 
@@ -36,7 +36,7 @@ namespace QOU.ArchimedeanUniverse
 
 variable {R : Type*} [CommRing R]
 
-/-- The skein parameter h := q − q⁻¹ in the substrate ring R. -/
+/-- The skein parameter h := q − q⁻¹ in the aether ring R. -/
 def h_skein (q : Rˣ) : R := (q : R) - (↑q⁻¹ : R)
 
 /-- The symmetric q-deformed integer

@@ -49,9 +49,9 @@ namespace QOU.Mass.MassSideKernelFormalize
 
 universe u
 
-/-! ## Substrate constants (inherited from PR #1893's typeclass) -/
+/-! ## Aether constants (inherited from PR #1893's typeclass) -/
 
-/-- The proton-pinned substrate q_0 (50 dps). -/
+/-- The proton-pinned aether q_0 (50 dps). -/
 -- Ref: https://github.com/litlfred/qou/pull/1727
 noncomputable def q_substrate : ℝ := 1.10997858275138
 
@@ -151,7 +151,7 @@ theorem mass_q_one_shadow_reject
 
 /-- **§4(d) mass-side direction-sanity gate.**
 
-    Parametric over the candidate's substrate magnitude
+    Parametric over the candidate's aether magnitude
     `m_candidate = |w(q_0)|`. Instantiation requires
     `|m_candidate - target| ≤ threshold · target` — the additive
     form that matches PR #1890's `q-beta-direction-sanity-gate.lean`
@@ -206,14 +206,14 @@ theorem mass_direction_sanity_reject
     - `w`: the candidate linking_weight function
     - `swing`: cross-anchor swing magnitude (probe-computed)
     - `anchor`: registered q=1 categorical anchor (None for open gap)
-    - `magnitude`: |w(q_0)| substrate magnitude
+    - `magnitude`: |w(q_0)| aether magnitude
 
     Defined as the extension of the three per-gate parametric classes
     thus the bundle equals the conjunction of its parents by construction.
     Mirrors the decay-side `BarEvenKernel` typeclass; uses the
     `extends` pattern for cleaner downstream composition.
 
-    The §4(b) bar-even invariant is automatic for substrate-derived
+    The §4(b) bar-even invariant is automatic for aether-derived
     candidates via the Q_β CommRing R lemma (PR #1875). -/
 -- Ref: [leitner2026] def:mass-side-kernel-formalize-first-gates
 class MassSideKernel

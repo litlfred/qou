@@ -51,7 +51,7 @@ namespace QOU.BraidsAndKnots.BraidMechanics
 
 section Archimedean
 
-/-! Statements below need the order on `ℝ` and sit after the substrate→archimedean wall (§7c). -/
+/-! Statements below need the order on `ℝ` and sit after the aether→archimedean wall (§7c). -/
 
 /-- **The on-site stiffness is positive** (mass gap of the open TL chain), so the fusion
 stiffness `-q (1 - q⁻¹)²` is negative: an anti-spring. -/

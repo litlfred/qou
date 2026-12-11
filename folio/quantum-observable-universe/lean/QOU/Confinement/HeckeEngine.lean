@@ -128,7 +128,7 @@ theorem nf_b3_eq_witness (i : Fin 6) :
     nf_b3 i = b3_nf_coefficients i := by
   -- Ref: [jones1987] https://doi.org/10.2307/1971403
   -- Enumerate all 6 indices.  Each component is a polynomial identity in
-  -- q, q⁻¹ modulo the substrate relation q·q⁻¹ = 1 (`q_mul_q_inv`); the
+  -- q, q⁻¹ modulo the aether relation q·q⁻¹ = 1 (`q_mul_q_inv`); the
   -- per-index `linear_combination` coefficient is the quotient of
   -- (engine − witness) by (q·q⁻¹ − 1).  Bare `ring` cannot close these
   -- because it treats q and q⁻¹ as independent indeterminates.

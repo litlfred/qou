@@ -151,7 +151,7 @@ structure BBSpectralSequence (n : ℕ) where
     instances supply the BB-spectral-sequence at each strand count
     `n`, and the predicate aligns. -/
 class BBSpectralSequenceProvider where
-  /-- The BB-spectral sequence at strand count `n` and substrate
+  /-- The BB-spectral sequence at strand count `n` and aether
       parameter `q`. -/
   bbSeq : ∀ (n : ℕ) (q : ℝ), BBSpectralSequence n
   /-- Bridge: the framework's condensation predicate aligns with

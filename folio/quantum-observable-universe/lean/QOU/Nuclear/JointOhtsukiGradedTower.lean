@@ -12,7 +12,7 @@ Witness companion: `computations/qbeta/joint-ohtsuki-graded-tower-annihilator.wi
 ## Mathematical Summary
 
 For each hyperbolic knot/link complement $K \in \{4_1, 5_2, \mathbb{B}_3\}$, the finite-$b$
-asymptotic complex-volume tower at the substrate parameter $2\pi b^2 = i t$ ($t = \ln q_0 \in \mathbb{R}$)
+asymptotic complex-volume tower at the aether parameter $2\pi b^2 = i t$ ($t = \ln q_0 \in \mathbb{R}$)
 has the graded expansion
 $$\mathfrak{V}_b(K) \;=\; \mathfrak{V}_0(K) \;+\; \sum_{n \ge 1} \kappa_n(K)\,(i t)^n,
   \qquad \mathfrak{V}_0(K) = \mathrm{Vol}_0(K) + i\,\mathrm{CS}_0(K).$$
@@ -73,7 +73,7 @@ noncomputable def GradedComplexVolumeTower.complexVolume0 (T : GradedComplexVolu
   (T.vol0 : ℂ) + Complex.I * (T.cs0 : ℂ)
 
 /-- The $n$-th graded Ohtsuki rung $(i t)^n \cdot \kappa_n(K) \in \mathbb{C}$ evaluated at the imaginary
-substrate parameter $2\pi b^2 = i t$ ($t = \ln q_0 \in \mathbb{R}$). -/
+aether parameter $2\pi b^2 = i t$ ($t = \ln q_0 \in \mathbb{R}$). -/
 noncomputable def GradedComplexVolumeTower.rungAt (T : GradedComplexVolumeTower) (t : ℝ) (n : ℕ) : ℂ :=
   (Complex.I * (t : ℂ)) ^ n * (T.kappa n : ℂ)
 

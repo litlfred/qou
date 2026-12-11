@@ -869,7 +869,7 @@ section Rule13aHypothesisCarrier
 variable {F : Type*} [Field F]
 
 /-- **Rule-13a Zero-Instance Hypothesis Class:** encapsulates an open finite-$q$ mechanism mapping
-substrate parameter $q \in F$ to a Hermitian circulant square-root mass operator $S_{\mathrm{Herm}}(a, b)$
+aether parameter $q \in F$ to a Hermitian circulant square-root mass operator $S_{\mathrm{Herm}}(a, b)$
 over `QuadI F` with singlet–doublet equipartition $2|b|^2 = a^2$ and spectral moments matching its
 three real root-mass eigenvalues $(u, v, x)$. Zero instances are declared anywhere in the corpus. -/
 class KoideCirculantEquipartitionHypothesis (F : Type*) [Field F] where

@@ -60,7 +60,7 @@ inductive PredictionMethod : Type
 /-- Three-anchor calibration source per `conj:three-calibration-inputs`. -/
 inductive CalibrationSource : Type
   | CAL_1   -- electron mass m_e
-  | CAL_2   -- substrate parameter q_0
+  | CAL_2   -- aether parameter q_0
   | CAL_3   -- Q_β(neutron) = m_n - m_p - m_e
   deriving Repr, DecidableEq
 

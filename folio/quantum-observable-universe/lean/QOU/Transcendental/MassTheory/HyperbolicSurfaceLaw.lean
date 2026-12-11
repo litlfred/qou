@@ -124,7 +124,7 @@ surface coefficient, which stays free.
   extensive in volume and surface count extensive in area. This is the hyperbolic analogue of the
   compact-packing hypothesis the Euclidean tranches made — but it is the framework's *own*
   geometry rather than an import, which is the point.
-* **NOT derived:** that the substrate emits such a cluster (`qou-brng`'s open input, unchanged),
+* **NOT derived:** that the aether emits such a cluster (`qou-brng`'s open input, unchanged),
   nor the radius assignment `R(A)`; every theorem here holds for **all** `R(A) > 0`, so nothing
   about the assignment is used.
 * **Not a fit.** No coefficient is chosen against data.

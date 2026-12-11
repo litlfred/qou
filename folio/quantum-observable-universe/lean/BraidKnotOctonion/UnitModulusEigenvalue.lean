@@ -25,7 +25,7 @@ import Mathlib.Algebra.GroupWithZero.Basic
 3. **Borromean trace (corrected 2026-11-16)**: on an explicit model of
    `V_{(2,1)}` the Borromean braid `β_Bor = (σ₁σ₂⁻¹)³` has
    `χ_{(2,1)}(β_Bor) = −(q⁴−q²+1)(q⁸−2q⁶−2q²+1)/q⁶`.  This is `+2` at
-   `q = 1`, `≈ 1.994` at the substrate `q₀`, and `−1573/64` at `q = 2`.
+   `q = 1`, `≈ 1.994` at the aether `q₀`, and `−1573/64` at `q = 2`.
    The earlier claim `χ_{(2,1)}(β_Bor) = −2` (eigenvalue `−1`) is false,
    and so is unit modulus for every even word: `σ₁²` has eigenvalues
    `q², q⁻²`.  Also `χ_{(2,1)}(σ₁σ₂) = −1` for every `q`, so with

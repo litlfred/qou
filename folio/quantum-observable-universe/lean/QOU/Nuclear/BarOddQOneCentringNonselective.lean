@@ -23,7 +23,7 @@ at the **fibre level**: a Habiro-ring / cyclotomic-completion element `F(q)`
 whose `q ↔ q⁻¹` bar-odd part has forced-zero **bar-fixed coefficient degree**
 (`n = 0` / constant term — the fibre reading of "centred at `q = 1`"; evaluation
 at the involution's fixed points `q = ±1` is a distinct statement) **by
-construction**, whose root-of-unity / substrate evaluations would reproduce the
+construction**, whose root-of-unity / aether evaluations would reproduce the
 certified `{3,4}` / DT data.
 
 This file states, sorry-free, the **structural reason there is no DERIVED such
@@ -47,7 +47,7 @@ Laurent-coefficient sequence `g : ℤ → R` by `n ↦ -n`; its *only* fixed deg
 Neither horn is a derivation: a bar-odd element realising *only* `q=1` centring
 is content-free (vacuous horn); one additionally reproducing the `{3,4}` datum
 is a fit (fit horn).  See the audit doc for the four-pillar synthesis (this file
-is pillar 1; #4583, `HabiroMagnitudeA3` substrate-wall, and the q-exact
+is pillar 1; #4583, `HabiroMagnitudeA3` aether-wall, and the q-exact
 `StokesSymmetryConstant` no-resurgent-tail keystone are pillars 2–4).
 
 ## What is proved (non-vacuous, sorry-free, falsifiable)

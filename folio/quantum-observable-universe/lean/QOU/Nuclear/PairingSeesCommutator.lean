@@ -2,7 +2,7 @@
 # A bilinear pairing sees what every linear trace cannot
 
 `qou-xzrj`. The Q_β ansatz's functional `epsNPq` has a part — 7.67 % of it at
-the substrate anchor — that lies in the commutator subspace `[H,H]` of `H₃(q)`.
+the aether anchor — that lies in the commutator subspace `[H,H]` of `H₃(q)`.
 Every Markov trace annihilates that part, so no trace, no augmentation and no
 character `χ^λ` can see it.
 

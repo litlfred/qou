@@ -30,7 +30,7 @@ genuine per-knot (isospin / mirror) content, not captured by `(n, q₀)`.
 This is a **scope-(b) structural exclusion of the level-only-rescale closure class** (cited invariant:
 `mirror_cross_ne`). It does NOT exclude a per-knot Δ_λ derivation — that stays OPEN (`qou-3q7t`). The
 numerical values are experimental `B_AME` (diagnostic only, never inverted into a weight) and the
-substrate-derived `S(K)` from the pinned Markov weight; `free_parameters = 0`, nothing wired.
+aether-derived `S(K)` from the pinned Markov weight; `free_parameters = 0`, nothing wired.
 -/
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.NormNum

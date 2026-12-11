@@ -17,7 +17,7 @@ of reduced weights over a ρ ↔ −ρ symmetric tableau set an **integer** `c_�
 
 Base ring (§7c): pure algebra over a generic `[Field R]` with `q ≠ 0` — no
 archimedean structure (`Real.sqrt`, ordering) is used, so this is *not* `ℝ`-locked.
-The `q₀`-evaluation lives downstream, past the substrate→archimedean wall.
+The `q₀`-evaluation lives downstream, past the aether→archimedean wall.
 
 -- Ref: [sagan2001] The Symmetric Group, §3.3 (Young's seminormal form)
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/symbolic-character-table.md

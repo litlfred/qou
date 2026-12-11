@@ -38,7 +38,7 @@ in place of `Q^r`, and inverting the lattice relation gives, exactly,
 
 `X = z_W/(1 − Q + z_W)` at `Q = q²` with `z_W = q·z_C = q^{3/2}/(q+1)`
 
-— the **convention-C** parameter, Wenzl-normalised.  At the substrate anchor
+— the **convention-C** parameter, Wenzl-normalised.  At the aether anchor
 that is an effective level `r ≈ 2.5995`, not an integer.  So the theorems below
 do **not** apply to the recipe as written; they apply to its integer-level
 counterpart.  Two consequences, neither of them closed here:

@@ -4,7 +4,7 @@
 Sharpens the `SRigidityPrune` (`QOU.QBeta.SRigidity.no_anchor_invariant_realizes_swing`)
 structural exclusion of the c₃ bar-odd carrier. That file proves the carrier is not
 an anchor-*invariant* datum; this file adds the stronger constraint forced by the
-**sign flip** of the residual across the two substrate anchors.
+**sign flip** of the residual across the two aether anchors.
 
 ## The object (notation-collision guard, AGENTS.md §"attributes do not transfer")
 
@@ -20,7 +20,7 @@ asserts `c₃^even = −Vol(4₁)` exactly, which is **not** established:
   width `0.0491` (`Vol(4₁)`, `2+1/36`, `63/31`, … all flip), so it is not evidence
   about `Vol(4₁)` (`computations/qbeta/sleak_offset_genericity_check.py`);
 * what **is** established is *motivation, not identity*: the Φ_b state-integral
-  saddle gives `Im 𝔙 = 0` at the real substrate meridian and a volume deficit
+  saddle gives `Im 𝔙 = 0` at the real aether meridian and a volume deficit
   `0.0094 ≈ |S_leak(muon)| = 0.00968` — fit-free and anchor-blind, but a **~2.9%
   scale agreement**, with the exact normalisation open and
   `conj:im-q-physical-role` still a conjecture (PR #3654; KC21).
@@ -123,7 +123,7 @@ tightening `Q_β(n)`, or a determination of `c₃` that does not divide by `u³`
 ## The result (formalize-first; the anchor signs are the only empirical input)
 
 * `sleak_zero_between_anchors` — any *continuous* `S_leak` reproducing the two
-  anchor signs vanishes at some substrate `q*` strictly between the anchors, where
+  anchor signs vanishes at some aether `q*` strictly between the anchors, where
   `c₃ = −Vol(4₁)` **exactly** (the residual is purely bar-even — the amphichiral
   `4₁` face, with the `Φ_b` bar-odd decay face vanishing).
 * `sign_definite_carrier_excluded` — **scope-(b) exclusion**: no continuous
@@ -152,7 +152,7 @@ open Set
 /-- **Sign-flip ⇒ zero-crossing.** A continuous `S_leak` on the closed anchor
 interval `[a, b]` with `S_leak a < 0 < S_leak b` vanishes at some `q*` strictly
 inside `(a, b)`. Applied to the c₃ bar-odd residual (with `a` = proton anchor,
-`b` = muon anchor, per the documented signs), this is the substrate `q*` where
+`b` = muon anchor, per the documented signs), this is the aether `q*` where
 `c₃ = −Vol(4₁)` exactly — the residual is purely bar-even. -/
 theorem sleak_zero_between_anchors
     {Sleak : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)

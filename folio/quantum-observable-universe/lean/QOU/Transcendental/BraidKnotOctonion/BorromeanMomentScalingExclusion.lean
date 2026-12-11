@@ -5,7 +5,7 @@ The Δ_λ residual-moment closure would identify the A-body irreducible residual
 moment `μ_A` with the A-component Brunnian cluster `c_A`. A genuine Brunnian
 A-link has first non-vanishing Milnor invariant at length `A`, so its Hecke
 trace deficit has leading order `O(h^{2(A-1)})` (`h = q - q⁻¹` the Hecke
-parameter). Measured at the substrate `h ≈ 0.209 < 1` (A=3: order 4.1; A=4:
+parameter). Measured at the aether `h ≈ 0.209 < 1` (A=3: order 4.1; A=4:
 order 6.06 — `a4_h12_brunnian_deficit_measure_probe.py`), so the cluster
 magnitude is `c_A = κ_A · h^{2(A-1)}` with `0 < h < 1`.
 

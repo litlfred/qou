@@ -78,7 +78,7 @@ With `[2]_q = q + 1` and `[3]_q = q² + q + 1` (`QOU.Substrate.qInt_two`,
 theorem qi2_lt_qi3 (q : ℝ) (hq : 0 < q) : q + 1 < q ^ 2 + q + 1 := by nlinarith
 
 /-- `[3]_q < [2]_q²`: two halvings always do. Their difference is exactly the
-    substrate parameter `q` — the algebraic gap of
+    aether parameter `q` — the algebraic gap of
     `QOU.Substrate.qInt_gap`. -/
 theorem qi3_lt_qi2_sq (q : ℝ) (hq : 0 < q) : q ^ 2 + q + 1 < (q + 1) ^ 2 := by
   nlinarith

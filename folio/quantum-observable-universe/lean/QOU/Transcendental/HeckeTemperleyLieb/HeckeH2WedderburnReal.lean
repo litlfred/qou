@@ -19,7 +19,7 @@ This is the rank-2 slice of Wenzl semisimplicity [wenzl1988] with an
 actual proof — the first inhabited rung behind the cited hypothesis
 classes (`WenzlCriterion`, `SchurElementCriterion`), and *stronger*
 than the genericity-conditional statement at this rank: the real
-substrate line never meets the rank-2 degeneracy locus at all (the
+aether line never meets the rank-2 degeneracy locus at all (the
 first degeneration $[2]_q = 0$ requires complex $q$, a root of
 unity).  Higher ranks ($n \geq 3$, where hook lengths $\geq 2$ bring
 genuine root-of-unity loci) remain the open stage-2 frontier (bean

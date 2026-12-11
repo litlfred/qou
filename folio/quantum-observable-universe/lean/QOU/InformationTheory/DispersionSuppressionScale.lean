@@ -38,7 +38,7 @@ suppression scale at or above the Planck energy.
 
 namespace QOU.Information.DispersionSuppressionScale
 
-/-- **Archimedean suppression of the substrate `q`-dispersion.**
+/-- **Archimedean suppression of the aether `q`-dispersion.**
 
     `dispersion_suppression_scale v E_QG` holds when the residual fractional
     variation `v` of the archimedean photon group velocity is bounded by

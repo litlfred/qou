@@ -80,7 +80,7 @@ derivation of `E`.  Nothing fitted, nothing wired; `r*`/`μ₃`/`c₃`/AME/CODAT
 **Base ring (§7c).**  Generic `{K : Type*} [Field K]` throughout — the gauge scalars are
 q-invariant units (inverses `d⁻¹` genuinely required, §7c `[Field K]` carve-out), and the
 connection-matrix entries live in the elliptic function field.  No `ℝ`, no `Real.*`; the numerics
-`r* ≈ 1.585` live only in the Python witness / audit, downstream of the substrate→archimedean
+`r* ≈ 1.585` live only in the Python witness / audit, downstream of the aether→archimedean
 wall.  The bar involution `σ` (which makes `E` bar-odd, `DTIndexAmplitudeE.amplitude_barOdd`) is
 not needed for the gauge algebra; the bar-oddness of `crossRatio(P)` is a *consistency check* the
 sibling's `P` must satisfy, noted here, not proved (no concrete `σ` on `P`'s entries yet).

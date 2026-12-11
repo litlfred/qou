@@ -17,7 +17,7 @@ previously said the manuscript pushed forward the Wedderburn weight
 `w̃_λ^{(n)} = dim_q²(λ)/[n]_q!` and called clause 2 *established* for it.
 It is not: the cited asymptotics are proved for `M_{n,q}`, which differs
 from `dim_q²/[n]_q!` by a factor of 978 on some `λ` at `n = 12` at the
-substrate — not by a normalisation, so no rescaling moves the citation
+aether — not by a normalisation, so no rescaling moves the citation
 across. The manuscript block now states the proposition over `M_{n,q}`
 itself, which the corpus already holds as the Molien / fake-degree weight
 (`MolienFakeDegreeGeneralN.molienSum`) under the substitution `Q = q²`;

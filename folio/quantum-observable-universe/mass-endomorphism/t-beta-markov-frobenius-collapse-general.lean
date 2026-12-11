@@ -3,7 +3,7 @@
   # min-norm collapse theorem.
 
   Follow-up to PR #1750 (merged) where the theorem was proved in the
-  substrate model `A = R, τ = id`.  The substrate-model proof captured
+  aether model `A = R, τ = id`.  The aether-model proof captured
   the essential algebraic content (the completing-the-square identity)
   but specialised the algebra to its ground field.
 
@@ -47,7 +47,7 @@
   branch.
 
   Ref: [pr1750] https://github.com/litlfred/qou/pull/1750
-       Markov-trace SHAPE collapse + paper / Lean substrate proof
+       Markov-trace SHAPE collapse + paper / Lean aether proof
        docs/audits/2026-06-03-qbeta-markov-trace-shape-collapse.md
        prop:t-beta-markov-frobenius-collapse content block (.md).
 -/

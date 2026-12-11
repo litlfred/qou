@@ -45,7 +45,7 @@ genuine consistency obligations, not vacuous.
 
 **Base ring.** Generic `{R : Type*} [Field R]` (§7c): the measure identity `d_q²/D²` and both
 necessary conditions are pure field algebra — no ordering, no `Real.sqrt`, no `q₀`. The
-archimedean specialisation (`R := ℝ`, evaluating `d_q` at the substrate `q₀`) lives downstream and
+archimedean specialisation (`R := ℝ`, evaluating `d_q` at the aether `q₀`) lives downstream and
 is not needed for the obligation. No fit; the geometric side must *derive* the algebraically-fixed
 `τ`, never tune to it.
 
@@ -206,7 +206,7 @@ private theorem one_le_hookLength {lam : List ℕ} {i j : ℕ}
     simp only [hj, if_true]
     omega
 
-/-- **`d_q(λ) > 0` for `q > 1`** — the genuine Hecke q-dimension is positive in the substrate
+/-- **`d_q(λ) > 0` for `q > 1`** — the genuine Hecke q-dimension is positive in the aether
 regime. Numerator `[n]_q! > 0` (`qFactorial_pos`); the denominator is a product of
 `qBracket q h > 0` over genuine cells (`qBracket_pos`, hooks `≥ 1`). -/
 theorem qDim_pos {q : ℝ} (hq : 1 < q) (lam : List ℕ) : 0 < qDim q lam := by

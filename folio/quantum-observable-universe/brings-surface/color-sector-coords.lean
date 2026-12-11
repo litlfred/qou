@@ -39,7 +39,7 @@ structure ColorSectorCoords where
   R : ℝ
   /-- Radius is positive. -/
   R_pos : 0 < R
-  /-- The substrate parameter q controlling the color twist. -/
+  /-- The aether parameter q controlling the color twist. -/
   q : ℝ
   /-- Centre of the exceptional divisor (ℝ³ coordinates). -/
   centre : Fin 3 → ℝ

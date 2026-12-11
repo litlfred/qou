@@ -46,7 +46,7 @@ theorem coulombCorrection_eq (q : ℝ) :
   unfold coulombCorrection; ring
 
 /-- **Coulomb repulsion at `q > 1`.**  The per-crossing correction is
-strictly positive for the substrate regime `q > 1`. -/
+strictly positive for the aether regime `q > 1`. -/
 theorem coulombCorrection_pos (q : ℝ) (hq : 1 < q) : 0 < coulombCorrection q := by
   unfold coulombCorrection
   have hq0 : 0 < q := lt_trans one_pos hq
@@ -57,7 +57,7 @@ theorem coulombCorrection_pos (q : ℝ) (hq : 1 < q) : 0 < coulombCorrection q :
 
 /-- **Skein crossing asymmetry ⇒ Coulomb repulsion.**
 
-In the substrate regime `q > 1` the `R`-matrix weights the positive
+In the aether regime `q > 1` the `R`-matrix weights the positive
 crossing (`q`) strictly more than the negative crossing (`q⁻¹`):
 `q⁻¹ < q`.  This crossing-weight asymmetry is exactly the per-crossing
 Coulomb correction `δ = ½(q − q⁻¹) > 0` (relative to the mixed-charge

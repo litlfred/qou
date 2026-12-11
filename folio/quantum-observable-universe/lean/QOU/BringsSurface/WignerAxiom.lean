@@ -6,7 +6,7 @@ import Mathlib.Algebra.Module.Submodule.Range
 
 The content block `def:skein-resolution-obstruction` and the theorem
 `thm:qou-obstruction-reduction` need the classical-limit obstruction space of
-the substrate (the Hochschild cohomology `HH²(𝒰_q, Ad)` of
+the aether (the Hochschild cohomology `HH²(𝒰_q, Ad)` of
 `def:classical-limit-obstruction`, where `Ad` is the bimodule `𝒰_q` itself,
 so the group is `HH²(𝒰_q, 𝒰_q)`; owner ruling 2026-12-04) to be **one-dimensional**, and its generator
 to have an archimedean image that integrates to the Euler characteristic of the
@@ -22,7 +22,7 @@ See `docs/audits/2026-09-15-chi-as-a-component-of-the-chern-character.md` §2.4.
 On the owner's instruction (2026-09-15) the hypothesis is therefore stated as an
 **axiom**, named for Wigner's Courant lecture of 11 May 1959 (*The unreasonable
 effectiveness of mathematics in the natural sciences*, Comm. Pure Appl. Math.
-13 (1960) 1–14): the substrate is *assumed* to be governed by a single scalar
+13 (1960) 1–14): the aether is *assumed* to be governed by a single scalar
 obstruction, and the Millennium-problem blocks downstream are conditional on
 it.  Per AGENTS.md §3b it is a **primary conjecture class** — its signature
 binds no other conjecture class — with content-bearing fields, and **no

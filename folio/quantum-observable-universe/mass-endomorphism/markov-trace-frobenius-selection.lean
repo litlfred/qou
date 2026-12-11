@@ -25,7 +25,7 @@
   and the radical/Temperley–Lieb side in
   `QOU.QBeta.TemperleyLiebTower`.  The `.ts` sibling's `lean.ref` points
   at the second of these.  What survives in *this* file is only the
-  substrate min-norm material at the bottom, which never used
+  aether min-norm material at the bottom, which never used
   non-degeneracy of τ_M as a hypothesis.
 
   **History (purged 2026-05-29, #1422).** Earlier versions of this
@@ -73,7 +73,7 @@ structure MarkovTraceData (R : Type u) [CommRing R] (n : ℕ) where
    the first of which is about convention D:
 
    1. **The mathematical claim is false under production convention D.**
-      `tau_M_non_degenerate` was labelled substrate axiom
+      `tau_M_non_degenerate` was labelled aether axiom
       *S-Frobenius-non-degenerate-MA* and read "τ_M(p_λ) ≠ 0 for every
       Wedderburn block λ ⊢ n".  At `z = q³/(q²+1)` the Ocneanu framing
       ratio is `z/z₋ = q⁴` exactly, so the hook–content numerator
@@ -84,7 +84,7 @@ structure MarkovTraceData (R : Type u) [CommRing R] (n : ℕ) where
    2. **`MarkovTraceUniqueness` was unsatisfiable, not merely
       uninstanced** — a formalisation bug predating the C/D split.  It
       asserted: every `tau' : ℕ → R` that is nowhere zero equals
-      `tau_M_block_value n · q`, which on the substrate model is the
+      `tau_M_block_value n · q`, which on the aether model is the
       constant `1`.  Over any field containing an element outside
       `{0, 1}` — ℝ, ℚ(q), every ground field this corpus intends —
       instantiate `tau' := fun _ => 2` to derive `2 = 1`, hence
@@ -129,16 +129,16 @@ theorem completing_the_square_substrate {R : Type u} [CommRing R]
   ring
 
 /-- **Theorem (T_β = S · 1 under Markov-Frobenius min-norm) —
-    substrate-model proof.**
+    aether-model proof.**
 
     Let `R` be a commutative ring.  The minimum of `X²` (Frobenius norm
-    squared in the substrate model `A = R`, `τ = id`) subject to the
+    squared in the aether model `A = R`, `τ = id`) subject to the
     linear constraint `X = S` is attained at `X = S`, with min value `S²`.
 
-    **Why this is the substrate model.**  At the Hecke-algebra level
+    **Why this is the aether model.**  At the Hecke-algebra level
     H_n(R, q), the Frobenius inner product is `⟨X, Y⟩_τ := τ_M(X · Y)`
     and the constraint is `τ_M(T_β) = S`.  Reducing the algebra to its
-    substrate ground ring `A = R` with `τ = id` collapses both: the
+    aether ground ring `A = R` with `τ = id` collapses both: the
     inner product is `X · Y` (ring multiplication) and the constraint
     is `X = S` directly.  The min-norm result `X = S` is then trivial.
 
@@ -177,7 +177,7 @@ theorem completing_the_square_substrate {R : Type u} [CommRing R]
          docs/audits/2026-06-03-qbeta-markov-trace-shape-collapse.md
          docs/coordination/1ppq-qbeta.md (session log 2026-06-03)
 
-    **Status.** This declaration is only the substrate congruence
+    **Status.** This declaration is only the aether congruence
     `X = S → X·X = S·S`; it does not prove the minimum-norm claim.  The
     claim itself is `QOU.QBeta.MarkovFrobeniusCollapse.t_beta_collapse`
     (`t-beta-markov-frobenius-collapse.lean`), derived from positivity
@@ -188,7 +188,7 @@ theorem t_beta_markov_min_frobenius_collapse_substrate {R : Type u} [CommRing R]
     X * X = S * S := by
   rw [h_constraint]
 
-/-- **Corollary (min-norm value in substrate model).**
+/-- **Corollary (min-norm value in aether model).**
 
     The minimum-norm element of `R` satisfying `X = S` is `S`, with
     norm² = S².  At Hecke-algebra level this lifts to: the

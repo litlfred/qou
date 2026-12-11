@@ -489,7 +489,7 @@ theorem productModel_3body_nonpos {c f_a f_b f_c : ℝ}
 *pairwise* interface is an enhancing factor `fᵢ > 1`.  Under convention D the positive
 (Markov) factor is `z = q³/(q² + 1)`, and `z < 1` holds exactly when `q³ < q² + 1`,
 i.e. for `1 < q` below the real root `≈ 1.4656` of `q³ = q² + 1`
-(`markovZD_lt_one_iff`).  The substrate value `q₀ ≈ 1.110` lies in this range, where
+(`markovZD_lt_one_iff`).  The aether value `q₀ ≈ 1.110` lies in this range, where
 `z ≈ 0.6127`; the other factors `z − h` and `z − h/2` are smaller still for `q > 1`.
 So at `q₀` no pairwise interface enhances the trace, but this is a statement about
 the range of `q`, not about every `q > 0`.

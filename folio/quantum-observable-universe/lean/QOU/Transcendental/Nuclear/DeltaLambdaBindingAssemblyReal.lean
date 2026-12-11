@@ -64,7 +64,7 @@ theorem sign_flip_forces_both_regimes (𝔲₁ 𝔲₂ : ℂ)
     𝔲₁.im ^ 2 < 𝔲₁.re ^ 2 ∧ 𝔲₂.re ^ 2 < 𝔲₂.im ^ 2 :=
   signflip_forces_diagonal_cross hpos hneg
 
-/-- For `1 ≤ q₀`, `Complex.arg (2 * ln q₀) = 0` (the real substrate freezes the meridian phase). -/
+/-- For `1 ≤ q₀`, `Complex.arg (2 * ln q₀) = 0` (the real aether freezes the meridian phase). -/
 theorem real_substrate_phase_frozen {q₀ : ℝ} (hq : 1 ≤ q₀) :
     Complex.arg ((2 * Real.log q₀ : ℝ) : ℂ) = 0 :=
   substrate_meridian_arg_zero hq

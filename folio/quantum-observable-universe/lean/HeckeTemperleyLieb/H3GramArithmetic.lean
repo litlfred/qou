@@ -55,8 +55,8 @@ theorem h3_qFactorial_ne_zero_iff (q : K) :
     qFactorial q 3 ≠ 0 ↔ (1 + q ≠ 0 ∧ 1 + q + q ^ 2 ≠ 0) := by
   rw [qFactorial_three, mul_ne_zero_iff]
 
-/-- **The real substrate is generic at rank 3 (sorry-free).**  For `q > 1`
-    (in particular the substrate `q₀ ≈ 1.10998`), `[3]_q! > 0`, so `H_3(q)`
+/-- **The real aether is generic at rank 3 (sorry-free).**  For `q > 1`
+    (in particular the aether `q₀ ≈ 1.10998`), `[3]_q! > 0`, so `H_3(q)`
     passes the parameter side of Wenzl's criterion — both `1 + q` and
     `1 + q + q²` are strictly positive. -/
 theorem h3_qFactorial_pos_of_one_lt {q : ℝ} (hq : 1 < q) :

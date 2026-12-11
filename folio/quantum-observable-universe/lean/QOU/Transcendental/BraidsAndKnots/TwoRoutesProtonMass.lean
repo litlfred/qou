@@ -3,7 +3,7 @@
 
   Route 1 (production): m_p/m_e = 2·(m_μ/m_e)·F_Bor − 12
     where F_Bor = |tr_M(B₃)| · [3]_q!/q³
-    Source: substrate identity (PR #1298)
+    Source: aether identity (PR #1298)
 
   Route 2 (spectral): m_p/m_e = Vol(B₃)/ℏ² × lw_A × spectral_corr
     where lw_A = 5/2 + 3h²/4 (PROVED, Family A)
@@ -55,7 +55,7 @@ def mpOverMe (G : ℝ) : ℝ := geomScale q G * lwSpectral q
 
    This is the structural relationship: the spectral correction
    (arccos of the Borromean character on V_{(2,1)}) reproduces the
-   substrate identity's effective linking weight.  The 130 ppm
+   aether identity's effective linking weight.  The 130 ppm
    residual is the h⁴ linking-weight correction (transcendental,
    from the arccos Taylor truncation).
 
@@ -73,7 +73,7 @@ def mpOverMe (G : ℝ) : ℝ := geomScale q G * lwSpectral q
    -- Ref: [habiro2000] https://doi.org/10.1007/s002220000013 -/
 
 /-- KEY IDENTITY: h = (q+1)·ℏ.
-    This connects the two routes through the substrate structure. -/
+    This connects the two routes through the aether structure. -/
 theorem h_eq_qp1_hbar (hq : q ≠ 0) : h q = (q + 1) * hbarQ q := by
   unfold h hbarQ
   field_simp

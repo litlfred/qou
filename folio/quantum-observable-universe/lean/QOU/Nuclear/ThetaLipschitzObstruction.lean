@@ -48,7 +48,7 @@
   differentiable — only Lipschitz, which every smooth geometric quantity is.
 
   THE NUMBERS IT EXCLUDES (measured; not inputs to any theorem here).  The two
-  anchors are the muon and proton PINS of the same substrate, `1.28e-8` apart
+  anchors are the muon and proton PINS of the same aether, `1.28e-8` apart
   (11.54 ppb).  Across that interval `S` moves by `4.9e-2`.  So
 
       dϑ/dq ≈ −2.5×10⁷ (muon)      −7.3×10⁶ (proton)
@@ -116,7 +116,7 @@ namespace QOU.QBeta.ThetaLipschitzObstruction
 
 /-- **A Lipschitz ϑ bounds the S-variation.**
 
-If the channel `S = A·κ·(L − ϑ²)` holds at two substrate points, and ϑ is
+If the channel `S = A·κ·(L − ϑ²)` holds at two aether points, and ϑ is
 `K`-Lipschitz between them, then `S` cannot move further than the bound.
 
 No division, no differentiability: Lipschitz is all that is assumed, and every

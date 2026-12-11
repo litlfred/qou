@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
-# The phase `arg(u)` channel at the real substrate ray — corrected quadrature
+# The phase `arg(u)` channel at the real aether ray — corrected quadrature
 (sin → cos), and what survives of the "wall"
 
 **CONVENTION CORRECTION (2026-07-27, bean `qou-u14x`).** The original version of
@@ -38,7 +38,7 @@ Consequences, stated plainly rather than patched around:
   infinitesimal q₀-sensitivity. `nzImVolume_quarter_turn` marks the diagonal:
   the quarter turn lands exactly on the zero.
 
-The substrate-reality facts (`substrate_meridian_arg_zero`,
+The aether-reality facts (`substrate_meridian_arg_zero`,
 `anchor_phase_difference_zero`) are independent of the quadrature and unchanged.
 No `c_k` value is produced; nothing inverts `Q_β`/CODATA; nothing is wired.
 
@@ -94,8 +94,8 @@ theorem nzImVolume_phase_deriv (r : ℝ) :
     deriv (fun φ => nzImVolume r φ) 0 = 0 :=
   (nzImVolume_phase_hasDerivAt r).deriv
 
-/-- **The substrate freezes the phase** (unchanged by the correction). The
-substrate meridian coordinate is `u = 2·log q₀`, a nonnegative real for
+/-- **The aether freezes the phase** (unchanged by the correction). The
+aether meridian coordinate is `u = 2·log q₀`, a nonnegative real for
 `q₀ ≥ 1`, so `arg(u) = 0`. -/
 theorem substrate_meridian_arg_zero {q₀ : ℝ} (hq : 1 ≤ q₀) :
     Complex.arg ((2 * Real.log q₀ : ℝ) : ℂ) = 0 := by

@@ -85,7 +85,7 @@ theorem like_nucleon_rates_coincide {q : ℝ} (hq : 1 < q) :
 
 /-- `tanh(ln q) = (q² − 1)/(q² + 1)` for `q > 0`. This is the coefficient that
 turns the colour weight `δ` into the p–n bond's departure from `−1`, and at the
-substrate pin it is `0.103963710` — the odd-to-even ratio
+aether pin it is `0.103963710` — the odd-to-even ratio
 `interaction-sector-taxonomy.md` derives for the electromagnetic coupling. -/
 theorem tanh_log_eq {q : ℝ} (hq : 0 < q) :
     Real.tanh (Real.log q) = (q ^ 2 - 1) / (q ^ 2 + 1) := by

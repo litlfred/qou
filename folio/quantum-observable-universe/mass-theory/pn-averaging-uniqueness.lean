@@ -47,7 +47,7 @@ universe u
 /-! ### Base ring (AGENTS.md §7c)
 
 Nothing in this file needs a field.  The ground ring is a bare
-`CommRing R`; the substrate parameter is carried as a **unit** `q : Rˣ`
+`CommRing R`; the aether parameter is carried as a **unit** `q : Rˣ`
 wherever the bar-involution `q ↔ q⁻¹` is invoked, so the inverse is the
 units inverse and never a field inverse.  The one genuine division —
 the `1/9` of the 9-pair colour average — is carried by the R[h]
@@ -57,17 +57,17 @@ two-sided inverse makes it agree across instances.  The pre-Archimedean
 home is `ℤ[1/9][q, q⁻¹]`; Archimedean realisation is post-τ. -/
 
 /-- A p-n interface averaging functional acts as a `q`-rational
-    expression: it takes the substrate parameter `q` and returns the
+    expression: it takes the aether parameter `q` and returns the
     averaging weight in the ground ring `R`.  Pre-Arch: `R`
     abstract; Archimedean realisation is post-τ. -/
 def PnAveragingForm (R : Type u) [CommRing R] : Type u := R → R
 
-/-- **Bar-invariance.**  σ_{pn} is fixed under the substrate
+/-- **Bar-invariance.**  σ_{pn} is fixed under the aether
     bar-involution q ↔ q⁻¹.  This is the structural floor that any
     Hecke-algebra averaging functional respecting the Skein
     self-duality must satisfy.
 
-    The substrate parameter ranges over the **units** `Rˣ`, which over
+    The aether parameter ranges over the **units** `Rˣ`, which over
     a field is exactly the old `q ≠ 0` side condition. -/
 class BarInvariant (R : Type u) [CommRing R] (σ_pn : PnAveragingForm R) where
   bar : ∀ q : Rˣ, σ_pn (q : R) = σ_pn (↑q⁻¹ : R)
@@ -98,13 +98,13 @@ inductive QuarkType where
 
 /-- A **color-pair weight** function: takes the quark types at the
     paired sheets across the p-n boundary and returns the
-    substrate-q weighting factor.  Closing this function to the
+    aether-q weighting factor.  Closing this function to the
     canonical Bring color-tube form is the open math —
     `probe_pn_flavor_asymmetry.py` Scheme 4 PL integration on
     Bring's surface gives the empirical recipe; the closed
-    substrate form per
+    aether form per
     `lambda_scale_refinement_h4_correction_bring.py` is
-    `w(_, _, q) = 1 / (1 − h_q · q^{10})` at the substrate value
+    `w(_, _, q) = 1 / (1 − h_q · q^{10})` at the aether value
     (independent of the quark-type pair, modulo the higher-order
     `h_q^4` correction tracked in that probe). -/
 abbrev ColorPairWeight (R : Type u) [CommRing R] : Type u :=
@@ -113,7 +113,7 @@ abbrev ColorPairWeight (R : Type u) [CommRing R] : Type u :=
 /-- **Color-flavor compatibility (refined predicate).**  σ_{pn}
     factors through the 9-pair Bring color-tube decomposition
     across the p-n boundary, with per-pair weights given by a
-    `ColorPairWeight` function carried by the substrate.
+    `ColorPairWeight` function carried by the aether.
 
     The class field `weight` is the **open math entry point**:
     closing it to the canonical Bring color-tube weighted form
@@ -122,7 +122,7 @@ abbrev ColorPairWeight (R : Type u) [CommRing R] : Type u :=
     class adds — the 2·(u,u) + 4·(u,d) + 1·(d,u) + 2·(d,d)
     quark-pair multiplicities arise from p = uud × n = udd.
 
-    **Derivation-chain note (2026-05-30).**  The substrate
+    **Derivation-chain note (2026-05-30).**  The aether
     evaluation `w(t, t', q) = 1/(1 − h_q · q^{10})` per
     `lambda_scale_refinement_h4_correction_bring.py` is not
     purely empirical: the `q^{10}` exponent is the residue/pole

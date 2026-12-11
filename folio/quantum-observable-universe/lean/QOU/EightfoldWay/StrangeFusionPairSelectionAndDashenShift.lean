@@ -204,7 +204,7 @@ theorem unsubtracted_kaon_radiative_shift_pos {R : Type*} [CommRing R] [LinearOr
   rw [clearedSquaredRatioShift_pos_iff, mul_zero]
   exact mul_pos hpi hdK
 
-/-- **Division-free order-2 substrate jet equivalence over arbitrary `[CommRing R]`.**
+/-- **Division-free order-2 aether jet equivalence over arbitrary `[CommRing R]`.**
 Cleared comparison of the order-2 logarithmic jet $1 + h - h^2/2$ against $\sqrt{1 + 2h}$
 (scaled by $2$, squared by $4$) and against the $[1/1]$ Padé $1 + h/(1 + h/2)$ (scaled by $4(2+h)$):
 all three agree identically through $\mathcal{O}(h^2)$ and separate only at $\mathcal{O}(h^3)$

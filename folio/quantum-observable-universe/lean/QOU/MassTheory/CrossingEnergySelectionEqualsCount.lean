@@ -108,7 +108,7 @@ theorem crossingEnergy_cancelling_pair (p m : ℕ) (q : ℝ) :
   push_cast
   ring
 
-/-- For a substrate parameter `1 < q` the gap `q − q⁻¹` is strictly positive. -/
+/-- For an aether parameter `1 < q` the gap `q − q⁻¹` is strictly positive. -/
 theorem sub_inv_pos {q : ℝ} (hq : 1 < q) : 0 < q - q⁻¹ := by
   have hq0 : (0 : ℝ) < q := lt_trans zero_lt_one hq
   have : q⁻¹ < 1 := by

@@ -5,7 +5,7 @@ import Mathlib.Data.Real.Basic
 # QOU.BraidKnot.PhiQAJMachineryIdentification
 
 **Conditional proposition** (per AGENTS.md §3b-cond): the Φ_q (compact q-dilog)
-and Li_2^q (Rogers) regulators used in the framework's substrate-
+and Li_2^q (Rogers) regulators used in the framework's aether-
 evaluation chain are specific saddle-point regimes of the AJ-conjecture
 machinery `Â_K · J_N = 0`.
 

@@ -4,11 +4,11 @@ import HeckeTemperleyLieb.QIntegerCanonical
 
 /-!
 # QOU.BraidKnot.ZeqNRhoCorrection
-## Z=N substrate-q correction to the Kashaev law (axiomatised as a typeclass)
+## Z=N aether-q correction to the Kashaev law (axiomatised as a typeclass)
 
 For light atoms on the doubly-symmetric line `Z = N = k`, the integer
 Kashaev binding-energy law `B = ρ_struct · m_e · Vol_hyp(K_A)`
-acquires a substrate-q correction at finite `q` of the form
+acquires an aether-q correction at finite `q` of the form
 
   B(q) = m_e · Vol_hyp(K_A) · (ρ_struct + A − [A]_q)
 
@@ -58,7 +58,7 @@ noncomputable abbrev qIntBal (q : ℝ) (n : ℕ) : ℝ :=
 /-- **Z=N ρ-correction conjecture (axiomatised).**
 
     Encodes the assertion that for `Z = N = k` light atoms, the
-    binding-energy formula at finite substrate `q` takes the form
+    binding-energy formula at finite aether `q` takes the form
 
     `B(q) = m_e · Vol_hyp(K_A) · (ρ_struct + A − [A]_q)`.
 
@@ -68,7 +68,7 @@ noncomputable abbrev qIntBal (q : ℝ) (n : ℕ) : ℝ :=
     callers should restrict to even `A` or supply a separate
     `Even A` hypothesis) and the canonical knot assignment `K_A`.
     Instances supply:
-    - `bindingEnergy q` — the binding energy at substrate q.
+    - `bindingEnergy q` — the binding energy at aether q.
     - `classical_limit` — recovery of the integer Kashaev law at
       q = 1.
     - `q_correction` — the conjectural finite-q form.
@@ -80,19 +80,19 @@ noncomputable abbrev qIntBal (q : ℝ) (n : ℕ) : ℝ :=
 class ZeqNRhoCorrection (A : ℕ) (K : KnotAssignment A) where
   /-- Mass of the electron in MeV — a numerical constant. -/
   m_e : ℝ
-  /-- The binding energy at substrate `q`, predicted by the formula. -/
+  /-- The binding energy at aether `q`, predicted by the formula. -/
   bindingEnergy : (q : ℝ) → ℝ
   /-- **Classical limit**: at `q = 1` recovers the integer Kashaev law. -/
   classical_limit :
     bindingEnergy 1 = (K.rho_struct : ℝ) * m_e * K.vol_hyp
   /-- **The conjecture itself**: the binding energy at finite `q` equals
-      the Z=N substrate-q-corrected form.  This is the field that
+      the Z=N aether-q-corrected form.  This is the field that
       plays the role of `sorry` for the conjecture. -/
   q_correction (q : ℝ) :
     bindingEnergy q
       = m_e * K.vol_hyp * ((K.rho_struct : ℝ) + (A : ℝ) - qIntBal q A)
 
-/-- The conjectural binding energy for a Z=N atom at the substrate
+/-- The conjectural binding energy for a Z=N atom at the aether
     parameter `q`, lifted from the typeclass. -/
 -- Ref: [leitner2026] docs/audits/2026-05-03-z-eq-n-rho-correction-finding.md
 noncomputable def zeqNBindingEnergy (A : ℕ) (K : KnotAssignment A)
@@ -101,7 +101,7 @@ noncomputable def zeqNBindingEnergy (A : ℕ) (K : KnotAssignment A)
 
 /-- The dimensional anomaly `A − [A]_q` of the natural
     `U_q(sl_2)`-representation `V^(A-1)` controls the magnitude of
-    the substrate-q correction.  Vanishes at `q = 1`. -/
+    the aether-q correction.  Vanishes at `q = 1`. -/
 noncomputable def dimensionalAnomaly (q : ℝ) (A : ℕ) : ℝ :=
   (A : ℝ) - qIntBal q A
 

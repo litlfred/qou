@@ -7,8 +7,8 @@ import Mathlib.Tactic.Linarith
 # QOU.AlgebraicSubstrate.ReebEpsilon — The Reeb infinitesimal `ε`
 
 The Reeb infinitesimal `ε` is the tangent at `t = 0` of the
-one-parameter Reeb flow `Φ_t : A → A` on the substrate object `A`.
-It is the *categorical* origin of the substrate parameter, preceding
+one-parameter Reeb flow `Φ_t : A → A` on the aether object `A`.
+It is the *categorical* origin of the aether parameter, preceding
 any choice of scalar `q`: the paper's `q = 1 + ε` is derived from
 `ε`, not vice versa.
 
@@ -50,7 +50,7 @@ namespace QOU.AlgebraicSubstrate
 
 universe u v
 
-/-- **ReebEpsilon**: the Reeb infinitesimal on a substrate with a
+/-- **ReebEpsilon**: the Reeb infinitesimal on an aether with a
     categorical Reeb derivation.
 
     Encoded as a bundled structure rather than a field, because the
@@ -68,7 +68,7 @@ universe u v
 -- Ref: [leitner2026] Chapter 8 §5 (Classical Limit)
 structure ReebEpsilon (C : Type u) [Category.{v} C] [MonoidalCategory C]
     where
-  /-- The substrate object `A`. -/
+  /-- The aether object `A`. -/
   obj : C
   /-- The Reeb infinitesimal `ε : A ⟶ A` as an endomorphism. -/
   epsilon : obj ⟶ obj

@@ -87,7 +87,7 @@ theorem ck_c4_constant_depth_two_prediction (c₃ c₄ : ℝ)
   rw [hrec]; ring
 
 /-- **Kernel leading coefficient is bar-ODD — CONDITIONAL on the exactly-odd
-hypothesis `hodd`.** Since `a₁ = -c₃` pointwise in the substrate angle `η`,
+hypothesis `hodd`.** Since `a₁ = -c₃` pointwise in the aether angle `η`,
 *if* `c₃` is bar-antisymmetric (`c₃(-η) = -c₃(η)`) then `a₁` is bar-odd.
 
 Scope clarification (2026-07-07 investigation,

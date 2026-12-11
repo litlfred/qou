@@ -2,9 +2,9 @@ import BraidKnotOctonion.RSKBridge
 import BraidKnotOctonion.PartitionsOfBridge
 
 /-!
-# QOU.Mathlib.RSKSubstrateInstances — the RSK substrate, proved (not assumed) for `n ≤ 12`
+# QOU.Mathlib.RSKSubstrateInstances — the RSK aether, proved (not assumed) for `n ≤ 12`
 
-`RSKBridge` carries the substrate assumption as a Lean `axiom`:
+`RSKBridge` carries the aether assumption as a Lean `axiom`:
 `RSK_substrate_axiom (n : ℕ) : RSKBurnsideHolds n` — the RSK/Burnside identity
 `Σ_{p ⊢ n} dimSYT(p)² = n!` on the genuine `#SYT` count, for every `n`, pending Mathlib's RSK
 cardinality theorem.  With the hook-length bridge (`IdentityIHLFBridge.dimSYT_eq_dimHLF`) and the
@@ -35,7 +35,7 @@ namespace QOU.Mathlib.RSKBridge
 open QOU.BraidKnot.IdentityI (partitionsOf dimHLF dim_validated_le12)
 open QOU.Mathlib.PartitionsOfBridge (rskBurnsideHolds_le12)
 
-/-- **The substrate identity is a theorem for `n ≤ 12`** — the axiom-free counterpart of
+/-- **The aether identity is a theorem for `n ≤ 12`** — the axiom-free counterpart of
 `RSK_substrate_axiom`, via the hook-length bridge + the `partitionsOf` enumeration bridge.
 Cite this (not the axiom) for any `n ≤ 12` use.  (Stated with a bare `n ≤ 12` hypothesis for
 ergonomics, per review; `rskBurnsideHolds_le12` is the `List.range`-shaped source.) -/

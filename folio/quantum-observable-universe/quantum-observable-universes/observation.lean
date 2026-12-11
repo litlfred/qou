@@ -45,7 +45,7 @@ attribute [local instance] QuantumUniverse.catInst QuantumUniverse.monInst Quant
 
 /-- **Observation** as a categorical endomorphism `O : A → A` in `C`.
 
-    An observation preserves the Frobenius form and induces a substrate
+    An observation preserves the Frobenius form and induces an aether
     perturbation `q ↦ q + δq` via the Hopf coaction.
 
     LaTeX: `\label{def:observation}` -/
@@ -57,7 +57,7 @@ structure Observation {R : Type*} [CommRing R]
       the Frobenius form. -/
   frobenius_compat :
     morphism ≫ qou.frobHopf.frobeniusForm = qou.frobHopf.frobeniusForm
-  /-- **Substrate perturbation** `δq`, carried as a morphism `𝟙 → 𝟙`.
+  /-- **Aether perturbation** `δq`, carried as a morphism `𝟙 → 𝟙`.
 
       Scope warning: this is *free data*, not a derived quantity.  The
       narrative describes `δq` as **determined by** the Hopf coaction, but

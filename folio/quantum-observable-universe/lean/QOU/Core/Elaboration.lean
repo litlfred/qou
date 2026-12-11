@@ -95,7 +95,7 @@ structure KohnRossiFiniteDim (M : Type*) where
 structure GeneralisedLeviConditions (M : Type*) where
   /-- Kohn–Rossi finite-dimensionality. -/
   kohn_rossi : KohnRossiFiniteDim M
-  /-- Non-degeneracy of the substrate: `q > 1` is attainable. -/
+  /-- Non-degeneracy of the aether: `q > 1` is attainable. -/
   substrate_nondeg : ∃ (sp : ArchimedeanAetherField M) (p : M),
     sp.field p > 1
   /-- QOU vanishing: adjoint and state sections vanish.  Modelled as
@@ -216,12 +216,12 @@ theorem dq_squared_nonvanishing :
   -- Witness: M = PUnit, q = 2, f(·) = 1; then d_q²(f) = 2⁻¹(1 − 2⁻¹) · 1 = 1/4 ≠ 0.
   --
   -- The statement is quantified over ARBITRARY `ArchimedeanAetherField`s,
-  -- whose `field` is independent of any categorical substrate parameter — so on
-  -- its own this could be refuting a real-valued function with no substrate
+  -- whose `field` is independent of any categorical aether parameter — so on
+  -- its own this could be refuting a real-valued function with no aether
   -- behind it.  It is not: `QOU.Archimedean.dq_witness_realisable`
   -- (`QOU/Archimedean/GroundRingEval.lean`, bean `qou-w7sc`) exhibits this same
   -- witness as an `ArchimedeanRealisation` — categorical parameter `q`,
-  -- specialised at `q₀ = 2` — so `d_q²` fails to vanish on a substrate the
+  -- specialised at `q₀ = 2` — so `d_q²` fails to vanish on an aether the
   -- framework can actually produce.  Kept concrete here deliberately; the
   -- realisability is proved there rather than imported into this file.
   intro h

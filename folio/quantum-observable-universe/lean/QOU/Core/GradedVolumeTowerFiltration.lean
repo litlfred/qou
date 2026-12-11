@@ -10,7 +10,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Graded Volume-Tower Filtration vs Ungraded Sums over Commutative Rings (`qou-zynz`)
 
-Resolves the structural substrate gap behind bean `qou-zynz` (*"`VolumeTowerDecomposition` is
+Resolves the structural aether gap behind bean `qou-zynz` (*"`VolumeTowerDecomposition` is
 ungraded; a relation among plain sums imposes one scalar equation and cannot force termwise
 vanishing"*):
 

@@ -21,7 +21,7 @@ open Finset Real
    strict-monotonicity lemmas, and the Rydberg shell-energy formulas
    below all live over a ground ring `R_q = ℤ[q, q⁻¹]` that is *not*
    archimedean.  Their statements use `q > 0`, `q > 1`, `rpow`, and
-   division, which are meaningful only after the substrate→archimedean
+   division, which are meaningful only after the aether→archimedean
    wall (AGENTS.md §7c).  They are recorded here for reference but kept
    inert (block-commented) so this file stays a pure combinatorial
    statement over `ℕ`/`ℤ`.  The numerical eigenvalue cut-off they
@@ -136,7 +136,7 @@ theorem mode_cutoff_iff {n ℓ : ℕ} (hn : n ≥ 1) :
    The shell-energy `E_n = -E_ion / n²`, its strict monotonicity, the
    transition energy, and the Rydberg formula
    `ΔE = E_ion·(1/n₁² − 1/n₂²)` are archimedean evaluations (real
-   division, ordering, `positivity`) and live past the substrate wall.
+   division, ordering, `positivity`) and live past the aether wall.
    Kept inert here:
 
    def shellEnergy (E_ion : R_q) (n : ℕ) : R_q := -E_ion / (n : R_q) ^ 2

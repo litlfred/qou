@@ -1,7 +1,7 @@
 import Mathlib.Tactic
 
 /-!
-# Untwisted geometric monodromy cannot be the substrate monodromy
+# Untwisted geometric monodromy cannot be the aether monodromy
 
 Bean `qou-d0qq`, step 1 of the framework-side plan
 (`docs/audits/2026-09-07-route-c-step3-and-kz-level-plans.md` follow-up, agent `fw-conn`).
@@ -10,9 +10,9 @@ The Gauss–Manin local system of an algebraic family has **quasi-unipotent** lo
 monodromy: every eigenvalue `λ` of a lasso monodromy satisfies `(λ^k − 1)^m = 0` for some
 `k, m ≥ 1`; for the colour cubic's root map the fibre is three points and the monodromy is a
 permutation, so `λ^k = 1` outright. The framework's Step-2 monodromy generators have the
-Hecke eigenvalues `q₀` and `−q₀⁻¹` with the real substrate parameter `q₀ > 1`. These are
+Hecke eigenvalues `q₀` and `−q₀⁻¹` with the real aether parameter `q₀ > 1`. These are
 incompatible over any linearly ordered field, so **no untwisted geometric monodromy of a
-framework family can be the substrate connection**: the deformation `1 ↦ q₀` must enter as
+framework family can be the aether connection**: the deformation `1 ↦ q₀` must enter as
 a twist (a rank-one local system with non-unitary exponent), which is exactly what the
 Knizhnik–Zamolodchikov side supplies through the level (`KZLevelFromHeckeNormalisation`).
 

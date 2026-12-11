@@ -23,11 +23,11 @@ namespace QOU.Archimedean
 
 
 /-- Abstract context (inputs) for the `gram_weighted_qvalue` claim — the
-    substrate parameter, the proton/neutron counts, the electron mass,
+    aether parameter, the proton/neutron counts, the electron mass,
     the `Q`-value, and the per-channel NF-reduction costs `Δ` and Gram
     weights `w`.  No field asserts a conclusion. -/
 class GramWeightedQvalueContext where
-  /-- Substrate parameter `q : ℝ`. -/
+  /-- Aether parameter `q : ℝ`. -/
   q : ℝ
   /-- Proton number `Z`. -/
   Z : ℕ
@@ -114,7 +114,7 @@ daughters.  Then the $Q$-value for $\beta^-$ decay is:*
    *where $\lVert \cdot \rVert_F$ is the Frobenius norm induced
    by the Gram matrix.*
 
-**Inputs.**  The substrate parameter $q$
+**Inputs.**  The aether parameter $q$
 (from $\mathrm{Vol}(4_1)$ and $m_\mu/m_e$) and the electron
 mass $m_e$.  No other parameters.
 

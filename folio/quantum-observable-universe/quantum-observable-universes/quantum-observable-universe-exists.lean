@@ -14,7 +14,7 @@ constructed explicitly (`0 sorry`, standard 3 axioms only) in
 via the Lorentzian Cartan–torus ribbon category `CartanCat R u` (`u = q`), with
 `q`-faithful balancing twist `θ_V = q • 𝟙_V`, strictly non-symmetric braiding
 (`β² ≠ 𝟙`), antisymmetric `q`-volume isomorphism `(β_ V V).hom ≫ det = (-q⁻¹) • det`,
-null-cone matrix Frobenius–Hopf substrate `A = End(U) ≅ M₂(R)` equipped with the
+null-cone matrix Frobenius–Hopf aether `A = End(U) ≅ M₂(R)` equipped with the
 symplectic adjugate antipode `S([[a, b], [c, d]]) = [[d, -b], [-c, a]]`, rank-12
 universal differential forms `Ω¹(A) = ker μ`, and reduced root-space adjoint
 `Ad(A) = R E_{01} ⊕ R E_{10}` with vanishing `Hom_C(𝟙, Ad(A))` and non-trivial `q⁴`
@@ -77,7 +77,7 @@ universe w
 
 /-- **Existence of a quantum observable universe over a commutative ring.**
 
-    `R` is a commutative ring carrying a substrate parameter `q` with named
+    `R` is a commutative ring carrying an aether parameter `q` with named
     inverse `qinv`, subject to the three conditions the cited construction
     needs: `q − qinv` invertible (for the `q`-Casimir), `6` invertible and `q`
     Wenzl-generic at every rank (for semisimplicity of `H_n(q)` via Jimbo).

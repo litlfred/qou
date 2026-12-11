@@ -8,7 +8,7 @@ import Mathlib.Tactic.Ring
 # QOU.AppendixQValues.ProtonBorromeanAssembly
 
 §3b-cond conjecture class for the proton's Borromean mass assembly, and the
-proton-mass substrate identity *derived* from it.
+proton-mass aether identity *derived* from it.
 
 The proposition `conj:proton-mass-substrate-identity` states
   `m_p = 2 · m_μ · F_Bor(q₀) − 12 · m_e`
@@ -40,7 +40,7 @@ namespace QOU.AppendixQValues
 
 The fields are the conjectural categorical *hypotheses* (the two
 structural-integer identifications and the assembly law in factored form); the
-substrate identity is *derived* from them (`proton_mass_substrate_identity`),
+aether identity is *derived* from them (`proton_mass_substrate_identity`),
 so this is a genuine §3b-cond conditional input, not a self-assuming
 projection of the conclusion. -/
 class ProtonBorromeanAssembly (R : Type*) [CommRing R] where
@@ -62,13 +62,13 @@ class ProtonBorromeanAssembly (R : Type*) [CommRing R] where
       per-constituent (muon-dressed minus electron-bound) mass. -/
   assembly : protonMass = multiplicity * (mMu * fBor - bindingCount * mE)
 
-/-- **Proton-mass substrate identity (conditional on `ProtonBorromeanAssembly`).**
+/-- **Proton-mass aether identity (conditional on `ProtonBorromeanAssembly`).**
 
 Given the conjectural Borromean assembly, the proton mass equals the published
 flat form `2·m_μ·F_Bor − 12·m_e`; the concrete integers are DERIVED
 (`2 = multiplicity`, `12 = multiplicity · bindingCount = 2 · 6`), not assumed.
 Sorry-free modulo the single class instance. -/
--- Ref: [leitner2026] quantum-observable-universe/appendix-qvalues/proton-mass-substrate-identity.md
+-- Ref: [leitner2026] quantum-observable-universe/appendix-qvalues/proton-mass-aether-identity.md
 theorem proton_mass_substrate_identity (R : Type*) [CommRing R]
     [A : ProtonBorromeanAssembly R] :
     A.protonMass = 2 * A.mMu * A.fBor - 12 * A.mE := by

@@ -19,7 +19,7 @@ The proof uses operator-norm boundedness of the Markov trace
 Jones–Wenzl module dimension ([kassel1995] §4.4.3).
 
 **Archimedean tier.**  This proposition lives on the τ-image side:
-the operator norm `‖·‖_op` is real-valued, the substrate parameter
+the operator norm `‖·‖_op` is real-valued, the aether parameter
 `q > 0` is real, and the numerical evaluation at `q₀ ≈ 1.1100`
 appears in the narrative.  Per `QOU.GroundRingAnnotations`, this
 file is in the **Archimedean realisation** tier — it is not part

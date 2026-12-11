@@ -10,7 +10,7 @@ numerology rather than a saturation prediction: `ℏ_q²` was being compared to 
 to a saturation limit.
 
 This file supplies the STRUCTURAL reason, so the R3 verdict rests on a theorem rather than on a table
-of nuclides. Nothing here is fitted and no substrate constant appears — it is a statement about the
+of nuclides. Nothing here is fitted and no aether constant appears — it is a statement about the
 SHAPE of any volume−surface−Coulomb binding curve.
 
 ## Setup
@@ -40,14 +40,14 @@ The empirical `B/A` peak is an **interior maximum of a surface/Coulomb competiti
 saturation limit — its location and height are set by `a_S` and `a_C`, and it lies strictly below
 `a_V` by `perNucleon_lt_volume`. Identifying that peak with any fundamental constant is therefore a
 category error: the peak is not a bulk quantity. This is the structural form of R3's numerical
-finding, and it holds for every parameter choice — no fit, no anchor, no substrate input.
+finding, and it holds for every parameter choice — no fit, no anchor, no aether input.
 
 ## Scope — what is NOT claimed
 
 That the volume−surface−Coulomb shape is the *correct* model of nuclear binding is an empirical
 input (the semi-empirical mass formula), not proved here; this file proves what follows FROM that
 shape. Nothing here derives `a_V`, `a_S` or `a_C`, and nothing here mentions `ℏ_q` — the point is
-precisely that the peak's height is independent of any substrate constant.
+precisely that the peak's height is independent of any aether constant.
 
 Ground ring `ℝ` (§7c: archimedean — division and ordering are essential to the statement). No fit.
 -/

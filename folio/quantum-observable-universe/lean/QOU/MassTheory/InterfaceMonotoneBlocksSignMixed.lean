@@ -127,7 +127,7 @@ peaking at the midpoint of `[0, 2]`.
 
 Stated over a generic ordered field, not `ℝ`: nothing archimedean is used — no
 `Real.sqrt`, no `rpow`, no transcendental — so §7c keeps it on the generic side
-of the substrate/archimedean wall along with the rest of this file. -/
+of the aether/archimedean wall along with the rest of this file. -/
 def hump (d : R) : R := 1 - (d - 1) ^ 2
 
 omit [LinearOrder R] [IsStrictOrderedRing R] in

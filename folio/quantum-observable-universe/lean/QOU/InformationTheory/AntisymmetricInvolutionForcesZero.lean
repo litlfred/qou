@@ -36,7 +36,7 @@ stability condition is `q > 1` (*"the physical regime"*, `q-game-of-life.md`).
 
 **So on the regime the block itself declares, `Φ ≠ 0` and the gate is never an
 involution** — which is what its proof says about the generators, now
-established for the gate. The substrate `q₀ ≈ 1.110` sits there.
+established for the gate. The aether `q₀ ≈ 1.110` sits there.
 
 This needs no knowledge of which three-crossing word `Toff_q` is, and no
 assumption about which entries of its row are supported — the two cited
@@ -52,7 +52,7 @@ Assuming row 7 is supported on `{6, 7}` (as the classical Toffoli's is, swapping
      + 8u³ + 13u² + 6u + 1 = 0`,
 
 a polynomial with **zero real roots** — exact Sturm count, not a numeric scan.
-At the substrate `P₇₇² − Φ² = 0.3016`, a shortfall of `0.698` from the required
+At the aether `P₇₇² − Φ² = 0.3016`, a shortfall of `0.698` from the required
 `1`, so the failure is not marginal. Recorded because it is an independent check
 that lands in the same place; the theorem below is the one that does not need the
 support assumption.
@@ -60,7 +60,7 @@ support assumption.
 ## Consequence for `qGameOfLife_reversible`
 
 Its hypothesis is unsatisfiable by the gate it names, at every `q ≠ 1` and so at
-the substrate `q₀ ≈ 1.110`. Per AGENTS.md §"Conditional-proved ≠
+the aether `q₀ ≈ 1.110`. Per AGENTS.md §"Conditional-proved ≠
 premise-established", the theorem is a true implication and must **not** be read
 as establishing that the q-GoL tick is reversible. Its sibling
 `qGameOfLife_unitary`, keyed on `Function.Bijective`, is the sound one: the
@@ -109,7 +109,7 @@ theorem entry_eq_zero_of_antisymm_of_involutive_orthogonal
   exact (mul_eq_zero.mp h2m).resolve_left h2
 
 /-- **Contrapositive, the form the q-GoL claim needs.** A unitary matrix with a
-*nonzero* antisymmetric entry is not an involution. At the substrate
+*nonzero* antisymmetric entry is not an involution. At the aether
 `Φ(q₀) ≠ 0`, so the q-Toffoli is not one. -/
 theorem not_involutive_of_antisymm_entry_ne_zero
     [NoZeroDivisors R] (h2 : (2 : R) ≠ 0) (M : Matrix n n R)

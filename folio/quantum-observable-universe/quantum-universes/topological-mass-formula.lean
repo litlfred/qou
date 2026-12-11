@@ -31,7 +31,7 @@ This is an **archimedean** object: division `1/ℏ_q²`, the ordering
 `q > 1`, and positivity `0 < Vol(K)` are all used, and the parent
 `TopologicalMassDecomposition` already types `totalMass`,
 `baselineHolonomy`, and `exceptionalContribution` over `ℝ`.  The
-formula therefore lives over `ℝ` (the substrate parameter is evaluated
+formula therefore lives over `ℝ` (the aether parameter is evaluated
 at `q₀ ≈ 1.1097` post-`τ`-functor).
 
 ## References
@@ -61,9 +61,9 @@ namespace QOU.Torsion
 
     LaTeX: `\label{conj:topological-mass-formula}` -/
 structure ArchimedeanMassFormula (M : Type*) extends TopologicalMassDecomposition M where
-  /-- The substrate parameter `q` at the evaluation point. -/
+  /-- The aether parameter `q` at the evaluation point. -/
   q : ℝ
-  /-- The substrate parameter exceeds classicality (`q > 1`). -/
+  /-- The aether parameter exceeds classicality (`q > 1`). -/
   q_gt_one : q > 1
   /-- The quantum Planck constant `ℏ_q = 1 − 1/q`. -/
   h_q : ℝ := 1 - 1 / q

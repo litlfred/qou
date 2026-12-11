@@ -3,7 +3,7 @@ import Mathlib.Data.Nat.Prime.Basic
 import QOU.BringsSurface.MotivicSubstrate
 
 /-!
-# Motivic Galois character of the Frobenius–Hopf substrate
+# Motivic Galois character of the Frobenius–Hopf aether
 
 The motivic-Galois layer on the Yekutieli obstruction κ_n is
 carried by a single character of the cyclotomic Galois group:
@@ -11,7 +11,7 @@ carried by a single character of the cyclotomic Galois group:
   χ^mot_A : Gal(ℚ(μ_∞)/ℚ) → Aut_𝓜̂([A])
 
 axiomatised here as a Lean class.  Concrete instances supply the
-substrate-internal structure; `sorry` in any field is a substrate
+aether-internal structure; `sorry` in any field is an aether
 axiom (AGENTS.md §3b), not a missing proof.
 
 **Formal-chain version.**  This file lives under `lean/QOU/` and is
@@ -28,24 +28,24 @@ namespace QOU.LiftingDescent
 
 open QOU.AlgebraicSubstrate
 
-/-- **Motivic Galois character of a Frobenius–Hopf substrate.**
+/-- **Motivic Galois character of a Frobenius–Hopf aether.**
 
     Axiomatic class encoding the cyclotomic-Galois action on the
-    motivic class `[A]` of the substrate.  Parameters:
+    motivic class `[A]` of the aether.  Parameters:
     * `K0 Mhat` — Grothendieck ring + dimension-completion
       ([`MotivicBaseRing`](MotivicBaseRing)).
     * `Target` — realisation target functor (passed through to
       `MotivicBaseRing`).
-    * `motiveA : Mhat` — the motivic class of the substrate $A$.
+    * `motiveA : Mhat` — the motivic class of the aether $A$.
 
     The class **takes a `MotivicBaseRing` instance as a
     hypothesis** (per `def:motivic-galois-character` narrative),
-    making the Galois character genuinely local to a substrate
+    making the Galois character genuinely local to an aether
     rather than free-floating type parameters.
 
     Fields encode the family of local Frobenius characters
     $\chi^{\mathrm{mot}}_{A, p}$ at each finite place, satisfying
-    a compatibility with the realization tower of the substrate.
+    a compatibility with the realization tower of the aether.
 
     **Architectural note (2026-08-12):** the `almost_everywhere_nontrivial`
     field was removed from this class.  The perpetual obstruction is now
@@ -93,7 +93,7 @@ class MotivicGaloisCharacter
 /-- **The class is not vacuous.**  No `MotivicGaloisCharacter` has an
     identically-zero Frobenius family.
 
-    This is the point of `frobenius_realize_ne_zero`.  The substrate axiom
+    This is the point of `frobenius_realize_ne_zero`.  The aether axiom
     `nonarchimedean_nontrivial` supplies a finite place with a nontrivial
     target; realization is a ring hom, so it sends `0` to `0`; and the
     compatibility law forbids that.  Before the law was added, the

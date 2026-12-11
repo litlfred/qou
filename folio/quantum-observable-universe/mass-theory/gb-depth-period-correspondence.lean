@@ -22,7 +22,7 @@ namespace QOU.AlgebraicSubstrate.GBDepthPeriodCorrespondence
 variable {R : Type*} [CommRing R]
 variable {q : R}
 
-/-- The substrate convolution Hopf algebra `H_q`. Placeholder. -/
+/-- The aether convolution Hopf algebra `H_q`. Placeholder. -/
 opaque ConvolutionHopfAlgebra (q : R) : Type
 
 /-- Iterated-integral depth filtration on grouplikes:

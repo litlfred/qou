@@ -140,7 +140,7 @@ theorem habiro_terminates (h : HabiroExpansion) :
     here until 2026-08-21 — restated that typing rather than the
     proposition.  The claim that can fail is about `HabiroExpansion.eval`,
     which evaluates through `Int.castRingHom R` into an arbitrary
-    `CommRing R` (`R := ℝ` at the substrate): at an integer point the
+    `CommRing R` (`R := ℝ` at the aether): at an integer point the
     result stays in the image of `ℤ`, with the integer given by the
     ℤ-valued evaluation.  Over `ℚ[u]` coefficients the corresponding
     statement is false, which is the distinction the md is drawing. -/
@@ -155,7 +155,7 @@ theorem habiro_integral {R : Type*} [CommRing R]
   rfl
 
 /-- **PROPOSITION (determinacy of the evaluation).** The Habiro evaluation of
-    `tr_M` at the substrate `u` is *determined* by the expansion data: it is
+    `tr_M` at the aether `u` is *determined* by the expansion data: it is
     a well-defined function of `(h, u)`.  Two expansions with the same bound
     and the same coefficients yield the same evaluation — no truncation
     choice and no free parameter beyond `u` enters.
@@ -191,7 +191,7 @@ verified `EmAlphaInvNextOrderBlochClass` pattern (PR #1508) and
 
 **The bridge is the genuine open derivation step** (gap-plan Bug 3,
 `docs/audits/2026-05-30-qbeta-habiro-derivation-gap-plan.md`):
-identifying the substrate-canonical `f` with `Q_β = m_e · f(Δtr_M, q)`,
+identifying the aether-canonical `f` with `Q_β = m_e · f(Δtr_M, q)`,
 whose Habiro Taylor coefficients would then BE the c_k. Two decisive
 tests (2026-05-31) bound what the bridge is NOT:
 
@@ -219,7 +219,7 @@ hypothesis; NO instance is provided, and production wires only c_2. -/
 opaque precisionLadderCoeff : ℕ → ℝ := fun _ => 0
 
 /-- Abstract Habiro Taylor coefficient: the exact Taylor coefficient,
-    at substrate q₀, of the Habiro tr_M expansion. Opaque (its closed
+    at aether q₀, of the Habiro tr_M expansion. Opaque (its closed
     form is the open multi-block derivation). -/
 -- Ref: [habiro2004] Thm 4.5 (a_p(T) in Z[q, q^-1])
 opaque habiroTaylorCoeff : ℕ → ℝ := fun _ => 0

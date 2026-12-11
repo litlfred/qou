@@ -21,11 +21,11 @@ indicial equation is
   to `−(q − 1)`.
 * `discriminant_eq` — the discriminant is `(q−1)(q−5)`, which factors. So the
   exponents are a **conjugate pair exactly for `1 < q < 5`**
-  (`conjugate_pair_iff`), and the substrate `q₀ ≈ 1.10998` is comfortably
+  (`conjugate_pair_iff`), and the aether `q₀ ≈ 1.10998` is comfortably
   inside that window — the `0`-side exponents there are genuinely complex, not
   real.
 * `abs_sq_eq_q_sub_one` — for a conjugate pair, `|t|² = q − 1`, so
-  `|t| = √(q−1)`. Measured at the substrate as
+  `|t| = √(q−1)`. Measured at the aether as
   `0.33163018974662244642` against `√(q−1) = 0.33163018974662244642`
   (20 digits).
 
@@ -126,7 +126,7 @@ theorem discriminant_eq {R : Type*} [CommRing R] (q : R) :
 
 /-- **The exponents are a conjugate (non-real) pair exactly for `1 < q < 5`.**
 
-The substrate `q₀ ≈ 1.10998` sits well inside this window, so the `0`-side
+The aether `q₀ ≈ 1.10998` sits well inside this window, so the `0`-side
 exponents there are genuinely complex — the Fuchsian side is not diagonalisable
 over `ℝ`. -/
 theorem conjugate_pair_iff (q : ℝ) (hq : 1 < q) :
@@ -145,7 +145,7 @@ theorem conjugate_pair_iff (q : ℝ) (hq : 1 < q) :
 /-- **For a conjugate pair, `|t|² = q − 1`.**
 
 `t * conj t = |t|²` and Vieta gives the product of the roots as `q − 1`, so the
-two exponents lie on the circle of radius `√(q−1)`. Measured at the substrate:
+two exponents lie on the circle of radius `√(q−1)`. Measured at the aether:
 `|t| = 0.33163018974662244642` against `√(q−1) = 0.33163018974662244642`. -/
 theorem normSq_eq_q_sub_one (q : ℝ) (t : ℂ)
     (hprod : t * (starRingEnd ℂ) t = (((q - 1 : ℝ)) : ℂ)) :

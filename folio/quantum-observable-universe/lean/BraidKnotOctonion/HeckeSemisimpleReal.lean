@@ -9,7 +9,7 @@ That file is now generic: `isSemisimpleRing_hecke_generic` holds over any
 `[Field K] [CharZero K]` with `q` not a root of unity.  What is collected here is everything
 that is genuinely about `ℝ`:
 
-* `isSemisimpleRing_hecke` — the same statement in the hypothesis shape the substrate uses,
+* `isSemisimpleRing_hecke` — the same statement in the hypothesis shape the aether uses,
   `q ≠ 0` and `q ^ 2 ≠ 1`.  **Over `ℝ`, and only over `ℝ`, that pair already says `q` is not
   a root of unity** (`GenericParameter.ofSqNeOne`); over a general field it fails at a
   primitive fourth root of unity, which is why the generic statement carries the criterion
@@ -24,7 +24,7 @@ here the split also marks exactly where the mathematics changes.
 
 namespace QOU.SchurWeyl
 
-/-- **The `ℝ` specialisation**, in the hypothesis shape the substrate uses.
+/-- **The `ℝ` specialisation**, in the hypothesis shape the aether uses.
 
 Over `ℝ` — and only over `ℝ` — `q ≠ 0` together with `q ^ 2 ≠ 1` already says `q` is not a
 root of unity, which is what `QOU.SchurWeyl.GenericParameter.ofSqNeOne` supplies.  Over a
@@ -34,11 +34,11 @@ theorem isSemisimpleRing_hecke (q : ℝ) (hq0 : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (n 
     IsSemisimpleRing (Hecke ℝ q q⁻¹ n) :=
   isSemisimpleRing_hecke_generic q hq0 (QOU.SchurWeyl.GenericParameter.ofSqNeOne hq0 hq2) n
 
-/-- **The substrate discharges semisimplicity at every rank (sorry-free).**
+/-- **The aether discharges semisimplicity at every rank (sorry-free).**
 
-    For any real `q > 1` — in particular the substrate `q₀ ≈ 1.10998` —
+    For any real `q > 1` — in particular the aether `q₀ ≈ 1.10998` —
     `QOU.SchurWeyl.Hecke ℝ q q⁻¹ n` is semisimple at every rank.  This is the
-    shape in which the substrate parameter discharges the semisimplicity leg of
+    shape in which the aether parameter discharges the semisimplicity leg of
     the `P ≠ NP`-in-QOU counting argument, with no cited class and no `sorry`.
 
     The carrier is named explicitly rather than called "the Iwahori–Hecke

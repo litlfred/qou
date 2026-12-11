@@ -52,7 +52,7 @@ inverse, because `Ring` has no `⁻¹`.
 `q_mul_qinv : q * qinv = 1`, which is *strictly stronger* than the `q ≠ 0`
 an `ℝ`-valued field gave us — over a ring, invertible is not implied by
 nonzero — and `categorical_dq_squared` is the generic lemma instantiated
-at `R := R_q` rather than at `R := ℝ`.  The substrate specialisation
+at `R := R_q` rather than at `R := ℝ`.  The aether specialisation
 `ι : R_q → ℝ, q ↦ q₀` is used for numerical evaluation downstream, and is
 the only place `ℝ` enters.
 -/

@@ -11,7 +11,7 @@ Source: folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverse/Arc
   folio/quantum-observable-universe/lean/QOU/AppendixSurreals/collatz_substrate_link.lean
   folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverse/AetherParameter.lean
 
-The quantum Planck constant `ℏ_q(p) = 1 − q(p)⁻¹` of a substrate parameter
+The quantum Planck constant `ℏ_q(p) = 1 − q(p)⁻¹` of an aether parameter
 `q : M → ℝ` with `q(p) ≥ 1`.  At classicality (`q → 1`) we get `ℏ_q → 0`;
 in the deep-quantum regime (`q → ∞`) we get `ℏ_q → 1`.
 -/

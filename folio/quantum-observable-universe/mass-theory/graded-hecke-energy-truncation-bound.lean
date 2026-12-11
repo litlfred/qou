@@ -8,7 +8,7 @@
     P_K(q) = Σ_d dim Hom(P_d, 𝔐_K) · q^d  ∈  ℤ_{≥0}[q^{±1/2}],
 
   the polynomial P_K(q) has at most ℓ(K, q_0) + 1 nonzero grades,
-  where ℓ(K, q_0) is the confinement level of K at the substrate
+  where ℓ(K, q_0) is the confinement level of K at the aether
   parameter q_0.
 
   This is the Lean counterpart of `prop:graded-hecke-energy-
@@ -34,7 +34,7 @@ namespace QOU.BraidsAndKnots
 open BigOperators
 
 /-- The confinement level `ℓ(K, q_0) ∈ ℕ` of a knot/braid `K` at
-    the substrate value `q_0`.  Defined here as a structural input
+    the aether value `q_0`.  Defined here as a structural input
     via class hypothesis; the genuine definition lives in
     `def:confinement-level` (homological boundedness of `𝔐_K`
     under the jet/filtration order).  Concrete model: any natural

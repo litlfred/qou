@@ -135,7 +135,7 @@ noncomputable def zCt (t : ℝ) : ℝ := t / (1 + t ^ 2)
     from the sign of this coefficient. -/
 noncomputable def ladderPhaseCoeff (z : ℝ) : ℝ := 1 / 2 - z
 
-/-- **`z_D(q) > 1/2` on the whole substrate regime `q > 1`.**
+/-- **`z_D(q) > 1/2` on the whole aether regime `q > 1`.**
 
     The cubic `2q³ − q² − 1` factors as `(q − 1)(2q² + q + 1)`, whose second
     factor is positive for all real `q`; so the inequality is strict and
@@ -150,7 +150,7 @@ theorem zD_gt_half (q : ℝ) (hq : 1 < q) : 1 / 2 < zD q := by
     for every `q > 1`.**
 
     Immediate from `zD_gt_half`.  Its content is exactly that `z_D` lies
-    above `1/2` throughout the substrate regime, so the ladder ansatz's
+    above `1/2` throughout the aether regime, so the ladder ansatz's
     phase `α = (z_D − 1)h/2` sits on the far side of `−h/4` from where
     convention C puts it.
 
@@ -164,7 +164,7 @@ theorem ladderPhaseCoeff_neg_at_zD (q : ℝ) (hq : 1 < q) :
   simp only [ladderPhaseCoeff]
   linarith
 
-/-- **`z_C < 1/2` on the whole substrate regime `q = t² > 1`.**
+/-- **`z_C < 1/2` on the whole aether regime `q = t² > 1`.**
 
     The claim `2t < 1 + t²` is `0 < (t − 1)²`. -/
 theorem zCt_lt_half (t : ℝ) (ht : 1 < t) : zCt t < 1 / 2 := by
@@ -183,7 +183,7 @@ theorem ladderPhaseCoeff_pos_at_zCt (t : ℝ) (ht : 1 < t) :
 
 /-- **The two conventions sit on opposite sides of `z = 1/2`.**
 
-    Capstone: for every substrate value `q = t² > 1` the ladder's affine phase
+    Capstone: for every aether value `q = t² > 1` the ladder's affine phase
     coefficient is positive at `z_C` and negative at `z_D`.  There is no
     `q > 1` at which the two agree in sign, so the C ladder's phase formula
     cannot be transported to D by substituting the parameter.
@@ -216,7 +216,7 @@ theorem wedderburnMiddleWeightD_pos (q : ℝ) (hq : 1 < q) :
     affine phase coefficient `κ(z_D) = 1/2 − z_D < 0` is strictly negative
     while the actual convention-D `H₃(q)` middle Wedderburn weight
     `y_{(2,1)}(z_D) = q²/(q²+1)² > 0` is strictly positive; hence
-    `1/2 − z_D ≠ y_{(2,1)}(z_D)` throughout the substrate regime `q > 1`. -/
+    `1/2 − z_D ≠ y_{(2,1)}(z_D)` throughout the aether regime `q > 1`. -/
 theorem ladderPhaseCoeff_ne_wedderburnMiddleWeight (q : ℝ) (hq : 1 < q) :
     ladderPhaseCoeff (zD q) ≠ wedderburnMiddleWeightD q := by
   have hneg := ladderPhaseCoeff_neg_at_zD q hq

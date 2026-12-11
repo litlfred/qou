@@ -54,7 +54,7 @@ Only the *ordering selection* (iterated, not joint) is captured here — the sou
 ## Base ring (§7c)
 
 Archimedean throughout (`ℝ`): `LiTwo`, `Real.log`, `Real.pi`, and the one-sided filters
-`𝓝[<] 1` live past the substrate→archimedean wall.  This is a downstream archimedean
+`𝓝[<] 1` live past the aether→archimedean wall.  This is a downstream archimedean
 assembly, not a generic-ring identity.
 
 -- Ref: [leitner2026] docs/coordination/dilog-part-b-cusp-attack.md (2026-07-26 na-Stokes insight); bean qou-zbcj

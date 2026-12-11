@@ -6,8 +6,8 @@ the μ–p pin-sensitivity map (`computations/mu_p_pin_sensitivity_map.py`, PR #
 
 ## Context
 
-The μ–p substrate tension is an 11.5 ppb disagreement between the **proton** and **muon** pins of the
-substrate modulus `q₀`. The relative pin-sensitivity `S(O) = d(log O)/d(log q₀)` of the canonical
+The μ–p aether tension is an 11.5 ppb disagreement between the **proton** and **muon** pins of the
+aether modulus `q₀`. The relative pin-sensitivity `S(O) = d(log O)/d(log q₀)` of the canonical
 mass chain (`m_μ = m_e·Vol(4₁)/ℏ_q²`, `m_p = 2(m_μ·F_Bor − 6m_e)`, …) **concentrates in the absolute
 muon anchor** `ℏ_q⁻² = ((q−1)/q)⁻²`:
 
@@ -29,7 +29,7 @@ structural extremes; the *approximate* real case (`m_p` carries a small `−12 m
 exact anchor-homogeneity, leaving the `−2.8` residual) is quantified numerically in the witness.
 
 The abstract hypothesis `∀ x, h x ≠ 0` (resp. `anchor x ≠ 0`) is exactly satisfied by the physical
-anchor `ℏ_q⁻² = (q/(q−1))²` on the substrate ray `q > 1` (where `q₀ ≈ 1.11` lives): there it is a
+anchor `ℏ_q⁻² = (q/(q−1))²` on the aether ray `q > 1` (where `q₀ ≈ 1.11` lives): there it is a
 strictly positive unit, so the ratio identity holds throughout the physical domain.
 
 ## What this file does NOT do
@@ -81,7 +81,7 @@ theorem logDeriv_pure_anchor_ratio_eq_zero
   simp [logDeriv]
 
 /-- The absolute muon anchor's `ℏ_q⁻²` factor, `(q/(q−1))²` (`= 1/ℏ_q²`, `ℏ_q = (q−1)/q`). It is the
-sole carrier of the large pin-sensitivity `S = 2/(q−1)`. On the substrate ray `q > 1` it is a
+sole carrier of the large pin-sensitivity `S = 2/(q−1)`. On the aether ray `q > 1` it is a
 strictly positive unit — the hypothesis the pin-robustness lemmas require. -/
 noncomputable def hbarInvSq (q : ℝ) : ℝ := (q / (q - 1)) ^ 2
 

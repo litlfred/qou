@@ -75,7 +75,7 @@ theorem double_slit_massive_pattern_classical_envelope
   simp [envelope_param, inv_one]
 
 /-- **Massive-particle interference: the envelope is wider than Fraunhofer**
-    in the physical substrate regime `q > 1`.
+    in the physical aether regime `q > 1`.
 
     The classical (`q = 1`) fringe spacing `λL/a` is strictly smaller than
     the `q`-corrected envelope half-width
@@ -85,7 +85,7 @@ theorem double_slit_massive_pattern_classical_envelope
     diffraction. Proved directly (no axiom): the previous
     `double_slit_massive_pattern_axiom` asserted the claim for the wrong
     regime (`q ≠ 0, q ≠ 1`), where it is in fact false for `q ∈ (0,1)`
-    with small `ratio`. The physical substrate has `q > 1`. -/
+    with small `ratio`. The physical aether has `q > 1`. -/
 -- Ref: [bach2013] Controlled double-slit electron diffraction — see folio/schema/references.ts
 -- Ref: [leitner2026] Ch. 7, §double-slit-massive-pattern
 theorem double_slit_massive_pattern (q : ℝ) (hq : q ≠ 0) (hq1 : 1 < q)

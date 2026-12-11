@@ -1,7 +1,7 @@
 import QOU.Core.Basic
 
 /-!
-# QOU.BraidKnot.HeckeAnyonicSubstrate — anyonic Hecke substrate (conjecture)
+# QOU.BraidKnot.HeckeAnyonicSubstrate — anyonic Hecke aether (conjecture)
 
 Class axiomatisation of [conj:hecke-anyonic-aether]: every QOU
 particle is an anyon before observation, governed by the braid-group
@@ -44,7 +44,7 @@ namespace QOU.BraidKnot
 
 universe u
 
-/-- **Hecke anyonic substrate (conjecture).**
+/-- **Hecke anyonic aether (conjecture).**
 
     The `class` axiomatises that every QOU particle is an anyon at
     generic `q`: its topological statistics are governed by the
@@ -148,7 +148,7 @@ theorem braidAction_injective
     propositional and therefore `Subsingleton`-like — two proofs of
     the same existential agree as Props.  This is a scaffolding lemma
     showing the class can be used unconditionally to extract data. -/
--- Ref: [leitner2026] braids-and-knots/hecke-anyonic-substrate
+-- Ref: [leitner2026] braids-and-knots/hecke-anyonic-aether
 theorem normal_form_inhabited_of_action
     {R : Type u} [CommRing R] {q : R} [H : HeckeAnyonicSubstrate R q]
     (T : H.NormalForm) :
@@ -215,7 +215,7 @@ author rather than taken here. Tracked as bean `qou-9yt9`. -/
 /-! **No canonical instance is provided — `conj:hecke-anyonic-aether` is open.**
 Per AGENTS.md §3b-tax, an unproved primary conjecture is represented by a
 content-bearing class with **no** instance (the open state); a genuine instance
-over a real Hecke `NormalForm` arrives once the substrate realisation is
+over a real Hecke `NormalForm` arrives once the aether realisation is
 established. Downstream conditional theorems in `KazhdanLusztigClassicalLimit`
 take `[HeckeAnyonicSubstrate R q]` as an explicit hypothesis. -/
 

@@ -54,7 +54,7 @@ says nothing about a word built from γγ vertices *plus* other letters, and
 is a statement about the order, which this invariant is deliberately blind to.
 
 🛑 **`Letter` has three constructors, and the corpus has four templates.**
-`word_to_mpfr` also recognises `averaged_weighted`, carrying the substrate
+`word_to_mpfr` also recognises `averaged_weighted`, carrying the aether
 flavour split `δ(q) = (q−1)²(1 − q⁻⁴)/3` and the shift `d = −h(1/2 − δ/4)`. No
 census reading uses it, so nothing stated here is weakened — but the 2026-08-15
 owner ruling R3 makes `bring_color_weighted` canonical as the p/n convention,
@@ -411,7 +411,7 @@ character**, at every `q > 0`.
 Falsifiable and checked at all three constructors rather than asserted: it is
 the reason the parity below holds, and it fails the moment a letter with shift
 `d ≥ 1/(q² − 1)` is admitted — none of the corpus letters is remotely near that
-(`d ∈ {0, −1/2, −1}` against a threshold of `≈ 4.31` at the substrate pin). -/
+(`d ∈ {0, −1/2, −1}` against a threshold of `≈ 4.31` at the aether pin). -/
 theorem letterChar_neg (hq : 0 < q) (l : Letter) : letterChar q l < 0 := by
   cases l
   · simp only [letterChar]

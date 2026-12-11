@@ -5,7 +5,7 @@ Bean `qou-cds1` (re-derive the Q_β `c_k` ladder under convention D).
 
 The 2026-08-15 owner ruling makes convention **D** (`z_D = q³/(q²+1)`)
 canonical and excises **C** (`z_C = √q/(q+1)`).  The corpus already proves the
-two are *different* on the substrate branch:
+two are *different* on the aether branch:
 `QOU.QBeta.decayLadder_zC_not_jones` shows `z·[2]_q = q²` — which characterises
 `z_D` — fails for `z_C` when `s > 1`, the denominator-cleared obstruction being
 `s⁷ + s⁵ ≠ s⁴ + 1`.
@@ -15,7 +15,7 @@ locus, so the two conventions define the **same** Markov parameter at `q = 1`.
 That is the point at which the ladder's N=3 rung is evaluated
 (`c₃ = J_Hopf(q = 1) = −2`, `QOU.BraidKnot.jonesHopfClassicalLimit`), so the
 ruling leaves that proposed coefficient untouched while moving everything
-evaluated at the substrate `q₀ ≈ 1.11`.
+evaluated at the aether `q₀ ≈ 1.11`.
 
 **Read `QOU.BraidKnot.Q_beta_categorical_ofPhase_tail_common` first.**  That
 theorem (already in the corpus, sorry-free) is the primary result: the
@@ -39,7 +39,7 @@ both frames and derived in neither, so there is no C-frame derivation to port.
 See `computations/qbeta/qbeta_zcd_classical_coincidence_probe.py` (8/8, exact ℚ)
 and `qbeta_ladder_required_phase_probe.py`.
 
-Working in the substrate variable `s` with `q = s²`, so that `z_C = s/(s²+1)`
+Working in the aether variable `s` with `q = s²`, so that `z_C = s/(s²+1)`
 and `z_D = s⁶/(s⁴+1)` are both rational and no `Real.sqrt` is needed.
 -/
 import Mathlib.Algebra.Ring.Defs
@@ -66,14 +66,14 @@ theorem coincidenceLocus_factor {R : Type*} [CommRing R] (s : R) :
       = (s - 1) * (s ^ 6 + s ^ 5 + 2 * s ^ 4 + s ^ 3 + s ^ 2 + s + 1) := by
   ring
 
-/-! ## The two parameters, in the substrate variable `q = s²` -/
+/-! ## The two parameters, in the aether variable `q = s²` -/
 
-/-- Convention **C** Markov parameter in the substrate variable: `z_C = s/(s²+1)`
+/-- Convention **C** Markov parameter in the aether variable: `z_C = s/(s²+1)`
 (i.e. `√q/(q+1)` at `q = s²`).  Excised as canonical by the 2026-08-15 ruling;
 retained here only to state the comparison. -/
 noncomputable def zCsub (s : ℝ) : ℝ := s / (s ^ 2 + 1)
 
-/-- Convention **D** Markov parameter (canonical) in the substrate variable:
+/-- Convention **D** Markov parameter (canonical) in the aether variable:
 `z_D = s⁶/(s⁴+1)` (i.e. `q³/(q²+1)` at `q = s²`). -/
 noncomputable def zDsub (s : ℝ) : ℝ := s ^ 6 / (s ^ 4 + 1)
 
@@ -92,7 +92,7 @@ unmoved by the C→D ruling. -/
 theorem zCsub_eq_zDsub_one : zCsub 1 = zDsub 1 := by
   rw [zCsub_one, zDsub_one]
 
-/-! ## …and only there, on the substrate branch -/
+/-! ## …and only there, on the aether branch -/
 
 /-- The cofactor of the coincidence locus is strictly positive for `s > 0`
 (all coefficients positive). -/

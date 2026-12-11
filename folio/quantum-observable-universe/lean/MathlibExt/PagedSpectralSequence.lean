@@ -42,7 +42,7 @@ corrected here.
 ## What this still does not do
 
 It does not construct the Gröbner-filtration spectral sequence, which is the
-whole content of the substrate axiom `S-GB-spectral-collapse`. It makes the
+whole content of the aether axiom `S-GB-spectral-collapse`. It makes the
 *claim* expressible: a real instance must supply modules, a differential
 squaring to zero, and the page-turning isomorphism, none of which a `PUnit`
 model can fake.
@@ -155,7 +155,7 @@ theorem page_stabilises_of_collapse (S : PagedSS R page) (r₀ : ℕ)
     The reason is the defect this file exists to repair. In
     `QOU/Mathlib/SpectralSequence.lean` a trivial witness was reachable, first
     by `inferInstance` and then by name, and it was cited as though the
-    substrate axiom had been discharged. A named trivial model is a thing
+    aether axiom had been discharged. A named trivial model is a thing
     downstream code reaches for; leaving it unnamed costs a genuine instance
     nothing (it supplies its own modules) and costs a decorative one the two
     lines it would have leaned on.

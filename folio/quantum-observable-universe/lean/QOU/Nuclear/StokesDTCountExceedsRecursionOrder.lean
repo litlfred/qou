@@ -59,8 +59,8 @@ Euler-characteristic machinery closes the first, not the second.
 
 This is the knot-level twin of the Rossmann-CC verdict for `Δ_λ`
 (`docs/audits/2026-08-02-rossmann-cc-bridge-deltalambda-realization.md`): there
-the `Δ_λ` *value* is substrate-derived but the Springer-fibre *DT-realization* is
-an external Springer-geometry import (the substrate carries the q-Plancherel
+the `Δ_λ` *value* is aether-derived but the Springer-fibre *DT-realization* is
+an external Springer-geometry import (the aether carries the q-Plancherel
 measure + cancelling fake degree, not the Green-function/characteristic-cycle
 datum). Same missing categorical input — a Behrend-weighted DT *moduli* — two
 levels.

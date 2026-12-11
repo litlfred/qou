@@ -26,7 +26,7 @@ namespace QOU.Torsion
 
 /-- **Local deformation algebra**: at each point p, the algebra
     `𝒪_{q(p)}(G)` of functions on the quantum group deformed by
-    the local substrate parameter `q(p)`. -/
+    the local aether parameter `q(p)`. -/
 -- Ref: [yekutieli2008] §2
 structure LocalDeformation (R : Type*) [CommRing R] where
   numPatches : ℕ

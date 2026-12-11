@@ -165,7 +165,7 @@ theorem yLambdaQSchur_selfconjugate_squared {R : Type*} [Field R] (q : R) (_hq :
 
 /-! ## Bar-involution and Mullineux symmetry
 
-The substrate has a bar-involution `q ↔ q⁻¹` which acts on
+The aether has a bar-involution `q ↔ q⁻¹` which acts on
 partition combinatorics via the Mullineux involution (column-row
 swap / transpose `λ ↔ λᵀ`).  This section proves the bar-symmetry
 of q-integers and q-factorials, then lifts to y_λ.
@@ -206,7 +206,7 @@ theorem qFactorial_bar_inv {R : Type*} [Field R] (q : R) (_hq : q ≠ 0) (_h_neq
 /-! ## y_λ bar-Mullineux involution
 
 The y_λ in q-Schur convention satisfies the **bar-Mullineux
-identity**: substituting q ↔ q⁻¹ on the substrate sends y_λ to
+identity**: substituting q ↔ q⁻¹ on the aether sends y_λ to
 y_{λᵀ} (the y_λ of the transpose partition).  Proof: q^c → q^{-c}
 under bar (negates content sum), and `[n]_q!` is bar-symmetric. -/
 
@@ -273,7 +273,7 @@ factorisation
 
     Requires `q ≠ 0` (for q⁻¹ well-defined) and `q − q⁻¹ ≠ 0` (for
     the q-integer denominator non-zero — equivalent to `q ≠ ±1` at
-    the substrate range `q > 1`). -/
+    the aether range `q > 1`). -/
 theorem qInt_two_eq_q_plus_q_inv {R : Type*} [Field R] (q : R) (_hq : q ≠ 0)
     (_h_neq : q - q⁻¹ ≠ 0) :
     qIntBal q 2 = q + q⁻¹ := by
@@ -366,7 +366,7 @@ theorem qFactorial_three {R : Type*} [Field R] (q : R) (_hq : q ≠ 0) (_h_neq :
 
 /-! ## F_Bor as |tr_M(β_Bor)| normalised by y_(3) Markov weight
 
-The substrate identity for the proton mass uses the categorical
+The aether identity for the proton mass uses the categorical
 observable
 
   F_Bor(q) := |tr_M(β_Bor, q)| · [3]_q! / q^3
@@ -383,7 +383,7 @@ Markov trace of β_Bor DIVIDED by the q-Schur Markov weight of the
 trivial / symmetric partition (3) — equivalently, the trace
 NORMALISED to remove the trivial-partition's content shift.
 
-The proton substrate identity then reads in cleaner form:
+The proton aether identity then reads in cleaner form:
 
   m_p = 2 · m_μ · |tr_M(β_Bor)| / y_(3)(q_0)  -  12 · m_e
 
@@ -518,7 +518,7 @@ lemma qPow_at_one {R : Type*} [Field R] (c : ℤ) : (1 : R) ^ c = 1 := by
 
 /-! ## The "2" in the proton mass identity = dim V_(2,1) of S_3
 
-The substrate identity for the proton mass (audit
+The aether identity for the proton mass (audit
 `docs/audits/2026-05-25-proton-mass-identity-12-me-ocneanu.md`):
 
     m_p = 2 · m_μ · F_Bor(q_0) − 12 · m_e
@@ -544,7 +544,7 @@ Hook-length formula:
   dim V_λ = n! / ∏ hook(c) = 6 / (3 · 1 · 1) = 2.
 
 This is the elementary categorical content of the "2" appearing
-in the substrate proton-mass identity.
+in the aether proton-mass identity.
 
 ### Connection to q-dimension
 

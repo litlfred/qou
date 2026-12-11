@@ -23,7 +23,7 @@ import QOU.Transcendental.QCalculus.HadamardApplicability.DifferentiableNumProd
       z₀ = (i·b/2)·(1 + 1/b²)     ⟹     denFactor b z₀ 0 = 0.
 
   The point is not exotic and not a boundary case: it exists for every `b ≠ 0`,
-  including the substrate `b = √(ln q₀/2π)·e^{iπ/4}` this corpus uses.
+  including the aether `b = √(ln q₀/2π)·e^{iπ/4}` this corpus uses.
 
   WHAT THAT DOES AND DOES NOT ESTABLISH — the distinction matters.
 

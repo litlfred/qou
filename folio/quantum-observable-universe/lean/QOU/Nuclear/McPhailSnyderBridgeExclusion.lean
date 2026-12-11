@@ -18,7 +18,7 @@ a $\mathrm{SL}_2(\mathbb{C})$ character variety point $\rho$:
 $$Z_N(K; \rho) \;=\; \sum_{k \,\in\, (\mathbb{Z}/N\mathbb{Z})^E} \;\prod_{c=1}^{C} R_c(\rho, k).$$
 
 This module proves that $Z_N(K; \rho)$ cannot serve as a parameter-free derivation bridge from
-the braid diagram alone to the real archimedean substrate pin $q_0 > 1$:
+the braid diagram alone to the real archimedean aether pin $q_0 > 1$:
 
 1. **External Holonomy Input Non-Selection (`mcphailSnyderStateSum_const_boltzmann`,
    `mcphailSnyderStateSum_ne_of_mu_ne`):**
@@ -140,7 +140,7 @@ theorem stateSum_strictly_gt_single_state (N E : ℕ) [NeZero N]
 
 /-- **McPhail–Snyder Fibre-to-$q_0$ Bridge Exclusion Theorem (`qou-0e66`):**
 For any root-of-unity order $N \ge 1$, edge count $E$, crossing count $C$, state-space shift
-$\delta \in (\mathbb{Z}/N\mathbb{Z})^E$, real archimedean substrate pin $q_0 > 1$ with growth
+$\delta \in (\mathbb{Z}/N\mathbb{Z})^E$, real archimedean aether pin $q_0 > 1$ with growth
 threshold $N_0$ (`∀ n ≥ N₀, 2 ≤ q₀ ^ (n + 1)`), positive coupling $c > 0$, and normalized
 log-parameter $0 < y < 1$:
 1. **(State-space translation invariance):** The McPhail–Snyder state-sum is invariant under

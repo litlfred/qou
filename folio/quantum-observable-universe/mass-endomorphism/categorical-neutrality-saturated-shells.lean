@@ -38,7 +38,7 @@ abbrev Saturated (n : ℕ) : Prop := MagicNumbers.Saturated n
     endomorphism. The conjecture below asks whether the latter is
     fixed by the former at saturated levels.
 
-    Concretely, in the QOU substrate `Endo n` will be instantiated
+    Concretely, in the QOU aether `Endo n` will be instantiated
     as `End (A^⊗n)` in the rigid braided monoidal category `C`, the
     `fullTwist` is the central element `Δ_n²`, and `phi` is the
     global section of the mass functor at level `n`. -/

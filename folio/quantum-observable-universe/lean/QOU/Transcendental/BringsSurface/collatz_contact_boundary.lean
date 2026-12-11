@@ -22,12 +22,12 @@ namespace QOU.AlgebraicSubstrate
     universal Kummer obstruction-reduction context (`QouObstructionReductionContext`,
     supplying `χ(A)`, `κ₀`, the level-`n` vanishing predicate and its definitional
     reduction), together with the Skein/Reeb data of a quantum observable universe
-    `(𝐂, A, τ)` — `q` its substrate parameter, `[2]_q = q + 1` — and the Descartes
+    `(𝐂, A, τ)` — `q` its aether parameter, `[2]_q = q + 1` — and the Descartes
     specialisation `χ(A) = -6`. Kummer removability is no longer a field: it is
     *defined* below as level-2 obstruction vanishing and *derived* from parity. -/
 class CollatzContactBoundaryContext (R : Type*) [CommRing R]
     extends QouObstructionReductionContext where
-  /-- Substrate parameter `q` of the QOU, over the coefficient ring `R`.
+  /-- Aether parameter `q` of the QOU, over the coefficient ring `R`.
 
       **Base ring (§7c).** This was `ℝ`, and that was a gratuitous
       specialisation: the manuscript's ambient object is the Skein module

@@ -75,7 +75,7 @@ what its cube must satisfy.
 Everything here is an **identity**, holding for all values, with no anchor, no
 fit and no CODATA. It does **not** claim the Coulomb term of the semi-empirical
 mass formula is derived — `a_C` is nowhere, the `1/R` is not derived from the
-substrate, and the assignment of `n₊ ± n₋` to channels is `qou-toul`'s, taken as
+aether, and the assignment of `n₊ ± n₋` to channels is `qou-toul`'s, taken as
 input. It claims exactly one thing: **the ingredient is not excluded**, and the
 corpus (including my own PR body) had recorded that it was.
 
@@ -165,7 +165,7 @@ theorem quadratic_escapes_linear_exclusion (A : ℤ) :
 
 A Coulomb energy is `∝ Z(Z-1)/R` with `R ∝ A^{1/3}`. The cube root is
 archimedean (§7c) and is deliberately NOT taken here; what is stated is the
-algebraic condition its cube satisfies, which is where the substrate content
+algebraic condition its cube satisfies, which is where the aether content
 lives. -/
 
 /-- A scale `s` **is** the Coulomb-channel length scale exactly when its cube is

@@ -74,7 +74,7 @@ rests on.
 `ℝ` is required and not a gratuitous specialisation. The left side is a
 hyperbolic volume, the right is a standard part — the map out of the graded
 structure into the observable value. Both live on the observable side of the
-substrate wall by construction; that is what "archimedean" means in this block's
+aether wall by construction; that is what "archimedean" means in this block's
 own depth table.
 -/
 

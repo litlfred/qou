@@ -21,7 +21,7 @@ combinatorial content of the closed form and its consequences:
     Z-INDEPENDENT (cross-multiplied form, division-free);
   * `log_chainRatio_succ_neutron` — archimedean corollary: the log-binding is
     affine in N with slope `Real.log f_nn` (the probe's l(q₀) = ln f_nn ≈
-    1.23698 at the substrate anchor, i.e. b_nn = α·l ≈ 5.178 MeV).
+    1.23698 at the aether anchor, i.e. b_nn = α·l ≈ 5.178 MeV).
 
 Base ring (§7c): the chain algebra needs only `[CommMonoid M]` — products, no
 subtraction, no order. Only the final log corollary lives over `ℝ`.
@@ -124,7 +124,7 @@ theorem chainRatio_neutron_slope_indep (Z Z' N : ℕ)
 
 /-! ## Archimedean corollary — the log-binding is affine in N
 
-At the substrate anchor the per-bond factors are positive reals and
+At the aether anchor the per-bond factors are positive reals and
 `B_sym = α · ln(ratio)`; the per-neutron log increment is `ln f_nn = l(q₀)`
 (≈ 1.23698, i.e. `b_nn = α·l ≈ 5.178` MeV), independent of `Z`. -/
 

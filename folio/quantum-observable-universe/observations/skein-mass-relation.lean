@@ -38,7 +38,7 @@ namespace QOU.Experimental
     `q · M(L₊) - q⁻¹ · M(L₋) = (q^{1/2} - q^{-1/2}) · M(L₀)` -/
 -- Ref: [jones1985], [leitner2026] §11
 structure SkeinMassRelation where
-  /-- The substrate parameter q > 1. -/
+  /-- The aether parameter q > 1. -/
   q : ℝ
   /-- q is greater than 1. -/
   q_gt_one : 1 < q
@@ -61,7 +61,7 @@ structure SkeinMassRelation where
     where `ℏ_q = 1 - q⁻¹`. -/
 -- Ref: CODATA 2018, [leitner2026] §11
 structure LeptonMassRatio where
-  /-- The substrate parameter q. -/
+  /-- The aether parameter q. -/
   q : ℝ
   /-- q > 1. -/
   q_gt_one : 1 < q

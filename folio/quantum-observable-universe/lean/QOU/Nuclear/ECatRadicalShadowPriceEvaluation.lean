@@ -373,7 +373,7 @@ theorem thomaeJacksonCrossing_shadowPrice_closed_form
     field_simp
   exact ⟨hy0_eq, hy0_ne⟩
 
-/-- On the entire substrate half-line `2 * q ≤ 3` (including `q₀ ≈ 1.10998`),
+/-- On the entire aether half-line `2 * q ≤ 3` (including `q₀ ≈ 1.10998`),
 the numerator `2 q⁷ - 3 q⁶ - q⁴ - q² - 1` of `<t_pair,cyc, v_(1³)>` is strictly negative. -/
 theorem ecatPairCyclic_numerator_neg {q : F} (hq_ub : 2 * q ≤ 3) :
     2 * q ^ 7 - 3 * q ^ 6 - q ^ 4 - q ^ 2 - 1 < 0 := by

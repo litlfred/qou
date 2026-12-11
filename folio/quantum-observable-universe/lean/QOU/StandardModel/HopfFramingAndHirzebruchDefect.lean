@@ -411,7 +411,7 @@ theorem trConnBor_equal_charge_eq_zero (qd q : K) (h3 : (3 : K) ≠ 0) :
       Matrix.trace_smul, smul_eq_mul, sub_self, mul_zero]
 
 /-- **Charge-Value-Free U-Spin Coleman–Glashow Theorem (`owner-rulings.md` row 59 Compliant):**
-For **any** `[Field K]` (`3 ≠ 0`), **any** substrate parameter `q : K`, and **any** quark charges
+For **any** `[Field K]` (`3 ≠ 0`), **any** aether parameter `q : K`, and **any** quark charges
 `qu, qd, qs : K` satisfying U-spin charge equality `qd = qs` (without adopting `qu = +2/3` or
 `qd = -1/3`), the alternating connected Borromean `V³` Coleman–Glashow combination
 `(Δ_EM(p) - Δ_EM(n)) - (Δ_EM(Σ⁺) - Δ_EM(Σ⁻)) + (Δ_EM(Ξ⁰) - Δ_EM(Ξ⁻))` vanishes identically. -/

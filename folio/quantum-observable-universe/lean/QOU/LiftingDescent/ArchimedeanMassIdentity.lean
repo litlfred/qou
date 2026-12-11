@@ -3,7 +3,7 @@ import QOU.LiftingDescent.MassIdentity
 /-!
 # §7  Mass Identity — archimedean realisation
 
-The observable-side layer of `def:mass-identity`: the substrate parameter and
+The observable-side layer of `def:mass-identity`: the aether parameter and
 the non-negativity of the integrand.
 
 ## Base ring (§7c) — this is the post-wall half of a deliberate split
@@ -46,13 +46,13 @@ namespace QOU.Torsion
 
 /-- **Archimedean realisation of the mass identity.**
 
-    The generic core plus exactly what needs the wall: the substrate parameter,
+    The generic core plus exactly what needs the wall: the aether parameter,
     and the non-negativity of the integrand on the cycle.
 
     An `ℝ`-instantiation of `MassIdentity` — the core's ring is fixed here and
     nowhere earlier. -/
 structure ArchimedeanMassIdentity (M : Type*) extends MassIdentity ℝ M where
-  /-- The substrate parameter `q : M → ℝ`.  Archimedean by construction: its
+  /-- The aether parameter `q : M → ℝ`.  Archimedean by construction: its
       `field` is ordered and bounded below by `1`. -/
   sp : ArchimedeanAetherField M
   /-- The integrand is non-negative on the cycle.  An **order** condition, and

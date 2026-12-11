@@ -38,7 +38,7 @@ algebraic — no `Real.sqrt` / `Real.rpow` / order predicates — and is
 parameterised over a generic commutative ring `R`. Numerical
 specialisations live in archimedean-evaluation modules.
 
-The numerical instances at the substrate `q_0 ∈ ℝ` come from the
+The numerical instances at the aether `q_0 ∈ ℝ` come from the
 Python witness
 [`option-e-phase1-gram-h6.witness.json`](../../../../computations/option-e-phase1-gram-h6.witness.json)
 (cross-checked at H_3 against the published NF-basis 6×6 Gram in
@@ -116,7 +116,7 @@ def dimLambda {n : ℕ} (lam : Partition n) : ℕ :=
     standard Young tableaux of shape `λ`.
 
     The Python witness `option-e-phase1-gram-h6.witness.json` carries
-    the numerical instances at substrate `q_0 ∈ ℝ` for all 11 partitions
+    the numerical instances at aether `q_0 ∈ ℝ` for all 11 partitions
     `λ ⊢ 6`. A Mathlib-bridging follow-up will provide the symbolic
     construction at general `q` over a generic `R`. -/
 structure SeminormalBlockData (R : Type*) [CommRing R]

@@ -8,7 +8,7 @@ fixed-order Borel–Leroy composition collapse) and to the resummation probe
 `computations/qbeta/qbeta_dladder_barodd_borel_pade_laplace_probe.py`.
 
 The probe measures — for the exact bar-odd Q_β D-ladder `D(ũ) = Σ_k d_k ũ^k`
-evaluated at the real substrate `ũ₀ ≈ 0.00945` — that the optimal-truncation
+evaluated at the real aether `ũ₀ ≈ 0.00945` — that the optimal-truncation
 least term sits at the **ladder edge** `N* = KMAX`, so the Stokes ambiguity
 `δ_np = |d_{N*}| ũ₀^{N*} ≈ 5·10⁻²⁷` is exponentially suppressed and the resummed
 value is **anchor-blind** (it reproduces `S_opt = Σ d_k ũ₀^k` to ≫1 ppQ but
@@ -17,7 +17,7 @@ appears only above a rung-ratio threshold (the fibre branch `|ũ| ≳ 0.19`,
 `docs/audits/2026-07-18-dladder-fibre-branch-stokes-ambiguity.md`).
 
 This file formalises the **structural reason** the least term is at the edge on
-the substrate, and its falsifiable converse — the substrate↔fibre transition
+the aether, and its falsifiable converse — the aether↔fibre transition
 criterion. Both are sorry-free elementary facts about a finite positive
 power-magnitude sequence `t_k = c_k · x^k` (with `c_k = |d_k| > 0`, `x = ũ₀ > 0`):
 
@@ -34,7 +34,7 @@ power-magnitude sequence `t_k = c_k · x^k` (with `c_k = |d_k| > 0`, `x = ũ₀ 
 
 Stated over a generic ordered commutative ring `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`
 (§7c: no `Real.sqrt`/`Real.log`,
-no archimedean construct — a pure ordered-ring inequality); the substrate
+no archimedean construct — a pure ordered-ring inequality); the aether
 specialisation `R := ℝ`, `c_k := |d_k|`, `x := ũ₀` is what the probe evaluates.
 
 -- Ref: [leitner2026] docs/audits/2026-08-01-qborel-ecalle-resum-barodd.md
@@ -61,7 +61,7 @@ every rung-ratio radius on `[0, n)` (`c (k+1) · x ≤ c k` for all `k < n`), th
 the power-magnitude sequence `t_k = c_k x^k` is antitone on `[0, n]` and attains
 its minimum at the **edge index `n`**: `c n x^n ≤ c k x^k` for every `k ≤ n`.
 
-Physical content: at the substrate `ũ₀`, the least term (the Stokes ambiguity
+Physical content: at the aether `ũ₀`, the least term (the Stokes ambiguity
 `δ_np`) is the *top* rung of the ladder — exponentially suppressed — so the
 resummed value is anchor-blind. -/
 theorem barOdd_leastTerm_at_edge {n : ℕ} (c : ℕ → R) (x : R) (hx : 0 ≤ x)
@@ -88,7 +88,7 @@ theorem barOdd_leastTerm_at_edge {n : ℕ} (c : ℕ → R) (x : R) (hx : 0 ≤ x
   intro k hk
   exact hanti k n hk (le_refl n)
 
-/-- **Falsifiable converse — the substrate↔fibre transition criterion.** If the
+/-- **Falsifiable converse — the aether↔fibre transition criterion.** If the
 least term is *not* at the edge (some `k ≤ n` has `c k x^k < c n x^n`), then a
 rung-ratio radius was exceeded: `∃ k < n, c k < c (k+1) · x`. Crossing a rung
 radius is exactly the fibre transition where the least term leaves the top and

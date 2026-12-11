@@ -105,7 +105,7 @@ constrained by any measurement the corpus makes.
 
 The eigenphases themselves (`0.0252506` in `(3,2,1)`, `0.0195531` in `(2,2,1,1)`
 — the first values in this arc *below* the required ladder phase), the
-`(2,2,1,1)` ellipticity wall, and the `1.07·10⁷ σ` distance from the substrate
+`(2,2,1,1)` ellipticity wall, and the `1.07·10⁷ σ` distance from the aether
 pin at which their sum meets the required phase. Those are **measurements**, they
 belong in the witness, and the sum in particular is an unmotivated combination
 recorded as a target rather than a result.

@@ -26,7 +26,7 @@ Two independent reasons `ℝ` was wrong here, not merely over-general:
    §"Im(q) at fibre vs observable level", a Habiro element is a **fibre-level**
    object in which `q` is a formal variable and may be complex; `Im(q) = 0` is an
    *archimedean* constraint that applies only after the `τ` functor, at the
-   substrate anchor. Typing the Habiro ring over `ℝ` imposes the observable-level
+   aether anchor. Typing the Habiro ring over `ℝ` imposes the observable-level
    constraint on a fibre-level object.
 
 The archimedean instance is recovered at `R := ℝ`.

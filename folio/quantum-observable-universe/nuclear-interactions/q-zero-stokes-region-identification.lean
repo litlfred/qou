@@ -5,7 +5,7 @@ import Mathlib.Tactic
 # QOU.BraidKnot.QZeroStokesRegionIdentification
 
 **Conditional class structure** (per AGENTS.md §3b-cond) for the
-substrate $q_0$ identification, framed over $\mathbb{Z}[q, q^{\pm 1}]$
+aether $q_0$ identification, framed over $\mathbb{Z}[q, q^{\pm 1}]$
 as the universal base.
 
 Per author directive (2026-05-25):
@@ -126,7 +126,7 @@ class ReidTraceField (K : KnotComplement) [MostowPrasadDistinguished K] where
 /-! ## §2. OPEN-GAP-LEVEL: the q_0 identification (Conjecture A) -/
 
 /-- **The OPEN conjecture**: the specific algebraic identification of
-    the substrate $q_0$ as an invariant of $[\rho_{\mathrm{DF}}]$.
+    the aether $q_0$ as an invariant of $[\rho_{\mathrm{DF}}]$.
 
     Three candidate refinements (per the audit §11):
       (a) Dehn-deformed structure → cusp coordinate on A-polynomial
@@ -140,12 +140,12 @@ class ReidTraceField (K : KnotComplement) [MostowPrasadDistinguished K] where
 class QZeroStokesIdentification (K : KnotComplement) (R : Type*)
     [CommRing R] [UniversalBase R] [MPD : MostowPrasadDistinguished K]
     [ReidTraceField K] where
-  /-- The substrate parameter, as an element of R. For our universe,
+  /-- The aether parameter, as an element of R. For our universe,
       R = R (real) and q_0 ≈ 1.1097; categorically R could be C, F_p,
       etc. -/
   q_0 : R
   /-- An algebraic invariant of a representation, valued in the
-      substrate ring `R` (e.g. a trace-field / cusp-shape coordinate;
+      aether ring `R` (e.g. a trace-field / cusp-shape coordinate;
       finite over `ℚ` by Reid's theorem, hence `R`-valued). -/
   traceInvariant : MPD.Rep → R
   /-- **The identification**: `q_0` equals the invariant of the
@@ -158,7 +158,7 @@ class QZeroStokesIdentification (K : KnotComplement) (R : Type*)
 
 /-- **Conditional theorem**: under all the structural hypotheses above
     (Mostow-Prasad rigidity, Reid's trace field, and the q_0 identification),
-    the substrate is *well-defined* in the sense the word actually carries:
+    the aether is *well-defined* in the sense the word actually carries:
     it does not depend on which identification is chosen.  Two instances
     that agree on the invariant map agree on `q_0`, because both are pinned
     to `traceInvariant ρ_DF` by `identification_witness`.
@@ -183,7 +183,7 @@ theorem q_0_well_defined
     inst₁.q_0 = inst₂.q_0 := by
   rw [inst₁.identification_witness, inst₂.identification_witness, hinv]
 
-/-- **Conditional corollary**: the substrate parameter exists in any
+/-- **Conditional corollary**: the aether parameter exists in any
     sufficient base ring. Demonstrates the Z[q, q⁻¹]-universal framing
     works through the class structure. -/
 theorem q_0_exists_in_universal_base

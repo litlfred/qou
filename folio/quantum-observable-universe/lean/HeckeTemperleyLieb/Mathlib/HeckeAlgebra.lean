@@ -22,7 +22,7 @@ algebra of type `A_{n-1}` at a generic Hecke parameter `q`.
 Mathlib has symmetric-group representation theory in
 `Mathlib.RepresentationTheory.SymmetricGroup` but **not** the
 q-deformation `H_n(q)`.  This file fills the gap with the
-smallest API the QOU substrate consumes:
+smallest API the QOU aether consumes:
 
 1. `IwahoriHeckeAlgebra n q` (a `class`) — abstract carrier with
    the braid + Hecke relations as fields.
@@ -34,7 +34,7 @@ smallest API the QOU substrate consumes:
 
 **Class structure**: each is a `class` in AGENTS.md §3b-cond
 form so downstream theorems take `[Instance]` hypotheses and
-remain fully verified by Lean modulo the substrate-supplied
+remain fully verified by Lean modulo the aether-supplied
 class instances.
 
 **File status**: this is **upstreamable scaffolding**.  The

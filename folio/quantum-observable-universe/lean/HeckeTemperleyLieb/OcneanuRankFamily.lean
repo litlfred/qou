@@ -117,7 +117,7 @@ argument.
 namespace QOU.Eightfold.OcneanuRankFamily
 
 /-- The Markov parameter of the rank-`N` Ocneanu / Wenzl trace, as a closed form
-in the substrate modulus.
+in the aether modulus.
 
 `z_N = (q − q⁻¹) · q^{2N} / (q^{2N} − 1)`.  See the module docstring for its
 provenance: it is the value of `tr_M(σ)` on the hook-content weights of
@@ -182,7 +182,7 @@ theorem markovParam_two : markovParam 2 q = q ^ 3 / (q ^ 2 + 1) := by
   ring
 
 /-- **`z_3 = q⁵/(q⁴+q²+1)`** — the value a flavour `SU(3)` trace on the same
-`H_n(q)` would have to carry.  `≈ 0.4493048091` at the substrate `q₀`.  A
+`H_n(q)` would have to carry.  `≈ 0.4493048091` at the aether `q₀`.  A
 specification, not a construction: nothing here builds such a trace. -/
 theorem markovParam_three : markovParam 3 q = q ^ 5 / (q ^ 4 + q ^ 2 + 1) := by
   have h0 : q ≠ 0 := q_ne_zero hq

@@ -52,7 +52,7 @@ open QOU.Mass.QHookDimensionBalanced (qIntBal)
 
 The balanced `[k]_q = (q^k − q^{−k})/(q − q^{−1})` (AGENTS.md §7a,
 `Mass.QHookDimensionBalanced.qIntBal`), not the geometric `∑_{j<k} q^j`:
-evaluated at the substrate anchor the geometric convention lands 9.8 % off
+evaluated at the aether anchor the geometric convention lands 9.8 % off
 the target while the balanced one lands within ppb.  The number was used
 only as a **fingerprint** to recover which function the author meant — the
 legitimate use of a known value; it appears in no statement below.
@@ -166,7 +166,7 @@ theorem csTower_partialSum_two (δ κ : ℝ) :
 /-- **Chern–Simons-correction conjecture** (primary, content-bearing,
     NO instance; `conj:em-coupling-chern-simons`).
 
-    For the substrate `q > 1`, a q-deformed Chern–Simons Gram pairing
+    For the aether `q > 1`, a q-deformed Chern–Simons Gram pairing
     `Gq` and the inverse fine-structure constant `alphaInv`, the class
     asserts the `.md`'s identity with `κ` the Gram-determinant ratio:
 

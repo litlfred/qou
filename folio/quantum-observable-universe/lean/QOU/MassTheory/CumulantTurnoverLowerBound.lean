@@ -55,7 +55,7 @@ derivation must produce, at zero free parameters.
 
 Nothing here contains `q`. That is the point of recording it under bean `qou-edt7`'s
 off-gate question: the hypotheses are measured cumulant signs and the conclusions are
-inequalities between values of `w`, so the statement holds for *every* substrate
+inequalities between values of `w`, so the statement holds for *every* aether
 modulus. It is not a derivation of the deuteron deficit, and it is not gated by the
 2026-08-02 owner ruling either, because it never asks what `q₀` is.
 

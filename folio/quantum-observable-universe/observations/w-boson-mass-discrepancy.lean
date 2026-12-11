@@ -9,9 +9,9 @@ import Mathlib.Analysis.Real.Pi.Bounds
 /-!
 # QOU.Observations.WBoson — Electroweak boson vertex δq
 
-Applies the local substrate proposition (prop:local-aether-q) to
+Applies the local aether proposition (prop:local-aether-q) to
 electroweak boson mass measurements, deriving a zero-free-parameter
-formula for the vertex substrate perturbation δq at each collider.
+formula for the vertex aether perturbation δq at each collider.
 
 The formula is:
 
@@ -41,12 +41,12 @@ namespace QOU.Observations.WBoson
 
 /-! ## CODATA and topological constants -/
 
-/-- The CODATA local substrate parameter.
+/-- The CODATA local aether parameter.
     Unique root q > 1 of (1 - q⁻¹)² = Vol(4₁)/(m_μ/m_e).
     See: QOU.Experimental.LocalAetherQ -/
 noncomputable def q₀ : ℝ := 1.10998
 
-/-- q₀ > 1 (substrate is in the quantum regime). -/
+/-- q₀ > 1 (aether is in the quantum regime). -/
 theorem q₀_gt_one : (1 : ℝ) < q₀ := by unfold q₀; norm_num
 
 /-- q₀ > 0. -/

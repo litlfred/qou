@@ -5,7 +5,7 @@ import Mathlib.Data.Nat.Basic
 # Chirality as continuous phase rotation (conjectural)
 
 Class-axiomatised stub for `conj:complex-chirality-rotation`: in
-the pre-observable sector (complex substrate `q = |q| · exp(iθ)`),
+the pre-observable sector (complex aether `q = |q| · exp(iθ)`),
 the particle/antiparticle distinction is governed by the phase
 `θ`. CPT emerges as the `ℤ/2` quotient of a `U(1)` chirality
 rotation upon projection to the observable sector.

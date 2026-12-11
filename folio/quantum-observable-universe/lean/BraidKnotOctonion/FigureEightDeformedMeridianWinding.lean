@@ -4,12 +4,12 @@ import Mathlib.Tactic
 /-!
 # Figure-eight (`4₁`) deformed volume-conjecture — algebraic meridian winding lower bound
 
-Formalises the substrate-matched Murakami meridian winding lower bound over any
+Formalises the aether-matched Murakami meridian winding lower bound over any
 strictly ordered commutative ring `R`, parameterised by an abstract positive
 period `P > 0` (the imaginary-axis period of the formal exponential `u ↦ exp u`,
 matching `QOU.QBeta.ChannelMeridianIdentification.winding_eq_zero_of_lt_period`).
 
-Matching `q_eval = exp((u + i·P)/N)` to a real substrate boost `t` forces the
+Matching `q_eval = exp((u + i·P)/N)` to a real aether boost `t` forces the
 logarithmic meridian holonomy pair
 
     u = (a, -P · k),   a = N · t,   k ∈ ℕ.
@@ -52,7 +52,7 @@ def normSq {R : Type*} [CommRing R] (u : MeridianHolonomy R) : R :=
     normSq (0 : MeridianHolonomy R) = 0 := by
   simp [normSq]
 
-/-- The substrate-matched Murakami meridian datum `u = (a, -P · k)` with
+/-- The aether-matched Murakami meridian datum `u = (a, -P · k)` with
 logarithmic period `P : R`, real boost offset `a : R`, and winding integer `k : ℕ`. -/
 def meridian {R : Type*} [CommRing R] (P a : R) (k : ℕ) : MeridianHolonomy R :=
   ⟨a, -(P * (k : R))⟩

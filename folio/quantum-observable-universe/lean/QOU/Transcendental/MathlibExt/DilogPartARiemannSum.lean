@@ -19,7 +19,7 @@ class field into an explicit Riemann sum:
 The remaining Riemann-sum convergence (the uniform-partition limit in the
 `s = k·(−log q)` variable, with the `(1-q)/(−log q) → 1` correction) is the
 genuine analytic core of Part A — scoped here, not yet discharged.  Part B
-(substrate continuation `q → 1⁺`, `x → 1⁻` uniformity) is untouched.
+(aether continuation `q → 1⁺`, `x → 1⁻` uniformity) is untouched.
 
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit
 -- Ref: [faddeev1994] https://doi.org/10.1142/S0217732394002793

@@ -43,7 +43,7 @@ checkout's Mathlib does not contain in any form (deferred).
 
 namespace QOU.Mathlib.ArchimedeanRealization
 
-/-- The QOU substrate parameter `q₀`.  Bound here to the canonical
+/-- The QOU aether parameter `q₀`.  Bound here to the canonical
     50-digit decimal expansion from
     `computations/full-twist-delta-n2-verification.witness.json::q_0`
     (proton-anchor re-pin, 2026-05-28; see
@@ -60,18 +60,18 @@ namespace QOU.Mathlib.ArchimedeanRealization
 noncomputable def q_zero : ℝ :=
   1.10997858275138080759166909561076887987449912187357763605672
 
-/-- `q_zero > 1`: the substrate is in the analytic-continuation
+/-- `q_zero > 1`: the aether is in the analytic-continuation
     regime where every `[k]_q` is positive and non-vanishing. -/
 theorem q_zero_gt_one : q_zero > 1 := by
   unfold q_zero
   norm_num
 
-/-- `q_zero > 0`: positivity of the substrate parameter. -/
+/-- `q_zero > 0`: positivity of the aether parameter. -/
 theorem q_zero_pos : q_zero > 0 := by
   unfold q_zero
   norm_num
 
-/-- `q_zero ≠ 0`: substrate parameter is non-zero. -/
+/-- `q_zero ≠ 0`: aether parameter is non-zero. -/
 theorem q_zero_ne_zero : q_zero ≠ 0 := ne_of_gt q_zero_pos
 
 /-- **Scalar Archimedean evaluation**: a real polynomial
@@ -108,7 +108,7 @@ noncomputable def ratPolyEvalAtQZero
     (num den : Polynomial ℝ) (hden : den.eval q_zero ≠ 0) : ℝ :=
   evalAtQZero num / evalAtQZero den
 
-/-- Substrate-q corollary: rational evaluation simplifies to
+/-- Aether-q corollary: rational evaluation simplifies to
     `num.eval q₀ / den.eval q₀` directly. -/
 theorem ratPolyEvalAtQZero_def
     (num den : Polynomial ℝ) (hden : den.eval q_zero ≠ 0) :
@@ -151,7 +151,7 @@ would owe: the two categories, the action on morphisms, and the square
 `Real_q₀ ∘ (Hecke action) = (real action) ∘ Real_q₀`.  None of the
 three is here, and `UpstreamSubstrateBridge` no longer says otherwise. -/
 
-/-- **The Archimedean evaluation point.**  `q0` is the substrate value
+/-- **The Archimedean evaluation point.**  `q0` is the aether value
     at which `evalAtQZero` evaluates; the class asserts of a *given*
     `q0` that it is the QOU canonical one.
 
@@ -159,7 +159,7 @@ three is here, and `UpstreamSubstrateBridge` no longer says otherwise. -/
     regime) was a second field and is derivable from the pin, so it is
     a theorem below rather than an assumption a model gets to restate. -/
 class ArchimedeanEvaluationPoint (q0 : ℝ) : Prop where
-  /-- The evaluation point is the QOU canonical substrate value. -/
+  /-- The evaluation point is the QOU canonical aether value. -/
   is_substrate : q0 = q_zero
 
 /-- **Analytic-continuation regime — PROVED (derived).**  Any

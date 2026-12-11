@@ -14,7 +14,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Symmetry-Reduced LP/SDP Dual Certificates, Extremal-Functional Uniqueness, Finite-`A` Chamber Kinks, and Graver Test-Set Optimality
 
-Reusable substrate-side (§7c generic ordered-algebra) formalization backing QOU's
+Reusable aether-side (§7c generic ordered-algebra) formalization backing QOU's
 arbitrary-precision LP/SDP witness pipeline (`clarabel-mpfr` → `.witness.json` →
 exact rational Lean 4 verification), extremal-functional discrete selection,
 isotypic Young-diagram block collapse, finite-`A` magic-shell shadow-price kinks,

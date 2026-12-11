@@ -9,13 +9,13 @@ import Mathlib.Algebra.Ring.Defs
 **Theorem** ([`conj:observability-q-independent`](../../../quantum-observable-universe/fluid-dynamics/observability-q-independent.md)).
 
 *Observability `Hom(𝟏, Ad(A)) = 0` is a property of the underlying
-monoidal category, independent of the substrate section `q`: for any two
+monoidal category, independent of the aether section `q`: for any two
 sections `q₁ q₂` the Hom-rank agrees, and the observability axiom holds
 at every section.*
 
 ## Formalisation notes
 
-- **Base ring (§7c) — pre-archimedean, no `ℝ`.**  The substrate section
+- **Base ring (§7c) — pre-archimedean, no `ℝ`.**  The aether section
   is a **generic** `{R : Type*}` with *no* typeclass at all: the theorem
   never adds, multiplies, orders or evaluates a section, it only observes
   that the section is *not consumed*.  The Hom-rank is a single `ℕ`
@@ -45,22 +45,22 @@ namespace QOU.FluidDynamics
 /-- **Observability data** for a QOU: the vanishing of `Hom(𝟏, Ad(A))`.
 
     The Hom space is computed in the underlying monoidal category `C`;
-    the substrate parameter enters only through the differential `d_q`,
+    the aether parameter enters only through the differential `d_q`,
     never through the objects, morphisms, or Hom spaces.  This is
     captured *structurally*: the rank is a single `ℕ` with **no**
-    substrate-section argument — q-independence is then provable by
+    aether-section argument — q-independence is then provable by
     `rfl` rather than assumed (md: "the morphism space in the underlying
     monoidal category is the same for all q").
 
     LaTeX: `\label{conj:observability-q-independent}` -/
 structure ObservabilityData (C : Type*) where
-  /-- The rank of `Hom(𝟏, Ad(A))`, computed in `C` (no substrate-section
+  /-- The rank of `Hom(𝟏, Ad(A))`, computed in `C` (no aether-section
       argument — `q` cannot enter). -/
   hom_rank : ℕ
   /-- Observability: rank = 0. -/
   observable : hom_rank = 0
 
-/-- The Hom-rank "as seen at substrate section `q`".  By construction the
+/-- The Hom-rank "as seen at aether section `q`".  By construction the
     section is **not consumed**: `Hom(𝟏, Ad(A))` involves no differential,
     so the assignment is the constant function of `q`.  Generic section
     type `R` per §7c — no `ℝ`, no ordering, no ring structure. -/
@@ -68,7 +68,7 @@ def ObservabilityData.homRankAt {C R : Type*}
     (obs : ObservabilityData C) (_q : R) : ℕ :=
   obs.hom_rank
 
-/-- Observability is a base property, independent of the substrate
+/-- Observability is a base property, independent of the aether
     section ([`conj:observability-q-independent`]): for any two sections
     `q₁ q₂` the Hom-rank agrees — *derived* by `rfl`, formalising the
     md's proof that `q` does not appear in the construction — and the

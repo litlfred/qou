@@ -12,11 +12,11 @@ namespace QOU.Experimental
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- Substrate data for the `local_substrate_q` claim over an ordered commutative ring `R`:
-the substrate parameter `q`, its locally measured value `q_measured`, and the
+/-- Aether data for the `local_substrate_q` claim over an ordered commutative ring `R`:
+the aether parameter `q`, its locally measured value `q_measured`, and the
 measurement uncertainty `Δq > 0`. -/
 class LocalSubstrateQContext (R : Type*) [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] where
-  /-- The substrate parameter `q : R`. -/
+  /-- The aether parameter `q : R`. -/
   q : R
   /-- Measured value of `q` at the local observable universe. -/
   q_measured : R
@@ -27,7 +27,7 @@ class LocalSubstrateQContext (R : Type*) [CommRing R] [LinearOrder R] [IsStrictO
 
 /-- **Content statement** (from manuscript), named as a `Prop`:
 `|q − q_measured| ≤ Δq`. -/
--- Ref: [leitner2026] quantum-observable-universe/observations/local-substrate-q.ts
+-- Ref: [leitner2026] quantum-observable-universe/observations/local-aether-q.ts
 def LocalAetherQ (ctx : LocalSubstrateQContext R) : Prop :=
     |ctx.q - ctx.q_measured| ≤ ctx.Δq
 

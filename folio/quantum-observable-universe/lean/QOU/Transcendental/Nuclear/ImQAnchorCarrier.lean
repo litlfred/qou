@@ -6,7 +6,7 @@ import QOU.Core.ImQAnchorCarrier
 — a single global `Im(q₀)` cannot carry the swing; per-anchor `Im(q)` fits anything
 
 **The owner's reframe (capstone #4297).** `q₀` is not a universal real constant but
-our *local, measured* substrate value — a field that VARIES and generically carries
+our *local, measured* aether value — a field that VARIES and generically carries
 `Im(q) ≠ 0`. #4293 (`ArgUPhaseBranchSelection`, sorry-free) proved the bar-odd phase
 channel `S(r,φ) = (√3/2) r² sin(2φ)`, `φ = arg(u)`, `u = 2 log q₀`, is a
 **maximal-leverage** DOF (`∂S/∂φ|₀ = √3 r² ≠ 0`, `nzImVolume_phase_hasDerivAt`) that

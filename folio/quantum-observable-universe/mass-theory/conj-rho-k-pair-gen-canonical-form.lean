@@ -92,7 +92,7 @@ def kashaevT3 (Li2q : ℝ → ℝ) (z x y : ℝ) : ℝ :=
     same braid, so the field is neither trivially provable (the recovered
     value cannot copy the target) nor trivially refutable (one braid has one
     measured mass). An instance genuinely requires exhibiting a single
-    substrate `q` and scale `z` for which the concrete quantum-dilogarithm
+    aether `q` and scale `z` for which the concrete quantum-dilogarithm
     functional meets the sub-percent bound UNIFORMLY across all atomic braids
     — the open Kashaev-limit derivation. **No instance is provided** (the
     honest open state). -/

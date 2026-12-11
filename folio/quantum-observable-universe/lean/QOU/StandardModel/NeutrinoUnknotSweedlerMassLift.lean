@@ -37,7 +37,7 @@ generic base-ring discipline over `[CommRing R]`, `[Field K]`, and `[Field F] [L
    - Weighted by `k` Sweedler weak-passage channels `(q² - 1)^k` (`sweedlerMassLift`) or the
      two-vertex `T(3,5)` weak Markov trace `weakVertexTrace q ^ 2` (`t35TwoLoopSweedlerLift`),
      both lifts vanish at `q = 1` for `k ≥ 1`, are **strictly positive** for all `q > 1` and
-     `me > 0`, and decrease strictly with `k` across the substrate regime `1 < q` and `q² < 2`
+     `me > 0`, and decrease strictly with `k` across the aether regime `1 < q` and `q² < 2`
      (`sweedlerMassLift_pos`, `t35TwoLoopSweedlerLift_pos`, `sweedlerMassLift_strictAnti`).
 
 2. **Section 2 — Dirac (`ℤ`-Framing) vs Majorana (`ℤ₂`-Quotient), Sweedler Order-4 Antipode,

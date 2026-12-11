@@ -28,7 +28,7 @@ Three of the reasons are algebra this file now carries.
 `isSplit_of_isSemisimpleRing` — over a semisimple algebra **every** short exact
 sequence of modules splits, so `Ext¹` vanishes on every pair and there is
 nothing left to classify. `prop:knot-eigenbasis-complete`(1) puts `H_n(q₀)`
-exactly there: Jimbo's theorem at a `q₀` that the substrate axiom
+exactly there: Jimbo's theorem at a `q₀` that the aether axiom
 (`def:aether-parameter`) forbids from being a root of unity.
 
 `isCompl_ker_quadratic` — the same splitting from the Hecke quadratic alone,
@@ -244,7 +244,7 @@ theorem isSplit_of_isSemisimpleModule (h : IsSemisimpleModule R B) : IsSplit S :
 
     This is what `Ext¹_{H_n(q)}(V_asym, V_sym) ≅ ℤ` runs into.
     `prop:knot-eigenbasis-complete`(1) makes `H_n(q₀) ≅ ℂ[S_n]` semisimple at
-    the substrate (Jimbo, `q₀` not a root of unity), and then **no** pair of
+    the aether (Jimbo, `q₀` not a root of unity), and then **no** pair of
     `H_n(q₀)`-modules admits a non-split extension — not the sym/asym pair and
     not any other. There is no group to be `ℤ`. -/
 theorem isSplit_of_isSemisimpleRing [IsSemisimpleRing R] : IsSplit S :=
@@ -429,7 +429,7 @@ theorem twoQ_eq_zero_iff {R : Type u} [CommRing R] {q u : R} (hu : q * u = 1) :
 /-- **The gap never vanishes over an ordered field.** `q² + 1 ≥ 1 > 0`.
 
     So the collision locus of the corpus's normalisation is not reached by any
-    real substrate value — root of unity or not. Relocating a non-split
+    real aether value — root of unity or not. Relocating a non-split
     extension to a degenerate `q` is therefore unavailable on the archimedean
     side of the §7c wall, where `phase-transition-boundary` lives. -/
 theorem twoQ_ne_zero_of_ordered {R : Type u} [Field R] [LinearOrder R]
@@ -439,7 +439,7 @@ theorem twoQ_ne_zero_of_ordered {R : Type u} [Field R] [LinearOrder R]
   rw [mul_add, mul_inv_cancel₀ hq] at h1
   nlinarith [mul_self_nonneg q]
 
-/-- **The sym/asym sequence splits at every real substrate value.**
+/-- **The sym/asym sequence splits at every real aether value.**
 
     Not only at `q₀ ≈ 1.1099`, and not only away from roots of unity: at
     *every* nonzero `q` in an ordered field. This is the archimedean form of

@@ -39,7 +39,7 @@ class TwoFiltrationBridgeContext where
     periods; neither is formalised. (The bar involution fixes every
     `e_λ`, so it cannot be the separating involution.) Queued for
     demotion to a conjecture carrier (2026-11-16). -/
--- Ref: [leitner2026] quantum-observable-universe/algebraic-substrate/two-filtration-bridge-general.md
+-- Ref: [leitner2026] quantum-observable-universe/algebraic-aether/two-filtration-bridge-general.md
 theorem bridge_map_general [ctx : TwoFiltrationBridgeContext] :
     (∀ lam : ctx.PartitionIdx, ctx.conj lam = lam → ctx.depth lam = 2) ∧
     (∀ lam : ctx.PartitionIdx, ctx.conj lam ≠ lam → ctx.depth lam = 3) := by

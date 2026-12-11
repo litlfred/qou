@@ -34,7 +34,7 @@
   where letters sit once there are at least two of them.
 
   It also does NOT say the O'Hara kernel is non-negative — that is a property
-  of `tr_M` on letter pairs at the substrate anchor, measured (0 of 144
+  of `tr_M` on letter pairs at the aether anchor, measured (0 of 144
   feasible operators had `E < 0`) and not proved here. The theorems are stated
   WITH non-negativity as a hypothesis for exactly that reason.
 

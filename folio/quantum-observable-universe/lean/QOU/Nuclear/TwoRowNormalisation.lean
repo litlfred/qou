@@ -309,7 +309,7 @@ those. It is now proved, for every `n`, from `yw_branching` and Pascal.
 
 The hypotheses are the standing non-degeneracy of the q-integers: `q ≠ 0`,
 `q ≠ q⁻¹` (else `[m]_q` is `0/0`), and `q ≠ −q⁻¹` (else `[2]_q = 0` and the
-tower divides by zero). At the substrate anchor `q₀ ≈ 1.11` all three hold. -/
+tower divides by zero). At the aether anchor `q₀ ≈ 1.11` all three hold. -/
 theorem levelSum_eq_one (q : R) (hq : q ≠ 0) (hq' : q - q⁻¹ ≠ 0)
     (hs : q + q⁻¹ ≠ 0) (n : ℕ) : levelSum q n = 1 := by
   induction n with

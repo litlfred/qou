@@ -33,7 +33,7 @@ then records the fact all three share.
 ## A scalar cannot decide halting POINTWISE — and what that does not show
 
 Each predicate is a predicate on `P : S` — it varies **within** a fixed universe,
-at a fixed substrate parameter, whereas an obstruction class evaluated at a fixed
+at a fixed aether parameter, whereas an obstruction class evaluated at a fixed
 `q₀` is one scalar for the whole universe (`thm:qou-obstruction-reduction`:
 `dim_k Obs = 1`). A state-independent verdict can only be equivalent to a
 predicate that is **constant** on states (`const_of_scalar_faithful`), and

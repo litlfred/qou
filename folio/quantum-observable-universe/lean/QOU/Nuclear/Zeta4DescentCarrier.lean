@@ -12,14 +12,14 @@ carrier** (`HopfCubicOddCarrier.lean`, KC20).
 
 The dichotomy `uside_parity_descent_iff_zeta4` shows the u-side cyclotomic
 re-basing transports the fibre bar-parity to the `c_k` rungs iff `q² = −1`, and
-`uside_parity_never_descends_real` shows this fails at every real substrate. This
+`uside_parity_never_descends_real` shows this fails at every real aether. This
 file identifies that descent point with the **fibre root of unity** the odd
 carrier lives on:
 
 * **`descent_iff_order_four`** — over `ℂ`, `q² = −1 ↔ (q⁴ = 1 ∧ q² ≠ 1)`: the
   descent condition is *exactly* "q is a primitive 4th root of unity" (order-4
   root, i.e. `q = ζ₄ = ±i`). So the parity descends precisely at `ζ₄` — the
-  fibre point, off the real substrate axis.
+  fibre point, off the real aether axis.
 
 * **`carrier_var_at_descent`** — at the descent point the bar-even loop-trace
   variable `y = q² + q⁻²` (the argument of the Hopf-cubic carrier `cTotal`)
@@ -32,7 +32,7 @@ carrier lives on:
 
 Net structural picture: the odd (bar-odd, Q_β / S) channel's fibre carrier
 connects to the `c_k` parity only at `q = ζ₄` (this file) and never on the real
-substrate axis (`uside_parity_never_descends_real`) — so at `q₀` the odd channel
+aether axis (`uside_parity_never_descends_real`) — so at `q₀` the odd channel
 is irreducibly *archimedean*. Derives no `c_k` value; wires nothing; changes no
 tier (flip-flop guard §8). All sorry-free, lean-direct verified.
 -/

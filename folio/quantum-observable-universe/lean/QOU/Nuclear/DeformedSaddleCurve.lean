@@ -14,7 +14,7 @@ spot-checked:
 
 * `discriminant_factorization` — the y-discriminant of the curve equals the
   printed (119) product: (x²−x−1)² − 4x = (x²−3x+1)(x²+x+1). Its roots are
-  the branch points; the probe's "substrate meridian is generic" argument
+  the branch points; the probe's "aether meridian is generic" argument
   rests on this factorization.
 * `curve_at_one` — at x = 1 the curve reduces to y² − y + 1 (whose roots are
   the sixth roots of unity e^{±iπ/3} — the u = 0 saddles of eq (38); the
@@ -28,7 +28,7 @@ spot-checked:
   x·(y₁+y₂) = 1 + x − x², the exact-side inputs to the saddle-difference
   object ι̃ = (V(σ₁) − V(σ₂))/(2πi).
 
-The transcendental part (Li₂ values, ι̃(0) = Vol(4₁)/π, the substrate
+The transcendental part (Li₂ values, ι̃(0) = Vol(4₁)/π, the aether
 evaluation) is archimedean and lives in the witness — per the §7c wall this
 file never mentions ℝ.
 -/
@@ -95,7 +95,7 @@ theorem sixth_power_at_saddle_one (y : R) (h : y ^ 2 - y + 1 = 0) :
 `x²·(y₁−y₂)² = (x²−3x+1)(x²+x+1)` — the squared saddle separation IS the
 (119) discriminant product, so the branch locus of the Borel-singularity
 datum `ι̃ ∝ V(σ₁) − V(σ₂)` is exactly the (119) zero set. This is the
-algebraic core of the substrate-meridian-genericity argument. -/
+algebraic core of the aether-meridian-genericity argument. -/
 theorem saddle_separation (x y₁ y₂ : R)
     (hs : x * (y₁ + y₂) = 1 + x - x ^ 2)
     (hp : x * (y₁ * y₂) = 1) :

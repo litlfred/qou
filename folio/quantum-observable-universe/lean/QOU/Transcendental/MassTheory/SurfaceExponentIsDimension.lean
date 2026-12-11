@@ -65,7 +65,7 @@ and by Euler it has `E = 3A − 6` — still affine, so it also gives `A^(−1)`
 puts every nucleon on the boundary, so it is `d = 3` geometrically while having no bulk at all.
 `A_surf ∼ c·A^((d−1)/d)` needs a bulk; a surface-only graph is exactly the case where the reading
 fails. So `p = 1/d` is a statement about **compact** clusters, and nothing here asserts the
-substrate emits one.
+aether emits one.
 
 Distinguish also the recorded negative in bean `qou-7e67`, *"Is the exponent a DIMENSION
 question? NO: no single exponent fits"*. That tests `R ∼ A^x` for the **radius** over `A ≤ 4`,
@@ -96,7 +96,7 @@ failed; that is recorded in the probe rather than dropped.
 * **Assumed:** that a compact `d`-dimensional cluster has `A_surf ∼ c·A^((d−1)/d)`. Standard
   geometry, stated as a hypothesis exactly as in `CoordinationSurfaceDeficit`; not proved. It
   fails for surface-only graphs, see the `E = 3A − 6` objection above.
-* **NOT claimed:** that the substrate emits a `d = 3` graph, nor that the measured exponent *is*
+* **NOT claimed:** that the aether emits a `d = 3` graph, nor that the measured exponent *is*
   a dimension. What is shown is that the exponent is not free (`perNucleonExp_exponent_inj`),
   that the production word's graph is `d = 1`, and that the data exclude it.
 * **Not a fit.** No coefficient is chosen against data here.

@@ -20,7 +20,7 @@ and nothing more, so it is stated over a generic `{R : Type*} [CommRing R]`
 and the carrier `QAngularMomentum R` takes the q-number as *data*. Only the
 specific real-exponent q-number `[n]_q = (qⁿ - q⁻ⁿ)/(q - q⁻¹)` needs `ℝ`,
 because `q ^ n` at a real `n` is `Real.rpow`; that lives below the
-substrate→archimedean wall as `qNumberReal` and is one instantiation of the
+aether→archimedean wall as `qNumberReal` and is one instantiation of the
 generic development, not its ground.
 
 This file previously opened with `abbrev R_q := ℝ` and
@@ -44,7 +44,7 @@ bracket the instance supplies. `PartialOrder R` is required only to state
 structure QAngularMomentum (R : Type*) [CommRing R] [PartialOrder R] where
   /-- The q-number `[·]_q` this instance is built over. -/
   qNumber : R → R → R
-  /-- Substrate parameter `q`. -/
+  /-- Aether parameter `q`. -/
   q : R
   /-- Spin quantum number `j`. -/
   j : R
@@ -81,7 +81,7 @@ def casimir [PartialOrder R] (A : QAngularMomentum R) : R :=
 
 /-! ### Archimedean specialisation
 
-Below the substrate→archimedean wall: `q ^ n` at a real exponent is
+Below the aether→archimedean wall: `q ^ n` at a real exponent is
 `Real.rpow`, so these declarations are `ℝ` and say so. -/
 
 /-- The q-number `[n]_q = (qⁿ - q⁻ⁿ)/(q - q⁻¹)` at **real** exponents.
@@ -104,7 +104,7 @@ theorem qNumberReal_zero (q : ℝ) : qNumberReal q 0 = 0 := by
 
 /-- For spin-½ at `q ≈ 1.1097`: `[1/2]_q · [3/2]_q ≈ 0.818` (classical 0.75).
 
-The literal is a rounded illustration, not the substrate anchor — the live
+The literal is a rounded illustration, not the aether anchor — the live
 pin is `q_at()` in `qou_substrate.constants`, currently
 `1.1099785827513808`. -/
 -- Ref: [leitner2026] §6/q-angular-momentum

@@ -26,7 +26,7 @@ class WenzlQmnSynergyContext extends QOU.Shared.MarkovTraceContext where
       Kept at `ℝ` deliberately (§7c): the speedup fields are *measured*
       wall-clock ratios and their sub-claims are order comparisons
       (`10000 ≤ …`), which is archimedean content sitting after the
-      substrate→archimedean wall.  Only the trace fields below move to the
+      aether→archimedean wall.  Only the trace fields below move to the
       inherited generic ring. -/
   wenzl_speedup : ℝ
   /-- Speedup factor of q-MN vs Hoefsmit characters. -/

@@ -115,7 +115,7 @@ theorem partitionInverseDimSum_five (q : ℝ) :
 /-- **The unified knot mass, as data plus the identities the `.md` states.**
 
     A `UnifiedKnotMass` packages, for one vortex with braid `T_w ∈ H_n(q)`:
-    the substrate `q`, the strand count `n`, the unit scale `mE` (`m_e`,
+    the aether `q`, the strand count `n`, the unit scale `mE` (`m_e`,
     CAL-1 — a parameter, never a literal), the Markov-trace value
     `markovTrace = tr_M(T_w)`, the Frobenius co-Casimir trace
     `coCasimirTrace = tr_M(C_{dim_q})`, the brane-tower data (`vhat i =
@@ -137,7 +137,7 @@ theorem partitionInverseDimSum_five (q : ℝ) :
     Ref: [leitner2026] §Nuclear Binding and Beta Stability,
     conj:mass-endomorphism-tower, thm:frobenius-codim-universal. -/
 structure UnifiedKnotMass where
-  /-- Substrate parameter. -/
+  /-- Aether parameter. -/
   q : ℝ
   /-- Strand count of the braid `T_w ∈ H_n(q)`. -/
   n : ℕ

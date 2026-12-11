@@ -64,7 +64,7 @@ satisfy this identity — provable directly from
 At the abstract level we record the rule as a class field. -/
 
 /-- **Yang-Baxter (braid) cubic relation** axiomatised for `B_n` at
-    substrate `q` via the explicit-residual pattern. The class
+    aether `q` via the explicit-residual pattern. The class
     carries the **scalar residual** between the two sides of the
     cubic identity (`σ_i σ_{i+1} σ_i − σ_{i+1} σ_i σ_{i+1}`) and
     asserts it vanishes. -/
@@ -185,7 +185,7 @@ theorem ckFromReduction_eq_c3 (q : ℝ) :
 theorem ckFromReduction_eq_c4 (q : ℝ) :
     ckFromReduction q 4 = (hoefsmitB_local q)^2 + 1/2 := rfl
 
-/-! ## Per-rule instances at the V_(2,1)-of-H_3(q) substrate
+/-! ## Per-rule instances at the V_(2,1)-of-H_3(q) aether
 
 Rules 1 and 3 are **already discharged at the matrix level** by the
 sibling file `hoefsmit-V21-cos-symmetrization.lean`:

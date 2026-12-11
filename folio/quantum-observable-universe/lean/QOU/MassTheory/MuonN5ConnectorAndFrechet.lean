@@ -430,7 +430,7 @@ theorem proton_pin_frechet_jacobian_cleared
     _ = (2 * k12 * cP) * (mMu * dk12) := by ring
 
 /-- **Canonical Borromean Proton Carrier Algebraic Reduction & `q = 1` Topological Anchor `C_p(1) = 12`:**
-In the proton substrate identity `m_p / m_e = M_μ(q) · C_p(q) - 12`, the Borromean carrier
+In the proton aether identity `m_p / m_e = M_μ(q) · C_p(q) - 12`, the Borromean carrier
 `C_p(q) = 2 · ((4 + h² - 3 h⁴ - h⁶) / (h² + 4)) · ([2]_q [3]_q / q³)` clears `(h² + 4) = [2]_q²`
 identically over `[CommRing R]` (`q : Rˣ`, `h = q - q⁻¹`) to
 `q²(q² + 1) · C_p = 2 · (4 + h² - 3 h⁴ - h⁶) · (h² + 3)`,

@@ -16,7 +16,7 @@ Algebraic formulation of the Terms 2 and 6 conjecture carrier outside
   on `(levelTrace : ℕ → R)`.
 * For each cyclotomic level `ℓ ≥ 2`, `ζ ℓ ∈ K` is a primitive `ℓ`-th root of unity,
   `residue ℓ ∈ K` satisfies `IsResidueAt ℓ (integrand ℓ) (ζ ℓ) (residue ℓ)`, and
-  the substrate denominators `ι q₀ - ζ ℓ` are proved non-vanishing algebraically
+  the aether denominators `ι q₀ - ζ ℓ` are proved non-vanishing algebraically
   whenever `1 < q₀` in an ordered base ring `R` embedded into `K`
   (`cyclotomicRoot_ne_substrate_of_order`).
 * Term 6 is determined by a single-valued series-summation predicate `IsSeriesSum`
@@ -49,7 +49,7 @@ theorem cyclotomicRoot_ne_substrate_of_order
   exact (ne_of_gt hgt) hqpow
 
 /-- **Conjecture (Terms 2 and 6, algebraic carrier).**
-Parameterised by the substrate element `q₀ : R`, embedding `ι : R →+* K`,
+Parameterised by the aether element `q₀ : R`, embedding `ι : R →+* K`,
 primitive-root family `ζ : ℕ → K`, single-valued level-limit predicate `IsLevelLimit`,
 cyclotomic residue relation `IsCyclotomicResidue`, and series-sum predicate `IsSeriesSum`.
 No instance is provided (open conjecture). -/

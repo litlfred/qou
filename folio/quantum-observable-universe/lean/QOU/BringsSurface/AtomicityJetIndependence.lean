@@ -6,7 +6,7 @@ The atomicity audit
 (`docs/audits/2026-07-25-planck-step-atomicity-formalization.md` §3/§6)
 named two candidate routes for upgrading `PlanckStepAtomicity` from
 PREMISE (§3b-tax primary conjecture, no instance) to THEOREM. Route 1:
-derive rank-one-ness of the substrate computation monoid from the
+derive rank-one-ness of the aether computation monoid from the
 jet-tower ordering structure (`prop:ordering-jet-compatibility`). This
 file closes route 1 **honestly negative**, with a Lean-proved
 independence witness.

@@ -27,7 +27,7 @@ class DeuteriumDerivedBindingContext where
   Braid : Type
   /-- Hecke algebra type `H_n(q)` indexed by strand count. -/
   HeckeAlgebra : ℕ → Type
-  /-- The substrate parameter `q : ℝ`. -/
+  /-- The aether parameter `q : ℝ`. -/
   q : ℝ
   /-- Electron mass `m_e : ℝ`. -/
   m_e : ℝ
@@ -140,7 +140,7 @@ class BindingEndomorphismAnalogy where
       Hopf for ²H, 8₁₁-class for ³H, L6a4 for ³He). For the deuteron
       this equals Vol(𝓑_3); for A≥3 it differs. -/
   Vol_Kbind : ℝ
-  /-- Substrate ℏ_q² appearing in the mass formula denominator. -/
+  /-- Aether ℏ_q² appearing in the mass formula denominator. -/
   hbar_q_sq : ℝ
   /-- Mass linking weight lw(K, q_0). -/
   lw : ℝ

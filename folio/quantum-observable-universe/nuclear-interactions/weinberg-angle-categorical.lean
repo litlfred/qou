@@ -37,7 +37,7 @@ import Mathlib.Tactic.FieldSimp
 namespace QOU.BraidsAndKnots
 
 /-- **The Hecke-eigenvalue data of the electroweak triplet at `n = 6`**
-    (`weinberg-angle-categorical.md`, statement).  A substrate algebra
+    (`weinberg-angle-categorical.md`, statement).  An aether algebra
     `A` over the coefficient ring `R` (intended: `H₆(q) ⊆ End_R(V^{⊗6})`),
     an `R`-linear trace functional `trM` (intended: the Markov trace),
     the two Hoefsmit idempotents `eW`, `eB` on the symmetric channels of
@@ -106,10 +106,10 @@ end CategoricalScalars
         cot θ_W · tr_M(e_B⁺ · σ₅⁸) = tr_M(e_W⁺ · σ₁⁴),
 
     i.e. `cot θ_W = trW / trB` (`cot_identification`), where the data `d`
-    is the genuine Hecke data — `trM` cyclic (the substrate-side input
+    is the genuine Hecke data — `trM` cyclic (the aether-side input
     that `conj:categorical-linking-operation` needs), `eW`, `eB`
     idempotent (Hoefsmit cell content), and `σ₁`, `σ₅` satisfying the
-    Hecke relation at the substrate parameter `q`.
+    Hecke relation at the aether parameter `q`.
 
     **What is and is not encoded.**  The pure-pattern evaluation of the
     ratio, `cot θ_W = q⁻⁴`, and its comparison against CODATA are the

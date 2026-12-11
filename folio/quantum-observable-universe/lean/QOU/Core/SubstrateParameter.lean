@@ -6,9 +6,9 @@ import Mathlib.Tactic.Ring
 import MathlibExt.GroundRingCore
 
 /-!
-# §3  Substrate Parameter, Gauge Group, Planck Constant
+# §3  Aether Parameter, Gauge Group, Planck Constant
 
-The substrate parameter, the quantum gauge group family `{SU_{q(p)}(2)}`, and
+The aether parameter, the quantum gauge group family `{SU_{q(p)}(2)}`, and
 the quantum Planck constant `ℏ_q = 1 − q⁻¹`.
 
 ## Two layers, either side of the §7c wall (bean `qou-6ome`)
@@ -17,12 +17,12 @@ the quantum Planck constant `ℏ_q = 1 − q⁻¹`.
 carrying `field_pos`, `field_ge_one` and `not_root_of_unity` — and that
 disagreed with both the block and the co-located siblings:
 
-* `def:aether-parameter` defines the substrate parameter as
+* `def:aether-parameter` defines the aether parameter as
   **`q ∈ End(𝟙)`** — categorical, no ordering, no `q ≥ 1`, no `ℝ`.
 * the siblings (`quantum-observable-universes/substrate-parameter.lean`,
   `quantum-gauge-group.lean`) had already migrated to the two-layer shape,
   recording that "the archimedean properties … live on
-  `ArchimedeanAetherField` … **after the substrate→archimedean wall
+  `ArchimedeanAetherField` … **after the aether→archimedean wall
   (AGENTS.md §7c)**".
 
 So the migration had reached the block and the siblings and never reached the
@@ -48,9 +48,9 @@ the wall gate means "not mixed", not "on the right side of the wall".
 
 namespace QOU
 
-/-! ## §3  Substrate Parameter, Gauge Group, Planck Constant -/
+/-! ## §3  Aether Parameter, Gauge Group, Planck Constant -/
 
-/-- **Substrate parameter** (categorical), the block's own definition: the
+/-- **Aether parameter** (categorical), the block's own definition: the
     fibre coordinate `q ∈ End(𝟙)`, recorded pointwise as a field over the
     formal ground ring `R_q = ℤ[q, q⁻¹]`.
 
@@ -60,14 +60,14 @@ namespace QOU
 
     LaTeX: `\label{def:aether-parameter}` -/
 structure AetherParameter (M : Type*) where
-  /-- The categorical substrate field `q : M → R_q`. Records the local value
+  /-- The categorical aether field `q : M → R_q`. Records the local value
       of the `End(𝟙) ≅ R_q`-element at each point `p`. -/
   field : M → GroundRing.R_q
 
 @[deprecated AetherParameter (since := "2026-11-27")]
 abbrev SubstrateParameter := @AetherParameter
 
-/-- **Archimedean substrate field**: the substrate parameter as a genuine real
+/-- **Archimedean aether field**: the aether parameter as a genuine real
     field `q : M → ℝ`.
 
     This is the structure that used to be called `AetherParameter`; the
@@ -89,19 +89,19 @@ abbrev SubstrateParameter := @AetherParameter
     hom. This bare structure is kept for call sites that need only the
     archimedean data. -/
 structure ArchimedeanAetherField (M : Type*) where
-  /-- The substrate field `q : M → ℝ` with `q(p) ≥ 1`. -/
+  /-- The aether field `q : M → ℝ` with `q(p) ≥ 1`. -/
   field : M → ℝ
   /-- **Classicality bound**: `q(p) ≥ 1` at every point.
 
       `q(p) = 1` is the classical limit (`ℏ_q = 0`); `q(p) > 1` is the quantum
-      regime, where the physical substrate sits. -/
+      regime, where the physical aether sits. -/
   field_ge_one : ∀ (p : M), 1 ≤ field p
   /-- `q₀(p)` is never a root of unity.
 
       Independent of `field_ge_one` and so genuinely a field: `q = 1` satisfies
       `1 ≤ q` and *is* a root of unity, so the bound alone does not exclude it.
       Note this is a library-side assumption — `substrate-parameter.md` states
-      the substrate parameter as `q ∈ End(𝟙)` and says nothing about roots of
+      the aether parameter as `q ∈ End(𝟙)` and says nothing about roots of
       unity. Recorded rather than quietly relied on (bean `qou-6ome`). -/
   not_root_of_unity : ∀ (p : M) (k : ℕ), k ≥ 1 → field p ^ k ≠ 1
 

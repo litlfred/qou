@@ -1,5 +1,5 @@
 /-
-  Applicability of the Wenzl-bridge y_λ formula in the QOU substrate.
+  Applicability of the Wenzl-bridge y_λ formula in the QOU aether.
 
   Schur–Weyl + Tannaka–Krein + 1-dim Markov-trace family selects a
   unique Markov trace on H_n(R, q), and the Wenzl-bridge formula is
@@ -123,7 +123,7 @@ theorem wenzl_bridge_applicability_qou
   -- Ref: [wenzl1988] Wenzl, "Hecke algebras of type A_n …"
   -- Ref: [leitner2026] prop:y-lambda-closed-form-wenzl-bridge
 
-/-- **Corollary.** Under the QOU substrate axioms, the Jones–Markov
+/-- **Corollary.** Under the QOU aether axioms, the Jones–Markov
     `y_λ` weights are uniquely determined and equal the Wenzl-bridge
     formula — no fitting parameter beyond `q` and the
     `tr_M(1) = 1` normalisation. -/

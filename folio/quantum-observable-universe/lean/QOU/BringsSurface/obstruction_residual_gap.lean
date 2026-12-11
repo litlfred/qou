@@ -7,7 +7,7 @@ import QOU.BringsSurface.qou_obstruction_reduction
 `collatz_contact_boundary` is §3b-conditional, and its docstring names the
 residual as *"the `κ₀ = χ(A)` trace-gap input inherited from
 `QouObstructionReductionContext`"*, with *"a full derivation of the remaining
-substrate primitives remains pending"*. That is accurate but imprecise: it says a
+aether primitives remains pending"*. That is accurate but imprecise: it says a
 gap remains without saying how large it is or what would close it.
 
 This file measures it. Two results, both sorry-free:

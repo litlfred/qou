@@ -50,7 +50,7 @@ theorem twoAlphaD_bar_even_sum (q : ℝ) (hq : q ≠ 0) :
   field_simp
   ring
 
-/-- **α_D is NOT bar-odd** at any admissible substrate point (`q ∉ {0, ±1}`): its
+/-- **α_D is NOT bar-odd** at any admissible aether point (`q ∉ {0, ±1}`): its
     bar-even part `(q²−1)²/q²` is strictly positive, so it cannot vanish the way a
     pure bar-odd phase would. This is the obstruction: no D analog of the C
     even-channel pin exists via the bar involution. -/

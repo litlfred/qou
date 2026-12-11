@@ -170,7 +170,7 @@ theorem gramQuotientD_det (q : ℝ) :
   (eq_div_iff (by positivity)).mpr (gramQuotientD_det_mul_denom q)
 
 /-- **THEOREM.** The quotient determinant is strictly negative for **every**
-    real `q` — no `q > 0`, no `q > 1`, no substrate hypothesis. Each factor of
+    real `q` — no `q > 0`, no `q > 1`, no aether hypothesis. Each factor of
     the closed form is real-rootless: `q⁴+1 > 0`, `q²−q+1 = (q−½)²+¾ > 0`,
     `q²+q+1 = (q+½)²+¾ > 0`, `(q²+1)¹⁰ > 0`. So the nondegenerate quotient
     form is **indefinite**: any D-frame successor to the C-frame

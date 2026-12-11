@@ -4,7 +4,7 @@ import Mathlib.Tactic
 /-!
 # QOU.Substrate.ProtonMassSubstrateIdentity
 
-Lean formalisation of the proton-mass substrate identity.
+Lean formalisation of the proton-mass aether identity.
 This module encodes the identity:
 `m_p = 2 * m_μ * F_Bor(q_0) - 12 * m_e`
 

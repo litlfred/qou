@@ -20,7 +20,7 @@ packaging everything into a single downstream-consumable
 handle.
 
 **Use case**: Downstream files needing the upstream
-substrate-axiom layer discharged need only
+aether-axiom layer discharged need only
 
   `import QOU.Mathlib.Summary`
   `open QOU.Mathlib.Summary`
@@ -34,16 +34,16 @@ aggregate result.
 |---|---|
 | `SpectralSequence.lean` | `E_r` page library + `CollapsesAt` + `GBFiltrationCollapsesAtE2` class + convergence + `GBSpectralConvergesToWedderburn` |
 | `HeckeAlgebra.lean` | Generic `IwahoriHeckeAlgebra n q` + `MarkovTrace` + `WedderburnDecomposition` + concrete H_2/H_3 carriers + multiplication + Markov trace + Wedderburn projectors + concrete `MarkovTraceRecursionWithMul` H_1→H_2, H_2→H_3 instances + canonical_lift hook + HnCarrier ↔ H{2,3}Carrier conversions |
-| `WenzlBridgeConcrete.lean` | Cohorts n=2..8 with Σd² = n! proved + dim_q closed forms + 7 hook-formula derivations + 4 substrate-q corollaries + recursive `cohortDimqValues` + `BurnsideIdentity` over `Nat.Partition` + 7 `CohortRSKWitness` instances + n=9/10 hook tables + n=9 expected SYT counts |
+| `WenzlBridgeConcrete.lean` | Cohorts n=2..8 with Σd² = n! proved + dim_q closed forms + 7 hook-formula derivations + 4 aether-q corollaries + recursive `cohortDimqValues` + `BurnsideIdentity` over `Nat.Partition` + 7 `CohortRSKWitness` instances + n=9/10 hook tables + n=9 expected SYT counts |
 | `RSKBridge.lean` | `RSKBijection` class + `BurnsideFromRSK` derivation + `CohortRSKWitness` |
 | `ArchimedeanRealization.lean` | `q_zero ≈ 1.10998` + positivity + `evalAtQZero` ring-hom + `ratPolyEvalAtQZero` + `ArchimedeanEvaluationPoint` class (the pinned evaluation point — **not** a functor; renamed 2026-08-24, bean `qou-7nbx`) |
 | `NonAbelianStokes.lean` | `NonAbelianStokes` §3b-cond class over the concrete forms of `LieValuedForms` (`LieValuedOneForm/TwoForm` = Mathlib `OneForm/TwoForm`; boundary `cellBoundary` and curvature/`covExtDeriv` are definitions; multiplicative integrals + Stokes still assumed) + `piecewiseAffineLineIntegral` + concatenation rule + `braidSurfaceMultTrace` + concrete `YekutieliFiniteSliceMultTrace` + `bracket_antisym` for `ContinuousLieBracket` + `LieValuedStokes` |
 | `PermutationEnumeration.lean` | `Fin n.factorial ≃ Equiv.Perm (Fin n)` + sanity at n=0..6 + `simpleTransposition` + concrete `sigma_i_in_S{3,4}` + `simpleTransposition_sq` + `coxeterLength` + `lengthFn` + 11 concrete length theorems |
-| `UpstreamSubstrateBridge.lean` | 7 substrate-axiom bridges + `complete_upstream_discharge` aggregate |
+| `UpstreamSubstrateBridge.lean` | 7 aether-axiom bridges + `complete_upstream_discharge` aggregate |
 
 ## Master discharge theorem
 
-`MasterUpstream.complete` packages all 7 substrate axioms in
+`MasterUpstream.complete` packages all 7 aether axioms in
 one statement.  Downstream files needing any of them can pick
 them out by destructuring the conjunction.
 -/
@@ -65,7 +65,7 @@ open QOU.Mathlib.UpstreamSubstrateBridge
 
     Re-export `complete_upstream_discharge` under a clean name. -/
 
-/-- **Master upstream discharge theorem** — the full substrate-
+/-- **Master upstream discharge theorem** — the full aether-
     axiom suite bundled in one statement.  Wraps
     `UpstreamSubstrateBridge.complete_upstream_discharge`. -/
 theorem master_upstream_complete (R : Type u) [CommRing R]

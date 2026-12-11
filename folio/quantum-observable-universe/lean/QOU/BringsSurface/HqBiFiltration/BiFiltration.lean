@@ -8,7 +8,7 @@ import Mathlib.Data.Set.Defs
 [`quantum-observable-universe/mass-theory/hq-bi-filtration.ts`](../../../../mass-theory/hq-bi-filtration.ts).
 
 Formalises the manuscript **definition** of the knot-indexed bi-filtration:
-for a depth filtration `G^(0) ⊆ G^(1) ⊆ ⋯` on the substrate convolution
+for a depth filtration `G^(0) ⊆ G^(1) ⊆ ⋯` on the aether convolution
 algebra and a central primitive idempotent `e = e_{λ_K}`, the
 knot-`K`-localised depth-`n` stratum is
 `H_q^{(n,K)} = { α ∈ G^(n) : e·α·e = α }`. Pure algebra over a generic ring

@@ -296,9 +296,9 @@ theorem stokes_const_flat [S : NonAbelianStokes E 𝔤 G L] (A : E [⋀^Fin 1]�
 
 end Forms
 
-/-! ### Substrate theorem (S-Yekutieli-finite-slice)
+/-! ### Aether theorem (S-Yekutieli-finite-slice)
 
-    The substrate claim — at finite slice depth the multiplicative
+    The aether claim — at finite slice depth the multiplicative
     integral on a Young-diagram braid surface IS a finite product
     of generator-actions — is stated as
     `yekutieli_finite_slice_substrate`, below the
@@ -365,7 +365,7 @@ instance YekutieliFiniteSliceMultTrace_canonical (G : Type u) [Group G]
   trace_zero := braidSurfaceMultTrace_zero z
   trace_succ := braidSurfaceMultTrace_succ z
 
-/-- **Substrate theorem** (S-Yekutieli-finite-slice).  At finite slice
+/-- **Aether theorem** (S-Yekutieli-finite-slice).  At finite slice
     depth, the multiplicative integral on a Young-diagram braid surface
     IS a finite product of generator-actions: **any** multiplicative
     trace satisfying the two finite-slice axioms is the `n`-fold product
@@ -379,7 +379,7 @@ instance YekutieliFiniteSliceMultTrace_canonical (G : Type u) [Group G]
     the content here is that the axioms *determine* the trace, not that
     one chosen model satisfies them.
 
-    See the "Substrate theorem" note above for what this replaced. -/
+    See the "Aether theorem" note above for what this replaced. -/
 -- Ref: [yekutieli2015] yekutieli2015 §3 (Stokes on piecewise-affine surfaces);
 --      [leitner2026] def:yekutieli-multiplicative-trace.
 theorem yekutieli_finite_slice_substrate {G : Type u} [Group G] {z : G}
@@ -476,7 +476,7 @@ end LieValued
 
 /-! ### Closed-path holonomy
 
-    A **closed path** in the QOU substrate is a braid word
+    A **closed path** in the QOU aether is a braid word
     whose closure (Markov-trace) yields the multiplicative
     holonomy `tr_M(T_β)`.  The Yekutieli framework asserts
     this equals `z^{ℓ(β)}` for trivial-NF braids. -/

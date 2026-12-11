@@ -44,10 +44,10 @@ import QOU.Core.QStep
 namespace QOU.QBeta
 
 
-/-- `ℏ_q = 1 - q⁻¹`, the substrate deformation parameter (`qou-6bla`). -/
+/-- `ℏ_q = 1 - q⁻¹`, the aether deformation parameter (`qou-6bla`). -/
 noncomputable def hbarQ (q : ℝ) : ℝ := QStep.stepBwd q⁻¹
 /-- At `q > 1` the tower ratio `ℏ_q²` is in `[0, 1)`, so the grading converges.
-At the substrate pin `q₀ ≈ 1.11` this gives `ℏ_q² ≈ 0.0098`. -/
+At the aether pin `q₀ ≈ 1.11` this gives `ℏ_q² ≈ 0.0098`. -/
 theorem hbarQ_sq_lt_one {q : ℝ} (hq : 1 < q) : hbarQ q ^ 2 < 1 := by
   have hq0 : (0:ℝ) < q := lt_trans zero_lt_one hq
   have h1 : 0 < q⁻¹ := inv_pos.mpr hq0

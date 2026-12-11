@@ -22,7 +22,7 @@ an identity or an inequality over an arbitrary field / ordered field.
 
 ## What is proved
 
-**§1 — the scale candidates are identities in the substrate constants.**
+**§1 — the scale candidates are identities in the aether constants.**
 `E₀ = m_e·c_q²·ℏ_q` (`E0_eq_planck`), `1 − ℏ_q² = (2q−1)/q²`
 (`one_sub_hbarQ_sq`), so the tower-summed scale has the closed form
 `E₀^full = m_e·q / ((q−1)(2q−1))` (`E0full_closed`) and the ratio of the two

@@ -81,7 +81,7 @@ self-assuming: `E_geom` is *checked against* a derived amplitude, never solved f
 carve-out).  Part 2 (and the class' `1 < κ`) adds `[LinearOrder R]
 [IsStrictOrderedRing R]` — the ordering `> 1` is genuinely archimedean.  No `ℝ`, no
 `Real.*`; the numerics `r* ≈ 1.585`, `factor_sa`, `μ₃`, `c₃` live only in the Python
-witness / audit, downstream of the substrate→archimedean wall.
+witness / audit, downstream of the aether→archimedean wall.
 
 ## References
 

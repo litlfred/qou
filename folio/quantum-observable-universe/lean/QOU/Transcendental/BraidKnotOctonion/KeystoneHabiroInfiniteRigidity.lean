@@ -20,7 +20,7 @@ than use it as a premise.  If the gauge-row polynomial agrees with the value-map
   infinite set (the WRT/Habiro all-levels family).
 * `eq_of_habiro_root_agreement` — the combined statement: agreement of the gauge row
   with the value map across the full fold family forces equality, hence continuation
-  to the substrate `t₀`, **without** the bounded-degree hypothesis.
+  to the aether `t₀`, **without** the bounded-degree hypothesis.
 
 **Honest scope (STRICT).** This dissolves the *degree* half of the residual (bwsd)
 by using infinitely many roots; the remaining open content is purely **bwsc** — that
@@ -84,7 +84,7 @@ theorem foldValues_infinite :
 /-- **Habiro all-roots agreement forces equality (no degree bound).** If the
 gauge-row polynomial `bwPoly` agrees with the value-map polynomial `valPoly` at every
 fold value `2cos(π/(N+2))` (the full fibre-root family), then `bwPoly = valPoly` —
-hence they agree at the substrate `t₀`.  The bounded-degree hypothesis (bwsd) is
+hence they agree at the aether `t₀`.  The bounded-degree hypothesis (bwsd) is
 dissolved by the infinitude of the root family; the sole residual is the agreement
 itself (bwsc / WRT = modular-data). -/
 theorem eq_of_habiro_root_agreement (bwPoly valPoly : ℝ[X])

@@ -41,10 +41,10 @@ theorem qBracket_neg_one (q : ℝ) (hq : q - q⁻¹ ≠ 0) : qBracket q (-1) = -
 
 /-- Data for the `q`-momentum of a braid word.
 
-    A `definition` carrier: the substrate `q` (with `q − q⁻¹ ≠ 0`) and the
+    A `definition` carrier: the aether `q` (with `q − q⁻¹ ≠ 0`) and the
     crossing-sign word `crossings : List ℤ`, each entry `±1`. -/
 structure QMomentum where
-  /-- Substrate parameter `q`. -/
+  /-- Aether parameter `q`. -/
   q : ℝ
   /-- `q − q⁻¹ ≠ 0` (the `q`-bracket denominator is nonzero). -/
   q_reg : q - q⁻¹ ≠ 0

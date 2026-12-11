@@ -11,7 +11,7 @@ Bożejko–Speicher positivity bound (a positive Fock representation exists iff
 `|q| ≤ 1`) this rules out the q-Fock realisation. It does NOT rule out a
 representing measure: the Jacobi coefficients `[k]_q` are positive, so the
 Hankel determinants are positive and measures with these moments exist
-(corrected 2026-11-15). At the substrate `q₀ ≈ 1.11 > 1` this is the obstruction. Full proof in `q-gaussian-obstruction-at-q0.md`.
+(corrected 2026-11-15). At the aether `q₀ ≈ 1.11 > 1` this is the obstruction. Full proof in `q-gaussian-obstruction-at-q0.md`.
 
 The theorem below proves the divergence (sorry-free).
 -/

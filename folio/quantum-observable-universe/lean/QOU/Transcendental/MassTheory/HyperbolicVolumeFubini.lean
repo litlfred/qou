@@ -53,7 +53,7 @@ import QOU.Transcendental.MassTheory.HyperbolicVolumeFubini.HypVolumeChimneyOfAe
   * **H2 remains partial** — dilation and horizontal translation only; the
     Möbius/inversion half of `Isom(H³)` is not proved, so "hyperbolic volume"
     is still a name backed by two generators, not the full isometry group.
-  * **Nothing wired.**  No mass, binding, or substrate claim.
+  * **Nothing wired.**  No mass, binding, or aether claim.
 
   Archimedean (ℝ): Lebesgue measure, `sqrt`, ordering — §7c.
 

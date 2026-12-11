@@ -145,7 +145,7 @@ class DemandStabilityContext (R : Type*) [CommRing R] [LinearOrder R] [IsStrictO
   Z : ℕ
   /-- Neutron number `N`. -/
   N : ℕ
-  /-- Substrate parameter `q`. -/
+  /-- Aether parameter `q`. -/
   q : R
   /-- The derived atom carrier `𝓐(Z, N) : Type`. -/
   Atom : Type

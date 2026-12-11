@@ -8,7 +8,7 @@ import Mathlib.Tactic.Ring
 
 Split out of `QOU.MassTheory.HadronicMass` (qou-dk7p, owner card choice B, 2026-12-05).
 The algebra — the Skein relation in the half-power variable `t`, the quark flavour
-factor, the pair Skein masses and the substrate-pure flavour split — stays in
+factor, the pair Skein masses and the aether-pure flavour split — stays in
 `QOU.MassTheory.HadronicMass`. This module holds what is measured or analytic: the
 CODATA constants, the CODATA-pinned rows, the topological mass of simple knots, the
 real-power facts about `q^{1/2}` and the false proton/neutron/deuteron Skein
@@ -268,13 +268,13 @@ theorem mass_sum_rule :
   unfold deuteron_topological
   ring
 
-/-! ## Section 7: Connection to Substrate Parameter
+/-! ## Section 7: Connection to Aether Parameter
 
 These theorems connect the hadronic mass table back to the fundamental
 topological mass formula `m = Vol(K) / ℏ_q²` and the derived
-substrate parameter `q = 1.1097`. -/
+aether parameter `q = 1.1097`. -/
 
-/-- The quantum Planck constant for the derived substrate parameter. -/
+/-- The quantum Planck constant for the derived aether parameter. -/
 noncomputable def h_q_at_substrate : ℝ := quantum_planck substrate_q
 
 /-- The quantum Planck constant squared. -/
@@ -370,7 +370,7 @@ agreement, so the gap is ~800× that.
 structural, not a rounding artefact:
 
 - the `q` that would make it exact at these three masses is **1.17296190**, a
-  **5.7 %** shift from the substrate `1.1097` — and `q₀` is pinned to sub-ppb;
+  **5.7 %** shift from the aether `1.1097` — and `q₀` is pinned to sub-ppb;
 - the `m_zero` that would make it exact at `q = 1.1097` is **1867.894 MeV**,
   which is `m_d − 7.72 MeV` and matches no quantity in the framework.
 
@@ -396,7 +396,7 @@ crossing is an open modelling question and is deliberately not answered here.
 
 Bean `qou-z9ws`; `docs/audits/2026-08-30-skein-mass-relation-is-false.lean`. -/
 
-/-- **The proton/neutron/deuteron Skein instantiation is false at the substrate.**
+/-- **The proton/neutron/deuteron Skein instantiation is false at the aether.**
 `q·m_p − q⁻¹·m_n = 194.516369` against `(√q − 1/√q)·m_d = 195.320153`.
 
 The two `rpow` terms are eliminated rather than evaluated: with `s = q^{1/2}`,

@@ -1,6 +1,6 @@
 -- Ref: [tate1967] Tate, Fourier Analysis in Number Fields and Hecke's Zeta-Functions
 --   in Algebraic Number Theory (Cassels-Fröhlich, eds.), Academic Press, 1967.
--- Adelic substrate of the QOU framework: A_Q = R × ∏'_p Q_p.
+-- Adelic aether of the QOU framework: A_Q = R × ∏'_p Q_p.
 --
 -- Canonical declaration lives in: lean/QOU/AlgebraicSubstrate.lean
 -- This sibling is a documentation-mirror of the QOU library declaration.
@@ -9,7 +9,7 @@ import Mathlib.Data.Real.Basic
 
 namespace QOU.AlgebraicSubstrate
 
-/-- The **adelic substrate** of the QOU framework.
+/-- The **adelic aether** of the QOU framework.
 
     Abstract interface: a ring `A` carrying an archimedean place
     (projection to `ℝ`) and a non-archimedean place per rational
@@ -20,9 +20,9 @@ namespace QOU.AlgebraicSubstrate
     The QOU instance identifies each `Loc p` with the localized
     quantum-geometric state at the `p`-th cyclotomic / Kummer
     level of the Habiro completion, and the archimedean projection
-    with the classical-limit functor on the substrate. -/
+    with the classical-limit functor on the aether. -/
 structure AdelicBaseRing where
-  /-- The carrier ring of the substrate. -/
+  /-- The carrier ring of the aether. -/
   Carrier : Type*
   /-- Local non-archimedean rings, indexed by rational primes. -/
   Loc : Nat → Type*

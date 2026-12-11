@@ -20,7 +20,7 @@ Concretely (sorry-free, `lean`-direct exit 0):
 **The corpus witness of symmetry.** The seminormal / Specht Markov form is exactly
 such a symmetric ℝ-bilinear form:
 `QOU.BraidKnot.SpechtIrreducible.bilinM_isSymm` (merged) proves
-`(bilinM μ).IsSymm`, and the form is real at the real substrate `q₀` (the
+`(bilinM μ).IsSymm`, and the form is real at the real aether `q₀` (the
 Young-orthogonal / seminormal representation matrices are real for real `q`). So
 the "real + symmetric" requirement of the B2 premise is discharged on the Markov
 side — it is not an obstruction.

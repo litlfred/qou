@@ -66,7 +66,7 @@ def jacksonFactorial (q : ℝ) : ℕ → ℝ
 noncomputable def qExpSeries (q : ℝ) (x : ℝ) : ℕ → ℝ :=
   fun n => x^n / jacksonFactorial q n
 
-/-- **Taylor series of e_q (substrate regime `q > 1`):** for `q > 1` the
+/-- **Taylor series of e_q (aether regime `q > 1`):** for `q > 1` the
     q-exponential series `Σ xⁿ/[n]_q!` is summable for every `x ∈ ℝ`.
     The Jackson factorials grow super-geometrically
     (`[n+1]_q / [n]_q = (q^{n+1}−1)/(q^n−1) → q > 1`), so the ratio test
@@ -78,7 +78,7 @@ noncomputable def qExpSeries (q : ℝ) (x : ℝ) : ℕ → ℝ :=
     so `[n]_q!` grows only geometrically and the series has *finite* radius
     `1/(1−q)` — not summable for `|x| > 1/(1−q)`. Asserting the general
     statement as an axiom was therefore unsound; the axiom is removed and
-    the proposition is restated in the substrate regime `q > 1`
+    the proposition is restated in the aether regime `q > 1`
     (`q₀ ≈ 1.11`), where the "convergent for all `x`" claim of the
     manuscript genuinely holds. The convergence proof itself (ratio test
     via the Jackson-integer divergence `[n]_q → ∞`) awaits the

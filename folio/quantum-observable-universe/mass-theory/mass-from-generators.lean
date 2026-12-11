@@ -9,7 +9,7 @@ Mass spectrum computed from torus knot generators via Hopf linking,
 color-tube threading, and Skein crossing changes. All masses in MeV/c².
 
 CODATA 2022 and AME2020 values are provided for comparison.
-The substrate parameter q = 1.10997 is the single free parameter.
+The aether parameter q = 1.10997 is the single free parameter.
 
 LaTeX label: `rem:mass-from-generators`, `rem:mass-comparison-table`
 

@@ -1,16 +1,16 @@
 /-
-# The substrate periods `ib`, `i/b` are ℝ-linearly independent (Faddeev–Volkov lattice)
+# The aether periods `ib`, `i/b` are ℝ-linearly independent (Faddeev–Volkov lattice)
 
 The `DoublyPeriodicLiouville` reduction proved that a holomorphic function periodic
 under two `ℝ`-linearly **independent** complex periods is constant, and thereby
 reduced the standing-open `QOU.QBeta.CyclicDilogPentagon.PentagonRigidity` hypothesis
 to **two** named analytic facts: (i) the ratio `Φ₁/Φ₂` of two `FaddeevPhi` solutions
 is entire (the zeros of the two `Φ_b` coincide); and (ii) the two periods `ib` and
-`i/b` of that ratio are `ℝ`-independent at the substrate modulus `b`.
+`i/b` of that ratio are `ℝ`-independent at the aether modulus `b`.
 
 This file discharges **(ii)**. The two periods span `ℂ` over `ℝ` exactly when their
 `ℝ`-ratio is not real, i.e. when `b² = (ib)/(i/b)` has nonzero imaginary part. At the
-substrate the modulus is `b = √β · e^{iπ/4}` (the `PhiBProd` convergence branch), so
+aether the modulus is `b = √β · e^{iπ/4}` (the `PhiBProd` convergence branch), so
 `b² = iβ` and `Im(b²) = β > 0` — the periods are independent, and the doubly-periodic
 Liouville step applies. What remains of `PentagonRigidity` is then exactly the single
 analytic fact (i) (zeros coincide / ratio entire) — the formalize-first shrink.
@@ -18,7 +18,7 @@ analytic fact (i) (zeros coincide / ratio entire) — the formalize-first shrink
 Nothing here is conjectural: the independence is an unconditional linear-algebra fact
 given `Im(b²) ≠ 0`. It removes one of the two open inputs to the pentagon; the other
 (and the pentagon's downstream `A_ω` value) stay honestly open. Generic complex field
-throughout; no archimedean substrate value is hardcoded (the caller supplies
+throughout; no archimedean aether value is hardcoded (the caller supplies
 `Im(b²) ≠ 0`). §7c: `ℂ` is intrinsic to the Faddeev quantum dilogarithm — not a
 gratuitous `ℝ`.
 

@@ -41,7 +41,7 @@ and the normalisation is division by `tr_w(1)`. Convention D is what the R-matri
 ## 🛑 Two things this does not establish
 
 **It is a match of algebraic form in the §7a balanced parameter, not a cross-file
-identification.** `gram.py`'s `z` is evaluated at the substrate `q₀`, and the parameter it is
+identification.** `gram.py`'s `z` is evaluated at the aether `q₀`, and the parameter it is
 written in is the §7a one (AGENTS.md §7a fixes `(σ_i − q)(σ_i + q^{-1}) = 0`, which is
 `IsHeckeGenerator q qi` here), so the reading is the natural one — but proving that the
 *numerical* `z` of the compute layer is this object needs the two trace conventions identified,

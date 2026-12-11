@@ -62,7 +62,7 @@ universe u v
 
     **Scope (`TN-1`):** `GradedFrobeniusHopf` extends the classical involutive
     `FrobeniusHopfData` (`S² = id`); for pivotal / Nakayama-twisted `q ≠ 1`
-    substrates (`O_q(SU(2))`, `H_4`), use `TwistedGradedFrobeniusHopf` below. -/
+    aethers (`O_q(SU(2))`, `H_4`), use `TwistedGradedFrobeniusHopf` below. -/
 -- Ref: [mathas1999]
 structure GradedFrobeniusHopf (C : Type u) [CategoryTheory.Category.{v} C]
     [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] extends FrobeniusHopfData C where
@@ -178,7 +178,7 @@ theorem degree_geq1_dim_five :
     2 * 2 + 1 = (5 : ℕ) := by omega
 
 /-- **Pivotal / Nakayama-twisted graded Frobenius–Hopf object** (`TN-1`),
-    extending `TwistedPivotalFrobeniusHopfData` for `q ≠ 1` substrates where
+    extending `TwistedPivotalFrobeniusHopfData` for `q ≠ 1` aethers where
     `S² = pivotalAut ≠ id`. -/
 structure TwistedGradedFrobeniusHopf (C : Type u) [CategoryTheory.Category.{v} C]
     [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]

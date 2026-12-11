@@ -64,19 +64,19 @@ whose axiom 2 asks only for a coalgebra object. The Frobenius relation is a
 *different* compatibility and does not imply it. Consequently this structure
 does not extend to a `HopfObj` and `antipode_sq_of_comm` cannot be applied to
 it directly; it is stated for Mathlib's `HopfObj` and recorded here as the
-answer to the `S² = id` question, not as a theorem about the substrate.
+answer to the `S² = id` question, not as a theorem about the aether.
 
 **🛑 Superseded 2026-09-14, same day: the bialgebra axiom must NOT be added.**
 This paragraph left it as the owner's call. It is not a decision — it is
 settled by proof. `QOU.FrobeniusHopfData.counit_comp_unit`
 (`FrobeniusBialgebraCollapse.lean`, sorry-free) shows that one of the four
 bimonoid axioms *on its own*, `Δ ∘ η = η ⊗ η`, forces `ε ≫ η = 𝟙_A` — the
-substrate object becomes a retract of the tensor unit, and with the second
+aether object becomes a retract of the tensor unit, and with the second
 unit-side axiom an isomorphism `A ≅ 𝟙_C`. The Frobenius relation makes `Δ` a
 bimodule map, hence determined by `Δ(1)`; the bimonoid axiom makes `Δ(1)`
 degenerate; the counit law finishes it.
 
-So the substrate is a Frobenius monoid carrying an antipode, and cannot be
+So the aether is a Frobenius monoid carrying an antipode, and cannot be
 promoted to a Hopf monoid on this `Δ`. That is the expected state of affairs —
 a finite-dimensional Hopf algebra is Frobenius, but its Frobenius
 comultiplication is not its Hopf comultiplication — and it is why
@@ -86,7 +86,7 @@ transported to `FrobeniusHopfData`.
 **🛑 And the axioms this file is about do more than that, with no hypothesis at
 all.** `QOU.FrobeniusHopfData.scalar_id_eq_counit_unit` (same file, sorry-free,
 `[propext, Quot.sound]`) shows that `antipode_left` together with the Frobenius
-relation forces `ε(1)·x = ε(x)·1` for every `x`. So a **non-trivial** substrate
+relation forces `ε(1)·x = ε(x)·1` for every `x`. So a **non-trivial** aether
 has a **non-unital counit** — `ε(1) ≠ 1`, Mathlib's `BimonObj.one_counit`, the
 normalisation every bialgebra and Hopf algebra assumes without comment. Both
 unit-side bimonoid axioms are therefore individually excluded.
@@ -195,7 +195,7 @@ omit [CategoryTheory.BraidedCategory C] in
     A re-export of `HopfObj.antipode_antipode`, so that the
     hypothesis `comm` is visible from inside this corpus.  `comm` says the
     multiplication is invariant under the braiding; for a genuinely
-    `q`-deformed substrate it is exactly what fails, which is why `S² = id`
+    `q`-deformed aether it is exactly what fails, which is why `S² = id`
     should not be expected here.
 
     Stated for Mathlib's `HopfObj` rather than for `FrobeniusHopfData`,

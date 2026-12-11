@@ -54,7 +54,7 @@ a finite-dimensional ODE; the Clay problem is untouched.
 The viscosity section (`nuQ`) records two exact facts about `ν_q = ½(1 − q⁻¹)`
 for bean `qou-0nqs`: it equals Nelson's diffusion constant `ℏ_q/(2m)` at the
 mass `m = 1` that the corpus's own quantum pressure `Q_q` uses
-(`nelson_consistency`), and in the substrate layer it is `O(q − 1)`
+(`nelson_consistency`), and in the aether layer it is `O(q − 1)`
 (`nuQ_one_add_le`), so identifying the Bredberg–Keeler–Lysov–Strominger
 expansion parameter with `q − 1` puts the viscous term one order above the
 advective one (Euler at leading order). Neither fact derives `ν_q`.
@@ -247,7 +247,7 @@ end Ordered
 
 section Viscosity
 
-/-- Substrate grain `ℏ_q = 1 − q⁻¹` (`def:aether-parameter`). -/
+/-- Aether grain `ℏ_q = 1 − q⁻¹` (`def:aether-parameter`). -/
 def hbarQ {K : Type*} [Field K] (q : K) : K := QStep.stepBwd q⁻¹
 /-- The q-NS kinematic viscosity as *introduced* in `def:q-navier-stokes`:
 `ν_q = ½(1 − q⁻¹)`. This file does not derive it. -/
@@ -270,7 +270,7 @@ theorem nelson_consistency {K : Type*} [Field K] (q : K) (h2 : (2 : K) ≠ 0) :
     hbarQ q ^ 2 / 2 = 2 * nuQ q ^ 2 := by
   unfold hbarQ nuQ; field_simp
 
-/-- In the substrate layer `ν_q` is `O(q − 1)`: for `q = 1 + ε`, `ε ≥ 0`,
+/-- In the aether layer `ν_q` is `O(q − 1)`: for `q = 1 + ε`, `ε ≥ 0`,
 `ν_q ≤ ε/2`. Under the Bredberg–Keeler–Lysov–Strominger scaling
 (`v ~ ε`, `∂ᵢ ~ ε`, `∂ₜ ~ ε²`, arXiv:1101.2451 §3) the advective terms are
 `O(ε³)` and the viscous term is `ν·O(ε³)`; with `ε := q − 1` the viscous term is

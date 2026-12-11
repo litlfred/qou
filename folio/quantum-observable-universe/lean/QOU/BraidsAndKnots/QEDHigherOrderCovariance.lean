@@ -378,7 +378,7 @@ theorem degreeZero_values (k₁ k₂ : R) (h3 : (3 : R) ≠ 0) :
         = (2/3) * k₁ - (1/3) * k₂) := by
   constructor <;> field_simp <;> ring
 
-/-- A scalar insertion `(1 + a)` on the `F_Bor` term of the substrate identity
+/-- A scalar insertion `(1 + a)` on the `F_Bor` term of the aether identity
 `m_p = 2 m_μ T [3]!/q³ − 12 m_e` shifts the proton by exactly `a · 2 m_μ T [3]!/q³`: the whole
 QCD-term multiplier, not a separate electromagnetic scale. -/
 theorem scalar_insertion_shift (a M T fac qcube me : R) :

@@ -53,9 +53,9 @@ inductive VariationalEquationType
 structure VariationalEquation where
   /-- The type of variational equation. -/
   eqType : VariationalEquationType
-  /-- The substrate parameter q. (Positivity `0 < q` is archimedean and
+  /-- The aether parameter q. (Positivity `0 < q` is archimedean and
       not meaningful over `R_q`; it is imposed after the
-      substrate→archimedean specialisation `R_q → ℝ`.) -/
+      aether→archimedean specialisation `R_q → ℝ`.) -/
   q : R_q
   /-- The kinematic side (LHS). -/
   kinematic : R_q
@@ -104,7 +104,7 @@ theorem matter_eq_zero_source (m : MatterEquation) :
 /-- All three equations emerge from a single variational principle. -/
 -- Ref: [leitner2026] §1
 structure UnifiedAction where
-  /-- The substrate parameter. (Positivity `0 < q` is archimedean and
+  /-- The aether parameter. (Positivity `0 < q` is archimedean and
       not meaningful over `R_q`; imposed after `R_q → ℝ`.) -/
   q : R_q
   /-- The three equations. -/

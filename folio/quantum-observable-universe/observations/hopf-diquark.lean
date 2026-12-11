@@ -78,7 +78,7 @@ def hopf_linking_number : Int :=
 def hopf_link_volume : ℝ :=
   0
 
-/-- Crossing energy of the Hopf link at substrate parameter q.
+/-- Crossing energy of the Hopf link at aether parameter q.
     The Hopf link T_{2,2} has braid word σ₁², contributing
     2 positive crossings. -/
 -- Ref: [leitner2026] Ch. 7
@@ -95,7 +95,7 @@ theorem cfl_gap_approx :
   unfold cfl_gap hopf_crossing_energy
   constructor <;> norm_num
 
-/-- Borromean binding per baryon number at substrate parameter q.
+/-- Borromean binding per baryon number at aether parameter q.
     Uses the topological mass formula with V_B = 7.32772. -/
 -- Ref: [leitner2026] Ch. 7
 def borromean_binding_per_baryon (q : ℝ) (hq : q > 1) : ℝ :=

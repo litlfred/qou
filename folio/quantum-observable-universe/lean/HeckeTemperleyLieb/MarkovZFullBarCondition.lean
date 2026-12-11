@@ -29,7 +29,7 @@
     full-bar condition only at `q² = 1`.  Applied to `z_C` (bar-even, proved in
     `ZBarParity`): convention C fails the full-bar condition away from the
     classical point.
-  * `zC_fails_fullBar` — the `z_C`-specific field form on the substrate side
+  * `zC_fails_fullBar` — the `z_C`-specific field form on the aether side
     (`s = √q > 1`), consuming `z_bar_invariant_field`.
   * `decayLadder_zC_not_jones` — for `s > 1` the decay ladder's parameter
     fails the Jones/TL pin: `z_C·([2]_q) ≠ q²`.
@@ -55,7 +55,7 @@
     stays `disputed` (trace-convention registry, bean `qou-b3nk`).
 
   Base ring (§7c): `CommRing` for the division-free identities; the ordered
-  statements (`s > 1`, substrate side of the wall) use
+  statements (`s > 1`, aether side of the wall) use
   `[Field F] [LinearOrder F] [IsStrictOrderedRing F]`.
 -/
 import Mathlib.Algebra.Order.Field.Basic
@@ -143,8 +143,8 @@ section Ordered
 
 variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
 
-/-- **`z_C` fails the full-bar condition on the substrate side.**  In the
-half-power coordinate `s = √q` with `s > 1` (every substrate anchor has
+/-- **`z_C` fails the full-bar condition on the aether side.**  In the
+half-power coordinate `s = √q` with `s > 1` (every aether anchor has
 `q > 1`):  `bar(z_C) ≠ z_C − h`, written out with `bar` acting as `s ↦ s⁻¹`
 and `h = q − q⁻¹ = s² − s⁻²`.  Uses `z_bar_invariant_field` (bar-evenness of
 `z_C`); the failure is then exactly `h ≠ 0`. -/

@@ -218,7 +218,7 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 def jacksonProperTime (τ0 q : K) (j : ℕ) : K :=
   τ0 * q ^ (2 * j)
 
-/-- Substrate quantum-calculus grain `ℏ_q = 1 - q⁻¹`. -/
+/-- Aether quantum-calculus grain `ℏ_q = 1 - q⁻¹`. -/
 def hbarQ (q : K) : K :=
   1 - q⁻¹
 

@@ -89,7 +89,7 @@ bridge is exact.  This gives the framework coefficients in `q`:
   `C_{5_2,3}(q) = -(q²¹+q¹⁷+q¹⁶+q¹⁵+q¹³+q¹²+q¹¹+q⁹)`.
 
 Below, `t` is the ordinary Jones variable (`t = q^{-1}`, the mirror of the
-substrate `q`), so `C_{5_2,n}` is written with `q = t^{-1}`; e.g.
+aether `q`), so `C_{5_2,n}` is written with `q = t^{-1}`; e.g.
 `C_{5_2,1}(t) = -(t^{-2} + t^{-4})`, matching `-(q⁴+q²)` at `t = q^{-1}`.  The
 leading `C_{5_2,1}` was first extracted self-calibrating as `(V_{5_2}-1)/
 (V_{4_1}-1)`; probe `qbeta_5two_masbaum_cyclotomic` CROSS-CHECKS that the

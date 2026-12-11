@@ -61,7 +61,7 @@ namespace QOU.Mass.CountChannelCarrierLocus
 variable {R : Type*} [Field R]
 
 /-- A carrier's binding in the count channel: the MeV scale `s`, the count multiplicity
-`μ = ½(n₊+n₋)`, and the substrate factor `h = q − q⁻¹`. -/
+`μ = ½(n₊+n₋)`, and the aether factor `h = q − q⁻¹`. -/
 def countBinding (s h μ : R) : R := s * μ * h
 
 /-- The connected 3-body cumulant assembled from count-channel carriers: the triple's binding less
@@ -69,7 +69,7 @@ three times the pair's. -/
 def b3OfMult (s h μp μt : R) : R := countBinding s h μt - 3 * countBinding s h μp
 
 /-- **The cumulant vanishes exactly on the pair-local locus.** With a nonzero scale and a nonzero
-substrate factor, `b₃ = 0` iff the triple's count multiplicity is three times the pair's. -/
+aether factor, `b₃ = 0` iff the triple's count multiplicity is three times the pair's. -/
 theorem b3_eq_zero_iff {s h μp μt : R} (hs : s ≠ 0) (hh : h ≠ 0) :
     b3OfMult s h μp μt = 0 ↔ μt = 3 * μp := by
   unfold b3OfMult countBinding
@@ -84,7 +84,7 @@ theorem b3_eq_zero_iff {s h μp μt : R} (hs : s ≠ 0) (hh : h ≠ 0) :
   · intro hmt; subst hmt; ring
 
 /-- **The scale cancels.** The cumulant ratio depends only on the multiplicities, so no choice of
-the MeV scale `s` or the substrate factor `h` can move it — this is a zero-parameter test. -/
+the MeV scale `s` or the aether factor `h` can move it — this is a zero-parameter test. -/
 theorem b3_over_b2_eq {s h μp μt : R} (hs : s ≠ 0) (hh : h ≠ 0) (hμ : μp ≠ 0) :
     b3OfMult s h μp μt / countBinding s h μp = μt / μp - 3 := by
   unfold b3OfMult countBinding
@@ -140,7 +140,7 @@ That reading is worse, and structurally so. With Hopf `(2,0) ↦ 2q` and Borrome
 
     b₃ = (3q − 3q⁻¹) − 3·(2q) = −3(q + q⁻¹) < 0   for every `q > 0`.
 
-So it is not that the number comes out wrong at `q₀` — **no substrate modulus whatever makes this
+So it is not that the number comes out wrong at `q₀` — **no aether modulus whatever makes this
 reading positive**, while the measurement is `b₃/b₂ = +0.6411239316`.
 
 Taken together the two readings **bracket the measurement from below**: count-only gives exactly `0`,
@@ -160,7 +160,7 @@ theorem fullEnergy_b3_closed_form (q : ℝ) :
   push_cast
   ring
 
-/-- **And it is negative for every substrate modulus.** The wrong sign is structural, not a
+/-- **And it is negative for every aether modulus.** The wrong sign is structural, not a
 numerical accident at `q₀`: no `q > 0` makes this reading reproduce a positive `b₃`. -/
 theorem fullEnergy_b3_neg {q : ℝ} (hq : 0 < q) :
     fullPairEnergy 3 3 q - 3 * fullPairEnergy 2 0 q < 0 := by

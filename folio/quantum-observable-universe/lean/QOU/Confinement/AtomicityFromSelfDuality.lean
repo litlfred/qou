@@ -256,7 +256,7 @@ variable {R : Type*} [Field R]
 /-- **Maximality ingredient — a regular torus element centralizes only diagonals.**
     If a `2×2` matrix `M` commutes with `diag(t, t⁻¹)` for a **regular** unit `t`
     (`t² ≠ 1` — which needs the base ring to carry a unit of order `> 2`, true for
-    the archimedean substrate `ℝ`/`ℂ`, false over `𝔽₂`/`𝔽₃`), then `M` is
+    the archimedean aether `ℝ`/`ℂ`, false over `𝔽₂`/`𝔽₃`), then `M` is
     **diagonal** (`M 0 1 = M 1 0 = 0`). Proof: the `(0,1)`/`(1,0)` entries of
     `M·diag = diag·M` force `M 0 1·(1 − t²) = 0` and likewise for `M 1 0`, and
     `1 − t² ≠ 0` in a field.

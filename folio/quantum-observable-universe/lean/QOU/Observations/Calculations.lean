@@ -13,10 +13,10 @@ import QOU.MassTheory.MassDerivation
 set_option autoImplicit false
 
 /-!
-# QOU.Calculations — Skein-Deformed Residue Proofs and the Symbolic Substrate Chain
+# QOU.Calculations — Skein-Deformed Residue Proofs and the Symbolic Aether Chain
 
 Formalizes the chain from the Knot Registry's Alexander–Briggs-indexed volume for `4₁`
-to the substrate parameter `q = 1 / (1 - v)`, `v² = Vol(4₁) / R`, symbolic in the mass
+to the aether parameter `q = 1 / (1 - v)`, `v² = Vol(4₁) / R`, symbolic in the mass
 ratio `R`, without `Real.sqrt`.
 
 ## Data Sources
@@ -69,7 +69,7 @@ theorem skein_mass_residue (q R : ℝ) (_hq : q > 1) :
   rw [registry_volume_eq_mass_derivation]
   exact h_eq
 
-/-! ## Section 3: Substrate Parameter, Symbolic in the Mass Ratio
+/-! ## Section 3: Aether Parameter, Symbolic in the Mass Ratio
 
 The rational-square windows `|q - 1.1097| < 0.001` at the CODATA ratio are retired to fsh-guts
 (`retired-lean/mass-derivation-2026-12-11/`, owner card 2026-12-11, "Restate symbolic, retire

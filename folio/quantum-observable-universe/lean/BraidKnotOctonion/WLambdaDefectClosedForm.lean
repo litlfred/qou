@@ -267,7 +267,7 @@ general theorem rather than the only evidence for it.
 
 **What this does NOT close.** Identity I is a **first-moment** statement — the
 Plancherel mean of `Σ_□ h(□)²`. The open `M₁` problem is a second-order object,
-`Cov_Planch(Σ_□ h(□), Σ_□ c(□)²)`, and the general-`n` substrate here supplies
+`Cov_Planch(Σ_□ h(□), Σ_□ c(□)²)`, and the general-`n` aether here supplies
 no covariance. See `docs/workplans/2026-08-28-M1-arc-revised-workplan.md`; the
 same caveat applies to `secondMomentKernel_eq_zero`, which is a first-moment
 identity despite its name.

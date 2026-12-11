@@ -28,7 +28,7 @@ variable {C : Type u} [CategoryTheory.Category.{v} C]
 
 /- The topological charge of the unit particle is quantized.
 
-    Given the Frobenius–Hopf substrate A with observer trace Φ and
+    Given the Frobenius–Hopf aether A with observer trace Φ and
     canonical differential form ω, the algebraic residue at z = 1
     satisfies Res_q(ω, 1) = Φ(Res_ξ(ω)) = 1.
 
@@ -46,7 +46,7 @@ variable {C : Type u} [CategoryTheory.Category.{v} C]
     was self-assuming and stated nothing. Integrality of the total charge is
     forced by non-degeneracy of the Frobenius pairing and periodicity of the
     Reeb derivation `ξ_q` — the algebraic Gauss–Bonnet content — which lives
-    in the substrate, not at this abstraction, so this names the condition. -/
+    in the aether, not at this abstraction, so this names the condition. -/
 def topological_charge_quantization
     (A : C)
     (Φ : A ⟶ (𝟙_ C))

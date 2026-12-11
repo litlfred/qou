@@ -37,7 +37,7 @@ namespace QOU.FlavorDressing
 open Polynomial
 open QOU.Nuclear.BorromeanDiquarkQuadrupoleSplit
 
-/-- The closed form of the historical substrate flavor split,
+/-- The closed form of the historical aether flavor split,
     `(q − 1)² · (1 − q⁻⁴) / 3` (retained for legacy conditional callers; superseded for
     nucleon-split closure by `BorromeanDiquarkQuadrupoleSplitClass`). -/
 noncomputable def flavorSplitClosedForm (q : ℝ) : ℝ :=
@@ -50,9 +50,9 @@ noncomputable def flavorSplitClosedForm (q : ℝ) : ℝ :=
     `FlavorMassSplittingBound`, `FlavorDressedMassFromSubstrateSplit`). The additive-strand
     derivation sketch behind this class is excluded by `PivotSplitOrder.ansatz_ne_pivotSplit` and
     superseded by `QOU.Nuclear.BorromeanDiquarkQuadrupoleSplit.BorromeanDiquarkQuadrupoleSplitClass`. -/
--- Ref: [leitner2026] mass-theory/flavor-split-substrate-mass
+-- Ref: [leitner2026] mass-theory/flavor-split-aether-mass
 class FlavorSplitSubstrateMass (m_p m_n q : ℝ) : Prop where
-  /-- The substrate parameter is above the classical point. -/
+  /-- The aether parameter is above the classical point. -/
   q_gt_one : 1 < q
   /-- The nucleon mass scale `M_N = (m_p + m_n)/2` is positive. -/
   M_N_pos : 0 < (m_p + m_n) / 2

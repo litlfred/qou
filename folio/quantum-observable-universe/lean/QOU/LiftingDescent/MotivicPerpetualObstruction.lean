@@ -36,7 +36,7 @@ open QOU.AlgebraicSubstrate
 
 /-- **Motivic perpetual obstruction (almost-everywhere form).**
 
-    For a substrate carrying a `MotivicGaloisCharacter` whose
+    For an aether carrying a `MotivicGaloisCharacter` whose
     Frobenius eigenvalues satisfy a trace-growth bound in ℤ, there
     is a finite "bad" set `S ⊂ ℕ` such that at every prime `p ∉ S`
     the Frobenius eigenvalue is **not** a unit.

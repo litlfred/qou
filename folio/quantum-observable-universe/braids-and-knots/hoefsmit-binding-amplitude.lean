@@ -11,9 +11,9 @@
   `[2]_q` / `[3]_q` — and each identity is a single
   `linear_combination` against `q.mul_inv : ↑q * ↑q⁻¹ = 1`. Nothing
   here uses an ordering, a radical, or any other archimedean construct,
-  so the statements live strictly on the substrate side of the wall;
+  so the statements live strictly on the aether side of the wall;
   the `.md` records the same fact ("exact in q, independent of the
-  substrate parameter").
+  aether parameter").
 
   In particular the square root that appears in the Hoefsmit
   off-diagonal is **deliberately avoided**: the amplitude enters only

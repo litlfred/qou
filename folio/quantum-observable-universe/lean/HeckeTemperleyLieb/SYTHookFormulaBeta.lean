@@ -7,7 +7,7 @@ import Mathlib.Tactic
 
 This file proves, **in full generality and sorry-free**, the per-row hook-product identity that the
 beta-number form of the Frame–Robinson–Thrall hook-length formula rests on.  It is self-contained
-combinatorics on `ℕ` — it does *not* import the heavy `IdentityIContentDecomposition` substrate; the
+combinatorics on `ℕ` — it does *not* import the heavy `IdentityIContentDecomposition` aether; the
 wiring of these lemmas to the corpus `prodHooks` lives in a companion file.
 
 ## The per-row hook product

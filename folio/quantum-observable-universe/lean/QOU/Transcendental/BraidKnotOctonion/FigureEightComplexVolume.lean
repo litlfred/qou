@@ -206,7 +206,7 @@ theorem imV₄₁_zero_on_diagonal {u : ℂ} (h : u.re ^ 2 = u.im ^ 2) :
   rw [imV₄₁, h]; ring
 
 /-- **The sign flip forces a diagonal crossing (T2 invariant).** If the CS part
-    is positive at one substrate point and negative at another, then `u` lies in
+    is positive at one aether point and negative at another, then `u` lies in
     OPPOSITE regions relative to the diagonal `|Re u| = |Im u|`: `|Im u₁| < |Re u₁|`
     but `|Re u₂| < |Im u₂|`. So any `u(q₀)` realizing the measured flip
     `S(muon) > 0 > S(proton)` must cross that diagonal between the anchors. -/

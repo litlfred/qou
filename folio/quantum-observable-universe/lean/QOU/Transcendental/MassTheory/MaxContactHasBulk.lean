@@ -110,7 +110,7 @@ dimensional reading in four distinct ways, and all four stand:
   quoted from them. `θ` is a free parameter of every theorem; the only input used is the
   elementary statement that a compact `d`-dimensional cluster has boundary `∼ A^((d−1)/d)`, and it
   is instantiated visibly rather than assumed silently.
-* **NOT derived:** that the substrate emits any such packing. That is `qou-brng`'s open input.
+* **NOT derived:** that the aether emits any such packing. That is `qou-brng`'s open input.
 * **Verdict: this is a NEGATIVE tranche.** The sub-affine shape is the only one that could carry a
   surface term, and it is excluded on the light nuclei (scope-(a), zero-fit), selected by only one
   of five analysis variants on the full chart, and its exponent is an external import the corpus

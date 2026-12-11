@@ -17,14 +17,14 @@ the basis-knot decoration `δ_q(T_{2,k}) = h[k]_q` (`prop:alpha-basis-knot-delta
 `w = k`); the three-strand carriers give `δ_q(T_{3,4}) = h[8]_q`,
 `δ_q(T_{3,5}) = h[10]_q`.
 
-A trivial but pre-archimedean identity — entirely in the substrate ring (no `ℝ`,
+A trivial but pre-archimedean identity — entirely in the aether ring (no `ℝ`,
 no `π`).  Symbolic cross-check:
 `computations/rosso_jones_three_strand_delta_q.py`.
 
 LaTeX label: `prop:torus-knot-delta-q-writhe`.
 
 **Ground ring** (AGENTS.md §7c): `ℤ[q, q⁻¹]`, i.e. a generic
-`{R : Type*} [CommRing R]` with the substrate modulus carried as a **unit**
+`{R : Type*} [CommRing R]` with the aether modulus carried as a **unit**
 `q : Rˣ`, so `↑q⁻¹` is a `Units` coercion and no ring inverse appears. Two
 consequences:
 

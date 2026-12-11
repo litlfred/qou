@@ -45,7 +45,7 @@ open QOU
 
 /-- The **q-Wenzl dimension** for the row partition `[n]`:
     `dim_q([n]) = 1` (the row carries the trivial Wenzl
-    multiplier).  For the QOU substrate, this means the
+    multiplier).  For the QOU aether, this means the
     fully-symmetric Wedderburn channel of `H_n(q)` is
     1-dimensional. -/
 def dimqRowPartition (_n : ℕ) (_q : ℝ) : ℝ :=
@@ -265,7 +265,7 @@ theorem yLambda_row3_eq_col3 (q : ℝ) :
     `dimqPartition21 q = q + q⁻¹` against the underlying
     q-arithmetic.
 
-    Caller-supplied `h3 : [3]_q ≠ 0`.  At substrate `q > 1`,
+    Caller-supplied `h3 : [3]_q ≠ 0`.  At aether `q > 1`,
     `qInteger_pos q 3 hq_one (le_refl 3)` discharges. -/
 theorem dimqPartition21_via_hook_formula (q : ℝ) (hq : q - q⁻¹ ≠ 0)
     (h3 : QOU.GaugeFieldFluidDynamics.qInteger q 3 ≠ 0) :
@@ -609,15 +609,15 @@ theorem dimqPartition211_via_hook_formula (q : ℝ) (hq : q - q⁻¹ ≠ 0)
   rw [QOU.GaugeFieldFluidDynamics.qInteger_one q hq]
   field_simp
 
-/-! ### Substrate-q corollaries
+/-! ### Aether-q corollaries
 
-    At the QOU substrate `q > 1`, every `[k]_q` for `k ≥ 1` is
+    At the QOU aether `q > 1`, every `[k]_q` for `k ≥ 1` is
     positive and hence non-zero (via `qInteger_pos`).  These
     corollaries package the hook-formula theorems with their
     non-vanishing hypotheses discharged automatically from the
     single hypothesis `q > 1`. -/
 
-/-- At substrate `q > 1`, `dim_q([2,1])` equals the hook formula. -/
+/-- At aether `q > 1`, `dim_q([2,1])` equals the hook formula. -/
 theorem dimqPartition21_at_substrate (q : ℝ) (hq_one : q > 1) :
     QOU.GaugeFieldFluidDynamics.qFactorial q 3 / QOU.GaugeFieldFluidDynamics.qHookProduct q [3, 1, 1]
       = dimqPartition21 q := by
@@ -631,7 +631,7 @@ theorem dimqPartition21_at_substrate (q : ℝ) (hq_one : q > 1) :
     QOU.GaugeFieldFluidDynamics.qInteger_ne_zero q 3 hq_one (by norm_num)
   exact dimqPartition21_via_hook_formula q hq h3
 
-/-- At substrate `q > 1`, `dim_q([3,1])` equals the hook formula. -/
+/-- At aether `q > 1`, `dim_q([3,1])` equals the hook formula. -/
 theorem dimqPartition31_at_substrate (q : ℝ) (hq_one : q > 1) :
     QOU.GaugeFieldFluidDynamics.qFactorial q 4 / QOU.GaugeFieldFluidDynamics.qHookProduct q [4, 2, 1, 1]
       = dimqPartition31 q := by
@@ -647,7 +647,7 @@ theorem dimqPartition31_at_substrate (q : ℝ) (hq_one : q > 1) :
     QOU.GaugeFieldFluidDynamics.qInteger_ne_zero q 4 hq_one (by norm_num)
   exact dimqPartition31_via_hook_formula q hq h2 h4
 
-/-- At substrate `q > 1`, `dim_q([2,2])` equals the hook formula. -/
+/-- At aether `q > 1`, `dim_q([2,2])` equals the hook formula. -/
 theorem dimqPartition22_at_substrate (q : ℝ) (hq_one : q > 1) :
     QOU.GaugeFieldFluidDynamics.qFactorial q 4 / QOU.GaugeFieldFluidDynamics.qHookProduct q [3, 2, 2, 1]
       = dimqPartition22 q := by
@@ -663,7 +663,7 @@ theorem dimqPartition22_at_substrate (q : ℝ) (hq_one : q > 1) :
     QOU.GaugeFieldFluidDynamics.qInteger_ne_zero q 3 hq_one (by norm_num)
   exact dimqPartition22_via_hook_formula q hq h2 h3
 
-/-- At substrate `q > 1`, `dim_q([2,1,1])` equals the hook formula. -/
+/-- At aether `q > 1`, `dim_q([2,1,1])` equals the hook formula. -/
 theorem dimqPartition211_at_substrate (q : ℝ) (hq_one : q > 1) :
     QOU.GaugeFieldFluidDynamics.qFactorial q 4 / QOU.GaugeFieldFluidDynamics.qHookProduct q [4, 1, 2, 1]
       = dimqPartition211 q := by
@@ -883,9 +883,9 @@ theorem dimqPartition32_eq_dimqPartition221 (q : ℝ) :
 theorem dimqPartition5_eq_dimqPartition11111 (q : ℝ) :
     dimqPartition5 q = dimqPartition11111 q := rfl
 
-/-! ### n=5 row/column hook-formula derivations (substrate-q) -/
+/-! ### n=5 row/column hook-formula derivations (aether-q) -/
 
-/-- Row partition `[5]` hook-formula at substrate q: dim_q = 1.
+/-- Row partition `[5]` hook-formula at aether q: dim_q = 1.
     Hook product = `[5]_q!`. -/
 theorem dimqPartition5_via_hook_formula (q : ℝ) (hq_one : q > 1) :
     QOU.GaugeFieldFluidDynamics.qFactorial q 5 / QOU.GaugeFieldFluidDynamics.qHookProduct q [5, 4, 3, 2, 1]
@@ -906,7 +906,7 @@ theorem dimqPartition5_via_hook_formula (q : ℝ) (hq_one : q > 1) :
       (mul_ne_zero h2 (mul_ne_zero h1 one_ne_zero))))
   exact div_self hne
 
-/-- Column partition `[1,1,1,1,1]` hook-formula at substrate q:
+/-- Column partition `[1,1,1,1,1]` hook-formula at aether q:
     same hook multiset as row [5], so reduces to the row case. -/
 theorem dimqPartition11111_via_hook_formula (q : ℝ) (hq_one : q > 1) :
     QOU.GaugeFieldFluidDynamics.qFactorial q 5 / QOU.GaugeFieldFluidDynamics.qHookProduct q [5, 4, 3, 2, 1]
@@ -916,7 +916,7 @@ theorem dimqPartition11111_via_hook_formula (q : ℝ) (hq_one : q > 1) :
 
 /-! ### n=6 row/column hook-formula derivations -/
 
-/-- Row partition `[6]` hook-formula at substrate q: dim_q = 1.
+/-- Row partition `[6]` hook-formula at aether q: dim_q = 1.
     Hook product = `[6]_q!`. -/
 theorem dimqRowPartition6_via_hook_formula (q : ℝ) (hq_one : q > 1) :
     QOU.GaugeFieldFluidDynamics.qFactorial q 6 / QOU.GaugeFieldFluidDynamics.qHookProduct q [6, 5, 4, 3, 2, 1] = 1 := by
@@ -948,7 +948,7 @@ theorem dimqColPartition6_via_hook_formula (q : ℝ) (hq_one : q > 1) :
     of n=5: explicit hook-formula computations giving the
     `dim_q` values from `WenzlBridgeConcrete.lean`. -/
 
-/-- `dim_q([4,1]) = [4]_q` via hook formula at substrate q. -/
+/-- `dim_q([4,1]) = [4]_q` via hook formula at aether q. -/
 theorem dimqPartition41_via_hook_formula (q : ℝ) (hq_one : q > 1) :
     QOU.GaugeFieldFluidDynamics.qFactorial q 5 / QOU.GaugeFieldFluidDynamics.qHookProduct q [5, 3, 2, 1, 1]
       = dimqPartition41 q := by
@@ -969,7 +969,7 @@ theorem dimqPartition41_via_hook_formula (q : ℝ) (hq_one : q > 1) :
   have h2 := QOU.GaugeFieldFluidDynamics.qInteger_ne_zero q 2 hq_one (by norm_num)
   field_simp
 
-/-- `dim_q([3,2]) = [5]_q` via hook formula at substrate q. -/
+/-- `dim_q([3,2]) = [5]_q` via hook formula at aether q. -/
 theorem dimqPartition32_via_hook_formula (q : ℝ) (hq_one : q > 1) :
     QOU.GaugeFieldFluidDynamics.qFactorial q 5 / QOU.GaugeFieldFluidDynamics.qHookProduct q [4, 3, 2, 1, 1]
       = dimqPartition32 q := by
@@ -990,7 +990,7 @@ theorem dimqPartition32_via_hook_formula (q : ℝ) (hq_one : q > 1) :
   have h2 := QOU.GaugeFieldFluidDynamics.qInteger_ne_zero q 2 hq_one (by norm_num)
   field_simp
 
-/-- `dim_q([2,1,1,1]) = [4]_q` via hook formula at substrate q.
+/-- `dim_q([2,1,1,1]) = [4]_q` via hook formula at aether q.
     Same as `[4,1]` (column-row duality at n=5). -/
 theorem dimqPartition2111_via_hook_formula (q : ℝ) (hq_one : q > 1) :
     QOU.GaugeFieldFluidDynamics.qFactorial q 5 / QOU.GaugeFieldFluidDynamics.qHookProduct q [5, 1, 3, 2, 1]
@@ -1012,7 +1012,7 @@ theorem dimqPartition2111_via_hook_formula (q : ℝ) (hq_one : q > 1) :
   have h2 := QOU.GaugeFieldFluidDynamics.qInteger_ne_zero q 2 hq_one (by norm_num)
   field_simp
 
-/-- `dim_q([2,2,1]) = [5]_q` via hook formula at substrate q.
+/-- `dim_q([2,2,1]) = [5]_q` via hook formula at aether q.
     Same as `[3,2]` (column-row duality at n=5). -/
 theorem dimqPartition221_via_hook_formula (q : ℝ) (hq_one : q > 1) :
     QOU.GaugeFieldFluidDynamics.qFactorial q 5 / QOU.GaugeFieldFluidDynamics.qHookProduct q [4, 2, 3, 1, 1]
@@ -1210,7 +1210,7 @@ noncomputable def n8_dimq_at (q : ℝ) (i : Fin 22) : ℝ :=
     corresponds to dim_q([n]) = 1, and the "column partition"
     entry at index `p(n) - 1` corresponds to dim_q([1ⁿ]) = 1.
     Both equal `qFactorial q n / qFactorial q n = 1` when
-    `qFactorial q n ≠ 0` (i.e., at substrate `q > 1`).
+    `qFactorial q n ≠ 0` (i.e., at aether `q > 1`).
 
     The intermediate non-trivial entries give the per-partition
     `dim_q(λ)` values via the closed-form hook formula. -/

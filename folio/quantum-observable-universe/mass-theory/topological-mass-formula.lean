@@ -25,7 +25,7 @@ LaTeX label: `conj:topological-mass-formula`
 - [thurston1978] https://library.slmath.org/books/gt3m/
 
 **Ground ring**: this is the *archimedean* (post-fibre-functor)
-realisation, so every quantity is a real number. The substrate ground
+realisation, so every quantity is a real number. The aether ground
 ring `R_q = ℤ[q, q⁻¹]` carries no ordering or division and cannot host
 `ℏ_q = (q-1)/q`, `div_pos`, or the positivity statements below; the
 specialisation `ι : R_q → ℝ, q ↦ q₀` is taken *before* these

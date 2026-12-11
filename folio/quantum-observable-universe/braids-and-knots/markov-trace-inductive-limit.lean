@@ -46,7 +46,7 @@ Per-n trace operator `τ_M_n : BraidWord n → ℝ`. Abstract at the
 chapter-block tier; concrete per-n discharges plug in via
 specialised theorems. -/
 
-/-- The Markov trace `τ_M_n` on `n`-strand braid words at substrate
+/-- The Markov trace `τ_M_n` on `n`-strand braid words at aether
     `q`. Returns the scalar `ℝ` value. Concrete per-n discharges
     plug in via the per-n classes. -/
 opaque tauM_n (q : ℝ) {n : ℕ} (w : BraidWord n) : ℝ

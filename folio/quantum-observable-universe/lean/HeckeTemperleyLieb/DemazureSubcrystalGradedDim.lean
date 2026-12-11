@@ -20,7 +20,7 @@ This file records the two q-independent structural facts the probe rests on:
 1. **Monotonicity (the A=3 obstruction).** A Bruhat sub-sum is `≤` the full sum
    (`1 ≤ [2]_q ≤ [3]_q` for `q ≥ 1`): the maximum of the A=3 Demazure family is
    the FULL ratio `[3]_q`.  Since `[3]_q` itself undershoots the A=3 strong target
-   at the substrate `q₀` (`[3]_{q₀} ≈ 3.34 < 3.81`, a q₀-numeric fact in the
+   at the aether `q₀` (`[3]_{q₀} ≈ 3.34 < 3.81`, a q₀-numeric fact in the
    probe), NO Demazure sub-crystal reaches A=3 — pure damping is monotone the
    WRONG way for the A=3 undershoot.
 
@@ -78,7 +78,7 @@ theorem q3_le_q4 (q : ℝ) (hq : 1 ≤ q) : q3 q ≤ q4 q := by
 /-- **A=4 bracket ordering: drop-top `[3]²_q ≤ [3]_q·[4]_q` = full.**
 The two endpoints of the A=4 Demazure bracket (keep 3 vs 4 reps of the A3→A4
 coset, holding A2→A3 full) are ordered for `q ≥ 1`.  The strong target `13.03`
-sits between them at the substrate `q₀` (`[3]²_{q₀} ≈ 11.17 < 13.03 < 15.74 ≈
+sits between them at the aether `q₀` (`[3]²_{q₀} ≈ 11.17 < 13.03 < 15.74 ≈
 [3][4]_{q₀}`, the q₀-numeric bracket in the probe). -/
 theorem demazure_A4_droptop_le_full (q : ℝ) (hq : 1 ≤ q) :
     q3 q * q3 q ≤ q3 q * q4 q := by

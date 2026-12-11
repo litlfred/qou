@@ -236,7 +236,7 @@ balanced sweep would.  But that difference is confined to a single point, and
 stating it as a *theorem* (`qIntBalCl_of_ne_one`) rather than a comment is what
 lets a site migrate and keep its `q = 1` case.
 
-The substrate sits at `q₀ ≈ 1.11 ≠ 1`, so production evaluation never sees the
+The aether sits at `q₀ ≈ 1.11 ≠ 1`, so production evaluation never sees the
 guard; it exists for the classical limit `q → 1`, which several sites take
 deliberately (`q-casimir-classical-limit`, `Hoefsmit.qBracket_at_one`).
 
@@ -327,7 +327,7 @@ same set as `q = ±1`:
   at zero.  The value `n` there is *not* a limit of anything — it is junk from a
   junk input.  The guard is stated on the denominator rather than on `q = ±1`
   because that is what the call sites wrote; nothing downstream evaluates at
-  `q = 0`, and the substrate sits at `q₀ ≈ 1.11`. -/
+  `q = 0`, and the aether sits at `q₀ ≈ 1.11`. -/
 noncomputable def qIntBalClSing (q : R) (n : ℕ) : R :=
   if q - q⁻¹ = 0 then (n : R) else qIntBal q n
 

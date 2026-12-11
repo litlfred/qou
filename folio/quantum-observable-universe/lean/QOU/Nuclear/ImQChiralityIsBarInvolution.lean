@@ -1,5 +1,5 @@
 /-
-# `arg q` is the chirality coordinate only on the unit circle — and the substrate is not on it
+# `arg q` is the chirality coordinate only on the unit circle — and the aether is not on it
 
 Bean `qou-c66b` (`conj:im-q-physical-role`), companion to the probe
 `imq_chirality_is_the_bar_involution_probe`. Sequel to
@@ -36,13 +36,13 @@ sign.
 
 `conj_eq_inv_iff_modulus_one` below: `q̄ = q⁻¹ ⟺ |q|² = 1`. Candidate (i)
 places itself *"near the unit circle"* — the Kashaev regime `q = e^{2πi/N}` —
-and **there it is right**. What it is not is a statement about the substrate:
+and **there it is right**. What it is not is a statement about the aether:
 `|q₀| = 1.10998`, so `substrate_off_unit_circle` applies and the two flips are
 different maps. Measured, they are `0.20906` apart, **18.83 % of `q₀`**, and
 the one the corpus calls the mirror is `q₀⁻¹ = 0.9009182839557414922` — a
 **real** number requiring no `Im q` at all.
 
-So at the substrate the role candidate (i) proposes for `arg q` is already
+So at the aether the role candidate (i) proposes for `arg q` is already
 carried, in full, by a real-`q` mechanism the corpus has developed in detail:
 the bar involution and its `P_avg`/`P_skew` split — which is `rem:im-q-vs-p-skew`,
 the conjecture's *own* exclusions block.
@@ -67,7 +67,7 @@ citations.
 ## Scope
 
 Scope-(b) for the first leg, citing the exact identity below. Both legs are
-scoped to the **archimedean evaluation at the substrate**, and neither touches
+scoped to the **archimedean evaluation at the aether**, and neither touches
 the **fibre**, where `AGENTS.md`'s fibre-vs-observable banner leaves `Im q`
 unconstrained and where the Kashaev root-of-unity regime actually lives.
 Candidate (i) may well be right on the fibre; what closes is its archimedean
@@ -95,7 +95,7 @@ iff `s = 1`.
 This is the whole first leg: candidate (i)'s identification of chirality with
 conjugation is the corpus's identification of it with the bar involution
 **precisely on `|q| = 1`**, which is the regime candidate (i) names, and it is
-not the regime the substrate is in. -/
+not the regime the aether is in. -/
 theorem conj_eq_inv_iff_modulus_one {x y s : ℝ} (hs : s = x ^ 2 + y ^ 2)
     (hne : x ≠ 0 ∨ y ≠ 0) :
     (x * (s - 1) = 0 ∧ y * (s - 1) = 0) ↔ s = 1 := by
@@ -110,7 +110,7 @@ theorem conj_eq_inv_iff_modulus_one {x y s : ℝ} (hs : s = x ^ 2 + y ^ 2)
       · linarith
   · intro h; subst h; simp
 
-/-- **The substrate is off the unit circle.** `q₀` is real with `1 < q₀`, so
+/-- **The aether is off the unit circle.** `q₀` is real with `1 < q₀`, so
 `|q₀|² = q₀² > 1`. Hence `conj_eq_inv_iff_modulus_one` does not apply there and
 the two chirality candidates are genuinely different maps — measured `0.20906`
 apart, 18.83 % of `q₀`. -/
@@ -121,7 +121,7 @@ theorem substrate_off_unit_circle {x : ℝ} (hx : 1 < x) : x ^ 2 + (0 : ℝ) ^ 2
   simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, add_zero] at h
   linarith
 
-/-- **The corpus's mirror of the substrate is real.** `q ↦ q⁻¹` sends a real
+/-- **The corpus's mirror of the aether is real.** `q ↦ q⁻¹` sends a real
 `q > 1` to a real number in `(0, 1)` — so the chirality flip the corpus uses
 needs no imaginary part whatsoever, which is the positive form of the first
 leg. -/
@@ -146,7 +146,7 @@ Hypotheses, each doing visible work:
 * `hform` — E2's exact imaginary-part numerator from `ImQRealityLocus`.
 
 The first two say the same quantity both negates and does not, so it vanishes;
-`im_qbeta_zero_iff_e2` turns that into `Im q = 0` on the substrate branch. Note
+`im_qbeta_zero_iff_e2` turns that into `Im q = 0` on the aether branch. Note
 the two premises pull in opposite directions and that is the entire content:
 neither alone gives anything. -/
 theorem chirality_invariance_forces_real_q {x y imAtQ imAtConjQ : ℝ} (hx : 1 / 2 < x)

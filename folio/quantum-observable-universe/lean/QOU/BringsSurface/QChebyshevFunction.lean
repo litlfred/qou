@@ -23,7 +23,7 @@ specialisation.** Two independent archimedean ingredients pin it:
    `ℝ` for exactly this), and it is the definitional content of a
    prime-counting partial sum, not an incidental convenience.
 
-So this block sits on the observation side of the substrate→archimedean wall.
+So this block sits on the observation side of the aether→archimedean wall.
 Generalising it to `{R : Type*} [CommRing R]` would be unfaithful: it would
 have to drop either the real power in the weights or the order relation in the
 cut-off. Recorded here so §7c sweeps stop re-flagging the file — it reads as a

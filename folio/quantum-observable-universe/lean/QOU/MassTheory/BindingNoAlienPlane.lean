@@ -70,7 +70,7 @@ built, not excluded, and not the same question as C1's (bean `qou-wgnx`), which
 concerns a different module.
 
 §7c: everything here is `ℤ` arithmetic on ranks and slopes — no ordering on a
-substrate quantity, no `ℝ`.  Sorry-free.
+aether quantity, no `ℝ`.  Sorry-free.
 
 -- Ref: [ramis-sauloy2006] https://arxiv.org/abs/math/0611521
 -- Ref: [ramis-sauloy-zhang2013] https://arxiv.org/abs/0903.0853

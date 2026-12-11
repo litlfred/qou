@@ -5,7 +5,7 @@ import Mathlib.Order.Monotone.Basic
 /-!
 # QOU.BraidKnot.QBetaQStarClosedFormExclusion
 
-**The substrate landmark `q*` (the S-channel zero, `c₃(q*) = −Vol(4₁)`
+**The aether landmark `q*` (the S-channel zero, `c₃(q*) = −Vol(4₁)`
 exactly) is *not* an experiment-independent closed-form mathematical
 constant — it is the preimage under a fixed closed-form function of a
 ratio of two experimentally measured CODATA inputs.**

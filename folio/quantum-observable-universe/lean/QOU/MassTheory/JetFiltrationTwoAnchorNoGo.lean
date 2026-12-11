@@ -15,7 +15,7 @@ both" observation the jet-filtration probe recorded only as Python assertions
 (W5 of the 2026-07-24 binding-mass workplan, formalize-first). Three facts:
 
 * **(S) step-lock** — for every `q ≥ 1`, `[4]_q ≥ 4`. The A=3→A=4 graded step is
-  bounded below by its classical value at *every* admissible substrate `q`; since
+  bounded below by its classical value at *every* admissible aether `q`; since
   the data step `ρ_strong(4)/ρ_strong(3) ≈ 3.418 < 4`, the graded step overshoots
   the data step for all `q ≥ 1` (a `q`-independent, AME-independent invariant).
 * **(M) single-knob monotonicity** — both `q ↦ [3]_q` and `q ↦ [3]_q·[4]_q` are

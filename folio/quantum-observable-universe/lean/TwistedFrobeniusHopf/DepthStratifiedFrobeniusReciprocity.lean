@@ -60,7 +60,7 @@ namespace QOU.BraidKnot
     §7c: the FR-pullback weight algebra below is pure field arithmetic
     (a `dim_q²·χ / ([n]_q!·Z)` ratio), so it is stated over a generic
     `{R : Type*} [Field R]`. This module is now wholly on the algebraic
-    side of the substrate→archimedean wall: the empirical decimal
+    side of the aether→archimedean wall: the empirical decimal
     *variance records* (ordered `ℝ` literals) that used to sit further
     down have been split out into the sibling
     `QOU.BraidKnot.DepthStratifiedFrobeniusReciprocityVariance`. -/

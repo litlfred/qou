@@ -231,7 +231,7 @@ theorem signPoly_neg_on_interval (q : ℝ) (hq1 : 1 ≤ q) (hq2 : q ≤ 3/2) :
 /-- The proton e⁻ coefficient is negative for all q ∈ (1, 3/2].
 
     Since q₀ ≈ 1.110 ∈ (1, 3/2], this proves the proton has
-    negative trefoil demand at the physical substrate parameter.
+    negative trefoil demand at the physical aether parameter.
 
     Combined with neutron_trefoil_neg (which holds for ALL q > 1),
     both nucleons have e⁻ < 0 — the beta decay channel is open. -/

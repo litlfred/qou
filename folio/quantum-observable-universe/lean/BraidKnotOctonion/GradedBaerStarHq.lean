@@ -25,7 +25,7 @@ namespace QOU.BraidKnot
 
 /-- **Graded Baer-* on $\mathcal{H}_q$ across the depth filtration.**
 
-    `Hq` is the substrate convolution Hopf algebra with its bar
+    `Hq` is the aether convolution Hopf algebra with its bar
     involution $*\colon q \mapsto q^{-1}$ (a real `InvolutiveStar`);
     `depth` is the iterated-integral depth grading $G^{(0)} \subseteq
     G^{(1)} \subseteq \cdots$.

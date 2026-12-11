@@ -103,7 +103,7 @@ theorem skein_divisibility (q : ℝ) (hq : q ≠ 1) :
 
     Two halvings (each dividing by [2]_q) more than compensate
     one tripling (multiplying by [3]_q).  The margin between
-    [2]_q² and [3]_q is exactly q — the substrate parameter.
+    [2]_q² and [3]_q is exactly q — the aether parameter.
 
     At q = 1: 2² - 3 = 1.  At q₀ ≈ 1.1097: 2.11² - 3.34 ≈ 1.11. -/
 -- Ref: [lagarias2010] The Ultimate Challenge: The $3x+1$ Problem — see folio/schema/references.ts

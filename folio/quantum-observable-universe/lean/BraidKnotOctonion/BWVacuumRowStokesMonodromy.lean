@@ -11,7 +11,7 @@ import BraidKnotOctonion.BringWPlaneMonodromy
 
 The passage that #3677 pinned — the colored-WRT vacuum row `bwS0Concrete = S_{0λ}·θ_λ^{f}` realizing the
 Verlinde measure `W_λ = ‖S_{0λ}‖²` at the fibre root of unity `‖q‖=1`, versus its value at the
-observable substrate `q₀>1` — is naively read as **analytic continuation** of a `q`-series from `‖q‖=1`
+observable aether `q₀>1` — is naively read as **analytic continuation** of a `q`-series from `‖q‖=1`
 to `q₀`. That reading is wrong for this framework. The correct categorical framing (audit §1) is the
 **Riemann–Hilbert / Stokes** one: the analytic continuation of the solutions of a linear `q`-difference
 connection *is* its **monodromy** — "continue to `q₀`" becomes "apply the monodromy operator", a morphism

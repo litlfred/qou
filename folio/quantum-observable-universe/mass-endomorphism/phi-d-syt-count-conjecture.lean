@@ -114,7 +114,7 @@ class PhiD4FConjecture (n : ℕ) (lam_syt_count : ℕ) (q : ℝ) : Type where
   /-- The hypothesis `d_λ = 4 · f_λ`. -/
   d_lambda_eq_four_f : d_lambda = 4 * lam_syt_count
   /-- Residual scalar capturing the conjecture's predictive accuracy
-      at substrate q. -/
+      at aether q. -/
   conjecture_residual : ℝ
   /-- The conjecture residual vanishes (closed form matches prediction). -/
   conjecture_residual_eq_zero : conjecture_residual = 0

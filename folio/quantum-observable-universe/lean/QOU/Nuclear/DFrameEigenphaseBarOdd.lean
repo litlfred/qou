@@ -98,7 +98,7 @@
   Base ring (§7c): `CommRing` for the division-free parity algebra; the
   uniqueness and the closed form need inverses and so take `[Field F]`, with
   `(2 : F) ≠ 0` carried as an explicit hypothesis rather than assumed. Nothing
-  archimedean — no ordering, no `Real.sqrt` — so the substrate→archimedean wall
+  archimedean — no ordering, no `Real.sqrt` — so the aether→archimedean wall
   is not crossed.
 
   -- Ref: [leitner2026] bean `qou-cds1`; `docs/audits/2026-08-25-qbeta-ck-ladder-convention-d-eigenphase-window.md`

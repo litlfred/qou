@@ -16,7 +16,7 @@ connection tried on the colour-cubic family, `A⁰ = X dz`, has trivial holonomy
 So the trivial-holonomy connection is excluded as the aether connection at the physical pin; this
 is a structural (scope-(b)) exclusion of **that connection**, by the invariant "the KZ generator
 satisfies `K² = (q − q⁻¹)K + 1`, and `1` satisfies it only if `q = q⁻¹`". It says nothing about any
-other connection: an instance of the class for the substrate tower remains open.
+other connection: an instance of the class for the aether tower remains open.
 
 Nothing archimedean beyond `q = e^t` with `t : ℝ`; no measured value enters.
 

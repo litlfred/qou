@@ -194,7 +194,7 @@ gap" would get written down, and that is false.
 
 **The limitation, stated so it cannot be quoted away.** `fullBar_add_barEven`
 plus the fact that every constant is bar-even means `z_D + c` is full-bar for
-ANY constant `c`. So a full-bar parameter can take ANY value at the substrate
+ANY constant `c`. So a full-bar parameter can take ANY value at the aether
 pin, and bar-parity therefore constrains the FUNCTIONAL FORM of `z(q)`, not its
 value. `one_not_fullBar` excludes `z ≡ 1` as a choice of parameter; it does NOT
 exclude the required VALUE (`z_required ≈ 0.99850`), which a full-bar function

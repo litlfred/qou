@@ -20,16 +20,16 @@ namespace QOU.BraidKnot
 universe u
 
 /-- The braid datum a confinement level is taken at: a closed braid (by its NF
-    permutation index) with a strand count, at a substrate parameter. -/
+    permutation index) with a strand count, at an aether parameter. -/
 structure BraidDatum (R : Type u) [CommRing R] where
   /-- The closed braid (encoded by its NF permutation index). -/
   braidIndex : ℕ
   /-- Number of strands `n(K)`. -/
   nStrands : ℕ
-  /-- Substrate parameter. -/
+  /-- Aether parameter. -/
   q : R
 
-/-- **Confinement level** of a closed braid at substrate parameter `q`.
+/-- **Confinement level** of a closed braid at aether parameter `q`.
 
     `valid` is the filtration predicate `fun d ℓ => T_w(d) ∈ J^ℓ(d.q)`, carried
     as a parameter — a function of the datum — so that `level` is determined by

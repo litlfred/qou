@@ -45,7 +45,7 @@ The proved core (`parity_odd_card`, `frobenius_positivity_filter`) lives
 entirely in `ZMod 2` and `Finset` and mentions no scalars at all. The only
 scalars are the parent/daughter Hoefsmit `G`-function products, and the sole
 thing asked of them is `0 ≤ ·`; so they take values in a generic ordered
-commutative ring and the substrate evaluation is `R := ℝ`.
+commutative ring and the aether evaluation is `R := ℝ`.
 -/
 
 namespace QOU.ParticleInteractions

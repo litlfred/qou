@@ -37,7 +37,7 @@ objectives at *any* feasible pair.
 * `lp_duality_gap_nonneg` — the gap `primalObj − dualObj` is non-negative.
 
 The base ring is a generic `{R : Type*}` with `[CommRing R] [LinearOrder R]
-[IsStrictOrderedRing R]` — the substrate-side (§7c) statement of an inequality
+[IsStrictOrderedRing R]` — the aether-side (§7c) statement of an inequality
 that later specialises to `ℝ` at the numerical witnesses without any change to
 the proof.
 

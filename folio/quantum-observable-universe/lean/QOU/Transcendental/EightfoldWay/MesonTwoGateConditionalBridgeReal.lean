@@ -38,7 +38,7 @@ open QOU.EightfoldWay.MesonKaonPionSchwingerBridge
 /-- **Gate 1 (`§3b-cond`, zero global instances):** Strong-core channel identification
 `R_strong = [3]_q [4]_q` (`V₂ ⊗ Sym²_q W₃*` / `H₄` Stiefel 2-frame index against unit pion baseline). -/
 class KaonPionStrongCoreChannelGate (q R_strong : ℝ) : Prop where
-  /-- Substrate parameter lies in `1 < q`. -/
+  /-- Aether parameter lies in `1 < q`. -/
   one_lt_q : 1 < q
   /-- Strong mass-squared ratio equals `[3]_q [4]_q`. -/
   strong_core_eq_3x4 : R_strong = qIntBal q 3 * qIntBal q 4

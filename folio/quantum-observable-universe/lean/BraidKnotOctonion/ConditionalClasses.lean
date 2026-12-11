@@ -46,7 +46,7 @@ class SingleVolumeIrrational : Prop where
 
     Local re-declaration of the upstream
     `QOU.Archimedean.PLCorrectnessHypotheses` class.  Concrete
-    content: at every substrate parameter `q > 1`, the baryon-
+    content: at every aether parameter `q > 1`, the baryon-
     period ratio is bounded between two non-negative real values
     (an existence statement for the Picard-Lefschetz decomposition
     of the period integral, with explicit witness bounds). -/

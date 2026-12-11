@@ -30,7 +30,7 @@ four atoms (one degree of validation each). This file therefore proves things
 
 §7c: generic `Field`, no `ℝ`. The C spelling needs a square root of `q`, which
 is supplied as a hypothesis `s^2 = q` rather than by `Real.sqrt`, so nothing
-here crosses the substrate→archimedean wall.
+here crosses the aether→archimedean wall.
 -/
 import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic.FieldSimp

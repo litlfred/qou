@@ -25,7 +25,7 @@ decuplet. Identifier names are unchanged pending an owner decision on renaming.
 
 Everything here is tier **standard**: it is true of the defining representation of any
 `SU(3)` and is not evidence for the framework.  It is a consequence of the *extended* axioms
-(the postulated `W`), not of the single-fibre substrate.  What it adds over the earlier
+(the postulated `W`), not of the single-fibre aether.  What it adds over the earlier
 arithmetic (`10 = 10`, `27 = 10 + 16 + 1`) is that the multiplets are read off **from `W`**:
 
 1. `symCube_card_of_flavour_volume` — at a fibre where `Λ³W ≅ 𝟙` reads `C(n,3) = 1`, the

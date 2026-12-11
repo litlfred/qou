@@ -46,10 +46,10 @@ assignment, and no T-odd rescaling can push the total below it.
 At `α = E₀ = 4.185981 MeV`:
 
     floor           α·log 4              = 5.8030 MeV
-    substrate       -α·log(μ₊μ₋)         = 7.0377 MeV   (μ₊μ₋ = 0.186142)
+    aether       -α·log(μ₊μ₋)         = 7.0377 MeV   (μ₊μ₋ = 0.186142)
     nature          B(³S₁) + B(¹S₀)      = 2.2246 - 0.0736 = 2.1510 MeV
 
-The substrate over-binds the two-nucleon total by **3.27×**, and the floor
+The aether over-binds the two-nucleon total by **3.27×**, and the floor
 over-binds it by **2.70× no matter what the projector scalars are**. Satisfying
 the floor at all would need `α ≤ 2.1510/log 4 = 1.5516 MeV`, against the
 framework's `4.1860 MeV`.
@@ -73,7 +73,7 @@ intuitive repair is "the two isospin channels carry only a fraction `s < 1` of
 the trace, because the colour-only fibre lacks a spin or spatial factor, so the
 floor drops." It does not. Under `μ₊ + μ₋ = s` the cap is `μ₊μ₋ ≤ s²/4`, which
 *shrinks* with `s`, so a smaller normalisation binds *harder*. Reaching nature's
-total forces `1 < s` (`reaching_target_forces_over_unit_sum`) — at the substrate
+total forces `1 < s` (`reaching_target_forces_over_unit_sum`) — at the aether
 target, `s ≥ 1.547` — and a projector decomposition of a single normalised trace
 cannot exceed `1`. So this route makes the discrepancy worse, not better.
 

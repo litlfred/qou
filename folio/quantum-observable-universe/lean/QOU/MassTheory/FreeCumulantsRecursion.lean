@@ -77,7 +77,7 @@ evaluation below, extending
 
 Generic `{R : Type*} [CommRing R]` throughout — every statement is a
 polynomial identity in the formal cumulants `κ_k` (or a `ℕ`-valued
-count). No ordering, no `Real`, no archimedean construct, no substrate
+count). No ordering, no `Real`, no archimedean construct, no aether
 `q₀`. Reuses the merged `freeMoment₀,…,freeMoment₄`.
 -/
 import QOU.MassTheory.FreeCumulants

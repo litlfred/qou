@@ -50,7 +50,7 @@ isotope step — a genuine, derived, 0-fit structural finding.
 **scope-(b) CONDITIONAL on** the Brunnian level deficit being non-negative
 (`τ_L₄ ≤ 1`), exactly the invariant #4360 proved for the bare Borromean closed
 form.  Whether the specific 4-component (width-3 cabled, H₁₂) Brunnian deficit is
-`≥ 0` at the substrate `q₀` is the companion probe's measured input
+`≥ 0` at the aether `q₀` is the companion probe's measured input
 (`computations/deltalambda/helium_four_body_cluster_probe.py`); its leading order
 rises to `O(h⁶)` (Milnor length-4 vs the Borromean length-3 `O(h⁴)`), verified by
 the lift-is-coefficient-ratio invariant carried over here.  The magnitude of

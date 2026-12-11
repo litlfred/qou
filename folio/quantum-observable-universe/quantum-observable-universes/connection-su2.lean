@@ -9,7 +9,7 @@ The categorical connection on O(SU(2)):
 - Connection 1-form: A = A₁ω₁ + A₂ω₂ + A₃ω₃ ∈ Ω¹(A, Ad(A))
 - Covariant derivative: ∇f = df + A·f  (Leibniz rule)
 - Curvature: F_∇ = dA + A ∧ A ∈ Ω²(A, Ad(A)), which is A-linear
-- When substrate parameter q is introduced, deforms to Woronowicz
+- When aether parameter q is introduced, deforms to Woronowicz
   3D-calculus on O_q(SU(2))
 
 LaTeX label: `ex:connection-su2`

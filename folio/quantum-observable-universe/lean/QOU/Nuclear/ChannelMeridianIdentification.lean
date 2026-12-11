@@ -1,12 +1,12 @@
 /-
-  Is the T5 channel's `u` the substrate-matched Murakami meridian?  (bean qou-5nze)
+  Is the T5 channel's `u` the aether-matched Murakami meridian?  (bean qou-5nze)
 
   CONTEXT (PR #4513).  `PhiBSArgumentIdentification.SDeformedVolumeChannel`
-  documents its field `u : ℝ → ℂ` as "the substrate → deformation map `u(q₀)`
+  documents its field `u : ℝ → ℂ` as "the aether → deformation map `u(q₀)`
   (log meridian holonomy)", and `DeltaLambdaT5Assembly.s_channel_at_substrate`
   reads `ϑ_K = Im(u(q₀))` off it under the hypothesis `Re(u(q₀)) = ln q₀`.
   Separately `Knot.DeformedMeridianWinding` proves, sorry-free, that the
-  substrate-matched Murakami meridian for 4₁ is `u = N·t − 2πi·k` (`t = ln q₀`).
+  aether-matched Murakami meridian for 4₁ is `u = N·t − 2πi·k` (`t = ln q₀`).
   If the two `u` were the same object, `ϑ_K` would be QUANTIZED (`Im u = −2πk`).
   This file settles whether they are.
 
@@ -31,7 +31,7 @@
   contradicting the measured `S_μ > 0 > S_p`.
 
   SCOPE — (a), not (b), per AGENTS.md §"Before declaring refuted".  What is
-  excluded is the CONJUNCTION "the channel's `u` is the substrate-matched
+  excluded is the CONJUNCTION "the channel's `u` is the aether-matched
   Murakami meridian" + the T5 `Re u = ln q₀` hypothesis.  Both source objects
   stand on their own.  No value of `A_ω` is derived, no `ϑ_K` is proposed, and
   nothing here is wired to production.
@@ -74,7 +74,7 @@ arbitrary deformation map `u`, an arbitrary deformed volume `V` and an arbitrary
 Stokes constant `A`, the S-channel class is inhabited — witnessed by the `S`
 that the class identity itself names.  Hence `SDeformedVolumeChannel` places NO
 condition whatsoever on `u`, and in particular does not impose the Murakami
-substrate matching `u = N·t − 2πi·k`.  Any quantization of `Im u` must therefore
+aether matching `u = N·t − 2πi·k`.  Any quantization of `Im u` must therefore
 come from OUTSIDE the class.
 
 **This is deliberately a `def`, never an `instance`.**  Registering it for
@@ -95,7 +95,7 @@ def channelFree (u : ℝ → ℂ) (V : ℂ → ℂ) (A : ℝ) :
 
 /-! ## 2. The identification forces the degenerate colour `N = 1` -/
 
-/-- **`Re u = ln q₀` forces trivial colour.**  The substrate-matched meridian
+/-- **`Re u = ln q₀` forces trivial colour.**  The aether-matched meridian
 has real part `N·t`; demanding it equal `t` (the T5 hypothesis `hRe`, with
 `t = ln q₀ ≠ 0` for `q₀ ≠ 1`) forces `N = 1`.
 
@@ -118,7 +118,7 @@ theorem color_eq_one_of_re_eq_log {N k : ℕ} {P t : ℝ} (ht : t ≠ 0)
   exact_mod_cast hN
 
 /-- Contrapositive, in the form the deformed volume conjecture cares about: at
-any non-degenerate colour `N ≠ 1`, the substrate-matched meridian's real part is
+any non-degenerate colour `N ≠ 1`, the aether-matched meridian's real part is
 NOT `ln q₀`, so the T5 hypothesis `hRe` fails outright. -/
 theorem re_ne_log_of_color_ne_one {N k : ℕ} {P t : ℝ} (ht : t ≠ 0) (hN : N ≠ 1) :
     (meridian P ((N : ℝ) * t) k).re ≠ t :=
@@ -130,7 +130,7 @@ theorem re_ne_log_of_color_ne_one {N k : ℕ} {P t : ℝ} (ht : t ≠ 0) (hN : N
 period of the logarithmic meridian, i.e. the generator of the kernel of the
 formal exponential `u ↦ q = exp u` on the imaginary axis.  The winding-`k`
 meridian has `Im u = −P·k`.  If the anchor is boost-dominated, `(P·k)² < t²`,
-and the substrate scale is below one period, `|t| < P`, then `k = 0`.
+and the aether scale is below one period, `|t| < P`, then `k = 0`.
 
 Stated for an abstract period: winding `k` multiplies the holonomy by
 `exp(−iPk) = 1`, the trivial root of unity, so only the period enters, and

@@ -129,19 +129,19 @@ namespace QOU.BraidKnot.HoefsmitPipeline.ConditionalAudit
 /-- Local mirror of the conjecture's axiomatised class.  The canonical
     declaration lives in
     `QOU.Archimedean.HyperbolicVolumeTranscendence` and carries the
-    full `no_relation` field over the concrete substrate volumes
+    full `no_relation` field over the concrete aether volumes
     `Vol(4₁)`, `Vol(5₂)`, `Vol(𝓑₃)`; this local mirror states the same
     *shape* over abstract reals so the §3b-cond banner audit recognises
     the conditional-on-class structure without a cross-module import. -/
 class HyperbolicVolumeIndependence (v₁ v₂ v₃ : ℝ) : Prop where
   /-- No non-trivial ℚ-monomial relation holds among the three
-      substrate hyperbolic volumes `v₁ v₂ v₃` (the figure-8, `5₂`, and
+      aether hyperbolic volumes `v₁ v₂ v₃` (the figure-8, `5₂`, and
       Borromean complement volumes, carried as class parameters): for
       any finitely-supported rational coefficient assignment over
       exponent triples, a vanishing weighted power-sum forces all
       coefficients to vanish.  Mirrors
       `HyperbolicVolumeTranscendence.no_relation`, which fixes the three
-      concrete substrate volumes — the volumes are *parameters* of the
+      concrete aether volumes — the volumes are *parameters* of the
       class, not universally quantified (a `∀ v₁ v₂ v₃` field would be
       false, e.g. at `v₁ = 0`, hence uninhabitable). -/
   no_relation :
@@ -152,7 +152,7 @@ class HyperbolicVolumeIndependence (v₁ v₂ v₃ : ℝ) : Prop where
       ∀ ijk, f ijk = 0
 
 /-- **Conditional consequence of `HyperbolicVolumeIndependence`** (per
-    CLAUDE.md §3b-cond): the three substrate hyperbolic volumes are
+    CLAUDE.md §3b-cond): the three aether hyperbolic volumes are
     ℚ-linearly independent — no non-trivial rational linear combination
     vanishes.  This is the degree-1 specialisation of `no_relation`
     (support `{(1,0,0),(0,1,0),(0,0,1)}`), deriving a genuine

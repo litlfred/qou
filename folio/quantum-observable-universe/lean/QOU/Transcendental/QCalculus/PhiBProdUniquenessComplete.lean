@@ -9,7 +9,7 @@ normal-form identity (`PhiBProdHrRatio`) — into a `phiBProd` uniqueness statem
 remaining inputs are the honest regularity hypothesis `MeromorphicNFOn Φ₁` (the physical second
 solution is in normal form) and the density of the two periodicity loci.
 
-`phiBProd_uniqueUpToScalar` — any substrate `FaddeevPhi` + `FaddeevPhiStripGrowth` solution `Φ₁`
+`phiBProd_uniqueUpToScalar` — any aether `FaddeevPhi` + `FaddeevPhiStripGrowth` solution `Φ₁`
 in meromorphic normal form, with the two dense periodicity loci, is proportional to `phiBProd`.
 Everything analytic is now a theorem: input 1 (`MeromorphicOn phiBProd`), the elliptic-freedom
 exclusions, the strip-growth `hbdd`, the zero-isolation `hΦ₂_iso`, and the normal-form identity
@@ -27,8 +27,8 @@ open QOU.MathlibExt.FaddeevQuantumDilogarithm
 
 namespace QOU.QBeta.PhiBProdUniquenessComplete
 
-/-- **`phiBProd` uniqueness up to scalar (substrate; `hr_ratio` + `hΦ₂_iso` discharged).**
-Any `FaddeevPhi` solution `Φ₁` at the substrate that is `FaddeevPhiStripGrowth` (comparable to
+/-- **`phiBProd` uniqueness up to scalar (aether; `hr_ratio` + `hΦ₂_iso` discharged).**
+Any `FaddeevPhi` solution `Φ₁` at the aether that is `FaddeevPhiStripGrowth` (comparable to
 `phiBProd`) and in meromorphic normal form, with the two dense periodicity loci, is proportional
 to `phiBProd`. The strip-growth `hbdd`, the zero-isolation, and the normal-form identity are all
 internalized as theorems; only the loci-density hypotheses remain. -/

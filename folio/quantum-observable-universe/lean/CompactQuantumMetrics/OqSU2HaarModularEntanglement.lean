@@ -685,7 +685,7 @@ theorem uqCasimirSpinHalf_algebraic_identities {K : Type*} [Field K] (h2 : (2 : 
     field_simp
     ring
 
-/-- **Strict Substrate Window Bounds on `uqCasimirSpinHalf` (`3 / 4 < C_2^{(q)}(1/2) < 1`):**
+/-- **Strict Aether Window Bounds on `uqCasimirSpinHalf` (`3 / 4 < C_2^{(q)}(1/2) < 1`):**
 Over any ordered field with `0 < q` and `q ≠ 1`, `3 / 4 < uqCasimirSpinHalf q < 1`. -/
 theorem uqCasimirSpinHalf_strict_bounds
     {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]

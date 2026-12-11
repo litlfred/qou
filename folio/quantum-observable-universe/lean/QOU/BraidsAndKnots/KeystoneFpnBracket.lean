@@ -17,7 +17,7 @@ at the **archimedean / deuteron-observable** level rather than the pure-`ℤ` st
 
 **Honest scope.** Unlike the defect cubic (a proved `ℤ` identity), the bracket bounds are
 **q₀-derived real numbers** from the algebraic `W_(2,1)` (the `n=3` standard-rep weight) evaluated at
-the substrate: the lower bound is the LP-dual `a_K/R` ratio `≈ 0.39479017` (witness
+the aether: the lower bound is the LP-dual `a_K/R` ratio `≈ 0.39479017` (witness
 `computations/a-K-via-lp-dual.witness.json`); the upper bound `≈ 0.66067` and the bracket framing are
 the #2503/#2528 consumer of `W_(2,1)`. Those derivations live in the q₀ **compute layer**; they are
 **cited here, not re-derived in Lean**. The Lean content is the **gate predicate** (`f_pn` lands the

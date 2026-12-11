@@ -62,7 +62,7 @@ namespace QOU.BraidKnot
 universe u
 
 /-- The q-bracket `[n]_q = (q^n − q^{-n}) / (q − q⁻¹)` for `n : ℕ`,
-    extended via `Real.rpow` for symbolic substrate evaluation. -/
+    extended via `Real.rpow` for symbolic aether evaluation. -/
 noncomputable def qBracket (q : ℝ) (n : ℕ) : ℝ :=
   if n = 0 then 0
   else (q ^ n - q ^ (-(n : ℤ))) / (q - q⁻¹)
@@ -112,7 +112,7 @@ noncomputable def E0 (q m_e : ℝ) : ℝ := m_e / (q * (q - 1))
 
 /-- The expression `κ_closed q m_e := −E₀(q, m_e) · log(1/h(q)) / ([2]_q · [3]_q)`.
 
-    At the substrate parameter `q₀ ≈ 1.10998` it evaluates to `−1.0704239`.
+    At the aether parameter `q₀ ≈ 1.10998` it evaluates to `−1.0704239`.
 
     **No physical quantity is claimed for this value.**  It was proposed as a
     magic-shell coupling slope and matched to `−1.0707908`, a number since
@@ -160,7 +160,7 @@ theorem E0_pos {q m_e : ℝ} (hq : 1 < q) (hm : 0 < m_e) :
   have h3 : 0 < q * (q - 1) := mul_pos h1 h2
   exact div_pos hm h3
 
-/-- **κ is negative** under the substrate conditions `q > 1, m_e > 0`,
+/-- **κ is negative** under the aether conditions `q > 1, m_e > 0`,
     `0 < hParam q < 1`, and `0 < qBracket q 2 · qBracket q 3`.
 
     The sign follows structurally: `E₀ > 0` (Hecke energy positive),

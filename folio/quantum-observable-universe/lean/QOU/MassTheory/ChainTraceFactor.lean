@@ -223,7 +223,7 @@ theorem L_strict_mono {logSym : K → K}
   unfold bondConstantPP bondConstantPN bondConstantNN
   exact ⟨neg_lt_neg (hlog hpn hhi), neg_lt_neg (hlog hnn hlo)⟩
 
-/-- `h = q - q⁻¹ > 0` for `q > 1`: the hypothesis the substrate supplies. -/
+/-- `h = q - q⁻¹ > 0` for `q > 1`: the hypothesis the aether supplies. -/
 theorem heckeH_pos {q : K} (hq : 1 < q) : 0 < heckeH q := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq
   unfold heckeH QStep.stepTwo

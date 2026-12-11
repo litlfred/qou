@@ -81,8 +81,8 @@ piecewise-constant function of `q` on `(1, ∞)`, with discontinuities
 exactly at the metallic ratios `{δ_n}`.
 
 Furthermore, `N(q₀) = 252` (the experimental count) under the
-**substrate** evaluation, which would convert the observational 252
-into a substrate-derived prediction. -/
+**aether** evaluation, which would convert the observational 252
+into an aether-derived prediction. -/
 
 /-- Catalog-blind SDP-feasibility count, declared opaque pending the
     parametric-SDP enumeration infrastructure (sib. infra to
@@ -98,7 +98,7 @@ class CatalogBlindSDPCount (q₀ : ℝ) where
   /-- `blindSDPCount` jumps at every metallic ratio. -/
   jumps_at_metallic : ∀ n : ℕ, ∃ ε > 0,
     blindSDPCount (metallic n - ε) ≠ blindSDPCount (metallic n + ε)
-  /-- At the substrate value `q₀` (a parameter of the class; the decimal muon-pin literal
+  /-- At the aether value `q₀` (a parameter of the class; the decimal muon-pin literal
       `substrate_q` was retired 2026-12-11), the count equals 252. -/
   count_at_substrate : blindSDPCount q₀ = 252
 

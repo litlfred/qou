@@ -41,7 +41,7 @@ function while being bound to the constant `0`, encoding a special-case
 vanishing as if it were the function. The Chain 1 β NEGATIVE verdict
 (PR #1768) it recorded is about `D(qⁿ)` for **real positive** `q`, where `D`
 vanishes for the trivial reason that `D` vanishes on the whole real axis —
-not because Bloch–Wigner is degenerate on the substrate.
+not because Bloch–Wigner is degenerate on the aether.
 
 The real Bloch–Wigner function now lives in
 [`QOU/Archimedean/BlochWignerLobachevsky.lean`](../Archimedean/BlochWignerLobachevsky.lean)
@@ -50,7 +50,7 @@ therefore valid off the unit circle. The genuine vanishing statement is
 `BlochWigner_lob_real_eq_zero` there: it is *proved* from `Λ(0) = Λ(π/2) = 0`
 rather than asserted by definition, and it makes the actual content visible —
 `D` vanishes on the reals because a real shape parameter degenerates the
-tetrahedron, which is a fact about `D`, not about the substrate.
+tetrahedron, which is a fact about `D`, not about the aether.
 
 That the corpus carries a sharp non-zero Bloch–Wigner value elsewhere
 (`D(y₊) = Vol(5₂)/3`, published as Broadhurst eq (73)) is the practical reason

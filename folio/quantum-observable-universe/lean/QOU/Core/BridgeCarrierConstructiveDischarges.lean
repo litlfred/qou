@@ -124,7 +124,7 @@ instance instBringsEulerCharacteristicContextInt :
     QOU.ArchimedeanUniverse.BringsEulerCharacteristicContext ℤ :=
   bringsContextOf245 1
 
-/-- Canonical `BringsEulerCharacteristicContext R_q` instance at the formal substrate parameter
+/-- Canonical `BringsEulerCharacteristicContext R_q` instance at the formal aether parameter
 `q = LaurentPolynomial.T 1 ∈ ℤ[q, q⁻¹]`. -/
 noncomputable instance instBringsEulerCharacteristicContextRq :
     QOU.ArchimedeanUniverse.BringsEulerCharacteristicContext QOU.Archimedean.R_q :=

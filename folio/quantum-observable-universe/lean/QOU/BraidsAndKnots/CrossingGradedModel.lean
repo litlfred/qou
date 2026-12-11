@@ -25,7 +25,7 @@ strategy (iii) taken as the *definition* of the spectrum:
    level is a `YangMillsMassGap` witness (`crossingGradedYMG`), and
    the millennium-conjecture class `HasYangMillsMassGap` receives its
    first in-framework instance (`instHasYangMillsMassGapCrossingGraded`)
-   — for the **model**, on the substrate window `1 < q ≤ 2`.
+   — for the **model**, on the aether window `1 < q ≤ 2`.
 
 **What this module does NOT prove (the honest residue of S1c):**
 that the *physical* brane-tower transfer matrix on `End(Aₙ)` has a
@@ -97,8 +97,8 @@ theorem crossingGradedTM_filtration (q : ℝ) (hq : 1 < q)
     show minCrossingEnergy q ≤ (k : ℝ) * minCrossingEnergy q
     nlinarith
 
-/-- **The model tower carries the uniform substrate gap** on the
-    substrate window `1 < q ≤ 2` — the full S1b/S1c pipeline composed:
+/-- **The model tower carries the uniform aether gap** on the
+    aether window `1 < q ≤ 2` — the full S1b/S1c pipeline composed:
     crossing-graded construction ⟹ `CrossingFiltration` ⟹
     `SubstrateGap`. -/
 theorem crossingGraded_substrateGap (q : ℝ) (hq : 1 < q) (hq2 : q ≤ 2)
@@ -134,7 +134,7 @@ noncomputable def crossingGradedYMG (q : ℝ) (hq : 1 < q) (hq2 : q ≤ 2)
 
 /-- The millennium-conjecture class `HasYangMillsMassGap` is
     **non-vacuous in-framework**: the crossing-graded model
-    instantiates it on the substrate window `1 < q ≤ 2`.
+    instantiates it on the aether window `1 < q ≤ 2`.
 
     MODEL CAVEAT (as above): this witnesses the `HasYangMillsMassGap`
     interface (`1 < q` and `massGapBound q ≤ gapValue`) for the

@@ -20,7 +20,7 @@ The previous revision carried the perturbation identity as a class field
 forbidden by AGENTS.md §3b-cond item 5.  This is corrected:
 
 - The class `VolumePerturbationContext` carries **genuine data**
-  — the substrate parameter `q`, the Markov parameter `z`, the volume
+  — the aether parameter `q`, the Markov parameter `z`, the volume
   `Vol(4_1)`, the vertex-volume-perturbation sequence `δΦ`, and the
   Markov-reduced strand amplitude `strandAmplitude` — together with
   the *definitional* Markov-parameter link `z = 1/(√q + 1/√q)` and the
@@ -54,10 +54,10 @@ theorem qIntSym_zero (q : K) : qIntSym q 0 = 0 := by
   simp [qIntSym]
 
 /-- Data of the `volume_perturbation` claim.  All fields are *inputs*
-    (the substrate/geometry data, the vertex-volume-perturbation sequence,
+    (the aether/geometry data, the vertex-volume-perturbation sequence,
     and the separated Markov-peel and strand-amplitude reductions). -/
 class VolumePerturbationContext (K : Type*) [CommRing K] where
-  /-- Substrate parameter `q : K`. -/
+  /-- Aether parameter `q : K`. -/
   q : K
   /-- Markov parameter `z = 1 / (√q + 1/√q)`. -/
   z : K

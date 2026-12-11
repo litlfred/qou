@@ -27,10 +27,10 @@ namespace QOU.Archimedean
 
 
 /-- Abstract context (inputs) for the `borromean_hopf_energy_crossover`
-    claim — the substrate parameter, the Borromean volume, and the two
+    claim — the aether parameter, the Borromean volume, and the two
     phase masses and binding energies.  No field asserts a conclusion. -/
 class BorromeanHopfEnergyCrossoverContext where
-  /-- Substrate parameter `q : ℝ` (`q > 1`). -/
+  /-- Aether parameter `q : ℝ` (`q > 1`). -/
   q : ℝ
   q_gt_one : 1 < q
   /-- Borromean hyperbolic volume `V_B ≈ 7.32772`. -/
@@ -48,7 +48,7 @@ class BorromeanHopfEnergyCrossoverContext where
 /-- **Manuscript statement** (full body):
 
 **Proposition.**
-Let $q > 1$ be the substrate parameter and $\hbar_q = (q-1)/q$.
+Let $q > 1$ be the aether parameter and $\hbar_q = (q-1)/q$.
 Consider $6$ quarks (two baryon-number units) with flavor content
 $(\mathfrak{u}, \mathfrak{d}, \mathfrak{s})^{\otimes 2}$.  These
 $6$ quarks can be assembled in two topologically distinct

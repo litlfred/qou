@@ -93,14 +93,14 @@ namespace QOU.BraidsAndKnots
 
 universe u
 
-/-- Markov parameter `z` and amplitude `h` at substrate `q`,
+/-- Markov parameter `z` and amplitude `h` at aether `q`,
     polymorphic in the ground ring `R`.
 
     `z` is the convention-D Markov parameter `q³/(q² + 1)`, pinned by
     the division-free relation `z · (q + q⁻¹) = q²`; and `h = q - q⁻¹`
     with the units inverse.  No square root is needed. -/
 structure HeckeQ (R : Type u) [CommRing R] where
-  /-- The substrate parameter `q`, a unit of `R`. -/
+  /-- The aether parameter `q`, a unit of `R`. -/
   q : Rˣ
   /-- The convention-D Markov parameter `z = q³/(q² + 1)`, pinned by the
       division-free relation `z · (q + q⁻¹) = q²`. -/

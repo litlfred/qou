@@ -10,7 +10,7 @@ differ by an `n`-dependent normalisation factor:
 
   J_K(β̂, q) = C(n, q) · tr_M(β)
 
-where `C(n, q)` depends on the number of strands and the substrate
+where `C(n, q)` depends on the number of strands and the aether
 parameter but NOT on the braid word `β`. Therefore ratios of Markov
 traces between braids are exact — the normalisation cancels:
 
@@ -34,12 +34,12 @@ namespace QOU.BraidsKnots
     Markov trace to the Jones polynomial. Its exact form is
     `(-q^{1/2} - q^{-1/2})^{n-1} · (-q^{-3/2})^{-w(β)}`, but
     the key property is that it depends on `n` (strand count) and
-    `q` (substrate), NOT on the braid word `β`. -/
+    `q` (aether), NOT on the braid word `β`. -/
 -- Ref: [jones1987] §3, normalisation theorem
 noncomputable def jonesNormFactor (n : ℕ) (q : ℝ) (hq : 0 < q) : ℝ :=
   (-(Real.sqrt q + 1 / Real.sqrt q)) ^ (n - 1)
 
-/-- For a fixed strand count `n` and substrate `q`, the ratio of
+/-- For a fixed strand count `n` and aether `q`, the ratio of
     Markov traces of two braids equals the ratio of their Jones
     polynomials. The normalisation factor `C(n, q)` cancels. -/
 -- Ref: [jones1987] §3

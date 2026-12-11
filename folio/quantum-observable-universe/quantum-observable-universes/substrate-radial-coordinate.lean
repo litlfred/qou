@@ -5,7 +5,7 @@ import Mathlib.Tactic
 /-!
 # QOU.aether_radial_coordinate — q governs radial/phase coordinates
 
-Within the contact affine chart U_ξ, the substrate parameter q
+Within the contact affine chart U_ξ, the aether parameter q
 governs radial and phase coordinates:
 - Deep-quantum (q → ∞): Z → 0, state vertical
 - Classical boundary (q → 1): Z → ∞, state horizontal
@@ -16,7 +16,7 @@ LaTeX label: `prop:aether-radial-coordinate`
 
 ## References
 
-- [leitner2026] §1-quantum-observable-universe/substrate-radial-coordinate
+- [leitner2026] §1-quantum-observable-universe/aether-radial-coordinate
 
 **Ground ring**: `ℝ` (archimedean realisation).
 Evaluates formal results at q₀ ≈ 1.1098 for comparison with
@@ -26,11 +26,11 @@ See `GroundRingAnnotations.lean`.
 
 namespace QOU
 
-/-- **Substrate radial coordinate**: the relationship between
-    the substrate parameter q and the affine coordinate Z. -/
+/-- **Aether radial coordinate**: the relationship between
+    the aether parameter q and the affine coordinate Z. -/
 -- Ref: [leitner2026] §1
 structure SubstrateRadialCoordinate where
-  /-- The substrate parameter q > 1. -/
+  /-- The aether parameter q > 1. -/
   q : ℝ
   /-- q > 1. -/
   q_gt_one : 1 < q

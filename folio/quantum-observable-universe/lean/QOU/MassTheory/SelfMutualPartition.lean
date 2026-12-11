@@ -28,7 +28,7 @@ linking number). This file resolves two residuals it left open:
   many clasps, is the carrier's crossing structure — a topological input, saturation-limited for
   heavy `A` (`QOU.Mass.CoordinationSaturation`).
 
-What stays open (honest): the identification of the substrate *mass observable* with this crossing
+What stays open (honest): the identification of the aether *mass observable* with this crossing
 energy at the full Markov-trace granularity (the self energy closes to the q-dimension self-trace
 `lw`; the archimedean dressing `m = m_e·Vol·lw/ℏ_q²`). The additive-partition assignment is proved
 here; its lift to the exact mass formula is the remaining modelling step, not a fit.

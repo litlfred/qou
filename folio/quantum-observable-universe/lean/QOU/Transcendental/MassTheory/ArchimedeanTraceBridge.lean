@@ -26,7 +26,7 @@ the observable free energy, so the additive partition `SelfMutualPartition` assu
 from Jones multiplicativity — and binding is exactly the connected (interaction) free energy, which
 vanishes iff the constituents are independent.
 
-What stays a modelling input (stated, not faked): (1) that the substrate assembly amplitude *is* the
+What stays a modelling input (stated, not faked): (1) that the aether assembly amplitude *is* the
 Markov trace, multiplicative under the nucleon-assembly connected sum (a citable theorem for the
 Jones polynomial, asserted here as the hypothesis `Multiplicative`); (2) the dimensional dressing
 `m = m_e · Vol · lw / ℏ_q²` (the CAL-1 scale `m_e`, the geometric `Vol`, the CAL-2 cusp `1/ℏ_q²`) —
@@ -110,9 +110,9 @@ theorem bindingFreeEnergy_pos_iff (I : ℝ) (hI : 0 < I) :
 The bridge above carries `0 < T` as a hypothesis because `log` needs a nonzero (here positive)
 argument. That hypothesis is **not** a genuine assumption for the amplitudes the framework actually
 uses: the categorical amplitudes are quantum dimensions, built from quantum integers `[n]_q`, and at
-the substrate modulus `q > 1` every quantum integer is strictly positive
+the aether modulus `q > 1` every quantum integer is strictly positive
 (`QOU.MathlibExt.qInt_pos`). So for the quantum-integer amplitude class the positivity follows from
-the substrate constraint `q > 1` and is discharged, not assumed. (The *multiplicativity* input — that
+the aether constraint `q > 1` and is discharged, not assumed. (The *multiplicativity* input — that
 the assembly amplitude factorises as `(∏ Tᵢ)·I` — is the separate, still-open item: the Jones trace
 is multiplicative under connected sum, `J(K₁#K₂)=J(K₁)·J(K₂)`. That is now PROVED algebraically in
 `QOU.MathlibExt.MarkovTraceMultiplicative` and consumed in the capstone section at the end of this
@@ -125,7 +125,7 @@ noncomputable def qIntR (q : ℝ) (n : ℕ) : ℝ := ∑ i ∈ range n, q ^ i
 
 /-- **A quantum integer at `q > 1` is strictly positive** — a sum of positive powers. This is the
 positivity the framework's amplitudes carry (quantum dimensions are built from `[n]_q`), so `0 < T`
-is discharged by the substrate constraint `q > 1`, not assumed. -/
+is discharged by the aether constraint `q > 1`, not assumed. -/
 theorem qIntR_pos {q : ℝ} (hq : 1 < q) {n : ℕ} (hn : 0 < n) : 0 < qIntR q n := by
   unfold qIntR
   apply Finset.sum_pos
@@ -139,7 +139,7 @@ theorem qIntRProd_pos {ι : Type*} (s : Finset ι) (q : ℝ) (hq : 1 < q) (n : �
 
 /-- **The binding identity with the positivity hypothesis DISCHARGED**, for amplitudes drawn from
 the quantum-integer class (constituent self-amplitudes `Tᵢ = [nᵢ]_q`, interaction factor `[m]_q`).
-No `0 < T` is assumed: at the substrate `q > 1` positivity is a theorem (`qIntR_pos`). The
+No `0 < T` is assumed: at the aether `q > 1` positivity is a theorem (`qIntR_pos`). The
 mass-deficit binding equals the connected free energy `−log [m]_q`. Only the *multiplicativity* input
 — that the assembly amplitude factorises as `(∏ Tᵢ)·[m]_q` — remains carried by the shape of the
 statement; that is the Jones-connected-sum theorem, the open formalisation item. -/

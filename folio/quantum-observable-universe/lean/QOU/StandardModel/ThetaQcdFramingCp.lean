@@ -19,7 +19,7 @@ angle to lie in `{0, π}`?**
 
 The **bar-involution** `bar` (the corpus `def:bar-involution`:
 `σᵢ ↦ σᵢ⁻¹`, `q ↦ q⁻¹`) is the CP / charge-conjugation operation on the
-Hecke fibre. On the substrate circle `q = e^{iφ}`, `q ↦ q⁻¹` is exactly
+Hecke fibre. On the aether circle `q = e^{iφ}`, `q ↦ q⁻¹` is exactly
 complex conjugation, so **bar-invariance = reality**. We prove the clean
 algebraic core:
 
@@ -87,7 +87,7 @@ def IsCPEven [CommRing R] [BarInvolution R] (x : R) : Prop :=
 /-- `x` is a **pure phase**: `x̄ · x = 1` (unit modulus), so `x` is a unit
     and its bar is its inverse. For a `q`-power `Θ = qᵏ` this is automatic,
     since `bar (qᵏ) = q⁻ᵏ = Θ⁻¹`. Physically: the keystone "framing-is-phase"
-    result, `|Θ| = 1` on the substrate circle. Stated division-free over a
+    result, `|Θ| = 1` on the aether circle. Stated division-free over a
     commutative ring (base-ring strangler, milestone `qou-ifwe`); over a field
     it is `bar x = x⁻¹`. -/
 def IsPurePhase [CommRing R] [BarInvolution R] (x : R) : Prop :=
@@ -185,7 +185,7 @@ end Conjecture
 The framing phase of a knot composite with writhe `w` is `Θ = q^{w·c}`,
 `c = 1/2`. For the CP structure only the *bar-image* matters; we record
 that any `q`-power is automatically a pure phase, and that CP-evenness of
-`qⁿ` is exactly `q^{2n} = 1` — which at a real substrate `q₀ > 1` forces
+`qⁿ` is exactly `q^{2n} = 1` — which at a real aether `q₀ > 1` forces
 `n = 0` (zero net writhe), i.e. `Θ = 1`, `θ = 0`. At a root of unity
 (the fibre level) `q^{2n}=1` has nontrivial solutions — the
 fibre-vs-observable distinction (AGENTS.md). -/
@@ -200,7 +200,7 @@ theorem bar_pow (q : R) (n : ℕ) : BarInvolution.bar (q ^ n) = (BarInvolution.b
   | succ k ih => rw [pow_succ, BarInvolution.bar_mul, ih, ← pow_succ]
 
 /-- A `q`-power framing phase is automatically a **pure phase**, given
-    only that `bar q · q = 1` (the defining action of bar on the substrate
+    only that `bar q · q = 1` (the defining action of bar on the aether
     parameter, `bar q = q⁻¹`). Uses `bar (qⁿ) = (bar q)ⁿ`; division-free. -/
 theorem purePhase_qpow {q : R} (hbarq : BarInvolution.bar q * q = 1)
     (n : ℕ) : IsPurePhase (q ^ n) := by
@@ -219,7 +219,7 @@ theorem bar_qpow {q : R} (hbarq : BarInvolution.bar q = q⁻¹) (n : ℕ) :
 
 /-- **CP-evenness of `Θ = qⁿ` is exactly `q^{2n} = 1`.** Combined with
     `framingPhase_eq_pm_one`, this says: the writhe framing phase is
-    CP-even iff `q^{2n}=1`, and then `Θ = ±1`. At a real substrate
+    CP-even iff `q^{2n}=1`, and then `Θ = ±1`. At a real aether
     `q₀ > 0, q₀ ≠ 1`, `q₀^{2n}=1 ⟺ n = 0 ⟹ Θ = 1 ⟹ θ = 0`. -/
 theorem cpEven_qpow_iff {q : R} (hq : q ≠ 0) (hbarq : BarInvolution.bar q = q⁻¹)
     (n : ℕ) : IsCPEven (q ^ n) ↔ q ^ (2 * n) = 1 := by

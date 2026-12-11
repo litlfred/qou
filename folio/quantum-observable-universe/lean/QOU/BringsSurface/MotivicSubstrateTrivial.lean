@@ -6,13 +6,13 @@ import QOU.BringsSurface.MotivicSubstrate
 A minimal `MotivicBaseRing ℤ ℤ trivialTarget` instance, where every
 realisation target is just `ℤ` and every field is the obvious choice.
 The instance witnesses **inhabitability** of the class — guarding
-against accidental over-constraint — but is **not** the QOU substrate
+against accidental over-constraint — but is **not** the QOU aether
 at `q₀`.
 
 The principal open item (GAP 6a in the
 [2026-05-02 forward-derivation audit](../../../../../docs/audits/2026-05-02-forward-derivation-pre-archimedean.md))
 is to produce a concrete `MotivicBaseRing` for the QOU motivic
-substrate over `ℚ(q₀)`.  See
+aether over `ℚ(q₀)`.  See
 [2026-05-04 GAP 6a + 18a scoping](../../../../../docs/audits/2026-05-04-gap-6a-18a-scoping.md)
 for the precise outstanding mathematical work.
 

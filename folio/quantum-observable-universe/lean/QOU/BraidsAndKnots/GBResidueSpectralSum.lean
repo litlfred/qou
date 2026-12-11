@@ -69,7 +69,7 @@ class GBResidueSpectralSum (R : Type*) [CommRing R] [LinearOrder R] where
   descended : R
   /-- The confinement-level cutoff. -/
   levelBound : ℕ
-  /-- The substrate parameter. -/
+  /-- The aether parameter. -/
   q : R
   /-- The roots of unity indexed by filtration level. -/
   roots : Fin levelBound → RootOfUnity R

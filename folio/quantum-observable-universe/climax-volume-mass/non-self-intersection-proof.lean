@@ -19,7 +19,7 @@ Part of the formal proof chain. The parameter `q` is the canonical
 indeterminate of `R_q`. The Planck-scale quantities `ℏ_q = 1 − q⁻¹`,
 `[2]_q = q + q⁻¹`, and the repulsion kernel require inversion and the
 ordering `0 < ·`; these are archimedean and live over `ℝ` (post-`τ`
-evaluation at the substrate point `q₀ > 1`).
+evaluation at the aether point `q₀ > 1`).
 -/
 
 namespace QOU
@@ -36,7 +36,7 @@ def q_param : R_q := LaurentPolynomial.T 1
 /-- The inverse indeterminate `q⁻¹` of `R_q`. -/
 def q_inv_param : R_q := LaurentPolynomial.T (-1)
 
-/-- The quantum Planck constant at a given (archimedean) substrate
+/-- The quantum Planck constant at a given (archimedean) aether
     parameter value. -/
 def hbarQ (q : ℝ) : ℝ := 1 - q⁻¹
 

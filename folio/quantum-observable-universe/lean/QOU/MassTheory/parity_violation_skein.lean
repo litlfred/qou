@@ -25,7 +25,7 @@ namespace QOU.Archimedean
     typed fields below; sub-claims encode the three steps of the manuscript
     derivation (eigenvalue asymmetry / Skein mirror / iff `q = 1`). -/
 class ParityViolationSkeinContext where
-  /-- Substrate parameter `q : ℝ`. -/
+  /-- Aether parameter `q : ℝ`. -/
   q : ℝ
   /-- The Hecke-eigenvalues on the symmetric / antisymmetric channels
       `(S²V, Λ²V)`. -/
@@ -39,7 +39,7 @@ class ParityViolationSkeinContext where
   /-- Manuscript sub-claim (ii): Skein-mirror invariance is equivalent
       to `q = q⁻¹`. -/
   claim_ii_skein_mirror_iff_eigenvalue_eq : parityInvariant ↔ q = q⁻¹
-  /-- Manuscript sub-claim (iii): the substrate ray excludes `q = ±1`. -/
+  /-- Manuscript sub-claim (iii): the aether ray excludes `q = ±1`. -/
   claim_iii_q_ne_one_on_substrate : q ≠ 1
 
 /-- **Manuscript statement** (full body):
@@ -58,7 +58,7 @@ A positive crossing $L_{+}$ carries the eigenvalue $q$; a negative
 crossing $L_{-}$ carries $-q^{-1}$.  Parity $\mathcal{P}$ exchanges
 $L_{+} \leftrightarrow L_{-}$ but does not change $q$ --- hence
 $\mathcal{P}$-invariance forces $q = -q^{-1}$, i.e.\ $q^{2} = -1$,
-impossible on the substrate ray.  The sign-asymmetry of the eigenvalue
+impossible on the aether ray.  The sign-asymmetry of the eigenvalue
 pair (inherited from $P|_{\Lambda^{2} V} = -\mathrm{id}$) is the
 algebraic source of P-violation; it is not a physical postulate added
 to the framework.

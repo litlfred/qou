@@ -27,7 +27,7 @@ the closest integer to the real minimiser.*
 
 The Lean encoding records the quadratic shape + the convexity claim
 (`α(A) > 0`) as a single proposition.  Concretising `a_C` and `a_A`
-to the substrate-derived Coulomb/Pauli scales is downstream work.
+to the aether-derived Coulomb/Pauli scales is downstream work.
 
 -- Ref: [leitner2026] quantum-observable-universe/archimedean-universe/integer-stability.md
 -/

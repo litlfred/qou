@@ -47,7 +47,7 @@ namespace QOU.MassTheory.QReebEigenphaseCompact
 
 /-- **The trivial-rep character is a growing scaling, not a bounded angle.** The trivial 1-dimensional
 Hecke representation sends every generator `σ_i ↦ q`, so its character on a positive-writhe braid word is
-`q^w` (`w = exponent sum`). At the substrate `q > 1` with `w > 0` this exceeds the trivial dimension
+`q^w` (`w = exponent sum`). At the aether `q > 1` with `w > 0` this exceeds the trivial dimension
 `1 = f^{(n,)}`: the boost channel is a pure real scaling. -/
 theorem trivial_char_is_scaling (q : ℝ) (hq : 1 < q) {w : ℕ} (hw : w ≠ 0) : 1 < q ^ w :=
   one_lt_pow₀ hq hw
@@ -80,8 +80,8 @@ source of the missing scale `C_knot`. This is why the route is "difference-only"
 in angular coordinates. The scale must come from *outside* the character data (a radial `Vol·ρ` input).
 
 NOTE — this is **scope-(a)** (the eigenphase route adds nothing new), NOT a scope-(b) claim that *no*
-substrate function yields `C_knot`: `C_knot` is dimensionless and bounded (3.3–9.3), so no
-dimensional/boundedness argument excludes a substrate function in general. Only the eigenphase
+aether function yields `C_knot`: `C_knot` is dimensionless and bounded (3.3–9.3), so no
+dimensional/boundedness argument excludes an aether function in general. Only the eigenphase
 *reparametrization* is excluded, by the bijection below. -/
 
 end QOU.MassTheory.QReebEigenphaseCompact

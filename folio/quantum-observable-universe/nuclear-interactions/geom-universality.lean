@@ -41,7 +41,7 @@ choices of evaluator would give different predicted masses.
 
 The uniqueness is staged on three axiomatised hypotheses:
 universality (already declared above as `HyperbolicVolumeTranscendence`),
-categorical functoriality (carried by the QOU substrate; treated
+categorical functoriality (carried by the QOU aether; treated
 as a per-evaluation predicate below), and a **canonical
 normalisation seed** (the Family-A linking weight at the
 Borromean 𝓑₃, the framework's reference knot).
@@ -56,7 +56,7 @@ construction is the open work (cf. `prop:hoefsmit-scattering-pipeline`).
 /-- A per-knot VolDensity evaluator: takes a knot/link
     representative `K` (abstracted as a generic type to avoid
     committing to a specific knot encoding here) and the
-    substrate parameter `q`, returns the categorical volume in ℝ. -/
+    aether parameter `q`, returns the categorical volume in ℝ. -/
 abbrev GeomFullEval (Knot : Type) : Type := Knot → ℝ → ℝ
 
 /-- **Categorical functoriality (axiomatised).**  The VolDensity
@@ -102,7 +102,7 @@ class GeomFullFunctorial {Knot : Type} (G : GeomFullEval Knot) where
     every knot.  In production this seed is the Family-A
     linking-weight evaluation at the Borromean 𝓑₃ (the framework's
     canonical reference) extended functorially to all knots; the
-    class is parametrised by `seed` to keep the substrate model
+    class is parametrised by `seed` to keep the aether model
     abstract. -/
 class GeomFullCanonicalSeed {Knot : Type} (G : GeomFullEval Knot)
     (seed : GeomFullEval Knot) : Prop where
@@ -194,12 +194,12 @@ namespace QOU.BraidKnot.GeomUniversality.ConditionalAudit
     volume-form independence): the categorical volume-density value of
     a knot is a property of the knot alone — any two functorial
     evaluators that agree pointwise yield the same volume at every
-    substrate parameter `q`.  Stated in the shape of the claim, not as
+    aether parameter `q`.  Stated in the shape of the claim, not as
     a bare `True`.  `sorry` in any concrete instance is understood as
     conjecture per §3b. -/
 class HyperbolicVolumeIndependence where
   /-- The canonical (evaluator-independent) volume-density functional:
-      a function of the knot and the substrate parameter alone. -/
+      a function of the knot and the aether parameter alone. -/
   canonicalVol : ∀ {Knot : Type}, Knot → ℝ → ℝ
   /-- **The conjecture itself**: every functorial volume-density
       evaluator `G` that factors through the fibre functor equals the

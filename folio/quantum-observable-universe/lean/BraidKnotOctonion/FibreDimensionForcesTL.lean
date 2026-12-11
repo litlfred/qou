@@ -57,7 +57,7 @@ whose content is that the two `q^{-N}` contributions cancel. Hence
 Everything is **division-free**: `q⁻¹` is carried as a separate element `qi`
 with `q * qi = 1`, and `q^N`, `q^{-N}` as `a`, `ai` with `a * ai = 1`. Nothing
 below mentions `ℝ`, an ordering, or a numerical `q₀` — this is the fibre
-(formal `q`) side of the substrate/archimedean wall, per AGENTS §7c.
+(formal `q`) side of the aether/archimedean wall, per AGENTS §7c.
 
 ## What this does NOT establish
 

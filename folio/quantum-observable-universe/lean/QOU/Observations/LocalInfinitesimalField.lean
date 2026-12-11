@@ -5,7 +5,7 @@ import QOU.Observations.StandardPart
 
 **§3b-cond class axiomatisation** for content block
 [`conj:local-infinitesimal-field`](../../../appendix-surreals/local-infinitesimal-field.md):
-*Substrate parameter as a local infinitesimal field `ε(x)`*.
+*Aether parameter as a local infinitesimal field `ε(x)`*.
 
 Primary conjecture carrier with **no instance** — the honest open state per
 AGENTS.md §3b-tax.
@@ -50,7 +50,7 @@ below will still be what it restricts to.
   conjecture: a *global* `ε` is exactly what the appendix already has, so a
   carrier that permitted a constant family would assert nothing new.
 * **Part 2 — standard-part global constant.** "`st(ε(x)) = 0` for all `x`, so
-  the classical substrate is `q = 1` everywhere." Encoded as infinitesimality,
+  the classical aether is `q = 1` everywhere." Encoded as infinitesimality,
   which is the block's own framing (`ε` is a section of the sheaf of
   *infinitesimals*); `standardPart_eq_zero` below derives the `st` form from it
   using the corpus's own `StandardPart` API.
@@ -66,13 +66,13 @@ See `Asymptotics.lean` for why the Conway-normal-form machinery is not available
 from Mathlib.
 
 `q₀` is a parameter too, not a literal. Writing `0.11` into a carrier would fix a
-substrate pin inside a conjecture and require re-editing whenever the pin moves.
+aether pin inside a conjecture and require re-editing whenever the pin moves.
 
 ## Base ring (§7c)
 
 `K` is a generic `[SurrealBase K]`. `ℝ` enters only through `standardPart` and
 `leadingCoeff`'s codomain — the archimedean shadow the conjecture is *about* —
-and through `SurrealField`'s own `ofReal`. No numerical substrate value appears.
+and through `SurrealField`'s own `ofReal`. No numerical aether value appears.
 -/
 
 namespace QOU.AppendixSurreals
@@ -81,7 +81,7 @@ open SurrealField
 
 universe u v
 
-/-- **The substrate parameter is a local infinitesimal field.**
+/-- **The aether parameter is a local infinitesimal field.**
 
 The conjecture of
 [`conj:local-infinitesimal-field`](../../../appendix-surreals/local-infinitesimal-field.md):
@@ -96,13 +96,13 @@ Parameters are the caller's data:
 * `ε x` — the local infinitesimal at `x`;
 * `leadingCoeff` — the `ω⁻¹` coefficient in Conway normal form, which this tree
   does not construct;
-* `q₀` — the archimedean substrate value, a parameter rather than a literal.
+* `q₀` — the archimedean aether value, a parameter rather than a literal.
 
 An instance **is** the conjecture, for that data. None is provided. -/
 class LocalInfinitesimalField (X : Type v) (K : Type u) [SurrealBase K]
     (ε : X → K) (leadingCoeff : K → ℝ) (q₀ : ℝ) : Prop where
   /-- **Part 2.** Every local value is infinitesimal, so the classical
-      substrate is `q = 1` at every point. -/
+      aether is `q = 1` at every point. -/
   infinitesimal : ∀ x : X, IsInfinitesimal (ε x)
   /-- **Part 1 — local variation.** The family is genuinely non-constant.
       Without this the conjecture collapses to the global `ε` the appendix
@@ -110,7 +110,7 @@ class LocalInfinitesimalField (X : Type v) (K : Type u) [SurrealBase K]
       nothing new. -/
   local_variation : ∃ x y : X, ε x ≠ ε y
   /-- **Part 3.** The leading `ω⁻¹` coefficient is globally constant and equals
-      the archimedean substrate deviation. -/
+      the archimedean aether deviation. -/
   leadingCoeff_const : ∀ x : X, leadingCoeff (ε x) = q₀ - 1
 
 -- **No instance is provided — that is the honest open state** (AGENTS.md
@@ -132,7 +132,7 @@ namespace LocalInfinitesimalField
 variable {X : Type v} {K : Type u} [SurrealBase K]
   {ε : X → K} {leadingCoeff : K → ℝ} {q₀ : ℝ}
 
-/-- **The classical substrate is `q = 1` everywhere** — the block's part 2 in
+/-- **The classical aether is `q = 1` everywhere** — the block's part 2 in
 its own `st` form, derived rather than assumed.
 
 The class states infinitesimality, which is the block's framing (`ε` is a
@@ -166,7 +166,7 @@ entirely.
 `local_variation` cannot hold when there is nowhere to vary, so the conjecture
 is genuinely falsifiable by the shape of `X` alone. Under the previous schema
 `⟨0, rfl⟩` closed the class for every choice of everything, including a
-one-point scheme, so "the substrate fluctuates" had nothing to fail against.
+one-point scheme, so "the aether fluctuates" had nothing to fail against.
 
 This is also the precise sense in which the conjecture says more than the
 appendix's existing global `ε`. -/

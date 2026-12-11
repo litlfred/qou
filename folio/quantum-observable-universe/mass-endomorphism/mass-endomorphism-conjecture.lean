@@ -10,7 +10,7 @@ The mass-endomorphism conjecture asserts that the Hecke mass element
 Φ_mass(β) ∈ H_n(R, q) admits a closed-form NF decomposition expressible
 in terms of:
   - the braid word β,
-  - the substrate parameter q,
+  - the aether parameter q,
   - the quantum dilogarithm Φ_q.
 
 This file encodes the conjecture as a Lean `class` whose fields are
@@ -38,7 +38,7 @@ namespace QOU.WedderburnMass
       - a finite list of generators (the NF basis) with coefficients,
       - the transient (brane-tower) component as a Σ Φ_q(z_i),
       - the algebraic-volume coordinates z_i,
-      - the substrate parameter q ∈ R.
+      - the aether parameter q ∈ R.
 
     The `vol_identity` field is the asserted equality
     Σ_i Φ_q(z_i) = Vol(K)/ℏ_q² — the topological-decomposition
@@ -46,7 +46,7 @@ namespace QOU.WedderburnMass
     "What is known"). -/
 -- Ref: [leitner2026] conj:mass-endomorphism
 class MassEndomorphism (R : Type*) [CommRing R] (β : Type*) where
-  /-- The substrate parameter q ∈ R. -/
+  /-- The aether parameter q ∈ R. -/
   q : R
   /-- The number of brane levels N (depends on the braid word β). -/
   N : ℕ

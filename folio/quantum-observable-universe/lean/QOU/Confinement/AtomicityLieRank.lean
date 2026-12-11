@@ -179,7 +179,7 @@ theorem sl2_toMatrix_ad_h :
     simp [LinearMap.toMatrix_apply, hb0, hb1, hb2, LieAlgebra.ad_apply, rhe, rhf]
 
 /-- **T3-lie CLOSED — `rank 𝔰𝔩₂ ≤ 1`** (over a field with `2 ≠ 0`, e.g. the
-    characteristic-zero substrate). Chain: the frame
+    characteristic-zero aether). Chain: the frame
     (`rank ≤ natTrailingDegree (charpoly (ad h))`), basis-independence of `charpoly`
     (`charpoly_toMatrix`), the diagonal `toMatrix` (`sl2_toMatrix_ad_h`), and
     `charpoly (diagonal ![0,2,−2]) = ∏(X − C dᵢ) = X³ − 4X` whose trailing

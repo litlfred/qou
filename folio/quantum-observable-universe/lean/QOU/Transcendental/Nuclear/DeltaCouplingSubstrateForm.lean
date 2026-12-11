@@ -2,7 +2,7 @@
 Copyright (c) 2026 Carl Leitner. All rights reserved.
 Released under MIT license. Authors: Claude (Anthropic).
 
-# Magic-shell stabilization energy: closed-form conjecture from substrate primitives
+# Magic-shell stabilization energy: closed-form conjecture from aether primitives
 
 Conjectures:
   Δ_coupling(Z, N) = (A - 2) · E_0 · log(1/h(q_0))
@@ -23,14 +23,14 @@ Status: conjecture, single-anchor verified at (Z,N)=(2,2) for ⁴He with
 Ref: [leitner2026] conj:magic-shell-stabilization
 Ref: probe_delta_coupling_leading_form.py
 Ref: probe_delta_coupling_q_edgeworth.py (refutes q-Edgeworth κ_3 alternative)
-Ref: docs/audits/2026-05-17-delta-coupling-substrate-derivation.md
+Ref: docs/audits/2026-05-17-delta-coupling-aether-derivation.md
 -/
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import QOU.Transcendental.InformationTheory.HeckeLogDecompositionReal
 
 namespace QOU.MagicShell
 
-/-- Magic-shell stabilization energy as a substrate-derived closed form.
+/-- Magic-shell stabilization energy as an aether-derived closed form.
 
 The class encodes the conjecture that Δ_coupling at finite-A magic
 shells equals (A - 2) · E_0 · log(1/h(q_0)) — the thermodynamic free-
@@ -40,11 +40,11 @@ scale, in the skein-convention normalisation.
 Fields are concrete propositional equalities asserting the closed
 form. When promoted to a theorem (post cross-anchor verification +
 LP-active-set derivation of (A-2)), the class instance becomes the
-genuine substrate derivation. Until then it is axiomatised as a
+genuine aether derivation. Until then it is axiomatised as a
 conjecture class per AGENTS.md §3b.
 -/
 class DeltaCouplingSubstrateForm where
-  /-- The substrate parameter q_0 (Wenzl positivity regime). -/
+  /-- The aether parameter q_0 (Wenzl positivity regime). -/
   q0 : ℝ
   /-- q_0 > 1 — required for h(q_0) > 0 and log positivity. -/
   q0_gt_one : 1 < q0
@@ -76,7 +76,7 @@ theorem delta_coupling_substrate_at_2_2 [inst : DeltaCouplingSubstrateForm] :
   simp only [show ((2 + 2 : Nat) : ℝ) - 2 = 2 by norm_num] at h
   exact h
 
-/-- The substrate-derivation form is algebraically equivalent to the
+/-- The aether-derivation form is algebraically equivalent to the
     skein-convention leading form by the log decomposition
     (`prop:hecke-log-decomposition`). For every (Z, N) at the magic-
     shell anchor, the skein-form expression
@@ -106,14 +106,14 @@ the AME-extracted magic-shell stabilisation — remains the conjectural
 content (verified at the (Z,N)=(2,2) anchor with 0.71% gap).
 
 Construction:
-  q0 := q                              (substrate parameter, q > 1)
+  q0 := q                              (aether parameter, q > 1)
   m_e := m_e                           (any positive value)
   E_0 := m_e / (q (q - 1))             (Hecke energy unit)
   delta_coupling Z N := ((Z+N) - 2) · E_0 · log(1/(q - q⁻¹))
   closed_form := rfl                   (definitional)
 
 Ref: probe_delta_coupling_leading_form.py (numerical witness at q_0, ⁴He).
-Ref: docs/audits/2026-05-17-delta-coupling-substrate-derivation.md
+Ref: docs/audits/2026-05-17-delta-coupling-aether-derivation.md
 -/
 noncomputable instance deltaCouplingSubstrateForm_canonical
     (q : ℝ) (hq : 1 < q) (m_e : ℝ) : DeltaCouplingSubstrateForm where

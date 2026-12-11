@@ -7,7 +7,7 @@ import Mathlib.Tactic.Ring
 # QOU.Information.informationBandwidth — Information bandwidth per Planck time
 
 The information bandwidth 𝔅(q) := q·η_q / (q - 1)² is the
-Bremermann-analog bit budget of the substrate: the maximum number of
+Bremermann-analog bit budget of the aether: the maximum number of
 distinguishable q-bits one Planck step carries across the light-cone
 boundary.  It is the product of the speed of light c_q = 1/(q - 1),
 the iteration count n_R(q) = 1/ℏ_q, and the operational entropy η_q.
@@ -31,7 +31,7 @@ is the division-free product `q · η · (↑u⁻¹)²`.  Over a field with
 
 namespace QOU.Information
 
-/-- **Information bandwidth** per Planck time at substrate parameter q.
+/-- **Information bandwidth** per Planck time at aether parameter q.
 
     𝔅(q) := q · η_q / (q - 1)²
 

@@ -4,7 +4,7 @@ import Mathlib.Data.Real.Basic
 # QOU.Shared.SobolevHkRegularity — shared context for FluidDynamics Sobolev claims
 
 A *Sobolev-`H^k` regularity claim* is any proposition that bundles:
-- A substrate parameter `q : ℝ` with `q > 1`
+- An aether parameter `q : ℝ` with `q > 1`
 - A `q`-deformed kinematic viscosity `ν_q = ½(1 − q⁻¹) > 0`
 - A solution `v : ℝ → Ω¹(A)` of the `q`-deformed Navier–Stokes equation
 - Sobolev `H^k` norms `||v||_{H^k}` for various `k`
@@ -29,7 +29,7 @@ namespace QOU.Shared
     Sobolev-`H^k` regularity of a `q`-deformed Navier–Stokes
     solution. -/
 class SobolevHkRegularityContext where
-  /-- The substrate parameter `q : ℝ`. -/
+  /-- The aether parameter `q : ℝ`. -/
   q : ℝ
   /-- `q > 1` (QOU regime). -/
   q_gt_one : 1 < q

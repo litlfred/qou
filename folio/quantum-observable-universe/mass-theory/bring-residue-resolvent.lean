@@ -1,5 +1,5 @@
 /-
-  # Bring residue → resolvent form for substrate q-character evaluations
+  # Bring residue → resolvent form for aether q-character evaluations
 
   The α_shift universal derivation chain
   (`docs/audits/2026-05-30-alpha-shift-universal-derivation-chain.md`)
@@ -10,11 +10,11 @@
                                                   averaging merged #1445)
 
   At each pole order `n` on the substrate's Hecke-algebra surface,
-  the **canonical resolvent form** for the substrate q-character is
+  the **canonical resolvent form** for the aether q-character is
 
     F_n(q) = 1 / (1 - h_q · q^n)
 
-  where h_q = q - q⁻¹ is the bar-invariant substrate shift.  This file
+  where h_q = q - q⁻¹ is the bar-invariant aether shift.  This file
   derives the resolvent form structurally from a contour-integral
   axiomatisation of the residue / Schwarz integral on Bring's surface:
   the residue at the simple pole of order `n` carries a geometric-
@@ -24,7 +24,7 @@
   This closes the *shared smaller-scope open math* across PRs #1444
   (α_EM Bring zero-mode, `O(α/(4π))` residual), the merged #1445
   (p-n averaging, `1/(1 − h_q · q^{10})` Bring color-tube weight), and
-  #1455 (meson m_K/m_π, [3]_q · [4]_q at the substrate q-character)
+  #1455 (meson m_K/m_π, [3]_q · [4]_q at the aether q-character)
   via a single Lean theorem.
 
   **§3b-cond pattern:** the contour-integral evaluation is
@@ -46,7 +46,7 @@ namespace QOU.BraidKnot
 
 universe u
 
-/-- The substrate bar shift `h_q = q - q⁻¹`.  Bar-invariant under
+/-- The aether bar shift `h_q = q - q⁻¹`.  Bar-invariant under
     `q ↔ q⁻¹` (with a sign flip).  Standard from the Iwahori-Hecke
     relation `(σ - q)(σ + q⁻¹) = 0`. -/
 def hShift {R : Type u} [Field R] (q : R) : R := q - q⁻¹
@@ -54,13 +54,13 @@ def hShift {R : Type u} [Field R] (q : R) : R := q - q⁻¹
 /-- The **canonical resolvent form** at pole order `n`:
     `F_n(q) := 1 / (1 - h_q · q^n)`.  This is the target closed
     form whose derivation from the Bring residue integral is the
-    open math.  Defined here as the substrate ansatz against which
+    open math.  Defined here as the aether ansatz against which
     a `BringResidueAtOrder n q` class instance is matched. -/
 noncomputable def canonicalResolvent
     {R : Type u} [Field R] (n : ℕ) (q : R) : R :=
   (1 - hShift q * q^n)⁻¹
 
-/-- **Class: Bring residue at pole order `n` evaluated at substrate
+/-- **Class: Bring residue at pole order `n` evaluated at aether
     parameter `q`.**
 
     Axiomatises the contour-integral / Schwarz-integral on Bring's
@@ -100,7 +100,7 @@ class BringResidueAtOrder {R : Type u} [Field R] (n : ℕ) (q : R) : Prop where
       the literal-rfl loophole that #1460 closed for
       `BringZeroModeBlochClass`.  The strengthened field requires
       the **pole non-vanishing condition** that any concrete
-      contour-integral route (Mathlib `CircleIntegral` or substrate
+      contour-integral route (Mathlib `CircleIntegral` or aether
       `BlochSuslin`) must establish first; once the pole is
       non-zero, the resolvent equation
       `(1 - h_q · q^n) · (1 / (1 - h_q · q^n)) = 1` follows by
@@ -113,7 +113,7 @@ class BringResidueAtOrder {R : Type u} [Field R] (n : ℕ) (q : R) : Prop where
     non-vanishing precondition, the canonical resolvent form satisfies
     the **resolvent equation** $(1 - h_q \cdot q^n) \cdot F_n(q) = 1$.
     This is the algebraic identity that any concrete contour-integral
-    or substrate-Bloch-group route must produce — the bridge from
+    or aether-Bloch-group route must produce — the bridge from
     "pole order n proved via `prop:alpha-shift-torus-knot`" to the
     closed-form resolvent ansatz used downstream (PRs #1444, merged
     #1445, #1455).
@@ -159,7 +159,7 @@ theorem bring_residue_meson_pair
     definition of equality (no class instance required).
 
     Retained for downstream §3b-cond bookkeeping (the resolvent form
-    is unique as a closed-form element of the substrate field). -/
+    is unique as a closed-form element of the aether field). -/
 theorem bring_residue_subsingleton
     {R : Type u} [Field R] (n : ℕ) (q : R) :
     Subsingleton {r : R // r = canonicalResolvent n q} :=

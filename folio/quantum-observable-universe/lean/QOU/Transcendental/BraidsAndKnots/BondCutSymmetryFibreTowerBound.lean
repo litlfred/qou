@@ -29,7 +29,7 @@ the hypothesis holds with three orders of magnitude of slack, and
 ## The tail bound, and 🛑 the BOUNDED form does not decide this tower
 
 Suppose the tower moves `δ` directly: `δ = δ^{(0)} + Σ_{k≥1} h^k δ^{(k)}` in an
-expansion parameter `h`, which at the substrate is `ℏ_q = (q-1)/q ≈ 0.0991`. If
+expansion parameter `h`, which at the aether is `ℏ_q = (q-1)/q ≈ 0.0991`. If
 the coefficients are bounded by `C` then
 
 ```
@@ -86,7 +86,7 @@ target.
 ## What is proved and what is hypothesis
 
 Everything below is proved over `ℝ`, because `Real.log` is an archimedean
-construct. No nuclear datum and no substrate constant appears in any statement:
+construct. No nuclear datum and no aether constant appears in any statement:
 `a_A`, `E₀`, `q₀`, `ℏ_q` and `δ_f` enter the file only through this docstring
 and through the producer, and every theorem is universally quantified over the
 quantities they name. The numbers above are measured in

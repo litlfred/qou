@@ -11,7 +11,7 @@ jet-brane damping the tower is **geometric** in the ratio `r = ℏ_q²·z²`:
 
     Σ_{n=1}^∞ ℏ_q^{2n} · tower^{(n)}  =  a · Σ_{k=0}^∞ r^k ,   a := ℏ_q²·tower^{(1)}.
 
-The *un-damped* raw sum diverges at the archimedean substrate `q₀ > 1` (the
+The *un-damped* raw sum diverges at the archimedean aether `q₀ > 1` (the
 `tower_MeV ≈ 2×10⁶` blow-up in `4he-binding-full-pipeline.witness.json`); the ℏ²-damping
 is exactly what makes the **archimedean evaluation converge** — the fibre-level
 (Habiro-style) resummation evaluated at `q₀`.
@@ -29,7 +29,7 @@ equivalently `S − r·S = a`. This is the defining recurrence the geometric tow
 `n → ∞` when `|r| < 1` (`tsum_geometric_of_norm_lt_one`). At `q₀ ≈ 1.11`,
 `r = ℏ_q²z² ` has `|r| < 1`, so the archimedean sum converges.
 
-Base ring `ℝ` (§7c): the archimedean substrate evaluation at `q₀` is the intended use.
+Base ring `ℝ` (§7c): the archimedean aether evaluation at `q₀` is the intended use.
 
 -- Ref: [leitner2026] docs/audits/2026-08-02-bloch-wigner-torus-composition-volume-probe.md
 -/

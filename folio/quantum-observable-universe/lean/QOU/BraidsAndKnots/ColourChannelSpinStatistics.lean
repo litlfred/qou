@@ -43,7 +43,7 @@ The Lean is a statement about `S₃` characters. Reading it as "the colour chann
 needs three PHYSICAL premises, none of which is in the Lean:
 
 1. the three-quark state carries a tensor product of four `S₃` actions (colour, spin, flavour,
-   space). Whether the substrate supplies a separate colour factor at all is OPEN; the Hecke
+   space). Whether the aether supplies a separate colour factor at all is OPEN; the Hecke
    word of a single three-strand braid carries ONE `S₃` action, not four;
 2. Fermi statistics: the full product lies in the sign representation;
 3. a ground state with symmetric spatial channel `(3)` and spin and flavour both `(3)` exists.

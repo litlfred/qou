@@ -18,7 +18,7 @@ The pipeline computed here is:
     = τ_arch(Vol_q(β))   (factorization through QOU fibre functor τ)
 
 `τ_arch = π_∞ ∘ τ` is the *only* archimedean route from the
-categorical substrate `C` to the laboratory continuum `ℝ`.
+categorical aether `C` to the laboratory continuum `ℝ`.
 
 ## References
 
@@ -123,7 +123,7 @@ def FibreFunctor.archRestriction {C : Type*} [Category C] {Arch : ArchimedeanCat
     Maps a motivic class to `ℝ` via the topological Euler
     characteristic followed by an archimedean post-processing map.
     The archimedean projection `π_∞ : 𝔸 → ℝ` of the adelic
-    substrate is, in this formalization, applied as the
+    aether is, in this formalization, applied as the
     real-valued post-processing map `archPostProc : ℝ → ℝ` on the
     Euler characteristic (cast to `ℝ`); the full adelic-carrier
     target lives in `QOU.AlgebraicSubstrate.AdelicBaseRing`.

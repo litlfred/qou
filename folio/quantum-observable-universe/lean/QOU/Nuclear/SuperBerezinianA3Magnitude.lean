@@ -70,7 +70,7 @@ the derived datum), never `True`, never self-assuming.
 **Base ring (§7c).**  Generic `{R : Type*} [Field R]` — the scalar inverses
 `D⁻¹`, `A⁻¹`, `C⁻¹` are genuinely required (the §7c `[Field R]` inverse carve-out).
 No `ℝ`, no ordering, no `Real.*`; the numeric `r* ≈ 1.585` lives only in the
-Python witness / audit, downstream of the substrate→archimedean wall.
+Python witness / audit, downstream of the aether→archimedean wall.
 
 ## References
 

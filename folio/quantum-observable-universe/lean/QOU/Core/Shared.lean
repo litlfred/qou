@@ -17,7 +17,7 @@ common context across ~70 Lean blocks:
 | `QOU.Shared.SobolevHkRegularityContext` | ~5 blocks | q-NS Sobolev regularity |
 
 Each typeclass bundles the manuscript-shared structure (coefficient
-ring, substrate parameter, etc.) so per-block classes only have to
+ring, aether parameter, etc.) so per-block classes only have to
 specify the substantive claim.
 
 See `.claude/skills/local/lean-substantive-pass.md` for usage

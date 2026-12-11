@@ -58,7 +58,7 @@ be given up, and the choice is the framework's to make:
 the states.** Reading 2 is kept open but is not the working convention.
 
 The owner supplied the sharper principle that makes this work: *"the observable
-at a point is the trace on the lowest part of the substrate tower."*  That is
+at a point is the trace on the lowest part of the aether tower."*  That is
 not a quotient by the vertical move — it is a **canonical section** of it.  One
 destabilises down the tower (`tr_M(x T_n) = z · tr_M(x)`,
 `appendix-surreals/collatz-three-forms.md`) to the minimal level and evaluates

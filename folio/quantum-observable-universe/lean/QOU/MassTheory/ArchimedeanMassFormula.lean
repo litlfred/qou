@@ -56,9 +56,9 @@ namespace QOU.Torsion
 
     LaTeX: `\label{conj:topological-mass-formula}` -/
 structure ArchimedeanMassFormula (M : Type*) extends TopologicalMassDecomposition M where
-  /-- The substrate parameter `q > 1` at the evaluation point. -/
+  /-- The aether parameter `q > 1` at the evaluation point. -/
   q : ℝ
-  /-- The substrate parameter exceeds classicality. -/
+  /-- The aether parameter exceeds classicality. -/
   q_gt_one : q > 1
   /-- The quantum Planck constant `ℏ_q = 1 − 1/q`. -/
   h_q : ℝ := 1 - 1 / q

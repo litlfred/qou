@@ -267,7 +267,7 @@ class Saturated (lam : YoungDiagram) : Prop
     record the equivalence "trivial action ↔ κ = 0" axiomatically.
 
     `fullTwistTrivial λ q` means that `θ_n` acts as the identity on
-    `V_λ` at substrate parameter `q`.
+    `V_λ` at aether parameter `q`.
 
     Concrete model: defined as `kappa λ = 0` (the algebraic
     consequence of `θ_n = q^{2κ_λ} = 1` at generic q).  The genuine
@@ -282,7 +282,7 @@ def fullTwistTrivial (lam : YoungDiagram) (_q : ℝ) : Prop :=
     axiomatic exposure here keeps the present paper independent of
     that future import. -/
 class FullTwistContentFormula (q : ℝ) where
-  /-- `q > 1` (substrate regime). -/
+  /-- `q > 1` (aether regime). -/
   q_gt_one : 1 < q
   /-- The defining equivalence. -/
   trivial_iff_kappa_zero :
@@ -344,7 +344,7 @@ def StableCompletedShell (lam : YoungDiagram) : Prop := isSelfConjugate lam
 /-- **Conjecture 1 — Categorical neutrality of saturated shells.**
 
     For any `n`-strand saturated state with dominant Hecke label `λ`,
-    the following are equivalent at substrate `q`:
+    the following are equivalent at aether `q`:
 
     * `λ` represents a stable completed shell.
     * The full twist `θ_n` acts trivially on `V_λ`.

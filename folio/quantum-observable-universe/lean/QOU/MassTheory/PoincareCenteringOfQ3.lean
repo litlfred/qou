@@ -167,7 +167,7 @@ theorem writhe_prefactor_is_one (a : K) :
 *writhe prefactor outside the trace*. Such a prefactor is a function of the
 writhe alone and multiplicative in it — `w ↦ a^w`. On `β_Bor` the writhe is `0`,
 so **every** such prefactor equals `1`, whatever `a` is. Hence none yields the
-`q⁻³` that `F_Bor` applies, unless `q³ = 1` — and at the substrate `q₀ ≈ 1.11`
+`q⁻³` that `F_Bor` applies, unless `q³ = 1` — and at the aether `q₀ ≈ 1.11`
 it is not.
 
 This is the sharp form of the negative: `/q³` does not merely lack a derivation
@@ -198,7 +198,7 @@ definite amount:
 
 * `fbor_mirror_ratio` — `F_Bor(q⁻¹) = q⁶ · F_Bor(q)`.
 
-At the substrate `q₀ ≈ 1.11` that is `q₀⁶ ≈ 1.87`. Read as a *state-dependent*
+At the aether `q₀ ≈ 1.11` that is `q₀⁶ ≈ 1.87`. Read as a *state-dependent*
 categorical factor, `/q³` would therefore make a state and its conjugate differ
 by 87 % — which is not a small correction but a gross asymmetry.
 

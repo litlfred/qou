@@ -89,12 +89,12 @@ The remaining two positions carry **identical** readouts (`sharedV2`,
 prescribed arrangement is therefore **not** the minimiser.  Nothing here is
 assumed: `hU` is a plain sign condition on the sorted readout, discharged
 for convention D on `1 < q ≤ 6/5` (`sortedV1_zD_nonneg`, which contains the
-substrate anchor) and for convention C in the committed polynomial form
+aether anchor) and for convention C in the committed polynomial form
 (`sortedV1_zC_eq`).
 
 Scope note: this is a **scope-(b) structural exclusion for the clause**
 — a counterexample, valid for a whole interval of `q` containing the
-substrate anchor and for every admissible Markov parameter, not a "the
+aether anchor and for every admissible Markov parameter, not a "the
 numbers came out wrong" scope-(a) negative.
 
 Reference: `docs/audits/2026-08-09-ground-state-ordering-truth-value.md`;
@@ -345,7 +345,7 @@ theorem sortedV1_zD_eq {q : ℝ} (hq : 0 < q) :
   ring
 
 /-- The sign hypothesis `hU`, discharged for convention D on `1 < q ≤ 6/5`
-— an interval that contains the substrate anchor `q₀ ≈ 1.10998` (the exact
+— an interval that contains the aether anchor `q₀ ≈ 1.10998` (the exact
 window is `q < 1.21060…`). -/
 theorem sortedV1_zD_nonneg {q : ℝ} (hq : 1 < q) (hq5 : q ≤ 6/5) :
     0 ≤ sortedV1 q (zD q) := by
@@ -384,7 +384,7 @@ theorem sharedV3_zD_pos {q : ℝ} (hq : 0 < q) : 0 < sharedV3 q (zD q) := by
 
 /-- **The refutation under the canonical convention D**, with every
 hypothesis discharged except the `q`-range.  `1 < q ≤ 6/5` contains the
-substrate anchor `q₀ ≈ 1.10998`. -/
+aether anchor `q₀ ≈ 1.10998`. -/
 theorem prescribed_not_minimiser_A5_conventionD {q : ℝ} (hq : 1 < q) (hq5 : q ≤ 6/5) :
     ¬ (|prescribedV0 q (zD q) * prescribedV1 q (zD q)
           * (sharedV2 q (zD q) * sharedV3 q (zD q))|
@@ -466,7 +466,7 @@ theorem sortedV1_zCt_nonneg {t : ℝ} (ht : 1 < t)
 
 /-- **The refutation under convention C**, in the square-root variable:
 `q = t²` with `t > 1`, and `hU` the polynomial sign condition
-`0 ≤ Ã - B̃t¹²` (satisfied at the substrate anchor `t = √q₀`; the exact window
+`0 ≤ Ã - B̃t¹²` (satisfied at the aether anchor `t = √q₀`; the exact window
 is `q < 1.13699…`). -/
 theorem prescribed_not_minimiser_A5_conventionC_t {t : ℝ} (ht : 1 < t)
     (hU : 0 ≤ Anum t - Bnum t * t ^ 12)

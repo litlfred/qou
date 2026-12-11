@@ -37,7 +37,7 @@ consequence `a_𝟙 = Σ_λ w_λ`, which equals `1` exactly when the
 weights come from a trace with `τ(𝟙) = 1`.  The
 division is essential, not a restatable Laurent identity, and
 `[Field R]` is the weakest §7c class admitting it.  `R := ℝ` remains
-an instance for archimedean evaluation at the substrate anchor.
+an instance for archimedean evaluation at the aether anchor.
 
 LaTeX label: `prop:knot-factor-spectral-form`
 

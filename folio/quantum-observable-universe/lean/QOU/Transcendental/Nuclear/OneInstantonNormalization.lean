@@ -19,7 +19,7 @@ knot state integral,
 with `𝒜_K` the **integer** (`b = 0` weight branch, `GZWeightSelection`/`GZWeightGeneral`)
 Stokes amplitude, `M` the smooth nonzero amplitude
 `𝒜_K·e^{−Re𝔙/πℏ}·(subexponential prefactor)`, and `Z` the **Im-phase factor** whose
-simple zero at `q*` is the substrate point where `𝔙_K` becomes **real**
+simple zero at `q*` is the aether point where `𝔙_K` becomes **real**
 (`Im 𝔙 = 0`) — an amphichiral-type locus, matching `A(q*) = 0` *geometrically* rather
 than by construction.
 

@@ -42,7 +42,7 @@ locus (see `ColorSpectralCubicGeometry` for the latter). It does not by itself
 rewrite any constraint block; it licenses such rewrites.
 
 Base ring (§7c): generic `[CommRing R]` — every identity here is a polynomial
-identity closed by `ring`, with no archimedean construct. The substrate
+identity closed by `ring`, with no archimedean construct. The aether
 specialisation (`z = √q − 1/√q` at `R := ℝ`) happens at the consumer.
 
 -- Ref: [leitner2026] folio/quantum-observable-universe/brings-surface/color-tube-cubic.md

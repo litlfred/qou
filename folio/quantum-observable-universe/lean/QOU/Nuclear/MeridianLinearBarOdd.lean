@@ -3,7 +3,7 @@ import Mathlib.Tactic
 /-!
 # The bar-odd linear meridian term: `Im S(u) ⊃ π·u` and its growth-rate response
 
-PR #3691 measured, on the deformed figure-eight ladder at the substrate
+PR #3691 measured, on the deformed figure-eight ladder at the aether
 meridian, that the real growth rate `Re α(u)` exceeds the pure-volume
 prediction `2π·Vol(u)/(u² + 4π²)` by
 
@@ -92,7 +92,7 @@ theorem half_u_sub_response (p : K) (hp : 0 < p) (u : K) :
   ring
 
 /-- **Why the measured coefficient reads `1/2`.** The response deviates from
-    `u/2` by at most `|u|³/(8π²)` — at the substrate meridian `u ≈ 0.209` this
+    `u/2` by at most `|u|³/(8π²)` — at the aether meridian `u ≈ 0.209` this
     is `≈ 1.2×10⁻⁴`, far below the linear term, so the ladder fit returns
     `a = 1/2` to the observed precision. -/
 theorem meridianLinearResponse_near_half_u (p : K) (hp : 0 < p) (u : K) :

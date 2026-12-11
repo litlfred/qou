@@ -80,7 +80,7 @@ that the saddle offset is the bar-odd component and vanishes at the amphichiral
 
 The general theory is stated over a generic `{R : Type*} [CommRing R]
 [Invertible (2 : R)]` and `{M : Type*} [AddCommGroup M] [Module R M]` — the
-substrate→archimedean wall is not crossed (no ordering, no `Real.*`, no `q₀`).
+aether→archimedean wall is not crossed (no ordering, no `Real.*`, no `q₀`).
 The concrete grounding uses `R = ℚ` (a field with `2` invertible; **not** `ℝ` —
 no archimedean construct is required), reusing the *integer* certified Stokes
 data of `FiveTwoDTSpectrumSplit` by casting `ℤ → ℚ`.

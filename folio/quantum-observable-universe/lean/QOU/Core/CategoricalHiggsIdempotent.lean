@@ -132,7 +132,7 @@ end CategoricalHiggsIdempotent
 
 /-! ## Open conjecture — hypothesis-only (no global instance)
 
-The conjecture is that the substrate admits the categorical Higgs
+The conjecture is that the aether admits the categorical Higgs
 idempotent `e_H`, whose doublet / VEV / coupling structure is encoded in
 the class fields above.  Per `AGENTS.md §3b-cond` we provide **no global
 instance** (which would require a `sorry`): downstream theorems take

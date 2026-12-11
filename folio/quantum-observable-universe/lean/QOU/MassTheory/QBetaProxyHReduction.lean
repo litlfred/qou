@@ -13,7 +13,7 @@ Formalize-first result behind the deuteron "`1/h` scale" probe
 With the bandwidth `h = q − q⁻¹`, the categorical scale `E₀ = 1/(q(q−1))`
 (in `m_e` units, cheat-sheet step 11), and the CAL-2 proxy closed form
 `Q_β = m_e·|q²−2q−1|(q+1)/(2q³)` — whose numerator resolves to
-`2q − q² + 1` on the substrate branch `1 < q < 1+√2` — the following is an
+`2q − q² + 1` on the aether branch `1 < q < 1+√2` — the following is an
 **algebraic identity in the fraction field** (sympy-proved in ℚ(q); here
 proved over a generic `[Field R]` per AGENTS.md §7c, no `ℝ`-specific
 construct):
@@ -39,7 +39,7 @@ noncomputable def hOf (q : R) : R := QStep.stepTwo q q⁻¹
 /-- The categorical scale `E₀ = 1/(q(q−1))` (in `m_e` units). -/
 noncomputable def E0 (q : R) : R := (q * (q - 1))⁻¹
 
-/-- The CAL-2 proxy `Q_β` closed form (numerator resolved on the substrate
+/-- The CAL-2 proxy `Q_β` closed form (numerator resolved on the aether
     branch `1 < q < 1+√2`, where `|q²−2q−1| = 2q − q² + 1`), in `m_e` units. -/
 noncomputable def QbetaProxy (q : R) : R := (2 * q - q ^ 2 + 1) * (q + 1) / (2 * q ^ 3)
 

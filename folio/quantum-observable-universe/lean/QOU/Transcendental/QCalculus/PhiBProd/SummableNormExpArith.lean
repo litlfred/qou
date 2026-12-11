@@ -21,7 +21,7 @@ Both factor families are `1 + (geometric)`: the exponents step by `2πi·b²`
 when `Im b² > 0`.  `multipliable_one_add_of_summable` (complete normed ring)
 then discharges both hypotheses of `faddeevPhi_phiBProd` — making the
 instance unconditional on the product-supported branch, in particular at the
-substrate b-map. -/
+aether b-map. -/
 
 lemma summable_norm_exp_arith (E₀ c : ℂ) (hc : c.re < 0) :
     Summable fun k : ℕ => ‖Complex.exp (E₀ + (k : ℂ) * c)‖ := by

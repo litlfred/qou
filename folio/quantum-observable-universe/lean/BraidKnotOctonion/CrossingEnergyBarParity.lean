@@ -50,7 +50,7 @@ both more general and avoids natural-number subtraction in `p - m`.
 Base ring: a general `Field R` per AGENTS §7c — the content is purely
 algebraic, needing only inverses and `2 ≠ 0` for the halving.  No ordering, no
 `Real.sqrt`, no archimedean hypothesis; `λ = log q` and the reading of the
-weights as `cosh`/`sinh` belong past the substrate wall and play no role in
+weights as `cosh`/`sinh` belong past the aether wall and play no role in
 any statement below.
 
 Companion compute: `computations/bar_parity_involution_atlas_probe.py`

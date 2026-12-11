@@ -15,11 +15,11 @@ The **GCT multiplicity indicator** `schurMult Q X λ` is `1` when the Wedderburn
 block `λ` is present (Schur element nonzero) and `0` when it is dropped (Schur
 element zero). Two facts, both already proved in `WenzlSchurElement`:
 
-* **substrate** (`X ≤ 0`, `Q > 1`): every block is present (`schurElement_ne_zero`);
+* **aether** (`X ≤ 0`, `Q > 1`): every block is present (`schurElement_ne_zero`);
 * **TL locus** (`X = Q^{-N}`): a block with a content-`N` cell is dropped
   (`schurElement_tl_eq_zero`).
 
-So the substrate and TL-locus data are `SeparatedAt` **every** content-`N`
+So the aether and TL-locus data are `SeparatedAt` **every** content-`N`
 partition — `1` vs `0`. Concretely, `[2]` (which has the content-`1` cell
 `(0,1)`) is separated at `N = 1`.
 
@@ -52,7 +52,7 @@ return the actual Wedderburn multiplicity (the dimension of the block, or the
 `λ`-isotypic multiplicity), and the separation would have to compare two
 *different nonzero* values — not presence against absence.
 
-**Honest scope.** What is proved: the substrate and TL-locus Wedderburn
+**Honest scope.** What is proved: the aether and TL-locus Wedderburn
 decompositions differ, on real representation-theoretic data. That is worth
 having. It is **not** an instance of `QouGCTObstruction` (which needs the per-`n`
 obstruction separating a *counting-hard* object from every *poly-time* object —
@@ -75,7 +75,7 @@ open scoped Classical
 noncomputable def schurMult (Q X : ℝ) (lam : Partition) : ℕ :=
   if schurElement Q X lam = 0 then 0 else 1
 
-/-- **Substrate: every block present (sorry-free).**  For `Q > 1`, `X ≤ 0` no
+/-- **Aether: every block present (sorry-free).**  For `Q > 1`, `X ≤ 0` no
     Schur element vanishes, so every multiplicity is `1`. -/
 theorem schurMult_substrate {Q X : ℝ} (hQ : 1 < Q) (hX : X ≤ 0) (lam : Partition) :
     schurMult Q X lam = 1 := by
@@ -90,7 +90,7 @@ theorem schurMult_tl_drop {Q : ℝ} (hQ : 1 < Q) {N : ℤ} {lam : Partition}
   unfold schurMult
   rw [if_pos (schurElement_tl_eq_zero hQ h)]
 
-/-- **A proved OCCURRENCE separation (sorry-free).**  The substrate data
+/-- **A proved OCCURRENCE separation (sorry-free).**  The aether data
     `schurMult Q (-1)` (all blocks present) and the TL-locus data
     `schurMult Q (Q^{-N})` (content-`N` blocks dropped) are `SeparatedAt` every
     content-`N` partition: `1 ≠ 0`.
@@ -107,7 +107,7 @@ theorem schur_separatedAt {Q : ℝ} (hQ : 1 < Q) {N : ℤ} {lam : Partition}
   exact one_ne_zero
 
 /-- The two multiplicity data genuinely differ (via `multData_ne_of_separatedAt`):
-    the substrate and TL-locus Wedderburn decompositions are distinct. -/
+    the aether and TL-locus Wedderburn decompositions are distinct. -/
 theorem schur_multData_ne {Q : ℝ} (hQ : 1 < Q) {N : ℤ} {lam : Partition}
     (h : HasContentCell lam N) :
     schurMult Q (-1) ≠ schurMult Q (Q ^ (-N)) :=
@@ -119,7 +119,7 @@ theorem hasContentCell_two : HasContentCell [2] 1 := by
   refine ⟨0, ?_, 1, ?_, ?_⟩ <;> decide
 
 /-- **Concrete GCT obstruction (sorry-free).**  At `N = 1` the block `[2]` is
-    present at the substrate and dropped at the TL locus `X = Q^{-1}` — an
+    present at the aether and dropped at the TL locus `X = Q^{-1}` — an
     explicit, proved multiplicity drop separating the two regimes. -/
 theorem schur_separatedAt_two {Q : ℝ} (hQ : 1 < Q) :
     SeparatedAt (schurMult Q (-1)) (schurMult Q (Q ^ (-(1 : ℤ)))) [2] :=

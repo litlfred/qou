@@ -27,7 +27,7 @@ universe u
 /-! The structure is inlined from `def:knot-operator-energy` so this standalone
 content-block file elaborates on its own; there is no library module for it. -/
 
-/-- **Knot operator energy** at substrate parameter `q : R`.
+/-- **Knot operator energy** at aether parameter `q : R`.
 
     `dualValue` is the LP-dual value map `(λ, q) ↦ y_λ(q)`, carried as a
     **parameter** — a function of the indexing data — rather than as a free

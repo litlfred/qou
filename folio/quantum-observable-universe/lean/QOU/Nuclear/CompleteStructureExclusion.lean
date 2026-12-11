@@ -31,7 +31,7 @@
   surrounding machinery: the cusp shape `τ_i(u)` is an EVEN function of each `u_i`
   (the origin of `V₄₁_even` / `no_cubic_rung`), and `u` is a local coordinate
   valid only "in a neighborhood of `0 ∈ ℂ^h`" — which is why the Murakami
-  substrate-matched meridian, at `|u| ≥ 2π`, is off the controlled neighbourhood
+  aether-matched meridian, at `|u| ≥ 2π`, is off the controlled neighbourhood
   (`FigureEightDeformedMeridianWinding`).
 
   The half-factor is worth carrying: `u = ½ log λ(m)` means the T5 hypothesis
@@ -40,7 +40,7 @@
 
   THE CONSEQUENCE, PROVED BELOW.  `Im V₄₁` is the harmonic form
   `κ·(Re²u − Im²u)`, so it VANISHES at `u = 0`.  Hence a channel whose
-  deformation map sends the substrate to `u = 0` has `S = 0` identically
+  deformation map sends the aether to `u = 0` has `S = 0` identically
   (`S_eq_zero_of_u_eq_zero`).  Contrapositively, the MEASURED nonzero leaks
   `S_μ = +0.00968298` and `S_p = −0.03945936` force `u(q₀) ≠ 0`
   (`u_ne_zero_of_S_ne_zero`).
@@ -52,7 +52,7 @@
 
   WHY THIS IS WORTH RECORDING.  It is the second independent exclusion of a
   "geometric reading" of `u`.  The first (#4513,
-  `ChannelMeridianIdentification`) excluded the substrate-matched Murakami
+  `ChannelMeridianIdentification`) excluded the aether-matched Murakami
   meridian.  Together they box the geometric readings in hard, and the remaining
   space should be ENUMERATED before any new candidate is proposed — that is the
   discipline `qou-8vt2` exists to enforce.
@@ -101,7 +101,7 @@ theorem imV₄₁_zero : (V₄₁ 0).im = 0 := by
   rw [imV₄₁]; simp
 
 /-- **A channel sitting at the complete structure has no leak.**
-If the deformation map sends the substrate point to `u = 0`, the S-leak is
+If the deformation map sends the aether point to `u = 0`, the S-leak is
 identically zero, whatever the Stokes constant. -/
 theorem S_eq_zero_of_u_eq_zero {S : ℝ → ℝ} [ch : SDeformedVolumeChannel S]
     (hV : ch.V = V₄₁) {q₀ : ℝ} (hq : 1 < q₀) (hu : ch.u q₀ = 0) :

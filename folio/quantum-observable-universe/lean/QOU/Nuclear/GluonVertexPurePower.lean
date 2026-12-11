@@ -38,7 +38,7 @@ Because `det V = 1`, the traces `s_k = tr(Vᵏ)` obey the Chebyshev recursion
 
 * The hypothesis `t² < 2` is a condition on `q`, equivalent to
   `q² + q⁻² < 1 + √2`. It holds at `q = 1` (`t = -1`) and fails for large `q`.
-  Whether it holds at the substrate pin is a numerical evaluation, kept out of
+  Whether it holds at the aether pin is a numerical evaluation, kept out of
   this file. The probe
   `computations/probes/gluon_pure_power/gluon_pure_power_probe.py` does it.
 * Reading 3 is the owner's choice of criterion among three. Readings 1 and 2

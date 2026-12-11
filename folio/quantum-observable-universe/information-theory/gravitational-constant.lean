@@ -45,12 +45,12 @@ variable {R : Type*} [CommRing R]
 
 /-- Cumulative jet tower entropy: `S_cell(q) = (q − 1)² / q³`.
 
-    `q u : Rˣ` are the substrate parameter and its shift `q − 1`, both as
+    `q u : Rˣ` are the aether parameter and its shift `q − 1`, both as
     units (§7c); `/` is division in the group `Rˣ`. -/
 -- Ref: [leitner2026] §9/gravitational-constant
 def cellEntropy (q u : Rˣ) : Rˣ := u ^ 2 / q ^ 3
 
-/-- **Gravitational constant** at substrate parameter q.
+/-- **Gravitational constant** at aether parameter q.
 
     G(q) := c_q³ · ℏ_q / S_cell(q)
 

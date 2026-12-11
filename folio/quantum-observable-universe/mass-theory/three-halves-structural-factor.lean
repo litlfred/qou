@@ -44,7 +44,7 @@ q-bracket-corrected formulas (PR #1253 witness).
 
 Every identity below is a **Laurent identity** in `q, q⁻¹`: it needs
 `q` to be invertible and nothing else. The declarations therefore live
-over a generic `{R : Type*} [CommRing R]` with the substrate modulus
+over a generic `{R : Type*} [CommRing R]` with the aether modulus
 carried as a **unit** `q : Rˣ`, so `↑q⁻¹` is a `Units` coercion rather
 than a ring inverse — i.e. they are statements about `ℤ[q, q⁻¹] ⊗ R`
 and hold in every commutative ring, in every characteristic, with no

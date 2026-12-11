@@ -140,7 +140,7 @@ on the nucleon, identically.
 
 There is a second, independent reason, which needs no interpretation of what
 the meson term is carried by: as written it is a function of `q` alone. Two
-carriers evaluated at the same substrate `q` receive the same value, so
+carriers evaluated at the same aether `q` receive the same value, so
 transporting it as-is contributes **equally** to the proton and the neutron and
 therefore **nothing** to their splitting. That one is immediate and is recorded
 in the audit rather than here, having no mathematical content to prove. -/

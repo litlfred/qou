@@ -57,7 +57,7 @@ is not answered here.
 
 The normalisation `tr_M(T_w) = 1` is deliberately **not** used as the selector.
 Imposed as a constraint it admits only the identity — `σ₀²` is PSD but has
-`tr_M = 1.128…` at the substrate — so it excludes every non-trivial vertex and
+`tr_M = 1.128…` at the aether — so it excludes every non-trivial vertex and
 cannot distinguish among them. It is a normalisation of the trace, not a
 selection principle. Bean `qou-1qsw`.
 

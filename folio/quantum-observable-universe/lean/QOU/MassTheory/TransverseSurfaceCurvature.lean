@@ -188,7 +188,7 @@ theorem listPairing_const (c : R) (l : List R) (h : ∀ y ∈ l, y = c) :
 
 /-- **THE WALL (formalised).**  A *nonzero* transverse surface curvature
     **forces** two cells whose transported curvatures do not commute.  Since
-    the germ curvature `F_q` is a single universal substrate element, distinct
+    the germ curvature `F_q` is a single universal aether element, distinct
     non-commuting `𝓕ᵢ = U(xᵢ)⁻¹ F_q U(xᵢ)` can only arise from *position-
     dependent transport* `U(xᵢ)` across the surface — exactly the canonical
     Yekutieli surface-2-form discretisation that the corpus lacks (bean

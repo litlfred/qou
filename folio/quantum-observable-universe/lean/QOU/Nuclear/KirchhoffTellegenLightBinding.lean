@@ -390,11 +390,11 @@ section ConditionalBridge
 /-- **Conditional Microscopic-to-Port Reduction Bridge (`KirchhoffTellegenPortReductionHypothesis`).**
 Packages the dynamical hypothesis reducing the `3A`-strand Hecke / CKM `𝔰𝔩₃` web resolvent on
 `A ∈ {2, 3, 4}` nucleons to the `A`-port Kirchhoff–Tellegen determinant functional with energy
-unit `ePort > 0`, substrate parameter `q > 0` (`q ≠ 1`), `S = 1, T = 0` gyrator coupling
+unit `ePort > 0`, aether parameter `q > 0` (`q ≠ 1`), `S = 1, T = 0` gyrator coupling
 `gNp > 0` (`gNp² < 2`), and strictly increasing dimensionless port-energy map `logMap` (`logMap 1 = 0`). -/
 class KirchhoffTellegenPortReductionHypothesis
     (K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] where
-  /-- Substrate parameter `q > 0` (`q ≠ 1`). -/
+  /-- Aether parameter `q > 0` (`q ≠ 1`). -/
   q : K
   /-- Positive port-determinant energy unit `E_port > 0`. -/
   ePort : K

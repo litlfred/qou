@@ -43,7 +43,7 @@ of the c₃ bar-odd chain; the theorems below are consequences. -/
 class BarOddLadderShape (S A u : ℝ → ℝ) (qstar A' : ℝ) : Prop where
   /-- The ladder shape `S = A/u³` (the N=3 rung lever). -/
   ladder : ∀ q, S q = A q / u q ^ 3
-  /-- The lever is positive (substrate `u = b·ℏ_q² > 0` for `q > 1`). -/
+  /-- The lever is positive (aether `u = b·ℏ_q² > 0` for `q > 1`). -/
   u_pos : ∀ q, 0 < u q
   /-- The numerator vanishes at the decay-sector determination `q*`. -/
   zero_at_qstar : A qstar = 0

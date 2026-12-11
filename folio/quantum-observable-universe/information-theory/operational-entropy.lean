@@ -21,9 +21,9 @@ namespace QOU.Information
 `q : kˣ` of a bare `CommRing k` and `q⁻³` is the coercion `(↑q⁻¹)³` — no field
 inverse of a possibly-zero element, hence no `[Field k]` and no `q ≠ 0`
 side-condition. Nothing here is archimedean; the numerical evaluation at the
-substrate `q_0` happens downstream by instantiating `k := ℝ`. -/
+aether `q_0` happens downstream by instantiating `k := ℝ`. -/
 
-/-- **Operational entropy** of the Reeb dynamics at substrate parameter q.
+/-- **Operational entropy** of the Reeb dynamics at aether parameter q.
 
     η_q := (2q - 1) · q⁻³
 

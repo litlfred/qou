@@ -98,11 +98,11 @@ selected here at all; `ζ` and `N` are arbitrary throughout.
 **Base ring (§7c).** Generic `[CommRing R]`, with `[IsDomain R]` only where the
 prime-factorisation step needs it. No ordering, no `ℝ`, no analysis.
 
-**There is no archimedean instance at the substrate pin, and §4 is the reason.**
+**There is no archimedean instance at the aether pin, and §4 is the reason.**
 An earlier draft of this docstring said one lived in
 `QOU.Habiro.CyclotomicEvaluationAtSubstrate`. **No such declaration exists** —
 zero hits corpus-wide — and the omission is not an oversight to be filled later:
-the substrate pin `q₀ ≈ 1.11` is not a root of unity, so
+the aether pin `q₀ ≈ 1.11` is not a root of unity, so
 `habiroEval_one_ne_succ_of_not_root` says the truncations never stabilise there
 and there is no value to instantiate. A file of that name would have to
 contradict §4 of this one.
@@ -272,7 +272,7 @@ theorem habiroEval_one_succ_sub (ζ : R) (N : ℕ) :
     map on the inverse limit at all — is therefore unavailable, and there is no
     value for class D to render, ring map or otherwise.
 
-    This is bean `qou-ix0x` ROAST item 4 (*"the substrate `q₀ ≈ 1.11` is not a root
+    This is bean `qou-ix0x` ROAST item 4 (*"the aether `q₀ ≈ 1.11` is not a root
     of unity, so a cyclotomic route has to explain how root-of-unity data reaches an
     evaluation at a non-root-of-unity point"*) answered in the negative for
     evaluation-shaped renderings: it does not reach it by evaluating. -/

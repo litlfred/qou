@@ -489,7 +489,7 @@ def qBandMid : ℚˣ := ⟨111 / 100, 100 / 111, by norm_num, by norm_num⟩
 def qBandHi : ℚˣ := ⟨28 / 25, 25 / 28, by norm_num, by norm_num⟩
 
 /-- **Complete `q ∈ [110/100, 112/100]` Derivative Positivity, Root Uniqueness, and Monotonicity on `ℚ`:**
-Across the entire substrate band `110 / 100 ≤ (q : ℚ) ≤ 112 / 100`:
+Across the entire aether band `110 / 100 ≤ (q : ℚ) ≤ 112 / 100`:
 1. `128 < emTreeU q < 146`, `748 < emTreeLaurentDeriv qBandLo`, and `843 < emTreeLaurentDeriv qBandMid < 844`;
 2. For all `z0 ≤ 1`, `0 ≤ μ₁ ≤ 1/3`, and `A ≥ 125`, `10124 ≤ ∂_A F` and roots `A ≥ 125` are unique;
 3. For `110 / 100 ≤ q₁ < q₂ ≤ 112 / 100`, any Form-B roots `A₁, A₂ ≥ 125` satisfy `A₁ < A₂`. -/

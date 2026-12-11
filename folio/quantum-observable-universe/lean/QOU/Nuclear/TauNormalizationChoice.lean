@@ -42,7 +42,7 @@ namespace QOU.QBeta.TauNormalizationChoice
 open QOU.QBeta.ObservableComplexVolumeVsFullPotential
 
 /-- The channel `S` carries the complex-volume normalization dressed by the
-real factor `A`: `S q = A · Im 𝔙(u q)` at every substrate value. The open
+real factor `A`: `S q = A · Im 𝔙(u q)` at every aether value. The open
 question (qou-yh67) is WHICH `A` the τ-functor applies. -/
 def UsesComplexVolumeNorm (s A : ℝ) (S : ℝ → ℝ) (u : ℝ → ℂ) : Prop :=
   ∀ q, S q = A * imComplexVolume s (u q)

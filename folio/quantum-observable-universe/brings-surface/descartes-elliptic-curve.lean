@@ -12,7 +12,7 @@ z = s - s⁻¹ (s = √q) is the elliptic curve
   E_q : y² = x³ + p(q)·x + r(q)
 
 with Weierstrass coefficients expressible in q.  The discriminant
-Δ(q) < 0 at the substrate parameter, giving one real component.
+Δ(q) < 0 at the aether parameter, giving one real component.
 The curve degenerates at q = 1 (classical limit) and acquires a
 cusp at q = 1/φ² (golden ratio threshold).
 

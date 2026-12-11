@@ -42,7 +42,7 @@ theorem markovParameter_pos (s : ℝ) (hs : s > 0) :
 -- §2  Brane fluid data and viscosity
 -- ════════════════════════════════════════════════════════════════
 
-/-- Brane fluid: viscosity determined by substrate parameter. -/
+/-- Brane fluid: viscosity determined by aether parameter. -/
 structure BraneFluidData (M : Type*) where
   substrate : ArchimedeanAetherField M
   viscosity : M → ℝ

@@ -9,7 +9,7 @@ g₂ = (E_AME / E⁺ − 1) / h²,   E⁺ = E_rot / (1 − t),
 ```
 
 where `E_rot` (the first-order rotational energy `μ₀ ℏ_q [j]_q[j+1]_q`), the bar-odd impurity
-`t = (v−v⁻¹)/[2]_v`, and `h = q−q⁻¹` are **pure theory** (functions of the substrate `q₀` alone),
+`t = (v−v⁻¹)/[2]_v`, and `h = q−q⁻¹` are **pure theory** (functions of the aether `q₀` alone),
 and `E_AME` is the **measured** deuteron binding. The residual `r = g₂ − 1 ≈ +0.87%` is the object
 the `g₂` chase tried to derive as a "geometric quantum-dilog amplitude."
 

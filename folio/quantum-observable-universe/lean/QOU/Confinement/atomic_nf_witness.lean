@@ -64,7 +64,7 @@ The nucleon/electron indices and mass numbers are `ℕ`. The scalars are
 Hecke-trace quantities — the `Φ₁` cost, and the certificate's `tr_alt(q₀)`,
 `net(q₀)` and `F_Pauli = |tr_alt / net|`. They are compared, divided and
 taken in absolute value, which needs an ordered field but nothing
-archimedean; so they stay a generic `R` and the substrate certificate is the
+archimedean; so they stay a generic `R` and the aether certificate is the
 instantiation `R := ℝ`.
 
 Bean `qou-z9ws`.

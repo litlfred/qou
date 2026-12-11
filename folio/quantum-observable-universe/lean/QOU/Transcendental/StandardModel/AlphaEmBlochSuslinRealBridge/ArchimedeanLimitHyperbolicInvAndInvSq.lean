@@ -33,7 +33,7 @@ open QOU.StandardModel.AlphaEmConditionalReduction
    formBMinimalKernel_imp_twoLoopZeroFixedPoint trivialModelFormB)
 section ArchimedeanLimitDischarged
 
-/-- **Hyperbolic Substrate Arguments `q⁻¹` and `q⁻²` Satisfy `ArchimedeanLimit` Unconditionally:**
+/-- **Hyperbolic Aether Arguments `q⁻¹` and `q⁻²` Satisfy `ArchimedeanLimit` Unconditionally:**
 For every `q : ℝ` with `1 < q` (in particular at the proton pin `q₀^{(p)} ≈ 1.10997858`), both
 `q⁻¹` and `(q ^ 2)⁻¹` lie strictly inside `(0, 1)` and satisfy `ArchimedeanLimit` + Landen duplication. -/
 theorem archimedeanLimit_hyperbolic_inv_and_inv_sq {q : ℝ} (hq : 1 < q) :

@@ -32,7 +32,7 @@ is genuine rather than technical: the forward direction reads off a factor
 from a vanishing product. Over `ℤ/6` the statement is FALSE — take
 `q = 5` (a unit, `q⁻¹ = 5`), `dθ = 3 ≠ 0`, `ℒ_ξ α = 3 ≠ 0`; then
 `q⁻¹(1 − q⁻¹) = 5·(−4) = 4` and `4·3·3 = 36 = 0`, yet `q ≠ 1` and
-`ℒ_ξ α ≠ 0`. `ℤ[q, q⁻¹]` *is* a domain, so the substrate ring qualifies;
+`ℒ_ξ α ≠ 0`. `ℤ[q, q⁻¹]` *is* a domain, so the aether ring qualifies;
 a field is not needed.
 
 The "archimedean" qualifier names the *geometric interpretation*
@@ -48,12 +48,12 @@ independent of the inputs, making the vanishing iff vacuous).
 
 namespace QOU
 
-/-- **Archimedean dq² data**: substrate `q` (as a unit — the invertibility
+/-- **Archimedean dq² data**: aether `q` (as a unit — the invertibility
     witness is the unit structure itself), the Lie-derivative value `ℒ_ξ α`,
     and the Levi form `dθ`. -/
 -- Ref: [leitner2026] §1
 structure ArchimedeanDqSquared (R : Type*) [CommRing R] where
-  /-- The substrate parameter q, carried as a unit (algebraic
+  /-- The aether parameter q, carried as a unit (algebraic
       invertibility — not the archimedean `0 < q`). -/
   q : Rˣ
   /-- The Lie derivative value ℒ_ξ α (scalar representative). -/

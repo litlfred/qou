@@ -21,12 +21,12 @@ to numerical computations but are NOT part of the formal chain.
 | **GaugeTheory** | generic `k` | ✓ | Categorical connection, action |
 | **VolumeForm** | generic `k` | ✓ | Volume from rigidity |
 | **PathIntegrals** | generic `k` | ✓ | Braid group, quantum SU(2) |
-| **Torsion/** | generic `k` + `ℝ` realisation modules | partial | Jet prolongation, brane tower, descent (generic `k`). Post-wall, **not** formal chain: `Torsion/ArchimedeanMassIdentity` (substrate field + integrand order; its generic core is `Torsion/MassIdentity` over `[CommRing R]`), `Torsion/TopologicalMass` (consumes it; `ℝ` throughout), `HeckeMassElement.mass` (`[NormedCommRing R] → ℝ`). `ℝ`/`Real.` also occurs in `MassGap`, `neutron_proton_splitting`, `quantum_dilogarithm`, `BraneTower`, `weak_equiv_invariance`, `mass_decomposition_categorical` — not yet triaged (measured 2026-10-10, bean `qou-puwe`) |
+| **Torsion/** | generic `k` + `ℝ` realisation modules | partial | Jet prolongation, brane tower, descent (generic `k`). Post-wall, **not** formal chain: `Torsion/ArchimedeanMassIdentity` (aether field + integrand order; its generic core is `Torsion/MassIdentity` over `[CommRing R]`), `Torsion/TopologicalMass` (consumes it; `ℝ` throughout), `HeckeMassElement.mass` (`[NormedCommRing R] → ℝ`). `ℝ`/`Real.` also occurs in `MassGap`, `neutron_proton_splitting`, `quantum_dilogarithm`, `BraneTower`, `weak_equiv_invariance`, `mass_decomposition_categorical` — not yet triaged (measured 2026-10-10, bean `qou-puwe`) |
 | **KnotTheory** | `ℤ` | ✓ | Crossing sign, braid word |
 | **KnotRegistry** | `ℤ` | ✓ | Knot data (integer invariants) |
 | **BringsSurface** | `ℂ` | — | Archimedean realisation |
 | **CRRealisation** | `ℂ` | — | ℂ quantum observable universe |
-| **Calculations** | `ℝ` | — | Numerical substrate derivation |
+| **Calculations** | `ℝ` | — | Numerical aether derivation |
 | **MassDerivation** | `ℝ` | — | Topological mass (numerical) |
 | **CODATAChain** | `ℝ` | — | End-to-end CODATA comparison |
 | **ArchimedeanMassFormula** | `ℝ` | — | Volume → mass (numerical) |

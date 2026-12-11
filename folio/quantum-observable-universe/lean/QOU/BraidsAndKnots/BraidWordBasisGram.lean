@@ -24,7 +24,7 @@ At `H_3(q_0)` in the 6-element reduced-word basis
 * **Max off-diagonal**: G_{σ_0σ_1, σ_1σ_0} ≈ 1.22 — larger than
   the diagonal G_{σ_0σ_1, σ_0σ_1} ≈ 0.36
 * **Symmetric**: G_wv = G_vw (Markov-trace cyclicity)
-* **Substrate-only**: each entry is a Z[q^{±1}] polynomial in q
+* **Aether-only**: each entry is a Z[q^{±1}] polynomial in q
   evaluated at q_0 via the Wenzl bridge
 
 ## What this Lean file proves vs leaves open

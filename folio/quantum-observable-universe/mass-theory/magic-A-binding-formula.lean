@@ -9,7 +9,7 @@
 
   where 8G = Vol(L6a4) = Vol(Borromean) is the universal residue
   prefactor per prop:gravity-spectral-prefactor and ρ_F is the
-  substrate-determined structural prefactor.
+  aether-determined structural prefactor.
 
   Specialised to ⁴He with ρ_F = 2 gives B(⁴He) ≈ 29.956 MeV vs
   experimental 28.296 MeV (5.9% miss) — dramatically tighter than
@@ -77,7 +77,7 @@ class CatalanPrefactor (R : Type u) [CommRing R] where
 
 /-- **Doubly-magic binding formula class** (§3b-cond hypothesis).
 
-    Axiomatises the substrate-determined prefactor `ρ_F` and the
+    Axiomatises the aether-determined prefactor `ρ_F` and the
     formula `B(Z, N) = ρ_F · m_e · A · 8G` for doubly-magic (Z, N).
     The class field `formula` records the binding evaluation.
 
@@ -106,7 +106,7 @@ class CatalanPrefactor (R : Type u) [CommRing R] where
     discharges `formula` definitionally for its specific (Z, N). -/
 class MagicABindingFormula {R : Type u} [CommRing R] [CatalanPrefactor R]
     (B : ℕ → ℕ → R) (m_e : R) where
-  /-- The substrate-determined prefactor for the (Z, N) regime.
+  /-- The aether-determined prefactor for the (Z, N) regime.
       ⁴He uses `rho_F = 2`. -/
   rho_F : ℕ → ℕ → R
   /-- The doubly-magic binding formula: B(Z, N) = ρ_F · m_e · A · 8G. -/

@@ -6,7 +6,7 @@ import Mathlib.Tactic
 
 The bar-odd part `S = Q_β/E₀` of the β-decay observable is the decay projection
 `Im(q)` (`conj:im-q-physical-role` candidate (iii); merged #3600). Writing the
-substrate parameter with a small imaginary part `q = q₀ + iε`, the bar involution
+aether parameter with a small imaginary part `q = q₀ + iε`, the bar involution
 `σ : q ↦ q⁻¹` acts on `ε` and forces the bar-odd observable to be an **odd**
 function of `ε`. Consequently `sign S = sign ε`, so the measured
 `S(muon) > 0 > S(proton)` is a **parity consequence** — the sign-flip is
@@ -44,7 +44,7 @@ theorem fig8TraceC_conj (z : ℂ) :
     the figure-eight trace is an odd function of the imaginary perturbation `ε`.
     This is the structural root of the c₃ `S` sign-flip (`sign S = sign ε`), so
     `S(muon) > 0 > S(proton)` forces `ε(muon) > 0 > ε(proton)` by parity — not by
-    a fit. At `ε = 0` (real `q₀`) both sides vanish: `Im S = 0` for real substrate. -/
+    a fit. At `ε = 0` (real `q₀`) both sides vanish: `Im S = 0` for real aether. -/
 -- Ref: [leitner2026] conj:im-q-physical-role
 theorem fig8Trace_im_odd (q0 eps : ℝ) :
     (fig8TraceC ⟨q0, -eps⟩).im = -(fig8TraceC ⟨q0, eps⟩).im := by
@@ -52,9 +52,9 @@ theorem fig8Trace_im_odd (q0 eps : ℝ) :
     apply Complex.ext <;> simp [Complex.conj_re, Complex.conj_im]
   rw [hconj, fig8TraceC_conj, Complex.conj_im]
 
-/-- **Real substrate ⇒ no bar-odd signal.** At `ε = 0` the imaginary part
+/-- **Real aether ⇒ no bar-odd signal.** At `ε = 0` the imaginary part
     vanishes: `Im T(q₀) = 0` for real `q₀` (the `Im q₀ = 0` mass fact — a real
-    substrate carries no decay projection at this order). -/
+    aether carries no decay projection at this order). -/
 -- Ref: [leitner2026] conj:im-q-physical-role
 theorem fig8Trace_im_real_zero (q0 : ℝ) :
     (fig8TraceC ⟨q0, 0⟩).im = 0 := by

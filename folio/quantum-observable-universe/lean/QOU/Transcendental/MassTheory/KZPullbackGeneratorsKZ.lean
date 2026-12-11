@@ -16,7 +16,7 @@ where `θ_κ = kzBraidRep permRep κ c` is the KZ holonomy representation of `B�
 (`KZHolonomy.kzBraidRep`).
 
 **The hypothesis.** A ring map `φ : A → End(V^{⊗3})` carries each of the two Artin generators of
-the substrate tower (tower indices `ι 0`, `ι 1`) to a conjugate of the corresponding KZ generator.
+the aether tower (tower indices `ι 0`, `ι 1`) to a conjugate of the corresponding KZ generator.
 The coupling `t` is an input (`t = ln q₀` at the pin); nothing here derives it.
 
 **What is derived (sorry-free).**
@@ -28,7 +28,7 @@ The coupling `t` is an input (`t = ln q₀` at the pin); nothing here derives it
   images satisfy the braid relation. With distinct conjugators this is not available, which is
   why the braid relation stays a separate input in `heckeMonodromy_of_kz`.
 
-**What is not claimed.** No instance for the substrate tower is given; constructing a framework
+**What is not claimed.** No instance for the aether tower is given; constructing a framework
 connection whose monodromy realises `φ` is the open content (bean `qou-d0qq`). The class is
 inhabited by the KZ tower itself (`φ` the identity on the KZ image), so it is not vacuous in the
 sense of `KZPullbackGenerators`: what it constrains is which tower `T` and which `φ`.

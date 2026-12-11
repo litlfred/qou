@@ -34,7 +34,7 @@ structure LocalShadowOrdering (R : Type u) [CommRing R] [LinearOrder R]
   partition_low  : List ℕ
   /-- Partition λ₂ ⊢ k₂. -/
   partition_high : List ℕ
-  /-- Substrate parameter at which the ordering is asserted. -/
+  /-- Aether parameter at which the ordering is asserted. -/
   q : R
   /-- Shadow price `y_{λ₁}(·)` of the low partition. -/
   y_low  : R → R

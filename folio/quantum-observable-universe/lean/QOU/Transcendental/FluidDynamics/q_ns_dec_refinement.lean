@@ -29,7 +29,7 @@ hypothesis `hens`), the enstrophy is nonincreasing:
 
 Neither depends on the complex, its size `N`, or `q` (through `ν = ν_q ≥ 0`,
 Euler included). So **no refinement of a 2-complex model can carry Part A**:
-the bound holds at every resolution, and with data fixed in the substrate
+the bound holds at every resolution, and with data fixed in the aether
 layer `Ω(0)` does not depend on `q`. This is a (b) structural exclusion, and
 the invariant is enstrophy skewness.
 

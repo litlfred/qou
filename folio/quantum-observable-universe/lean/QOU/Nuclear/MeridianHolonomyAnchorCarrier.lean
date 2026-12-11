@@ -19,7 +19,7 @@ This file asks — and answers, exactly, over a generic field for the algebra an
 over `ℝ` for the ordering — whether the deformation's **magnitude channel** can
 supply the percent-level anchor swing. The meridian holonomy is multiplication by
 `q` (`meridian-holonomy-boost.md`), so the bar-odd deformation shape is
-`barOdd q = q − q⁻¹` (`= 2 sinh(log q) = u + O(u³)`, the substrate meridian
+`barOdd q = q − q⁻¹` (`= 2 sinh(log q) = u + O(u³)`, the aether meridian
 coordinate `u = 2 log q₀`). The observable enters as `S ∝ u²` (NZ leading term),
 so the deformation-magnitude's logarithmic `q`-sensitivity is the amplification we
 must size.
@@ -43,7 +43,7 @@ bound:
 * `amplification_le_of_barOdd_sq_ge` — the contrapositive: away from the compact
   locus (`(barOdd q)² ≥ δ`), amplification is bounded by `1 + 4/δ`.
 
-**Consequence for c₃.** At the substrate `q₀ ≈ 1.10998`, `barOdd q₀ ≈ 0.20906`,
+**Consequence for c₃.** At the aether `q₀ ≈ 1.10998`, `barOdd q₀ ≈ 0.20906`,
 so `(barOdd q₀)² ≈ 0.0437` and the magnitude amplification is
 `√(1 + 4/0.0437) ≈ 9.62 = O(10)` — **not** the `O(10⁶)` demanded by
 `dc₃/dq₀ ≈ 3.84×10⁶` (corrected 2026-08-29 from `4.66×10⁶`, the secant taken
@@ -52,9 +52,9 @@ with the pre-#1422 superseded muon `c₃ = -2.0097`; bean `qou-kt8o`. Both are
 quoted at an order under either value). Inverting
 `barOdd_sq_le_of_amplification`, reaching
 `ρ ≈ 3×10⁶` would require `|barOdd q₀| ≲ 7×10⁻⁷`, i.e. `q₀` within `~3×10⁻⁷` of
-`1`; the substrate is `≈ 0.11` away — **~5 orders of magnitude too far.** So the
+`1`; the aether is `≈ 0.11` away — **~5 orders of magnitude too far.** So the
 meridian-holonomy deformation **magnitude** is provably anchor-smooth at the
-substrate: the `S ∝ u²` channel produces an anchor swing of order
+aether: the `S ∝ u²` channel produces an anchor swing of order
 `(anchor spacing) × 2ρ(q₀) ≈ 11.5 ppb × 19 ≈ sub-ppm`, not the percent swing.
 
 This is an **exact, generic-field** sharpening of the `#3639` smooth-boost
@@ -106,7 +106,7 @@ Over `ℝ`: if the amplification `ρ = |barEven q / barOdd q|` reaches a thresho
 amplification requires `|barOdd q|` small, i.e. `q` close to the compact /
 root-of-unity locus `barOdd = 0` (`q = ±1`). This is the exact statement that the
 holonomy-deformation magnitude is anchor-smooth wherever `q` is bounded away from
-`±1` — in particular at the substrate `q₀ ≈ 1.11`. -/
+`±1` — in particular at the aether `q₀ ≈ 1.11`. -/
 theorem barOdd_sq_le_of_amplification {q : ℝ} (hq : q ≠ 0) (hodd : barOdd q ≠ 0)
     {N : ℝ} (hN : 1 < N) (hamp : N ^ 2 ≤ (barEven q / barOdd q) ^ 2) :
     (barOdd q) ^ 2 ≤ 4 / (N ^ 2 - 1) := by
@@ -120,7 +120,7 @@ theorem barOdd_sq_le_of_amplification {q : ℝ} (hq : q ≠ 0) (hodd : barOdd q 
 
 /-- **Contrapositive — the anchor-smoothness bound.** Away from the compact locus
 (`(barOdd q)² ≥ δ > 0`), the deformation-magnitude amplification is bounded:
-`(barEven q / barOdd q)² ≤ 1 + 4/δ`. At the substrate `δ ≈ (barOdd q₀)² ≈ 0.0437`
+`(barEven q / barOdd q)² ≤ 1 + 4/δ`. At the aether `δ ≈ (barOdd q₀)² ≈ 0.0437`
 this gives `≤ 1 + 91.5 ≈ 92.5`, `ρ ≤ 9.62 = O(10)` — far below the `O(10⁶)` the
 c₃ swing demands. -/
 theorem amplification_le_of_barOdd_sq_ge {q : ℝ} (hq : q ≠ 0)

@@ -2,7 +2,7 @@ import HeckeTemperleyLieb.HeckeBraidingNonSymmetric
 import HeckeTemperleyLieb.TraceSignFlipRegime
 
 /-!
-# QOU.Archimedean.HeckeBraidingSubstrateNonSymmetric — the substrate braiding is not symmetric
+# QOU.Archimedean.HeckeBraidingSubstrateNonSymmetric — the aether braiding is not symmetric
 
 Bean `qou-tzfm`. The **archimedean** half of
 `QOU.Eightfold.HeckeBraidingNonSymmetric`, split off per AGENTS.md §7c: the
@@ -17,7 +17,7 @@ the eightfold surface's surviving question — *"can the gerbe's band be
 `SU(3)`?"* — is stated in **symmetric**-category machinery, while QOU's category
 is not symmetric. The corpus previously carried that non-symmetry as prose
 (`qou-definition-intro.md`). Here it is a consequence: the Hecke relation makes
-the double braiding trivial **only** at `q² = 1`, and the substrate sits at
+the double braiding trivial **only** at `q² = 1`, and the aether sits at
 `q₀ ≈ 1.10998 > 1`.
 
 What is *not* claimed: that this excludes `SU(3)` from the framework. It
@@ -30,9 +30,9 @@ namespace QOU.Archimedean.HeckeBraidingSubstrateNonSymmetric
 open QOU.Eightfold.HeckeBraidingNonSymmetric
 
 /-- **Archimedean corollary** (the wall is crossed here, and only here: `ℝ`
-appears because the substrate value is a real number, per §7c).
+appears because the aether value is a real number, per §7c).
 
-At any real `q > 1` the double braiding is not the identity. The substrate sits
+At any real `q > 1` the double braiding is not the identity. The aether sits
 at `q₀ ≈ 1.10998`, so the QOU braiding is non-symmetric — which is what the
 audit needs, and it is a consequence of the Hecke relation rather than a
 stipulation. -/
@@ -46,12 +46,12 @@ theorem q_gt_one_double_braiding_ne_one {B : Type*} [Ring B] [Algebra ℝ B]
   have h2 : q ^ 2 = 1 := (double_braiding_eq_one_iff q σ hq0 hfree hHecke).mp hs
   nlinarith [h2]
 
-/-- **The trace tower is not sign-flip invariant at the substrate.**
+/-- **The trace tower is not sign-flip invariant at the aether.**
 
 `rem:isospin-mass-split-em-localisation` lists the trace tower among the
 functionals that *"respect these structural involutions"*, and uses that to
 localise the mirror-isobar mass split entirely into the Coulomb sector. At any
-real `q > 1` — the substrate included — this says the premise is false for that
+real `q > 1` — the aether included — this says the premise is false for that
 sector: flipping a generator's sign changes the trace.
 
 The remark's cited support, `prop:crystal-isospin-degeneracy`, is a **crystal

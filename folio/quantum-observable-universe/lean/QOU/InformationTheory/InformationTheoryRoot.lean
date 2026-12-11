@@ -28,7 +28,7 @@ namespace QOU.InformationTheory
 /-! ## §1  Reeb Step Share vs Normalised Reeb Circuit -/
 
 /-- **Reeb step share**: the dimensionless fraction of one Reeb circuit
-    traversed per elementary step at `p ∈ M`, equal to the substrate grain
+    traversed per elementary step at `p ∈ M`, equal to the aether grain
     `ℏ_q(p) = 1 - q(p)⁻¹`.
 
     Resolves bean `qou-adwi`: prose in `sec:planck-info-unit` describes a
@@ -68,7 +68,7 @@ noncomputable def planckCircuitTime {M : Type*} (sp : ArchimedeanAetherField M)
     algebraic displacement (`1`). -/
 def normalisedReebCircuit : ℝ := 1
 
-/-- At any non-classical substrate point (`q(p) > 1`), the product of the
+/-- At any non-classical aether point (`q(p) > 1`), the product of the
     per-step Reeb share `ℏ_q(p)` and the circuit tick `t_P(p)` equals the
     unit-normalised Reeb circuit (`1`). -/
 theorem reebStepShare_mul_planckCircuitTime {M : Type*}
@@ -118,7 +118,7 @@ theorem informationRate_bounded {M : Type*} (sp : ArchimedeanAetherField M)
 
 /-! ## §3  Cosmological Regime Conditions
 
-    These are **local** conditions on the substrate parameter at a
+    These are **local** conditions on the aether parameter at a
     single point p in an affine chart.  They describe what happens
     IF such a regime holds at p — not that it holds globally or that
     the universe reaches such a state.  Whether the sequence of
@@ -132,7 +132,7 @@ theorem informationRate_bounded {M : Type*} (sp : ArchimedeanAetherField M)
 
     LaTeX: `\label{sec:big-bang-info}` -/
 structure DeepQuantumRegime (M : Type*) where
-  /-- The substrate parameter. -/
+  /-- The aether parameter. -/
   sp : ArchimedeanAetherField M
   /-- The point where the regime holds. -/
   point : M
@@ -150,7 +150,7 @@ structure DeepQuantumRegime (M : Type*) where
 
     LaTeX: `\label{sec:big-bang-info}` (contrast) -/
 structure ClassicalRegime (M : Type*) where
-  /-- The substrate parameter. -/
+  /-- The aether parameter. -/
   sp : ArchimedeanAetherField M
   /-- The point where the regime holds. -/
   point : M

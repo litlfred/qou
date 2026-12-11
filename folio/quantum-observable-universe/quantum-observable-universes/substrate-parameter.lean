@@ -35,12 +35,12 @@ numerical evaluation.
 
 ## Base-ring discipline (AGENTS.md §7c)
 
-The categorical substrate parameter lives over the *formal* ground ring
+The categorical aether parameter lives over the *formal* ground ring
 `R_q = LaurentPolynomial ℤ`, which is **not ordered** and is **not a
 field**: archimedean predicates (`0 < q`, `q ≥ 1`, "not a root of
 unity") and the inverse `q⁻¹` of an arbitrary element are **not
 meaningful** there.  Those properties belong to the *archimedean
-realisation* `q : M → ℝ`, on the far side of the substrate→archimedean
+realisation* `q : M → ℝ`, on the far side of the aether→archimedean
 wall.  We therefore split:
 
 * `AetherParameter M` — the **categorical** modulus field
@@ -51,7 +51,7 @@ wall.  We therefore split:
   are genuine theorems.
 
 The specialisation `ι : R_q → ℝ, q ↦ q₀` carries the categorical field
-to the archimedean one at the substrate value `q₀ ≈ 1.1097`.
+to the archimedean one at the aether value `q₀ ≈ 1.1097`.
 -/
 
 open scoped Topology CategoryTheory CategoryTheory.MonoidalCategory
@@ -64,20 +64,20 @@ abbrev R_q := LaurentPolynomial ℤ
 noncomputable def q_param : R_q := LaurentPolynomial.T 1
 noncomputable def q_inv_param : R_q := LaurentPolynomial.T (-1)
 
-/-- **Substrate parameter** (categorical): the fibre coordinate `q ∈ k×`
+/-- **Aether parameter** (categorical): the fibre coordinate `q ∈ k×`
     on the one-parameter family of operators interpolating between
     the full differential `d` and the vertical differential `π_V ∘ d`.
 
-    When the quantum universe is fibred over a space `M`, the substrate
+    When the quantum universe is fibred over a space `M`, the aether
     parameter becomes a field `q : M → R_q`.  This is the **formal**
     modulus field over the (un-ordered, non-field) ground ring `R_q`;
     the archimedean properties (`q(p) > 0`, `q(p) ≥ 1`, not a root of
     unity) live on `ArchimedeanAetherField` below, after the
-    substrate→archimedean wall (AGENTS.md §7c).
+    aether→archimedean wall (AGENTS.md §7c).
 
     LaTeX: `\label{def:aether-parameter}` -/
 structure AetherParameter (M : Type*) where
-  /-- The categorical substrate field `q : M → R_q`.
+  /-- The categorical aether field `q : M → R_q`.
       Records the local value of the `End(𝟙) ≅ R_q`-element at each
       point `p`. -/
   field : M → R_q
@@ -85,9 +85,9 @@ structure AetherParameter (M : Type*) where
 @[deprecated AetherParameter (since := "2026-11-27")]
 abbrev SubstrateParameter := @AetherParameter
 
-/-- **Archimedean substrate field**: the realisation of the substrate
+/-- **Archimedean aether field**: the realisation of the aether
     parameter as a genuine real field `q : M → ℝ` at and around the
-    substrate value `q₀ ≈ 1.1097`, obtained by specialising the
+    aether value `q₀ ≈ 1.1097`, obtained by specialising the
     categorical `R_q`-field through `ι : R_q → ℝ, q ↦ q₀`.
 
     It carries the single archimedean axiom — the **classicality bound**
@@ -95,10 +95,10 @@ abbrev SubstrateParameter := @AetherParameter
     non-negativity of the quantum Planck displacement are derived.
 
     * `q(p) = 1` is the classical limit (`ℏ_q = 0`);
-    * `q(p) > 1` is the quantum regime (the physical substrate sits here,
+    * `q(p) > 1` is the quantum regime (the physical aether sits here,
       `q₀ ≈ 1.1097`). -/
 structure ArchimedeanAetherField (M : Type*) where
-  /-- The archimedean substrate field `q : M → ℝ`. -/
+  /-- The archimedean aether field `q : M → ℝ`. -/
   field : M → ℝ
   /-- Classicality bound: `q(p) ≥ 1` at every point. -/
   field_ge_one : ∀ p, 1 ≤ field p
@@ -111,7 +111,7 @@ structure ArchimedeanAetherField (M : Type*) where
       derives, unlike positivity.
 
       Flagged rather than adopted silently: `substrate-parameter.md` states the
-      substrate parameter as `q ∈ End(𝟙)` and says nothing about roots of
+      aether parameter as `q ∈ End(𝟙)` and says nothing about roots of
       unity, so this is a library-side assumption the block does not yet
       justify. Whether the block should state it is an owner call. -/
   not_root_of_unity : ∀ (p : M) (k : ℕ), k ≥ 1 → field p ^ k ≠ 1
@@ -123,7 +123,7 @@ namespace ArchimedeanAetherField
 
 variable {M : Type*} (qf : ArchimedeanAetherField M) (p : M)
 
-/-- The substrate field is strictly positive (from `q(p) ≥ 1 > 0`). -/
+/-- The aether field is strictly positive (from `q(p) ≥ 1 > 0`). -/
 theorem field_pos : 0 < qf.field p :=
   zero_lt_one.trans_le (qf.field_ge_one p)
 
@@ -147,7 +147,7 @@ theorem planck_classical (hq : qf.field p = 1) : qf.planck p = 0 := by
   unfold planck
   simp [hq]
 
-/-- In the strict quantum regime `q(p) > 1`, the substrate value is not
+/-- In the strict quantum regime `q(p) > 1`, the aether value is not
     classical (`q(p) ≠ 1`); for real `q ≥ 1` this is exactly the
     "not a root of unity" condition ensuring semisimplicity. -/
 theorem field_ne_one_of_one_lt (h : 1 < qf.field p) : qf.field p ≠ 1 :=

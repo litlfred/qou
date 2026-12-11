@@ -24,7 +24,7 @@ measure and `alphaKStratumWeight_nonneg` is a **sorry-free proof** of its
 positivity (from `QPlancherel.measure_nonneg`). The closed-form
 resummation conjecture itself stays the open content.
 
-Numerical infrastructure (substrate-level evaluation at $q_0$):
+Numerical infrastructure (aether-level evaluation at $q_0$):
 `computations/derived_masses.py` — `e_0_full_mev()` (geometric form),
 `e_0_full_li2q_mev()` (symmetric $\mathrm{Li}_2^q$ form).
 
@@ -67,7 +67,7 @@ class AlphaKCategoricalClosure (q : ℝ) : Type where
   resummation : ℝ
   /-- The geometric closed-form candidate $\mathcal{F}_{\mathrm{geom}}$. -/
   Fgeom : ℝ → ℝ
-  /-- The substrate quantity $\hbar_q^2$. -/
+  /-- The aether quantity $\hbar_q^2$. -/
   hbarQSq : ℝ
   /-- Framework-derived $E_0$ from the selected closure. -/
   E0_framework : ℝ

@@ -19,21 +19,21 @@ FIBRE (formal q-deformation); each q₀ anchor is a different archimedean evalua
 SAME fibre object. A REAL closed form `r* = f(q₀)` for smooth real f is already known to fail
 (dc₃/dq impossible for smooth real f, PR #1821). The Habiro question is different: is there a
 STRUCTURALLY-FORCED (0-fit) cyclotomic-completion element whose archimedean evaluation at the
-substrate q₀ reproduces `r*`?
+aether q₀ reproduces `r*`?
 
-## The decisive obstruction (this file): the substrate anchor is `q₀ > 1`
+## The decisive obstruction (this file): the aether anchor is `q₀ > 1`
 
 The Habiro ring `ℤ[q]^ = lim_n ℤ[q]/((q;q)_n)` has canonical evaluations at ROOTS OF UNITY
 (where `(q;q)_n` vanishes for `n ≥ ord`, truncating the sum to a finite polynomial) and, more
 generally, INSIDE the unit disk `|q| < 1` (where `(q;q)_n → (q;q)_∞` and integer-coefficient
-series can converge). The QOU substrate modulus is `q₀ ≈ 1.10998 > 1` — OUTSIDE both loci.
+series can converge). The QOU aether modulus is `q₀ ≈ 1.10998 > 1` — OUTSIDE both loci.
 
 For real `q > 1` the cyclotomic basis magnitude `|(q;q)_n| = ∏_{k=1}^n (q^k − 1)` is
 **unbounded** (`pochAbs_unbounded`): the successive factor `q^{n+1} − 1 → ∞`, so from some
 index on the partial products at least double each step. Consequently a genuine (infinite)
 integer-coefficient Habiro element `Σ a_n (q;q)_n` has terms that do NOT tend to `0`
 (`habiro_terms_not_tendsto_zero`) — the series is **not summable at `q > 1`**. So a genuine
-cyclotomic-completion element has *no canonical archimedean value at the substrate*; it cannot
+cyclotomic-completion element has *no canonical archimedean value at the aether*; it cannot
 supply a well-defined magnitude factor there.
 
 The ONLY Habiro-shape elements with a well-defined evaluation at `q₀ > 1` are the FINITE
@@ -48,7 +48,7 @@ forced value.
 ## Verdict — no DERIVED Habiro element reproduces `r*`; two-part honest negative
 
 1. **REFUTE(scope-b)** of "an infinite cyclotomic-completion element evaluates to `r*` at the
-   substrate": at `q₀ > 1` the basis magnitude is unbounded, so the series diverges — cited
+   aether": at `q₀ > 1` the basis magnitude is unbounded, so the series diverges — cited
    invariant `pochAbs_unbounded` (a proved growth/non-summability fact). No well-defined value
    exists, so none can equal `r*`.
 2. **WALL(scope-a)** for the finite (Laurent) α_EM-shape sub-case: reduces to the quantum
@@ -131,7 +131,7 @@ theorem pochAbs_ge_geometric (q : ℝ) (hq : 1 < q) {N : ℕ}
 /-- **OBSTRUCTION (the core structural fact).** For real `q > 1` the Habiro cyclotomic basis
 magnitude `|(q;q)_n|` is UNBOUNDED: it exceeds any bound `B` at some index. Hence the
 cyclotomic-completion series `Σ a_n (q;q)_n` cannot converge at `q > 1` with non-decaying
-coefficients — the substrate anchor `q₀ > 1` lies outside the Habiro ring's evaluation locus. -/
+coefficients — the aether anchor `q₀ > 1` lies outside the Habiro ring's evaluation locus. -/
 theorem pochAbs_unbounded (q : ℝ) (hq : 1 < q) (B : ℝ) : ∃ n, B < pochAbs q n := by
   obtain ⟨N, hN⟩ := exists_factor_ge_two q hq
   have hposN : 0 < pochAbs q N := pochAbs_pos q hq N
@@ -145,12 +145,12 @@ theorem pochAbs_unbounded (q : ℝ) (hq : 1 < q) (B : ℝ) : ∃ n, B < pochAbs 
   have hBle : B ≤ max B 0 := le_max_left _ _
   linarith [hgeo]
 
-/-! ### 3. Divergence at the substrate: cyclotomic-completion terms do not tend to 0 -/
+/-! ### 3. Divergence at the aether: cyclotomic-completion terms do not tend to 0 -/
 
 /-- **Term test / non-summability.** A genuine (infinite) integer-coefficient Habiro element
 `F(q) = Σ a_n (q;q)_n` with `|a_n| ≥ 1` for all `n` has terms whose magnitude is unbounded at
 `q > 1` (each `|a_n · (q;q)_n| ≥ |(q;q)_n|`), so the terms do NOT tend to `0` and the series
-diverges. Therefore no well-defined archimedean value exists at the substrate `q₀ > 1`. -/
+diverges. Therefore no well-defined archimedean value exists at the aether `q₀ > 1`. -/
 theorem habiro_terms_not_tendsto_zero (q : ℝ) (hq : 1 < q) (a : ℕ → ℝ)
     (ha : ∀ n, 1 ≤ |a n|) :
     ¬ QOU.Core.CutLimit.ConvergesTo (fun n => a n * pochAbs q n) 0 := by
@@ -230,7 +230,7 @@ theorem qInt_two (q : ℝ) (hq : 1 < q) : qIntBal 2 q = q + q⁻¹ := by
 
 /-- **MAIN (scope-(a) bracketing of the finite sub-case).** The required `r*` lies STRICTLY
 between the quantum integers `[1]_q = 1` and `[2]_q = q + q⁻¹` for any `q` with
-`q + q⁻¹ ≥ 2` — in particular for the substrate `q₀ > 1`, where `q₀ + q₀⁻¹ ≈ 2.01 ≥ 2`. Since
+`q + q⁻¹ ≥ 2` — in particular for the aether `q₀ > 1`, where `q₀ + q₀⁻¹ ≈ 2.01 ≥ 2`. Since
 `r* ∈ (3/2, 2)` and the α_EM-shape finite Habiro element evaluates (to leading order) to a
 quantum integer `[k]_q`, no integer `k` lands on `r*`: `[1]_q = 1 < 3/2 < r* < 2 ≤ [2]_q`. A
 value hitting `r*` requires a NON-forced (fit) coefficient. -/

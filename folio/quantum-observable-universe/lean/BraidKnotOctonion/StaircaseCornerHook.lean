@@ -159,7 +159,7 @@ class StaircaseEWResidual
 
 /-! **Refined conjecture (2026-05-17)**: the specific scale function
 `canonicalScale q k := q^(1/(2k-1))` realises the staircase EW-residual
-ratio for the substrate parameter `q`.
+ratio for the aether parameter `q`.
 
 This narrows the previous over-quantification (where the class held
 for arbitrary `scale`, which is mathematically too strong) to the

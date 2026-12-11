@@ -21,7 +21,7 @@ fact. It is the strict-triangle equality of a valuation:
 
 Everything the squeeze is used for follows from that, and it needs **no ordered
 field, no `ℝ`, no surreals, no transfer principle** — only an abelian group with
-a filtration. So the argument moves to the *substrate* side of the archimedean
+a filtration. So the argument moves to the *aether* side of the archimedean
 wall, where the framework's GB / jet filtration already lives.
 
 ## What this buys
@@ -30,7 +30,7 @@ wall, where the framework's GB / jet filtration already lives.
 |---|---|
 | `ordω(A) > ordω(B) ⟹ A > B` | `val A < val B ⟹ val (A + B) = val A` |
 | needs an ordered field | needs an abelian group + filtration |
-| lives past the substrate wall | lives on the substrate side |
+| lives past the aether wall | lives on the aether side |
 | **blind on `ℝ`** (`SurrealGradingPrune`) | informative on any graded object |
 | `lem:surreal-squeeze`'s Lean is a tautology | `add_ne_zero_of_val_lt` is a theorem |
 

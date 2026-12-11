@@ -35,7 +35,7 @@ The q-ladder viscosity is `ν_q = (q−1)/(2q) = ε/(2(1+ε))`, which
 classical limit is a *vanishing-viscosity* (Euler-type) limit, not a
 fixed-`ν` Navier–Stokes limit.  Mapping the in-QOU statement onto the
 fixed-`ν` millennium formulation therefore requires the
-substrate-to-physical rescaling of time/length units — a modeling step
+aether-to-physical rescaling of time/length units — a modeling step
 that must be chosen explicitly, and is flagged (not chosen) here.
 
 What this file does **not** do: prove or refute the tail hypothesis.
@@ -127,7 +127,7 @@ theorem tail_le_total (k e : ℕ → K) (B m : ℕ)
     `∑Ω ≤ 2(1+ε)·E₀/(δ·ε)` — the cumulative-enstrophy control
     degrades at the explicit rate `ε⁻¹` because the in-QOU classical
     limit sends the viscosity itself to zero.  (The fixed-`ν`
-    millennium formulation therefore sits across a substrate-to-
+    millennium formulation therefore sits across an aether-to-
     physical rescaling; flagged in the module docstring.) -/
 theorem leray_bound_scaling (ε δ E0 S : K) (hε : 0 < ε) (hδ : 0 < δ)
     (hbound : δ * (ε / (2 * (1 + ε))) * S ≤ E0) :

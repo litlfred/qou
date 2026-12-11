@@ -13,7 +13,7 @@ This file records three structural facts about the prolongation operator `M`
 (`a_D^(n+2) = τ a_D^(n+1) − a_D^(n)`) — the z2bn third probe (PF-monodromy synthesis).
 
 **Base-ring discipline (§7c) — `M` is NOT inherently over `ℝ`.** Each statement is given over the
-weakest ring that admits it, matching the substrate→archimedean wall:
+weakest ring that admits it, matching the aether→archimedean wall:
 
 1. `transfer_det_one` — over **any `CommRing R`**: the depth-2 transfer matrix `!![τ,-1;1,0]` has
    **det = 1**, so `M ∈ SL₂(R)`. Trace-agnostic, no ordering, no division — `M ∈ SL₂` is ring-universal.
@@ -27,7 +27,7 @@ weakest ring that admits it, matching the substrate→archimedean wall:
    **order** statement living over `ℝ`) the *archimedean evaluation* `M(q₀) ∈ SL₂(ℝ)` is **hyperbolic**
    (`λ₊ > 1` — the seed kernel's extensivity; the physical `lw` grows super-geometrically past `λ₊`,
    #2752). So `M ∈ SL₂(ℤ[q,q⁻¹])` at the fibre level (bar-even, q formal); `SL₂(ℝ)` is *only* the
-   evaluation at the substrate `q₀` where the ordering `τ>2` lives. The topological Picard–Fuchs
+   evaluation at the aether `q₀` where the ordering `τ>2` lives. The topological Picard–Fuchs
    monodromy is `SL₂(ℤ)` (integer trace, parabolic `trace = 2` at the `I₁` nodal fibres of the
    squarefree-Δ color curve); since `τ ∉ ℤ` (even `τ(1)=21/8`), `M` is **not** that arithmetic monodromy.
 

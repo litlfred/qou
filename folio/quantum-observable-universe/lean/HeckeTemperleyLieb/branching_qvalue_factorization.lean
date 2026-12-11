@@ -37,7 +37,7 @@ sorry-free** from a concrete config-sum model:
 
 The whole derivation is `Finset.prod_univ_sum`, `pow_succ` and `ring`; the only
 order hypothesis, `0 < N`, is on the neutron count in `ℕ`. So the channel
-weights live in a generic `[CommRing R]` and the substrate evaluation is
+weights live in a generic `[CommRing R]` and the aether evaluation is
 `R := ℝ`.
 
 -- Ref: [leitner2026] quantum-observable-universe/particle-interactions/branching-qvalue-factorization.md

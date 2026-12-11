@@ -82,7 +82,7 @@ channels would have to carry **more** weight than the whole trace.
 For a spectral projector decomposition of a single normalised trace that is not
 available (`s ≤ 1` by construction — `InterfaceScalar.mu_sum_eq_one` has `s = 1`
 exactly). So this closes the sub-normalisation route rather than opening it: at
-the substrate target the requirement is `s ≥ 1.547`.
+the aether target the requirement is `s ≥ 1.547`.
 
 Recorded because the wrong direction is the intuitive one, and an earlier
 revision of the companion probe asserted it. -/

@@ -2,14 +2,14 @@ import Mathlib.Data.Complex.Basic
 import Mathlib.Tactic
 
 /-!
-# Bar-parity of the Ohtsuki κ-tower at the imaginary substrate
+# Bar-parity of the Ohtsuki κ-tower at the imaginary aether
 
 The finite-`b` complex volume of the figure-eight complement expands as an
 Ohtsuki tower `𝔙_b = 𝔙_0 + Σ_{n≥1} κ_n (2πb²)ⁿ` with **real** coefficients
 `κ_n ∈ ℚ(√3)·π^{⌈n/2⌉}` (`κ₁ = 11√3π/108`, `κ₂ = 2π²/27`, … ; #3628,
 `qbeta_c3_phib_kappa_tower_scale_probe.py`, `qbeta_c3_borel_pade_resummation_probe.py`).
 
-At the **substrate** the fluctuation variable is **imaginary**, `2πb² = i·t` with
+At the **aether** the fluctuation variable is **imaginary**, `2πb² = i·t` with
 `t = ln q₀ ∈ ℝ` (`b = √(ln q₀ / 2π)·e^{iπ/4}`, so `2πb² = i·ln q₀`). This file
 proves the **bar-parity selection rule** that organizes the tower into the two
 faces of `𝔙 = Vol + i·CS`:
@@ -30,7 +30,7 @@ odd sub-tower to the exact smooth `Im 𝔙` with no Stokes ambiguity on the
 imaginary ray.
 
 Base ring is `ℂ` by necessity (§7c archimedean side): the `Re`/`Im` projections
-against the imaginary substrate direction are the content. No `sorry`; no `c_k`
+against the imaginary aether direction are the content. No `sorry`; no `c_k`
 wired.
 
 -- Ref: [leitner2026] conj:im-q-physical-role
@@ -41,14 +41,14 @@ wired.
 namespace QOU.QBeta.OhtsukiTowerBarParity
 
 /-- **The paired imaginary factor is real:** `(i·t)² = −t²`, cast of a real. The
-    single squaring that turns the imaginary substrate direction into a real
+    single squaring that turns the imaginary aether direction into a real
     scalar — the seed of the even/odd parity split. -/
 theorem imaginary_sub_sq (t : ℝ) :
     (Complex.I * (t : ℂ)) ^ 2 = ((-(t ^ 2) : ℝ) : ℂ) := by
   rw [mul_pow, Complex.I_sq]; push_cast; ring
 
 /-- **Even rung ⇒ real ⇒ feeds `Re 𝔙 = Vol` (bar-even / mass channel).** For a
-    real coefficient `κ`, the `2m`-th tower rung at the imaginary substrate
+    real coefficient `κ`, the `2m`-th tower rung at the imaginary aether
     `x = i·t` has vanishing imaginary part: `Im((i·t)^{2m}·κ) = 0`. Pairing the
     imaginary factors via `(i·t)² = −t²` (real) leaves `(−t²)^m·κ`, a real
     number. So every even Ohtsuki rung contributes to the volume/mass face of
@@ -61,7 +61,7 @@ theorem even_rung_real (t κ : ℝ) (m : ℕ) :
 
 /-- **Odd rung ⇒ imaginary ⇒ feeds `Im 𝔙 = CS` (bar-odd / decay = the c₃ `S`).**
     For a real coefficient `κ`, the `2m+1`-th tower rung at the imaginary
-    substrate `x = i·t` has vanishing real part: `Re((i·t)^{2m+1}·κ) = 0`.
+    aether `x = i·t` has vanishing real part: `Re((i·t)^{2m+1}·κ) = 0`.
     Pairing the imaginary factors leaves one factor of `i`, so the rung is
     `((−t²)^m·t·κ)·i`, purely imaginary. So every odd Ohtsuki rung contributes to
     the Chern–Simons / bar-odd `S` face of `𝔙`, never to the volume/mass. This is

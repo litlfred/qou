@@ -13,7 +13,7 @@
 
   Base ring (§7c): the characteristic-polynomial identity is a pure
   commutative-ring fact in the parameter `h`; stated over a generic
-  `[CommRing R]` rather than a fixed real field. The substrate
+  `[CommRing R]` rather than a fixed real field. The aether
   specialisation (h at q₀) lives downstream.
 
   -- Ref: [wenzl1988c] https://doi.org/10.1007/BF01388470

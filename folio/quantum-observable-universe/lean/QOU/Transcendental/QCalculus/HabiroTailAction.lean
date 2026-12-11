@@ -35,7 +35,7 @@ which reduces to the **golden-ratio Landen dilogarithm value**
 *standard, cited* functional equations of a special function, then DERIVE a
 particular special value by linear elimination at a distinguished (algebraic)
 point.  The same shape can attack other corpus gaps where an unknown constant
-must follow from known functional/structural relations at a special substrate
+must follow from known functional/structural relations at a special aether
 point (e.g. an `A_ω` Stokes datum from GGM relations, a `Δ_λ` value from
 Frobenius relations) — provided the axiomatized fields are genuine cited
 relations and the target is *derived*, not fitted.

@@ -5,7 +5,7 @@ import QOU.FluidDynamics.q_bkm_criterion
 /-!
 # The Skein-observation bridge: q-Collatz halting ↔ the P-vs-NP horizon
 
-**Purpose.** Make explicit, in Lean, the *shared substrate* linking two
+**Purpose.** Make explicit, in Lean, the *shared aether* linking two
 QOU-internal reformulations of Millennium-class open problems:
 
 * **q-Collatz** — does every domain-stable positive Skein element reach the

@@ -3,24 +3,24 @@ import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.RingTheory.Localization.Basic
 
 /-!
-# The motivic substrate
+# The motivic aether
 
-The QOU framework's algebraic substrate is axiomatized as a triple
+The QOU framework's algebraic aether is axiomatized as a triple
 
   𝓢_mot := (K₀(Var_k), 𝕃, {ρ_v})
 
 consisting of the Grothendieck ring of varieties, the Lefschetz
 motive `𝕃 = [𝔸¹]`, and a tower of realization functors indexed by
-the places of `ℚ`.  The Frobenius–Hopf substrate, the adelic
-substrate, and the Habiro ring are all realizations of this single
+the places of `ℚ`.  The Frobenius–Hopf aether, the adelic
+aether, and the Habiro ring are all realizations of this single
 underlying object: `ρ_∞` lands in `ℝ` (archimedean / topological
 realization), `ρ_p` lands in `ℚ_p` (non-archimedean / cyclotomic
 realization), and the inverse limit over `p` recovers the Habiro
 completion.
 
-This class is axiomatised: an instance carries the substrate data
+This class is axiomatised: an instance carries the aether data
 plus a place-compatibility axiom.  Any `sorry` in an instance is to
-be read as a **substrate axiom** (AGENTS.md §3b), not as a missing
+be read as a **aether axiom** (AGENTS.md §3b), not as a missing
 proof.
 
 **Formal-chain version.**  This file lives under `lean/QOU/` and is
@@ -49,17 +49,17 @@ inductive Place : Type
   | finite : Nat.Primes → Place
   deriving DecidableEq
 
-/-- **The motivic substrate** (axiomatic class).
+/-- **The motivic aether** (axiomatic class).
 
     `MotivicBaseRing K0 Mhat Target` axiomatises the QOU motivic
-    substrate over:
+    aether over:
     * `K0` — the Grothendieck ring `K₀(Var_k)`.
     * `Mhat` — the dimension-completed localization
       `𝓜̂ = K₀[𝕃⁻¹]^∧`.
     * `Target : Place → Type*` — the realization target at each
       place (e.g. `ℝ` at `∞`, `ℚ_p` at finite primes).
 
-    Substrate axioms (paired place compatibility): the realization
+    Aether axioms (paired place compatibility): the realization
     target is nontrivial at the archimedean place AND at some
     finite place — the minimal non-vacuous fragment of the Tate
     factorisation `ρ_tot([X]) = (ρ_v([X]))_v` of
@@ -79,12 +79,12 @@ class MotivicBaseRing
   /-- The realization functor at place `v`, taking values in the
       target ring `Target v`. -/
   realize : (v : Place) → Mhat →+* Target v
-  /-- **Substrate axiom (archimedean non-degeneracy).**  The
+  /-- **Aether axiom (archimedean non-degeneracy).**  The
       archimedean realization target is nontrivial.
 
       Ref: [tate1967]. -/
   archimedean_nontrivial : Nontrivial (Target Place.infty)
-  /-- **Substrate axiom (non-archimedean non-degeneracy).**  At
+  /-- **Aether axiom (non-archimedean non-degeneracy).**  At
       least one finite place `p` has a non-trivial realization
       target.
 

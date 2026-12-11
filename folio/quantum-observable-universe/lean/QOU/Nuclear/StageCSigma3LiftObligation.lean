@@ -27,7 +27,7 @@ enumerating any Λ candidate** (the scope's no-fit rule):
    categorical content* and *anchor-stability < 1%* — are archimedean /
    meta-level selection rules on candidate constructions; they are deliberately
    NOT class fields (the first is a provenance rule about how Λ may be produced,
-   the second needs two substrate evaluations), and stay governed by the scope
+   the second needs two aether evaluations), and stay governed by the scope
    doc.  Nothing here asserts Λ exists.
 2. **The rung Casoratian** `rungCasoratian` — the 2×2 determinant
    `W_k = c_k^even·c_{k+1}^odd − c_{k+1}^even·c_k^odd` of adjacent ladder rungs

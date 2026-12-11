@@ -7,7 +7,7 @@ import Mathlib.Data.Real.Basic
 Primary conjecture: the archimedean brane-tower truncation remainder of
 the β-decay Q-value decays exponentially in the truncation depth.
 
-For a fixed free-neutron sector `K ⊂ H₃(q)` evaluated at the substrate
+For a fixed free-neutron sector `K ⊂ H₃(q)` evaluated at the aether
 `q = q₀`, let `R N` be the depth-`N` truncation remainder
 `R N = Q_β^(N) − Q_β^exact` (Form A or Form B,
 `conj:q-beta-spectral-bridge`).  The conjecture asserts there exist

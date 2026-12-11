@@ -70,7 +70,7 @@ second elementary symmetric function of the eigenvalues and the step to
 `N = 2` is now derived from a **stated axiom of the framework** rather than
 from a citation with no formal content. That is strictly better sourcing, and
 it is independent of any measured quantity — nothing here mentions a numerical
-substrate value or compares against one.
+aether value or compares against one.
 
 It is **not** a proof that the physical mass channel satisfies condition (v)
 under the strong reading. `def:quantum-observable-universe` writes
@@ -99,7 +99,7 @@ Bean `qou-n1dj` stays open; what changes is where its remaining weight sits.
 Everything here is `Nat` arithmetic and the re-export is generic
 `{R : Type*} [CommRing R]`, inheriting `[IsDomain R]` from the theorem it
 wraps. No archimedean construct of any kind: no order relation, no
-real-analytic function, no numerical substrate value, no tactic that reasons
+real-analytic function, no numerical aether value, no tactic that reasons
 about magnitude. The binomial idiom matches `RowCapObstruction`, which states
 the sibling fact about the same `N` the same way.
 -/

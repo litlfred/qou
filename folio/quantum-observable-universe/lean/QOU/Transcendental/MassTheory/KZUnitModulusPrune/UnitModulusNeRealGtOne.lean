@@ -13,7 +13,7 @@ Archimedean step: T3 unit_modulus_ne_real_gt_one
 namespace QOU.Mass.KZUnitModulusPrune
 
 /-- **C-prune.** A monodromy eigenvalue of the form `exp(iθ)` with `θ` real has modulus one, so it
-is never a real number greater than one — in particular never the substrate pin `q₀ ≈ 1.11`. -/
+is never a real number greater than one — in particular never the aether pin `q₀ ≈ 1.11`. -/
 theorem unit_modulus_ne_real_gt_one (θ : ℝ) {q : ℝ} (hq : 1 < q) :
     ‖Complex.exp (θ * Complex.I)‖ ≠ q := by
   rw [Complex.norm_exp_ofReal_mul_I]

@@ -5,7 +5,7 @@ import QOU.EightfoldWay.DressedMassFromSubstrateSplit
 /-!
 # QOU.FlavorDressing.flavor_mass_splitting_bound
 
-Two-sided substrate bound on the down–up dressed-quark splitting:
+Two-sided aether bound on the down–up dressed-quark splitting:
 
 ```
 0 < μ_d − μ_u ≤ M_N · ℏ_q² · h_q · [2]_q / 3 < M_N · ℏ_q² · h_q · [2]_q
@@ -30,7 +30,7 @@ namespace QOU.FlavorDressing
 
 open Flavor
 
-/-- The substrate ratio `(q − 1)²(1 − q⁻⁴)/3` over the bound
+/-- The aether ratio `(q − 1)²(1 − q⁻⁴)/3` over the bound
     factor `ℏ_q² · h_q · [2]_q` equals exactly `1/3` for any
     non-zero `q`.  This algebraic identity is the engine of the
     upper bound; stated over a generic `Field R` per the
@@ -83,7 +83,7 @@ theorem substrate_to_bound_ratio {R : Type*} [Field R]
 
 /-! ### Positivity and inequality helpers (at `q > 1`) -/
 
-/-- At `q > 1`, the substrate split factor is strictly positive. -/
+/-- At `q > 1`, the aether split factor is strictly positive. -/
 -- Ref: [leitner2026] braids-and-knots/flavor-mass-splitting-bound
 private lemma aether_split_factor_pos {q : ℝ} (hq : 1 < q) :
     0 < aether_split_factor q := by
@@ -113,17 +113,17 @@ private lemma skeinD_factor_le_one {q : ℝ} (hq : 0 < q) :
   rw [div_le_one (by positivity)]
   nlinarith [mul_nonneg (sq_nonneg (q - 1)) (add_nonneg (add_nonneg (sq_nonneg q) hq.le) zero_le_one)]
 
-/-- **Substrate bound on the dressed-quark splitting.**
-    For substrate parameter `q > 1`, nucleon average mass `M_N > 0`,
+/-- **Aether bound on the dressed-quark splitting.**
+    For aether parameter `q > 1`, nucleon average mass `M_N > 0`,
     and any `FlavorDressingFunctor F` satisfying the derivation
     identity of `prop:flavor-dressed-mass-from-aether-split`,
-    the down–up splitting satisfies the two-sided substrate bound
+    the down–up splitting satisfies the two-sided aether bound
 
       0 < μ_d − μ_u < M_N · ℏ_q² · h_q · [2]_q
 
     where ℏ_q = (q − 1)/q, h_q = q − q⁻¹, [2]_q = q + q⁻¹.
 
-    The strict lower bound expresses positivity of the substrate
+    The strict lower bound expresses positivity of the aether
     factor at q > 1; the strict upper bound uses the algebraic
     identity `substrate_to_bound_ratio` plus the convention-D Skein
     factor `q(q² + 1)/(q⁴ + 1) ≤ 1` (owner ruling 2026-11-27), which
@@ -194,7 +194,7 @@ theorem flavor_mass_splitting_bound_of_split
     apply mul_lt_mul_of_pos_left _ hM
     linarith
 
-/-- **Substrate bound on the dressed-quark splitting, conditional on
+/-- **Aether bound on the dressed-quark splitting, conditional on
     `conj:flavor-split-aether-mass`** (§3b-cond). With
     `M_N = (m_p + m_n)/2`, the conjecture `[FlavorSplitSubstrateMass m_p m_n q]`
     and the nucleon form of the pair Skein mass formula give

@@ -18,7 +18,7 @@ condition is genuinely archimedean — it uses the strict order
 (`a_A > 0`, the `|…| < 2` band) and the real power `A^{2/3}` (the
 Coulomb-term scaling), neither of which is meaningful over the
 Laurent `R_q` layer. So the structure lives past the
-substrate→archimedean wall (§7c) and is stated over `ℝ` at the
+aether→archimedean wall (§7c) and is stated over `ℝ` at the
 evaluation `q ↦ q₀`.
 -/
 

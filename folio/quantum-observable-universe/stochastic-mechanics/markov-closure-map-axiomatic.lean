@@ -74,7 +74,7 @@ Markov-closure (the Hopf link). -/
     earlier lived in `ThreeFoldMarkovHopfExtraction`. -/
 class TrackCReducedAxiom (q : ℝ) [MarkovClosureMap2Strand] : Prop where
   /-- The c_3 coefficient in the τ_M expansion factors as the Hopf-link
-      Jones at q=1, scaled by the Hoefsmit b³ substrate factor. -/
+      Jones at q=1, scaled by the Hoefsmit b³ aether factor. -/
   c_3_eq_jones_hopf_at_one :
     MarkovClosureMap2Strand.jones_at_one 2 = -2
 

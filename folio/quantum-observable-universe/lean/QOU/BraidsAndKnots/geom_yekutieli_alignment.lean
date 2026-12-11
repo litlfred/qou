@@ -17,7 +17,7 @@ namespace QOU.BraidKnot
 /-- Abstract context for the `geom_yekutieli_alignment` claim —
     manuscript-themed typed fields below; sub-claims encode the
     piecewise geometric-invariant formula for `Geom(K)` (three cases:
-    hyperbolic / torus / unknot). Over a generic substrate ring
+    hyperbolic / torus / unknot). Over a generic aether ring
     `R` per §7c. -/
 class GeomYekutieliAlignmentContext (R : Type*) [CommRing R] where
   /-- The quantum Planck constant `ℏ_q = 1 − 1/q`. -/
@@ -140,7 +140,7 @@ $\hbar_q = 1 - 1/q$ is the quantum Planck constant.*
 The argument has three parts.
 
 **Part 1: the rigid dualizing complex mediates duality.**
-The Frobenius--Hopf algebra $A$ at the substrate parameter $q$
+The Frobenius--Hopf algebra $A$ at the aether parameter $q$
 carries a rigid dualizing complex $\omega_A^\bullet$
 (Van den Bergh's definition, as in \cite[Def.~3.1]{yekutieli-zhang1999-auslander-dualizing}), which satisfies the rigidifying
 isomorphism

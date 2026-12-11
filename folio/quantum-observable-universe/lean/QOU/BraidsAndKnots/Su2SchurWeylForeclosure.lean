@@ -17,7 +17,7 @@ This file machine-checks that structural foreclosure (previously prose / Python 
 `{(5),(4,1),(3,2)}`, the electron `(3,1,1)` is **not** in it, and therefore **any weight
 system supported on the GL₂ image differs from any `W_λ` that is nonzero on the electron
 block** (`su2_index_ne_wlambda`). Since the actual `W_λ(3,1,1) = d_q(3,1,1)²/[5]_q! > 0`
-at the substrate (`d_q(3,1,1) ≈ 6.2204`, witnessed in the Step-1 gate), the naive
+at the aether (`d_q(3,1,1) ≈ 6.2204`, witnessed in the Step-1 gate), the naive
 SU(2)/WRT(S³/2I) index cannot equal `W_λ` — the geometric realization must live on the
 **full-Hecke side** (`S_n`, `d→∞`), as the corpus arena correction (#2406) concluded.
 
@@ -93,7 +93,7 @@ blocks — the SU(2)-side WRT modular data) **differs** from any `W` that is non
 electron block `(3,1,1)`.
 
 Applied to the q-Plancherel weight `W = W_λ`, whose value on the electron block is
-`d_q(3,1,1)²/[5]_q! > 0` at the substrate (`hW`), this says the geometric `W_λ` index
+`d_q(3,1,1)²/[5]_q! > 0` at the aether (`hW`), this says the geometric `W_λ` index
 **cannot** be the naive SU(2)/WRT(S³/2I) modular data — it must live on the full-Hecke
 side. Abstract over the codomain `R`; positivity of `W_λ(3,1,1)` enters only via `hW`. -/
 theorem su2_index_ne_wlambda {R : Type*} [Zero R] (idx W : PartitionOf5 → R)

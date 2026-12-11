@@ -66,7 +66,7 @@ purely archimedean?* The two proved twists (`ZBarParity.lean`) are:
 "The re-basing transports the parity" means these agree at every rung:
 `(q²)^k = (−1)^k`. The theorems below show this holds **iff `q² = −1`** — the
 ζ₄ point where the odd Hopf-cubic carrier lives (KC20 / parity–chirality
-dictionary) — and that at **any real substrate** `q₀` it **never** holds. That is
+dictionary) — and that at **any real aether** `q₀` it **never** holds. That is
 the KC17 obstruction as a proved dichotomy: the odd channel enters through the
 archimedean evaluation, not a fibre basis change. Division-free, generic
 `CommRing`; derives no `c_k` value, wires nothing, changes no tier. -/
@@ -81,17 +81,17 @@ theorem uside_parity_descent_iff_zeta4 {R : Type*} [CommRing R] (q : R) :
   · intro h; simpa using h 1
   · intro h k; rw [h]
 
-/-- **No real substrate is ζ₄:** `q² = −1` is impossible over `ℝ` (`q² ≥ 0`). -/
+/-- **No real aether is ζ₄:** `q² = −1` is impossible over `ℝ` (`q² ≥ 0`). -/
 theorem sq_ne_neg_one_real (q : ℝ) : q ^ 2 ≠ -1 := by
   have h : (0 : ℝ) ≤ q ^ 2 := sq_nonneg q
   intro hq
   rw [hq] at h
   norm_num at h
 
-/-- **The odd fibre parity NEVER descends at a real substrate.** For every real
+/-- **The odd fibre parity NEVER descends at a real aether.** For every real
     `q` the u-side re-basing fails to transport the fibre bar-parity — it breaks
     already at the `k = 1` odd rung (`q² ≠ −1`). Hence the odd (bar-odd, Q_β / S)
-    channel of the `c_k` is irreducibly *archimedean* at the substrate `q₀`, not a
+    channel of the `c_k` is irreducibly *archimedean* at the aether `q₀`, not a
     fibre cyclotomic re-basing — the exact KC17 conclusion, now machine-checked. -/
 theorem uside_parity_never_descends_real (q : ℝ) :
     ¬ (∀ k : ℕ, (q ^ 2) ^ k = (-1 : ℝ) ^ k) := by

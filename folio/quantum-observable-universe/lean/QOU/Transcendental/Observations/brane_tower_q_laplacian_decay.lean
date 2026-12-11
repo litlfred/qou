@@ -47,11 +47,11 @@ namespace QOU.Observations
     `brane_tower_q_laplacian_decay`, not carried here.
 
     Extends `QOU.Shared.ArchimedeanEval` (beans `qou-mt7r`, `qreal`) so
-    `q_real := eval q` is derived from the inherited substrate parameter
+    `q_real := eval q` is derived from the inherited aether parameter
     `q : R` via the assumed evaluation `eval : R →+* ℝ` rather than posited
     as an unrelated free real field. -/
 class BraneTowerQLaplacianDecayContext extends QOU.Shared.ArchimedeanEval where
-  /-- Substrate q-Planck constant `ℏ_q = (q − 1)/q`. -/
+  /-- Aether q-Planck constant `ℏ_q = (q − 1)/q`. -/
   hbar_q : ℝ
   /-- L² norm of the Reeb-bundle density `ρ`. -/
   rho_L2 : ℝ
@@ -61,7 +61,7 @@ class BraneTowerQLaplacianDecayContext extends QOU.Shared.ArchimedeanEval where
   delta1_rho : ℝ
   /-- The geometric ratio of the tail decay, `r = q⁻²`. -/
   r : ℝ
-  /-- The ratio is the substrate `q⁻²` (`q_real := toArchimedeanEval.q_real`). -/
+  /-- The ratio is the aether `q⁻²` (`q_real := toArchimedeanEval.q_real`). -/
   ratio_eq : r = toArchimedeanEval.q_real ^ (-2 : ℤ)
   /-- Positivity: `0 ≤ r`. -/
   r_nonneg : 0 ≤ r

@@ -24,7 +24,7 @@
 
         > whether the a-function = GS jet-order valuation that already supplies
         > the grade VALUE `n(λ)` can be promoted to SELECT the single graded
-        > degree.  That map, not the SDP, is where a substrate-derivation must
+        > degree.  That map, not the SDP, is where an aether-derivation must
         > now be attempted.
 
   THE crux (bean `qou-71ma`).  Does the GS jet-order valuation FORCE the
@@ -78,8 +78,8 @@
 
   IMPORTANT (anti-fake-closure, and the honest positive it does NOT threaten).
   This NEGATIVE does not reopen `Δ_λ`'s VALUE.  `Δ_λ = (-1)^{n(λ)}·dim V_λ` is a
-  function of two substrate SCALARS — the jet-order valuation parity (sorry-free
-  `deltaSign_eq_nStat_parity`) and the Wedderburn dimension — both substrate-derived
+  function of two aether SCALARS — the jet-order valuation parity (sorry-free
+  `deltaSign_eq_nStat_parity`) and the Wedderburn dimension — both aether-derived
   without any graded/geometric object.  It is only the DT/Springer GEOMETRIC
   categorification (a single-degree cohomology object) whose concentration is the
   independent input; the algebraic two-scalar formula for the NUMBER stands on its

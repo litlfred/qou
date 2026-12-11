@@ -23,7 +23,7 @@ The proof is the sign/monomial `foldl` aggregation. Per cell,
 (`ContentSumNStatistic.contentSum_eq_hookSum_sub`), the sign and `(q−q⁻¹)` powers cancel and the
 exponent collapses to `−κ_λ`.
 
-Base field `ℝ` (schurElement is archimedean); regime `1 < q` (the substrate regime).
+Base field `ℝ` (schurElement is archimedean); regime `1 < q` (the aether regime).
 -/
 
 namespace QOU.MathlibExt.HconvConventionBridge
@@ -105,7 +105,7 @@ theorem schurElement_zero_eq (q : ℝ) (l : List ℕ) :
   simp [zero_mul, sub_zero, one_div]
 
 /-- **The per-λ convention bridge `hconv`.** `q^{−κ_λ}/hookProd_q(λ) = schurElement(q²,0,λ)·(1−q²)^{|λ|}`,
-for a weakly-decreasing partition `λ` in the substrate regime `1 < q`. This is the last unproved input
+for a weakly-decreasing partition `λ` in the aether regime `1 < q`. This is the last unproved input
 of the telescope closure `NormalizedSumClosure.normalizedSum_eq_one_of_convBridge`. -/
 theorem hconv (q : ℝ) (l : List ℕ) (hl : l.Sorted (· ≥ ·)) (hq : 1 < q) :
     q ^ (-(contentSum l)) / hookProd q l

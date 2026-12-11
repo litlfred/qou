@@ -46,7 +46,7 @@ open Finset
     crossing energy as the summed Hecke cost, and mass–energy
     equivalence. The headline equation is derived from them. -/
 class PhotonThreadingMassContext where
-  /-- Substrate parameter `q : ℝ`. -/
+  /-- Aether parameter `q : ℝ`. -/
   q : ℝ
   /-- Categorical mass `m_𝔋` of the hadron. -/
   m_H : ℝ

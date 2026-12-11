@@ -46,7 +46,7 @@ coefficient then forces `l = 1`.
 
 **(3) So neither survivor can be the q-shift.** Paired with #6769, the monomial maps
 `z ↦ l·z` and `z ↦ l/z` preserving the branch locus are exactly `id` and `ι`, both of
-order at most `2`. A shift by the substrate modulus has infinite order —
+order at most `2`. A shift by the aether modulus has infinite order —
 `dilation_gt_one_not_involutive` is the algebraic core: for real `l > 1`, `l·(l·z) = z`
 fails at every `z ≠ 0`.
 
@@ -82,7 +82,7 @@ only the monomial case.
 > are proportional). Independently,
 > `QOU.Mass.BranchLocusFiniteOrder.exists_pow_eq_one_of_stabilizes` proves the orbit
 > bound for a scaling by pigeonhole, with `not_stabilizes_of_one_lt_complex` ruling
-> out every real `l > 1` — which is the substrate case, since `B ⊂ ℂ`.
+> out every real `l > 1` — which is the aether case, since `B ⊂ ℂ`.
 >
 > Still genuinely open: assembling `Stab(B)` as a subgroup of `PGL₂` and the
 > injection as a group homomorphism into `S₆` (bookkeeping over Mathlib's
@@ -266,12 +266,12 @@ theorem no_inversion_of_ne_one (l c : K) (hl : l ≠ 1) :
 
 end RigidityField
 
-/-! ### Part 3 — neither survivor can be the substrate q-shift -/
+/-! ### Part 3 — neither survivor can be the aether q-shift -/
 
 /-- **A dilation by a factor `> 1` is not an involution.** Combined with
 `DilationBranchLocusRigidity.dilation_scaling_rigid` and `inversion_rigid` above, the
 monomial maps preserving the branch locus are exactly `id` and `ι`, both of order at most
-`2`; a substrate shift `z ↦ l·z` with `l = q₀² > 1` squares to `z ↦ l²·z`, which moves
+`2`; an aether shift `z ↦ l·z` with `l = q₀² > 1` squares to `z ↦ l²·z`, which moves
 every nonzero point. So no monomial base automorphism supplies the W1 q-shift.
 
 Stated for any real `l > 1` so that no numerical value enters the Lean, exactly as in
@@ -285,7 +285,7 @@ theorem dilation_gt_one_not_involutive (l z : ℝ) (hl : 1 < l) (hz : z ≠ 0) :
   · exact hz hz0
 
 /-- The same statement for the shift the W1 route actually asks for, `l = q²` with
-`q > 1`: the substrate shift is not of order `2`, at any nonzero point. -/
+`q > 1`: the aether shift is not of order `2`, at any nonzero point. -/
 theorem qsquare_shift_not_involutive (q z : ℝ) (hq : 1 < q) (hz : z ≠ 0) :
     q ^ 2 * (q ^ 2 * z) ≠ z := by
   refine dilation_gt_one_not_involutive (q ^ 2) z ?_ hz

@@ -26,7 +26,7 @@ Verified against the direct sum to `~1e-51` for every `n = 2..12`
 
 ## Why the sign is forced
 
-In the substrate regime `Q > 1`, and `Qʳ > 1` as well (at `q₀`, `Qʳ ≈ 1.720`).  So **both**
+In the aether regime `Q > 1`, and `Qʳ > 1` as well (at `q₀`, `Qʳ ≈ 1.720`).  So **both**
 `1 − Qʳ` and `1 − Q` are negative, their ratio is positive, and `Z` is a positive number raised
 to a natural power:
 
@@ -72,7 +72,7 @@ the principal specialisation of the first power sum `p₁ = 1 + Q + ⋯ + Q^{r�
 noncomputable def normalizationClosedForm (Q QR : ℝ) (n : ℕ) : ℝ :=
   ((1 - QR) / (1 - Q)) ^ n
 
-/-- **The base is positive.**  In the substrate regime `Q > 1` and `Qʳ > 1`, so `1 − Qʳ < 0`
+/-- **The base is positive.**  In the aether regime `Q > 1` and `Qʳ > 1`, so `1 − Qʳ < 0`
 and `1 − Q < 0`: the ratio of two negatives.  This is the whole mechanism — the positivity of
 `Z` comes from a *cancellation of two sign flips*, not from any term being positive. -/
 theorem base_pos {Q QR : ℝ} (hQ : 1 < Q) (hQR : 1 < QR) : 0 < (1 - QR) / (1 - Q) :=

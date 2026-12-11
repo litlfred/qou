@@ -14,9 +14,9 @@ LaTeX label: `def:skein-binding-lagrangian`
 
 **Base ring**: the individual binding terms use rational coefficients
 (`/2`, `/4`) and real exponents on the mass number (`A^{2/3}`, `A^{1/3}`),
-together with the substrate inverse `q⁻¹`.  These are archimedean
+together with the aether inverse `q⁻¹`.  These are archimedean
 constructs, so the Lagrangian lives on the **observable side of the
-substrate→archimedean wall**: the q-parameter is the real evaluation
+aether→archimedean wall**: the q-parameter is the real evaluation
 `q ↦ q₀` and the terms are real-valued (§7c base-ring convention —
 fractional powers and rational divisors force `ℝ`).
 -/
@@ -27,7 +27,7 @@ open scoped Real
 
 /-- The five-term Skein binding Lagrangian for a nucleus (p, n).
 
-    The substrate parameter is carried as its archimedean evaluation
+    The aether parameter is carried as its archimedean evaluation
     `q : ℝ` with `q₀ > 1` (the `1 < q` hypothesis is recorded on the
     structure for the order-dependent terms). -/
 -- Ref: [leitner2026] §4/skein-binding-lagrangian
@@ -36,9 +36,9 @@ structure SkeinBindingLagrangian where
   p : ℕ
   /-- Number of neutrons. -/
   n : ℕ
-  /-- Substrate parameter q (archimedean evaluation). -/
+  /-- Aether parameter q (archimedean evaluation). -/
   q : ℝ
-  /-- q > 1 (substrate regime). -/
+  /-- q > 1 (aether regime). -/
   q_gt_one : 1 < q
   /-- Volume scale λ_V. -/
   lambda_V : ℝ
@@ -69,7 +69,7 @@ noncomputable def SkeinBindingLagrangian.L_Pauli (L : SkeinBindingLagrangian) : 
 
 /-- The volume binding is non-negative when the volume scale is
     non-negative: the average Skein weight `(q + q⁻¹)/2` is positive in
-    the substrate regime `q > 1`, and `A ≥ 0`. -/
+    the aether regime `q > 1`, and `A ≥ 0`. -/
 -- Ref: [leitner2026] §4/skein-binding-lagrangian
 theorem SkeinBindingLagrangian.L_vol_nonneg (L : SkeinBindingLagrangian)
     (hV : 0 ≤ L.lambda_V) : 0 ≤ L.L_vol := by

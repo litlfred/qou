@@ -31,7 +31,7 @@ where `m_e_MeV_codata = 0.51099895069 MeV` is the CODATA value.
 ## Lean encoding (§3b-cond)
 
 The mass identification is a **primary conjecture** (no Lean proof from
-substrate primitives yet — the full derivation chain from the Hecke
+aether primitives yet — the full derivation chain from the Hecke
 algebra to a specific MeV value awaits the Markov-trace port).  It is
 axiomatised as a content-bearing class `TrefoilElectronMassConj`, whose
 single field states the identification for a **given** Hecke element,
@@ -156,7 +156,7 @@ def m_e_cat_unit : ℝ := 1
     statement about the trace of `T`, with no scale left to choose.
 
     This is the open physical identification `trefoil ↔ electron`, not derived
-    from substrate primitives.  A trivial instance is FORBIDDEN per
+    from aether primitives.  A trivial instance is FORBIDDEN per
     AGENTS.md §3b-tax.
 
     **History (beans `qou-lo1t`, `qou-dx7g`).**  The class first carried the
@@ -188,7 +188,7 @@ def m_e_cat_unit : ℝ := 1
     is not formalised; until it is, this conjecture is not the two-term
     statement and should not be read as one.
 
-    Status: PRIMARY CONJECTURE (open, no Lean proof from substrate).
+    Status: PRIMARY CONJECTURE (open, no Lean proof from aether).
     The class is left without an instance until a derivation is available.
     @conjecture: primary -/
 -- Ref: [leitner2026] quantum-observable-universe/knots-particles-confinement/

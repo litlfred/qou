@@ -175,7 +175,7 @@ theorem qIntBal_mono_n {q : ℝ} (hq : 1 < q) {n N : ℕ} (hnN : n ≤ N) :
     coefficient system (allowed to depend on `q`), every `ν ≥ 0` (Euler
     included), and every Galerkin solution on modes `≤ N` with eigenvalues
     `[n]_q²`, the enstrophy at every `t ≥ 0` is at most
-    `[N]_{q₀}² · E(0)`. With data fixed in the substrate layer `E(0)` does
+    `[N]_{q₀}² · E(0)`. With data fixed in the aether layer `E(0)` does
     not depend on `q`, so `sup_t Ω` stays bounded as `q → 1⁺`. -/
 theorem partA_fails_on_truncation {N : ℕ} {q q₀ : ℝ} (hq : 1 < q) (hqq₀ : q ≤ q₀)
     {T : TriadCoeff ℝ} (hw : ∀ n, 0 ≤ T.w n) {S : Finset ℕ} (hS : ∀ n ∈ S, n ≤ N)

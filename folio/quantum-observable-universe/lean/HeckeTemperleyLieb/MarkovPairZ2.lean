@@ -9,7 +9,7 @@ trace satisfies
   tr_M(σ_i · σ_j) = z²
 
 where z is the Markov parameter `1/(v + v⁻¹)` (with `v² = q` the
-formal square root of the substrate parameter).  This follows from
+formal square root of the aether parameter).  This follows from
 two applications of the Markov property:
 
   tr_M(σ_i σ_j) = z · tr_M(σ_i)  (peel σ_j)

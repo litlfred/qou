@@ -12,13 +12,13 @@ if the solution loses regularity at `T*`, the integral diverges.*
 
 ## Formalisation notes
 
-- **Base ring (§7c).** The statement is over a **generic substrate ring**
+- **Base ring (§7c).** The statement is over a **generic aether ring**
   `{R : Type*} [CommRing R]` — *not* `ℝ`.  The archimedean setup
   constraints `0 < T` and `1 < q` use ordering, which is an
   archimedean predicate; they are not needed for the iff and so are
   **not** carried here.  Any archimedean evaluation belongs to a
   post-wall `ℝ`-specialisation (§7c: "start generic; `ℝ` only after the
-  substrate→archimedean wall, and only if absolutely required").
+  aether→archimedean wall, and only if absolutely required").
 - **Non-degenerate conditional (§3b-cond).** The two BKM implication
   directions are carried as explicit hypotheses; the criterion is
   *derived* from them (`Iff.intro`).  The theorem proves the iff rather
@@ -30,7 +30,7 @@ if the solution loses regularity at `T*`, the integral diverges.*
 namespace QOU.FluidDynamics
 
 /-- Hypotheses for the `q`-Beale–Kato–Majda criterion over a generic
-    substrate ring `R` (§7c: generic `CommRing`, never `ℝ`).
+    aether ring `R` (§7c: generic `CommRing`, never `ℝ`).
 
     The two BKM implication directions are carried as **explicit
     hypotheses** — the deep continuation direction and the elementary
@@ -43,9 +43,9 @@ namespace QOU.FluidDynamics
     The archimedean setup `0 < T`, `1 < q` are deliberately **not**
     fields: ordering is archimedean (§7c) and is unused by the iff. -/
 class QBKMContext (R : Type*) [CommRing R] where
-  /-- The terminal time (generic substrate-ring element). -/
+  /-- The terminal time (generic aether-ring element). -/
   T : R
-  /-- The substrate parameter (generic substrate-ring element). -/
+  /-- The aether parameter (generic aether-ring element). -/
   q : R
   /-- Predicate "`v` extends smoothly beyond `T`". -/
   extendsSmoothly : Prop

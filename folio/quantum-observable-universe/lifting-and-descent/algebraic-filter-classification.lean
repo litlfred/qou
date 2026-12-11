@@ -5,7 +5,7 @@ import Mathlib.Data.Real.Basic
 # QOU.Torsion.algebraic_filter_classification — Fermion/boson classification
 
 A harmonic 1-form α is fermionic iff [F_A, α] ≠ 0 and bosonic iff
-[F_A, α] = 0, where F_A is the substrate curvature.  This dichotomy
+[F_A, α] = 0, where F_A is the aether curvature.  This dichotomy
 exhausts all harmonic forms in the q-harmonic basis.
 
 ## References

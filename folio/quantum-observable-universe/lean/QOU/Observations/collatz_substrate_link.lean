@@ -2,24 +2,24 @@ import QOU.Core.SubstrateParameter
 import QOU.Observations.QCollatz
 
 /-!
-# The Skein-Collatz map descends from a QOU substrate parameter (Tier C, C8 brick 2)
+# The Skein-Collatz map descends from a QOU aether parameter (Tier C, C8 brick 2)
 
 Brick 1 (`SkeinCollatzArith`, in `QCollatz.lean`) showed the Skein-Collatz
 `q`-arithmetic is determined by a single ring element `q`. This file closes
-**brick 2**: that `q` is the **QOU substrate parameter** — the map's arithmetic
+**brick 2**: that `q` is the **QOU aether parameter** — the map's arithmetic
 is *derived from an actual `ArchimedeanAetherField`* of the framework, not posited.
 
 `QOU.ArchimedeanAetherField M` (`def:aether-parameter`) furnishes, at each point
-`p ∈ M`, the substrate field `q(p) : ℝ` with `q(p) ≥ 1 > 0` and never a root of
+`p ∈ M`, the aether field `q(p) : ℝ` with `q(p) ≥ 1 > 0` and never a root of
 unity. Feeding `q(p)` to `SkeinCollatzArith` realises the whole map arithmetic —
 `[2]_q`, `[3]_q`, the Skein divisibility identity, the contraction gap, the
 Bézout coprimality and the fundamental `{q⁻¹, 1+q⁻¹}` cycle — over `ℝ`, from the
-substrate value. The substrate's positivity axiom (`field_pos`) is exactly what
+aether value. The substrate's positivity axiom (`field_pos`) is exactly what
 makes the fundamental cycle honest (`q(p)` invertible).
 
-Honest scope: this links the Skein-Collatz `q` to the substrate parameter object
+Honest scope: this links the Skein-Collatz `q` to the aether parameter object
 (where `q` genuinely lives — `QuantumUniverse` deliberately has no `q` field; it
-"enters via the substrate parameter"). It derives the *arithmetic*; the dynamical
+"enters via the aether parameter"). It derives the *arithmetic*; the dynamical
 conjecture (`reaches_cycle`) and its `μ` remain the open walls. No axiomatisation.
 -/
 
@@ -27,11 +27,11 @@ namespace QOU
 
 open QOU.AppendixSurreals
 
-/-- **C8 brick 2 — the Skein-Collatz arithmetic is the QOU substrate parameter.**
-    A `ArchimedeanAetherField M` at a point `p` furnishes the substrate field `q(p)`;
+/-- **C8 brick 2 — the Skein-Collatz arithmetic is the QOU aether parameter.**
+    A `ArchimedeanAetherField M` at a point `p` furnishes the aether field `q(p)`;
     this is the `q` of the induced `SkeinCollatzArith` over `ℝ`. Every brick-1
     identity (`skein_divisibility`, `contraction_gap`, `coprime`,
-    `fundamental_odd_step`) therefore holds for the substrate value, by
+    `fundamental_odd_step`) therefore holds for the aether value, by
     construction. -/
 def ArchimedeanAetherField.toSkeinCollatzArith {M : Type*}
     (sp : ArchimedeanAetherField M) (p : M) : SkeinCollatzArith ℝ where
@@ -41,7 +41,7 @@ def ArchimedeanAetherField.toSkeinCollatzArith {M : Type*}
     (sp : ArchimedeanAetherField M) (p : M) :
     (sp.toSkeinCollatzArith p).q = sp.field p := rfl
 
-/-- The Skein divisibility `[3]_q = q·[2]_q + 1` holds for the substrate value —
+/-- The Skein divisibility `[3]_q = q·[2]_q + 1` holds for the aether value —
     a direct consequence of brick 1, now anchored at `q = q(p)`. -/
 theorem skein_divisibility_at {M : Type*}
     (sp : ArchimedeanAetherField M) (p : M) :
@@ -49,10 +49,10 @@ theorem skein_divisibility_at {M : Type*}
       = sp.field p * (sp.toSkeinCollatzArith p).qi2 + 1 :=
   (sp.toSkeinCollatzArith p).skein_divisibility
 
-/-- **The substrate makes the fundamental 2-cycle honest.** Because the substrate
+/-- **The aether makes the fundamental 2-cycle honest.** Because the aether
     field is strictly positive (`field_pos`), `q(p)` is invertible, so the
     fundamental odd-step identity holds at `qinv = q(p)⁻¹`: the `{q⁻¹, 1+q⁻¹}`
-    cycle of the Skein-Collatz map is realised by the substrate value itself. -/
+    cycle of the Skein-Collatz map is realised by the aether value itself. -/
 theorem fundamental_odd_step_at {M : Type*}
     (sp : ArchimedeanAetherField M) (p : M) :
     (1 + (sp.field p)⁻¹) * (sp.toSkeinCollatzArith p).qi2
@@ -71,7 +71,7 @@ the **actual Skein module**, and `q = T` is a unit (inverse `T(-1)`,
 
 Together with brick 2 this exhibits the *two levels of `q`*: the **fibre** `q = T`
 in `𝒮(q) = ℤ[q^{±1}]` (this brick) and its **archimedean evaluation**
-`q = q(p) ∈ ℝ` at a substrate point (brick 2) — the substrate→fibre picture of
+`q = q(p) ∈ ℝ` at an aether point (brick 2) — the aether→fibre picture of
 `AGENTS.md §"Im(q) at fibre vs observable level"`. -/
 
 open LaurentPolynomial in

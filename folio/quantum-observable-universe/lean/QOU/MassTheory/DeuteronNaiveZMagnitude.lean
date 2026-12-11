@@ -29,7 +29,7 @@ namespace QOU.MassTheory.DeuteronNaiveZMagnitude
 
 /-! ### The rational enclosure of the derived magnitude `z = 1/[2]_v`
 
-`z` is a pure substrate object; `[2]_v = √q₀ + 1/√q₀` at the canonical q₀.
+`z` is a pure aether object; `[2]_v = √q₀ + 1/√q₀` at the canonical q₀.
 The enclosure `4993/10000 ≤ z ≤ 4994/10000` is verified numerically in the probe;
 everything below is a decidable consequence of it.  Denominator `D = 10000`. -/
 

@@ -50,14 +50,14 @@ exactly the locus where the braiding is **symmetric**. Hence:
 > **The trace tower is sign-flip invariant precisely on the symmetric-braiding
 > locus — and QOU sits off it.**
 
-At the substrate `q₀ ≈ 1.10998` the flip changes the trace by
+At the aether `q₀ ≈ 1.10998` the flip changes the trace by
 `(q₀ − q₀⁻¹) · tr 1 ≈ 0.209 · tr 1`, which is not a small correction.
 
 ## What this does to the remark
 
 `rem:isospin-mass-split-em-localisation` lists the trace tower among the
 functionals that *"respect these structural involutions"*. As a claim about the
-mass functional **at the substrate**, that is false, and this file proves it.
+mass functional **at the aether**, that is false, and this file proves it.
 
 The remark is not simply wrong, though, and the distinction is the whole point.
 Its cited support, `prop:crystal-isospin-degeneracy`, is a statement about the
@@ -67,7 +67,7 @@ crystal limit completely masks generator inversions"*. Both facts hold:
 | regime | trace tower under generator sign-flip |
 |---|---|
 | crystal limit `q → 0` | **blind** (`prop:crystal-isospin-degeneracy`, conditional on `CrystalEigenlineSignBlind`) |
-| substrate `q₀ > 1` | **not blind** — `trace_sign_flip_iff_symmetric` below |
+| aether `q₀ > 1` | **not blind** — `trace_sign_flip_iff_symmetric` below |
 
 So the defect is a **regime conflation**: a `q → 0` invariance is used to license
 a claim about the functional at `q₀`. That is the `da-arity-conflation` shape
@@ -78,7 +78,7 @@ one level over from the two-involutions confusion recorded in
 localisation argument, at *one regime*. It does **not** refute the conclusion:
 the mirror-isobar split may well be entirely Coulomb-sourced, and nothing here
 bears on the co-Casimir or chirality sectors. What it removes is the right to
-assert the trace tower drops out at the substrate without further argument.
+assert the trace tower drops out at the aether without further argument.
 
 **What it does not do.** It derives no `E_EM`, and it does not close
 `qou-bn8e`. A selection rule constrains where a quantity lives; this one now
@@ -116,7 +116,7 @@ a generator leaves the trace unchanged **iff** `q² = 1`, which by
 `double_braiding_eq_one_iff` is exactly `σ² = 1`, the symmetric braiding.
 
 So at any `q` where the braiding is genuinely non-symmetric, and in particular at
-the substrate, the trace tower is **not** sign-flip invariant. -/
+the aether, the trace tower is **not** sign-flip invariant. -/
 theorem trace_sign_flip_iff_symmetric (q : R) (σ τ : A) (tr : A →ₗ[R] R)
     (hq : q ≠ 0) (htr : tr 1 ≠ 0)
     (hHecke : σ ^ 2 = algebraMap R A (q - q⁻¹) * σ + 1) (hinv : σ * τ = 1) :

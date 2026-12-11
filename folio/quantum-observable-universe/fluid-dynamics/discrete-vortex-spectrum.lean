@@ -46,7 +46,7 @@ namespace QOU.FluidDynamics
     the physical scales (`ℏ_q`, filament length `L_q`, moment of inertia
     `I_q`), and the load-bearing spectral formulae the md asserts. -/
 class DiscreteVortexSpectrumContext where
-  /-- The substrate parameter `q : ℝ` (`q > 1` in the spectral regime;
+  /-- The aether parameter `q : ℝ` (`q > 1` in the spectral regime;
       the classical limit is `q = 1`). -/
   q : ℝ
   /-- Quantum of action `ℏ_q > 0`. -/

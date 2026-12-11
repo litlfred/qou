@@ -42,7 +42,7 @@ so §7c holds without effort: nothing is stated over `ℝ`, nothing needs `0 < q
 and `v` is not required to be a unit until surjectivity, where it genuinely is.
 
 That is not mere convenience. `Real.sqrt q` would drag a purely algebraic
-statement across the substrate→archimedean wall for no reason, and the
+statement across the aether→archimedean wall for no reason, and the
 `√q`-vs-`q` distinction is exactly the convention-C/D confusion this corpus has
 spent months draining.
 

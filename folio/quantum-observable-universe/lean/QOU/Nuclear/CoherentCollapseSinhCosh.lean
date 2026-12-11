@@ -4,7 +4,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 # Coherent Markov-trace collapse and the sinh/cosh (bar) grading via `q = exp η`
 
 The Q_β `c_k` precision-ladder bar-parity (cheat sheet §4: `Φ_q`/`Li_2^q`; §9.2:
-the "observe last" lever) becomes elementary hyperbolic algebra once the substrate
+the "observe last" lever) becomes elementary hyperbolic algebra once the aether
 is written `q = exp η`, `η = log q₀`:
 
 * `h = q - q⁻¹ = 2 sinh η`      — the **bar-ODD** Hecke generator (the `c_3` sector);

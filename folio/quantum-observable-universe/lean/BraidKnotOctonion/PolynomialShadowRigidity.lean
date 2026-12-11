@@ -47,7 +47,7 @@ roots of unity in any separably closed characteristic-zero field.
 * `eq_of_eval_eq_on_rootsOfUnity` — two polynomials agreeing at every root of
   unity are **equal as polynomials**.
 * `eval_eq_of_agree_on_rootsOfUnity` — hence they agree at *every* point, in
-  particular at the substrate anchor `q₀`.
+  particular at the aether anchor `q₀`.
 * `mul_eq_of_ratio_agree_on_rootsOfUnity` / `ratio_eval_eq_of_mul_eq` — the same
   for a **ratio** `N/D`, which is the shape `F_λ` actually has: agreement at the
   roots of unity forces `N₁·D₂ = N₂·D₁`, hence equal values wherever both
@@ -143,7 +143,7 @@ theorem eq_of_eval_eq_on_rootsOfUnity {p q : Polynomial ℂ}
 
 /-- **The value is forced — unconditionally.** If two polynomial shadows carry the
 same root-of-unity data then they take the same value at *every* point, in
-particular at the substrate anchor `q₀`. -/
+particular at the aether anchor `q₀`. -/
 theorem eval_eq_of_agree_on_rootsOfUnity {p q : Polynomial ℂ}
     (h : ∀ z : ℂ, IsRootOfUnity z → p.eval z = q.eval z) (x : ℂ) :
     p.eval x = q.eval x := by
@@ -167,7 +167,7 @@ theorem mul_eq_of_ratio_agree_on_rootsOfUnity {n₁ d₁ n₂ d₂ : Polynomial 
   linear_combination hz'
 
 /-- The cross-multiplied identity transports the value to any point where both
-denominators are nonzero — the substrate anchor included. -/
+denominators are nonzero — the aether anchor included. -/
 theorem ratio_eval_eq_of_mul_eq {n₁ d₁ n₂ d₂ : Polynomial ℂ}
     (hmul : n₁ * d₂ = n₂ * d₁) {x : ℂ} (h₁ : d₁.eval x ≠ 0) (h₂ : d₂.eval x ≠ 0) :
     n₁.eval x / d₁.eval x = n₂.eval x / d₂.eval x := by

@@ -9,7 +9,7 @@ Family A: natural categorical λ_scale at H_4(q).
 
 After the 2026-05-18 falsification audit (PR #701), the original
 conjecture `λ_scale = 5/2 − h²·G + O(h⁴)` is replaced by the
-**Family A theorem** — the NATURAL substrate-derived form:
+**Family A theorem** — the NATURAL aether-derived form:
 
   λ_A(q) := (1/4) · Σ_{λ ⊢ 4} dim_q V_λ
           = (3q² + 4 + 3q⁻²) / 4
@@ -38,7 +38,7 @@ namespace QOU.BraidKnot
 /-- The Hecke deformation `h(q) = q − q⁻¹`. -/
 noncomputable def heckeDeformation (q : ℝ) : ℝ := q - q⁻¹
 
-/-- The natural Family A substrate-form for λ_scale at H_4,
+/-- The natural Family An aether-form for λ_scale at H_4,
     in q-rational form.
 
     `λ_A(q) = (3q² + 4 + 3q⁻²) / 4 = (1/4) · Σ_λ dim_q V_λ`
@@ -47,7 +47,7 @@ noncomputable def heckeDeformation (q : ℝ) : ℝ := q - q⁻¹
 noncomputable def lambdaA_qForm (q : ℝ) : ℝ :=
   (3 * q^2 + 4 + 3 * q^(-2 : ℤ)) / 4
 
-/-- The same Family A substrate-form expressed in `h = q - q⁻¹`. -/
+/-- The same Family An aether-form expressed in `h = q - q⁻¹`. -/
 noncomputable def lambdaA_hForm (h : ℝ) : ℝ :=
   5/2 + (3/4) * h^2
 

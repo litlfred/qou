@@ -6,7 +6,7 @@ import Mathlib.Data.Real.Basic
 Conjectural axiomatisation of the **classical-limit functor as
 standard-part of evaluation at q = 1 + ε**: the categorical
 classical-limit functor `cl : C_q → C_classical` factors through
-evaluation of the substrate parameter `q` at the surreal point
+evaluation of the aether parameter `q` at the surreal point
 `1 + ε` (an infinitesimal), with the classical realm recovered
 as the standard-part of the resulting surreal value.
 

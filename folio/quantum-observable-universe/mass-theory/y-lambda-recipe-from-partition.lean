@@ -79,7 +79,7 @@
   the object being defined is not in that ring.  `Field` is the weakest
   class in the §7c table that admits the construction.  Nothing here is
   archimedean — no ordering, no `Real.*` — so the file is already on the
-  substrate side of the wall; the `Field` is an algebraic inverse, not a
+  aether side of the wall; the `Field` is an algebraic inverse, not a
   post-τ one.
 
   Refs: prop:y-lambda-recipe-from-partition (this block),
@@ -149,7 +149,7 @@ def hookDim (lam : List ℕ) : ℕ :=
 
 /-! ## Step 2: Universal X substitution
 
-    Polymorphic in the ground field `R`.  `q ∈ R` is the substrate
+    Polymorphic in the ground field `R`.  `q ∈ R` is the aether
     parameter; `v ∈ R` is its formal square root with `v² = q`.
     No `Real.sqrt`. -/
 
@@ -173,7 +173,7 @@ noncomputable def universalX {R : Type u} [CommRing R] (q : R) : R :=
 
     This is the lemma the old convention-C form could not state: there the
     same inversion gives `z_W = q^{3/2}/(q+1)` and an effective level of
-    about `2.5995` at the substrate anchor, which is not an integer and so
+    about `2.5995` at the aether anchor, which is not an integer and so
     not on the lattice at all. -/
 theorem universalX_eq_lattice {R : Type u} [Field R] (q : R) (hq2 : q ^ 2 + 1 ≠ 0) :
     markovZW q / (1 - q ^ 2 + markovZW q) = universalX q := by
@@ -257,7 +257,7 @@ inductive MarkovTraceConvention : Type
     rather than relying on prose annotations or external audit
     docs. -/
 structure MarkovTraceCoefficient (R : Type u) where
-  /-- The y_λ value at the substrate parameter (in the ground ring). -/
+  /-- The y_λ value at the aether parameter (in the ground ring). -/
   value : R
   /-- The Markov-trace convention this value follows. -/
   convention : MarkovTraceConvention

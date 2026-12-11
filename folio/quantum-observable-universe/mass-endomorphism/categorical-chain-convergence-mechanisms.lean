@@ -41,7 +41,7 @@ noncomputable def cKBound (q : ℝ) (N : ℕ) : ℝ :=
 
 -- Ref: [leitner2026] rem:categorical-chain-convergence-mechanisms §"Mechanism 1"
 /-- The c(K) bound is positive when 0 < q < 1 + √2 (ensuring ℏ_q² < 1).
-    `_hq_lower` documents the physical substrate regime but the
+    `_hq_lower` documents the physical aether regime but the
     nonnegativity follows from the even numerator power + positive
     denominator (`hq_upper`) alone. -/
 theorem cKBound_pos (q : ℝ) (_hq_lower : 0 < q) (hq_upper : (hbarQ q)^2 < 1) (N : ℕ) :

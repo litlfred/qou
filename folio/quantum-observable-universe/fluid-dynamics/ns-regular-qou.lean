@@ -4,7 +4,7 @@ import Mathlib.Data.Int.Basic
 -- NS-regular quantum observable universe
 
 /-- Data of a quantum universe as used by the NS-regularity classification of
-    the sibling `.md`: the substrate parameter `q > 1` and the Euler
+    the sibling `.md`: the aether parameter `q > 1` and the Euler
     characteristic `χ(A) = tr(κ₀) = deg e(ξ)` of the Reeb bundle `ξ` on the
     spectral surface `S`.
 
@@ -24,7 +24,7 @@ import Mathlib.Data.Int.Basic
     or `𝕋³` (Tao's averaged-NS barrier, J. Amer. Math. Soc. 29 (2016), 601–674;
     `docs/audits/2026-10-12-ns-v3-tao-barrier.md`). -/
 structure NSRegularQOU where
-  /-- Substrate parameter q > 1. -/
+  /-- Aether parameter q > 1. -/
   q : ℝ
   q_gt_one : 1 < q
   /-- The Euler characteristic `χ(A) = tr(κ₀) = deg e(ξ)` of the categorical data. -/

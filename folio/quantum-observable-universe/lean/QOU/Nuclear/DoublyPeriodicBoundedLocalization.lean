@@ -7,7 +7,7 @@ The Faddeev–Volkov uniqueness capstone
 (`FaddeevUniquenessBoundedCapstone.faddeevPhi_proportional_of_bounded_ratio`, wired to
 the concrete `Φ_b` in `PhiBProdUniquenessAssembly`) leaves one analytic input open: the
 **global** strip-boundedness `hbdd : ∀ z, ‖r z‖ ≤ C` of the prefactor-cancelled ratio `r`.
-That ratio is **doubly periodic** (elliptic) under the substrate lattice `⟨ib, i/b⟩`
+That ratio is **doubly periodic** (elliptic) under the aether lattice `⟨ib, i/b⟩`
 (route-B step 2, `MeromorphicSameOrder` + `FaddeevRigidityMeromorphic`).
 
 This file supplies the periodicity half of `hbdd`: a doubly-periodic function bounded on the

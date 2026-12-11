@@ -6,7 +6,7 @@ import HeckeTemperleyLieb.GroundRing
 The electromagnetic fine structure constant is determined by three
 finite combinatorial ingredients: the antisymmetric eigenvalue of the
 R-matrix (q⁻¹), the q-deformed crossing numbers of the two force-carrier
-generators T_{2,9} and T_{3,5}, and the substrate parameter q.
+generators T_{2,9} and T_{3,5}, and the aether parameter q.
 
   α_EM = q⁻¹ / ([9]_q · [10]_q)
 

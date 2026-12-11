@@ -22,8 +22,8 @@ No Lean carrier of the q-geometric Langlands conjecture itself is given here:
 the former class `QGeometricLanglandsConjecture` was satisfied by every type
 (`langlandsFunctor := fun es => es.eigenvalue`) and was removed.
 
-Original intent, kept for reference: the substrate parameter `q ∈ 𝔾_m^{nt}`
-defines a 𝔾_m-family of deformations.  The substrate parameter `q ∈ 𝔾_m^{nt}`
+Original intent, kept for reference: the aether parameter `q ∈ 𝔾_m^{nt}`
+defines a 𝔾_m-family of deformations.  The aether parameter `q ∈ 𝔾_m^{nt}`
 defines a 𝔾_m-family of deformations; the Yekutieli obstruction
 classes `κ_n` and their Kummer filtration control q-flatness; the
 Hecke algebra `H_n(q)` provides q-Hecke operators; and the fibre
@@ -84,7 +84,7 @@ universe u v w x
           `prop:kummer-filtration-obstruction` -/
 -- Ref: [frenkel2007] Frenkel, "Lectures on the Langlands Program and Conformal Field Theory," arXiv:hep-th/0512172
 structure QLocalSystem (M : Type u) where
-  /-- The underlying substrate parameter family. -/
+  /-- The underlying aether parameter family. -/
   sp : ArchimedeanAetherField M
   /-- The representation type at each point (fibre of the local system). -/
   fibreAt : M → Type v
@@ -116,7 +116,7 @@ structure QLocalSystem (M : Type u) where
           `prop:categorical-dq-squared` -/
 -- Ref: [frenkel2007] Frenkel, "Lectures on the Langlands Program and Conformal Field Theory," arXiv:hep-th/0512172
 structure QFlatConnection (M : Type u) where
-  /-- The substrate parameter. -/
+  /-- The aether parameter. -/
   sp : ArchimedeanAetherField M
   /-- The intrinsic q-curvature `F_q` at each point, determined by the
       Yekutieli class: `F_q = HKR⁻¹(κ₀)`.  This is the *minimal*
@@ -141,7 +141,7 @@ structure QFlatConnection (M : Type u) where
 /-! ## §3  q-Hecke Operators -/
 
 /-- **q-Hecke operator data**: a Hecke algebra `H_n(q)` whose parameter
-    agrees with the substrate at a base point, together with the two
+    agrees with the aether at a base point, together with the two
     eigenvalues `q` and `−q⁻¹` of a generator satisfying
     `(σ − q)(σ + q⁻¹) = 0`.
 
@@ -157,15 +157,15 @@ structure QFlatConnection (M : Type u) where
     uses: `prop:braid-action-tensor`, `def:q-local-system` -/
 -- Ref: [aganagic2018] Aganagic, Frenkel, Okounkov, "Quantum q-Langlands Correspondence," arXiv:1701.03146
 structure QHeckeOperator (M : Type u) where
-  /-- The substrate parameter. -/
+  /-- The aether parameter. -/
   sp : ArchimedeanAetherField M
   /-- The Hecke parameter governing the operators; the algebra is
       `hecke.carrier` (`QOU.SchurWeyl.Hecke ℝ q q⁻¹ (n − 1)`). -/
   hecke : QOU.PathIntegrals.GenericHeckeParameter
-  /-- Consistency: the Hecke parameter matches the substrate at
+  /-- Consistency: the Hecke parameter matches the aether at
       a distinguished base point. -/
   basePoint : M
-  /-- The Hecke algebra parameter equals the substrate at the base point. -/
+  /-- The Hecke algebra parameter equals the aether at the base point. -/
   q_consistent : hecke.q = sp.field basePoint
   /-- The symmetric eigenvalue is `q`. -/
   symmetric_eigenvalue : M → ℝ := fun p => sp.field p
@@ -175,7 +175,7 @@ structure QHeckeOperator (M : Type u) where
 /-! ## §4  q-Hecke Eigensheaves -/
 
 /-- **q-Hecke eigensheaf data**: a q-Hecke operator datum and an
-    eigenvalue q-local system over the same substrate. In the intended
+    eigenvalue q-local system over the same aether. In the intended
     reading this models a sheaf `M` with `T_{x,λ}(M) ≃ M ⊗ V_λ(L)_x`; no
     sheaf, Hecke functor or isomorphism is constructed here, and the
     intended base `Bun_{G_q}` does not exist (see `QHeckeOperator`).
@@ -190,11 +190,11 @@ structure QHeckeEigensheaf (M : Type u) where
   eigenvalue : QLocalSystem.{u, v} M
   /-- Tensor compatibility (encoded as the consistency condition on
       eigenvalue data that the structure can express): the eigenvalue
-      `q`-local system is defined over the same substrate parameter as
+      `q`-local system is defined over the same aether parameter as
       the `q`-Hecke operator.  This is the eigensheaf compatibility — the
       `T_{x,λ}(M) ≃ M ⊗ V_λ(L_q)_x` isomorphisms can only compose under
       tensor product (`λ + μ` = composite for `λ` and `μ`, twisted by the
-      braiding `σ_q`) when `L_q` and the Hecke action share the substrate
+      braiding `σ_q`) when `L_q` and the Hecke action share the aether
       `q`.  Replaces the former `: True` placeholder. -/
   tensor_compatible : eigenvalue.sp = heckeOp.sp
   /-- At the classical point `q = 1` the eigenvalue local system's
@@ -208,7 +208,7 @@ structure QHeckeEigensheaf (M : Type u) where
 /-! ## §5  q-Langlands Dual Group -/
 
 /-- **q-Langlands dual datum**: a gauge group together with the inverted
-    substrate `q ↦ q⁻¹`.
+    aether `q ↦ q⁻¹`.
 
     This is not a Langlands duality. `U_q(𝔤) ≅ U_{q⁻¹}(𝔤)`, so inverting
     `q` alone produces no dual object; the Langlands dual of `SL₂` is
@@ -229,9 +229,9 @@ structure QHeckeEigensheaf (M : Type u) where
 structure QLanglandsDual (M : Type u) where
   /-- The original quantum gauge group. -/
   gaugeGroup : QuantumGaugeGroup.{u, w} M
-  /-- The dual substrate: `q ↦ q⁻¹`. -/
+  /-- The dual aether: `q ↦ q⁻¹`. -/
   dualSubstrate : ArchimedeanAetherField M
-  /-- The substrate inversion: dual parameter is `q⁻¹`. -/
+  /-- The aether inversion: dual parameter is `q⁻¹`. -/
   substrate_inverted : ∀ (p : M),
     dualSubstrate.field p = (gaugeGroup.field p)⁻¹
   /-- The dual group at each point. -/
@@ -288,7 +288,7 @@ structure QOper (M : Type u) where
     LaTeX: `\label{rem:fibre-functor-rigidity}` -/
 -- Ref: [deligne1990] Cat00e9gories tannakiennes — see folio/schema/references.ts
 class FibreFunctorRigidity (M : Type u) where
-  /-- Two q-local systems with the same substrate and the same
+  /-- Two q-local systems with the same aether and the same
       holonomy residues at every point are equal. -/
   eigenvalue_unique : ∀ (ls ls' : QLocalSystem.{u, v} M),
     ls.sp = ls'.sp →
@@ -436,7 +436,7 @@ theorem q_gl_kummer_filtration_arithmetic (χ : ℤ) (hχ : χ ≠ 0) :
     removed (issue #11011). The content block `conj:q-geometric-langlands`
     carries no Lean reference. -/
 
-/-- **Classical point**: where the substrate equals `1`, the q-holonomy
+/-- **Classical point**: where the aether equals `1`, the q-holonomy
     residue of a q-local system vanishes. This is the structure field
     `classical_limit` restated; it does not show that any correspondence
     degenerates to the classical geometric Langlands equivalence.
@@ -450,7 +450,7 @@ theorem q_gl_kummer_filtration_arithmetic (χ : ℤ) (hχ : χ ≠ 0) :
 -- `QOU/QGeometricLanglands/q_gl_classical_limit.lean`, which states the
 -- classical limit generically over `(R : Type*) [Ring R]`.  This declaration
 -- is that carrier's **archimedean realisation** — it evaluates the ℝ-valued
--- substrate section `ls.sp.field` at the classical value `q = 1`, so §7c puts
+-- aether section `ls.sp.field` at the classical value `q = 1`, so §7c puts
 -- it on the archimedean side and the generic claim in the carrier.  Statement
 -- unchanged.
 theorem q_gl_classical_limit_at_substrate {M : Type*} (ls : QLocalSystem M)

@@ -26,7 +26,7 @@ LaTeX label: `prop:binding-genfun-qdifference`.
 
 - [leitner2026] §mass-theory/binding-genfun-qdifference
 
-**Ground ring**: `ℝ` (kernel evaluated at the substrate `q₀`).
+**Ground ring**: `ℝ` (kernel evaluated at the aether `q₀`).
 See `GroundRingAnnotations.lean`.
 -/
 

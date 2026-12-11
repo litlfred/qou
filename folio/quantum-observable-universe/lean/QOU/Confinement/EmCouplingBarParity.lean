@@ -65,7 +65,7 @@ theorem emCouplingBare_even_odd (q : K) :
 
 /-- The odd and even parts differ by the sinh/cosh factor pair: twice the
 even part is `(q+q⁻¹)·B`, twice the odd part is `(q−q⁻¹)·B`, whose ratio is
-the `tanh` of the substrate rapidity (numerically ≈ 0.104 at the proton
+the `tanh` of the aether rapidity (numerically ≈ 0.104 at the proton
 pin — the probe's measured value). Stated multiplicatively to avoid a
 division hypothesis. -/
 theorem emCoupling_channel_ratio (q : K) :
@@ -109,7 +109,7 @@ theorem emAlphaSq_even_odd (q : K) :
 /-! ## The electromagnetic objects are provably NOT pure-parity
 
 Under nondegeneracy — `q² ≠ 1`, `q² ≠ −1`, `B ≠ 0`, all of which hold at
-the real substrate anchor `q₀ ≈ 1.11` — the coupling is neither bar-even
+the real aether anchor `q₀ ≈ 1.11` — the coupling is neither bar-even
 nor bar-odd. So the electromagnetic cell of the taxonomy is not merely
 unassigned: **no pure-parity assignment exists**, unlike binding (pure
 even) and `Q_β` (pure odd). -/

@@ -14,7 +14,7 @@ Markov trace (PR #1125, `torus-knot-h-expansion-pattern.md`):
 
 and marks it **"sympy-exact across `m = 1..6`"** — that is, verified on six cases. It
 is the identity the categorical Weinberg-angle statement is built on, via
-`P_m(h₀) = cosh((2m+1)η₀) / (2 cosh η₀)` at a real substrate `q₀ = e^{η₀}`.
+`P_m(h₀) = cosh((2m+1)η₀) / (2 cosh η₀)` at a real aether `q₀ = e^{η₀}`.
 
 This file proves it, for all `m`, over any field.
 
@@ -79,7 +79,7 @@ variable {K : Type*} [Field K]
 
 /-- **The `q`-form.** `S_m(q − q⁻¹)·(q + q⁻¹) = q^{2m+1} + q^{−(2m+1)}`.
 
-At a real substrate `q = e^η` this reads `S_m·2cosh η = 2cosh((2m+1)η)`, i.e. the
+At a real aether `q = e^η` this reads `S_m·2cosh η = 2cosh((2m+1)η)`, i.e. the
 cheat sheet's `P_m(h₀) = cosh((2m+1)η₀)/(2 cosh η₀)`. -/
 theorem chebS_q_form (q : K) (hq : q ≠ 0) (m : ℕ) :
     chebS (q - q⁻¹) m * (q + q⁻¹) = q ^ (2 * m + 1) + (q ^ (2 * m + 1))⁻¹ := by
@@ -255,7 +255,7 @@ This is `docs/canonical-derivation-cheat-sheet.md` §5's identity, recorded ther
 "sympy-exact across `m = 1..6`". It is now a theorem over any field of characteristic
 zero, with no bound on `m`.
 
-At a real substrate `q = e^η` the right-hand side is `cosh((2m+1)η) / (2 cosh η)`, which
+At a real aether `q = e^η` the right-hand side is `cosh((2m+1)η) / (2 cosh η)`, which
 is the form the categorical Weinberg-angle statement uses. -/
 theorem traceIdentity {K : Type*} [Field K] [CharZero K] (q : K) (hq : q ≠ 0)
     (hq2 : q + q⁻¹ ≠ 0) (m : ℕ) :

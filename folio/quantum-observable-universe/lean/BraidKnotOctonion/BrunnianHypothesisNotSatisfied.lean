@@ -91,7 +91,7 @@ theorem not_noIsolatedPairEnergy_of_pair_binding_ne_zero {C : CrossingModel R} {
 If a pair's isolated mutual energy is the count channel of a topologically
 Brunnian pair — which is exactly what `brunnian_energy_is_count_channel` says it
 is, the signed channel being empty — then for any actual crossing (`0 < m`) at a
-substrate modulus `q > 1` that energy is strictly positive, so `w₂ ≠ 0`.
+aether modulus `q > 1` that energy is strictly positive, so `w₂ ≠ 0`.
 
 L6a4 is a crossing pair: its six crossings distribute two to each component pair,
 with `n₊ = n₋ = 1`, so `m = 1 > 0`.  Hence `CrossingModel.NoIsolatedPairEnergy` fails for it

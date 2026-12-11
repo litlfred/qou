@@ -10,7 +10,7 @@ conditional on being *given a Quantum Observable Universe* `(𝐂, A, τ)`
 We make **no** claim about the general classical Navier–Stokes problem on
 `ℝ³` (the Clay Millennium problem). The conclusion `internalBlowup` is the
 QOU's **own internal** q-NS observable at `q = 1`, defined categorically from
-the substrate — *not* a finite-time singularity of the physical PDE. Bridging
+the aether — *not* a finite-time singularity of the physical PDE. Bridging
 the two (identifying Object 1 = the internal flow with Object 2 = the `ℝ³` PDE)
 is the open wall (`bean qou-innq`); it is deliberately **not** asserted.
 

@@ -34,7 +34,7 @@ theorem hecke_log_decomposition (q : ℝ) (hq : 1 < q) :
   simp only [one_div, Real.log_inv, h1p_q_eq]
   ring
 
-/-- Equality at the QOU substrate parameter `q_0`. -/
+/-- Equality at the QOU aether parameter `q_0`. -/
 noncomputable def hecke_log_decomposition_at_q0 :
     Real.log (1 / (q_0 - q_0⁻¹)) =
       Real.log (1 / ((q_0 - 1) / q_0)) - Real.log (1 + q_0) :=

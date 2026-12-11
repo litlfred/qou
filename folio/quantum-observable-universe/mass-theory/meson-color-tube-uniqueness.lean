@@ -2,7 +2,7 @@
   # Meson m_K / m_π ratio uniqueness via the α_shift universal chain
 
   The merged PR #1396 closed the GMOR squared-ratio fusion
-  `m_K² / m_π² = [3]_q · [4]_q` to 203 ppm at the substrate value q₀.
+  `m_K² / m_π² = [3]_q · [4]_q` to 203 ppm at the aether value q₀.
   PR #1432 extended the probe to η/φ.  The empirical hit was
   documented as a "fitted/derived-candidate" status pending the
   structural identification of the two q-integers.
@@ -60,8 +60,8 @@ theorem alphaShift_T_2_4 : alphaShift 2 4 = 4 := by
   show 4 * (2 - 1) = 4
   rfl
 
-/-- A `q`-character function on the substrate: takes the
-    substrate parameter `q` and the q-integer index `n`, returns
+/-- A `q`-character function on the aether: takes the
+    aether parameter `q` and the q-integer index `n`, returns
     `[n]_q` in the ground ring `R`.  Pre-Arch: `R` abstract.  Closed
     form: `[n]_q = (q^n - q^{-n}) / (q - q^{-1})`.
 
@@ -71,17 +71,17 @@ theorem alphaShift_T_2_4 : alphaShift 2 4 = 4 := by
     weakest typeclass admitting the construction and no field is needed. -/
 abbrev QChar (R : Type u) [CommRing R] : Type u := R → ℕ → R
 
-/-- **Meson GMOR factorisation.**  The substrate-evaluated ratio
+/-- **Meson GMOR factorisation.**  The aether-evaluated ratio
     `m_K² / m_π²` factors as a product of two q-character values
     indexed by the α_shift of two torus knots.
 
     The class records the structural decomposition; the specific
     factorisation indices (`3` and `4`) and the q-character
-    function are carried as substrate axioms. -/
+    function are carried as aether axioms. -/
 class MesonGMORFactorization (R : Type u) [CommRing R]
     (mK2_over_mpi2 : R → R) (qChar : QChar R)
     (m n : ℕ) : Prop where
-  /-- `m_K² / m_π² (q) = [m]_q · [n]_q` at the substrate value. -/
+  /-- `m_K² / m_π² (q) = [m]_q · [n]_q` at the aether value. -/
   factors : ∀ q : R, mK2_over_mpi2 q = qChar q m * qChar q n
 
 /-- **Meson force-carrier pair.**  The specific torus knots
@@ -114,14 +114,14 @@ instance : MesonForceCarrierPair where
     factorisation `m_K² / m_π² = [m]_q · [n]_q` at indices `m, n`,
     and the identification of those indices with `α_shift(T(2, 3))`
     and `α_shift(T(2, 4))` via `MesonForceCarrierPair`, the ratio
-    is **uniquely determined** by the substrate q-character function
+    is **uniquely determined** by the aether q-character function
     at the two pole orders 3 and 4.
 
     Per AGENTS.md §3b-cond: the *form* of the factorisation is
     fixed (3 · 4 in the q-character, via the proved α_shift
     formula); the per-character function `qChar` is the open
     parameter (the `[n]_q` closed form is standard from
-    Iwahori-Hecke theory, but the substrate-specific evaluation
+    Iwahori-Hecke theory, but the aether-specific evaluation
     requires the residue / resolvent step shared with PRs #1444
     + #1445 — the smaller-scope open math). -/
 theorem meson_ratio_via_alpha_shift

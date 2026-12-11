@@ -29,7 +29,7 @@ theorem spuriousBinding_eq {δ : ℝ} (hδ : 0 < δ) (s : Finset ι) (k : ι →
   rw [freeEnergy_closureNorm_assemble hδ s k ht m]
   ring
 
-/-- **The substrate loop value exceeds one.** For `q > 1`, `δ = q + q⁻¹ > 1`. `loopValue_ne_one`
+/-- **The aether loop value exceeds one.** For `q > 1`, `δ = q + q⁻¹ > 1`. `loopValue_ne_one`
 gives only `≠ 1`; the strict inequality is what pins the SIGN of the artefact below. -/
 theorem loopValue_gt_one {q : ℝ} (hq : 1 < q) : 1 < loopValue q := by
   have hq0 : (0:ℝ) < q := lt_trans one_pos hq

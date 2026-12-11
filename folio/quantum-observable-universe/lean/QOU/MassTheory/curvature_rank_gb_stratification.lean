@@ -51,7 +51,7 @@ $$
 
 *Consequence: the
 
-    The Lean encoding below states the manuscript claim over a context class and discharges it from the class's fields (§3b-conditional). The declaration type-checks as a complete term; the substantive mathematical content is carried by the context-class axioms, and a full derivation from substrate primitives remains pending. -/
+    The Lean encoding below states the manuscript claim over a context class and discharges it from the class's fields (§3b-conditional). The declaration type-checks as a complete term; the substantive mathematical content is carried by the context-class axioms, and a full derivation from aether primitives remains pending. -/
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/curvature-rank-gb-stratification.ts
 theorem curvature_rank_gb_stratification [ctx : CurvatureRankGbStratificationContext] :
     ∀ r : ℕ, ctx.quotient_set r = {T_w : ctx.A | ctx.rank_T_w T_w = r} := by

@@ -39,7 +39,7 @@ turns into a statement about `HH_1`:
 * `kaehlerIdeal_eq_top_of_isUnit` — **the fibre has no degree**: if `h² + 4` (i.e. `[2]_q²`) is a
   unit of `R`, then `(2x − h) = A_h`, so `A_h/(2x − h) = 0`. This is the `n = 2` case of the
   collapse, over any ring in which `[2]_q` is invertible — in particular at every generic `q`,
-  and at the substrate `q₀`.
+  and at the aether `q₀`.
 * `kaehlerIdeal_ne_top_of_hom` — **the tower has one**: if some ring homomorphism `φ : R →+* K` to
   a field (with `2 ≠ 0` in `K`) sends `h² + 4 ↦ 0`, then `(2x − h) ≠ A_h` and the module is
   non-zero. For `R = ℤ[q, q⁻¹]` and `φ : q ↦ i` (a primitive fourth root of unity, `[2]_i = 0`)
@@ -168,7 +168,7 @@ theorem two_x_sub_h_sq_hecke (q : K) (hq : q ≠ 0) :
   rw [two_x_sub_h_sq, heckeParam_sq_add_four q hq]
 
 /-- **Generic `q` kills the degree.** If `[2]_q = q + q⁻¹ ≠ 0` (every generic `q`, and the
-substrate `q₀`), the Kähler ideal of `H₂(q)` is everything: `HH_1(H₂(q)/K) = 0`. -/
+aether `q₀`), the Kähler ideal of `H₂(q)` is everything: `HH_1(H₂(q)/K) = 0`. -/
 theorem kaehlerIdeal_eq_top_of_qint_ne_zero (q : K) (hq : q ≠ 0) (h2 : q + q⁻¹ ≠ 0) :
     kaehlerIdeal (QOU.Hecke.InstanceH2.heckeParam K q) = ⊤ := by
   apply kaehlerIdeal_eq_top_of_isUnit

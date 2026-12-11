@@ -5,7 +5,7 @@ import Mathlib.Tactic
 
 **Definition** ([`def:algebraic-filter-classification`](../../../quantum-observable-universe/lifting-and-descent/algebraic-filter-classification.md)).
 
-*Let `F_A` be the substrate curvature and `α` be a harmonic 1-form
+*Let `F_A` be the aether curvature and `α` be a harmonic 1-form
 in the `q`-harmonic basis on branes.  The commutator `[F_A, α]`
 classifies `α` into exactly one of two types:*
 
@@ -23,7 +23,7 @@ namespace QOU.Torsion
 
 /-- Abstract context for the algebraic-filter classification. -/
 class AlgebraicFilterContext where
-  /-- The substrate curvature `F_A`. -/
+  /-- The aether curvature `F_A`. -/
   F_A : Type
   /-- The `q`-harmonic 1-form space. -/
   OneForm : Type

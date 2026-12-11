@@ -31,7 +31,7 @@
   longer its state, and the count was low besides — all **five**
   predicates were extensionally `True`, three of them disguised as ring
   or integer identities.  The source now carries a `LinkingData`
-  substrate, proves Properties 1-2 and the pre-trace half of 3 about the
+  aether, proves Properties 1-2 and the pre-trace half of 3 about the
   operation itself, states the rest as class fields, and has no
   instance.)
 
@@ -186,7 +186,7 @@ class WeinbergAngleCategorical
       dependency edge (§3b-tax), so this carrier is classified *dependent*
       by the vacuity audit's conjecture graph, matching the block's
       `uses: ["conj:weinberg-angle-categorical"]`;
-    * `q_generic` — the substrate parameter is not a root of unity;
+    * `q_generic` — the aether parameter is not a root of unity;
     * `mass_eigenstate_count` — three bosons fuse with a Goldstone into a
       2-component link with `lk = 1`; the photon does not;
     * `mass_formula` — each mass is the Hoefsmit-projected Markov trace of
@@ -200,7 +200,7 @@ class WeinbergAngleCategorical
     is not used.
 
     No instance: constructing the Goldstone-eating linking and the
-    post-breaking Markov traces from the substrate is the open content
+    post-breaking Markov traces from the aether is the open content
     of `conj:categorical-higgs-mechanism` (Steps A–D of the `.md`). -/
 -- Ref: [leitner2026] conj:categorical-higgs-mechanism
 -- Ref: [kassel1995] §XIV (ribbon-category braiding; linking of closed braids)

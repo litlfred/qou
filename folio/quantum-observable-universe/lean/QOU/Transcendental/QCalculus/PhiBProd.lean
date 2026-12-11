@@ -4,7 +4,7 @@ import QOU.Transcendental.QCalculus.PhiBProd.RatioBoundedOfStripGrowth
 # The modular-double product `phiBProd` — a `FaddeevPhi` inhabitant (Im b² > 0)
 
 Discharges the `FaddeevPhi` conjecture-class on the **product-supported
-substrate branch**: for `Im b² > 0` (in particular the substrate b-map
+aether branch**: for `Im b² > 0` (in particular the aether b-map
 `b = √(ln q₀ / 2π)·e^{iπ/4}`, PR #3540) the Faddeev `Φ_b` equals the
 modular-double product
 

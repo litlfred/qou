@@ -26,7 +26,7 @@ Both halves — the Frobenius identity and the principal-specialisation product
 formula — are **symmetric-function infrastructure Mathlib does not have**. That
 is the honest reason the general `n` is not proved here, and it is a real gap
 rather than a hard step: the mathematics is classical (Stanley EC2 Cor. 7.12.5;
-Macdonald I.3 ex. 1), the Lean substrate is missing.
+Macdonald I.3 ex. 1), the Lean aether is missing.
 
 ## What IS proved here, unconditionally
 

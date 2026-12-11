@@ -56,7 +56,7 @@ of `4₁` **is** the BPS/DT degeneracy, and it equals `3`.
 
 Counts are `ℤ` (Donaldson–Thomas / BPS degeneracies are integers; a `-3` DT entry
 occurs at `4₁`, so a signed ring is correct). No archimedean construct
-(`Real.*`, ordering) appears; `ℤ` is the substrate-side ring here.
+(`Real.*`, ordering) appears; `ℤ` is the aether-side ring here.
 
 -- Ref: [garoufalidis-gu-marino2023peacock] GGM 2012.00062 (Conjecture 3(d): Stokes constants = DT invariants = BPS degeneracies)
 -- Ref: [gukov-pei-putrov-vafa2017] GPPV 1701.06567 (BPS Hilbert space of T[M₃] categorifying the index)

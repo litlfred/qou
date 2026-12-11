@@ -104,7 +104,7 @@ theorem tauBorromean_lt_one {h : ℝ} (hh : h ≠ 0) : tauBorromean h < 1 := by
 
 /-! ### 3. A=4 (Helium, #4378): the MEASURED inputs (cited, NOT proved) -/
 
-/-- Measured genuine-Brunnian level trace at the substrate for A=4 (#4378, cited to
+/-- Measured genuine-Brunnian level trace at the aether for A=4 (#4378, cited to
 `a4-h12-brunnian-deficit-measure.witness.json`, `w₄ = [[A₀₁,A₁₂],A₂₃]`):
 `τ_L₄ ≈ 1.000146 > 1`.  This is an empirically MEASURED input — NOT a proved
 closed form.  Its arithmetic consequence (`< 1` fails, deficit `< 0`) is all that is

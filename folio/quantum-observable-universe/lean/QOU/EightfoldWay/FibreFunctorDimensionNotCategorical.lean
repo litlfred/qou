@@ -40,7 +40,7 @@ are a property of `C`, and only the latter carries the eightfold way.
 * Formalised: the Clebsch–Gordan spin bookkeeping (`cgSpins`), its parity
   invariant, the dimension recursion (`dimSeq`) and its consequences.
 * Cited, not formalised: that the single-fibre category has the
-  `Rep(SL_q(2))` fusion rules at the substrate `q₀` (generic, not a root of
+  `Rep(SL_q(2))` fusion rules at the aether `q₀` (generic, not a root of
   unity), and that a monoidal exact fibre functor preserves the decomposition.
   These are the hypotheses under which the theorems below say anything about
   QOU; the theorems themselves are unconditional combinatorics.

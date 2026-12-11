@@ -40,7 +40,7 @@ Note the hypothesis is *maps into*, not *permutes* — the weaker one, which is 
 covering argument actually hands you before you know injectivity. Finiteness upgrades it.
 
 `not_stabilizes_of_one_lt_real` and `not_stabilizes_of_one_lt_complex` then give the
-form the substrate needs: a real `l > 1` — the W1 shift is `l = q₀²` with
+form the aether needs: a real `l > 1` — the W1 shift is `l = q₀²` with
 `q₀ ≈ 1.10998` — stabilises **no** finite set of nonzero points, in `ℝ` or in `ℂ`. The
 branch locus `B` of the colour curve qualifies: it has six elements and `D(0) = 16 ≠ 0`,
 so `0 ∉ B`.
@@ -136,7 +136,7 @@ theorem one_lt_pow_of_one_lt {l : ℝ} (hl : 1 < l) : ∀ n : ℕ, 0 < n → 1 <
         rw [pow_succ]
         nlinarith
 
-/-- **The substrate form, over `ℝ`.** A real scaling `l > 1` stabilises no nonempty
+/-- **The aether form, over `ℝ`.** A real scaling `l > 1` stabilises no nonempty
 finite set of nonzero reals. The W1 shift is `l = q₀²` with `q₀ ≈ 1.10998 > 1`. -/
 theorem not_stabilizes_of_one_lt_real (S : Finset ℝ) (hS : (0 : ℝ) ∉ S)
     (hne : S.Nonempty) {l : ℝ} (hl : 1 < l) : ¬ (∀ r ∈ S, l * r ∈ S) := by
@@ -147,12 +147,12 @@ theorem not_stabilizes_of_one_lt_real (S : Finset ℝ) (hS : (0 : ℝ) ∉ S)
   rw [hpow] at hgt
   exact lt_irrefl 1 hgt
 
-/-- **The substrate form, over `ℂ`** — which is where the branch locus actually lives,
+/-- **The aether form, over `ℂ`** — which is where the branch locus actually lives,
 since the six roots of the branch sextic `D` are complex. A real `l > 1`, viewed in `ℂ`,
 stabilises no nonempty finite set of nonzero complex numbers.
 
 Applied to `B = {D = 0}`: `D(0) = 16 ≠ 0` so `0 ∉ B`, `B` is nonempty, and `l = q₀² > 1`.
-So **no dilation by the substrate shift can permute the branch locus** — which is the
+So **no dilation by the aether shift can permute the branch locus** — which is the
 conclusion #6769 and #7185 reach through the prose step, now machine-checked from
 "permutes `B`" onward. -/
 theorem not_stabilizes_of_one_lt_complex (S : Finset ℂ) (hS : (0 : ℂ) ∉ S)

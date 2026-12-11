@@ -49,7 +49,7 @@ import QOU.Transcendental.BraidKnotOctonion.LobachevskyMaximum.VolChartIsMaxOnRe
     the number the bean records numerically.  The bridge from "the manifold's
     volume" to "twice this maximum" is the geometric content, untouched.
   * **`qou-krvm` (iv) is NOT discharged** -- see the sibling file's header.
-  * **Nothing wired.**  No mass, binding, or substrate claim.
+  * **Nothing wired.**  No mass, binding, or aether claim.
 
   Archimedean (ℝ): ordering, `sin`, `cos`, `log` -- §7c.
 

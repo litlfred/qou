@@ -68,7 +68,7 @@ theorem informationBandwidth_junk_at_one (η_q : ℝ) :
     Neither field *is* the iff; `p_bandwidth_bound` *derives* it
     (`Iff.intro`), so the projection-vacuity test is not triggered. -/
 class PBandwidthContext where
-  /-- The substrate parameter `q > 1`. -/
+  /-- The aether parameter `q > 1`. -/
   q : ℝ
   q_gt_one : 1 < q
   /-- The entropy parameter `η_q > 0`. -/

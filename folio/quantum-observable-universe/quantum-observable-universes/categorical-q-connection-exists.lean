@@ -38,7 +38,7 @@ universe u v
 
     In an `R_q`-linear monoidal category `C`, given the Frobenius–Hopf object
     `A`, the 1-forms object `Ω¹`, the classical connection `∇`, the Reeb
-    contraction `ξ ⌟ ∇`, the canonical 1-form `θ`, and a unit substrate
+    contraction `ξ ⌟ ∇`, the canonical 1-form `θ`, and a unit aether
     parameter `q` (`q · qinv = 1`), there exists a `CategoricalQConnection C`
     whose underlying objects and classical data are exactly the inputs and
     whose q-deformed connection morphism is exactly the `R_q`-linear

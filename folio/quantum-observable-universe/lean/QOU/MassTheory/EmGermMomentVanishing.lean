@@ -71,7 +71,7 @@ locus `q² = 1`. -/
 -- NAMED `barOddGen`, NOT `hbar` (bean `qou-u87j`). Everywhere else in the
 -- corpus `hbar` / `hbar_q` / `hbarQ` is the quantum Planck constant
 -- ℏ_q = 1 - q⁻¹. This is the Hecke structure constant of AGENTS.md §7a,
--- q - q⁻¹ — a different quantity, 2.11x larger at the substrate anchor
+-- q - q⁻¹ — a different quantity, 2.11x larger at the aether anchor
 -- (0.2090602988 against 0.0990817160 at q₀ = 1.1099785827513808). The
 -- docstring always said `h`; only the identifier read as ℏ.
 def barOddGen (q : R) : R := QStep.stepTwo q q⁻¹

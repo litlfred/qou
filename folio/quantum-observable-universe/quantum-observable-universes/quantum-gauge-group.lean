@@ -37,7 +37,7 @@ universe u v
     `QOU.Archimedean.GroundRing` for the compiled definition. -/
 abbrev R_q := LaurentPolynomial ℤ
 
-/-- **Substrate parameter** (categorical) — local prerequisite.
+/-- **Aether parameter** (categorical) — local prerequisite.
 
     Re-declared from the sibling block `substrate-parameter.lean`
     (`def:aether-parameter`) so this sibling is a self-contained
@@ -45,7 +45,7 @@ abbrev R_q := LaurentPolynomial ℤ
     module would collide with its own `QuantumGaugeGroup`
     declaration.  Keep field-for-field in sync with the sibling. -/
 structure AetherParameter (M : Type*) where
-  /-- The categorical substrate field `q : M → R_q`. -/
+  /-- The categorical aether field `q : M → R_q`. -/
   field : M → R_q
 
 @[deprecated AetherParameter (since := "2026-11-27")]

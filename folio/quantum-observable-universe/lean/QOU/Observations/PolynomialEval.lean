@@ -278,8 +278,8 @@ theorem polySurrealEval_witness_at (p : ℝ[X]) (r : ℝ)
     at any infinitesimal perturbation of a real argument equals the
     classical real value.
 
-    This is the cleanest form of the substrate identity: every
-    polynomial substrate function is "stable under infinitesimal
+    This is the cleanest form of the aether identity: every
+    polynomial aether function is "stable under infinitesimal
     perturbation" at every real base point. -/
 theorem standardPart_polySurrealEval (p : ℝ[X]) (r : ℝ)
     {δ : K} (hδ : IsInfinitesimal δ) :
@@ -308,13 +308,13 @@ theorem standardPart_polySurrealEval (p : ℝ[X]) (r : ℝ)
   have hspec := standardPart_spec hfin
   exact (isFinite_decomposition hfin).unique hspec hwitness
 
-/-! ### Substrate-evaluation API (`q := 1 + ε`)
+/-! ### Aether-evaluation API (`q := 1 + ε`)
 
-Convenience layer wrapping `polySurrealEval` at the substrate
+Convenience layer wrapping `polySurrealEval` at the aether
 parameter `q := 1 + ε`, which is the canonical perturbation of `1`
 used throughout the QOU paper. -/
 
-/-- The **substrate parameter** `q := 1 + ε` viewed as a surreal
+/-- The **aether parameter** `q := 1 + ε` viewed as a surreal
     in `K`.  Infinitesimally close to the real number `1`.
 
     This is the canonical perturbation of `1` that the QOU paper's
@@ -322,20 +322,20 @@ used throughout the QOU paper. -/
     type-stable. -/
 noncomputable def substrateQ : K := 1 + epsilonSurreal K
 
-/-- Evaluate a real polynomial at the substrate parameter.  This is
-    the master "substrate evaluation" map used by the paper:
+/-- Evaluate a real polynomial at the aether parameter.  This is
+    the master "aether evaluation" map used by the paper:
 
       `polySubstrateEval p ≈ p.eval 1` (modulo infinitesimals). -/
 noncomputable def polySubstrateEval (p : ℝ[X]) : K :=
   polySurrealEval p (substrateQ (K := K))
 
-/-- The substrate parameter is finite: `1 + ε` differs from `1` by
+/-- The aether parameter is finite: `1 + ε` differs from `1` by
     an infinitesimal, hence is finite. -/
 theorem substrateQ_isFinite : IsFinite (substrateQ (K := K)) := by
   unfold substrateQ
   exact one_isFinite.add (epsilonSurreal_isInfinitesimal K).isFinite
 
-/-- The substrate parameter has standard part `1`. -/
+/-- The aether parameter has standard part `1`. -/
 theorem standardPart_substrateQ :
     standardPart (substrateQ (K := K)) = 1 := by
   unfold substrateQ
@@ -352,7 +352,7 @@ theorem standardPart_substrateQ :
   exact (isFinite_decomposition hfin).unique
     (standardPart_spec hfin) hwit
 
-/-- **Master substrate-evaluation identity.**  For any real polynomial
+/-- **Master aether-evaluation identity.**  For any real polynomial
     `p`, `standardPart (polySubstrateEval p) = p.eval 1`.
 
     This is the core "every real prediction is the standard-part of a
@@ -372,7 +372,7 @@ restriction of a Hahn-series embedding `HahnSeries ℕ ℝ → K`.
 
 This is a `RingHom` `ℝ[X] →+* K` packaged via `Polynomial.eval₂RingHom`,
 giving the canonical "polynomial-as-Hahn-series-in-ε" interpretation of
-the substrate. -/
+the aether. -/
 
 /-- The **polynomial-in-`ε` evaluator** as a ring homomorphism
     `ℝ[X] →+* K`.  Sends `p` to `Σ_n p.coeff n · ε^n`, the canonical
@@ -442,7 +442,7 @@ theorem polySurrealEval_isClose (p : ℝ[X]) {a b : K}
   rw [hnegeq]
   exact hdiff.neg
 
-/-- **Substrate parameter `q := 1 + ε` is close to `1`.**  Direct
+/-- **Aether parameter `q := 1 + ε` is close to `1`.**  Direct
     consequence of `epsilonSurreal_isInfinitesimal`. -/
 theorem substrateQ_isClose_one : IsClose (substrateQ (K := K)) 1 := by
   unfold IsClose substrateQ
@@ -450,7 +450,7 @@ theorem substrateQ_isClose_one : IsClose (substrateQ (K := K)) 1 := by
   rw [heq]
   exact epsilonSurreal_isInfinitesimal K
 
-/-- **Polynomial substrate evaluation is close to its archimedean
+/-- **Polynomial aether evaluation is close to its archimedean
     value.**  For every real polynomial `p`,
     `polySubstrateEval p` is `IsClose` to `ofReal (p.eval 1)`. -/
 theorem polySubstrateEval_isClose_ofReal (p : ℝ[X]) :
@@ -463,9 +463,9 @@ theorem polySubstrateEval_isClose_ofReal (p : ℝ[X]) :
   exact polySurrealEval_witness_at p 1
     (epsilonSurreal_isInfinitesimal K)
 
-/-! ### Concrete substrate identities
+/-! ### Concrete aether identities
 
-Useful unconditional identities for the substrate parameter `q := 1+ε`
+Useful unconditional identities for the aether parameter `q := 1+ε`
 that the QOU paper uses repeatedly. -/
 
 /-- `substrateQ - 1 = ε`. -/
@@ -482,7 +482,7 @@ theorem substrateQ_isInfinitesimal_sub_one :
   exact epsilonSurreal_isInfinitesimal K
 
 /-- The standard-part of `substrateQ^n` is `1` for every `n`.  The
-    substrate parameter is "infinitesimally close to 1 to all orders". -/
+    aether parameter is "infinitesimally close to 1 to all orders". -/
 theorem standardPart_substrateQ_pow (n : ℕ) :
     standardPart ((substrateQ (K := K))^n) = 1 := by
   -- Apply standardPart_polySubstrateEval to p := X^n.
@@ -506,7 +506,7 @@ theorem substrateQ_pow_sub_one_isInfinitesimal (n : ℕ) :
   exact (isClose_iff_standardPart_eq_of_finite hfin hone).mpr this
 
 /-- Standard-part of `substrateQ - 1` is `0` (the offset between
-    surreal substrate and archimedean unit). -/
+    surreal aether and archimedean unit). -/
 theorem standardPart_substrateQ_sub_one :
     standardPart (substrateQ (K := K) - 1) = 0 := by
   rw [substrateQ_sub_one]
@@ -525,7 +525,7 @@ theorem substrateQ_ne_one : substrateQ (K := K) ≠ 1 := by
     linarith
   exact epsilonSurreal_ne_zero K this
 
-/-! ### Multivariate polynomial substrate evaluator
+/-! ### Multivariate polynomial aether evaluator
 
 Lifts `MvPolynomial σ ℝ` to a `RingHom` evaluating at any
 `σ`-indexed family of surreal arguments.  Generalises
@@ -548,16 +548,16 @@ noncomputable def mvPolySurrealEval {σ : Type v}
     (p : MvPolynomial σ ℝ) (g : σ → K) : K :=
   mvPolySurrealEvalHom g p
 
-/-- The **multivariate substrate point**: every coordinate is the
-    substrate parameter `q := 1 + ε`.  This is the canonical point at
-    which to evaluate substrate-physics formulas with multiple
+/-- The **multivariate aether point**: every coordinate is the
+    aether parameter `q := 1 + ε`.  This is the canonical point at
+    which to evaluate aether-physics formulas with multiple
     fluctuation parameters. -/
 noncomputable def mvSubstratePoint {σ : Type v} : σ → K :=
   fun _ => substrateQ (K := K)
 
-/-- **Multivariate substrate evaluator.**  Lifts a multivariate real
-    polynomial in the substrate fluctuation variables to a `K`-value
-    at the all-substrate point. -/
+/-- **Multivariate aether evaluator.**  Lifts a multivariate real
+    polynomial in the aether fluctuation variables to a `K`-value
+    at the all-aether point. -/
 noncomputable def mvPolySubstrateEval {σ : Type v}
     (p : MvPolynomial σ ℝ) : K :=
   mvPolySurrealEval p mvSubstratePoint
@@ -572,23 +572,23 @@ theorem mvPolySurrealEval_eq_aeval {σ : Type v}
   rw [MvPolynomial.aeval_def]
   rfl
 
-/-! ### Substrate-level proximity classification -/
+/-! ### Aether-level proximity classification -/
 
-/-- The polynomial substrate evaluation is finite. -/
+/-- The polynomial aether evaluation is finite. -/
 theorem polySubstrateEval_isFinite (p : ℝ[X]) :
     SurrealField.IsFinite (polySubstrateEval (K := K) p) := by
   unfold polySubstrateEval
   exact polySurrealEval_isFinite p substrateQ_isFinite
 
-/-- Substrate evaluation as Mathlib's `aeval` at the substrate point. -/
+/-- Aether evaluation as Mathlib's `aeval` at the aether point. -/
 theorem polySubstrateEval_eq_aeval (p : ℝ[X]) :
     polySubstrateEval (K := K) p
       = Polynomial.aeval (substrateQ (K := K)) p := by
   unfold polySubstrateEval
   exact polySurrealEval_eq_aeval p (substrateQ (K := K))
 
-/-- **Substrate-level proximity classification.**  Two polynomial
-    substrate-evaluations are `IsClose` iff their classical values at
+/-- **Aether-level proximity classification.**  Two polynomial
+    aether-evaluations are `IsClose` iff their classical values at
     `1` coincide.  This is the cleanest "two surreal predictions agree
     at the standard-part level iff they agree on the archimedean
     benchmark" statement. -/

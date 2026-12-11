@@ -13,7 +13,7 @@ which had `recoversBinding := fun _ _ _ _ => True` and
 The original tautological instance discharges the §3b-cond
 hypothesis without encoding the conjectural recovery content.
 This file builds a **substantive** recovery predicate plus a
-β-decay-sector instance with substrate-derived `n_⋆ = 2`.
+β-decay-sector instance with aether-derived `n_⋆ = 2`.
 
 ## Conjectural status (per AGENTS.md §3b)
 
@@ -23,7 +23,7 @@ conjecture — it makes the Lean structure substantive enough
 that future closure attempts can refute or confirm against
 specific evidence.
 
-Three substrate-derived candidates for `n_⋆` in the β-decay
+Three aether-derived candidates for `n_⋆` in the β-decay
 sector all agree at `n_⋆ = 2`:
 
   (a) Habiro `m_max` from `prop:habiro-expansion-atomic`:
@@ -34,7 +34,7 @@ sector all agree at `n_⋆ = 2`:
 
   (c) Generator rank of `H_3 = 2`.
 
-All three are derivable from substrate data alone; no calibration
+All three are derivable from aether data alone; no calibration
 involved.
 
 ## What this closes vs leaves open
@@ -43,7 +43,7 @@ CLOSES:
   * Replaces `recoversBinding := True` with an evidence-based
     predicate `RecoversWithRelativeError eps B_target`.
   * Provides the β-decay sector instance with explicit `n_⋆ = 2`
-    + the three substrate-derived justifications.
+    + the three aether-derived justifications.
 
 LEAVES OPEN (gap remains conjectural):
   * Proof that `pi_{n_⋆}^{(z)}(Φ_q^trans)` actually recovers
@@ -72,7 +72,7 @@ binding sector {D, T, ³He}:
 
 **This file's β-decay agreement is NOT a counterexample** to that
 refutation. β-decay is the multiplicity-trivial sub-case (A = 1,
-single near-pole entry): all three scalar substrate invariants
+single near-pole entry): all three scalar aether invariants
 collapse to agreement at `n_⋆ = 2`. The refutation kicks in at
 A ≥ 2, where the per-generator near-pole multiplicity profile
 diverges (³He has 2 near-pole generators vs D/T's 1 each).
@@ -90,7 +90,7 @@ collapses all three atoms' brane-tower magnitudes to |tower| < 2
 when each atom's dominant partition uses k_λ = 1 and the rest use
 k_λ = 2. See `probe-phiq-per-partition-klambda.witness.json` on
 PR #639 for the empirical evidence; the structural identification
-of the substrate invariant λ ↦ k_λ remains open.
+of the aether invariant λ ↦ k_λ remains open.
 
 This Lean file's β-decay instance is consistent with both the
 refutation (#638) and the per-partition rule (#639): the β-decay
@@ -104,7 +104,7 @@ namespace QOU.BraidKnot.BraneTowerNStar
 /-! ## Substantive recovery predicate -/
 
 /-- The level-selection rule `n_⋆` for an operator class is
-    derivable from substrate data. The three candidate rules for
+    derivable from aether data. The three candidate rules for
     the β-decay sector all give `n_⋆ = 2`. This structure records
     the candidates + their agreement check. -/
 structure NStarCandidates where
@@ -114,7 +114,7 @@ structure NStarCandidates where
   coxeterLength : ℕ
   /-- Generator rank of the Hecke algebra. -/
   generatorRank : ℕ
-  /-- All three substrate-derived candidates agree. -/
+  /-- All three aether-derived candidates agree. -/
   agreement : habiroMMax = coxeterLength ∧ coxeterLength = generatorRank
 
 -- Ref: [leitner2026] §brane-tower-z-habiro "Status of n_⋆"
@@ -213,7 +213,7 @@ CLOSES in this file:
   * Substantive `RecoversWithRelativeError` predicate — `phiProj`
     is now an explicit numerical argument (not `∃`-bound), so
     instances must exhibit a concrete projection value.
-  * `NStarCandidates` structure recording the three substrate-
+  * `NStarCandidates` structure recording the three aether-
     derived candidates with their agreement check.
   * `betaDecayNStarCandidates` showing all three give 2.
   * `betaDecayRecovery_at_N0_within_0_2_percent` — a fully-proved

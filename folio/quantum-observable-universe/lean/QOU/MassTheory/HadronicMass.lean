@@ -68,7 +68,7 @@ from the topology of quark-binding links. -/
     - `m_minus`: mass of the `L₋` resolution (negative crossing)
     - `m_zero`:  mass of the `L₀` resolution (smoothing) -/
 structure SkeinMassRelation {K : Type*} [CommRing K] where
-  /-- The half-power variable `t` of the substrate parameter (`q = t²`). -/
+  /-- The half-power variable `t` of the aether parameter (`q = t²`). -/
   t : K
   /-- Mass of the L₊ resolution. -/
   m_plus : K
@@ -81,14 +81,14 @@ structure SkeinMassRelation {K : Type*} [CommRing K] where
   skein : t ^ 2 * m_plus - Ring.inverse (t ^ 2) * m_minus = (t - Ring.inverse t) * m_zero
 
 /-- The **quark flavor factor** `Q(q)` encodes the quark content of a
-    hadron and its coupling to the substrate parameter `q`.
+    hadron and its coupling to the aether parameter `q`.
 
     For the proton (uud): the three quark tubes are Borromean-linked,
     with the Hopf link mediating the strong force between each pair.
     The flavor factor accounts for the mass difference between u and d
     quarks at the topological level. -/
 structure QuarkFlavorFactor where
-  /-- The substrate parameter. -/
+  /-- The aether parameter. -/
   q : ℝ
   /-- Number of up quarks. -/
   n_up : ℕ
@@ -186,10 +186,10 @@ theorem pair_skein_splitting_formula (q μ_u μ_d : ℝ) :
   ring
 
 
-/-! ## Section 10: Substrate-pure Flavor Split
+/-! ## Section 10: Aether-pure Flavor Split
 
 The proton-neutron mass splitting `Δm = m_n - m_p` admits a closed-form
-expression in substrate atoms (i.e. in `q` only, NOT in the
+expression in aether atoms (i.e. in `q` only, NOT in the
 fitted `μ_u` / `μ_d`).  The closed form is
 
   `Δm / M_N = (q - 1)² · (1 - q⁻⁴) / 3`
@@ -219,13 +219,13 @@ noncomputable def h_q_substrate {K : Type*} [CommRing K] (q : K) : K :=
 /-- The doublet quantum integer `[2]_q = q + q⁻¹`. -/
 noncomputable def bracket_2_q {K : Type*} [CommRing K] (q : K) : K := q + Ring.inverse q
 
-/-- The substrate Planck constant `ℏ_q = (q - 1)/q`. -/
+/-- The aether Planck constant `ℏ_q = (q - 1)/q`. -/
 noncomputable def hbarQ {K : Type*} [CommRing K] (q : K) : K := QStep.stepBwd (Ring.inverse q)
-/-- The substrate-pure formula for `Δm / M_N`, in closed polynomial form. -/
+/-- The aether-pure formula for `Δm / M_N`, in closed polynomial form. -/
 noncomputable def delta_m_over_M_N_substrate {K : Type*} [CommRing K] (q : K) : K :=
   (q - 1)^2 * (q^4 - 1) * Ring.inverse (3 * q^4)
 
-/-- The substrate-pure formula for `Δm / μ_avg`, in factored Hecke-atom form. -/
+/-- The aether-pure formula for `Δm / μ_avg`, in factored Hecke-atom form. -/
 noncomputable def delta_m_over_mu_avg_factored {K : Type*} [CommRing K] (q : K) : K :=
   hbarQ q ^ 2 * h_q_substrate q * bracket_2_q q
 
@@ -251,7 +251,7 @@ theorem delta_m_over_M_N_eq_factored_over_3 {K : Type*} [CommRing K] (q : K) (hq
   rw [delta_m_factored_eq_closed q hq, Ring.mul_inverse_rev]
   ring
 
-/-- **Substrate-pure flavor split** — the closed polynomial form of
+/-- **Aether-pure flavor split** — the closed polynomial form of
     `Δm / M_N` is one third of the factored Hecke-atom form, for every
     unit `q` in any commutative ring.
 

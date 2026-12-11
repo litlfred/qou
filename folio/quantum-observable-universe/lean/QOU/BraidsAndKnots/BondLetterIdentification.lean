@@ -99,7 +99,7 @@ is **not** a statement about the production `pn` interface.
 1. **The value `t = 1/2 − δ/4` is not derived here.** `tr_bond_interp` settles
    the factor *law* for every letter including the production one, so what
    remains is precisely the colour weight's value — not the form of its
-   contribution. `δ = (q−1)²(1−q⁻⁴)/3 = ℏ_q²·h_q·[2]_q/3` is the substrate
+   contribution. `δ = (q−1)²(1−q⁻⁴)/3 = ℏ_q²·h_q·[2]_q/3` is the aether
    flavour split (`conj:flavor-split-aether-mass`, i.e. `Δm/M_N`), so it is
    assembled from corpus quantities rather than fitted; why the weight is
    `1/2 − δ/4` specifically is `qou-qqm4`'s live open item.
@@ -223,7 +223,7 @@ theorem bond_factors_of_skein_letters {g : ℕ} (h : R)
 /-! ## What the production weight `t = 1/2 − δ/4` equals, and why that is not
 yet a derivation
 
-`mass-theory/flavor-split-substrate` defines the substrate flavour split as
+`mass-theory/flavor-split-substrate` defines the aether flavour split as
 
     δ = (m_n − m_p) / M_N,      M_N = (m_p + m_n)/2
 
@@ -275,8 +275,8 @@ theorem massFraction_like_pair (m : ℝ) (hm : m ≠ 0) : m / (m + m) = 1 / 2 :=
 
 At the canonical `z_D = q³/(q²+1)` and `h = q − q⁻¹` the two like-pair factors
 are not independent numbers: the `nn` one is `q⁻⁴` times the `pp` one. That
-single identity accounts for the `(1 − q⁻⁴)` factor of the substrate flavour
-split, which is otherwise an unexplained substrate expression.
+single identity accounts for the `(1 − q⁻⁴)` factor of the aether flavour
+split, which is otherwise an unexplained aether expression.
 
 The definitions are inlined as hypotheses rather than imported so this section
 costs no new dependency; they are `MassTheory.DeuteronKernel.zD`, `.hq` and
@@ -313,14 +313,14 @@ theorem nnFactor_eq_ppFactor_div_q_pow_four (q : ℝ) (hq : 0 < q) :
 /-- **`1 − q⁻⁴` is the relative gap between the like-pair bond factors**, i.e.
 `h / z_D` exactly.
 
-So the substrate flavour split factorises through the bond model's own
+So the aether flavour split factorises through the bond model's own
 quantities:
 
     δ = (q−1)² · (h / z_D) / 3
 
 🛑 An identity, not a derivation — the same class as
 `tPN_eq_proton_mass_fraction`. It says the `(1 − q⁻⁴)` in `δ` is not an
-independent substrate expression but the like-pair bond gap; it does not
+independent aether expression but the like-pair bond gap; it does not
 explain the remaining `(q−1)²/3`, and it says nothing at all about the `1/4`
 in `t = 1/2 − δ/4`, which is what `qou-qqm4` leaves open. -/
 theorem flavorSplit_eq_bondGap (q : ℝ) (hq : 0 < q) :

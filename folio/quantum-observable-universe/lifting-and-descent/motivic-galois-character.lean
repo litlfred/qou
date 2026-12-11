@@ -3,7 +3,7 @@ import Mathlib.Data.Nat.Prime.Basic
 import QOU.BringsSurface.MotivicSubstrate
 
 /-!
-# Motivic Galois character of the Frobenius–Hopf substrate
+# Motivic Galois character of the Frobenius–Hopf aether
 
 The motivic-Galois layer on the Yekutieli obstruction κ_n is
 carried by a single character of the cyclotomic Galois group:
@@ -11,7 +11,7 @@ carried by a single character of the cyclotomic Galois group:
   χ^mot_A : Gal(ℚ(μ_∞)/ℚ) → Aut_𝓜̂([A])
 
 axiomatised here as a Lean class.  Concrete instances supply the
-substrate-internal structure.
+aether-internal structure.
 
 **This file is a documentation MIRROR** of the compiled declaration in
 `lean/QOU/LiftingDescent/MotivicGaloisCharacter.lean`, which is what
@@ -53,19 +53,19 @@ namespace QOU.LiftingDescent
 
 open QOU.AlgebraicSubstrate
 
-/-- **Motivic Galois character of a Frobenius–Hopf substrate.**
+/-- **Motivic Galois character of a Frobenius–Hopf aether.**
 
     Axiomatic class encoding the cyclotomic-Galois action on the
-    motivic class `[A]` of the substrate.  Parameters:
+    motivic class `[A]` of the aether.  Parameters:
     * `K0 Mhat` — Grothendieck ring + dimension-completion
       ([`MotivicBaseRing`](MotivicBaseRing)).
     * `Target` — realisation target functor (passed through to
       `MotivicBaseRing`).
-    * `motiveA : Mhat` — the motivic class of the substrate $A$.
+    * `motiveA : Mhat` — the motivic class of the aether $A$.
 
     The class **takes a `MotivicBaseRing` instance as a
     hypothesis** (per `def:motivic-galois-character` narrative),
-    making the Galois character genuinely local to a substrate
+    making the Galois character genuinely local to an aether
     rather than free-floating type parameters.
 
     Ref: [yekutieli2010], [tate1967]. -/

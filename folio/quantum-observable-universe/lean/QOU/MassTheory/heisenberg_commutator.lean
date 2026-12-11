@@ -9,7 +9,7 @@ Content block at
 
 ## Lean structure
 
-The genuine **inputs** are the substrate parameter `q : ℝ` and the
+The genuine **inputs** are the aether parameter `q : ℝ` and the
 complex-structure scalar `J : ℝ`.  The `q`-Planck constant `ℏ_q` and the
 `q`-deformed commutator `[X̂, P̂]_q` are **defined** by the manuscript
 identities
@@ -33,7 +33,7 @@ that already asserts them (pattern B):
 namespace QOU.ArchimedeanUniverse
 
 /-- The `q`-Planck constant `ℏ_q = 1 − q⁻¹` — **defined** from the
-    substrate parameter `q`. -/
+    aether parameter `q`. -/
 noncomputable def hbarQ (q : ℝ) : ℝ := QStep.stepBwd q⁻¹
 /-- The `q`-deformed commutator `[X̂, P̂]_q = J · ℏ_q(q)` — **defined**
     from `J` and `q` via the manuscript identity. -/
@@ -41,7 +41,7 @@ noncomputable def commutator_q (q J : ℝ) : ℝ := J * hbarQ q
 
 /-- **Proposition** (heisenberg commutator):
 
-Let `q : ℝ` be the substrate parameter and `J : ℝ` the
+Let `q : ℝ` be the aether parameter and `J : ℝ` the
 complex-structure scalar.  With `ℏ_q(q) = 1 − q⁻¹` and
 `[X̂, P̂]_q = J · ℏ_q`, the manuscript identities hold and the classical
 limit `q = 1 → [X̂, P̂]_q = 0` follows by computation.

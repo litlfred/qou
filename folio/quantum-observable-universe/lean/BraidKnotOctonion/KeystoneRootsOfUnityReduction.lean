@@ -5,7 +5,7 @@ import BraidKnotOctonion.PolynomialShadowRigidity
 
 `bwS0_eq_hecke` — the keystone's open core — asks that the Beasley–Witten
 `S³/2I` path-integral vacuum row equal the Hecke modular datum `d_q(λ)/D` at the
-substrate anchor `q₀ ≈ 1.10998`. The standing framing treats the `q₀` step as an
+aether anchor `q₀ ≈ 1.10998`. The standing framing treats the `q₀` step as an
 **archimedean continuation** of a root-of-unity object, and that framing is what
 `HabiroDomainVanishing.lean` (#4957/#4962) showed cannot be carried out for a
 Habiro element: the `(q;q)_k`-adic completion diverges at real `q > 1`.
@@ -79,7 +79,7 @@ structure RationalPresentation (F : ℂ → ℂ) where
 /-- **The reduction.** Two functions with rational presentations whose
 denominators are nonvanishing on the roots of unity, and which agree at every
 root of unity, agree at **every** point where both denominators are nonzero — the
-substrate anchor `q₀` included.
+aether anchor `q₀` included.
 
 The archimedean step is therefore not an extra obligation: it is a consequence of
 the root-of-unity match together with rationality. -/
@@ -100,7 +100,7 @@ theorem eq_of_rational_and_agree_on_rootsOfUnity {F G : ℂ → ℂ}
   rw [pF.eq_ratio x hxF, pG.eq_ratio x hxG]
   exact ratio_eval_eq_of_mul_eq hmul hxF hxG
 
-/-- The keystone reading, with the substrate anchor named. `q₀` enters only as a
+/-- The keystone reading, with the aether anchor named. `q₀` enters only as a
 point at which both denominators are nonzero — an explicit, checkable side
 condition on the concrete polynomials, not an assumption about `q₀` itself. -/
 theorem keystone_q0_step_is_free {F G : ℂ → ℂ}

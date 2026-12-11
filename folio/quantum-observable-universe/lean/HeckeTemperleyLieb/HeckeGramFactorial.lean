@@ -64,10 +64,10 @@ theorem isSemisimpleRing_of_gram_det_eq_qFactorial_one
   isSemisimpleRing_of_gram_det_eq_qFactorial b hq one_ne_zero hgen
     (by rw [hdet, one_mul])
 
-/-- **The substrate specialisation (sorry-free).**  For the real
-    substrate `q > 1`, genericity is automatic, so a real algebra whose
+/-- **The aether specialisation (sorry-free).**  For the real
+    aether `q > 1`, genericity is automatic, so a real algebra whose
     regular-trace Gram determinant is `c · [n]_q!` (unit `c`) is
-    semisimple.  This is the shape in which the substrate `q₀ ≈ 1.10998`
+    semisimple.  This is the shape in which the aether `q₀ ≈ 1.10998`
     discharges the semisimplicity leg of the `P ≠ NP`-in-QOU counting
     argument, once the `T_w`-basis determinant is supplied. -/
 theorem isSemisimpleRing_of_gram_det_eq_qFactorial_one_lt

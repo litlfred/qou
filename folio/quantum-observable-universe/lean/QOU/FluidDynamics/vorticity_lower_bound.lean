@@ -22,7 +22,7 @@ namespace QOU.FluidDynamics
 class VorticityLowerBoundContext (K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] where
   /-- The categorical object / monoidal structure. -/
   CategoricalObj : Type
-  /-- The substrate parameter `q`. -/
+  /-- The aether parameter `q`. -/
   q : K
   /-- The weak-limit vorticity `ω*(t, x) : K`. -/
   ω_star : K → K → K
@@ -51,7 +51,7 @@ $v^*$ be the weak limit as $q \to 1$
 \times v^*$ and let $d(t)$ be the separation between the two
 filament cores.
 
-    The Lean encoding below states the manuscript claim over a context class and discharges it from the class's fields (§3b-conditional). The declaration type-checks as a complete term; the substantive mathematical content is carried by the context-class axioms, and a full derivation from substrate primitives remains pending. -/
+    The Lean encoding below states the manuscript claim over a context class and discharges it from the class's fields (§3b-conditional). The declaration type-checks as a complete term; the substantive mathematical content is carried by the context-class axioms, and a full derivation from aether primitives remains pending. -/
 -- Ref: [leitner2026] quantum-observable-universe/fluid-dynamics/vorticity-lower-bound.ts
 theorem vorticity_lower_bound {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : VorticityLowerBoundContext K] :
     ∀ (t x : K), ctx.C ≤ |ctx.ω_star t x| * ctx.d t :=

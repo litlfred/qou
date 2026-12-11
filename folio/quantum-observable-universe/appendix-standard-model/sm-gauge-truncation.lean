@@ -17,7 +17,7 @@ state is a content-bearing class with no instance.
 
 The archimedean base `ℂ` is genuinely required (AGENTS.md §7c):
 `SU(3)`, `SU(2)`, `U(1)` are archimedean Lie groups, and this class
-lives on the observable side of the substrate→archimedean wall. The
+lives on the observable side of the aether→archimedean wall. The
 statement is deliberately *containment*, not isomorphism: the
 truncation may carry additional symmetry (and the physical SM group
 is the quotient `(SU(3) × SU(2) × U(1))/ℤ₆` in some conventions);

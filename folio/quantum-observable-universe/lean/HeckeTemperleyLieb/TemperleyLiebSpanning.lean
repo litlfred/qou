@@ -35,7 +35,7 @@ already in the corpus. At `n = 3` it was **not** — that file's `tl3Rep` lands 
 `tl3Rep5` fixes this by summing the same family with the trivial representation
 `e_i ↦ 0`; five dimensions is exactly enough, and the separation goes through as
 soon as `δ` is a unit and `δ² − 1` is a non-zero-divisor. Both hold at the
-substrate (`δ = q + q⁻¹ ≈ 2.01`, `δ² − 1 ≈ 3.05`).
+aether (`δ = q + q⁻¹ ≈ 2.01`, `δ² − 1 ≈ 3.05`).
 
 These are the first two instances of `dim TL_n = catalan n` in this corpus
 proved as *algebra* facts rather than as partition counts.
@@ -327,7 +327,7 @@ Both hypotheses are used, and neither is decoration:
   degenerate — `δ = 1` collapses `M₀M₁` and `M₁M₀` onto one another — so no
   argument can drop it.
 
-At the substrate the relevant `δ = q + q⁻¹` with `q ≈ 1.11`, so `δ ≈ 2.01` and
+At the aether the relevant `δ = q + q⁻¹` with `q ≈ 1.11`, so `δ ≈ 2.01` and
 `δ² − 1 ≈ 3.05`: both hypotheses hold, and hold with room.
 -/
 

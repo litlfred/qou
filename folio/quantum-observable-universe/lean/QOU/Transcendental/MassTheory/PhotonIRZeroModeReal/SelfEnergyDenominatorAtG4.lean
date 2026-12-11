@@ -17,7 +17,7 @@ namespace QOU.Archimedean.PhotonIRZeroMode
     (PR #1495 RT-plan Identity 1: `[2]_q/(8π) = [2]_q/(π·dim H¹(M_Bring))`).
 
     Boundary discipline: `b₁` is topological (`ℕ`), `π` is archimedean (`ℝ`);
-    the `[2]_q` numerator is the substrate Hecke integer, `τ_arch`-evaluated
+    the `[2]_q` numerator is the aether Hecke integer, `τ_arch`-evaluated
     separately (it is *not* an object of this archimedean computation). -/
 noncomputable def selfEnergyDenominator (g : ℕ) : ℝ := Real.pi * (betti1 g : ℝ)
 

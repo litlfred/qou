@@ -5,11 +5,11 @@ import Mathlib.Tactic
 /-!
 # QOU.Substrate.ColorAntisymmetric
 
-Substrate-level implementation of QCD color-singlet → sign rep of S_3
+Aether-level implementation of QCD color-singlet → sign rep of S_3
 on color labels. Per PR #1654 Item B reframing of the m_p sign-block
 hypothesis open work:
 
-> (a) Substrate-level implementation of QCD color-singlet (Fermi
+> (a) Aether-level implementation of QCD color-singlet (Fermi
 >     statistics → sign rep of S_3 on color labels).
 
 This module lands the **first Lean scaffold** for this multi-session
@@ -33,7 +33,7 @@ formalized now without the full categorical machinery:
 
 ## What's CONJECTURED (axiom class)
 
-- `class FermiColorSinglet` — placeholder for the substrate
+- `class FermiColorSinglet` — placeholder for the aether
   categorification of QCD color antisymmetry (full categorical
   derivation is multi-session open work).
 
@@ -60,7 +60,7 @@ theorem signPlancherelWeight_3 : signPlancherelWeight 3 = 1 / 6 := by
   unfold signPlancherelWeight
   norm_num [Nat.factorial]
 
-/-- **Conjectural placeholder class**: substrate-level QCD color singlet.
+/-- **Conjectural placeholder class**: aether-level QCD color singlet.
 
     Per AGENTS.md §3b-cond: this class axiomatizes the conjecture that
     the proton (uud baryon) wave function on 3 color strands is fully
@@ -68,13 +68,13 @@ theorem signPlancherelWeight_3 : signPlancherelWeight 3 = 1 / 6 := by
     the sign rep V_(1,1,1) of S_3.
 
     NO INSTANCE is provided — the class IS the conjecture. The full
-    categorical derivation requires multi-session substrate-level
+    categorical derivation requires multi-session aether-level
     work that does not yet exist (PR #1654 Item B reframing).
 
     Future agents pursuing the derivation should:
-      1. Define the substrate analog of a "color strand"
-      2. Define the substrate analog of "anti-symmetric under S_n action"
-      3. Prove the proton's substrate representation is in this class
+      1. Define the aether analog of a "color strand"
+      2. Define the aether analog of "anti-symmetric under S_n action"
+      3. Prove the proton's aether representation is in this class
 
     None of these are formalized yet. -/
 class FermiColorSinglet (Baryon : Type*) where
@@ -87,7 +87,7 @@ class FermiColorSinglet (Baryon : Type*) where
       antisymmetric — every transposition `Equiv.swap i j` (`i ≠ j`)
       negates the color amplitude, i.e. the action carries the sign
       character of `S_3`, placing the color state in the sign rep
-      `V_(1,1,1)`. This is the substrate analogue of QCD color
+      `V_(1,1,1)`. This is the aether analogue of QCD color
       antisymmetry (Fermi statistics); the full categorical derivation
       is multi-session open work, so no instance is provided here. -/
   color_in_sign_rep :
@@ -98,7 +98,7 @@ class FermiColorSinglet (Baryon : Type*) where
     structure, then its sign-block Plancherel weight at H_3 = 1/6.
 
     Trivial corollary using the scaffold's data. Future work will
-    promote this to a non-trivial statement once the substrate
+    promote this to a non-trivial statement once the aether
     color machinery is in place. -/
 theorem fermi_implies_signWeight_eq_one_sixth
     (Baryon : Type*) [FermiColorSinglet Baryon] :

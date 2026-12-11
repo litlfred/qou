@@ -53,7 +53,7 @@ theorem hr_ratio_of_continuous (b z : ℂ) (hβ : 0 < (b ^ 2).im) {Φ₁ : ℂ �
   rfl
 
 /-- **`phiBProd` uniqueness up to scalar — meromorphic + continuous second solution.** Any
-substrate `FaddeevPhi` + `FaddeevPhiStripGrowth` solution `Φ₁` that is meromorphic on `ℂ` and
+aether `FaddeevPhi` + `FaddeevPhiStripGrowth` solution `Φ₁` that is meromorphic on `ℂ` and
 continuous wherever `phiBProd ≠ 0` is proportional to `phiBProd`. This weakens the normal-form
 hypothesis of `phiBProd_uniqueUpToScalar_of_normalForm` to `MeromorphicOn` + continuity, the
 honest physical statement. -/

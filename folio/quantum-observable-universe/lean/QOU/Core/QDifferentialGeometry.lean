@@ -47,7 +47,7 @@ structure CategoricalDiracOperator (R : Type*) [CommRing R]
     (fh : FrobeniusHopfData C) where
   /-- The underlying connection `∇`. -/
   connection : CategoricalConnection C fh
-  /-- The substrate parameter `q ∈ R`. -/
+  /-- The aether parameter `q ∈ R`. -/
   q : R
   /-- The inverse `q⁻¹ ∈ R`. -/
   qinv : R

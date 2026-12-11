@@ -23,7 +23,7 @@ LaTeX: `\label{conj:magic-numbers-from-q}`
 
 This file encodes:
 
-* `q_zero` — the pinned substrate value (opaque; only its existence
+* `q_zero` — the pinned aether value (opaque; only its existence
   matters here, the 50-digit witness is in `q-pinning`);
 * `Phi_signal` — defined as a **concrete tabulation of manuscript
   Table 1**, taking the values `(Z=8 → 33.2, Z=20 → 20.4,
@@ -47,14 +47,14 @@ namespace QOU.AtomicMass
 
 open scoped BigOperators
 
-/-! ## Substrate parameter -/
+/-! ## Aether parameter -/
 
-/-- Pinned substrate parameter `q₀ ≈ 1.1097`. The 4-digit decimal
+/-- Pinned aether parameter `q₀ ≈ 1.1097`. The 4-digit decimal
     is the same value used throughout the manuscript
     (`MassDerivation.substrate_q`); the unified 50-digit witness
     lives in `q-pinning` and tightens this without changing the
     `Phi_signal` tabulation, which branches only on `K` and `Z`. -/
--- Ref: [leitner2026] algebraic-substrate/q-pinning
+-- Ref: [leitner2026] algebraic-aether/q-pinning
 noncomputable def q_zero : ℝ := (11097 : ℝ) / 10000
 
 /-! ## Hoefsmit character signal — concrete tabulation
@@ -219,7 +219,7 @@ theorem mem_predictedMagicNumbers (Z : ℕ) :
 /-- **Magic numbers from `q`.** Each predicted magic number `Z` in
     `{8, 20, 28}` (the open-shell positions visible at the
     Hecke truncation `K = 10`) has positive second-difference
-    signal `δ² Φ_K(Z; q₀) > 0` at the pinned substrate value.
+    signal `δ² Φ_K(Z; q₀) > 0` at the pinned aether value.
 
     `Z = 2` is below the `K = 3` Hecke threshold and therefore not
     covered by this `K = 10` second-difference test (it appears at
@@ -277,7 +277,7 @@ theorem delta2_Phi_q_independent (K Z : ℕ) (q q' : ℝ) :
       Phi_signal_q_independent K (Z - 2) q q']
 
 /-- **The headline theorem holds at every `q`, not only at `q₀`.**
-    Pinning the substrate value in `magic_numbers_from_q` is
+    Pinning the aether value in `magic_numbers_from_q` is
     presentational: the same statement is provable at `q = 0`. -/
 theorem magic_numbers_from_q_holds_at_every_q (q : ℝ) :
     ∀ Z, Z ∈ [8, 20, 28] → delta2_Phi 10 Z q > 0 := by

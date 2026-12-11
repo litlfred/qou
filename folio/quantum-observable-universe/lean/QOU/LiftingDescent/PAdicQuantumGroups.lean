@@ -59,11 +59,11 @@ structure FIsocrystalData where
   verschiebung : carrier → carrier
 
 /-- **`ℚ_p` Quantum Observable Universe**: a QOU realised over a p-adic
-    field, where the substrate parameter is `q = p^{−v_p(det φ)}`.
+    field, where the aether parameter is `q = p^{−v_p(det φ)}`.
 
     LaTeX: `\label{ex:p-adic-realisation}` -/
 structure PAdicQOU extends FIsocrystalData where
-  /-- The substrate parameter derived from the Frobenius. -/
+  /-- The aether parameter derived from the Frobenius. -/
   substrate_q : ℝ
   /-- `q ≥ 1` (classicality bound). -/
   q_ge_one : 1 ≤ substrate_q

@@ -34,7 +34,7 @@
 # The old hypothesis `0 < q` was never used as an ordering — each proof
 # consumed it only through `ne_of_gt` to obtain `q ≠ 0` for `field_simp`.
 # It is therefore replaced by the weaker, order-free `q ≠ 0`, which
-# strengthens all three anchors. The archimedean substrate evaluation is
+# strengthens all three anchors. The archimedean aether evaluation is
 # the instantiation `R := ℝ` at `q := q₀`.
 -/
 

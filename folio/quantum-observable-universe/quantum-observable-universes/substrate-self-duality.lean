@@ -7,7 +7,7 @@ import Mathlib.Algebra.Algebra.Bilinear
 /-!
 # QOU.AlgebraicSubstrate.substrate_self_duality
 
-Self-duality of the algebraic substrate. The first part records the
+Self-duality of the algebraic aether. The first part records the
 categorical self-duality morphism `A → A ⊗ A → A` built from a
 comultiplication and a Frobenius form, and shows it need not be an
 isomorphism without the Frobenius (snake) laws. The second part,
@@ -33,7 +33,7 @@ universe u v
     nothing else.
 
     This is a file-local minimal carrier, **not** a Frobenius–Hopf
-    substrate; the canonical eight-field structure is in
+    aether; the canonical eight-field structure is in
     `frobenius-hopf-substrate.lean`.
 
     What it is NOT, and the difference is load-bearing: it carries no

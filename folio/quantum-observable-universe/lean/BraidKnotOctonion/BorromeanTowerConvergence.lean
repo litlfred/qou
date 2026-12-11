@@ -20,7 +20,7 @@
      deficit is `3h⁴ + h⁶ > 0`; exactly the strict inequality that fails
      at h = 0, where t = 1).
   2. `abs_trM_borromean_lt_one`  — |t| < 1 on the physical domain h² ≤ 1
-     (substrate h₀ = q₀ − q₀⁻¹ ≈ 0.209, h₀² ≈ 0.0437 ≪ 1).
+     (aether h₀ = q₀ − q₀⁻¹ ≈ 0.209, h₀² ≈ 0.0437 ≪ 1).
   3. `pair_trace_lt_radius`      — generic: |t| < 1 and 1 < q give
      |t·t| < q (the free-pair radius bound).
   4. `pair_trace_dressed_lt_radius` — the interface-dressed pair
@@ -32,7 +32,7 @@
 
   Archimedean layer: ordering is intrinsic here, so the section lives
   over `ℚ` like the parent file's quotient/positivity section (§7c —
-  no gratuitous `ℝ`; the substrate evaluation at q₀ descends from ℚ
+  no gratuitous `ℝ`; the aether evaluation at q₀ descends from ℚ
   statements by monotone limits downstream).
 
   What is NOT claimed: no statement about the colour-weighted atom-word
@@ -63,7 +63,7 @@ theorem trM_borromean_lt_one (h : ℚ) (hh : h ≠ 0) :
   nlinarith [sq_nonneg h, sq_nonneg (h ^ 2), h4]
 
 /-- **Two-sided bound on the physical domain.** For `h ≠ 0` with
-    `h² ≤ 1` (the substrate has `h₀² ≈ 0.0437`), the trace also stays
+    `h² ≤ 1` (the aether has `h₀² ≈ 0.0437`), the trace also stays
     above `−1`: the numerator plus denominator is `8 + 2h² − 3h⁴ − h⁶ ≥
     8 − 2h² ≥ 6 > 0`. Combined with `trM_borromean_lt_one`, `|t| < 1`. -/
 theorem abs_trM_borromean_lt_one (h : ℚ) (hh : h ≠ 0) (hsmall : h ^ 2 ≤ 1) :

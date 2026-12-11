@@ -64,7 +64,7 @@ asserts the rank. `V` stands for `𝒫₃/𝒫₂` over `ℚ(ζ₅)` and `li3 k`
 
 `ℚ`-linear throughout, with no real-field type anywhere: the target is a
 `ℚ`-vector space and the rank is an integer. Nothing is ordered, normed, or
-compared against a numerical substrate value. `ζ₅` appears only in prose naming
+compared against a numerical aether value. `ζ₅` appears only in prose naming
 the arguments, never as a computed quantity.
 -/
 

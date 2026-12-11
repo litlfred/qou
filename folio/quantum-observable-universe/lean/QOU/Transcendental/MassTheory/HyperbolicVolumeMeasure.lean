@@ -79,7 +79,7 @@
     `IdealTetrahedronVolumeConcavity.volChart`, which remains DEFINED as the
     Λ-sum and analytic in content.
   * **`qou-7y3g` and `qou-krvm` (iv) are untouched.**
-  * **Nothing wired.**  No mass, binding, or substrate claim.
+  * **Nothing wired.**  No mass, binding, or aether claim.
 
   ROUTE CHECKED AND REJECTED -- the tetraplectic structure.  The corpus's
   `def:bring-cone-tetraplectic-structure` / `EkParitySplit` /

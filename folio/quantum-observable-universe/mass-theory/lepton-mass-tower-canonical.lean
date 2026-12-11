@@ -6,7 +6,7 @@ import Mathlib.Tactic
 
 Conjectural lepton-mass-tower formula `m(K_ℓ) = m_e · F_ℓ(q)` for
 charged leptons (electron, muon, tau) — operator-level, without the
-SUPERSEDED scalar substrate density `ρ_q = 1/ℏ_q²` as dimensional
+SUPERSEDED scalar aether density `ρ_q = 1/ℏ_q²` as dimensional
 factor.
 
 Conjecture status: open as of 2026-05-25 (PR #1127 Phase 3 finding).

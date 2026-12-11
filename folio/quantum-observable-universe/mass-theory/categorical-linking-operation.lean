@@ -6,7 +6,7 @@
   Path: folio/quantum-observable-universe/mass-theory/
 
   Content-bearing conjecture carrier (AGENTS.md §3b-tax): the open
-  properties are stated over an explicit substrate `LinkingData`, and
+  properties are stated over an explicit aether `LinkingData`, and
   the class has **no instance**.
 
   History (bean `qou-yt29`, 2026-09-04).  Until this revision the file
@@ -33,7 +33,7 @@
   of a linking operation, and the class they built was inhabited for
   every `R` and every `q`.
 
-  Now: `LinkingData` carries the substrate (Frobenius trace `τ_R`, the
+  Now: `LinkingData` carries the aether (Frobenius trace `τ_R`, the
   braiding as a unit `c : Aˣ`, the rigid dual, the bar involution);
   `LinkingData.lk` and `LinkingData.preLk` are the `.md`'s operations;
   Properties 1 and 2 and the **pre-trace** half of Property 3 are proved
@@ -71,7 +71,7 @@ namespace QOU.BraidsAndKnots
   symmetry clause: the Gram matrix `G_{ij} = tr_M (b_i * b_j)` is
   symmetric *because of* Markov-trace cyclicity. The post-trace
   cyclicity rewrite below takes this class as an explicit hypothesis
-  (§3b-cond conditional pattern); any concrete substrate
+  (§3b-cond conditional pattern); any concrete aether
   `T = H_n(q)` satisfies `MarkovTraceCyclic` by the standard Markov-
   property argument (peel boundary generator from the right; cite
   prop:frobenius-gram-matrix §"Markov trace of NF basis elements").
@@ -142,10 +142,10 @@ theorem trace_cut_cyclicity_step
     tr_M ((a * b) * c) = tr_M (c * (a * b)) :=
   hC.tr_cyclic (a * b) c
 
-/-! ## The substrate the linking operation is defined over -/
+/-! ## The aether the linking operation is defined over -/
 
 /-- **The data the `.md`'s linking operation is built from.**  An
-    `R`-algebra `A` (intended: the Frobenius–Hopf substrate, `H_n(q)`
+    `R`-algebra `A` (intended: the Frobenius–Hopf aether, `H_n(q)`
     inside `End_R(V^{⊗n})`) together with
 
     * `tau` — the Frobenius trace `τ_R : A →ₗ[R] R`;
@@ -154,7 +154,7 @@ theorem trace_cut_cyclicity_step
       available at all;
     * `dual` — the rigid dual `a ↦ a^*`, an `R`-linear map;
     * `bar` — the bar involution `ι` (the Hecke antipode
-      `ι(σ_i) = σ_i^{-1}` at the substrate level).
+      `ι(σ_i) = σ_i^{-1}` at the aether level).
 
     The structure only *names* the data; which of its inhabitants are
     the ribbon-categorical ones is what the conjecture class below
@@ -248,7 +248,7 @@ theorem lk_zero (D : LinkingData R A) (a b : A) :
 /-! ## Property 3 — multiplicativity in the linking index
 
 The **pre-trace** half is proved here from the integer-power group law of
-`c_{A,A}` in `Aˣ`; the **post-trace** half needs a substrate-specific
+`c_{A,A}` in `Aˣ`; the **post-trace** half needs an aether-specific
 commutation identity and is a class field below.  The `.md` lists
 Property 3 under "proved"; that is the pre-trace statement. -/
 
@@ -272,7 +272,7 @@ theorem preLk_add (D : LinkingData R A) (k₁ k₂ : ℤ) (a b : A) :
 
   * `postTraceMultiplicative` — Property 3 **after** the trace cut.  The
     pre-trace statement is `preLk_add` above and is proved; lifting it
-    through `τ_R` needs the substrate commutation identity
+    through `τ_R` needs the aether commutation identity
     `τ_R(c^{k₂} · x) = c^{k₂} · τ_R(x)`-in-the-relevant-sense, which the
     `.md` does not supply.  `postTraceMultiplicative_fails` below
     exhibits data for which this field is **false**, so it is a genuine
@@ -290,7 +290,7 @@ theorem preLk_add (D : LinkingData R A) (k₁ k₂ : ℤ) (a b : A) :
   overstate what is open.
 
   **Tower status (owner ruling 2026-09-03): ORDER-ZERO-ONLY.**  The
-  operation is stated at a single fixed substrate `A`; the `H_n(q)` tower
+  operation is stated at a single fixed aether `A`; the `H_n(q)` tower
   is not used.
 
   No instance is provided; supplying one asserts the conjecture. -/

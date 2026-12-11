@@ -19,7 +19,7 @@ open Finset Filter Topology MeasureTheory
 open QOU.Mass.QDifferenceConfluentObstruction (qint qfact)
 open QOU.MathlibExt.FrechetShohat
 
-/-- The real balanced normalizer in the substrate variable `q`:
+/-- The real balanced normalizer in the aether variable `q`:
 `N^bal_q(n) = balancedNormalizer (√q) n`. For `q > 0` this is
 `q^{−(n−1)(n−2)/4}·[n−1]_q!`, the quarter-powers of `q` being integer powers
 of `√q`. -/

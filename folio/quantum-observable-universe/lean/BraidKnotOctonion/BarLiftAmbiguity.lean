@@ -14,7 +14,7 @@ Two arcs define the *same expression* and do not cite each other:
 `sJ` is the bar-odd generator of the half-power skein normalisation; `zOf` is
 the colour curve's spacetime modulus.  They are byte-identical.
 
-The two arcs then lift the substrate bar `q ↦ q⁻¹` to the square root
+The two arcs then lift the aether bar `q ↦ q⁻¹` to the square root
 **differently**, and both lifts are legitimate — each squares to `q⁻¹`:
 
 | arc | lift | this file |

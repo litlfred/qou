@@ -52,7 +52,7 @@ theorem cross_coupling_non_vanishing (q : ℝ) (hq : q > 1) :
   positivity
 
 /--
-Continuous Substrate Evolution: The Wedderburn w_λ(q) and q-Laplacian weights
+Continuous Aether Evolution: The Wedderburn w_λ(q) and q-Laplacian weights
 must evolve dynamically alongside the generators during q-sweeps to correctly isolate
 the molecular binding (H_2) rank drop algebraically at q ≈ 1.17.
 -/

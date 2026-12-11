@@ -49,7 +49,7 @@ rather than re-derived: `computations/qbeta/c3_w1_cover_monodromy.py`.
 > geometric, about coverings and ramification. *A map sending a finite set of nonzero
 > points into itself has finite order* is now proved:
 > `QOU.Mass.BranchLocusFiniteOrder.exists_pow_eq_one_of_stabilizes`, with the
-> substrate corollaries `not_stabilizes_of_one_lt_real` / `..._complex` ruling out
+> aether corollaries `not_stabilizes_of_one_lt_real` / `..._complex` ruling out
 > every real `l > 1`. The general-Möbius determinacy behind `Stab(B) ↪ Sym(B)` is
 > also proved, in `QOU.Mass.MoebiusThreePointRigidity`. So the prose chain from here
 > to the conclusion is **one link long, not two**.
@@ -131,7 +131,7 @@ theorem no_scaling_of_ne_one (l c : K) (hl : l ≠ 1) :
     (branchSexticPoly : K[X]).comp (C l * X) ≠ C c * branchSexticPoly :=
   fun h => hl (dilation_scaling_rigid l c h).1
 
-/-- **The substrate case.** The dilation the W1 route asks for is `z ↦ q₀²z` with
+/-- **The aether case.** The dilation the W1 route asks for is `z ↦ q₀²z` with
 `q₀ ≈ 1.10998`, so `l = q₀² > 1`; no such `l` preserves the branch locus. Stated
 for any real `l > 1` so that no numerical value enters the Lean. -/
 theorem no_scaling_of_one_lt (l c : ℝ) (hl : 1 < l)

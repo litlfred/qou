@@ -30,7 +30,7 @@ there. Any *continuous* evaluation at a point `q₀` therefore forces
 
 * `no_continuous_evaluation_of_one_lt` — the punchline, a contrapositive: if a
   point admits the limit `(q;q)ₙ → 0` that a continuous evaluation of the
-  completion requires, then it is not a real number `> 1`. The substrate anchor
+  completion requires, then it is not a real number `> 1`. The aether anchor
   `q₀ ≈ 1.10998 > 1` is such a number, so **item 1 is ill-posed as written** —
   the object it asks to evaluate has no value at the point it asks about.
 
@@ -205,7 +205,7 @@ theorem qPoch_not_tendsto_zero_of_one_lt {q : ℝ} (hq : 1 < q) (N : ℕ)
 /-- **Contrapositive, as used.** If a real point admits the limit that a
 continuous evaluation of the completion requires, it is not `> 1`.
 
-The substrate anchor `q₀ ≈ 1.10998` satisfies `1 < q₀`, so `qou-qb8e` item 1 —
+The aether anchor `q₀ ≈ 1.10998` satisfies `1 < q₀`, so `qou-qb8e` item 1 —
 "a Habiro-ring element whose archimedean evaluation at `q₀` reproduces `c₃`" —
 asks for the value of an object that has none at that point. -/
 theorem no_continuous_evaluation_of_one_lt {q : ℝ} (N : ℕ)

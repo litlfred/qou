@@ -5,7 +5,7 @@ import Mathlib.Analysis.Complex.Basic
 /-!
 # QOU.BraidKnot.ImQPhysicalRole
 
-Conjectural physical role of `Im(q)`: a substrate moduli parameter with no
+Conjectural physical role of `Im(q)`: an aether moduli parameter with no
 current observable, and three candidate roles (chirality, phase-dual-to-CAL-2,
 non-Hermitian deformation).
 
@@ -43,7 +43,7 @@ so the class is not satisfied by everything.
 
 namespace QOU.BraidKnot
 
-/-- The default real-axis projection of the complex substrate parameter `q : ℂ`,
+/-- The default real-axis projection of the complex aether parameter `q : ℂ`,
     discarding `Im(q)` so that `Im(default_q_real q) = 0` (bean `qreal`). -/
 noncomputable def default_q_real (q : ℂ) : ℂ := ((q.re : ℝ) : ℂ)
 
@@ -67,7 +67,7 @@ inductive ImQCandidateRole
   | non_hermitian_deformation
 
 /-- **Conjecture (primary, §3b-tax).** The real observable `obs` cannot resolve
-    `Im(q)` at the substrate modulus `q`: it factors through the modulus of a
+    `Im(q)` at the aether modulus `q`: it factors through the modulus of a
     conjugation-equivariant map, and at leading order its value at `q` agrees
     with its value at `Re q`.
 
@@ -93,7 +93,7 @@ theorem obs_conj_invariance [h : ImQPhysicalRole obs q] (z : ℂ) :
   rw [hobs, hobs, hF]
   exact Complex.norm_conj (F z)
 
-/-- **Payoff.** An observable satisfying the class cannot tell the substrate
+/-- **Payoff.** An observable satisfying the class cannot tell the aether
     modulus `q` from a *real* number: some point with zero imaginary part,
     distinct from `q`, carries the same observable value. This is the precise
     sense in which `Im(q)` has no current observable. The conclusion is not a

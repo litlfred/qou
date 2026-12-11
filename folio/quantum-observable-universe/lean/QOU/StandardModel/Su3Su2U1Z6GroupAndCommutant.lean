@@ -350,7 +350,7 @@ end ParameterizedCommutantTraceRatio
 
 The former carrier `BringKummerSU5EmbeddingHypothesis` was satisfiable by `α = 1/6` (any field of
 characteristic zero), so it recorded no open content.  Retired on Carl's card of 2026-11-27
-("Retire carrier, link to flavour W").  What part (c) actually asks is that the substrate supply
+("Retire carrier, link to flavour W").  What part (c) actually asks is that the aether supply
 the 3-dimensional, non-self-dual `W` with `Λ³W ≅ 1` beside `V` (bean `qou-j3w6`); once `W` exists,
 `α² = 1/36` follows from the neutral-lepton condition
 (`AnomalyFreeHypercharge.neutral_lepton_iff_three_eighths`). -/

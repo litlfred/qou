@@ -26,7 +26,7 @@ variable {R : Type*} [CommRing R]
 -- Ref: [leitner2026] Ch 8, Definition: Planck Time
 def hbarQ (q : Rˣ) : R := 1 - ↑q⁻¹
 
-/-- Planck time as a function of the substrate parameter `q`:
+/-- Planck time as a function of the aether parameter `q`:
     `t_P = q / (q - 1)`, written division-free as `q · (q-1)⁻¹`
     with `q - 1` supplied as the unit `d`. -/
 -- Ref: [leitner2026] Ch 8, Definition: Planck Time

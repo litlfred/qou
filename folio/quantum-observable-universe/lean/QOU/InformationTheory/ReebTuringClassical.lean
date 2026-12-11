@@ -11,7 +11,7 @@ Cardona–Miranda–Peralta-Salas–Presas construct, on a closed Riemannian
 3-manifold, a steady Euler / Reeb field whose first-return map simulates an
 arbitrary Turing machine — so the trajectory (reachability) problem of its flow
 is **undecidable**. This is a *theorem* at `q = 1`; the QOU only *conjectures*
-its lift to arbitrary substrate parameter `q`.
+its lift to arbitrary aether parameter `q`.
 
 ## Formalization note — the previous encoding was FALSE as stated (2026-08-01)
 

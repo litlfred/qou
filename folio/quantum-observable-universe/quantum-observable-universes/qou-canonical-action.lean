@@ -11,7 +11,7 @@ import Mathlib.CategoryTheory.Monoidal.Category
 
 Canonical action of a quantum observable universe.
 
-A QOU (C, A, τ) with connection ∇, substrate parameter q, q-Hodge star ⋆_q,
+A QOU (C, A, τ) with connection ∇, aether parameter q, q-Hodge star ⋆_q,
 and state ψ : 𝟙 → A determines a categorical action S_q = tr(ℒ_q), unique
 up to a scalar λ ∈ R×, with three terms: the curvature of ∫_A (read as
 gravity, named choice N28), the curvature of ∇ (read as Yang–Mills) and the

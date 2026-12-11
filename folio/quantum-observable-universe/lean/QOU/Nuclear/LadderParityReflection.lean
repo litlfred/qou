@@ -90,7 +90,7 @@ theorem reflective_re_even (hf : Reflective f) (q0 eps : ℝ) :
     apply Complex.ext <;> simp [Complex.conj_re, Complex.conj_im]
   rw [hconj, hf, Complex.conj_re]
 
-/-- **Real substrate carries no decay projection.** At `ε = 0` the imaginary
+/-- **Real aether carries no decay projection.** At `ε = 0` the imaginary
     part vanishes — the generalisation of `fig8Trace_im_real_zero`. -/
 theorem reflective_im_real_zero (hf : Reflective f) (q0 : ℝ) :
     (f ⟨q0, 0⟩).im = 0 := by
@@ -151,7 +151,7 @@ end Closure
 section MarkovParameter
 
 /-- The `N=1` rung phase `α = (z−1)·h/2` with `h = q − q⁻¹`, as a function of
-    the substrate parameter, **parameterised by the Markov parameter `z`**.
+    the aether parameter, **parameterised by the Markov parameter `z`**.
     This is the site where the trace convention enters the `Q_β` ladder
     (`qbeta_utils.py:124-125`; the same `z` in the exact-series core at
     `qbeta_ck_sseries_exact_rational.py:20,248`). -/

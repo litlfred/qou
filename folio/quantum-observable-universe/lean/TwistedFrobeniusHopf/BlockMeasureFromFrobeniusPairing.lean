@@ -6,7 +6,7 @@ owner's "q-distribution on phase space weighted by the LP-dual shadow prices"
 picture. Everything here is **derived** from three facts the corpus already
 states about the Markov trace: the Frobenius pairing `tr_M = Σ_λ y_λ χ_λ`
 (`prop:frobenius-pairing`), `χ_λ(1) = dim V_λ`, and the Markov axiom M1
-`tr_M(1) = 1` (`def:markov-axioms-primitive`). No substrate value, no solver
+`tr_M(1) = 1` (`def:markov-axioms-primitive`). No aether value, no solver
 output, no fit enters.
 
 ## What is proved

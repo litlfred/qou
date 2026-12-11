@@ -38,7 +38,7 @@ not bar-stable. Both are true, and both are about the *building block*. The
 figure-eight **invariant** contracts those two behaviours into a bar-symmetric
 product, and the asymmetry cancels exactly.
 
-So the substrate bar-pair is not "one good side and one bad side" for `J(4₁)`.
+So the aether bar-pair is not "one good side and one bad side" for `J(4₁)`.
 It is two equally bad sides, and a state integral — an integral, convergent on
 `ℂ ∖ ℝ`, not a series in `q` — is not one route among several but the **only**
 route. That is a narrowing of front (a), not a refutation of it.
@@ -49,7 +49,7 @@ within a bar-pair as a way to make the `J(4₁)` series converge. It says nothin
 about (H1) `c₃^even = −Vol(4₁)`, and nothing against the state-integral route.
 
 Companion probe: `computations/qbeta/qbeta_fig8_cyclotomic_bar_invariance.py`
-(exact invariance to 5.9e-49 at the substrate pair; growth rate → q₀).
+(exact invariance to 5.9e-49 at the aether pair; growth rate → q₀).
 -/
 
 import Mathlib.Algebra.Order.Field.Basic
@@ -133,7 +133,7 @@ theorem abs_fig8Factor {q : ℝ} (hq : 0 < q) (j : ℕ) :
   ring
 
 /-- **Bar invariance of the modulus**, the form the probe measures (ratio `1.0`
-to `5.9e-49` at the substrate pair). Immediate from the exact invariance. -/
+to `5.9e-49` at the aether pair). Immediate from the exact invariance. -/
 theorem abs_fig8Term_bar_invariant (q : ℝ) (n : ℕ) :
     |fig8Term q⁻¹ n| = |fig8Term q n| := by
   rw [fig8Term_bar_invariant q n]

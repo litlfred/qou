@@ -40,7 +40,7 @@ open QOU.GrobnerShirshov.Hecke
 -- ═══════════════════════════════════════════════════════════════════
 
 /-- The Hecke algebra at brane level n is H_{k}(q) where k is the
-    strand count. The substrate parameter q is the same at every level
+    strand count. The aether parameter q is the same at every level
     (Euler characteristic stability). -/
 -- Ref: [kassel1995] Ch. X (Hecke algebras and Markov trace)
 --      — Kassel, "Quantum Groups," Springer GTM 155, 1995.
@@ -54,7 +54,7 @@ noncomputable def levelHecke (hp : HeckeParams) (strands : ℕ) (hs : 0 < strand
 -- ═══════════════════════════════════════════════════════════════════
 
 /-- J-1: The Hecke relation at level n has the same form as at level 0.
-    The substrate parameter q does not depend on the brane level. -/
+    The aether parameter q does not depend on the brane level. -/
 -- Ref: [kassel1995] Ch. X (Hecke algebras and Markov trace)
 --      — Kassel, "Quantum Groups," Springer GTM 155, 1995.
 --      DOI: 10.1007/978-1-4612-0783-2

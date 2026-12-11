@@ -39,7 +39,7 @@ convention D of the 2026-08-15 owner ruling.
 
 ## The argument
 
-Work in the substrate variable `s = √q`, in which both conventions are rational:
+Work in the aether variable `s = √q`, in which both conventions are rational:
 
     z_C(s) = s/(s²+1)     z_D(s) = s⁶/(s⁴+1)     h(s) = s² − s⁻²
     α_X(s) = (z_X(s) − 1)·h(s)/2
@@ -79,7 +79,7 @@ the only place a derivation of `α` can live.
   the transcendence argument the docstring asserted.  So the net effect on the
   corpus is that one unproved assertion becomes *(proved half)* + *(still
   assumed half)*, with the boundary named.
-* It excludes a **functional identification** on the substrate branch — the
+* It excludes a **functional identification** on the aether branch — the
   hypothesis `heq` quantifies over all `s ≥ 1` — not a numerical coincidence at
   the single anchor `q₀`.  That is the right target (a ladder is a `q`-dependent
   formula, and a one-point agreement is what the corpus calls a *near-match*),
@@ -194,7 +194,7 @@ theorem no_laurent_of_surjective_nonpos
 
 /-! ## §2 — the two conventions
 
-`z_C` and `z_D` in the substrate variable `s = √q`, and the phase they induce. -/
+`z_C` and `z_D` in the aether variable `s = √q`, and the phase they induce. -/
 
 /-- Convention C Markov parameter in `s = √q`:  `z_C = √q/(q+1) = s/(s²+1)`. -/
 noncomputable def zC (s : ℝ) : ℝ := s / (s ^ 2 + 1)
@@ -336,7 +336,7 @@ theorem alphaD_neg_surjective_nonpos :
 The hypothesis `heq` is the branch-1 assumption of the
 `EigenphaseCarrierVacuity` trichotomy, written out: the transfer matrix lies in
 the braid image, so its character is a Laurent polynomial `P(s)/s^N` in the
-substrate variable, and it equals `2 cos α` because the spectrum is
+aether variable, and it equals `2 cos α` because the spectrum is
 `{e^{±iα}}`.  Laurent polynomials **in `√q`** are allowed, so this covers
 `ℤ[q^{±1}]` and `ℤ[q^{±1/2}]` alike. -/
 

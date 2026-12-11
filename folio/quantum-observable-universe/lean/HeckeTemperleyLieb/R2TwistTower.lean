@@ -127,7 +127,7 @@ theorem kappa1_ne_zero (q : ℝ) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) : kappa1 q �
 
 /-- **Candidate A does not have the Kummer zero set.** Any level sequence `κ` whose level-1 term is
 the candidate-A defect `kappa1 q` fails `κ n = 0 ↔ n ∣ 6` already at `n = 1`, for every real
-`q` with `q ≠ 0` and `q² ≠ 1` (in particular at the substrate `q₀`). Scope (a): this tower with
+`q` with `q ≠ 0` and `q² ≠ 1` (in particular at the aether `q₀`). Scope (a): this tower with
 this element, alone. -/
 theorem candidateA_not_kummer_zero_set (q : ℝ) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1)
     (κ : ℕ → ℝ) (h1 : κ 1 = kappa1 q) : ¬ ∀ n ≥ 1, (κ n = 0 ↔ n ∣ 6) := by

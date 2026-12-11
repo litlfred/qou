@@ -5,10 +5,10 @@ namespace QOU.BraidsKnots
 
 /--
 An opaque type representing the knot complement of an isotope `(Z, N)`.
-(Postulated — the construction lives in the categorical substrate.)
+(Postulated — the construction lives in the categorical aether.)
 -/
 -- Ref: [leitner2026] §brings-surface — the atomic knot complement of an
--- isotope (Z,N) is a QOU substrate construction; this names it as an
+-- isotope (Z,N) is a QOU aether construction; this names it as an
 -- opaque input rather than re-deriving the categorical construction here.
 opaque AtomicKnot (Z N : ℕ) : Type
 
@@ -24,7 +24,7 @@ noncomputable opaque Vol (R : Type) [CommRing R] (K : Type) : R
 The foundational topological volume quanta for the QOU nucleon blocks.
 -/
 -- Ref: [leitner2026] §mass-theory — Vol_p, Vol_n are the QOU proton/neutron
--- block volume quanta (substrate-fixed constants), not external values.
+-- block volume quanta (aether-fixed constants), not external values.
 noncomputable opaque Vol_p (R : Type) [CommRing R] : R
 noncomputable opaque Vol_n (R : Type) [CommRing R] : R
 

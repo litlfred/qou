@@ -140,7 +140,7 @@ remaining structures and both theorems, and is **not** done here.
 `QOU.Archimedean`): the deformation parameter carries the order `0 < q`,
 the inverse `q⁻¹`, and eigenvalue/positivity inequalities, none of which
 live on the formal ground ring `R_q = ℤ[q, q⁻¹]`. The data is stated over
-`ℝ` at the substrate image `ι : R_q → ℝ, q ↦ q₀` (§7c).
+`ℝ` at the aether image `ι : R_q → ℝ, q ↦ q₀` (§7c).
 -/
 
 namespace QOU.Archimedean

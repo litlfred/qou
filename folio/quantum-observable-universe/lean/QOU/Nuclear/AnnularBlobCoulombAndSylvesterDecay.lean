@@ -443,7 +443,7 @@ theorem sylvester_alpha_tetrahedron_peel_schur {R : Type*} [CommRing R]
 /-- Binding functional with single-proton electromagnetic vacuum self-energy `Z * r_em_free`
 subtracted from total electromagnetic energy `r_em_total`, ensuring `B(1, 0) = 0` at a single
 unbound proton (`b_strong = 0`, `r_em_total = r_em_free`) and eliminating self-energy drift in
-isobaric `β⁻` transitions, with zero `(∂B/∂q) δq` double-counting at fixed substrate anchor `q₀`. -/
+isobaric `β⁻` transitions, with zero `(∂B/∂q) δq` double-counting at fixed aether anchor `q₀`. -/
 def em_subtracted_binding {R : Type*} [CommRing R]
     (b_strong : R) (Z : ℕ) (r_em_total r_em_free : R) : R :=
   b_strong - (r_em_total - (Z : R) * r_em_free)
@@ -460,7 +460,7 @@ Over **every** `[CommRing R]`:
 3. **`α`-Peel Cancellation (`Z = Z_dau + 2`):** Across `(Z_dau + 2, N_dau + 2) → (Z_dau, N_dau) + α`,
    the `Z * r_em_free` self-energy cancels identically between parent, daughter, and `α` (`Z_α = 2`).
 4. **Fixed-Anchor Zero Double-Counting (`δq = 0`):** Evaluating the Sylvester operator shift at the
-   fixed substrate anchor (`δq = 0`) eliminates any `(∂B/∂q) * δq` term identically. -/
+   fixed aether anchor (`δq = 0`) eliminates any `(∂B/∂q) * δq` term identically. -/
 theorem vacuum_self_energy_and_fixed_anchor_identities {R : Type*} [CommRing R]
     (b_par b_dau b_alpha r_em_par r_em_dau r_em_alpha r_em_free dB_dq : R)
     (Z Z_dau : ℕ) :

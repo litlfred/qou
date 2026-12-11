@@ -9,7 +9,7 @@ Formalises the selection principle of the `N_⊙` construction for
 
 The Casimir prefactor is a single physical number, so the mode-count
 functional evaluated on the `n`-component vacuum (n disjoint unknots)
-must have a **cutoff-independent relative substrate deviation** —
+must have a **cutoff-independent relative aether deviation** —
 "n-stability". Among the candidate trace functionals:
 
 * the **bare disjoint-component count** `N(n) = n` is q-independent —
@@ -36,8 +36,8 @@ The file is stated over `ℝ` because it uses ordering. The square root
 namespace QOU.AppendixSurreals
 
 /-- n-stability (cutoff admissibility) of a vacuum trace functional
-`F : ℕ → ℝ → ℝ` (value at mode-cutoff `n`, substrate parameter `q`):
-the relative substrate deviation is independent of the cutoff. In
+`F : ℕ → ℝ → ℝ` (value at mode-cutoff `n`, aether parameter `q`):
+the relative aether deviation is independent of the cutoff. In
 division-free form: `F m q · F n 1 = F n q · F m 1` for all cutoffs.
 A single-number observable cannot depend on where the mode tower is
 truncated. -/
@@ -65,8 +65,8 @@ def normalizedTrace (_n : ℕ) (_q : ℝ) : ℝ := 1
 /-- The bare count counts modes. -/
 theorem bareCount_countsModes : CountsModes bareCount := fun _ => rfl
 
-/-- The bare count is n-stable at every substrate parameter: its
-relative substrate deviation is identically zero. -/
+/-- The bare count is n-stable at every aether parameter: its
+relative aether deviation is identically zero. -/
 theorem bareCount_nStable (q : ℝ) : NStable bareCount q := by
   intro m n
   unfold bareCount

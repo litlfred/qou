@@ -118,7 +118,7 @@ mass ratio is `g²` times the corresponding net ratio raised to `p`.
 Consequence (the exclusion): the *only* thing that can make consecutive
 mass ratios differ is the variation of the net ratio.  By
 `morganVoyceBK_binet` that variation is the `O(q⁻²ⁿ)` remainder — 0.38%
-at the substrate `q₀` — so reproducing the observed 12.3× drop demands
+at the aether `q₀` — so reproducing the observed 12.3× drop demands
 `p ≈ 667`, and `p` grows like `q²ⁿ` for any further generation. -/
 theorem mass_ratio_rigidity (C g : K) (p n : ℕ) (net m : ℕ → K)
     (hm : ∀ k, m k = C * g ^ k * (net k) ^ p)

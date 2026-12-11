@@ -37,7 +37,7 @@ namespace QOU.FluidDynamics
 
 /-- Acoustic-horizon data on a surface `Σ`: flow speed `|v|`, sound speed
     `c_s`, Mach number `ℳ`, surface gravity `κ_H`, Hawking temperature
-    `T_H`, the substrate `q`, the brane `ℏ_q`, and the load-bearing
+    `T_H`, the aether `q`, the brane `ℏ_q`, and the load-bearing
     relations. -/
 class AcousticHorizonContext where
   /-- Flow speed `|v|` on `Σ`. -/
@@ -55,7 +55,7 @@ class AcousticHorizonContext where
   /-- Surface gravity `κ_H` and Hawking temperature `T_H`. -/
   kappaH : ℝ
   TH : ℝ
-  /-- Substrate parameter `q > 1` and brane quantum of action `ℏ_q`. -/
+  /-- Aether parameter `q > 1` and brane quantum of action `ℏ_q`. -/
   q : ℝ
   q_gt_one : 1 < q
   hbar : ℝ

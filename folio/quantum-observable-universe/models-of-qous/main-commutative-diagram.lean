@@ -6,7 +6,7 @@ import Mathlib.Data.Int.Basic
 # QOU.main_commutative_diagram — Central 4-square diagram
 
 The diagram relating jets, Euler–Lagrange, Einstein equations, and
-Schrödinger equation through the substrate field q:
+Schrödinger equation through the aether field q:
 
   Jet bundle ──[EL operator]──→ Einstein equations
       |                              |
@@ -43,11 +43,11 @@ def q_inv_param : R_q := LaurentPolynomial.T (-1)
     3. Linearized sections Γ(S) (quantum, linear)
     4. Schrödinger equation (quantum mechanics)
 
-    The substrate parameter q mediates between geometric (gravity)
+    The aether parameter q mediates between geometric (gravity)
     and quantum (Schrödinger) descriptions. -/
 -- Ref: [leitner2026] §1
 structure MainCommutativeDiagram where
-  /-- The substrate parameter q. -/
+  /-- The aether parameter q. -/
   q : R_q
   /-- The inverse indeterminate `q⁻¹`. Over `R_q = ℤ[q, q⁻¹]` the
       indeterminate is invertible; `qInv` names that inverse explicitly,

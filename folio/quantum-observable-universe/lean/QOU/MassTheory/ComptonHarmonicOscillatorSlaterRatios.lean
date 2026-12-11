@@ -45,7 +45,7 @@ variable {K : Type*} [Field K]
 /-- QOU Compton nuclear oscillator constant `E_osc(q) = m_e / (q - 1)²`. -/
 def comptonOscScale (me q : K) : K := me / (q - 1) ^ 2
 
-/-- Relation to the Planck-like substrate denominator `ℏ_q² = (1 - q⁻¹)²`:
+/-- Relation to the Planck-like aether denominator `ℏ_q² = (1 - q⁻¹)²`:
 `me / (1 - q⁻¹)² = q² · comptonOscScale me q`. -/
 theorem planckCarrier_eq_q_sq_mul_comptonOscScale (me q : K) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) :
     me / (1 - q⁻¹) ^ 2 = q ^ 2 * comptonOscScale me q := by

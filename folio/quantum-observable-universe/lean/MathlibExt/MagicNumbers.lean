@@ -13,7 +13,7 @@ Gemini review of PR #501:
   - content/.../braids-and-knots/categorical-neutrality-saturated-shells.lean
   - content/.../lifting-and-descent/homological-shell-condensation.lean
   - content/.../observations/diagrammatic-double-magic-lr-fusion.lean
-  - content/.../algebraic-substrate/magic-numbers-bring.lean
+  - content/.../algebraic-aether/magic-numbers-bring.lean
 
 Each of those files now imports this module and references
 `MagicNumbers.magicSet` rather than redefining its own

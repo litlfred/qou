@@ -30,7 +30,7 @@ proved below is unaffected.)
 
 This file proves the **exact algebraic identity** behind that reduction. It is a
 generic-field statement (§7c: no `ℝ`, no ordering — a pure `GroupWithZero`
-identity); the archimedean evaluation `a,b := tr_M(p), tr_M(n)` at the substrate
+identity); the archimedean evaluation `a,b := tr_M(p), tr_M(n)` at the aether
 `q₀` lives in the witness, not here. The lemma does **not** assert the split
 *closes* the extensivity gap (a `b₂`/pairwise object, orthogonal to the open
 connected-`b₄` magnitude — see the coordination note); it isolates the exact

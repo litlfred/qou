@@ -12,7 +12,7 @@ over the real field `ℝ`, the symmetric q-number `[n]_q` converges to
 `n`, and the Casimir eigenvalue `[j]_q · [j+1]_q` converges to
 `j · (j+1)` — the eigenvalue of the classical `𝔰𝔲(2)` Casimir.
 
-This block lives on the **archimedean side of the substrate wall**: it
+This block lives on the **archimedean side of the aether wall**: it
 evaluates the generic `qNumberSym` / `QCasimirEigenvalue` of
 `def:q-casimir` at `K := ℝ` and takes the punctured-neighbourhood
 limit `𝓝[≠] 1` in the real-order topology (`Tendsto`). Per §7c the

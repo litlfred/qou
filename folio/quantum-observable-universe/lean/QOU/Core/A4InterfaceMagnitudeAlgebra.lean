@@ -75,7 +75,7 @@ theorem zD_sq (q : ℝ) : zD q ^ 2 = q ^ 6 / (q ^ 2 + 1) ^ 2 := by
 /-- On the physical window `1 ≤ q ≤ 7/5` the convention-D naive magnitude sits
 strictly **above** the writhe ceiling and **below** `1`: `1/5 < z_D² < 1`.  Both
 bounds are polynomial (`q⁴ + 2q² + 1 ≤ 4q⁶ < 5q⁶` for the lower; `q⁶ < q⁴+2q²+1`
-on the window for the upper).  The window comfortably contains the substrate
+on the window for the upper).  The window comfortably contains the aether
 `q₀ ≈ 1.110`. -/
 theorem zD_sq_mem (q : ℝ) (hlo : 1 ≤ q) (hhi : q ≤ 7 / 5) :
     1 / 5 < zD q ^ 2 ∧ zD q ^ 2 < 1 := by
@@ -104,7 +104,7 @@ while `z_D² < 1`.  This is the convention-D analog of `naive_z_unphysical` (whi
 cited the *excised* convention-C value `0.499`): under the CANONICAL Markov
 convention the overshoot is *larger* — `z_D(q₀) ≈ 0.613 > z_C(q₀) ≈ 0.499` — so
 the exclusion is strengthened, and it now holds across the entire `|q| > 1`
-physical window, not just at the substrate point.  Cited invariant: the exchange
+physical window, not just at the aether point.  Cited invariant: the exchange
 spectrum `{±√5, ±1}` fixing `det = (1 − 5m²)(1 − m²)` (`detG_eq_spectral_product`).
 The surviving mechanism must therefore fix `m` strictly BELOW the naive braiding
 overlap under **either** Markov convention. -/

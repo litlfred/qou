@@ -43,7 +43,7 @@ The categorical identification
 — eigenvalues are EXACTLY (q², q⁻²) for ANY q > 0, not just
 numerically at q_0.  Combined with q > 0 ⇒ q² > 0 and (q²)⁻¹ > 0,
 this gives PSD-feasibility of `σ_k²` in the standard block at every
-substrate value, not just q_0.
+aether value, not just q_0.
 
 This strengthens the existing `evenPower` decidable proxy (which
 only knows `σ²ⁿ` has the SHAPE of a Hopf-link-power) to a categorical

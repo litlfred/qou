@@ -23,7 +23,7 @@ namespace QOU
 
 /-- Abstract context for the `INN(G_q)` uniqueness claim. -/
 class EmergenceToQuantumFlatContext where
-  /-- The QOU substrate `A`. -/
+  /-- The QOU aether `A`. -/
   A : Type
   /-- The QOU gauge group `G_q ≅ SU_q(2)`. -/
   G_q : Type

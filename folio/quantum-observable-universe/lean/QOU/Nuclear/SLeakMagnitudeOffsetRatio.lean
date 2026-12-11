@@ -3,7 +3,7 @@
 
 Companion to `SLeakZeroCrossing.lean`. That file formalizes the **sign** of the
 bar-odd residual `S_leak(q₀) = c₃(q₀) + Vol(4₁)`: a sign flip across the two
-substrate anchors forces a zero-crossing at some `q*` strictly between them
+aether anchors forces a zero-crossing at some `q*` strictly between them
 (`sleak_zero_between_anchors`), and excludes every sign-definite carrier
 (`sign_definite_carrier_excluded`).
 

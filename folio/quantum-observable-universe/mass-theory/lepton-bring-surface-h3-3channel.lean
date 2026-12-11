@@ -19,7 +19,7 @@ Where (a_n, b_n) come from the Hecke recursion σ^n = a_n σ + b_n
 (reuses lepton-mass-tower-canonical's torus_knot_odd_reduction_exists).
 
 Base ring (AGENTS.md §7c). Generic `{R : Type*} [CommRing R]`; the two
-quantities that have to be inverted — the substrate modulus `q` and the
+quantities that have to be inverted — the aether modulus `q` and the
 q-factorial `[3]_q!` normalising the Plancherel weights — are carried as
 **units** (`q qfac_3 : Rˣ`), so every occurrence is a `Units` coercion
 `↑q⁻¹` / `↑qfac_3⁻¹` and no ring inverse, division or field appears. The

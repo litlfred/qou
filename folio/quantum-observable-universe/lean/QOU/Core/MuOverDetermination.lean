@@ -8,12 +8,12 @@ import QOU.Core.QStep
 /-!
 # QOU.Substrate.MuOverDetermination
 
-Lean formalisation of the substrate over-determination finding:
+Lean formalisation of the aether over-determination finding:
 the canonical q₀ (anchored from m_p via PR #1422) and the
 "μ-anchored q₀" (the value that would make m_μ_pred = m_μ_CODATA
 exactly) are GENERICALLY DIFFERENT. Therefore m_p and m_μ cannot
 simultaneously match CODATA at sub-ppb precision via this two-
-calibration substrate.
+calibration aether.
 
 This is the Lean-level structure behind PR #1581's Probe A:
 the 211 ppb m_μ residual IS the propagated q₀ shift, NOT a
@@ -35,7 +35,7 @@ the unique inverses `q_a := ratio⁻¹(m_μ_target_a / m_e)` and
 The L2 dashboard reports m_μ at 210 ppb miss. PR #1581 Probe A
 showed numerically that this 211 ppb EQUALS the propagated Δq₀
 shift via ∂ ln(m_μ)/∂q = -2/(ℏ_q·q²). This Lean theorem encodes
-the STRUCTURE behind that numerical fact: the substrate is
+the STRUCTURE behind that numerical fact: the aether is
 over-determined when one fixes q₀ from a single physical mass.
 
 ## Cross-references
@@ -145,7 +145,7 @@ theorem muRatio_injective_on_q_gt_one (vol_4_1 : ℝ) (hvol : 0 < vol_4_1)
     have := muRatio_strictMono_anti vol_4_1 hvol q₂ q₁ hq₂ hgt
     linarith
 
-/-- **Substrate over-determination corollary**.
+/-- **Aether over-determination corollary**.
 
     For two distinct target mass ratios `ratio_a ≠ ratio_b`
     (e.g. one from inverting the m_p anchor, one from the

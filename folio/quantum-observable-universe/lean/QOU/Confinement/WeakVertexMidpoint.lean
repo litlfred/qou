@@ -11,7 +11,7 @@ scalar:
   `(2/(q + q⁻¹)) · ½(s + s⁻¹)`. Pure algebra, no Hecke relation used.
 * `oneSidedL_eq_midpoint`: the L-only flip is `(2/(q² + 1)) · ½(s + s⁻¹)`.
 * `oneSidedR_eq_midpoint`: the R-only flip is `(2q²/(q² + 1)) · ½(s + s⁻¹)`.
-* `weakVertex_eq_midpoint_of_one_lt`: for `1 < |q|` (the regime of the substrate
+* `weakVertex_eq_midpoint_of_one_lt`: for `1 < |q|` (the regime of the aether
   `q₀ > 1`), `weakVertex q σ = (2/(q² + 1)) · ½(σ + σ⁻¹)`.
 
 What this does and does not say. It is an identity between elements: the hand-set

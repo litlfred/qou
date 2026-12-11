@@ -59,7 +59,7 @@ structure MainCommutativeDiagram (cqou : CQuantumObservableUniverse)
   euler_lagrange : JetBundle → FieldEqns
   /-- Left: jet evaluation `j : J¹E → Γ(E_lin)`. -/
   jet_eval : JetBundle → LinSections
-  /-- Right: substrate coupling `κ : FieldEqns → Solutions`. -/
+  /-- Right: aether coupling `κ : FieldEqns → Solutions`. -/
   substrate_coupling : FieldEqns → Solutions
   /-- Bottom: parallel transport `∇^A : Γ(E_lin) → Solutions`. -/
   parallel_transport : LinSections → Solutions

@@ -6,7 +6,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Meson EM sinh-channel correction: closed-form identity
 
-The substrate Planck-quantum truncation `(1 + ℏ_q − ℏ_q²/2)` that closes
+The aether Planck-quantum truncation `(1 + ℏ_q − ℏ_q²/2)` that closes
 the meson m_K²/m_π² ratio to sub-ppm has a clean rational-polynomial
 closed form `(3q² − 1)/(2q²) = (3 − q⁻²)/2`. This file proves the
 chain of ring identities.
@@ -17,7 +17,7 @@ chain of ring identities.
   generation torus knots on Bring's surface (T(2,3), T(2,5), T(2,7) —
   the three generations); `q²` is the substrate's squared coupling.
 - Denominator `2q²`: 2 is the EM-self-energy halving (Casimir);
-  `q²` puts the correction on the substrate-natural scale.
+  `q²` puts the correction on the aether-natural scale.
 
 Per #1417's `[n]_q = sinh(nλ)/sinh(λ)` theorem (sinh = Coulomb), this
 is the sinh-channel categorical correction on the qq̄ pair, modulo a
@@ -42,12 +42,12 @@ Two invertibility facts carry the whole content, each in its weakest form:
   former `[Field R] [CharZero R]`.
 
 No ordering, radical or `Real.*` construct appears, so nothing here crosses the
-substrate→archimedean wall; the physical meson EM correction factors are obtained
+aether→archimedean wall; the physical meson EM correction factors are obtained
 downstream by instantiating `R := ℝ`, `q := Units.mk0 q_0 _`. -/
 
 variable {R : Type*} [CommRing R] [Invertible (2 : R)]
 
-/-- The substrate Planck quantum `ℏ_q = (q − 1)·q⁻¹ = 1 − q⁻¹`.
+/-- The aether Planck quantum `ℏ_q = (q − 1)·q⁻¹ = 1 − q⁻¹`.
 
     `q` is carried as a unit of `R`, so `q⁻¹` is the unit inverse (§7c) and no
     field structure is required. -/

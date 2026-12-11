@@ -26,10 +26,10 @@ See `GroundRingAnnotations.lean`.
 namespace QOU.Torsion
 
 -- ═══════════════════════════════════════════════════════════════════
--- Substrate parameter and derived constants
+-- Aether parameter and derived constants
 -- ═══════════════════════════════════════════════════════════════════
 
-/-- The substrate parameter q, derived from the muon-electron mass ratio.
+/-- The aether parameter q, derived from the muon-electron mass ratio.
     CODATA 2022: m_μ/m_e = 206.7682830 → q ≈ 1.10997. -/
 -- Ref: CODATA 2022, [leitner2026] §1
 noncomputable def q_substrate : ℝ := 1.10997  -- :leanval[q_0]{precision=6}

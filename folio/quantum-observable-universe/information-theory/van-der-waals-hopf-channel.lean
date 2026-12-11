@@ -24,7 +24,7 @@ LaTeX label: `def:van-der-waals-hopf-channel`.
 **Ground ring (§7c): a commutative ring `R`, no field.** The two inverses the
 block needs are of different kinds and are carried differently:
 
-* `q⁻¹` is invertible *by fiat* — `q` is the substrate parameter, a unit of
+* `q⁻¹` is invertible *by fiat* — `q` is the aether parameter, a unit of
   the ground ring — so it is carried as `q : Rˣ` and `q⁻¹` is the `Units`
   inverse. No non-vanishing hypothesis is needed or wanted.
 * `[2]_q = q + q⁻¹` **genuinely vanishes** at `q² = −1`, so its invertibility
@@ -32,7 +32,7 @@ block needs are of different kinds and are carried differently:
   instance — the exact content of the old `hq2 : q + q⁻¹ ≠ 0`, but as an
   explicit inverse rather than a field division.
 
-Nothing here is archimedean; the substrate evaluation at `q₀ ∈ ℝ` is
+Nothing here is archimedean; the aether evaluation at `q₀ ∈ ℝ` is
 downstream.
 -/
 

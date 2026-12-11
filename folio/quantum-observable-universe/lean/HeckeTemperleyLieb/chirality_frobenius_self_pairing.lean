@@ -15,13 +15,13 @@ Hecke deformation, `[3]_q = q² + 1 + q⁻²` the balanced quantum
 integer).
 
 This file derives those identities **directly** over a generic commutative
-ring `{R : Type*} [CommRing R]`, with the substrate parameter carried as a
+ring `{R : Type*} [CommRing R]`, with the aether parameter carried as a
 **unit** `q : Rˣ` (§7c). Both `[3]_q = q² + 1 + q⁻²` and `h = q − q⁻¹` are
 Laurent expressions in `q`: the only structure they need is that `q` be
 invertible, which a `Units` element supplies by construction. So no field
 is required, no `field_simp`, and no `q ≠ 0` side condition — each identity
 is a `linear_combination` of the single defining unit relation `q · q⁻¹ = 1`.
-The substrate evaluation at `q₀ ∈ ℝ` happens elsewhere, past the wall.
+The aether evaluation at `q₀ ∈ ℝ` happens elsewhere, past the wall.
 
 A previous encoding axiomatised the conclusion `χ = 1 − h²` as a class field
 and projected it (`:= ctx.claim_chirality_factor`); that was a vacuous

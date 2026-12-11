@@ -1,5 +1,5 @@
 /-
-# `Q_β` real forces `Im q = 0` — on the substrate branch, and not off it
+# `Q_β` real forces `Im q = 0` — on the aether branch, and not off it
 
 Bean `qou-c66b` (`conj:im-q-physical-role`), companion to the probe
 `qbeta_imq_reality_locus_probe`. Sibling of
@@ -32,7 +32,7 @@ the probe computes the imaginary parts exactly and their zero sets factor as
     E2:  y · (2x − 1) = 0
 
 Each has the trivial branch `y = 0` and one non-real branch. This file proves
-that on the substrate branch — `Re q = q₀ ≈ 1.10998`, so certainly `1/2 < x` —
+that on the aether branch — `Re q = q₀ ≈ 1.10998`, so certainly `1/2 < x` —
 the non-real branch of **each** is empty, hence `y = 0`.
 
 ## Why the hypothesis `1/2 < x` is stated rather than dropped
@@ -40,7 +40,7 @@ the non-real branch of **each** is empty, hence `y = 0`.
 Because it is not decoration. `im_e2_locus_is_nonempty` exhibits `x = 1/2`,
 `y = 1` satisfying E2's equation with `y ≠ 0`, and `im_e1_locus_is_nonempty`
 exhibits `x = -1`, `y = 1` for E1. So the conjecture's `Im q ≠ 0` really is
-admissible somewhere in the complex `q`-plane; what the substrate branch
+admissible somewhere in the complex `q`-plane; what the aether branch
 excludes is that it is admissible *there*. Bean `qou-c66b` asserted the
 unqualified "requiring `Im Q_β = 0` forces `Im q = 0`" and that is too strong;
 these two witnesses are the correction, and they are what stops the main
@@ -66,7 +66,7 @@ namespace QOU.QBeta
 
 /-- **E2's non-real branch is empty for `1/2 < x`.** `Im[1/(q(q−1))]` has
 numerator `−y(2x−1)` (up to the positive denominator `|q|²·|q−1|²`), and
-`2x − 1 > 0` on the substrate branch. -/
+`2x − 1 > 0` on the aether branch. -/
 theorem e2_branch_pos {x : ℝ} (hx : 1 / 2 < x) : 0 < 2 * x - 1 := by linarith
 
 /-- **E1's non-real branch is empty for `1/2 < x`.** `Im[(q+1)/(2q³)]` has
@@ -82,7 +82,7 @@ theorem e1_branch_pos {x y : ℝ} (hx : 1 / 2 < x) :
   nlinarith [mul_nonneg (le_of_lt h1) hy, mul_pos (mul_pos hx0 hx0) hx0,
     mul_pos hx0 hx0]
 
-/-- **E2: `Im Q_β = 0 ↔ Im q = 0` on the substrate branch.** -/
+/-- **E2: `Im Q_β = 0 ↔ Im q = 0` on the aether branch.** -/
 theorem im_qbeta_zero_iff_e2 {x y : ℝ} (hx : 1 / 2 < x) :
     y * (2 * x - 1) = 0 ↔ y = 0 := by
   constructor
@@ -92,7 +92,7 @@ theorem im_qbeta_zero_iff_e2 {x y : ℝ} (hx : 1 / 2 < x) :
     · exact absurd h (ne_of_gt (e2_branch_pos hx))
   · rintro rfl; simp
 
-/-- **E1: `Im Q_β = 0 ↔ Im q = 0` on the substrate branch.** -/
+/-- **E1: `Im Q_β = 0 ↔ Im q = 0` on the aether branch.** -/
 theorem im_qbeta_zero_iff_e1 {x y : ℝ} (hx : 1 / 2 < x) :
     y * (2 * x ^ 3 + 3 * x ^ 2 + 2 * x * y ^ 2 - y ^ 2) = 0 ↔ y = 0 := by
   constructor
@@ -116,7 +116,7 @@ theorem im_q_zero_under_either_extension {x y : ℝ} (hx : 1 / 2 < x)
 
 /-- **The `1/2 < x` hypothesis is load-bearing for E2**: at `x = 1/2` the
 equation holds with `y = 1 ≠ 0`, so a real `Q_β` at complex `q` is admissible
-off the substrate branch. -/
+off the aether branch. -/
 theorem im_e2_locus_is_nonempty :
     ∃ x y : ℝ, y ≠ 0 ∧ y * (2 * x - 1) = 0 :=
   ⟨1 / 2, 1, one_ne_zero, by norm_num⟩
@@ -135,7 +135,7 @@ theorem im_e1_locus_is_nonempty :
   ⟨-1 / 2, 1 / 2, by norm_num, by norm_num⟩
 
 /-- **The two non-real branches are disjoint**, so the extensions disagree
-about where imaginarity is admissible *everywhere except* on the substrate.
+about where imaginarity is admissible *everywhere except* on the aether.
 At E2's locus `x = 1/2` the E1 factor is `2(1/8) + 3(1/4) + y²(0) = 1`, never
 zero — so no `q` off the real axis makes both readings real at once. -/
 theorem branches_disjoint (y : ℝ) :

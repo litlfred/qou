@@ -61,7 +61,7 @@ namespace QOU.FluidDynamics
     something: every field is refutable by a wrong object, and the
     negative controls below exhibit such objects.
 
-    **Parameters.**  `qSeq` is the extracted subsequence `qₙ` of substrate
+    **Parameters.**  `qSeq` is the extracted subsequence `qₙ` of aether
     parameters; `convergenceGap n` is `‖v_{qₙ} − v*‖²_{L²}`, the `L²` gap
     along it; `energyLimit` and `energyInitial` are `‖v*‖²` and `‖v₀‖²`;
     `singularDim` is the Hausdorff dimension of the singular set of `v*`.

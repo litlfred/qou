@@ -61,7 +61,7 @@ open QOU.Archimedean (bringZeroModeValue)
     (ℝ) side. Mirrors `q_int` of
     `prop:alpha-em-categorical-trace-ratio`; here specialised to `ℝ`
     because the fixed-point equation carries the archimedean
-    transcendental `π` and therefore lives past the substrate wall
+    transcendental `π` and therefore lives past the aether wall
     (§7c). -/
 noncomputable abbrev qIntReal (n : ℕ) (q : ℝ) : ℝ := QOU.QInteger.qIntBal q n
 
@@ -89,7 +89,7 @@ noncomputable def habiroNorm (q : ℝ) : ℝ :=
 noncomputable def hSkein (q : ℝ) : ℝ := q - q⁻¹
 
 /-- **Self-consistency (fixed-point) relation** for the fine-structure
-    constant at substrate parameter `q`:
+    constant at aether parameter `q`:
 
       `1/α = T + α·H·(1 − h²·α)`,
 
@@ -119,7 +119,7 @@ theorem fixedPoint_iff_cubic (q α : ℝ) (hα : α ≠ 0) :
 
 /-- **B₃(ℂ) O(α²) normalization class** (the sole open input; §3b-cond).
 
-    The class is indexed by the substrate parameter `q` and a candidate
+    The class is indexed by the aether parameter `q` and a candidate
     real coupling `α`. Its fields carry the *hypotheses* of the
     conditional result — never its conclusion:
 

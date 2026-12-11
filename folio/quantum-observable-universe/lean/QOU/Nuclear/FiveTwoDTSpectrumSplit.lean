@@ -67,7 +67,7 @@ among `{3,4}`*, not *scalar vs spectrum*.
 so their entries and the DT constants live natively in `Int`; the ι-odd
 datum lemmas are stated over `Int` and discharged by `decide`/`omega`
 (both core). No `ℝ`, no ordering, no `Real.*` (§7c satisfied — the
-substrate→archimedean wall is not crossed). The Mathlib-`Matrix`
+aether→archimedean wall is not crossed). The Mathlib-`Matrix`
 promotion of the *same* data lives in `FiveTwoStokesMatrixIdentities`;
 this file is deliberately core-only so it verifies with the toolchain
 alone (no Mathlib olean set required). It does **not** derive the number

@@ -41,7 +41,7 @@ monoidal: the KZ monodromy generators on `V^{⊗n}` are the images of the catego
 generators. The class `BraidedMonodromy` states exactly that for a Markov-trace tower `T` over a
 commutative ring `R`, with a ring map `φ : R → K` to the scalars of the category: there are ring
 maps `ρ_n : End(V^{⊗n}) → A`, semilinear along `φ`, with `ρ_n(σ_i) = T.g i`. It is a
-**hypothesis**; no instance is claimed for the framework's substrate connection (bean `qou-d0qq`).
+**hypothesis**; no instance is claimed for the framework's aether connection (bean `qou-d0qq`).
 
 `heckeMonodromy_of_braided` assembles the step-2 class `HeckeMonodromy` from
 

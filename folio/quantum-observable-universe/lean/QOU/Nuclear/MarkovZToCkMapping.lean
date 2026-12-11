@@ -47,7 +47,7 @@ opaque qBetaFMap : ℝ → (ℕ → ℝ) → (ℕ → ℝ)
   Axiomatises the structure of the map from the pre-archimedean $z$-recursion 
   coefficients ($a_n$) to the Q_β precision ladder categorical coefficients $c_k(q)$.
   
-  The mapping evaluates the formal sequence against the specific substrate anchor 
+  The mapping evaluates the formal sequence against the specific aether anchor 
   $q$, producing the rung parameters $c_k(q)$ defined in `QBetaPrecisionLadderCoefficients`.
 -/
 class ZToCkMappingClass (ladder : QOU.BraidKnot.QBetaPrecisionLadderCoefficients) : Prop where

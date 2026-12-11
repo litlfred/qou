@@ -37,10 +37,10 @@ structure CategoricalProton where
   chirality : ℤ := 1
 
 -- ═══════════════════════════════════════════════════════════════════
--- Derived mass from the CODATA substrate parameter q₀
+-- Derived mass from the CODATA aether parameter q₀
 -- ═══════════════════════════════════════════════════════════════════
 
-/-- The CODATA substrate parameter q₀ ≈ 1.1097, the unique root q > 1
+/-- The CODATA aether parameter q₀ ≈ 1.1097, the unique root q > 1
     of `(1 - q⁻¹)² = Vol(4₁)/(m_μ/m_e)`.
     See `QOU.Experimental.LocalAetherQ`. -/
 noncomputable def q₀ : ℝ := 1.10998
@@ -48,7 +48,7 @@ noncomputable def q₀ : ℝ := 1.10998
 /-- q₀ > 1. -/
 theorem q₀_gt_one : (1 : ℝ) < q₀ := by unfold q₀; norm_num
 
-/-- The proton mass as a function of the substrate parameter q.
+/-- The proton mass as a function of the aether parameter q.
     m_𝔭(q) = S_uu(q) + 2 · S_ud(q), where the pair Skein masses
     S_uu and S_ud are determined by the Borromean volume and
     crossing energy at q. -/

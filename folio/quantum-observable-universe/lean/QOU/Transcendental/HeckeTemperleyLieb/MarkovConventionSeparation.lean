@@ -39,7 +39,7 @@ Three consequences, in increasing order of how much work they save:
 
 1. **"Never substitute `s ^ 2 = q`" is now a theorem, not a caution.** The
    substitution cannot work, because it asks for a `u` that provably does not
-   exist above `q = 1`. The substrate sits at `q₀ ≈ 1.11 > 1`.
+   exist above `q = 1`. The aether sits at `q₀ ≈ 1.11 > 1`.
 
 2. **The Tier-2 migration baked convention C in structurally.** Replacing
    `Real.sqrt q` by a generic `markovZ (u : R) := u / (u ^ 2 + 1)` was carried
@@ -135,7 +135,7 @@ theorem markovZD_eq_sq_mul_kernel (q : ℝ) :
   rw [markovZD, markovKernel]
   field_simp
 
-/-- **Corollary for the migration.** At any substrate point above `q = 1` the
+/-- **Corollary for the migration.** At any aether point above `q = 1` the
 two conventions are unequal, so a file that defines its Markov parameter through
 the kernel is convention C and stays convention C however it is instantiated. -/
 theorem markovZC_ne_markovZD {q : ℝ} (hq : 1 < q) (hq0 : 0 ≤ q) :

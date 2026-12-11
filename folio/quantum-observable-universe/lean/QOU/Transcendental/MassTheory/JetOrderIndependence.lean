@@ -35,7 +35,7 @@ targets whose conditional structure is visible at every call site.
 
 The coloured-Jones invariant `J_K(q)` is the **holonomy** of the
 categorical (Yekutieli non-abelian Stokes / KZ) connection, parallel-
-transported along the substrate `q`-deformation path on the projective
+transported along the aether `q`-deformation path on the projective
 state fibre `𝒮 = P ×_G ℂP¹`. The hyperbolic volume is the leading
 asymptotics of that holonomy at the singular limit:
 `Vol(K) = lim_{n→∞} (2π/n)·log|J_K(e^{2πi/n})|`. The **surreal error

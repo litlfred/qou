@@ -7,10 +7,10 @@ Lean sibling of [`def:qns-unit-layers`](qns-unit-layers.md) (Option C of
 the rescaling decision, owner-selected 2026-08-14; audit
 `2026-08-14-qns-model-to-pde-uniformity-decomposition.md` §5).
 
-The **substrate layer** carries the q-ladder as-is: wavenumbers
+The **aether layer** carries the q-ladder as-is: wavenumbers
 `[n]_q`, viscosity `ν_q = (q−1)/(2q)` (vanishing as `q → 1⁺`).  The
 **physical (`c_q`) layer** rescales lengths and times by the canonical
-substrate scale `c_q = 1/(q−1)` — an existing derived quantity, not a
+aether scale `c_q = 1/(q−1)` — an existing derived quantity, not a
 new degree of freedom — via `X = c_q·x`, `T = c_q·t`, velocity
 unrescaled.  Under this map:
 
@@ -20,7 +20,7 @@ unrescaled.  Under this map:
 - `ν_phys = c_q·ν_q = 1/(2q)` — **exactly**, an algebraic identity
   (`nu_phys_eq`), within `(q−1)/2` of the fixed value `1/2`
   (`nu_phys_near_half`).  The physical layer is a *fixed-viscosity*
-  Navier–Stokes frame; the substrate layer is a vanishing-viscosity
+  Navier–Stokes frame; the aether layer is a vanishing-viscosity
   (Euler-type) frame.
 
 All statements are field algebra over a generic linearly ordered field
@@ -34,11 +34,11 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 namespace QnsUnitLayers
 
-/-- The canonical substrate scale `c_q = 1/(q−1)` (the corpus's
+/-- The canonical aether scale `c_q = 1/(q−1)` (the corpus's
     existing derived quantity; the layer conversion factor). -/
 def cQ (q : K) : K := 1 / (q - 1)
 
-/-- The substrate-layer q-ladder viscosity `ν_q = (q−1)/(2q)`. -/
+/-- The aether-layer q-ladder viscosity `ν_q = (q−1)/(2q)`. -/
 def nuSub (q : K) : K := (q - 1) / (2 * q)
 
 /-- The physical-layer viscosity: `ν_phys = c_q · ν_q`

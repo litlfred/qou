@@ -45,7 +45,7 @@ universe u v
 /-- **Categorical q-deformed exterior derivative**.
 
     On a quantum observable universe with contact projections
-    `π_V = θ_A ∧ ι_ξ`, `π_H = id − π_V` and substrate parameter `q`, the
+    `π_V = θ_A ∧ ι_ξ`, `π_H = id − π_V` and aether parameter `q`, the
     q-deformed exterior derivative is `d_q = q⁻¹ d + (1 − q⁻¹) π_V ∘ d`.
     Its output components are `π_H ∘ d_q = q⁻¹ π_H ∘ d` and
     `π_V ∘ d_q = π_V ∘ d`.

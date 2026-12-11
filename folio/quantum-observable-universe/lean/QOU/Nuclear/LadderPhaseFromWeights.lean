@@ -92,7 +92,7 @@ that the multiplier is **pinned**, and pinned by an n-independent functional.
 
 Base ring (§7c): this whole file is generic `[Field F]` — the σ₁ eigenvalue
 `-q⁻¹` forces inverses but nothing archimedean. The one statement that needs
-an ordering (that the quartic of §4 really is nonzero at the substrate pin)
+an ordering (that the quartic of §4 really is nonzero at the aether pin)
 is an `ℝ`-specialisation and therefore lives in a separate file,
 `QOU.QBeta.LadderPhaseSubstratePin`.
 
@@ -281,7 +281,7 @@ theorem no_weight_function_gives_phase {Y : Type*} (G : Y → F) (y ybar : Y)
 /-! ## §4. Convention D: the loop mean and the exclusion's hypothesis, algebraically
 
 Everything here stays over the generic `F`. The archimedean half — that the
-quartic below is actually nonzero at the substrate pin, which needs an
+quartic below is actually nonzero at the aether pin, which needs an
 ordering — lives in `QOU.QBeta.LadderPhaseSubstratePin`, per §7c's rule that
 an `ℝ`-specialisation goes in a separate file. -/
 

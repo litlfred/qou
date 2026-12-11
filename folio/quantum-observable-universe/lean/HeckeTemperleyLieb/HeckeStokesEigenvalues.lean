@@ -14,7 +14,7 @@ curvature**. It is the *monodromy quadratic*: the eigenvalue relation satisfied 
 monodromy of a **flat** connection. (A curved connection has path-dependent holonomy and gives no
 braid representation at all.) For the 𝔰𝔩₂ Knizhnik–Zamolodchikov connection it is *derived* from
 the Casimir eigenvalues `½` (triplet) and `−3/2` (singlet): on two points,
-`QOU.Mass.KohnoTwoPoint.kzExchange_quad`, sorry-free. For the framework's own substrate
+`QOU.Mass.KohnoTwoPoint.kzExchange_quad`, sorry-free. For the framework's own aether
 connection it remains the hypothesis of the §3b class `QOU.Mass.HeckeMonodromy` (2026-09-06;
 cheat-sheet §2a), since that connection is not constructed and is not shown to be KZ
 (bean `qou-d0qq`). The factorisation below is unconditional algebra. (The declaration names keep

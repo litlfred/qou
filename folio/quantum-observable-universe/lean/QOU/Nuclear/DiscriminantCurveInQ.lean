@@ -113,7 +113,7 @@ theorem shortDet_eq {q b : ℝ} (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
 
 /-- **The short model is hyperbolic at every real `q`.** `disc_S = h² ≥ 0`, with
 equality only at `q = ±1`, so `Δ_S` never has a complex-conjugate spectrum and
-can never carry a phase — for any `q`, not just the substrate `q₀`. Steps 21–25
+can never carry a phase — for any `q`, not just the aether `q₀`. Steps 21–25
 sampled this at one point and could not have said so. -/
 theorem shortModelDisc_eq_hSq (q : ℝ) :
     (0 : ℝ) ^ 2 - 4 * (-((q - 1 / q) ^ 2) / 4) = (q - 1 / q) ^ 2 := by ring

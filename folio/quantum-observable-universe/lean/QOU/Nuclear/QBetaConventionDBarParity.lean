@@ -41,7 +41,7 @@ structure of the Convention-D $\mathfrak{Q}_\beta$ cumulant ladder (`bean qou-cd
      larger than the $N = 2$ Kashiwara rung $u^2 = b^2 \hbar_q^4$ and three $\hbar_q$-orders larger
      than the $N = 3$ rung $u^3 = b^3 \hbar_q^6$, while binomial expansion mixes powers of
      $h^2 / 4$ into every cumulant rung $c_k^{(D)}$.
-   - Simultaneously, across any two substrate pins $(p, m)$, the two-anchor difference of an
+   - Simultaneously, across any two aether pins $(p, m)$, the two-anchor difference of an
      extracted cubic coefficient decomposes cleanly into the convention-free baseline swing scaled
      by the phase factor plus the phase-variation remainder (`anchor_swing_decomposition`).
 
@@ -90,7 +90,7 @@ def alphaDen {R : Type*} [CommRing R] (q : R) : R :=
   2 * q * (q ^ 2 + 1)
 
 /-- **Exact Bar-Parity Separation (`z_D` vs `z_C`) & Bar-Covariant Normalized State (`[CommRing R]`):**
-For any invertible substrate pair `q * qi = 1` (and half-power pair `s * si = 1` for historical $z_C$):
+For any invertible aether pair `q * qi = 1` (and half-power pair `s * si = 1` for historical $z_C$):
 1. $\bar{z}_D = q^{-4} z_D$: `zDNum qi * zDDen q = qi ^ 4 * (zDNum q * zDDen qi)`;
 2. Additive full-bar law $\bar{z}_D - z_D = -(q - q^{-1}) = -h$:
    `q * (zDNum qi * zDDen q - zDNum q * zDDen qi) = -(q ^ 2 - 1) * zDDen q * zDDen qi`;

@@ -9,7 +9,7 @@ import Mathlib.Tactic.Linarith
 /-!
 # QOU.Archimedean.golden_skew_dual_node — Skew-dual golden node at q = φ²
 
-The bar involution q ↔ q⁻¹ on the substrate parameter pairs the
+The bar involution q ↔ q⁻¹ on the aether parameter pairs the
 golden-ratio node q_gold = 1/φ² with the skew-dual node q* = φ² = (3 + √5)/2.
 The minimal polynomial of 1/φ over ℚ is s² + s − 1; the minimal polynomial
 of φ over ℚ is s² − s − 1; the substitution s ↔ 1/s exchanges them up to sign,
@@ -298,7 +298,7 @@ theorem golden_skew_dual_node :
     golden_quadratics_monic_irreducible.1, golden_quadratics_monic_irreducible.2,
     fun _ hs => bar_involution_exchanges_quadratics hs, golden_positive_roots_iff⟩
 
-/-- The substrate parameter q₀ ≈ 1.1097 lies strictly between 1 and φ². -/
+/-- The aether parameter q₀ ≈ 1.1097 lies strictly between 1 and φ². -/
 -- Ref: [leitner2026] §6/golden-skew-dual-node
 theorem q_in_classical_band {q0 : ℝ} (hlo : 1 < q0) (hhi : q0 < qGoldDual) :
     1 < q0 ∧ q0 < phi ^ 2 :=

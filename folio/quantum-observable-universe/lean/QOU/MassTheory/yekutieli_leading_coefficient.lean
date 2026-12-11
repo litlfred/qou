@@ -55,7 +55,7 @@ and the scalar `raw_normalised`.
 
 ## Base ring (§7c)
 
-Generic `{R : Type*} [CommRing R]` with the substrate carried as a **unit**
+Generic `{R : Type*} [CommRing R]` with the aether carried as a **unit**
 `q : Rˣ` — the formula needs `q⁻¹`, and unit-hood is exactly the algebraic
 content of the former `q ≠ 0` (no ordering, no `Real.*`).  No field and no
 division are required, so the manuscript's own ground ring
@@ -81,14 +81,14 @@ namespace QOU.MassTheory
 
 /-- **Geometric data of the level-`n` Yekutieli obstruction for `T_{2,p}`.**
 
-    The substrate `q` (with algebraic invertibility witness), the `T`-action
+    The aether `q` (with algebraic invertibility witness), the `T`-action
     `weight` `w` of the top Seifert cycle `γ₅` (the integer `5`, nonzero),
     and the `q`-wedge value `wedge` `ν = ω_V ∧_q ω_T` (nondegenerate,
     nonzero).  The nonzero witnesses are geometric-nondegeneracy inputs,
     carried as data so the non-vanishing theorem below is non-vacuous. -/
 -- Ref: [leitner2026] quantum-observable-universe/brings-surface/yekutieli-leading-coefficient.md
 structure YekutieliObstructionData (R : Type*) [CommRing R] where
-  /-- The substrate parameter `q`, carried as a **unit** of the ground
+  /-- The aether parameter `q`, carried as a **unit** of the ground
       ring: algebraic invertibility (the old `q ≠ 0`), not the
       archimedean `0 < q`. -/
   q : Rˣ

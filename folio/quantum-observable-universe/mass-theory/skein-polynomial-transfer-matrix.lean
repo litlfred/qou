@@ -9,7 +9,7 @@ import Mathlib.Data.Nat.Choose.Basic
 The nuclear Skein polynomial P_N(q) = Π_i V̂_i(q) is computed by
 C(A,2) transfer matrix multiplications.  Each V̂_i(q) is a polynomial
 in q^{1/2}, and q simultaneously serves as the Hecke deformation
-parameter, the Skein polynomial variable, and the physical substrate
+parameter, the Skein polynomial variable, and the physical aether
 parameter q = 1.1097.
 
 LaTeX label: `prop:skein-polynomial-transfer-matrix`
@@ -163,7 +163,7 @@ structure SubstrateTripleIdentity where
   hecke_coeff : ℝ := q - 1/q
   /-- Topological role: evaluated Skein polynomial. -/
   skein_eval : List ℝ → ℝ := skeinPolynomial q
-  /-- Physical role: the Descartes substrate parameter. -/
+  /-- Physical role: the Descartes aether parameter. -/
   descartes_q : ℝ := q
 
 /-- The canonical triple-identity bundle built from a single `q > 1`,
@@ -174,7 +174,7 @@ noncomputable def SubstrateTripleIdentity.ofQ (q : ℝ) (hq : 1 < q) : Substrate
   q_gt_one := hq
 
 /-- All three roles of the canonical bundle use the same numerical
-    value: the Descartes substrate parameter equals `q` and the Hecke
+    value: the Descartes aether parameter equals `q` and the Hecke
     deformation coefficient equals `q − 1/q`. -/
 -- Ref: [leitner2026] §6/skein-polynomial-transfer-matrix
 theorem triple_identity (q : ℝ) (hq : 1 < q) :

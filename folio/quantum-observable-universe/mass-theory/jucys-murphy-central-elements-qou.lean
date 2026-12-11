@@ -3,7 +3,7 @@ import HeckeTemperleyLieb.YoungDiagramCells
 import HeckeTemperleyLieb.GeneralNJucysMurphyAndBernsteinCenter
 
 /-!
-# Jucys–Murphy central elements at the QOU substrate
+# Jucys–Murphy central elements at the QOU aether
 
 The elementary symmetric polynomials e_ℓ(J_1,…,J_n) in the
 Jucys–Murphy elements lie in Z(H_n(q)).  By Schur's lemma,

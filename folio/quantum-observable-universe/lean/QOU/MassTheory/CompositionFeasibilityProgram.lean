@@ -4,7 +4,7 @@
 Owner (2026-09-16): "Pose the composition feasibility program." Every LP/SDP in the
 corpus is a *verification* or *ranking* program on a given composite
 (`docs/audits/2026-09-16-sdp-analysis-entangled-deviation-and-light-cone-recursion.md`
-§2, §5); the substrate-phase picture needs a *composition* program — marginals and an
+§2, §5); the aether-phase picture needs a *composition* program — marginals and an
 interface letter in, composite out. Posed here with no objective:
 
 * **data** — branching data `B` (two marginals inside a composite through the free

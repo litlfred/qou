@@ -114,7 +114,7 @@ theorem mass_ratio_from_ansatz {M : Type*}
     amf.totalMass = vol_figure_eight / amf.h_q ^ 2 := by
   rw [amf.mass_eq_vol_div_h_q_sq, h_vol]
 
-/-! ## §3 Substrate parameter derivation
+/-! ## §3 Aether parameter derivation
 
 The `Calculations` module already proves that from `Vol(4₁)` and the
 mass ratio `R`, we recover `q = 1/(1 − v)` with `v² = Vol(4₁)/R`.  Here we show the
@@ -134,7 +134,7 @@ theorem h_q_eq_quantum_planck {M : Type*}
 Restate the terminal resolution theorem, making explicit that it
 sits at the end of a chain starting from the `ArchimedeanMassFormula`. -/
 
-/-- **End-to-end theorem**, symbolic in the mass ratio: any substrate parameter `q > 1` and
+/-- **End-to-end theorem**, symbolic in the mass ratio: any aether parameter `q > 1` and
     nonzero ratio `R` satisfying the CAL-2 figure-eight mass ratio equation
     `R = Vol(4₁) / ℏ_q²` give `q = 1 / (1 - v)` with `0 < v < 1` and `v² = Vol(4₁) / R`
     (`Calculations.full_derivation_chain_of_mass_eq`). The evaluation at CODATA `m_μ / m_e`

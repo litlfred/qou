@@ -48,7 +48,7 @@
     (several tetrahedra glued); this is the SINGLE-tetrahedron simplex.  What
     is supplied is the tetrahedral case of the concavity half -- not the
     polytope statement, and not invariance.
-  * **No mass, binding, or substrate claim.**  Nothing here is wired.
+  * **No mass, binding, or aether claim.**  Nothing here is wired.
 
   Archimedean (ℝ): ordering, `log`, `sin`, `cos` -- §7c.
 

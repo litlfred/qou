@@ -53,11 +53,11 @@ named modeling hypothesis; the file is now sorry-free.
 namespace QOU.FluidDynamics
 
 /-- Data for the `q_turbulence_spectrum` claim.  All fields are *inputs*
-    (the substrate parameter, the Planck--Reynolds number, the physical
+    (the aether parameter, the Planck--Reynolds number, the physical
     constants with their positivity, and the opaque active-mode count);
     none is one of the four conclusions. -/
 class QTurbulenceSpectrumContext where
-  /-- The substrate parameter `q : ℝ`. -/
+  /-- The aether parameter `q : ℝ`. -/
   q : ℝ
   q_gt_one : 1 < q
   /-- Planck–Reynolds number `Re_q = 2 / (q − 1)`. -/

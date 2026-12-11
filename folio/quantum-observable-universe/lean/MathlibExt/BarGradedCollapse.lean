@@ -135,7 +135,7 @@ theorem collapses_of_parity_mismatch {page : CellIndex → Type v}
 /-- **The payoff, chained.** A parity-graded spectral sequence stabilises: from
     page `r₀` on, the next page is isomorphic to this one.
 
-    This is the statement the substrate axiom `S-GB-spectral-collapse` wants,
+    This is the statement the aether axiom `S-GB-spectral-collapse` wants,
     now reachable from a grading rather than posited. Supplying the grading for
     the Gröbner filtration is the remaining work. -/
 theorem page_stabilises_of_parity {page : CellIndex → Type v}

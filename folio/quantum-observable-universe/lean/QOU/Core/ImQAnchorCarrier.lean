@@ -5,7 +5,7 @@ import Mathlib.Tactic
 
 Algebraic half of `QOU.Transcendental.Nuclear.ImQAnchorCarrier` (per-theorem strangler, shard
 S1-nuclear). Same namespace, so every old name still resolves. The linear phase-channel
-response `S = k·ε` over any commutative ring: it vanishes on the real substrate, it is odd, a
+response `S = k·ε` over any commutative ring: it vanishes on the real aether, it is odd, a
 single global `ε` cannot realize two distinct targets, a per-anchor `ε` fits anything (for a
 unit slope), and over an ordered ring a positive slope forces opposite-sign `ε` for
 opposite-sign targets. Only the derivative `dS/dε = k` stays in the transcendental file.
@@ -15,14 +15,14 @@ namespace QOU.QBeta.ImQAnchorCarrier
 
 variable {K : Type*} [CommRing K]
 
-/-- **Linear phase-channel response** `S = k·ε` in the substrate imaginary part
+/-- **Linear phase-channel response** `S = k·ε` in the aether imaginary part
 `ε = Im(q₀)`, with slope `k = (∂S/∂φ|₀)·(d arg u/dε|₀) = √3 r²/(q_r log q_r)` (probe:
-`k = 0.651275` at the substrate). This is the leading form of the #4293 `nzImVolume`
+`k = 0.651275` at the aether). This is the leading form of the #4293 `nzImVolume`
 under the `arg(u) ↔ Im(q₀)` linearization; nonlinear corrections do not rescue the
 verdict (probe carries the exact, non-linearized comparison). -/
 def phaseResponse (k ε : K) : K := k * ε
 
-/-- **Real substrate ⇒ no signal** (`ε=0`), recovering #4293's real-ray
+/-- **Real aether ⇒ no signal** (`ε=0`), recovering #4293's real-ray
 `nzImVolume_real_ray` in the linearized model. -/
 theorem phaseResponse_real_zero (k : K) : phaseResponse k 0 = 0 := by
   simp [phaseResponse]
@@ -49,7 +49,7 @@ For nonzero slope `k` and ANY targets `Sp, Sm`, there exist per-anchor imaginary
 parts `εp, εm` with `phaseResponse k εp = Sp`, `phaseResponse k εm = Sm` (namely
 `εp = k⁻¹ Sp`, `εm = k⁻¹ Sm`, for a unit `k`). Two free parameters fit two data points — the guardrail's
 unfalsifiability made precise: a per-anchor `Im(q)` is a fit, never a measurement of
-one substrate `Im(q₀)`. -/
+one aether `Im(q₀)`. -/
 theorem peranchor_imq_fits_anything (k : K) (hk : IsUnit k) (Sp Sm : K) :
     ∃ εp εm : K, phaseResponse k εp = Sp ∧ phaseResponse k εm = Sm := by
   have e := Ring.mul_inverse_cancel k hk
@@ -61,7 +61,7 @@ theorem peranchor_imq_fits_anything (k : K) (hk : IsUnit k) (Sp Sm : K) :
 `k>0`, realizing the observed `S_p < 0 < S_m` forces `ε_p < 0 < ε_m`: the required
 `Im(q)` FLIPS SIGN between the anchors. The sign is set by *which lepton/baryon ratio
 pins `q₀`* — a pinning choice with no independent predictor — which is precisely why
-the per-anchor solve is a fit, not a substrate measurement. -/
+the per-anchor solve is a fit, not an aether measurement. -/
 theorem required_imq_opposite_sign [LinearOrder K] [IsStrictOrderedRing K] (k εp εm Sp Sm : K) (hk : 0 < k)
     (hp : phaseResponse k εp = Sp) (hm : phaseResponse k εm = Sm)
     (hSp : Sp < 0) (hSm : 0 < Sm) : εp < 0 ∧ 0 < εm := by

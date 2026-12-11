@@ -21,7 +21,7 @@ archimedean realisation, …*"), and the object it names forces that: `Φ_q` is 
 product / integral representation), not a rational or polynomial construct. It
 has no meaning over a generic `{R : Type*} [CommRing R]`, and neither does the
 `spectralCoord` chart coordinate it is evaluated at. This block therefore sits on
-the observation side of the substrate→archimedean wall by construction.
+the observation side of the aether→archimedean wall by construction.
 
 Consistent with `docs/audits/2026-06-25-lean-library-tree-7c-coverage-gap.md`,
 which already records the dilogarithm files as **legitimately archimedean** —
@@ -38,7 +38,7 @@ namespace QOU.Torsion
 
 /-- Abstract context for the quantum-dilogarithm transient-trace identity. -/
 class QuantumDilogarithmContext where
-  /-- The substrate parameter `q`. -/
+  /-- The aether parameter `q`. -/
   q : ℝ
   /-- The transient-trace function `tr_trans(ϱ, p)`. -/
   trTransient : ℝ → ℝ → ℝ      -- (ϱ-spectral, p-spectral) → ℝ

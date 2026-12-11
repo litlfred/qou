@@ -86,7 +86,7 @@ the Skein setting.
 **Correction (2026-08-15).** This paragraph previously read: *"An algebraic
 observation (the Jones polynomial / Markov trace) is, by contrast, an
 efficiently-evaluable object: evaluating it directly is exactly such a
-shortcut."* That is **false at the substrate point**, and contradicts a result
+shortcut."* That is **false at the aether point**, and contradicts a result
 the corpus itself cites: exact evaluation of the Jones polynomial at all but
 finitely many `q` is `#P`-hard (Jaeger–Vertigan–Welsh, `[jaeger1990]`, restated
 in `conj:qou-p-neq-np`), and `q₀` is strictly non-torsion. The Markov trace at

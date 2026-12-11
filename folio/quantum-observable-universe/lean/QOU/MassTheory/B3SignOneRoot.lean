@@ -182,7 +182,7 @@ theorem b3corpus_chain_pos_of_mixed {f01 f12 : K} (h01 : f01 < 1) (h12 : 1 < f12
 
 /-- **The production interface family is confined to `(0,1)`** — *not proved here*. That is
 `QBeta.SingleCrossingAlwaysBinds.interface_mem_Ioo` (`μ ≤ z < 1` whenever `q³ < q² + 1`, which
-the substrate anchor satisfies with 24 % to spare). What this file adds is the consequence:
+the aether anchor satisfies with 24 % to spare). What this file adds is the consequence:
 fed into `b3corpus_chain_neg`, it makes the production chain negative whatever the typing. The
 hypothesis below is therefore stated as what it is — an input from that file. -/
 theorem production_chain_b3_neg {f01 f12 : K}

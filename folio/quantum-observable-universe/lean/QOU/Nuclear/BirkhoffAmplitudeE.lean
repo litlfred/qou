@@ -42,7 +42,7 @@ locate the precise remaining wall (Part 3–4).
   the analytic construction / Jacobi triple product) is UNPROVED (bean `qou-wgnx`).
 
   **Value re-scope (2026-08-08).**  The closed form is on main and its NUMERIC value at the
-  substrate is now COMPUTED, so "χ(P)'s value is open" is stale: `χ(P)|q₀` (proton pin) is a
+  aether is now COMPUTED, so "χ(P)'s value is open" is stale: `χ(P)|q₀` (proton pin) is a
   **pure unit-modulus phase**, `|χ| = 1` exactly, a `z`-dependent elliptic function — NOT a
   single real number and NOT the lift magnitude `r* = μ₃/c₃ ≈ 1.585`.  A unit phase cannot
   equal a real magnitude `> 1`, so the direct identity `χ(P) = r*` is a **scope-(a) negative**

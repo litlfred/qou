@@ -26,7 +26,7 @@ namespace QOU.AlgebraicSubstrate
 universe u
 
 /-- **MaximalIdealDefect**: the maximal ideal 𝔪₁ at the unit coordinate
-    z = 1 in the spectral fiber of the Frobenius–Hopf substrate.
+    z = 1 in the spectral fiber of the Frobenius–Hopf aether.
 
     This ideal is the kernel of the evaluation homomorphism ev₁ : A → k,
     and is distinguished as the fixed point of the antipode S.

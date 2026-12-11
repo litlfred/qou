@@ -104,7 +104,7 @@ positive measure on `(0,∞)` with exactly the factorial `ds/s`-moments.
 These fields are the two OPEN hypotheses that Attack A reduces the
 conjecture "binding Borel variable = loop proper time" to:
 
-* `positive` + `integrable` — the substrate resummation weight is a genuine
+* `positive` + `integrable` — the aether resummation weight is a genuine
   positive measure (open: no corpus result establishes it; the C1 carrier
   coefficients `I(n)/n!` are NOT themselves a Stieltjes moment sequence —
   log-convexity fails at `m = 2` — so this is a statement about the

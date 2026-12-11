@@ -16,7 +16,7 @@ but by proving the *structural* reduction:
 > mathematical fact about WRT invariants, Habiro 2008 / Garoufalidis–Zagier),
 > **and** it agrees with the value-map polynomial at enough fibre points (which
 > `KeystoneLRAmplitudeReal`, PR #4365, supplies at the root of unity), **then** it
-> equals the value map identically — hence at the substrate `q₀`.
+> equals the value map identically — hence at the aether `q₀`.
 
 So `bwS0_eq_hecke` is reduced from "one opaque identity at all real q" to
 **"the gauge row is a bounded-degree Habiro object" + already-proved root agreement**.
@@ -73,7 +73,7 @@ and the value map as polynomials `bwPoly`, `valPoly` in the fold parameter.  If 
 have degree `< s.card` for a finset `s` of fibre points, and they agree on `s` (the
 root-of-unity agreement `KeystoneLRAmplitudeReal` proves), then they are equal — so
 the gauge row equals the value map at **every** point, in particular at the
-substrate `t₀ = q₀ + q₀⁻¹`.  The residual open content of `bwS0_eq_hecke` is exactly
+aether `t₀ = q₀ + q₀⁻¹`.  The residual open content of `bwS0_eq_hecke` is exactly
 the antecedent: *that the gauge row is such a bounded-degree polynomial* (Habiro
 rigidity), and the finite root agreement — the latter already supplied at the root
 by #4365. -/

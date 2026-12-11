@@ -461,7 +461,7 @@ noncomputable def bismuth210_prediction : HalfLifePrediction where
 -- ═══════════════════════════════════════════════════════════════════
 
 /-- All six beta emitters have QOU-predicted half-lives within 25%
-    of the NNDC observed values, using q (substrate parameter),
+    of the NNDC observed values, using q (aether parameter),
     μ₀ (dimensional unit choice), and the standard-physics value
     of G_F² m_e⁵ (which decomposes into q-dependent factors times
     μ₀, pending derivation of the weak-scale crossing count N_v). -/
@@ -521,7 +521,7 @@ theorem all_six_corrected_agree :
 -- Witness-backed numeric constants from computation
 -- ═══════════════════════════════════════════════════════════════════
 
-/-- Substrate parameter q = 1/(1 - √(Vol(4₁)/m_μ/m_e)) ≈ 1.110.
+/-- Aether parameter q = 1/(1 - √(Vol(4₁)/m_μ/m_e)) ≈ 1.110.
     Source: q_parameter.py witness (CODATA 2022 + SnapPy 3.3.2). -/
 -- Ref: [leitner2026] §6/hadron-half-life-verification
 noncomputable def q_substrate : ℝ := 1.10997

@@ -327,13 +327,13 @@ def threeDoubletVec {R : Type*} [CommRing R] (v : Fin 3 → R) : Fin 3 → R :=
 /-- **Narrowed Rule-13a Zero-Instance Physical Selection Carrier (`UntwistedYukawaProjectorBridge`):**
 Replaces the heuristic `"q -> 1 RG protection"` phrasing of `KoideTopologicalProtectionHypothesis`
 with the exact operator-algebraic selection condition proved in §1: at **arbitrary** finite
-substrate parameter `qParam : R` (including $q_0^{(p)} \approx 1.1100$), the charged-lepton
+aether parameter `qParam : R` (including $q_0^{(p)} \approx 1.1100$), the charged-lepton
 root-mass vector `leptonRootMass : Fin 3 → R` weights its $S_3$-singlet and $S_3$-doublet norm
 variances by the **untwisted open-braid Hilbert projector traces** `(projSym_8 qParam).trace`
 and `(projMixed_8 qParam).trace` on $V_1^{\otimes 3}$ (rather than the closed-link $K^{\otimes 3}$
 Markov trace). Zero global `instance`s are declared. -/
 class UntwistedYukawaProjectorBridge (R : Type*) [CommRing R] where
-  /-- Substrate deformation parameter $q \in R$ (no $q \to 1$ limit assumed). -/
+  /-- Aether deformation parameter $q \in R$ (no $q \to 1$ limit assumed). -/
   qParam : R
   /-- Charged-lepton root-mass triple $u = (u_e, u_\mu, u_\tau) \in R^3$. -/
   leptonRootMass : Fin 3 → R

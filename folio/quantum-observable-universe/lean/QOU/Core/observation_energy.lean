@@ -37,15 +37,15 @@ namespace QOU.QuantumObservableUniverse
     defining equations, positivity hypotheses, opaque model data, and the
     Hadamard chord-slope Lipschitz regularity of `S` at `q`. -/
 class ObservationEnergyContext where
-  /-- Substrate parameter `q : ℝ`. -/
+  /-- Aether parameter `q : ℝ`. -/
   q : ℝ
-  /-- The substrate parameter is positive, `q > 0`. -/
+  /-- The aether parameter is positive, `q > 0`. -/
   q_pos : 0 < q
-  /-- Substrate perturbation `δq`. -/
+  /-- Aether perturbation `δq`. -/
   δq : ℝ
   /-- The perturbation is positive. -/
   δq_pos : 0 < δq
-  /-- Quantum Planck constant as a function of the substrate parameter. -/
+  /-- Quantum Planck constant as a function of the aether parameter. -/
   hbar : ℝ → ℝ
   /-- Defining equation `ℏ_x = 1 - x⁻¹` ([`def:quantum-planck-constant`]). -/
   hbar_eq : ∀ x : ℝ, hbar x = 1 - x⁻¹

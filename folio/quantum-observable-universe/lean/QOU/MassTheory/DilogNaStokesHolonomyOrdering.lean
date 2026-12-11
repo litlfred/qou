@@ -60,7 +60,7 @@ is wired to production; the landed `NaStokesPartBOrdering` class is untouched.
 ## Base ring (§7c)
 
 `partBSeg` / `partBHolonomy` are archimedean (`ℝ`): the scalar `(1 − x qᵏ)⁻¹` is the
-τ-shadow, past the substrate→archimedean wall.  The dichotomy's abelian half uses the
+τ-shadow, past the aether→archimedean wall.  The dichotomy's abelian half uses the
 `CommMonoid ℝ` structure; its non-abelian half lives over a generic `Group`
 (`Equiv.Perm (Fin 3)`), the fibre side.  The purely-algebraic `holonomy` primitives it
 builds on (`YekutieliIntegration.lean`) are over a generic `Monoid` / `Group`.

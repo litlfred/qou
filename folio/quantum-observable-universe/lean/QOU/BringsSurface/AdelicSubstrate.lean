@@ -1,11 +1,11 @@
 import Mathlib.Data.Real.Basic
 
 /-!
-# QOU.AlgebraicSubstrate.AdelicBaseRing — adelic substrate interface
+# QOU.AlgebraicSubstrate.AdelicBaseRing — adelic aether interface
 
 Formalizes `def:adelic-base-ring`.
 
-The QOU framework's macroscopic substrate is the rational adele
+The QOU framework's macroscopic aether is the rational adele
 ring `𝔸_ℚ = ℝ × ∏'_p ℚ_p`: an archimedean place `ℝ` (the
 laboratory continuum) together with one non-archimedean local
 ring per rational prime `p`, restricted-product compatible.
@@ -26,7 +26,7 @@ archimedean projection with the classical-limit functor.
 
 namespace QOU.AlgebraicSubstrate
 
-/-- The **adelic substrate** of the QOU framework.
+/-- The **adelic aether** of the QOU framework.
 
     Abstract interface: a ring `Carrier` carrying an archimedean
     place (projection to `ℝ`) and one non-archimedean place per
@@ -36,7 +36,7 @@ namespace QOU.AlgebraicSubstrate
     Encodes the rational adele ring `𝔸_ℚ = ℝ × ∏'_p ℚ_p` as
     used by Tate's adelic Fourier analysis. -/
 structure AdelicBaseRing where
-  /-- The carrier ring of the substrate. -/
+  /-- The carrier ring of the aether. -/
   Carrier : Type*
   /-- Local non-archimedean rings, indexed by rational primes. -/
   Loc : Nat → Type*

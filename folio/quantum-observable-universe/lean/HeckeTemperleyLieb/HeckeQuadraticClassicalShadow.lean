@@ -8,7 +8,7 @@ import Mathlib.Tactic
 Step-2 option **B** of
 `docs/audits/2026-09-06-step-2-plan-hecke-monodromy.md` (cheat-sheet §2a: the monodromy quadratic
 `F(σ) = σ² − (q − q⁻¹)σ − 1`, historically called a curvature 2-form, is *stipulated* for the
-substrate connection, not computed; for the 𝔰𝔩₂ KZ connection on two points it is derived in
+aether connection, not computed; for the 𝔰𝔩₂ KZ connection on two points it is derived in
 `QOU.Mass.KohnoTwoPoint.kzExchange_quad`).
 
 **B — the order-zero shadow is derived.** The probe

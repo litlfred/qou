@@ -3,7 +3,7 @@ import QOU.Core.Basic
 /-!
 # QOU.Habiro.FlowSolution
 
-Axiomatisation of the substrate-level "three flow solutions"
+Axiomatisation of the aether-level "three flow solutions"
 synthesis from
 `rem:generating-functions-solve-reeb-flow`: the $q$-exponential
 solves the base Reeb flow, the categorical Fourier transform

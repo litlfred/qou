@@ -7,7 +7,7 @@ import Mathlib.Tactic
 # QOU.Archimedean.hadron_q_self_correction — Hadron self-deformation of q
 
 A multi-nucleon Hopf link with net signed crossing number ℓ_net(p,n)
-shifts the local substrate parameter from q₀ to q_eff = q₀ + δq,
+shifts the local aether parameter from q₀ to q_eff = q₀ + δq,
 where δq = ℓ_net(p,n)/A² · ℏ_q².
 
 The net signed crossing counts the imbalance between positive
@@ -26,7 +26,7 @@ LaTeX labels: `def:hadron-q-self-correction`, `prop:hadron-q-self-correction-sig
 **Ground ring**: `ℝ` (archimedean realisation). The self-deformation
 `δq` uses the field inverse `q₀⁻¹` and division by `A²`, and the
 positivity / smallness theorems use the strict order, so these
-statements live past the substrate→archimedean wall (§7c) and are
+statements live past the aether→archimedean wall (§7c) and are
 stated over `ℝ` at the evaluation `q ↦ q₀`. The net signed crossing
 count stays an integer (`ℤ`).
 -/
@@ -38,7 +38,7 @@ namespace QOU.Archimedean
 def netSignedCrossing (p n : ℕ) : ℤ :=
   (p * (p - 1) : ℤ) / 2 - (n * (n - 1) : ℤ) / 2
 
-/-- Self-deformation of the substrate parameter by a nucleus.
+/-- Self-deformation of the aether parameter by a nucleus.
     δq(p,n) = ℓ_net(p,n)/A² · ℏ_q² where ℏ_q = 1 - q₀⁻¹. -/
 -- Ref: [leitner2026] §6/hadron-q-self-correction
 noncomputable def deltaQ (q₀ : ℝ) (p n : ℕ) : ℝ :=
@@ -46,7 +46,7 @@ noncomputable def deltaQ (q₀ : ℝ) (p n : ℕ) : ℝ :=
   let hbar := 1 - q₀⁻¹
   (netSignedCrossing p n : ℝ) / A ^ 2 * hbar ^ 2
 
-/-- Effective substrate parameter: q_eff = q₀ + δq. -/
+/-- Effective aether parameter: q_eff = q₀ + δq. -/
 -- Ref: [leitner2026] §6/hadron-q-self-correction
 noncomputable def qEff (q₀ : ℝ) (p n : ℕ) : ℝ :=
   q₀ + deltaQ q₀ p n

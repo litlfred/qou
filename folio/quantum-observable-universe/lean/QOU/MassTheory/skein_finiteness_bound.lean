@@ -75,7 +75,7 @@ theorem boundedConfigs_finite (Amax : ℕ) : (boundedConfigs Amax).Finite := by
 
 /-- **Skein finiteness bound** (manuscript claims (i)–(iii)).
 
-The number of stable nuclear configurations at a given substrate
+The number of stable nuclear configurations at a given aether
 parameter `q` is **finite**.  The stability boundary is the zero locus
 of the Skein polynomial `P_{N(p,n)}(q) = ∏ᵢ V̂ᵢ(q)`, and a configuration
 is stable only if every per-generator traced volume is positive (whence

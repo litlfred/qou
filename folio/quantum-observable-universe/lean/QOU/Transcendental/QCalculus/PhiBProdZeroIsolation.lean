@@ -4,7 +4,7 @@ import QOU.Transcendental.QCalculus.PhiBProdZeroIsolation.PhiBProdOrderNeTop
 # `phiBProd`'s zeros are isolated (G5 specialization: discharges `hΦ₂_iso`)
 
 Discharges the `hΦ₂_iso` input of `FaddeevStripGrowthUniqueness.faddeevPhi_proportional_of_stripGrowth`
-for the concrete substrate `phiBProd`: `∀ z, ∀ᶠ w in 𝓝[≠] z, phiBProd b w ≠ 0`.
+for the concrete aether `phiBProd`: `∀ z, ∀ᶠ w in 𝓝[≠] z, phiBProd b w ≠ 0`.
 
 The chain, all on the branch `Im b² > 0`:
 1. **Non-vanishing witness at `z = 0`.** Each `numFactor b 0 k` / `denFactor b 0 k` is nonzero:

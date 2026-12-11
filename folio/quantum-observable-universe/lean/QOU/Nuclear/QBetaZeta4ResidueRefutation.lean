@@ -119,7 +119,7 @@ theorem R12_eq_cubic_trace {F : Type*} [Field F] (q : F) (hq : q ≠ 0) :
   ring
 
 /-! ## §4. `C(y)` is a degree-3 obstruction: no rational root, missed by every
-       quadratic substrate anchor
+       quadratic aether anchor
 
 `C(y) = y³ − 4y² + 3y − 2` is **monic with constant term −2**, so by the
 rational root theorem any rational root is an integer dividing `2`, i.e.
@@ -127,10 +127,10 @@ rational root theorem any rational root is an integer dividing `2`, i.e.
 rational root** and (being a monic integer cubic) is **irreducible over ℚ** —
 its root generates a genuine **degree-3 field** (S₃ splitting, disc `−152`).
 
-Consequence for the c_3 odd channel: every substrate **quadratic** anchor sits
+Consequence for the c_3 odd channel: every aether **quadratic** anchor sits
 at a rational trace value `y = q²+q⁻²` — golden `φ ↦ y = 3`, silver `1+√2 ↦
 y = 6`, classical `q = 1 ↦ y = 2` — and `C` is nonzero at each. A degree-≤2
-substrate number can never be a root of an irreducible cubic, so **no
+aether number can never be a root of an irreducible cubic, so **no
 quadratic-anchor / real-q closure can resolve the odd carrier**; this is the
 structural reason those closures (KC-refuted class) keep failing. (Numerical
 aside, NOT a structural claim: `C(3) = −2` coincides with the `c_3 → −2` q=1
@@ -150,11 +150,11 @@ theorem cubicC_two : cubicC (2 : R) = -4 := by unfold cubicC; norm_num
 theorem cubicC_neg_two : cubicC (-2 : R) = -32 := by unfold cubicC; norm_num
 
 /-- **Golden-anchor trace value `y = φ²+φ⁻² = 3`:** `C(3) = −2 ≠ 0` — the golden
-    substrate anchor is not a root of the odd-channel cubic. -/
+    aether anchor is not a root of the odd-channel cubic. -/
 theorem cubicC_golden : cubicC (3 : R) = -2 := by unfold cubicC; norm_num
 
 /-- **Silver-anchor trace value `y = (1+√2)²+(1+√2)⁻² = 6`:** `C(6) = 88 ≠ 0` —
-    the silver substrate anchor is not a root of the odd-channel cubic. -/
+    the silver aether anchor is not a root of the odd-channel cubic. -/
 theorem cubicC_silver : cubicC (6 : R) = 88 := by unfold cubicC; norm_num
 
 /-- **No rational root (`ℚ`).** The four RRT candidates `{±1, ±2}` are the only
@@ -228,7 +228,7 @@ cubic reproduces it exactly — a carrier-side confirmation that the c_3→−2 
 lives in the Hopf (double-crossing) sector (KC20/§5).
 
 **Scope (STRICT).** This is a **shadow-level** (q=1) identity only. It does NOT
-extend to the substrate: `C_Hopf` at the substrate trace value is anchor-rigid
+extend to the aether: `C_Hopf` at the aether trace value is anchor-rigid
 while the physical `c_3` swings 2.375% across anchors, so the cubic does not
 determine `c_3` off `q=1` — the swing lives in the crossing weight `w(q)`
 (registry KC19). See

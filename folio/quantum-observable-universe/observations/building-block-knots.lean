@@ -158,10 +158,10 @@ theorem unknot_amphichiral (q : ℝ) :
     jones_unknot q = jones_unknot (q⁻¹) := rfl
 
 -- ═══════════════════════════════════════════════════════════════════
--- Derived masses from the CODATA substrate parameter q₀
+-- Derived masses from the CODATA aether parameter q₀
 -- ═══════════════════════════════════════════════════════════════════
 
-/-- The CODATA substrate parameter q₀ ≈ 1.1097, the unique root q > 1
+/-- The CODATA aether parameter q₀ ≈ 1.1097, the unique root q > 1
     of `(1 - q⁻¹)² = Vol(4₁)/(m_μ/m_e)`.
     See `QOU.Experimental.LocalAetherQ`. -/
 noncomputable def q₀ : ℝ := 1.10998
@@ -169,7 +169,7 @@ noncomputable def q₀ : ℝ := 1.10998
 /-- q₀ > 1. -/
 theorem q₀_gt_one : (1 : ℝ) < q₀ := by unfold q₀; norm_num
 
-/-- The crossing energy at substrate parameter q:
+/-- The crossing energy at aether parameter q:
     E_×(q) = (1/2)(q - q⁻¹). -/
 noncomputable def crossing_energy (q : ℝ) : ℝ :=
   (1 / 2) * (q - q⁻¹)
@@ -196,7 +196,7 @@ noncomputable def muon_mass (q : ℝ) (μ₀ : ℝ) : ℝ :=
 noncomputable def muon_electron_ratio (q : ℝ) : ℝ :=
   vol_figure_eight / (hbarQ q) ^ 2
 
-/-- At the CODATA substrate parameter q₀, the muon-electron mass
+/-- At the CODATA aether parameter q₀, the muon-electron mass
     ratio matches the experimental value 206.768 to within 0.00448.
 
     **Corrected 2026-08-30 (bean `qou-2u39`).**  This docstring claimed

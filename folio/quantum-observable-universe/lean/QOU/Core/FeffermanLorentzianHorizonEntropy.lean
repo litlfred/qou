@@ -49,13 +49,13 @@ for **Closing Open Gap 4 (Option 4A)**, building on `QOU.GravitySpacetime.ReebLe
        `Ric_{ab}(R_W) k^a k^b = (1 / 2) (k₁ - (R_W / 2) k₀)² ≥ 0`
      across the entire 4D null cone `2 k₀ k₁ + k₂² + k₃² = 0` for all `R_W`.
 
-3. **Modular–Raychaudhuri `(2π)/(8π) = 1/4` Law & Dual Substrate Normalizations `1` vs `q` (`§3–§4`):**
+3. **Modular–Raychaudhuri `(2π)/(8π) = 1/4` Law & Dual Aether Normalizations `1` vs `q` (`§3–§4`):**
    - Proves in both proper-acceleration (`a = c κ`) and surface-gravity (`κ`) conventions that
      Unruh/Bisognano–Wichmann Rindler modular temperature `T_U = ℏ a / (2π c) = ℏ κ / (2π)`
      (Bisognano & Wichmann 1975/1976, `10.1063/1.522605`, `10.1063/1.522898`) combined with
      Einstein–Raychaudhuri horizon heat flux `δQ = (c² a / (8π G)) δA = (c³ κ / (8π G)) δA`
      (Jacobson 1995, `10.1103/PhysRevLett.75.1260`) yields `(δQ / T_U) / δA = 1 / (4 (ℏ G / c³))`.
-   - Contrasts QOU's two substrate gravitational normalizations over any generic `[Field K]`:
+   - Contrasts QOU's two aether gravitational normalizations over any generic `[Field K]`:
      * **Arm N1 (`def:gravitational-constant`, `G_q (ℏ_q / c_q)² = 1`):** exact `1 / 4`,
      * **Arm N2 (direct native-`q` relativistic `ℏ_q G_q / c_q³ = q`):** `1 / (4 q)`, with exact
        ratio `ℏ_q c_q = q⁻¹` and exact relative shift `-ℏ_q = -(1 - q⁻¹)` (`-9.908%` at `q₀`).
@@ -420,7 +420,7 @@ theorem fefferman_null_cone_ricci_nonneg {K : Type*}
 
 end SparlingGrahamLeeCurvature
 
-/-! ## 3. Modular–Raychaudhuri `(2π)/(8π) = 1/4` Law & Dual Substrate Normalizations (`1` vs `q`) -/
+/-! ## 3. Modular–Raychaudhuri `(2π)/(8π) = 1/4` Law & Dual Aether Normalizations (`1` vs `q`) -/
 
 section ModularRaychaudhuriAndDualNormalizations
 
@@ -492,18 +492,18 @@ theorem modular_raychaudhuri_quarter_law (h2 : (2 : K) ≠ 0)
     ring
 
 /-- **Arm N1 (`def:gravitational-constant` Planck Area `G_q (ℏ_q / c_q)² = 1`):**
-Substrate horizon entropy density per unit Reeb-circuit area cell (`ℓ_P(q)² = 1`) under the
+Aether horizon entropy density per unit Reeb-circuit area cell (`ℓ_P(q)² = 1`) under the
 native QOU Planck normalization `ℓ_{grav,N1}² = G_q · (ℏ_q / c_q)²`. -/
 def entropyDensityNativePlanck (q : K) : K :=
   1 / (4 * (gravCouplingG q * (hbarQ q / causalSpeed q) ^ 2))
 
 /-- **Arm N2 (Direct Relativistic `ℓ_{grav,N2}² = ℏ_q G_q / c_q³ = q`):**
-Substrate horizon entropy density per unit Reeb-circuit area cell (`ℓ_P(q)² = 1`) obtained by
+Aether horizon entropy density per unit Reeb-circuit area cell (`ℓ_P(q)² = 1`) obtained by
 substituting `(ℏ_q, c_q, G_q)` directly into `c_q³ / (4 ℏ_q G_q)`. -/
 def entropyDensityRelativisticQ (q : K) : K :=
   (causalSpeed q) ^ 3 / (4 * hbarQ q * gravCouplingG q)
 
-/-- **Dual Substrate Normalization Split Theorem (`1 / 4` vs `1 / (4 q)`):**
+/-- **Dual Aether Normalization Split Theorem (`1 / 4` vs `1 / (4 q)`):**
 Over any field `K` (`(2 : K) ≠ 0`, `q ≠ 0`, `q ≠ 1`, `2q - 1 ≠ 0`):
 1. **Arm N1:** `entropyDensityNativePlanck q = 1 / 4` (exact Bekenstein–Hawking `1/4`),
 2. **Arm N2:** `entropyDensityRelativisticQ q = 1 / (4 * q)` (shifted by `q⁻¹`),

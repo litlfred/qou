@@ -161,8 +161,8 @@ theorem isSemisimpleRing_rank_one (hq : (1 : K) + q ≠ 0) :
   isSemisimpleRing_of_twGram_det_ne_zero K q 1
     (by rw [twGram_det_rank_one]; exact pow_ne_zero 2 hq)
 
-/-- **The substrate discharges rank-one semisimplicity (sorry-free).**  For
-    any real `q > 0` — in particular the substrate `q₀ ≈ 1.10998`. -/
+/-- **The aether discharges rank-one semisimplicity (sorry-free).**  For
+    any real `q > 0` — in particular the aether `q₀ ≈ 1.10998`. -/
 theorem isSemisimpleRing_rank_one_of_pos {q : ℝ} (hq : 0 < q) :
     IsSemisimpleRing (QOU.Hecke.IwahoriHecke ℝ q 1) :=
   isSemisimpleRing_rank_one q (by positivity)

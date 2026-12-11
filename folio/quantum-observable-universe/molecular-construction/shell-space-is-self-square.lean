@@ -90,7 +90,7 @@ theorem qCG_self_square (q qi : R) (hq : q * qi = 1) (n : ℕ) :
     content-bearing class per AGENTS.md §3b.
 
     `shellDim n` is the unnormalised `q`-dimension of the *physical* orbital
-    state space at principal level `n` — whatever the substrate hands us.  The
+    state space at principal level `n` — whatever the aether hands us.  The
     conjectural content is `isSelfSquare`: that this space is the self-fusion
     `V_n ⊗ V_n` of the single angular object of unnormalised `q`-dimension
     `q^n - qi^n`, so its `q`-dimension is that quantity **squared**.

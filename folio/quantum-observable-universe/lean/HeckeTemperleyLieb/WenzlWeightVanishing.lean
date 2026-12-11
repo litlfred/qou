@@ -273,14 +273,14 @@ theorem conventionD_weight_ne_zero_of_two_rows {Q Z : R} (hQ0 : Q ≠ 0)
 
 An `iff` guarded by an unsatisfiable hypothesis proves nothing. The two
 results below rule that out: the first exhibits a broad class of `Q` meeting
-the root-of-unity hypothesis — including the substrate value `Q = q₀² ≈ 1.232`
+the root-of-unity hypothesis — including the aether value `Q = q₀² ≈ 1.232`
 — and the second evaluates the criterion on the smallest diagram that
 discriminates, checking that it returns *different* answers on the two sides.
 -/
 
 /-- **The genericity hypothesis holds at every positive `Q ≠ 1`**, hence in
-particular at the substrate `Q = q₀²` (`q₀ ≈ 1.10998`, so `Q ≈ 1.232`). This
-is the archimedean instantiation: it lives after the substrate→archimedean
+particular at the aether `Q = q₀²` (`q₀ ≈ 1.10998`, so `Q ≈ 1.232`). This
+is the archimedean instantiation: it lives after the aether→archimedean
 wall and is not used by any statement above it. -/
 theorem not_root_of_unity_of_pos_ne_one {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] {Q : K} (hpos : 0 < Q) (hne : Q ≠ 1) :

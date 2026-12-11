@@ -7,7 +7,7 @@ import QOU.Transcendental.Core.CategoricalHamiltonianLegendreReal
 
 `worldlineEnergy` (`QOU.Core.CategoricalHamiltonianLegendre`) is defined over `ℝ` with a square
 root, so its comparison with the generic `categoricalEnergy` sits after the
-substrate → archimedean wall (AGENTS.md §7c), in this separate file.
+aether → archimedean wall (AGENTS.md §7c), in this separate file.
 -/
 
 namespace QOU.Core.ReebHamiltonianChartBridge

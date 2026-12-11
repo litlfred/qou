@@ -30,7 +30,7 @@ Dividing by the Jackson denominator `(q−1)z`:
 — the **q-graded z-integer** `gradedZInt`. Read it beside the classical
 `d/dz [n+1]_z = ∑_{k<n} (k+1)·z^k`: the Jackson operator puts `[k+1]_q` exactly where
 the classical derivative puts `k+1`, and `gradedZInt_one` confirms the two agree at
-`q = 1`. This is the mechanism by which the substrate parameter `q` enters data that is
+`q = 1`. This is the mechanism by which the aether parameter `q` enters data that is
 itself **q-free** — the gap named by the 2026-06-25 z2bn audit, which excluded the
 classical prolongation precisely because `Σ`'s spectral data carries no `q` while the
 anchors do.

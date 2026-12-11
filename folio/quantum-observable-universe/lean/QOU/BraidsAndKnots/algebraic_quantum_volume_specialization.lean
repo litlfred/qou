@@ -50,7 +50,7 @@ theorem markovZ_mul_qtwo {R : Type*} [Field R] {q : R} (hq : q ≠ 0)
   rw [QOU.MathlibExt.MarkovBondRule.markovZ_eq_div]
   field_simp
 
-/-- **Conjecture (Jones route).** The substrate evaluation `Vol β` of the
+/-- **Conjecture (Jones route).** The aether evaluation `Vol β` of the
 algebraic quantum volume is a fixed nonzero multiple of the Jones value `J β`,
 uniformly in the braid `β`. -/
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/algebraic-quantum-volume

@@ -2,7 +2,7 @@ import HeckeTemperleyLieb.SubstrateRegime
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-!
-# Substrate regime: the golden ratio as `(1 + √5)/2` (Transcendental companion)
+# Aether regime: the golden ratio as `(1 + √5)/2` (Transcendental companion)
 
 Split from `HeckeTemperleyLieb.SubstrateRegime` (bean `qou-dk7p`). That module states the
 regime `1 < q < φ` for a symbol `φ`; this file supplies `φ = (1 + Real.sqrt 5)/2` and checks

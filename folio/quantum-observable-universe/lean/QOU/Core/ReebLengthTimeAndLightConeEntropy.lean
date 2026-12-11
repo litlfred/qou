@@ -202,7 +202,7 @@ theorem gravCouplingG_closed_form {q : K} (hq0 : q ≠ 0) (hq1 : q ≠ 1) (h2q :
   unfold hbarQ
   field_simp [hq0, hsub]
 
-/-- **Dual Substrate Gravitational Normalisations (`G_Planck = 1` vs `ℏ_q G_q / c_q³ = q`):**
+/-- **Dual Aether Gravitational Normalisations (`G_Planck = 1` vs `ℏ_q G_q / c_q³ = q`):**
 Over any field `K` (`q ≠ 0`, `q ≠ 1`, `2q - 1 ≠ 0`):
 1. `G_q · (ℏ_q / c_q)² = 1` (the `def:gravitational-constant` Planck identity, proved here
    without `ℝ` or ordering), and
@@ -299,7 +299,7 @@ theorem dirac_split_step_cost_identity {q : K} (steps : ℕ) :
   ring
 
 /-- Rescaling a `LipSeminorm K A` by `L_cal⁻¹` (`L_cal > 0`), modeling conversion from
-dimensionless Layer-II substrate distance to laboratory length units `L_cal`. -/
+dimensionless Layer-II aether distance to laboratory length units `L_cal`. -/
 def rescaleLipInv (L : LipSeminorm K A) (L_cal : K) (hL : 0 < L_cal) : LipSeminorm K A where
   toFun a := L_cal⁻¹ * L.toFun a
   nonneg a := mul_nonneg (inv_nonneg.mpr (le_of_lt hL)) (L.nonneg a)
@@ -313,7 +313,7 @@ def rescaleLipInv (L : LipSeminorm K A) (L_cal : K) (hL : 0 < L_cal) : LipSemino
 
 /-- **Rieffel Distance Equivariance under `L_cal`:**
 `L_cal * d` is a dual Rieffel–Kantorovich distance bound for `rescaleLipInv L L_cal hL`
-iff `d` is a dual distance bound for the dimensionless substrate seminorm `L`. -/
+iff `d` is a dual distance bound for the dimensionless aether seminorm `L`. -/
 theorem rescaleLipInv_dualBound_iff (L : LipSeminorm K A) {L_cal : K} (hL : 0 < L_cal)
     (φ ψ : UnitalState K A) (d : K) :
     IsDualBound (rescaleLipInv L L_cal hL) φ ψ (L_cal * d) ↔ IsDualBound L φ ψ d := by

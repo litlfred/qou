@@ -108,7 +108,7 @@ satisfy:
 * (iv) `Δ_β` is the scalar matrix `½(q − q⁻¹)·𝕀`, written `2 • Δ_β = (q − q⁻¹) • 1`.
 
 All three are **derived** from the explicit entries — the lone input is
-the substrate parameter `q : ℝ`. -/
+the aether parameter `q : ℝ`. -/
 -- Ref: [leitner2026] quantum-observable-universe/archimedean-universe/beta-decay-transfer-matrix.ts
 theorem beta_decay_transfer_matrix (q : ℝ) :
     ((T_pp q).trace = q - q⁻¹ ∧ (T_nn q).trace = -(q - q⁻¹) ∧

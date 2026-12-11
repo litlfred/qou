@@ -18,7 +18,7 @@ LaTeX label: `def:coulomb-charge`
 **Ground ring**: this Lean sibling is the archimedean specialisation
 over `ℝ` (AGENTS.md §7c): the Coulomb correction uses `q⁻¹` and the
 half-sum `(n₊ − n₋)/2`, both of which require division.  The
-substrate parameter `q : ℝ` is `q ↦ q₀` under `ι : ℤ[q, q⁻¹] → ℝ`.
+aether parameter `q : ℝ` is `q ↦ q₀` under `ι : ℤ[q, q⁻¹] → ℝ`.
 The underlying combinatorial content (the crossing counts) is generic
 to any commutative ring with the same `q`-data.
 -/

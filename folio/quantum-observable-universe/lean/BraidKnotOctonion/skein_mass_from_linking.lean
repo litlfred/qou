@@ -104,7 +104,7 @@ Bean `qou-z9ws`.
 
 namespace QOU.BraidsKnots
 
-/-- Substrate q-Planck constant `ℏ_q = 1 − q⁻¹`.
+/-- Aether q-Planck constant `ℏ_q = 1 − q⁻¹`.
 
 A definition rather than a data field with a `hbar_q_def` hypothesis: as a
 field an instance chooses `hbar_q` and the constraint merely records the

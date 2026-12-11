@@ -52,7 +52,7 @@ The maximal torus `T ≅ U(1) ⊂ SU(2)` has `rank = dim T = 1`. Structurally th
 rank is the rank of the Lie algebra `𝔰𝔲₂ = Lie(SU(2))`, and rank is a
 **complexification invariant**:
 `rank_ℝ 𝔰𝔲₂ = rank_ℂ (𝔰𝔲₂ ⊗_ℝ ℂ) = rank_ℂ 𝔰𝔩₂(ℂ)`, because
-`𝔰𝔲₂ ⊗_ℝ ℂ ≅ 𝔰𝔩₂(ℂ)` as complex Lie algebras. The QOU categorical substrate
+`𝔰𝔲₂ ⊗_ℝ ℂ ≅ 𝔰𝔩₂(ℂ)` as complex Lie algebras. The QOU categorical aether
 works over the **complexified** algebra `𝔰𝔩₂(ℂ) = sl (Fin 2) ℂ` directly, so we
 take the SU(2) maximal-torus rank to be `LieAlgebra.rank ℂ (sl (Fin 2) ℂ)`.
 

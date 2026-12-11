@@ -16,7 +16,7 @@ Two independent results sharpen *what kind of object* that datum is, and
 together they say the datum is a **scale-invariant monodromy**, not a
 resummation constant:
 
-* **It is non-perturbative.** The deformed Ohtsuki tower at the substrate
+* **It is non-perturbative.** The deformed Ohtsuki tower at the aether
   meridian obeys `arg κ̃_n = −n·arctan(t/π)` exactly (phase law, main
   commit `c821747763`): the perturbative tower carries **no intrinsic odd
   phase**, so any genuine odd monodromy phase — the bar-odd `S` seat — is

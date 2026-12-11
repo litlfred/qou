@@ -29,7 +29,7 @@ The structural-integer identifications
 attach to this observable. They are categorical (group dimensions and
 orders) and carry no archimedean information.
 
-The archimedean substrate evaluation
+The archimedean aether evaluation
   `m_p = 2 · m_μ · F_Bor(q_0) − 12 · m_e`
 lives in `appendix-qvalues/proton-mass-substrate-identity.lean`, which
 imports this module.
@@ -86,7 +86,7 @@ noncomputable def F_Bor {R : Type*} [Field R] [LinearOrder R]
 
 /-- **Bar-pair partition count (categorical).**
 
-    The integer 2 in the F_Bor-based substrate identity counts the
+    The integer 2 in the F_Bor-based aether identity counts the
     bar-pair partitions in the proton's H_3(q) Wedderburn
     decomposition: (3) and (1,1,1) form a transpose pair under bar
     involution.
@@ -103,7 +103,7 @@ noncomputable def F_Bor {R : Type*} [Field R] [LinearOrder R]
     the mass formula" is the open structural step. -/
 def bar_pair_factor_two_categorical : ℕ := 2
 
-/-- **The categorical integer 12 of the F_Bor substrate identity.**
+/-- **The categorical integer 12 of the F_Bor aether identity.**
 
     `12 = mult · bind = 2 · 6 = dim V_{(2,1)} · |S_3|` — a categorical count
     (trace-dominant irrep dimension times the symmetric-group order).

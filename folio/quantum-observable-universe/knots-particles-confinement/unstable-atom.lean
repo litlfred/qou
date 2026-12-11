@@ -14,11 +14,11 @@ namespace QOU.BraidKnot
 
 universe u
 
-/-- **Unstable atom predicate** at substrate parameter `q : R`. -/
+/-- **Unstable atom predicate** at aether parameter `q : R`. -/
 structure UnstableAtom (R : Type u) [CommRing R] where
   /-- The atom-knot. -/
   knot : AtomKnot
-  /-- Substrate parameter. -/
+  /-- Aether parameter. -/
   q : R
   /-- The unstable atom is not feasible (ILP-infeasible). -/
   not_feasible : Bool := true

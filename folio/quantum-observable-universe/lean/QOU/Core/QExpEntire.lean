@@ -16,7 +16,7 @@ single grouplike element evaluated on the real vs. imaginary axis
 **falsifiable** content is that this function is defined on all of `ℂ`,
 i.e. the q-exponential series converges everywhere (is entire).
 
-This file proves exactly that, in the substrate regime `q > 1`
+This file proves exactly that, in the aether regime `q > 1`
 (`q₀ ≈ 1.11`): the series `∑ xⁿ / [n]_q!` is summable for every
 `x : ℂ`.  If it had a finite radius of convergence the Wick rotation
 would not be globally valid, so summability-everywhere — not the

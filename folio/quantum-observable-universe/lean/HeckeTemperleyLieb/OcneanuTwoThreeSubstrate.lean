@@ -61,7 +61,7 @@ theorem qIntBal_pos (hq : 1 < q) {m : ℕ} (hm : m ≠ 0) :
     0 < QOU.QInteger.qIntBal q m := by
   rw [← qb_eq_canonical]; exact qb_pos hq hm
 
-/-- **The exclusion, proved.** At any real `q > 1` — the substrate sits at
+/-- **The exclusion, proved.** At any real `q > 1` — the aether sits at
 `q₀ ≈ 1.10998` — the `N = 2` and `N = 3` Ocneanu weight ratios are different.
 
 So moving to `N = 3` does not merely add the singlet channel; it re-weights the

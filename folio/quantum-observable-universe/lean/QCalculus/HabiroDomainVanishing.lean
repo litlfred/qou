@@ -8,7 +8,7 @@ import Mathlib.Algebra.Ring.Defs
 # Why the Habiro ring's domain is the roots of unity — the vanishing mechanism
 
 The keystone's open object is the **archimedean continuation** of a colored
-`Σ(2,3,5)` WRT series to the substrate anchor `q₀ ≈ 1.10998` (real, `> 1`). The
+`Σ(2,3,5)` WRT series to the aether anchor `q₀ ≈ 1.10998` (real, `> 1`). The
 2026-08-10 literature pass established, at read tier, that a unified-WRT /
 Habiro-ring element does not reach that point. Beliakova–Le (arXiv:1106.6298 §1)
 define the Habiro ring as the `(q;q)_k`-adic completion
@@ -23,7 +23,7 @@ IS formalized here is the *mechanism underneath it*, which is short and entirely
 algebraic: an element of the completion is an infinite sum `Σ_k f_k(q)·(q;q)_k`,
 and at a root of unity that sum **terminates**, because the q-Pochhammer factor
 is eventually zero. Termination is what makes evaluation well-defined there, and
-its failure elsewhere is what makes the substrate anchor off-domain.
+its failure elsewhere is what makes the aether anchor off-domain.
 
 ## What this file proves (sorry-free, generic `CommRing`)
 
@@ -34,7 +34,7 @@ its failure elsewhere is what makes the substrate anchor off-domain.
 * `qPochSelf_eventually_zero` — the same statement as "eventually zero in `k`",
   the form the completion argument actually consumes.
 * `qPochSelf_ne_zero_of_no_root_of_unity` — the converse direction that matters
-  for the substrate: if **no** `1 ≤ j ≤ k` has `q^j = 1`, then over a domain
+  for the aether: if **no** `1 ≤ j ≤ k` has `q^j = 1`, then over a domain
   `(q;q)_k ≠ 0`, so the sum does *not* terminate. A real `q₀ > 1` satisfies the
   hypothesis for every `k` (no positive power of a real `> 1` is `1`), so no
   truncation ever occurs there.
@@ -45,7 +45,7 @@ Deliberately generic `{R : Type*} [CommRing R]` — this is pure algebra about a
 finite product, with no ordering, no `Real.sqrt`, and no archimedean content. The
 non-vanishing direction needs `NoZeroDivisors` (an `IsDomain`-style hypothesis),
 which is the weakest thing that makes "a product is nonzero iff every factor is"
-true; it is *not* an archimedean assumption. The statement that the substrate
+true; it is *not* an archimedean assumption. The statement that the aether
 anchor `q₀ > 1` has no root-of-unity power is archimedean, and is therefore left
 to the caller as the explicit hypothesis `hj` rather than baked in here.
 
@@ -97,11 +97,11 @@ theorem qPochSelf_eventually_zero {q : R} {n : ℕ} (hn : 1 ≤ n) (hq : q ^ n =
     ∀ k, n ≤ k → qPochSelf q k = 0 :=
   fun _ hk => qPochSelf_eq_zero_of_pow_eq_one hn hq hk
 
-/-- **The converse, and the substrate side.** If no exponent `1 ≤ j ≤ k` makes
+/-- **The converse, and the aether side.** If no exponent `1 ≤ j ≤ k` makes
 `q^j = 1`, then `(q;q)_k ≠ 0` over a ring without zero divisors — so the sum
 never truncates and the finite-evaluation argument above is unavailable.
 
-The substrate anchor is exactly this case: a real `q₀ > 1` has `q₀^j > 1` for
+The aether anchor is exactly this case: a real `q₀ > 1` has `q₀^j > 1` for
 every `j ≥ 1`, so the hypothesis holds at every `k`. That archimedean fact is the
 caller's to supply — it is not assumed here, keeping this file free of ordering. -/
 theorem qPochSelf_ne_zero_of_no_root_of_unity [Nontrivial R] [NoZeroDivisors R]

@@ -2,7 +2,7 @@
   The Temperley–Lieb loop weight at real `q` (audit §14, item 4).
 
   The TL loop weight is `δ = q + q⁻¹`. In an ordered commutative ring with unit `q : Rˣ`,
-  `q · (δ − 2) = (q − 1)²`, so `δ > 2` for every `q > 0` with `q ≠ 1`, including the substrate
+  `q · (δ − 2) = (q − 1)²`, so `δ > 2` for every `q > 0` with `q ≠ 1`, including the aether
   `q₀ ≈ 1.11`. The lattice-to-Virasoro limit of the Temperley–Lieb / XXZ chain (Koo–Saleur;
   Grans-Samuelsson–Jacobsen–Saleur, arXiv 2010.12819) is taken with `q` on the unit circle,
   `|δ| ≤ 2`. At real `q₀` the chain is in the gapped `δ > 2` regime, so that construction does not

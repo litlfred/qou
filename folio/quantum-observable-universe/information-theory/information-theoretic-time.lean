@@ -17,7 +17,7 @@ namespace QOU
     Specialised to `ℝ` per §7c (the monotonicity theorem below uses
     archimedean ordering). -/
 structure InformationTheoreticTime where
-  /-- Substrate parameter q ≠ 0, 1 -/
+  /-- Aether parameter q ≠ 0, 1 -/
   q : ℝ
   hq_ne_zero : q ≠ 0
   hq_ne_one : q ≠ 1

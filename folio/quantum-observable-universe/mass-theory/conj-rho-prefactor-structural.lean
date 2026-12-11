@@ -51,7 +51,7 @@ namespace QOU.BraidKnot
 
 /-- **RhoPrefactorStructural** — the conjectural class.
 
-    Indexed by `(Z, N, q)` (proton count, neutron count, substrate
+    Indexed by `(Z, N, q)` (proton count, neutron count, aether
     parameter) — using `(Z, N)` rather than `A = Z + N` alone
     DISAMBIGUATES isobars (same A, different (Z,N)): tritium (Z=1, N=2)
     and helium-3 (Z=2, N=1) both have A=3 and would otherwise overlap
@@ -106,7 +106,7 @@ Numerical evidence is recorded in `binding-k-solver.witness.json` and
 each instance below records:
 
   * the atomic mass number `A`
-  * the substrate `q` (always `q_0` here, but kept symbolic in the
+  * the aether `q` (always `q_0` here, but kept symbolic in the
     class signature)
   * the observed `rho` and the conjectural `d_lambda_star` derived
     from the binding-K Wedderburn analysis at H_{3·A}.

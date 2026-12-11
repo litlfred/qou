@@ -10,7 +10,7 @@ Supporting lemmas for the **first Casimir q-correction** discussion of
 
 The leading `1/d⁴` Casimir term is q-free (disjoint unknots, the n-stable
 bare count). The **first** q-correction is carried by the first hyperbolic
-braided mode — the figure-eight knot `4_1` — whose substrate weight is its
+braided mode — the figure-eight knot `4_1` — whose aether weight is its
 Jones polynomial
 
   `J_{4_1}(q) = q⁻² − q⁻¹ + 1 − q + q²`   (Lickorish; normalised `J_{4_1}(1) = 1`).
@@ -113,7 +113,7 @@ theorem jones41_bar_symmetric (q : ℝ) : jones41 q⁻¹ = jones41 q := by
   simp only [inv_inv]
   ring
 
-/-- The weight is bounded below by `1` on `q > 0`: the substrate
+/-- The weight is bounded below by `1` on `q > 0`: the aether
 correction carried by `4₁` is an enhancement, never a suppression. -/
 theorem jones41_one_le (q : ℝ) (hq : 0 < q) : 1 ≤ jones41 q := by
   rw [jones41_taylor q hq]
@@ -122,7 +122,7 @@ theorem jones41_one_le (q : ℝ) (hq : 0 < q) : 1 ≤ jones41 q := by
   linarith
 
 /-- **Conjectural input** (`conj:casimir-first-q-correction`, §3b-cond
-pattern). The conjecture: the first substrate-dependent correction to
+pattern). The conjecture: the first aether-dependent correction to
 the plate-bounded vacuum mode-sum enters with the Markov-trace weight
 of the minimal hyperbolic braided mode — the figure-eight knot `4₁`.
 This class axiomatises that identification; the theorems below are
@@ -130,7 +130,7 @@ fully verified consequences, conditional on an instance. No instance
 is provided: constructing one (the interacting-mode mode-sum) is the
 open content of the conjecture. -/
 class FirstInteractingCasimirCorrection where
-  /-- relative weight of the first substrate correction, per mode -/
+  /-- relative weight of the first aether correction, per mode -/
   weight : ℝ → ℝ
   /-- the carrier identification: the weight is the Jones polynomial
   (Markov trace) of the figure-eight knot -/
@@ -150,7 +150,7 @@ theorem weight_taylor (q : ℝ) (hq : 0 < q) :
   exact jones41_taylor q hq
 
 /-- Conditional classical limit: the correction degenerates to weight
-`1` at `q = 1` (no substrate deformation). -/
+`1` at `q = 1` (no aether deformation). -/
 theorem weight_classical : weight 1 = 1 := by
   rw [weight_eq_jones41]
   exact jones41_one

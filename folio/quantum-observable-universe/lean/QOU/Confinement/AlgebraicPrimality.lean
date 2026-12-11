@@ -6,7 +6,7 @@ import Mathlib.Tactic
 # QOU.Interactions.AlgebraicPrimality — magic via tensor-product irreducibility
 
 A pure-math definition of "magic" without empirical input. For each
-strand count `n` and substrate `q`, the confinement SDP gives a
+strand count `n` and aether `q`, the confinement SDP gives a
 canonical state `ψ_n(q)`. We say `n` is **magic at q** iff `ψ_n(q)`
 is **algebraically prime**: not in the closed span of any non-trivial
 tensor product `ψ_{n_1}(q) ⊗ ... ⊗ ψ_{n_k}(q)` with `k ≥ 2` and
@@ -37,12 +37,12 @@ namespace QOU.Interactions.AlgebraicPrimality
 /-! ## §1  Confinement SDP state — abstract surrogate -/
 
 /-- Surrogate type for the state space of an `n`-strand hadron at
-    substrate `q`. Concrete model: a record carrying the strand
-    count and substrate parameter as observable fields. -/
+    aether `q`. Concrete model: a record carrying the strand
+    count and aether parameter as observable fields. -/
 structure SDPState (_n : ℕ) (_q : ℝ) where
   /-- Strand count `n` (recorded for downstream decomposition checks). -/
   strands : ℕ
-  /-- Substrate parameter `q` at which the SDP is evaluated. -/
+  /-- Aether parameter `q` at which the SDP is evaluated. -/
   qVal : ℝ
 
 /-- The canonical confinement-SDP optimum state `ψ_n(q)`.
@@ -88,7 +88,7 @@ def NonTrivialDecomposition (n : ℕ) (decomp : List ℕ) : Prop :=
 /-! ## §3  The algebraic-primality definition -/
 
 /-- **Definition (algebraic primality).** A natural number `n ≥ 1`
-    is **algebraically prime** at substrate `q` if and only if
+    is **algebraically prime** at aether `q` if and only if
     `canonicalState n q` is *not* in the closed span of any
     non-trivial tensor-product decomposition.
 
@@ -203,11 +203,11 @@ def empiricalMagicLadder : Set ℕ :=
   {1, 2, 8, 20, 28, 50, 82, 126}
 
 /-- **Conjecture (`conj:algebraic-primality-equals-empirical-at-q0`).**
-    At substrate `q = q_0` (the framework's distinguished substrate
+    At aether `q = q_0` (the framework's distinguished aether
     value), the set of algebraically-prime integers equals the
     empirical magic ladder.
 
-    Concrete instances supply the substrate value `q_0_value` and
+    Concrete instances supply the aether value `q_0_value` and
     the iff. -/
 -- Ref: [leitner2026] conj:algebraic-primality-equals-empirical-at-q0
 class MagicEqualsEmpirical where
@@ -238,7 +238,7 @@ theorem empirical_of_prime
 
 /-! ## §9  Partial proof — assembling the conjecture from per-n facts -/
 
-/-- **Theorem (assembly).** Suppose we have, at substrate `q`:
+/-- **Theorem (assembly).** Suppose we have, at aether `q`:
     - For every `n ∈ empiricalMagicLadder`, an `IsKnownMagic n q`
       instance.
     - For every `n ∉ empiricalMagicLadder`, an `IsKnownNotMagic n q`
@@ -301,7 +301,7 @@ lemma decomp_two_eq_oneOne (d : List ℕ)
   rw [this.1, this.2]
 
 /-- **Typeclass (n = 2 binding axiom).** The single non-trivial axiom
-    needed to discharge `IsKnownMagic 2 q`: at substrate `q`, the
+    needed to discharge `IsKnownMagic 2 q`: at aether `q`, the
     canonical state `ψ_2(q)` is **not** in the closed tensor span of
     `ψ_1 ⊗ ψ_1` (the unique non-trivial decomposition of 2).
 
@@ -310,7 +310,7 @@ lemma decomp_two_eq_oneOne (d : List ℕ)
 
     In framework language: the SDP at n = 2 produces a *non-trivial
     bound state*, distinct from two free single-strands. Empirically
-    expected at any reasonable substrate `q > 1`. -/
+    expected at any reasonable aether `q > 1`. -/
 class NonTrivialBindingAtTwo (q : ℝ) : Prop where
   /-- ψ_2(q) is not in the tensor span via decomposition [1, 1]. -/
   not_in_oneOne_span :
@@ -361,7 +361,7 @@ Until 2026-08-24 this section read:
 /-- **Trivial-model instance.**  On the concrete `InTensorSpan ≡ False`
     model, `not_in_oneOne_span` reduces to `¬ False`, which is `True`.
     Provides a Lean-verified discharge of the n = 2 axiom on every
-    substrate `q`. -/
+    aether `q`. -/
 instance trivialBindingAtTwo (q : ℝ) : NonTrivialBindingAtTwo q where
   not_in_oneOne_span := not_false
 ```

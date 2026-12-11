@@ -38,7 +38,7 @@ import QOU.Transcendental.MassTheory.IdealTetrahedronShapeBridge.HessianNegDefin
 
   * **No `Im z_q > 0` is proved here.**  `ofShape` takes it as a hypothesis.
     Whether the Descartes shape parameter lands in the upper half plane at the
-    substrate `q₀` is a separate question this file does not touch, and it is
+    aether `q₀` is a separate question this file does not touch, and it is
     the actual precondition for anything above to apply at `z_q`.
   * **Nothing about Bring's surface is proved here.**  The chain above is how
     the corpus's blocks connect in prose; only the fourth arrow is Lean.

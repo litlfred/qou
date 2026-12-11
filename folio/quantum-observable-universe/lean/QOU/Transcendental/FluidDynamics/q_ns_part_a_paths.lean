@@ -6,7 +6,7 @@ import QOU.FluidDynamics.physical_layer_leray
 
 Bean `qou-innq` (Part A of `conj:regularity-breakdown`). Owner pick
 (Carl, 2026-11-27): run vectors V2, V3 and V4 of the attack-vector survey
-in parallel, with Part A's data fixed in the **substrate** layer
+in parallel, with Part A's data fixed in the **aether** layer
 (`def:qns-unit-layers`). Only QOU-formalised inputs are used, and no
 empirical value enters any proof.
 
@@ -23,7 +23,7 @@ open question 0c ("how does energy convert?") *within that convention*. If
 energy were instead integrated over the rescaled physical volume, it would
 pick up a volume factor; the corpus does not use that convention.
 
-Consequence. Take a datum held fixed in the substrate layer: `E₀` and
+Consequence. Take a datum held fixed in the aether layer: `E₀` and
 `Ω_sub(0)` do not depend on `q`. Then `Ω_phys(0) = (q−1)²·Ω_sub(0) → 0`,
 and the smallness hypotheses of `energy_small_global` (`hcast`, `hhor`,
 `Nbad + 1 ≤ H`) involve `E₀` and the model constants `δ, c` only. So
@@ -56,7 +56,7 @@ section is a combinatorial fact about the braid side only.
   `U(t) = e^{−νμt}·u` (this is `beltrami_eigen_ns` for Beltrami
   eigenfields, Lamb vector zero) then every quadratic functional, the
   enstrophy included, is maximised at `t = 0`. Beltrami eigen-data held
-  fixed in the substrate layer therefore cannot be Part A data.
+  fixed in the aether layer therefore cannot be Part A data.
 * `helicity_enstrophy_floor`: Cauchy–Schwarz on modal sums gives
   `H² ≤ E·Ω`. So nonzero helicity gives a **floor** `Ω ≥ H²/E`, not a
   ceiling. This is a scope-(a) negative for the idea that helicity
@@ -69,9 +69,9 @@ open QOU.FluidDynamics.PhysicalLayerLeray
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-! ## V2 — substrate-layer envelope from the physical-layer bound -/
+/-! ## V2 — aether-layer envelope from the physical-layer bound -/
 
-/-- **V2.** Let `Ωs` be the substrate-layer enstrophy along the discrete
+/-- **V2.** Let `Ωs` be the aether-layer enstrophy along the discrete
     dynamics, and suppose the physical-layer image `Ω_phys = (q−1)²·Ωs`
     satisfies the hypotheses of `energy_small_global` with a `q`-free
     level `L` (the energy is the same in both layers in the modal
@@ -105,7 +105,7 @@ theorem substrate_envelope (E Ωs : ℕ → K) (δ q c d L : K) (Nbad H : ℕ)
   have := key n
   simpa [mul_comm] using this
 
-/-- **V2, the data class is `q`-stable.** For a substrate-fixed datum
+/-- **V2, the data class is `q`-stable.** For an aether-fixed datum
     (`Ωs₀` independent of `q`) the initial hypothesis `h0` of
     `substrate_envelope` holds for every `q` with `(q−1)²·Ωs₀ ≤ L`; in
     particular it holds on `1 < q ≤ 1 + √(L/Ωs₀)`. Stated without square
@@ -187,7 +187,7 @@ theorem hecke_threshold_tendsto :
     the exact rescaling `U(t) = e^{−νμt}·u` with `νμ ≥ 0` (the Beltrami
     eigen-solution `beltrami_eigen_ns`), then `Q(U(t)) ≤ Q(u)` for every
     `t ≥ 0`. So the supremum over time is attained at `t = 0`, and
-    Beltrami eigen-data held fixed in the substrate layer are not Part A
+    Beltrami eigen-data held fixed in the aether layer are not Part A
     data. -/
 theorem quadratic_decay_le_initial {V : Type*} [SMul ℝ V] (Q : V → ℝ)
     (hQ : ∀ (s : ℝ) (u : V), Q (s • u) = s ^ 2 * Q u)

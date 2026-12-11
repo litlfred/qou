@@ -422,13 +422,13 @@ theorem topological_obstruction_nonzero (κ : ℕ) (hκ : κ ≥ 4) :
 
 /-! **§7c split (2026-08-09).**  `ObservabilityData`,
     `ObservabilityData.homRankAt` and `observability_q_independent` are
-    entirely **pre-archimedean** — the substrate section is a bare
+    entirely **pre-archimedean** — the aether section is a bare
     `{R : Type*}` with no typeclass, and the Hom-rank is an `ℕ` that
     carries no section argument, so `q`-independence is *derived* by
     `rfl`.  They used to sit here, inside a module whose body is
     genuinely archimedean (`Real.exp` enstrophy bounds, `Real.pi` vortex
     separation, Sobolev exponents), which made this file a mixed
-    substrate/archimedean placement.  Per §7c the generic half now lives
+    aether/archimedean placement.  Per §7c the generic half now lives
     in [`QOU.FluidDynamics.observability_q_independent`], imported above;
     the analytic half stays here and consumes it.  `ObservabilityData` is
     re-exported so the pre-existing `QOU.GaugeFieldFluidDynamics.*` name

@@ -21,7 +21,7 @@ variable {m : ℕ} {α β : ℂ}
 /-- **The bridge for a Laurent-family `HeckeMonodromy` instance.** At every generic `β`, one
 invertible `W` conjugates the Jimbo-normalised `n`-body monodromy, on every generator, to the
 specialisation at `q = e^{iπβ}` of the single family `Ř_{j,j+1}(q, q⁻¹)` over `ℤ[q, q⁻¹]`.
-The family carries the Hecke relations; the substrate enters only through this statement. -/
+The family carries the Hecke relations; the aether enters only through this statement. -/
 theorem nbody_monodromy_specialises (hβ : β ≠ 0)
     (hκ : GenericParameter.NotRootOfUnity (qC (β / 2))) (U : Fin m → ℝ → Mat m)
     (hU : ∀ j, IsTransport (nbodyForm (pairResid permRep α β)) (genPath j) (genPath' j) (U j)) :

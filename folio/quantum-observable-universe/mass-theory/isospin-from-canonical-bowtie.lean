@@ -93,7 +93,7 @@ That gap is the conjecture's remaining unformalised part and is stated rather th
 derivation (AGENTS.md §"Axiomatization is NOT a Proof").
 
 **Archimedean.** Stated over `ℝ`. The block's own text places it on the archimedean side of the
-substrate wall, and the CODATA comparison is a real-number comparison, so §7c's generic-`R`
+aether wall, and the CODATA comparison is a real-number comparison, so §7c's generic-`R`
 default does not apply here.
 
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/isospin-from-canonical-bowtie.ts
@@ -103,9 +103,9 @@ namespace QOU.BraidsAndKnots
 
 /-- **CONJECTURE (D9).** Canonical `SU(2)_I` isospin from the operator-valued `⋈_K`
 interface: the isospin-`ℤ/2`-antisymmetric residue of the regularised crystal functional
-resolves to the substrate flavour split.
+resolves to the aether flavour split.
 
-`q` is the substrate modulus and `ratio` the nucleon mass split `Δm / M_N`, both supplied
+`q` is the aether modulus and `ratio` the nucleon mass split `Δm / M_N`, both supplied
 by the caller — so the class is false at values that do not satisfy `residue_eq`, which is
 the point (see the header). Factor conventions are the producer's, not the glyphs'.
 
@@ -114,7 +114,7 @@ and are genuinely conditional on it.
 
 -- Ref: [leitner2026] conj:isospin-from-canonical-bowtie -/
 class IsospinFromCanonicalBowtie (q ratio : ℝ) : Prop where
-  /-- The substrate modulus is a genuine deformation parameter: positive and not the
+  /-- The aether modulus is a genuine deformation parameter: positive and not the
   classical point. Both are needed for `q⁻¹` to behave and for `h = q - q⁻¹` to be nonzero. -/
   q_pos : 0 < q
   /-- Away from the classical point `q = 1`, where the whole split degenerates. -/

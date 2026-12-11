@@ -44,7 +44,7 @@ Everything here is stated in the variable `t` with `q = t²`, over an arbitrary
 parameter (convention D, `z = q³/(q²+1)`) is `t⁶/(t⁴+1)`, and the content weight
 `q^{n·c}` is the integer power `t^{2·n·c}`. No square root, no real power and no
 order structure appears, so the module sits **on the category side** of the
-substrate→archimedean wall. Until 2026-12-05 it was stated over `ℝ` in the
+aether→archimedean wall. Until 2026-12-05 it was stated over `ℝ` in the
 variable `q` with `Real.rpow` half-powers; the owner ruled it be restated over
 `t` (owner ruling 2026-12-05, `docs/coordination/owner-rulings.md`).
 

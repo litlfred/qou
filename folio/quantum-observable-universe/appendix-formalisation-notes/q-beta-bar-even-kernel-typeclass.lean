@@ -15,9 +15,9 @@
     ∧ §4(d) magnitude within 10× of direction-target
 
   The §4(b) bar-even invariant is a CommRing R structural identity
-  (PR #1875) that holds AUTOMATICALLY for substrate-derived candidates;
+  (PR #1875) that holds AUTOMATICALLY for aether-derived candidates;
   the typeclass does not duplicate it. Use the standalone PR #1875
-  gate when checking non-substrate candidates.
+  gate when checking non-aether candidates.
 
   Sorry-free. Three lifting lemmas show the bundle is consistent with
   the parametric gate classes from PR #1890.
@@ -37,7 +37,7 @@ namespace QOU.QBeta.BarEvenKernelTypeclass
 
 universe u
 
-/-! ## Substrate constants (inherited from the per-gate files) -/
+/-! ## Aether constants (inherited from the per-gate files) -/
 
 /-- The established u_substrate value (PR #1727 cross-anchor). -/
 -- Ref: [pr1727] https://github.com/litlfred/qou/pull/1727
@@ -51,7 +51,7 @@ noncomputable def radiusTolerance : ℝ := uSubstrate / 1000000
 -- Ref: [jones1985] doi:10.2307/1971403
 noncomputable def jonesHopfAtQOne : ℝ := -2
 
-/-- Direction-sanity target magnitude (PR #1727 + PR #1786 substrate
+/-- Direction-sanity target magnitude (PR #1727 + PR #1786 aether
     derivation: `Q_β / [Q_A · cos α_eff] ≈ 0.998` at q_0).
 
     Comparison-boundary constant: `0.99824` is computed from the measured
@@ -71,12 +71,12 @@ noncomputable def directionThreshold : ℝ := 10
     Parametric over the four candidate-specific values:
     - `pole`: the candidate's nearest singularity in the u-plane
     - `c2`, `c3`: the candidate's per-rung ladder coefficient functions
-    - `magnitude`: the candidate's substrate magnitude |F(q_0)|
+    - `magnitude`: the candidate's aether magnitude |F(q_0)|
 
     Instantiation requires the candidate to clear all three structural
     §4 gates that depend on candidate-specific data: §4(a) radius-of-
     convergence, §4(c) q=1 shadow, and §4(d) direction sanity. The
-    §4(b) bar-even invariant is automatic for substrate-derived
+    §4(b) bar-even invariant is automatic for aether-derived
     candidates (it's a CommRing R structural identity) and is checked
     separately via PR #1875's standalone lemma when needed.
 
@@ -96,7 +96,7 @@ class BarEvenKernel
   /-- §4(c) q=1 classical-limit shadow for c_3: must equal
       `J_Hopf(1) = -2` (registry §3 anchor). -/
   c3_shadow : c3 1 = jonesHopfAtQOne
-  /-- §4(d) direction sanity: candidate's substrate magnitude is
+  /-- §4(d) direction sanity: candidate's aether magnitude is
       within the 10× threshold of the target. -/
   direction_match :
     |magnitude - directionTarget| ≤ directionThreshold * directionTarget
@@ -168,7 +168,7 @@ theorem bar_even_kernel_implies_direction_sanity
     projections.
 
     Note that §4(b), the bar-even invariant, is deliberately **not** a field of
-    `BarEvenKernel` (it is automatic for substrate-derived candidates, per the
+    `BarEvenKernel` (it is automatic for aether-derived candidates, per the
     module docstring), so "all four gates" here is three class fields plus the
     two `q = 1` shadows. -/
 -- Ref: [leitner2026] def:q-beta-bar-even-kernel-typeclass
@@ -240,7 +240,7 @@ theorem direction_threshold_positive :
 
     A genuine instance, not a degenerate one: three of the four fields are
     exact equalities or a 1e-6 relative tolerance, and the parameters are the
-    substrate values the gates were written for rather than values chosen to
+    aether values the gates were written for rather than values chosen to
     pass. Together with `bar_even_kernel_reject_wrong_c2_shadow` this makes the
     class a gate in both directions — it admits something and refuses
     something — which is the property the three lifting lemmas need in order to

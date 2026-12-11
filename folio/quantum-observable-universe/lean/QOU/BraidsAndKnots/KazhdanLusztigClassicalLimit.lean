@@ -78,7 +78,7 @@ class KazhdanLusztigClassicalLimit (R : Type u) [CommRing R] (q : R)
   /-- Statistical phase carried by a KL basis element under the observation
       functor `τ` (bosonic = `+1`, fermionic = `-1`).
 
-      Valued in the **ground ring**, not in `ℤ`. The substrate this sits over
+      Valued in the **ground ring**, not in `ℤ`. The aether this sits over
       is anyonic (`HeckeAnyonicSubstrate`), so the phase is generically a root
       of unity in `R`; typing it as `ℤ` and asserting `= ±1` made the
       conjecture true by construction, which is exactly what went wrong below. -/

@@ -31,7 +31,7 @@ class GroundStateOrderingContext (R : Type*) [Ring R] where
   /-- Mass number `A = Z + N`. -/
   A : ℕ
   A_eq : A = Z + N
-  /-- Substrate parameter `q`, in the generic base ring. -/
+  /-- Aether parameter `q`, in the generic base ring. -/
   q : R
   /-- Transfer-matrix dominant eigenvalue (`T_pp`). -/
   lam_plus : R

@@ -43,7 +43,7 @@ theorem qDim22_mul_qInt_two (q qi : R) :
 /-- **`prop:lambda-scale-aether-form`.** With `h = q − qi`:
 `Σ_{λ⊢4} dim_q V_λ = 10 + 3h²`; if `2` is a unit, `(1/4) Σ = 5/2 + (3/4)h²`;
 the sum is invariant under `q ↔ qi` and its closed form is even in `h`. -/
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/lambda-scale-substrate-form.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-theory/lambda-scale-aether-form.md
 theorem lambda_scale_substrate_form (q qi : R) (hq : q * qi = 1) :
     qInt q qi 2 * qDimH4 q qi 2 = qInt q qi 4 ∧
     ∑ l : Fin 5, qDimH4 q qi l = 10 + 3 * (q - qi) ^ 2 ∧

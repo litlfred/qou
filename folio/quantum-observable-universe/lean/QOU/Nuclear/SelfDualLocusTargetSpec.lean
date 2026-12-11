@@ -13,7 +13,7 @@ exactly.
 The target has two legs, and it is important to keep them apart:
 
 * **SHAPE leg (open, actively worked).** A fibre derivation must produce a
-  *bar-odd* carrier `N` (under the substrate bar-involution `σ`, `σ (N x) = −N x`)
+  *bar-odd* carrier `N` (under the aether bar-involution `σ`, `σ (N x) = −N x`)
   whose zero is the self-dual locus `qStar` — the `ε = 0` / Chern–Simons-vanishing
   point where `S` is pure bar-even (capstone `2026-07-12-c3-wall-resolution-capstone.md`).
   This is `BarOddCarrierTarget` below. The shape is the object of the 5₂-chiral
@@ -34,7 +34,7 @@ carrier `N` remains an abstract datum, no `c_k` is wired, and `q*`'s value stays
 measurement-limited.
 
 Base ring is a generic `CommRing R` with an abstract involution `σ : R →+* R`
-(the `q ↦ q⁻¹` bar map); no `ℝ`, no ordering — the substrate→archimedean wall is
+(the `q ↦ q⁻¹` bar map); no `ℝ`, no ordering — the aether→archimedean wall is
 not crossed (AGENTS.md §7c). Companion: `QOU.QBeta.CrossingWeightAffine` (the
 concrete affine bar-odd carrier `−h·w`, the shape's simplest realization).
 
@@ -47,7 +47,7 @@ namespace QOU.QBeta.SelfDualLocusTargetSpec
 variable {R : Type*} [CommRing R]
 
 /-- **The SHAPE target a fibre derivation of the c₃ bar-odd channel must supply.**
-A carrier `N : R → R` that is bar-odd under the substrate involution `σ`, together
+A carrier `N : R → R` that is bar-odd under the aether involution `σ`, together
 with a self-dual locus `qStar` at which it vanishes (the `ε = 0` / CS-vanishing
 point). The *functorial/fibre provenance* of `N`, and the sub-`Q_β`-floor *value*
 of `qStar`, live OUTSIDE this type — see the module docstring's two-leg split. -/

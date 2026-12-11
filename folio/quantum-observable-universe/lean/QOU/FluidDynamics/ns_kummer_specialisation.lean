@@ -32,7 +32,7 @@ namespace QOU.FluidDynamics
     characterisation (iii) and the non-degeneracy of `χ(A)` are assumed;
     sub-claims (i) and (ii) are *proved* in `ns_kummer_specialisation`. -/
 class NsKummerSpecialisationContext where
-  /-- Euler characteristic `χ(A)` of the QOU substrate. -/
+  /-- Euler characteristic `χ(A)` of the QOU aether. -/
   chi_A : ℤ
   /-- **Setup:** the Euler characteristic is non-zero (e.g. `-6` for the
       Descartes universe); divisibility by every `n` would otherwise be

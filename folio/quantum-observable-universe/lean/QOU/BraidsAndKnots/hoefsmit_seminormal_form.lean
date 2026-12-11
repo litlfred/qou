@@ -5,7 +5,7 @@ import Mathlib.Tactic
 
 **Proposition** ([`prop:hoefsmit-seminormal-form`](../../../quantum-observable-universe/braids-and-knots/hoefsmit-seminormal-form.md)).
 
-*For each partition `λ ⊢ n` and substrate parameter `q > 1`, the
+*For each partition `λ ⊢ n` and aether parameter `q > 1`, the
 Hoefsmit seminormal form gives an explicit matrix representation
 `ρ_λ : H_n(R, q) → M_{d_λ}(ℂ)` where `d_λ = |SYT(λ)|` is the number
 of standard Young tableaux of shape `λ`.  The generator `σᵢ` acts on
@@ -42,7 +42,7 @@ open Classical
 /-- Abstract context for the Hoefsmit seminormal form. -/
 class HoefsmitSeminormalContext (n : ℕ) where
   -- Witness: computations/none
-  /-- The substrate parameter `q > 1`. -/
+  /-- The aether parameter `q > 1`. -/
   q : ℝ
   q_gt_one : 1 < q
   /-- Indexing type for partitions of `n`. -/

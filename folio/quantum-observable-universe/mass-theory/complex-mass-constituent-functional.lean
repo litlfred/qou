@@ -49,10 +49,10 @@ open Complex
 * `proj n`    — selects the generation-`n` flavour block (`n = 3, 5, 7` for the
   three generations, the torus-knot longitudinal windings).
 * `contRatio n` — the winding-tower ratio `b_n / b_{n-2}` of the Morgan–Voyce /
-  Fibonacci continuants: **fixed by the substrate tower, not a per-flavour knob**.
+  Fibonacci continuants: **fixed by the aether tower, not a per-flavour knob**.
 * `up`, `down` — the two first-generation (light-doublet) states.
-* `hbarQSq`   — the substrate factor `ℏ_q²`.
-* `deltaUD`   — the substrate-fixed up–down splitting (an input). -/
+* `hbarQSq`   — the aether factor `ℏ_q²`.
+* `deltaUD`   — the aether-fixed up–down splitting (an input). -/
 structure ComplexMassData where
   State : Type
   M : State → ℂ
@@ -68,7 +68,7 @@ structure ComplexMassData where
 A single complex-mass functional `M` realizes the light quark doublet *and*
 determines the heavy-flavour blocks with no per-flavour tuning: successive
 generations are tied by the fixed continuant ratio (`tower_law`), and the
-first-generation real-part splitting reproduces the substrate-fixed doublet
+first-generation real-part splitting reproduces the aether-fixed doublet
 splitting (`light_anchor`). Primary/open: no instance is exhibited. -/
 class ComplexMassConstituent (D : ComplexMassData) : Prop where
   /-- **No-tuning winding-tower law.** The functional on the generation-`(n+2)`
@@ -78,7 +78,7 @@ class ComplexMassConstituent (D : ComplexMassData) : Prop where
   tower_law : ∀ (s : D.State) (n : ℕ), 2 ≤ n →
       D.M (D.proj (n + 2) s) = D.contRatio (n + 2) * D.M (D.proj n s)
   /-- **Light-doublet anchor.** The first-generation (`n = 3`) real-part
-      splitting between the up and down states reproduces the substrate-fixed
+      splitting between the up and down states reproduces the aether-fixed
       doublet splitting `deltaUD / ℏ_q²` — the one calibrated handle. -/
   light_anchor :
       (D.M (D.proj 3 D.up)).re - (D.M (D.proj 3 D.down)).re

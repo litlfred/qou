@@ -50,7 +50,7 @@
   walled from every route (Hecke level / geometric `W_λ` / coordination edge /
   Milnor / Vassiliev; see `docs/coordination/option-e.md`).  Nothing here is
   fitted; nothing is wired to production; no anchor is inverted.  The internal
-  derivation — that the QOU substrate *forces* the DT moduli `𝓑_λ` (dimension
+  derivation — that the QOU aether *forces* the DT moduli `𝓑_λ` (dimension
   `n(λ)`, count `dim V_λ`) from the 13 categorical drivers, rather than the
   `(n(λ), dim V_λ)` data being read off — is carried as an OPEN, content-bearing
   primary conjecture with NO instance (§3b-tax).
@@ -156,12 +156,12 @@ theorem dtEuler_mixed_sign :
     Everything above unifies the per-partition `Δ_λ` into ONE DT / 3d-index
     Euler characteristic using the a-function `n(λ)` as the grade and the
     Wedderburn dimension `dim V_λ` as the count.  Both inputs are corpus-derived
-    from the substrate (the a-function is the Gröbner–Shirshov jet-order
+    from the aether (the a-function is the Gröbner–Shirshov jet-order
     fake-degree valuation, `docs/coordination/option-e.md` 2026-07-18 front (i);
     the dimension is the `H_n(q) → Wedderburn` block dimension of the canonical
     derivation chain).
 
-    What remains OPEN is the *internal* derivation: does the QOU substrate
+    What remains OPEN is the *internal* derivation: does the QOU aether
     FORCE the DT moduli `𝓑_λ` — a space of complex dimension `n(λ)` whose
     Behrend-weighted count is `dim V_λ` — from the 13 categorical drivers, so
     that `Δ_λ` is its DT invariant rather than the `(n(λ), dim V_λ)` data being
@@ -176,17 +176,17 @@ theorem dtEuler_mixed_sign :
     `moduliDim := nStat`, `virtualCount := dim`, which merely READS the answer;
     that is NOT the derivation the conjecture asserts.  The content the open
     problem demands is that `moduliDim` and `virtualCount` be *outputs of the
-    substrate* (the 13 drivers), which no instance supplies — hence none is
+    aether* (the 13 drivers), which no instance supplies — hence none is
     given. -/
 
 /-- **Open primary conjecture (content-bearing, NO instance).**  The QOU
-    substrate forces a Donaldson–Thomas / 3d-index moduli `𝓑_λ` whose
+    aether forces a Donaldson–Thomas / 3d-index moduli `𝓑_λ` whose
     Behrend-signed count is the per-partition binding factor `Δ_λ`. -/
 class DeltaLambdaDTRealization where
-  /-- The substrate-forced complex dimension of the DT moduli `𝓑_λ`
+  /-- The aether-forced complex dimension of the DT moduli `𝓑_λ`
       (conjecturally the a-function `n(λ)`). -/
   moduliDim : PartitionOf5 → ℕ
-  /-- The substrate-forced Behrend-weighted point count of `𝓑_λ`
+  /-- The aether-forced Behrend-weighted point count of `𝓑_λ`
       (conjecturally the Wedderburn dimension `dim V_λ`). -/
   virtualCount : PartitionOf5 → ℕ
   /-- **Content**: the DT invariant `(-1)^{dim moduli} · count` reproduces the

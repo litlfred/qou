@@ -42,7 +42,7 @@ the `−` branch wrong sign.
 **Numerology dismissal.** `r* ≈ log₂ 3 = 1.58496…` is a bare coincidence. `log₂ 3` is
 irrational: `log₂ 3 = a/b` (`a,b ≥ 1`) would give `2^a = 3^b`, impossible since `2^a` is even
 and `3^b` odd (`two_pow_ne_three_pow`). So `log₂ 3` is not a rational finite-type weight nor a
-ratio of the integer weights the substrate produces; the coincidence is NOT a derivation.
+ratio of the integer weights the aether produces; the coincidence is NOT a derivation.
 
 **Classification.** Scope-(b) structural exclusion of the narrow claim "a Vassiliev
 finite-type weight, as a bare multiplicative magnitude factor, supplies `r*`", citing two
@@ -152,7 +152,7 @@ theorem measured_milnor_weight_ne_rStar : (-2 : ℝ) ≠ rStar := by
 
 /-- The arithmetic core of `log₂ 3 ∉ ℚ`: `2^a` (`a ≥ 1`, even) never equals `3^b` (odd).
 Hence `log₂ 3 = a/b` would force `2^a = 3^b`, impossible — so `r* ≈ log₂ 3` is a coincidence,
-not a rational finite-type weight the substrate could produce. -/
+not a rational finite-type weight the aether could produce. -/
 theorem two_pow_ne_three_pow (a b : ℕ) (ha : 1 ≤ a) : 2 ^ a ≠ 3 ^ b := by
   intro h
   have he : Even (2 ^ a) := Nat.even_pow.mpr ⟨by decide, by omega⟩

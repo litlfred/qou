@@ -424,7 +424,7 @@ section OrderedConeWindow
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- Every real substrate parameter in `(1, 3/2]` (in particular `q₀ ≈ 1.11`) lies strictly inside
+/-- Every real aether parameter in `(1, 3/2]` (in particular `q₀ ≈ 1.11`) lies strictly inside
 Murakami's hyperbolic cone-manifold window `0 < w(m) < 1` (`2 < m + m⁻¹ < 3`). -/
 theorem wCoord_in_cone_of_le_three_halves {m : K} (hm1 : 1 < m) (hm32 : m ≤ 3 / 2) :
     0 < wCoord m ∧ wCoord m < 1 := by
