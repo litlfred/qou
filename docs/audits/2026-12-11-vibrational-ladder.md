@@ -140,3 +140,11 @@ The corpus compares E_cov,0 = 2 E_Ry/([3]_q0+3) = 4.50243 eV with D0(H2) = 4.478
 
 ## Addendum O: R23, range correction from the Herring-Flicker prefactor: no-go (Carl tap 20:54Z)
 Local matching gives a(R) = 1 - 5/(4R): it needs a matching point (r_e, unavailable in this frame) and is not a small correction at any bonding distance (0.11 at 1.4 a0, 0.58 at 3 a0). The exchange law fixes only a = 1/a0 asymptotically. See R23-no-go.md.
+
+Note: UBER/Rydberg shape Lean for R14 is in qou PR 13657 (QOU.Core.RydbergBindingShape, QOU.Transcendental.Molecular.RydbergBindingCurve.rydberg_shape), written by the ingest thread.
+
+## Addendum P: R24, signed wall from the p1p2 and e1e2 crossings (preregistered, Carl tap 21:01Z)
+Each pair's marginal share of the quadratic S-polynomial reductions, signed + for attraction (d = −(q − 1/q)) and − for repulsion (d = 0, p1p2 and e1e2).
+- Leading branch: signed W(s = 0, 1, 2) = 5, 0, 1. All branches: 28, 4, 13.
+- T0 FAIL for both: the corpus ordering s = 1 is the MINIMUM of the signed weight, i.e. an energy maximum (a barrier, not a well). The repulsive crossings take their largest share exactly at s = 1 (p1p2 + e1e2 = 4 of 4 leading reductions vs 2 at s = 0).
+- Reading: counting reductions, signed or not, does not give a bound minimum at the corpus H2 ordering. Strand-order separation (three points) is too coarse to carry a curve.
