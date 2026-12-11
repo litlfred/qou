@@ -168,3 +168,17 @@ None are open. Every card asked today has an answer, recorded in the PR it belon
 - #13418 DRAFT (retarget to main), head c30d34df602: QOU_ACR_CHECKPOINT checkpoint/resume + re-stamp; old-fresh vs new-resumed D/T/³He byte-identical; vs the old stamp the last ~2 of 60 digits differ (old stamp used a multi-worker unordered pool). Needs review.
 - #13401 DRAFT: he4 SDP probe + witness retired to fsh-guts (7e06f9e6d4c); the block's computation link removed.
 - Traps: a sparse worktree needs computations/ (repo-root detection), typologies/ and figures/ for the KG generator, and no stray folio-assistant/ link; a Lean overlay must shadow whole package dirs (cp -rs), or lean misses the cached oleans; host restarts kill runs over ~1 h (use the checkpoint); the host's mpmath 1.3.0 downgrades witness env records (use a private --target 1.4.1).
+
+## Sibling: exact-angles
+- Landed: #13420 (merged 2026-12-11T13:08Z as 8cd4a2e06d; head 3dd56c8e). `molecular_angle_master_table.py` and `master_atlas_jacobian_80dps.py` compute every angle with the real Cardano formula from explicit cubics over ℚ(q), Q = q⁴. NH₃: 3Q(1+c)³ − 8c² = 0. C₂H₄: 4q s³ + 2s² − 1 = 0. H₂O: 48Q²X³ + (−136Q²+40Q−1)X² + (123Q²+12Q)X − 36Q² = 0; the lone-pair angle is the same cubic with Q → 1/Q. There is no findroot, polyroots or numpy. Non-exact ratchet green, strangler clean, rendered 5-dp values unchanged. Both atlas H₂O entries were correct, one per pin (proton and muon), not right and wrong.
+- Open: epic qou-n72n (owner: "bean to find exact solutions"). Children and next step for each:
+  - qou-0wma, FIRST. The exact forms are done; what remains is to PROVE the symmetric points are global minima. Next: literature first (weighted Thomson problem, N = 4), then resultant elimination of the full critical-point system on (S²)^N / SO(3), enumerating real critical points; or interval branch-and-bound. Today there is a strict local minimum (proved, by Hessian) plus an exploratory 96/96 coarse search.
+  - qou-7k0l: 4 cited angle producers on scipy minimize. Reuse `nh3_c`, `h2o_X`, `h2o_Y`, `c2h4_s` and `cardano_real_root` from the master table.
+  - qou-ysqm: 3 linprog producers. Use an exact rational LP or an exact dual certificate; `lp_dual_solver` cannot express their LP form.
+  - qou-zxm2: 32 cited numpy producers. Triage by runtime call counter, not by grep.
+  - qou-zl0p: atlas finite-difference Jacobians, good to about 45–50 of 80 digits (they moved at 1e-66 to 1e-46 when only the angles changed). Replace with implicit or analytic derivatives.
+- Traps:
+  1. `q-pinning-50-digit` "q" is the MUON pin; the producer is proton. Check the pin before calling a value wrong.
+  2. In a shallow clone, `precision-gates.sh --changed` skips with `origin/main` unresolved (a false all-clear). Point `origin/main` at the merge base with `update-ref`.
+  3. `strangler-ratchet-diff.py` without `--base` runs an unbounded `fetch --deepen`, so pass `--base`.
+  4. Holding `heavy.lock` idle with `flock … sleep` was refused by a safety check; run only the real job under the lock.
