@@ -5,32 +5,33 @@ import QOU.BraidsAndKnots.NonKoszulLengthFiltrationStabilization
 /-!
 # `QOU.BraidKnot.GBSpectralSequenceFiltration` — the length filtration of the Hochschild complex
 
-LaTeX label: `prop:gb-spectral-sequence` (parts (1) and (3)).
+LaTeX label: `prop:gb-spectral-sequence` (parts (1) and (2)).
 
 Owner card 2026-12-11 ("Formalise part 1, cite Weibel"): *"Prove the filtration part in Lean
 for any filtered algebra and cite Weibel §5.5 for existence and convergence; dependents stay
 proved."*
 
-This file proves, over every commutative ring `R` and every associative `R`-algebra `A`
-(ring-first; no fractions, no matrices):
+This file proves, for every ring `A` (and, for scalars, every `R`-algebra `A` over a commutative
+ring `R`), with the filtration pieces taken as additive subgroups (ring-first; no fractions, no
+matrices, no module API):
 
-* `LengthFiltration.mul_le_of_generated` — an increasing family `L_a` of submodules that is
-  generated in degree one (`L_a ≤ G ^ a` for a submodule `G`) and satisfies the one-step rule
-  `G * L_b ≤ L_{b+1}` is multiplicative, `L_a * L_b ≤ L_{a+b}`. For the Hecke algebra
-  `G = L_1 = span {1, T_s}`; the two inputs are the reduced-word factorisation
-  `T_u = T_{s_1} ⋯ T_{s_a}` and the multiplication rule for `T_s T_w`.
+* `LengthFiltration.mul_le_of_generated` — a family `L_a` generated in degree one by a set `G`
+  (each `L_{a+1}` lies in the additive closure of the products `g · x` with `g ∈ G`, `x ∈ L_a`;
+  `L_0 · L_b ⊆ L_b`) with the one-step rule `G · L_b ⊆ L_{b+1}` is multiplicative,
+  `L_a · L_b ⊆ L_{a+b}`. For the Hecke algebra, `G = {1} ∪ {T_s}`; the inputs are
+  `T_w = T_s T_{sw}` when `ℓ(sw) < ℓ(w)`, `L_0 = R·1`, and the multiplication rule for `T_s T_w`.
 * `LengthFiltration.extZ_mul` — extending such a filtration by `0` in negative degree keeps it
-  multiplicative, so it is a `ℤ`-indexed filtered algebra.
+  multiplicative, so it is a `ℤ`-indexed filtered ring.
 * `LengthFiltration.hochschildDiff_mem` — for any `ℤ`-indexed multiplicative family `L`, the
   Hochschild coboundary preserves the cochain filtration
   `F^p C^k = {f : f(L_{a_1}, …, L_{a_k}) ⊆ L_{a_1 + ⋯ + a_k - p}}`.
   Cochains are taken as functions on `k`-tuples; `R`-multilinear cochains (equivalently linear
   maps on `A^{⊗k}`) are a special case, and for them the tuple condition is the tensor condition
   because `L_{a_1} ⊗ ⋯ ⊗ L_{a_k}` is spanned by elementary tensors.
-* `InFiltration.add`, `.smul`, `.zero`, `.anti` — each `F^p C^k` is an `R`-submodule and
-  `F^{p+1} ⊆ F^p` when `L` is increasing.
+* `InFiltration.add`, `.smul`, `.zero`, `.anti` — each `F^p C^k` is closed under addition and
+  under `R`-scalars (when each `L_c` is), and `F^{p+1} ⊆ F^p` when `L` is increasing.
 
-Part (3) (finite window `[-N, kN]` and page stabilisation `r > (k + 2) N`) is
+Part (2) of the block (finite window `[-N, kN]` and page stabilisation `r > (k + 2) N`) is
 `hochschild_coxeter_weight_bounds` and `coxeter_hochschild_diff_vanishes_above_k_plus_two_N`
 in `QOU.BraidsAndKnots.NonKoszulLengthFiltrationStabilization`.
 
@@ -52,41 +53,57 @@ variable {R : Type u} [CommRing R] {A : Type v} [Ring A] [Algebra R A]
 
 /-! ## §1. Multiplicativity of a filtration generated in degree one -/
 
-/-- **Multiplicativity from generation in degree one.** If every `L a` lies in `G ^ a` and
-`G * L b ≤ L (b + 1)` for every `b`, then `L a * L b ≤ L (a + b)`. -/
-theorem mul_le_of_generated (L : ℕ → Submodule R A) (G : Submodule R A)
-    (hgen : ∀ a, L a ≤ G ^ a) (hstep : ∀ b, G * L b ≤ L (b + 1)) (a b : ℕ) :
-    L a * L b ≤ L (a + b) := by
-  have key : ∀ a b : ℕ, G ^ a * L b ≤ L (a + b) := by
-    intro a
-    induction a with
-    | zero =>
-      intro b
-      rw [pow_zero, Submodule.one_mul, Nat.zero_add]
-    | succ a ih =>
-      intro b
-      calc G ^ (a + 1) * L b = G ^ a * (G * L b) := by rw [pow_succ, mul_assoc]
-        _ ≤ G ^ a * L (b + 1) := mul_le_mul_left' (hstep b) _
-        _ ≤ L (a + (b + 1)) := ih (b + 1)
-        _ = L (a + 1 + b) := by rw [Nat.add_comm b 1, Nat.add_assoc]
-  exact (mul_le_mul_right' (hgen a) _).trans (key a b)
+/-- A family of additive subgroups indexed by an additive monoid is *multiplicative* when
+`L a · L b ⊆ L (a + b)` elementwise. -/
+def IsMulFiltered {ι : Type*} [Add ι] (L : ι → AddSubgroup A) : Prop :=
+  ∀ a b (x y : A), x ∈ L a → y ∈ L b → x * y ∈ L (a + b)
+
+/-- **Multiplicativity from generation in degree one.** Let `G ⊆ A` be a set of degree-one
+generators. If `L 0 · L b ⊆ L b`, every element of `L (a + 1)` is a sum of differences of
+products `g · x'` with `g ∈ G` and `x' ∈ L a`, and `G · L b ⊆ L (b + 1)`, then
+`L a · L b ⊆ L (a + b)`. -/
+theorem mul_le_of_generated (L : ℕ → AddSubgroup A) (G : Set A)
+    (hzero : ∀ b (x y : A), x ∈ L 0 → y ∈ L b → x * y ∈ L b)
+    (hgen : ∀ a, L (a + 1) ≤ AddSubgroup.closure {z | ∃ g ∈ G, ∃ x ∈ L a, z = g * x})
+    (hstep : ∀ b (g y : A), g ∈ G → y ∈ L b → g * y ∈ L (b + 1)) :
+    IsMulFiltered L := by
+  intro a
+  induction a with
+  | zero =>
+    intro b x y hx hy
+    rw [Nat.zero_add]
+    exact hzero b x y hx hy
+  | succ a ih =>
+    intro b x y hx hy
+    have hcl : AddSubgroup.closure {z | ∃ g ∈ G, ∃ x ∈ L a, z = g * x} ≤
+        (L (a + 1 + b)).comap (AddMonoidHom.mulRight y) := by
+      rw [AddSubgroup.closure_le]
+      rintro z ⟨g, hg, x', hx', rfl⟩
+      show g * x' * y ∈ L (a + 1 + b)
+      rw [mul_assoc, Nat.add_assoc, Nat.add_comm 1 b, ← Nat.add_assoc]
+      exact hstep (a + b) g (x' * y) hg (ih b x' y hx' hy)
+    exact hcl (hgen a hx)
 
 /-- Extension of an `ℕ`-indexed filtration by `⊥` in negative degree. -/
-def extZ (L : ℕ → Submodule R A) (a : ℤ) : Submodule R A :=
+def extZ (L : ℕ → AddSubgroup A) (a : ℤ) : AddSubgroup A :=
   if 0 ≤ a then L a.toNat else ⊥
 
 /-- The extension by `⊥` of a multiplicative `ℕ`-filtration is multiplicative over `ℤ`. -/
-theorem extZ_mul (L : ℕ → Submodule R A) (hmul : ∀ a b, L a * L b ≤ L (a + b)) (a b : ℤ) :
-    extZ L a * extZ L b ≤ extZ L (a + b) := by
-  unfold extZ
+theorem extZ_mul (L : ℕ → AddSubgroup A) (hmul : IsMulFiltered L) : IsMulFiltered (extZ L) := by
+  intro a b x y hx hy
+  unfold extZ at *
   by_cases ha : 0 ≤ a
   · by_cases hb : 0 ≤ b
-    · rw [if_pos ha, if_pos hb, if_pos (add_nonneg ha hb), Int.toNat_add ha hb]
-      exact hmul _ _
-    · rw [if_neg hb, Submodule.mul_bot]
-      exact bot_le
-  · rw [if_neg ha, Submodule.bot_mul]
-    exact bot_le
+    · rw [if_pos ha] at hx
+      rw [if_pos hb] at hy
+      rw [if_pos (add_nonneg ha hb), Int.toNat_add ha hb]
+      exact hmul _ _ x y hx hy
+    · rw [if_neg hb, AddSubgroup.mem_bot] at hy
+      rw [hy, mul_zero]
+      exact AddSubgroup.zero_mem _
+  · rw [if_neg ha, AddSubgroup.mem_bot] at hx
+    rw [hx, zero_mul]
+    exact AddSubgroup.zero_mem _
 
 /-! ## §2. The Hochschild coboundary preserves the cochain filtration -/
 
@@ -106,7 +123,7 @@ def hochschildDiff {k : ℕ} (f : (Fin k → A) → A) : (Fin (k + 1) → A) →
     + ((-1 : ℤ) ^ (k + 1)) • (f (Fin.init x) * x (Fin.last k))
 
 /-- `f ∈ F^p C^k`: whenever `x_j ∈ L (a j)` for all `j`, `f x ∈ L (Σ a - p)`. -/
-def InFiltration (L : ℤ → Submodule R A) (p : ℤ) {k : ℕ} (f : (Fin k → A) → A) : Prop :=
+def InFiltration (L : ℤ → AddSubgroup A) (p : ℤ) {k : ℕ} (f : (Fin k → A) → A) : Prop :=
   ∀ (a : Fin k → ℤ) (x : Fin k → A), (∀ j, x j ∈ L (a j)) → f x ∈ L ((∑ j, a j) - p)
 
 /-- The index tuple of a face has the same total weight. -/
@@ -126,66 +143,67 @@ theorem sum_faceWith_add {k : ℕ} (i : Fin k) (a : Fin (k + 1) → ℤ) :
   linarith
 
 /-- Entry-wise filtration membership passes to a face. -/
-theorem faceWith_mem (L : ℤ → Submodule R A) (hmul : ∀ a b, L a * L b ≤ L (a + b))
+theorem faceWith_mem (L : ℤ → AddSubgroup A) (hmul : IsMulFiltered L)
     {k : ℕ} (i : Fin k) (a : Fin (k + 1) → ℤ) (x : Fin (k + 1) → A)
     (hx : ∀ j, x j ∈ L (a j)) (j : Fin k) :
     faceWith (· * ·) i x j ∈ L (faceWith (· + ·) i a j) := by
   unfold faceWith Fin.removeNth
   by_cases h : i.succ.succAbove j = i.castSucc
   · rw [h, Function.update_self, Function.update_self]
-    exact hmul _ _ (Submodule.mul_mem_mul (hx _) (hx _))
+    exact hmul _ _ _ _ (hx _) (hx _)
   · rw [Function.update_of_ne h, Function.update_of_ne h]
     exact hx _
 
 /-- **Part (1), filtration preservation.** For any multiplicative `ℤ`-indexed family of
 submodules of an `R`-algebra, the Hochschild coboundary maps `F^p C^k` into `F^p C^{k+1}`. -/
-theorem hochschildDiff_mem (L : ℤ → Submodule R A) (hmul : ∀ a b, L a * L b ≤ L (a + b))
+theorem hochschildDiff_mem (L : ℤ → AddSubgroup A) (hmul : IsMulFiltered L)
     {k : ℕ} {p : ℤ} {f : (Fin k → A) → A} (hf : InFiltration L p f) :
     InFiltration L p (hochschildDiff f) := by
   intro a x hx
   unfold hochschildDiff
-  refine Submodule.add_mem _ (Submodule.add_mem _ ?_ ?_) ?_
+  refine AddSubgroup.add_mem _ (AddSubgroup.add_mem _ ?_ ?_) ?_
   · -- `x₀ · f(x₁, …, x_k)`
     have hft : f (Fin.tail x) ∈ L ((∑ j, Fin.tail a j) - p) :=
       hf (Fin.tail a) (Fin.tail x) (fun j => hx j.succ)
-    have hm := hmul _ _ (Submodule.mul_mem_mul (hx 0) hft)
+    have hm := hmul _ _ _ _ (hx 0) hft
     have he : a 0 + ((∑ j, Fin.tail a j) - p) = (∑ j, a j) - p := by
       rw [Fin.sum_univ_succ]; simp only [Fin.tail]; ring
     rw [he] at hm
     exact hm
   · -- the inner faces
-    refine Submodule.sum_mem _ (fun i _ => ?_)
-    refine Submodule.smul_of_tower_mem _ _ ?_
+    refine sum_mem (fun i _ => ?_)
+    refine zsmul_mem ?_ _
     have hfi := hf (faceWith (· + ·) i a) (faceWith (· * ·) i x) (faceWith_mem L hmul i a x hx)
     rw [sum_faceWith_add] at hfi
     exact hfi
   · -- `f(x₀, …, x_{k-1}) · x_k`
-    refine Submodule.smul_of_tower_mem _ _ ?_
+    refine zsmul_mem ?_ _
     have hfi : f (Fin.init x) ∈ L ((∑ j, Fin.init a j) - p) :=
       hf (Fin.init a) (Fin.init x) (fun j => hx j.castSucc)
-    have hm := hmul _ _ (Submodule.mul_mem_mul hfi (hx (Fin.last k)))
+    have hm := hmul _ _ _ _ hfi (hx (Fin.last k))
     have he : ((∑ j, Fin.init a j) - p) + a (Fin.last k) = (∑ j, a j) - p := by
       rw [Fin.sum_univ_castSucc]; simp only [Fin.init]; ring
     rw [he] at hm
     exact hm
 
 /-- `F^p C^k` is closed under addition. -/
-theorem InFiltration.add {L : ℤ → Submodule R A} {p : ℤ} {k : ℕ} {f g : (Fin k → A) → A}
+theorem InFiltration.add {L : ℤ → AddSubgroup A} {p : ℤ} {k : ℕ} {f g : (Fin k → A) → A}
     (hf : InFiltration L p f) (hg : InFiltration L p g) : InFiltration L p (f + g) :=
-  fun a x hx => Submodule.add_mem _ (hf a x hx) (hg a x hx)
+  fun a x hx => AddSubgroup.add_mem _ (hf a x hx) (hg a x hx)
 
-/-- `F^p C^k` is closed under scalars from `R`. -/
-theorem InFiltration.smul {L : ℤ → Submodule R A} {p : ℤ} {k : ℕ} {f : (Fin k → A) → A}
-    (r : R) (hf : InFiltration L p f) : InFiltration L p (r • f) :=
-  fun a x hx => Submodule.smul_mem _ r (hf a x hx)
+/-- `F^p C^k` is closed under scalars from `R` when each `L c` is. -/
+theorem InFiltration.smul {L : ℤ → AddSubgroup A}
+    (hsmul : ∀ (r : R) c (x : A), x ∈ L c → r • x ∈ L c) {p : ℤ} {k : ℕ}
+    {f : (Fin k → A) → A} (r : R) (hf : InFiltration L p f) : InFiltration L p (r • f) :=
+  fun a x hx => hsmul r _ _ (hf a x hx)
 
 /-- `0 ∈ F^p C^k`. -/
-theorem InFiltration.zero {L : ℤ → Submodule R A} {p : ℤ} {k : ℕ} :
+theorem InFiltration.zero {L : ℤ → AddSubgroup A} {p : ℤ} {k : ℕ} :
     InFiltration L p (0 : (Fin k → A) → A) :=
-  fun _ _ _ => Submodule.zero_mem _
+  fun _ _ _ => AddSubgroup.zero_mem _
 
 /-- The cochain filtration is decreasing, `F^{p+1} C^k ⊆ F^p C^k`, when `L` is increasing. -/
-theorem InFiltration.anti {L : ℤ → Submodule R A} (hmono : Monotone L) {p : ℤ} {k : ℕ}
+theorem InFiltration.anti {L : ℤ → AddSubgroup A} (hmono : Monotone L) {p : ℤ} {k : ℕ}
     {f : (Fin k → A) → A} (hf : InFiltration L (p + 1) f) : InFiltration L p f :=
   fun a x hx => hmono (by linarith) (hf a x hx)
 
@@ -193,10 +211,10 @@ end LengthFiltration
 
 open LengthFiltration
 
-/-- **`prop:gb-spectral-sequence`, parts (1) and (3) (bundle).**
+/-- **`prop:gb-spectral-sequence`, parts (1) and (2) (bundle).**
 
-1. *(multiplicativity)* a filtration of an `R`-algebra generated in degree one with the
-   one-step rule `G · L_b ⊆ L_{b+1}` satisfies `L_a L_b ⊆ L_{a+b}`;
+1. *(multiplicativity)* a filtration of a ring by additive subgroups, generated in degree one
+   by a set `G` with the one-step rule `G · L_b ⊆ L_{b+1}`, satisfies `L_a L_b ⊆ L_{a+b}`;
 2. *(filtration preservation)* for every multiplicative `ℤ`-indexed filtration, the Hochschild
    coboundary maps `F^p C^k` into `F^p C^{k+1}`;
 3. *(finite window)* an elementary `k`-cochain of `H_n(R, q)` has weight in `[-N, kN]`;
@@ -205,12 +223,13 @@ open LengthFiltration
 
 Existence of the spectral sequence of a filtered complex and its convergence are cited
 (Weibel, Thm 5.4.1 and Thm 5.5.1), not formalised here. -/
-theorem gb_spectral_sequence_filtration (R : Type u) [CommRing R] (A : Type v) [Ring A]
-    [Algebra R A] :
-    (∀ (L : ℕ → Submodule R A) (G : Submodule R A),
-        (∀ a, L a ≤ G ^ a) → (∀ b, G * L b ≤ L (b + 1)) →
-        ∀ a b, L a * L b ≤ L (a + b)) ∧
-    (∀ (L : ℤ → Submodule R A), (∀ a b, L a * L b ≤ L (a + b)) →
+theorem gb_spectral_sequence_filtration (A : Type v) [Ring A] :
+    (∀ (L : ℕ → AddSubgroup A) (G : Set A),
+        (∀ b (x y : A), x ∈ L 0 → y ∈ L b → x * y ∈ L b) →
+        (∀ a, L (a + 1) ≤ AddSubgroup.closure {z | ∃ g ∈ G, ∃ x ∈ L a, z = g * x}) →
+        (∀ b (g y : A), g ∈ G → y ∈ L b → g * y ∈ L (b + 1)) →
+        IsMulFiltered L) ∧
+    (∀ (L : ℤ → AddSubgroup A), IsMulFiltered L →
         ∀ (k : ℕ) (p : ℤ) (f : (Fin k → A) → A),
           InFiltration L p f → InFiltration L p (hochschildDiff f)) ∧
     (∀ (N k : ℕ) (inLen : Fin k → ℕ) (outLen : ℕ),
@@ -221,7 +240,7 @@ theorem gb_spectral_sequence_filtration (R : Type u) [CommRing R] (A : Type v) [
         S.HasBoundedFiltrationWindow (fun _ => -(N : ℤ)) (fun k => max 0 k * (N : ℤ)) →
         ∀ (c : SSBidegreeIndex), 0 ≤ c.totDeg → (c.totDeg + 2) * (N : ℤ) < (c.r : ℤ) →
           ∀ x : S.cell c, S.diff c x = 0) :=
-  ⟨fun L G hgen hstep a b => mul_le_of_generated L G hgen hstep a b,
+  ⟨fun L G hzero hgen hstep => mul_le_of_generated L G hzero hgen hstep,
    fun L hmul _ _ _ hf => hochschildDiff_mem L hmul hf,
    fun N k inLen outLen h_in h_out => hochschild_coxeter_weight_bounds N k inLen outLen h_in h_out,
    fun S N hwin c hk hr x => coxeter_hochschild_diff_vanishes_above_k_plus_two_N S N hwin c hk hr x⟩
