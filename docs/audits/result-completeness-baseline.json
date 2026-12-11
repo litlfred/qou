@@ -2,7 +2,7 @@
  "$comment": "Drain-only baseline of scripts/result-completeness-ratchet.py (issue #13032). Keys are <tier>|<paper>|<block label>, so a moved block keeps its entry; values the reason when recorded. Shrink with --update; never hand-add an entry.",
  "counts": {
   "structural": 19,
-  "agreement": 171
+  "agreement": 170
  },
  "baseline": {
   "agreement|fothleitner2003-quaternionic-flags|lem:rank-divisible-by-four": "unreviewed",
@@ -46,7 +46,6 @@
   "agreement|quantum-observable-universe|prop:categorical-connection-unique": "stale",
   "agreement|quantum-observable-universe|prop:categorical-hodge-star-exists": "stale",
   "agreement|quantum-observable-universe|prop:categorical-hodge-star-unique": "stale",
-  "agreement|quantum-observable-universe|prop:categorical-lichnerowicz": "stale",
   "agreement|quantum-observable-universe|prop:categorical-mass-markov": "stale",
   "agreement|quantum-observable-universe|prop:categorical-neutron-exists": "stale",
   "agreement|quantum-observable-universe|prop:categorical-neutron-unique": "stale",

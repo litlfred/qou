@@ -430,10 +430,10 @@ export default chapter({
         "q-laplacian-spectral-tower",
         "q-laplacian-spectral-tower-proof",
         "hodge-laplacian-relation",
+        "categorical-lichnerowicz-conjecture",
         "categorical-lichnerowicz",
         "categorical-lichnerowicz-proof",
         "categorical-lichnerowicz-dolbeault",
-        "categorical-lichnerowicz-conjecture",
       ],
     }),
 
