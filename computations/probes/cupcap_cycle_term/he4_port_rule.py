@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """4He under port rule P1 on the corpus Tait route (PREREGISTRATION.md Amendment 2)."""
+from fractions import Fraction
 import itertools, json, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -8,6 +9,7 @@ import flint, bond_word_cupcap_probe as B
 flint.ctx.prec = 200
 q = B.q; two = q + 1/q; E0 = B.E0T
 TAIT = [(1, 2, 3), (2, 5, 6), (2, 1, 7), (3, 8, 9), (3, 4, 10), (3, 0, 11)]
+AME_HE4 = Fraction("28.295662378")  # AME2020, comparison only
 def tbond(a, b, var):
     over = var == "over"; gs = list(range(a, b - 1))
     return [("S" if over else "I", g) for g in gs] + [("E", b - 1)] + [("I" if over else "S", g) for g in reversed(gs)]
@@ -39,5 +41,5 @@ for var in ("over", "under"):
         r = num / den
         L = float((-r.log()/two.log()).mid()); Bv = float((-E0 * r.log()).mid())
         out[f"{var}_{arm}"] = {"L_over_ln2": L, "B_MeV": Bv}
-        print(f"4He {var:5s} {arm:8s} L/ln[2] = {L:.6f}  B = {Bv:.4f} MeV (AME 28.296, {100*(Bv-28.295662378)/28.295662378:+.2f} %)", flush=True)
+        print(f"4He {var:5s} {arm:8s} L/ln[2] = {L:.6f}  B = {Bv:.4f} MeV (AME {float(AME_HE4):.3f}, {float(100*(Fraction(Bv)-AME_HE4)/AME_HE4):+.2f} %)", flush=True)
 (HERE / "he4_port_rule.out.json").write_text(json.dumps(out, indent=1) + "\n")

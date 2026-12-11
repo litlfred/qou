@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Nucleons as trivalent TL vertices (e1e2 / e2e1) on P1 routes; exact TL (PREREGISTRATION.md Amendment 4)."""
+from fractions import Fraction
 import json, sys, math
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
@@ -9,7 +10,7 @@ REPO = HERE.parents[2]
 W = json.loads((REPO / "computations" / "gg-hadron-datum-table.witness.json").read_text())["data"]["q0_summary"]
 q0 = sp.Float(W["q0"], 40); E0 = sp.Float(W["e0_tower_mev"], 40); d0 = q0 + 1/q0
 q = sp.symbols("q", positive=True)
-AME = {2: 2.224566229, 3: 8.481796284, 4: 28.295662378}
+AME = {2: Fraction("2.224566229"), 3: Fraction("8.481796284"), 4: Fraction("28.295662378")}  # AME2020, comparison only
 ROUTES = {2: [(1, 2, 3)], 3: [(1, 2, 3), (2, 5, 6), (2, 1, 7)],
           4: [(1, 2, 3), (2, 5, 6), (2, 1, 7), (3, 8, 9), (3, 4, 10), (3, 0, 11)]}
 def tbond(a, b, var):
@@ -34,7 +35,7 @@ for A in (2, 3, 4):
             loops_b = sorted({t.closure_loops(D) for D in Xb}); loops_f = sorted({t.closure_loops(D) for D in Xf})
             rv = float(r.subs(q, q0))
             if rv > 0:
-                L = float(-sp.log(rv)/sp.log(d0)); Bv = float(-E0*sp.log(rv)); tail = f"L/ln[2]={L:.6f}  B={Bv:.4f} MeV  AME {AME[A]} ({100*(Bv-AME[A])/AME[A]:+.1f} %)"
+                L = float(-sp.log(rv)/sp.log(d0)); Bv = float(-E0*sp.log(rv)); tail = f"L/ln[2]={L:.6f}  B={Bv:.4f} MeV  AME {float(AME[A])} ({float(100*(Fraction(Bv)-AME[A])/AME[A]):+.1f} %)"
             else:
                 L = Bv = None; tail = f"ratio at q0 = {rv:.6g} <= 0: no readout (reading 3 fails)"
             out[f"A{A}_{cell}_{var}"] = {"ratio": str(sp.factor(r)), "ratio_q0": rv, "L": L, "B": Bv}
