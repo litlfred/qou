@@ -48,14 +48,16 @@ theorem inverse_radial_mul_transport_eq {ω : E → E →L[ℝ] A} {ω' : E → 
     have hΦ : HasDerivWithinAt (fun s => radialTransport ω c (γ s))
         (ω (γ t) (γ' t) * radialTransport ω c (γ t)) (Icc 0 1) t := by
       have := (hasFDerivAt_radialTransport hB hfl hseg).comp_hasDerivWithinAt t (hγd t ht01)
-      simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply,
-        ContinuousLinearMap.mul_apply'] using this
+      simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply,
+        ContinuousLinearMap.mul_apply'] at this
+      exact this
     obtain ⟨u, hu⟩ := isUnit_radialTransport_of_convex hconv hfl hc (hγB t ht)
     have hinv : HasFDerivAt (Ring.inverse : A → A)
         (-ContinuousLinearMap.mulLeftRight ℝ A ↑u⁻¹ ↑u⁻¹) (radialTransport ω c (γ t)) := by
       rw [← hu]; exact hasFDerivAt_ringInverse u
     have hprod := (hinv.comp_hasDerivWithinAt t hΦ).mul (hU.2 t ht01)
     convert hprod using 1
+    · rfl
     simp only [Function.comp_apply, ContinuousLinearMap.neg_apply,
       ContinuousLinearMap.mulLeftRight_apply, ← hu, Ring.inverse_unit]
     simp only [mul_assoc, Units.mul_inv, mul_one, neg_mul]
