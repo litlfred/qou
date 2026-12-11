@@ -5,9 +5,17 @@ $$
 $$
 
 *be the Gram matrix of the Markov trace on the normal-form basis
-$b \in \{\gamma,\, \sigma_0,\, \sigma_1,\, L_+,\, L_-,\, e^{-}\}$ of $H_3(q)$. Then
-$S$ is positive semidefinite whenever every Wedderburn weight satisfies
-$y_\lambda \ge 0$, and its kernel is spanned by the blocks with $y_\lambda = 0$.*
+$b \in \{\gamma,\, \sigma_0,\, \sigma_1,\, L_+,\, L_-,\, e^{-}\}$ of $H_3(q)$, with
+$h = q - q^{-1}$, over an ordered commutative ring. At the Markov parameter
+$z = q^3/(q^2+1)$, $S$ is positive semidefinite, and $x^{\mathsf T} S x = 0$ exactly
+when $x$ is a multiple of the $q$-antisymmetriser $(-q^3, q^2, q^2, -q, -q, 1)$.*
+
+*More generally, let $A$ be an algebra with an anti-involution $a \mapsto a^*$, let
+$\varphi : A \to \bigoplus_\lambda M_{d_\lambda}(R)$ be an algebra map with
+$\varphi_\lambda(a^*) = \varphi_\lambda(a)^{\mathsf T}$, and let
+$\mathrm{tr}(a) = \sum_\lambda y_\lambda\,\mathrm{tr}\,\varphi_\lambda(a)$ with every
+$y_\lambda \ge 0$. Then $\mathrm{tr}(a a^*) \ge 0$, with equality exactly when
+$\varphi_\lambda(a) = 0$ for every $\lambda$ with $y_\lambda > 0$.*
 
 ## Positivity is a block computation, not a measurement
 
@@ -23,10 +31,10 @@ $$
 and on each $M_d$ the sesquilinear trace $\mathrm{tr}(AA^{*})$ is the sum of the
 squares of the matrix entries. A nonnegative combination of sums of squares is
 nonnegative, and it vanishes only when every block with $y_\lambda > 0$ vanishes.
-Positivity of the whole form is thus equivalent to nonnegativity of the weights, and
-the degeneracy locus is exactly the set of blocks the trace kills.
-
-For $H_3(q)$ at the Markov parameter $z = q^3/(q^2+1)$, the weights of $(3)$ and $(2,1)$ are strictly positive for $q > 0$ while the weight of $(1^{3})$ vanishes identically, so $S$ acquires a one-dimensional kernel and nothing else: signature $(5,0,1)$.
+This is the second statement. At $z = q^3/(q^2+1)$ the [three-strand weights](#prop:h3-markov-wenzl-weights) of $(3)$ and $(2,1)$
+are positive and the weight of $(1^3)$ is zero, and the one-dimensional kernel of the
+first statement is that block: the antisymmetriser spans the sign representation.
+The signature of $S$ is $(5,0,1)$.
 
 That kernel is the row cap seen through the pairing. Quotienting by
 it leaves a genuine inner product, which is what a Rieffel Lipschitz seminorm
@@ -39,15 +47,6 @@ sends the basis element of a word to the basis element of its inverse, which on 
 normal-form basis swaps $L_+ \leftrightarrow L_-$ and fixes the remaining four
 vectors. That single swap flips the sign of the one antisymmetric direction in the
 mixed-symmetry block, and the sign it flips is the whole difference between the two
-pairings. No signature
-claim about the Markov--Gram form is meaningful until the pairing is named.
-
-**Archimedean specialisation.** What follows sits on the archimedean side of the
-algebraic→archimedean wall: it invokes real- or complex-analytic constructs --- real-valued
-physical observables, real-analytic bounds, transcendental constants, or numerical
-evaluation at the aether parameter $q_0$. Any generic categorical or
-$q$-deformation identities it draws on remain valid over an abstract coefficient ring;
-only their archimedean realisation is specialised here. At $q_0$ for $z = q^3/(q^2+1)$, the star form has
-eigenvalues $0$, $0.752702$ (threefold) and $4.230339$. The repeated magnitude
-is $\mu_+ = 0.75270211325196540159$, the $T = 1$ isospin projector
-scalar, and the single zero eigenvalue is the $(1^{3})$ block.
+pairings. No signature claim about the Markov--Gram form is meaningful until the
+pairing is named. The spectra of both pairings, and their values at $q_0$, are in
+[the Gram spectra remark](#rem:frobenius-gram-matrix-spectra).
