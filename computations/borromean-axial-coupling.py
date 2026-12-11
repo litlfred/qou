@@ -140,8 +140,6 @@ assert _drift < 1e-12, f"upstream Gram witness drifted from the exact Gram: {_dr
 
 T_NF = TR_M.copy()  # Markov-trace vector on NF basis
 N_TARGET = 1.0       # proton confinement net (normalised categorical mass)
-N_TARGET_EX = _sp.Integer(1)
-M_BOX = _sp.Integer(10) ** 6  # the solver's box x_i >= -M (M_bound default)
 
 # The LP (prop:operator-selection-lp)
 #     min t.x  s.t.  1.x = n,  G x >= 0,  x_i >= -M
@@ -155,7 +153,8 @@ M_BOX = _sp.Integer(10) ** 6  # the solver's box x_i >= -M (M_bound default)
 # Primal.  The radical v_w = (-1/q)^{len w} has G v = 0, so x = n v/(1.v)
 # is feasible whenever 1.v != 0 and |x_i| <= M, with value t.x = e_0^T G x
 # = 0.  Equal values: zero duality gap, exactly, at every q where those two
-# side conditions hold (both checked below at the pin, exactly).
+# side conditions hold (both checked at the pin, exactly, in
+# exact_gram_h3.operator_selection_certificate, which this calls).
 #
 # Uniqueness of the dual (so the active set is not a choice).  x has every
 # coordinate strictly inside the box, so complementary slackness forces
@@ -166,33 +165,14 @@ M_BOX = _sp.Integer(10) ** 6  # the solver's box x_i >= -M (M_bound default)
 # solver's active set was this exactly, up to its 1e-46 noise.  Its primal
 # x* (~2.6e5) was one point of a large optimal face; the radical point
 # below is the canonical one.
-T_EX = [G_EX[i, 0] for i in range(6)]
-for _i in range(6):
-    if _sp.cancel(T_EX[_i] - _egh.TR_M[_i]) != 0:
-        raise AssertionError(f"t_{_i} != G_(i,0): the certificate's premise fails")
+_CERT = _egh.operator_selection_certificate(1, 10 ** 6)  # all checks inside
 with _mp.workdps(60):
-    if max(abs(_mp.mpf(T_NF[i]) - _egh.at_pin(T_EX[i], 40)) for i in range(6)) > 1e-12:
+    if max(abs(_mp.mpf(T_NF[i]) - _egh.at_pin(_CERT["t"][i], 40)) for i in range(6)) > 1e-12:
         raise AssertionError("TR_M (pyhecke) disagrees with the exact Markov traces")
-
-_ONE_V = _sp.cancel(sum(V_RAD))          # 1.v = (1-1/q)(1-1/q+1/q^2)
-X_EX = [_sp.cancel(N_TARGET_EX * V_RAD[i] / _ONE_V) for i in range(6)]
-Y_EX = [_sp.Integer(1)] + [_sp.Integer(0)] * 5
-Y0_EX = _sp.Integer(0)
-
-# Exact checks of the certificate, identically in q where possible and at the
-# pin's exact rational q otherwise (the box and 1.v != 0 are sign conditions).
-_GX = G_EX * _sp.Matrix(X_EX)
-assert all(_sp.cancel(e) == 0 for e in _GX), "G x != 0"
-assert _sp.cancel(sum(X_EX) - N_TARGET_EX) == 0, "1.x != n"
-_GY = G_EX * _sp.Matrix(Y_EX)
-assert all(_sp.cancel(Y0_EX + _GY[j] - T_EX[j]) == 0 for j in range(6)), "dual infeasible"
-PRIMAL_EX = _sp.cancel(sum(T_EX[i] * X_EX[i] for i in range(6)))
-DUAL_EX = N_TARGET_EX * Y0_EX
-assert PRIMAL_EX == 0 and DUAL_EX == 0, (PRIMAL_EX, DUAL_EX)
+X_EX, Y_EX, Y0_EX = _CERT["x"], _CERT["y"], _CERT["y0"]
+PRIMAL_EX, DUAL_EX, _GAP_EX = _CERT["primal"], _CERT["dual"], _CERT["gap"]
 from q_parameter import Q_50_DIGIT_STR as _Q_STR  # noqa: E402
 _QR = _sp.Rational(_Q_STR)
-assert _ONE_V.subs(_Qs, _QR) != 0, "1.v = 0 at the pin: radical point undefined"
-assert all(abs(xi.subs(_Qs, _QR)) < M_BOX for xi in X_EX), "radical point leaves the box"
 
 with _mp.workdps(60):
     x_star = np.array([float(_egh.at_pin(e, 40)) for e in X_EX], dtype=float)
@@ -424,8 +404,8 @@ w.add_assertion(
 # The gap is now certified EXACTLY (bean qou-wqm3): by the decomposition of
 # `QOU.Mathlib.LPDuality.duality_gap_decomposition`, primal - dual =
 # y.(Gx) + w.(x + M) with w = 0, and y.(Gx) = 0 identically in q since
-# Gx = 0. Recomputed here from the published exact x*, y*, not copied.
-_GAP_EX = _sp.cancel(sum(Y_EX[i] * _GX[i] for i in range(6)) + (PRIMAL_EX - DUAL_EX))
+# Gx = 0. Recomputed in exact_gram_h3.operator_selection_certificate from
+# the exact x*, y*, not copied.
 w.add_assertion(
     "lp_duality_gap_certified",
     computed=str(_GAP_EX),
