@@ -4,7 +4,7 @@ $$
   \iint G(x,y)^3 \, dx\, dy = \sum_{a,b,c} w_a w_b w_c\, C_{abc}^2, \qquad w = 1/\lambda, \qquad C_{abc} = \int \varphi_a \varphi_b \varphi_c .
 $$
 
-*Let $N(\rho,\sigma,\tau) = \langle \chi_\rho\chi_\sigma\chi_\tau, 1\rangle$, the multiplicity of the trivial representation in $\rho\otimes\sigma\otimes\tau$. Assume that the triple integral $(u,v,w) \mapsto \int_{\mathcal{B}} uvw$ is invariant under $S_5$ and under the reflection $c$. Then the selection rule holds:*
+*Let $N(\rho,\sigma,\tau) = \langle \chi_\rho\chi_\sigma\chi_\tau, 1\rangle$, the multiplicity of the trivial representation in $\rho\otimes\sigma\otimes\tau$. Assume that the triple integral $(u,v,w) \mapsto \int_{\mathcal{B}} uvw$ is invariant under $S_5$ and under the reflection $c$, and that for every triple of types with $N(\rho_a,\rho_b,\rho_c) = 0$ the representation $\rho_a\otimes\rho_b\otimes\rho_c$ has no nonzero invariant vector (over $\mathbb{C}$ this is the character formula $\dim(\rho_a\otimes\rho_b\otimes\rho_c)^{S_5} = N(\rho_a,\rho_b,\rho_c)$ \cite{serre1977}; it is assumed, not derived, for the coefficient ring below). Then the selection rule holds:*
 
 *(S) $C_{abc} = 0$ unless $N(\rho_a,\rho_b,\rho_c) \ne 0$ and an even number of $a, b, c$ are reflection-odd.*
 

@@ -35,8 +35,25 @@
         "reviewed_at": "2026-12-11T15:38:47.014Z",
         "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
         "evidence": "md items 1-4 vs BringReflectionParityStatement.lean reflection_parity_statement: T relations+uniqueness, c fixes no cell, chi(B/c)=-3, no real points, flag-triangle products/signs, Hopf trace on H1, vertex functions, parity split/unique, recovery via parity_types_from_quotient_spectra (quotient multiplicities defined by the invariant-dimension matrix, as the proof says). Aut=S5 is a stated cited input (riera-rodriguez-1992, bean qou-aguv). Axioms standard."
+      },
+      {
+        "field_hash": {
+          "md": "738f9390b9f4",
+          "ts": "25e0bd9005ca",
+          "lean": "8eb5ace60ffc",
+          "lean_statement": "12bfa3f7ec10"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R4-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T21:10:29.508Z",
+        "reviewed_sha": "d8d03ce41e70047a6de14f3329be308b7d23168c",
+        "evidence": "QOU/BringsSurface/BringReflectionParityStatement.lean reflection_parity_statement (compiled, standard axioms); new first conjunct BringMapAutomorphisms.map_automorphisms: f commutes with sigma, alpha iff f = mulLeft g; f reversing sigma and fixing alpha => f x = g x T; mulRight T reverses sigma and fixes alpha; |Dart|*2 = 240. This is the statement's new sentence (map automorphisms are x -> gx and x -> gxT, group S5 x <c> of order 240). Aut(curve) = S5 stays a cited input stated in the statement (riera-rodriguez-1992). Proof adds the argument f(zy) = f(z)y on generators, f(x) = f(1)x, and f o c for the reversing case: explains the Lean. Rest of the bundle unchanged."
       }
     ]
   },
-  "updated_at": "2026-12-11T15:38:47.014Z"
+  "updated_at": "2026-12-11T21:10:29.508Z"
 }

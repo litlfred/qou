@@ -35,6 +35,23 @@
         "reviewed_at": "2026-12-11T15:38:47.671Z",
         "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
         "evidence": "md now states (S) as a hypothesis (md:9); Lean Core/BringSpectralSunsetStatement.lean spectral_sunset_statement takes it as TypedCut.selection, proves allowed-only sum, typed regrouping, forbidden partials zero, counts 572/200/343, 0<=N<=2, N([2,1^3]^3)=0. Proof explains both parts; Schur justification in rem:bring-sunset-selection-schur (bean qou-kmno exists). Axioms standard."
+      },
+      {
+        "field_hash": {
+          "md": "79a5ce61d1a8",
+          "ts": "9b48102a04f1",
+          "lean": "18e35409b8d8",
+          "lean_statement": "95e1d9a2504f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R4-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T21:10:21.302Z",
+        "reviewed_sha": "d8d03ce41e70047a6de14f3329be308b7d23168c",
+        "evidence": "Reviewer R4 edited this block (re-review needed). Lean QOU/Core/BringSunsetSchur.lean spectral_sunset_statement_of_schur compiles (rebased onto main 08e06d962), axioms standard; (S) is now derived (bring_selection from SchurTypedDatum.selection: Schur averaging with |G| unit, isotypic pullback, parity with 2 unit), not a field. But the datum still carries the field no_invariants (N = 0 => no nonzero invariants in rho_a(x)rho_b(x)rho_c), which the statement .md did not state as a hypothesis and the proof stated only as a cited fact. Fix: statement now assumes it (character formula over C, serre1977, assumed for the coefficient ring); proof says only that direction is used and that Lean takes it as an assumption. Invariance of the integral stays a stated hypothesis. Counts/regrouping match. rem:bring-sunset-selection-schur verified retired to fsh-guts (cat/cat-harness/fsh-guts: fsh-guts/retired-blocks/brings-surface/, RETIRED.md rows), no dangling references; its content is in the proof."
       }
     ],
     "proof-substantive": [
@@ -74,5 +91,5 @@
       }
     ]
   },
-  "updated_at": "2026-12-11T15:38:48.271Z"
+  "updated_at": "2026-12-11T21:10:21.302Z"
 }
