@@ -6,4 +6,4 @@
 
 *Item 3.* If $x$ or $y$ is $0$ both sides vanish. Otherwise let their leading exponents be $\mu$ and $\nu$. The coefficient of $xy$ at $\mu + \nu$ is the sum of $x_\alpha y_\beta$ over $\alpha + \beta = \mu + \nu$. Since $\alpha \ge \mu$ and $\beta \ge \nu$ for every non-zero term, and addition is strictly monotone in an ordered group, equality $\alpha + \beta = \mu + \nu$ forces $\alpha = \mu$ and $\beta = \nu$; the sum has the single term $x_\mu y_\nu$. The same monotonicity shows that no exponent below $\mu + \nu$ occurs. Because $R$ has no zero divisors, $x_\mu y_\nu \ne 0$, so $\mu + \nu$ is the leading exponent of $xy$ and $x_\mu y_\nu$ its leading coefficient.
 
-All three are proved in Lean without `sorry` over Mathlib's lexicographic Hahn series. As the statement says, they concern formal transseries; whether a resummed function has the same sign is a separate analytic question. $\square$
+As the statement says, they concern formal transseries; whether a resummed function has the same sign is a separate analytic question. $\square$

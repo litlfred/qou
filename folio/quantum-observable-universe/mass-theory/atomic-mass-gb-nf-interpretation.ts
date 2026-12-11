@@ -20,7 +20,7 @@ export default remark({
     "conj:binding-scale-catalan",
     "sec:atomic-braid-mass-foundations",
     "conj:per-nucleon-shift-additive-linearity",
-    "thm:wedderburn-mass-formula",
+    "rem:wedderburn-functional-atomic-reading",
     "conj:knot-mass-formula-unified",
   ],
   cites: ["kassel1995", "jones1987", "codata2022"],

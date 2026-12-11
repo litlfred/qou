@@ -12,7 +12,7 @@
   ],
   "label": "prf:fermion-boson-knot-link",
   "kind": "proof",
-  "title": "Proof of Fermions are knots, bosons are links",
+  "title": "Proof that the closure of $\\sigma_0^n \\in B_2$ is a knot for odd $n$ and a two-component link for even $n$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fermion-boson-knot-link"
   ],

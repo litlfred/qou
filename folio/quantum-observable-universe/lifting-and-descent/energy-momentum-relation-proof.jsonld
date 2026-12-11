@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-energy-momentum-relation",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:energy-momentum-relation",
+  "kind": "proof",
+  "title": "Proof of the energy--momentum relation on the causal cone",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-energy-momentum-relation"
+  ],
+  "text": "energy-momentum-relation-proof.md",
+  "provenance": "authored"
+}

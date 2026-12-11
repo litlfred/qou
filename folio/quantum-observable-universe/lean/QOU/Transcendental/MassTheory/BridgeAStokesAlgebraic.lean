@@ -72,8 +72,11 @@ Two points of scope:
   fundamental solution, which is the Riemann–Hilbert step this file does not supply.
 
 The ring-level part (`NoNewConstants`, `exists_cst_of_der_zero`, `der_ratio_eq_zero`,
-`monodromy_conj_of_same_form`, `monodromy_conj_of_eq_form`, `algArnold`, `algArnold_congr`) lives
-in `QOU.Core.BridgeAStokesAlgebraic`, same namespace, same names.
+`monodromy_conj_of_same_form`, `monodromy_conj_of_eq_form`, `algArnold`, `algArnold_congr`,
+`lagResid`, `kzResidAlg`, `lagResid_eq_kzResidAlg`, `algArnold_lag_eq_kz`,
+`lagrangian_gauge_to_KZ_algebraic`) lives in `QOU.Core.BridgeAStokesAlgebraic`, same namespace,
+same names, over a commutative ring (`β/2`, `−α/β` as `β · Ring.inverse 2`, `−α · Ring.inverse β`).
+What stays here is stated with the KZ holonomy `kzBraidRep` on `End((ℂ²)^{⊗(m+1)})`.
 
 -- Ref: [kohno1987] https://doi.org/10.5802/aif.1114 Theorem 1.2.8, p. 145; (1.2.9), p. 146
 -/
@@ -93,29 +96,7 @@ attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebr
 
 variable {m : ℕ}
 
-/-- P3: the Lagrangian pair residue `α + β·ρ(s_ab)` on `V^{⊗(m+1)}`, `V = ℂ²`. -/
-noncomputable def lagResid (α β : ℂ) (a b : Fin (m + 1)) : Mat m :=
-  α • (1 : Mat m) + β • permRep (Equiv.swap a b)
-
-/-- The algebraic KZ residue `2κ (ρ(s_ab) − c)`: `∂_j` of `κ Σ_{a,b} log(z_a − z_b)(ρ(s_ab) − c)`. -/
-noncomputable def kzResidAlg (κ c : ℂ) (a b : Fin (m + 1)) : Mat m :=
-  (2 * κ) • (permRep (Equiv.swap a b) - c • (1 : Mat m))
-
-/-- The Lagrangian residue is the KZ residue at `κ = β/2`, `c = −α/β`. -/
-theorem lagResid_eq_kzResidAlg {α β : ℂ} (hβ : β ≠ 0) (a b : Fin (m + 1)) :
-    lagResid (m := m) α β a b = kzResidAlg (β / 2) (-α / β) a b := by
-  unfold lagResid kzResidAlg
-  rw [smul_sub, smul_smul, sub_eq_add_neg, ← neg_smul, add_comm]
-  congr 2
-  · field_simp
-  · field_simp
-
 variable {S : Type*} [CommRing S] [Algebra ℂ S]
-
-/-- **The algebraic `n`-body form of `𝒟_∇` is the algebraic KZ form** (P2 + P3, `β ≠ 0`). -/
-theorem algArnold_lag_eq_kz {α β : ℂ} (hβ : β ≠ 0) (w : Fin (m + 1) → Fin (m + 1) → S) :
-    algArnold w (lagResid (m := m) α β) = algArnold w (kzResidAlg (β / 2) (-α / β)) :=
-  algArnold_congr w fun a b _ => lagResid_eq_kzResidAlg hβ a b
 
 variable [MulSemiringAction (BraidGroup m) S] {D : Fin (m + 1) → Derivation ℤ S S}
 variable {α β : ℂ}
@@ -135,8 +116,12 @@ theorem lagrangian_monodromy_conj_kz (hβ : β ≠ 0)
     ∃ C : (Mat m)ˣ, ∀ j : Fin m,
       (C : Mat m) * FL.M (σ j) =
         ((kzBraidRep permRep (β / 2) (-α / β) (σ j) : (Mat m)ˣ) : Mat m) * (C : Mat m) := by
+  have hform : algArnold w (lagResid (m := m) α β) =
+      algArnold w (kzResidAlg (β / 2) (-α / β)) := by
+    have h := algArnold_lag_eq_kz (m := m) (two_ne_zero (α := ℂ)).isUnit hβ.isUnit (α := α) w
+    simpa only [Ring.inverse_eq_inv', ← div_eq_mul_inv] using h
   obtain ⟨C, Cinv, h1, h2, hC⟩ := monodromy_conj_of_eq_form hΓK (algebraMap ℂ S).injective
-    hconst (algArnold_lag_eq_kz hβ w) FL FKZ
+    hconst hform FL FKZ
   exact ⟨⟨C, Cinv, h1, h2⟩, fun j => by rw [← hKZ j]; exact (hC (σ j)).symm⟩
 
 /-- **`hL`, derived, without `StokesToBraiding`.** Under P1–P3, no new constants and the KZ
@@ -177,21 +162,6 @@ theorem stokesToBraiding_iff_kz (hβ : β ≠ 0) {ι : Type*} {D' : ι → Deriv
   · intro hK j
     obtain ⟨U, hU⟩ := nbody_transport_exists (A := Mat m) permRep (α := α) hβ j
     exact ⟨U, hU, by rw [hK j, nbody_generator_monodromy (A := Mat m) permRep hβ j hU]⟩
-
-/-- **The algebraic gauge from the Lagrangian form to KZ is the identity.** Once P2 and P3 are
-read in the differential ring, the two forms coincide (`algArnold_lag_eq_kz`), so `g = 1`
-satisfies `∂_j g = ω_L j · g − g · ω_KZ j`. No monodromy input and no Deligne full faithfulness
-are used. -/
-theorem lagrangian_gauge_to_KZ_algebraic (hβ : β ≠ 0) (R : Type*) [CommRing R] [Algebra R S]
-    (w : Fin (m + 1) → Fin (m + 1) → S) :
-    ∃ g gInv : Matrix (Fin (m + 1) → Fin 2) (Fin (m + 1) → Fin 2) R,
-      g * gInv = 1 ∧ gInv * g = 1 ∧
-      ∀ j, (g.map (algebraMap R S)).map (D j)
-        = algArnold w (lagResid α β) j * g.map (algebraMap R S)
-          - g.map (algebraMap R S) * algArnold w (kzResidAlg (β / 2) (-α / β)) j := by
-  refine ⟨1, 1, Matrix.mul_one 1, Matrix.mul_one 1, fun j => ?_⟩
-  rw [Matrix.map_one _ (map_zero _) (map_one _), map_one_der, Matrix.mul_one, Matrix.one_mul,
-    algArnold_lag_eq_kz hβ w, sub_self]
 
 end Lagrangian
 

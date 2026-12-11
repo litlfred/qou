@@ -1,0 +1,197 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gonzalez-ucntau2021",
+  "type": "article-journal",
+  "title": "Improved neutron lifetime measurement with $\\mathrm{UCN}\\tau$",
+  "author": [
+    {
+      "family": "Gonzalez",
+      "given": "F. M."
+    },
+    {
+      "family": "Fries",
+      "given": "E. M."
+    },
+    {
+      "family": "Cude-Woods",
+      "given": "C."
+    },
+    {
+      "family": "Bailey",
+      "given": "T."
+    },
+    {
+      "family": "Blatnik",
+      "given": "M."
+    },
+    {
+      "family": "Broussard",
+      "given": "L. J."
+    },
+    {
+      "family": "Callahan",
+      "given": "N. B."
+    },
+    {
+      "family": "Choi",
+      "given": "J. H."
+    },
+    {
+      "family": "Clayton",
+      "given": "S. M."
+    },
+    {
+      "family": "Currie",
+      "given": "S. A."
+    },
+    {
+      "family": "Dawid",
+      "given": "M."
+    },
+    {
+      "family": "Dees",
+      "given": "E. B."
+    },
+    {
+      "family": "Filippone",
+      "given": "B. W."
+    },
+    {
+      "family": "Fox",
+      "given": "W."
+    },
+    {
+      "family": "Geltenbort",
+      "given": "P."
+    },
+    {
+      "family": "George",
+      "given": "E."
+    },
+    {
+      "family": "Hayen",
+      "given": "L."
+    },
+    {
+      "family": "Hickerson",
+      "given": "K. P."
+    },
+    {
+      "family": "Hoffbauer",
+      "given": "M. A."
+    },
+    {
+      "family": "Hoffman",
+      "given": "K."
+    },
+    {
+      "family": "Holley",
+      "given": "A. T."
+    },
+    {
+      "family": "Ito",
+      "given": "T. M."
+    },
+    {
+      "family": "Komives",
+      "given": "A."
+    },
+    {
+      "family": "Liu",
+      "given": "C.-Y."
+    },
+    {
+      "family": "Makela",
+      "given": "M."
+    },
+    {
+      "family": "Morris",
+      "given": "C. L."
+    },
+    {
+      "family": "Musedinovic",
+      "given": "R."
+    },
+    {
+      "family": "O’Shaughnessy",
+      "given": "C."
+    },
+    {
+      "family": "Pattie",
+      "given": "R. W."
+    },
+    {
+      "family": "Ramsey",
+      "given": "J."
+    },
+    {
+      "family": "Salvat",
+      "given": "D. J."
+    },
+    {
+      "family": "Saunders",
+      "given": "A."
+    },
+    {
+      "family": "Sharapov",
+      "given": "E. I."
+    },
+    {
+      "family": "Slutsky",
+      "given": "S."
+    },
+    {
+      "family": "Su",
+      "given": "V."
+    },
+    {
+      "family": "Sun",
+      "given": "X."
+    },
+    {
+      "family": "Swank",
+      "given": "C."
+    },
+    {
+      "family": "Tang",
+      "given": "Z."
+    },
+    {
+      "family": "Uhrich",
+      "given": "W."
+    },
+    {
+      "family": "Vanderwerp",
+      "given": "J."
+    },
+    {
+      "family": "Walstrom",
+      "given": "P."
+    },
+    {
+      "family": "Wang",
+      "given": "Z."
+    },
+    {
+      "family": "Wei",
+      "given": "W."
+    },
+    {
+      "family": "Young",
+      "given": "A. R."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "volume": "127",
+  "issue": "16",
+  "page": "162501",
+  "DOI": "10.1103/PhysRevLett.127.162501",
+  "URL": "https://doi.org/10.1103/PhysRevLett.127.162501"
+}

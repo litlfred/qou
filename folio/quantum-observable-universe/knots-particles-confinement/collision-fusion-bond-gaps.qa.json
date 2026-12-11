@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1d576e229b2d",
+          "ts": "f5b7de22c8e7",
+          "lean": "0cce62f96d03",
+          "lean_statement": "ad35dabd40ef"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-review-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:51.694Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "collision-fusion-bond-gaps.lean:21-44 states every item: gap a c = (h c - h a) + gap c a under symmetric Adj and h a ≤ h c (gap_formation_eq); gap c b1 = gap c b2 for LandscapeMaps σ,τ fixing c and swapping b1,b2 (structure FusionResonance.lean:66 preserves Adj, h, Confined); bondQ (in ℤ, l.132) nChain = |reac| - |prod| under mass conservation and = 0 for 2→2; nTait = min (A.choose 2) (3*(A/2)); table A=1..12; nTait 5/8/6/12 identities; bondQ nTait [2,3] [4,1] = 2 and [3,3] [4,1,1] = 0. Sorry-free, no custom axioms. Nuclear readings (mirror exits, 12C) are interpretation of these lemmas, not extra mathematical claims."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:45:51.694Z"
+}

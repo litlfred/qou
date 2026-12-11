@@ -37,7 +37,7 @@ R_{\mathrm{int}} - R_{\mathrm{sort}} = 2\,c_+c_-\,\kappa^4\,\frac{q^6 - 1}{q^3},
 4c_+c_- = \frac{4q\,(q - z)(qz + 1)}{(q^2+1)^2}.
 $$
 
-This is where $z$ matters: it enters the gap only through $c_+c_-$, which is positive exactly when $-q^{-1} < z < q$. For $q > 1$ every other factor is positive, so $R_{\mathrm{int}} > R_{\mathrm{sort}}$. At $q = 1$ we have $h = 0$, the gap vanishes, and the two arrangements tie.
+This is where $z$ matters: it enters the gap only through $c_+c_-$, which is positive exactly when $-q^{-1} < z < q$. For $q > 1$ every other factor is positive, so $R_{\mathrm{int}} > R_{\mathrm{sort}}$. At $q = 1$, $h = 0$, the gap vanishes, and the two arrangements tie.
 
 **Step 4: from the signed gap to $\Phi_q$.** $\Phi_q$ compares absolute values, so the inequality $R_{\mathrm{int}} > R_{\mathrm{sort}}$ settles the question only once $R_{\mathrm{sort}} \ge 0$. Since $\kappa^4 > 0$, this means the sorted position-$1$ readout must be non-negative. In terms of $z$ that condition is $z \ge (q^2-1)(q^4+1)/\bigl(q(q^4 - q^2 + 1)\bigr)$. At the canonical parameter $z = q^3/(q^2+1)$ of the [Jones–Markov trace](#thm:jones-markov-trace), which lies in the window for all $q > 1$ because $q - z = q/(q^2+1) > 0$, the readouts become
 
@@ -47,7 +47,7 @@ $$
 \hat V_3 = \frac{1}{q(q^2+1)}, \qquad \hat V_4 = 1 .
 $$
 
-For $1 < q \le 6/5$ we have $q^6 < q^4 + 1$, since $(6/5)^6 = 2.985984 < (6/5)^4 + 1 = 3.0736$ and $q^6 - q^4$ is increasing for $q > 1$. So $0 < R_{\mathrm{sort}} < R_{\mathrm{int}}$, and the shared readouts are positive. Taking logarithms and adding the shared positions gives
+For $1 < q \le 6/5$, $q^6 < q^4 + 1$, since $(6/5)^6 = 2.985984 < (6/5)^4 + 1 = 3.0736$ and $q^6 - q^4$ is increasing for $q > 1$. So $0 < R_{\mathrm{sort}} < R_{\mathrm{int}}$, and the shared readouts are positive. Taking logarithms and adding the shared positions gives
 
 $$
 \Phi_q(p\,n\,n\,n\,n) - \Phi_q(n\,p\,n\,n\,n) = \log R_{\mathrm{sort}} - \log R_{\mathrm{int}} < 0 .

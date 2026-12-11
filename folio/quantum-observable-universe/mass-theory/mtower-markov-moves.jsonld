@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Markov moves on the slot ratios, the two-slot cumulant and the Ursell regrouping",
   "uses": [
+    "papers/quantum-observable-universe/blocks/thm-markov-moves-trace-identities",
     "papers/quantum-observable-universe/blocks/def-mtower-slot-ratio"
   ],
   "tags": [

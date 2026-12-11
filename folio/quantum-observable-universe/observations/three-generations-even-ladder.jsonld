@@ -24,7 +24,7 @@
     "torus-link",
     "conditional"
   ],
-  "leanRef": "qou:QOU.BringsSurface.EvenLadderEssentialCurves.generation_count_three_of_separating",
+  "leanRef": "qou:QOU.BringsSurface.EvenLadderEssentialCurves.three_generations_even_ladder",
   "text": "three-generations-even-ladder.md",
   "provenance": "authored"
 }

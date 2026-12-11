@@ -1,0 +1,59 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6cdee6477acb",
+          "ts": "2dcaeeaa0e00",
+          "lean": "68c48d3dc82d",
+          "lean_statement": "6a46459a174e"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:16.957Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "minor",
+        "evidence": "palatini-trace-reversal.ts:6 lean.ref = QOU.Gravity.PalatiniTraceReversal.palatini_contraction, which states only the first identity of item 1 (epsEpsR = 2 kron Scal - 4 Ric); the trace-reversed form (palatini_trace_reversal) and item 2 (QOU/Gravity/PalatiniFrameVariation.lean palatini_first_variation) are separate declarations not named by the ref.",
+        "notes": "Agreement is substantive and complete across the module: palatini_contraction + palatini_trace_reversal (PalatiniTraceReversal.lean) and palatini_first_variation (PalatiniFrameVariation.lean) match items 1 and 2 with the same hypotheses (2 invertible, double antisymmetry, R-module); grep finds no sorry/axiom in either file (not compiled here). Inline proof follows the same generalised-delta argument. Proposed fix: point lean.ref at a conjunction theorem (or list all three decls). Ring-first note: Lean uses the invertible 1/2 (invOf 2) rather than a divided-power form."
+      },
+      {
+        "field_hash": {
+          "md": "6cdee6477acb",
+          "ts": "8f8cf1af1a02"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review3-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:42:02.976Z",
+        "reviewed_sha": "bafe5a6303bbbad1885238259c71cb04603a87e8",
+        "severity": "minor",
+        "evidence": "palatini-trace-reversal.md:21: 'the former choice N27 is retired as derived from N28'",
+        "notes": "palatini_trace_reversal_statement matches items 1-2 exactly (2 invertible, double antisymmetry, R-module; contraction 2 delta Scal - 4 Ric, trace reversal, P(e+dtheta)=P+D+Q with Q quadratic and D = -sum h(Ric - 1/2 delta Scal)); math checked; proof explanatory. Reader prose carries history wording and the trailing paragraph is not marked as outside the proved statement. Fix: delete 'the former choice N27 is retired as derived from N28' and open the paragraph with 'Remark (not part of the proved statement).'"
+      },
+      {
+        "field_hash": {
+          "md": "f940d6ec5d68",
+          "ts": "8f8cf1af1a02"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review4-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:04:41.989Z",
+        "reviewed_sha": "1d94e3f5fa47daa8aa9211f13ee2440695b82d4b",
+        "notes": "palatini_trace_reversal_statement matches items 1-2 exactly (2 invertible, double antisymmetry, R-module; contraction 2 delta Scal - 4 Ric and its trace-reversed form; P(e+dtheta)=P+D+Q with Q quadratic and D = -sum h(Ric - 1/2 delta Scal) vol); cone sorry/axiom-free. Inline proof explains the generalised-delta expansion and the slot symmetry; math rechecked; the N28 remark is marked and matches the register."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T01:04:41.989Z"
+}

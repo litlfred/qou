@@ -1,0 +1,5 @@
+Once [inertial mass is measured by photon-threading cost](#prop:photon-threading-mass) across a causal cone of Lieb--Robinson velocity $c_q$, the coupling strength between local braid density and background curvature is no longer a free parameter. Expressing the gravitational constant directly in terms of the per-step grain $\hbar_q$ and causal speed $c_q$ yields the exact dimensionless identity $G_q (\hbar_q / c_q)^2 = 1$ for every $q > 1$.
+
+That variational balance ties gravitational self-consistency back to the operational entropy of the iterated Reeb map. Under discrete step relaxation, the deformed Hausdorff dimension of the associated Julia invariant set satisfies a closed recurrence that interpolates smoothly toward its classical conformal-dynamics value.
+
+Stratifying these relations into pure $q$-rational substrate identities, geometric moduli on the base manifold, and dimensional unit bridges clarifies which quantities belong to the algebraic core and which arise only at empirical comparison boundaries.

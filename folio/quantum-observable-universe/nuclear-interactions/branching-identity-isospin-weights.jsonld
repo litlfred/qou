@@ -25,7 +25,7 @@
     "bratteli",
     "trace-convention"
   ],
-  "leanRef": "qou:QOU.QBeta.GramSignature.mu_singlet_eq_y21_of_radical",
+  "leanRef": "qou:QOU.QBeta.GramSignature.branching_identity_isospin_weights_package",
   "text": "branching-identity-isospin-weights.md",
   "provenance": "authored"
 }

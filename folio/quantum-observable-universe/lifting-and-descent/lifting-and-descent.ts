@@ -23,18 +23,12 @@ export default chapter({
       blocks: [
         "jet-prolongation-intro",
         "jet-prolongation",
-        "jet-prolongation-su2",
         "jet-prolongation-categorical-jet",
         "jet-prolongation-categorical-jet-proof",
         "jet-comul-does-not-restrict",
         "jet-prolongation-proof",
-        "prolongation-categorical",
         "recursive-brane-tower",
-        "brane-tower-terminology",
-        "recursive-brane-tower-su2",
-        "brane-tower-levels",
         "arc-space",
-        "arc-space-brane-tower",
       ],
     }),
 
@@ -47,7 +41,6 @@ export default chapter({
         "categorical-jet-prolongation",
         "categorical-jet-prolongation-proof",
         "categorical-q-reeb-flow",
-        "reeb-primes-as-orbits",
       ],
     }),
 
@@ -58,10 +51,8 @@ export default chapter({
       blocks: [
         "sdescent-prelim-intro",
         "descent-lemma",
-        "descent-lemma-su2",
         "descent-lemma-proof",
         "descent-involution",
-        "descent-involution-su2",
       ],
     }),
 
@@ -75,87 +66,79 @@ export default chapter({
       blocks: [
         "yekutieli-lifting-intro",
         "yekutieli-lifting-condition",
-        "yekutieli-lifting-condition-su2",
         "quantum-characteristic-classes",
-        "quantum-characteristic-classes-remark",
         "quantum-characteristic-classes-exists",
         "quantum-characteristic-classes-exists-proof",
         "quantum-characteristic-classes-unique",
         "quantum-characteristic-classes-unique-proof",
-        "quantum-characteristic-classes-su2",
         "yekutieli-lifting",
-        "yekutieli-lifting-su2",
         "yekutieli-lifting-proof",
-        "yekutieli-setting-explicit",
         "qu-to-qou",
-        "qu-to-qou-su2",
         "jet-tower-splitting-bring",
       ],
     }),
+    // Note: def:motivic-base-ring — substrate of the classical-limit functor;
+    // lives alongside motivic-galois-character + qou-motivic-galois-instance
+    // (its consumers). Detangler P34 (2026-05-22).
     section({
       title: "Kummer filtration and motivic Galois enrichment",
       label: "sec:yekutieli-lifting-kummer-motivic",
       blocks: [
         "yekutieli-lifting-kummer-motivic-intro",
-        "kummer-filtration-obstruction",
         "kummer-tower",
+        "adelic-substrate",
         "motivic-substrate",
         "hochschild-kummer-connection",
-        "hkr-theorem",
-        "s1-action-and-loop-space",
-        // def:motivic-base-ring — substrate of the classical-limit
-        // functor; lives here alongside motivic-galois-character +
-        // qou-motivic-galois-instance (its consumers). Detangler
-        // P34 (2026-05-22).
         "motivic-galois-character",
-        "motivic-galois-character-remark",
         "motivic-perpetual-obstruction",
         "motivic-perpetual-obstruction-proof",
         "motivic-perpetual-obstruction-euler",
-        "kummer-tower-motivic-galois",
+        "classical-limit-functor",
+        "classical-limit-functor-remark",
+        "quantum-gap-collapse",
+        "quantum-gap-collapse-proof",
+        "quantum-gap-collapse-serre-remark",
+        "classical-limit-obstruction",
+        "classical-limit-obstruction-remark",
+        "classical-limit-obstruction-properties",
       ],
     }),
 
     // ── Algebraic infrastructure ───────────────────────────────────────
+    // jet-stratified-reduction + jet-stratified-benchmark moved here from
+    // unital-groebner-bases (owner ruling 2026-11-28).
     section({
       title: "Direct Limit Algebra",
       label: "sec:direct-limit",
       blocks: [
         "direct-limit-intro",
         "direct-limit-algebra",
-        "direct-limit-algebra-remark",
-        "direct-limit-algebra-su2",
-        "direct-limit-lusztig",
         "jet-shell",
-        "stack-like-structure",
         "vacuum-state",
         "vacuum-state-proof",
-        "vacuum-state-su2",
         "global-gluing",
         "global-gluing-proof",
-        "global-gluing-interpretation",
         "ordering-jet-compatibility",
         "ordering-jet-compatibility-proof",
-        "ordering-jet-compatibility-time",
-        // Moved here from unital-groebner-bases (owner ruling 2026-11-28).
         "jet-stratified-reduction",
         "jet-stratified-benchmark",
       ],
     }),
 
+    // prop:gb-spectral-sequence moved from braids-and-knots per detangler P29
+    // (2026-05-22); mass-identity, mass-noncommutative-drag, topological-mass
+    // and their proof trees moved to mass-theory (2026-05-27).
     section({
       title: "Mass in the Brane Tower",
       label: "sec:mass-brane",
       blocks: [
         "mass-brane-intro",
-        // prop:gb-spectral-sequence moved here from
-        // braids-and-knots/sec:spectral-sequence-chirality-confinement
-        // per detangler P29 (2026-05-22). 12 H1 fwd-refs cleared.
-        // mass-identity, mass-noncommutative-drag, topological-mass
-        // and their proof trees moved to mass-theory (2026-05-27)
-        // per mass-endomorphism restructuring.
         "euler-char-stability",
         "euler-char-stability-proof",
+        "tower-geometric-lower-bound",
+        "tower-geometric-lower-bound-proof",
+        "level-selection-not-linear",
+        "level-selection-not-linear-proof",
       ],
     }),
 
@@ -168,9 +151,7 @@ export default chapter({
         "q-harmonic-basis-brane",
         "weight-space-decomposition-brane",
         "algebraic-filter-classification",
-        "algebraic-filter-physical",
         "algebraic-filter",
-        "fermionic-twisted-sectors",
         "distributional-connection",
       ],
     }),
@@ -182,19 +163,11 @@ export default chapter({
       blocks: [
         "descent-intro",
         "descent-eigenspaces",
-        "descent-eigenspaces-su2",
         "descent-eigenspaces-proof",
         "brane-boundary",
-        "brane-boundary-remark",
-        "brane-boundary-su2",
         "brane-boundary-structure",
         "brane-boundary-exceptional-object",
         "brane-boundary-chirality-interface",
-        "descent-reduction-zero",
-        "descent-reduction",
-        "descent-reduction-two",
-        "descent-reduction-three",
-        "descent-fixed-point",
       ],
     }),
 
@@ -206,61 +179,108 @@ export default chapter({
       blocks: [
         "cosimplicial-intro",
         "yekutieli-triple",
-        "yekutieli-triple-remark",
         "cosimplicial-crossed-groupoid",
         "ccg-cosimplicial-identities",
-        "ccg-cosimplicial-identities-remark",
         "ccg-crossed-module-structure",
         "ccg-crossed-module-structure-proof",
         "cosimplicial-crossed-groupoid-proof",
-        "jet-as-descent",
         "descent-condition",
         "descent-cocycle-deviation",
         "descent-cocycle-deviation-proof",
         "descent-condition-proof",
         "p3-blowup-yekutieli-intro",
         "p3-blowup-yekutieli",
-        "p3-blowup-yekutieli-sobolev",
-        "blowup-cohomological-address",
         "weak-equiv-invariance",
         "weak-equiv-invariance-proof",
         "yekutieli-mapping-table",
       ],
     }),
 
-    // ── Localized knots (trimmed — hadrons/particles moved out) ────────
+    // ── Localized knots & Archimedean specialisations ─────────────────
     section({
-      title: "Localized Knots",
-      label: "sec:localized-knots",
+      title: "Localized knots and Archimedean specialisations",
+      label: "sec:archimedean-lifting-foundations",
+      renamedFrom: ["sec:localized-knots"],
       blocks: [
         "localized-knot-intro",
         "localized-knot",
-        "localized-knot-remark",
-      ],
-    }),
-
-    // ── Archimedean specialisations ──────────────────────────────────
-    // Detangler P4 split (2026-05-23): 25-block sec:archimedean-lifting
-    // split 3-way into foundations + topological-mass-formula +
-    // topological-mass-variants.
-    // Reading-order drain L4 (2026-11-21): conj:quantum-dilogarithm and its
-    // proof moved to mass-endomorphism after prop:topological-mass-upper-bound;
-    // the two topological-mass sections, left holding only their (stale)
-    // intros, were removed and the outro now closes the foundations section.
-    section({
-      title: "Archimedean specialisations: foundations",
-      label: "sec:archimedean-lifting-foundations",
-      blocks: [
         "archimedean-lifting-intro",
         "jet-prolongation-C",
         "jet-prolongation-C-proof",
-        "yekutieli-archimedean-band",
         "qu-to-qou-proof",
-        // mass-identity-C, mass-identity-C-proof, mass-geometric-drag
-        // moved to mass-theory (2026-05-27).
         "euler-char-stability-C",
         "brane-boundary-structure-proof",
         "outro-lifting-and-descent",
+      ],
+    }),
+
+    section({
+      title: "Задачи: Worked Problems",
+      label: "sec:lifting-zadachi",
+      blocks: [
+        "jet-prolongation-su2",
+        "recursive-brane-tower-su2",
+        "brane-tower-levels",
+        "descent-lemma-su2",
+        "descent-involution-su2",
+        "yekutieli-lifting-condition-su2",
+        "quantum-characteristic-classes-su2",
+        "yekutieli-lifting-su2",
+        "qu-to-qou-su2",
+        "direct-limit-algebra-su2",
+        "vacuum-state-su2",
+        "descent-eigenspaces-su2",
+        "brane-boundary-su2",
+      ],
+    }),
+
+    section({
+      title: "Notes et remarques: Notes and Remarks",
+      label: "sec:lifting-complements",
+      blocks: [
+        "prolongation-categorical",
+        "arc-space-brane-tower",
+        "reeb-primes-as-orbits",
+        "yekutieli-setting-explicit",
+        "kummer-filtration-obstruction",
+        "hkr-theorem",
+        "s1-action-and-loop-space",
+        "motivic-galois-character-remark",
+        "kummer-tower-motivic-galois",
+        "direct-limit-algebra-remark",
+        "direct-limit-lusztig",
+        "stack-like-structure",
+        "global-gluing-interpretation",
+        "ordering-jet-compatibility-time",
+        "algebraic-filter-physical",
+        "fermionic-twisted-sectors",
+        "brane-boundary-remark",
+        "descent-reduction-zero",
+        "descent-reduction",
+        "descent-reduction-two",
+        "descent-reduction-three",
+        "descent-fixed-point",
+        "yekutieli-triple-remark",
+        "ccg-cosimplicial-identities-remark",
+        "jet-as-descent",
+        "p3-blowup-yekutieli-sobolev",
+        "blowup-cohomological-address",
+        "localized-knot-remark",
+        "yekutieli-archimedean-band",
+      ],
+    }),
+
+    // ── Causal cone and the energy–momentum relation (owner, 2026-12-10: end of Volume I) ─
+    section({
+      title: "The causal cone and the energy--momentum relation",
+      label: "sec:causal-cone-energy-momentum",
+      blocks: [
+        "causal-cone-energy-momentum-intro",
+        "information-speed-of-light",
+        "energy-momentum-relation",
+        "energy-momentum-relation-proof",
+        "mass-energy-equivalence",
+        "mass-energy-legendre-proof",
       ],
     }),
   ],

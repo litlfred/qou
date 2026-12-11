@@ -15,6 +15,7 @@ export default paper({
   title: paperIdentity.title,
   authors: paperIdentity.authors,
   affiliations: [],
+  emails: ["frederick.leitner@gmail.com"],
   date: paperIdentity.date,
   abstract:
     // The notice is set in the draft banner's maroon (#b3261e) and in bold.
