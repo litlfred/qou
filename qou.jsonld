@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/b29734203dbb7f92b69f93ab264b1f5f0dc5c96b",
-  "sourceCommitSha": "b29734203dbb7f92b69f93ab264b1f5f0dc5c96b",
-  "sourceTree": "7fde676ec35cd8bd5c1b82ed89e18560178a912e",
-  "sourceCommitAt": "2026-12-10T21:49:20+01:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/6eaa0652a6f8d0ba7f8ed657cb6b95fdaa397c02",
+  "sourceCommitSha": "6eaa0652a6f8d0ba7f8ed657cb6b95fdaa397c02",
+  "sourceTree": "e4fc8e53ab14b44bd5821f450fd7317d07fa34c3",
+  "sourceCommitAt": "2026-12-11T01:27:32+01:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -11174,15 +11174,6 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/braids-and-knots/jones-markov-trace",
-      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/braids-and-knots/jones-markov-trace",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/braids-and-knots/jones-markov-trace (folio/quantum-observable-universe/braids-and-knots/jones-markov-trace), each pinned to the hash it attested.",
-      "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/jones-markov-trace.attestations.json",
-      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
-    },
-    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/braids-and-knots/markov-axioms-primitive",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/braids-and-knots/markov-axioms-primitive",
@@ -11216,15 +11207,6 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/braids-and-knots/proton-normaliser-kl-coordinate (folio/quantum-observable-universe/braids-and-knots/proton-normaliser-kl-coordinate), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/proton-normaliser-kl-coordinate.attestations.json",
-      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
-    },
-    {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/braids-and-knots/r-matrix-braiding-structure",
-      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/braids-and-knots/r-matrix-braiding-structure",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/braids-and-knots/r-matrix-braiding-structure (folio/quantum-observable-universe/braids-and-knots/r-matrix-braiding-structure), each pinned to the hash it attested.",
-      "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/r-matrix-braiding-structure.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -15611,6 +15593,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/braids-and-knots/jones-markov-trace",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/braids-and-knots/jones-markov-trace (folio/quantum-observable-universe/braids-and-knots/jones-markov-trace), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/no-goedel-closed-chains-remark",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/no-goedel-closed-chains-remark",
@@ -15635,6 +15626,15 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-observable-universes/q-reeb-vector-field (folio/quantum-observable-universe/quantum-observable-universes/q-reeb-vector-field), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/q-reeb-vector-field.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/braids-and-knots/r-matrix-braiding-structure",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/braids-and-knots/r-matrix-braiding-structure (folio/quantum-observable-universe/braids-and-knots/r-matrix-braiding-structure), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -15830,7 +15830,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 31740,
+      "fileCount": 31761,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -16166,7 +16166,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 8495,
+      "fileCount": 8497,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {

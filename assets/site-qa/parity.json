@@ -9,6 +9,10 @@
   {
    "what": "cat-harness-tools/",
    "ruling": "owner, 2026-11-10: the base IG's pages should not be in an IG's site, only cross referenced — another layer's pages are linked on its own site, not copied into a scoped (IG) site"
+  },
+  {
+   "what": "folio-assistant-core/",
+   "ruling": "owner, 2026-11-10: the base IG's pages should not be in an IG's site, only cross referenced — another layer's pages are linked on its own site, not copied into a scoped (IG) site"
   }
  ],
  "current": {
@@ -64,13 +68,13 @@
   ]
  },
  "candidate": {
-  "pages": 82205,
+  "pages": 81254,
   "counts": {
    "siteNav": 0,
-   "search": 74139,
-   "navbarRow": 74139,
-   "rail": 76826,
-   "translationMeta": 2817
+   "search": 73511,
+   "navbarRow": 73511,
+   "rail": 76198,
+   "translationMeta": 2489
   },
   "dirs": [
    "about",
@@ -85,7 +89,6 @@
    "en",
    "es",
    "figure-provenance",
-   "folio-assistant-core",
    "folio-assistant-sci",
    "fothleitner2003-quaternionic-flags",
    "fr",

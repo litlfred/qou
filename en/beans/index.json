@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2259,
+      "count": 2261,
       "unit": "open beans"
     }
   },
@@ -67523,6 +67523,21 @@
       "page": "qou-mqfl/"
     },
     {
+      "id": "qou-mr0u",
+      "title": "Derive the electroweak threshold M_R / M_U (sin^2 theta_W running scale) instead of listing candidates",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-d69e",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T00:30:00Z",
+      "updatedAt": "2026-12-11T00:30:00Z",
+      "preview": "Opened 2026-12-11 by the producers/B4/C5 sibling on the owner card 2026-12-10 (verbatim): \"Keep open; list 4 candidates, none selected (Recommended)\". Linked: qou-d69e (sin^2 theta_W row), qou-ac0w, qou-w5e5.\n\n**Gap.** Table 3.7c sin^2 theta_W row runs from sin^2 theta_W(M_U) = 3/8 to M_Z, but the log-period ln(M_U/M_Z) (and, for the two-stage form, M_R(q0)) is not derived. The corpus has four can",
+      "file": "beans/defs/qou-mr0u--derive-the-weinberg-threshold-m-r-m-u-from-the-corpus.md",
+      "page": "qou-mr0u/"
+    },
+    {
       "id": "qou-mr0x",
       "title": "RC drain: q-casimir-classical-limit (agreement stale)",
       "status": "completed",
@@ -90034,6 +90049,21 @@
       "page": "qou-ue8e/"
     },
     {
+      "id": "qou-ue9e",
+      "title": "Derive the tritium parity offset δ₃ = 0 (prop:tritium-qvalue-symbolic assumes it)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-10T23:59:06Z",
+      "updatedAt": "2026-12-10T23:59:06Z",
+      "preview": "Owner card 2026-12-10 on #13103 (verbatim): \"Approve all; tritium gets a bean if δ₃=0 not derived (Recommended)\".\n\nprop:tritium-qvalue-symbolic now reads \"assuming δ₃ = 0\": its closed form uses the\nparity-offset identification Q = (Σ_char + δ_A)·m_e of rem:positron-correction with δ₃ = 0.\n\nCorpus grep 2026-12-10 (skills/local/corpus-grep-checklist.md; corpus-search \"parity offset\",\n\"positron corre",
+      "file": "beans/defs/qou-ue9e--derive-the-tritium-parity-offset-3-0-prop-tritium-qv.md",
+      "page": "qou-ue9e/"
+    },
+    {
       "id": "qou-uea1",
       "title": "Cite 2304.12545v1.pdf at conj:borromean-bloch-group-element",
       "status": "completed",
@@ -110682,14 +110712,14 @@
         "file": "beans/defs/qou-0uga--sm-eightfold-way-and-physics-scope.md",
         "status": "in-progress",
         "epics": 11,
-        "total": 299,
+        "total": 300,
         "closed": 125,
-        "open": 174,
+        "open": 175,
         "inProgress": 7,
-        "todo": 167,
+        "todo": 168,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.4180602006688963,
+        "share": 0.4166666666666667,
         "page": "qou-0uga/"
       },
       {
@@ -110757,9 +110787,9 @@
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 429,
-    "openTotal": 2259,
-    "coveredOpen": 1817,
+    "orphanOpen": 430,
+    "openTotal": 2261,
+    "coveredOpen": 1818,
     "duplicateIds": 0
   }
 }

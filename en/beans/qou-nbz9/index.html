@@ -1226,8 +1226,8 @@ details.bb-more > .bb-log-list {
 <p>These now enter the review ledger as <code>needs-agent</code>, so <code>--check-ledger</code> exits 1 until each carries a verdict. That is the gate working as designed — the same posture as <a href="https://github.com/litlfred/qou/pull/4882">PR #4882</a> §3, not a regression.</p>
 <p>Each needs the standard self-assuming adjudication: is the carrier inhabited, and if so is the instance <strong>non-degenerate</strong>? Note from the 2026-08-09 drain that inhabitation alone is a weak discriminator — watch for the reflexive diagonal, the trivial/<code>Empty</code> index, the stipulated constant, and the zero model (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-09-inhabitation-is-a-weak-discriminator.md"><code>docs/audits/2026-08-09-inhabitation-is-a-weak-discriminator.md</code></a>).</p>
 <ul>
-<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/braids-and-knots/r-matrix-braiding-structure.lean#L108"><code>folio/quantum-observable-universe/braids-and-knots/r-matrix-braiding-structure.lean:108</code></a> — <code>braid_rep_from_R_check</code></li>
-<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/braids-and-knots/r-matrix-braiding-structure.lean#L86"><code>folio/quantum-observable-universe/braids-and-knots/r-matrix-braiding-structure.lean:86</code></a> — <code>r_matrix_braiding_structure</code></li>
+<li><code>folio/quantum-observable-universe/braids-and-knots/r-matrix-braiding-structure.lean:108</code> — <code>braid_rep_from_R_check</code></li>
+<li><code>folio/quantum-observable-universe/braids-and-knots/r-matrix-braiding-structure.lean:86</code> — <code>r_matrix_braiding_structure</code></li>
 <li><code>folio/quantum-observable-universe/lean/QOU/BraidKnot/Cl3Zeta5PslqIndependence.lean:37</code> — <code>pslq_independence</code></li>
 <li><code>folio/quantum-observable-universe/lean/QOU/BraidKnot/KnotIndexedConvolutionGrid.lean:35</code> — <code>grid_placement</code></li>
 <li><code>folio/quantum-observable-universe/lean/QOU/BraidKnot/LevelSufficiency.lean:112</code> — <code>LevelSufficiency</code></li>

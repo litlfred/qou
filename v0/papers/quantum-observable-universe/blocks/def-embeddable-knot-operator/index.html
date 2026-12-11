@@ -39,45 +39,11 @@
   "provenance": "authored"
 }
 </script>
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-
-<script>
-addEventListener("DOMContentLoaded", () => {
-  // Rendered as each equation nears the viewport, not all at once: a paper
-  // page can hold ~80,000 equations, and rendering them up front measured 78 s
-  // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
-  const render = (el) => {
-    const display = el.classList.contains("math-display");
-    const out = document.createElement(display ? "div" : "span");
-    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
-    catch { return; }
-    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
-    host.replaceWith(out);
-  };
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
-  }, { rootMargin: "1500px 0px" });
-  // Blocks a lazy page loads later call this on what they add (bean v433).
-  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
-  window.faMathObserve(document);
-});
-</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/def-embeddable-knot-operator/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>def:embeddable-knot-operator</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-embeddable-knot-operator</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:embeddable-knot-operator">en/quantum-observable-universe/#def:embeddable-knot-operator</a>.</p>
-<section class="fa-node-text">
-<p><span class="fa-block-kind">Definition</span> <strong>Embeddable knot operator with geometric overlap weight.</strong> An <strong><dfn class="defterm" id="term-embeddable-knot-operator">embeddable knot operator</dfn></strong> is a knot operator <code class="language-math math-inline">K</code> together with an embedding of its braid into the ambient <code class="language-math math-inline">3</code>-manifold, carrying an <strong>overlap weight</strong> <code class="language-math math-inline">w \in (0, 1]</code> determined by the embedding direction relative to a fixed axis. Its <strong>binding contribution</strong> is</p>
-<pre><code class="language-math math-display">  \mathfrak{E}_{\mathrm{bind}}(K) = \mathfrak{E}_0(K)\, w ,</code></pre>
-<p>where <code class="language-math math-inline">\mathfrak{E}_0(K)</code> is the un-embedded channel binding. The operator is <strong>axial</strong> if its braid runs along the axis, in which case <code class="language-math math-inline">w = 1</code>, and <strong>transverse</strong> if its braid lies in the plane transverse to the axis, in which case <code class="language-math math-inline">w = w_\perp &#x3C; 1</code>, the transverse/axial overlap ratio fixed per system. The binding of a composite is the overlap-weighted sum</p>
-<pre><code class="language-math math-display">  \mathfrak{E}_{\mathrm{bind}}\Bigl(\textstyle\bigcup_i K_i\Bigr) = \sum_i \mathfrak{E}_0(K_i)\, w_i .</code></pre>
-</div>
-<div class="fa-block fa-block-proposition" markdown="1">
-
-</section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/embeddable-knot-operator.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/embeddable-knot-operator.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Definition</code> <code>doco:Section</code></p>
 <dl>

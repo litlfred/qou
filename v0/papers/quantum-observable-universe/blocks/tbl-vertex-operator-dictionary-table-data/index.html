@@ -80,13 +80,13 @@ addEventListener("DOMContentLoaded", () => {
 <tbody>
 <tr>
 <td>Graded state space <code class="language-math math-inline">V = \bigoplus V_n</code></td>
-<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brane">Brane</a> tower <code class="language-math math-inline">\bigoplus A_n = \bigoplus J^n(A_0)</code></td>
-<td><a href="../../../../../en/quantum-observable-universe/#def:recursive-brane-tower">brane tower</a></td>
+<td>Hecke tower <code class="language-math math-inline">\bigoplus_n H_n</code>, levels joined by <code class="language-math math-inline">\iota\colon H_n \hookrightarrow H_{n+1}</code></td>
+<td><a href="../../../../../en/quantum-observable-universe/#def:vertex-operator">vertex operator</a></td>
 </tr>
 <tr>
 <td>Conformal weight <code class="language-math math-inline">n</code></td>
-<td>Jet prolongation level <code class="language-math math-inline">n</code></td>
-<td><a href="../../../../../en/quantum-observable-universe/#prop:jet-prolongation">jet prolongation</a></td>
+<td>Number of strands <code class="language-math math-inline">n</code> (level <code class="language-math math-inline">H_n</code> of the tower)</td>
+<td><a href="../../../../../en/quantum-observable-universe/#def:vertex-operator">vertex operator</a></td>
 </tr>
 <tr>
 <td>Formal variable <code class="language-math math-inline">z</code></td>
@@ -100,7 +100,7 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 <tr>
 <td>Modes <code class="language-math math-inline">a_m</code></td>
-<td>Laurent coefficients of <code class="language-math math-inline">\check{R}_{(a)}</code> on <code class="language-math math-inline">\mathcal{S}_p</code></td>
+<td>Operators <code class="language-math math-inline">x \mapsto E_n(a\,\sigma_n^{m}\,\iota(x))</code> on <code class="language-math math-inline">H_n</code>, through the conditional expectation of the Markov trace</td>
 <td><a href="../../../../../en/quantum-observable-universe/#def:vertex-operator">vertex operator</a></td>
 </tr>
 <tr>
@@ -110,13 +110,13 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 <tr>
 <td><code class="language-math math-inline">L_{-1}</code> (translation)</td>
-<td>Jet prolongation <code class="language-math math-inline">j\colon A_n \to A_{n+1}</code></td>
-<td><a href="../../../../../en/quantum-observable-universe/#prop:jet-prolongation">jet prolongation</a></td>
+<td>Inclusion <code class="language-math math-inline">\iota\colon H_n \to H_{n+1}</code> (add a strand)</td>
+<td><a href="../../../../../en/quantum-observable-universe/#def:vertex-operator">vertex operator</a></td>
 </tr>
 <tr>
 <td>Vacuum <code class="language-math math-inline">\lvert 0 \rangle</code></td>
-<td>Unknot <code class="language-math math-inline">1 \in A_0</code></td>
-<td>identity of coordinate ring</td>
+<td>Unknot <code class="language-math math-inline">1 \in H_0</code></td>
+<td>identity of the ground ring</td>
 </tr>
 <tr>
 <td>OPE singularity <code class="language-math math-inline">(z - w)^{-n}</code></td>
