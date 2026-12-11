@@ -33,14 +33,14 @@ correspondence: there is no re-indexing to justify.
   - the entry at `(s_k·T, T)` is `offDiag`, when the swap is admissible;
   - everything else is `0`.
 * `genMat_diag`, `genMat_of_not_admissible`, `genMat_apply_of_ne` — the computation rules.
-* `genMat_quadratic` — **the Hecke quadratic relation `σ² = (q - q⁻¹)σ + 1`, on all of
+* `genMat_quadratic_of_isUnit` — **the Hecke quadratic relation `σ² = (q - q⁻¹)σ + 1`, on all of
   `SYT μ` at once**, for arbitrary shape.  This is what route (c) was chosen for: the
   relation is proved *globally*, not one orbit at a time and then glued.
 
 ## Scope
 
 **All three Hecke relations are proved on all of `SYT μ`, unconditionally** —
-`genMat_quadratic`, `genMat_far_comm`, and `genMat_braid`.  No hypothesis on the orbit: the
+`genMat_quadratic_of_isUnit`, `genMat_far_comm`, and `genMat_braid_of_isUnit`.  No hypothesis on the orbit: the
 braid dispatches on three admissibility flags to seven shape theorems (sizes `1`, `2` in two
 orientations, `3` in three positions, and the generic `6`), with every further hypothesis
 those need *derived* through the classification iffs in `TableauCells`.
@@ -70,7 +70,7 @@ open TableauCells Seminormal
 
 namespace SeminormalRep
 
-variable {μ : YoungDiagram} {K : Type*} [Field K] (q : K)
+variable {μ : YoungDiagram} {K : Type*} [CommRing K] (q : K)
 
 /-- `Matrix`'s ring structure needs decidable equality on the index type as well as
 finiteness — it is what makes the identity matrix definable.
@@ -174,10 +174,10 @@ row — even though the entry rule offers it an off-diagonal slot.
 This is the coherence condition for the smaller orbits: the uniform rule in `genMat` would
 give a size-`1` orbit an off-diagonal partner entry, and the construction only works because
 `seminormalParam_mul_neg_one` forces that entry to `0`. -/
-@[simp] theorem offDiag_neg_one (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) : offDiag q (-1) = 0 := by
+@[simp] theorem offDiag_neg_one_of_isUnit (hq0 : IsUnit q) (hq2 : GenericParameter.GenericUnits q) : offDiag q (-1) = 0 := by
   unfold offDiag
   rw [if_pos (by omega : (-1 : ℤ) < 0), neg_neg, mul_comm,
-    seminormalParam_mul_neg_one q hq0 (GenericParameter.sq_ne_one hq2)]
+    seminormalParam_mul_neg_one_of_isUnit q hq0 (hq2.isUnit (by norm_num)) (hq2.isUnit (by norm_num))]
   ring
 
 /-- Off the negative branch, `offDiag` is the plain `1`. -/
@@ -192,34 +192,12 @@ theorem offDiag_of_not_neg {d : ℤ} (h : ¬ d < 0) : offDiag q d = 1 := by
 
 /-- **The determinant factor vanishes at either scalar distance.**  The form the smaller
 orbits consume: whenever a generator fixes a tableau, `1 + a(d)a(-d) = 0`. -/
-theorem one_add_seminormalParam_mul_neg_of_scalar (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) {d : ℤ}
+theorem one_add_seminormalParam_mul_neg_of_scalar_of_isUnit (hq0 : IsUnit q) (hq2 : GenericParameter.GenericUnits q) {d : ℤ}
     (hd : d = 1 ∨ d = -1) :
     1 + seminormalParam q d * seminormalParam q (-d) = 0 := by
   rcases hd with rfl | rfl
-  · rw [seminormalParam_mul_neg_one q hq0 (GenericParameter.sq_ne_one hq2)]; ring
-  · rw [show -(-1 : ℤ) = 1 from rfl, mul_comm, seminormalParam_mul_neg_one q hq0 (GenericParameter.sq_ne_one hq2)]; ring
-
-/-- **`q ≠ 0` and `q² ≠ 1` is exactly the condition for a real `q` not to be a root of
-unity**, hence for `q ^ (-2d) ≠ 1` at every nonzero axial distance — which is what keeps
-`seminormalParam` off its pole.
-
-This is *sharp over `ℝ`*, and that matters for the hypotheses of the whole file.  `q^m = 1`
-with `m ≠ 0` forces `|q| = 1`, hence `q = ±1`, hence `q² = 1`; so no further condition is
-available to assume and none is needed.  In particular the natural-looking `0 < q ∧ q ≠ 1`
-is **stronger than required** — negative `q` is fine as long as `q ≠ -1` — while a bare
-`q ≠ 0` is **too weak**, since `q = -1` genuinely degenerates the seminormal form (see the
-`S1` discussion in `SeminormalParam.lean`).
-
-**The two halves now live apart.**  This used to be proved here by `Real.log`, which fused
-"`q ≠ 0 ∧ q² ≠ 1` implies `q` is not a root of unity" (an `ℝ` fact, and the *only* place the
-`ℝ` in the Wedderburn cone is doing real work) with "not a root of unity implies no nonzero
-power is `1`" (true over any field).  They are now
-`GenericParameter.ofSqNeOne` and `GenericParameter.zpow_ne_one` respectively, so the
-statement below is unchanged and all ~40 call sites are untouched, while the `ℝ`-specific
-step is isolated and named.  Bean `qou-j377`. -/
-theorem zpow_ne_one {q : K} (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q)
-    {m : ℤ} (hm : m ≠ 0) : q ^ m ≠ 1 :=
-  QOU.SchurWeyl.GenericParameter.zpow_ne_one hq2 hm
+  · rw [seminormalParam_mul_neg_one_of_isUnit q hq0 (hq2.isUnit (by norm_num)) (hq2.isUnit (by norm_num))]; ring
+  · rw [show -(-1 : ℤ) = 1 from rfl, mul_comm, seminormalParam_mul_neg_one_of_isUnit q hq0 (hq2.isUnit (by norm_num)) (hq2.isUnit (by norm_num))]; ring
 
 /-- **The swap moves every tableau it is defined on.**  `s_k·T` differs from `T` already at
 the cell holding `k`, which carries `k+1` afterwards. -/
@@ -274,19 +252,19 @@ The proof is a two-case split on `SwapAdmissible`, which is the trichotomy of
 
 No block-diagonal decomposition is constructed or needed: the block structure is read off
 the entry rules column by column. -/
-theorem genMat_quadratic (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (k : ℕ) (hk : 1 ≤ k)
+theorem genMat_quadratic_of_isUnit (hq0 : IsUnit q) (hq2 : GenericParameter.GenericUnits q) (k : ℕ) (hk : 1 ≤ k)
     (hkn : k + 1 ≤ μ.cells.card) :
     genMat q k hk hkn * genMat q k hk hkn
-      = (q - q⁻¹) • genMat q k hk hkn
+      = (q - Ring.inverse q) • genMat q k hk hkn
         + (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) := by
   classical
   ext T' T
   have hkI : k ∈ Set.Icc 1 μ.cells.card := ⟨hk, by omega⟩
   have hkI' : k + 1 ∈ Set.Icc 1 μ.cells.card := ⟨by omega, hkn⟩
   have hd0 : axialDist T k ≠ 0 := axialDist_ne_zero T hkI hkI'
-  have hpow : q ^ (-2 * axialDist T k) ≠ 1 := zpow_ne_one hq2 (by omega)
+  have hpow : IsUnit (1 - GenericParameter.rzpow q (-2 * axialDist T k)) := hq2.isUnit (by omega)
   have hsum : seminormalParam q (axialDist T k) + seminormalParam q (-axialDist T k)
-      = q - q⁻¹ := seminormalParam_add_neg q _ hq0 hpow
+      = q - Ring.inverse q := seminormalParam_add_neg_of_isUnit q _ hq0 hpow
   rw [Matrix.mul_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Matrix.one_apply]
   by_cases hadm : SwapAdmissible T k
   · -- `σ_k` moves `T`: the `2 × 2` block `{T, s_k·T}`
@@ -334,10 +312,12 @@ theorem genMat_quadratic (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity 
       · intro h; exact absurd (Finset.mem_univ T) h
     rw [hcol]
     have hroot : seminormalParam q (axialDist T k) * seminormalParam q (axialDist T k)
-        = (q - q⁻¹) * seminormalParam q (axialDist T k) + 1 := by
+        = (q - Ring.inverse q) * seminormalParam q (axialDist T k) + 1 := by
       rcases axialDist_trichotomy T hkI hkI' with h | h | h
-      · rw [h, seminormalParam_one q hq0 (GenericParameter.sq_ne_one hq2)]; field_simp; ring
-      · rw [h, seminormalParam_neg_one q hq0 (GenericParameter.sq_ne_one hq2)]; field_simp; ring
+      · rw [h, seminormalParam_one_of_isUnit q hq0 (hq2.isUnit (by norm_num))]
+        linear_combination Ring.mul_inverse_cancel q hq0
+      · rw [h, seminormalParam_neg_one_of_isUnit q hq0 (hq2.isUnit (by norm_num))]
+        linear_combination Ring.mul_inverse_cancel q hq0
       · exact absurd h hadm
     rcases eq_or_ne T' T with rfl | hT'T
     · rw [genMat_diag, if_pos rfl]; linear_combination hroot
@@ -750,7 +730,7 @@ wired to actual `genMat` entries rather than to abstract parameters.
 The hypotheses are the six admissibilities of a generic orbit.  They are *not* redundant
 even for this single row: the `(T, D)` and `(T, E)` entries are only known to vanish once
 `D` and `E` exist as tableaux, which is what `hDk` and `hEl` provide. -/
-theorem genMat_braid_apply_diag (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (k : ℕ) (hk : 1 ≤ k)
+theorem genMat_braid_apply_diag_of_isUnit (hq0 : IsUnit q) (hq2 : GenericParameter.GenericUnits q) (k : ℕ) (hk : 1 ≤ k)
     (hkn : k + 1 ≤ μ.cells.card) (hl : 1 ≤ k + 1) (hln : k + 1 + 1 ≤ μ.cells.card)
     {T : StandardYoungTableau μ}
     (hka : SwapAdmissible T k) (hla : SwapAdmissible T (k + 1))
@@ -826,13 +806,13 @@ theorem genMat_braid_apply_diag (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootO
     rw [← hdE]; exact axialDist_ne_zero A hkI' hkI''
   have hprodp := offDiag_mul_neg q hp0
   have hprodr := offDiag_mul_neg q hr0
-  have hsump := seminormalParam_add_neg q _ hq0 (zpow_ne_one hq2 (by omega : -2 * axialDist T k ≠ 0))
-  have hsumr := seminormalParam_add_neg q _ hq0
-    (zpow_ne_one hq2 (by omega : -2 * axialDist T (k + 1) ≠ 0))
-  have hrel := seminormalParam_rel q (axialDist T k) (axialDist T (k + 1)) hq0
-    (zpow_ne_one hq2 (by omega : -2 * axialDist T k ≠ 0))
-    (zpow_ne_one hq2 (by omega : -2 * axialDist T (k + 1) ≠ 0))
-    (zpow_ne_one hq2 (by omega : -2 * (axialDist T k + axialDist T (k + 1)) ≠ 0))
+  have hsump := seminormalParam_add_neg_of_isUnit q _ hq0 (hq2.isUnit (by omega : -2 * axialDist T k ≠ 0))
+  have hsumr := seminormalParam_add_neg_of_isUnit q _ hq0
+    (hq2.isUnit (by omega : -2 * axialDist T (k + 1) ≠ 0))
+  have hrel := seminormalParam_rel_of_isUnit q (axialDist T k) (axialDist T (k + 1)) hq0
+    (hq2.isUnit (by omega : -2 * axialDist T k ≠ 0))
+    (hq2.isUnit (by omega : -2 * axialDist T (k + 1) ≠ 0))
+    (hq2.isUnit (by omega : -2 * (axialDist T k + axialDist T (k + 1)) ≠ 0))
   -- `(a₂ - a₁)` times the relation, plus the two trace identities and the two
   -- determinant identities; see `braid_diag_identity` for the factorisation.
   linear_combination
@@ -856,7 +836,7 @@ relation `seminormalParam_rel`, with multiples `(a₂ - a₁)`, `-off(p)`, `+off
 Non-generic orbits — where one of the five non-`T` words fails to be `SwapAdmissible` and
 terms drop — are **not** covered here; that case tree is the remaining work on
 `hoefsmit_seminormal_rep`. -/
-theorem genMat_braid_generic (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (k : ℕ) (hk : 1 ≤ k)
+theorem genMat_braid_generic_of_isUnit (hq0 : IsUnit q) (hq2 : GenericParameter.GenericUnits q) (k : ℕ) (hk : 1 ≤ k)
     (hkn : k + 1 ≤ μ.cells.card) (hl : 1 ≤ k + 1) (hln : k + 1 + 1 ≤ μ.cells.card)
     {T : StandardYoungTableau μ}
     (hka : SwapAdmissible T k) (hla : SwapAdmissible T (k + 1))
@@ -945,14 +925,14 @@ theorem genMat_braid_generic (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUn
     rw [← dAl]; exact axialDist_ne_zero A hkI' hkI''
   have hprodp := offDiag_mul_neg q hp0
   have hprodr := offDiag_mul_neg q hr0
-  have hsump := seminormalParam_add_neg q (axialDist T k) hq0
-    (zpow_ne_one hq2 (by omega : -2 * axialDist T k ≠ 0))
-  have hsumr := seminormalParam_add_neg q (axialDist T (k + 1)) hq0
-    (zpow_ne_one hq2 (by omega : -2 * axialDist T (k + 1) ≠ 0))
-  have hrel := seminormalParam_rel q (axialDist T k) (axialDist T (k + 1)) hq0
-    (zpow_ne_one hq2 (by omega : -2 * axialDist T k ≠ 0))
-    (zpow_ne_one hq2 (by omega : -2 * axialDist T (k + 1) ≠ 0))
-    (zpow_ne_one hq2 (by omega : -2 * (axialDist T k + axialDist T (k + 1)) ≠ 0))
+  have hsump := seminormalParam_add_neg_of_isUnit q (axialDist T k) hq0
+    (hq2.isUnit (by omega : -2 * axialDist T k ≠ 0))
+  have hsumr := seminormalParam_add_neg_of_isUnit q (axialDist T (k + 1)) hq0
+    (hq2.isUnit (by omega : -2 * axialDist T (k + 1) ≠ 0))
+  have hrel := seminormalParam_rel_of_isUnit q (axialDist T k) (axialDist T (k + 1)) hq0
+    (hq2.isUnit (by omega : -2 * axialDist T k ≠ 0))
+    (hq2.isUnit (by omega : -2 * axialDist T (k + 1) ≠ 0))
+    (hq2.isUnit (by omega : -2 * (axialDist T k + axialDist T (k + 1)) ≠ 0))
   rw [genMat_braid_lhs_expand q k hk hkn hl hln hka hla hAl T',
     genMat_braid_rhs_expand q k hk hkn hl hln hka hla hBk T']
   by_cases h1 : T' = T
@@ -1110,13 +1090,13 @@ Only two rows are non-zero, and they close differently:
   case;
 * the `T` row is the generic diagonal identity **minus** the term `a₃·(1 + a₂a(-r))`, which
   the right-hand side does not produce here.  The two sides match only because that factor
-  is `0` — `one_add_seminormalParam_mul_neg_of_scalar`, available because `σ_{k+1}` fixing
+  is `0` — `one_add_seminormalParam_mul_neg_of_scalar_of_isUnit`, available because `σ_{k+1}` fixing
   `T` forces `r = ±1` by the trichotomy.
 
 So the smaller orbit is not a degenerate special case of the generic one: it is the generic
 identity with a term deleted, and the deletion is legitimate exactly because of the scalar
 degeneracy. -/
-theorem genMat_braid_of_succ_fixed (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (k : ℕ) (hk : 1 ≤ k)
+theorem genMat_braid_of_succ_fixed_of_isUnit (hq0 : IsUnit q) (hq2 : GenericParameter.GenericUnits q) (k : ℕ) (hk : 1 ≤ k)
     (hkn : k + 1 ≤ μ.cells.card) (hl : 1 ≤ k + 1) (hln : k + 1 + 1 ≤ μ.cells.card)
     {T : StandardYoungTableau μ}
     (hka : SwapAdmissible T k) (hla : ¬ SwapAdmissible T (k + 1))
@@ -1143,21 +1123,21 @@ theorem genMat_braid_of_succ_fixed (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRo
     · exact absurd h hla
   have hdeg : 1 + seminormalParam q (axialDist T (k + 1))
       * seminormalParam q (-axialDist T (k + 1)) = 0 :=
-    one_add_seminormalParam_mul_neg_of_scalar q hq0 hq2 hscalar
+    one_add_seminormalParam_mul_neg_of_scalar_of_isUnit q hq0 hq2 hscalar
   -- the algebraic inputs
   have hp0 : axialDist T k ≠ 0 := axialDist_ne_zero T hkI hkI'
   have hr0 : axialDist T (k + 1) ≠ 0 := axialDist_ne_zero T hkI' hkI''
   have hpr0 : axialDist T k + axialDist T (k + 1) ≠ 0 := by
     rw [← dAl]; exact axialDist_ne_zero A hkI' hkI''
   have hprodp := offDiag_mul_neg q hp0
-  have hsump := seminormalParam_add_neg q (axialDist T k) hq0
-    (zpow_ne_one hq2 (by omega : -2 * axialDist T k ≠ 0))
-  have hsumr := seminormalParam_add_neg q (axialDist T (k + 1)) hq0
-    (zpow_ne_one hq2 (by omega : -2 * axialDist T (k + 1) ≠ 0))
-  have hrel := seminormalParam_rel q (axialDist T k) (axialDist T (k + 1)) hq0
-    (zpow_ne_one hq2 (by omega : -2 * axialDist T k ≠ 0))
-    (zpow_ne_one hq2 (by omega : -2 * axialDist T (k + 1) ≠ 0))
-    (zpow_ne_one hq2 (by omega : -2 * (axialDist T k + axialDist T (k + 1)) ≠ 0))
+  have hsump := seminormalParam_add_neg_of_isUnit q (axialDist T k) hq0
+    (hq2.isUnit (by omega : -2 * axialDist T k ≠ 0))
+  have hsumr := seminormalParam_add_neg_of_isUnit q (axialDist T (k + 1)) hq0
+    (hq2.isUnit (by omega : -2 * axialDist T (k + 1) ≠ 0))
+  have hrel := seminormalParam_rel_of_isUnit q (axialDist T k) (axialDist T (k + 1)) hq0
+    (hq2.isUnit (by omega : -2 * axialDist T k ≠ 0))
+    (hq2.isUnit (by omega : -2 * axialDist T (k + 1) ≠ 0))
+    (hq2.isUnit (by omega : -2 * (axialDist T k + axialDist T (k + 1)) ≠ 0))
   -- peel the three factors; the `k+1` columns are scalar, the `k` column is not
   rw [genMat_mul_apply q k hk hkn (genMat q k hk hkn * genMat q (k + 1) hl hln) hka T',
     genMat_mul_apply_of_not_admissible q (k + 1) hl hln (genMat q k hk hkn) hla T',
@@ -1202,10 +1182,10 @@ theorem genMat_braid_of_succ_fixed (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRo
 /-- **The braid on the mirror size-`2` orbit** — `σ_{k+1}` moves `T`, `σ_k` fixes both `T`
 and `s_{k+1}·T`, so the orbit is `{T, s_{k+1}·T}`.
 
-The mirror of `genMat_braid_of_succ_fixed`, and it deletes the *other* term: here the **left**
+The mirror of `genMat_braid_of_succ_fixed_of_isUnit`, and it deletes the *other* term: here the **left**
 side lacks `a₃(1 + a₁a(-p))`, and the degeneracy that licenses it is at `p = ±1` rather than
 `r = ±1`.  The moved row is `braid_rowB_identity` verbatim. -/
-theorem genMat_braid_of_fixed_succ (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (k : ℕ) (hk : 1 ≤ k)
+theorem genMat_braid_of_fixed_succ_of_isUnit (hq0 : IsUnit q) (hq2 : GenericParameter.GenericUnits q) (k : ℕ) (hk : 1 ≤ k)
     (hkn : k + 1 ≤ μ.cells.card) (hl : 1 ≤ k + 1) (hln : k + 1 + 1 ≤ μ.cells.card)
     {T : StandardYoungTableau μ}
     (hka : ¬ SwapAdmissible T k) (hla : SwapAdmissible T (k + 1))
@@ -1232,20 +1212,20 @@ theorem genMat_braid_of_fixed_succ (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRo
     · exact absurd h hka
   have hdegp : 1 + seminormalParam q (axialDist T k)
       * seminormalParam q (-axialDist T k) = 0 :=
-    one_add_seminormalParam_mul_neg_of_scalar q hq0 hq2 hscalar
+    one_add_seminormalParam_mul_neg_of_scalar_of_isUnit q hq0 hq2 hscalar
   have hp0 : axialDist T k ≠ 0 := axialDist_ne_zero T hkI hkI'
   have hr0 : axialDist T (k + 1) ≠ 0 := axialDist_ne_zero T hkI' hkI''
   have hpr0 : axialDist T k + axialDist T (k + 1) ≠ 0 := by
     rw [← dBk]; exact axialDist_ne_zero B hkI hkI'
   have hprodr := offDiag_mul_neg q hr0
-  have hsump := seminormalParam_add_neg q (axialDist T k) hq0
-    (zpow_ne_one hq2 (by omega : -2 * axialDist T k ≠ 0))
-  have hsumr := seminormalParam_add_neg q (axialDist T (k + 1)) hq0
-    (zpow_ne_one hq2 (by omega : -2 * axialDist T (k + 1) ≠ 0))
-  have hrel := seminormalParam_rel q (axialDist T k) (axialDist T (k + 1)) hq0
-    (zpow_ne_one hq2 (by omega : -2 * axialDist T k ≠ 0))
-    (zpow_ne_one hq2 (by omega : -2 * axialDist T (k + 1) ≠ 0))
-    (zpow_ne_one hq2 (by omega : -2 * (axialDist T k + axialDist T (k + 1)) ≠ 0))
+  have hsump := seminormalParam_add_neg_of_isUnit q (axialDist T k) hq0
+    (hq2.isUnit (by omega : -2 * axialDist T k ≠ 0))
+  have hsumr := seminormalParam_add_neg_of_isUnit q (axialDist T (k + 1)) hq0
+    (hq2.isUnit (by omega : -2 * axialDist T (k + 1) ≠ 0))
+  have hrel := seminormalParam_rel_of_isUnit q (axialDist T k) (axialDist T (k + 1)) hq0
+    (hq2.isUnit (by omega : -2 * axialDist T k ≠ 0))
+    (hq2.isUnit (by omega : -2 * axialDist T (k + 1) ≠ 0))
+    (hq2.isUnit (by omega : -2 * (axialDist T k + axialDist T (k + 1)) ≠ 0))
   rw [genMat_mul_apply_of_not_admissible q k hk hkn
       (genMat q k hk hkn * genMat q (k + 1) hl hln) hka T',
     genMat_mul_apply q (k + 1) hl hln (genMat q k hk hkn) hla T',
@@ -1306,10 +1286,10 @@ final assembly must split further on `hAl`/`hBk` rather than stopping at `(hka, 
 /-- **Size-`3` orbit, `T` at the `σ_{k+1}`-fixed end.**  `σ_k` moves `T`, `σ_{k+1}` fixes it,
 but `s_k·T` *is* `(k+1)`-admissible, so the orbit runs `T → s_k·T → s_{k+1}s_k·T` and stops.
 
-Compared with the size-`2` case `genMat_braid_of_succ_fixed`, the `T` and `s_k·T` rows carry
+Compared with the size-`2` case `genMat_braid_of_succ_fixed_of_isUnit`, the `T` and `s_k·T` rows carry
 the *same* two identities; what is new is the third row, which closes by `ring` alone once
 `axialDist_swapTableau_word_left` supplies `d_k(s_{k+1}s_k·T) = r`. -/
-theorem genMat_braid_of_succ_fixed_three (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (k : ℕ) (hk : 1 ≤ k)
+theorem genMat_braid_of_succ_fixed_three_of_isUnit (hq0 : IsUnit q) (hq2 : GenericParameter.GenericUnits q) (k : ℕ) (hk : 1 ≤ k)
     (hkn : k + 1 ≤ μ.cells.card) (hl : 1 ≤ k + 1) (hln : k + 1 + 1 ≤ μ.cells.card)
     {T : StandardYoungTableau μ}
     (hka : SwapAdmissible T k) (hla : ¬ SwapAdmissible T (k + 1))
@@ -1348,20 +1328,20 @@ theorem genMat_braid_of_succ_fixed_three (hq0 : q ≠ 0) (hq2 : GenericParameter
     · exact absurd h hla
   have hdeg : 1 + seminormalParam q (axialDist T (k + 1))
       * seminormalParam q (-axialDist T (k + 1)) = 0 :=
-    one_add_seminormalParam_mul_neg_of_scalar q hq0 hq2 hscalar
+    one_add_seminormalParam_mul_neg_of_scalar_of_isUnit q hq0 hq2 hscalar
   have hp0 : axialDist T k ≠ 0 := axialDist_ne_zero T hkI hkI'
   have hr0 : axialDist T (k + 1) ≠ 0 := axialDist_ne_zero T hkI' hkI''
   have hpr0 : axialDist T k + axialDist T (k + 1) ≠ 0 := by
     rw [← dAl]; exact axialDist_ne_zero A hkI' hkI''
   have hprodp := offDiag_mul_neg q hp0
-  have hsump := seminormalParam_add_neg q (axialDist T k) hq0
-    (zpow_ne_one hq2 (by omega : -2 * axialDist T k ≠ 0))
-  have hsumr := seminormalParam_add_neg q (axialDist T (k + 1)) hq0
-    (zpow_ne_one hq2 (by omega : -2 * axialDist T (k + 1) ≠ 0))
-  have hrel := seminormalParam_rel q (axialDist T k) (axialDist T (k + 1)) hq0
-    (zpow_ne_one hq2 (by omega : -2 * axialDist T k ≠ 0))
-    (zpow_ne_one hq2 (by omega : -2 * axialDist T (k + 1) ≠ 0))
-    (zpow_ne_one hq2 (by omega : -2 * (axialDist T k + axialDist T (k + 1)) ≠ 0))
+  have hsump := seminormalParam_add_neg_of_isUnit q (axialDist T k) hq0
+    (hq2.isUnit (by omega : -2 * axialDist T k ≠ 0))
+  have hsumr := seminormalParam_add_neg_of_isUnit q (axialDist T (k + 1)) hq0
+    (hq2.isUnit (by omega : -2 * axialDist T (k + 1) ≠ 0))
+  have hrel := seminormalParam_rel_of_isUnit q (axialDist T k) (axialDist T (k + 1)) hq0
+    (hq2.isUnit (by omega : -2 * axialDist T k ≠ 0))
+    (hq2.isUnit (by omega : -2 * axialDist T (k + 1) ≠ 0))
+    (hq2.isUnit (by omega : -2 * (axialDist T k + axialDist T (k + 1)) ≠ 0))
   rw [genMat_mul_apply q k hk hkn (genMat q k hk hkn * genMat q (k + 1) hl hln) hka T',
     genMat_mul_apply_of_not_admissible q (k + 1) hl hln (genMat q k hk hkn) hla T',
     genMat_mul_apply q (k + 1) hl hln (genMat q k hk hkn) hAl T',
@@ -1426,7 +1406,7 @@ That is worth stating because it inverts the expectation set by the smaller orbi
 here nothing is removed and no degeneracy is used — neither generator fixes `T`, so no
 distance is `±1`.  The orbit is smaller than generic purely because the two length-`2` words
 fail to exist, and the rows that *do* exist are the generic ones. -/
-theorem genMat_braid_of_middle (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (k : ℕ) (hk : 1 ≤ k)
+theorem genMat_braid_of_middle_of_isUnit (hq0 : IsUnit q) (hq2 : GenericParameter.GenericUnits q) (k : ℕ) (hk : 1 ≤ k)
     (hkn : k + 1 ≤ μ.cells.card) (hl : 1 ≤ k + 1) (hln : k + 1 + 1 ≤ μ.cells.card)
     {T : StandardYoungTableau μ}
     (hka : SwapAdmissible T k) (hla : SwapAdmissible T (k + 1))
@@ -1466,14 +1446,14 @@ theorem genMat_braid_of_middle (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOf
     rw [← dAl]; exact axialDist_ne_zero A hkI' hkI''
   have hprodp := offDiag_mul_neg q hp0
   have hprodr := offDiag_mul_neg q hr0
-  have hsump := seminormalParam_add_neg q (axialDist T k) hq0
-    (zpow_ne_one hq2 (by omega : -2 * axialDist T k ≠ 0))
-  have hsumr := seminormalParam_add_neg q (axialDist T (k + 1)) hq0
-    (zpow_ne_one hq2 (by omega : -2 * axialDist T (k + 1) ≠ 0))
-  have hrel := seminormalParam_rel q (axialDist T k) (axialDist T (k + 1)) hq0
-    (zpow_ne_one hq2 (by omega : -2 * axialDist T k ≠ 0))
-    (zpow_ne_one hq2 (by omega : -2 * axialDist T (k + 1) ≠ 0))
-    (zpow_ne_one hq2 (by omega : -2 * (axialDist T k + axialDist T (k + 1)) ≠ 0))
+  have hsump := seminormalParam_add_neg_of_isUnit q (axialDist T k) hq0
+    (hq2.isUnit (by omega : -2 * axialDist T k ≠ 0))
+  have hsumr := seminormalParam_add_neg_of_isUnit q (axialDist T (k + 1)) hq0
+    (hq2.isUnit (by omega : -2 * axialDist T (k + 1) ≠ 0))
+  have hrel := seminormalParam_rel_of_isUnit q (axialDist T k) (axialDist T (k + 1)) hq0
+    (hq2.isUnit (by omega : -2 * axialDist T k ≠ 0))
+    (hq2.isUnit (by omega : -2 * axialDist T (k + 1) ≠ 0))
+    (hq2.isUnit (by omega : -2 * (axialDist T k + axialDist T (k + 1)) ≠ 0))
   rw [genMat_mul_apply q k hk hkn (genMat q k hk hkn * genMat q (k + 1) hl hln) hka T',
     genMat_mul_apply q (k + 1) hl hln (genMat q k hk hkn) hla T',
     genMat_mul_apply_of_not_admissible q (k + 1) hl hln (genMat q k hk hkn) hAl T',
@@ -1540,11 +1520,11 @@ theorem genMat_braid_of_middle (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOf
 /-- **Size-`3` orbit, `T` at the `σ_k`-fixed end.**  `σ_{k+1}` moves `T`, `σ_k` fixes it, but
 `s_{k+1}·T` *is* `k`-admissible, so the orbit runs `T → s_{k+1}·T → s_k s_{k+1}·T` and stops.
 
-The mirror of `genMat_braid_of_succ_fixed_three`, and — consistent with the rule that
+The mirror of `genMat_braid_of_succ_fixed_three_of_isUnit`, and — consistent with the rule that
 deletion tracks which columns are scalar — it deletes on the **left** where that one deleted
 on the right, with the degeneracy at `p = ±1` rather than `r = ±1`.  The third row again
 closes by `ring`, this time via `axialDist_swapTableau_word_right`. -/
-theorem genMat_braid_of_fixed_succ_three (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (k : ℕ) (hk : 1 ≤ k)
+theorem genMat_braid_of_fixed_succ_three_of_isUnit (hq0 : IsUnit q) (hq2 : GenericParameter.GenericUnits q) (k : ℕ) (hk : 1 ≤ k)
     (hkn : k + 1 ≤ μ.cells.card) (hl : 1 ≤ k + 1) (hln : k + 1 + 1 ≤ μ.cells.card)
     {T : StandardYoungTableau μ}
     (hka : ¬ SwapAdmissible T k) (hla : SwapAdmissible T (k + 1))
@@ -1587,20 +1567,20 @@ theorem genMat_braid_of_fixed_succ_three (hq0 : q ≠ 0) (hq2 : GenericParameter
     · exact absurd h hka
   have hdegp : 1 + seminormalParam q (axialDist T k)
       * seminormalParam q (-axialDist T k) = 0 :=
-    one_add_seminormalParam_mul_neg_of_scalar q hq0 hq2 hscalar
+    one_add_seminormalParam_mul_neg_of_scalar_of_isUnit q hq0 hq2 hscalar
   have hp0 : axialDist T k ≠ 0 := axialDist_ne_zero T hkI hkI'
   have hr0 : axialDist T (k + 1) ≠ 0 := axialDist_ne_zero T hkI' hkI''
   have hpr0 : axialDist T k + axialDist T (k + 1) ≠ 0 := by
     rw [← dBk]; exact axialDist_ne_zero B hkI hkI'
   have hprodr := offDiag_mul_neg q hr0
-  have hsump := seminormalParam_add_neg q (axialDist T k) hq0
-    (zpow_ne_one hq2 (by omega : -2 * axialDist T k ≠ 0))
-  have hsumr := seminormalParam_add_neg q (axialDist T (k + 1)) hq0
-    (zpow_ne_one hq2 (by omega : -2 * axialDist T (k + 1) ≠ 0))
-  have hrel := seminormalParam_rel q (axialDist T k) (axialDist T (k + 1)) hq0
-    (zpow_ne_one hq2 (by omega : -2 * axialDist T k ≠ 0))
-    (zpow_ne_one hq2 (by omega : -2 * axialDist T (k + 1) ≠ 0))
-    (zpow_ne_one hq2 (by omega : -2 * (axialDist T k + axialDist T (k + 1)) ≠ 0))
+  have hsump := seminormalParam_add_neg_of_isUnit q (axialDist T k) hq0
+    (hq2.isUnit (by omega : -2 * axialDist T k ≠ 0))
+  have hsumr := seminormalParam_add_neg_of_isUnit q (axialDist T (k + 1)) hq0
+    (hq2.isUnit (by omega : -2 * axialDist T (k + 1) ≠ 0))
+  have hrel := seminormalParam_rel_of_isUnit q (axialDist T k) (axialDist T (k + 1)) hq0
+    (hq2.isUnit (by omega : -2 * axialDist T k ≠ 0))
+    (hq2.isUnit (by omega : -2 * axialDist T (k + 1) ≠ 0))
+    (hq2.isUnit (by omega : -2 * (axialDist T k + axialDist T (k + 1)) ≠ 0))
   rw [genMat_mul_apply_of_not_admissible q k hk hkn
       (genMat q k hk hkn * genMat q (k + 1) hl hln) hka T',
     genMat_mul_apply q (k + 1) hl hln (genMat q k hk hkn) hla T',
@@ -1666,9 +1646,9 @@ for is *derived* rather than assumed, via the classification iffs: `hBk` from `h
 the two length-`2` admissibilities from `T`'s own (`swapAdmissible_word_left_iff` /
 `_right_iff`).
 
-With `genMat_quadratic` and `genMat_far_comm`, this completes the three Hecke relations
+With `genMat_quadratic_of_isUnit` and `genMat_far_comm`, this completes the three Hecke relations
 unconditionally. -/
-theorem genMat_braid (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (k : ℕ) (hk : 1 ≤ k)
+theorem genMat_braid_of_isUnit (hq0 : IsUnit q) (hq2 : GenericParameter.GenericUnits q) (k : ℕ) (hk : 1 ≤ k)
     (hkn : k + 1 ≤ μ.cells.card) (hl : 1 ≤ k + 1) (hln : k + 1 + 1 ≤ μ.cells.card) :
     genMat q k hk hkn * genMat q (k + 1) hl hln * genMat q k hk hkn
       = genMat q (k + 1) hl hln * genMat q k hk hkn * genMat q (k + 1) hl hln := by
@@ -1681,24 +1661,24 @@ theorem genMat_braid (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (
         have hBk := (swapAdmissible_cross_iff T hk hkn hln hka hla).mp hAl
         have hDk := (swapAdmissible_word_left_iff T hk hkn hln hka hAl).mpr hla
         have hEl := (swapAdmissible_word_right_iff T hk hkn hln hla hBk).mpr hka
-        exact genMat_braid_generic q hq0 hq2 k hk hkn hl hln hka hla hAl hBk hDk hEl T'
+        exact genMat_braid_generic_of_isUnit q hq0 hq2 k hk hkn hl hln hka hla hAl hBk hDk hEl T'
       · -- `s_k·T` does not extend, hence neither does `s_{k+1}·T`: the middle position
         have hBk : ¬ SwapAdmissible (swapTableau T (k + 1) hl hln hla) k := fun h =>
           hAl ((swapAdmissible_cross_iff T hk hkn hln hka hla).mpr h)
-        exact genMat_braid_of_middle q hq0 hq2 k hk hkn hl hln hka hla hAl hBk T'
+        exact genMat_braid_of_middle_of_isUnit q hq0 hq2 k hk hkn hl hln hka hla hAl hBk T'
     · by_cases hAl : SwapAdmissible (swapTableau T k hk hkn hka) (k + 1)
       · have hDk : ¬ SwapAdmissible
             (swapTableau (swapTableau T k hk hkn hka) (k + 1) hl hln hAl) k := fun h =>
           hla ((swapAdmissible_word_left_iff T hk hkn hln hka hAl).mp h)
-        exact genMat_braid_of_succ_fixed_three q hq0 hq2 k hk hkn hl hln hka hla hAl hDk T'
-      · exact genMat_braid_of_succ_fixed q hq0 hq2 k hk hkn hl hln hka hla hAl T'
+        exact genMat_braid_of_succ_fixed_three_of_isUnit q hq0 hq2 k hk hkn hl hln hka hla hAl hDk T'
+      · exact genMat_braid_of_succ_fixed_of_isUnit q hq0 hq2 k hk hkn hl hln hka hla hAl T'
   · by_cases hla : SwapAdmissible T (k + 1)
     · by_cases hBk : SwapAdmissible (swapTableau T (k + 1) hl hln hla) k
       · have hEl : ¬ SwapAdmissible
             (swapTableau (swapTableau T (k + 1) hl hln hla) k hk hkn hBk) (k + 1) := fun h =>
           hka ((swapAdmissible_word_right_iff T hk hkn hln hla hBk).mp h)
-        exact genMat_braid_of_fixed_succ_three q hq0 hq2 k hk hkn hl hln hka hla hBk hEl T'
-      · exact genMat_braid_of_fixed_succ q hq0 hq2 k hk hkn hl hln hka hla hBk T'
+        exact genMat_braid_of_fixed_succ_three_of_isUnit q hq0 hq2 k hk hkn hl hln hka hla hBk hEl T'
+      · exact genMat_braid_of_fixed_succ_of_isUnit q hq0 hq2 k hk hkn hl hln hka hla hBk T'
     · exact genMat_braid_of_both_fixed q k hk hkn hl hln hka hla T'
 
 end Braid
@@ -1720,31 +1700,34 @@ noncomputable def seminormalGen (n : ℕ) (hN : μ.cells.card = n + 1) (i : Fin 
 
 /-- **The general-`λ` Hoefsmit seminormal representation.**
 
-`H_{n+1}(q) →ₐ[ℝ] M_{SYT μ}(ℝ)` for any shape `μ` with `|μ| = n + 1`, built from the three
+`H_{n+1}(q) →ₐ[K] M_{SYT μ}(K)` over a commutative ring `K`, `qi` the inverse of `q` and
+the poles `1 - q^m` units (`GenericUnits`; over a field, `q` not a root of unity), for any shape `μ` with `|μ| = n + 1`, built from the three
 relations proved above through the universal property `Hecke.lift`.  Its dimension is
 `#SYT μ`, the Specht dimension of `μ`. -/
-noncomputable def seminormalRep (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ)
-    (hN : μ.cells.card = n + 1) :
-    Hecke K q q⁻¹ n →ₐ[K] Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K :=
-  Hecke.lift K q q⁻¹ n (seminormalGen q n hN)
+noncomputable def seminormalRepOf (qi : K) (hqi : q * qi = 1) (hq2 : GenericParameter.GenericUnits q)
+    (n : ℕ) (hN : μ.cells.card = n + 1) :
+    Hecke K q qi n →ₐ[K] Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K :=
+  Hecke.lift K q qi n (seminormalGen q n hN)
     (fun i => by
-      rw [mul_inv_cancel₀ hq0, one_smul]
-      exact genMat_quadratic q hq0 hq2 _ _ _)
+      have hq0 : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+      rw [hqi, one_smul, ← GenericParameter.inverse_eq_of_mul_eq_one hqi]
+      exact genMat_quadratic_of_isUnit q hq0 hq2 _ _ _)
     (fun i hi => by
       have h : (seminormalGen q n hN ⟨(i : ℕ) + 1, hi⟩)
           = genMat q ((i : ℕ) + 1 + 1) (by omega) (by omega) := rfl
       rw [h]
-      exact genMat_braid q hq0 hq2 _ _ _ _ _)
+      exact genMat_braid_of_isUnit q (isUnit_of_mul_eq_one q qi hqi) hq2 _ _ _ _ _)
     (fun i j hij => by
       refine genMat_far_comm q _ _ _ _ ?_
       have := i.isLt; have := j.isLt
       omega)
 
 /-- `seminormalRep` sends the generator `σ_i` to the matrix `ρ(σ_{i+1})`. -/
-@[simp] theorem seminormalRep_σ (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ)
+@[simp] theorem seminormalRepOf_σ (qi : K) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ)
     (hN : μ.cells.card = n + 1) (i : Fin n) :
-    seminormalRep q hq0 hq2 n hN (Hecke.σ K q q⁻¹ n i) = seminormalGen q n hN i :=
-  Hecke.lift_σ K q q⁻¹ n _ _ _ _ i
+    seminormalRepOf q qi hqi hq2 n hN (Hecke.σ K q qi n i) = seminormalGen q n hN i :=
+  Hecke.lift_σ K q qi n _ _ _ _ i
 
 /-- **A generator that moves any tableau is not a scalar matrix.**
 
@@ -1755,7 +1738,7 @@ has.  A scalar matrix has both equal to `0`.
 
 Note this does *not* go through `offDiag ≠ 0` at the moved entry: that can genuinely vanish,
 since `offDiag q (-1) = 0`.  It is the *pair* that cannot both vanish. -/
-theorem genMat_ne_scalar (k : ℕ) (hk : 1 ≤ k) (hkn : k + 1 ≤ μ.cells.card)
+theorem genMat_ne_scalar [Nontrivial K] (k : ℕ) (hk : 1 ≤ k) (hkn : k + 1 ≤ μ.cells.card)
     {T : StandardYoungTableau μ} (hadm : SwapAdmissible T k) (s : K) :
     genMat q k hk hkn ≠ s • (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) := by
   classical
@@ -1796,13 +1779,198 @@ own; see `instDecEqSYT`).
 /-- **The seminormal representation on `Fin (dLambda lam)`.**  `seminormalRep` transported
 along `Fintype.equivFin`, giving the matrix algebra in the indexing
 `hoefsmit_seminormal_rep` states it in. -/
+noncomputable def seminormalRepFinOf (qi : K) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) {N : ℕ}
+    (lam : Partition N) (m : ℕ) (hN : (shape lam).cells.card = m + 1) :
+    Hecke K q qi m →ₐ[K] Matrix (Fin (dLambda lam)) (Fin (dLambda lam)) K :=
+  (Matrix.reindexAlgEquiv K K (Fintype.equivFin (SYT lam))).toAlgHom.comp
+    (seminormalRepOf q qi hqi hq2 m hN)
+
+end Package
+
+/-! ## Over a field
+
+The statements as first proved, over a field with `q ≠ 0` not a root of unity: each is the
+commutative-ring statement above at `qi = q⁻¹` (`GenericParameter.notRootOfUnity_iff_genericUnits`). -/
+
+section Field
+
+variable {K : Type*} [Field K] (q : K)
+
+/-- **`q ≠ 0` and `q² ≠ 1` is exactly the condition for a real `q` not to be a root of
+unity**, hence for `q ^ (-2d) ≠ 1` at every nonzero axial distance — which is what keeps
+`seminormalParam` off its pole.
+
+This is *sharp over `ℝ`*, and that matters for the hypotheses of the whole file.  `q^m = 1`
+with `m ≠ 0` forces `|q| = 1`, hence `q = ±1`, hence `q² = 1`; so no further condition is
+available to assume and none is needed.  In particular the natural-looking `0 < q ∧ q ≠ 1`
+is **stronger than required** — negative `q` is fine as long as `q ≠ -1` — while a bare
+`q ≠ 0` is **too weak**, since `q = -1` genuinely degenerates the seminormal form (see the
+`S1` discussion in `SeminormalParam.lean`).
+
+**The two halves now live apart.**  This used to be proved here by `Real.log`, which fused
+"`q ≠ 0 ∧ q² ≠ 1` implies `q` is not a root of unity" (an `ℝ` fact, and the *only* place the
+`ℝ` in the Wedderburn cone is doing real work) with "not a root of unity implies no nonzero
+power is `1`" (true over any field).  They are now
+`GenericParameter.ofSqNeOne` and `GenericParameter.zpow_ne_one` respectively, so the
+statement below is unchanged and all ~40 call sites are untouched, while the `ℝ`-specific
+step is isolated and named.  Bean `qou-j377`. -/
+theorem zpow_ne_one {q : K} (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q)
+    {m : ℤ} (hm : m ≠ 0) : q ^ m ≠ 1 :=
+  QOU.SchurWeyl.GenericParameter.zpow_ne_one hq2 hm
+
+/-- Field form of `offDiag_neg_one_of_isUnit`. -/
+@[simp] theorem offDiag_neg_one (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) : offDiag q (-1) = 0 :=
+  offDiag_neg_one_of_isUnit q (isUnit_iff_ne_zero.mpr hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2)
+
+/-- Field form of `one_add_seminormalParam_mul_neg_of_scalar_of_isUnit`. -/
+theorem one_add_seminormalParam_mul_neg_of_scalar (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) {d : ℤ}
+    (hd : d = 1 ∨ d = -1) :
+    1 + seminormalParam q d * seminormalParam q (-d) = 0 :=
+  one_add_seminormalParam_mul_neg_of_scalar_of_isUnit q (isUnit_iff_ne_zero.mpr hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) hd
+
+/-- Field form of `genMat_quadratic_of_isUnit`. -/
+theorem genMat_quadratic (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (k : ℕ) (hk : 1 ≤ k)
+    (hkn : k + 1 ≤ μ.cells.card) :
+    genMat q k hk hkn * genMat q k hk hkn
+      = (q - q⁻¹) • genMat q k hk hkn
+        + (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) := by
+  have h := genMat_quadratic_of_isUnit q (isUnit_iff_ne_zero.mpr hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) k hk hkn
+  simpa only [Ring.inverse_eq_inv] using h
+
+/-- Field form of `genMat_braid_apply_diag_of_isUnit`. -/
+theorem genMat_braid_apply_diag (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (k : ℕ) (hk : 1 ≤ k)
+    (hkn : k + 1 ≤ μ.cells.card) (hl : 1 ≤ k + 1) (hln : k + 1 + 1 ≤ μ.cells.card)
+    {T : StandardYoungTableau μ}
+    (hka : SwapAdmissible T k) (hla : SwapAdmissible T (k + 1))
+    (hAl : SwapAdmissible (swapTableau T k hk hkn hka) (k + 1))
+    (hBk : SwapAdmissible (swapTableau T (k + 1) hl hln hla) k)
+    (hDk : SwapAdmissible
+      (swapTableau (swapTableau T k hk hkn hka) (k + 1) hl hln hAl) k)
+    (hEl : SwapAdmissible
+      (swapTableau (swapTableau T (k + 1) hl hln hla) k hk hkn hBk) (k + 1)) :
+    (genMat q k hk hkn * genMat q (k + 1) hl hln * genMat q k hk hkn) T T
+      = (genMat q (k + 1) hl hln * genMat q k hk hkn * genMat q (k + 1) hl hln) T T :=
+  genMat_braid_apply_diag_of_isUnit q (isUnit_iff_ne_zero.mpr hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) k hk hkn hl hln hka hla hAl hBk hDk hEl
+
+/-- Field form of `genMat_braid_generic_of_isUnit`. -/
+theorem genMat_braid_generic (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (k : ℕ) (hk : 1 ≤ k)
+    (hkn : k + 1 ≤ μ.cells.card) (hl : 1 ≤ k + 1) (hln : k + 1 + 1 ≤ μ.cells.card)
+    {T : StandardYoungTableau μ}
+    (hka : SwapAdmissible T k) (hla : SwapAdmissible T (k + 1))
+    (hAl : SwapAdmissible (swapTableau T k hk hkn hka) (k + 1))
+    (hBk : SwapAdmissible (swapTableau T (k + 1) hl hln hla) k)
+    (hDk : SwapAdmissible
+      (swapTableau (swapTableau T k hk hkn hka) (k + 1) hl hln hAl) k)
+    (hEl : SwapAdmissible
+      (swapTableau (swapTableau T (k + 1) hl hln hla) k hk hkn hBk) (k + 1))
+    (T' : StandardYoungTableau μ) :
+    (genMat q k hk hkn * genMat q (k + 1) hl hln * genMat q k hk hkn) T' T
+      = (genMat q (k + 1) hl hln * genMat q k hk hkn * genMat q (k + 1) hl hln) T' T :=
+  genMat_braid_generic_of_isUnit q (isUnit_iff_ne_zero.mpr hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) k hk hkn hl hln hka hla hAl hBk hDk hEl T'
+
+/-- Field form of `genMat_braid_of_succ_fixed_of_isUnit`. -/
+theorem genMat_braid_of_succ_fixed (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (k : ℕ) (hk : 1 ≤ k)
+    (hkn : k + 1 ≤ μ.cells.card) (hl : 1 ≤ k + 1) (hln : k + 1 + 1 ≤ μ.cells.card)
+    {T : StandardYoungTableau μ}
+    (hka : SwapAdmissible T k) (hla : ¬ SwapAdmissible T (k + 1))
+    (hAl : ¬ SwapAdmissible (swapTableau T k hk hkn hka) (k + 1))
+    (T' : StandardYoungTableau μ) :
+    (genMat q k hk hkn * genMat q (k + 1) hl hln * genMat q k hk hkn) T' T
+      = (genMat q (k + 1) hl hln * genMat q k hk hkn * genMat q (k + 1) hl hln) T' T :=
+  genMat_braid_of_succ_fixed_of_isUnit q (isUnit_iff_ne_zero.mpr hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) k hk hkn hl hln hka hla hAl T'
+
+/-- Field form of `genMat_braid_of_fixed_succ_of_isUnit`. -/
+theorem genMat_braid_of_fixed_succ (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (k : ℕ) (hk : 1 ≤ k)
+    (hkn : k + 1 ≤ μ.cells.card) (hl : 1 ≤ k + 1) (hln : k + 1 + 1 ≤ μ.cells.card)
+    {T : StandardYoungTableau μ}
+    (hka : ¬ SwapAdmissible T k) (hla : SwapAdmissible T (k + 1))
+    (hBk : ¬ SwapAdmissible (swapTableau T (k + 1) hl hln hla) k)
+    (T' : StandardYoungTableau μ) :
+    (genMat q k hk hkn * genMat q (k + 1) hl hln * genMat q k hk hkn) T' T
+      = (genMat q (k + 1) hl hln * genMat q k hk hkn * genMat q (k + 1) hl hln) T' T :=
+  genMat_braid_of_fixed_succ_of_isUnit q (isUnit_iff_ne_zero.mpr hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) k hk hkn hl hln hka hla hBk T'
+
+/-- Field form of `genMat_braid_of_succ_fixed_three_of_isUnit`. -/
+theorem genMat_braid_of_succ_fixed_three (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (k : ℕ) (hk : 1 ≤ k)
+    (hkn : k + 1 ≤ μ.cells.card) (hl : 1 ≤ k + 1) (hln : k + 1 + 1 ≤ μ.cells.card)
+    {T : StandardYoungTableau μ}
+    (hka : SwapAdmissible T k) (hla : ¬ SwapAdmissible T (k + 1))
+    (hAl : SwapAdmissible (swapTableau T k hk hkn hka) (k + 1))
+    (hDk : ¬ SwapAdmissible
+      (swapTableau (swapTableau T k hk hkn hka) (k + 1) hl hln hAl) k)
+    (T' : StandardYoungTableau μ) :
+    (genMat q k hk hkn * genMat q (k + 1) hl hln * genMat q k hk hkn) T' T
+      = (genMat q (k + 1) hl hln * genMat q k hk hkn * genMat q (k + 1) hl hln) T' T :=
+  genMat_braid_of_succ_fixed_three_of_isUnit q (isUnit_iff_ne_zero.mpr hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) k hk hkn hl hln hka hla hAl hDk T'
+
+/-- Field form of `genMat_braid_of_middle_of_isUnit`. -/
+theorem genMat_braid_of_middle (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (k : ℕ) (hk : 1 ≤ k)
+    (hkn : k + 1 ≤ μ.cells.card) (hl : 1 ≤ k + 1) (hln : k + 1 + 1 ≤ μ.cells.card)
+    {T : StandardYoungTableau μ}
+    (hka : SwapAdmissible T k) (hla : SwapAdmissible T (k + 1))
+    (hAl : ¬ SwapAdmissible (swapTableau T k hk hkn hka) (k + 1))
+    (hBk : ¬ SwapAdmissible (swapTableau T (k + 1) hl hln hla) k)
+    (T' : StandardYoungTableau μ) :
+    (genMat q k hk hkn * genMat q (k + 1) hl hln * genMat q k hk hkn) T' T
+      = (genMat q (k + 1) hl hln * genMat q k hk hkn * genMat q (k + 1) hl hln) T' T :=
+  genMat_braid_of_middle_of_isUnit q (isUnit_iff_ne_zero.mpr hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) k hk hkn hl hln hka hla hAl hBk T'
+
+/-- Field form of `genMat_braid_of_fixed_succ_three_of_isUnit`. -/
+theorem genMat_braid_of_fixed_succ_three (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (k : ℕ) (hk : 1 ≤ k)
+    (hkn : k + 1 ≤ μ.cells.card) (hl : 1 ≤ k + 1) (hln : k + 1 + 1 ≤ μ.cells.card)
+    {T : StandardYoungTableau μ}
+    (hka : ¬ SwapAdmissible T k) (hla : SwapAdmissible T (k + 1))
+    (hBk : SwapAdmissible (swapTableau T (k + 1) hl hln hla) k)
+    (hEl : ¬ SwapAdmissible
+      (swapTableau (swapTableau T (k + 1) hl hln hla) k hk hkn hBk) (k + 1))
+    (T' : StandardYoungTableau μ) :
+    (genMat q k hk hkn * genMat q (k + 1) hl hln * genMat q k hk hkn) T' T
+      = (genMat q (k + 1) hl hln * genMat q k hk hkn * genMat q (k + 1) hl hln) T' T :=
+  genMat_braid_of_fixed_succ_three_of_isUnit q (isUnit_iff_ne_zero.mpr hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) k hk hkn hl hln hka hla hBk hEl T'
+
+/-- Field form of `genMat_braid_of_isUnit`. -/
+theorem genMat_braid (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (k : ℕ) (hk : 1 ≤ k)
+    (hkn : k + 1 ≤ μ.cells.card) (hl : 1 ≤ k + 1) (hln : k + 1 + 1 ≤ μ.cells.card) :
+    genMat q k hk hkn * genMat q (k + 1) hl hln * genMat q k hk hkn
+      = genMat q (k + 1) hl hln * genMat q k hk hkn * genMat q (k + 1) hl hln :=
+  genMat_braid_of_isUnit q (isUnit_iff_ne_zero.mpr hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) k hk hkn hl hln
+
+/-- **The general-`λ` Hoefsmit seminormal representation over a field**: `seminormalRepOf` at
+`qi = q⁻¹`. -/
+noncomputable def seminormalRep (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) (hN : μ.cells.card = n + 1) :
+    Hecke K q q⁻¹ n →ₐ[K] Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K :=
+  seminormalRepOf q q⁻¹ (mul_inv_cancel₀ hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n hN
+
+/-- `seminormalRep` sends the generator `σ_i` to the matrix `ρ(σ_{i+1})`. -/
+@[simp] theorem seminormalRep_σ (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ)
+    (hN : μ.cells.card = n + 1) (i : Fin n) :
+    seminormalRep q hq0 hq2 n hN (Hecke.σ K q q⁻¹ n i) = seminormalGen q n hN i :=
+  seminormalRepOf_σ q q⁻¹ _ _ n hN i
+
+/-- **The seminormal representation on `Fin (dLambda lam)`**, over a field. -/
 noncomputable def seminormalRepFin (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) {N : ℕ}
     (lam : Partition N) (m : ℕ) (hN : (shape lam).cells.card = m + 1) :
     Hecke K q q⁻¹ m →ₐ[K] Matrix (Fin (dLambda lam)) (Fin (dLambda lam)) K :=
-  (Matrix.reindexAlgEquiv K K (Fintype.equivFin (SYT lam))).toAlgHom.comp
-    (seminormalRep q hq0 hq2 m hN)
+  seminormalRepFinOf q q⁻¹ (mul_inv_cancel₀ hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) lam m hN
 
-end Package
+end Field
+
 
 end SeminormalRep
 
