@@ -1101,6 +1101,7 @@ def main() -> int:
         qb_1013_pct: list[mp.mpf] = []
         qb_1013_kev: list[mp.mpf] = []
         qb_1013_exo = 0
+        qb_cls: dict[str, list[mp.mpf]] = {"odd_A": [], "ee_to_oo": [], "oo_to_ee": []}
         qb_1009_pct: list[mp.mpf] = []
         qb_1009_kev: list[mp.mpf] = []
         qb_bulk_resids: list[mp.mpf] = []
@@ -1115,6 +1116,13 @@ def main() -> int:
             ek = abs(dq_b) * thousand
             qb_1013_pct.append(rp)
             qb_1013_kev.append(ek)
+            # Per-class Q_beta (PREREGISTRATION_wigner_kappa_w_three_arms.md outputs): parent (za, na).
+            if aa % 2 == 1:
+                qb_cls["odd_A"].append(rp)
+            elif za % 2 == 0:
+                qb_cls["ee_to_oo"].append(rp)
+            else:
+                qb_cls["oo_to_ee"].append(rp)
             if qp > zero:
                 qb_1013_exo += 1
             if in_1009:
@@ -1176,6 +1184,9 @@ def main() -> int:
             "qbeta_1013_unified_median_pct": fmt(_median(qb_1013_pct)),
             "qbeta_1013_unified_mean_abs_keV": fmt(_mean(qb_1013_kev)),
             "qbeta_1013_exothermic_count": qb_1013_exo,
+            "qbeta_1013_odd_A_median_pct": fmt(_median(qb_cls["odd_A"])),
+            "qbeta_1013_ee_to_oo_median_pct": fmt(_median(qb_cls["ee_to_oo"])),
+            "qbeta_1013_oo_to_ee_median_pct": fmt(_median(qb_cls["oo_to_ee"])),
             "qbeta_1009_canonical_median_pct": fmt(_median(qb_1009_pct)),
             "qbeta_1009_canonical_mean_abs_keV": fmt(_mean(qb_1009_kev)),
             "qbeta_bulk_corr_inv_A": fmt(corr_qb_inva),
