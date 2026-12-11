@@ -35,6 +35,5 @@
   ],
   "leanRef": "qou:QOU.MassTheory.MarkovTracePoleStructure.habiro_residue_sum_equivalence",
   "text": "habiro-residue-sum-equivalence.md",
-  "leanSource": "habiro-residue-sum-equivalence.lean",
   "provenance": "authored"
 }
