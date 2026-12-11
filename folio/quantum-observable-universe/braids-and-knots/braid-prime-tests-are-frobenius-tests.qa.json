@@ -70,8 +70,25 @@
         "reviewed_at": "2026-12-11T15:25:42.410Z",
         "reviewed_sha": "e48d33dc1507d1c1ab010c17d8e77f413c134b75",
         "evidence": "Re-record after .ts note correction. Both authorNotes now describe lean/QOU/MassTheory/Backing/BraidPrimeFrobenius.lean accurately: the ring-level root transfer pow_eq_one_of_xPow (L54-60, any Z/N-algebra, A*A = 7A-8 -> A^(N-1)=1) replaced the matrix Cayley-Hamilton step; Burau traces 40/36 and B3 non-conjugacy are not in the Lean and are attributed to rem:braid-prime-tests-interpretation (module doc L22-25 agrees). Statement matches the bundle (L69-84): factorisations, coprime to 2*17, jacobiSym 17 N = 1, xPow N (N-1) = (1,0), 2^(N-1) mod N = 1, root transfer for both N. Proof's 'computes x^((N-1)/2), already 1, and squares it' matches frob_5461/frob_8321 (QOU/Arithmetic/BraidPrimeTests.lean:37-43). Recomputed in Python/sympy: Jacobi +1, x^((N-1)/2)=x^(N-1)=(1,0), 2^(N-1)=1 mod N, the four square roots of 17. Minor: the Lean bundle's extra conjunct (digit sums [3;1,2,3], [1;1,2,2,3] = 9, L84) is not in the statement; harmless extra, belongs to the remark."
+      },
+      {
+        "field_hash": {
+          "md": "f8e73f281791",
+          "ts": "1f122dc737de",
+          "lean": "75ef08666568",
+          "lean_statement": "4a77fca278c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R5-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T21:09:58.462Z",
+        "reviewed_sha": "b3d2683ec83ca4eff4f22edf117e547894f7932c",
+        "evidence": "Only the pointer sentence changed (now :ref to prop:braid-prime-matrix-specialisation-and-b3-nonconjugacy). Statement and proof match BraidPrimeFrobenius.lean:84 braid_prime_tests_are_frobenius_tests (factorisations, coprimality, jacobiSym 17 N = 1, xPow N (N-1) = (1,0), 2^(N-1) mod N = 1, root transfer pow_eq_one_of_xPow). Recompiled; axioms propext, Classical.choice, Quot.sound."
       }
     ]
   },
-  "updated_at": "2026-12-11T15:25:42.410Z"
+  "updated_at": "2026-12-11T21:09:58.462Z"
 }

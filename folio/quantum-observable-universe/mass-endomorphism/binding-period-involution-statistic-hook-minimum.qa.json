@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "53e76a310b3c",
+          "ts": "e38be38ba5a3",
+          "lean": "129ebd82807c",
+          "lean_statement": "8cc592414782"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R5-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T21:10:21.975Z",
+        "reviewed_sha": "b3d2683ec83ca4eff4f22edf117e547894f7932c",
+        "evidence": "Reviewer R5 edited the statement (re-review needed). Before the edit the italic statement claimed more than lean/QOU/MassTheory/InvolutionStatisticHookMinimum.lean:314 involution_statistic_hook_minimum and the narrative proof establish: (a) 'together with ANY n - T_k further cells on its outer diagonal' -- Lean minDiagram (:213) and the proof use the top n - T_k cells only; (b) 'When n = T_k the minimiser IS the staircase' (uniqueness) -- neither proved; (c) the claim that 1,4,8,14 are the largest exponents of the small-n multisets sat inside the statement without proof. Edit: 'taken from the top', 'the staircase attains the minimum', the multiset sentence moved after the statement, proof sentence 'the diagram above is the staircase (r = 0)'. With the edit, statement = Lean (hMin_eq_closed, hMinClosed_eq, hMinClosed_tri, values for n=2..5; sum_hookLength = levels). Compiled; axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T21:10:21.975Z"
+}

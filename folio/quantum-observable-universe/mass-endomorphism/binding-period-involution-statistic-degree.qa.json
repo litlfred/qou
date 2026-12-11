@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b95edc77dbc2",
+          "ts": "89ff7012ec64"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R5-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T21:10:31.736Z",
+        "reviewed_sha": "b3d2683ec83ca4eff4f22edf117e547894f7932c",
+        "evidence": "Remark: the H_min derivation moved to prop:binding-period-involution-statistic-hook-minimum (pointer correct, incl. sum h(c) = sum (i+j-1) = sum_hookLength); the degree reading for general n (cited q-hook formula) and the n^{3/2} asymptotic stay argued and are marked so in the authorNote."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T21:10:31.736Z"
+}

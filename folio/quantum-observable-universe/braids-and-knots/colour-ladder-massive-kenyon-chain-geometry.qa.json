@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "80d78940f188",
+          "ts": "2f910b1b181f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R5-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T21:10:31.695Z",
+        "reviewed_sha": "b3d2683ec83ca4eff4f22edf117e547894f7932c",
+        "evidence": "Remark: the c_k = cos beta_k hyperbolic reading and Green-function uniqueness now point to prop:colour-ladder-hyperbolic-right-triangle and prop:colour-ladder-green-function-unique; wording (angle at the leg of length lambda, hypotenuse (k+1)lambda; only bounded hence only decaying Green function) matches those statements and their Lean."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T21:10:31.695Z"
+}

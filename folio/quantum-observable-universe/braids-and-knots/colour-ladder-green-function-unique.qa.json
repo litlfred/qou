@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "175ce6e22d98",
+          "ts": "ce58e81ec508",
+          "lean": "f6fb3ddf65c9",
+          "lean_statement": "dab2957a9871"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R5-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T21:10:02.400Z",
+        "reviewed_sha": "b3d2683ec83ca4eff4f22edf117e547894f7932c",
+        "evidence": "lean/QOU/MassTheory/MTower/KenyonChainGeometryCore.lean:129 green_unique: CommRing + LinearOrder + IsStrictOrderedRing + Archimedean R, 1<q, q*qi=1, g solves (q+qi)g(x)-g(x-1)-g(x+1)=delta_0, g bounded => (q-qi) g x = qi^|x|; same hypotheses as the .md ([2]=q+q^-1, h=q-q^-1). Proof narrative (known solution e, homogeneous closed form with alpha, beta, Bernoulli+Archimedes kills them, h>0 cancels) follows green_kernel_row, homogeneous_closed_form, eq_zero_of_pow_mul_bounded. Compiled (private overlay olean); axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T21:10:02.400Z"
+}

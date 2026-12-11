@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "83e4f1caf927",
+          "ts": "8104d31513dc",
+          "lean": "75ef08666568",
+          "lean_statement": "4a77fca278c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R5-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T21:09:57.701Z",
+        "reviewed_sha": "b3d2683ec83ca4eff4f22edf117e547894f7932c",
+        "evidence": "lean/QOU/MassTheory/Backing/BraidPrimeFrobenius.lean:203 braid_matrix_specialisation_and_nonconjugacy states (1) every x in M2 Z := H[Z,0,1,1] (:107) with tr 7, nrd 8 has reduce N x^(N-1)=1 for N=5461, 8321 and (2) partial-quotient sums 9, Burau traces 40/36, exponent sums 1/3, not IsConj. The .md proof explains the quaternion presentation of M2(R): basis 1, i=E11, j=E12+E21, k=ij=E12, relations i^2=i, j^2=1, ij+ji=j (Mathlib H[R,0,1,1]), a+bi+cj+dk = [[a+b,c+d],[c,a]], tr 2a+b, det (a+b)a-c(c+d); I checked these and the images 3+34i+10j+k = [[37,11],[10,3]], 24-12i+7j+34k = [[12,41],[7,24]] by hand. The matrix<->quaternion identification is explained in prose and recorded in the authorNote, not a Lean theorem (basis change). Compiled after rebase; axioms propext, Classical.choice, Quot.sound. No Matrix / !![ / field_simp."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T21:09:57.701Z"
+}
