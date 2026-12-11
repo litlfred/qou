@@ -12,7 +12,7 @@
   ],
   "label": "prop:pawlowski-leitner-basis",
   "kind": "proposition",
-  "title": "Pawlowski--Leitner basis for $\\mathrm{Hom}(V_j, V_{1/2}^{\\otimes n})$",
+  "title": "Pawlowski--Leitner tableau count",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-spin-half-representation",
     "papers/unital-groebner-bases/blocks/cor-pbw"
@@ -32,7 +32,7 @@
     "representation",
     "pawlei"
   ],
-  "leanRef": "qou:QOU.PawLeiBasis",
+  "leanRef": "qou:QOU.PawLeiBasis.pawLei_dim",
   "text": "pawlowski-leitner-basis.md",
   "leanSource": "pawlowski-leitner-basis.lean",
   "provenance": "authored"

@@ -11,7 +11,7 @@ export default remark({
   uses: [
     "tbl:braid-operation-dispersion-table-data",
     "lem:hahn-exton-second-order-qdifference",
-    "prop:q-beta-c-k-recursion-from-habiro-q-difference",
+    "conj:q-beta-c-k-recursion-from-habiro-q-difference",
     "prop:q-tetrahedron-algebra-leonard-hinge-bridge",
   ],
   cites: [

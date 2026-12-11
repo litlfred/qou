@@ -2,7 +2,7 @@
 |---|---|---|
 | $\alpha_{\mathrm{EM}}$ | partial — conditional fixed-point structure; per-loop measure open | [EM-coupling fixed point](#prop:em-coupling-fixed-point), [Habiro bar-involution](#prop:alpha-em-habiro-bar-involution) |
 | $\sin^2\theta_W$ | conjectural | [Weinberg angle, categorical](#conj:weinberg-angle-categorical) |
-| $\alpha_s$ | open | strong-sector anchors are conjectural identifications |
+| $\alpha_s$ | conditional — upward two-loop flow from $m_p/[3]_{q_0}$; continuum scheme bridge conditional | [two-loop upward compression](#prop:exact-two-loop-qcd-upward-compression) |
 
 The electromagnetic coupling is the most developed of the three. A conditional fixed-point equation for $\alpha_{\mathrm{EM}}$ exists — [the EM-coupling fixed-point proposition](#prop:em-coupling-fixed-point) is a theorem conditional on a named normalization class — and the fibre-level Habiro structure of the coupling is treated in [the bar-involution proposition](#prop:alpha-em-habiro-bar-involution). What remains open is recorded in [the derivation-status remark](#rem:alpha-em-derivation-open-problems): the per-loop measure is not derived, so $\alpha_{\mathrm{EM}}$ is *partial*, not closed. Reporting it as derived would launder the conditional hypothesis into an established premise.
 
@@ -33,4 +33,4 @@ A second ground bears on the same figure, and it is the stronger of the two beca
 
 The tractable lever is elsewhere. The Milnor triple linking number $\bar\mu_{123}$ supplies the writhe-independent second crossing invariant and separates the two $\mathrm{U}(1)$'s; what it does not yet supply is their relative coupling normalisation, which inherits the open flavour $\mathrm{SU}(3)$ sector.
 
-The strong coupling is open. The torus-knot anchors assigned to the strong sector are themselves conjectural identifications, and no construction extracts a coupling constant from them; there is no candidate formula for $\alpha_s$ at any scale, and no analogue of the fixed-point equation exists for the colour sector — unsurprisingly, since the $\mathrm{SU}(3)$ action itself is open.
+The strong coupling is evaluated conditionally by inverting the renormalization-group flow from the infrared three-colour baryon cell $\mu_{\mathrm{cell}}(q_0) = m_p/[3]_{q_0}$ upward across $N_f = 3 \to 4 \to 5$ ([two-loop upward compression](#prop:exact-two-loop-qcd-upward-compression)); asymptotic freedom attenuates infrared scale sensitivity by nearly an order of magnitude at $M_Z(q_0)$, while the continuum modified minimal-subtraction bridge from the baryon cell remains a conditional premise.

@@ -8,7 +8,7 @@ g(w) \;=\; \sum_{k \ge 0} c_k\, w^{k},
 c_k \;=\; \frac{(-1)^k\, q^{k(k-1)/2}}{(q;q)_k\,\bigl(q^{\nu+1};q\bigr)_k},
 $$
 
-be the generating function of the Hahn–Exton $q$-Bessel coefficients of order $\nu$. By the [contiguity recurrence](#prf:q-bessel-c-k-recurrence-cfinite), the coefficients satisfy the first-order relation
+be the generating function of the Hahn–Exton $q$-Bessel coefficients of order $\nu$. By the [contiguity recurrence](#rem:q-bessel-c-k-recurrence-cfinite), the coefficients satisfy the first-order relation
 
 $$
 c_k\,\bigl(1 - q^{k}\bigr)\bigl(1 - q^{\nu+k}\bigr) \;=\; -\,q^{k-1}\, c_{k-1},

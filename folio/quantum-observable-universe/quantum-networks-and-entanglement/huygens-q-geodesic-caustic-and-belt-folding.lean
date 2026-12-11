@@ -98,7 +98,12 @@ theorem huygens_q_geodesic_caustic_and_belt_folding.{u} :
           0 < 1 - chebT 5 (1 / 3 : K) ∧
           chebT 6 (1 / 3 : K) = 329 / 729 ∧
           chebU 4 (1 / 3 : K) = -11 / 81 ∧ chebU 4 (1 / 3 : K) < 0 ∧
-          chebU 5 (1 / 3 : K) = 230 / 243 ∧ 0 < chebU 5 (1 / 3 : K))) ∧
+          chebU 5 (1 / 3 : K) = 230 / 243 ∧ 0 < chebU 5 (1 / 3 : K)) ∧
+      (∀ {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K],
+        chebU 0 (1 / 3 : K) = 1 ∧ 0 < chebU 0 (1 / 3 : K) ∧
+          chebU 1 (1 / 3 : K) = 2 / 3 ∧ 0 < chebU 1 (1 / 3 : K) ∧
+          chebU 2 (1 / 3 : K) = -5 / 9 ∧ chebU 2 (1 / 3 : K) < 0 ∧
+          chebU 3 (1 / 3 : K) = -28 / 27 ∧ chebU 3 (1 / 3 : K) < 0)) ∧
     ((∀ N : ℕ, 3 * hoCumulative N = (N + 1) * (N + 2) * (N + 3)) ∧
       (∀ m : ℕ,
         derivedNuclearMagicClosure (m + 3) = hoCumulative (m + 2) + intruderCap (m + 3) ∧
@@ -120,7 +125,7 @@ theorem huygens_q_geodesic_caustic_and_belt_folding.{u} :
             ([0, 1, 2, 3, 4, 5, 6].map derivedNuclearMagicClosure).map some ∧
           bringKnotsAtShell 6 = [⟨2, 9⟩, ⟨3, 4⟩] ∧
           bringKnotsAtShell 7 = [⟨2, 9⟩, ⟨3, 5⟩]))) := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_, ?_⟩, ?_, ⟨?_, ?_⟩, ⟨?_, ?_, bring_shell_binding_and_tet_belt_magic_bridge⟩⟩
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_, ?_⟩, ?_, ⟨?_, ?_, ?_⟩, ⟨?_, ?_, bring_shell_binding_and_tet_belt_magic_bridge⟩⟩
   · intro R _ rad θ c s hc
     exact bernoulli_cycloid_snell_geodesic_law rad θ c s hc
   · intro R _ rad y vx vy hvis hsnell
@@ -137,7 +142,11 @@ theorem huygens_q_geodesic_caustic_and_belt_folding.{u} :
     exact rotPow_eq_cheb c s hc n
   · intro K _ _ _
     exact five_tet_regge_gap_ordered_field
+  · intro K _ _ _
+    simp only [chebU]
+    norm_num
   · exact fun N => (three_mul_hoCumulative_eq N).1
   · exact derivedNuclearMagicClosure_eq_hoCumulative_add_intruder
 
 end QOU.QuantumNetworks
+

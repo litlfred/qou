@@ -28,7 +28,7 @@
     "linear-functional",
     "knot-factor"
   ],
-  "leanRef": "qou:QOU.BraidKnot.HeckeFunctional.towerTr_connectedSum",
+  "leanRef": "qou:QOU.BraidKnot.HeckeFunctional.markov_trace_hecke_functional",
   "text": "markov-trace-hecke-functional.md",
   "leanSource": "markov-trace-hecke-functional.lean",
   "provenance": "authored"

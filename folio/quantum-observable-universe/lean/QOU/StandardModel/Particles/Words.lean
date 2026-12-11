@@ -13,10 +13,10 @@ closure permutation `QOU.Knot.BraidClosure.closurePerm`. No measured value enter
 | term | word | closure | source of the word |
 |---|---|---|---|
 | antiparticle | mirror word, dual strand weights (the CP image) | mirror closure | `def:antiparticle`, owner 2026-12-07 |
-| crossing reversal | reverse every crossing | mirror closure, same components | the mirror, parity P; time reversal is braid inversion, owner 2026-12-05 and 2026-12-07 |
+| crossing reversal | reverse every crossing | mirror closure, same components | the mirror, parity P; time reversal T is word reversal, braid inversion is PT, owner 2026-12-07 |
 | muon | `σ₀⁴σ₁⁻¹ ∈ B₃` | `T(2,4)`, lk 2 | owner 2026-11-28 (least-crossing ladder) |
 | tau lepton | `σ₀⁶σ₁⁻¹ ∈ B₃` | `T(2,6)`, lk 3 | owner 2026-11-29 (the `T(2,6)` class) |
-| lepton | `e, μ, τ` or the neutrino | | the ladder plus the unknot |
+| lepton | `e, μ, τ` or the neutrino `σ₁ ∈ B₂` | neutrino: unknot, framing +1 | the ladder plus N8, owner 2026-12-07 |
 | W boson | `σ₀⁴ ∈ B₂` | `T(2,4)` | dictionary Table 2 |
 | Z boson | `σ₀⁶ ∈ B₂` | `T(2,6)` | dictionary Table 2, owner 2026-12-01 |
 | Higgs boson | `σ₀⁸ ∈ B₂` | `T(2,8)` | dictionary Table 2, owner 2026-11-29 |
@@ -40,8 +40,9 @@ open QOU.BraidKnot QOU.Knot.BraidClosure
 /-- **Crossing reversal** (the mirror). Reverse every crossing and keep the letters in order: `σᵢ ↦ σᵢ⁻¹`,
 `σᵢ⁻¹ ↦ σᵢ`. This sends a word to its mirror, and the mirror is parity `P` (owner ruling
 2026-12-07): it is the word part of the antiparticle map `antiparticleCP`, whose weight part is the
-dual weight (`C`). Time reversal `T` is braid inversion `β ↦ β⁻¹` (owner card 2026-12-05, option A),
-which leaves every Markov trace unchanged (`QOU.BraidsAndKnots.TwoTimeReversals`). Until 2026-12-05
+dual weight (`C`). Time reversal `T` is the reversal of the word, which leaves every Markov trace
+unchanged, and braid inversion `β ↦ β⁻¹` is `PT` (owner rulings 2026-12-07;
+`QOU.BraidsAndKnots.TwoTimeReversals`). Until 2026-12-05
 this map was called `timeReversal`, and before that `antiparticle`. -/
 def crossingReversal {n : ℕ} (w : BraidWord n) : BraidWord n := w.map flipSign
 
@@ -339,7 +340,9 @@ def chargedLeptonWord : Fin 3 → BraidWord 3
   | 2 => tauWord
 
 /-- **Lepton.** A lepton is a charged lepton of generation `g` (word `chargedLeptonWord g`), or the
-neutrino (the unknot, the empty word on one strand). The neutrino carries no generation: its
+neutrino: the closure of `σ₁ ∈ B₂`, the unknot with framing `+1` (named choice N8, owner ruling
+2026-12-07). `B₂` has one generator, which `BraidWord 2` indexes as `0`; the paper's N8 names it
+`σ₁`. Until 2026-12-07 the neutrino was the empty word on one strand. The neutrino carries no generation: its
 flavour is open (owner ruling 2026-11-29, option F). Antileptons are their antiparticles: the mirror
 words with dual weights (`antiparticleCP`). -/
 inductive Lepton
@@ -350,12 +353,12 @@ inductive Lepton
 /-- The strand count of a lepton word. -/
 def Lepton.strands : Lepton → ℕ
   | .charged _ => 3
-  | .neutrino => 1
+  | .neutrino => 2
 
 /-- The braid word of a lepton. -/
 def Lepton.word : (l : Lepton) → BraidWord l.strands
   | .charged g => chargedLeptonWord g
-  | .neutrino => []
+  | .neutrino => torusWord2 1 true
 
 /-! ## What the words are -/
 
@@ -419,7 +422,10 @@ theorem components_bosons :
     components_two_of_one _ (by decide), components_two_of_one _ (by decide)⟩
 
 /-- The neutrino closes to one component (the unknot). -/
-theorem components_neutrino : components Lepton.neutrino.word = 1 := by
-  simp [Lepton.word, Lepton.strands]
+theorem components_neutrino : components Lepton.neutrino.word = 1 :=
+  components_two_one_crossing _
+
+/-- The neutrino word has writhe `+1`: its closure is the unknot with framing `+1` (N8). -/
+theorem writhe_neutrino : BraidWord.writhe Lepton.neutrino.word = 1 := by decide
 
 end QOU.StandardModel.Particles

@@ -10,7 +10,7 @@ export default conjecture({
   },
   uses: [
     "prop:q-beta-bar-even-kernel-invariant",
-    "prop:q-beta-c-k-recursion-from-habiro-q-difference",
+    "conj:q-beta-c-k-recursion-from-habiro-q-difference",
     "prop:q-beta-c-2-eq-neg-one-structural",
     "conj:qbeta-c-k-closed-forms",
   ],

@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f593150506f4",
+          "ts": "25a60f0e64e5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:25:39.969Z",
+        "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
+        "notes": "Verified 1-to-1 against QOU.Torsion.crossingEnergyGap_pos, minCrossingEnergy_pos, crossingEnergyGap_at_one, crossingEnergyGap_eq_zero_iff, and massGapBound_mono (QOU/LiftingDescent/MassGap.lean:110-185, sorry-free): items 1-3 (positivity for q > 1, vanishing at q = 1 and exact mu_2 = {1, -1} zero locus on R^x, and monotonicity on (1, infty))."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T23:25:39.969Z"
+}

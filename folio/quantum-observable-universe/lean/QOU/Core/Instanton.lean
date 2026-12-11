@@ -404,6 +404,9 @@ structure CategoricalJet (C : Type u) [CategoryTheory.Category.{v} C]
   /-- **Exactness**: `kernelIncl ≫ jetEval = 0`. -/
   exact : kernelIncl ≫ jetEval = 0
 
+/-- Not derived here: this returns the structure field
+    `CategoricalJet.exact` as it is, so the content is carried by that
+    structure argument. A derivation is pending (§3b placeholder). -/
 theorem kernelIncl_exact {C : Type u}
     [CategoryTheory.Category.{v} C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
     [CategoryTheory.Preadditive C]
@@ -424,6 +427,10 @@ structure CategoricalJetProlongation {C : Type u}
   /-- **Prolongation compatibility**: `j¹ ≫ ∇ = ∇' ≫ j¹`. -/
   commutes : cj.jetEval ≫ connection = prolonged_connection ≫ cj.jetEval
 
+/-- Not derived here: this returns the structure field
+    `CategoricalJetProlongation.commutes` as it is, so the content is
+    carried by that structure argument. A derivation is pending (§3b
+    placeholder). -/
 theorem categorical_jet_prolongation {C : Type u}
     [CategoryTheory.Category.{v} C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
     [CategoryTheory.Preadditive C]

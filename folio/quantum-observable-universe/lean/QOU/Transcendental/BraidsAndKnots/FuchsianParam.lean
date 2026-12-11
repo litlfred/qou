@@ -1,5 +1,6 @@
 import QOU.Transcendental.BraidsAndKnots.KZHalfMonodromy
 import QOU.Transcendental.BraidsAndKnots.FuchsianConvergence
+import QOU.Core.FuchsianParam
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Complex.Liouville
 
@@ -32,6 +33,9 @@ The normalised gauge transformation `H(s, ε) = ∑ ε^k H_k(s)`, `H_0 = 1`, of
 * anything commuting with `E` and every `M_j(s)` commutes with every `H_k(s)`
   (`commute_formalSol`, `commute_coeff`).
 
+The ring-level part (`Mx`, `coeff`, the commutation lemmas) is in `QOU.Core.FuchsianParam`, over
+any ring and any parameter type, under the same names.
+
 Base: complete normed `ℂ`-algebra (archimedean by necessity: this is an analytic step).
 Sorry-free.
 
@@ -43,57 +47,9 @@ namespace QOU.KZ.FuchsianParam
 open Finset QOU.KZ.FuchsianFormal QOU.KZ.FuchsianConvergence QOU.KZ.FuchsianAnalytic
   QOU.KZ.KZComplex
 
-section Commutation
-
-variable {R : Type*} [Ring R]
-
-/-- The indicial operator intertwines `ad_c` whenever `c` commutes with the residue. -/
-theorem indicial_ad_comm (c A X : R) (hcA : Commute c A) (k : ℕ) :
-    indicial A k (c * X - X * c) = c * indicial A k X - indicial A k X * c := by
-  have hk : (k : R) * c = c * k := (Nat.cast_commute k c)
-  have e : indicial A k (c * X - X * c) - (c * indicial A k X - indicial A k X * c)
-      = ((k : R) * c - c * k) * X + (c * A - A * c) * X + X * (A * c - c * A) := by
-    simp only [indicial, ad]; noncomm_ring
-  simp only [hk, hcA.eq, sub_self, zero_mul, mul_zero, add_zero] at e
-  exact sub_eq_zero.1 e
-
-/-- **Commutation**: an element commuting with every coefficient of `M` commutes with every
-coefficient of the normalised formal solution. -/
-theorem commute_formalSol (M : ℕ → R) (h : NonResonant (M 0)) (c : R)
-    (hc : ∀ j, Commute c (M j)) (k : ℕ) : Commute c (formalSol M h k) := by
-  induction k using Nat.strong_induction_on with
-  | _ k ih =>
-    rcases Nat.eq_zero_or_pos k with rfl | hk
-    · rw [formalSol_zero]; exact Commute.one_right c
-    · have hrec := indicial_formalSol M h k hk
-      have hzero : indicial (M 0) k (c * formalSol M h k - formalSol M h k * c) = indicial (M 0) k 0 := by
-        rw [indicial_ad_comm _ _ _ (hc 0), hrec, mul_sum, sum_mul, ← sum_sub_distrib]
-        have : indicial (M 0) k (0 : R) = 0 := by simp [indicial, ad]
-        rw [this]
-        refine sum_eq_zero fun j hj => ?_
-        rw [← mul_assoc, (hc (k - j)).eq, mul_assoc, (ih j (mem_range.1 hj)).eq, mul_assoc,
-          sub_self]
-      exact sub_eq_zero.1 ((h k hk).1 hzero)
-
-end Commutation
-
 variable {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
 
 section Defs
-
-/-- The coefficient sequence `E, M_1(s), M_2(s), …` at parameter `s`. -/
-def Mx (E : R) (M : ℕ → ℂ → R) (s : ℂ) (j : ℕ) : R := if j = 0 then E else M j s
-
-omit [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R] in
-@[simp] theorem Mx_zero (E : R) (M : ℕ → ℂ → R) (s : ℂ) : Mx E M s 0 = E := if_pos rfl
-
-omit [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R] in
-theorem Mx_of_pos (E : R) (M : ℕ → ℂ → R) (s : ℂ) {j : ℕ} (hj : 0 < j) : Mx E M s j = M j s :=
-  if_neg hj.ne'
-
-/-- The `k`-th coefficient `H_k(s)` of the normalised gauge transformation. -/
-noncomputable def coeff (E : R) (hE : NonResonant E) (M : ℕ → ℂ → R) (k : ℕ) (s : ℂ) : R :=
-  formalSol (Mx E M s) (by simpa [Mx] using hE) k
 
 /-- The gauge transformation `H(s, ε) = ∑ ε^k H_k(s)`. -/
 noncomputable def hpar (E : R) (hE : NonResonant E) (M : ℕ → ℂ → R) (s ε : ℂ) : R :=
@@ -101,27 +57,9 @@ noncomputable def hpar (E : R) (hE : NonResonant E) (M : ℕ → ℂ → R) (s �
 
 variable (E : R) (hE : NonResonant E) (M : ℕ → ℂ → R)
 
-omit [NormedAlgebra ℂ R] [CompleteSpace R] in
-theorem coeff_zero (s : ℂ) : coeff E hE M 0 s = 1 := formalSol_zero _ _
-
-omit [NormedAlgebra ℂ R] [CompleteSpace R] in
-theorem isFormalGauge_coeff (s : ℂ) :
-    IsFormalGauge (Mx E M s) (fun k => coeff E hE M k s) :=
-  formalSol_isFormalGauge _ _
-
 omit [CompleteSpace R] in
 theorem hpar_zero (s : ℂ) : hpar E hE M s 0 = 1 := by
   unfold hpar; rw [KZHalfMonodromy.cseries_zero, coeff_zero]
-
-omit [NormedAlgebra ℂ R] [CompleteSpace R] in
-/-- **Commutation with the parameter**: if `c` commutes with `E` and with every `M_j(s)`, it
-commutes with every `H_k(s)`. -/
-theorem commute_coeff (s : ℂ) (c : R) (hcE : Commute c E)
-    (hcM : ∀ j, 0 < j → Commute c (M j s)) (k : ℕ) : Commute c (coeff E hE M k s) := by
-  refine commute_formalSol _ _ c (fun j => ?_) k
-  rcases Nat.eq_zero_or_pos j with rfl | hj
-  · simpa using hcE
-  · rw [Mx_of_pos E M s hj]; exact hcM j hj
 
 end Defs
 

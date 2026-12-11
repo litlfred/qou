@@ -1243,6 +1243,42 @@
         "severity": "major",
         "evidence": "The ref is a structure with a `num_basis` default. Neither the basis nor the tableau indexing is asserted. The dimension formula agrees with the statement at (n, 2j) = (2,0), (3,1), (4,2).",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "982bfe1a4e39",
+          "ts": "72b8d90b80b3",
+          "lean": "27da7f7b7c9b",
+          "lean_statement": "c2725250c942"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review2-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:13:47.177Z",
+        "reviewed_sha": "24f603e0ea6b9e761dba24f36be9fede5b1d7fe2",
+        "severity": "minor",
+        "evidence": "pawlowski-leitner-basis-proof.md:17 'gives the displayed dimension formula'; pawlowski-leitner-basis.md:13 '...turns each such sequence into a standard Young tableau of two-row shape (a, b)'",
+        "notes": "Hook-length identity matches pawLei_dim/ballot_hook and the induction narrative is correct and explanatory, but the proof calls the result a 'dimension formula' (the dimension reading is only in the Remark) and the statement asserts the unproved path-to-SYT bijection. Fix: say 'the displayed formula for ballot(n/2+j, n/2-j)' and move the tableau sentence into the Remark (or phrase it as interpretation)."
+      },
+      {
+        "field_hash": {
+          "md": "7ef2635a9455",
+          "ts": "72b8d90b80b3",
+          "lean": "27da7f7b7c9b",
+          "lean_statement": "c2725250c942"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review3-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:42:03.023Z",
+        "reviewed_sha": "bafe5a6303bbbad1885238259c71cb04603a87e8",
+        "notes": "pawLei_dim/ballot_hook prove ballot(a,b)(a+1)!b!=(a-b+1)(a+b)! for b<=a with ballot defined by exactly the stated recursion; the spin form is a substitution; tableau/SU(2)/PawLei material is in a marked Remark; the induction narrative (widened range b<=a+1, combination (a+2)*ih1+(b+1)*ih2) is correct and explanatory."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2433,6 +2469,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:55:13.446Z",
+  "updated_at": "2026-12-08T00:42:03.023Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

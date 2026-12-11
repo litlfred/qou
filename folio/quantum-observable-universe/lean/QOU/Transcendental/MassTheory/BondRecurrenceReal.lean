@@ -1,23 +1,18 @@
-import QOU.MassTheory.BondRecurrence
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import QOU.Transcendental.MassTheory.BondRecurrenceReal.BondRoots
 
 /-!
 # QOU.Transcendental.MassTheory.BondRecurrenceReal — `Real.sqrt` Specializations
 
 Instantiates `bond_roots_of_sq` and `even_limit_below_pair_edge_of_sq` from
 `QOU/MassTheory/BondRecurrence.lean` with `Real.sqrt`.
+
+The earlier steps of this file are a chain of modules under `BondRecurrenceReal/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 even_limit_below_pair_edge
 -/
 
 namespace QOU.Mass.BondRecurrence
-
-/-- The non-unit roots `μ = (−(2+x) − √(x(x+4)))/2`, `ν = (−(2+x) + √(x(x+4)))/2` over `ℝ`. -/
-theorem bond_roots {x : ℝ} (hx : 0 < x) :
-    let r := Real.sqrt (x * (x + 4))
-    let μ := (-(2 + x) - r) / 2
-    let ν := (-(2 + x) + r) / 2
-    μ ^ 2 + (2 + x) * μ + 1 = 0 ∧ ν ^ 2 + (2 + x) * ν + 1 = 0 ∧ μ * ν = 1 ∧
-      μ < -1 ∧ -1 < ν ∧ ν < 0 :=
-  bond_roots_of_sq hx (Real.sqrt_nonneg _) (Real.sq_sqrt (by positivity)) (by ring) (by ring)
 
 /-- `(0.628 : ℝ) < (√19 − 3) / 2`. -/
 theorem even_limit_below_pair_edge : (0.628 : ℝ) < (Real.sqrt 19 - 3) / 2 := by

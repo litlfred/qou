@@ -251,6 +251,21 @@
         "reviewed_at": "2026-11-24T10:26:41.345Z",
         "reviewed_tree": "5593efa58b2d5c430e8e2d9b944a1726e04acd33",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "0708075f9387",
+          "ts": "8921c91fc053"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:34:07Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "Objection partly answered by the current statement: item 2 now asserts universality only at q = 1, so the P76(1) = 0 contradiction is gone. The remaining gap (the proof never showed Toff_q is a unit, only that sigma_i is) is fixed: the proof now writes Toff_q as the reduced product of crossing factors sigma_i + d, d in {0, -h/2, -h} (prop:toffoli-lp-stability item 4), shows the all-proton gate is sigma_1 + h sigma_0 sigma_1 = sigma_0^2 sigma_1, and shows each factor is a unit because its values q + d and -q^-1 + d lie in [q^-1, q] and [-q, -q^-1] and so are non-zero for q > 0. Em-dash construction in the opening sentence removed."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1261,7 +1276,7 @@
           "in_degree": 0,
           "cone_size": 112,
           "depth": 28,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -2202,8 +2217,26 @@
         "reviewed_at": "2026-11-24T10:26:41.345Z",
         "reviewed_tree": "5593efa58b2d5c430e8e2d9b944a1726e04acd33"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0708075f9387",
+          "ts": "8921c91fc053"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:34:07Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "evidence": "lean.ref names the def QOU.Information.qGameOfLife. Library QGameOfLife.lean proves most steps (heckeCrossing_mul_inv_and_inv_mul, heckeCrossing_involutive_iff_classical, qGameOfLife_reversible_of_gate_inverses, toffoliDiagD_pos_everywhere, toffoliQAndD_eq_zero_iff_eq_one) and should be the ref. Missing: the step that Toff_q itself is a product of unit crossing factors. A Mathlib-only lemma ((x+d)(x-(h+d)) = 1 - dh - d^2 both ways when x^2 = hx + 1; sigma_1 + h sigma_0 sigma_1 = sigma_0^2 sigma_1) verified standalone, but not added: the sibling imports the library module, whose olean is not built here.",
+        "notes": "lean.ref names the def QOU.Information.qGameOfLife. Library QGameOfLife.lean proves most steps (heckeCrossing_mul_inv_and_inv_mul, heckeCrossing_involutive_iff_classical, qGameOfLife_reversible_of_gate_inverses, toffoliDiagD_pos_everywhere, toffoliQAndD_eq_zero_iff_eq_one) and should be the ref. Missing: the step that Toff_q itself is a product of unit crossing factors. A Mathlib-only lemma ((x+d)(x-(h+d)) = 1 - dh - d^2 both ways when x^2 = hx + 1; sigma_1 + h sigma_0 sigma_1 = sigma_0^2 sigma_1) verified standalone, but not added: the sibling imports the library module, whose olean is not built here."
+      }
     ]
   },
-  "updated_at": "2026-11-24T10:26:41.345Z",
+  "updated_at": "2026-12-07T18:34:07Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

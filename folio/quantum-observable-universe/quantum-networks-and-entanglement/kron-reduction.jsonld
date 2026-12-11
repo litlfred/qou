@@ -32,7 +32,8 @@
     "star-mesh",
     "rayleigh-monotonicity"
   ],
-  "leanRef": "qou:MathlibExt.Electrical.Network.kron_effRes",
+  "leanRef": "qou:QOU.QuantumNetworks.kron_reduction_full",
   "text": "kron-reduction.md",
+  "leanSource": "kron-reduction.lean",
   "provenance": "authored"
 }

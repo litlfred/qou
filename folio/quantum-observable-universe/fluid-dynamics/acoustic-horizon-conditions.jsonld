@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-acoustic-horizon-conditions",
+  "@id": "papers/quantum-observable-universe/blocks/rem-acoustic-horizon-conditions",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prop:acoustic-horizon-conditions",
-  "kind": "proposition",
+  "label": "rem:acoustic-horizon-conditions",
+  "kind": "remark",
   "title": "Acoustic horizon formation and gravitational emergence",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-navier-stokes",

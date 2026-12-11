@@ -21,7 +21,7 @@
     "knot-operator",
     "shadow-price"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.KnotOperatorEnergy.shadowPrice_unique",
+  "leanRef": "qou:QOU.BraidKnot.KnotOperatorEnergy.shadowPrice_unique",
   "text": "knot-operator-energy-unique.md",
   "leanSource": "knot-operator-energy-unique.lean",
   "provenance": "authored"

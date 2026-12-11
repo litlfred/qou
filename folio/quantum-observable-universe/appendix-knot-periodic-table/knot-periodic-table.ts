@@ -9,6 +9,7 @@ export default prose({
     // def:borromean-baryon, the trefoil-link identification the summary
     // asserts for p and n, is NOT listed: it is reached through this cone.
     "prop:fermion-boson-knot-link",
+    "conj:fermion-boson-weight",
     "prop:shell-structure-eigenvalues",
     "thm:generation-completeness",
     "rem:knot-exhaustiveness",

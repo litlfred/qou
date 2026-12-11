@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-vertex-operator-kron-tower",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:vertex-operator-kron-tower",
+  "kind": "proposition",
+  "title": "The vertex operator on the Kron tower: exact through old strands, a defect on the new strand",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-vertex-operator",
+    "papers/quantum-observable-universe/blocks/def-electrical-network",
+    "papers/quantum-observable-universe/blocks/prop-kron-reduction"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-vertex-operator-kron-tower"
+  ],
+  "cites": [
+    "references/dorfler-bullo2013",
+    "references/jones1983"
+  ],
+  "tags": [
+    "vertex-operator",
+    "kron-reduction",
+    "tower-graph",
+    "conditional-expectation",
+    "markov-trace"
+  ],
+  "leanRef": "qou:QOU.QuantumObservableUniverses.VertexOperatorTowerGraph.mode_zero_elim",
+  "text": "vertex-operator-kron-tower.md",
+  "provenance": "authored"
+}
