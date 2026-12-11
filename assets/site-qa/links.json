@@ -1,7 +1,11 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 81561,
+ "pages": 81590,
  "unresolved": [
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../../docs/audits/2026-12-07-muon-relation-quantum-volume.md"
+  },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
@@ -2260,6 +2264,10 @@
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../../docs/audits/2026-12-07-muon-relation-quantum-volume.md"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
   },
   {
@@ -2289,6 +2297,10 @@
   {
    "page": "es/speculative-open-problems/index.html",
    "href": "../../en/mass-theory/kashaev-volume-conjecture.md"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../../docs/audits/2026-12-07-muon-relation-quantum-volume.md"
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
@@ -2329,6 +2341,10 @@
   {
    "page": "index.html",
    "href": "decisions/"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../../docs/audits/2026-12-07-muon-relation-quantum-volume.md"
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
@@ -2561,6 +2577,14 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-magic-numbers-from-q/index.html",
    "href": "../../../../../en/mass-endomorphism/homological-shell-condensation.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-muon-lepton-relation/index.html",
+   "href": "../../../../../en/lean/QOU/MassTheory/MuonQuantumVolume.lean"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-muon-lepton-relation/index.html",
+   "href": "../../../docs/audits/2026-12-07-muon-relation-quantum-volume.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-n-v-leading-order-derivation/index.html",
@@ -3773,6 +3797,10 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/tbl-notation-register-table7-data/index.html",
    "href": "../../../../../en/quantum-observable-universe/notation-collisions.md"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../../docs/audits/2026-12-07-muon-relation-quantum-volume.md"
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",

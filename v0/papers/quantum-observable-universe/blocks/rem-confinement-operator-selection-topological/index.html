@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:confinement-operator-selection-topological</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-confinement-operator-selection-topological",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:confinement-operator-selection-topological",
+  "kind": "remark",
+  "title": "Topological selection of the confinement operator",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-confinement-operator-selection",
+    "papers/quantum-observable-universe/blocks/prop-brunnian-property-of-borromean",
+    "papers/quantum-observable-universe/blocks/prop-frobenius-gram-matrix",
+    "papers/quantum-observable-universe/blocks/rem-confinement-operator-selection-interpretation"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-confinement-operator-selection",
+  "cites": [
+    "references/kawauchi1996",
+    "references/rolfsen"
+  ],
+  "tags": [
+    "confinement",
+    "borromean",
+    "brunnian",
+    "topological-selection",
+    "gram-matrix"
+  ],
+  "text": "confinement-operator-selection-topological.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-confinement-operator-selection-topological/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:confinement-operator-selection-topological</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-confinement-operator-selection-topological</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:confinement-operator-selection-topological">en/quantum-observable-universe/#rem:confinement-operator-selection-topological</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Topological selection of the confinement operator.</strong> The <a href="../../../../../en/quantum-observable-universe/#prop:confinement-operator-selection">proposition</a> is a statement about braid words. This remark records how the model uses it and how it relates to the link-theoretic statement and to the operator-space data.</p>
+<p><strong>The selection principle.</strong> The model encodes confinement, the requirement that no proper subset of the three quarks can be isolated, as the requirement that the braid closure be a nontrivial three-component Brunnian link. Among three-strand braid closures, the Borromean braid <code class="language-math math-inline">\mathcal{B}_3 = (\sigma_0\sigma_1^{-1})^3</code> is selected as the confinement operator by crossing-minimal Brunnian nontriviality. This is a modelling choice, not a theorem.</p>
+<p><strong>The link-theoretic form.</strong> The proposition certifies nontriviality by the Jones polynomial, which is sufficient but not known to be complete for links. The stronger statement, that no three-strand braid with fewer than six crossings closes to a nontrivial three-component Brunnian link, follows from the link tables. The closure of <code class="language-math math-inline">\mathcal{B}_3 = (\sigma_0\sigma_1^{-1})^3</code> is the Borromean rings: three components, all pairwise linking numbers zero, and every two-component sublink the unlink, so it is a nontrivial Brunnian link <span class="cite" data-keys="kawauchi1996">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kawauchi1996/">Kawauchi 1996</a>]</span>. (The braid-level form of this statement is <a href="../../../../../en/quantum-observable-universe/#prop:brunnian-property-of-borromean">the Brunnian property of <code class="language-math math-inline">\mathcal{B}_3</code></a>.) No three-strand braid with fewer than six crossings closes to a nontrivial three-component Brunnian link. The closure of such a braid is a three-component link of crossing number at most five. In the Rolfsen table every prime link with three components has at least six crossings <span class="cite" data-keys="rolfsen">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/rolfsen/">Knots and Links</a>]</span>, so the closure is split or composite. A Brunnian link has every proper sublink trivial. A split three-component link that is not the unlink has a nontrivial proper sublink: a knotted component, or a split-off linked pair. A composite three-component link of crossing number at most five is the connected sum of two Hopf links, and its two end components form a Hopf link. In neither case is the link nontrivially Brunnian. This selection uses no physical input; the comparison of <code class="language-math math-inline">\mathrm{net}</code> values with physical data is in <a href="../../../../../en/quantum-observable-universe/#rem:confinement-operator-selection-interpretation">Confined-demand beta decay and confinement universality</a>.</p>
+<p><strong>Operator space.</strong> This selection takes place on braid space, where the Brunnian condition can be stated. A minimum-action functional on the Frobenius Gram matrix selects a different operator. The normal form <code class="language-math math-inline">\mathrm{NF}(\mathcal{B}_3)</code> is <code class="language-math math-inline">\approx 99.8\%</code> the identity <code class="language-math math-inline">\mathbf{1}</code>, and the identity is the most costly channel, so in operator space <code class="language-math math-inline">\mathcal{B}_3</code> carries nearly the maximal cost and a cost-minimising program settles on the cheapest mesonic channel <code class="language-math math-inline">L_\pm</code>. The Gram and Markov-trace data therefore serve as a consistency check on the operator that the topology selects.</p>
+<p><strong>Candidate operator comparison.</strong> Nine candidate confinement operators are compared by applying each to the typed crossings and recording three quantities:</p>
+<ol>
+<li><strong>Net constraint</strong>: <code class="language-math math-inline">|\mathrm{net}(\Phi \cdot \mathrm{crossings}) - \mathrm{net}_{\mathrm{target}}|</code></li>
+<li><strong>Markov trace</strong>: <code class="language-math math-inline">\mathrm{tr}_M(\Phi \cdot \mathrm{crossings})</code> (categorical action)</li>
+<li><strong>Demand channels</strong>: number of negative NF coefficients in the confined state</li>
+</ol>
+<p><strong>Naive ranking.</strong> Minimising demand channels and then <code class="language-math math-inline">\mathfrak{E}_\times</code> selects <code class="language-math math-inline">L_+</code>. <code class="language-math math-inline">L_+</code> represents a pairwise binding. An operator-space cost-minimisation settles in this channel. The closure of <code class="language-math math-inline">L_+ = \sigma_0\sigma_1</code> has a single component, because the permutation of <code class="language-math math-inline">\sigma_0\sigma_1</code> is a three-cycle, so the requirement of a three-component Brunnian closure excludes it.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/confinement-operator-selection-topological.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/confinement-operator-selection-topological.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:confinement-operator-selection-topological</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Topological selection of the confinement operator</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-confinement-operator-selection</li><li>papers/quantum-observable-universe/blocks/prop-brunnian-property-of-borromean</li><li>papers/quantum-observable-universe/blocks/prop-frobenius-gram-matrix</li><li>papers/quantum-observable-universe/blocks/rem-confinement-operator-selection-interpretation</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-confinement-operator-selection</dd>
+<dt>cites</dt><dd><ul><li>references/kawauchi1996</li><li>references/rolfsen</li></ul></dd>
+<dt>tags</dt><dd><ul><li>confinement</li><li>borromean</li><li>brunnian</li><li>topological-selection</li><li>gram-matrix</li></ul></dd>
+<dt>text</dt><dd>confinement-operator-selection-topological.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

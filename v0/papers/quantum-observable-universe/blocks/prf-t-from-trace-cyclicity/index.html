@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:t-from-trace-cyclicity</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-t-from-trace-cyclicity",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:t-from-trace-cyclicity",
+  "kind": "proof",
+  "title": "Proof that word reversal preserves every trace on the Hecke algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-t-from-trace-cyclicity"
+  ],
+  "cites": [
+    "references/geckpfeiffer2000",
+    "references/jones1987"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.TFromTraceCyclicityAll.t_from_trace_cyclicity_package",
+  "text": "t-from-trace-cyclicity-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-t-from-trace-cyclicity/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:t-from-trace-cyclicity</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-t-from-trace-cyclicity</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:t-from-trace-cyclicity">en/quantum-observable-universe/#prf:t-from-trace-cyclicity</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that word reversal preserves every trace on the Hecke algebra.</strong> The idea: reversing a word changes the order in which generators are multiplied, and a trace does not see order up to cyclic rotation. Cyclic rotation alone is not enough to reverse a long word, so the proof climbs the tower <code class="language-math math-inline">H_1 \subset H_2 \subset \cdots \subset H_n</code> one generator at a time, using at each level the fact that a new generator enters an element of <code class="language-math math-inline">H_{k+1}</code> at most once in normal form.</p>
+<p>Let <code class="language-math math-inline">A</code> be an algebra over a commutative ring generated by elements <code class="language-math math-inline">s_0, \dots, s_{n-2}</code> satisfying the type-<code class="language-math math-inline">A</code> Hecke relations, and let <code class="language-math math-inline">\iota</code> be the anti-automorphism of <code class="language-math math-inline">A</code> fixing every <code class="language-math math-inline">s_i</code>; it exists because every defining relation reads the same backwards. On a word, <code class="language-math math-inline">\iota(s_{i_1}^{\epsilon_1} \cdots s_{i_\ell}^{\epsilon_\ell}) = s_{i_\ell}^{\epsilon_\ell} \cdots s_{i_1}^{\epsilon_1}</code>, so <code class="language-math math-inline">\iota</code> is word reversal <code class="language-math math-inline">R</code>. Let <code class="language-math math-inline">\varphi</code> be any linear functional with <code class="language-math math-inline">\varphi(xy) = \varphi(yx)</code>. Write <code class="language-math math-inline">H_k</code> for the subalgebra generated by <code class="language-math math-inline">s_0, \dots, s_{k-1}</code>.</p>
+<p><strong>Step 1. The only Hecke input.</strong> From the Jones normal form, <code class="language-math math-inline">H_{k+1} = H_k + H_k\, s_k\, H_k</code>: every element of <code class="language-math math-inline">H_{k+1}</code> is an element of <code class="language-math math-inline">H_k</code> plus a sum of terms <code class="language-math math-inline">x\, s_k\, d</code> with <code class="language-math math-inline">x, d \in H_k</code>.</p>
+<p><strong>Step 2. A statement that can be proved by induction.</strong> For <code class="language-math math-inline">c \in A</code> that commutes with every element of <code class="language-math math-inline">H_{k-1}</code>, claim</p>
+<pre><code class="language-math math-display">  Q(k):\qquad \varphi\bigl(c\,\iota(v)\bigr) = \varphi(c\,v) \quad\text{for every } v \in H_k .</code></pre>
+<p>For <code class="language-math math-inline">k = 0</code>, <code class="language-math math-inline">H_0</code> is the scalars and <code class="language-math math-inline">\iota</code> fixes them.</p>
+<p><strong>Step 3. The induction step.</strong> Assume <code class="language-math math-inline">Q(k)</code> and let <code class="language-math math-inline">c</code> commute with <code class="language-math math-inline">H_k</code>. By Step 1 it is enough to treat two kinds of <code class="language-math math-inline">v \in H_{k+1}</code>.</p>
+<ul>
+<li>If <code class="language-math math-inline">v \in H_k</code>: the functional <code class="language-math math-inline">x \mapsto \varphi(cx)</code> is cyclic on <code class="language-math math-inline">H_k</code>, since <code class="language-math math-inline">c</code> commutes with <code class="language-math math-inline">H_k</code>, so the statement for the smaller algebra <code class="language-math math-inline">H_k</code> applies to it.</li>
+<li>If <code class="language-math math-inline">v = x\, s_k\, d</code> with <code class="language-math math-inline">x, d \in H_k</code>: move <code class="language-math math-inline">x</code> past <code class="language-math math-inline">c</code> and round the trace,</li>
+</ul>
+<pre><code class="language-math math-display">  \varphi(c\,x\,s_k\,d) = \varphi(x\,c\,s_k\,d) = \varphi\bigl(c\,s_k\,(d\,x)\bigr).</code></pre>
+<p>The same moves on the reversed word, with <code class="language-math math-inline">\iota(v) = \iota(d)\, s_k\, \iota(x)</code>, give <code class="language-math math-inline">\varphi(c\,\iota(v)) = \varphi\bigl(c\,s_k\,\iota(dx)\bigr)</code>. The new prefix <code class="language-math math-inline">c\,s_k</code> commutes with <code class="language-math math-inline">H_{k-1}</code>, because <code class="language-math math-inline">s_k</code> commutes with <code class="language-math math-inline">s_0, \dots, s_{k-2}</code>, and <code class="language-math math-inline">dx \in H_k</code>, so <code class="language-math math-inline">Q(k)</code> gives <code class="language-math math-inline">\varphi(c\,s_k\,\iota(dx)) = \varphi(c\,s_k\,dx)</code>. The two sides agree.</p>
+<p><strong>Step 4. Conclusion.</strong> <code class="language-math math-inline">Q(n-1)</code> with <code class="language-math math-inline">c = 1</code> says <code class="language-math math-inline">\varphi(\iota(v)) = \varphi(v)</code> for every <code class="language-math math-inline">v \in A</code>. Applied to <code class="language-math math-inline">A = H_n(q)</code> with <code class="language-math math-inline">\varphi</code> the character of any representation, or the Markov trace <code class="language-math math-inline">\mathrm{tr}_M</code>, it gives <code class="language-math math-inline">\mathrm{tr}(\beta^R) = \mathrm{tr}(\beta)</code>. The remaining claims are about the word itself, not the algebra. On a signed word <code class="language-math math-inline">w = [(i_1,\epsilon_1), \dots, (i_\ell,\epsilon_\ell)]</code>, <code class="language-math math-inline">R</code> is list reversal, so reversing twice restores the original order (<code class="language-math math-inline">R^2 = \mathrm{id}</code>), and <code class="language-math math-inline">R(w)</code> has the same letters as <code class="language-math math-inline">w</code> in the opposite order: the same length, the same multiset of signed generators <code class="language-math math-inline">(i_k, \epsilon_k)</code>, and no change to <code class="language-math math-inline">q</code> or to any sign. Because the crossing signs are unchanged, so is the writhe, and the Jones polynomial, a Markov trace of the braid word normalised by the writhe, is the same for <code class="language-math math-inline">K</code> and <code class="language-math math-inline">K^R</code>. <code class="language-math math-inline">\square</code></p>
+<p>This is the type-<code class="language-math math-inline">A</code> case of the Geck–Pfeiffer theorem that <code class="language-math math-inline">T_w \equiv T_{w^{-1}}</code> modulo commutators <span class="cite" data-keys="geckpfeiffer2000">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/geckpfeiffer2000/">Geck and Pfeiffer 2000</a>]</span>. In Lean, Steps 1 to 4 are <code>mem_span_succ</code>, <code>trace_rev_prefixed</code>, <code>trace_rev</code> and <code>cyclic_reverse</code> in <code>QOU.IwahoriHecke.HeckeTraceReversal</code>, and <code>markovTrace_orientationReversal</code> applies them to the matrix trace of every Hecke representation, for every number of strands. The word facts are <code>orientationReversal_involutive</code>, <code>orientationReversal_crossings</code> and <code>orientationReversal_perm</code>, and <code>t_from_trace_cyclicity_package</code> bundles the four in the form stated.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/t-from-trace-cyclicity-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/t-from-trace-cyclicity-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:t-from-trace-cyclicity</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that word reversal preserves every trace on the Hecke algebra</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-t-from-trace-cyclicity</dd>
+<dt>cites</dt><dd><ul><li>references/geckpfeiffer2000</li><li>references/jones1987</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.TFromTraceCyclicityAll.t_from_trace_cyclicity_package</dd>
+<dt>text</dt><dd>t-from-trace-cyclicity-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

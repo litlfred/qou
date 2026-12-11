@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:inductive-gb-reduction-separation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-inductive-gb-reduction-separation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:inductive-gb-reduction-separation",
+  "kind": "remark",
+  "title": "Separated supports do not split",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-inductive-gb-reduction",
+    "papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-inductive-gb-reduction",
+  "cites": [
+    "references/humphreys1990"
+  ],
+  "tags": [
+    "groebner-shirshov",
+    "hecke-algebra",
+    "normal-form"
+  ],
+  "text": "inductive-gb-reduction-separation.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-inductive-gb-reduction-separation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:inductive-gb-reduction-separation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-inductive-gb-reduction-separation</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:inductive-gb-reduction-separation">en/quantum-observable-universe/#rem:inductive-gb-reduction-separation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark II.9.7</span> <strong>Separated supports do not split.</strong> This remark explains when the no-splitting hypothesis of <a href="../../../../../en/quantum-observable-universe/#prop:inductive-gb-reduction">Inductive Gröbner--Shirshov reduction</a> holds. It is not formalised.</p>
+<p>Suppose the supports are separated: the generators used by <code class="language-math math-inline">\mathcal{N}_{\le k}</code>, the generator <code class="language-math math-inline">\sigma_g</code> and the generators used by <code class="language-math math-inline">\mathfrak{N}_{k+1}</code> form three disjoint sets, and <code class="language-math math-inline">\sigma_g</code> separates the other two. Take one term <code class="language-math math-inline">T_u</code> of <code class="language-math math-inline">\mathcal{N}_{\le k}</code>, one term (<code class="language-math math-inline">1</code> or <code class="language-math math-inline">\sigma_g</code>) of <code class="language-math math-inline">C</code>, and one term <code class="language-math math-inline">T_v</code> of <code class="language-math math-inline">\mathfrak{N}_{k+1}</code>. In the Hecke algebra <code class="language-math math-inline">T_x T_s = T_{xs}</code> whenever <code class="language-math math-inline">\ell(xs) = \ell(x) + 1</code>, and the splitting <code class="language-math math-inline">T_xT_s = h_{\mathrm{A}}T_x + T_{xs}</code> happens only when the length drops <span class="cite" data-keys="humphreys1990">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/humphreys1990/">Humphreys 1990</a>]</span>. A generator that does not occur in a reduced word for <code class="language-math math-inline">x</code> always lengthens it. Here <code class="language-math math-inline">s_g</code> does not occur in <code class="language-math math-inline">u</code>, and none of the generators of <code class="language-math math-inline">v</code> occurs in <code class="language-math math-inline">u s_g</code>, so the lengths add at every multiplication and</p>
+<pre><code class="language-math math-display">  T_u \cdot T_{s_g} \cdot T_v = T_{u s_g v},
+  \qquad
+  T_u \cdot 1 \cdot T_v = T_{u v},</code></pre>
+<p>each a single basis word. Two choices may give the same basis word, which only lowers the count. The product therefore has at most <code class="language-math math-inline">|\mathcal{N}_{\le k}| \cdot 2 \cdot 6</code> terms, and the division algorithm <code class="language-math math-inline">r(\cdot, G)</code> of the <a href="../../../../../en/quantum-observable-universe/#prop:nuclear-groebner-reduction">nuclear Gröbner–Shirshov reduction</a>, which only rewrites the result in the normal-form basis, does not increase that number.</p>
+<p>The separation of supports is what makes the count multiplicative. If a factor reused a generator already present in <code class="language-math math-inline">\mathcal{N}_{\le k}</code>, a single product word could split into two under the Hecke relation, and only the dimension bound <code class="language-math math-inline">n!</code> would remain.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/inductive-gb-reduction-separation.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/inductive-gb-reduction-separation.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:inductive-gb-reduction-separation</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Separated supports do not split</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-inductive-gb-reduction</li><li>papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-inductive-gb-reduction</dd>
+<dt>cites</dt><dd>references/humphreys1990</dd>
+<dt>tags</dt><dd><ul><li>groebner-shirshov</li><li>hecke-algebra</li><li>normal-form</li></ul></dd>
+<dt>text</dt><dd>inductive-gb-reduction-separation.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -21,7 +21,7 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T21:00:00Z",
-  "dcterms:modified": "2026-12-11T21:00:00Z",
+  "dcterms:modified": "2026-12-11T21:55:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-sdx0/",
     "dcterms:identifier": "qou-sdx0",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dglp--degenerate-lp-optima-reported-as-unique.md"
   },
-  "dcterms:description": "Found 2026-12-11 by the qou-lpdr sibling (thread 'Drain the strangulation milestones', session_01VQDpPg2RGjqg4fd6gi7hFe). When HiGHS is replaced by an exact certified simplex, some probes report a different, equally certified optimal point. That means the claimed point was never unique:\n- computations/compound_shift_nf.py: triton x* and objective identical; active set {0,1,2,3,4} (HiGHS) vs {0,1,2,3,5} (exact); the witness calls the active set a \"DISCRETE invariant\".\n- computations/probes/k_versus_selected_operator_probe.py: A=2 x* support {γ,σ₀,e⁻} vs {γ,σ₀,L₋}; objective and assertion unchanged.\n- phase_b_lr_branching_constraint_probe: \"dual pinned by the cost alone\" picks the y0 = 0 point of a one-parameter family of duals.\n- computations/pn_alpha_lp_dual.py: box-LP optimum 0 on a degenerate face, mirror vertex (L₋ vs L₊); landed on PR #13529 (owner card 'Land all').\n\nOwner card 2026-12-11, 'Bean + audit (Recommended)': write an audit listing every degenerate-LP claim with both certified vertices; no content edits until the owner rules.\n\nDone when: the audit (docs/audits/2026-12-11-degenerate-lp-optima.md) lists each case with its certified alternative and a proposed wording, and the owner has ruled on the wording."
+  "dcterms:description": "Found 2026-12-11 by the qou-lpdr sibling (thread 'Drain the strangulation milestones', session_01VQDpPg2RGjqg4fd6gi7hFe). When HiGHS is replaced by an exact certified simplex, some probes report a different, equally certified optimal point. That means the claimed point was never unique:\n- computations/compound_shift_nf.py: triton x* and objective identical; active set {0,1,2,3,4} (HiGHS) vs {0,1,2,3,5} (exact); the witness calls the active set a \"DISCRETE invariant\".\n- computations/probes/k_versus_selected_operator_probe.py: A=2 x* support {γ,σ₀,e⁻} vs {γ,σ₀,L₋}; objective and assertion unchanged.\n- phase_b_lr_branching_constraint_probe: \"dual pinned by the cost alone\" picks the y0 = 0 point of a one-parameter family of duals.\n- computations/pn_alpha_lp_dual.py: box-LP optimum 0 on a degenerate face, mirror vertex (L₋ vs L₊); landed on PR #13529 (owner card 'Land all').\n\nOwner card 2026-12-11, 'Bean + audit (Recommended)': write an audit listing every degenerate-LP claim with both certified vertices; no content edits until the owner rules.\n\nDone when: the audit (docs/audits/2026-12-11-degenerate-lp-optima.md) lists each case with its certified alternative and a proposed wording, and the owner has ruled on the wording.\n\n- 2026-12-11T21:45:00Z (thread 'Drain the strangulation milestones'): audit written, docs/audits/2026-12-11-degenerate-lp-optima.md (commit d9a6c97fd5 on local worktree branch worktree-agent-ab29bbee6fd0c6c1f, base 0a58f09e9a; held until #13529 merges, then a new PR). Literature section marked unverified. Findings: compound_shift_nf dual active set depends on working precision (both certified); k_versus A=2 support non-unique (A4 holds at all optima); phase_b dual is a line (A6 holds only at y0=0); pn_alpha has 20-22 certified optimal vertices per alpha, only gamma always tight; NEW: positive_sector_operator_selection A=3 T/3He separation unanswered in exact arithmetic (216-variable exact solve > 20 min; float sampling finds shared supports within 1e-16). Owner rulings needed: wording, canonical object (optimal partition vs analytic centre), whether the separation stays cited.\n\n- 2026-12-11T21:55:00Z: owner rulings, 'Optimal partition (Recommended)' and 'Mark conjectural (Recommended)'. Rows committed with the audit (worktree branch, held for a PR after #13529). Next: a math PR, offered on a card, rewording the 4 claims to the optimal partition and computing it exactly. The re-test is bean qou-sprt."
 }
 </script>
 <style>
@@ -1191,7 +1191,7 @@ details.bb-more > .bb-log-list {
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-11T21:00:00Z">2026-12-11 21:00 UTC</time></span>
-      <span>Updated <time datetime="2026-12-11T21:00:00Z">2026-12-11 21:00 UTC</time></span>
+      <span>Updated <time datetime="2026-12-11T21:55:00Z">2026-12-11 21:55 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dglp--degenerate-lp-optima-reported-as-unique.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-dglp--degenerate-lp-optima-reported-as-unique.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1206,7 +1206,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-sdx0/">Milestone: exact forms everywhere — strangle non-exact saddle locations and all non-exact compute</a> <a href="../qou-sdx0/"><code>qou-sdx0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-11T21:00:00Z">2026-12-11 21:00 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-11T21:00:00Z">2026-12-11 21:00 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-11T21:55:00Z">2026-12-11 21:55 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1217,7 +1217,11 @@ details.bb-more > .bb-log-list {
     </tbody></table>
   </section>
 </div>
-
+<section class="fa-workplan-panel bb-hero" aria-label="Child work items">
+  <h2 class="fa-workplan-panel-title">Contains — 1 work item</h2>
+  <div class="bb-progress-wrap"><div class="bb-progress-head"><span>0 of 1 closed · 0 in progress · 1 open</span><strong>0%</strong></div><div class="fa-workplan-bar-track"><span class="fa-workplan-bar-fill" style="width:2%"></span></div></div>
+  <ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-sprt/">Exact (sparse) re-test of the T / 3He separation in positive_sector_operator_selection at A=3</a> <a href="../qou-sprt/"><code>qou-sprt</code></a></li></ul>
+</section>
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Found 2026-12-11 by the <a href="../qou-lpdr/">qou-lpdr</a> sibling (thread 'Drain the strangulation milestones', session_01VQDpPg2RGjqg4fd6gi7hFe). When HiGHS is replaced by an exact certified simplex, some probes report a different, equally certified optimal point. That means the claimed point was never unique:</p>
@@ -1229,6 +1233,14 @@ details.bb-more > .bb-log-list {
 </ul>
 <p>Owner card 2026-12-11, 'Bean + audit (Recommended)': write an audit listing every degenerate-LP claim with both certified vertices; no content edits until the owner rules.</p>
 <p>Done when: the audit (docs/audits/2026-12-11-degenerate-lp-optima.md) lists each case with its certified alternative and a proposed wording, and the owner has ruled on the wording.</p>
+<ul>
+<li>
+<p>2026-12-11T21:45:00Z (thread 'Drain the strangulation milestones'): audit written, docs/audits/2026-12-11-degenerate-lp-optima.md (commit d9a6c97fd5 on local worktree branch worktree-agent-ab29bbee6fd0c6c1f, base 0a58f09e9a; held until <a href="https://github.com/litlfred/qou/issues/13529">#13529</a> merges, then a new PR). Literature section marked unverified. Findings: compound_shift_nf dual active set depends on working precision (both certified); k_versus A=2 support non-unique (A4 holds at all optima); phase_b dual is a line (A6 holds only at y0=0); pn_alpha has 20-22 certified optimal vertices per alpha, only gamma always tight; NEW: positive_sector_operator_selection A=3 T/3He separation unanswered in exact arithmetic (216-variable exact solve > 20 min; float sampling finds shared supports within 1e-16). Owner rulings needed: wording, canonical object (optimal partition vs analytic centre), whether the separation stays cited.</p>
+</li>
+<li>
+<p>2026-12-11T21:55:00Z: owner rulings, 'Optimal partition (Recommended)' and 'Mark conjectural (Recommended)'. Rows committed with the audit (worktree branch, held for a PR after <a href="https://github.com/litlfred/qou/issues/13529">#13529</a>). Next: a math PR, offered on a card, rewording the 4 claims to the optimal partition and computing it exactly. The re-test is bean <a href="../qou-sprt/">qou-sprt</a>.</p>
+</li>
+</ul>
 
 
 </section>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:quantum-pressure-boundary-pairing</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-quantum-pressure-boundary-pairing",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:quantum-pressure-boundary-pairing",
+  "kind": "proposition",
+  "title": "The boundary pairing of the quantum pressure on a network",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-pressure",
+    "papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv",
+    "papers/quantum-observable-universe/blocks/def-frobenius-pairing",
+    "papers/quantum-observable-universe/blocks/prop-kron-reduction",
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure"
+  ],
+  "cites": [
+    "references/curtis-ingerman-morrow1998",
+    "references/dorfler-bullo2013"
+  ],
+  "tags": [
+    "quantum-pressure",
+    "boundary",
+    "frobenius",
+    "kron-reduction",
+    "electrical-network",
+    "dirichlet-to-neumann"
+  ],
+  "leanRef": "qou:QOU.Information.BoundaryPairing.energy_eq_terminal_flux",
+  "text": "quantum-pressure-boundary-pairing.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-quantum-pressure-boundary-pairing/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:quantum-pressure-boundary-pairing</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-quantum-pressure-boundary-pairing</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:quantum-pressure-boundary-pairing">en/quantum-observable-universe/#prop:quantum-pressure-boundary-pairing</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The boundary pairing of the quantum pressure on a network.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring containing <code class="language-math math-inline">q^{-1}</code>, let <code class="language-math math-inline">V</code> be a finite set with symmetric conductances <code class="language-math math-inline">\kappa \colon V \times V \to R</code>, and call some edges <em>vertical</em>: they run along the Reeb direction <code class="language-math math-inline">\xi</code>, the others are <em>horizontal</em>. Let the charges take values in an <code class="language-math math-inline">R</code>-algebra <code class="language-math math-inline">A</code> with an <code class="language-math math-inline">R</code>-bilinear pairing <code class="language-math math-inline">\langle\,\cdot\,,\,\cdot\,\rangle_A</code>, for instance the <a href="../../../../../en/quantum-observable-universe/#def:frobenius-pairing">Frobenius pairing</a> <code class="language-math math-inline">\langle a, b\rangle_A = \int_A ab</code>. For <code class="language-math math-inline">K \colon V \to A</code> write <code class="language-math math-inline">(dK)(x,y) = K_y - K_x</code>, let <code class="language-math math-inline">\pi_V</code> keep the vertical edges, and put</p>
+<pre><code class="language-math math-display">  d_q K = q^{-1}\, dK + (1 - q^{-1})\, \pi_V\, dK ,</code></pre>
+<p>the <a href="../../../../../en/quantum-observable-universe/#def:categorical-q-ext-deriv"><code class="language-math math-inline">q</code>-deformed exterior derivative</a> on <code class="language-math math-inline">0</code>-cochains. For <code class="language-math math-inline">U \subseteq V</code> the <strong>boundary pairing</strong> is the sum over the edges leaving <code class="language-math math-inline">U</code>,</p>
+<pre><code class="language-math math-display">  \oint_{\partial U} \langle d_q K, d_q K' \rangle_A \;=\; \sum_{x \in U}\,\sum_{y \notin U} \kappa_{xy}\, \bigl\langle (d_qK)(x,y),\, (d_qK')(x,y) \bigr\rangle_A ,</code></pre>
+<p>and the <em>flux</em> out of <code class="language-math math-inline">U</code> is <code class="language-math math-inline">\Phi_U(K) = \sum_{x \in U} \sum_{y \notin U} \kappa_{xy} \langle K_x, K_x - K_y\rangle_A</code>, the discrete <code class="language-math math-inline">\oint_{\partial U} \langle K, \partial_n K\rangle_A</code>. Let <code class="language-math math-inline">L = -\Delta + m^2</code>, <code class="language-math math-inline">(LK)_x = m^2 K_x + \sum_y \kappa_{xy}(K_x - K_y)</code>, and <code class="language-math math-inline">E_U(K) = \sum_{x, y \in U} \kappa_{xy} \langle dK, dK\rangle_A</code>, summed over ordered pairs.</p>
+<p><strong>Proposition.</strong> Over any commutative ring <code class="language-math math-inline">R</code>:</p>
+<p><em>(a)</em> <code class="language-math math-inline">d_q K = w_q\, dK</code>, with <code class="language-math math-inline">w_q = 1</code> on vertical and <code class="language-math math-inline">q^{-1}</code> on horizontal edges. So the boundary pairing is the classical one of the network <code class="language-math math-inline">\kappa^{q} = w_q^2\,\kappa</code>, whose horizontal conductances are scaled by <code class="language-math math-inline">q^{-2}</code>, and at <code class="language-math math-inline">q = 1</code> it is the classical one.</p>
+<p><em>(b)</em> <code class="language-math math-inline">\sum_{x \in U, y \notin U} \kappa_{xy} \langle dK, dK\rangle_A = \Phi_U(K) + \Phi_{V \setminus U}(K)</code>: the edge pairing on <code class="language-math math-inline">\partial U</code> is the flux out of <code class="language-math math-inline">U</code> plus the flux out of its complement.</p>
+<p><em>(c)</em> (Green, doubled) <code class="language-math math-inline">\;2\sum_{x\in U} \langle K_x, (LK)_x\rangle_A = 2m^2 \sum_{x \in U}\langle K_x, K_x\rangle_A + E_U(K) + 2\,\Phi_U(K)</code>.</p>
+<p><em>(d)</em> Split <code class="language-math math-inline">V</code> into terminals <code class="language-math math-inline">S</code> and interior <code class="language-math math-inline">I</code>, so that <code class="language-math math-inline">L</code> has corner blocks <code class="language-math math-inline">L_{SS}, L_{SI}, L_{IS}, L_{II}</code>, and let <code class="language-math math-inline">M</code> be a left inverse of the interior block <code class="language-math math-inline">L_{II}</code>. If <code class="language-math math-inline">LK = J</code> on <code class="language-math math-inline">I</code>, then on <code class="language-math math-inline">S</code></p>
+<pre><code class="language-math math-display">  (LK)_S = \Lambda\, K_S + L_{SI}\, M\, J_I, \qquad \Lambda = L_{SS} - L_{SI}\, M\, L_{IS},</code></pre>
+<p>where <code class="language-math math-inline">\Lambda</code> is the <a href="../../../../../en/quantum-observable-universe/#prop:kron-reduction">Kron reduction</a> of <code class="language-math math-inline">L</code> onto <code class="language-math math-inline">S</code>, its Dirichlet-to-Neumann map. This is an identity among the corner blocks and columns as elements of one ring (the operator ring of <code class="language-math math-inline">V</code> cut by the two complementary idempotents), so it holds in any ring. When <code class="language-math math-inline">J_I = 0</code>, the doubled energy of <code class="language-math math-inline">K</code> is twice the Dirichlet-to-Neumann form of its boundary values:</p>
+<pre><code class="language-math math-display">  2m^2\sum_{x}\langle K_x, K_x\rangle_A + E_V(K) \;=\; 2\,\sum_{s\in S} \langle K_s, (\Lambda K_S)_s\rangle_A .</code></pre>
+<p><em>(e)</em> Take scalar charges (<code class="language-math math-inline">A = R</code>, <code class="language-math math-inline">\langle a, b\rangle = ab</code>), no shunt, and let <code class="language-math math-inline">K</code> be harmonic off <code class="language-math math-inline">S</code>. If <code class="language-math math-inline">K_s Q_s = -(\Delta K)_s</code> at every terminal, so that <code class="language-math math-inline">Q_s</code> is the <a href="../../../../../en/quantum-observable-universe/#prop:discrete-quantum-pressure">discrete quantum pressure</a> when <code class="language-math math-inline">K_s</code> is a unit, then</p>
+<pre><code class="language-math math-display">  E_V(K) = 2 \sum_{s \in S} K_s^2\, Q_s .</code></pre>
+<p><em>(f)</em> Let <code class="language-math math-inline">A</code> be any ring, let edge transports <code class="language-math math-inline">T_{xy} \in A</code> act on <code class="language-math math-inline">A</code>-valued <code class="language-math math-inline">K</code> by <code class="language-math math-inline">(d_T K)(x,y) = T_{xy} K_y - K_x</code>, so that <code class="language-math math-inline">d_T = d</code> when every <code class="language-math math-inline">T_{xy} = 1</code>, and let <code class="language-math math-inline">h \in A</code> have inverse <code class="language-math math-inline">h^{-1}</code>, for instance the holonomy around <code class="language-math math-inline">\partial U</code>. Then</p>
+<pre><code class="language-math math-display">  2 - h - h^{-1} = (h - 1)(h^{-1} - 1),</code></pre>
+<p>so for every additive <code class="language-math math-inline">\tau \colon A \to R</code>, the class-function boundary term <code class="language-math math-inline">\tau(2 - h - h^{-1})</code> equals <code class="language-math math-inline">\tau\bigl((h-1)(h^{-1}-1)\bigr)</code>, the pairing of the curvature <code class="language-math math-inline">h - 1</code> with the curvature of the reversed loop.</p>
+<p><em>(g)</em> In a ring with an involution <code class="language-math math-inline">x \mapsto x^{\top}</code> (for matrices, the transpose), let <code class="language-math math-inline">L = \begin{pmatrix} L_{SS} &#x26; L_{IS}^{\top} \\ L_{IS} &#x26; L_{II} \end{pmatrix}</code> with <code class="language-math math-inline">L_{II}</code> symmetric and <code class="language-math math-inline">L_{II} M = 1</code>, and let <code class="language-math math-inline">h = -M L_{IS} f</code> be the harmonic extension of boundary values <code class="language-math math-inline">f</code>. For every interior <code class="language-math math-inline">\varphi</code>,</p>
+<pre><code class="language-math math-display">  f^{\top} L_{SS} f + f^{\top} L_{IS}^{\top}\varphi + \varphi^{\top} L_{IS} f + \varphi^{\top} L_{II}\varphi \;=\; (\varphi - h)^{\top} L_{II} (\varphi - h) + f^{\top}\Lambda f ,</code></pre>
+<p>with <code class="language-math math-inline">\Lambda = L_{SS} - L_{IS}^{\top} M L_{IS}</code>. Over commutative scalars the two cross terms are equal, giving <code class="language-math math-inline">2 f^{\top} L_{IS}^{\top}\varphi</code>.
+So in a quadratic action, the whole dependence on the boundary values, after the interior is integrated out, is the Dirichlet-to-Neumann form of (d).</p>
+<p><em>(h)</em> Over a linearly ordered ring, with <code class="language-math math-inline">\kappa \geq 0</code> and <code class="language-math math-inline">\langle v, v\rangle_A \geq 0</code>, the boundary pairing <code class="language-math math-inline">\oint_{\partial U}\langle d_qK, d_qK\rangle_A</code> is <code class="language-math math-inline">\geq 0</code>, and it is at most the classical one when <code class="language-math math-inline">q^{-2} \leq 1</code>.</p>
+<p>All of (b)–(e) hold with <code class="language-math math-inline">\kappa</code> replaced by <code class="language-math math-inline">\kappa^q</code>; by (a) that is the <code class="language-math math-inline">d_q</code> version.</p>
+<p><strong>Proof.</strong> (a): on a vertical edge <code class="language-math math-inline">q^{-1} + (1 - q^{-1}) = 1</code>; on a horizontal one <code class="language-math math-inline">\pi_V</code> kills the second term. (b): <code class="language-math math-inline">\langle K_y - K_x, K_y - K_x\rangle_A = \langle K_x, K_x - K_y\rangle_A + \langle K_y, K_y - K_x\rangle_A</code> by linearity in the first slot; exchange the sums and use <code class="language-math math-inline">\kappa_{xy} = \kappa_{yx}</code>. (c): split <code class="language-math math-inline">\sum_y</code> into <code class="language-math math-inline">y \in U</code> and <code class="language-math math-inline">y \notin U</code>; the second part is <code class="language-math math-inline">\Phi_U</code>, and twice the first is <code class="language-math math-inline">E_U</code> by the identity in (b). (d): <code class="language-math math-inline">M</code> gives <code class="language-math math-inline">K_I = M J_I - M L_{IS} K_S</code>; substitute in <code class="language-math math-inline">(LK)_S = L_{SS}K_S + L_{SI}K_I</code>. For the energy, apply (c) to <code class="language-math math-inline">U = V</code>, where <code class="language-math math-inline">\Phi_V = 0</code>, and drop the interior vertices, where <code class="language-math math-inline">LK = 0</code>. (e): put <code class="language-math math-inline">m^2 = 0</code> and <code class="language-math math-inline">\langle a, b \rangle = ab</code> in (d), and substitute <code class="language-math math-inline">K_s (LK)_s = K_s^2 Q_s</code>. (f): expand <code class="language-math math-inline">(h-1)(h^{-1}-1) = 1 - h - h^{-1} + 1</code>, then apply <code class="language-math math-inline">\tau</code>. (g): with <code class="language-math math-inline">g = L_{IS} f</code>, <code class="language-math math-inline">L_{II} M g = g</code>, and transposing <code class="language-math math-inline">L_{II} M = 1</code> with <code class="language-math math-inline">L_{II}</code> symmetric gives <code class="language-math math-inline">M^{\top} L_{II} = 1</code>, so <code class="language-math math-inline">(Mg)^{\top} L_{II} = g^{\top}</code>; expand the right side and the four terms of the left appear, with <code class="language-math math-inline">g^{\top} M g = f^{\top} L_{IS}^{\top} M L_{IS} f</code> cancelling against <code class="language-math math-inline">\Lambda</code>. (h): each term is <code class="language-math math-inline">\kappa_{xy}\, w_q^2 \langle dK, dK\rangle_A</code> by (a), and <code class="language-math math-inline">w_q^2 \leq 1</code>. <code class="language-math math-inline">\square</code></p>
+<p>No division occurs: the factor <code class="language-math math-inline">\tfrac12</code> of a Dirichlet energy is never formed, which is why (c) and (d) are stated for the doubled energy, so they hold over <code class="language-math math-inline">\mathbb{Z}[q, q^{-1}]</code> and specialise along any ring map. The trace <code class="language-math math-inline">\mathrm{tr}_M</code> in the <a href="../../../../../en/quantum-observable-universe/#def:quantum-pressure">boundary pressure</a> is linear, so it passes through (d).</p>
+<p><em>Reading.</em> The boundary term of <a href="../../../../../en/quantum-observable-universe/#rem:quantum-pressure-remark">the remark</a> is (b): the <code class="language-math math-inline">|d_qK|^2</code> on the edges of <code class="language-math math-inline">\partial U</code> is the flux out of <code class="language-math math-inline">U</code> plus the flux back in from outside. When <code class="language-math math-inline">K</code> is harmonic on each side, each flux is a Dirichlet-to-Neumann form by (c) and (d), so the boundary term is fixed by the values of <code class="language-math math-inline">K</code> next to <code class="language-math math-inline">\partial U</code> and the reduced networks of the two sides, with horizontal conductances scaled by <code class="language-math math-inline">q^{-2}</code>. At <code class="language-math math-inline">q = 1</code> the scaling is trivial and the classical edge energy remains, so what vanishes classically in the remark is the prefactor <code class="language-math math-inline">\hbar_q^2</code>, not the pairing. The discrete Green identity and the response map are those of <span class="cite" data-keys="curtis-ingerman-morrow1998">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/curtis-ingerman-morrow1998/">Curtis et al. 1998</a>]</span>; Kron reduction is <span class="cite" data-keys="dorfler-bullo2013">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/dorfler-bullo2013/">Dörfler and Bullo 2013</a>]</span>.</p>
+<p>Part (e) is the terminal form of part (c) of <a href="../../../../../en/quantum-observable-universe/#prop:discrete-quantum-pressure">the discrete quantum pressure</a>, which sums <code class="language-math math-inline">a^2 Q</code> over all vertices: when <code class="language-math math-inline">K</code> is harmonic off <code class="language-math math-inline">S</code>, only the terminals contribute. With <code class="language-math math-inline">K = \sqrt\rho</code> it is the discrete <code class="language-math math-inline">\int \rho\, Q = \int |\nabla \sqrt\rho|^2</code>. So the boundary pairing of this proposition and the Madelung pressure of the fluid chapter are the same Dirichlet form, read at the boundary and in the bulk. It does not fix the coefficient <code class="language-math math-inline">\hbar_q/2</code>: the <code class="language-math math-inline">\tfrac12</code> there is the halving of a Dirichlet energy, which (c) never forms.</p>
+<p><em>Abelian or non-abelian.</em> The pairing constructed here is the abelian, quadratic shadow of the boundary term: it is bilinear in <code class="language-math math-inline">K</code>, and by (c) it is additive over subdivisions of <code class="language-math math-inline">U</code> (the flux across an internal wall returns as interior energy). The non-abelian candidate is a class function of the boundary holonomy, <code class="language-math math-inline">\chi(\mathrm{hol}(\partial U))</code>, as in the non-abelian Stokes theorem (Yekutieli; <code>MathlibExt/NonAbelianStokes.lean</code>). That is gauge- and basepoint-invariant (<code>classFun_gaugeHol_closed</code>) but not determined by the face holonomies of a subdivision (<code>perm3_fixCount_product_not_determined</code>), so it has no Green identity and no Dirichlet-to-Neumann form. Part (f) is the exact relation between the two: the traced Wilson form of the holonomy is a quadratic pairing of curvatures, with no expansion in <code class="language-math math-inline">q - 1</code>. <code class="language-math math-inline">P_q^{(\mathrm{boundary})}</code> as written in the remark, <code class="language-math math-inline">\oint\langle d_qK, d_qK\rangle_A</code>, is quadratic, so it is the abelian one. Note too that <code class="language-math math-inline">d_q</code> enters only on <code class="language-math math-inline">0</code>-cochains, through the reweighting (a); the anomaly <code class="language-math math-inline">d_q^2 \neq 0</code> acts on <code class="language-math math-inline">1</code>-forms and does not enter this pairing. The remark's sentence that the boundary term "arises from the <code class="language-math math-inline">q</code>-anomaly" is therefore not what this construction shows; whether a <code class="language-math math-inline">d_q^2</code> (curvature) term should appear is the non-abelian question.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/information-theory/quantum-pressure-boundary-pairing.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/information-theory/quantum-pressure-boundary-pairing.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:quantum-pressure-boundary-pairing</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The boundary pairing of the quantum pressure on a network</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-pressure</li><li>papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv</li><li>papers/quantum-observable-universe/blocks/def-frobenius-pairing</li><li>papers/quantum-observable-universe/blocks/prop-kron-reduction</li><li>papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/curtis-ingerman-morrow1998</li><li>references/dorfler-bullo2013</li></ul></dd>
+<dt>tags</dt><dd><ul><li>quantum-pressure</li><li>boundary</li><li>frobenius</li><li>kron-reduction</li><li>electrical-network</li><li>dirichlet-to-neumann</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Information.BoundaryPairing.energy_eq_terminal_flux</dd>
+<dt>text</dt><dd>quantum-pressure-boundary-pairing.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

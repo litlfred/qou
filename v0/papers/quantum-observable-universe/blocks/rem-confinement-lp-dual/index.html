@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:confinement-lp-dual</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-confinement-lp-dual",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:confinement-lp-dual",
+  "kind": "remark",
+  "title": "The dual of the confinement linear program",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-confinement-lp",
+    "papers/quantum-observable-universe/blocks/prop-frobenius-gram-matrix"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-confinement-lp",
+  "cites": [
+    "references/bertsimas1997"
+  ],
+  "tags": [
+    "linear-programming",
+    "lp-duality",
+    "confinement",
+    "frobenius-dual"
+  ],
+  "text": "confinement-lp-dual.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-confinement-lp-dual/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:confinement-lp-dual</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-confinement-lp-dual</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:confinement-lp-dual">en/quantum-observable-universe/#rem:confinement-lp-dual</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>The dual of the confinement linear program.</strong> The <a href="../../../../../en/quantum-observable-universe/#prop:confinement-lp">confinement linear program</a> over the normal-form basis of <code class="language-math math-inline">H_3(q)</code> has a dual program, the program of deficit satisfaction. The dual of the primal, with <code class="language-math math-inline">y_0</code> free for the net constraint and <code class="language-math math-inline">y_i \ge 0</code> for the positivity constraints, is:</p>
+<pre><code class="language-math math-display">  \max_y \quad n_{\mathrm{target}} \cdot y_0 \;-\; M \sum_{j=1}^{6} \Bigl(t_j - y_0 - \sum_{i=1}^{6} G_{ij} y_i\Bigr)</code></pre>
+<p>subject to:</p>
+<pre><code class="language-math math-display">  y_0 + \sum_{i=1}^{6} G_{ij} y_i \leq t_j
+  \quad \forall\, j</code></pre>
+<pre><code class="language-math math-display">  y_i \geq 0 \quad \forall\, i \geq 1</code></pre>
+<p>The dual variable <code class="language-math math-inline">y_0</code> is the shadow price of the net constraint. The dual variables <code class="language-math math-inline">y_i</code> are the shadow prices of the Frobenius positivity constraints, and the slack <code class="language-math math-inline">t_j - y_0 - \sum_i G_{ij} y_i</code> is the shadow price of the bound <code class="language-math math-inline">x_j \ge -M</code>.</p>
+<p><strong>Where the dual comes from.</strong> Attach a free multiplier <code class="language-math math-inline">y_0</code> to the net constraint, a multiplier <code class="language-math math-inline">y_i \ge 0</code> to each positivity row, and a multiplier <code class="language-math math-inline">w_j \ge 0</code> to each bound <code class="language-math math-inline">x_j + M \ge 0</code>. The Lagrangian is stationary in the free variable <code class="language-math math-inline">x</code> exactly when <code class="language-math math-inline">t = y_0\mathbf{1} + G^{\mathsf T} y + w</code>. The Gram matrix is symmetric by cyclicity of the trace, <code class="language-math math-inline">\mathrm{tr}_M(b_i b_j) = \mathrm{tr}_M(b_j b_i)</code>, so <code class="language-math math-inline">w_j = t_j - y_0 - \sum_i G_{ij} y_i</code>, and <code class="language-math math-inline">w \ge 0</code> is the stated dual constraint. The dual objective is the right-hand sides paired with the multipliers, <code class="language-math math-inline">n_{\mathrm{target}}\,y_0 - M\,\mathbf{1}^{\mathsf T} w</code>, which is the stated one after substituting <code class="language-math math-inline">w</code>.</p>
+<p><strong>What duality adds.</strong> By parts 1 and 2 of the proposition the primal is feasible and its objective is bounded below on the feasible set. The existence theorem of linear programming then gives a primal optimum, and the strong duality theorem gives a dual optimum with the same value <span class="cite" data-keys="bertsimas1997">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bertsimas1997/">Bertsimas and Tsitsiklis 1997</a>]</span>. Neither step is formalised for this program; at <code class="language-math math-inline">z = q^3/(q^2+1)</code> part 3 exhibits the primal optimum directly.</p>
+<p><strong>No separate local minima.</strong> The feasible set is an intersection of half-spaces and one hyperplane, so it is convex, and the objective is linear. If a feasible point <code class="language-math math-inline">x</code> were a local minimum with a feasible <code class="language-math math-inline">x'</code> of smaller objective, the points <code class="language-math math-inline">x + s(x' - x)</code> for small <code class="language-math math-inline">s > 0</code> would be feasible and strictly better than <code class="language-math math-inline">x</code>, a contradiction. So every local minimum is global.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/confinement-lp-dual.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/confinement-lp-dual.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:confinement-lp-dual</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>The dual of the confinement linear program</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-confinement-lp</li><li>papers/quantum-observable-universe/blocks/prop-frobenius-gram-matrix</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-confinement-lp</dd>
+<dt>cites</dt><dd>references/bertsimas1997</dd>
+<dt>tags</dt><dd><ul><li>linear-programming</li><li>lp-duality</li><li>confinement</li><li>frobenius-dual</li></ul></dd>
+<dt>text</dt><dd>confinement-lp-dual.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

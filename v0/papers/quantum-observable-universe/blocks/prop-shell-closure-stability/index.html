@@ -35,7 +35,7 @@
     "frobenius-stability",
     "multi-operator-binding"
   ],
-  "leanRef": "qou:QOU.BraidKnot.shell_closure_terminality",
+  "leanRef": "qou:QOU.BraidKnot.shell_closure_stability_statement",
   "text": "shell-closure-stability.md",
   "provenance": "authored"
 }
@@ -83,12 +83,21 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  \sigma_F(P, q)
   \;:=\;
   n_{\mathrm{target}} \cdot u_0^*(P, q),</code></pre>
-<p><em>where <code class="language-math math-inline">u_0^*(P, q)</code> is the optimal shadow price of the trace-normalisation constraint. By strong duality, <code class="language-math math-inline">\sigma_F(P, q)</code> equals the optimal primal objective <code class="language-math math-inline">\langle T, \Phi^*(P, q) \rangle</code> and the minimum-action Markov-trace weight of the confined operator. Then:</em></p>
+<p><em>where <code class="language-math math-inline">u_0^*(P, q)</code> is the optimal shadow price of the trace-normalisation constraint. Then:</em></p>
 <ol>
-<li><em><strong>Monotone non-decrease.</strong> Conditional on dual block domination on newly opened Wedderburn summands, <code class="language-math math-inline">\sigma_F(P^{(Z)}, q)</code> is non-decreasing in <code class="language-math math-inline">Z</code> along the dressing chain for every real <code class="language-math math-inline">q > 1</code> in the generic locus.</em></li>
-<li><em><strong>Marginal gain at closures.</strong> Let <code class="language-math math-inline">\Delta\sigma_F(Z) := \sigma_F(P^{(Z)}, q) - \sigma_F(P^{(Z-1)}, q)</code> be the marginal stability gain, and call <code class="language-math math-inline">Z \in \{2, 10, 18, 36, 54, 86\}</code> a closure index when the binding multiplicity satisfies <code class="language-math math-inline">\mu(S_Z, q) \ge 2</code>. Under the hypothesis of claim 1 every increment is non-negative. If, in addition, the increment at a closure index exceeds both neighbours, <code class="language-math math-inline">\Delta\sigma_F(Z \pm 1) &#x3C; \Delta\sigma_F(Z)</code>, then <code class="language-math math-inline">\sigma_F</code> still rises through <code class="language-math math-inline">Z</code> while its second difference there is negative, so a strict peak of <code class="language-math math-inline">\Delta\sigma_F</code> at a closure is compatible with monotone <code class="language-math math-inline">\sigma_F</code>.</em></li>
-<li><em><strong>Tight blocks at closures.</strong> At every closure index <code class="language-math math-inline">Z</code>, any outgoing arrow <code class="language-math math-inline">\mathrm{dress}_{S'}: P^{(Z)} \to P'</code> leaves a dual optimum with at least <code class="language-math math-inline">\mu(S_Z, q) \ge 2</code> tight blocks of the confinement semidefinite program.</em></li>
+<li>
+<p><em><strong>Monotone non-decrease.</strong> Let <code class="language-math math-inline">q > 1</code> be real and generic, and assume at each step <code class="language-math math-inline">Z-1 \to Z</code> of the chain:</em></p>
+<ul>
+<li><em><strong>(cost splitting)</strong> the dual feasibility condition at <code class="language-math math-inline">P^{(Z)}</code> is a conjunction of one constraint per Wedderburn block <code class="language-math math-inline">\lambda</code>, involving only <code class="language-math math-inline">u_0</code> and that block's multiplier <code class="language-math math-inline">u_\lambda</code>, and each block constraint of <code class="language-math math-inline">P^{(Z-1)}</code> reappears unchanged at <code class="language-math math-inline">P^{(Z)}</code> (as when the cost splits as <code class="language-math math-inline">T^{(Z)} = \iota_* T^{(Z-1)} \oplus T_{\mathrm{new}}</code> along the cabling embedding <code class="language-math math-inline">\iota</code>);</em></li>
+<li><em><strong>(block domination)</strong> on every newly opened block, the old shadow price with zero multiplier is feasible: <code class="language-math math-inline">u_0^*(P^{(Z-1)}, q)\, I \preceq T_{\mathrm{new}}</code> there.</em></li>
+</ul>
+<p><em>Then <code class="language-math math-inline">\sigma_F(P^{(Z-1)}, q) \le \sigma_F(P^{(Z)}, q)</code>, so <code class="language-math math-inline">\sigma_F</code> is non-decreasing in <code class="language-math math-inline">Z</code> along every stretch of the chain where both assumptions hold.</em></p>
+</li>
+<li>
+<p><em><strong>Marginal gain at closures.</strong> Let <code class="language-math math-inline">\Delta\sigma_F(Z) := \sigma_F(P^{(Z)}, q) - \sigma_F(P^{(Z-1)}, q)</code> be the marginal stability gain, and call <code class="language-math math-inline">Z \in \{2, 10, 18, 36, 54, 86\}</code> a closure index when the binding multiplicity satisfies <code class="language-math math-inline">\mu(S_Z, q) \ge 2</code>. Under the hypothesis of claim 1 every increment is non-negative. If, in addition, the increment at a closure index exceeds both neighbours, <code class="language-math math-inline">\Delta\sigma_F(Z \pm 1) &#x3C; \Delta\sigma_F(Z)</code>, then <code class="language-math math-inline">\sigma_F</code> still rises through <code class="language-math math-inline">Z</code> while its second difference there is negative, so a strict peak of <code class="language-math math-inline">\Delta\sigma_F</code> at a closure is compatible with monotone <code class="language-math math-inline">\sigma_F</code>.</em></p>
+</li>
 </ol>
+<p>The primal reading of <code class="language-math math-inline">\sigma_F</code> and what the dual optimum looks like at a closure index are in <a href="../../../../../en/quantum-observable-universe/#rem:shell-closure-tight-blocks">Primal reading and tight blocks at closures</a>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -101,7 +110,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>Shell closure stability: monotone stability index and tight dual blocks at closures</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-dressed-particle</li><li>papers/quantum-observable-universe/blocks/prop-confinement-topological</li><li>papers/quantum-observable-universe/blocks/prop-confinement-sdp</li></ul></dd>
 <dt>tags</dt><dd><ul><li>stability</li><li>shell-closure</li><li>terminal-object</li><li>frobenius-stability</li><li>multi-operator-binding</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.BraidKnot.shell_closure_terminality</dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidKnot.shell_closure_stability_statement</dd>
 <dt>text</dt><dd>shell-closure-stability.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

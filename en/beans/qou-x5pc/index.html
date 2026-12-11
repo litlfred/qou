@@ -18,14 +18,14 @@
   "dcterms:identifier": "qou-x5pc",
   "dcterms:title": "3D tetrahedral α-simplex misses its 5% heavy-nucleus witness check (12C..238U)",
   "schema:additionalType": "bug",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T21:00:00Z",
-  "dcterms:modified": "2026-12-11T21:00:00Z",
+  "dcterms:modified": "2026-12-11T21:45:00Z",
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-x5pc--3d-simplex-misses-5pct-on-heavy-nuclei-witness-fails.md"
   },
-  "dcterms:description": "The `borromean_binding_recompute` witness asserts `simplex_3d_eliminates_heavy_f_nn_blowup`: |B_3d − B_AME|/B_AME < 5% for every A ≥ 12 benchmark. On main (2026-12-11) it fails. The B_3d errors are:\n\n- 12C: +6.70%\n- 16O: +8.59%\n- 40Ca: +10.82%\n- 56Fe: +10.59%\n- 120Sn: +10.45%\n- 208Pb: +9.77%\n- 238U: +10.70%\n\nSo the simplex over-binds every heavy benchmark by 7–11%.\n\nThe script printed a fixed \"6 assertions passed\" anyway, which hid the failure. PR #13650 makes the line report the real count. The committed witness was also stale: it was computed before the m_n change of 2026-12-07, which moved m_n by 0.44 MeV.\n\nTo close: decide whether the 5% claim is retired (and the assertion relabelled) or the simplex term is revisited. This is an owner call. Do not tune any coefficient to make the check pass (no fitting)."
+  "dcterms:description": "The `borromean_binding_recompute` witness asserts `simplex_3d_eliminates_heavy_f_nn_blowup`: |B_3d − B_AME|/B_AME < 5% for every A ≥ 12 benchmark. On main (2026-12-11) it fails. The B_3d errors are:\n\n- 12C: +6.70%\n- 16O: +8.59%\n- 40Ca: +10.82%\n- 56Fe: +10.59%\n- 120Sn: +10.45%\n- 208Pb: +9.77%\n- 238U: +10.70%\n\nSo the simplex over-binds every heavy benchmark by 7–11%.\n\nThe script printed a fixed \"6 assertions passed\" anyway, which hid the failure. PR #13650 makes the line report the real count. The committed witness was also stale: it was computed before the m_n change of 2026-12-07, which moved m_n by 0.44 MeV.\n\nTo close: decide whether the 5% claim is retired (and the assertion relabelled) or the simplex term is revisited. This is an owner call. Do not tune any coefficient to make the check pass (no fitting).\n\n## Resolution (2026-12-11)\n\nCarl tapped \"Retire the 5% claim\" (owner card, 2026-12-11 21:23Z). The assertion is renamed `simplex_3d_heavy_5pct_claim_refuted` and now records the refutation (computed = 1 when the 5% claim fails). No coefficient was tuned and no production number moved. Done on branch `claude/retire-simplex-5pct-1797024270` (qou PR linked from that branch)."
 }
 </script>
 <style>
@@ -1179,14 +1179,14 @@ details.bb-more > .bb-log-list {
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-x5pc</span>
     <span class="bb-pill is-type is-bug">bug</span>
-    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-status is-completed">completed</span>
     <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
   </div>
   <h1>3D tetrahedral α-simplex misses its 5% heavy-nucleus witness check (12C..238U)</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-11T21:00:00Z">2026-12-11 21:00 UTC</time></span>
-      <span>Updated <time datetime="2026-12-11T21:00:00Z">2026-12-11 21:00 UTC</time></span>
+      <span>Updated <time datetime="2026-12-11T21:45:00Z">2026-12-11 21:45 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-x5pc--3d-simplex-misses-5pct-on-heavy-nuclei-witness-fails.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-x5pc--3d-simplex-misses-5pct-on-heavy-nuclei-witness-fails.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1196,12 +1196,12 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-x5pc</code></td></tr>
-      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td>—</td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-11T21:00:00Z">2026-12-11 21:00 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-11T21:00:00Z">2026-12-11 21:00 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-11T21:45:00Z">2026-12-11 21:45 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1228,6 +1228,8 @@ details.bb-more > .bb-log-list {
 <p>So the simplex over-binds every heavy benchmark by 7–11%.</p>
 <p>The script printed a fixed "6 assertions passed" anyway, which hid the failure. <a href="https://github.com/litlfred/qou/pull/13650">PR #13650</a> makes the line report the real count. The committed witness was also stale: it was computed before the m_n change of 2026-12-07, which moved m_n by 0.44 MeV.</p>
 <p>To close: decide whether the 5% claim is retired (and the assertion relabelled) or the simplex term is revisited. This is an owner call. Do not tune any coefficient to make the check pass (no fitting).</p>
+<h2>Resolution (2026-12-11)</h2>
+<p>Carl tapped "Retire the 5% claim" (owner card, 2026-12-11 21:23Z). The assertion is renamed <code>simplex_3d_heavy_5pct_claim_refuted</code> and now records the refutation (computed = 1 when the 5% claim fails). No coefficient was tuned and no production number moved. Done on branch <code>claude/retire-simplex-5pct-1797024270</code> (qou PR linked from that branch).</p>
 
 
 </section>

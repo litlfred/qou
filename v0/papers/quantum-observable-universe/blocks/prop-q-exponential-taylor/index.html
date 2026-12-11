@@ -32,7 +32,7 @@
     "taylor-series",
     "archimedean"
   ],
-  "leanRef": "qou:QOU.qExponentialTaylor",
+  "leanRef": "qou:QOU.q_exponential_taylor_statement",
   "text": "q-exponential-taylor.md",
   "leanSource": "q-exponential-taylor.lean",
   "provenance": "authored"
@@ -69,11 +69,11 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-q-exponential-taylor</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:q-exponential-taylor">en/quantum-observable-universe/#prop:q-exponential-taylor</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>Taylor series of <code class="language-math math-inline">\exp_q</code> (archimedean).</strong> Let <code class="language-math math-inline">R</code> be a commutative ring of characteristic zero in which all Jackson factorials <code class="language-math math-inline">[n]_q! = \prod_{k=1}^{n} \frac{1 - q^k}{1 - q}</code> are invertible. Over <code class="language-math math-inline">R</code>, the convergent power series</p>
-<pre><code class="language-math math-display">  \exp_q(x) = \sum_{n \ge 0} \frac{x^n}{[n]_q!}</code></pre>
-<p>represents the abstract grouplike <code class="language-math math-inline">\exp_q \in G(\mathcal{H}_q)</code>.</p>
-<p><strong>Archimedean specialisation.</strong>
-What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs—real-valued physical observables, bounds, transcendental constants, or numerical evaluation at <code class="language-math math-inline">q_0</code>. Categorical identities remain valid over an abstract coefficient ring; only their archimedean realisation is strictly specialised here.</p>
+<p><span class="fa-block-kind">Proposition</span> <strong>Taylor series of <code class="language-math math-inline">\exp_q</code> (archimedean).</strong> Let <code class="language-math math-inline">R</code> be a commutative ring and <code class="language-math math-inline">q \in R</code>, and write <code class="language-math math-inline">[n]_q = 1 + q + \cdots + q^{n-1}</code> and <code class="language-math math-inline">[n]_q! = [1]_q [2]_q \cdots [n]_q</code>. Let the Jackson derivative act on formal power series by <code class="language-math math-inline">D_q\, x^n = [n]_q\, x^{n-1}</code>; when <code class="language-math math-inline">q - 1</code> is invertible this is the quotient <code class="language-math math-inline">(q^n - 1)/(q - 1)</code>. Assume every <code class="language-math math-inline">[n]_q</code> with <code class="language-math math-inline">n \geq 1</code> is invertible in <code class="language-math math-inline">R</code>. Then the formal power series</p>
+<pre><code class="language-math math-display">  \exp_q(x) = \sum_{n \ge 0} \frac{x^n}{[n]_q!} \in R[\![x]\!]</code></pre>
+<p>satisfies the flow equation <code class="language-math math-inline">D_q \exp_q = \exp_q</code> with <code class="language-math math-inline">\exp_q(0) = 1</code> of the <a href="../../../../../en/quantum-observable-universe/#def:q-exponential"><code class="language-math math-inline">q</code>-exponential</a>, and it is the only formal power series that does. Hence any realisation of the grouplike <code class="language-math math-inline">\exp_q \in G(\mathcal{H}_q)</code> in <code class="language-math math-inline">R[\![x]\!]</code> that intertwines <code class="language-math math-inline">D_q</code> and evaluation at <code class="language-math math-inline">0</code> sends it to this series.</p>
+<p><strong>Archimedean specialisation.</strong> For real <code class="language-math math-inline">q > 1</code> the series converges at every real <code class="language-math math-inline">x</code>.</p>
+<p>This part sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs—real-valued physical observables, bounds, transcendental constants, or numerical evaluation at <code class="language-math math-inline">q_0</code>. Categorical identities remain valid over an abstract coefficient ring; only their archimedean realisation is strictly specialised here.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -86,7 +86,7 @@ What follows sits on the archimedean side of the algebraic→archimedean wall. I
 <dt>title</dt><dd>Taylor series of $\exp_q$ (archimedean)</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-q-exponential</li><li>papers/quantum-observable-universe/blocks/rem-archimedean-realisations</li></ul></dd>
 <dt>tags</dt><dd><ul><li>q-exponential</li><li>taylor-series</li><li>archimedean</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.qExponentialTaylor</dd>
+<dt>leanRef</dt><dd>qou:QOU.q_exponential_taylor_statement</dd>
 <dt>text</dt><dd>q-exponential-taylor.md</dd>
 <dt>leanSource</dt><dd>q-exponential-taylor.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

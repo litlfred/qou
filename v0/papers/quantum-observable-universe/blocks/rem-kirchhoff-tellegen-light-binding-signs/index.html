@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:kirchhoff-tellegen-light-binding-signs</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-kirchhoff-tellegen-light-binding-signs",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:kirchhoff-tellegen-light-binding-signs",
+  "kind": "remark",
+  "title": "Conditional light-binding signs",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-kirchhoff-tellegen-ckm-light-binding",
+    "papers/quantum-observable-universe/blocks/conj-kirchhoff-tellegen-port-reduction-hypothesis",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-kirchhoff-tellegen-ckm-light-binding",
+  "cites": [
+    "references/ame2020"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "dineutron",
+    "deuteron",
+    "triton",
+    "three-body-force"
+  ],
+  "text": "kirchhoff-tellegen-light-binding-signs.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-kirchhoff-tellegen-light-binding-signs/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:kirchhoff-tellegen-light-binding-signs</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-kirchhoff-tellegen-light-binding-signs</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:kirchhoff-tellegen-light-binding-signs">en/quantum-observable-universe/#rem:kirchhoff-tellegen-light-binding-signs</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Conditional light-binding signs.</strong> This remark collects what <a href="../../../../../en/quantum-observable-universe/#prop:kirchhoff-tellegen-ckm-light-binding">the Kirchhoff--Tellegen port determinants</a> give once the <a href="../../../../../en/quantum-observable-universe/#conj:kirchhoff-tellegen-port-reduction-hypothesis">port-reduction conjecture</a> and the input <code class="language-math math-inline">q_0</code> are brought in. None of it is part of the proposition.</p>
+<h2>Evaluation at the input <code class="language-math math-inline">q_0</code></h2>
+<p>The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q_0</code> is an input, so the following is an evaluation of item 1, not part of the proposition, with no Lean: <code class="language-math math-inline">\frac{99458}{100000} &#x3C; \chi_{nn}(q_0) &#x3C; \frac{99459}{100000}</code>, hence <code class="language-math math-inline">q_0 + q_0^{-1} &#x3C; \frac{48}{23}</code> and the Gershgorin bound of item 1 holds at <code class="language-math math-inline">q_0</code>. The placement follows because <code class="language-math math-inline">q \mapsto q + q^{-1}</code> is increasing on <code class="language-math math-inline">[1, \infty)</code>; bounding it at a rational enclosure of <code class="language-math math-inline">q_0</code> gives the two inequalities.</p>
+<h2>Conditional light-binding signs</h2>
+<p>Conditional on <a href="../../../../../en/quantum-observable-universe/#conj:kirchhoff-tellegen-port-reduction-hypothesis">the port-reduction conjecture</a> over <code class="language-math math-inline">K</code>, the reduced observables satisfy <code class="language-math math-inline">B({}^2n) &#x3C; 0</code>, <code class="language-math math-inline">B({}^2\mathrm{H}) > 0</code>, <code class="language-math math-inline">b_3(P_3) &#x3C; 0</code>, and <code class="language-math math-inline">b_3(K_3) > 0</code>.</p>
+<p>The reason: under <a href="../../../../../en/quantum-observable-universe/#conj:kirchhoff-tellegen-port-reduction-hypothesis">the port-reduction conjecture</a>, strict monotonicity of <code class="language-math math-inline">L</code> on <code class="language-math math-inline">(0, \infty)</code> with <code class="language-math math-inline">L(1) = 0</code> and <code class="language-math math-inline">E_{\mathrm{port}} > 0</code> maps <code class="language-math math-inline">\chi_{nn}(q) \in (0, 1)</code> to <code class="language-math math-inline">B({}^2n) &#x3C; 0</code>, <code class="language-math math-inline">1 + g_{np}^2 > 1</code> to <code class="language-math math-inline">B({}^2\mathrm{H}) > 0</code>, the open-chain determinant ratio <code class="language-math math-inline">&#x3C; 1</code> to <code class="language-math math-inline">b_3(P_3) &#x3C; 0</code>, and the quadrature closed-triangle determinant ratio <code class="language-math math-inline">> 1</code> to <code class="language-math math-inline">b_3(K_3) > 0</code>. The formal check of this step encodes the reduction in a simplified form, with the deuteron and three-body determinants taken without the susceptibility shifts, so it does not yet match the conjecture as stated, and the signs remain conditional.</p>
+<h2>Comparison with experiment</h2>
+<p>Evaluating the port matrices at 85 decimal places at the proton-anchored <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">substrate parameter</a> <code class="language-math math-inline">q_0 \approx 1.10997858</code> with base-<code class="language-math math-inline">q_0</code> energy scale <code class="language-math math-inline">\Lambda_q / \ln q_0 = 8 G_q^{\sinh}(q_0) m_e / \ln q_0 \approx 35.8942\;\mathrm{MeV}</code> (<code class="language-math math-inline">G_q^{\sinh}(q_0) \approx 0.916154</code>, <code class="language-math math-inline">\Lambda_q \approx 3.74523\;\mathrm{MeV}</code> versus classical <code class="language-math math-inline">8 G m_e \approx 3.74446\;\mathrm{MeV}</code>), <code class="language-math math-inline">\delta\chi_{np} = -\frac{5}{3}\delta\chi_{nn} \approx +0.009032</code>, and <code class="language-math math-inline">g_{np} = q_0 - q_0^{-1} \approx 0.209060</code>, conditional on <a href="../../../../../en/quantum-observable-universe/#conj:kirchhoff-tellegen-port-reduction-hypothesis">the port-reduction conjecture</a> with zero fitted parameters:</p>
+<ul>
+<li><strong>Dineutron (<code class="language-math math-inline">{}^2n</code>):</strong> <code class="language-math math-inline">\chi_{nn}(q_0) \approx 0.994581</code>, <code class="language-math math-inline">|\delta\chi_{nn}(q_0)| \approx 0.005419 &#x3C; 1/24</code>, <code class="language-math math-inline">\det \mathcal{L}_{2n} \approx 0.989162 &#x3C; 1</code>, and <code class="language-math math-inline">B({}^2n) \approx -0.3911\;\mathrm{MeV} &#x3C; 0</code>, consistent with the absence of a bound dineutron state.</li>
+<li><strong>Deuteron (<code class="language-math math-inline">{}^2\mathrm{H}</code>):</strong> <code class="language-math math-inline">\det \mathcal{L}_{2\mathrm{H}} \approx 1.061764 > 1</code> and <code class="language-math math-inline">B({}^2\mathrm{H}) \approx 2.1514\;\mathrm{MeV}</code> (<code class="language-math math-inline">-3.29\%</code> relative to AME2020 <span class="cite" data-keys="ame2020">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span> <code class="language-math math-inline">2.2246\;\mathrm{MeV}</code>; <code class="language-math math-inline">2.1546\;\mathrm{MeV}</code>, <code class="language-math math-inline">-3.15\%</code>, under the <code class="language-math math-inline">\frac{5}{3}([2]_{q_0}/2 - 1)</code> susceptibility shift).</li>
+<li><strong>Three-body residual (<code class="language-math math-inline">P_3</code> versus <code class="language-math math-inline">K_3</code> in <code class="language-math math-inline">{}^3\mathrm{H}</code>):</strong> On the open chain <code class="language-math math-inline">P_3</code>, <code class="language-math math-inline">B(P_3) \approx 4.2141\;\mathrm{MeV}</code> and <code class="language-math math-inline">b_3(P_3) = B(P_3) - 2 B({}^2\mathrm{H}) \approx -0.0887\;\mathrm{MeV} &#x3C; 0</code> (strictly sub-additive). Closing <code class="language-math math-inline">K_3</code> yields <code class="language-math math-inline">B({}^3\mathrm{H}) \approx 5.2145\;\mathrm{MeV}</code> (<code class="language-math math-inline">-38.52\%</code>) at unenhanced <code class="language-math math-inline">k = 1</code>, <code class="language-math math-inline">B({}^3\mathrm{H}) \approx 9.0699\;\mathrm{MeV}</code> (<code class="language-math math-inline">+6.93\%</code> relative to AME2020 <code class="language-math math-inline">8.4818\;\mathrm{MeV}</code>, with super-additive <code class="language-math math-inline">b_3 \approx +5.1583\;\mathrm{MeV} > 0</code>) under orthogonal Borromean cheek quadrature <code class="language-math math-inline">k = \sqrt{2}</code>, and <code class="language-math math-inline">15.7242\;\mathrm{MeV}</code> (<code class="language-math math-inline">+85.39\%</code> overshoot) under excluded coherent amplitude addition <code class="language-math math-inline">k = 2</code>.</li>
+<li><strong>Tetrahedral <code class="language-math math-inline">K_4</code> (<code class="language-math math-inline">{}^4\mathrm{He}</code>):</strong> Evaluating the <code class="language-math math-inline">6</code>-edge tetrahedral gyrator matrix at three-face quadrature <code class="language-math math-inline">k = \sqrt{3}</code> gives <code class="language-math math-inline">B({}^4\mathrm{He}) \approx 25.1048\;\mathrm{MeV}</code> (<code class="language-math math-inline">-11.28\%</code> relative to AME2020 <code class="language-math math-inline">28.2957\;\mathrm{MeV}</code> prior to <code class="language-math math-inline">3</code>-cell volume terms).</li>
+</ul>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/kirchhoff-tellegen-light-binding-signs.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/kirchhoff-tellegen-light-binding-signs.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:kirchhoff-tellegen-light-binding-signs</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Conditional light-binding signs</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-kirchhoff-tellegen-ckm-light-binding</li><li>papers/quantum-observable-universe/blocks/conj-kirchhoff-tellegen-port-reduction-hypothesis</li><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-kirchhoff-tellegen-ckm-light-binding</dd>
+<dt>cites</dt><dd>references/ame2020</dd>
+<dt>tags</dt><dd><ul><li>nuclear-binding</li><li>dineutron</li><li>deuteron</li><li>triton</li><li>three-body-force</li></ul></dd>
+<dt>text</dt><dd>kirchhoff-tellegen-light-binding-signs.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

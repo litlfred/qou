@@ -22,7 +22,7 @@
   ],
   "label": "prf:geometry-of-incompleteness",
   "kind": "proof",
-  "title": "Proof that a Turing-complete QOU has a nonempty horizon",
+  "title": "Proof that inaccessible degree-0 data exist",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-geometry-of-incompleteness",
     "papers/quantum-observable-universe/blocks/def-computational-boundary",
@@ -63,16 +63,13 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-geometry-of-incompleteness</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:geometry-of-incompleteness">en/quantum-observable-universe/#prf:geometry-of-incompleteness</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof that a Turing-complete QOU has a nonempty horizon.</strong> <strong>Proof.</strong> The horizon is, by definition, the set of degree-<code class="language-math math-inline">0</code> data whose truth
-cannot be accessed, so to show that it is nonempty it is enough to exhibit one
-such datum. The theorem gives two independent ways to do that, one formal and
-one physical, and either alone suffices. The proof checks that each witness
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that inaccessible degree-0 data exist.</strong> <strong>Proof.</strong> A degree-<code class="language-math math-inline">0</code> datum is inaccessible when it is formally unprovable or
+physically intractable. The theorem gives one witness of each kind, and either
+alone shows that inaccessible data exist. The proof checks that each witness
 meets the definition and says what each rests on.</p>
-<p><em>Formal witness.</em> A Turing-complete aether can encode the arithmetic of the
-natural numbers, because a universal machine can run any proof checker. For a
-consistent, recursively axiomatised theory that interprets that arithmetic,
-Gödel's first incompleteness theorem gives a sentence that the theory neither
-proves nor refutes. Its truth value, read off the aether, is a degree-<code class="language-math math-inline">0</code>
+<p><em>Formal witness.</em> Suppose a consistent, recursively axiomatised theory that
+interprets arithmetic is encoded in the aether. Gödel's first incompleteness
+theorem gives a sentence that the theory neither proves nor refutes. Its truth value, read off the aether, is a degree-<code class="language-math math-inline">0</code>
 datum that is not formally provable, so it is inaccessible. Unprovability enters explicitly as the formal hypothesis on the sentence rather than being derived internally from the aether.</p>
 <p><em>Physical witness.</em> For the boundary family, the direct way to extract the
 datum reads the full skein resolution tree, which has <code class="language-math math-inline">3^{3n}</code> leaves. A device
@@ -80,10 +77,11 @@ whose <a href="../../../../../en/quantum-observable-universe/#def:information-ba
 per step, and which reads every leaf, needs at least <code class="language-math math-inline">3^{3n}/B</code> steps, and this
 grows faster than every polynomial in <code class="language-math math-inline">n</code>. The datum is therefore physically
 inaccessible to such a device. Taking both conditions on the device as explicit hypotheses bounds exhaustive reading of the whole tree rather than every conceivable algorithm.</p>
-<p><em>Conclusion.</em> Each witness is an inaccessible degree-<code class="language-math math-inline">0</code> datum, so the horizon
-<code class="language-math math-inline">V(\mathfrak h)</code> contains a point and the degree-<code class="language-math math-inline">0</code> sections vanish there. The identification of this region with a
-black-hole event horizon is interpretation and is not proved. <code class="language-math math-inline">\square</code></p>
+<p><em>Conclusion.</em> Each witness is an inaccessible degree-<code class="language-math math-inline">0</code> datum, and the physical
+witness uses no hypothesis on provability, so inaccessible degree-<code class="language-math math-inline">0</code> data exist
+under the reading hypothesis alone. <code class="language-math math-inline">\square</code></p>
 </div>
+<div class="fa-block fa-block-remark" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/information-theory/geometry-of-incompleteness-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/information-theory/geometry-of-incompleteness-proof.md</a>.</p>
@@ -91,7 +89,7 @@ black-hole event horizon is interpretation and is not proved. <code class="langu
 <dl>
 <dt>label</dt><dd>prf:geometry-of-incompleteness</dd>
 <dt>kind</dt><dd>proof</dd>
-<dt>title</dt><dd>Proof that a Turing-complete QOU has a nonempty horizon</dd>
+<dt>title</dt><dd>Proof that inaccessible degree-0 data exist</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-geometry-of-incompleteness</li><li>papers/quantum-observable-universe/blocks/def-computational-boundary</li><li>papers/quantum-observable-universe/blocks/def-information-bandwidth</li></ul></dd>
 <dt>text</dt><dd>geometry-of-incompleteness-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>

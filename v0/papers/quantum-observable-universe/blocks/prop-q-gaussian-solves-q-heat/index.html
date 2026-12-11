@@ -24,7 +24,8 @@
   "kind": "proposition",
   "title": "Reeb-invariant $q$-Gaussian solves the $q$-heat equation (archimedean)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-q-exponential-taylor"
+    "papers/quantum-observable-universe/blocks/prop-q-exponential-taylor",
+    "papers/quantum-observable-universe/blocks/rem-q-laplacian-expansion"
   ],
   "tags": [
     "q-heat-equation",
@@ -32,7 +33,7 @@
     "heat-kernel",
     "archimedean"
   ],
-  "leanRef": "qou:QOU.qGaussianSolvesQHeat",
+  "leanRef": "qou:QOU.q_gaussian_solves_q_heat_statement",
   "text": "q-gaussian-solves-q-heat.md",
   "leanSource": "q-gaussian-solves-q-heat.lean",
   "provenance": "authored"
@@ -69,10 +70,11 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-q-gaussian-solves-q-heat</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:q-gaussian-solves-q-heat">en/quantum-observable-universe/#prop:q-gaussian-solves-q-heat</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>Reeb-invariant <code class="language-math math-inline">q</code>-Gaussian solves the <code class="language-math math-inline">q</code>-heat equation (archimedean).</strong> Over <code class="language-math math-inline">\mathbb{R}^n</code> with the archimedean realisation of the <code class="language-math math-inline">q</code>-Laplacian, the Reeb-invariant <code class="language-math math-inline">q</code>-Gaussian</p>
+<p><span class="fa-block-kind">Proposition</span> <strong>Reeb-invariant <code class="language-math math-inline">q</code>-Gaussian solves the <code class="language-math math-inline">q</code>-heat equation (archimedean).</strong> Over <code class="language-math math-inline">\mathbb{R}^n</code> with the archimedean realisation of the <code class="language-math math-inline">q</code>-Laplacian, assume, as the <a href="../../../../../en/quantum-observable-universe/#rem:q-laplacian-expansion">expansion of <code class="language-math math-inline">\Delta_q</code></a> gives, that on Reeb-invariant functions <code class="language-math math-inline">-\Delta_q</code> acts as <code class="language-math math-inline">q^{-2}\nabla^2</code>, where <code class="language-math math-inline">\nabla^2 = \sum_i \partial_i^2</code>. Let <code class="language-math math-inline">q > 0</code>. The Reeb-invariant <code class="language-math math-inline">q</code>-Gaussian</p>
 <pre><code class="language-math math-display">  G_q(t, x) = \bigl(4\pi q^{-2} t\bigr)^{-n/2} \exp\!\left(-\frac{q^2  |x|^2}{4t}\right)</code></pre>
 <p>is a fundamental solution of the <code class="language-math math-inline">q</code>-heat equation:</p>
-<pre><code class="language-math math-display">  \partial_t G_q = -\Delta_q G_q, \qquad \lim_{t \downarrow 0} G_q(t, \cdot) = \delta_0.</code></pre>
+<pre><code class="language-math math-display">  \partial_t G_q = -\Delta_q G_q \quad (t > 0), \qquad \lim_{t \downarrow 0} G_q(t, \cdot) = \delta_0 ,</code></pre>
+<p>where the limit means <code class="language-math math-inline">\int_{\mathbb{R}^n} G_q(t, x)\, g(x)\, dx \to g(0)</code> for every integrable <code class="language-math math-inline">g</code> continuous at <code class="language-math math-inline">0</code>. Moreover <code class="language-math math-inline">G_q(t, \cdot) > 0</code> and <code class="language-math math-inline">\int_{\mathbb{R}^n} G_q(t, x)\, dx = 1</code> for every <code class="language-math math-inline">t > 0</code>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -83,9 +85,9 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prop:q-gaussian-solves-q-heat</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Reeb-invariant $q$-Gaussian solves the $q$-heat equation (archimedean)</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-q-exponential-taylor</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-q-exponential-taylor</li><li>papers/quantum-observable-universe/blocks/rem-q-laplacian-expansion</li></ul></dd>
 <dt>tags</dt><dd><ul><li>q-heat-equation</li><li>q-gaussian</li><li>heat-kernel</li><li>archimedean</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.qGaussianSolvesQHeat</dd>
+<dt>leanRef</dt><dd>qou:QOU.q_gaussian_solves_q_heat_statement</dd>
 <dt>text</dt><dd>q-gaussian-solves-q-heat.md</dd>
 <dt>leanSource</dt><dd>q-gaussian-solves-q-heat.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

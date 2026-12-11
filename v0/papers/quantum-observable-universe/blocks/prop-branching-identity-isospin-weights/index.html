@@ -92,26 +92,6 @@ restricts entirely to the symmetric shape <code class="language-math math-inline
 two-dimensional, reaches both. Reading the Bratteli diagram off in that order gives
 exactly the two displayed sums, with <code class="language-math math-inline">y_{(2,1)}</code> appearing on each side for the plain
 reason that <code class="language-math math-inline">\dim(2,1) = 2</code>.</p>
-<p><strong>Proof.</strong> Writing out the two normalisations <code class="language-math math-inline">\mathrm{tr}_M(1) = 1</code> and
-<code class="language-math math-inline">\mathrm{tr}_M(\sigma) = z</code> against the character values <code class="language-math math-inline">\chi(1) = (1,2,1)</code> and
-<code class="language-math math-inline">\chi(\sigma) = (q,\, q-q^{-1},\, -q^{-1})</code> gives
-<code class="language-math math-inline">y_{(3)} + 2y_{(2,1)} + y_{(1^3)} = 1</code> and
-<code class="language-math math-inline">q\,y_{(3)} + (q - q^{-1})y_{(2,1)} - q^{-1}y_{(1^3)} = z</code>. The linear combination
-<code class="language-math math-inline">-\mathrm{tr}_M(\sigma) - q^{-1}\mathrm{tr}_M(1)</code> cancels <code class="language-math math-inline">y_{(1^3)}</code> to yield
-<code class="language-math math-inline">z + q^{-1} = (q+q^{-1})(y_{(3)} + y_{(2,1)})</code>, while
-<code class="language-math math-inline">\mathrm{tr}_M(\sigma) - q\,\mathrm{tr}_M(1)</code> cancels <code class="language-math math-inline">y_{(3)}</code> to yield
-<code class="language-math math-inline">q - z = (q+q^{-1})(y_{(2,1)} + y_{(1^3)})</code>; dividing both identities by
-<code class="language-math math-inline">q + q^{-1} \neq 0</code> gives <code class="language-math math-inline">\mu_+ = y_{(3)} + y_{(2,1)}</code> and
-<code class="language-math math-inline">\mu_- = y_{(2,1)} + y_{(1^3)}</code> (compare
-<a href="../../../../../en/quantum-observable-universe/#prop:markov-branching-three-term">the three-term branching recursion</a>). Adjoining the
-third character equation
-<code class="language-math math-inline">q^3 y_{(3)} - q^{-3} y_{(1^3)} = \mathrm{tr}_M(e^-) = (q - q^{-1})z^2 + z</code> (since
-<code class="language-math math-inline">\chi^{(2,1)}(e^-) = 0</code>) and eliminating <code class="language-math math-inline">y_{(3)}</code> and <code class="language-math math-inline">y_{(2,1)}</code> across the three
-equations produces
-<code class="language-math math-inline">y_{(1^3)}(q^2 + 1)(q^4 + q^2 + 1) = q^2(z - q)\bigl(z(q^2 + 1) - q^3\bigr)</code> for
-<code class="language-math math-inline">q \neq 0</code>, <code class="language-math math-inline">q^2 - 1 \neq 0</code>. When <code class="language-math math-inline">z(q^2 + 1) = q^3</code> and
-<code class="language-math math-inline">(q^2 + 1)(q^4 + q^2 + 1) \neq 0</code>, the right-hand side vanishes and cancelling the
-non-zero factor forces <code class="language-math math-inline">y_{(1^3)} = 0</code>, whence <code class="language-math math-inline">\mu_- = y_{(2,1)} + 0 = y_{(2,1)}</code>. <code class="language-math math-inline">\square</code></p>
 <p>A corollary of the same reading is that <code class="language-math math-inline">\mu_+ + \mu_- = 1</code> carries no information
 about isospin. On the <code class="language-math math-inline">\mu</code> side the sum is vacuous --- the <code class="language-math math-inline">z</code> cancels with no
 hypotheses at all --- and on the branch side it is
@@ -152,7 +132,7 @@ descriptions of the singlet weight agree to every digit carried:
 <code class="language-math math-inline">\mu_{pp}\,\mu_{nn} = 1/(q_0+q_0^{-1})^{2}</code> all evaluate to
 <code class="language-math math-inline">0.24729788674803459841</code>.</p>
 </div>
-<div class="fa-block fa-block-proposition" markdown="1">
+<div class="fa-block fa-block-proof" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/branching-identity-isospin-weights.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/branching-identity-isospin-weights.md</a>.</p>

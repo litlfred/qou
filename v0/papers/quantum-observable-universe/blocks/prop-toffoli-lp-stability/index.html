@@ -22,7 +22,7 @@
   ],
   "label": "prop:toffoli-lp-stability",
   "kind": "proposition",
-  "title": "LP-dual stability of the $q$-Toffoli braid and the golden-ratio threshold",
+  "title": "LP-dual stability of the $q$-Toffoli braid and its cone threshold",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-toffoli-transfer-matrix",
     "papers/quantum-observable-universe/blocks/prop-lp-dual-stability",
@@ -33,12 +33,11 @@
     "lp-duality",
     "stability",
     "gram-matrix",
-    "golden-ratio",
     "substrate-q",
     "hecke-algebra",
     "q-AND"
   ],
-  "leanRef": "qou:QOU.InformationTheory.toffoli_lp_stability",
+  "leanRef": "qou:QOU.InformationTheory.toffoli_lp_stability_statement",
   "text": "toffoli-lp-stability.md",
   "leanSource": "toffoli-lp-stability.lean",
   "provenance": "authored"
@@ -75,7 +74,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-toffoli-lp-stability</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:toffoli-lp-stability">en/quantum-observable-universe/#prop:toffoli-lp-stability</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>LP-dual stability of the <code class="language-math math-inline">q</code>-Toffoli braid and the golden-ratio threshold.</strong> Let <code class="language-math math-inline">T_q \in H_3(q)</code> be the <code class="language-math math-inline">q</code>-Toffoli element on a three-strand nuclear braid, with crossing parameter <code class="language-math math-inline">\hbar_\times = q - q^{-1}</code> and canonical Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code>. Let <code class="language-math math-inline">G = (\mathrm{tr}_M(b_i \cdot b_j))_{i,j}</code> be the six-channel Gram matrix in the normal-form basis <code class="language-math math-inline">\{b_i\}_{i=1}^6 = \{1, \sigma_0, \sigma_1, \sigma_0\sigma_1, \sigma_1\sigma_0, \sigma_0\sigma_1\sigma_0\}</code>, and write <code class="language-math math-inline">T_q = \sum_{i=1}^{6} t_i(q)\,b_i</code>. Then:</p>
+<p><span class="fa-block-kind">Proposition</span> <strong>LP-dual stability of the <code class="language-math math-inline">q</code>-Toffoli braid and its cone threshold.</strong> Let <code class="language-math math-inline">T_q \in H_3(q)</code> be the <code class="language-math math-inline">q</code>-Toffoli element on a three-strand nuclear braid, with crossing parameter <code class="language-math math-inline">\hbar_\times = q - q^{-1}</code> and canonical Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code>. Let <code class="language-math math-inline">G = (\mathrm{tr}_M(b_i \cdot b_j))_{i,j}</code> be the six-channel Gram matrix in the normal-form basis <code class="language-math math-inline">\{b_i\}_{i=1}^6 = \{1, \sigma_0, \sigma_1, \sigma_0\sigma_1, \sigma_1\sigma_0, \sigma_0\sigma_1\sigma_0\}</code>, and write <code class="language-math math-inline">T_q = \sum_{i=1}^{6} t_i(q)\,b_i</code>. Then:</p>
 <ol>
 <li><strong>(Amplitude signs and zeros.)</strong> With <code class="language-math math-inline">z = q^3/(q^2+1)</code>, the four Toffoli transition and diagonal amplitudes (<a href="../../../../../en/quantum-observable-universe/#prop:toffoli-transfer-matrix">Toffoli transfer matrix</a>) are</li>
 </ol>
@@ -91,25 +90,18 @@ addEventListener("DOMContentLoaded", () => {
 <p><strong>(Operator threshold.)</strong> On <code class="language-math math-inline">(0,\infty)</code> the amplitude family has a single zero at <code class="language-math math-inline">q = 1</code>, summarized in <a href="../../../../../en/quantum-observable-universe/#tbl:toffoli-lp-stability-table1-data">Table 1</a>, where <code class="language-math math-inline">(q - 1)</code> annihilates both off-diagonal channels and <code class="language-math math-inline">P_{7,7}(1) = 1/2</code>.</p>
 </li>
 <li>
-<p><strong>(Radical-quotient conditioning.)</strong> Because the three-row Ocneanu weight vanishes (<code class="language-math math-inline">y_{(1^3)} = 0</code>) at <code class="language-math math-inline">z = q^3/(q^2+1)</code>, the six-dimensional bilinear Gram matrix <code class="language-math math-inline">G(q)</code> has a one-dimensional radical <code class="language-math math-inline">\ker G(q) = \mathrm{span}\{(1, -q^{-1}, -q^{-1}, q^{-2}, q^{-2}, -q^{-3})\}</code>, negative eigenvalue <code class="language-math math-inline">\lambda_{\min}(G(q_0)) \approx -0.752702</code>, and infinite full-space condition number. Passing to the five-dimensional Temperley--Lieb quotient <code class="language-math math-inline">H_3(q)/\ker G(q)</code> — the same radical quotient entering Term 4 of the six-term <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-mass-identity">mass identity</a> — yields the finite quotient condition number</p>
+<p><strong>(Radical vector.)</strong> At <code class="language-math math-inline">z = q^3/(q^2+1)</code>, where the three-row Ocneanu weight vanishes (<code class="language-math math-inline">y_{(1^3)} = 0</code>), the vector <code class="language-math math-inline">v_{\mathrm{rad}}(q) = (1, -q^{-1}, -q^{-1}, q^{-2}, q^{-2}, -q^{-3})</code> lies in <code class="language-math math-inline">\ker G(q)</code> for every <code class="language-math math-inline">q \neq 0</code> (where <code class="language-math math-inline">v_{\mathrm{rad}}(q)</code> and <code class="language-math math-inline">\hbar_\times</code> are defined), so the Gram pairing <code class="language-math math-inline">G\vec{t}(q)</code> is invariant under translations along <code class="language-math math-inline">v_{\mathrm{rad}}(q)</code> (<a href="../../../../../en/quantum-observable-universe/#prop:lp-dual-stability">LP-dual stability</a>). The spectrum of <code class="language-math math-inline">G(q)</code> and the conditioning of the radical quotient are described in <a href="../../../../../en/quantum-observable-universe/#rem:toffoli-lp-stability-spectrum">the spectrum of the Toffoli Gram matrix</a>.</p>
 </li>
-</ol>
-<pre><code class="language-math math-display">  \kappa_{\mathrm{quot}}(\mathrm{G}(q))
-  \;=\;
-  \frac{\lambda_{\max}(G(q))}{\min_{\lambda \neq 0} |\lambda(G(q))|}
-  \;=\;
-  \frac{(q^2+1)(q^8+q^6+2q^4+q^2+1)}{q^4+q^2+1}
-  \;\approx\; 5.620204 \quad (q = q_0),</code></pre>
-<p>while the Gram pairing <code class="language-math math-inline">G\vec{t}(q)</code> is invariant under translations along <code class="language-math math-inline">\ker G(q)</code> (<a href="../../../../../en/quantum-observable-universe/#prop:lp-dual-stability">LP-dual stability</a>).</p>
-<ol start="4">
-<li><strong>(Direct LP-cone positivity and degree-2 amplitude relation.)</strong> Constructing <code class="language-math math-inline">T_q</code> directly from the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-chebyshev-torus-coefficients">crossing coefficients</a> <code class="language-math math-inline">C_{ij} = c_j\sigma_i + d_j</code> reduced by <code class="language-math math-inline">\sigma_i^2 = \hbar_\times\sigma_i + 1</code> gives, for the all-proton ordering <code class="language-math math-inline">(1,1,1)</code>,</li>
+<li>
+<p><strong>(Direct LP-cone positivity and degree-2 amplitude relation.)</strong> Constructing <code class="language-math math-inline">T_q</code> directly from the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-chebyshev-torus-coefficients">crossing coefficients</a> <code class="language-math math-inline">C_{ij} = c_j\sigma_i + d_j</code> reduced by <code class="language-math math-inline">\sigma_i^2 = \hbar_\times\sigma_i + 1</code> gives, for the all-proton ordering <code class="language-math math-inline">(1,1,1)</code>,</p>
+</li>
 </ol>
 <pre><code class="language-math math-display">  T_q \;=\; \sigma_1 \;+\; \hbar_\times\,\sigma_0\sigma_1,
   \qquad \vec{t}(q) = (0, 0, 1, \hbar_\times, 0, 0).</code></pre>
-<p>For every <code class="language-math math-inline">q > 1</code>, all six components of <code class="language-math math-inline">G\vec{t}(q)</code> are strictly positive across <strong>all eight</strong> strand-type orderings <code class="language-math math-inline">k \in \{0,\dots,7\}</code>. At <code class="language-math math-inline">q_0 \approx 1.1100</code> this gives <code class="language-math math-inline">\min_i (G\vec{t}_{(1,1,1)}(q_0))_i \approx +0.519882</code> and <code class="language-math math-inline">\min_{k,i} (G\vec{t}_k(q_0))_i \approx +0.162915</code>, with the Hecke <code class="language-math math-inline">*</code>-Gram vector <code class="language-math math-inline">S\vec{t}(q_0)</code> likewise positive (<a href="../../../../../en/quantum-observable-universe/#tbl:toffoli-lp-stability-table2-data">Table 2</a>).</p>
-<p>On the all-proton ordering, rows <code class="language-math math-inline">0</code>, <code class="language-math math-inline">2</code> and <code class="language-math math-inline">3</code> of <code class="language-math math-inline">G\vec{t}(q)</code> are strictly positive for all <code class="language-math math-inline">q > 0</code>; rows <code class="language-math math-inline">1</code> and <code class="language-math math-inline">4</code> carry the factor <code class="language-math math-inline">q^6 + q^2 - 1</code> and are strictly positive for <code class="language-math math-inline">q \geq 9/10</code>; and feasibility of <code class="language-math math-inline">G\vec{t}(q) \geq 0</code> holds exactly for <code class="language-math math-inline">q \geq q_c</code>, set by row <code class="language-math math-inline">5</code>, the longest-word channel <code class="language-math math-inline">b_6 = \sigma_0\sigma_1\sigma_0</code>:</p>
+<p>For every <code class="language-math math-inline">q > 1</code>, all six components of <code class="language-math math-inline">G\vec{t}(q)</code> are strictly positive across <strong>all eight</strong> strand-type orderings <code class="language-math math-inline">k \in \{0,\dots,7\}</code>.</p>
+<p>On the all-proton ordering, rows <code class="language-math math-inline">0</code>, <code class="language-math math-inline">2</code> and <code class="language-math math-inline">3</code> of <code class="language-math math-inline">G\vec{t}(q)</code> are strictly positive for all <code class="language-math math-inline">q > 0</code>; rows <code class="language-math math-inline">1</code> and <code class="language-math math-inline">4</code> carry the factor <code class="language-math math-inline">q^6 + q^2 - 1</code> and are strictly positive for <code class="language-math math-inline">q \geq 9/10</code>; and, for <code class="language-math math-inline">q > 0</code>, feasibility of <code class="language-math math-inline">G\vec{t}(q) \geq 0</code> holds exactly for <code class="language-math math-inline">q \geq q_c</code>, where <code class="language-math math-inline">q_c \in (1/2, 9/10)</code> is the unique positive root of the numerator of row <code class="language-math math-inline">5</code>, the longest-word channel <code class="language-math math-inline">b_6 = \sigma_0\sigma_1\sigma_0</code>:</p>
 <pre><code class="language-math math-display">  (G\vec{t})_5(q) \;=\; \frac{q^{10}+q^{6}-q^{4}+q^{2}-1}{(q^2+1)^2}.</code></pre>
-<p>Substituting <code class="language-math math-inline">u = q^2</code> gives the strictly increasing quintic <code class="language-math math-inline">u^5 + u^3 - u^2 + u - 1</code> on <code class="language-math math-inline">[0,\infty)</code>, which is negative at <code class="language-math math-inline">q = 1/2</code>, positive at <code class="language-math math-inline">q = 9/10</code>, and has a unique positive root at <code class="language-math math-inline">q_c \approx 0.8944802929 &#x3C; 1</code>. In particular, <code class="language-math math-inline">(G\vec{t})_5(q) > 0</code> for every <code class="language-math math-inline">q \geq 9/10</code>, including <code class="language-math math-inline">q = 1</code> and <code class="language-math math-inline">q_0</code>.</p>
+<p>Its numerator is strictly increasing on <code class="language-math math-inline">q > 0</code>, and the channel is strictly positive for every <code class="language-math math-inline">q \geq 9/10</code>, in particular on the whole substrate side <code class="language-math math-inline">q > 1</code>.</p>
 <p>Comparing zero sets and sign factors separates <code class="language-math math-inline">(G\vec{t})_5(q)</code> from any monomial product of <code class="language-math math-inline">P_{7,7}(q) W_{\mathrm{std}}(q)</code> with <code class="language-math math-inline">P_{7,6}(q)</code>:</p>
 <ul>
 <li>Since <code class="language-math math-inline">\hbar_\times = (q-1)(q+1)/q</code>, the forward flip amplitude factors as</li>
@@ -117,17 +109,17 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  P_{7,6}(q) \;=\; -\,\hbar_\times \cdot \frac{q^6+q^4+2q^2+1}{2(q^2+1)^2},</code></pre>
 <p>so <code class="language-math math-inline">P_{7,6}(q)\,\hbar_\times \leq 0</code> for all <code class="language-math math-inline">q > 0</code>: on <code class="language-math math-inline">q > 1</code> the normal-form coordinate <code class="language-math math-inline">\hbar_\times > 0</code> is positive while <code class="language-math math-inline">P_{7,6}(q) &#x3C; 0</code> is negative, and on <code class="language-math math-inline">0 &#x3C; q &#x3C; 1</code> their signs reverse.</p>
 <ul>
-<li>Across <code class="language-math math-inline">[1/2, 9/10]</code>, <code class="language-math math-inline">(G\vec{t})_5(q)</code> changes sign at <code class="language-math math-inline">q_c</code>, whereas <code class="language-math math-inline">P_{7,7}(q)W_{\mathrm{std}}(q) = (q^7+q^3)/(q^4+4q^2+1)</code> and <code class="language-math math-inline">P_{7,6}(q)</code> remain strictly positive throughout <code class="language-math math-inline">[1/2, 9/10]</code> (with <code class="language-math math-inline">P_{7,6}</code> vanishing only at <code class="language-math math-inline">q = 1 \neq q_c</code>). Thus <code class="language-math math-inline">(G\vec{t})_5</code> is not a monomial times a sign in the amplitudes.</li>
+<li>Across <code class="language-math math-inline">[1/2, 9/10]</code>, <code class="language-math math-inline">(G\vec{t})_5(q)</code> vanishes at <code class="language-math math-inline">q_c</code>, whereas <code class="language-math math-inline">P_{7,7}(q)W_{\mathrm{std}}(q) = (q^7+q^3)/(q^4+4q^2+1)</code>, with <code class="language-math math-inline">W_{\mathrm{std}}(q) = (q^2+1)^2/(q^4+4q^2+1)</code>, and <code class="language-math math-inline">P_{7,6}(q)</code> are strictly positive on all of <code class="language-math math-inline">(0, 1)</code>. Thus no expression <code class="language-math math-inline">c\,(P_{7,7}W_{\mathrm{std}})^a P_{7,6}^b</code> with a constant <code class="language-math math-inline">c \neq 0</code> and <code class="language-math math-inline">a, b \in \mathbb{N}</code> agrees with <code class="language-math math-inline">(G\vec{t})_5</code> on <code class="language-math math-inline">[1/2, 9/10]</code>.</li>
 </ul>
-<p>Instead, <code class="language-math math-inline">(G\vec{t})_5</code> lies in the <strong>degree-2 polynomial subring</strong> generated by the diagonal amplitudes <code class="language-math math-inline">M_{00}(q) = (q^4+1)/(q^3(q^2+1)^2)</code>, <code class="language-math math-inline">M_{33}(q) = q(q^2+1)/4</code>, <code class="language-math math-inline">M_{44}(q) = (q^2+1)/(4q^3)</code>, and <code class="language-math math-inline">P_{7,7}(q)</code> (a codimension-6 subspace of the 21-dimensional numerator space over <code class="language-math math-inline">q^6(q^2+1)^4</code>):</p>
+<p>Instead, <code class="language-math math-inline">(G\vec{t})_5</code> lies in the <strong>degree-2 polynomial subring</strong> generated by the diagonal amplitudes <code class="language-math math-inline">M_{00}(q) = (q^4+1)/(q^3(q^2+1)^2)</code>, <code class="language-math math-inline">M_{33}(q) = q(q^2+1)/4</code>, <code class="language-math math-inline">M_{44}(q) = (q^2+1)/(4q^3)</code>, and <code class="language-math math-inline">P_{7,7}(q)</code>:</p>
 <pre><code class="language-math math-display">\begin{aligned}
   (G\vec t)_5 \;={}&#x26; -\tfrac{4}{9}
   \;+\; \tfrac{5}{36}M_{00}^2 \;-\; \tfrac{20}{3}M_{00}M_{33} \;-\; \tfrac{10}{9}M_{00}M_{44} \;+\; \tfrac{5}{18}M_{00}P_{7,7} \\
   &#x26;\;-\; \tfrac{28}{9}M_{33}^2 \;+\; \tfrac{20}{3}M_{33}M_{44} \;+\; \tfrac{38}{9}M_{33}P_{7,7} \;+\; \tfrac{20}{9}M_{44}^2 \;+\; \tfrac{5}{36}P_{7,7}^2 .
 \end{aligned}</code></pre>
-<p>In the intrinsic Markov and Hecke coordinates <code class="language-math math-inline">(z, \hbar_\times)</code>, where <code class="language-math math-inline">\mathrm{tr}_M(\sigma_0\sigma_1\sigma_0) = \hbar_\times z^2 + z</code>, the same channel is an integral polynomial of minimal total degree <code class="language-math math-inline">6</code>,</p>
+<p>In the intrinsic Markov and Hecke coordinates <code class="language-math math-inline">(z, \hbar_\times)</code>, where <code class="language-math math-inline">\mathrm{tr}_M(\sigma_0\sigma_1\sigma_0) = \hbar_\times z^2 + z</code>, the same channel is the integral polynomial</p>
 <pre><code class="language-math math-display">  (G\vec{t})_5 \;=\; z^2 \;+\; 2\hbar_\times z \;+\; 3\hbar_\times^2 z^2 \;+\; \hbar_\times^3 z \;+\; \hbar_\times^4 z^2 ,</code></pre>
-<p>unique modulo the irreducible degree-4 curve relation</p>
+<p>and <code class="language-math math-inline">z</code>, <code class="language-math math-inline">\hbar_\times</code> satisfy the degree-4 curve relation</p>
 <pre><code class="language-math math-display">  \hbar_\times^3 z - \hbar_\times^2 z^2 + 4\hbar_\times z - 4z^2 + 1 \;=\; 0
   \qquad\Longleftrightarrow\qquad
   (q + q^{-1})^2 \, z(z - \hbar_\times) \;=\; 1 .</code></pre>
@@ -140,10 +132,10 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prop:toffoli-lp-stability</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>LP-dual stability of the $q$-Toffoli braid and the golden-ratio threshold</dd>
+<dt>title</dt><dd>LP-dual stability of the $q$-Toffoli braid and its cone threshold</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-toffoli-transfer-matrix</li><li>papers/quantum-observable-universe/blocks/prop-lp-dual-stability</li><li>papers/quantum-observable-universe/blocks/def-hecke-mass-element</li></ul></dd>
-<dt>tags</dt><dd><ul><li>toffoli</li><li>lp-duality</li><li>stability</li><li>gram-matrix</li><li>golden-ratio</li><li>substrate-q</li><li>hecke-algebra</li><li>q-AND</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.InformationTheory.toffoli_lp_stability</dd>
+<dt>tags</dt><dd><ul><li>toffoli</li><li>lp-duality</li><li>stability</li><li>gram-matrix</li><li>substrate-q</li><li>hecke-algebra</li><li>q-AND</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.InformationTheory.toffoli_lp_stability_statement</dd>
 <dt>text</dt><dd>toffoli-lp-stability.md</dd>
 <dt>leanSource</dt><dd>toffoli-lp-stability.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

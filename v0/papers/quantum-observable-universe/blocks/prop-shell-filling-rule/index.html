@@ -32,7 +32,7 @@
     "LP-dual",
     "electron-configuration"
   ],
-  "leanRef": "qou:QOU.Molecular.shell_filling_rule_fill_to_level",
+  "leanRef": "qou:QOU.Molecular.shell_filling_lp_fill_to_level",
   "text": "shell-filling-rule.md",
   "provenance": "authored"
 }
@@ -73,7 +73,7 @@ addEventListener("DOMContentLoaded", () => {
   \quad\text{s.t.}\quad
   y_0 + \sum_{n} G_{n,s} \, y_{n,s} \leq \Phi_1^{(s)}
   \;\;\forall\, \text{sites } s</code></pre>
-<p><em>where <code class="language-math math-inline">\Phi_1^{(s)}</code> is the <code class="language-math math-inline">\Phi_1</code> contribution of placing an electron at site <code class="language-math math-inline">s</code>, and <code class="language-math math-inline">G_{n,s}</code> encodes the Gram-matrix penalty for electron-electron repulsion at shell <code class="language-math math-inline">n</code>. By complementary slackness the minimiser fills sites in order of penalised cost up to the level of the dual optimum <code class="language-math math-inline">y_0^*</code>. It reproduces the aufbau principle and Hund's rule under two hypotheses on the site costs: every inner shell <code class="language-math math-inline">n &#x3C; n_{\mathrm{val}}</code> is full in the ground state, and the ground state maximises the number of singly occupied valence sites.</em></p>
+<p><em>where <code class="language-math math-inline">\Phi_1^{(s)}</code> is the <code class="language-math math-inline">\Phi_1</code> contribution of placing an electron at site <code class="language-math math-inline">s</code>, and <code class="language-math math-inline">G_{n,s}</code> encodes the Gram-matrix penalty for electron-electron repulsion at shell <code class="language-math math-inline">n</code>. When the primal has an optimum <code class="language-math math-inline">x^*</code>, there is a dual optimum <code class="language-math math-inline">y^*</code> with no duality gap, <code class="language-math math-inline">\sum_s \Phi_1^{(s)} x^*_s = Z\, y_0^*</code>, and by complementary slackness the minimiser fills sites up to the level of the dual optimum: an occupied site has penalised cost <code class="language-math math-inline">y_0^* + \sum_n G_{n,s}\, y^*_{n,s}</code> exactly equal to <code class="language-math math-inline">\Phi_1^{(s)}</code>, and a site whose <code class="language-math math-inline">\Phi_1^{(s)}</code> lies strictly above its penalised level is empty.</em></p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -86,7 +86,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>Shell filling minimises $\Phi_1$: the LP dual of the electron assignment</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-electron-shell-braid-capacity</dd>
 <dt>tags</dt><dd><ul><li>aufbau</li><li>shell-filling</li><li>LP-dual</li><li>electron-configuration</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Molecular.shell_filling_rule_fill_to_level</dd>
+<dt>leanRef</dt><dd>qou:QOU.Molecular.shell_filling_lp_fill_to_level</dd>
 <dt>text</dt><dd>shell-filling-rule.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

@@ -29,6 +29,9 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-tl-bratteli-walk"
   ],
+  "cites": [
+    "references/mathlib2020"
+  ],
   "tags": [
     "temperley-lieb",
     "bratteli",
@@ -79,8 +82,8 @@ addEventListener("DOMContentLoaded", () => {
 </ol>
 <pre><code class="language-math math-display">0 \;\le\; \frac{1}{1+q^{2}} - p_{\downarrow}(n) \;\le\; q^{-2n}.</code></pre>
 <p>So <code class="language-math math-inline">p_{\downarrow}(n) \to 1/(1+q^{2}) > 0</code>, with an explicit rate.
-4. Consequently the down probability is bounded below by a positive constant for all large <code class="language-math math-inline">n</code>, and a path of the walk reverses infinitely often almost surely. The walk drifts upward, but its number of reversals does not stabilise.
-5. The algebra on three strands has no spin-2 block: the two-row shapes <code class="language-math math-inline">[3]</code> and <code class="language-math math-inline">[2,1]</code> have dimensions <code class="language-math math-inline">1</code> and <code class="language-math math-inline">2</code>, and <code class="language-math math-inline">1^{2} + 2^{2} = 5 = C_3 = \dim \mathrm{TL}_3</code>. Generators two or more apart commute.</p>
+4. Consequently the down probability is bounded below by a positive constant for all large <code class="language-math math-inline">n</code>, and a path of the walk reverses infinitely often almost surely. The walk drifts upward, but its number of reversals does not stabilise.</p>
+<p>The block count of the algebra on three strands is recorded in <a href="../../../../../en/quantum-observable-universe/#rem:tl-bratteli-walk-three-strands">the three-strand Temperley--Lieb blocks</a>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -93,6 +96,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>The Temperley–Lieb Bratteli walk: weights, the Markov trace at the first step, and recurrent reversals</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-q-step-identities</dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-tl-bratteli-walk</dd>
+<dt>cites</dt><dd>references/mathlib2020</dd>
 <dt>tags</dt><dd><ul><li>temperley-lieb</li><li>bratteli</li><li>markov-trace</li><li>random-walk</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Core.QStepIdentities.tl_bratteli_walk</dd>
 <dt>text</dt><dd>tl-bratteli-walk.md</dd>

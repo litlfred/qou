@@ -37,7 +37,7 @@
     "jet-horizon",
     "conformal-invariance"
   ],
-  "leanRef": "qou:QOU.qou_is_ccc",
+  "leanRef": "qou:QOU.qou_is_ccc_statement",
   "text": "qou-is-ccc.md",
   "provenance": "authored"
 }
@@ -73,22 +73,16 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-qou-is-ccc</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:qou-is-ccc">en/quantum-observable-universe/#prop:qou-is-ccc</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>Aeon boundaries satisfy the horizon-local conditions of a conformal cyclic cosmology.</strong> <em>Let <code class="language-math math-inline">(\mathbf{C}, \varTheta, G, \mathcal{S})</code> be a QOU. Let <code class="language-math math-inline">U \subset M_0</code> be an affine chart admitting a chain of adjacent aeons <code class="language-math math-inline">\ldots, \mathcal{A}_{-1}, \mathcal{A}_0, \mathcal{A}_1, \ldots</code> . This <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aeon">aeon</a> chain satisfies the horizon-local conditions CCC-1 and CCC-3 of a conformal cyclic cosmology <span class="cite" data-keys="penrose2010">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/penrose2010/">Penrose 2010</a>]</span>; the inheritance condition CCC-2 is stated as a conjecture and is not part of the formalised statement:</em></p>
+<p><span class="fa-block-kind">Proposition</span> <strong>Aeon boundaries satisfy the horizon-local conditions of a conformal cyclic cosmology.</strong> <em>Let <code class="language-math math-inline">(\mathbf{C}, \varTheta, G, \mathcal{S})</code> be a QOU. Let <code class="language-math math-inline">U \subset M_0</code> be an affine chart admitting a chain of adjacent aeons <code class="language-math math-inline">\ldots, \mathcal{A}_{-1}, \mathcal{A}_0, \mathcal{A}_1, \ldots</code>, and assume, as in <a href="../../../../../en/quantum-observable-universe/#prop:horizon-conformal-invariance">conformal invariance at the jet horizon</a>, that each <code class="language-math math-inline">\Gamma(U, A_k)</code> is an <code class="language-math math-inline">\mathcal{O}(U)</code>-module with <code class="language-math math-inline">\Gamma(U, A_0)</code> an <code class="language-math math-inline">\mathcal{O}(U)</code>-submodule. This <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aeon">aeon</a> chain satisfies the horizon-local conditions CCC-1 and CCC-3 of a conformal cyclic cosmology <span class="cite" data-keys="penrose2010">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/penrose2010/">Penrose 2010</a>]</span>:</em></p>
 <ol>
 <li><em>(CCC-1) <strong>Conformal invariance at boundaries.</strong> At each <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aeon-boundary">aeon boundary</a> <code class="language-math math-inline">\mathcal{S}_b</code>, the boundary datum</em></li>
 </ol>
 <pre><code class="language-math math-display">  \partial\mathcal{A}|_b = (A_1/A_0, A_2/A_0)|_{\mathcal{S}_b}</code></pre>
-<p><em>is invariant under rescaling of <code class="language-math math-inline">A_0</code>, depending only on the conformal class of the horizon ideal <code class="language-math math-inline">\mathfrak{h}</code> — on the vanishing locus, not the specific generator.</em></p>
+<p><em>is invariant under rescaling of <code class="language-math math-inline">A_0</code> by units of <code class="language-math math-inline">\mathcal{O}(U)</code>, and so depends only on the horizon ideal <code class="language-math math-inline">\mathfrak{h}</code> and its vanishing locus, not on a specific generator.</em></p>
 <ol start="2">
-<li><em>(CCC-2) <strong>Boundary data inheritance.</strong> (Conjectural.) The initial boundary datum of aeon <code class="language-math math-inline">\mathcal{A}_{k+1}</code> precisely matches the terminal boundary datum of aeon <code class="language-math math-inline">\mathcal{A}_k</code>:</em></li>
+<li><em>(CCC-3) <strong>Only degree <code class="language-math math-inline">\geq 1</code> data crosses.</strong> At each boundary the degree-<code class="language-math math-inline">0</code> algebra vanishes (<code class="language-math math-inline">A_0|_{\mathcal{S}_b} = 0</code>). In the boundary datum every degree-<code class="language-math math-inline">0</code> section is zero, and two sections have the same boundary datum exactly when they differ by a degree-<code class="language-math math-inline">0</code> section; so no degree-<code class="language-math math-inline">0</code> observable can detect a difference across the boundary, and the data that crosses is the degree <code class="language-math math-inline">\geq 1</code> quotient.</em></li>
 </ol>
-<pre><code class="language-math math-display">  \mathrm{CMB}(\mathcal{S}_0^{(k+1)})
-  = 
-  \partial\mathcal{A}_k\big|_b.</code></pre>
-<p><em>The degree <code class="language-math math-inline">\geq 1</code> jet data that survives the terminal horizon of one aeon constitutes the seed of the next.</em></p>
-<ol start="3">
-<li><em>(CCC-3) <strong>Only conformally invariant data crosses.</strong> At each boundary, the degree-<code class="language-math math-inline">0</code> algebra vanishes (<code class="language-math math-inline">A_0|_{\mathcal{S}_b} = 0</code>). By the observability axioms, the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-frobenius-pairing">Frobenius pairing</a> degenerates on <code class="language-math math-inline">A_0</code>, so no degree-<code class="language-math math-inline">0</code> observable can detect a difference across the boundary. The only data that crosses is the degree <code class="language-math math-inline">\geq 1</code> quotient, which is exactly the conformal data.</em></li>
-</ol>
+<p>The inheritance condition CCC-2, that each aeon's initial boundary datum equals the terminal boundary datum of its predecessor, is not part of this statement; it is <a href="../../../../../en/quantum-observable-universe/#conj:aeon-boundary-inheritance">the aeon-inheritance conjecture</a>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -102,7 +96,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-horizon-conformal-invariance</dd>
 <dt>cites</dt><dd>references/penrose2010</dd>
 <dt>tags</dt><dd><ul><li>ccc</li><li>aeon</li><li>conformal-cyclic-cosmology</li><li>penrose</li><li>jet-horizon</li><li>conformal-invariance</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.qou_is_ccc</dd>
+<dt>leanRef</dt><dd>qou:QOU.qou_is_ccc_statement</dd>
 <dt>text</dt><dd>qou-is-ccc.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>
