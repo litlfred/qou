@@ -1,0 +1,25 @@
+---
+# qou-4jgs
+$schema: bean/1.0.0
+title: 'Vol I source slips that touch a core definition or q0 (owner tap needed)'
+status: todo
+type: task
+priority: normal
+tags:
+    - source-slip
+    - owner-tap
+created_at: 2026-12-11T19:55:00Z
+updated_at: 2026-12-11T19:55:00Z
+related: [qou-h0v1]
+---
+
+The Vol I UN-language translation refresh (qou PR #13579) found these slips. The clear math slips were fixed in qou PR #13603, by Carl's tap on 2026-12-11 19:42Z, "Fix the 10 clear slips now". The items below change a core definition, a master parameter or an axiom count, so each one needs Carl's own tap. The list with proposed fixes is in project files: vol1-translation-refresh-2026-12-11/source-fixes-math.md, group B.
+
+1. quantum-universe.md:3 (definition of quantum universe) requires "an involutive braided anti-automorphic antipode". #342 says the antipode need not be an involution, and O_q(SU(2)) (q ≠ ±1), the main example, is not involutive. Proposed: drop "involutive".
+2. tannaka-krein-overview.md:8 says q's value is fixed by "the weak-sector lepton-to-electron mass ratio". The introduction and the Nov 28 pin say m_p/m_e. Proposed: "proton-to-electron mass ratio".
+3. quantum-universe-su2.md:11 says "all four axioms". The definition has three. Proposed: "three".
+4. emergence-intro.md:1 says "the four axioms" of a QOU, but qou-axioms-physical-reading.md says five conditions. Make the counts agree.
+
+## Done when
+
+Carl has tapped on each item, and the chosen fixes are merged with the catalogues (translations/<loc>/*.po) updated to match.
