@@ -1,6 +1,9 @@
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Data.Real.Archimedean
 import Mathlib.Data.Real.StarOrdered
+import Mathlib.Analysis.RCLike.Basic
+import Mathlib.Analysis.Matrix.Spectrum
+import Mathlib.Analysis.Matrix.PosDef
 
 /-!
 # Structural lemmas behind the collision SDP
@@ -159,9 +162,9 @@ section WeakDuality
 /-- `trace (Y * Z) ≥ 0` for real PSD `Y`, `Z` (via the spectral theorem for `Y`). -/
 theorem trace_mul_nonneg {n : Type*} [Fintype n] [DecidableEq n] {Y Z : Matrix n n ℝ}
     (hY : Y.PosSemidef) (hZ : Z.PosSemidef) : 0 ≤ (Y * Z).trace := by
-  set U : Matrix n n ℝ := (hY.1.eigenvectorUnitary : Matrix n n ℝ) with hU
-  set f : n → ℝ := RCLike.ofReal ∘ hY.1.eigenvalues with hf
-  have hspec : Y = U * diagonal f * star U := hY.1.spectral_theorem
+  set U : Matrix n n ℝ := (hY.isHermitian.eigenvectorUnitary : Matrix n n ℝ) with hU
+  set f : n → ℝ := RCLike.ofReal ∘ hY.isHermitian.eigenvalues with hf
+  have hspec : Y = U * diagonal f * star U := hY.isHermitian.spectral_theorem
   have hcyc : (U * diagonal f * star U * Z).trace = (diagonal f * (star U * Z * U)).trace := by
     rw [show U * diagonal f * star U * Z = U * (diagonal f * star U * Z) by
         simp only [Matrix.mul_assoc], trace_mul_comm]
@@ -172,8 +175,7 @@ theorem trace_mul_nonneg {n : Type*} [Fintype n] [DecidableEq n] {Y Z : Matrix n
   simp only [trace, diag_apply, diagonal_mul]
   refine Finset.sum_nonneg fun i _ => mul_nonneg ?_ ?_
   · simpa [hf] using hY.eigenvalues_nonneg i
-  · have := hW.2 (Pi.single i 1)
-    simpa using this
+  · exact hW.diag_nonneg
 
 /-- **Weak duality** for the reading-2 mixture SDP. States `s : ι` carry cost `c s`,
 alone-trace vector `a s : Fin m → ℝ` and matrix `S s`. A dual point `(g, μ, Y)` with
@@ -229,7 +231,7 @@ theorem blend_posSemidef {n : Type*} [Fintype n] [DecidableEq n]
       = (1 - ε) • (A + δ • (1 : Matrix n n ℝ)) + ε • (B - m • (1 : Matrix n n ℝ))
         + (ε * (m + δ) - δ) • (1 : Matrix n n ℝ) := by
     ext i j
-    simp only [add_apply, smul_apply, sub_apply, smul_eq_mul]
+    simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.sub_apply, smul_eq_mul]
     ring
   rw [e]
   exact ((hA.smul (sub_nonneg.mpr hε1)).add (hB.smul hε0)).add

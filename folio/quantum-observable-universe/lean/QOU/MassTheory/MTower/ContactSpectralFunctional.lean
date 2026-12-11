@@ -54,7 +54,7 @@ theorem det_complete {K : Type*} [CommRing K] (n : ℕ) (a e : K) (ha : IsUnit a
       a • (1 + replicateCol Unit (fun _ => -e * Ring.inverse a) *
         replicateRow Unit (fun _ => (1 : K))) := by
     ext i j
-    simp only [sub_apply, smul_apply, add_apply, mul_apply, replicateCol_apply,
+    simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.add_apply, mul_apply, replicateCol_apply,
       replicateRow_apply, of_apply, smul_eq_mul, Finset.univ_unique, Finset.sum_singleton]
     linear_combination e * ea
   rw [hM, det_smul, det_one_add_replicateCol_mul_replicateRow, Fintype.card_fin]

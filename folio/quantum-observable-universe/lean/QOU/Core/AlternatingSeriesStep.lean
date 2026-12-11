@@ -75,7 +75,7 @@ theorem abs_sum_Ico_le (a : ℕ → ℚ) (h0 : ∀ k, 0 ≤ a k) (ha : Antitone 
 /-! ## The adelic step -/
 
 /-- The `X`-adic ideals `(Xⁿ)`. -/
-def xIdeal (n : ℕ) : Ideal ℚ[X] := Ideal.span {X ^ n}
+noncomputable def xIdeal (n : ℕ) : Ideal ℚ[X] := Ideal.span {X ^ n}
 
 theorem xIdeal_anti : Antitone xIdeal := by
   intro n m hnm
@@ -148,7 +148,7 @@ theorem catalanTerm_anti : Antitone catalanTerm := by
   nlinarith
 
 theorem catalanTerm_small (ε : ℚ) (hε : 0 < ε) : ∃ n, catalanTerm n < ε := by
-  obtain ⟨n, hn⟩ := inv_sq_small (m := fun k => 2 * k) (fun k => by dsimp only; omega) ε hε
+  obtain ⟨n, hn⟩ := inv_sq_small (m := fun k => 2 * k) (fun k => by omega) ε hε
   exact ⟨n, by simpa [catalanTerm, mul_comm] using hn⟩
 
 /-- **Catalan's cut.** -/
@@ -173,7 +173,7 @@ theorem clausenThirdTerm_anti : Antitone clausenThirdTerm := by
   · apply one_div_le_one_div_of_le (by positivity); nlinarith
 
 theorem clausenThirdTerm_small (ε : ℚ) (hε : 0 < ε) : ∃ n, clausenThirdTerm n < ε := by
-  obtain ⟨n, hn⟩ := inv_sq_small (m := fun k => 3 * k) (fun k => by dsimp only; omega) (ε / 2)
+  obtain ⟨n, hn⟩ := inv_sq_small (m := fun k => 3 * k) (fun k => by omega) (ε / 2)
     (half_pos hε)
   refine ⟨n, ?_⟩
   have hn' : 1 / (3 * (n : ℚ) + 1) ^ 2 < ε / 2 := by simpa using hn

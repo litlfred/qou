@@ -1,5 +1,6 @@
 import QOU.Core.LawvereCut
 import Mathlib.Algebra.MvPolynomial.Equiv
+import Mathlib.Algebra.MvPolynomial.Basic
 
 /-!
 # QOU.Core.ConjectureCutForms — the vocabulary for conjectures stated on cuts
@@ -102,7 +103,7 @@ theorem AlgIndepCuts.linIndep {n : ℕ} {c : Fin n → Cut ℚ} (h : AlgIndepCut
   intro h0
   apply hv
   funext i
-  have := congrArg (MvPolynomial.coeff (Finsupp.single i 1)) h0
+  have := congrArg (fun p => AddMonoidAlgebra.coeff p (Finsupp.single i 1)) h0
   simp only [linForm, MvPolynomial.coeff_sum, MvPolynomial.coeff_smul,
     MvPolynomial.coeff_X', MvPolynomial.coeff_zero] at this
   simpa [Finsupp.single_left_inj one_ne_zero, Finset.sum_ite_eq'] using this

@@ -106,7 +106,7 @@ theorem surreal_squeeze_hyperreal (δ : ℝ) (hδ : 0 < δ) :
     Hyperreal.epsilon ^ 3 < (hyperrealSqueezeHom δ) ^ 2 * Hyperreal.epsilon⁻¹ :=
   surreal_squeeze_nonarchimedean hyperrealSqueezeHom
     hyperrealSqueezeHom_strictMono Hyperreal.epsilon_pos
-    (fun r hr => Hyperreal.epsilon_lt_pos r hr) δ hδ
+    (fun _ hr => Hyperreal.epsilon_lt_of_pos hr) δ hδ
 
 /-- **surreal_squeeze**: in any `SurrealField K`, for every strictly
     positive infinitesimal `ε ∈ K` and every strictly positive standard
@@ -128,7 +128,7 @@ theorem surreal_squeeze
     (ε : K) (δ : ℝ)
     (hε : 0 < ε) (hε_inf : QOU.AppendixSurreals.SurrealField.IsInfinitesimal ε)
     (hδ : 0 < δ) :
-    (QOU.AppendixSurreals.SurrealField.ofReal δ : K)^2 * ε⁻¹ > ε^3 := by
+    (QOU.AppendixSurreals.SurrealField.ofReal (K := K) δ : K)^2 * ε⁻¹ > ε^3 := by
   -- Strategy: reduce to `surreal_squeeze_of_pow_lt` with `δ' := ofReal δ`.
   -- Need `ε^4 < (ofReal δ)^2`.  Since `ε^4` is infinitesimal and
   -- `(ofReal δ)^2 = ofReal (δ^2)` is a strictly positive standard real,
@@ -136,8 +136,8 @@ theorem surreal_squeeze
   --
   -- (ofReal δ)^2 = ofReal (δ^2)
   have hpow_ofReal :
-      (QOU.AppendixSurreals.SurrealField.ofReal δ : K)^2
-        = QOU.AppendixSurreals.SurrealField.ofReal (δ^2) :=
+      (QOU.AppendixSurreals.SurrealField.ofReal (K := K) δ : K)^2
+        = QOU.AppendixSurreals.SurrealField.ofReal (K := K) (δ^2) :=
     (map_pow _ _ _).symm
   -- ε^4 is infinitesimal: ε * (ε * (ε * ε)) with the leftmost ε
   -- carrying the `IsInfinitesimal` flag and the rest carrying
@@ -157,7 +157,7 @@ theorem surreal_squeeze
   have hδ_sq_pos : (0 : ℝ) < δ^2 := by positivity
   -- |ε^4| < ofReal (δ^2) from the infinitesimal definition.
   have habs : |ε * (ε * (ε * ε))|
-      < (QOU.AppendixSurreals.SurrealField.ofReal (δ^2) : K) :=
+      < (QOU.AppendixSurreals.SurrealField.ofReal (K := K) (δ^2) : K) :=
     hε4_inf (δ^2) hδ_sq_pos
   -- ε^4 ≥ 0, so |ε^4| = ε^4.
   have hε4_nonneg : 0 ≤ ε * (ε * (ε * ε)) := by
@@ -167,11 +167,11 @@ theorem surreal_squeeze
     abs_of_nonneg hε4_nonneg
   rw [habs_eq] at habs
   -- Assemble: ε^4 < (ofReal δ)^2.
-  have hsq : ε^4 < (QOU.AppendixSurreals.SurrealField.ofReal δ : K)^2 := by
+  have hsq : ε^4 < (QOU.AppendixSurreals.SurrealField.ofReal (K := K) δ : K)^2 := by
     rw [hε4_eq, hpow_ofReal]; exact habs
   -- Apply the abstract pure-algebra form.
   exact surreal_squeeze_of_pow_lt ε
-    (QOU.AppendixSurreals.SurrealField.ofReal δ) hε hsq
+    (QOU.AppendixSurreals.SurrealField.ofReal (K := K) δ) hε hsq
 
 /-- Archimedean `(F := ℝ)` specialisation of `surreal_squeeze_of_pow_lt` (§7c `_real` pair). -/
 theorem surreal_squeeze_of_pow_lt_real
