@@ -177,6 +177,21 @@ namespace IdealTriangulation
 def const (n : ℕ) (S : IdealTetrahedron) : IdealTriangulation n :=
   ⟨fun _ => S⟩
 
+variable {n : ℕ}
+
+/-- Relabel the `i`-th tetrahedron of a triangulation, leaving the others alone. -/
+noncomputable def rotateAt (T : IdealTriangulation n) (i : Fin n) :
+    IdealTriangulation n :=
+  ⟨Function.update T.tet i (T.tet i).rotate⟩
+
+@[simp] theorem rotateAt_tet_self (T : IdealTriangulation n) (i : Fin n) :
+    (T.rotateAt i).tet i = (T.tet i).rotate := by
+  simp [rotateAt]
+
+@[simp] theorem rotateAt_tet_of_ne (T : IdealTriangulation n) {i j : Fin n} (h : j ≠ i) :
+    (T.rotateAt i).tet j = T.tet j := by
+  simp [rotateAt, Function.update_of_ne h]
+
 end IdealTriangulation
 
 variable {n e : ℕ}
