@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T15:50:00Z
-updated_at: 2026-12-11T15:50:00Z
+updated_at: 2026-12-11T18:55:00Z
 related: [qou-h0v1]
 ---
 
@@ -18,3 +18,7 @@ Filed by the Vol I–II result-completeness drain (owner standing rule 2026-12-1
 ## Done when
 
 Lean formalises the cited result and the degree statements; exact Stanley locator verified.
+
+## Progress
+
+- 2026-12-11: exact Stanley locator verified (qou branch claude/vol-i-ii-follow-ups-2026-12-11): EC2 Cor. 7.21.5 (q-hook-length formula for maj over SYT(λ)), §7.13 (RSK symmetry, P = Q on involutions), Lemma 7.23.1 (Des(w) = Des(Q(w))). provedIn locator and the proof's citations updated. Remaining: the Lean formalisation of the general identity and the degree statements.
