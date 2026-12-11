@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-lepton-ladder-confinement-chirality",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:lepton-ladder-confinement-chirality",
+  "kind": "proposition",
+  "title": "The two-row character keeps one chirality of each heavier lepton word",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-lepton-ladder-annulus-index",
+    "papers/quantum-observable-universe/blocks/def-iterated-confinement-layer",
+    "papers/quantum-observable-universe/blocks/sec-knot-notation-convention"
+  ],
+  "tags": [
+    "generation",
+    "leptons",
+    "confinement",
+    "chirality",
+    "hecke-algebra",
+    "three-braid",
+    "mirror"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.LeptonConfinementChirality.confinement_chirality",
+  "text": "lepton-ladder-confinement-chirality.md",
+  "provenance": "authored"
+}

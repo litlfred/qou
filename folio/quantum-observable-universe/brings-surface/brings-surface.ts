@@ -252,6 +252,13 @@ export default chapter({
         "bring-trefoil-cinquefoil-channel-interpretation",
         "generation-completeness",
         "generation-completeness-proof",
+        "orientation-annulus-index",
+        "annulus-index-classification",
+        "annulus-index-classification-proof",
+        "lepton-ladder-annulus-index",
+        "lepton-ladder-confinement-chirality",
+        "lepton-ladder-burau-alexander",
+        "annulus-index-generation-count",
       ],
     }),
     section({
