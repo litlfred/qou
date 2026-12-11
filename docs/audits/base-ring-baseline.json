@@ -2437,7 +2437,7 @@
    "field-class": 2
   },
   "QOU/Core/FeffermanLorentzianHorizonEntropy.lean": {
-   "field-class": 18,
+   "field-class": 17,
    "field-tactic": 13
   },
   "QOU/Core/HeckeGoldmanIwahori.lean": {
@@ -2516,7 +2516,7 @@
    "field-class": 3
   },
   "QOU/Core/TarskiSignKashaevGen.lean": {
-   "field-class": 148
+   "field-class": 1
   },
   "QOU/Core/TowerDerivations.lean": {
    "field-class": 1
@@ -4096,11 +4096,11 @@
    "field-tactic": 2
   },
   "QOU/StandardModel/BringGenerationSplitAndCKMTexture.lean": {
-   "field-class": 24,
+   "field-class": 23,
    "field-tactic": 28
   },
   "QOU/StandardModel/BringPrymRiemannRochGenerations.lean": {
-   "field-class": 10,
+   "field-class": 8,
    "field-tactic": 5
   },
   "QOU/StandardModel/BringThreeGenerationsAndTauSatellite.lean": {
@@ -4193,7 +4193,7 @@
    "field-tactic": 3
   },
   "QOU/StandardModel/S3CirculantKoideTraceIdentity.lean": {
-   "field-class": 17,
+   "field-class": 16,
    "field-tactic": 20
   },
   "QOU/StandardModel/SixStrandClusterChargeGellMannNishijima.lean": {
