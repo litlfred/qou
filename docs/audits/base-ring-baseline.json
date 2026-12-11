@@ -2993,7 +2993,7 @@
   },
   "QOU/MassTheory/KindRatioFromBondLetters.lean": {
    "field-class": 1,
-   "field-tactic": 4
+   "field-tactic": 3
   },
   "QOU/MassTheory/KohnoComparison.lean": {
    "field-class": 2
@@ -3018,14 +3018,14 @@
   },
   "QOU/MassTheory/LinkingWeightWedderburn.lean": {
    "field-class": 1,
-   "field-tactic": 5
+   "field-tactic": 4
   },
   "QOU/MassTheory/MagnusSumAbsEigBound.lean": {
    "field-class": 1
   },
   "QOU/MassTheory/MarkovPivotalNucleonWeights.lean": {
    "field-class": 1,
-   "field-tactic": 5
+   "field-tactic": 4
   },
   "QOU/MassTheory/MatterTraceWeightVector.lean": {
    "field-class": 1
@@ -3079,7 +3079,7 @@
   },
   "QOU/MassTheory/NeutronOwnIdentity.lean": {
    "field-class": 1,
-   "field-tactic": 5
+   "field-tactic": 3
   },
   "QOU/MassTheory/NeutronSectorQTraceConstant.lean": {
    "field-class": 2,
@@ -3168,8 +3168,7 @@
    "field-tactic": 8
   },
   "QOU/MassTheory/PoincareCenteringOfQ3.lean": {
-   "field-class": 1,
-   "field-tactic": 6
+   "field-class": 1
   },
   "QOU/MassTheory/ProtonQ3OcneanuSlopes.lean": {
    "field-class": 2,
@@ -3253,7 +3252,7 @@
   },
   "QOU/MassTheory/SL2QuantumTraceIsZD.lean": {
    "field-class": 1,
-   "field-tactic": 5
+   "field-tactic": 3
   },
   "QOU/MassTheory/SWCoreJacobi.lean": {
    "field-class": 1
@@ -3301,7 +3300,7 @@
   },
   "QOU/MassTheory/TauQuantumIntegerForm.lean": {
    "field-class": 2,
-   "field-tactic": 4
+   "field-tactic": 2
   },
   "QOU/MassTheory/TauS5EquivarianceReduction.lean": {
    "field-class": 1
