@@ -74,7 +74,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "3471ecf453c3383639772d168dc70aa94b92e613",
+          "ref": "962654f2406b7613ae2635e8fd85ed201060bb31",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -99,7 +99,7 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-12-05",
-              "ref": "3471ecf453c3383639772d168dc70aa94b92e613",
+              "ref": "962654f2406b7613ae2635e8fd85ed201060bb31",
               "evidence": "litlfred 2026-12-05T09:02Z tapped \"Yes, repin qou again\" on the card \"Repin qou again for tools 2635 and sci 280, landed after your tap?\" (cmsg_01CLiYvjTLE97k3bqmy2GDQMKgw7LXmqGvoQiXagqTh68s) in the project thread \"Land the platform chain\". Brings cat-harness-tools #2635 and folio-assistant-sci #280."
             }
           }
@@ -111,7 +111,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "7b40fdc2d98dc18faf2f610c0ab9c8b8af7258da",
+          "ref": "7f4768554ce0bc25959b35f235f02162d28ce2c2",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -132,9 +132,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-10",
-              "ref": "7b40fdc2d98dc18faf2f610c0ab9c8b8af7258da",
-              "evidence": "litlfred 2026-12-10 tapped \"Land + bump pin + republish (Recommended)\" on the card for folio-assistant-core#965 (author mailto icon), relayed by the coordinator; core#965 merged at 7b40fdc2d98d."
+              "on": "2026-12-11",
+              "ref": "7f4768554ce0bc25959b35f235f02162d28ce2c2",
+              "evidence": "litlfred 2026-12-11 tapped \"Merge the three, then re-pin\" (cmsg_01CLiYvjTLE97k3bqmy2GDQMXaTaF6bPU2YJPkmLd4gQrT) and \"Merge them, then re-pin\" (cmsg_01CLiYvjTLE97k3bqmy2GDQM6MGPP8ZCXizmixzgmNhsEC) in the project thread \"Fix the site's feedback panel with issue templates\". Brings folio-assistant-core #968 and #970 (feedback kinds, block-suggestion)."
             }
           }
         }
@@ -145,7 +145,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness",
-          "ref": "b323c0dc4506b8066b3ee62734d1785218309014",
+          "ref": "212d8268faf029083d2b960b2b0696aadcbd99dc",
           "overrides": {
             "cat-harness": {
               "whole": true
@@ -160,9 +160,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-05",
-              "ref": "b323c0dc4506b8066b3ee62734d1785218309014",
-              "evidence": "litlfred 2026-12-05T08:41Z tapped \"Yes, repin qou now\" on the card \"Tap to let me record your consent and repin qou now\" (cmsg_01CLiYvjTLE97k3bqmy2GDQM9DLQX64ybNsX5ffKtTMeTS) in the project thread \"Land the platform chain\", after his 08:32Z project-chat message \"Merge all green and ready.  Repin as meeded\". Brings core #947 (bibliography Cited in), cat-harness-tools #2633/#2634, folio-assistant-sci #278/#279, cat-harness #1480/#1481, bootstrap-tools 263a19f."
+              "on": "2026-12-11",
+              "ref": "212d8268faf029083d2b960b2b0696aadcbd99dc",
+              "evidence": "litlfred 2026-12-11 tapped \"Merge the three, then re-pin\" (cmsg_01CLiYvjTLE97k3bqmy2GDQMXaTaF6bPU2YJPkmLd4gQrT) in the project thread \"Fix the site's feedback panel with issue templates\". Brings cat-harness #1500 (regenerated feedback-panel script) and #1502 (lint fix, tapped \"Merge and add to the re-pin\")."
             }
           }
         }
@@ -173,7 +173,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "3641e0f0d50c074c921017ab540351c1f36229f0",
+          "ref": "581b09996ae8e55a802f3248e97e64cea38bacae",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -191,9 +191,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-06",
-              "ref": "3641e0f0d50c074c921017ab540351c1f36229f0",
-              "evidence": "litlfred 2026-12-06T02:17Z, project chat: \"Merge and repin as me\" / \"As needed\" (cmsg_011bkBLBMGfXd4kzKFRJBWKuEdvxhUVo7P5MpPVpVMt2E6, cmsg_011bkBLBMGfXd5jVjQMZ1KMSYwnBKymyXws); re-pin to cat-harness-tools main 3641e0f, which carries #2644 (sqlite in folio-tabular-records/v1)"
+              "on": "2026-12-11",
+              "ref": "581b09996ae8e55a802f3248e97e64cea38bacae",
+              "evidence": "litlfred 2026-12-11 tapped \"Merge them, then re-pin\" (cmsg_01CLiYvjTLE97k3bqmy2GDQM6MGPP8ZCXizmixzgmNhsEC) in the project thread \"Fix the site's feedback panel with issue templates\". Brings cat-harness-tools #2657 (the suggest editor files through the block-suggestion form) and #2659 (lint fix, tapped \"Merge and add to the re-pin\")."
             }
           }
         }

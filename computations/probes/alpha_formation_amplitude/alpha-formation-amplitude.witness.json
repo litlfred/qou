@@ -1,0 +1,31 @@
+{
+ "id": "alpha-formation-amplitude-212Po",
+ "prereg": "PREREGISTRATION.md",
+ "exact": {
+  "F0_bracket_0s0s": "1",
+  "jjLS_h9/2": "sqrt(55)/11",
+  "jjLS_g9/2": "sqrt(5)/3",
+  "TM_pp": "sqrt(7)/42",
+  "TM_nn": "sqrt(3003)/308",
+  "TM_alpha": "sqrt(104006)/2048",
+  "c": "5*sqrt(4056234)/11354112",
+  "c2": "2414425/3069425221632"
+ },
+ "data": {
+  "hbar_omega_MeV": "7.2956445",
+  "b_fm": "2.3850102",
+  "b_rel_fm": "1.2039169",
+  "R_touch_fm": "8.8049767",
+  "c2": "7.8660492622e-7",
+  "S_th_wigner": "4.5239344e-8",
+  "S_req_212Po": "0.44714999",
+  "d_dex": "-6.99494",
+  "d_c2_dex": "-5.7547"
+ },
+ "checks": {
+  "F0": true,
+  "F1": true,
+  "F2_in_literature_band": false,
+  "F3_kappa_derived": false
+ }
+}

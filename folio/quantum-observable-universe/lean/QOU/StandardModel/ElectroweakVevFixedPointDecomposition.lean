@@ -91,12 +91,16 @@ def carrierRuleZeroModeP (p G : K) : K := 2 * G / gaussBonnetAreaP p 4
 /-- Surface-genus rule `b₁(Σ_g) / Area(Σ_g)` with period symbol `p`. -/
 def surfaceRuleZeroModeP (p g : K) : K := firstBettiP g / gaussBonnetAreaP p g
 
+omit [CharZero K] in
 theorem carrierRuleP_ew (p : K) :
-    carrierRuleZeroModeP p (ewSeifertGenusSum : K) = ewBringZeroModeP p := rfl
+    carrierRuleZeroModeP p (ewSeifertGenusSum : K) = ewBringZeroModeP p := by
+  unfold carrierRuleZeroModeP ewBringZeroModeP
+  rw [Ring.inverse_eq_inv', div_eq_mul_inv]
 
 theorem surfaceRuleP_em {p : K} (hp : p ≠ 0) :
     surfaceRuleZeroModeP p 4 = bringZeroModeValueP p := by
   unfold surfaceRuleZeroModeP firstBettiP gaussBonnetAreaP bringZeroModeValueP
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
   field_simp [hp]
   ring
 
@@ -114,6 +118,7 @@ theorem carrierRuleP_em_ne {p : K} (hp : p ≠ 0) :
       bringZeroModeValueP p := by
   rw [carrierRuleP_em hp]
   unfold bringZeroModeValueP
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
   have h3p : (3 : K) * p ≠ 0 := mul_ne_zero (by norm_num) hp
   intro h
   rw [div_eq_div_iff h3p h3p] at h
@@ -122,8 +127,11 @@ theorem carrierRuleP_em_ne {p : K} (hp : p ≠ 0) :
 
 theorem surfaceRuleP_ew_ne {p : K} (hp : p ≠ 0) :
     surfaceRuleZeroModeP p 4 ≠ ewBringZeroModeP p := by
-  rw [surfaceRuleP_em hp, ewBringZeroModeP_eq_one_div_p hp]
+  rw [surfaceRuleP_em hp, (show ewBringZeroModeP p = 1 / p by
+    rw [ewBringZeroModeP_eq_inverse p (isUnit_iff_ne_zero.mpr two_ne_zero)
+      (isUnit_iff_ne_zero.mpr three_ne_zero), Ring.inverse_eq_inv', one_div])]
   unfold bringZeroModeValueP
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
   have h3p : (3 : K) * p ≠ 0 := mul_ne_zero (by norm_num) hp
   intro h
   rw [div_eq_div_iff h3p hp] at h
@@ -218,7 +226,7 @@ theorem ewVevHypothesesP_imp_class {K : Type*} [Field K] [LinearOrder K] [IsStri
     linarith
   refine ⟨hαpos, ?_⟩
   unfold IsElectroweakVevFixedPointP ewFixedPointConstP
-  rw [hinv, hyp.assembly, hyp.tree, hyp.zero_mode, carrierRuleP_ew, hyp.sign, hyp.c_loop]
+  rw [Ring.inverse_eq_inv', ← one_div, hinv, hyp.assembly, hyp.tree, hyp.zero_mode, carrierRuleP_ew, hyp.sign, hyp.c_loop]
   ring
 
 end QOU.StandardModel.EwVevDecomposition
