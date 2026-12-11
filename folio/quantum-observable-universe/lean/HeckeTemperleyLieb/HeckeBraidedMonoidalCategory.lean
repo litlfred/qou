@@ -675,7 +675,7 @@ instance : MonoidalCategory (HeckeCat R q) where
           have hg₂ : (f₂ ≫ g₂).toFun hXZ₂ = 0 := by
             change (if h₂' : X₂.strands = Y₂.strands then _ else 0) = 0
             rw [dif_neg h₂]
-          rw [hg₂, map_zero, mul_zero]
+          dsimp only; rw [hg₂, map_zero, mul_zero]
         · rw [dif_neg hXZ₁]
     · by_cases hXZ₁ : X₁.strands = Z₁.strands
       · rw [dif_pos hXZ₁]
@@ -1739,10 +1739,10 @@ theorem jimboAdj_three_noncomm [Nontrivial R] :
     have s12_1 : Equiv.swap (1 : Fin 3) 2 1 = 2 := by decide
     have s12_2 : Equiv.swap (1 : Fin 3) 2 2 = 1 := by decide
     dsimp [jimboAdj, jStep, swapCoord, v0, f]
-    simp [s01_0, s01_1, s01_2, s12_0, s12_1, s12_2]
+    simp [swapCoord, s01_0, s01_1, s01_2, s12_0, s12_1, s12_2]
   have hrhs : (jimboAdj R q 2 3 ⟨1, by decide⟩ (jimboAdj R q 2 3 ⟨0, by decide⟩ f)) v0 = 0 := by
     dsimp [jimboAdj, jStep, swapCoord, v0, f]
-    simp
+    simp [swapCoord]
   rw [hlhs, hrhs] at hval
   exact one_ne_zero hval
 
@@ -2554,22 +2554,24 @@ instance (d : ℕ) : (tauJimboFunctor R q d).LaxMonoidal where
   ε := 𝟙 (𝟙_ (JimboSchurWeylCat R q d))
   μ X Y := 𝟙 ((tauJimboFunctor R q d).obj X ⊗ (tauJimboFunctor R q d).obj Y)
   μ_natural_left {X Y} f X' := by
-    rw [Category.comp_id, Category.id_comp]
+    erw [Category.comp_id, Category.id_comp]
     apply jimboCat_hom_ext; intro h
     exact endWhiskerRightAlg_intertwines R q d _ _ _
   μ_natural_right {X Y} X' f := by
-    rw [Category.comp_id, Category.id_comp]
+    erw [Category.comp_id, Category.id_comp]
     apply jimboCat_hom_ext; intro h
     exact endWhiskerLeftAlg_intertwines R q d _ _ _
   associativity X Y Z := by
     dsimp only [tauJimboFunctor_obj_tensor]
     simp only [MonoidalCategory.id_whiskerRight, MonoidalCategory.whiskerLeft_id,
       Category.id_comp, Category.comp_id]
+    erw [Category.id_comp]
     apply jimboCat_hom_ext; intro h
     exact map_one (jimboRepAlgHom R q d _)
   left_unitality X := by
     dsimp only [tauJimboFunctor_obj_unit, tauJimboFunctor_obj_tensor]
     simp only [MonoidalCategory.id_whiskerRight, Category.id_comp]
+    erw [Category.id_comp]
     apply jimboCat_hom_ext; intro h
     exact (map_one (jimboRepAlgHom R q d _)).symm
   right_unitality X := by
@@ -2583,22 +2585,24 @@ instance (d : ℕ) : (tauJimboFunctor R q d).OplaxMonoidal where
   η := 𝟙 (𝟙_ (JimboSchurWeylCat R q d))
   δ X Y := 𝟙 ((tauJimboFunctor R q d).obj (X ⊗ Y))
   δ_natural_left {X Y} f X' := by
-    rw [Category.id_comp, Category.comp_id]
+    erw [Category.id_comp, Category.comp_id]
     apply jimboCat_hom_ext; intro h
     exact endWhiskerRightAlg_intertwines R q d _ _ _
   δ_natural_right {X Y} X' f := by
-    rw [Category.id_comp, Category.comp_id]
+    erw [Category.id_comp, Category.comp_id]
     apply jimboCat_hom_ext; intro h
     exact endWhiskerLeftAlg_intertwines R q d _ _ _
   oplax_associativity X Y Z := by
     dsimp only [tauJimboFunctor_obj_tensor]
     simp only [MonoidalCategory.id_whiskerRight, MonoidalCategory.whiskerLeft_id,
       Category.id_comp, Category.comp_id]
+    erw [Category.comp_id]
     apply jimboCat_hom_ext; intro h
     exact (map_one (jimboRepAlgHom R q d _)).symm
   oplax_left_unitality X := by
     dsimp only [tauJimboFunctor_obj_unit, tauJimboFunctor_obj_tensor]
     simp only [MonoidalCategory.id_whiskerRight, Category.comp_id]
+    erw [Category.comp_id]
     apply jimboCat_hom_ext; intro h
     exact (map_one (jimboRepAlgHom R q d _)).symm
   oplax_right_unitality X := by
@@ -2620,10 +2624,10 @@ def jimboBraidingIso (d : ℕ) (X Y : JimboSchurWeylCat R q d) : X ⊗ Y ≅ Y �
   hom := (tauJimboFunctor R q d).map (β_ (⟨X.strands⟩ : HeckeCat R q) (⟨Y.strands⟩ : HeckeCat R q)).hom
   inv := (tauJimboFunctor R q d).map (β_ (⟨X.strands⟩ : HeckeCat R q) (⟨Y.strands⟩ : HeckeCat R q)).inv
   hom_inv_id := by
-    rw [← CategoryTheory.Functor.map_comp, Iso.hom_inv_id, CategoryTheory.Functor.map_id]
+    erw [← CategoryTheory.Functor.map_comp, Iso.hom_inv_id, CategoryTheory.Functor.map_id]
     rfl
   inv_hom_id := by
-    rw [← CategoryTheory.Functor.map_comp, Iso.inv_hom_id, CategoryTheory.Functor.map_id]
+    erw [← CategoryTheory.Functor.map_comp, Iso.inv_hom_id, CategoryTheory.Functor.map_id]
     rfl
 
 /-- `BraidedCategory` instance on `JimboSchurWeylCat R q d` induced by the Jimbo `R`-matrix shuffle. -/
@@ -2783,7 +2787,6 @@ theorem braiding_one_one_sq_ne_id (hneq : heckeParam R q ≠ 0) :
   intro hEq
   have h1 := congrArg (fun f => (toH2AAlgHom R q (HeckeHom.toEnd f)).b) hEq
   rw [braiding_one_one_quadratic] at h1
-  dsimp only at h1
   have hadd : HeckeHom.toEnd
       (heckeParam R q • (β_ (⟨1⟩ : HeckeCat R q) (⟨1⟩ : HeckeCat R q)).hom +
         𝟙 ((⟨1⟩ : HeckeCat R q) ⊗ (⟨1⟩ : HeckeCat R q))) =
@@ -3089,6 +3092,7 @@ theorem jimboQuantumTrace_tau_two (z : R)
       rw [← e2.sum_comp, Fintype.sum_prod_type]
       refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
       simp [Fin.prod_univ_two, e2]
+      rfl
     have vec_eq2 : ∀ a₁ b₁ a₂ b₂ : Fin 2,
         (![a₁, b₁] = ![a₂, b₂]) ↔ (a₁ = a₂ ∧ b₁ = b₂) := by
       intro a₁ b₁ a₂ b₂
@@ -3156,6 +3160,7 @@ theorem jimboQuantumTrace_tau_three (z : R)
     rw [Fintype.sum_prod_type]
     refine Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun c _ => ?_
     simp [Fin.prod_univ_three, e3, mul_assoc]
+    rfl
   have vec_eq_iff : ∀ a₁ b₁ c₁ a₂ b₂ c₂ : Fin 2,
       (![a₁, b₁, c₁] = ![a₂, b₂, c₂]) ↔ (a₁ = a₂ ∧ b₁ = b₂ ∧ c₁ = c₂) := by
     intro a₁ b₁ c₁ a₂ b₂ c₂
