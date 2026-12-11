@@ -1,0 +1,104 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0276",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "τ is the T(2,6) link class, one particle",
+  "decides": "τ is the T(2,6) link class, one particle",
+  "statement": "τ is the T(2,6) link class, one particle. The gauge numbers live on the module and the strand slots, not on the lepton word.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "mass",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L464",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L464",
+      "quote": "Yes, rule it and apply edits"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10328",
+      "url": "https://github.com/litlfred/qou/pull/10328"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-dsmi"
+    }
+  ],
+  "decidedAt": "2026-11-29",
+  "raisedAt": "2026-11-29",
+  "history": [
+    {
+      "at": "2026-11-29",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 464"
+    }
+  ],
+  "summary": "τ is the T(2,6) link class, one particle",
+  "createdAt": "2026-11-29",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L464",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10328",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

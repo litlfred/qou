@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-coxeter-geometric-representation-real-form",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:coxeter-geometric-representation-real-form",
+  "kind": "remark",
+  "title": "The real form of the geometric representation, and the unconditional braid relations",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-coxeter-geometric-representation",
+    "papers/quantum-observable-universe/blocks/prop-coxeter-tits-residue-collapse",
+    "papers/quantum-observable-universe/blocks/prop-coxeter-parabolic-transversal"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-coxeter-geometric-representation",
+  "cites": [
+    "references/humphreys1990"
+  ],
+  "tags": [
+    "coxeter",
+    "geometric-representation",
+    "hecke-algebra"
+  ],
+  "text": "coxeter-geometric-representation-real-form.md",
+  "provenance": "authored"
+}

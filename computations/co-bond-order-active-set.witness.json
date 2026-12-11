@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-11T18:22:19.855728+00:00",
-  "commitSha": "8360c379184ef531de4fa898a7e5f62fbc1c3258",
+  "computedAt": "2026-12-11T18:43:17.776107+00:00",
+  "commitSha": "b1f2fea68d88f10d0fb5757deee33a255f58fe9d",
   "assertions": [
     {
       "name": "ab-initio covalent valence (cap=10-Z) -> active-set (O2,N2,CO) = (2,3,2)",
@@ -24,7 +24,7 @@
       "computed": true,
       "expected": true,
       "passed": true,
-      "source": "box LP in closed form, y_k = max(m_k,0) at optimum; KKT certificate verified"
+      "source": "closed-form box LP (exact_lp.box_lp_max) on mpmath marginals: primal/dual feasible, complementary slackness, gap <= LP_TOL"
     },
     {
       "name": "interleaved single-chain topology under-binds pi pairs (active-set < 3)",
@@ -35,11 +35,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 7,
   "computation": "co-bond-order-active-set",
   "scriptFile": "co_bond_order_active_set.py",
-  "scriptHash": "bf1d00485987",
-  "scriptCommitSha": "52a58f7edf43aeb684c995078fe1669bbbd57c44",
+  "scriptHash": "06b36a9295a8",
+  "scriptCommitSha": "b1f2fea68d88f10d0fb5757deee33a255f58fe9d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -48,12 +48,13 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4",
     "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
@@ -68,8 +69,8 @@
     "q": "1.10997858275138080759166909561076887987449912187357873607281",
     "TWO_Q": "2.01089686670712229975249197809186281588924074848413291676393",
     "E_MOL_eV": "6.72932460783094035823618319022307432400067206592415613813370",
-    "dress": 5,
-    "work_dps": 70
+    "work_dps": 70,
+    "dress": 5
   },
   "data": {
     "binding_per_k": [
@@ -93,11 +94,17 @@
     ],
     "sigma_channel_eV": "0.864534682436944199857818451789206168975612691643896587118450",
     "observed_D0_CO_eV": "11.0900000000000000000000000000000000000000000000000000000000",
-    "y_star": [
+    "x_star": [
       "0.128472726881221027440259032414277025366134261747068524526449",
       "0.0",
       "0.0",
       "0.0"
+    ],
+    "y_star": [
+      "1.00000000000000000000000000000000000000000000000000000000000",
+      "2.00000000000000000000000000000000000000000000000000000000000",
+      "3.00000000000000000000000000000000000000000000000000000000000",
+      "4.00000000000000000000000000000000000000000000000000000000000"
     ],
     "y0_star": "0",
     "active_set": [
@@ -106,40 +113,15 @@
     "primal_obj": "0.128472726881221027440259032414277025366134261747068524526449",
     "dual_obj": "0.128472726881221027440259032414277025366134261747068524526449",
     "duality_gap": "0.0",
-    "lp_exact": {
-      "lp": "max sum_k k*y_k s.t. 0 <= y_k <= max(m_k, 0), closed form at the working precision",
-      "upper_bounds": [
-        "0.128472726881221027440259032414277025366134261747068524526449",
-        "0.0",
-        "0.0",
-        "0.0"
-      ],
-      "y_star": [
-        "0.128472726881221027440259032414277025366134261747068524526449",
-        "0.0",
-        "0.0",
-        "0.0"
-      ],
-      "upper_bound_prices": [
-        "1.00000000000000000000000000000000000000000000000000000000000",
-        "2.00000000000000000000000000000000000000000000000000000000000",
-        "3.00000000000000000000000000000000000000000000000000000000000",
-        "4.00000000000000000000000000000000000000000000000000000000000"
-      ],
-      "primal_obj": "0.128472726881221027440259032414277025366134261747068524526449",
-      "dual_obj": "0.128472726881221027440259032414277025366134261747068524526449",
-      "duality_gap": "0.0",
-      "certificate": {
-        "arithmetic": "mpmath at 70 dps, tolerance 4.0e-65",
-        "checks": {
-          "primal_feasible": true,
-          "dual_feasible": true,
-          "complementary_slackness": true,
-          "strong_duality": true
-        },
-        "verified": true
-      }
+    "lp_tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-60",
+    "lp_certificate": {
+      "primal_feasible": true,
+      "dual_feasible": true,
+      "complementary_slackness": true,
+      "zero_duality_gap": true
     },
+    "lp_backend": "closed-form-mpmath",
+    "lp_method": "closed form: y_k = ub_k iff c_k > 0; dual z_k = max(c_k, 0); marginals in mpmath at 70 dps",
     "single_chain_active_set": 1,
     "observed_bond_order": 3,
     "orthogonal_channel_model": {
@@ -159,29 +141,6 @@
           "covalent_valence_pairs": 2,
           "cap": 2,
           "active_set_size": 2,
-          "lp_exact": {
-            "x_star": [
-              "1",
-              "1",
-              "0",
-              "0"
-            ],
-            "active_set": [
-              0,
-              1
-            ],
-            "y0_star": "499999/500000",
-            "y_star": [
-              "1/500000",
-              "1/1000000",
-              "0",
-              "0"
-            ],
-            "primal_obj": "1999999/1000000",
-            "dual_obj": "1999999/1000000",
-            "duality_gap": "0",
-            "certificate_verified": true
-          },
           "observed_bond_order": 2,
           "covalent_matches_obs": true
         },
@@ -197,30 +156,6 @@
           "covalent_valence_pairs": 3,
           "cap": 3,
           "active_set_size": 3,
-          "lp_exact": {
-            "x_star": [
-              "1",
-              "1",
-              "1",
-              "0"
-            ],
-            "active_set": [
-              0,
-              1,
-              2
-            ],
-            "y0_star": "999997/1000000",
-            "y_star": [
-              "3/1000000",
-              "1/500000",
-              "1/1000000",
-              "0"
-            ],
-            "primal_obj": "2999997/1000000",
-            "dual_obj": "2999997/1000000",
-            "duality_gap": "0",
-            "certificate_verified": true
-          },
           "observed_bond_order": 3,
           "covalent_matches_obs": true
         },
@@ -236,34 +171,104 @@
           "covalent_valence_pairs": 2,
           "cap": 2,
           "active_set_size": 2,
-          "lp_exact": {
-            "x_star": [
-              "1",
-              "1",
-              "0",
-              "0"
-            ],
-            "active_set": [
-              0,
-              1
-            ],
-            "y0_star": "499999/500000",
-            "y_star": [
-              "1/500000",
-              "1/1000000",
-              "0",
-              "0"
-            ],
-            "primal_obj": "1999999/1000000",
-            "dual_obj": "1999999/1000000",
-            "duality_gap": "0",
-            "certificate_verified": true
-          },
           "observed_bond_order": 3,
           "covalent_matches_obs": false
         }
       },
       "co_active_set": 2,
+      "orthogonal_channel_lps": [
+        {
+          "cap": 2,
+          "x_star": [
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          "y0_star": "499999/500000",
+          "y_star": [
+            "1/500000",
+            "1/1000000",
+            "0",
+            "0"
+          ],
+          "active_set": [
+            0,
+            1
+          ],
+          "primal_obj": "1999999/1000000",
+          "dual_obj": "1999999/1000000",
+          "duality_gap": "0",
+          "certificate": {
+            "primal_feasible": true,
+            "dual_feasible": true,
+            "complementary_slackness": true,
+            "zero_duality_gap": true
+          },
+          "backend": "exact-rational"
+        },
+        {
+          "cap": 3,
+          "x_star": [
+            "1",
+            "1",
+            "1",
+            "0"
+          ],
+          "y0_star": "999997/1000000",
+          "y_star": [
+            "3/1000000",
+            "1/500000",
+            "1/1000000",
+            "0"
+          ],
+          "active_set": [
+            0,
+            1,
+            2
+          ],
+          "primal_obj": "2999997/1000000",
+          "dual_obj": "2999997/1000000",
+          "duality_gap": "0",
+          "certificate": {
+            "primal_feasible": true,
+            "dual_feasible": true,
+            "complementary_slackness": true,
+            "zero_duality_gap": true
+          },
+          "backend": "exact-rational"
+        },
+        {
+          "cap": 2,
+          "x_star": [
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          "y0_star": "499999/500000",
+          "y_star": [
+            "1/500000",
+            "1/1000000",
+            "0",
+            "0"
+          ],
+          "active_set": [
+            0,
+            1
+          ],
+          "primal_obj": "1999999/1000000",
+          "dual_obj": "1999999/1000000",
+          "duality_gap": "0",
+          "certificate": {
+            "primal_feasible": true,
+            "dual_feasible": true,
+            "complementary_slackness": true,
+            "zero_duality_gap": true
+          },
+          "backend": "exact-rational"
+        }
+      ],
       "caveat": "ab-initio octet valence: O2/N2 active-set = observed (2/3); CO covalent = 2, observed 3 includes 1 DATIVE bond (O->C, isoelectronic with N2) not yet derived. cap=3=dim(R^3) [non-circular]. Equal-channel energy UNDERbinds (3*b_sigma < D_0); a lateral-pi reduction only lowers it, so the energy is open."
     },
     "finding": "Interleaved (2k+2)-chain gives active_set=1: only sigma binds; the pi pairs anti-bind (ee-repulsion accumulates in one chain). 'Bond order = active-set cardinality' holds for ORTHOGONAL orbital channels (sigma _|_ pi_x _|_ pi_y), each an independent ~H2-like channel — NOT a single growing chain. co-lp-dual-binding.md's one-chain decreasing-marginal mechanism needs correction (WS-F/WS-B follow-up)."

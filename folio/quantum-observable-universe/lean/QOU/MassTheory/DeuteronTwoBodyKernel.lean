@@ -111,19 +111,27 @@ def E0 (me q : K) : K := me / (q * (q - 1))
 
 end RationalKernel
 
-section OrderedFieldKernel
+section RingKernel
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K]
 
-/-- **The bar-symmetric p–n interface factor has a closed rational form.**
-`f = z_D(q) − h(q)/2 = (q⁴+1) / (2q(q²+1))` over every ordered field `K`. -/
-theorem interfaceFactor_half {q : K} (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    interfaceFactor q (1 / 2) = (q ^ 4 + 1) / (2 * q * (q ^ 2 + 1)) := by
-  unfold interfaceFactor zD hq QStep.stepTwo
-  field_simp
-  ring
+/-- Convention-D Markov parameter over a commutative ring: `z_D(q) = q³ · (q² + 1)⁻¹`, the
+inverse taken as `Ring.inverse`.  Over a field it is `zD` (`zDR_eq_zD`). -/
+noncomputable def zDR (q : K) : K := q ^ 3 * Ring.inverse (q ^ 2 + 1)
 
-/-- Algebraic logarithm-cut specification on the positive cone of an ordered field `K`
+/-- Hecke skein parameter `h(q) = q − q⁻¹` over a commutative ring (`Ring.inverse q`). -/
+noncomputable def hqR (q : K) : K := QStep.stepTwo q (Ring.inverse q)
+
+/-- Interface factor `f(q,t) = z_D(q) − h(q)·t` over a commutative ring. -/
+noncomputable def interfaceFactorR (q t : K) : K := zDR q - hqR q * t
+
+end RingKernel
+
+section OrderedRingKernel
+
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- Algebraic logarithm-cut specification on the positive cone of an ordered commutative ring `K`
 (`qou-dk7p`: multiplicative on `(0, ∞)`, strictly increasing on `(0, ∞)`, and bounded above by
 its tangent line `L x ≤ x - 1`). -/
 structure IsLogCut (L : K → K) : Prop where
@@ -136,12 +144,6 @@ theorem IsLogCut.map_one {L : K → K} (hL : IsLogCut L) : L 1 = 0 := by
   rw [mul_one] at h
   linarith
 
-theorem IsLogCut.map_inv {L : K → K} (hL : IsLogCut L) {x : K} (hx : 0 < x) :
-    L x⁻¹ = -L x := by
-  have h := hL.map_mul_pos hx (inv_pos.mpr hx)
-  rw [mul_inv_cancel₀ hx.ne', hL.map_one] at h
-  linarith
-
 theorem IsLogCut.neg_of_lt_one {L : K → K} (hL : IsLogCut L) {x : K}
     (hx0 : 0 < x) (hx1 : x < 1) : L x < 0 := by
   calc L x < L 1 := hL.strictMono_pos hx0 hx1
@@ -151,6 +153,59 @@ theorem IsLogCut.nonpos_of_le_one {L : K → K} (hL : IsLogCut L) {x : K}
     (hx0 : 0 < x) (hx1 : x ≤ 1) : L x ≤ 0 :=
   (hL.le_sub_one hx0).trans (by linarith)
 
+/-- Writhe-normalised per-bond log-suppression over an ordered commutative ring,
+`L_bond(q,t) = −L(f(q,t)) − (t − ½)·L(1 − h(q))` with `½ = Ring.inverse 2`.  Over an ordered
+field it is `bondL` (`bondLR_eq_bondL`). -/
+noncomputable def bondLR (L : K → K) (q t : K) : K :=
+  -L (interfaceFactorR q t) - (t - Ring.inverse 2) * L (1 - hqR q)
+
+/-- **The bond energy is strictly increasing in the colour weight `t`**, over any ordered
+commutative ring.  No unit hypothesis: the weight enters linearly. -/
+theorem bondLR_strictMono {L : K → K} (hL : IsLogCut L) {q : K}
+    (hh0 : 0 < hqR q) (hh1 : hqR q < 1)
+    {t₁ t₂ : K} (hlt : t₁ < t₂) (hpos : 0 < interfaceFactorR q t₂) :
+    bondLR L q t₁ < bondLR L q t₂ := by
+  have hlt' : interfaceFactorR q t₂ < interfaceFactorR q t₁ := by
+    unfold interfaceFactorR
+    nlinarith [mul_lt_mul_of_pos_left hlt hh0]
+  have hlog : L (interfaceFactorR q t₂) < L (interfaceFactorR q t₁) :=
+    hL.strictMono_pos hpos hlt'
+  have hlw : L (1 - hqR q) < 0 := hL.neg_of_lt_one (by linarith) (by linarith)
+  have hw : (t₂ - Ring.inverse 2) * L (1 - hqR q) < (t₁ - Ring.inverse 2) * L (1 - hqR q) :=
+    mul_lt_mul_of_neg_right (by linarith) hlw
+  unfold bondLR
+  linarith
+
+end OrderedRingKernel
+
+section OrderedFieldKernel
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- Over a field the ring Markov parameter is `zD`. -/
+theorem zDR_eq_zD (q : K) : zDR q = zD q := by
+  rw [zDR, zD, Ring.inverse_eq_inv', div_eq_mul_inv]
+
+theorem hqR_eq_hq (q : K) : hqR q = hq q := by
+  rw [hqR, hq, Ring.inverse_eq_inv']
+
+theorem interfaceFactorR_eq (q t : K) : interfaceFactorR q t = interfaceFactor q t := by
+  rw [interfaceFactorR, interfaceFactor, zDR_eq_zD, hqR_eq_hq]
+
+/-- **The bar-symmetric p–n interface factor has a closed rational form.**
+`f = z_D(q) − h(q)/2 = (q⁴+1) / (2q(q²+1))` over every ordered field `K`. -/
+theorem interfaceFactor_half {q : K} (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
+    interfaceFactor q (1 / 2) = (q ^ 4 + 1) / (2 * q * (q ^ 2 + 1)) := by
+  unfold interfaceFactor zD hq QStep.stepTwo
+  field_simp
+  ring
+
+theorem IsLogCut.map_inv {L : K → K} (hL : IsLogCut L) {x : K} (hx : 0 < x) :
+    L x⁻¹ = -L x := by
+  have h := hL.map_mul_pos hx (inv_pos.mpr hx)
+  rw [mul_inv_cancel₀ hx.ne', hL.map_one] at h
+  linarith
+
 /-- Writhe-normalised per-bond log-suppression
 `L_bond(q,t) = −L(f(q,t)) − (t − ½)·L(1 − h(q))`. -/
 def bondL (L : K → K) (q t : K) : K :=
@@ -158,6 +213,10 @@ def bondL (L : K → K) (q t : K) : K :=
 
 /-- The two-body deuteron binding `B_sym(²H) = E₀ · bondL L q t`. -/
 def BSymDeuteron (L : K → K) (me q t : K) : K := E0 me q * bondL L q t
+
+/-- **Over an ordered field the ring bond energy is `bondL`.** -/
+theorem bondLR_eq_bondL (L : K → K) (q t : K) : bondLR L q t = bondL L q t := by
+  rw [bondLR, bondL, interfaceFactorR_eq, hqR_eq_hq, Ring.inverse_eq_inv', one_div]
 
 /-! ## §2. Two elementary logarithm-cut bounds -/
 

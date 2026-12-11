@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-11T16:48:23.947874+00:00",
-  "commitSha": "6ef01d1bb43df7fc636c4ef4035fe916f00f77d4",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-11T15:57:21.659378+00:00",
+  "commitSha": "1873bec641ad9820f5b97777427068b92c88db67",
   "assertions": [
     {
       "name": "proton_pin_roundtrip_80dps",
@@ -12,11 +12,18 @@
       "source": "m_e * Phi_p(q_0^(p)) reproduces m_e * (m_p/m_e)_CODATA2022 to >75 digits"
     },
     {
-      "name": "frechet_jacobian_verified_beyond_serialized_width",
+      "name": "frechet_derivative_stability_55dps",
       "computed": true,
       "expected": true,
       "passed": true,
-      "source": "every Jacobian entry and Phi_p'(q_0^(p)): central differences at (dps, step) = [(195, '1e-60'), (225, '1e-70')] agree to >85 digits (> 80 serialized; qou-zl0p)"
+      "source": "Phi_p'(q_0^(p)): two elevated-precision 4th-order stencils agree to < 1e-90 relative"
+    },
+    {
+      "name": "every_jacobian_entry_certified_to_serialized_width",
+      "computed": true,
+      "expected": true,
+      "passed": true,
+      "source": "two elevated-precision 4th-order stencils agree to < 1e-90 relative for every observable (worst: m_n_MeV, 1.29e-155)"
     },
     {
       "name": "vsepr_80dps_matches_legacy_within_nelder_mead_tol",
@@ -34,11 +41,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 7,
   "computation": "master-atlas-80dps",
   "scriptFile": "master_atlas_jacobian_80dps.py",
-  "scriptHash": "59cb6d2ca5c9",
-  "scriptCommitSha": "25e81fed490180c29597ff108eecea560409b24e",
+  "scriptHash": "ff4d3b92032d",
+  "scriptCommitSha": "1873bec641ad9820f5b97777427068b92c88db67",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 80,
@@ -47,7 +54,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
@@ -91,19 +98,9 @@
       "mass_ratio_mu_e_sigma": "0.0000046000000000000000000000000000000000000000000000000000000000000000000000000000000",
       "m_pi_pm_MeV": "139.57039000000000000000000000000000000000000000000000000000000000000000000000000",
       "m_pi_pm_sigma_MeV": "0.00018000000000000000000000000000000000000000000000000000000000000000000000000000000",
-      "deriv_step_rel_agreement": "2.0889822707217677212831635347735867208956351225464863541834793076079803667144168e-118",
-      "deriv_arms_dps_step_exp": [
-        [
-          195,
-          60
-        ],
-        [
-          225,
-          70
-        ]
-      ],
-      "deriv_required_agreement_digits": 85,
-      "deriv_max_arm_disagreement": "2.0892863701162087588436880194286642834709893288497192263834086623483262120733977e-118"
+      "deriv_step_rel_agreement": "1.2887797692291078288345303992106902567930111691337720188791385081575591227851321e-155",
+      "jacobian_method": "4th-order central stencil at elevated precision, two passes (dps 200, h = |x| 1e-40), (dps 260, h = |x| 1e-52); every entry's passes agree to < 1e-90 relative, so all serialized digits are certified (bean qou-zl0p)",
+      "jacobian_max_rel_disagreement": "1.2889642850837803326244710809864642337594878816722608260919928909020499790111787e-155"
     },
     "observables": {
       "m_e_MeV": {

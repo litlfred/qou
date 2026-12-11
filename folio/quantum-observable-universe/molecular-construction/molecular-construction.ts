@@ -172,6 +172,8 @@ export default chapter({
         "symmetric-block-domain-weight",
         "symmetric-block-domain-weight-proof",
         "domain-weight-vsepr-angles",
+        "weighted-repulsion-global-minimum",
+        "weighted-repulsion-global-minimum-proof",
         "h2s-angle-s3-braid-holonomy",
         "kutzelnigg-hybridization-and-zero-fit-lvap",
         "kutzelnigg-hybridization-and-zero-fit-lvap-proof",

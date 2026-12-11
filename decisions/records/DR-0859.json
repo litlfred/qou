@@ -1,0 +1,112 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0859",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The clause \"Sc_q = 0 on the Bring background\" is removed from the categorical Lichnerowicz statement and conjecture blocks too, applying the #12793 ruling there; the identity…",
+  "decides": "The clause \"Sc_q = 0 on the Bring background\" is removed from the categorical Lichnerowicz statement and conjecture blocks too, applying the #12793 ruling there; the identity…",
+  "statement": "The clause \"Sc_q = 0 on the Bring background\" is removed from the categorical Lichnerowicz statement and conjecture blocks too, applying the #12793 ruling there; the identity simplifies to Δ = 𝔇² only where Sc_q = 0.",
+  "topics": [
+    "merge",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L922",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L922",
+      "quote": "Yes please fix"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12793",
+      "url": "https://github.com/litlfred/qou/pull/12793"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12788",
+      "url": "https://github.com/litlfred/qou/pull/12788"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Refresh the stale Standard Model rows\"; issue #12793"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 922"
+    }
+  ],
+  "summary": "The clause \"Sc_q = 0 on the Bring background\" is removed from the categorical Lichnerowicz statement and conjecture blocks too, applying the #12793 ruling there; the identity…",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L922",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12793",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "12788",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

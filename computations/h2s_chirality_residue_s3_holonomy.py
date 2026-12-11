@@ -46,6 +46,11 @@ for _p in (str(_HERE),
 import _path_bridge  # noqa: F401
 from witness_base import WitnessBuilder
 from q_parameter import Q as q0, HA as h
+import os as _os_h3a  # noqa: E402
+# Cited producer: build the H_3A seminormal blocks at full mpf precision,
+# not from the float64 npz cache (bean qou-ugh9; coordinator pick 2026-12-11).
+# Must be set before mass_at_3A_proper is imported (it reads the flag once).
+_os_h3a.environ.setdefault("QOU_H3A_MPF", "1")
 from mass_at_3A_proper import _cached_seminormal, Q0_PROTON
 
 
@@ -55,6 +60,13 @@ def signed_content(lam):
 
 def q_int(c, q):
     return (q ** c - q ** (-c)) / (q - 1.0 / q) if c != 0 else 0.0
+
+
+def _nstr4(x):
+    """Display only: 4 decimals with sign, for mpf or float traces."""
+    import mpmath as _mpm
+    v = _mpm.mpf(x.real) if hasattr(x, "real") else _mpm.mpf(x)
+    return ("+" if v >= 0 else "") + _mpm.nstr(v, 4, min_fixed=-1, max_fixed=1)
 
 
 def main() -> None:
@@ -84,8 +96,8 @@ def main() -> None:
     s0, s1 = sig[0], sig[1]
     p_lone = s0 @ s0 @ s1            # chiral 3p_z word σ₀σ₀σ₁ (defect 2)
     s_lone = s0 @ s1 @ s0            # self-dual 3s² word (palindrome, defect 0)
-    print(f"\n  on the (2,1) chiral block: χ(p-lone σ₀σ₀σ₁)={np.trace(p_lone).real:+.4f}, "
-          f"χ(s-lone σ₀σ₁σ₀)={np.trace(s_lone).real:+.4f}")
+    print(f"\n  on the (2,1) chiral block: χ(p-lone σ₀σ₀σ₁)={_nstr4(np.trace(p_lone))}, "
+          f"χ(s-lone σ₀σ₁σ₀)={_nstr4(np.trace(s_lone))}")
     print("  residue = holonomy ρ(β) of the braid loop around the singular "
           "fibre ζ_ℓ")
     print("  (q-deformed Chern–Simons / Wilson loop in S³). The +2.1° is its "

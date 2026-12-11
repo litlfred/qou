@@ -28,7 +28,7 @@ namespace QOU.HeckeTemperleyLieb.TLZigzag
 
 open QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov QOU.HeckeTemperleyLieb.TLCupCap
 
-variable {K : Type*} [Field K] {δ : K}
+variable {K : Type*} [CommRing K] {δ : K}
 
 variable (δ) in
 /-- The generator `e_i` indexed by a natural number (zero out of range). -/
@@ -156,9 +156,9 @@ theorem commute_zag_of {n p : ℕ} {Y : TLFin K δ n} :
 /-- **Sliding a cup across `m` strands.** If `Y` is an idempotent commuting with the generators
 `e_p, …, e_{p+m}`, the cup at `p` and the cup at `p + m` give isomorphic corners of `Y`, with the
 explicit partial isometries `Y · zig p (m+1)` and `δ⁻² Y · zag p (m+1)`. -/
-theorem mvn_slide (hδ : δ ≠ 0) {n p m : ℕ} (h : p + m < n) {Y : TLFin K δ n} (hY : Y * Y = Y)
+theorem mvn_slide (hδ : IsUnit δ) {n p m : ℕ} (h : p + m < n) {Y : TLFin K δ n} (hY : Y * Y = Y)
     (hc : ∀ i, p ≤ i → i ≤ p + m → Commute Y (gen δ n i)) :
-    MvN (δ⁻¹ • (Y * gen δ n p)) (δ⁻¹ • (Y * gen δ n (p + m))) := by
+    MvN (Ring.inverse δ • (Y * gen δ n p)) (Ring.inverse δ • (Y * gen δ n (p + m))) := by
   have cp : Commute Y (gen δ n p) := hc p le_rfl (by omega)
   have cq : Commute Y (gen δ n (p + m)) := hc _ (by omega) le_rfl
   have cz : Commute Y (zig δ n p (m + 1)) := commute_zig_of _ (fun i h1 h2 => hc i h1 (by omega))
@@ -167,28 +167,29 @@ theorem mvn_slide (hδ : δ ≠ 0) {n p m : ℕ} (h : p + m < n) {Y : TLFin K δ
     intro u v hu
     rw [mul_assoc, ← mul_assoc u, ← hu.eq, mul_assoc, ← mul_assoc Y, hY]
   have hp : p < n := by omega
+  have hdδ : Ring.inverse δ * δ = 1 := Ring.inverse_mul_cancel δ hδ
   have one : ∀ (c : K) (x : TLFin K δ n), c = 1 → c • x = x := by rintro c x rfl; exact one_smul _ _
-  refine ⟨?_, ?_, Y * zig δ n p (m + 1), δ⁻¹ ^ 2 • (Y * zag δ n p (m + 1)), ?_, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, Y * zig δ n p (m + 1), Ring.inverse δ ^ 2 • (Y * zag δ n p (m + 1)), ?_, ?_, ?_, ?_⟩
   · simp only [smul_mul_assoc, mul_smul_comm, smul_smul]
     rw [hm _ _ cp, gen_sq hp, mul_smul_comm, smul_smul]
-    congr 1; field_simp
+    congr 1; linear_combination Ring.inverse δ * hdδ
   · simp only [smul_mul_assoc, mul_smul_comm, smul_smul]
     rw [hm _ _ cq, gen_sq h, mul_smul_comm, smul_smul]
-    congr 1; field_simp
+    congr 1; linear_combination Ring.inverse δ * hdδ
   · simp only [smul_mul_assoc, mul_smul_comm, smul_smul]
     rw [hm _ _ cp, hm _ _ (cp.mul_right cz), gen_mul_zig hp, smul_mul_assoc, zig_mul_gen h,
       mul_smul_comm, mul_smul_comm, smul_smul, smul_smul]
-    exact one _ _ (by field_simp)
+    exact one _ _ (by linear_combination (Ring.inverse δ * δ + 1) * hdδ)
   · simp only [smul_mul_assoc, mul_smul_comm, smul_smul]
     rw [hm _ _ cq, hm _ _ (cq.mul_right cw), gen_mul_zag h, smul_mul_assoc, zag_mul_gen hp,
       mul_smul_comm, mul_smul_comm, smul_smul, smul_smul]
-    congr 1; field_simp
+    congr 1; linear_combination (Ring.inverse δ ^ 2 * (Ring.inverse δ * δ + 1)) * hdδ
   · simp only [mul_smul_comm]
     rw [hm _ _ cz, zig_mul_zag_succ h, mul_smul_comm, smul_smul]
-    congr 1; field_simp
+    congr 1; linear_combination Ring.inverse δ * hdδ
   · simp only [smul_mul_assoc]
     rw [hm _ _ cw, zag_mul_zig _ h, mul_smul_comm, smul_smul]
-    congr 1; field_simp
+    congr 1; linear_combination Ring.inverse δ * hdδ
 
 /-! ## Splitting and the shift-by-two intertwining -/
 
@@ -317,7 +318,7 @@ theorem pl_incl {N t M : ℕ} (h : t + (M + 1) ≤ N) (x : TLFin K δ M) :
 /-- **A cup slides through a placed block.** In `TL_N` with `N = n + m + 3`: the cup that
 `capEmb` puts after `x`, followed by the block `y`, pushed through `zig (n+1) (m+2)`, comes out as
 the block `y` moved two strands left, with no cup between `x` and `y`. -/
-theorem cup_slide_block (hδ : δ ≠ 0) {N n m : ℕ} (hN : n + m + 3 = N) (x : TLFin K δ n) (y : TLFin K δ m) :
+theorem cup_slide_block (hδ : IsUnit δ) {N n m : ℕ} (hN : n + m + 3 = N) (x : TLFin K δ n) (y : TLFin K δ m) :
     pl δ 0 (n + 1 + 1) (by omega) (capEmb δ n x) * pl δ (n + 3) m (by omega) y *
         zig δ N (n + 1) (m + 2) =
       zig δ N (n + 1) (m + 2) * (pl δ 0 n (by omega) x * pl δ (n + 1) m (by omega) y) := by
@@ -331,11 +332,11 @@ theorem cup_slide_block (hδ : δ ≠ 0) {N n m : ℕ} (hN : n + m + 3 = N) (x :
     (by omega) (Or.inl (by omega)) x
   rw [capEmb, map_smul, map_mul, hx, hE, smul_mul_assoc, smul_mul_assoc, mul_assoc, mul_assoc,
     hs, ← mul_assoc (gen δ N (n + 1)), gen_mul_zig (by omega), smul_mul_assoc, mul_smul_comm,
-    smul_smul, inv_mul_cancel₀ hδ, one_smul, ← mul_assoc, hc.eq, mul_assoc]
+    smul_smul, Ring.inverse_mul_cancel δ hδ, one_smul, ← mul_assoc, hc.eq, mul_assoc]
 
 /-- The same slide from the other side: `zag` takes the cup-then-block word to the block
 moved two strands left. -/
-theorem zag_cup_slide_block (hδ : δ ≠ 0) {N n m : ℕ} (hN : n + m + 3 = N) (x : TLFin K δ n)
+theorem zag_cup_slide_block (hδ : IsUnit δ) {N n m : ℕ} (hN : n + m + 3 = N) (x : TLFin K δ n)
     (y : TLFin K δ m) :
     zag δ N (n + 1) (m + 2) *
         (pl δ 0 (n + 1 + 1) (by omega) (capEmb δ n x) * pl δ (n + 3) m (by omega) y) =
@@ -352,7 +353,7 @@ theorem zag_cup_slide_block (hδ : δ ≠ 0) {N n m : ℕ} (hN : n + m + 3 = N) 
     (by omega) (Or.inl (by omega)) x
   rw [capEmb, map_smul, map_mul, hx, hE, smul_mul_assoc, mul_smul_comm, ← mul_assoc,
     ← mul_assoc, ← hc.eq, mul_assoc _ _ (gen δ N (n + 1)), zag_mul_gen (by omega),
-    mul_smul_comm, smul_mul_assoc, smul_smul, inv_mul_cancel₀ hδ, one_smul, mul_assoc]
+    mul_smul_comm, smul_mul_assoc, smul_smul, Ring.inverse_mul_cancel δ hδ, one_smul, mul_assoc]
   rw [mul_assoc]
   exact congrArg _ hs
 
@@ -364,7 +365,7 @@ theorem pl_pl {N t M s L : ℕ} (h : t + M ≤ N) (h' : s + L ≤ M) (z : TLFin 
 /-- **Conjugating the cup-then-block word by the full slide.** `zag · (cup x ⊗ y) · zig` is
 `δ²` times the cup placed after `x ⊗ y`: adding two strands to the first factor and then
 sliding the new cup to the end is adding two strands to the tensor product. -/
-theorem slide_conj_capEmb (hδ : δ ≠ 0) {N n m : ℕ} (hN : n + m + 3 = N) (x : TLFin K δ n)
+theorem slide_conj_capEmb (hδ : IsUnit δ) {N n m : ℕ} (hN : n + m + 3 = N) (x : TLFin K δ n)
     (y : TLFin K δ m) :
     zag δ N (n + 1) (m + 2) *
         (pl δ 0 (n + 1 + 1) (by omega) (capEmb δ n x) * pl δ (n + 3) m (by omega) y) *
@@ -374,7 +375,8 @@ theorem slide_conj_capEmb (hδ : δ ≠ 0) {N n m : ℕ} (hN : n + m + 3 = N) (x
   rw [zag_cup_slide_block hδ hN, mul_assoc, show m + 2 = (m + 1) + 1 from rfl,
     zag_mul_zig (m + 1) (by omega), capEmb, map_smul, map_mul, pl_incl, pl_incl,
     TLQuotientBraiding.tens_eq_pl, map_mul, pl_pl, pl_pl, pl_e, mul_smul_comm, smul_smul]
-  have h2 : δ ^ 2 * δ⁻¹ = δ := by field_simp
+  have h2 : δ ^ 2 * Ring.inverse δ = δ := by
+    linear_combination δ * Ring.inverse_mul_cancel δ hδ
   rw [h2, show n + 1 + (m + 1) = n + m + 1 + 1 by omega]
   congr 2 <;> simp [gen_eq_E]
 end Place

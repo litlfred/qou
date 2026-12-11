@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-11T18:22:22.903351+00:00",
-  "commitSha": "8360c379184ef531de4fa898a7e5f62fbc1c3258",
+  "computedAt": "2026-12-11T18:44:17.712925+00:00",
+  "commitSha": "b1f2fea68d88f10d0fb5757deee33a255f58fe9d",
   "assertions": [
     {
       "name": "lateral weighting (w_perp<1) lowers the equal-channel energy",
@@ -24,7 +24,7 @@
   "computation": "embeddable-knot-operator",
   "scriptFile": "embeddable_knot_operator.py",
   "scriptHash": "36c71ac864a0",
-  "scriptCommitSha": "ff2c975361ac95f46d6a59daf8ad7295b21ace4b",
+  "scriptCommitSha": "b1f2fea68d88f10d0fb5757deee33a255f58fe9d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -66,11 +66,11 @@
     "upstream_witness_hashes": [
       {
         "path": "co-bond-order-active-set.witness.json",
-        "sha256": "b509646f4e306e7df2ecfa89e1f863ce5e3e2ba43537681b4d78b70deefa3bbd",
-        "size_bytes": 9108,
-        "commitSha": "8360c379184ef531de4fa898a7e5f62fbc1c3258",
-        "scriptCommitSha": "52a58f7edf43aeb684c995078fe1669bbbd57c44",
-        "computedAt": "2026-12-11T18:22:19.855728+00:00"
+        "sha256": "4a29f0da3dc76b01172babf5961f52a4b7cdaaa5a2ce2097fd5fb673ec4cd355",
+        "size_bytes": 9152,
+        "commitSha": "b1f2fea68d88f10d0fb5757deee33a255f58fe9d",
+        "scriptCommitSha": "b1f2fea68d88f10d0fb5757deee33a255f58fe9d",
+        "computedAt": "2026-12-11T18:43:17.776107+00:00"
       }
     ]
   }
