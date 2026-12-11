@@ -5,7 +5,7 @@ title: 'nu_q opt A: Jackson q-difference modified-equation (numerical viscosity 
 status: completed
 type: task
 created_at: 2026-11-30T12:16:35Z
-updated_at: 2026-11-30T17:40:00Z
+updated_at: 2026-12-11T18:50:00Z
 parent: qou-qrrb
 ---
 
@@ -18,3 +18,4 @@ Sibling of qou-0nqs (nu_q). Audit §3 A, probe C4. One probe; record the chart i
 - Awaiting parent/owner review; not completed until the PR is reviewed.
 
 2026-11-30T17:40Z: route A done (PR #10497, JacksonTruncation.lean). nu_A = 1/2 hbar_q w(1-C), state-dependent; corpus forward Jackson anti-diffusive; connection gives 0.
+- 2026-12-11: PR #10497 merged by the owner (main 9be26db4ea). Closed by hand: close-merged-pr-beans.py needs gh GraphQL, which this sandbox refuses.
