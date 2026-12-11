@@ -899,7 +899,7 @@
    "reason": "Tarski sign certificates in the Bernstein basis over a strictly ordered field: the change of basis divides by binomial weights inside sign conditions. Ordered-field inequality: the statement divides by literals or by N inside an order relation over a strictly ordered field; a strictly ordered comm ring in which these are units is already a field (same grade as OqSU2BudgetSign)."
   },
   "QOU/Core/TarskiSignKashaevGen2.lean": {
-   "field-class": 1,
+   "field-class": 173,
    "pr": "#11549",
    "reason": "Generated Tarski sign certificates (computations/knots/tarski_sign_certificates.py): ordered-field inequalities on dyadic windows, proved with TarskiSign's Bernstein/Taylor lemmas, which are themselves over a strictly ordered field (baseline). Same grade as TarskiSignBernstein. A 2^k-scaled ring restatement is bean qou-tsd2."
   },
