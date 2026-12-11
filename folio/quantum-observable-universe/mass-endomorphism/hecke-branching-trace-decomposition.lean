@@ -206,6 +206,28 @@ theorem branch_trace_of_branching {ι : Type*} [Fintype ι] [DecidableEq ι]
     rw [← mul_kronecker_mul, one_mul, mul_one]
   rw [Matrix.trace_mul_cycle, hcomm, Matrix.trace_mul_comm, trace_mul_blockDiagonal']
 
+/-- **`prop:hecke-branching-trace-decomposition`, bundled.** Under the branching hypotheses
+`h₁`, `h₂` (in the branched basis `ρ_λ(β₁)` has blocks `ρ_μ(β₁) ⊗ 1` and `ρ_λ(β₂)` has blocks
+`1 ⊗ ρ_ν(β₂)`), for every interface operator `M_I = ρ_λ(I)`:
+
+1. `tr(M₁ M_I M₂) = Σ_p tr(A_p(I) · (ρ_μ(β₁) ⊗ ρ_ν(β₂)))`, with `A_p(I)` the diagonal block of
+   `M_I` at `p`;
+2. (the corollary, `β₁ = β₂ = 1`) `tr M_I = Σ_p tr A_p(I)`. -/
+theorem hecke_branching_trace_decomposition {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {Tμ Tν : ι → Type*} [∀ p, Fintype (Tμ p)] [∀ p, DecidableEq (Tμ p)]
+    [∀ p, Fintype (Tν p)] [∀ p, DecidableEq (Tν p)]
+    (ρμ : ∀ p, Matrix (Tμ p) (Tμ p) R) (ρν : ∀ p, Matrix (Tν p) (Tν p) R)
+    (M₁ M_I M₂ : Matrix (Σ p, Tμ p × Tν p) (Σ p, Tμ p × Tν p) R)
+    (h₁ : M₁ = blockDiagonal' fun p => ρμ p ⊗ₖ (1 : Matrix (Tν p) (Tν p) R))
+    (h₂ : M₂ = blockDiagonal' fun p => (1 : Matrix (Tμ p) (Tμ p) R) ⊗ₖ ρν p) :
+    (M₁ * M_I * M₂).trace = ∑ p, (blockDiag' M_I p * (ρμ p ⊗ₖ ρν p)).trace ∧
+      M_I.trace = ∑ p, (blockDiag' M_I p).trace := by
+  refine ⟨branch_trace_of_branching ρμ ρν M₁ M_I M₂ h₁ h₂, ?_⟩
+  have h := trace_mul_blockDiagonal' M_I (fun p => (1 : Matrix (Tμ p × Tν p) (Tμ p × Tν p) R))
+  have h1 : (blockDiagonal' fun p => (1 : Matrix (Tμ p × Tν p) (Tμ p × Tν p) R)) = 1 :=
+    blockDiagonal'_one
+  simpa only [h1, mul_one] using h
+
 end BranchingDerived
 
 end QOU.MassEndomorphism
