@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Ring.Defs
 import Mathlib.Algebra.Group.Units.Basic
+import Mathlib.RingTheory.Adjoin.Basic
 
 
 /-!
@@ -63,5 +64,57 @@ theorem AlgebraicMassFormula
     (h_phi1 : D.phi1 = D.mass_alg * D.hbar_sq) :
     D.mass_alg = D.phi1 * ↑u⁻¹ := by
   rw [h_phi1, ← hu, mul_assoc, u.mul_inv, mul_one]
+
+end QOU.Torsion
+
+/-! ## The pre-`τ` object lies in `ℤ[q^{±1}][(q²+1)^{-1}]`
+
+Over any commutative ring `R` in which `q` and `q² + 1` are units, write
+`L := ℤ[q, q⁻¹, (q²+1)⁻¹] ⊆ R` (the image of `ℤ[q^{±1}][(q²+1)^{-1}]`). The Markov
+parameter `z = q³ (q²+1)⁻¹` and the Hecke parameter `h = q − q⁻¹` lie in `L`, hence so
+does every polynomial in `z` with coefficients in `ℤ[h]` — in particular the Markov trace
+`tr_M(β)`, which the cleared mass trace (`prop:full-pole-structure-mass-trace`, item 1)
+writes in that form. -/
+
+namespace QOU.Torsion
+
+/-- `L = ℤ[q, q⁻¹, (q²+1)⁻¹]` inside `R`. -/
+def preTauRing {R : Type*} [CommRing R] (q u : Rˣ) : Subalgebra ℤ R :=
+  Algebra.adjoin ℤ {(q : R), (↑q⁻¹ : R), (↑u⁻¹ : R)}
+
+/-- **Pre-`τ` membership.** If `u = q² + 1`, then `z = q³ u⁻¹` and `h = q − q⁻¹` lie in
+`L`, and so does every element of `ℤ[z, h]`. -/
+theorem preTau_mem {R : Type*} [CommRing R] (q u : Rˣ) :
+    (q : R) ^ 3 * ↑u⁻¹ ∈ preTauRing q u ∧
+    (q : R) - ↑q⁻¹ ∈ preTauRing q u ∧
+    Algebra.adjoin ℤ {(q : R) ^ 3 * ↑u⁻¹, (q : R) - ↑q⁻¹} ≤ preTauRing q u := by
+  have hq : (q : R) ∈ preTauRing q u := Algebra.subset_adjoin (by simp)
+  have hqi : (↑q⁻¹ : R) ∈ preTauRing q u := Algebra.subset_adjoin (by simp)
+  have hui : (↑u⁻¹ : R) ∈ preTauRing q u := Algebra.subset_adjoin (by simp)
+  have hz : (q : R) ^ 3 * ↑u⁻¹ ∈ preTauRing q u :=
+    Subalgebra.mul_mem _ (Subalgebra.pow_mem _ hq 3) hui
+  have hh : (q : R) - ↑q⁻¹ ∈ preTauRing q u := Subalgebra.sub_mem _ hq hqi
+  refine ⟨hz, hh, ?_⟩
+  rw [Algebra.adjoin_le_iff]
+  intro x hx
+  rcases hx with rfl | rfl
+  · exact hz
+  · exact hh
+
+/-- The algebraic mass is well defined: when `ℏ_q²` is a unit `w`, the element
+`𝔪 = Φ₁ w⁻¹` is the unique `m` with `m · ℏ_q² = Φ₁`. -/
+theorem algebraicMass_unique {R : Type*} [CommRing R] (w : Rˣ) (Φ₁ m : R) :
+    m * (w : R) = Φ₁ ↔ m = Φ₁ * ↑w⁻¹ := by
+  constructor
+  · rintro rfl; rw [mul_assoc, w.mul_inv, mul_one]
+  · rintro rfl; rw [mul_assoc, w.inv_mul, mul_one]
+
+/-- **prop:topological-mass-formula-algebraic**, bundled: the pre-`τ` membership of
+`ℤ[z, h]` in `ℤ[q^{±1}][(q²+1)^{-1}]`, and the well-definedness of
+`𝔪_alg = Φ₁ / ℏ_q²` as the unique solution of `𝔪 · ℏ_q² = Φ₁`. -/
+theorem topological_mass_formula_algebraic {R : Type*} [CommRing R] (q u w : Rˣ) (Φ₁ : R) :
+    Algebra.adjoin ℤ {(q : R) ^ 3 * ↑u⁻¹, (q : R) - ↑q⁻¹} ≤ preTauRing q u ∧
+    ∀ m : R, m * (w : R) = Φ₁ ↔ m = Φ₁ * ↑w⁻¹ :=
+  ⟨(preTau_mem q u).2.2, fun m => algebraicMass_unique w Φ₁ m⟩
 
 end QOU.Torsion

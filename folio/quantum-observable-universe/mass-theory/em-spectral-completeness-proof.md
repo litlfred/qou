@@ -1,37 +1,52 @@
 *Proof.*
-The braiding eigenvalue extraction
-([eigenvalue extraction](#prop:braiding-eigenvalue-extraction))
-shows that $c_{A,A}$ satisfies the Hecke minimal polynomial
+Write $\lambda_+ = q^{1/2}$, $\lambda_- = -q^{-1/2}$ and $c = c_{A,A}$. The
+difference $\lambda_+ - \lambda_- = q^{1/2} + q^{-1/2}$ is a unit of $R$, because
+$(q^{1/2} + q^{-1/2})(q^{1/2} - q^{-1/2}) = q - q^{-1}$ is one. So the idempotents
+of the statement are defined, $e_+ = d\,(c - \lambda_-)$ and $e_- = d\,(\lambda_+ - c)$
+with $d = (\lambda_+ - \lambda_-)^{-1}$; both are polynomials in $c$.
 
-$$
-  (c_{A,A} - q^{1/2})(c_{A,A} + q^{-1/2}) \;=\; 0
-$$
+*Item 1.* The sum $e_+ + e_-$ is $d\,(\lambda_+ - \lambda_-)\,\mathrm{id} = \mathrm{id}$.
+The product $e_+ e_-$ is $-d^2 (c - \lambda_+)(c - \lambda_-)$, which is zero by
+the Hecke relation (the two factors commute, being polynomials in $c$). Then
+$e_+^2 = e_+(\mathrm{id} - e_-) = e_+$, and likewise for $e_-$. Every element of $E$
+is $a\,\mathrm{id} + b\,c$ by the basis hypothesis, and $\mathrm{id} = e_+ + e_-$,
+$c = \lambda_+ e_+ + \lambda_- e_-$ (item 3), so every $x \in E$ has coordinates
+$x = \alpha e_+ + \beta e_-$. These coordinates are unique: a relation
+$\alpha e_+ + \beta e_- = 0$ rewritten in the basis $\{\mathrm{id}, c\}$ has
+coefficient $d(\alpha - \beta)$ on $c$, so $\alpha = \beta$, and then coefficient
+$\alpha\, d\,(\lambda_+ - \lambda_-) = \alpha$ on $\mathrm{id}$, so $\alpha = \beta = 0$.
+In coordinates, multiplication is componentwise,
+$(\alpha e_+ + \beta e_-)(\gamma e_+ + \delta e_-) = \alpha\gamma\, e_+ + \beta\delta\, e_-$.
+This gives centrality at once, and $e_\pm \neq 0$ because their coordinates are
+$(1, 0)$ and $(0, 1)$. For uniqueness, let $f + g = \mathrm{id}$ and $fg = 0$. Then
+$f^2 = f(\mathrm{id} - g) = f$. With $f = \alpha e_+ + \beta e_-$, the equation
+$f^2 = f$ reads $\alpha^2 = \alpha$, $\beta^2 = \beta$. Since $R$ is an integral domain
+(a localisation of the Laurent ring $\mathbb{Z}[q^{\pm 1/2}]$), $\alpha, \beta \in \{0, 1\}$,
+so $f \in \{0, e_+, e_-, \mathrm{id}\}$. The cases $f = 0$ and $f = \mathrm{id}$
+($g = 0$) are excluded, and $g = \mathrm{id} - f$ is the other idempotent.
 
-in $E$.  The two eigenvalues $q^{1/2}, -q^{-1/2}$ are distinct
-(their difference $q^{1/2} + q^{-1/2}$ is a unit in $R$), so the
-minimal polynomial splits over $R$ and Bezout produces orthogonal
-idempotents
+*Item 2.* In coordinates $e_+ x e_+ = \alpha e_+$ and $e_- x e_- = \beta e_-$, so the
+corners are $R e_\pm$. In a category that splits idempotents, complementary
+idempotents $e_\pm$ with $e_+ + e_- = \mathrm{id}$ give the direct sum of their
+images, and the endomorphisms of the image of $e_\pm$ are the corner $e_\pm E e_\pm$.
 
-$$
-  e_- \;=\; \frac{q^{1/2} \cdot \mathrm{id} - c_{A,A}}{q^{1/2} + q^{-1/2}},
-  \qquad
-  e_+ \;=\; \mathrm{id} - e_-
-      \;=\; \frac{c_{A,A} + q^{-1/2} \cdot \mathrm{id}}{q^{1/2} + q^{-1/2}},
-$$
+*Item 3.* $\lambda_+ e_+ + \lambda_- e_- = d\,\bigl(\lambda_+ (c - \lambda_-) +
+\lambda_-(\lambda_+ - c)\bigr) = d\,(\lambda_+ - \lambda_-)\,c = c$. If
+$c\,x = \mu\,x$ with $x = \alpha e_+ + \beta e_- \neq 0$, comparing coordinates gives
+$(\lambda_+ - \mu)\alpha = 0$ and $(\lambda_- - \mu)\beta = 0$; one of $\alpha, \beta$
+is non-zero, so $\mu$ is $\lambda_+$ or $\lambda_-$ ($R$ has no zero divisors).
+Conversely $c\,e_\pm = \lambda_\pm e_\pm$.
 
-and $c_{A,A} = q^{1/2}\,e_+ - q^{-1/2}\,e_-$.  The denominator is a unit in $R$ because $q - q^{-1} = (q^{1/2} - q^{-1/2})(q^{1/2} + q^{-1/2})$ is.  These idempotents are central in $E$ since $c_{A,A}$ generates the centraliser of
-the diagonal $R$-action by Schur--Weyl-Hecke duality.  Statement (2)
-follows from $H_2(R, q) \cong E$ being free of rank $2$ over $R$: $E$
-has at most two simple summands, and $e_\pm$ realise them.  The
-singlet identification $V_- \cong \mathbf{1}$ is the standard
-Schur-functor decomposition $A \otimes A = S^2 A \oplus \Lambda^2 A$
-with $\Lambda^2 A \cong \mathbf{1}$ when $A$ is the fundamental of
-$\mathrm{SU}_q(2)$.  Statement (4) follows from (1) and (2): the categorical trace is
-additive, so $\mathrm{tr}_q(e_+) + \mathrm{tr}_q(e_-) =
-\mathrm{tr}_q(\mathrm{id}_{A \otimes A}) = (\dim_q A)^2 = [2]_q^{\,2}$,
-and $\mathrm{tr}_q(e_\pm) = \dim_q V_\pm$ with $\dim_q V_+ = [3]_q$,
-$\dim_q V_- = 1$.  This is the $n = 2$ case of the
-[Wedderburn trace identity](#prop:wedderburn-trace-identity) with
-multiplicities $1$.  The squared form $(\dim_q V_\pm)^2/[2]_q!$ does not
-sum to $1$: it gives $([3]_q^2 + 1)/[2]_q$, which is $5$ at $q = 1$.
+*Item 4.* The trace is $R$-linear, so $\mathrm{tr}_q(e_+) + \mathrm{tr}_q(e_-) =
+\mathrm{tr}_q(e_+ + e_-) = \mathrm{tr}_q(\mathrm{id}_{A \otimes A})$, and the
+categorical dimension is multiplicative, $\dim_q(A \otimes A) = (\dim_q A)^2 = [2]_q^{\,2}$.
+With $[2]_v = v + v^{-1}$ and $[3]_v = v^2 + 1 + v^{-2}$, expanding the square gives
+$[2]_v^{\,2} = v^2 + 2 + v^{-2} = [3]_v + 1$. Subtracting, $\mathrm{tr}_q(e_-) = 1$ exactly
+when $\mathrm{tr}_q(e_+) = [3]_q$.
+
+In Lean the hypothesis is the structure `TwoStrand` (basis $\{1, c\}$, the Hecke
+relation, an inverse $d$ of $\lambda_+ - \lambda_-$), and
+`em_spectral_completeness_two_strand` proves items 1–4 over any integral domain;
+`half_power_bezout` produces $d$ from the unit $q - q^{-1}$, and `qint_three_add_one`
+and `trace_singlet_iff` give the $q$-integer identity of item 4.
 $\square$

@@ -1,0 +1,97 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1108",
+  "status": "raised",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N24: The tower term is attractive: in the colour–fidelity chart the vacuum is the maximum of the tower term, $\\mathcal M(W) = \\sum_k w_k\\,(f(x_k) - f(1)) \\le 0$, and a word whose chart…",
+  "decides": "Can named choice N24 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N24: The tower term is attractive: in the colour–fidelity chart the vacuum is the maximum of the tower term, $\\mathcal M(W) = \\sum_k w_k\\,(f(x_k) - f(1)) \\le 0$, and a word whose chart differs from the vacuum's lies strictly below it. This is one sign bit. The subtraction of $f(1)$ follows from N18 because the unknot is the unit of $\\sqcup$, and no positive rescaling of the energy unit carries one sign to the other. The opposite sign flips every binding; it is the single sign premise behind the stretch criterion (assumed principles, item 9).",
+  "topics": [
+    "named-choices",
+    "mass-tower"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L13",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L13"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 9"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 8,
+    "groupCell": "",
+    "group": "Mass tower ([assumed principles](#rem:mtower-assumed-principles); each relaxable)",
+    "idCell": ":defterm[N24]{#named-choice-n24}",
+    "statementCell": "The tower term is attractive: in the [colour–fidelity chart](#def:mass-tower-colour-fidelity) the vacuum is the maximum of the tower term, $\\mathcal M(W) = \\sum_k w_k\\,(f(x_k) - f(1)) \\le 0$, and a word whose chart differs from the vacuum's lies strictly below it. This is one sign bit. The subtraction of $f(1)$ follows from :refterm[N18]{#named-choice-n18} because the unknot is the unit of $\\sqcup$, and no positive rescaling of the energy unit carries one sign to the other. The opposite sign flips every binding; it is the single sign premise behind the stretch criterion ([assumed principles](#rem:mtower-assumed-principles), item 9).",
+    "restsOnCell": ":refterm[N18]{#named-choice-n18}",
+    "ids": [
+      "N24"
+    ],
+    "counted": true,
+    "epic": "qou-nt06",
+    "blockedBy": [
+      "qou-nq18"
+    ]
+  },
+  "context": "Rests on or refers to N18.",
+  "workItem": "qou-nq24",
+  "summary": "N24: The tower term is attractive: in the colour–fidelity chart the vacuum is the maximum of the tower term, $\\mathcal M(W) = \\sum_k w_k\\,(f(x_k) - f(1)) \\le 0$, and a word whose chart…",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L13",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "bean",
+        "id": "qou-nq24"
+      }
+    ]
+  }
+}

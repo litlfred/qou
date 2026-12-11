@@ -86,5 +86,3 @@ more than two rows, consistent with the Temperley--Lieb quotient of Step 1.
 | Fibre functor                                                         | [$\tau \colon \mathbf{C} \to R\text{-mod}$](#prop:fibre-functor-atlas) realising the state bundle                                |
 | Tannaka--Krein Hopf algebra                                           | $H = U_q(\mathfrak{sl}_2)$ in the running QOU example                                                                             |
 | $V = \tau(A)$ has $q$-dimension $[2]_q = q + q^{-1}$ ($r = 2$)        | direct from $A$ being the spin-$\tfrac{1}{2}$ representation, fixing $z = q^2/[2]_q = q^3/(q^2 + 1)$                            |
-
-$\square$

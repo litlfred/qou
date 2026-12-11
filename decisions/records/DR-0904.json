@@ -1,0 +1,98 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0904",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "`prop:fold-level-ladder-scaling` part 5 is restated for the pure power `y^T`",
+  "decides": "Fix the fold-level ladder's part 5, which the Lean does not prove?",
+  "statement": "`prop:fold-level-ladder-scaling` part 5 is restated for the pure power `y^T`",
+  "topics": [
+    "lean",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Restate for the pure power y^T",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L44",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L44",
+      "quote": "Restate for the pure power y^T"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-dtrs"
+    },
+    {
+      "kind": "file",
+      "ref": "`observations/fold-level-ladder-scaling{,-proof}.md`; thread \"Drain observations proofs\"; bean `qou-dtrs`"
+    }
+  ],
+  "decidedAt": "2026-12-08",
+  "raisedAt": "2026-12-08",
+  "history": [
+    {
+      "at": "2026-12-08",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 44"
+    }
+  ],
+  "summary": "`prop:fold-level-ladder-scaling` part 5 is restated for the pure power `y^T`",
+  "createdAt": "2026-12-08",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L44",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -12,7 +12,7 @@
   ],
   "label": "rem:simplicial-jm4-topological-regime-splice-comparison",
   "kind": "remark",
-  "title": "Cutoff-free $85$-dps light-to-bulk topological splice across $A = 2dots 16$ (`n = 65`) and the $2{,}542$-nuclide `AME2020` binding table",
+  "title": "Cutoff-free $85$-dps light-to-bulk topological splice across $A = 2\\dots 16$ (`n = 65`) and the $2{,}542$-nuclide `AME2020` binding table",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-simplicial-jm4-topological-regime-boundary",
     "papers/quantum-observable-universe/blocks/prop-alpha-cluster-dumbbell-and-halo-geometry",

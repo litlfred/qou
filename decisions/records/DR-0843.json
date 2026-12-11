@@ -1,0 +1,115 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0843",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Find which Podleś sphere the Bring systole torus gives before any PR; then one PR with both (probe + parameter)",
+  "decides": "How should the Podleś follow-up go forward?",
+  "statement": "Find which Podleś sphere the Bring systole torus gives before any PR; then one PR with both (probe + parameter).",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Find which Podleś sphere first",
+      "chosen": true
+    },
+    {
+      "label": "Draft PR: probe only",
+      "chosen": false
+    },
+    {
+      "label": "Lean the U′_q(so₃) relations",
+      "chosen": false
+    },
+    {
+      "label": "Hold on the branch",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L906",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L906",
+      "quote": "Find which Podleś sphere first"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgJjZC2Ad1jePqcg4UV5JFma"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-pzsi"
+    },
+    {
+      "kind": "file",
+      "ref": "bean `qou-pzsi`; `computations/probes/bring_podles_parameter/`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 906"
+    }
+  ],
+  "summary": "Find which Podleś sphere the Bring systole torus gives before any PR; then one PR with both (probe + parameter)",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L906",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

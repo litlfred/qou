@@ -53,6 +53,7 @@ Modes
   --table PATH     write the markdown per-module table
   --triage PATH    write the convenience/genuine split of analytic-proof theorems
   --write          write the baseline docs/audits/transcendental-per-theorem-baseline.json
+  --shrink         lower each baseline entry to min(baseline, current); never absorbs growth
 Each module names its one archimedean statement in its docstring:
   Archimedean step: T1 <decl>   divided-power index continuation (Bohr–Mollerup)
   Archimedean step: T2 <decl>   integer-index tower summed at a point, with a rate
@@ -440,6 +441,17 @@ def main() -> int:
                                         "debt": {f: v for f, v in debt.items() if v}},
                                        indent=1, ensure_ascii=False) + "\n")
         print(f"wrote {BASELINE.relative_to(ROOT)}: {sum(debt.values())} debt in {sum(1 for v in debt.values() if v)} modules")
+        return 0
+    if "--shrink" in sys.argv:
+        # Lower-only update: each module's entry becomes min(baseline, current). Growth and
+        # new modules are never absorbed (strangler-guard: baselines only shrink).
+        base = json.loads(BASELINE.read_text())["debt"]
+        low = {f: min(b, debt.get(f, 0)) for f, b in base.items()}
+        low = {f: v for f, v in low.items() if v}
+        BASELINE.write_text(json.dumps({"schema": "transcendental-per-theorem/v1", "debt": low},
+                                       indent=1, ensure_ascii=False) + "\n")
+        print(f"shrank {BASELINE.relative_to(ROOT)}: {sum(base.values())} -> {sum(low.values())}"
+              f" ({sum(1 for f in base if low.get(f, 0) < base[f])} modules lowered; growth not absorbed)")
         return 0
     if "--check" in sys.argv:
         base = json.loads(BASELINE.read_text())["debt"]

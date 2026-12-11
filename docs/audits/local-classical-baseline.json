@@ -3,8 +3,8 @@
  "epic": "qou-4ljd",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "tactic": 1090,
-  "open": 194,
+  "tactic": 1068,
+  "open": 191,
   "constant": 84
  },
  "files": {
@@ -624,8 +624,6 @@
    "tactic": 12
   },
   "lean/HeckeTemperleyLieb/SeminormalRep.lean": {
-   "tactic": 21,
-   "open": 3,
    "constant": 1
   },
   "lean/HeckeTemperleyLieb/SkewSYT.lean": {
@@ -1532,7 +1530,7 @@
    "tactic": 1
   },
   "lean/QOU/Transcendental/MathlibExt/RothAuxiliaryInt.lean": {
-   "tactic": 3
+   "tactic": 2
   },
   "lean/QOU/Transcendental/MathlibExt/RothFinalAssembly.lean": {
    "tactic": 6,

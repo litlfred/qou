@@ -1,8 +1,14 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:habiro-residue-sum-equivalence",
+export default conjecture({
+  label: "conj:habiro-residue-sum-equivalence",
+  tracking: ["qou-c74x"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Restated as a conjecture by the result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rule 1), tracked by qou-c74x. The lean.ref is the class HabiroResidueSumEquivalence, which axiomatises the agreement. It also depends on conj:full-pole-structure-mass-trace and conj:gb-residue-spectral-sum. prop:borromean-h4-categorical-derivation listed it in uses[] without using it (removed). The prf: block is kept as a sketch.",
+    },
     {
       kind: "status",
       date: "2026-11-28",
@@ -52,7 +58,7 @@ export default proposition({
     ref: "qou:QOU.BraidKnot.HabiroResidueSumEquivalence",
     validation: "not_checked",
   },
-  uses: ["prop:full-pole-structure-mass-trace"],
+  uses: ["conj:full-pole-structure-mass-trace"],
   proofs: ["prf:habiro-residue-sum-equivalence"],
   cites: ["habiro2004", "jones1987"],
   tags: [

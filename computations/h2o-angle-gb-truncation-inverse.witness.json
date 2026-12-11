@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-21T14:48:45.310343+00:00",
-  "commitSha": "355e43a0abc09c620b5fb5261aa80b48afab1c7e",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-11T19:05:49.178674+00:00",
+  "commitSha": "69760b391429cde52c04e6f0c989e5cd245a4d8d",
   "assertions": [
     {
       "name": "inverse solve reproduces the observed angle",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 430,
+  "durationMs": 208,
   "computation": "h2o-angle-gb-truncation-inverse",
   "scriptFile": "h2o_angle_gb_truncation_inverse.py",
-  "scriptHash": "f457395e39e9",
-  "scriptCommitSha": "c3a7e16856de4a8ad7f97d1e6c959f27c3aedc55",
+  "scriptHash": "aae7db8ed428",
+  "scriptCommitSha": "69760b391429cde52c04e6f0c989e5cd245a4d8d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,12 +25,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/h2o_angle_gb_truncation_inverse.py"
+    ],
+    "reproduce": "python3 -u computations/h2o_angle_gb_truncation_inverse.py"
   },
   "description": "Inverse probe for the GB-truncation fraction in the H₂O angle (owner: explore the exact fraction landing on 104.5°). Solves θ_VSEPR(f*)=104.5° for the fraction f* of the L₊ quadratic on the lone-pair weight (w_L = tr_M(e⁻)+f·tr_M(L₊), w_H=tr_M(σ)) and the equivalent ratio r*, then compares both against derived q-integer / Markov / Wedderburn candidates with tiered deviations. COMPARISON ONLY — nothing wired; a near-match is a selection hypothesis requiring a derivation + cross-anchor stability before any wiring.",
   "contentBlock": "prop:h2o-bond-angle-shift",
@@ -41,110 +50,110 @@
   },
   "data": {
     "theta_observed_deg": 104.5,
-    "f_star": 0.18954110332203444,
-    "r_star": 1.2442183106673064,
-    "r_star_direct": 1.2442182153463364,
+    "f_star": 0.18954108655452728,
+    "r_star": 1.2442183003940555,
+    "r_star_direct": 1.2442183047533035,
     "f_candidates_ranked": [
       {
         "candidate": "h",
         "value": 0.20906029879563937,
-        "deviation_pct": 10.298133297473417,
+        "deviation_pct": 10.298143054855172,
         "tier": "no"
       },
       {
         "candidate": "W_SYM",
         "value": 0.16546138503360688,
-        "deviation_pct": -12.7042197530715,
+        "deviation_pct": -12.704212030563166,
         "tier": "no"
       },
       {
         "candidate": "(q-1)*2",
         "value": 0.21995716550276168,
-        "deviation_pct": 16.047211738052237,
+        "deviation_pct": 16.047222004018785,
         "tier": "no"
       },
       {
         "candidate": "1/[2]_q^2",
         "value": 0.2472978867480346,
-        "deviation_pct": 30.47190420110098,
+        "deviation_pct": 30.471915743129294,
         "tier": "no"
       },
       {
         "candidate": "h*z",
         "value": 0.1280887441143538,
-        "deviation_pct": -32.42165320905183,
+        "deviation_pct": -32.42164723082076,
         "tier": "no"
       },
       {
         "candidate": "2*h*z",
         "value": 0.2561774882287076,
-        "deviation_pct": 35.15669358189633,
+        "deviation_pct": 35.15670553835848,
         "tier": "no"
       },
       {
         "candidate": "q-1",
         "value": 0.10997858275138084,
-        "deviation_pct": -41.97639413097388,
+        "deviation_pct": -41.976388997990604,
         "tier": "no"
       },
       {
         "candidate": "1/[3]_q",
         "value": 0.32854682137082314,
-        "deviation_pct": 73.33803360457122,
+        "deviation_pct": 73.33804893869626,
         "tier": "no"
       },
       {
         "candidate": "1/3",
         "value": 0.3333333333333333,
-        "deviation_pct": 75.86334968568414,
+        "deviation_pct": 75.863365243208,
         "tier": "no"
       },
       {
         "candidate": "z^2",
         "value": 0.3753866308623884,
-        "deviation_pct": 98.05025099204911,
+        "deviation_pct": 98.05026851230852,
         "tier": "no"
       },
       {
         "candidate": "1-z",
         "value": 0.38731196285353475,
-        "deviation_pct": 104.34193748227968,
+        "deviation_pct": 104.34195555912498,
         "tier": "no"
       },
       {
         "candidate": "h*[2]_q",
         "value": 0.42039869980100597,
-        "deviation_pct": 121.79817065153381,
+        "deviation_pct": 121.79819027262221,
         "tier": "no"
       },
       {
         "candidate": "1/[2]_q",
         "value": 0.49729054560491553,
-        "deviation_pct": 162.36554335130577,
+        "deviation_pct": 162.36556656113436,
         "tier": "no"
       },
       {
         "candidate": "1/2",
         "value": 0.5,
-        "deviation_pct": 163.79502452852623,
+        "deviation_pct": 163.795047864812,
         "tier": "no"
       },
       {
         "candidate": "z",
         "value": 0.6126880371464652,
-        "deviation_pct": 223.2481115747728,
+        "deviation_pct": 223.24814017049903,
         "tier": "no"
       },
       {
         "candidate": "2/[3]_q",
         "value": 0.6570936427416463,
-        "deviation_pct": 246.67606720914247,
+        "deviation_pct": 246.67609787739252,
         "tier": "no"
       },
       {
         "candidate": "W_STD",
         "value": 0.6690772299327864,
-        "deviation_pct": 252.99848856319556,
+        "deviation_pct": 252.99851979075044,
         "tier": "no"
       }
     ],
@@ -152,141 +161,141 @@
       {
         "candidate": "1+2hz",
         "value": 1.2561774882287076,
-        "deviation_pct": 0.9611800002354229,
+        "deviation_pct": 0.961180833850822,
         "tier": "near-match"
       },
       {
         "candidate": "q^2",
         "value": 1.232052454166764,
-        "deviation_pct": -0.9777911477622933,
+        "deviation_pct": -0.9777903301565745,
         "tier": "near-match"
       },
       {
         "candidate": "(1+hz)^2",
         "value": 1.2725842145975002,
-        "deviation_pct": 2.279817270570501,
+        "deviation_pct": 2.279818115073613,
         "tier": "weak"
       },
       {
         "candidate": "1+h",
         "value": 1.2090602987956394,
-        "deviation_pct": -2.825710855582157,
+        "deviation_pct": -2.825710053234326,
         "tier": "weak"
       },
       {
         "candidate": "1+h+h*z^2",
         "value": 1.2875387400076186,
-        "deviation_pct": 3.4817386120188467,
+        "deviation_pct": 3.4817394664459727,
         "tier": "weak"
       },
       {
         "candidate": "1+z/2",
         "value": 1.3063440185732327,
-        "deviation_pct": 4.9931517140755375,
+        "deviation_pct": 4.993152580982086,
         "tier": "weak"
       },
       {
         "candidate": "[2]_q^2/[3]_q",
         "value": 1.3285468213708231,
-        "deviation_pct": 6.777629776103296,
+        "deviation_pct": 6.777630657743908,
         "tier": "no"
       },
       {
         "candidate": "1+hz+z^3",
         "value": 1.3580836421484554,
-        "deviation_pct": 9.15155567997389,
+        "deviation_pct": 9.151556581215514,
         "tier": "no"
       },
       {
         "candidate": "1+h*z (leading)",
         "value": 1.128088744114354,
-        "deviation_pct": -9.33353620962781,
+        "deviation_pct": -9.333535461013735,
         "tier": "no"
       },
       {
         "candidate": "q",
         "value": 1.1099785827513808,
-        "deviation_pct": -10.789081527334966,
+        "deviation_pct": -10.789080790739025,
         "tier": "no"
       },
       {
         "candidate": "(q^2+1)/[2]_q",
         "value": 1.1099785827513808,
-        "deviation_pct": -10.789081527334966,
+        "deviation_pct": -10.789080790739025,
         "tier": "no"
       },
       {
         "candidate": "sqrt(q)",
         "value": 1.0535552110598574,
-        "deviation_pct": -15.323926514567324,
+        "deviation_pct": -15.323925815414649,
         "tier": "no"
       },
       {
         "candidate": "1+hz+z^2",
         "value": 1.5034753749767422,
-        "deviation_pct": 20.83694333114175,
+        "deviation_pct": 20.83694432886718,
         "tier": "no"
       },
       {
         "candidate": "[3]_q/[2]_q",
         "value": 1.5136063211022068,
-        "deviation_pct": 21.651185175889328,
+        "deviation_pct": 21.65118618033778,
         "tier": "no"
       }
     ],
     "forward_checks": {
       "f=1/3": {
         "fraction": 0.3333333333333333,
-        "theta_deg": 102.98385940976763,
-        "miss_deg": -1.516140590232368
+        "theta_deg": 102.98385864341492,
+        "miss_deg": -1.5161413565850808
       },
       "f=1/[3]_q": {
         "fraction": 0.32854682137082314,
-        "theta_deg": 103.03236382506408,
-        "miss_deg": -1.4676361749359188
+        "theta_deg": 103.03236355451827,
+        "miss_deg": -1.4676364454817303
       },
       "f=z^2": {
         "fraction": 0.3753866308623884,
-        "theta_deg": 102.5631871010261,
-        "miss_deg": -1.9368128989738977
+        "theta_deg": 102.56318773820442,
+        "miss_deg": -1.9368122617955805
       },
       "f=h": {
         "fraction": 0.20906029879563937,
-        "theta_deg": 104.28675509544993,
-        "miss_deg": -0.2132449045500664
+        "theta_deg": 104.28675276549008,
+        "miss_deg": -0.21324723450992167
       },
       "f=1/2": {
         "fraction": 0.5,
-        "theta_deg": 101.37155017860475,
-        "miss_deg": -3.1284498213952503
+        "theta_deg": 101.37155167978251,
+        "miss_deg": -3.128448320217487
       }
     },
     "kernel_robustness_scan": {
       "n=1": {
-        "r_star": 1.2442182752785058,
-        "dev_q2_pct": -0.9777883313133877,
-        "dev_1_plus_z_half_pct": 4.993154700353572
+        "r_star": 1.2442183047533035,
+        "dev_q2_pct": -0.977790677091172,
+        "dev_1_plus_z_half_pct": 4.9931522131276695
       },
       "n=2": {
-        "r_star": 1.283580482006073,
-        "dev_q2_pct": -4.014397894145083,
-        "dev_1_plus_z_half_pct": 1.7734405349934248
+        "r_star": 1.283580470830202,
+        "dev_q2_pct": -4.014397058418207,
+        "dev_1_plus_z_half_pct": 1.7734414211138183
       },
       "n=3": {
-        "r_star": 1.3241878747940063,
-        "dev_q2_pct": -6.957881308313236,
-        "dev_1_plus_z_half_pct": -1.347532065534847
+        "r_star": 1.324187908321619,
+        "dev_q2_pct": -6.957883664081702,
+        "dev_1_plus_z_half_pct": -1.3475345633538611
       },
       "n=6": {
-        "r_star": 1.4538819789886475,
-        "dev_q2_pct": -15.257739488331309,
-        "dev_1_plus_z_half_pct": -10.147863619442168
+        "r_star": 1.453882023692131,
+        "dev_q2_pct": -15.257742093958305,
+        "dev_1_plus_z_half_pct": -10.147866382185937
       }
     },
     "best_f_candidate": {
       "candidate": "h",
       "value": 0.20906029879563937,
-      "deviation_pct": 10.298133297473417,
+      "deviation_pct": 10.298143054855172,
       "tier": "no"
     },
     "finding": "f* = 0.189541 (fraction of the L₊ quadratic on the lone pair that lands exactly on 104.5°); best derived candidate: h = 0.209060 (+10.298%, no). r* = 1.244218. Tiered comparison only — no wiring; promoting a candidate requires a structural derivation (e.g. sharing of the L₊ pair between domains, or a quantum-dimension normalisation) plus stability checks. KERNEL SCAN (demotion): the q² and 1+z/2 near-matches hold ONLY at the Coulomb kernel (n=1; at n=2/3/6 r* drifts to ≈1.28/1.32/1.45) — kernel-conditional near-matches. Coulomb is the physically canonical kernel for charged-domain repulsion, but the identification inherits that assumption."
