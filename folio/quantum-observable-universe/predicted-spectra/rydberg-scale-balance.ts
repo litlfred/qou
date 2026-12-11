@@ -19,7 +19,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-11",
-      body: "Owner card 2026-12-11 (\"Yes: named hypothesis + Lean\"): the degree input is traded for the named hypothesis `PressureGreenCoulomb` (kinetic = discrete quantum pressure, Coulomb = Green function of the same Laplacian in dimension d). Lean `QOU.Observations.RydbergPressureGreen`: `laplacian_smul`, `pressure_cleared_smul`, `greenPotential_scale`, `doubled_degree_iff_dim_three`, `degrees_of_dim_three`. Check (not in any proof): with tau = hbar^2/(2 m_e) (CAL-1) and kappa = alpha_q, R_inf = alpha_q^2 m_e c/(2h) misses CODATA 2022 by +7.3e-10, all of it alpha_q's own error. Preregistration: project file vertex-dispersion-2026-12-11/preregistration-rydberg-inputs.md.",
+      body: "Owner card 2026-12-11 (\"Yes: named hypothesis + Lean\"): the degree input is traded for the named hypothesis `PressureGreenCoulomb` (kinetic = discrete quantum pressure, Coulomb = Green function of the same Laplacian in dimension d). Lean `QOU.Observations.RydbergPressureGreen`: `laplacian_smul`, `pressure_cleared_smul`, `greenPotential_scale`, `doubled_degree_iff_dim_three`, `degrees_of_dim_three`; second card 2026-12-11 (\"Yes: add to PR 13666\"): hypothesis weakened via `complete_square` (charge couples linearly to a field whose energy is its total pressure), plus `fcc_first_moment`, `fcc_second_moment` (A3 lattice isotropic in 3-D). Check (not in any proof): with tau = hbar^2/(2 m_e) (CAL-1) and kappa = alpha_q, R_inf = alpha_q^2 m_e c/(2h) misses CODATA 2022 by +7.3e-10, all of it alpha_q's own error. Preregistration: project file vertex-dispersion-2026-12-11/preregistration-rydberg-inputs.md.",
     },
     {
       kind: "note",
