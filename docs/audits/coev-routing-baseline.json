@@ -63,16 +63,6 @@
     "classical-choice"
    ]
   },
-  "BraidsAndKnots/FuchsianAnalytic.lean": {
-   "series": [
-    "limit-existence"
-   ]
-  },
-  "BraidsAndKnots/KZComplex.lean": {
-   "cseries": [
-    "limit-existence"
-   ]
-  },
   "HeckeTemperleyLieb/KZHolonomy/BraidRep.lean": {
    "genFund": [
     "classical-choice"
@@ -91,16 +81,6 @@
   },
   "MassTheory/HyperbolicMetric.lean": {
    "dH": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/MTower/SuqHaarReal.lean": {
-   "IsWoronowiczHaarSpectral": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/MTower/SuqStatesReal.lean": {
-   "stateApply": [
     "limit-existence"
    ]
   },
@@ -130,14 +110,6 @@
     "classical-choice"
    ]
   },
-  "Nuclear/C1ConnectionAnalyticDischarge.lean": {
-   "infSideSeries": [
-    "limit-existence"
-   ],
-   "zeroSideSeries": [
-    "limit-existence"
-   ]
-  },
   "Nuclear/PressureRadiusGrowth.lean": {
    "lam0": [
     "limit-existence"
@@ -161,9 +133,6 @@
    ]
   },
   "QCalculus/GaroufalidisWheelerFigureEight.lean": {
-   "Bser": [
-    "limit-existence"
-   ],
    "f1": [
     "limit-existence"
    ]
