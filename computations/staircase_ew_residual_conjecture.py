@@ -29,8 +29,8 @@ Caveats
 - ρ_4 has degenerate top eigenvalue (memory: pure-SL stratification);
   the standard max+/2nd-max+ reading is inapplicable, so for k=4 we
   scan the full pairwise-ratio set rather than top-two.
-- ρ_5 has dim 292,864 — out of scope; we report the prediction value
-  but do not compute the spectrum.
+- ρ_5 has dim 292,864: computed EXACTLY by the block split (split_exact_spectrum),
+  as is ρ_4. Ratios for ρ_5 are taken over distinct eigenvalues.
 """
 from __future__ import annotations
 
@@ -43,8 +43,6 @@ from pathlib import Path
 
 import numpy as np
 import sympy as sp
-from scipy.sparse import csr_matrix
-from scipy.sparse.linalg import LinearOperator, eigs
 
 COMP_DIR = Path(__file__).parent
 sys.path.insert(0, str(COMP_DIR))
@@ -90,56 +88,127 @@ def best_ratio_match(eigs: np.ndarray, target: float,
     return best  # type: ignore[return-value]
 
 
-def build_sparse_generator(
-    syts: list[dict[int, int]],
-    contents: dict[int, int],
-    syt_index: dict[tuple[int, ...], int],
-    generator_1based: int,
-    q: float,
-) -> csr_matrix:
-    """Fast sparse Hoefsmit generator build for one σ_i on a fixed SYT basis."""
-    dim = len(syts)
-    h = q - 1.0 / q
-    rows: list[int] = []
-    cols: list[int] = []
-    vals: list[float] = []
-    processed = [False] * dim
-    n = len(next(iter(syt_index)))
-    key_range = tuple(range(1, n + 1))
+def _young_relations_hold(shape, q_value) -> bool:
+    """Young's rational gauge (close_321._young_block) is a representation:
+    quadratic and braid relations, exactly over Q at q_value."""
+    from close_321_weinberg_gap import _young_block
+    ys, dim = _young_block(shape, q_value)
+    if dim == 0:
+        return True
+    I = sp.eye(dim)
+    h = q_value - 1 / q_value
+    for Y in ys:
+        if not (Y * Y - h * Y - I).is_zero_matrix:
+            return False
+    for i in range(len(ys)):
+        for j in range(i + 1, len(ys)):
+            A, B = ys[i], ys[j]
+            R = A * B * A - B * A * B if j == i + 1 else A * B - B * A
+            if not R.is_zero_matrix:
+                return False
+    return True
 
-    for i in range(dim):
-        if processed[i]:
-            continue
 
-        tab = syts[i]
-        ci_k = tab[generator_1based]
-        ci_k1 = tab[generator_1based + 1]
-        rho = contents[ci_k1] - contents[ci_k]
+def split_exact_spectrum(shape, word, q_value, dps: int = 40):
+    """Exact spectrum of ρ_λ(β) by splitting V_λ into blocks (bean qou-s53q).
 
-        a = h / (1.0 - q ** (-2 * rho))
-
-        swapped = dict(tab)
-        swapped[generator_1based] = ci_k1
-        swapped[generator_1based + 1] = ci_k
-        key = tuple(swapped[k] for k in key_range)
-        j = syt_index.get(key)
-
-        if j is None or j == i:
-            rows.append(i)
-            cols.append(i)
-            vals.append(a)
-            processed[i] = True
-        else:
-            a_prime = h / (1.0 - q ** (2 * rho))
-            b_sq = a * a_prime + 1.0
-            b = math.sqrt(abs(b_sq))
-            rows.extend([i, j, i, j])
-            cols.extend([i, j, j, i])
-            vals.extend([a, a_prime, b, b])
-            processed[i] = True
-            processed[j] = True
-
-    return csr_matrix((vals, (rows, cols)), shape=(dim, dim))
+    The β_EW words use a HEAD σ_1..σ_{m-1} (a prefix of generators) and a TAIL
+    of generators σ_g with g > m that pairwise commute (|g − g'| ≥ 2) and
+    commute with the head. So ρ_λ(β) = ρ_λ(β_head) · Π_g ρ_λ(σ_g)^{c_g}, and
+    under H_m ⊗ (tail) the restriction is
+        V_λ = ⊕_{μ ⊢ m, μ ⊆ λ} V_μ ⊗ W_{λ/μ},
+    W_{λ/μ} spanned by the standard fillings of λ/μ with m+1..n (branching;
+    the seminormal basis is adapted to it). On V_μ ⊗ W the image is
+    ρ_μ(β_head) ⊗ Π σ_g^{c_g}|_W. Each tail σ_g is semisimple on W with
+    eigenvalues q, −q⁻¹; their joint multiplicities are rigid in q, so they are
+    read off the q = 1 characters (axial-distance traces, exact Fractions).
+    The spectrum is therefore {r · Π_g (ε_g)^{c_g}} with r an exact root of
+    the charpoly of ρ_μ(β_head) over Q (close_321.exact_spectrum, Young gauge
+    checked to be a representation for every μ). Returns
+    (Counter{mpf value -> multiplicity}, info dict)."""
+    from collections import Counter
+    from fractions import Fraction
+    from itertools import product
+    import mpmath as mp
+    from close_321_weinberg_gap import exact_spectrum
+    n = sum(shape)
+    used = sorted(set(word))
+    h = 0
+    while h in used:
+        h += 1
+    m = h + 1                                  # head = σ_1..σ_{m-1} (0-based 0..h-1)
+    tail = [g for g in used if g >= h]
+    if any(g < m for g in tail):
+        raise ValueError("tail generator does not commute with the head")
+    if any(b - a < 2 for a, b in zip(tail, tail[1:])):
+        raise ValueError("tail generators do not commute pairwise")
+    head = [g for g in word if g < h]
+    counts = {g: sum(1 for x in word if x == g) for g in tail}
+    syts, cells, contents = standard_young_tableaux(shape)
+    groups = {}
+    for T in syts:
+        key = frozenset(T[e] for e in range(1, m + 1))
+        groups.setdefault(key, set()).add(tuple(T[e] for e in range(m + 1, n + 1)))
+    q_mp = mp.mpf(q_value.p) / q_value.q
+    spec = Counter()
+    blocks = []
+    total = 0
+    for key, W in groups.items():
+        rows = Counter(cells[c][0] for c in key)
+        mu = tuple(rows[r] for r in sorted(rows))
+        # q = 1 character of each product of tail transpositions on W
+        def diag(place, g):
+            a = place[g + 1 - (m + 1)]       # cell of entry g+1
+            b = place[g + 2 - (m + 1)]       # cell of entry g+2
+            return Fraction(1, contents[b] - contents[a])
+        chi = {}
+        for sub in product((0, 1), repeat=len(tail)):
+            tot = Fraction(0)
+            for place in W:
+                pr = Fraction(1)
+                for g, bit in zip(tail, sub):
+                    if bit:
+                        pr *= diag(place, g)
+                tot += pr
+            chi[sub] = tot
+        joint = {}
+        for eps in product((1, -1), repeat=len(tail)):
+            tot = Fraction(0)
+            for sub, c in chi.items():
+                sgn = 1
+                for e, bit in zip(eps, sub):
+                    if bit:
+                        sgn *= e
+                tot += sgn * c
+            tot /= 2 ** len(tail)
+            if tot.denominator != 1 or tot < 0:
+                raise AssertionError(f"non-integral joint multiplicity {tot}")
+            joint[eps] = int(tot)
+        if sum(joint.values()) != len(W):
+            raise AssertionError("joint multiplicities do not sum to dim W")
+        if not _young_relations_hold(mu, q_value):
+            raise AssertionError(f"Young gauge is not a representation for {mu}")
+        roots, _cp = exact_spectrum(mu, head, q_value, dps=dps)
+        if any(mp.im(r) != 0 for r in roots):
+            raise AssertionError(f"non-real eigenvalue in block {mu}")
+        for eps, mult in joint.items():
+            if not mult:
+                continue
+            fac = mp.mpf(1)
+            for g, e in zip(tail, eps):
+                fac *= (q_mp if e == 1 else -1 / q_mp) ** counts[g]
+            for r in roots:
+                spec[mp.re(r) * fac] += mult
+        dim_mu = len(roots)
+        total += dim_mu * len(W)
+        blocks.append({"mu": list(mu), "dim_mu": dim_mu, "dim_W": len(W),
+                       "joint_multiplicities": {str(k): v for k, v in joint.items() if v}})
+    if total != len(syts):
+        raise AssertionError(f"blocks cover {total} of {len(syts)}")
+    return spec, {"m": m, "head_generators": list(range(1, m)),
+                  "tail_generators": [g + 1 for g in tail],
+                  "tail_powers": {str(g + 1): c for g, c in counts.items()},
+                  "n_blocks": len(blocks), "blocks": blocks}
 
 
 def main() -> int:
@@ -152,7 +221,7 @@ def main() -> int:
             "ρ_k = (k, k-1, …, 1).  Verified for k=3 (q^(1/5) closes the "
             "cot θ_W gap to 0.13%).  Tests k=2 (n=3, dim=2), k=3 (n=6, "
             "dim=16) for cross-validation, and k=4 (n=10, dim=768) for "
-            "the prediction.  ρ_5 (dim≈3·10⁵) recorded as prediction only."
+            "the prediction, and ρ_5 (dim 292,864) exactly by block split."
         )
         .set_content_block("conj:weinberg-angle-categorical")
         .add_parameter("q_0", Q0)
@@ -222,8 +291,22 @@ def main() -> int:
             eigvals = np.array([complex(r) for r in _roots], dtype=np.complex128)
             spectrum_method = "exact: charpoly over Q at the pin + certified roots"
         else:
-            eigvals = np.linalg.eigvals(M)
-            spectrum_method = "numeric: np.linalg.eigvals (dim too large for exact charpoly)"
+            # k = 4: exact by splitting V_ρ4 into H_6 ⊗ (σ_7, σ_9) blocks
+            # (split_exact_spectrum; bean qou-s53q). The float product M is
+            # kept only as a cross-check of the full multiset.
+            _spec, _info = split_exact_spectrum(rho, word, sp.Rational(Q_50_DIGIT_STR))
+            eigvals = np.array([complex(float(v)) for v, mlt in _spec.items()
+                                for _ in range(mlt)], dtype=np.complex128)
+            _num = np.sort(np.linalg.eigvals(M).real)
+            _ex = np.sort(eigvals.real)
+            _xdiff = float(np.max(np.abs(_num - _ex)) / np.max(np.abs(_ex)))
+            wb.add_data(f"k{k}_block_split", {**_info,
+                        "distinct_eigenvalues": len(_spec),
+                        "numeric_crosscheck_max_rel_diff": _xdiff})
+            wb.add_assertion(f"k{k}_split_spectrum_matches_full_matrix",
+                             computed=bool(_xdiff < 1e-9), expected=True)
+            spectrum_method = ("exact: block split H_6 ⊗ tail generators, "
+                               "charpoly per block over Q + certified roots")
         print(f"  Eigenvalues:   {time.time()-t0:.1f}s  ({spectrum_method})")
 
         # Filter and sort
@@ -283,116 +366,56 @@ def main() -> int:
     # ════════════════════════════════════════════════════════════════
     # Matrix-free ρ_5 sparse sweep (dim = 292,864)
     # ════════════════════════════════════════════════════════════════
-    k5_matrix_free = {"attempted": False}
-    try:
-        rho5 = staircase(5)
-        n5 = sum(rho5)
-        s5 = predictions[5][3]
-        word5 = beta_ew_word(n5)
-        gens_needed = sorted(set(word5))
-        eig_sample = int(os.environ.get("STAIRCASE_K5_EIG_SAMPLE", "256"))
-
-        print(f"\n{'='*64}")
-        print("k = 5 matrix-free sparse sweep")
-        print('='*64)
-        print(f"  shape={rho5}, n={n5}, word length={len(word5)}, "
-              f"unique generators={len(gens_needed)}")
-        print(f"  target q^(1/9) = {s5:.10f}")
-
-        t0 = time.time()
-        syts, _cells, contents = standard_young_tableaux(rho5)
-        dim5 = len(syts)
-        key_range = tuple(range(1, n5 + 1))
-        syt_index = {
-            tuple(tab[k] for k in key_range): i for i, tab in enumerate(syts)
+    # ρ_5 (dim 292,864): EXACT by the same block split (bean qou-s53q).
+    # This replaces a matrix-free ARPACK sample of 256 eigenvalues, whose
+    # "best ratio" was 1.0000000000002 between two numerical copies of ONE
+    # degenerate eigenvalue (102.969..., multiplicity 168) -- an artifact.
+    # Ratios are taken over DISTINCT positive eigenvalues.
+    t0 = time.time()
+    rho5 = staircase(5)
+    n5 = sum(rho5)
+    s5 = predictions[5][3]
+    word5 = beta_ew_word(n5)
+    spec5, info5 = split_exact_spectrum(rho5, word5, sp.Rational(Q_50_DIGIT_STR))
+    dim5 = sum(spec5.values())
+    distinct_pos = sorted((v for v in spec5 if v > 0), reverse=True)
+    best5 = None
+    import mpmath as _mp
+    _log_t = _mp.log(_mp.mpf(s5))
+    for i, a_ in enumerate(distinct_pos):
+        for b_ in distinct_pos[i + 1:]:
+            d_ = abs(_mp.log(a_ / b_) - _log_t)
+            if best5 is None or d_ < best5[0]:
+                best5 = (d_, a_, b_)
+    print(f"\n{'='*64}")
+    print("k = 5 exact block split")
+    print('='*64)
+    print(f"  dim={dim5}, blocks={info5['n_blocks']}, distinct eigenvalues={len(spec5)}, "
+          f"{time.time()-t0:.1f}s")
+    k5_exact = {
+        "shape": list(rho5), "n": n5, "dimension": dim5,
+        "word_length": len(word5),
+        "method": "exact: block split H_6 ⊗ tail generators, charpoly per block over Q",
+        "split": info5,
+        "distinct_eigenvalues": len(spec5),
+        "n_positive_distinct": len(distinct_pos),
+        "leading_eigenvalues_with_multiplicity": [
+            {"value": _mp.nstr(v, 30), "multiplicity": spec5[v]}
+            for v in distinct_pos[:16]],
+        "target_q_pow_inv_hc": float(s5),
+    }
+    if best5 is not None:
+        r5 = best5[1] / best5[2]
+        k5_exact["best_distinct_ratio_match"] = {
+            "ratio": _mp.nstr(r5, 30),
+            "numerator_eigenvalue": _mp.nstr(best5[1], 30),
+            "denominator_eigenvalue": _mp.nstr(best5[2], 30),
+            "relative_error": float(abs(r5 - s5) / s5),
         }
-        print(f"  SYT enumeration/index: dim={dim5}, {time.time()-t0:.1f}s")
+        print(f"  best distinct ratio vs q^(1/9): {float(r5):.10f} "
+              f"(rel.err {float(abs(r5 - s5) / s5):.3e})")
+    wb.add_data("k5_exact_split", k5_exact)
 
-        t0 = time.time()
-        sparse_gens = {
-            g: build_sparse_generator(
-                syts=syts,
-                contents=contents,
-                syt_index=syt_index,
-                generator_1based=g + 1,
-                q=Q0,
-            )
-            for g in gens_needed
-        }
-        print(f"  Sparse generator build: {time.time()-t0:.1f}s")
-
-        def mv(vec: np.ndarray) -> np.ndarray:
-            out = vec
-            for g in word5:
-                out = sparse_gens[g] @ out
-            return out
-
-        op = LinearOperator((dim5, dim5), matvec=mv, dtype=np.float64)
-        k_req = min(eig_sample, max(dim5 - 2, 2))
-
-        t0 = time.time()
-        vals = eigs(
-            op,
-            k=k_req,
-            which="LM",
-            return_eigenvectors=False,
-            tol=1e-8,
-            maxiter=20000,
-            ncv=min(2 * k_req + 20, dim5 - 1),
-        )
-        eig_time = time.time() - t0
-        vals_real = sorted(
-            [float(np.real(v)) for v in vals if abs(np.imag(v)) < 1e-6],
-            reverse=True,
-        )
-
-        best = None
-        for i, ei in enumerate(vals_real):
-            if abs(ei) < 1e-12:
-                continue
-            for j in range(i + 1, len(vals_real)):
-                ej = vals_real[j]
-                if abs(ej) < 1e-12:
-                    continue
-                ratio = ei / ej
-                rel = abs(ratio - s5) / s5
-                if best is None or rel < best["relative_error"]:
-                    best = {
-                        "ratio": float(ratio),
-                        "relative_error": float(rel),
-                        "numerator_index": int(i),
-                        "denominator_index": int(j),
-                        "numerator_eigenvalue": float(ei),
-                        "denominator_eigenvalue": float(ej),
-                    }
-
-        print(f"  eigs(k={k_req}) runtime: {eig_time:.1f}s; "
-              f"real eigenvalues kept={len(vals_real)}")
-        if best is not None:
-            print(f"  best pairwise ratio vs q^(1/9): {best['ratio']:.10f} "
-                  f"(rel.err {best['relative_error']:.3e})")
-
-        k5_matrix_free = {
-            "attempted": True,
-            "shape": list(rho5),
-            "n": n5,
-            "dimension": dim5,
-            "word_length": len(word5),
-            "generators_used": [int(g + 1) for g in gens_needed],
-            "eig_sample_size": int(k_req),
-            "target_q_pow_inv_hc": float(s5),
-            "eigs_runtime_seconds": float(eig_time),
-            "leading_real_eigenvalues": vals_real[:32],
-            "best_pairwise_ratio_match": best,
-        }
-    except Exception as exc:
-        k5_matrix_free = {
-            "attempted": True,
-            "error": f"{type(exc).__name__}: {exc}",
-        }
-        print(f"  ⚠ k=5 matrix-free sweep failed: {k5_matrix_free['error']}")
-
-    wb.add_data("k5_matrix_free_sweep", k5_matrix_free)
 
     # ════════════════════════════════════════════════════════════════
     # Assertions
@@ -472,20 +495,10 @@ def main() -> int:
     print(f"  k=4 (ρ_4, n=10, dim=768): "
           f"rel.err to q^(1/7) = {results[4]['relative_error']:.2e}  "
           f"★ generalization confirmed")
-    if (
-        k5_matrix_free.get("attempted")
-        and isinstance(k5_matrix_free.get("best_pairwise_ratio_match"), dict)
-    ):
-        rel = k5_matrix_free["best_pairwise_ratio_match"]["relative_error"]
-        k_req = k5_matrix_free.get("eig_sample_size")
-        print(f"  k=5 (ρ_5, n=15, dim=292864): matrix-free eigs(k={k_req}) "
-              f"rel.err to q^(1/9) = {rel:.2e}")
-    elif k5_matrix_free.get("attempted"):
-        print("  k=5 (ρ_5, n=15, dim=292864): matrix-free attempt failed: "
-              f"{k5_matrix_free.get('error')}")
-    else:
-        print(f"  k=5 (ρ_5, n=15, dim=292864): out of compute scope; "
-              f"predicted q^(1/9) = {predictions[5][3]:.6f}")
+    _b5 = k5_exact.get("best_distinct_ratio_match")
+    if _b5:
+        print(f"  k=5 (ρ_5, n=15, dim={dim5}): exact block split, "
+              f"rel.err to q^(1/9) = {_b5['relative_error']:.2e}")
 
     saved = wb.save()
     summary = wb.build()
