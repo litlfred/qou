@@ -31,3 +31,17 @@ families. Production currently uses the q-Hankel f with the q₀² cell for A �
 law H reads the same nuclei with a Helm profile. A derivation of σ should start from
 a surface profile in the q-Hankel family (lattice step 1/q₀), not from a Gaussian. This
 also explains why fitting σ through c(3) gives a value that only fixes one moment.
+
+## Follow-up: the q-Hankel surface lead needs a size anchor too
+
+The natural next step was to fold the FCC core with the derived q-Hankel 0s profile
+instead of a Gaussian. But the q-Hankel density is scale-free: shells sit at r_k = p^k
+with p = 1/q₀, and r_rms = √(1 + p^{2ν}) in lattice units
+(`computations/qhankel_shape_exact.py`). Its absolute size comes only from the radius
+cell, the same q₀² anchor law H used. Giving each surface nucleon the A = 1 cell is
+the one-nucleon skin that #11341 T3 already ruled out (five times too thin).
+
+So σ stays anchored. Deriving it needs an independent length for the surface profile,
+for example the bond range e^{−r/λ̄_π} (already negative, PR 13432 B1–B4) or a
+radial-node rule for the q-Bessel shells (absent, PR 11336 D10). Neither exists now.
+Recorded as scope-(a); not attempted further.
