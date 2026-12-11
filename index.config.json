@@ -111,7 +111,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "7b40fdc2d98dc18faf2f610c0ab9c8b8af7258da",
+          "ref": "7f4768554ce0bc25959b35f235f02162d28ce2c2",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -132,9 +132,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-10",
-              "ref": "7b40fdc2d98dc18faf2f610c0ab9c8b8af7258da",
-              "evidence": "litlfred 2026-12-10 tapped \"Land + bump pin + republish (Recommended)\" on the card for folio-assistant-core#965 (author mailto icon), relayed by the coordinator; core#965 merged at 7b40fdc2d98d."
+              "on": "2026-12-11",
+              "ref": "7f4768554ce0bc25959b35f235f02162d28ce2c2",
+              "evidence": "litlfred 2026-12-11 tapped \"Merge the three, then re-pin\" (cmsg_01CLiYvjTLE97k3bqmy2GDQMXaTaF6bPU2YJPkmLd4gQrT) and \"Merge them, then re-pin\" (cmsg_01CLiYvjTLE97k3bqmy2GDQM6MGPP8ZCXizmixzgmNhsEC) in the project thread \"Fix the site's feedback panel with issue templates\". Brings folio-assistant-core #968 and #970 (feedback kinds, block-suggestion)."
             }
           }
         }
@@ -173,7 +173,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "e1e250c0e751e2b0364ea1949995fb53bf621e2d",
+          "ref": "025cf9b62c5c46329caa0abab738ddd635dfa114",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -191,9 +191,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-06",
-              "ref": "e1e250c0e751e2b0364ea1949995fb53bf621e2d",
-              "evidence": "litlfred 2026-12-06T02:17Z, project chat: \"Merge and repin as me\" / \"As needed\" (cmsg_011bkBLBMGfXd4kzKFRJBWKuEdvxhUVo7P5MpPVpVMt2E6, cmsg_011bkBLBMGfXd5jVjQMZ1KMSYwnBKymyXws); re-pin to cat-harness-tools main 3641e0f, which carries #2644 (sqlite in folio-tabular-records/v1)"
+              "on": "2026-12-11",
+              "ref": "025cf9b62c5c46329caa0abab738ddd635dfa114",
+              "evidence": "litlfred 2026-12-11 tapped \"Merge them, then re-pin\" (cmsg_01CLiYvjTLE97k3bqmy2GDQM6MGPP8ZCXizmixzgmNhsEC) in the project thread \"Fix the site's feedback panel with issue templates\". Brings cat-harness-tools #2657 (the suggest editor files through the block-suggestion form)."
             }
           }
         }
