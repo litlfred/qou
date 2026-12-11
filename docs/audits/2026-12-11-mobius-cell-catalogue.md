@@ -176,6 +176,14 @@ The connected-sum argument fails only for an operator that straddles both boxes.
 
 So Fermi antisymmetry lowers the pp and nn bond by about 15 %, not to zero. Unbinding pp and nn, and the +14.4 MeV of rank-three cells in ⁴He, are not reached by spin or exchange symmetry inside the present nucleon words. Nothing adopted.
 
+### 8.6 A pair-level cost outside the bonds? (card cmsg_01CLiYvjTLE97k3bqmy2GDQMRZPxkgXP3dkGxmrLnHUL25, recommended option)
+
+The only pair-sensitive cost in the corpus outside the bond network is the Pauli-ladder kinetic symmetry term K = −a_kin (N−Z)²/A (`computations/probes/asymmetry_pairing_residual`, P1, a_kin = ε_F/3 = 8.03 MeV, conditional on the corpus radius law, an underived step). Its literal cells (`pauli_ladder_cells_a4.py`):
+
+- one site −8.03 (p and n); pair pn +16.05, pp 0, nn 0; triangles −10.70; tetrahedron +10.70 MeV.
+
+It does favour pn over pp and nn, but it is a bulk Fermi-gas term: it puts cells on single sites (measured one-site cells are 0), its pair split is 16 MeV against the needed ≈ 2.2, and it alternates in sign at ranks 3 and 4. So it is not the missing pair term, and the corpus has no derived pair-level cost that separates pn from pp and nn at A ≤ 4. That pair-level datum, a spin–isospin-dependent two-nucleon term, is the open item. Nothing adopted.
+
 ## 9. QA review (owner "make sure all compute is updated and complete … set up QA")
 
 `computations/cell_expansion/cell_expansion_qa.py` is the standing check, registered as compute-qa gates `cell-expansion` (warn, with self-test; step in `witness-staleness.yml`) and `cell-expansion-rerun` (advisory). It checks:

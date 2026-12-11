@@ -68,6 +68,7 @@ PRODUCERS = {
     "trace_bond_spin_channels_unitary.py": ["trace_bond_spin_channels_unitary.out.md",
                                             "trace_bond_spin_channels_unitary.out.json"],
     "trace_bond_exchange_sectors.py": ["trace_bond_exchange_sectors.out.md", "trace_bond_exchange_sectors.out.json"],
+    "pauli_ladder_cells_a4.py": ["pauli_ladder_cells_a4.out.md", "pauli_ladder_cells_a4.out.json"],
 }
 LIBRARIES = {"mobius_cells.py", "fcc_shapes.py", "cell_expansion_qa.py"}
 
