@@ -6,7 +6,7 @@ export default remark({
   uses: [
     "def:coulomb-charge",
     "prop:wigner-2-coefficient",
-    "conj:gb-residue-spectral-sum",
+    "prop:gb-residue-spectral-sum",
     "prop:markov-pair-z2",
     "prop:shell-schur-weyl-self-duality",
   ],
