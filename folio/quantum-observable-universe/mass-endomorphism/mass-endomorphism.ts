@@ -76,6 +76,7 @@ export default chapter({
       blocks: [
         "gb-spectral-sequence-intro",
         "gb-spectral-sequence",
+        "gb-spectral-sequence-first-page",
         "gb-spectral-sequence-table-data",
         "spectral-sequence-collapse",
         "homological-shell-condensation",
