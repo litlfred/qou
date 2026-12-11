@@ -2,6 +2,7 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic
+import QOU.Core.RingInverse
 /-
 # The bond decay rates are the transfer matrix's spectral ratio
 
@@ -111,5 +112,70 @@ noncomputable def bondRate (q d : ℝ) : ℝ :=
 /-! ### The two claims that the ordering error cost -/
 
 /-! ### The electromagnetic ratio -/
+
+section PnDeparture
+
+variable {R : Type*} [CommRing R]
+
+/-- The colour-weighted p–n bond's departure from `−1`, exactly. With
+`x = (q + 1/q)/2` and `y = hδ/4`, `|r| = (x − y)/(x + y)` and the departure is
+`2y/(x + y)` (over any commutative ring, `1/z` read as `Ring.inverse z`). -/
+theorem pn_departure_exact (x y : R) (h : IsUnit (x + y)) :
+    1 - (x - y) * Ring.inverse (x + y) = 2 * y * Ring.inverse (x + y) := by
+  have e := Ring.mul_inverse_cancel _ h
+  · linear_combination (-1) * e
+
+/-- The denominator of the departure, cleared: `1/((q + 1/q)/2 + (q − 1/q)δ/4) = 4q/D` with
+`D = δ(q² − 1) + 2q² + 2`. -/
+theorem pn_departure_den (q δ : R) (hq : IsUnit q) (h2 : IsUnit (2 : R))
+    (hD : IsUnit (δ * (q ^ 2 - 1) + 2 * q ^ 2 + 2)) :
+    Ring.inverse ((q + Ring.inverse q) * Ring.inverse 2
+        + (q - Ring.inverse q) * δ * Ring.inverse 4)
+      = 4 * q * Ring.inverse (δ * (q ^ 2 - 1) + 2 * q ^ 2 + 2) := by
+  apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
+  have e1 := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have e4 := Ring.mul_inverse_cancel _ (show IsUnit (4 : R) by
+    have : (4 : R) = 2 * 2 := by norm_num
+    rw [this]; exact h2.mul h2)
+  have eD := Ring.mul_inverse_cancel _ hD
+  · linear_combination (-4*q^2*δ*Ring.inverse 4*Ring.inverse (δ * (q ^ 2 - 1) + 2 * q ^ 2
+      + 2) - 4*q^2*Ring.inverse 2*Ring.inverse (δ * (q ^ 2 - 1) + 2 * q ^ 2
+      + 2) - 8*q*δ*Ring.inverse q*Ring.inverse 2*Ring.inverse 4*Ring.inverse (δ * (q ^ 2 - 1)
+      + 2 * q ^ 2 + 2) + 4*q*δ*Ring.inverse q*Ring.inverse 4*Ring.inverse (δ * (q ^ 2 - 1)
+      + 2 * q ^ 2 + 2)
+      + 16*q*Ring.inverse q*Ring.inverse 2*Ring.inverse 4*Ring.inverse (δ * (q ^ 2 - 1)
+      + 2 * q ^ 2 + 2) - 4*q*Ring.inverse q*Ring.inverse 2*Ring.inverse (δ * (q ^ 2 - 1)
+      + 2 * q ^ 2 + 2) + 1) * e1
+      + (-q*Ring.inverse q*(4*q^2*δ*Ring.inverse 4*Ring.inverse (δ * (q ^ 2 - 1) + 2 * q ^ 2
+      + 2) - 16*q^2*Ring.inverse 2*Ring.inverse 4*Ring.inverse (δ * (q ^ 2 - 1) + 2 * q ^ 2 + 2)
+      + 4*q^2*Ring.inverse 2*Ring.inverse (δ * (q ^ 2 - 1) + 2 * q ^ 2
+      + 2) - 4*q*δ*Ring.inverse q*Ring.inverse 4*Ring.inverse (δ * (q ^ 2 - 1) + 2 * q ^ 2
+      + 2) - 16*q*Ring.inverse q*Ring.inverse 2*Ring.inverse 4*Ring.inverse (δ * (q ^ 2 - 1)
+      + 2 * q ^ 2 + 2) + 4*q*Ring.inverse q*Ring.inverse 2*Ring.inverse (δ * (q ^ 2 - 1)
+      + 2 * q ^ 2 + 2) - 1)) * e2
+      + (-2*q*Ring.inverse q*Ring.inverse 2*(4*q^2*Ring.inverse 2*Ring.inverse (δ * (q ^ 2 - 1)
+      + 2 * q ^ 2 + 2) + 4*q*Ring.inverse q*Ring.inverse 2*Ring.inverse (δ * (q ^ 2 - 1)
+      + 2 * q ^ 2 + 2) - 1)) * e4 + (8*q*Ring.inverse q*Ring.inverse 2*Ring.inverse 4) * eD
+
+/-- Its leading coefficient in `δ` is `(q² − 1)/(q² + 1) = tanh(ln q)`: the
+departure is `tanh(ln q)·δ + O(δ²)`. Stated as the exact rational form whose
+`δ → 0` limit gives that coefficient. -/
+theorem pn_departure_in_q (q δ : R) (hq : IsUnit q) (h2 : IsUnit (2 : R))
+    (hD : IsUnit (δ * (q ^ 2 - 1) + 2 * q ^ 2 + 2)) :
+    2 * ((q - Ring.inverse q) * δ * Ring.inverse 4)
+        * Ring.inverse ((q + Ring.inverse q) * Ring.inverse 2
+          + (q - Ring.inverse q) * δ * Ring.inverse 4)
+      = 2 * δ * (q ^ 2 - 1) * Ring.inverse (δ * (q ^ 2 - 1) + 2 * q ^ 2 + 2) := by
+  rw [pn_departure_den q δ hq h2 hD]
+  have e1 := Ring.mul_inverse_cancel q hq
+  have e4 := Ring.mul_inverse_cancel _ (show IsUnit (4 : R) by
+    have : (4 : R) = 2 * 2 := by norm_num
+    rw [this]; exact h2.mul h2)
+  · linear_combination (-2*δ*Ring.inverse (δ * (q ^ 2 - 1) + 2 * q ^ 2
+      + 2)*(4*q^2*Ring.inverse 4 - q^2 + 1)) * e1
+      + (2*q*δ*Ring.inverse q*Ring.inverse (δ * (q ^ 2 - 1) + 2 * q ^ 2 + 2)*(q - 1)*(q + 1)) * e4
+
+end PnDeparture
 
 end QOU.QBeta
