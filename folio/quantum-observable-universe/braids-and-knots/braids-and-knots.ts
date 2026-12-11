@@ -294,6 +294,7 @@ export default chapter({
         "bring-frobenius-traces",
         "bring-frobenius-traces-proof",
         "braid-prime-tests-are-frobenius-tests",
+        "braid-prime-matrix-specialisation-and-b3-nonconjugacy",
         "braid-prime-tests-interpretation-remark",
         "bar-involution-cosymmetry-folding",
         "bar-involution-cosymmetry-folding-proof",

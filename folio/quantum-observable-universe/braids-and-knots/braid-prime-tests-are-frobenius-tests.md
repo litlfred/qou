@@ -4,7 +4,7 @@ x^{N-1} = 1 \quad \text{in } (\mathbb{Z}/N)[x]/(f), \qquad 2^{N-1} \equiv 1 \pmo
 $$
 *So both composites pass the Frobenius test for $f$ and the base-$2$ Fermat test. The same holds for every root of $f$: if $A$ is an element of a $\mathbb{Z}/N$-algebra with $A^2 = 7A - 8$, then $A^{N-1} = 1$.*
 
-What this says about braid matrices, and why braids of equal length need not have equal closures, is in [the interpretation remark](#rem:braid-prime-tests-interpretation).
+What this says about braid tests in general is in [the interpretation remark](#rem:braid-prime-tests-interpretation); the specialisation to integer braid matrices, and two braids of equal length that are not conjugate, are :ref[prop:braid-prime-matrix-specialisation-and-b3-nonconjugacy].
 
 **Proof.** The statement is a pair of finite computations joined by one algebraic step.
 
