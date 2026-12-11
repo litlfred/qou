@@ -28,8 +28,8 @@ certificate and `‖p i - p j‖² = 2 - 2⟪p i, p j⟫`, to `μ ‖∑ v i •
 
 Where the certificate comes from (narrative, `prop:weighted-repulsion-global-minimum`): the energy
 is a convex function of the Gram matrix; at a critical point whose vectors satisfy exactly one
-linear relation `∑ v i p₀ i = 0`, the Lagrange multiplier matrix has rank one and equals
-`μ v vᵀ` off the diagonal. The molecular producer checks the certificate for CH₄, NH₃, H₂O
+linear relation `∑ v i p₀ i = 0`, the Lagrange multiplier matrix has rank one: it is a positive multiple of `v vᵀ`,
+which gives the certificate up to a constant factor. The molecular producer checks the certificate for CH₄, NH₃, H₂O
 and C₂H₄.
 
 ## References
