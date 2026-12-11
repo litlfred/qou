@@ -77,7 +77,7 @@ f = (−A³)^(−w)⟨L⟩, ⟨O⟩ = d = −A² − A⁻², multiplicative unde
 
 In every case the product of the cell factors reproduces f(L) exactly. For leptons, generation lives entirely in the pair cell. For the proton, no pairwise model can see the binding at all.
 
-## 6. Owner "go" (16:10Z): the exact cup–cap trace, cell by cell
+## 5. Owner "go" (16:10Z): the exact cup–cap trace, cell by cell
 
 For A ≤ 4 every FCC cluster is a clique (K2, K3, K4: one shape each), so the corpus can already route all of them under port rule P1. The routes are the P1 routes of PR 13472 (`computations/probes/cupcap_cycle_term/`, branch `claude/cupcap-cycle-term-2026-12-11`): one bond for ²H, the Amendment 1 route for ³H and ³He, the Tait route for ⁴He. Each uses the relabelling average with primary weight q^{2ℓ}/[A]_{q²}!. Over and under are the χ mirror bit, and both are reported. Inverting those numbers in the uniform convention (one pair cell for every pair) gives:
 
@@ -96,8 +96,8 @@ Reading, by the theorems:
 - Relative to the trace, the data need a **tetrahedron cell of about 9.7 MeV** (9.24 + 0.44) and triangle cells of about 1.0 to 1.8 MeV, from something outside the bond network. Meanwhile the trace's pair cell is 0.73 MeV too large. This is the "~12 MeV", now located exactly: one rank-4 cell on the tetrahedron, together with the pair-scale excess.
 - Past four sites, a P1 route has to drop bonds wherever a nucleon has more than three neighbours. That makes the port cap a choice of routing, and the corpus has no permutation-invariant rule for it (the open item of PR 13472). Until there is one, the trace cell terms of the 131 five-site and 1,211 six-site shapes are not defined, so no shape-by-shape comparison past A = 4 can be made.
 
-## 5. What this does not do
+## 6. What this does not do
 
 - Nothing is wired and no route is selected by residual.
-- The trace cell terms are computed only for A ≤ 4 (§6). Shapes of 5 and 6 sites need a P1 route rule first.
+- The trace cell terms are computed only for A ≤ 4 (§5). Shapes of 5 and 6 sites need a P1 route rule first.
 - The sublink cell factors use the Kauffman bracket as the trace observable. Wiring them to the scored mass identity needs the mass map on sublinks, which is a separate derivation.
