@@ -155,6 +155,9 @@ theorem ninv_permOf_succ (m : ℕ) (b : cosetIndex m) (j : Fin (m + 2)) :
     ninv (permOf (m + 1) (b, j)) = ninv (permOf m b) + j.val :=
   ninv_permIncl_mul_descPerm m _ j.val (by have := j.isLt; omega)
 
+-- Lean 4.35 port (as in #9400): `cosetIndex (m + 1)` is a product synonym that `rw` only sees
+-- through with the pre-4.35 defeq check.
+set_option backward.isDefEq.respectTransparency false in
 /-- **Right multiplication by `σ_i` at an ascent stays in the coset family**, and on the
 permutation side it multiplies by `s_i`. -/
 theorem cosetFam_mul_σ_of_ascent : ∀ (m : ℕ) (p : cosetIndex m) (i : Fin m),
