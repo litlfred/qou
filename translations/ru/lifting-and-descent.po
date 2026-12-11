@@ -7,10 +7,6 @@ msgstr ""
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/lifting-and-descent/descent-reduction-zero.md:5
-msgid ":refterm[Aether parameter]{#aether-parameter}. The aether parameter $q(p) = 1 + \\lVert L\\wedge F_A^{+}\\rVert(p)$ (<a0>$\\mathbb{C}$-aether via Levi form</a0>) assigns a definite quantum constant $q\\in[1,\\infty)$ to each point, encoding the full QOU content at that point."
-msgstr ":refterm[Параметр эфира]{#aether-parameter}. Параметр эфира $q(p) = 1 + \\lVert L\\wedge F_A^{+}\\rVert(p)$ (<a0>$\\mathbb{C}$-эфир через форму Леви</a0>) сопоставляет каждой точке определённую квантовую константу $q\\in[1,\\infty)$, кодирующую всё содержание QOU в этой точке."
-
 #: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts
 msgctxt "title"
 msgid "Jet Prolongation and the Recursive Brane Tower"
@@ -60,6 +56,10 @@ msgstr "Спуск"
 msgctxt "title"
 msgid "Cosimplicial Crossed Groupoid Structure"
 msgstr "Косимплициальная структура скрещённого группоида"
+
+#: folio/quantum-observable-universe/lifting-and-descent/descent-reduction-zero.md:5
+msgid ":refterm[Aether parameter]{#aether-parameter}. The aether parameter $q(p) = 1 + \\lVert L\\wedge F_A^{+}\\rVert(p)$ (<a0>$\\mathbb{C}$-aether via Levi form</a0>) assigns a definite quantum constant $q\\in[1,\\infty)$ to each point, encoding the full QOU content at that point."
+msgstr ":refterm[Параметр эфира]{#aether-parameter}. Параметр эфира $q(p) = 1 + \\lVert L\\wedge F_A^{+}\\rVert(p)$ (<a0>$\\mathbb{C}$-эфир через форму Леви</a0>) сопоставляет каждой точке определённую квантовую константу $q\\in[1,\\infty)$, кодирующую всё содержание QOU в этой точке."
 
 #: folio/quantum-observable-universe/lifting-and-descent/vacuum-state-su2.md:38
 msgid ":refterm[Bring's surface]{#brings-surface} specialisation. On Bring's QOU at the specific :refterm[aether parameter]{#aether-parameter} $q_0$ (recorded in the archimedean witness ledger), the Haar state evaluates to:"
@@ -3632,11 +3632,3 @@ msgstr "работать формально по $\\hbar = q - 1$ на слое;
 #: folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-su2.md:12
 msgid "Yekutieli's criterion. The lifting condition for a central extension of gerbes on a smooth projective variety $S$ banded by $\\mathcal{B}$ holds whenever $H^2(S, \\mathcal{B})$ classifies gerbes faithfully. A lift from level $n$ to level $n{+}1$ exists if and only if the obstruction class $\\kappa_n \\in H^2(\\mathcal{S}, \\mathcal{B})$ vanishes."
 msgstr "Критерий Йекутиэли. Условие поднятия для центрального расширения гербов на гладком проективном многообразии $S$ с полосой $\\mathcal{B}$ выполняется всякий раз, когда $H^2(S, \\mathcal{B})$ точно классифицирует гербы. Подъём с уровня $n$ на уровень $n{+}1$ существует тогда и только тогда, когда класс препятствия $\\kappa_n \\in H^2(\\mathcal{S}, \\mathcal{B})$ обращается в нуль."
-
-#~ msgctxt "title"
-#~ msgid "Localized Knots"
-#~ msgstr "Локализованные узлы"
-
-#~ msgctxt "title"
-#~ msgid "Archimedean specialisations: foundations"
-#~ msgstr "Архимедовы специализации: основания"

@@ -6,7 +6,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/q-heat-equation-unique-proof.md",
    "line": 13,
-   "segment": "quantum-observable-universes#757",
+   "segment": "quantum-observable-universes#762",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -78,7 +78,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/q-dilog-heat-partition.md",
    "line": 1,
-   "segment": "quantum-observable-universes#1096",
+   "segment": "quantum-observable-universes#1106",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -126,7 +126,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/crossing-application-chains.md",
    "line": 1,
-   "segment": "quantum-observable-universes#418",
+   "segment": "quantum-observable-universes#417",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -150,7 +150,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/two-layer-pre-vs-post-tau-readout.md",
    "line": 4,
-   "segment": "quantum-observable-universes#826",
+   "segment": "quantum-observable-universes#831",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -174,7 +174,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/dirac-square-varying-parameter-proof.md",
    "line": 5,
-   "segment": "quantum-observable-universes#1153",
+   "segment": "quantum-observable-universes#1163",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -198,7 +198,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/tannaka-krein-reconstruction-proof.md",
    "line": 1,
-   "segment": "quantum-observable-universes#852",
+   "segment": "quantum-observable-universes#857",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -222,7 +222,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/braiding-induced-ordering-interpretation.md",
    "line": 3,
-   "segment": "quantum-observable-universes#1908",
+   "segment": "quantum-observable-universes#1919",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -270,7 +270,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/pawlowski-leitner-inner-product.md",
    "line": 1,
-   "segment": "quantum-observable-universes#1109",
+   "segment": "quantum-observable-universes#1119",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -294,7 +294,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/reeb-flow-bridge.md",
    "line": 1,
-   "segment": "quantum-observable-universes#538",
+   "segment": "quantum-observable-universes#541",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -344,7 +344,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-universes/categorical-jet.md",
    "line": 21,
-   "segment": "quantum-universes#573",
+   "segment": "quantum-universes#574",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -394,7 +394,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/q-heat-equation-unique-proof.md",
    "line": 1,
-   "segment": "quantum-observable-universes#241",
+   "segment": "quantum-observable-universes#242",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -442,7 +442,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/first-step-causal-glide-and-spiroid-opening-proof.md",
    "line": 9,
-   "segment": "quantum-observable-universes#1033",
+   "segment": "quantum-observable-universes#1044",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -514,7 +514,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/q-laplacian-spectral-tower.md",
    "line": 9,
-   "segment": "quantum-observable-universes#224",
+   "segment": "quantum-observable-universes#225",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -610,7 +610,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/aether-as-observer-colimit.md",
    "line": 21,
-   "segment": "quantum-observable-universes#235",
+   "segment": "quantum-observable-universes#236",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -780,7 +780,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-hamiltonian.md",
    "line": 21,
-   "segment": "quantum-observable-universes#0",
+   "segment": "quantum-observable-universes#25",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -804,7 +804,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/aether-as-observer-colimit.md",
    "line": 15,
-   "segment": "quantum-observable-universes#422",
+   "segment": "quantum-observable-universes#421",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -878,7 +878,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/su2-emergence-proof.md",
    "line": 3,
-   "segment": "quantum-observable-universes#1322",
+   "segment": "quantum-observable-universes#1333",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -926,7 +926,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-dq-squared-proof.md",
    "line": 17,
-   "segment": "quantum-observable-universes#970",
+   "segment": "quantum-observable-universes#977",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -950,7 +950,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/odd-dirac-square-laplacian.md",
    "line": 8,
-   "segment": "quantum-observable-universes#515",
+   "segment": "quantum-observable-universes#517",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -1118,7 +1118,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/dirac-square-varying-parameter-proof.md",
    "line": 7,
-   "segment": "quantum-observable-universes#755",
+   "segment": "quantum-observable-universes#760",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -1166,7 +1166,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/dq-squared-proof.md",
    "line": 3,
-   "segment": "quantum-observable-universes#1366",
+   "segment": "quantum-observable-universes#1377",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -1190,7 +1190,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-dq-squared-proof.md",
    "line": 9,
-   "segment": "quantum-observable-universes#1252",
+   "segment": "quantum-observable-universes#1263",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -1238,7 +1238,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/q-exp-entire-proof.md",
    "line": 5,
-   "segment": "quantum-observable-universes#886",
+   "segment": "quantum-observable-universes#891",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -1286,7 +1286,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-universes/closed-diagram-frame-coinvariant.md",
    "line": 6,
-   "segment": "quantum-universes#432",
+   "segment": "quantum-universes#433",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -1310,7 +1310,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/su2-emergence.md",
    "line": 23,
-   "segment": "quantum-observable-universes#762",
+   "segment": "quantum-observable-universes#767",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -1408,7 +1408,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding.md",
    "line": 1,
-   "segment": "quantum-observable-universes#1105",
+   "segment": "quantum-observable-universes#1115",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -1432,7 +1432,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/palatini-trace-reversal.md",
    "line": 13,
-   "segment": "quantum-observable-universes#675",
+   "segment": "quantum-observable-universes#680",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -1504,7 +1504,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/c-quantum-observable-universe.md",
    "line": 9,
-   "segment": "quantum-observable-universes#1444",
+   "segment": "quantum-observable-universes#1455",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -1528,7 +1528,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/q-resolvent-unique-proof.md",
    "line": 1,
-   "segment": "quantum-observable-universes#834",
+   "segment": "quantum-observable-universes#839",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -1552,7 +1552,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/substrate-line-bundle-base-not-fibre.md",
    "line": 6,
-   "segment": "quantum-observable-universes#86",
+   "segment": "quantum-observable-universes#87",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -1576,7 +1576,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/q-laplacian-interpretation.md",
    "line": 1,
-   "segment": "quantum-observable-universes#1101",
+   "segment": "quantum-observable-universes#1111",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -1624,7 +1624,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/internal-coend-reflection-equation-algebra.md",
    "line": 15,
-   "segment": "quantum-observable-universes#1970",
+   "segment": "quantum-observable-universes#1982",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -1672,7 +1672,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-4-proof.md",
    "line": 3,
-   "segment": "quantum-observable-universes#165",
+   "segment": "quantum-observable-universes#166",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -1720,7 +1720,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/affine-chart-origin-of-i-and-q.md",
    "line": 1,
-   "segment": "quantum-observable-universes#247",
+   "segment": "quantum-observable-universes#248",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -1744,7 +1744,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/laplace-fourier-wick-rotation.md",
    "line": 7,
-   "segment": "quantum-observable-universes#1456",
+   "segment": "quantum-observable-universes#1467",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -1864,7 +1864,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-laplace-transform-exists-proof.md",
    "line": 7,
-   "segment": "quantum-observable-universes#562",
+   "segment": "quantum-observable-universes#566",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -1888,7 +1888,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/jackson-q-bessel-contiguity-recurrence.md",
    "line": 1,
-   "segment": "quantum-observable-universes#690",
+   "segment": "quantum-observable-universes#695",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -1912,7 +1912,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.md",
    "line": 3,
-   "segment": "quantum-observable-universes#1891",
+   "segment": "quantum-observable-universes#1902",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -1960,7 +1960,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/reeb-contact-universal-computer.md",
    "line": 1,
-   "segment": "quantum-observable-universes#1077",
+   "segment": "quantum-observable-universes#1087",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -2008,7 +2008,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/braiding-induced-ordering-proof.md",
    "line": 3,
-   "segment": "quantum-observable-universes#1955",
+   "segment": "quantum-observable-universes#1966",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -2032,7 +2032,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure-proof.md",
    "line": 25,
-   "segment": "quantum-observable-universes#1398",
+   "segment": "quantum-observable-universes#1409",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -2082,7 +2082,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-hamiltonian.md",
    "line": 40,
-   "segment": "quantum-observable-universes#821",
+   "segment": "quantum-observable-universes#826",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -2154,7 +2154,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-universes/frobenius-pairing-unique-proof.md",
    "line": 3,
-   "segment": "quantum-universes#589",
+   "segment": "quantum-universes#590",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -2178,7 +2178,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-remark.md",
    "line": 5,
-   "segment": "quantum-observable-universes#2018",
+   "segment": "quantum-observable-universes#2030",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -2250,7 +2250,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/substrate-radial-coordinate.md",
    "line": 11,
-   "segment": "quantum-observable-universes#1983",
+   "segment": "quantum-observable-universes#1995",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -2274,7 +2274,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/braiding-eigenvalue-extraction-proof.md",
    "line": 11,
-   "segment": "quantum-observable-universes#1009",
+   "segment": "quantum-observable-universes#1019",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -2322,7 +2322,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/q-logarithm-unique-proof.md",
    "line": 3,
-   "segment": "quantum-observable-universes#1956",
+   "segment": "quantum-observable-universes#1967",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -2372,7 +2372,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-q-ext-deriv-exists-proof.md",
    "line": 15,
-   "segment": "quantum-observable-universes#1176",
+   "segment": "quantum-observable-universes#1186",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -2396,7 +2396,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-1-proof.md",
    "line": 3,
-   "segment": "quantum-observable-universes#1898",
+   "segment": "quantum-observable-universes#1909",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -2444,7 +2444,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/outro-quantum-observable-universes.md",
    "line": 1,
-   "segment": "quantum-observable-universes#1083",
+   "segment": "quantum-observable-universes#1093",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -2468,7 +2468,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/crossing-application-chains-proof.md",
    "line": 1,
-   "segment": "quantum-observable-universes#164",
+   "segment": "quantum-observable-universes#165",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -2492,7 +2492,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/pawlowski-leitner-basis.md",
    "line": 1,
-   "segment": "quantum-observable-universes#475",
+   "segment": "quantum-observable-universes#476",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -2516,7 +2516,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-lichnerowicz.md",
    "line": 1,
-   "segment": "quantum-observable-universes#663",
+   "segment": "quantum-observable-universes#668",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -2540,7 +2540,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/reeb-u1-five-roles.md",
    "line": 6,
-   "segment": "quantum-observable-universes#113",
+   "segment": "quantum-observable-universes#114",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -2564,7 +2564,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.md",
    "line": 9,
-   "segment": "quantum-observable-universes#1284",
+   "segment": "quantum-observable-universes#1295",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -2660,7 +2660,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe.md",
    "line": 1,
-   "segment": "quantum-observable-universes#142",
+   "segment": "quantum-observable-universes#143",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -2684,7 +2684,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/observation-fermion-action.md",
    "line": 7,
-   "segment": "quantum-observable-universes#786",
+   "segment": "quantum-observable-universes#791",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -2756,7 +2756,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-1-proof.md",
    "line": 7,
-   "segment": "quantum-observable-universes#820",
+   "segment": "quantum-observable-universes#825",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -2780,7 +2780,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-lichnerowicz.md",
    "line": 12,
-   "segment": "quantum-observable-universes#186",
+   "segment": "quantum-observable-universes#187",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -2804,7 +2804,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-q-ext-deriv-unique-proof.md",
    "line": 11,
-   "segment": "quantum-observable-universes#1231",
+   "segment": "quantum-observable-universes#1241",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -2828,7 +2828,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/ontological-transcription-counting-ring-proof.md",
    "line": 25,
-   "segment": "quantum-observable-universes#525",
+   "segment": "quantum-observable-universes#527",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -2876,7 +2876,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/q-generic-ground-ring.md",
    "line": 11,
-   "segment": "quantum-observable-universes#1455",
+   "segment": "quantum-observable-universes#1466",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -2900,7 +2900,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/ontological-transcription-counting-ring.md",
    "line": 13,
-   "segment": "quantum-observable-universes#742",
+   "segment": "quantum-observable-universes#747",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -2972,7 +2972,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/transcription-fibre-rank-two.md",
    "line": 23,
-   "segment": "quantum-observable-universes#911",
+   "segment": "quantum-observable-universes#918",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -2996,7 +2996,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/loop-parameter-lift-proof.md",
    "line": 3,
-   "segment": "quantum-observable-universes#1935",
+   "segment": "quantum-observable-universes#1946",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -3116,7 +3116,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-laplace-monoidal.md",
    "line": 7,
-   "segment": "quantum-observable-universes#1210",
+   "segment": "quantum-observable-universes#1220",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -3140,7 +3140,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-laplace-q-heat-resolvent.md",
    "line": 1,
-   "segment": "quantum-observable-universes#1267",
+   "segment": "quantum-observable-universes#1278",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -3164,7 +3164,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/q-laplacian-spectral-tower.md",
    "line": 1,
-   "segment": "quantum-observable-universes#892",
+   "segment": "quantum-observable-universes#897",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -3284,7 +3284,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/pawlowski-leitner-basis.md",
    "line": 13,
-   "segment": "quantum-observable-universes#430",
+   "segment": "quantum-observable-universes#429",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -3308,7 +3308,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/complex-substrate-interpretation.md",
    "line": 7,
-   "segment": "quantum-observable-universes#1291",
+   "segment": "quantum-observable-universes#1302",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -3332,7 +3332,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-fourier-transform-properties.md",
    "line": 1,
-   "segment": "quantum-observable-universes#1968",
+   "segment": "quantum-observable-universes#1980",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -3358,7 +3358,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/internal-coend-reflection-equation-algebra.md",
    "line": 1,
-   "segment": "quantum-observable-universes#1147",
+   "segment": "quantum-observable-universes#1157",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -3382,7 +3382,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-self-duality-proof.md",
    "line": 1,
-   "segment": "quantum-observable-universes#856",
+   "segment": "quantum-observable-universes#861",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -3406,7 +3406,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/ontological-transcription-counting-ring-proof.md",
    "line": 14,
-   "segment": "quantum-observable-universes#743",
+   "segment": "quantum-observable-universes#748",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -3430,7 +3430,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/dirac-power-expansion-proof.md",
    "line": 9,
-   "segment": "quantum-observable-universes#596",
+   "segment": "quantum-observable-universes#601",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -3502,7 +3502,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/fermion-boson-decomposition.md",
    "line": 1,
-   "segment": "quantum-observable-universes#659",
+   "segment": "quantum-observable-universes#664",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -3622,7 +3622,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/loop-parameter-lift.md",
    "line": 1,
-   "segment": "quantum-observable-universes#721",
+   "segment": "quantum-observable-universes#726",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -3670,7 +3670,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-universes/quantum-universe-frobenius-pairing-unique-intro.md",
    "line": 5,
-   "segment": "quantum-universes#423",
+   "segment": "quantum-universes#424",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -3742,7 +3742,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-universes/pivotal-structures-torsor-proof.md",
    "line": 5,
-   "segment": "quantum-universes#552",
+   "segment": "quantum-universes#553",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -3790,7 +3790,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/q-laplacian-spectral-tower-proof.md",
    "line": 9,
-   "segment": "quantum-observable-universes#1942",
+   "segment": "quantum-observable-universes#1953",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -3814,7 +3814,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/hilbert-series-vertex-weight.md",
    "line": 16,
-   "segment": "quantum-observable-universes#411",
+   "segment": "quantum-observable-universes#410",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -3838,7 +3838,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/fibre-rank-naturality.md",
    "line": 15,
-   "segment": "quantum-observable-universes#1213",
+   "segment": "quantum-observable-universes#1223",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -3886,7 +3886,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/observation-physical-roles.md",
    "line": 12,
-   "segment": "quantum-observable-universes#957",
+   "segment": "quantum-observable-universes#964",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -3934,7 +3934,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/adelic-tate-squeeze.md",
    "line": 4,
-   "segment": "quantum-observable-universes#98",
+   "segment": "quantum-observable-universes#99",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -4006,7 +4006,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/markov-trace-ring-level.md",
    "line": 1,
-   "segment": "quantum-observable-universes#715",
+   "segment": "quantum-observable-universes#720",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -4030,7 +4030,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-q-ext-deriv-unique.md",
    "line": 10,
-   "segment": "quantum-observable-universes#94",
+   "segment": "quantum-observable-universes#95",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -4054,7 +4054,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace-proof.md",
    "line": 19,
-   "segment": "quantum-observable-universes#1281",
+   "segment": "quantum-observable-universes#1292",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -4102,7 +4102,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/levi-generalisation.md",
    "line": 3,
-   "segment": "quantum-observable-universes#759",
+   "segment": "quantum-observable-universes#764",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -4126,7 +4126,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/odd-dirac-square-laplacian.md",
    "line": 18,
-   "segment": "quantum-observable-universes#481",
+   "segment": "quantum-observable-universes#482",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -4150,7 +4150,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe-remark.md",
    "line": 1,
-   "segment": "quantum-observable-universes#127",
+   "segment": "quantum-observable-universes#128",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -4246,7 +4246,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-chart-transition-semidirect.md",
    "line": 9,
-   "segment": "quantum-observable-universes#1203",
+   "segment": "quantum-observable-universes#1213",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -4272,7 +4272,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/beta-eq-ln-q-dictionary.md",
    "line": 7,
-   "segment": "quantum-observable-universes#1453",
+   "segment": "quantum-observable-universes#1464",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -4296,7 +4296,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-laplace-three-contexts.md",
    "line": 1,
-   "segment": "quantum-observable-universes#806",
+   "segment": "quantum-observable-universes#811",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -4320,7 +4320,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter-exists.md",
    "line": 3,
-   "segment": "quantum-observable-universes#913",
+   "segment": "quantum-observable-universes#920",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -4368,7 +4368,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-q-ext-deriv-unique.md",
    "line": 12,
-   "segment": "quantum-observable-universes#545",
+   "segment": "quantum-observable-universes#548",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -4512,7 +4512,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding.md",
    "line": 7,
-   "segment": "quantum-observable-universes#944",
+   "segment": "quantum-observable-universes#951",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -4560,7 +4560,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-2-proof.md",
    "line": 17,
-   "segment": "quantum-observable-universes#183",
+   "segment": "quantum-observable-universes#184",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -4584,7 +4584,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-reeb.md",
    "line": 9,
-   "segment": "quantum-observable-universes#982",
+   "segment": "quantum-observable-universes#990",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -4608,7 +4608,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/germ-commutator-q-curvature-proof.md",
    "line": 13,
-   "segment": "quantum-observable-universes#408",
+   "segment": "quantum-observable-universes#408 (since removed)",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -4848,7 +4848,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/q-dilog-archimedean.md",
    "line": 1,
-   "segment": "quantum-observable-universes#805",
+   "segment": "quantum-observable-universes#810",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -4872,7 +4872,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/hilbert-series-vertex-weight.md",
    "line": 18,
-   "segment": "quantum-observable-universes#1905",
+   "segment": "quantum-observable-universes#1916",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -4944,7 +4944,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-hamiltonian.md",
    "line": 39,
-   "segment": "quantum-observable-universes#819",
+   "segment": "quantum-observable-universes#824",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -4968,7 +4968,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/reeb-physical.md",
    "line": 1,
-   "segment": "quantum-observable-universes#1238",
+   "segment": "quantum-observable-universes#1248",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -5016,7 +5016,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/pre-archimedean-figure-eight-bloch-class.md",
    "line": 18,
-   "segment": "quantum-observable-universes#431",
+   "segment": "quantum-observable-universes#430",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -5040,7 +5040,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/germ-commutator-q-curvature.md",
    "line": 33,
-   "segment": "quantum-observable-universes#2008",
+   "segment": "quantum-observable-universes#2020",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -5064,7 +5064,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-action-notation-su2.md",
    "line": 4,
-   "segment": "quantum-observable-universes#489",
+   "segment": "quantum-observable-universes#490",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -5088,7 +5088,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/i-as-braiding-orientation.md",
    "line": 5,
-   "segment": "quantum-observable-universes#202",
+   "segment": "quantum-observable-universes#203",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -5112,7 +5112,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe-remark.md",
    "line": 9,
-   "segment": "quantum-observable-universes#110",
+   "segment": "quantum-observable-universes#111",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -5136,7 +5136,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/braiding-eigenvalue-extraction.md",
    "line": 4,
-   "segment": "quantum-observable-universes#1362",
+   "segment": "quantum-observable-universes#1373",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -5160,7 +5160,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-action-exists-proof.md",
    "line": 16,
-   "segment": "quantum-observable-universes#1014",
+   "segment": "quantum-observable-universes#1024",
    "round": 1,
    "kind": "sample",
    "locale": "fr",
@@ -5330,7 +5330,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-fourier-transform-properties.md",
    "line": 1,
-   "segment": "quantum-observable-universes#1968",
+   "segment": "quantum-observable-universes#1980",
    "round": 2,
    "kind": "refix",
    "locale": "fr",
@@ -5426,7 +5426,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-chart-transition-semidirect.md",
    "line": 9,
-   "segment": "quantum-observable-universes#1203",
+   "segment": "quantum-observable-universes#1213",
    "round": 2,
    "kind": "refix",
    "locale": "fr",
@@ -5474,7 +5474,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure-proof.md",
    "line": 25,
-   "segment": "quantum-observable-universes#1398",
+   "segment": "quantum-observable-universes#1409",
    "round": 2,
    "kind": "refix",
    "locale": "fr",
@@ -5498,7 +5498,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/aether-as-observer-colimit.md",
    "line": 15,
-   "segment": "quantum-observable-universes#422",
+   "segment": "quantum-observable-universes#421",
    "round": 2,
    "kind": "refix",
    "locale": "fr",
@@ -5522,7 +5522,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/aether-as-observer-colimit.md",
    "line": 21,
-   "segment": "quantum-observable-universes#235",
+   "segment": "quantum-observable-universes#236",
    "round": 2,
    "kind": "refix",
    "locale": "fr",
@@ -5546,7 +5546,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/pawlowski-leitner-inner-product-interpretation.md",
    "line": 3,
-   "segment": "quantum-observable-universes#1171",
+   "segment": "quantum-observable-universes#1181",
    "round": 2,
    "kind": "fresh",
    "locale": "fr",
@@ -5642,7 +5642,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/fibre-rank-naturality.md",
    "line": 13,
-   "segment": "quantum-observable-universes#1917",
+   "segment": "quantum-observable-universes#1928",
    "round": 2,
    "kind": "fresh",
    "locale": "fr",
@@ -5666,7 +5666,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-coordinate-ring-proof.md",
    "line": 20,
-   "segment": "quantum-observable-universes#733",
+   "segment": "quantum-observable-universes#738",
    "round": 2,
    "kind": "fresh",
    "locale": "fr",
@@ -5714,7 +5714,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/tannaka-krein-reconstruction.md",
    "line": 1,
-   "segment": "quantum-observable-universes#704",
+   "segment": "quantum-observable-universes#709",
    "round": 2,
    "kind": "fresh",
    "locale": "fr",
@@ -5738,7 +5738,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/two-observer-parallelogram.md",
    "line": 1,
-   "segment": "quantum-observable-universes#685",
+   "segment": "quantum-observable-universes#690",
    "round": 2,
    "kind": "fresh",
    "locale": "fr",
@@ -5762,7 +5762,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/q-laplacian-interpretation.md",
    "line": 7,
-   "segment": "quantum-observable-universes#131",
+   "segment": "quantum-observable-universes#132",
    "round": 2,
    "kind": "fresh",
    "locale": "fr",
@@ -5786,7 +5786,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/fiber-adjoint-involution-proof.md",
    "line": 7,
-   "segment": "quantum-observable-universes#963",
+   "segment": "quantum-observable-universes#970",
    "round": 2,
    "kind": "fresh",
    "locale": "fr",
@@ -5930,7 +5930,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-self-duality.md",
    "line": 1,
-   "segment": "quantum-observable-universes#637",
+   "segment": "quantum-observable-universes#642",
    "round": 2,
    "kind": "fresh",
    "locale": "fr",
@@ -5954,7 +5954,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.md",
    "line": 1,
-   "segment": "quantum-observable-universes#688",
+   "segment": "quantum-observable-universes#693",
    "round": 2,
    "kind": "fresh",
    "locale": "fr",
@@ -6076,7 +6076,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/q-exp-p-adic.md",
    "line": 1,
-   "segment": "quantum-observable-universes#1393",
+   "segment": "quantum-observable-universes#1404",
    "round": 2,
    "kind": "fresh",
    "locale": "fr",
@@ -6172,7 +6172,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/woronowicz-3d-laurent-torus-spinor.md",
    "line": 1,
-   "segment": "quantum-observable-universes#814",
+   "segment": "quantum-observable-universes#819",
    "round": 2,
    "kind": "fresh",
    "locale": "fr",
@@ -6220,7 +6220,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-universes/frobenius-hopf-two-coproducts.md",
    "line": 10,
-   "segment": "quantum-universes#439",
+   "segment": "quantum-universes#440",
    "round": 2,
    "kind": "fresh",
    "locale": "fr",
@@ -6244,7 +6244,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-universes/frobenius-pairing-unique-proof.md",
    "line": 13,
-   "segment": "quantum-universes#435",
+   "segment": "quantum-universes#436",
    "round": 2,
    "kind": "fresh",
    "locale": "fr",
@@ -6292,7 +6292,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/first-step-causal-glide-and-spiroid-opening.md",
    "line": 32,
-   "segment": "quantum-observable-universes#177",
+   "segment": "quantum-observable-universes#178",
    "round": 2,
    "kind": "fresh",
    "locale": "fr",
@@ -6316,7 +6316,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/adelic-tate-squeeze.md",
    "line": 1,
-   "segment": "quantum-observable-universes#1043",
+   "segment": "quantum-observable-universes#1053",
    "round": 2,
    "kind": "fresh",
    "locale": "fr",
@@ -6388,7 +6388,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/dilog-pentagon-is-associator.md",
    "line": 1,
-   "segment": "quantum-observable-universes#421",
+   "segment": "quantum-observable-universes#420",
    "round": 2,
    "kind": "fresh",
    "locale": "fr",
@@ -6436,7 +6436,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-dq-squared.md",
    "line": 1,
-   "segment": "quantum-observable-universes#711",
+   "segment": "quantum-observable-universes#716",
    "round": 2,
    "kind": "fresh",
    "locale": "fr",
@@ -6582,7 +6582,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-q-ext-deriv-remark.md",
    "line": 7,
-   "segment": "quantum-observable-universes#1446",
+   "segment": "quantum-observable-universes#1457",
    "round": 2,
    "kind": "fresh",
    "locale": "fr",
@@ -6654,7 +6654,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/frobenius-integration.md",
    "line": 1,
-   "segment": "quantum-observable-universes#1233",
+   "segment": "quantum-observable-universes#1243",
    "round": 2,
    "kind": "fresh",
    "locale": "fr",
@@ -6750,7 +6750,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/su2-emergence-volume-determinant.md",
    "line": 5,
-   "segment": "quantum-observable-universes#903",
+   "segment": "quantum-observable-universes#909",
    "round": 2,
    "kind": "fresh",
    "locale": "fr",
@@ -6774,7 +6774,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/observation-energy-proof.md",
    "line": 15,
-   "segment": "quantum-observable-universes#816",
+   "segment": "quantum-observable-universes#821",
    "round": 2,
    "kind": "fresh",
    "locale": "fr",
@@ -6846,7 +6846,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/substrate-self-duality-proof.md",
    "line": 11,
-   "segment": "quantum-observable-universes#1458",
+   "segment": "quantum-observable-universes#1469",
    "round": 2,
    "kind": "fresh",
    "locale": "fr",
@@ -6870,7 +6870,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-2-proof.md",
    "line": 21,
-   "segment": "quantum-observable-universes#1247",
+   "segment": "quantum-observable-universes#1258",
    "round": 2,
    "kind": "fresh",
    "locale": "fr",
@@ -6942,7 +6942,7 @@
   {
    "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-reeb-derivation.md",
    "line": 8,
-   "segment": "quantum-observable-universes#1376",
+   "segment": "quantum-observable-universes#1387",
    "round": 2,
    "kind": "fresh",
    "locale": "fr",
@@ -6985,6 +6985,392 @@
    "severity": null,
    "findings": [],
    "reasoning": "Claims, quantifiers, numbers, named entities, math and markup preserved; differences are word order, inflection, same-sense synonyms or parenthetical glosses.",
+   "fixedAfter": false
+  },
+  {
+   "block": "folio/quantum-observable-universe/quantum-universes/categorical-connection-su2.md",
+   "line": 11,
+   "segment": "quantum-universes#391",
+   "round": 3,
+   "kind": "addendum-c11",
+   "locale": "fr",
+   "backTranslation": "the inverse is $g^{-1} = g^\\dagger = \\bigl(\\begin{smallmatrix} \\bar{\\alpha} & \\bar{\\beta} \\\\ -\\beta & \\alpha \\end{smallmatrix}\\bigr)$. The Maurer--Cartan form evaluates to:",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Same meaning; wording only.",
+   "fixedAfter": false
+  },
+  {
+   "block": "folio/quantum-observable-universe/quantum-observable-universes/transcription-fibre-rank-two.md",
+   "line": 4,
+   "segment": "quantum-observable-universes#66",
+   "round": 3,
+   "kind": "addendum-c11",
+   "locale": "fr",
+   "backTranslation": "(Rational emergent unitarity in rank $2$) Over any ordered field $K$ with $q \\in K$, $q > 0$ and $q \\neq 1$, let $E = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\in \\mathrm{GL}_2(K)$ be an arbitrary duality matrix of rank $2$ satisfying Bichon's Temperley--Lieb loop equation $\\operatorname{Tr}(E^{-1} E^{\\mathsf{T}}) = -(q + q^{-1})$, or equivalently $2ad - b^2 - c^2 = -(q + q^{-1})(ad - bc)$ (\\cite{bichon2003}). Then:",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Same meaning; wording only.",
+   "fixedAfter": false
+  },
+  {
+   "block": "folio/quantum-observable-universe/quantum-observable-universes/reeb-su2.md",
+   "line": 1,
+   "segment": "quantum-observable-universes#431",
+   "round": 3,
+   "kind": "addendum-c11",
+   "locale": "fr",
+   "backTranslation": "For $G = \\mathrm{SU}(2)$, the :refterm[maximal torus]{#maximal-torus} $T = \\mathrm{U}(1)$ has as generator $\\xi = \\frac{1}{2}\\begin{smallmatrix} 1 & 0 \\\\ 0 & -1 \\end{smallmatrix} \\in \\mathfrak{su}(2)$. On $A = \\mathcal{O}(\\mathrm{SU}(2))$, $\\xi$ acts as the left-invariant vector field. The canonical $1$-form is $\\varTheta_A = \\omega_3$, which satisfies $\\omega_3(\\xi) = 1$. The horizontal forms are those that have no component in $\\omega_3$. In the Archimedean realization on a CR manifold $(M, \\varTheta)$, $\\xi$ is the Reeb vector field, with $\\iota_\\xi d\\varTheta = 0$.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Same meaning; wording only.",
+   "fixedAfter": false
+  },
+  {
+   "block": "folio/quantum-observable-universe/quantum-observable-universes/first-step-causal-glide-and-spiroid-opening-proof.md",
+   "line": 3,
+   "segment": "quantum-observable-universes#454",
+   "round": 3,
+   "kind": "addendum-c11",
+   "locale": "fr",
+   "backTranslation": "For clause (2), $B_2(q)^{-1} = \\begin{pmatrix} 1 & 0 \\\\ 1 & -q^{-1} \\end{pmatrix}$ satisfies $B_2(q) B_2(q)^{-1} = I_2$ since $q \\cdot q^{-1} = 1$, which gives $V(q, q^{-1}) = \\begin{pmatrix} 1 - q & -q^{-1} \\\\ 1 & -q^{-1} \\end{pmatrix}$ with $\\det V(q, q^{-1}) = -(1 - q) q^{-1} + q^{-1} = q \\cdot q^{-1} = 1$ and $\\operatorname{tr} V(q, q^{-1}) = 1 - (q + q^{-1}) = Q_{\\mathrm{bulk}}(q, q^{-1}) - 1$, where $2 - (q + q^{-1}) + q(1 - q^{-1})^2 = (q^{-1} - 2)(q \\cdot q^{-1} - 1) = 0$. By the Cayley--Hamilton relation in size $2 \\times 2$, $V^2 = \\tau V - I_2$ with $\\tau := Q_{\\mathrm{bulk}} - 1$,",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Same meaning; wording only.",
+   "fixedAfter": false
+  },
+  {
+   "block": "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe-exists-proof.md",
+   "line": 8,
+   "segment": "quantum-observable-universes#501",
+   "round": 3,
+   "kind": "addendum-c11",
+   "locale": "fr",
+   "backTranslation": "Haar object. Let $A = \\mathrm{End}(U) \\cong M_2(R)$, the $2 \\times 2$ matrices over a second doublet $U$ placed at the weights $\\pm(1,1)$. It is free of rank $4$, hence rigid, and its Frobenius pairing is nondegenerate. The antipode is the involution of the comatrix $\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\mapsto \\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$, whose square is the identity.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Same meaning; wording only.",
+   "fixedAfter": false
+  },
+  {
+   "block": "folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md",
+   "line": 17,
+   "segment": "quantum-observable-universes#539",
+   "round": 3,
+   "kind": "addendum-c11",
+   "locale": "fr",
+   "backTranslation": "In Lean, {code0} defines the global order as the finite sum {code1} over the active set; step 2 is {code2} and step 3 is {code3}, both over an arbitrary linearly ordered abelian group.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Same meaning; wording only.",
+   "fixedAfter": false
+  },
+  {
+   "block": "folio/quantum-observable-universe/quantum-observable-universes/su2-volume-from-rigidity.md",
+   "line": 1,
+   "segment": "quantum-observable-universes#555",
+   "round": 3,
+   "kind": "addendum-c11",
+   "locale": "fr",
+   "backTranslation": "In the case of $\\mathrm{SU}(2)$, let $V = V_{1/2} \\cong \\mathbb{C}^2$. The symplectic form $\\phi = \\begin{smallmatrix} 0 & 1 \\\\ -1 & 0 \\end{smallmatrix}$ identifies $V \\cong V^{\\vee}$ with $\\phi^{\\vee} = -\\phi$. By applying the volume form factorization, the evaluation pairing becomes the determinant $B(v, w) = v_1 w_2 - v_2 w_1$. Since $B$ is alternating, it factors through the exterior product, which gives the isomorphism $\\epsilon(v \\wedge w) = \\det(v, w)$ from $\\Lambda^2 \\mathbb{C}^2$ to $\\mathbb{C}$. Every tensor automorphism $g \\in G$ multiplies the volume form by its determinant: $\\Lambda^2 g = \\det(g) \\cdot \\mathrm{id}$. The categorical requirement that $\\epsilon$ be preserved imposes $\\det(g) = 1$, which restricts the gauge group from $\\mathrm{GL}(2, \\mathbb{C})$ to at least $\\mathrm{SL}(2, \\mathbb{C})$.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Same meaning; wording only.",
+   "fixedAfter": false
+  },
+  {
+   "block": "folio/quantum-observable-universe/quantum-observable-universes/transcription-fibre-rank-two-proof.md",
+   "line": 7,
+   "segment": "quantum-observable-universes#587",
+   "round": 3,
+   "kind": "addendum-c11",
+   "locale": "fr",
+   "backTranslation": "Point 2, the change of basis. A vector $v$ is isotropic for $E$ when $v^{\\mathsf T} E v = a v_0^2 + (b + c) v_0 v_1 + d v_1^2 = 0$. The discriminant of this quadratic form is $(b + c)^2 - 4ad$, a nonzero square, so that the form factors over $K$ and has two independent isotropic lines, with rational generators $u, w$. In the basis $(u, w)$, the matrix of $E$ is $\\bigl(\\begin{smallmatrix} 0 & x \\\\ y & 0 \\end{smallmatrix}\\bigr)$. The loop equation is invariant under $E \\mapsto G^{\\mathsf T} E G$, since $(G^{\\mathsf T} E G)^{-1} (G^{\\mathsf T} E G)^{\\mathsf T}$ is conjugate to $E^{-1} E^{\\mathsf T}$. For the anti-diagonal matrix, it is written $x^2 + (q + q^{-1})xy + y^2 = 0$, that is to say $(x + qy)(x + q^{-1}y) = 0$, so that $y/x$ equals $-q^{-1}$ or $-q$. Exchanging $u$ and $w$ exchanges $x$ and $y$, so that one can take $y = -q^{-1}x$, and replacing $w$ by $w/x$ gives $G^{\\mathsf T} E G = E_{\\mathrm{std}}$ with $G$ rational. The metric $H = (GG^{\\mathsf T})^{-1}$ satisfies $v^{\\mathsf T} H v = \\lVert G^{-1}v \\rVert^2$, a sum of squares in an ordered field which vanishes only for $v = 0$; it is therefore positive definite. Finally, $E_{\\mathrm{std}}^2 = -q^{-1}I_2$ and $q\\,\\mathrm{Tr}(E_{\\mathrm{std}}^{\\mathsf T}E_{\\mathrm{std}}) = q(1 + q^{-2}) = q + q^{-1}$ by direct multiplication. It is in this sense that the positive definite structure of the <a0>preservation of the scalar product</a0> is produced by the loop equation instead of being assumed.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Same meaning; wording only.",
+   "fixedAfter": false
+  },
+  {
+   "block": "folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md",
+   "line": 13,
+   "segment": "quantum-observable-universes#899",
+   "round": 3,
+   "kind": "addendum-c11",
+   "locale": "fr",
+   "backTranslation": "Link with Tate's thesis. Tate writes the global zeta integral as a restricted product of local zeta integrals $\\zeta_v(f_v, s)$, one per place \\cite{tate1967}. Here, the global :refterm[Reeb infinitesimal]{#reeb-epsilon} is the restricted product of the local $\\varepsilon_v$, and passing to orders transforms this product into the sum of step 2.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Same meaning; wording only.",
+   "fixedAfter": false
+  },
+  {
+   "block": "folio/quantum-observable-universe/quantum-observable-universes/tannaka-krein-reconstruction.md",
+   "line": 10,
+   "segment": "quantum-observable-universes#915",
+   "round": 3,
+   "kind": "addendum-c11",
+   "locale": "fr",
+   "backTranslation": "Remark (not part of the proved statement). Two other statements are related, but are not what the proposition asserts. First, for $n = 2$ and $D$ formed of the cup $\\mathbf{1} \\to V \\otimes V$ and the cap $V \\otimes V \\to \\mathbf{1}$ of the fundamental representation, both with matrix the $q$-antisymmetric form $\\bigl(\\begin{smallmatrix} 0 & 1 \\\\ -q & 0 \\end{smallmatrix}\\bigr)$, the intertwining relations are the defining relations of $\\mathcal{O}_q(\\mathrm{SU}(2))$, so that $H_D \\cong \\mathcal{O}_q(\\mathrm{SU}(2))$ as algebras, the coproduct of the coend coinciding with the standard coproduct (<a0>quantum SU(2)</a0>); this is formalized separately. The parameter $q$ there is fixed by the braiding, by means of its eigenvalue on $S^2 V$ (<a1>extraction of the eigenvalue of the braiding</a1>). Second, the general reconstruction theorem: for a rigid, abelian and $k$-linear tensor category $\\mathbf{C}$ over a field $k$, equipped with an exact and faithful tensor functor $\\tau$, the coend $H = \\int^{X \\in \\mathbf{C}} \\tau(X)^{\\vee} \\otimes \\tau(X)$ is a Hopf algebra and $\\tau$ induces a monoidal equivalence between $\\mathbf{C}$ and the finite-dimensional $H$-comodules, denoted $\\mathbf{C} \\simeq \\mathrm{Rep}(H)$ \\cite{deligne1990}; the case of compact matrices is \\cite{woronowicz1988}, the braided Hopf-algebraic form is found in \\cite{kassel1995}, and a braiding on $\\mathbf{C}$ becomes a coquasitriangular structure on $H$. This theorem is cited, and not proved here, and its hypotheses (coefficients in a field, $\\mathbf{C}$ abelian, $\\tau$ exact and faithful) go beyond the axioms of a <a2>quantum observable universe</a2> over a general counting ring.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Same meaning; wording only.",
+   "fixedAfter": false
+  },
+  {
+   "block": "folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md",
+   "line": 9,
+   "segment": "quantum-observable-universes#989",
+   "round": 3,
+   "kind": "addendum-c11",
+   "locale": "fr",
+   "backTranslation": "Thus, the global order of a term-by-term sum is the sum of the global orders. When the local orders are valuations, so that the order of a product $f_v g_v$ is $\\ordw_v(f_v) + \\ordw_v(g_v)$, this is written $\\ordw_{\\mathbb{A}}(fg) = \\ordw_{\\mathbb{A}}(f) + \\ordw_{\\mathbb{A}}(g)$.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Same meaning; wording only.",
+   "fixedAfter": false
+  },
+  {
+   "block": "folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md",
+   "line": 3,
+   "segment": "quantum-observable-universes#1011",
+   "round": 3,
+   "kind": "addendum-c11",
+   "locale": "fr",
+   "backTranslation": "Step 1. The global order is well defined. Let us fix an adelic observable $f = (f_v)_v$ and let $S$ be the finite set of places $v$ such that $\\ordw_v(f_v) \\neq 0$. Each place outside $S$ contributes $0$, so that $\\sum_v \\ordw_v(f_v)$ is the finite sum $\\sum_{v \\in S} \\ordw_v(f_v)$ in $\\Gamma$. Enlarging $S$ by places of zero order does not modify it; for two observables, one can therefore use a common finite set containing the active places of the one and of the other.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Same meaning; wording only.",
+   "fixedAfter": false
+  },
+  {
+   "block": "folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md",
+   "line": 5,
+   "segment": "quantum-observable-universes#1018",
+   "round": 3,
+   "kind": "addendum-c11",
+   "locale": "fr",
+   "backTranslation": "Step 2. Additivity over the places. Let $a = (a_v)$ and $b = (b_v)$ be two families of local orders, both zero outside a common finite set $S$. Their term-by-term sum $a + b$ is again such a family, and since $\\Gamma$ is abelian, a finite sum can be split term by term:",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Same meaning; wording only.",
+   "fixedAfter": false
+  },
+  {
+   "block": "folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md",
+   "line": 11,
+   "segment": "quantum-observable-universes#1026",
+   "round": 3,
+   "kind": "addendum-c11",
+   "locale": "fr",
+   "backTranslation": "Step 3. Coherence by bracketing. Here, coherence by bracketing means: if $\\ordw_v(g_v) \\le \\ordw_v(f_v)$ at every place, with strict inequality at one place $v_0$, then $\\ordw_{\\mathbb{A}}(g) < \\ordw_{\\mathbb{A}}(f)$. In an ordered abelian group, adding inequalities gives an inequality, and if one of the added inequalities is strict, the sum is too, since $x < y$ and $x' \\le y'$ give $x + x' < y + x' \\le y + y'$. Applying this term by term over $S$ gives the strict global inequality. Thus, a bracketing proved separately at each place passes to the adelic order. $\\square$",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "verdict": "drift",
+   "severity": "minor",
+   "findings": [
+    "'squeeze coherence' rendered as 'coherence by bracketing'"
+   ],
+   "reasoning": "'squeeze coherence' rendered as 'coherence by bracketing'",
+   "fixedAfter": false
+  },
+  {
+   "block": "folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md",
+   "line": 1,
+   "segment": "quantum-observable-universes#1254",
+   "round": 3,
+   "kind": "addendum-c11",
+   "locale": "fr",
+   "backTranslation": "The idea is that, as soon as all the local orders live in one and the same ordered group and only a finite number of them are nonzero, the global order is an ordinary finite sum, and finite sums in an ordered abelian group behave like sums of numbers: they add term by term and respect inequalities.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Same meaning; wording only.",
+   "fixedAfter": false
+  },
+  {
+   "block": "folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md",
+   "line": 15,
+   "segment": "quantum-observable-universes#1969",
+   "round": 3,
+   "kind": "addendum-c11",
+   "locale": "fr",
+   "backTranslation": "What the hypothesis costs. The sum of step 1 only makes sense because each $\\ordw_v$, including at the Archimedean place, takes its values in the same group $\\Gamma$. It is a genuine hypothesis: it requires that the local surreal orders be commensurable, that is to say that there be a single coherent filtration over all the places. Without it, there is no global order that one could speak of.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "https://claude.ai/code/session_01VQDpPgVYBJFKHhBv8QyaiF"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Same meaning; wording only.",
    "fixedAfter": false
   }
  ]

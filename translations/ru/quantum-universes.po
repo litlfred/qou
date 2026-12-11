@@ -12,18 +12,6 @@ msgctxt "title"
 msgid "Foundations"
 msgstr "Основания"
 
-#: folio/quantum-observable-universe/quantum-universes/fundamental-object.md:5
-msgid "— the categorical determinant $\\Lambda^2 V \\to \\mathbf{1}$ — together with an adjoint coform $\\eta \\colon \\mathbf{1} \\to V \\otimes V$ satisfying the two snake identities."
-msgstr "— категорный детерминант $\\Lambda^2 V \\to \\mathbf{1}$ — вместе с сопряжённой коформой $\\eta \\colon \\mathbf{1} \\to V \\otimes V$, удовлетворяющей двум тождествам змейки."
-
-#: folio/quantum-observable-universe/quantum-universes/scheme-notation.md:12
-msgid ":refterm[Maximal torus]{#maximal-torus} / :refterm[Reeb gauge group]{#reeb-gauge-group}"
-msgstr ":refterm[Максимальный тор]{#maximal-torus} / :refterm[Калибровочная группа Риба]{#reeb-gauge-group}"
-
-#: folio/quantum-observable-universe/quantum-universes/coend-ribbon-functional.md:10
-msgid "(After transcription.) If $A_\\tau$ is paired with a ribbon Hopf algebra $U$ (for example $\\mathcal{O}_q(G)$ with $U_q(\\mathfrak{g})$), then $\\tau_\\theta(a) = \\langle a, v \\rangle$, where $v$ is the central ribbon element by which $\\theta$ acts and $u v^{-1}$ is the pivotal element, with $u$ the Drinfeld element \\cite{kassel1995}."
-msgstr "(После транскрипции.) Если $A_\\tau$ спарена с ленточной алгеброй Хопфа $U$ (например, $\\mathcal{O}_q(G)$ с $U_q(\\mathfrak{g})$), то $\\tau_\\theta(a) = \\langle a, v \\rangle$, где $v$ — центральный ленточный элемент, посредством которого действует $\\theta$, а $u v^{-1}$ — пивотальный элемент, где $u$ — элемент Дринфельда \\cite{kassel1995}."
-
 #: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
 msgctxt "title"
 msgid "The Quantum Universe"
@@ -43,6 +31,18 @@ msgstr "Следствия аксиом QU"
 msgctxt "title"
 msgid "Structures on a Quantum Universe"
 msgstr "Структуры на квантовой вселенной"
+
+#: folio/quantum-observable-universe/quantum-universes/fundamental-object.md:5
+msgid "— the categorical determinant $\\Lambda^2 V \\to \\mathbf{1}$ — together with an adjoint coform $\\eta \\colon \\mathbf{1} \\to V \\otimes V$ satisfying the two snake identities."
+msgstr "— категорный детерминант $\\Lambda^2 V \\to \\mathbf{1}$ — вместе с сопряжённой коформой $\\eta \\colon \\mathbf{1} \\to V \\otimes V$, удовлетворяющей двум тождествам змейки."
+
+#: folio/quantum-observable-universe/quantum-universes/scheme-notation.md:12
+msgid ":refterm[Maximal torus]{#maximal-torus} / :refterm[Reeb gauge group]{#reeb-gauge-group}"
+msgstr ":refterm[Максимальный тор]{#maximal-torus} / :refterm[Калибровочная группа Риба]{#reeb-gauge-group}"
+
+#: folio/quantum-observable-universe/quantum-universes/coend-ribbon-functional.md:10
+msgid "(After transcription.) If $A_\\tau$ is paired with a ribbon Hopf algebra $U$ (for example $\\mathcal{O}_q(G)$ with $U_q(\\mathfrak{g})$), then $\\tau_\\theta(a) = \\langle a, v \\rangle$, where $v$ is the central ribbon element by which $\\theta$ acts and $u v^{-1}$ is the pivotal element, with $u$ the Drinfeld element \\cite{kassel1995}."
+msgstr "(После транскрипции.) Если $A_\\tau$ спарена с ленточной алгеброй Хопфа $U$ (например, $\\mathcal{O}_q(G)$ с $U_q(\\mathfrak{g})$), то $\\tau_\\theta(a) = \\langle a, v \\rangle$, где $v$ — центральный ленточный элемент, посредством которого действует $\\theta$, а $u v^{-1}$ — пивотальный элемент, где $u$ — элемент Дринфельда \\cite{kassel1995}."
 
 #: folio/quantum-observable-universe/quantum-universes/coend-ribbon-functional.md:7
 msgid "(Balancing and duality.) The balancing axiom $\\theta_{X \\otimes Y} = c_{Y,X} c_{X,Y} (\\theta_X \\otimes \\theta_Y)$ holds exactly when"
@@ -1584,6 +1584,10 @@ msgstr "Индуцированные <a0>спаривания Фробениус
 msgid "The induction uses the hypothesis twice: at the join $a$ of the old pieces, and at their overlap $a \\wedge u_p$ with the new one. This is why binary gluing is needed for all pairs of prefixes, not only for single letters. The overlap $a \\wedge u_p$ is in general not a letter. The Lean statement {code0} proves this equivalence for presheaves of types on any distributive lattice with a least element. Its induction runs over finite index sets and adds one piece at a time, using the same distributive identity {code1}. Applied to $\\downarrow w$, with Part 2 supplying the lattice, it gives Part 4. The unique initial state is the case $p = 0$. $\\blacksquare$"
 msgstr "Индукция использует гипотезу дважды: в объединении $a$ старых кусков и в их пересечении $a \\wedge u_p$ с новым. Именно поэтому бинарная склейка нужна для всех пар префиксов, а не только для отдельных букв. Пересечение $a \\wedge u_p$ в общем случае не является буквой. Утверждение Lean {code0} доказывает эту эквивалентность для предпучков типов на любой дистрибутивной решётке с наименьшим элементом. Его индукция идёт по конечным множествам индексов и добавляет по одному куску за раз, используя то же дистрибутивное тождество {code1}. Применённое к $\\downarrow w$, при том что решётку доставляет Часть 2, оно даёт Часть 4. Единственное начальное состояние — это случай $p = 0$. $\\blacksquare$"
 
+#: folio/quantum-observable-universe/quantum-universes/categorical-connection-su2.md:11
+msgid "the inverse is $g^{-1} = g^\\dagger = \\bigl(\\begin{smallmatrix} \\bar{\\alpha} & \\bar{\\beta} \\\\ -\\beta & \\alpha \\end{smallmatrix}\\bigr)$. The Maurer--Cartan form evaluates to:"
+msgstr "обратный элемент равен $g^{-1} = g^\\dagger = \\bigl(\\begin{smallmatrix} \\bar{\\alpha} & \\bar{\\beta} \\\\ -\\beta & \\alpha \\end{smallmatrix}\\bigr)$. Форма Маурера--Картана принимает вид:"
+
 #: folio/quantum-observable-universe/quantum-universes/categorical-hodge-star-exists-proof.md:15
 msgid "The involutivity drawn in the definition is not part of this statement and is not used. $\\square$"
 msgstr "Инволютивность, изображённая в определении, не является частью этого утверждения и не используется. $\\square$"
@@ -2579,11 +2583,3 @@ msgstr "Запишем $h(f, g) = \\int_A \\mu(S(f) \\otimes g)$ и обозна
 #: folio/quantum-observable-universe/quantum-universes/self-dual-loop-sign-proof.md:1
 msgid "Written in the basis, the snake identity says that the matrix of the cap times the matrix of the cup is $\\nu$ times the identity. Because the cup is off the diagonal, each of the four entries of this product involves a single term: $c_{01} b = \\nu$, $c_{00} a = 0$, $c_{11} b = 0$, $c_{10} a = \\nu$. Multiplying by the inverses of $a$ and $b$ (units, so nothing is divided) solves for the cap, and the loop is the full contraction $c_{01} a + c_{10} b = \\nu (a b^{-1} + b a^{-1})$."
 msgstr "В записи в базисе тождество змейки гласит, что матрица крышки, умноженная на матрицу чашки, равна $\\nu$, умноженному на единичную матрицу. Поскольку чашка внедиагональна, каждый из четырёх элементов этого произведения содержит единственный член: $c_{01} b = \\nu$, $c_{00} a = 0$, $c_{11} b = 0$, $c_{10} a = \\nu$. Умножение на обратные к $a$ и $b$ (они обратимы, так что ничего не делится) даёт решение для крышки, а петля есть полная свёртка $c_{01} a + c_{10} b = \\nu (a b^{-1} + b a^{-1})$."
-
-#~ msgctxt "title"
-#~ msgid "Introduction"
-#~ msgstr "Введение"
-
-#~ msgctxt "title"
-#~ msgid "Preliminary: rigid monoidal categories"
-#~ msgstr "Предварительные сведения: жёсткие моноидальные категории"

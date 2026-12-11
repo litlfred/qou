@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-12-11T17:31:23.100Z\n"
+"POT-Creation-Date: 2026-12-11T19:27:41.840Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -13,10 +13,6 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-
-#: folio/quantum-observable-universe/models-of-qous/webster-inner-product.md:13
-msgid ":refterm[Aether]{#aether} contraction. The natural contraction $\\langle L_\\varTheta, F_A^+ \\rangle$ appearing in the :refterm[aether parameter]{#aether-parameter} is exactly the inner product $\\langle \\cdot, \\cdot \\rangle_\\varTheta$ extended to bundle-valued $2$-forms."
-msgstr ""
 
 #: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
 msgctxt "title"
@@ -46,6 +42,10 @@ msgstr ""
 #: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
 msgctxt "title"
 msgid "Categorical-differential bridge"
+msgstr ""
+
+#: folio/quantum-observable-universe/models-of-qous/webster-inner-product.md:13
+msgid ":refterm[Aether]{#aether} contraction. The natural contraction $\\langle L_\\varTheta, F_A^+ \\rangle$ appearing in the :refterm[aether parameter]{#aether-parameter} is exactly the inner product $\\langle \\cdot, \\cdot \\rangle_\\varTheta$ extended to bundle-valued $2$-forms."
 msgstr ""
 
 #: folio/quantum-observable-universe/models-of-qous/step-geometric.md:1

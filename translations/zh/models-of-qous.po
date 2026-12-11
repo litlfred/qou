@@ -10,10 +10,6 @@ msgstr ""
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/models-of-qous/webster-inner-product.md:13
-msgid ":refterm[Aether]{#aether} contraction. The natural contraction $\\langle L_\\varTheta, F_A^+ \\rangle$ appearing in the :refterm[aether parameter]{#aether-parameter} is exactly the inner product $\\langle \\cdot, \\cdot \\rangle_\\varTheta$ extended to bundle-valued $2$-forms."
-msgstr ":refterm[以太]{#aether}缩并。出现在:refterm[以太参数]{#aether-parameter}中的自然缩并 $\\langle L_\\varTheta, F_A^+ \\rangle$ 恰是将内积 $\\langle \\cdot, \\cdot \\rangle_\\varTheta$ 延拓到丛值 $2$-形式上所得。"
-
 #: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
 msgctxt "title"
 msgid "The five-step arc"
@@ -43,6 +39,10 @@ msgstr "阿基米德见证"
 msgctxt "title"
 msgid "Categorical-differential bridge"
 msgstr "范畴–微分桥"
+
+#: folio/quantum-observable-universe/models-of-qous/webster-inner-product.md:13
+msgid ":refterm[Aether]{#aether} contraction. The natural contraction $\\langle L_\\varTheta, F_A^+ \\rangle$ appearing in the :refterm[aether parameter]{#aether-parameter} is exactly the inner product $\\langle \\cdot, \\cdot \\rangle_\\varTheta$ extended to bundle-valued $2$-forms."
+msgstr ":refterm[以太]{#aether}缩并。出现在:refterm[以太参数]{#aether-parameter}中的自然缩并 $\\langle L_\\varTheta, F_A^+ \\rangle$ 恰是将内积 $\\langle \\cdot, \\cdot \\rangle_\\varTheta$ 延拓到丛值 $2$-形式上所得。"
 
 #: folio/quantum-observable-universe/models-of-qous/step-geometric.md:1
 msgid ":refterm[Bring's surface]{#brings-surface} — the canonical geometric object. The geometric step realises the mass of every knot on one fixed surface. The canonical geometric realisation is Bring's surface $\\Sigma_4$. This is the genus-4 smooth projective curve with Euler characteristic $\\chi = -6$ and automorphism group $\\mathrm{Aut}(\\Sigma_4) \\cong S_5$. It is the vanishing locus on $\\mathbb{P}^4$ of the first three power sums:"
@@ -1129,19 +1129,3 @@ msgstr "两条路径为何相遇。两条路径之间唯一可能不同的系数
 #: folio/quantum-observable-universe/models-of-qous/symmetric-point-resolution-loss.md:12
 msgid "with the linear term excluded by the bar-invariance $w_\\lambda(q) = w_\\lambda(q^{-1})$."
 msgstr "其中线性项被杠不变性 $w_\\lambda(q) = w_\\lambda(q^{-1})$ 排除。"
-
-#~ msgctxt "title"
-#~ msgid "Non-Archimedean models"
-#~ msgstr "非阿基米德模型"
-
-#~ msgctxt "title"
-#~ msgid "Lifting via Formal Groups and Witt Vectors"
-#~ msgstr "经由形式群与维特向量的提升"
-
-#~ msgctxt "title"
-#~ msgid "Finite fields and Jones polynomials"
-#~ msgstr "有限域与琼斯多项式"
-
-#~ msgctxt "title"
-#~ msgid "Mostow confinement and the Archimedean wall"
-#~ msgstr "莫斯托禁闭与阿基米德壁"

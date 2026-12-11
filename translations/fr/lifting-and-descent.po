@@ -7,10 +7,6 @@ msgstr ""
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/lifting-and-descent/descent-reduction-zero.md:5
-msgid ":refterm[Aether parameter]{#aether-parameter}. The aether parameter $q(p) = 1 + \\lVert L\\wedge F_A^{+}\\rVert(p)$ (<a0>$\\mathbb{C}$-aether via Levi form</a0>) assigns a definite quantum constant $q\\in[1,\\infty)$ to each point, encoding the full QOU content at that point."
-msgstr ":refterm[Paramètre d'éther]{#aether-parameter}. Le paramètre d'éther $q(p) = 1 + \\lVert L\\wedge F_A^{+}\\rVert(p)$ (<a0>$\\mathbb{C}$-éther via la forme de Levi</a0>) attribue à chaque point une constante quantique déterminée $q\\in[1,\\infty)$, qui encode le contenu complet du QOU en ce point."
-
 #: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts
 msgctxt "title"
 msgid "Jet Prolongation and the Recursive Brane Tower"
@@ -60,6 +56,10 @@ msgstr "Descente"
 msgctxt "title"
 msgid "Cosimplicial Crossed Groupoid Structure"
 msgstr "Structure de groupoïde croisé cosimplicial"
+
+#: folio/quantum-observable-universe/lifting-and-descent/descent-reduction-zero.md:5
+msgid ":refterm[Aether parameter]{#aether-parameter}. The aether parameter $q(p) = 1 + \\lVert L\\wedge F_A^{+}\\rVert(p)$ (<a0>$\\mathbb{C}$-aether via Levi form</a0>) assigns a definite quantum constant $q\\in[1,\\infty)$ to each point, encoding the full QOU content at that point."
+msgstr ":refterm[Paramètre d'éther]{#aether-parameter}. Le paramètre d'éther $q(p) = 1 + \\lVert L\\wedge F_A^{+}\\rVert(p)$ (<a0>$\\mathbb{C}$-éther via la forme de Levi</a0>) attribue à chaque point une constante quantique déterminée $q\\in[1,\\infty)$, qui encode le contenu complet du QOU en ce point."
 
 #: folio/quantum-observable-universe/lifting-and-descent/vacuum-state-su2.md:38
 msgid ":refterm[Bring's surface]{#brings-surface} specialisation. On Bring's QOU at the specific :refterm[aether parameter]{#aether-parameter} $q_0$ (recorded in the archimedean witness ledger), the Haar state evaluates to:"
@@ -3632,11 +3632,3 @@ msgstr "travailler formellement en $\\hbar = q - 1$ sur la fibre ; l'évaluation
 #: folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-su2.md:12
 msgid "Yekutieli's criterion. The lifting condition for a central extension of gerbes on a smooth projective variety $S$ banded by $\\mathcal{B}$ holds whenever $H^2(S, \\mathcal{B})$ classifies gerbes faithfully. A lift from level $n$ to level $n{+}1$ exists if and only if the obstruction class $\\kappa_n \\in H^2(\\mathcal{S}, \\mathcal{B})$ vanishes."
 msgstr "Critère de Yekutieli. La condition de relèvement pour une extension centrale de gerbes sur une variété projective lisse $S$, liée par $\\mathcal{B}$, est satisfaite dès que $H^2(S, \\mathcal{B})$ classifie fidèlement les gerbes. Un relèvement du niveau $n$ au niveau $n{+}1$ existe si et seulement si la classe d'obstruction $\\kappa_n \\in H^2(\\mathcal{S}, \\mathcal{B})$ s'annule."
-
-#~ msgctxt "title"
-#~ msgid "Localized Knots"
-#~ msgstr "Nœuds localisés"
-
-#~ msgctxt "title"
-#~ msgid "Archimedean specialisations: foundations"
-#~ msgstr "Spécialisations archimédiennes : fondements"

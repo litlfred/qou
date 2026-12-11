@@ -7,10 +7,6 @@ msgstr ""
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/models-of-qous/webster-inner-product.md:13
-msgid ":refterm[Aether]{#aether} contraction. The natural contraction $\\langle L_\\varTheta, F_A^+ \\rangle$ appearing in the :refterm[aether parameter]{#aether-parameter} is exactly the inner product $\\langle \\cdot, \\cdot \\rangle_\\varTheta$ extended to bundle-valued $2$-forms."
-msgstr "Contraction de l':refterm[éther]{#aether}. La contraction naturelle $\\langle L_\\varTheta, F_A^+ \\rangle$ qui apparaît dans le :refterm[paramètre d'éther]{#aether-parameter} est exactement le produit scalaire $\\langle \\cdot, \\cdot \\rangle_\\varTheta$ étendu aux $2$-formes à valeurs dans un fibré."
-
 #: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
 msgctxt "title"
 msgid "The five-step arc"
@@ -40,6 +36,10 @@ msgstr "Témoins archimédiens"
 msgctxt "title"
 msgid "Categorical-differential bridge"
 msgstr "Pont catégorique–différentiel"
+
+#: folio/quantum-observable-universe/models-of-qous/webster-inner-product.md:13
+msgid ":refterm[Aether]{#aether} contraction. The natural contraction $\\langle L_\\varTheta, F_A^+ \\rangle$ appearing in the :refterm[aether parameter]{#aether-parameter} is exactly the inner product $\\langle \\cdot, \\cdot \\rangle_\\varTheta$ extended to bundle-valued $2$-forms."
+msgstr "Contraction de l':refterm[éther]{#aether}. La contraction naturelle $\\langle L_\\varTheta, F_A^+ \\rangle$ qui apparaît dans le :refterm[paramètre d'éther]{#aether-parameter} est exactement le produit scalaire $\\langle \\cdot, \\cdot \\rangle_\\varTheta$ étendu aux $2$-formes à valeurs dans un fibré."
 
 #: folio/quantum-observable-universe/models-of-qous/step-geometric.md:1
 msgid ":refterm[Bring's surface]{#brings-surface} — the canonical geometric object. The geometric step realises the mass of every knot on one fixed surface. The canonical geometric realisation is Bring's surface $\\Sigma_4$. This is the genus-4 smooth projective curve with Euler characteristic $\\chi = -6$ and automorphism group $\\mathrm{Aut}(\\Sigma_4) \\cong S_5$. It is the vanishing locus on $\\mathbb{P}^4$ of the first three power sums:"
@@ -1126,19 +1126,3 @@ msgstr "Pourquoi les deux chemins se rejoignent. Le seul coefficient qui pourrai
 #: folio/quantum-observable-universe/models-of-qous/symmetric-point-resolution-loss.md:12
 msgid "with the linear term excluded by the bar-invariance $w_\\lambda(q) = w_\\lambda(q^{-1})$."
 msgstr "le terme linéaire étant exclu par l'invariance par barre $w_\\lambda(q) = w_\\lambda(q^{-1})$."
-
-#~ msgctxt "title"
-#~ msgid "Non-Archimedean models"
-#~ msgstr "Modèles non archimédiens"
-
-#~ msgctxt "title"
-#~ msgid "Lifting via Formal Groups and Witt Vectors"
-#~ msgstr "Relèvement par les groupes formels et les vecteurs de Witt"
-
-#~ msgctxt "title"
-#~ msgid "Finite fields and Jones polynomials"
-#~ msgstr "Corps finis et polynômes de Jones"
-
-#~ msgctxt "title"
-#~ msgid "Mostow confinement and the Archimedean wall"
-#~ msgstr "Confinement de Mostow et mur archimédien"

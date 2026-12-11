@@ -15,18 +15,6 @@ msgctxt "title"
 msgid "Foundations"
 msgstr "基础"
 
-#: folio/quantum-observable-universe/quantum-universes/fundamental-object.md:5
-msgid "— the categorical determinant $\\Lambda^2 V \\to \\mathbf{1}$ — together with an adjoint coform $\\eta \\colon \\mathbf{1} \\to V \\otimes V$ satisfying the two snake identities."
-msgstr "——范畴行列式 $\\Lambda^2 V \\to \\mathbf{1}$——以及一个满足两个蛇形恒等式的伴随余形式 $\\eta \\colon \\mathbf{1} \\to V \\otimes V$。"
-
-#: folio/quantum-observable-universe/quantum-universes/scheme-notation.md:12
-msgid ":refterm[Maximal torus]{#maximal-torus} / :refterm[Reeb gauge group]{#reeb-gauge-group}"
-msgstr ":refterm[极大环面]{#maximal-torus} / :refterm[Reeb 规范群]{#reeb-gauge-group}"
-
-#: folio/quantum-observable-universe/quantum-universes/coend-ribbon-functional.md:10
-msgid "(After transcription.) If $A_\\tau$ is paired with a ribbon Hopf algebra $U$ (for example $\\mathcal{O}_q(G)$ with $U_q(\\mathfrak{g})$), then $\\tau_\\theta(a) = \\langle a, v \\rangle$, where $v$ is the central ribbon element by which $\\theta$ acts and $u v^{-1}$ is the pivotal element, with $u$ the Drinfeld element \\cite{kassel1995}."
-msgstr "（转录之后。）若 $A_\\tau$ 与一个带状 Hopf 代数 $U$ 配对（例如 $\\mathcal{O}_q(G)$ 与 $U_q(\\mathfrak{g})$），则 $\\tau_\\theta(a) = \\langle a, v \\rangle$，其中 $v$ 是 $\\theta$ 借以作用的中心带状元，$u v^{-1}$ 是枢轴元，而 $u$ 为 Drinfeld 元 \\cite{kassel1995}。"
-
 #: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
 msgctxt "title"
 msgid "The Quantum Universe"
@@ -46,6 +34,18 @@ msgstr "QU 公理的推论"
 msgctxt "title"
 msgid "Structures on a Quantum Universe"
 msgstr "量子宇宙上的结构"
+
+#: folio/quantum-observable-universe/quantum-universes/fundamental-object.md:5
+msgid "— the categorical determinant $\\Lambda^2 V \\to \\mathbf{1}$ — together with an adjoint coform $\\eta \\colon \\mathbf{1} \\to V \\otimes V$ satisfying the two snake identities."
+msgstr "——范畴行列式 $\\Lambda^2 V \\to \\mathbf{1}$——以及一个满足两个蛇形恒等式的伴随余形式 $\\eta \\colon \\mathbf{1} \\to V \\otimes V$。"
+
+#: folio/quantum-observable-universe/quantum-universes/scheme-notation.md:12
+msgid ":refterm[Maximal torus]{#maximal-torus} / :refterm[Reeb gauge group]{#reeb-gauge-group}"
+msgstr ":refterm[极大环面]{#maximal-torus} / :refterm[Reeb 规范群]{#reeb-gauge-group}"
+
+#: folio/quantum-observable-universe/quantum-universes/coend-ribbon-functional.md:10
+msgid "(After transcription.) If $A_\\tau$ is paired with a ribbon Hopf algebra $U$ (for example $\\mathcal{O}_q(G)$ with $U_q(\\mathfrak{g})$), then $\\tau_\\theta(a) = \\langle a, v \\rangle$, where $v$ is the central ribbon element by which $\\theta$ acts and $u v^{-1}$ is the pivotal element, with $u$ the Drinfeld element \\cite{kassel1995}."
+msgstr "（转录之后。）若 $A_\\tau$ 与一个带状 Hopf 代数 $U$ 配对（例如 $\\mathcal{O}_q(G)$ 与 $U_q(\\mathfrak{g})$），则 $\\tau_\\theta(a) = \\langle a, v \\rangle$，其中 $v$ 是 $\\theta$ 借以作用的中心带状元，$u v^{-1}$ 是枢轴元，而 $u$ 为 Drinfeld 元 \\cite{kassel1995}。"
 
 #: folio/quantum-observable-universe/quantum-universes/coend-ribbon-functional.md:7
 msgid "(Balancing and duality.) The balancing axiom $\\theta_{X \\otimes Y} = c_{Y,X} c_{X,Y} (\\theta_X \\otimes \\theta_Y)$ holds exactly when"
@@ -1587,6 +1587,10 @@ msgstr "诱导的<a0>Frobenius 配对</a0> $\\langle \\cdot, \\cdot \\rangle_i =
 msgid "The induction uses the hypothesis twice: at the join $a$ of the old pieces, and at their overlap $a \\wedge u_p$ with the new one. This is why binary gluing is needed for all pairs of prefixes, not only for single letters. The overlap $a \\wedge u_p$ is in general not a letter. The Lean statement {code0} proves this equivalence for presheaves of types on any distributive lattice with a least element. Its induction runs over finite index sets and adds one piece at a time, using the same distributive identity {code1}. Applied to $\\downarrow w$, with Part 2 supplying the lattice, it gives Part 4. The unique initial state is the case $p = 0$. $\\blacksquare$"
 msgstr "归纳两次使用该假设：一次在旧块之并 $a$ 处，一次在其与新块的交叠 $a \\wedge u_p$ 处。这就是为什么二元粘合对所有前缀对都是必需的，而不仅对单个字母。交叠 $a \\wedge u_p$ 一般不是字母。Lean 陈述 {code0} 对任何带最小元的分配格上的类型预层证明了这一等价。其归纳在有限指标集上进行，每次添加一块，使用同一分配恒等式 {code1}。将其应用于 $\\downarrow w$，并由第 2 部分提供格，即得第 4 部分。唯一初始态是 $p = 0$ 的情形。$\\blacksquare$"
 
+#: folio/quantum-observable-universe/quantum-universes/categorical-connection-su2.md:11
+msgid "the inverse is $g^{-1} = g^\\dagger = \\bigl(\\begin{smallmatrix} \\bar{\\alpha} & \\bar{\\beta} \\\\ -\\beta & \\alpha \\end{smallmatrix}\\bigr)$. The Maurer--Cartan form evaluates to:"
+msgstr "其逆为 $g^{-1} = g^\\dagger = \\bigl(\\begin{smallmatrix} \\bar{\\alpha} & \\bar{\\beta} \\\\ -\\beta & \\alpha \\end{smallmatrix}\\bigr)$。Maurer--Cartan 形式的值为："
+
 #: folio/quantum-observable-universe/quantum-universes/categorical-hodge-star-exists-proof.md:15
 msgid "The involutivity drawn in the definition is not part of this statement and is not used. $\\square$"
 msgstr "定义中所画出的对合性不属于本陈述，也未被使用。$\\square$"
@@ -2582,11 +2586,3 @@ msgstr "记 $h(f, g) = \\int_A \\mu(S(f) \\otimes g)$，并记 $L_x$ 为被 $x \
 #: folio/quantum-observable-universe/quantum-universes/self-dual-loop-sign-proof.md:1
 msgid "Written in the basis, the snake identity says that the matrix of the cap times the matrix of the cup is $\\nu$ times the identity. Because the cup is off the diagonal, each of the four entries of this product involves a single term: $c_{01} b = \\nu$, $c_{00} a = 0$, $c_{11} b = 0$, $c_{10} a = \\nu$. Multiplying by the inverses of $a$ and $b$ (units, so nothing is divided) solves for the cap, and the loop is the full contraction $c_{01} a + c_{10} b = \\nu (a b^{-1} + b a^{-1})$."
 msgstr "在基下写出，蛇形恒等式是说帽的矩阵乘以杯的矩阵等于 $\\nu$ 乘以单位矩阵。由于杯位于非对角位置，该乘积的四个元素中每个都只含一项：$c_{01} b = \\nu$，$c_{00} a = 0$，$c_{11} b = 0$，$c_{10} a = \\nu$。乘以 $a$ 与 $b$ 的逆（它们是单位，因此无需做除法）即可解出帽，而圈是完全缩并 $c_{01} a + c_{10} b = \\nu (a b^{-1} + b a^{-1})$。"
-
-#~ msgctxt "title"
-#~ msgid "Introduction"
-#~ msgstr "引言"
-
-#~ msgctxt "title"
-#~ msgid "Preliminary: rigid monoidal categories"
-#~ msgstr "预备：刚性幺半范畴"

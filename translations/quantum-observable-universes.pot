@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-12-11T17:31:23.063Z\n"
+"POT-Creation-Date: 2026-12-11T19:27:41.751Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -13,10 +13,6 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-
-#: folio/quantum-observable-universe/quantum-observable-universes/categorical-hamiltonian.md:21
-msgid ":defterm[Phase-space canonical Reeb-momentum Legendre transform.]{#categorical-hamiltonian} Scaling $\\iota_\\xi\\nabla \\mapsto \\omega\\,\\iota_\\xi\\nabla$ by a clock rate $\\omega$ and applying a linear <a0>categorical action</a0> trace $\\tau$ yields the clock polynomial $L_{\\mathrm{clock}}(\\omega) = a_2\\,\\omega^2 + a_1\\,\\omega + a_0$ with $a_k = \\tau(\\mathcal{L}_k)$. Over a field $K$ with $2 \\neq 0$ and $a_2 \\neq 0$, the canonical Reeb momentum $\\Pi = 2\\,a_2\\,\\omega + a_1$ defines the categorical Hamiltonian"
-msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
@@ -58,10 +54,6 @@ msgctxt "title"
 msgid "Differential structures: fibre-adjoint involution"
 msgstr ""
 
-#: folio/quantum-observable-universe/quantum-observable-universes/categorical-hamiltonian.md:38
-msgid ":refterm[Aether]{#aether} action / mass chart"
-msgstr ""
-
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
 msgid "Existence of a quantum observable universe"
@@ -82,25 +74,9 @@ msgctxt "title"
 msgid "Examples of quantum observable universes"
 msgstr ""
 
-#: folio/quantum-observable-universe/quantum-observable-universes/augustine-confessions-epigraph.md:1
-msgid "\"For there was no 'then' where there was no time... Yet I say boldly that I know that if nothing passed away, there would be no past time; and if nothing were coming, there would be no future time; and if nothing were, there would be no present time.\"   — Augustine of Hippo, Confessions XI.13–14 \\cite{augustine-confessions}"
-msgstr ""
-
-#: folio/quantum-observable-universe/quantum-observable-universes/reeb-thermal-circle.md:15
-msgid "(<a0>quantum gauge group</a0>). This identity is the KMS condition at unit inverse temperature: the thermal circle is the imaginary-time continuation $t \\mapsto -i\\tau$ of the Reeb flow, closed by $\\sigma_q$ after one unit of $\\tau$."
-msgstr ""
-
-#: folio/quantum-observable-universe/quantum-observable-universes/categorical-lichnerowicz.md:3
-msgid "($q$-Weitzenböck identity) $\\Delta_\\nabla^q = \\mathfrak{D}_\\nabla^2 + C_\\nabla$ for a curvature term $C_\\nabla$ of order zero;"
-msgstr ""
-
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
 msgid "Variational equations and wavefronts"
-msgstr ""
-
-#: folio/quantum-observable-universe/quantum-observable-universes/fiber-adjoint-involution-proof.md:3
-msgid "(1) Self-duality. The Frobenius form pairs $A$ with itself by $(a, b) \\mapsto \\int_A \\mu(a \\otimes b)$, the composite of multiplication with $\\int_A$ (the <a0>Frobenius pairing</a0>). For a non-degenerate bilinear form on a finite-dimensional space, the map sending $a$ to the functional $b \\mapsto \\int_A \\mu(a \\otimes b)$ is injective, since a vector pairing to zero with everything is zero; as $A$ and $A^{\\vee}$ have the same dimension, an injective linear map between them is also surjective, so it is a bijection and a linear isomorphism onto the dual. This is the standard duality of a non-degenerate bilinear form, applied to the Frobenius pairing; it is the only step that uses non-degeneracy."
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
@@ -161,6 +137,30 @@ msgstr ""
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
 msgid "Physical elaborations"
+msgstr ""
+
+#: folio/quantum-observable-universe/quantum-observable-universes/categorical-hamiltonian.md:21
+msgid ":defterm[Phase-space canonical Reeb-momentum Legendre transform.]{#categorical-hamiltonian} Scaling $\\iota_\\xi\\nabla \\mapsto \\omega\\,\\iota_\\xi\\nabla$ by a clock rate $\\omega$ and applying a linear <a0>categorical action</a0> trace $\\tau$ yields the clock polynomial $L_{\\mathrm{clock}}(\\omega) = a_2\\,\\omega^2 + a_1\\,\\omega + a_0$ with $a_k = \\tau(\\mathcal{L}_k)$. Over a field $K$ with $2 \\neq 0$ and $a_2 \\neq 0$, the canonical Reeb momentum $\\Pi = 2\\,a_2\\,\\omega + a_1$ defines the categorical Hamiltonian"
+msgstr ""
+
+#: folio/quantum-observable-universe/quantum-observable-universes/categorical-hamiltonian.md:38
+msgid ":refterm[Aether]{#aether} action / mass chart"
+msgstr ""
+
+#: folio/quantum-observable-universe/quantum-observable-universes/augustine-confessions-epigraph.md:1
+msgid "\"For there was no 'then' where there was no time... Yet I say boldly that I know that if nothing passed away, there would be no past time; and if nothing were coming, there would be no future time; and if nothing were, there would be no present time.\"   — Augustine of Hippo, Confessions XI.13–14 \\cite{augustine-confessions}"
+msgstr ""
+
+#: folio/quantum-observable-universe/quantum-observable-universes/reeb-thermal-circle.md:15
+msgid "(<a0>quantum gauge group</a0>). This identity is the KMS condition at unit inverse temperature: the thermal circle is the imaginary-time continuation $t \\mapsto -i\\tau$ of the Reeb flow, closed by $\\sigma_q$ after one unit of $\\tau$."
+msgstr ""
+
+#: folio/quantum-observable-universe/quantum-observable-universes/categorical-lichnerowicz.md:3
+msgid "($q$-Weitzenböck identity) $\\Delta_\\nabla^q = \\mathfrak{D}_\\nabla^2 + C_\\nabla$ for a curvature term $C_\\nabla$ of order zero;"
+msgstr ""
+
+#: folio/quantum-observable-universe/quantum-observable-universes/fiber-adjoint-involution-proof.md:3
+msgid "(1) Self-duality. The Frobenius form pairs $A$ with itself by $(a, b) \\mapsto \\int_A \\mu(a \\otimes b)$, the composite of multiplication with $\\int_A$ (the <a0>Frobenius pairing</a0>). For a non-degenerate bilinear form on a finite-dimensional space, the map sending $a$ to the functional $b \\mapsto \\int_A \\mu(a \\otimes b)$ is injective, since a vector pairing to zero with everything is zero; as $A$ and $A^{\\vee}$ have the same dimension, an injective linear map between them is also surjective, so it is a bijection and a linear isomorphism onto the dual. This is the standard duality of a non-degenerate bilinear form, applied to the Frobenius pairing; it is the only step that uses non-degeneracy."
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/categorical-q-ext-deriv-exists-proof.md:9
@@ -302,6 +302,10 @@ msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/transcription-fibre-rank-two.md:21
 msgid "(Rank two from polynomial growth, no specialization) Suppose the simple objects $W_k$, with $W_0 = \\mathbf{1}$ and $W_1 = V_0$ the fundamental object, satisfy the Clebsch--Gordan rule $W_1 \\otimes W_{k+1} \\cong W_k \\oplus W_{k+2}$, so that the fibre ranks $d_k = \\operatorname{rank}\\tau(W_k)$, which are additive and multiplicative under $\\tau$, obey $d_0 = 1$, $d_1 = n$ and $d_{k+2} = n\\,d_{k+1} - d_k$. Under <a0>named choice N46</a0>, that these ranks grow at most polynomially in $k$, one has $n = 2$ and $\\operatorname{rank}\\tau(W_k) = k + 1$. No parameter $q$, classical limit or inner product enters."
+msgstr ""
+
+#: folio/quantum-observable-universe/quantum-observable-universes/transcription-fibre-rank-two.md:4
+msgid "(Rational emergent unitarity at rank $2$) Over any ordered field $K$ with $q \\in K$, $q > 0$, and $q \\neq 1$, let $E = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\in \\mathrm{GL}_2(K)$ be any rank-$2$ duality matrix satisfying Bichon's Temperley--Lieb loop equation $\\operatorname{Tr}(E^{-1} E^{\\mathsf{T}}) = -(q + q^{-1})$, equivalently $2ad - b^2 - c^2 = -(q + q^{-1})(ad - bc)$ (\\cite{bichon2003}). Then:"
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/su2-emergence.md:6
@@ -1036,10 +1040,6 @@ msgstr ""
 msgid "Both hypotheses are steps the accompanying proof already takes. Rigidity is its assertion that the flow equation on primitives has only the trivial solution; additivity is what lets it form the difference $e_1 - e_2$ and apply $\\epsilon$ and $D_q$ to it.  Given them, that difference is fixed by $D_q$ and has counit $1 - 1 = 0$, so it vanishes."
 msgstr ""
 
-#: folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md:1
-msgid "Both parts are proved over the abstract value group $\\Gamma$. The restricted-product condition is encoded by an explicit finite set $S$ of active places (those with $\\ordw_v \\neq 0$); off $S$ the local order is the tame archimedean reference $0$, so the sum is finite and well-defined. Additivity is pointwise addition of local orders summed over $S$ ($\\sum_S (a+b) = \\sum_S a + \\sum_S b$). The squeeze is the strict comparison of finite sums: a finite sum of weak inequalities with one strict term is strict."
-msgstr ""
-
 #: folio/quantum-observable-universe/quantum-observable-universes/pawlowski-leitner-inner-product.md:29
 msgid "Both parts hold verbatim with $\\mathbb{C}$ replaced by any commutative star-ordered ring without zero divisors, the maps being matrices with $2j+1$ columns and $\\dagger$ the conjugate transpose."
 msgstr ""
@@ -1673,10 +1673,6 @@ msgstr ""
 msgid "Expanding, the constant and linear terms are the same in both orders, and $F_q = \\delta q_1\\delta q_2 - \\delta q_2\\delta q_1 = [\\delta q_1, \\delta q_2]$. Only associativity and distributivity are used, so this holds in any ring, the Hecke algebra included."
 msgstr ""
 
-#: folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md:19
-msgid "Extra structure — consistency across places. The hypothesis that all local orders $\\ordw_v$ land in one common value group $\\Gamma$ is not free: it is the requirement that the per-place surreal orders be commensurable — a single coherent birthday filtration spanning every prime and the archimedean place $v = \\infty$ simultaneously. Without it the sum $\\sum_v \\ordw_v(f_v)$ is not defined. This shared $\\Gamma$ is the genuine additional structure the adelic lift exposes (a linearly ordered abelian group). $\\square$"
-msgstr ""
-
 #: folio/quantum-observable-universe/quantum-observable-universes/aether-transcription-uniqueness-intro.md:1
 msgid "Extracting the :refterm[aether parameter]{#aether-parameter} $q$ from a single braiding (<a0>aether parameter</a0>) leaves two structural questions open: how categorical morphisms transcribe into concrete counting rings without losing observational resolution across finite truncation depths, and whether a second independent deformation parameter could govern the same differential interpolation."
 msgstr ""
@@ -1769,6 +1765,10 @@ msgstr ""
 msgid "For $G = \\mathrm{SU}(2)$ and $V = \\mathbb{C}^2$, the projective line is $\\mathbb{P}^1(\\mathbb{C})$, and the adjoint object is $\\mathfrak{su}(2) \\cong \\mathbb{R}^3$. The embedding $\\sigma$ maps a line $\\ell = \\mathrm{span}(v)$ to the traceless projector:"
 msgstr ""
 
+#: folio/quantum-observable-universe/quantum-observable-universes/reeb-su2.md:1
+msgid "For $G = \\mathrm{SU}(2)$, the :refterm[maximal torus]{#maximal-torus} $T = \\mathrm{U}(1)$ has the generator $\\xi = \\frac{1}{2}\\begin{smallmatrix} 1 & 0 \\\\ 0 & -1 \\end{smallmatrix} \\in \\mathfrak{su}(2)$. On $A = \\mathcal{O}(\\mathrm{SU}(2))$, $\\xi$ acts as the left-invariant vector field. The canonical $1$-form is $\\varTheta_A = \\omega_3$, satisfying $\\omega_3(\\xi) = 1$. The horizontal forms are those with no $\\omega_3$ component. In the archimedean realization on a CR manifold $(M, \\varTheta)$, $\\xi$ is the Reeb vector field with $\\iota_\\xi d\\varTheta = 0$."
+msgstr ""
+
 #: folio/quantum-observable-universe/quantum-observable-universes/projective-line-su2.md:1
 msgid "For $G = \\mathrm{SU}(2)$, the quotient is $\\mathbb{P}(V) = \\mathrm{SU}(2)/\\mathrm{U}(1) \\cong \\mathbb{P}^1(\\mathbb{C})$. A point in $\\mathbb{P}^1(\\mathbb{C})$ represents a line in $V = \\mathbb{C}^2$. The corresponding function algebra is the polynomial ring $\\mathbb{C}[z]$ in the affine coordinate $z = v_1 / v_2$."
 msgstr ""
@@ -1855,6 +1855,10 @@ msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/aether-as-observer-colimit-proof.md:1
 msgid "For clause (1), let $s_{a,X} \\colon \\tau_a(X) \\to R_N^m$ and $p_{a,X} \\colon R_N^m \\to \\tau_a(X)$ satisfy $p_{a,X} \\circ s_{a,X} = \\mathrm{id}$. Expanding $s_{a,X}(x) = \\sum_{i=1}^m (s_{a,X}(x))_i \\delta_i$ in $R_N^m$ and applying $p_{a,X}$ gives the right snake identity $\\sum_{i=1}^m e_i^\\vee(x)\\,e_i = p_{a,X}(s_{a,X}(x)) = x$ for every $x \\in \\tau_a(X)$. Applying any $\\varphi \\in \\tau_a(X)^\\vee$ by $R_N$-linearity yields $\\sum_{i=1}^m \\varphi(e_i)\\,e_i^\\vee(x) = \\varphi\\bigl(\\sum_{i=1}^m e_i^\\vee(x) e_i\\bigr) = \\varphi(x)$, establishing the left snake identity $\\sum_{i=1}^m \\varphi(e_i)\\,e_i^\\vee = \\varphi$."
+msgstr ""
+
+#: folio/quantum-observable-universe/quantum-observable-universes/first-step-causal-glide-and-spiroid-opening-proof.md:3
+msgid "For clause (2), $B_2(q)^{-1} = \\begin{pmatrix} 1 & 0 \\\\ 1 & -q^{-1} \\end{pmatrix}$ satisfies $B_2(q) B_2(q)^{-1} = I_2$ because $q \\cdot q^{-1} = 1$, giving $V(q, q^{-1}) = \\begin{pmatrix} 1 - q & -q^{-1} \\\\ 1 & -q^{-1} \\end{pmatrix}$ with $\\det V(q, q^{-1}) = -(1 - q) q^{-1} + q^{-1} = q \\cdot q^{-1} = 1$ and $\\operatorname{tr} V(q, q^{-1}) = 1 - (q + q^{-1}) = Q_{\\mathrm{bulk}}(q, q^{-1}) - 1$, where $2 - (q + q^{-1}) + q(1 - q^{-1})^2 = (q^{-1} - 2)(q \\cdot q^{-1} - 1) = 0$. By the $2 \\times 2$ Cayley--Hamilton relation $V^2 = \\tau V - I_2$ with $\\tau := Q_{\\mathrm{bulk}} - 1$,"
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/aether-as-observer-colimit-proof.md:18
@@ -2041,6 +2045,10 @@ msgstr ""
 msgid "Haar integration. By <a0>axiom 1</a0>, the Haar state is faithful and gives a self-dual pairing on every finite truncation."
 msgstr ""
 
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe-exists-proof.md:8
+msgid "Haar object. Let $A = \\mathrm{End}(U) \\cong M_2(R)$, the $2 \\times 2$ matrices on a second doublet $U$ placed at weights $\\pm(1,1)$. It is free of rank $4$, hence rigid, and its Frobenius pairing is non-degenerate. The antipode is the adjugate involution $\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\mapsto \\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$, which squares to the identity."
+msgstr ""
+
 #: folio/quantum-observable-universe/quantum-observable-universes/categorical-hamiltonian.md:40
 msgid "Hadronic scale $\\mathfrak{E}_0$"
 msgstr ""
@@ -2189,6 +2197,11 @@ msgstr ""
 msgid "In it $q$ is a unit and $i^2 = -1$, and it is the universal $R$-algebra with these two properties: for every commutative $R$-algebra $S$, every unit $u \\in S^\\times$ and every $j \\in S$ with $j^2 = -1$, there is exactly one $R$-algebra homomorphism $\\varphi \\colon R[i, q^{\\pm 1}] \\to S$ with $\\varphi(q) = u$ and $\\varphi(i) = j$. It is in this sense the smallest $R$-algebra extension in which the chart-transition coefficient $q^{-1}$ is a unit and the tangent eigenvalue $\\rho_p(\\iota) = -1$ has a square root."
 msgstr ""
 
+#: folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md:17
+#, python-brace-format
+msgid "In Lean, {code0} defines the global order as the finite sum {code1} over the active set; Step 2 is {code2} and Step 3 is {code3}, both over an arbitrary linearly ordered abelian group."
+msgstr ""
+
 #: folio/quantum-observable-universe/quantum-observable-universes/categorical-dq-squared.md:7
 msgid "In particular $d_q^2\\alpha = 0$ if $q = 1$ or $\\pi_V d\\alpha = 0$. The case of interest is $M = \\Omega^\\bullet(A)$ with $d$ the exterior derivative and $\\pi_V$ the :refterm[contact projection]{#contact-projection} $\\varTheta_A \\wedge \\iota_\\xi$, where $d_q^2 \\colon \\Omega^k(A) \\to \\Omega^{k+2}(A)$."
 msgstr ""
@@ -2247,6 +2260,10 @@ msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/archimedean-realisations.md:1
 msgid "In the archimedean setting, categorical structures specialise to geometric objects:"
+msgstr ""
+
+#: folio/quantum-observable-universe/quantum-observable-universes/su2-volume-from-rigidity.md:1
+msgid "In the case of $\\mathrm{SU}(2)$, let $V = V_{1/2} \\cong \\mathbb{C}^2$. The symplectic form $\\phi = \\begin{smallmatrix} 0 & 1 \\\\ -1 & 0 \\end{smallmatrix}$ identifies $V \\cong V^{\\vee}$ with $\\phi^{\\vee} = -\\phi$. Applying the volume form factorization, the evaluation pairing becomes the determinant $B(v, w) = v_1 w_2 - v_2 w_1$. Because $B$ is alternating, it factors through the wedge product, yielding the isomorphism $\\epsilon(v \\wedge w) = \\det(v, w)$ from $\\Lambda^2 \\mathbb{C}^2$ to $\\mathbb{C}$. Any tensor automorphism $g \\in G$ scales the volume form by its determinant: $\\Lambda^2 g = \\det(g) \\cdot \\mathrm{id}$. The categorical requirement that $\\epsilon$ is preserved forces $\\det(g) = 1$, restricting the gauge group from $\\mathrm{GL}(2, \\mathbb{C})$ to at least $\\mathrm{SL}(2, \\mathbb{C})$."
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/woronowicz-3d-kostant-quillen-bismut-spinor.md:13
@@ -2371,6 +2388,10 @@ msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/transcription-fibre-rank-two-proof.md:9
 msgid "Item 2 thus needs nothing beyond the ordered field: no square root is adjoined and no axiom of the universe is used. Item 1, by contrast, has two parts of different status. The arithmetic $\\binom n2 = 1 \\iff n = 2$ holds unconditionally. The identification of the specialised volume quotient with $\\Lambda^2_S(S^n)$ is the hypothesis; stated as rank-naturality, it says that the two channels of the braiding on $\\tau(V_0) \\otimes \\tau(V_0)$ have the ranks of a symmetry, $s + r = n^2$ and $s - r = n$, so the antisymmetric rank is $r = \\binom n2$, and the volume constraint $r = 1$ then forces $n = 2$."
+msgstr ""
+
+#: folio/quantum-observable-universe/quantum-observable-universes/transcription-fibre-rank-two-proof.md:7
+msgid "Item 2, the change of basis. A vector $v$ is isotropic for $E$ when $v^{\\mathsf T} E v = a v_0^2 + (b + c) v_0 v_1 + d v_1^2 = 0$. The discriminant of this quadratic form is $(b + c)^2 - 4ad$, a nonzero square, so the form factors over $K$ and has two independent isotropic lines with rational generators $u, w$. In the basis $(u, w)$ the matrix of $E$ is $\\bigl(\\begin{smallmatrix} 0 & x \\\\ y & 0 \\end{smallmatrix}\\bigr)$. The loop equation is invariant under $E \\mapsto G^{\\mathsf T} E G$, because $(G^{\\mathsf T} E G)^{-1} (G^{\\mathsf T} E G)^{\\mathsf T}$ is conjugate to $E^{-1} E^{\\mathsf T}$. For the off-diagonal matrix it reads $x^2 + (q + q^{-1})xy + y^2 = 0$, that is $(x + qy)(x + q^{-1}y) = 0$, so $y/x$ is $-q^{-1}$ or $-q$. Swapping $u$ and $w$ exchanges $x$ and $y$, so one may take $y = -q^{-1}x$, and replacing $w$ by $w/x$ gives $G^{\\mathsf T} E G = E_{\\mathrm{std}}$ with $G$ rational. The metric $H = (GG^{\\mathsf T})^{-1}$ satisfies $v^{\\mathsf T} H v = \\lVert G^{-1}v \\rVert^2$, a sum of squares in an ordered field that vanishes only for $v = 0$, so it is positive definite. Finally $E_{\\mathrm{std}}^2 = -q^{-1}I_2$ and $q\\,\\mathrm{Tr}(E_{\\mathrm{std}}^{\\mathsf T}E_{\\mathrm{std}}) = q(1 + q^{-2}) = q + q^{-1}$ by direct multiplication. This is the sense in which the positive-definite structure of <a0>inner-product preservation</a0> is produced by the loop equation rather than assumed."
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/transcription-fibre-rank-two-proof.md:5
@@ -3621,6 +3642,10 @@ msgstr ""
 msgid "Relation to existing structure.  The proposition does not add new categorical content beyond <a0>affine-chart origin of the categorical coordinates $i$ and $q$</a0>, but pins down the universal $R$-algebra extension that makes the categorical-coordinate construction precise.  The convention $q := \\lambda_+$ (<a1>the unit-circle convention for the braiding eigenvalue</a1>) fixes which Laurent generator is named $q$; the sign of $i$ is fixed by the braiding orientation (<a2>the imaginary unit $i$ as braiding-orientation datum</a2>)."
 msgstr ""
 
+#: folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md:13
+msgid "Relation to Tate's thesis. Tate writes the global zeta integral as a restricted product of local zeta integrals $\\zeta_v(f_v, s)$, one per place \\cite{tate1967}. Here the global :refterm[Reeb infinitesimal]{#reeb-epsilon} is the restricted product of the local $\\varepsilon_v$, and taking orders turns that product into the sum of Step 2."
+msgstr ""
+
 #: folio/quantum-observable-universe/quantum-observable-universes/reeb-charge-circle.md:15
 msgid "Relation to the thermal circle. Charge steps and the thermal step commute and act on the same weights. With a single grading there is one generator $\\xi$, so the modular operator and the charge operator are both functions of $\\xi$; separating temperature from charge as independent directions would need a second, independent grading."
 msgstr ""
@@ -3679,6 +3704,10 @@ msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/q-laplacian-spectral-tower.md:15
 msgid "Remark (not part of the proved statement). The truncated set is the Verlinde / ADE quantum-dimension data of the truncated representation category. The surviving quantum dimensions are exact algebraic numbers in the cyclotomic field $\\mathbb{Q}(\\zeta_r)$. By Kazhdan–Lusztig \\cite{kazhdan-lusztig1993-tensor-i}, the semisimplified truncated category is the modular tensor category of level-$(r-2)$ $\\mathrm{SU}(2)$ Wess–Zumino–Witten representations. These identifications are cited, not proved here. That equivalence concerns representation categories only; no conformal field theory is constructed here, and the real :refterm[aether]{#aether} value $q_0$ is not a root of unity, so it lies outside this truncation."
+msgstr ""
+
+#: folio/quantum-observable-universe/quantum-observable-universes/tannaka-krein-reconstruction.md:10
+msgid "Remark (not part of the proved statement). Two further statements are related but are not what the proposition asserts. First, for $n = 2$ and $D$ the cup $\\mathbf{1} \\to V \\otimes V$ and cap $V \\otimes V \\to \\mathbf{1}$ of the fundamental representation, both with matrix the $q$-antisymmetric form $\\bigl(\\begin{smallmatrix} 0 & 1 \\\\ -q & 0 \\end{smallmatrix}\\bigr)$, the intertwining relations are the defining relations of $\\mathcal{O}_q(\\mathrm{SU}(2))$, so $H_D \\cong \\mathcal{O}_q(\\mathrm{SU}(2))$ as algebras, with the coend coproduct matching the standard one (<a0>quantum SU(2)</a0>); this is formalised separately. The parameter $q$ there is fixed by the braiding through its eigenvalue on $S^2 V$ (<a1>braiding eigenvalue extraction</a1>). Second, the general reconstruction theorem: for a rigid abelian $k$-linear tensor category $\\mathbf{C}$ over a field $k$ with an exact, faithful tensor functor $\\tau$, the coend $H = \\int^{X \\in \\mathbf{C}} \\tau(X)^{\\vee} \\otimes \\tau(X)$ is a Hopf algebra and $\\tau$ induces a monoidal equivalence of $\\mathbf{C}$ with the finite-dimensional $H$-comodules, written $\\mathbf{C} \\simeq \\mathrm{Rep}(H)$ \\cite{deligne1990}; the compact matrix case is \\cite{woronowicz1988}, the braided Hopf-algebraic form is in \\cite{kassel1995}, and a braiding on $\\mathbf{C}$ becomes a coquasitriangular structure on $H$. That theorem is cited, not proved here, and its hypotheses (field coefficients, $\\mathbf{C}$ abelian, $\\tau$ exact and faithful) go beyond the axioms of a <a2>quantum observable universe</a2> over a general counting ring."
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/heisenberg-commutator-prop-proof.md:15
@@ -3974,6 +4003,10 @@ msgstr ""
 msgid "So the generators satisfy every Artin relation, for every $n \\geq 2$, and define $\\rho_n$. The Lean sibling follows this argument with the generators indexed from $0$ ({code0} braids factors $i$ and $i+1$ of $V^{\\otimes n}$): {code1} and {code2} are the two relations, proved by the induction on $n$ above; {code3} is the reduction to Yang--Baxter through the coherence isomorphism; and {code4} is the homomorphism $B_{m+1} \\to \\mathrm{Aut}(V^{\\otimes(m+1)})$ out of the Artin presentation of the braid group already in the corpus."
 msgstr ""
 
+#: folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md:9
+msgid "So the global order of a termwise sum is the sum of the global orders. When the local orders are valuations, so that the order of a product $f_v g_v$ is $\\ordw_v(f_v) + \\ordw_v(g_v)$, this reads $\\ordw_{\\mathbb{A}}(fg) = \\ordw_{\\mathbb{A}}(f) + \\ordw_{\\mathbb{A}}(g)$."
+msgstr ""
+
 #: folio/quantum-observable-universe/quantum-observable-universes/beta-eq-ln-q-dictionary.md:19
 msgid "so the statistical-mechanics partition function written in energy variables and the Frobenius weighted sum are the same object in two bases."
 msgstr ""
@@ -4058,6 +4091,10 @@ msgstr ""
 msgid "Step 1. From $q^2 = aq + 1$, $q(q - a) = 1$, so $q$ is a unit with inverse $q - a$; then $a = q - q^{-1}$ and the relation reads $\\beta^2 = (q - q^{-1})\\beta + 1$. No inverse was assumed: it is forced by the constant term $-1$ of the relation."
 msgstr ""
 
+#: folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md:3
+msgid "Step 1. The global order is well defined. Fix an adelic observable $f = (f_v)_v$ and let $S$ be the finite set of places $v$ with $\\ordw_v(f_v) \\neq 0$. Every place outside $S$ contributes $0$, so $\\sum_v \\ordw_v(f_v)$ is the finite sum $\\sum_{v \\in S} \\ordw_v(f_v)$ in $\\Gamma$. Enlarging $S$ by places with zero order does not change it, so for two observables one may use a common finite set containing both of their active places."
+msgstr ""
+
 #: folio/quantum-observable-universe/quantum-observable-universes/q-gaussian-obstruction-at-q0-proof.md:7
 msgid "Step 2 — super-exponential lower bound. Each summand $q_0^{\\mathrm{cr}(\\pi)}$ is positive, so retaining only the $M^\\star$ term,"
 msgstr ""
@@ -4080,6 +4117,10 @@ msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/emergence-to-quantum-flat-proof.md:13
 msgid "Step 2: The determinant-one condition descends to the 2-form datum. For a general crossed module $\\partial \\colon H \\to G_q$, vanishing fake curvature \\cite[§4]{baez-schreiber2007} imposes $F_A = \\mathrm{d}\\partial(B)$; for $\\mathrm{INN}(G_q)$ ($\\partial = \\mathrm{id}_{G_q}$), a $2$-connection $(A, B)$ takes values in $\\mathfrak{g}_q = \\mathfrak{su}_q(2)$ and quantum flatness sets $B = F_A$ directly, so $B$ inherits the tracelessness forced by the determinant constraint $\\det(g_V) = 1$ of <a0>$\\mathrm{SU}(2)$ emergence</a0>: $B$ is $\\mathrm{Ad}(P)$-valued with $\\mathrm{tr}B = 0$, i.e. $\\mathfrak{su}_q(2)$-valued rather than $\\mathfrak{gl}_q(2)$-valued."
+msgstr ""
+
+#: folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md:5
+msgid "Step 2. Additivity over places. Let $a = (a_v)$ and $b = (b_v)$ be two families of local orders, both zero outside a common finite set $S$. Their termwise sum $a + b$ is again such a family, and since $\\Gamma$ is abelian a finite sum can be split termwise:"
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/braiding-eigenvalue-extraction-proof.md:15
@@ -4108,6 +4149,10 @@ msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/braiding-eigenvalue-extraction-proof.md:13
 msgid "Step 3. Expand $(\\beta - q)(\\beta + q^{-1}) = \\beta^2 + (q^{-1} - q)\\beta - qq^{-1} = (a\\beta + 1) - a\\beta - 1 = 0$, using $q^{-1} - q = -a$."
+msgstr ""
+
+#: folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md:11
+msgid "Step 3. Squeeze coherence. Here squeeze coherence means: if $\\ordw_v(g_v) \\le \\ordw_v(f_v)$ at every place, with strict inequality at one place $v_0$, then $\\ordw_{\\mathbb{A}}(g) < \\ordw_{\\mathbb{A}}(f)$. In an ordered abelian group, adding inequalities gives an inequality, and if one of the added inequalities is strict so is the sum, because $x < y$ and $x' \\le y'$ give $x + x' < y + x' \\le y + y'$. Applying this term by term over $S$ gives the strict global inequality. So a squeeze proved separately at each place passes to the adelic order. $\\square$"
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/q-gaussian-obstruction-at-q0-proof.md:23
@@ -4192,10 +4237,6 @@ msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/adelic-tate-squeeze.md:1
 msgid "Tate's thesis realises the global Riemann $\\zeta$-function as an adelic Fourier transform: the global zeta integral factors as a restricted product over local zeta integrals. The QOU framework lifts this factorisation to the surreal register: each local place carries its own :refterm[Reeb infinitesimal]{#reeb-epsilon} $\\varepsilon_v$, and the global $\\varepsilon$ is a restricted product of $\\varepsilon_v$'s."
-msgstr ""
-
-#: folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md:11
-msgid "Tate's thesis. This is the surreal-register form of Tate's adelic factorisation \\cite{tate1967}: where Tate writes the global zeta integral as a restricted product of local zeta integrals $\\zeta_v(f_v, s)$ — one per place — the :refterm[aether]{#aether} writes the global :refterm[Reeb infinitesimal]{#reeb-epsilon} $\\varepsilon$ as the restricted product of local $\\varepsilon_v$, and the global valuation as the sum of local valuations. Part 1 is the valuation-theoretic shadow of the Euler product; part 2 gives a separate squeeze at each prime."
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/markov-trace-ring-level.md:11
@@ -5020,6 +5061,10 @@ msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/fai-projector-coadjoint-orbit-proof.md:1
 msgid "The idea is that subtracting half the identity turns a rank-1 projector into a traceless matrix with eigenvalues $\\pm\\tfrac12$. The involution needs only $\\rho^2 = \\rho$. For the orbit, a $2 \\times 2$ Hermitian matrix is unitarily diagonalisable, and its two eigenvalues are pinned by its trace and determinant; so once $\\sigma(\\rho)$ is shown to have the same trace and determinant as $\\sigma_0$, it is a unitary conjugate of $\\sigma_0$."
+msgstr ""
+
+#: folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md:1
+msgid "The idea is that, once all the local orders live in one ordered group and only finitely many of them are nonzero, the global order is an ordinary finite sum, and finite sums in an ordered abelian group behave the way sums of numbers do: they add termwise, and they respect inequalities."
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/categorical-q-ext-deriv-exists-proof.md:1
@@ -8703,6 +8748,10 @@ msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/su2-characters-and-quantum-dimension.md:19
 msgid "What the example shows. The character has $n + 1$ terms and does not depend on $q$; the quantum dimension is a single number and does. Their relation is exactly $\\dim_q = \\mathrm{ev}_q \\circ \\mathrm{ch}$ of the definition, with $\\mathrm{ev}_q$ the evaluation of a class function at the pivotal element. Two consequences follow at once. First, $\\dim_q(V_n) > 0$ for every real $q > 0$ and every $n$: a quantum dimension in this category is positive, and a negative number such as $-6$ cannot be one. Second, for the coordinate algebra $A = \\mathcal{O}(\\mathrm{SU}(2))$ the Peter–Weyl decomposition $[A] = \\sum_{n \\geq 0} (n+1)[V_n]$ lives in a completion of $K_0$, and its quantum dimension $\\sum_{n \\geq 0} (n+1)[n+1]_q$ — or $\\sum_m [m]_q^{2}$ for $A$ as a bimodule — is a divergent series at every real $q \\neq 1$; what one assigns to it is a matter of regularisation, taken up where the base curve is discussed."
+msgstr ""
+
+#: folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md:15
+msgid "What the hypothesis costs. The sum in Step 1 only makes sense because every $\\ordw_v$, including the archimedean place, takes values in the same group $\\Gamma$. That is a real assumption: it asks the local surreal orders to be commensurable, one coherent filtration across all places. Without it there is no global order to speak of."
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/q-dilog-three-contexts.md:3

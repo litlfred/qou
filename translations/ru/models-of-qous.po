@@ -7,10 +7,6 @@ msgstr ""
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/models-of-qous/webster-inner-product.md:13
-msgid ":refterm[Aether]{#aether} contraction. The natural contraction $\\langle L_\\varTheta, F_A^+ \\rangle$ appearing in the :refterm[aether parameter]{#aether-parameter} is exactly the inner product $\\langle \\cdot, \\cdot \\rangle_\\varTheta$ extended to bundle-valued $2$-forms."
-msgstr "Свёртка :refterm[эфира]{#aether}. Естественная свёртка $\\langle L_\\varTheta, F_A^+ \\rangle$, входящая в :refterm[параметр эфира]{#aether-parameter}, есть в точности скалярное произведение $\\langle \\cdot, \\cdot \\rangle_\\varTheta$, распространённое на $2$-формы со значениями в расслоении."
-
 #: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
 msgctxt "title"
 msgid "The five-step arc"
@@ -40,6 +36,10 @@ msgstr "Архимедовы свидетели"
 msgctxt "title"
 msgid "Categorical-differential bridge"
 msgstr "Категорно-дифференциальный мост"
+
+#: folio/quantum-observable-universe/models-of-qous/webster-inner-product.md:13
+msgid ":refterm[Aether]{#aether} contraction. The natural contraction $\\langle L_\\varTheta, F_A^+ \\rangle$ appearing in the :refterm[aether parameter]{#aether-parameter} is exactly the inner product $\\langle \\cdot, \\cdot \\rangle_\\varTheta$ extended to bundle-valued $2$-forms."
+msgstr "Свёртка :refterm[эфира]{#aether}. Естественная свёртка $\\langle L_\\varTheta, F_A^+ \\rangle$, входящая в :refterm[параметр эфира]{#aether-parameter}, есть в точности скалярное произведение $\\langle \\cdot, \\cdot \\rangle_\\varTheta$, распространённое на $2$-формы со значениями в расслоении."
 
 #: folio/quantum-observable-universe/models-of-qous/step-geometric.md:1
 msgid ":refterm[Bring's surface]{#brings-surface} — the canonical geometric object. The geometric step realises the mass of every knot on one fixed surface. The canonical geometric realisation is Bring's surface $\\Sigma_4$. This is the genus-4 smooth projective curve with Euler characteristic $\\chi = -6$ and automorphism group $\\mathrm{Aut}(\\Sigma_4) \\cong S_5$. It is the vanishing locus on $\\mathbb{P}^4$ of the first three power sums:"
@@ -1126,19 +1126,3 @@ msgstr "Почему два пути сходятся. Единственный 
 #: folio/quantum-observable-universe/models-of-qous/symmetric-point-resolution-loss.md:12
 msgid "with the linear term excluded by the bar-invariance $w_\\lambda(q) = w_\\lambda(q^{-1})$."
 msgstr "причём линейный член исключается бар-инвариантностью $w_\\lambda(q) = w_\\lambda(q^{-1})$."
-
-#~ msgctxt "title"
-#~ msgid "Non-Archimedean models"
-#~ msgstr "Неархимедовы модели"
-
-#~ msgctxt "title"
-#~ msgid "Lifting via Formal Groups and Witt Vectors"
-#~ msgstr "Подъём через формальные группы и векторы Витта"
-
-#~ msgctxt "title"
-#~ msgid "Finite fields and Jones polynomials"
-#~ msgstr "Конечные поля и многочлены Джонса"
-
-#~ msgctxt "title"
-#~ msgid "Mostow confinement and the Archimedean wall"
-#~ msgstr "Конфайнмент Мостова и архимедова стена"

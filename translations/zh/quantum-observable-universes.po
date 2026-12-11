@@ -10,10 +10,6 @@ msgstr ""
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/quantum-observable-universes/categorical-hamiltonian.md:21
-msgid ":defterm[Phase-space canonical Reeb-momentum Legendre transform.]{#categorical-hamiltonian} Scaling $\\iota_\\xi\\nabla \\mapsto \\omega\\,\\iota_\\xi\\nabla$ by a clock rate $\\omega$ and applying a linear <a0>categorical action</a0> trace $\\tau$ yields the clock polynomial $L_{\\mathrm{clock}}(\\omega) = a_2\\,\\omega^2 + a_1\\,\\omega + a_0$ with $a_k = \\tau(\\mathcal{L}_k)$. Over a field $K$ with $2 \\neq 0$ and $a_2 \\neq 0$, the canonical Reeb momentum $\\Pi = 2\\,a_2\\,\\omega + a_1$ defines the categorical Hamiltonian"
-msgstr ":defterm[相空间典范 Reeb-动量 Legendre 变换。]{#categorical-hamiltonian} 用时钟速率 $\\omega$ 对 $\\iota_\\xi\\nabla \\mapsto \\omega\\,\\iota_\\xi\\nabla$ 作标度变换，并施加一个线性的<a0>范畴作用量</a0>迹 $\\tau$，得到时钟多项式 $L_{\\mathrm{clock}}(\\omega) = a_2\\,\\omega^2 + a_1\\,\\omega + a_0$，其中 $a_k = \\tau(\\mathcal{L}_k)$。在满足 $2 \\neq 0$ 且 $a_2 \\neq 0$ 的域 $K$ 上，典范 Reeb 动量 $\\Pi = 2\\,a_2\\,\\omega + a_1$ 定义范畴 Hamilton 量"
-
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
 msgid "The Quantum Observable Universe"
@@ -54,10 +50,6 @@ msgctxt "title"
 msgid "Differential structures: fibre-adjoint involution"
 msgstr "微分结构：纤维伴随对合"
 
-#: folio/quantum-observable-universe/quantum-observable-universes/categorical-hamiltonian.md:38
-msgid ":refterm[Aether]{#aether} action / mass chart"
-msgstr ":refterm[以太]{#aether}作用量 / 质量图表"
-
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
 msgid "Existence of a quantum observable universe"
@@ -78,26 +70,10 @@ msgctxt "title"
 msgid "Examples of quantum observable universes"
 msgstr "量子可观测宇宙的例子"
 
-#: folio/quantum-observable-universe/quantum-observable-universes/augustine-confessions-epigraph.md:1
-msgid "\"For there was no 'then' where there was no time... Yet I say boldly that I know that if nothing passed away, there would be no past time; and if nothing were coming, there would be no future time; and if nothing were, there would be no present time.\"   — Augustine of Hippo, Confessions XI.13–14 \\cite{augustine-confessions}"
-msgstr "“因为没有时间之处便没有‘那时’……然而我敢断言我知道：若无物逝去，便无过去的时间；若无物到来，便无未来的时间；若无物存在，便无现在的时间。”——希波的奥古斯丁，《忏悔录》XI.13–14 \\cite{augustine-confessions}"
-
-#: folio/quantum-observable-universe/quantum-observable-universes/reeb-thermal-circle.md:15
-msgid "(<a0>quantum gauge group</a0>). This identity is the KMS condition at unit inverse temperature: the thermal circle is the imaginary-time continuation $t \\mapsto -i\\tau$ of the Reeb flow, closed by $\\sigma_q$ after one unit of $\\tau$."
-msgstr "（<a0>量子规范群</a0>）。该恒等式是单位逆温度下的 KMS 条件：热圆是 Reeb 流的虚时间延拓 $t \\mapsto -i\\tau$，在经过一个单位的 $\\tau$ 之后由 $\\sigma_q$ 闭合。"
-
-#: folio/quantum-observable-universe/quantum-observable-universes/categorical-lichnerowicz.md:3
-msgid "($q$-Weitzenböck identity) $\\Delta_\\nabla^q = \\mathfrak{D}_\\nabla^2 + C_\\nabla$ for a curvature term $C_\\nabla$ of order zero;"
-msgstr "（$q$-Weitzenböck 恒等式）$\\Delta_\\nabla^q = \\mathfrak{D}_\\nabla^2 + C_\\nabla$，其中 $C_\\nabla$ 为零阶曲率项；"
-
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
 msgid "Variational equations and wavefronts"
 msgstr "变分方程与波前"
-
-#: folio/quantum-observable-universe/quantum-observable-universes/fiber-adjoint-involution-proof.md:3
-msgid "(1) Self-duality. The Frobenius form pairs $A$ with itself by $(a, b) \\mapsto \\int_A \\mu(a \\otimes b)$, the composite of multiplication with $\\int_A$ (the <a0>Frobenius pairing</a0>). For a non-degenerate bilinear form on a finite-dimensional space, the map sending $a$ to the functional $b \\mapsto \\int_A \\mu(a \\otimes b)$ is injective, since a vector pairing to zero with everything is zero; as $A$ and $A^{\\vee}$ have the same dimension, an injective linear map between them is also surjective, so it is a bijection and a linear isomorphism onto the dual. This is the standard duality of a non-degenerate bilinear form, applied to the Frobenius pairing; it is the only step that uses non-degeneracy."
-msgstr "(1) 自对偶性。Frobenius 形式通过 $(a, b) \\mapsto \\int_A \\mu(a \\otimes b)$ 将 $A$ 与其自身配对，即乘法与 $\\int_A$ 的复合（<a0>Frobenius 配对</a0>）。对有限维空间上的非退化双线性形式，将 $a$ 映为泛函 $b \\mapsto \\int_A \\mu(a \\otimes b)$ 的映射是单射，因为与一切配对均为零的向量是零；由于 $A$ 与 $A^{\\vee}$ 维数相同，二者之间的单线性映射也是满射，因此它是双射，并且是到对偶上的线性同构。这是非退化双线性形式的标准对偶性，应用于 Frobenius 配对；这是唯一用到非退化性的步骤。"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
@@ -158,6 +134,30 @@ msgstr "$d_q^2$ 的非零性与 $q$-雅可比子"
 msgctxt "title"
 msgid "Physical elaborations"
 msgstr "物理阐发"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/categorical-hamiltonian.md:21
+msgid ":defterm[Phase-space canonical Reeb-momentum Legendre transform.]{#categorical-hamiltonian} Scaling $\\iota_\\xi\\nabla \\mapsto \\omega\\,\\iota_\\xi\\nabla$ by a clock rate $\\omega$ and applying a linear <a0>categorical action</a0> trace $\\tau$ yields the clock polynomial $L_{\\mathrm{clock}}(\\omega) = a_2\\,\\omega^2 + a_1\\,\\omega + a_0$ with $a_k = \\tau(\\mathcal{L}_k)$. Over a field $K$ with $2 \\neq 0$ and $a_2 \\neq 0$, the canonical Reeb momentum $\\Pi = 2\\,a_2\\,\\omega + a_1$ defines the categorical Hamiltonian"
+msgstr ":defterm[相空间典范 Reeb-动量 Legendre 变换。]{#categorical-hamiltonian} 用时钟速率 $\\omega$ 对 $\\iota_\\xi\\nabla \\mapsto \\omega\\,\\iota_\\xi\\nabla$ 作标度变换，并施加一个线性的<a0>范畴作用量</a0>迹 $\\tau$，得到时钟多项式 $L_{\\mathrm{clock}}(\\omega) = a_2\\,\\omega^2 + a_1\\,\\omega + a_0$，其中 $a_k = \\tau(\\mathcal{L}_k)$。在满足 $2 \\neq 0$ 且 $a_2 \\neq 0$ 的域 $K$ 上，典范 Reeb 动量 $\\Pi = 2\\,a_2\\,\\omega + a_1$ 定义范畴 Hamilton 量"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/categorical-hamiltonian.md:38
+msgid ":refterm[Aether]{#aether} action / mass chart"
+msgstr ":refterm[以太]{#aether}作用量 / 质量图表"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/augustine-confessions-epigraph.md:1
+msgid "\"For there was no 'then' where there was no time... Yet I say boldly that I know that if nothing passed away, there would be no past time; and if nothing were coming, there would be no future time; and if nothing were, there would be no present time.\"   — Augustine of Hippo, Confessions XI.13–14 \\cite{augustine-confessions}"
+msgstr "“因为没有时间之处便没有‘那时’……然而我敢断言我知道：若无物逝去，便无过去的时间；若无物到来，便无未来的时间；若无物存在，便无现在的时间。”——希波的奥古斯丁，《忏悔录》XI.13–14 \\cite{augustine-confessions}"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/reeb-thermal-circle.md:15
+msgid "(<a0>quantum gauge group</a0>). This identity is the KMS condition at unit inverse temperature: the thermal circle is the imaginary-time continuation $t \\mapsto -i\\tau$ of the Reeb flow, closed by $\\sigma_q$ after one unit of $\\tau$."
+msgstr "（<a0>量子规范群</a0>）。该恒等式是单位逆温度下的 KMS 条件：热圆是 Reeb 流的虚时间延拓 $t \\mapsto -i\\tau$，在经过一个单位的 $\\tau$ 之后由 $\\sigma_q$ 闭合。"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/categorical-lichnerowicz.md:3
+msgid "($q$-Weitzenböck identity) $\\Delta_\\nabla^q = \\mathfrak{D}_\\nabla^2 + C_\\nabla$ for a curvature term $C_\\nabla$ of order zero;"
+msgstr "（$q$-Weitzenböck 恒等式）$\\Delta_\\nabla^q = \\mathfrak{D}_\\nabla^2 + C_\\nabla$，其中 $C_\\nabla$ 为零阶曲率项；"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/fiber-adjoint-involution-proof.md:3
+msgid "(1) Self-duality. The Frobenius form pairs $A$ with itself by $(a, b) \\mapsto \\int_A \\mu(a \\otimes b)$, the composite of multiplication with $\\int_A$ (the <a0>Frobenius pairing</a0>). For a non-degenerate bilinear form on a finite-dimensional space, the map sending $a$ to the functional $b \\mapsto \\int_A \\mu(a \\otimes b)$ is injective, since a vector pairing to zero with everything is zero; as $A$ and $A^{\\vee}$ have the same dimension, an injective linear map between them is also surjective, so it is a bijection and a linear isomorphism onto the dual. This is the standard duality of a non-degenerate bilinear form, applied to the Frobenius pairing; it is the only step that uses non-degeneracy."
+msgstr "(1) 自对偶性。Frobenius 形式通过 $(a, b) \\mapsto \\int_A \\mu(a \\otimes b)$ 将 $A$ 与其自身配对，即乘法与 $\\int_A$ 的复合（<a0>Frobenius 配对</a0>）。对有限维空间上的非退化双线性形式，将 $a$ 映为泛函 $b \\mapsto \\int_A \\mu(a \\otimes b)$ 的映射是单射，因为与一切配对均为零的向量是零；由于 $A$ 与 $A^{\\vee}$ 维数相同，二者之间的单线性映射也是满射，因此它是双射，并且是到对偶上的线性同构。这是非退化双线性形式的标准对偶性，应用于 Frobenius 配对；这是唯一用到非退化性的步骤。"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/categorical-q-ext-deriv-exists-proof.md:9
 msgid "(1) The horizontal part is rescaled. Since $\\pi_H = \\mathrm{id}_Y - \\pi_V$, the horizontal part of $d_q$ is $d_q$ minus its vertical part, and by (2) that vertical part is $\\pi_V \\circ d$:"
@@ -299,6 +299,10 @@ msgstr "（秩自然性）$\\tau(V) \\otimes \\tau(V)$ 上辫结的对称通道�
 #: folio/quantum-observable-universe/quantum-observable-universes/transcription-fibre-rank-two.md:21
 msgid "(Rank two from polynomial growth, no specialization) Suppose the simple objects $W_k$, with $W_0 = \\mathbf{1}$ and $W_1 = V_0$ the fundamental object, satisfy the Clebsch--Gordan rule $W_1 \\otimes W_{k+1} \\cong W_k \\oplus W_{k+2}$, so that the fibre ranks $d_k = \\operatorname{rank}\\tau(W_k)$, which are additive and multiplicative under $\\tau$, obey $d_0 = 1$, $d_1 = n$ and $d_{k+2} = n\\,d_{k+1} - d_k$. Under <a0>named choice N46</a0>, that these ranks grow at most polynomially in $k$, one has $n = 2$ and $\\operatorname{rank}\\tau(W_k) = k + 1$. No parameter $q$, classical limit or inner product enters."
 msgstr "（由多项式增长得到秩二，无需特化）假设单对象 $W_k$（其中 $W_0 = \\mathbf{1}$，$W_1 = V_0$ 为基本对象）满足 Clebsch--Gordan 规则 $W_1 \\otimes W_{k+1} \\cong W_k \\oplus W_{k+2}$，从而在 $\\tau$ 下可加且可乘的纤维秩 $d_k = \\operatorname{rank}\\tau(W_k)$ 满足 $d_0 = 1$、$d_1 = n$ 以及 $d_{k+2} = n\\,d_{k+1} - d_k$。在<a0>命名选择 N46</a0>（即这些秩关于 $k$ 至多多项式增长）之下，有 $n = 2$ 且 $\\operatorname{rank}\\tau(W_k) = k + 1$。不涉及参数 $q$、经典极限或内积。"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/transcription-fibre-rank-two.md:4
+msgid "(Rational emergent unitarity at rank $2$) Over any ordered field $K$ with $q \\in K$, $q > 0$, and $q \\neq 1$, let $E = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\in \\mathrm{GL}_2(K)$ be any rank-$2$ duality matrix satisfying Bichon's Temperley--Lieb loop equation $\\operatorname{Tr}(E^{-1} E^{\\mathsf{T}}) = -(q + q^{-1})$, equivalently $2ad - b^2 - c^2 = -(q + q^{-1})(ad - bc)$ (\\cite{bichon2003}). Then:"
+msgstr "（秩 $2$ 处的有理涌现幺正性）在任意满足 $q \\in K$、$q > 0$ 且 $q \\neq 1$ 的有序域 $K$ 上，设 $E = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\in \\mathrm{GL}_2(K)$ 为任意满足 Bichon 的 Temperley--Lieb 回路方程 $\\operatorname{Tr}(E^{-1} E^{\\mathsf{T}}) = -(q + q^{-1})$（等价地，$2ad - b^2 - c^2 = -(q + q^{-1})(ad - bc)$）的秩 $2$ 对偶矩阵（\\cite{bichon2003}）。则："
 
 #: folio/quantum-observable-universe/quantum-observable-universes/su2-emergence.md:6
 msgid "(realisation) the gauge group $G = \\mathrm{Aut}^{\\otimes}(\\tau)$ acts on $\\tau(V) \\cong \\mathbb{C}^N$ by matrices, each preserving the volume form ($\\det g = 1$) and the Frobenius dagger ($g\\,g^{\\dagger} = 1$); and"
@@ -1032,10 +1036,6 @@ msgstr "两个系数序列都是同一个由两个 $q$-Pochhammer 符号之积�
 msgid "Both hypotheses are steps the accompanying proof already takes. Rigidity is its assertion that the flow equation on primitives has only the trivial solution; additivity is what lets it form the difference $e_1 - e_2$ and apply $\\epsilon$ and $D_q$ to it.  Given them, that difference is fixed by $D_q$ and has counit $1 - 1 = 0$, so it vanishes."
 msgstr "两个假设都是相应证明中已经采取的步骤。刚性即该证明关于原初元上的流方程只有平凡解的断言；可加性则使其能够构成差 $e_1 - e_2$ 并对之应用 $\\epsilon$ 与 $D_q$。在这两者成立的前提下，该差被 $D_q$ 固定且余单位为 $1 - 1 = 0$，因此为零。"
 
-#: folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md:1
-msgid "Both parts are proved over the abstract value group $\\Gamma$. The restricted-product condition is encoded by an explicit finite set $S$ of active places (those with $\\ordw_v \\neq 0$); off $S$ the local order is the tame archimedean reference $0$, so the sum is finite and well-defined. Additivity is pointwise addition of local orders summed over $S$ ($\\sum_S (a+b) = \\sum_S a + \\sum_S b$). The squeeze is the strict comparison of finite sums: a finite sum of weak inequalities with one strict term is strict."
-msgstr "两部分均在抽象值群 $\\Gamma$ 上得到证明。限制积条件由活跃位（即满足 $\\ordw_v \\neq 0$ 的位）组成的一个显式有限集 $S$ 编码；在 $S$ 之外，局部阶为温和的阿基米德参照 $0$，因此该和是有限且良定义的。可加性即局部阶在 $S$ 上求和的逐点加法（$\\sum_S (a+b) = \\sum_S a + \\sum_S b$）。挤压是有限和的严格比较：若干弱不等式之有限和中只要有一项严格，其和便严格。"
-
 #: folio/quantum-observable-universe/quantum-observable-universes/pawlowski-leitner-inner-product.md:29
 msgid "Both parts hold verbatim with $\\mathbb{C}$ replaced by any commutative star-ordered ring without zero divisors, the maps being matrices with $2j+1$ columns and $\\dagger$ the conjugate transpose."
 msgstr "两部分在将 $\\mathbb{C}$ 替换为任何无零因子的交换星序环后逐字成立，其中映射是具有 $2j+1$ 列的矩阵，$\\dagger$ 是共轭转置。"
@@ -1669,10 +1669,6 @@ msgstr "展开 $P D^2 Q = (P D)(D Q)$ 并代入 $P Q = 0$、$D_+^2 = 0$、$P D_+
 msgid "Expanding, the constant and linear terms are the same in both orders, and $F_q = \\delta q_1\\delta q_2 - \\delta q_2\\delta q_1 = [\\delta q_1, \\delta q_2]$. Only associativity and distributivity are used, so this holds in any ring, the Hecke algebra included."
 msgstr "展开后，常数项与线性项在两种顺序下相同，且 $F_q = \\delta q_1\\delta q_2 - \\delta q_2\\delta q_1 = [\\delta q_1, \\delta q_2]$。仅用到结合性与分配性，因此这在任何环中成立，包括 Hecke 代数。"
 
-#: folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md:19
-msgid "Extra structure — consistency across places. The hypothesis that all local orders $\\ordw_v$ land in one common value group $\\Gamma$ is not free: it is the requirement that the per-place surreal orders be commensurable — a single coherent birthday filtration spanning every prime and the archimedean place $v = \\infty$ simultaneously. Without it the sum $\\sum_v \\ordw_v(f_v)$ is not defined. This shared $\\Gamma$ is the genuine additional structure the adelic lift exposes (a linearly ordered abelian group). $\\square$"
-msgstr "额外结构——跨各位的一致性。所有局部阶 $\\ordw_v$ 都落在同一个公共值群 $\\Gamma$ 中这一假设并非无代价的：它要求各位上的超实数阶是可公度的——即一个同时跨越每个素数与阿基米德位 $v = \\infty$ 的单一相干生日滤过。没有它，和 $\\sum_v \\ordw_v(f_v)$ 便没有定义。这个共享的 $\\Gamma$ 是阿代尔提升所揭示的真正的附加结构（一个线性有序 Abel 群）。$\\square$"
-
 #: folio/quantum-observable-universe/quantum-observable-universes/aether-transcription-uniqueness-intro.md:1
 msgid "Extracting the :refterm[aether parameter]{#aether-parameter} $q$ from a single braiding (<a0>aether parameter</a0>) leaves two structural questions open: how categorical morphisms transcribe into concrete counting rings without losing observational resolution across finite truncation depths, and whether a second independent deformation parameter could govern the same differential interpolation."
 msgstr "从单个辫结中提取:refterm[以太参数]{#aether-parameter} $q$（<a0>以太参数</a0>）留下了两个结构性问题未决：范畴态射如何转录为具体的计数环，而不在各有限截断深度上丧失观测分辨率；以及是否可能有第二个独立的形变参数支配同一微分插值。"
@@ -1765,6 +1761,10 @@ msgstr "对于 $F = \\mathbb{Q}(\\zeta_6) = \\mathbb{Q}(\\sqrt{-3})$，类 $2[\\
 msgid "For $G = \\mathrm{SU}(2)$ and $V = \\mathbb{C}^2$, the projective line is $\\mathbb{P}^1(\\mathbb{C})$, and the adjoint object is $\\mathfrak{su}(2) \\cong \\mathbb{R}^3$. The embedding $\\sigma$ maps a line $\\ell = \\mathrm{span}(v)$ to the traceless projector:"
 msgstr "对于 $G = \\mathrm{SU}(2)$ 与 $V = \\mathbb{C}^2$，射影直线为 $\\mathbb{P}^1(\\mathbb{C})$，伴随对象为 $\\mathfrak{su}(2) \\cong \\mathbb{R}^3$。嵌入 $\\sigma$ 将直线 $\\ell = \\mathrm{span}(v)$ 映到无迹投影算子："
 
+#: folio/quantum-observable-universe/quantum-observable-universes/reeb-su2.md:1
+msgid "For $G = \\mathrm{SU}(2)$, the :refterm[maximal torus]{#maximal-torus} $T = \\mathrm{U}(1)$ has the generator $\\xi = \\frac{1}{2}\\begin{smallmatrix} 1 & 0 \\\\ 0 & -1 \\end{smallmatrix} \\in \\mathfrak{su}(2)$. On $A = \\mathcal{O}(\\mathrm{SU}(2))$, $\\xi$ acts as the left-invariant vector field. The canonical $1$-form is $\\varTheta_A = \\omega_3$, satisfying $\\omega_3(\\xi) = 1$. The horizontal forms are those with no $\\omega_3$ component. In the archimedean realization on a CR manifold $(M, \\varTheta)$, $\\xi$ is the Reeb vector field with $\\iota_\\xi d\\varTheta = 0$."
+msgstr "对 $G = \\mathrm{SU}(2)$，:refterm[极大环面]{#maximal-torus} $T = \\mathrm{U}(1)$ 具有生成元 $\\xi = \\frac{1}{2}\\begin{smallmatrix} 1 & 0 \\\\ 0 & -1 \\end{smallmatrix} \\in \\mathfrak{su}(2)$。在 $A = \\mathcal{O}(\\mathrm{SU}(2))$ 上，$\\xi$ 作为左不变向量场作用。典范 $1$-形式为 $\\varTheta_A = \\omega_3$，满足 $\\omega_3(\\xi) = 1$。水平形式是那些没有 $\\omega_3$ 分量的形式。在 CR 流形 $(M, \\varTheta)$ 上的阿基米德实现中，$\\xi$ 是满足 $\\iota_\\xi d\\varTheta = 0$ 的 Reeb 向量场。"
+
 #: folio/quantum-observable-universe/quantum-observable-universes/projective-line-su2.md:1
 msgid "For $G = \\mathrm{SU}(2)$, the quotient is $\\mathbb{P}(V) = \\mathrm{SU}(2)/\\mathrm{U}(1) \\cong \\mathbb{P}^1(\\mathbb{C})$. A point in $\\mathbb{P}^1(\\mathbb{C})$ represents a line in $V = \\mathbb{C}^2$. The corresponding function algebra is the polynomial ring $\\mathbb{C}[z]$ in the affine coordinate $z = v_1 / v_2$."
 msgstr "对于 $G = \\mathrm{SU}(2)$，商为 $\\mathbb{P}(V) = \\mathrm{SU}(2)/\\mathrm{U}(1) \\cong \\mathbb{P}^1(\\mathbb{C})$。$\\mathbb{P}^1(\\mathbb{C})$ 中的一个点代表 $V = \\mathbb{C}^2$ 中的一条直线。相应的函数代数是仿射坐标 $z = v_1 / v_2$ 的多项式环 $\\mathbb{C}[z]$。"
@@ -1852,6 +1852,10 @@ msgstr "对于条款 (1)，展开 $(1 - s)(1 - \\varepsilon) = 1 - s - \\varepsi
 #: folio/quantum-observable-universe/quantum-observable-universes/aether-as-observer-colimit-proof.md:1
 msgid "For clause (1), let $s_{a,X} \\colon \\tau_a(X) \\to R_N^m$ and $p_{a,X} \\colon R_N^m \\to \\tau_a(X)$ satisfy $p_{a,X} \\circ s_{a,X} = \\mathrm{id}$. Expanding $s_{a,X}(x) = \\sum_{i=1}^m (s_{a,X}(x))_i \\delta_i$ in $R_N^m$ and applying $p_{a,X}$ gives the right snake identity $\\sum_{i=1}^m e_i^\\vee(x)\\,e_i = p_{a,X}(s_{a,X}(x)) = x$ for every $x \\in \\tau_a(X)$. Applying any $\\varphi \\in \\tau_a(X)^\\vee$ by $R_N$-linearity yields $\\sum_{i=1}^m \\varphi(e_i)\\,e_i^\\vee(x) = \\varphi\\bigl(\\sum_{i=1}^m e_i^\\vee(x) e_i\\bigr) = \\varphi(x)$, establishing the left snake identity $\\sum_{i=1}^m \\varphi(e_i)\\,e_i^\\vee = \\varphi$."
 msgstr "对于条款 (1)，设 $s_{a,X} \\colon \\tau_a(X) \\to R_N^m$ 与 $p_{a,X} \\colon R_N^m \\to \\tau_a(X)$ 满足 $p_{a,X} \\circ s_{a,X} = \\mathrm{id}$。在 $R_N^m$ 中展开 $s_{a,X}(x) = \\sum_{i=1}^m (s_{a,X}(x))_i \\delta_i$ 并应用 $p_{a,X}$，对每个 $x \\in \\tau_a(X)$ 给出右蛇形恒等式 $\\sum_{i=1}^m e_i^\\vee(x)\\,e_i = p_{a,X}(s_{a,X}(x)) = x$。由 $R_N$-线性应用任意 $\\varphi \\in \\tau_a(X)^\\vee$ 得到 $\\sum_{i=1}^m \\varphi(e_i)\\,e_i^\\vee(x) = \\varphi\\bigl(\\sum_{i=1}^m e_i^\\vee(x) e_i\\bigr) = \\varphi(x)$，从而确立左蛇形恒等式 $\\sum_{i=1}^m \\varphi(e_i)\\,e_i^\\vee = \\varphi$。"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/first-step-causal-glide-and-spiroid-opening-proof.md:3
+msgid "For clause (2), $B_2(q)^{-1} = \\begin{pmatrix} 1 & 0 \\\\ 1 & -q^{-1} \\end{pmatrix}$ satisfies $B_2(q) B_2(q)^{-1} = I_2$ because $q \\cdot q^{-1} = 1$, giving $V(q, q^{-1}) = \\begin{pmatrix} 1 - q & -q^{-1} \\\\ 1 & -q^{-1} \\end{pmatrix}$ with $\\det V(q, q^{-1}) = -(1 - q) q^{-1} + q^{-1} = q \\cdot q^{-1} = 1$ and $\\operatorname{tr} V(q, q^{-1}) = 1 - (q + q^{-1}) = Q_{\\mathrm{bulk}}(q, q^{-1}) - 1$, where $2 - (q + q^{-1}) + q(1 - q^{-1})^2 = (q^{-1} - 2)(q \\cdot q^{-1} - 1) = 0$. By the $2 \\times 2$ Cayley--Hamilton relation $V^2 = \\tau V - I_2$ with $\\tau := Q_{\\mathrm{bulk}} - 1$,"
+msgstr "对于第 (2) 款，$B_2(q)^{-1} = \\begin{pmatrix} 1 & 0 \\\\ 1 & -q^{-1} \\end{pmatrix}$ 满足 $B_2(q) B_2(q)^{-1} = I_2$，因为 $q \\cdot q^{-1} = 1$，由此给出 $V(q, q^{-1}) = \\begin{pmatrix} 1 - q & -q^{-1} \\\\ 1 & -q^{-1} \\end{pmatrix}$，其中 $\\det V(q, q^{-1}) = -(1 - q) q^{-1} + q^{-1} = q \\cdot q^{-1} = 1$ 且 $\\operatorname{tr} V(q, q^{-1}) = 1 - (q + q^{-1}) = Q_{\\mathrm{bulk}}(q, q^{-1}) - 1$，这里 $2 - (q + q^{-1}) + q(1 - q^{-1})^2 = (q^{-1} - 2)(q \\cdot q^{-1} - 1) = 0$。由 $2 \\times 2$ Cayley--Hamilton 关系 $V^2 = \\tau V - I_2$（其中 $\\tau := Q_{\\mathrm{bulk}} - 1$），"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/aether-as-observer-colimit-proof.md:18
 msgid "For clause (2), naturality $\\eta_{ab,Y} \\circ \\tau_a(f) = \\tau_b(f) \\circ \\eta_{ab,X}$ implies $(\\varphi \\circ \\tau_a(f)) \\circ \\eta_{ab,X}^{-1} = (\\varphi \\circ \\eta_{ab,Y}^{-1}) \\circ \\tau_b(f)$, so $\\Phi_{ab}$ maps $\\mathcal{R}_a$ into $\\mathcal{R}_b$ and descends to $C_{a,\\le J} \\to C_{b,\\le J}$ with inverse induced by $\\eta_{ab}^{-1}$. Functoriality $\\Phi_{\\mathrm{id}} = \\mathrm{id}$ and $\\Phi_{bc} \\circ \\Phi_{ab} = \\Phi_{ac}$ holds on generators, $\\varepsilon_b(\\Phi_{ab}([\\varphi \\otimes x]_X)) = \\varphi(\\eta_{ab,X}^{-1}(\\eta_{ab,X}(x))) = \\varphi(x)$, and pushing the retract on $\\tau_a(X)$ forward along $\\eta_{ab,X}$ gives $(\\Phi_{ab} \\otimes \\Phi_{ab})(\\Delta_a(c)) = \\Delta_b(\\Phi_{ab}(c))$ by the retract-independence of $\\Delta_b$."
@@ -2037,6 +2041,10 @@ msgstr "类群性（第 2 项）。$x^a \\otimes x^b$ 在 $\\Delta_q(\\exp_q)$ �
 msgid "Haar integration. By <a0>axiom 1</a0>, the Haar state is faithful and gives a self-dual pairing on every finite truncation."
 msgstr "Haar 积分。由<a0>公理 1</a0>，Haar 态是忠实的，并在每个有限截断上给出自对偶配对。"
 
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe-exists-proof.md:8
+msgid "Haar object. Let $A = \\mathrm{End}(U) \\cong M_2(R)$, the $2 \\times 2$ matrices on a second doublet $U$ placed at weights $\\pm(1,1)$. It is free of rank $4$, hence rigid, and its Frobenius pairing is non-degenerate. The antipode is the adjugate involution $\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\mapsto \\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$, which squares to the identity."
+msgstr "Haar 对象。设 $A = \\mathrm{End}(U) \\cong M_2(R)$，即置于权 $\\pm(1,1)$ 处的第二个二重态 $U$ 上的 $2 \\times 2$ 矩阵。它是秩为 $4$ 的自由模，因而是刚性的，且其 Frobenius 配对是非退化的。对极是伴随矩阵对合 $\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\mapsto \\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$，其平方为恒等。"
+
 #: folio/quantum-observable-universe/quantum-observable-universes/categorical-hamiltonian.md:40
 msgid "Hadronic scale $\\mathfrak{E}_0$"
 msgstr "强子标度 $\\mathfrak{E}_0$"
@@ -2185,6 +2193,11 @@ msgstr "详细地说：由 (H1)，$\\langle \\rho_\\varTheta \\rangle = T_q$；�
 msgid "In it $q$ is a unit and $i^2 = -1$, and it is the universal $R$-algebra with these two properties: for every commutative $R$-algebra $S$, every unit $u \\in S^\\times$ and every $j \\in S$ with $j^2 = -1$, there is exactly one $R$-algebra homomorphism $\\varphi \\colon R[i, q^{\\pm 1}] \\to S$ with $\\varphi(q) = u$ and $\\varphi(i) = j$. It is in this sense the smallest $R$-algebra extension in which the chart-transition coefficient $q^{-1}$ is a unit and the tangent eigenvalue $\\rho_p(\\iota) = -1$ has a square root."
 msgstr "在其中 $q$ 是单位且 $i^2 = -1$，并且它是具有这两条性质的泛 $R$-代数：对每个交换 $R$-代数 $S$、每个单位 $u \\in S^\\times$ 以及每个满足 $j^2 = -1$ 的 $j \\in S$，恰有一个 $R$-代数同态 $\\varphi \\colon R[i, q^{\\pm 1}] \\to S$ 满足 $\\varphi(q) = u$ 与 $\\varphi(i) = j$。在这个意义上，它是使坐标卡转移系数 $q^{-1}$ 为单位、且切向本征值 $\\rho_p(\\iota) = -1$ 有平方根的最小 $R$-代数扩张。"
 
+#: folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md:17
+#, python-brace-format
+msgid "In Lean, {code0} defines the global order as the finite sum {code1} over the active set; Step 2 is {code2} and Step 3 is {code3}, both over an arbitrary linearly ordered abelian group."
+msgstr "在 Lean 中，{code0} 将整体阶定义为在活跃集上的有限和 {code1}；第 2 步是 {code2}，第 3 步是 {code3}，二者均在任意线性有序阿贝尔群上成立。"
+
 #: folio/quantum-observable-universe/quantum-observable-universes/categorical-dq-squared.md:7
 msgid "In particular $d_q^2\\alpha = 0$ if $q = 1$ or $\\pi_V d\\alpha = 0$. The case of interest is $M = \\Omega^\\bullet(A)$ with $d$ the exterior derivative and $\\pi_V$ the :refterm[contact projection]{#contact-projection} $\\varTheta_A \\wedge \\iota_\\xi$, where $d_q^2 \\colon \\Omega^k(A) \\to \\Omega^{k+2}(A)$."
 msgstr "特别地，若 $q = 1$ 或 $\\pi_V d\\alpha = 0$，则 $d_q^2\\alpha = 0$。所关心的情形是 $M = \\Omega^\\bullet(A)$，其中 $d$ 为外微分，$\\pi_V$ 为:refterm[接触投影]{#contact-projection} $\\varTheta_A \\wedge \\iota_\\xi$，此时 $d_q^2 \\colon \\Omega^k(A) \\to \\Omega^{k+2}(A)$。"
@@ -2244,6 +2257,10 @@ msgstr "在阿基米德实现中，范畴 $q$-联络特殊化为 $A_q = q^{-1}A 
 #: folio/quantum-observable-universe/quantum-observable-universes/archimedean-realisations.md:1
 msgid "In the archimedean setting, categorical structures specialise to geometric objects:"
 msgstr "在阿基米德情形下，范畴结构特殊化为几何对象："
+
+#: folio/quantum-observable-universe/quantum-observable-universes/su2-volume-from-rigidity.md:1
+msgid "In the case of $\\mathrm{SU}(2)$, let $V = V_{1/2} \\cong \\mathbb{C}^2$. The symplectic form $\\phi = \\begin{smallmatrix} 0 & 1 \\\\ -1 & 0 \\end{smallmatrix}$ identifies $V \\cong V^{\\vee}$ with $\\phi^{\\vee} = -\\phi$. Applying the volume form factorization, the evaluation pairing becomes the determinant $B(v, w) = v_1 w_2 - v_2 w_1$. Because $B$ is alternating, it factors through the wedge product, yielding the isomorphism $\\epsilon(v \\wedge w) = \\det(v, w)$ from $\\Lambda^2 \\mathbb{C}^2$ to $\\mathbb{C}$. Any tensor automorphism $g \\in G$ scales the volume form by its determinant: $\\Lambda^2 g = \\det(g) \\cdot \\mathrm{id}$. The categorical requirement that $\\epsilon$ is preserved forces $\\det(g) = 1$, restricting the gauge group from $\\mathrm{GL}(2, \\mathbb{C})$ to at least $\\mathrm{SL}(2, \\mathbb{C})$."
+msgstr "在 $\\mathrm{SU}(2)$ 的情形中，设 $V = V_{1/2} \\cong \\mathbb{C}^2$。辛形式 $\\phi = \\begin{smallmatrix} 0 & 1 \\\\ -1 & 0 \\end{smallmatrix}$ 将 $V \\cong V^{\\vee}$ 等同起来，且 $\\phi^{\\vee} = -\\phi$。应用体积形式分解，求值配对成为行列式 $B(v, w) = v_1 w_2 - v_2 w_1$。由于 $B$ 是交错的，它经由楔积分解，从而给出从 $\\Lambda^2 \\mathbb{C}^2$ 到 $\\mathbb{C}$ 的同构 $\\epsilon(v \\wedge w) = \\det(v, w)$。任何张量自同构 $g \\in G$ 都以其行列式缩放体积形式：$\\Lambda^2 g = \\det(g) \\cdot \\mathrm{id}$。$\\epsilon$ 被保持这一范畴要求迫使 $\\det(g) = 1$，从而将规范群从 $\\mathrm{GL}(2, \\mathbb{C})$ 至少限制到 $\\mathrm{SL}(2, \\mathbb{C})$。"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/woronowicz-3d-kostant-quillen-bismut-spinor.md:13
 msgid "In the four-parameter first-order family $D_q^{3\\mathrm{D}}(\\alpha_+, \\alpha_-, \\beta_+, \\beta_-) := (\\alpha_+ + \\beta_+ \\partial_0) P + (\\alpha_- + \\beta_- \\partial_0) Q + D_+ + D_-$ comparing the cubic operator of Kostant \\cite{kostant1999} with the equivariant spinor lifts of Dąbrowski and Sitarz \\cite{dabrowski-sitarz2003} and of Dąbrowski, Landi, Sitarz, van Suijlekom, and Várilly \\cite{dabrowski-landi-sitarz-vansuijlekom-varilly2005}, the $q$-Kostant specialization $D_{q,\\mathrm{Kostant}}^{3\\mathrm{D}} := D_q^{3\\mathrm{D}}(1, 1, -2 q_2, 2 q_2^{-1})$ eliminates both off-diagonal first-order Reeb drift blocks identically,"
@@ -2368,6 +2385,10 @@ msgstr "第 1 项。写出 $(b_N b_{N-1} - b_2)(q - q_i)^2 = \\bigl(b_N(q - q_i)
 #: folio/quantum-observable-universe/quantum-observable-universes/transcription-fibre-rank-two-proof.md:9
 msgid "Item 2 thus needs nothing beyond the ordered field: no square root is adjoined and no axiom of the universe is used. Item 1, by contrast, has two parts of different status. The arithmetic $\\binom n2 = 1 \\iff n = 2$ holds unconditionally. The identification of the specialised volume quotient with $\\Lambda^2_S(S^n)$ is the hypothesis; stated as rank-naturality, it says that the two channels of the braiding on $\\tau(V_0) \\otimes \\tau(V_0)$ have the ranks of a symmetry, $s + r = n^2$ and $s - r = n$, so the antisymmetric rank is $r = \\binom n2$, and the volume constraint $r = 1$ then forces $n = 2$."
 msgstr "因此第 2 项只需要有序域，别无他求：不添加任何平方根，也不使用宇宙的任何公理。相比之下，第 1 项有两个地位不同的部分。算术事实 $\\binom n2 = 1 \\iff n = 2$ 无条件成立。将特殊化体积商认同为 $\\Lambda^2_S(S^n)$ 则是假设；以秩自然性的形式陈述，它说的是 $\\tau(V_0) \\otimes \\tau(V_0)$ 上辫结的两个通道具有对称的秩，$s + r = n^2$ 且 $s - r = n$，故反对称秩为 $r = \\binom n2$，于是体积约束 $r = 1$ 迫使 $n = 2$。"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/transcription-fibre-rank-two-proof.md:7
+msgid "Item 2, the change of basis. A vector $v$ is isotropic for $E$ when $v^{\\mathsf T} E v = a v_0^2 + (b + c) v_0 v_1 + d v_1^2 = 0$. The discriminant of this quadratic form is $(b + c)^2 - 4ad$, a nonzero square, so the form factors over $K$ and has two independent isotropic lines with rational generators $u, w$. In the basis $(u, w)$ the matrix of $E$ is $\\bigl(\\begin{smallmatrix} 0 & x \\\\ y & 0 \\end{smallmatrix}\\bigr)$. The loop equation is invariant under $E \\mapsto G^{\\mathsf T} E G$, because $(G^{\\mathsf T} E G)^{-1} (G^{\\mathsf T} E G)^{\\mathsf T}$ is conjugate to $E^{-1} E^{\\mathsf T}$. For the off-diagonal matrix it reads $x^2 + (q + q^{-1})xy + y^2 = 0$, that is $(x + qy)(x + q^{-1}y) = 0$, so $y/x$ is $-q^{-1}$ or $-q$. Swapping $u$ and $w$ exchanges $x$ and $y$, so one may take $y = -q^{-1}x$, and replacing $w$ by $w/x$ gives $G^{\\mathsf T} E G = E_{\\mathrm{std}}$ with $G$ rational. The metric $H = (GG^{\\mathsf T})^{-1}$ satisfies $v^{\\mathsf T} H v = \\lVert G^{-1}v \\rVert^2$, a sum of squares in an ordered field that vanishes only for $v = 0$, so it is positive definite. Finally $E_{\\mathrm{std}}^2 = -q^{-1}I_2$ and $q\\,\\mathrm{Tr}(E_{\\mathrm{std}}^{\\mathsf T}E_{\\mathrm{std}}) = q(1 + q^{-2}) = q + q^{-1}$ by direct multiplication. This is the sense in which the positive-definite structure of <a0>inner-product preservation</a0> is produced by the loop equation rather than assumed."
+msgstr "第 2 项，基变换。当 $v^{\\mathsf T} E v = a v_0^2 + (b + c) v_0 v_1 + d v_1^2 = 0$ 时，称向量 $v$ 对 $E$ 是迷向的。该二次型的判别式为 $(b + c)^2 - 4ad$，它是一个非零平方，因此该型在 $K$ 上可分解，并具有两条独立的迷向直线，其生成元 $u, w$ 是有理的。在基 $(u, w)$ 下，$E$ 的矩阵为 $\\bigl(\\begin{smallmatrix} 0 & x \\\\ y & 0 \\end{smallmatrix}\\bigr)$。回路方程在 $E \\mapsto G^{\\mathsf T} E G$ 下不变，因为 $(G^{\\mathsf T} E G)^{-1} (G^{\\mathsf T} E G)^{\\mathsf T}$ 与 $E^{-1} E^{\\mathsf T}$ 共轭。对于该非对角矩阵，方程写作 $x^2 + (q + q^{-1})xy + y^2 = 0$，即 $(x + qy)(x + q^{-1}y) = 0$，因此 $y/x$ 为 $-q^{-1}$ 或 $-q$。交换 $u$ 与 $w$ 会交换 $x$ 与 $y$，因此可以取 $y = -q^{-1}x$，再将 $w$ 替换为 $w/x$，便得到 $G^{\\mathsf T} E G = E_{\\mathrm{std}}$，其中 $G$ 是有理的。度量 $H = (GG^{\\mathsf T})^{-1}$ 满足 $v^{\\mathsf T} H v = \\lVert G^{-1}v \\rVert^2$，这是有序域中的平方和，仅当 $v = 0$ 时为零，因此它是正定的。最后，由直接相乘得 $E_{\\mathrm{std}}^2 = -q^{-1}I_2$ 与 $q\\,\\mathrm{Tr}(E_{\\mathrm{std}}^{\\mathsf T}E_{\\mathrm{std}}) = q(1 + q^{-2}) = q + q^{-1}$。正是在这一意义上，<a0>内积保持</a0>的正定结构是由回路方程产生的，而不是被假定的。"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/transcription-fibre-rank-two-proof.md:5
 msgid "Item 2, the identities. Write $D = ad - bc$. Since $2ad = 2D + 2bc$, the left side of the loop equation is $2D - (b - c)^2$, and the equation becomes $(b - c)^2 = (2 + q + q^{-1})D = \\tfrac{(q + 1)^2}{q}D$. With $q > 0$ the factor is positive, so $D$ has the sign of a square; as $E$ is invertible, $D > 0$ and $b \\neq c$, which is the second display. For the symmetric part, $\\det(E + E^{\\mathsf T}) = 4ad - (b + c)^2 = 4D - (b - c)^2$, and substituting the first identity gives $-\\tfrac{(q - 1)^2}{q}D = -\\bigl(\\tfrac{q - 1}{q + 1}(b - c)\\bigr)^2$. This is strictly negative because $q \\neq 1$ and $b \\neq c$, and the discriminant $(b + c)^2 - 4ad$ is its negative, a nonzero square in $K$."
@@ -3617,6 +3638,10 @@ msgstr "与 $\\hbar$ 的关系。取 $s = 1 - q^{-2} = \\hbar_{q^2}$，则有 $o
 msgid "Relation to existing structure.  The proposition does not add new categorical content beyond <a0>affine-chart origin of the categorical coordinates $i$ and $q$</a0>, but pins down the universal $R$-algebra extension that makes the categorical-coordinate construction precise.  The convention $q := \\lambda_+$ (<a1>the unit-circle convention for the braiding eigenvalue</a1>) fixes which Laurent generator is named $q$; the sign of $i$ is fixed by the braiding orientation (<a2>the imaginary unit $i$ as braiding-orientation datum</a2>)."
 msgstr "与既有结构的关系。该命题并未在<a0>范畴坐标 $i$ 与 $q$ 的仿射坐标卡起源</a0>之外添加新的范畴内容，而是确定了使范畴坐标构造精确化的万有 $R$-代数扩张。约定 $q := \\lambda_+$（<a1>辫结特征值的单位圆约定</a1>）确定了哪个 Laurent 生成元被命名为 $q$；$i$ 的符号由辫结定向确定（<a2>作为辫结定向数据的虚数单位 $i$</a2>）。"
 
+#: folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md:13
+msgid "Relation to Tate's thesis. Tate writes the global zeta integral as a restricted product of local zeta integrals $\\zeta_v(f_v, s)$, one per place \\cite{tate1967}. Here the global :refterm[Reeb infinitesimal]{#reeb-epsilon} is the restricted product of the local $\\varepsilon_v$, and taking orders turns that product into the sum of Step 2."
+msgstr "与 Tate 学位论文的关系。Tate 将整体 zeta 积分写成局部 zeta 积分 $\\zeta_v(f_v, s)$ 的限制积，每个位一个 \\cite{tate1967}。此处整体:refterm[Reeb 无穷小]{#reeb-epsilon}是诸局部 $\\varepsilon_v$ 的限制积，而取阶将该乘积变为第 2 步中的和。"
+
 #: folio/quantum-observable-universe/quantum-observable-universes/reeb-charge-circle.md:15
 msgid "Relation to the thermal circle. Charge steps and the thermal step commute and act on the same weights. With a single grading there is one generator $\\xi$, so the modular operator and the charge operator are both functions of $\\xi$; separating temperature from charge as independent directions would need a second, independent grading."
 msgstr "与热圆周的关系。电荷步与热步彼此交换，并作用于相同的权上。在只有单一分次时，只有一个生成元 $\\xi$，因此模算子与电荷算子都是 $\\xi$ 的函数；要把温度与电荷分离为独立方向，将需要第二个独立的分次。"
@@ -3676,6 +3701,10 @@ msgstr "注记（不属于已证明陈述的一部分）。二次关系正是 $V
 #: folio/quantum-observable-universe/quantum-observable-universes/q-laplacian-spectral-tower.md:15
 msgid "Remark (not part of the proved statement). The truncated set is the Verlinde / ADE quantum-dimension data of the truncated representation category. The surviving quantum dimensions are exact algebraic numbers in the cyclotomic field $\\mathbb{Q}(\\zeta_r)$. By Kazhdan–Lusztig \\cite{kazhdan-lusztig1993-tensor-i}, the semisimplified truncated category is the modular tensor category of level-$(r-2)$ $\\mathrm{SU}(2)$ Wess–Zumino–Witten representations. These identifications are cited, not proved here. That equivalence concerns representation categories only; no conformal field theory is constructed here, and the real :refterm[aether]{#aether} value $q_0$ is not a root of unity, so it lies outside this truncation."
 msgstr "注记（不属于已证明陈述的一部分）。截断集是截断表示范畴的 Verlinde / ADE 量子维数数据。存留的量子维数是分圆域 $\\mathbb{Q}(\\zeta_r)$ 中的精确代数数。由 Kazhdan–Lusztig \\cite{kazhdan-lusztig1993-tensor-i}，半单化的截断范畴是水平 $(r-2)$ 的 $\\mathrm{SU}(2)$ Wess–Zumino–Witten 表示的模张量范畴。这些等同为引用，此处不予证明。该等价仅涉及表示范畴；此处并未构造任何共形场论，而且实的:refterm[以太]{#aether}值 $q_0$ 不是单位根，因此它位于这一截断之外。"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/tannaka-krein-reconstruction.md:10
+msgid "Remark (not part of the proved statement). Two further statements are related but are not what the proposition asserts. First, for $n = 2$ and $D$ the cup $\\mathbf{1} \\to V \\otimes V$ and cap $V \\otimes V \\to \\mathbf{1}$ of the fundamental representation, both with matrix the $q$-antisymmetric form $\\bigl(\\begin{smallmatrix} 0 & 1 \\\\ -q & 0 \\end{smallmatrix}\\bigr)$, the intertwining relations are the defining relations of $\\mathcal{O}_q(\\mathrm{SU}(2))$, so $H_D \\cong \\mathcal{O}_q(\\mathrm{SU}(2))$ as algebras, with the coend coproduct matching the standard one (<a0>quantum SU(2)</a0>); this is formalised separately. The parameter $q$ there is fixed by the braiding through its eigenvalue on $S^2 V$ (<a1>braiding eigenvalue extraction</a1>). Second, the general reconstruction theorem: for a rigid abelian $k$-linear tensor category $\\mathbf{C}$ over a field $k$ with an exact, faithful tensor functor $\\tau$, the coend $H = \\int^{X \\in \\mathbf{C}} \\tau(X)^{\\vee} \\otimes \\tau(X)$ is a Hopf algebra and $\\tau$ induces a monoidal equivalence of $\\mathbf{C}$ with the finite-dimensional $H$-comodules, written $\\mathbf{C} \\simeq \\mathrm{Rep}(H)$ \\cite{deligne1990}; the compact matrix case is \\cite{woronowicz1988}, the braided Hopf-algebraic form is in \\cite{kassel1995}, and a braiding on $\\mathbf{C}$ becomes a coquasitriangular structure on $H$. That theorem is cited, not proved here, and its hypotheses (field coefficients, $\\mathbf{C}$ abelian, $\\tau$ exact and faithful) go beyond the axioms of a <a2>quantum observable universe</a2> over a general counting ring."
+msgstr "注记（不属于已证明陈述的一部分）。另有两个陈述与之相关，但并非该命题所断言的内容。其一，对 $n = 2$，并取 $D$ 为基本表示的杯 $\\mathbf{1} \\to V \\otimes V$ 与帽 $V \\otimes V \\to \\mathbf{1}$，二者的矩阵均为 $q$-反对称形式 $\\bigl(\\begin{smallmatrix} 0 & 1 \\\\ -q & 0 \\end{smallmatrix}\\bigr)$，此时缠结关系正是 $\\mathcal{O}_q(\\mathrm{SU}(2))$ 的定义关系，因此作为代数有 $H_D \\cong \\mathcal{O}_q(\\mathrm{SU}(2))$，且余端余积与标准余积一致（<a0>量子 SU(2)</a0>）；这一点另行形式化。其中的参数 $q$ 由辫结通过其在 $S^2 V$ 上的特征值确定（<a1>辫结特征值的提取</a1>）。其二，一般重构定理：对域 $k$ 上的刚性阿贝尔 $k$-线性张量范畴 $\\mathbf{C}$，以及正合且忠实的张量函子 $\\tau$，余端 $H = \\int^{X \\in \\mathbf{C}} \\tau(X)^{\\vee} \\otimes \\tau(X)$ 是一个 Hopf 代数，且 $\\tau$ 诱导 $\\mathbf{C}$ 与有限维 $H$-余模之间的幺半等价，记作 $\\mathbf{C} \\simeq \\mathrm{Rep}(H)$ \\cite{deligne1990}；紧矩阵情形见 \\cite{woronowicz1988}，辫状 Hopf 代数形式见 \\cite{kassel1995}，且 $\\mathbf{C}$ 上的辫结成为 $H$ 上的余拟三角结构。该定理在此处是引用的，而非在此证明，并且其假设（域系数、$\\mathbf{C}$ 为阿贝尔范畴、$\\tau$ 正合且忠实）超出了一般计数环上<a2>量子可观测宇宙</a2>的公理。"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/heisenberg-commutator-prop-proof.md:15
 msgid "Remark. $D_u = (1 - u)\\,\\partial_u$, where $\\partial_u f = (f(x) - f(ux))/((1 - u)x)$ is the Jackson $u$-derivative, so dividing the relation by $1 - u$ where that is a unit gives the Jackson form $\\partial_u x - u\\,x\\,\\partial_u = 1$. Over $\\mathbb{R}$ with $q \\geq 1$, $u$ decreases from $1$ towards $0$ and $\\hbar(u) = 1 - u$ increases continuously from $0$ to $1$, so the two items are the limits $q \\to 1$ and $q \\to \\infty$. $\\square$"
@@ -3970,6 +3999,10 @@ msgstr "因此主导的 Wedderburn 块——即 Frobenius 权重最大的那个�
 msgid "So the generators satisfy every Artin relation, for every $n \\geq 2$, and define $\\rho_n$. The Lean sibling follows this argument with the generators indexed from $0$ ({code0} braids factors $i$ and $i+1$ of $V^{\\otimes n}$): {code1} and {code2} are the two relations, proved by the induction on $n$ above; {code3} is the reduction to Yang--Baxter through the coherence isomorphism; and {code4} is the homomorphism $B_{m+1} \\to \\mathrm{Aut}(V^{\\otimes(m+1)})$ out of the Artin presentation of the braid group already in the corpus."
 msgstr "因此这些生成元对每个 $n \\geq 2$ 都满足每一条 Artin 关系，并定义 $\\rho_n$。对应的 Lean 文件遵循这一论证，生成元从 $0$ 开始编号（{code0} 将 $V^{\\otimes n}$ 的第 $i$ 与第 $i+1$ 个因子辫结）：{code1} 与 {code2} 是两条关系，由上面对 $n$ 的归纳证明；{code3} 是经由相容性同构到 Yang--Baxter 方程的归约；而 {code4} 是从语料库中已有的辫群 Artin 表示出发的同态 $B_{m+1} \\to \\mathrm{Aut}(V^{\\otimes(m+1)})$。"
 
+#: folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md:9
+msgid "So the global order of a termwise sum is the sum of the global orders. When the local orders are valuations, so that the order of a product $f_v g_v$ is $\\ordw_v(f_v) + \\ordw_v(g_v)$, this reads $\\ordw_{\\mathbb{A}}(fg) = \\ordw_{\\mathbb{A}}(f) + \\ordw_{\\mathbb{A}}(g)$."
+msgstr "因此逐项和的整体阶等于各整体阶之和。当诸局部阶是赋值，从而乘积 $f_v g_v$ 的阶为 $\\ordw_v(f_v) + \\ordw_v(g_v)$ 时，这就是 $\\ordw_{\\mathbb{A}}(fg) = \\ordw_{\\mathbb{A}}(f) + \\ordw_{\\mathbb{A}}(g)$。"
+
 #: folio/quantum-observable-universe/quantum-observable-universes/beta-eq-ln-q-dictionary.md:19
 msgid "so the statistical-mechanics partition function written in energy variables and the Frobenius weighted sum are the same object in two bases."
 msgstr "因此以能量变量写出的统计力学配分函数与 Frobenius 加权和是同一对象在两组基下的表示。"
@@ -4054,6 +4087,10 @@ msgstr "第 1 步：二次关系从何而来。这一步解释定理的假设；
 msgid "Step 1. From $q^2 = aq + 1$, $q(q - a) = 1$, so $q$ is a unit with inverse $q - a$; then $a = q - q^{-1}$ and the relation reads $\\beta^2 = (q - q^{-1})\\beta + 1$. No inverse was assumed: it is forced by the constant term $-1$ of the relation."
 msgstr "第 1 步。由 $q^2 = aq + 1$ 得 $q(q - a) = 1$，故 $q$ 是单位，其逆为 $q - a$；于是 $a = q - q^{-1}$，关系式成为 $\\beta^2 = (q - q^{-1})\\beta + 1$。这里并未假定逆元存在：它是由关系式的常数项 $-1$ 所迫使的。"
 
+#: folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md:3
+msgid "Step 1. The global order is well defined. Fix an adelic observable $f = (f_v)_v$ and let $S$ be the finite set of places $v$ with $\\ordw_v(f_v) \\neq 0$. Every place outside $S$ contributes $0$, so $\\sum_v \\ordw_v(f_v)$ is the finite sum $\\sum_{v \\in S} \\ordw_v(f_v)$ in $\\Gamma$. Enlarging $S$ by places with zero order does not change it, so for two observables one may use a common finite set containing both of their active places."
+msgstr "第 1 步。整体阶是良定义的。固定一个 adele 可观测量 $f = (f_v)_v$，并设 $S$ 为满足 $\\ordw_v(f_v) \\neq 0$ 的位 $v$ 所成的有限集。$S$ 之外的每个位都贡献 $0$，因此 $\\sum_v \\ordw_v(f_v)$ 是 $\\Gamma$ 中的有限和 $\\sum_{v \\in S} \\ordw_v(f_v)$。用阶为零的位扩大 $S$ 不改变该和，因此对两个可观测量，可以使用一个同时包含二者活跃位的公共有限集。"
+
 #: folio/quantum-observable-universe/quantum-observable-universes/q-gaussian-obstruction-at-q0-proof.md:7
 msgid "Step 2 — super-exponential lower bound. Each summand $q_0^{\\mathrm{cr}(\\pi)}$ is positive, so retaining only the $M^\\star$ term,"
 msgstr "第 2 步——超指数下界。每个求和项 $q_0^{\\mathrm{cr}(\\pi)}$ 均为正，因此只保留 $M^\\star$ 项，"
@@ -4077,6 +4114,10 @@ msgstr "第 2 步：交换并求值。对换将每一项变为 $b_i^\\vee \\otim
 #: folio/quantum-observable-universe/quantum-observable-universes/emergence-to-quantum-flat-proof.md:13
 msgid "Step 2: The determinant-one condition descends to the 2-form datum. For a general crossed module $\\partial \\colon H \\to G_q$, vanishing fake curvature \\cite[§4]{baez-schreiber2007} imposes $F_A = \\mathrm{d}\\partial(B)$; for $\\mathrm{INN}(G_q)$ ($\\partial = \\mathrm{id}_{G_q}$), a $2$-connection $(A, B)$ takes values in $\\mathfrak{g}_q = \\mathfrak{su}_q(2)$ and quantum flatness sets $B = F_A$ directly, so $B$ inherits the tracelessness forced by the determinant constraint $\\det(g_V) = 1$ of <a0>$\\mathrm{SU}(2)$ emergence</a0>: $B$ is $\\mathrm{Ad}(P)$-valued with $\\mathrm{tr}B = 0$, i.e. $\\mathfrak{su}_q(2)$-valued rather than $\\mathfrak{gl}_q(2)$-valued."
 msgstr "第 2 步：行列式为一的条件下降到 2-形式数据。对一般的交叉模 $\\partial \\colon H \\to G_q$，伪曲率为零 \\cite[§4]{baez-schreiber2007} 给出 $F_A = \\mathrm{d}\\partial(B)$；对于 $\\mathrm{INN}(G_q)$（$\\partial = \\mathrm{id}_{G_q}$），$2$-联络 $(A, B)$ 取值于 $\\mathfrak{g}_q = \\mathfrak{su}_q(2)$，而量子平坦性直接令 $B = F_A$，因此 $B$ 继承了由<a0>$\\mathrm{SU}(2)$ 涌现</a0>中的行列式约束 $\\det(g_V) = 1$ 所迫使的无迹性：$B$ 是 $\\mathrm{Ad}(P)$ 值的且 $\\mathrm{tr}B = 0$，即它是 $\\mathfrak{su}_q(2)$ 值的，而非 $\\mathfrak{gl}_q(2)$ 值的。"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md:5
+msgid "Step 2. Additivity over places. Let $a = (a_v)$ and $b = (b_v)$ be two families of local orders, both zero outside a common finite set $S$. Their termwise sum $a + b$ is again such a family, and since $\\Gamma$ is abelian a finite sum can be split termwise:"
+msgstr "第 2 步。在各位上的可加性。设 $a = (a_v)$ 与 $b = (b_v)$ 为两族局部阶，二者在一个公共有限集 $S$ 之外均为零。它们的逐项和 $a + b$ 仍是这样一族，且由于 $\\Gamma$ 是阿贝尔群，有限和可以逐项拆分："
 
 #: folio/quantum-observable-universe/quantum-observable-universes/braiding-eigenvalue-extraction-proof.md:15
 msgid "Step 2. The second root of $X^2 - aX - 1$ is $a - q = -q^{-1}$, since $X^2 - aX - 1 = (X - q)(X - (a - q))$ by $q(a - q) = -1$. Every eigenvalue is a root, so the spectrum lies in $\\{q, -q^{-1}\\}$. Conversely each root $\\mu$ is an eigenvalue: by Step 3 for $\\mu$, $(\\beta - \\mu)(\\beta + \\mu^{-1}) = 0$, and $\\beta + \\mu^{-1} \\neq 0$ because $\\beta$ is not a scalar, so $\\beta - \\mu$ is a zero divisor and not invertible."
@@ -4105,6 +4146,10 @@ msgstr "第 3 步：单性加上:refterm[量子平坦性]{#quantum-flatness}给�
 #: folio/quantum-observable-universe/quantum-observable-universes/braiding-eigenvalue-extraction-proof.md:13
 msgid "Step 3. Expand $(\\beta - q)(\\beta + q^{-1}) = \\beta^2 + (q^{-1} - q)\\beta - qq^{-1} = (a\\beta + 1) - a\\beta - 1 = 0$, using $q^{-1} - q = -a$."
 msgstr "第 3 步。利用 $q^{-1} - q = -a$，展开 $(\\beta - q)(\\beta + q^{-1}) = \\beta^2 + (q^{-1} - q)\\beta - qq^{-1} = (a\\beta + 1) - a\\beta - 1 = 0$。"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md:11
+msgid "Step 3. Squeeze coherence. Here squeeze coherence means: if $\\ordw_v(g_v) \\le \\ordw_v(f_v)$ at every place, with strict inequality at one place $v_0$, then $\\ordw_{\\mathbb{A}}(g) < \\ordw_{\\mathbb{A}}(f)$. In an ordered abelian group, adding inequalities gives an inequality, and if one of the added inequalities is strict so is the sum, because $x < y$ and $x' \\le y'$ give $x + x' < y + x' \\le y + y'$. Applying this term by term over $S$ gives the strict global inequality. So a squeeze proved separately at each place passes to the adelic order. $\\square$"
+msgstr "第 3 步。挤压相容性。此处挤压相容性是指：若在每个位上都有 $\\ordw_v(g_v) \\le \\ordw_v(f_v)$，且在某一个位 $v_0$ 处不等式严格成立，则 $\\ordw_{\\mathbb{A}}(g) < \\ordw_{\\mathbb{A}}(f)$。在有序阿贝尔群中，不等式相加得到不等式，且若相加的不等式中有一个是严格的，则和也是严格的，因为 $x < y$ 与 $x' \\le y'$ 给出 $x + x' < y + x' \\le y + y'$。在 $S$ 上逐项应用这一点，便得到严格的整体不等式。因此在每个位上分别证明的挤压传递到 adele 阶。$\\square$"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/q-gaussian-obstruction-at-q0-proof.md:23
 msgid "Step 4 — a measure still exists. The moments $T_n$ are those of the three-term recurrence $x\\,p_k = p_{k+1} + [k]_{q}\\, p_{k-1}$ with $[k]_q = 1 + q + \\cdots + q^{k-1}$ (the Touchard–Riordan expansion of the $q$-Hermite moments). For $q_0 > 1$ every coefficient $[k]_{q_0}$ is positive, so the Hankel determinants equal $\\prod_{k=1}^{n-1}[k]_{q_0}^{\\,n-k} > 0$ and, by Favard's theorem (equivalently, the solvability of the Hamburger moment problem for a positive-definite sequence \\cite{simon1998}), probability measures with moments $T_n(q_0)$ exist (for example $\\det H_3 = 1 + q_0$). None of them has a finite moment-generating function: if $\\mathbb{E}\\,e^{t|x|} < \\infty$ for some $t > 0$, then $T_n = \\mathbb{E}\\,x^{2n} \\le (2n)!\\,t^{-2n}\\,\\mathbb{E}\\,e^{t|x|} = \\exp(O(n \\ln n))$, contradicting the quadratic exponent of Step 2. The obstruction is therefore to the Fock-space construction, not to the existence of a measure. $\\square$"
@@ -4189,10 +4234,6 @@ msgstr "Tate 局部函数方程的超实形式。Tate 的学位论文证明了�
 #: folio/quantum-observable-universe/quantum-observable-universes/adelic-tate-squeeze.md:1
 msgid "Tate's thesis realises the global Riemann $\\zeta$-function as an adelic Fourier transform: the global zeta integral factors as a restricted product over local zeta integrals. The QOU framework lifts this factorisation to the surreal register: each local place carries its own :refterm[Reeb infinitesimal]{#reeb-epsilon} $\\varepsilon_v$, and the global $\\varepsilon$ is a restricted product of $\\varepsilon_v$'s."
 msgstr "Tate 的学位论文将整体 Riemann $\\zeta$ 函数实现为一个阿代尔 Fourier 变换：整体 zeta 积分分解为局部 zeta 积分的限制积。QOU 框架将这一分解提升到超实语域：每个局部位都带有自己的:refterm[Reeb 无穷小]{#reeb-epsilon} $\\varepsilon_v$，而整体的 $\\varepsilon$ 是诸 $\\varepsilon_v$ 的限制积。"
-
-#: folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md:11
-msgid "Tate's thesis. This is the surreal-register form of Tate's adelic factorisation \\cite{tate1967}: where Tate writes the global zeta integral as a restricted product of local zeta integrals $\\zeta_v(f_v, s)$ — one per place — the :refterm[aether]{#aether} writes the global :refterm[Reeb infinitesimal]{#reeb-epsilon} $\\varepsilon$ as the restricted product of local $\\varepsilon_v$, and the global valuation as the sum of local valuations. Part 1 is the valuation-theoretic shadow of the Euler product; part 2 gives a separate squeeze at each prime."
-msgstr "Tate 的学位论文。这是 Tate 阿代尔分解 \\cite{tate1967} 的超实语域形式：Tate 将整体 zeta 积分写成局部 zeta 积分 $\\zeta_v(f_v, s)$（每个位一个）的限制积，而:refterm[以太]{#aether}则将整体的:refterm[Reeb 无穷小]{#reeb-epsilon} $\\varepsilon$ 写成局部 $\\varepsilon_v$ 的限制积，并将整体赋值写成局部赋值之和。第 1 部分是 Euler 乘积在赋值论中的投影；第 2 部分在每个素数处分别给出一个夹逼。"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/markov-trace-ring-level.md:11
 msgid "Temperley–Lieb normalisation. With $e_n = q - \\sigma_n$, $\\mathrm{tr}_M(\\iota(x)\\,e_n) = q(1 + q^2)^{-1}\\,\\mathrm{tr}_M(x)$, and $q(1 + q^2)^{-1} \\cdot [2]_q = 1$ for $[2]_q = q + q^{-1}$, so $\\mathrm{tr}_M(e_n) = 1/[2]_q$."
@@ -5017,6 +5058,10 @@ msgstr "其思想是：$d_q$ 就是 $d$ 之后接上对输出的一个固定重�
 #: folio/quantum-observable-universe/quantum-observable-universes/fai-projector-coadjoint-orbit-proof.md:1
 msgid "The idea is that subtracting half the identity turns a rank-1 projector into a traceless matrix with eigenvalues $\\pm\\tfrac12$. The involution needs only $\\rho^2 = \\rho$. For the orbit, a $2 \\times 2$ Hermitian matrix is unitarily diagonalisable, and its two eigenvalues are pinned by its trace and determinant; so once $\\sigma(\\rho)$ is shown to have the same trace and determinant as $\\sigma_0$, it is a unitary conjugate of $\\sigma_0$."
 msgstr "其思想是：减去恒等的一半，将秩 1 投影子变为本征值为 $\\pm\\tfrac12$ 的无迹矩阵。对合只需要 $\\rho^2 = \\rho$。至于轨道，$2 \\times 2$ Hermite 矩阵可酉对角化，其两个本征值由其迹与行列式确定；因此一旦证明 $\\sigma(\\rho)$ 与 $\\sigma_0$ 有相同的迹与行列式，它就是 $\\sigma_0$ 的一个酉共轭。"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md:1
+msgid "The idea is that, once all the local orders live in one ordered group and only finitely many of them are nonzero, the global order is an ordinary finite sum, and finite sums in an ordered abelian group behave the way sums of numbers do: they add termwise, and they respect inequalities."
+msgstr "其思想是：一旦所有局部阶都位于同一个有序群中，且其中只有有限多个非零，整体阶便是一个普通的有限和，而有序阿贝尔群中的有限和的行为与数之和相同：它们逐项相加，并且保持不等式。"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/categorical-q-ext-deriv-exists-proof.md:1
 msgid "The idempotent $\\pi_V$ splits every morphism into $Y$ into a vertical part $\\pi_V \\circ f$ and a horizontal part $\\pi_H \\circ f$, with $f = \\pi_H \\circ f + \\pi_V \\circ f$. The formula for $d_q$ adds to $q^{-1} d$ a correction $(1 - q^{-1})\\,\\pi_V \\circ d$ that lives entirely in the vertical part. The correction is chosen to top the vertical part of $q^{-1} d$ back up to the vertical part of $d$, and, being vertical, it cannot disturb the horizontal part. Both claims rest on one fact: projecting twice onto the vertical part is the same as projecting once."
@@ -8701,6 +8746,10 @@ msgstr "论证假设了什么。有两项输入是假设而非结果。秩的一
 msgid "What the example shows. The character has $n + 1$ terms and does not depend on $q$; the quantum dimension is a single number and does. Their relation is exactly $\\dim_q = \\mathrm{ev}_q \\circ \\mathrm{ch}$ of the definition, with $\\mathrm{ev}_q$ the evaluation of a class function at the pivotal element. Two consequences follow at once. First, $\\dim_q(V_n) > 0$ for every real $q > 0$ and every $n$: a quantum dimension in this category is positive, and a negative number such as $-6$ cannot be one. Second, for the coordinate algebra $A = \\mathcal{O}(\\mathrm{SU}(2))$ the Peter–Weyl decomposition $[A] = \\sum_{n \\geq 0} (n+1)[V_n]$ lives in a completion of $K_0$, and its quantum dimension $\\sum_{n \\geq 0} (n+1)[n+1]_q$ — or $\\sum_m [m]_q^{2}$ for $A$ as a bimodule — is a divergent series at every real $q \\neq 1$; what one assigns to it is a matter of regularisation, taken up where the base curve is discussed."
 msgstr "该例子说明了什么。特征标有 $n + 1$ 项且不依赖于 $q$；量子维数是单个数且依赖于它。二者的关系恰为定义中的 $\\dim_q = \\mathrm{ev}_q \\circ \\mathrm{ch}$，其中 $\\mathrm{ev}_q$ 是类函数在枢轴元处的取值。由此立即得到两个推论。第一，对每个实数 $q > 0$ 与每个 $n$，$\\dim_q(V_n) > 0$：该范畴中的量子维数为正，像 $-6$ 这样的负数不可能是量子维数。第二，对坐标代数 $A = \\mathcal{O}(\\mathrm{SU}(2))$，Peter–Weyl 分解 $[A] = \\sum_{n \\geq 0} (n+1)[V_n]$ 存在于 $K_0$ 的一个完备化中，而其量子维数 $\\sum_{n \\geq 0} (n+1)[n+1]_q$——或将 $A$ 视为双模时的 $\\sum_m [m]_q^{2}$——在每个实数 $q \\neq 1$ 处都是发散级数；给它赋予何值是正规化问题，将在讨论底曲线之处处理。"
 
+#: folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md:15
+msgid "What the hypothesis costs. The sum in Step 1 only makes sense because every $\\ordw_v$, including the archimedean place, takes values in the same group $\\Gamma$. That is a real assumption: it asks the local surreal orders to be commensurable, one coherent filtration across all places. Without it there is no global order to speak of."
+msgstr "该假设的代价。第 1 步中的和之所以有意义，仅仅因为每个 $\\ordw_v$（包括阿基米德位）都在同一个群 $\\Gamma$ 中取值。这是一个实质性的假设：它要求各局部超实阶是可通约的，即在所有位上构成一个协调一致的滤过。没有它，便无所谓整体阶。"
+
 #: folio/quantum-observable-universe/quantum-observable-universes/q-dilog-three-contexts.md:3
 msgid "What the literature covers. The sources treat the undeformed case $q = 1$. There the finite truncation is the finite polylogarithm $\\mathrm{li}_n(z) = \\sum_{k=1}^{p-1} z^k/k^n$, and Besser proves that for $\\mathrm{Li}^{(p)}_n(z) := \\mathrm{Li}_n(z) - \\mathrm{Li}_n(z^p)/p^n$ one has $\\mathrm{Li}^{(p)}_n(X) \\subset W$ and $\\mathrm{Li}^{(p)}_n$ reduces modulo $p$ to $(1 - z^p)^{-1}\\,\\mathrm{li}_n(z)$, where $W$ is the ring of Witt vectors of $\\bar{\\mathbb{F}}_p$ and $X = \\{z \\in W : |z| = |z-1| = 1\\}$ \\cite[§2, Prop. 2.1]{besser2000}; at a root of unity $\\alpha \\in X$, $p^{-n}\\mathrm{Li}_n(\\alpha) \\equiv -\\mathrm{li}_n(\\sigma(\\alpha))/(1-\\alpha) \\pmod p$ \\cite[Cor. 2.2]{besser2000}. Coleman's $p$-adic polylogarithms on $\\mathbb{C}_p$ are given by the defining power series on the residue disc of $0$, and $\\mathrm{Li}^{(p)}_n$ is a convergent power series in $1/(1-z)$ outside $\\{|z - 1| \\le p^{-1/(p-1)}\\}$ \\cite[§2, Thm. 2.7]{besser-dejeu2008}; that paper gives an algorithm computing them to a prescribed precision \\cite[\\S§3--4]{besser-dejeu2008}. The $q$-deformed truncation and the threshold $v_p(x) > 1/(p-1)$ stated above are not taken from these sources, which do not treat $[n]_q$."
 msgstr "文献涵盖了什么。这些文献处理的是未形变情形 $q = 1$。在该情形下，有限截断是有限多重对数 $\\mathrm{li}_n(z) = \\sum_{k=1}^{p-1} z^k/k^n$，Besser 证明了：对 $\\mathrm{Li}^{(p)}_n(z) := \\mathrm{Li}_n(z) - \\mathrm{Li}_n(z^p)/p^n$ 有 $\\mathrm{Li}^{(p)}_n(X) \\subset W$，且 $\\mathrm{Li}^{(p)}_n$ 模 $p$ 约化为 $(1 - z^p)^{-1}\\,\\mathrm{li}_n(z)$，其中 $W$ 是 $\\bar{\\mathbb{F}}_p$ 的 Witt 向量环，$X = \\{z \\in W : |z| = |z-1| = 1\\}$ \\cite[§2, Prop. 2.1]{besser2000}；在单位根 $\\alpha \\in X$ 处，$p^{-n}\\mathrm{Li}_n(\\alpha) \\equiv -\\mathrm{li}_n(\\sigma(\\alpha))/(1-\\alpha) \\pmod p$ \\cite[Cor. 2.2]{besser2000}。$\\mathbb{C}_p$ 上 Coleman 的 $p$-进多重对数在 $0$ 的剩余圆盘上由定义幂级数给出，而 $\\mathrm{Li}^{(p)}_n$ 在 $\\{|z - 1| \\le p^{-1/(p-1)}\\}$ 之外是 $1/(1-z)$ 的收敛幂级数 \\cite[§2, Thm. 2.7]{besser-dejeu2008}；该文给出了将其计算到指定精度的算法 \\cite[\\S§3--4]{besser-dejeu2008}。上文所述的 $q$-形变截断与阈值 $v_p(x) > 1/(p-1)$ 并非取自这些文献，它们并不处理 $[n]_q$。"
@@ -9017,10 +9066,11 @@ msgstr "是（形式符号）"
 msgid "Yes (formal)"
 msgstr "是（形式的）"
 
-#~ msgctxt "title"
-#~ msgid "Aether parameter and deformation"
-#~ msgstr "以太参数与形变"
+#~ msgid "Both parts are proved over the abstract value group $\\Gamma$. The restricted-product condition is encoded by an explicit finite set $S$ of active places (those with $\\ordw_v \\neq 0$); off $S$ the local order is the tame archimedean reference $0$, so the sum is finite and well-defined. Additivity is pointwise addition of local orders summed over $S$ ($\\sum_S (a+b) = \\sum_S a + \\sum_S b$). The squeeze is the strict comparison of finite sums: a finite sum of weak inequalities with one strict term is strict."
+#~ msgstr "两部分均在抽象值群 $\\Gamma$ 上得到证明。限制积条件由活跃位（即满足 $\\ordw_v \\neq 0$ 的位）组成的一个显式有限集 $S$ 编码；在 $S$ 之外，局部阶为温和的阿基米德参照 $0$，因此该和是有限且良定义的。可加性即局部阶在 $S$ 上求和的逐点加法（$\\sum_S (a+b) = \\sum_S a + \\sum_S b$）。挤压是有限和的严格比较：若干弱不等式之有限和中只要有一项严格，其和便严格。"
 
-#~ msgctxt "title"
-#~ msgid "Particle types and observation"
-#~ msgstr "粒子类型与观测"
+#~ msgid "Extra structure — consistency across places. The hypothesis that all local orders $\\ordw_v$ land in one common value group $\\Gamma$ is not free: it is the requirement that the per-place surreal orders be commensurable — a single coherent birthday filtration spanning every prime and the archimedean place $v = \\infty$ simultaneously. Without it the sum $\\sum_v \\ordw_v(f_v)$ is not defined. This shared $\\Gamma$ is the genuine additional structure the adelic lift exposes (a linearly ordered abelian group). $\\square$"
+#~ msgstr "额外结构——跨各位的一致性。所有局部阶 $\\ordw_v$ 都落在同一个公共值群 $\\Gamma$ 中这一假设并非无代价的：它要求各位上的超实数阶是可公度的——即一个同时跨越每个素数与阿基米德位 $v = \\infty$ 的单一相干生日滤过。没有它，和 $\\sum_v \\ordw_v(f_v)$ 便没有定义。这个共享的 $\\Gamma$ 是阿代尔提升所揭示的真正的附加结构（一个线性有序 Abel 群）。$\\square$"
+
+#~ msgid "Tate's thesis. This is the surreal-register form of Tate's adelic factorisation \\cite{tate1967}: where Tate writes the global zeta integral as a restricted product of local zeta integrals $\\zeta_v(f_v, s)$ — one per place — the :refterm[aether]{#aether} writes the global :refterm[Reeb infinitesimal]{#reeb-epsilon} $\\varepsilon$ as the restricted product of local $\\varepsilon_v$, and the global valuation as the sum of local valuations. Part 1 is the valuation-theoretic shadow of the Euler product; part 2 gives a separate squeeze at each prime."
+#~ msgstr "Tate 的学位论文。这是 Tate 阿代尔分解 \\cite{tate1967} 的超实语域形式：Tate 将整体 zeta 积分写成局部 zeta 积分 $\\zeta_v(f_v, s)$（每个位一个）的限制积，而:refterm[以太]{#aether}则将整体的:refterm[Reeb 无穷小]{#reeb-epsilon} $\\varepsilon$ 写成局部 $\\varepsilon_v$ 的限制积，并将整体赋值写成局部赋值之和。第 1 部分是 Euler 乘积在赋值论中的投影；第 2 部分在每个素数处分别给出一个夹逼。"

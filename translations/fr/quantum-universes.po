@@ -12,18 +12,6 @@ msgctxt "title"
 msgid "Foundations"
 msgstr "Fondements"
 
-#: folio/quantum-observable-universe/quantum-universes/fundamental-object.md:5
-msgid "— the categorical determinant $\\Lambda^2 V \\to \\mathbf{1}$ — together with an adjoint coform $\\eta \\colon \\mathbf{1} \\to V \\otimes V$ satisfying the two snake identities."
-msgstr "— le déterminant catégorique $\\Lambda^2 V \\to \\mathbf{1}$ — ainsi que d'une coforme adjointe $\\eta \\colon \\mathbf{1} \\to V \\otimes V$ satisfaisant les deux identités du serpent."
-
-#: folio/quantum-observable-universe/quantum-universes/scheme-notation.md:12
-msgid ":refterm[Maximal torus]{#maximal-torus} / :refterm[Reeb gauge group]{#reeb-gauge-group}"
-msgstr ":refterm[Tore maximal]{#maximal-torus} / :refterm[groupe de jauge de Reeb]{#reeb-gauge-group}"
-
-#: folio/quantum-observable-universe/quantum-universes/coend-ribbon-functional.md:10
-msgid "(After transcription.) If $A_\\tau$ is paired with a ribbon Hopf algebra $U$ (for example $\\mathcal{O}_q(G)$ with $U_q(\\mathfrak{g})$), then $\\tau_\\theta(a) = \\langle a, v \\rangle$, where $v$ is the central ribbon element by which $\\theta$ acts and $u v^{-1}$ is the pivotal element, with $u$ the Drinfeld element \\cite{kassel1995}."
-msgstr "(Après transcription.) Si $A_\\tau$ est accouplée à une algèbre de Hopf enrubannée $U$ (par exemple $\\mathcal{O}_q(G)$ avec $U_q(\\mathfrak{g})$), alors $\\tau_\\theta(a) = \\langle a, v \\rangle$, où $v$ est l'élément ruban central par lequel $\\theta$ agit et $u v^{-1}$ est l'élément pivotal, $u$ désignant l'élément de Drinfeld \\cite{kassel1995}."
-
 #: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
 msgctxt "title"
 msgid "The Quantum Universe"
@@ -43,6 +31,18 @@ msgstr "Conséquences des axiomes des QU"
 msgctxt "title"
 msgid "Structures on a Quantum Universe"
 msgstr "Structures sur un univers quantique"
+
+#: folio/quantum-observable-universe/quantum-universes/fundamental-object.md:5
+msgid "— the categorical determinant $\\Lambda^2 V \\to \\mathbf{1}$ — together with an adjoint coform $\\eta \\colon \\mathbf{1} \\to V \\otimes V$ satisfying the two snake identities."
+msgstr "— le déterminant catégorique $\\Lambda^2 V \\to \\mathbf{1}$ — ainsi que d'une coforme adjointe $\\eta \\colon \\mathbf{1} \\to V \\otimes V$ satisfaisant les deux identités du serpent."
+
+#: folio/quantum-observable-universe/quantum-universes/scheme-notation.md:12
+msgid ":refterm[Maximal torus]{#maximal-torus} / :refterm[Reeb gauge group]{#reeb-gauge-group}"
+msgstr ":refterm[Tore maximal]{#maximal-torus} / :refterm[groupe de jauge de Reeb]{#reeb-gauge-group}"
+
+#: folio/quantum-observable-universe/quantum-universes/coend-ribbon-functional.md:10
+msgid "(After transcription.) If $A_\\tau$ is paired with a ribbon Hopf algebra $U$ (for example $\\mathcal{O}_q(G)$ with $U_q(\\mathfrak{g})$), then $\\tau_\\theta(a) = \\langle a, v \\rangle$, where $v$ is the central ribbon element by which $\\theta$ acts and $u v^{-1}$ is the pivotal element, with $u$ the Drinfeld element \\cite{kassel1995}."
+msgstr "(Après transcription.) Si $A_\\tau$ est accouplée à une algèbre de Hopf enrubannée $U$ (par exemple $\\mathcal{O}_q(G)$ avec $U_q(\\mathfrak{g})$), alors $\\tau_\\theta(a) = \\langle a, v \\rangle$, où $v$ est l'élément ruban central par lequel $\\theta$ agit et $u v^{-1}$ est l'élément pivotal, $u$ désignant l'élément de Drinfeld \\cite{kassel1995}."
 
 #: folio/quantum-observable-universe/quantum-universes/coend-ribbon-functional.md:7
 msgid "(Balancing and duality.) The balancing axiom $\\theta_{X \\otimes Y} = c_{Y,X} c_{X,Y} (\\theta_X \\otimes \\theta_Y)$ holds exactly when"
@@ -1584,6 +1584,10 @@ msgstr "Les <a0>accouplements de Frobenius</a0> induits $\\langle \\cdot, \\cdot
 msgid "The induction uses the hypothesis twice: at the join $a$ of the old pieces, and at their overlap $a \\wedge u_p$ with the new one. This is why binary gluing is needed for all pairs of prefixes, not only for single letters. The overlap $a \\wedge u_p$ is in general not a letter. The Lean statement {code0} proves this equivalence for presheaves of types on any distributive lattice with a least element. Its induction runs over finite index sets and adds one piece at a time, using the same distributive identity {code1}. Applied to $\\downarrow w$, with Part 2 supplying the lattice, it gives Part 4. The unique initial state is the case $p = 0$. $\\blacksquare$"
 msgstr "La récurrence utilise l'hypothèse deux fois : à la réunion $a$ des anciens morceaux, et à leur intersection $a \\wedge u_p$ avec le nouveau. C'est pourquoi le recollement binaire est nécessaire pour toutes les paires de préfixes, et pas seulement pour les lettres isolées. L'intersection $a \\wedge u_p$ n'est en général pas une lettre. L'énoncé Lean {code0} démontre cette équivalence pour les préfaisceaux de types sur tout treillis distributif possédant un plus petit élément. Sa récurrence porte sur des ensembles d'indices finis et ajoute un morceau à la fois, en utilisant la même identité distributive {code1}. Appliqué à $\\downarrow w$, la partie 2 fournissant le treillis, il donne la partie 4. L'unique état initial est le cas $p = 0$. $\\blacksquare$"
 
+#: folio/quantum-observable-universe/quantum-universes/categorical-connection-su2.md:11
+msgid "the inverse is $g^{-1} = g^\\dagger = \\bigl(\\begin{smallmatrix} \\bar{\\alpha} & \\bar{\\beta} \\\\ -\\beta & \\alpha \\end{smallmatrix}\\bigr)$. The Maurer--Cartan form evaluates to:"
+msgstr "l'inverse est $g^{-1} = g^\\dagger = \\bigl(\\begin{smallmatrix} \\bar{\\alpha} & \\bar{\\beta} \\\\ -\\beta & \\alpha \\end{smallmatrix}\\bigr)$. La forme de Maurer--Cartan s'évalue en :"
+
 #: folio/quantum-observable-universe/quantum-universes/categorical-hodge-star-exists-proof.md:15
 msgid "The involutivity drawn in the definition is not part of this statement and is not used. $\\square$"
 msgstr "L'involutivité représentée dans la définition ne fait pas partie de cet énoncé et n'est pas utilisée. $\\square$"
@@ -2579,11 +2583,3 @@ msgstr "Notons $h(f, g) = \\int_A \\mu(S(f) \\otimes g)$ et $L_x$ la multiplicat
 #: folio/quantum-observable-universe/quantum-universes/self-dual-loop-sign-proof.md:1
 msgid "Written in the basis, the snake identity says that the matrix of the cap times the matrix of the cup is $\\nu$ times the identity. Because the cup is off the diagonal, each of the four entries of this product involves a single term: $c_{01} b = \\nu$, $c_{00} a = 0$, $c_{11} b = 0$, $c_{10} a = \\nu$. Multiplying by the inverses of $a$ and $b$ (units, so nothing is divided) solves for the cap, and the loop is the full contraction $c_{01} a + c_{10} b = \\nu (a b^{-1} + b a^{-1})$."
 msgstr "Écrite dans la base, l'identité du serpent affirme que la matrice du chapeau multipliée par la matrice de la coupe vaut $\\nu$ fois l'identité. Comme la coupe est hors diagonale, chacun des quatre coefficients de ce produit ne fait intervenir qu'un seul terme : $c_{01} b = \\nu$, $c_{00} a = 0$, $c_{11} b = 0$, $c_{10} a = \\nu$. La multiplication par les inverses de $a$ et $b$ (des unités, de sorte que rien n'est divisé) permet de résoudre pour le chapeau, et la boucle est la contraction complète $c_{01} a + c_{10} b = \\nu (a b^{-1} + b a^{-1})$."
-
-#~ msgctxt "title"
-#~ msgid "Introduction"
-#~ msgstr "Introduction"
-
-#~ msgctxt "title"
-#~ msgid "Preliminary: rigid monoidal categories"
-#~ msgstr "Préliminaire : catégories monoïdales rigides"
