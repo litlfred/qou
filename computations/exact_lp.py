@@ -30,6 +30,13 @@ Forms
        min Σ t_λ |Δ_λ|  s.t. Σ a_λ Δ_λ = T    (t_λ > 0).
    Optimum: Δ supported on λ* = argmin t_λ/|a_λ| (a_λ ≠ 0), Δ_λ* = T/a_λ*.
    Dual: max T·y  s.t. |a_λ y| ≤ t_λ; y = sign(T)·t_λ*/|a_λ*|.
+
+4. simplex_lp_min(t, n):
+       min Σ t_i x_i   s.t. Σ x_i = n, x_i ≥ 0   (n ≥ 0).
+   This is the operator-selection LP of `lp_dual_solver` with G = identity
+   (Frobenius positivity G x ≥ 0 is x ≥ 0). Optimum: x = n·e_{i*},
+   i* = argmin t. Dual: max n·y0  s.t. y0 + y_i = t_i, y ≥ 0;
+   y0 = min t, y_i = t_i − y0 (the reduced costs; scipy's sign convention).
 """
 from __future__ import annotations
 
@@ -151,6 +158,37 @@ def l1_single_equality_min(a, T, t, tol=0):
     }
 
 
+def simplex_lp_min(t, n, tol=0):
+    d = len(t)
+    zero = _zero(n)
+    if n < 0:
+        raise ValueError("simplex_lp_min: n must be >= 0")
+    star = min(range(d), key=lambda i: t[i])
+    y0 = t[star]
+    ties = [i for i in range(d) if i != star and abs(t[i] - y0) <= tol]
+    x = [n if i == star else zero for i in range(d)]
+    y = [t[i] - y0 for i in range(d)]
+    primal = sum((t[i] * x[i] for i in range(d)), zero)
+    dual = n * y0
+    gap = abs(primal - dual)
+    residual = abs(sum(x, zero) - n)
+    checks = {}
+    _check("primal_feasible", residual <= tol and all(v >= 0 for v in x), checks)
+    _check("dual_feasible", all(v >= -tol for v in y), checks)
+    _check("complementary_slackness", all(abs(x[i] * y[i]) <= tol for i in range(d)), checks)
+    _check("zero_duality_gap", gap <= tol, checks)
+    return {
+        "x_star": x, "y0_star": y0, "y_star": y,
+        "active_set": [i for i in range(d) if y[i] > tol],
+        "selected": star, "ties": ties, "unique": not ties,
+        "primal_obj": primal, "dual_obj": dual, "duality_gap": gap,
+        "constraint_residual": residual,
+        "certificate": checks, "certified": all(checks.values()),
+        "method": ("closed form: all mass on argmin t; dual y0 = min t, "
+                   "y_i = t_i - y0"),
+    }
+
+
 def _selftest():
     F = Fraction
     r = capacity_box_lp_max([F(1) - F(i, 10 ** 6) for i in range(4)], 3)
@@ -161,6 +199,8 @@ def _selftest():
     assert r["certified"] and r["primal_obj"] == F(1, 2)
     r = l1_single_equality_min([F(2), F(-3), F(0)], F(-6), [F(1), F(1), F(1)])
     assert r["certified"] and r["selected"] == 1 and r["x_star"][1] == 2 and r["primal_obj"] == 2
+    r = simplex_lp_min([F(3), F(1, 2), F(7)], F(4))
+    assert r["certified"] and r["selected"] == 1 and r["primal_obj"] == 2 and r["y_star"] == [F(5, 2), 0, F(13, 2)]
     return True
 
 
