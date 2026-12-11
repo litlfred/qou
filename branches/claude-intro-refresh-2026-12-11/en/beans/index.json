@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2323,
+      "count": 2341,
       "unit": "open beans"
     }
   },
@@ -34424,6 +34424,21 @@
       "page": "qou-afvf/"
     },
     {
+      "id": "qou-afvn",
+      "title": "master_atlas --render-markdown is stale: it reverts owner-ruled Annex A table text (aether, muon/tau rows)",
+      "status": "todo",
+      "type": "bug",
+      "priority": "high",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T18:10:00Z",
+      "updatedAt": "2026-12-11T18:10:00Z",
+      "preview": "Found 2026-12-11 by thread 'Drain the strangulation milestones' (session_01VQDpPg2RGjqg4fd6gi7hFe) while working qou-zl0p.\n\n`python3 computations/master_atlas_jacobian_80dps.py --render-markdown` rewrites the five Annex A tables (`folio/quantum-observable-universe/appendix-knot-periodic-table/master-atlas-{particles,hadrons,decays,nuclides-summary,molecules}.md`) from templates that main has since",
+      "file": "beans/defs/qou-afvn--master-atlas-render-markdown-is-stale-it-reverts.md",
+      "page": "qou-afvn/"
+    },
+    {
       "id": "qou-afzu",
       "title": "Cite 1511.00400v2.pdf at folio/quantum-observable-universe/lean/QOU/OneLoopEdgeLattice.lean (--…",
       "status": "completed",
@@ -39685,14 +39700,14 @@
     {
       "id": "qou-c45y",
       "title": "co_bond_order_active_set: lift the Phi_1 marginals off float64 (math.log chain)",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-n72n",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T16:40:00Z",
-      "updatedAt": "2026-12-11T16:40:00Z",
+      "updatedAt": "2026-12-11T18:45:00Z",
       "preview": "Follow-up from qou-ysqm (2026-12-11, session_01VQDpPg2RGjqg4fd6gi7hFe). The bond-order LP is now solved exactly in Q, but its inputs m_k come from `covalent_channel_phi1` / `isolated_phi1`, which run on float64 `Q`, `HA` and `math.log`. Lift them to mpmath (`Q_MP`, `HA_MP`, `mp.log`) at the working precision.\n\nBlast radius to check first: `sigma_channel_eV` is read numerically by `folio/values/reg",
       "file": "beans/defs/qou-c45y--co-bond-order-active-set-lift-the-phi-1-marginals.md",
       "page": "qou-c45y/"
@@ -43805,6 +43820,21 @@
       "preview": "Cited result arxiv-1105.1998v3#theorem:1 (eq. (4), p. 3). STATE-ONLY, low priority: the corpus (mass-theory/hahn-exton-connection-prior-art.md) cites it accurately as prior art and uses no step of it, and it is proved for 0<|q|<1 while the corpus works at q>1. A faithful statement needs four new definitions from Mathlib tsum/tprod/jacobiTheta2: infinite q-Pochhammer, 1phi1, theta_p, and Zhang's p-",
       "file": "beans/defs/qou-dhdn--gap-state-morita-2011-thm-1-hahn-exton-connection.md",
       "page": "qou-dhdn/"
+    },
+    {
+      "id": "qou-dhn4",
+      "title": "Formalise that no scalar μ gives σ_iσ_{i+1} = μσ_{i+1}σ_i in H_3(q)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T15:50:00Z",
+      "updatedAt": "2026-12-11T15:50:00Z",
+      "preview": "Filed by the Vol I–II result-completeness drain (owner standing rule 2026-12-11; qou PR #13484). Block: folio/quantum-observable-universe/braids-and-knots/hecke-satisfies-blitvic-commutation-and-odd-moments (rem). The bundled Lean QOU.Observations.hecke_satisfies_blitvic_hypothesis proves the moment formulas and the positivity behind Condition 2(1) only. The failure of Blitvić's commutation relati",
+      "file": "beans/defs/qou-dhn4--hecke-blitvic-commutation-odd-moments.md",
+      "page": "qou-dhn4/"
     },
     {
       "id": "qou-dhsi",
@@ -51154,6 +51184,21 @@
       "page": "qou-gdtb/"
     },
     {
+      "id": "qou-gdvu",
+      "title": "Formalise the binding-period involution statistic: Stanley citation, degree n²−H_min(n), small-n values",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T15:50:00Z",
+      "updatedAt": "2026-12-11T15:50:00Z",
+      "preview": "Filed by the Vol I–II result-completeness drain (owner standing rule 2026-12-11; qou PR #13484). Block: folio/quantum-observable-universe/mass-endomorphism/binding-period-involution-statistic is proved elsewhere (provedIn stanley1999 Ch. 7, q-hook-length formula for major index; RSK on involutions). The degree n² − H_min(n), closed form of H_min(n), staircase value and n^{3/2} asymptotic are in re",
+      "file": "beans/defs/qou-gdvu--binding-period-involution-degree-and-stanley.md",
+      "page": "qou-gdvu/"
+    },
+    {
       "id": "qou-ge9f",
       "title": "Binding channel taxonomy: 7 live channels, 3 extensive+additive, the shipped one is neither",
       "status": "completed",
@@ -55980,6 +56025,21 @@
       "page": "qou-i9gk/"
     },
     {
+      "id": "qou-i9i6",
+      "title": "State the empirical least-squares fit in per_nucleon_shift_derivation (no exact source); unblock he4_sdp_compositional_probe",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-n72n",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T18:00:00Z",
+      "updatedAt": "2026-12-11T18:00:00Z",
+      "preview": "- `computations/per_nucleon_shift_derivation.py` line 373: `np.linalg.lstsq` fits `cancel = c_adj sigma^2-adj + c_avg avg` across atoms in `EMPIRICAL_SHIFT`. This is a regression on measured shifts, class (iii): no exact source exists. The witness must say it is an empirical fit, and no cited value may depend on c_adj, c_avg (standing rule: no fitting).\n- `computations/probes/he4_sdp_compositional",
+      "file": "beans/defs/qou-i9i6--label-empirical-fit-per-nucleon-shift.md",
+      "page": "qou-i9i6/"
+    },
+    {
       "id": "qou-i9iq",
       "title": "[REST S-REST-8] Hygiene",
       "status": "completed",
@@ -56539,6 +56599,21 @@
       "page": "qou-ifto/"
     },
     {
+      "id": "qou-ifuw",
+      "title": "Formalise (I) dagger-invariance and (P) twisted-form positivity of the Markov trace on H_n(q) in Lean",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T15:20:00Z",
+      "updatedAt": "2026-12-11T15:20:00Z",
+      "preview": "prop:t-beta-markov-frobenius-collapse (folio/quantum-observable-universe/mass-endomorphism/) now states its two hypotheses (owner standing rule 2026-12-11, rule 2; qou PR #13436): (I) tr_M(X†) = tr_M(X) and (P) tr_M(Y Y†) ≥ 0 for the anti-involution † fixing each σ_i. The n = 3 case at z = q³/(q²+1) is proved (prop:markov-gram-star-positive, Lean markov_gram_star_positive: PSD, kernel = antisymmet",
+      "file": "beans/defs/qou-ifuw--formalise-twisted-form-positivity-dagger-invariance-hn.md",
+      "page": "qou-ifuw/"
+    },
+    {
       "id": "qou-ifwe",
       "title": "Constructive, analytic & divided-power stratification — isolate choice, Zorn, EM & noncomputable/analytic defs and move R/Q statements to CommRing R",
       "status": "in-progress",
@@ -56719,6 +56794,21 @@
       "page": "qou-ihvf/"
     },
     {
+      "id": "qou-ihyq",
+      "title": "Formalise the Halverson–Ram branching rule for the Hoefsmit module (blockwise action hypotheses h₁, h₂)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T15:50:00Z",
+      "updatedAt": "2026-12-11T15:50:00Z",
+      "preview": "Filed by the Vol I–II result-completeness drain (owner standing rule 2026-12-11; qou PR #13484). Block: folio/quantum-observable-universe/mass-endomorphism/hecke-branching-trace-decomposition. Lean proves the trace decomposition given that β_1, β_2 act blockwise as ρ_μ(β_1)⊗1 and 1⊗ρ_ν(β_2) (hypotheses h₁, h₂) over any comm ring. Existence of that decomposition for the Hoefsmit module at generic q",
+      "file": "beans/defs/qou-ihyq--hoefsmit-branching-blockwise.md",
+      "page": "qou-ihyq/"
+    },
+    {
       "id": "qou-ii2k",
       "title": "Speculative document split: move RH, P vs NP, Yang-Mills, BSD, Collatz & Millennium unification to folio/speculative-open-problems and keep neutral algebra in main book",
       "status": "completed",
@@ -56780,7 +56870,7 @@
     },
     {
       "id": "qou-iicg",
-      "title": "Formalise in Lean D_{w0}(lambda) = s_lambda and its tableau expansion at the principal specialisation (prop:demazure-fiber-markov-trace, cited macdonald1995/kashiwara1991)",
+      "title": "Formalise in Lean D_{w0}(lambda) = s_lambda and its tableau expansion at the principal specialisation (prop:demazure-fiber-markov-trace, cited fulton-harris1991/macdonald1995)",
       "status": "todo",
       "type": "task",
       "priority": "normal",
@@ -56788,8 +56878,8 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T17:00:00Z",
-      "updatedAt": "2026-12-11T17:00:00Z",
-      "preview": "prop:demazure-fiber-markov-trace (folio/quantum-observable-universe/mass-theory/demazure-fiber-markov-trace.ts) asserts that D_{w0}(lambda) is non-zero for q > 0. The Lean QOU.BraidsAndKnots.demazure_at_w0_equals_y_lambda_of_tableau_sum derives the non-vanishing (and the saturation T^Dem(lambda; w0) = y_lambda) from the hypothesis hD that D_{w0}(lambda), at x_i -> q^{i-1}, is a sum of powers of q ",
+      "updatedAt": "2026-12-11T23:00:00Z",
+      "preview": "prop:demazure-fiber-markov-trace (folio/quantum-observable-universe/mass-theory/demazure-fiber-markov-trace.ts) asserts that D_{w0}(lambda) is non-zero for q > 0. The current lean.ref is QOU.BraidsAndKnots.demazure_trace_at_w0_eq_y_of_ssyt_sum (fix round 3, commit 8d83aeb8c; it replaced demazure_at_w0_equals_y_lambda_of_tableau_sum and demazure_at_w0_equals_y_lambda_of_ssyt_sum, which worked under",
       "file": "beans/defs/qou-iicg--formalise-demazure-w0-schur-tableau-expansion.md",
       "page": "qou-iicg/"
     },
@@ -58054,6 +58144,21 @@
       "preview": "prop:cusp-shape-bar-parity calls e^{i*pi/3} 'the cusp shape of 4_1'; DHY Fact 4 defines the cusp shape as the longitude translation c in the parabolic normalisation, a different quantity. Proposing new-remark, NOT aid-proof: the Lean lemma cusp_barParity_split is a correct statement about a primitive sixth root of unity regardless, so nothing is broken -- what needs checking is only the NAME, and ",
       "file": "beans/defs/qou-j28s--remark-interpreting-07062213v3pdf-at-propcusp-shap.md",
       "page": "qou-j28s/"
+    },
+    {
+      "id": "qou-j2lh",
+      "title": "Exact knot matching in intermediate_knot_detection; exact or verified shapes in snappy_cusp_seeding",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-n72n",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T18:00:00Z",
+      "updatedAt": "2026-12-11T18:00:00Z",
+      "preview": "- `computations/intermediate_knot_detection.py` lines 69-137: nearest reference knot by float cosine similarity (`np.linalg.norm` x1080, `argmin`). The output is a label, but a float near-tie could flip it. Exact route: compare squared cosines as Fractions (or in Q(q) at the pinned q) and record the margin.\n- `computations/snappy_cusp_seeding.py`: not run in the triage (`snappy` not installed). Ex",
+      "file": "beans/defs/qou-j2lh--exact-knot-match-and-snappy-seeding.md",
+      "page": "qou-j2lh/"
     },
     {
       "id": "qou-j2v9",
@@ -61266,6 +61371,21 @@
       "page": "qou-k7ad/"
     },
     {
+      "id": "qou-k7r3",
+      "title": "Exact Q(q) seminormal blocks for the three cited H_3A producers (follow-up to qou-ugh9)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-n72n",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T17:40:00Z",
+      "updatedAt": "2026-12-11T17:40:00Z",
+      "preview": "PR 13550 (qou-ugh9) moved `chi_sym_alt_closed_form`, `h2s_chirality_residue_s3_holonomy` and `hybridization_sp_gap_braid` from the float64 npz cache to mpf blocks (`QOU_H3A_MPF=1`). The project prefers exact values, so this bean does the exact step: call `_cached_seminormal(shape, q)` with a sympy Symbol (the symbolic path already exists, held in memory) and reduce every cited trace in Q(q) before",
+      "file": "beans/defs/qou-k7r3--exact-qq-seminormal-h3a-cited-producers.md",
+      "page": "qou-k7r3/"
+    },
+    {
       "id": "qou-k7ra",
       "title": "GAP: vacuous carriers part A — residuals after PR #8691",
       "status": "todo",
@@ -61566,6 +61686,21 @@
       "preview": "From the TOOLS migration analysis (2026-10-04), story T3. Full report: docs/audits/2026-10-04-workplan-and-migration/TOOLS_report.md.\n\n| T3 | Rename qou `tools/` → `packages/` (container only) | git sees pure renames (0 insertions, 0 deletions); every importer resolves (`build-pyhecke-native.sh`, the `_path_bridge` search); witnesses unchanged | M | owner (§5.6) |\n\nOwner hard rule: no math or phys",
       "file": "beans/defs/qou-kbqy--tools-t3.md",
       "page": "qou-kbqy/"
+    },
+    {
+      "id": "qou-kc16",
+      "title": "Formalise the real form −cos(kπ/m) of the Coxeter geometric representation",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T15:50:00Z",
+      "updatedAt": "2026-12-11T15:50:00Z",
+      "preview": "Filed by the Vol I–II result-completeness drain (owner standing rule 2026-12-11; qou PR #13484). Block: folio/quantum-observable-universe/braids-and-knots/coxeter-geometric-representation-real-form (rem). Lean QOU.Machinery.CoxeterParabolic.coxeter_geometric_representation works over AlgebraicClosure ℚ with a chosen primitive 2m-th root of unity. The real specialisation is cited (humphreys1990 §5.",
+      "file": "beans/defs/qou-kc16--coxeter-geometric-real-form.md",
+      "page": "qou-kc16/"
     },
     {
       "id": "qou-kc21im",
@@ -72009,6 +72144,21 @@
       "page": "qou-o6ml/"
     },
     {
+      "id": "qou-o6n0",
+      "title": "Formalise the n-strand colour-singlet line and singlets = U_q-invariants",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T15:50:00Z",
+      "updatedAt": "2026-12-11T15:50:00Z",
+      "preview": "Filed by the Vol I–II result-completeness drain (owner standing rule 2026-12-11; qou PR #13484). Block: folio/quantum-observable-universe/braids-and-knots/colour-singlet-flavour-generator-scope (rem). Lean QOU.Braiding.JimboGl3Singlet.colour_singlet_flavour_generator covers V⊗V, V^{⊗3} and the joint −q⁻¹-eigenspace only. The extension to (K^3)^{⊗n} for all n and the identification of the singlets ",
+      "file": "beans/defs/qou-o6n0--colour-singlet-n-strand-and-invariants.md",
+      "page": "qou-o6n0/"
+    },
+    {
       "id": "qou-o6ov",
       "title": "RESEARCH: does |tr(rho_lambda Omega2^P)|/dim decay in b across the <=2-row column? (NOT a truncation blocker)",
       "status": "todo",
@@ -80299,6 +80449,21 @@
       "page": "qou-qyef/"
     },
     {
+      "id": "qou-qyks",
+      "title": "Exact Wedderburn weight solve in option_e_phase1_h3_cross_check (np.linalg.lstsq on a consistent 6x3 system)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-n72n",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T18:00:00Z",
+      "updatedAt": "2026-12-11T18:00:00Z",
+      "preview": "`computations/option_e_phase1_h3_cross_check.py` line 157 solves `TR_M[i] = sum_lambda y_lambda chi_lambda(b_i)` with `np.linalg.lstsq` on float64 traces. The system is consistent (it is the Wedderburn decomposition of the Markov trace), so this is an exact linear solve, not a fit. The producer also exits 1 on main.\n\nExact route: traces chi_lambda(b_i) in Q(q) from the seminormal form, solve the 6",
+      "file": "beans/defs/qou-qyks--exact-wedderburn-solve-option-e.md",
+      "page": "qou-qyks/"
+    },
+    {
       "id": "qou-qyms",
       "title": "Cite [faddeev1995] at folio/quantum-observable-universe/lean/QOU/QBeta/FaddeevPhiFullUniqueness…",
       "status": "completed",
@@ -82573,6 +82738,21 @@
       "page": "qou-rpj5/"
     },
     {
+      "id": "qou-rpjz",
+      "title": "Formalise ring-first the matrix specialisation and B3 non-conjugacy for the braid-prime tests",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T15:50:00Z",
+      "updatedAt": "2026-12-11T15:50:00Z",
+      "preview": "Filed by the Vol I–II result-completeness drain (owner standing rule 2026-12-11; qou PR #13484). Block: folio/quantum-observable-universe/braids-and-knots/braid-prime-tests-interpretation-remark. The Cayley–Hamilton specialisation to integer 2x2 matrices of trace 7 and det 8, and B_3 non-conjugacy of the two Stern–Brocot braids (Burau traces 40 and 36), moved out of prop:braid-prime-tests-are-frob",
+      "file": "beans/defs/qou-rpjz--braid-prime-matrix-ch-b3-nonconjugacy.md",
+      "page": "qou-rpjz/"
+    },
+    {
       "id": "qou-rpt1",
       "title": "GAP: EW vev tree term prefactor q*[2]_q/2 is not derived (only [4][6][8] is carrier-reachable)",
       "status": "todo",
@@ -83606,6 +83786,21 @@
       "preview": "Stream 15 (coordinator session_01M5GA1LmsEf8tSMxFjMkmnn). Formalise C⊗O (generic char-0 field with sqrt(-1)), Witt nilpotents alpha_i, idempotent omega omega^dagger, minimal left ideal S_u; prove dim 8, ladder, 1+3+3bar+1 under su3 e1. Then test whether tower data (quark letter h^1 part, eigenlines P±, flavour bit) embeds FORCED. Branch claude/furey-cxo-ideals-2026-11-15. Session https://claude.ai",
       "file": "beans/defs/qou-s4xb--furey-co-minimal-left-ideals-formalise-and-test-to.md",
       "page": "qou-s4xb/"
+    },
+    {
+      "id": "qou-s53q",
+      "title": "Exact seminormal products in atom_level_wedderburn_tower and staircase_ew_residual_conjecture (scipy.sparse float64 + ARPACK eigs)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-n72n",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T18:00:00Z",
+      "updatedAt": "2026-12-11T18:00:00Z",
+      "preview": "- `computations/atom_level_wedderburn_tower.py`: 2397 scipy.sparse float64 products of seminormal matrices at lines 90-91, with `float(d_for_ctype(...))` added to the diagonal; seminormal matrices come from `pyhecke/syt_prefix_cache.py` as float64 sparse.\n- `computations/staircase_ew_residual_conjecture.py`: 86975 sparse matmuls at line 313 and `scipy.sparse.linalg.eigs` (ARPACK, a numerical eigen",
+      "file": "beans/defs/qou-s53q--exact-seminormal-products-atom-tower-and-staircase.md",
+      "page": "qou-s53q/"
     },
     {
       "id": "qou-s5ik",
@@ -90209,6 +90404,21 @@
       "page": "qou-u7kc/"
     },
     {
+      "id": "qou-u7rv",
+      "title": "Formalise the hyperbolic right-triangle reading of c_k and uniqueness of the decaying Green function on Z",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T15:50:00Z",
+      "updatedAt": "2026-12-11T15:50:00Z",
+      "preview": "Filed by the Vol I–II result-completeness drain (owner standing rule 2026-12-11; qou PR #13484). Block: folio/quantum-observable-universe/braids-and-knots/colour-ladder-massive-kenyon-chain-geometry (rem). The hyperbolic right-triangle reading of c_k and the uniqueness of the decaying Green function g(x) = q^{-|x|}/h on Z are argued in the remark but not in Lean. The existence identities are prove",
+      "file": "beans/defs/qou-u7rv--colour-ladder-hyperbolic-reading-and-green-uniqueness.md",
+      "page": "qou-u7rv/"
+    },
+    {
       "id": "qou-u7v6",
       "title": "G3: phiBProd strip bound from G1/G2 (norm_div)",
       "status": "completed",
@@ -90951,6 +91161,21 @@
       "page": "qou-ugbb/"
     },
     {
+      "id": "qou-ugh9",
+      "title": "Replace the float64 npz seminormal cache of mass_at_3A_proper for chi_sym_alt_closed_form, h2s_chirality_residue_s3_holonomy, hybridization_sp_gap_braid",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-n72n",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T18:00:00Z",
+      "updatedAt": "2026-12-11T18:00:00Z",
+      "preview": "`computations/mass_at_3A_proper.py` lines 434-447 load seminormal matrices from a float64 `.npz` disk cache. Three cited producers read their values through it:\n\n- `computations/chi_sym_alt_closed_form.py` (64 asarray at line 174)\n- `computations/h2s_chirality_residue_s3_holonomy.py` (float traces)\n- `computations/hybridization_sp_gap_braid.py` (float trace, `np.real`)\n\nExact route: the module alr",
+      "file": "beans/defs/qou-ugh9--exact-mass-at-3a-seminormal-cache.md",
+      "page": "qou-ugh9/"
+    },
+    {
       "id": "qou-ughq",
       "title": "Fallback: block-resolve the bond over H_2's two Wenzl blocks (3S1 vs 1S0)",
       "status": "todo",
@@ -91474,6 +91699,21 @@
       "preview": "NOT A NEW DISCOVERY -- a measurement gap. QOU/BraidKnot/MarkovParameterFibreRank.lean:15 already records C as \"used by >= 8 corpus sites and hard-coded\", and MathlibExt/MarkovNormalisation.lean argues D is DERIVED (Wenzl r=2) rather than chosen. What is missing is a count and a post-ruling migration decision.\n\nTHE DETECTOR CANNOT SEE LEAN. scripts/convention-c-producer-audit.py walks rglob(\"*.py\")",
       "file": "beans/defs/qou-um5h--measure-the-lean-convention-c-surface-the-c-detect.md",
       "page": "qou-um5h/"
+    },
+    {
+      "id": "qou-um8z",
+      "title": "Identify the Jimbo state sum with the convention-D trace wtrace on Hecke K q q⁻¹ n",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T15:50:00Z",
+      "updatedAt": "2026-12-11T15:50:00Z",
+      "preview": "Filed by the Vol I–II result-completeness drain (owner standing rule 2026-12-11; qou PR #13484). Block: folio/quantum-observable-universe/mass-endomorphism/categorical-mass-markov-framing (rem). Markov invariance is proved on the Jimbo braid carrier (BraidKnotOctonion.JonesNormalisation: jonesFn_conj, jonesFn_peel, jonesFn_peel_neg) but not on the Hecke carrier of categorical_mass_markov. Reviewer",
+      "file": "beans/defs/qou-um8z--jimbo-state-sum-equals-wtrace.md",
+      "page": "qou-um8z/"
     },
     {
       "id": "qou-uma4",
@@ -93839,6 +94079,21 @@
       "preview": "",
       "file": "beans/defs/qou-vh7f--session-pr-3683-pickup-exact-κ5-el8w-lean-c6-phi.md",
       "page": "qou-vh7f/"
+    },
+    {
+      "id": "qou-vhbw",
+      "title": "Exact determinants, pseudo-inverses and spectra in 5 Gram/eigen producers (binding_k_solver, close_321_weinberg_gap, molecular-frobenius-lp, gram-matrix-dual, confinement-operator-selection)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-n72n",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T18:00:00Z",
+      "updatedAt": "2026-12-11T18:00:00Z",
+      "preview": "- `computations/binding_k_solver.py`: `np.linalg.det` and `eigvalsh` on 33 block matrices (lines 301-330). Also crashes on main: `TypeError: unsupported format string passed to mpf.__format__`.\n- `computations/close_321_weinberg_gap.py` line 304: det computed as the product of `np.linalg.eigvals` in complex128.\n- `computations/molecular-frobenius-lp.py` lines 155, 433: Gram eigenvalues via `eigval",
+      "file": "beans/defs/qou-vhbw--exact-determinants-and-spectra-gram-producers.md",
+      "page": "qou-vhbw/"
     },
     {
       "id": "qou-vhe7",
@@ -97472,6 +97727,21 @@
       "page": "qou-wpyh/"
     },
     {
+      "id": "qou-wqm3",
+      "title": "Exact LP inputs and backend for 4 pyhecke lp_dual_solver producers (rho_k_h3a_gg_trajectory, borromean-axial-coupling, lp_confinement_nf_forcing, hbond_vdw_sdp)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-n72n",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T18:00:00Z",
+      "updatedAt": "2026-12-11T18:00:00Z",
+      "preview": "- `computations/rho_k_h3a_gg_trajectory.py`: `scipy.optimize.linprog` x2 via `pyhecke/lp_dual_solver.py` lines 1300-1312 (scipy backend, float marginals).\n- `computations/borromean-axial-coupling.py` line 235: float pairing `u_A @ GRAM_INV[ix_(A,A)] @ obs_A` after the LP.\n- `computations/lp_confinement_nf_forcing.py` lines 171-184: float64 Gram diagonal fed to the solver.\n- `computations/hbond_vdw",
+      "file": "beans/defs/qou-wqm3--exact-lp-inputs-pyhecke-solver.md",
+      "page": "qou-wqm3/"
+    },
+    {
       "id": "qou-wqrv",
       "title": "Add reference for Equations_aux_q-differences.pdf at content/quantum-observable-universe/lean/QOU…",
       "status": "completed",
@@ -97622,6 +97892,21 @@
       "preview": "Claimed by `claude/quantum-pressure-gradient-and-burau-spiroid-20261208` (Gist §2.2). Formalize over `[CommRing K]` in `QOU/FluidDynamics/RelationalQuantumPressureGradient.lean` (`0 sorry`, `outside boundary: 0`): (1) multiplicative state-weight ratio 1-cocycle `rho_AB = a_B * Ring.inverse a_A` (scale invariance, triangle cocycle, Cartesian product decoupling); (2) discrete quantum pressure gradie",
       "file": "beans/defs/qou-wsnq--formalize-relational-quantum-pressure-gradient-1-c.md",
       "page": "qou-wsnq/"
+    },
+    {
+      "id": "qou-wsqv",
+      "title": "Prove or refute existence of the universal categorical connection in a braided abelian setting",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T15:50:00Z",
+      "updatedAt": "2026-12-11T15:50:00Z",
+      "preview": "Filed by the Vol I–II result-completeness drain (owner standing rule 2026-12-11; qou PR #13484). Block: folio/quantum-observable-universe/quantum-universes/categorical-connection-exists-braided (conjecture). prop:categorical-connection-exists is now proved for commutative algebras via Kähler differentials (exists_kaehler_universal). The braided, non-commutative statement is the conjecture. prop:ca",
+      "file": "beans/defs/qou-wsqv--categorical-connection-braided.md",
+      "page": "qou-wsqv/"
     },
     {
       "id": "qou-wsx3",
@@ -104863,7 +105148,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T05:08:17Z",
-      "updatedAt": "2026-12-11T17:35:00Z",
+      "updatedAt": "2026-12-11T18:30:00Z",
       "preview": "`computations/master_atlas_jacobian_80dps.py` takes dO/dq₀ (and the implicit dq₀/d(m_p/m_e) via Φ_p′) by central differences, at eps = 1e-30 and eps_q = 1e-31, for every observable. Measured at #13420: swapping only the VSEPR angle routine moved the theta_* `jacobian.dO_dq0` at ~1e-46 relative, so the 80-digit `jacobian` and `sigma_pred` strings carry roughly 45–50 good digits; the rest are manufa",
       "file": "beans/defs/qou-zl0p--atlas-finite-difference-jacobians-to-exact-derivatives.md",
       "page": "qou-zl0p/"
@@ -106034,14 +106319,14 @@
     {
       "id": "qou-zxm2",
       "title": "Triage the 32 remaining paper-cited producers that import numpy (float64 exposure + numerical search)",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-n72n",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T05:08:17Z",
-      "updatedAt": "2026-12-11T05:08:17Z",
+      "updatedAt": "2026-12-11T18:00:00Z",
       "preview": "At #13420, 33 producers behind witnesses cited from `folio/**.md|.ts` import numpy. One is fixed (`molecular_angle_master_table.py`). The other 32 need triage: is numpy in the VALUE path (float64 exposure), and is there a numerical search (optimiser, eigen-solve used as a root find, finite differences)? An import is not exposure: decide by a runtime call counter, as in the `qou-oiz3` method, not b",
       "file": "beans/defs/qou-zxm2--triage-32-cited-producers-that-import-numpy.md",
       "page": "qou-zxm2/"
@@ -111750,14 +112035,14 @@
         "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
         "status": "in-progress",
         "epics": 41,
-        "total": 620,
+        "total": 621,
         "closed": 402,
-        "open": 218,
+        "open": 219,
         "inProgress": 39,
-        "todo": 177,
+        "todo": 178,
         "draft": 2,
         "unclassified": 0,
-        "share": 0.6483870967741936,
+        "share": 0.6473429951690821,
         "page": "qou-5vkl/"
       },
       {
@@ -111777,9 +112062,9 @@
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 481,
-    "openTotal": 2323,
-    "coveredOpen": 1829,
+    "orphanOpen": 498,
+    "openTotal": 2341,
+    "coveredOpen": 1830,
     "duplicateIds": 0
   }
 }

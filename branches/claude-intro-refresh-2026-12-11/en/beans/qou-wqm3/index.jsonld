@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wqm3",
+  "dcterms:title": "Exact LP inputs and backend for 4 pyhecke lp_dual_solver producers (rho_k_h3a_gg_trajectory, borromean-axial-coupling, lp_confinement_nf_forcing, hbond_vdw_sdp)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T18:00:00Z",
+  "dcterms:modified": "2026-12-11T18:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n72n/",
+    "dcterms:identifier": "qou-n72n",
+    "dcterms:title": "Epic: exact solutions — replace every numerical search behind a paper-cited value with an exact solution"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wqm3--exact-lp-inputs-pyhecke-solver.md"
+  },
+  "dcterms:description": "- `computations/rho_k_h3a_gg_trajectory.py`: `scipy.optimize.linprog` x2 via `pyhecke/lp_dual_solver.py` lines 1300-1312 (scipy backend, float marginals).\n- `computations/borromean-axial-coupling.py` line 235: float pairing `u_A @ GRAM_INV[ix_(A,A)] @ obs_A` after the LP.\n- `computations/lp_confinement_nf_forcing.py` lines 171-184: float64 Gram diagonal fed to the solver.\n- `computations/hbond_vdw_sdp.py` lines 172-173: float64 `np.diag([tr_ep, tr_em])` fed to clarabel-MPFR (50 dps).\n\nExact route: `computations/exact_lp.py` from PR 13503 (box, capacity-box and single-equality L1 closed forms with dual certificates), or an exact rational dual certificate checked in Fractions on the active set; build inputs from exact traces, not float64.\n\n## Done when\n\nEach LP optimum and dual is exact (or certified by an exact dual check), with inputs never passing through float64.\n\nFound by the qou-zxm2 runtime call count (2026-12-11, main 143504f39); see qou-zxm2 for the method."
+}

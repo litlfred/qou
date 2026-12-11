@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rpjz",
+  "dcterms:title": "Formalise ring-first the matrix specialisation and B3 non-conjugacy for the braid-prime tests",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T15:50:00Z",
+  "dcterms:modified": "2026-12-11T15:50:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rpjz--braid-prime-matrix-ch-b3-nonconjugacy.md"
+  },
+  "dcterms:description": "Filed by the Vol I–II result-completeness drain (owner standing rule 2026-12-11; qou PR #13484). Block: folio/quantum-observable-universe/braids-and-knots/braid-prime-tests-interpretation-remark. The Cayley–Hamilton specialisation to integer 2x2 matrices of trace 7 and det 8, and B_3 non-conjugacy of the two Stern–Brocot braids (Burau traces 40 and 36), moved out of prop:braid-prime-tests-are-frobenius-tests after the strangler flagged a Matrix use (pre-transcription T4). A matrix version is kept at /mnt/project-files/drain-vol-i-ii-2026-12-11/BraidPrimeFrobenius-matrix-version.lean.\n\n## Done when\n\nA ring-first Lean (no Matrix / !![ ) proves both, passing the pre-transcription ratchet, and the remark cites it."
+}

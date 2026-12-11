@@ -18,10 +18,10 @@
   "dcterms:identifier": "qou-c45y",
   "dcterms:title": "co_bond_order_active_set: lift the Phi_1 marginals off float64 (math.log chain)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T16:40:00Z",
-  "dcterms:modified": "2026-12-11T16:40:00Z",
+  "dcterms:modified": "2026-12-11T18:45:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-n72n/",
     "dcterms:identifier": "qou-n72n",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-c45y--co-bond-order-active-set-lift-the-phi-1-marginals.md"
   },
-  "dcterms:description": "Follow-up from qou-ysqm (2026-12-11, session_01VQDpPg2RGjqg4fd6gi7hFe). The bond-order LP is now solved exactly in Q, but its inputs m_k come from `covalent_channel_phi1` / `isolated_phi1`, which run on float64 `Q`, `HA` and `math.log`. Lift them to mpmath (`Q_MP`, `HA_MP`, `mp.log`) at the working precision.\n\nBlast radius to check first: `sigma_channel_eV` is read numerically by `folio/values/registry.ts` (rendered in `co-lp-dual-orthogonal-channels.md` at precision 4) and by `computations/embeddable_knot_operator.py` (`float(...)`), so the re-stamp moves a drift-tracked consumer chain. `E_MOL = E_HARTREE_EV / [2]_q^2` is float64 as well.\n\nDone when: no float64 enters `marginals_phi1` / `sigma_channel_eV`, and the consumers are re-stamped."
+  "dcterms:description": "Follow-up from qou-ysqm (2026-12-11, session_01VQDpPg2RGjqg4fd6gi7hFe). The bond-order LP is now solved exactly in Q, but its inputs m_k come from `covalent_channel_phi1` / `isolated_phi1`, which run on float64 `Q`, `HA` and `math.log`. Lift them to mpmath (`Q_MP`, `HA_MP`, `mp.log`) at the working precision.\n\nBlast radius to check first: `sigma_channel_eV` is read numerically by `folio/values/registry.ts` (rendered in `co-lp-dual-orthogonal-channels.md` at precision 4) and by `computations/embeddable_knot_operator.py` (`float(...)`), so the re-stamp moves a drift-tracked consumer chain. `E_MOL = E_HARTREE_EV / [2]_q^2` is float64 as well.\n\nDone when: no float64 enters `marginals_phi1` / `sigma_channel_eV`, and the consumers are re-stamped.\n\nClaimed 2026-12-11T18:45Z by thread 'Drain the strangulation milestones' (session_01VQDpPg2RGjqg4fd6gi7hFe), branch `claude/sleepy-sagan-34c977` (joins PR #13529). Owner picked it on a card the same day."
 }
 </script>
 <style>
@@ -1192,14 +1192,14 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-c45y</span>
     <span class="bb-pill is-type is-task">story</span>
-    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-status is-in-progress">in progress</span>
     <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
   </div>
   <h1>co_bond_order_active_set: lift the Phi_1 marginals off float64 (math.log chain)</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-11T16:40:00Z">2026-12-11 16:40 UTC</time></span>
-      <span>Updated <time datetime="2026-12-11T16:40:00Z">2026-12-11 16:40 UTC</time></span>
+      <span>Updated <time datetime="2026-12-11T18:45:00Z">2026-12-11 18:45 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-c45y--co-bond-order-active-set-lift-the-phi-1-marginals.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-c45y--co-bond-order-active-set-lift-the-phi-1-marginals.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1209,12 +1209,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-c45y</code></td></tr>
-      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Status</th><td>in progress</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-n72n/">Epic: exact solutions — replace every numerical search behind a paper-cited value with an exact solution</a> <a href="../qou-n72n/"><code>qou-n72n</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-11T16:40:00Z">2026-12-11 16:40 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-11T16:40:00Z">2026-12-11 16:40 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-11T18:45:00Z">2026-12-11 18:45 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1231,6 +1231,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Follow-up from <a href="../qou-ysqm/">qou-ysqm</a> (2026-12-11, session_01VQDpPg2RGjqg4fd6gi7hFe). The bond-order LP is now solved exactly in Q, but its inputs m_k come from <code>covalent_channel_phi1</code> / <code>isolated_phi1</code>, which run on float64 <code>Q</code>, <code>HA</code> and <code>math.log</code>. Lift them to mpmath (<code>Q_MP</code>, <code>HA_MP</code>, <code>mp.log</code>) at the working precision.</p>
 <p>Blast radius to check first: <code>sigma_channel_eV</code> is read numerically by <a href="https://github.com/litlfred/qou/blob/HEAD/folio/values/registry.ts"><code>folio/values/registry.ts</code></a> (rendered in <code>co-lp-dual-orthogonal-channels.md</code> at precision 4) and by <a href="https://github.com/litlfred/qou/blob/HEAD/computations/embeddable_knot_operator.py"><code>computations/embeddable_knot_operator.py</code></a> (<code>float(...)</code>), so the re-stamp moves a drift-tracked consumer chain. <code>E_MOL = E_HARTREE_EV / [2]_q^2</code> is float64 as well.</p>
 <p>Done when: no float64 enters <code>marginals_phi1</code> / <code>sigma_channel_eV</code>, and the consumers are re-stamped.</p>
+<p>Claimed 2026-12-11T18:45Z by thread 'Drain the strangulation milestones' (session_01VQDpPg2RGjqg4fd6gi7hFe), branch <code>claude/sleepy-sagan-34c977</code> (joins <a href="https://github.com/litlfred/qou/pull/13529">PR #13529</a>). Owner picked it on a card the same day.</p>
 
 
 </section>

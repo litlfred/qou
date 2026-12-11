@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ugh9",
+  "dcterms:title": "Replace the float64 npz seminormal cache of mass_at_3A_proper for chi_sym_alt_closed_form, h2s_chirality_residue_s3_holonomy, hybridization_sp_gap_braid",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T18:00:00Z",
+  "dcterms:modified": "2026-12-11T18:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n72n/",
+    "dcterms:identifier": "qou-n72n",
+    "dcterms:title": "Epic: exact solutions — replace every numerical search behind a paper-cited value with an exact solution"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ugh9--exact-mass-at-3a-seminormal-cache.md"
+  },
+  "dcterms:description": "`computations/mass_at_3A_proper.py` lines 434-447 load seminormal matrices from a float64 `.npz` disk cache. Three cited producers read their values through it:\n\n- `computations/chi_sym_alt_closed_form.py` (64 asarray at line 174)\n- `computations/h2s_chirality_residue_s3_holonomy.py` (float traces)\n- `computations/hybridization_sp_gap_braid.py` (float trace, `np.real`)\n\nExact route: the module already has an mpf seminormal builder (comment near line 255); make it the default for cited runs, or build the matrices over Q at rational q.\n\n## Done when\n\nThe three witnesses are produced from exact or certified matrices, with no npz float64 on the value path.\n\nFound by the qou-zxm2 runtime call count (2026-12-11, main 143504f39); see qou-zxm2 for the method.\n\n## Note (2026-12-11)\n\nThe mpf route exists but is off by default: `QOU_H3A_MPF=1` in `computations/mass_at_3A_proper.py` (`_H3A_MPF`, `_q_pair`). Its comment says turning it on changes every value past digit ~16 for ~20 consumers and costs about 642x at dim 162 (beans qou-d8gq, qou-2tuv). Either the three cited producers set it per run, or seminormal entries are built over Q(q) (`_cached_seminormal` at a sympy Symbol). Both change cited values beyond digit 16, so the choice belongs to the steward."
+}
