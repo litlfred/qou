@@ -12,9 +12,12 @@
   ],
   "label": "prop:hoefsmit-V21-cos-symmetrization",
   "kind": "proposition",
-  "title": "Hoefsmit seminormal matrix for $V_{(2,1)}$ + Markov-symmetrized cos character: $\\chi^{(2,1),\\mathrm{symm}}_q(\\beta) = \\mathrm{tr}\\,\\rho_{(2,1)}(\\beta) \\cdot \\cos((z-1)h/2)$",
+  "title": "Hoefsmit seminormal matrices for $V_{(2,1)}$: Hecke quadratic, trace $q - q^{-1}$, determinant $-1$, and phase-inversion invariance of the symmetrised character",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hecke-1d-irrep-closed-form-character"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hoefsmit-V21-cos-symmetrization"
   ],
   "cites": [
     "references/hoefsmit1974",

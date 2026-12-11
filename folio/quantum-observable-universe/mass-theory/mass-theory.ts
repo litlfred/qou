@@ -412,6 +412,8 @@ export default chapter({
         "hecke-1d-irrep-closed-form-character",
         "hecke-1d-irrep-closed-form-character-proof",
         "hoefsmit-V21-cos-symmetrization",
+        "hoefsmit-V21-cos-symmetrization-proof",
+        "hoefsmit-V21-cos-ansatz",
       ],
     }),
     section({

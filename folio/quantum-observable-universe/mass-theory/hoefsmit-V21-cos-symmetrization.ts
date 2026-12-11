@@ -7,8 +7,9 @@ export default proposition({
     validation: "not_checked",
   },
   title:
-    "Hoefsmit seminormal matrix for $V_{(2,1)}$ + Markov-symmetrized cos character: $\\chi^{(2,1),\\mathrm{symm}}_q(\\beta) = \\mathrm{tr}\\,\\rho_{(2,1)}(\\beta) \\cdot \\cos((z-1)h/2)$",
+    "Hoefsmit seminormal matrices for $V_{(2,1)}$: Hecke quadratic, trace $q - q^{-1}$, determinant $-1$, and phase-inversion invariance of the symmetrised character",
   uses: ["prop:hecke-1d-irrep-closed-form-character"],
+  proofs: ["prf:hoefsmit-V21-cos-symmetrization"],
   cites: [
     "hoefsmit1974",
     "wenzl1988",
@@ -38,6 +39,11 @@ export default proposition({
     status: "experimental",
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rules 3 and 4): the statement is now the three items the Lean hoefsmit_V21_cos_symmetrization proves (Hecke quadratic for both matrices, trace and determinant of rho(sigma_1), zeta <-> zeta^{-1} invariance of the symmetrised character), with the new narrative proof prf:hoefsmit-V21-cos-symmetrization. The eigenphase ansatz, the boxed trace decomposition and the q_0 numerics moved to rem:hoefsmit-V21-cos-ansatz.",
+    },
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
     {
       kind: "status",
