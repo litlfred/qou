@@ -511,7 +511,11 @@ def main() -> int:
                 "q0Value": _cfmt(q, "q0Value"),
             }
         )
-        print(f"  witness -> {Path(p).name}  (85-dps, 6 assertions passed)")
+        n_pass = sum(1 for a in wb.assertions if a.passed)
+        n_all = len(wb.assertions)
+        failed = [a.name for a in wb.assertions if not a.passed]
+        print(f"  witness -> {Path(p).name}  (85-dps, {n_pass} of {n_all} assertions passed"
+              + (f"; FAILED: {', '.join(failed)})" if failed else ")"))
     return 0
 
 
