@@ -12,7 +12,7 @@
   ],
   "label": "rem:two-stage-weinberg-chiral-threshold-comparison",
   "kind": "remark",
-  "title": "Two-stage Left--Right chiral and Type-B threshold resolution of the minimal-SM $\\alpha_s(M_Z)$ desert offset and locked bottle-vs-beam free-neutron lifetime $\\tau_n^\\star$ discriminator",
+  "title": "Two-stage Left--Right chiral and hook-doublet threshold resolution of the minimal-SM $\\alpha_s(M_Z)$ desert offset and locked bottle-vs-beam free-neutron lifetime $\\tau_n^\\star$ discriminator",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-two-stage-weinberg-chiral-threshold-rg",
     "papers/quantum-observable-universe/blocks/prop-magnetic-axial-joint-closure",

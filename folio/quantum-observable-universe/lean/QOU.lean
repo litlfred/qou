@@ -2474,6 +2474,7 @@ import QOU.StandardModel.Su3StructureConstants
 import QOU.StandardModel.Su3Su2U1Z6GroupAndCommutant
 import QOU.StandardModel.ThetaQcdFramingCp
 import QOU.StandardModel.TorusLinkElectroweakSchurRatio
+import QOU.StandardModel.TransferChannelAndQuantumPressureCalculus
 import QOU.StandardModel.TwistBatteryVacuity
 import QOU.StandardModel.TwistChargeAnomalyReduction
 import QOU.StandardModel.TwistSeparationContent
