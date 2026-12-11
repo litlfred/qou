@@ -18,10 +18,10 @@
   "dcterms:identifier": "qou-zl0p",
   "dcterms:title": "master_atlas_jacobian_80dps: replace finite-difference Jacobians (≈45–50 good digits of 80) with exact derivatives",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T05:08:17Z",
-  "dcterms:modified": "2026-12-11T05:08:17Z",
+  "dcterms:modified": "2026-12-11T17:35:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-n72n/",
     "dcterms:identifier": "qou-n72n",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zl0p--atlas-finite-difference-jacobians-to-exact-derivatives.md"
   },
-  "dcterms:description": "`computations/master_atlas_jacobian_80dps.py` takes dO/dq₀ (and the implicit dq₀/d(m_p/m_e) via Φ_p′) by central differences, at eps = 1e-30 and eps_q = 1e-31, for every observable. Measured at #13420: swapping only the VSEPR angle routine moved the theta_* `jacobian.dO_dq0` at ~1e-46 relative, so the 80-digit `jacobian` and `sigma_pred` strings carry roughly 45–50 good digits; the rest are manufactured.\n\nRoute: analytic derivatives (closed forms differentiated symbolically, or implicit-function derivatives of the stationarity equations for the angles), or mpmath `diff` with a verified error bound; otherwise serialize each Jacobian at its own width. Re-stamp two-step; the base arm must reproduce the committed atlas first.\n\n## Done when\n\nEvery Jacobian entry in `master-atlas-80dps.witness.json` is exact to its serialized width, checked at two working precisions."
+  "dcterms:description": "`computations/master_atlas_jacobian_80dps.py` takes dO/dq₀ (and the implicit dq₀/d(m_p/m_e) via Φ_p′) by central differences, at eps = 1e-30 and eps_q = 1e-31, for every observable. Measured at #13420: swapping only the VSEPR angle routine moved the theta_* `jacobian.dO_dq0` at ~1e-46 relative, so the 80-digit `jacobian` and `sigma_pred` strings carry roughly 45–50 good digits; the rest are manufactured.\n\nRoute: analytic derivatives (closed forms differentiated symbolically, or implicit-function derivatives of the stationarity equations for the angles), or mpmath `diff` with a verified error bound; otherwise serialize each Jacobian at its own width. Re-stamp two-step; the base arm must reproduce the committed atlas first.\n\n## Done when\n\nEvery Jacobian entry in `master-atlas-80dps.witness.json` is exact to its serialized width, checked at two working precisions.\n\nClaimed 2026-12-11T17:35Z by thread 'Drain the strangulation milestones' (session_01VQDpPg2RGjqg4fd6gi7hFe), branch `claude/sleepy-sagan-34c977` (joins PR #13529). Owner picked this slice on a card the same day. Precision increase."
 }
 </script>
 <style>
@@ -1192,14 +1192,14 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-zl0p</span>
     <span class="bb-pill is-type is-task">story</span>
-    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-status is-in-progress">in progress</span>
     <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
   </div>
   <h1>master_atlas_jacobian_80dps: replace finite-difference Jacobians (≈45–50 good digits of 80) with exact derivatives</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-11T05:08:17Z">2026-12-11 05:08 UTC</time></span>
-      <span>Updated <time datetime="2026-12-11T05:08:17Z">2026-12-11 05:08 UTC</time></span>
+      <span>Updated <time datetime="2026-12-11T17:35:00Z">2026-12-11 17:35 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zl0p--atlas-finite-difference-jacobians-to-exact-derivatives.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-zl0p--atlas-finite-difference-jacobians-to-exact-derivatives.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1209,12 +1209,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-zl0p</code></td></tr>
-      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Status</th><td>in progress</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-n72n/">Epic: exact solutions — replace every numerical search behind a paper-cited value with an exact solution</a> <a href="../qou-n72n/"><code>qou-n72n</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-11T05:08:17Z">2026-12-11 05:08 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-11T05:08:17Z">2026-12-11 05:08 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-11T17:35:00Z">2026-12-11 17:35 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1232,6 +1232,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Route: analytic derivatives (closed forms differentiated symbolically, or implicit-function derivatives of the stationarity equations for the angles), or mpmath <code>diff</code> with a verified error bound; otherwise serialize each Jacobian at its own width. Re-stamp two-step; the base arm must reproduce the committed atlas first.</p>
 <h2>Done when</h2>
 <p>Every Jacobian entry in <code>master-atlas-80dps.witness.json</code> is exact to its serialized width, checked at two working precisions.</p>
+<p>Claimed 2026-12-11T17:35Z by thread 'Drain the strangulation milestones' (session_01VQDpPg2RGjqg4fd6gi7hFe), branch <code>claude/sleepy-sagan-34c977</code> (joins <a href="https://github.com/litlfred/qou/pull/13529">PR #13529</a>). Owner picked this slice on a card the same day. Precision increase.</p>
 
 
 </section>

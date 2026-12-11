@@ -21,11 +21,11 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T19:10:00Z",
-  "dcterms:modified": "2026-12-11T19:10:00Z",
+  "dcterms:modified": "2026-12-11T23:00:00Z",
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-w8z3--formalise-residue-theorem-sw-period.md"
   },
-  "dcterms:description": "Result-completeness drain vol3, 2026-12-11. prop:sw-period-residue-sum is provedIn forster1981 Thm. 10.21 (residue theorem). The Lean declaration period_eq_zero_of_total_residue_vanishes takes the period-residue identity as a structure field. Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\".\n\n## Done when\n\nA Lean statement, from Mathlib's Cauchy integral / circle integral API, that the integral of a meromorphic form over the boundary of a region containing finitely many poles equals 2πi times the sum of the enclosed residues (at least for circles and a finite pole set), applied in place of the structure field."
+  "dcterms:description": "Result-completeness drain vol3, 2026-12-11. prop:sw-period-residue-sum is provedIn forster1981 Thm. 10.21 (residue theorem). The Lean declaration period_eq_zero_of_total_residue_vanishes takes the period-residue identity as a structure field. Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\".\n\n## Done when\n\nA Lean statement, from Mathlib's Cauchy integral / circle integral API, that the integral of a meromorphic form over the boundary of a region containing finitely many poles equals 2πi times the sum of the enclosed residues (at least for circles and a finite pole set), applied in place of the structure field.\n\nAlso (prose-only steps of prf:sw-period-residue-sum):\n- *Bar-symmetry*: D(z,1) = −(16z⁶+24z⁵+35z⁴+50z³+35z²+24z+16) is palindromic, z⁶D(1/z,1) = D(z,1), and −z⁻³D(z,1) = C(z+z⁻¹) with C(w) = 16w³+24w²−13w+2 (polynomial identities, ring-first); disc C = −80000, C(−2) = −4, C(−1) = 23, C(2) = 200; hence one pair of branch points on |z| = 1 and two reciprocal pairs off it.\n- *Six poles*: D(z,1) is squarefree (six distinct roots), from the reduction to C and C(±2) ≠ 0.\n- *Classical-jet vanishing*: the residue of an exact meromorphic form dg is zero at every pole (termwise derivative of a Laurent series has no t⁻¹ term).\n\nScope widened 2026-12-11 (vol3 fix round 2, after independent review rr-vol3 note 3): this bean covers the cited theorem AND the steps argued only in prose in the proof block, which have no Lean either."
 }
 </script>
 <style>
@@ -1194,7 +1194,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-11T19:10:00Z">2026-12-11 19:10 UTC</time></span>
-      <span>Updated <time datetime="2026-12-11T19:10:00Z">2026-12-11 19:10 UTC</time></span>
+      <span>Updated <time datetime="2026-12-11T23:00:00Z">2026-12-11 23:00 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-w8z3--formalise-residue-theorem-sw-period.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-w8z3--formalise-residue-theorem-sw-period.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1209,7 +1209,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td>—</td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-11T19:10:00Z">2026-12-11 19:10 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-11T19:10:00Z">2026-12-11 19:10 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-11T23:00:00Z">2026-12-11 23:00 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1226,6 +1226,13 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Result-completeness drain vol3, 2026-12-11. prop:sw-period-residue-sum is provedIn forster1981 Thm. 10.21 (residue theorem). The Lean declaration period_eq_zero_of_total_residue_vanishes takes the period-residue identity as a structure field. Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean".</p>
 <h2>Done when</h2>
 <p>A Lean statement, from Mathlib's Cauchy integral / circle integral API, that the integral of a meromorphic form over the boundary of a region containing finitely many poles equals 2πi times the sum of the enclosed residues (at least for circles and a finite pole set), applied in place of the structure field.</p>
+<p>Also (prose-only steps of prf:sw-period-residue-sum):</p>
+<ul>
+<li><em>Bar-symmetry</em>: D(z,1) = −(16z⁶+24z⁵+35z⁴+50z³+35z²+24z+16) is palindromic, z⁶D(1/z,1) = D(z,1), and −z⁻³D(z,1) = C(z+z⁻¹) with C(w) = 16w³+24w²−13w+2 (polynomial identities, ring-first); disc C = −80000, C(−2) = −4, C(−1) = 23, C(2) = 200; hence one pair of branch points on |z| = 1 and two reciprocal pairs off it.</li>
+<li><em>Six poles</em>: D(z,1) is squarefree (six distinct roots), from the reduction to C and C(±2) ≠ 0.</li>
+<li><em>Classical-jet vanishing</em>: the residue of an exact meromorphic form dg is zero at every pole (termwise derivative of a Laurent series has no t⁻¹ term).</li>
+</ul>
+<p>Scope widened 2026-12-11 (vol3 fix round 2, after independent review rr-vol3 note 3): this bean covers the cited theorem AND the steps argued only in prose in the proof block, which have no Lean either.</p>
 
 
 </section>

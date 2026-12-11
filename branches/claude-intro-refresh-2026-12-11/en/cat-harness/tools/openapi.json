@@ -218,6 +218,9 @@
       "name": "ontologist"
     },
     {
+      "name": "paper-importer"
+    },
+    {
       "name": "platform-gates"
     },
     {
@@ -6062,6 +6065,92 @@
           "when": "A catalogue record changed, a catalogue item was added or removed, or the DCMI mapping changed. The renderings must then be regenerated before the gate passes.",
           "limits": "Renders only records a catalogue item names. Fields with no DCMI term keep a minted predicate in JSON-LD and are reduced to their DC element in XML. A non-`dc` schema field cannot appear in XML at all, and is listed in a header comment. Not OAI-PMH `oai_dc`.",
           "cost": "Milliseconds per record. Reads the catalogue nodes and records; no network."
+        }
+      }
+    },
+    "/tools/erratum-pairs": {
+      "post": {
+        "operationId": "erratum-pairs",
+        "summary": "Every formalised erratum is a pair: the printed statement kept with a cited sorry, the correction proved",
+        "description": "Reads the erratum markers in a paper's Lean doc comments (`Erratum: <id> (as printed)`, `(corrected)`, `(refutes printed)`) and, with `--folio`, the erratum remark blocks tagged `erratum` and `lean`. Fails, naming the erratum, the rule and the declaration, when an erratum lacks its as-printed or its corrected declaration, when the as-printed one is not closed by `sorry` with `-- Ref:` and `-- Erratum:` lines, or when a corrected or refuting one uses `sorry`. The mechanical check of Process_PaperErratumFormalisation, run before the author adjudicates and again at merge.",
+        "tags": [
+          "paper-importer"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "folio-assistant-sci/erratum-pairs/"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "lean": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "The paper's Lake package directory."
+                  },
+                  "folio": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "The paper's content directory, whose erratum remarks tagged `lean` must each have a pair."
+                  },
+                  "json": {
+                    "$ref": "#/components/schemas/Flag",
+                    "description": "Print the declarations found and the findings as JSON."
+                  }
+                },
+                "required": [
+                  "lean"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "report": {
+                      "$ref": "#/components/schemas/Text",
+                      "description": "One line per finding (erratum, rule, file:line declaration, how to clear it), or one summary line; exit 1 on any finding."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/erratum-pairs.jsonld",
+        "x-invoke": {
+          "shell": "bun run folio-assistant-sci/adapters/paper/lean/erratum-pairs.ts"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "paper-importer"
+        ],
+        "x-skill-contracts": {
+          "paper-importer.output": {
+            "$ref": "#/components/schemas/skill.paper-importer.output"
+          }
+        },
+        "x-selection": {
+          "when": "After a paper's errata are formalised, before the author rules on them, and in the folio's merge QA.",
+          "limits": "Reads text: that a corrected declaration is free of sorryAx transitively is `#print axioms`, run by lean-verify on the names it reports.",
+          "cost": "Milliseconds; no Lean is built."
         }
       }
     },
@@ -36254,6 +36343,144 @@
             "description": "What the skill acts on, each as a repository path, a knowledge-graph node id, or a pull request, branch or work-item reference."
           }
         }
+      },
+      "skill.paper-importer.output": {
+        "title": "Paper Importer Output",
+        "description": "Output of the paper-importer skill: the change set it proposes, plus one record per erratum the import formalises (process Process_PaperErratumFormalisation, requirement req:math-sci-discipline#erratum-pair). Owner, 2026-12-04.",
+        "allOf": [
+          {
+            "$ref": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "errata": {
+                "type": "array",
+                "description": "Each erratum the import formalises, as the pair of Lean declarations that erratum-pairs checks.",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "block",
+                    "asPrinted",
+                    "corrected",
+                    "status"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^E[\\w.-]+$",
+                      "description": "The erratum id, as in the paper's errata list (E3.1)."
+                    },
+                    "block": {
+                      "type": "string",
+                      "description": "The label of the content block whose printed text the erratum corrects."
+                    },
+                    "asPrinted": {
+                      "type": "object",
+                      "required": [
+                        "decl",
+                        "source"
+                      ],
+                      "properties": {
+                        "decl": {
+                          "type": "string",
+                          "description": "Package-qualified ref of the as-printed declaration (closed by sorry)."
+                        },
+                        "source": {
+                          "type": "string",
+                          "description": "Where the paper states it (the -- Ref: line): statement number, section, page."
+                        }
+                      }
+                    },
+                    "corrected": {
+                      "type": "object",
+                      "required": [
+                        "decl"
+                      ],
+                      "properties": {
+                        "decl": {
+                          "type": "string",
+                          "description": "Package-qualified ref of the corrected declaration (proved, no sorry)."
+                        }
+                      }
+                    },
+                    "refutation": {
+                      "type": "object",
+                      "properties": {
+                        "decl": {
+                          "type": "string",
+                          "description": "Package-qualified ref of a sorry-free proof that the printed statement fails."
+                        },
+                        "counterexample": {
+                          "type": "string",
+                          "description": "The counterexample in one line, when there is one."
+                        }
+                      }
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "proposed",
+                        "settled"
+                      ],
+                      "description": "settled only after the author has ruled."
+                    },
+                    "ruling": {
+                      "type": "object",
+                      "required": [
+                        "by",
+                        "date",
+                        "verdict"
+                      ],
+                      "properties": {
+                        "by": {
+                          "type": "string"
+                        },
+                        "date": {
+                          "type": "string",
+                          "format": "date"
+                        },
+                        "verdict": {
+                          "type": "string",
+                          "description": "The ruling in the author's words, or a faithful one-line summary."
+                        },
+                        "record": {
+                          "type": "string",
+                          "description": "Where the ruling is recorded: an issue, a decision card, an owner-rulings row."
+                        }
+                      }
+                    },
+                    "checks": {
+                      "type": "object",
+                      "description": "The mechanical checks, RUN before adjudication.",
+                      "properties": {
+                        "erratumPairs": {
+                          "type": "string",
+                          "enum": [
+                            "pass",
+                            "fail"
+                          ]
+                        },
+                        "leanDirect": {
+                          "type": "string",
+                          "enum": [
+                            "pass",
+                            "fail"
+                          ]
+                        },
+                        "axioms": {
+                          "type": "string",
+                          "description": "#print axioms of the corrected and refuting declarations."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
       },
       "skill.platform-gates.findings": {
         "title": "Findings",

@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2314,
+      "count": 2323,
       "unit": "open beans"
     }
   },
@@ -25545,7 +25545,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T18:50:00Z",
-      "updatedAt": "2026-12-11T18:50:00Z",
+      "updatedAt": "2026-12-11T23:00:00Z",
       "preview": "Result-completeness drain vol3, 2026-12-11. thm:generation-completeness now states reachability of every knot from the unknot T_{1,0} by crossing changes (genus <= 4 as a special case), provedIn lickorish1997 Ch. 1 (finite unknotting number), with the reversal argument in prf:generation-completeness. The Lean declaration generation_completeness takes a crossing-descent property as a structure fiel",
       "file": "beans/defs/qou-76q6--formalise-unknotting-by-crossing-changes.md",
       "page": "qou-76q6/"
@@ -31729,6 +31729,21 @@
       "preview": "Source: Braden & Disney-Hogg, \"Bring's curve: old and new\" (2024)\n\nTWO unexplored structures from the Braden-DH paper:\n\n1. 120 TRITANGENT PLANES:\n   The canonical curve of genus 4 in P³ has 120 tritangent planes\n   (planes tangent to the curve at 3 points). These are associated with\n   the 120 ODD theta characteristics. Braden-DH decompose these under S₅\n   as 120 = 60 + 60 (two orbits of size 60)",
       "file": "beans/defs/qou-9l0d--120-tritangent-planes-hc-plane-model-unexplored-br.md",
       "page": "qou-9l0d/"
+    },
+    {
+      "id": "qou-9l34",
+      "title": "nonexact-compute audit is blind to linprog: LP solves never counted",
+      "status": "todo",
+      "type": "bug",
+      "priority": "normal",
+      "parent": "qou-sdx0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T16:40:00Z",
+      "updatedAt": "2026-12-11T16:40:00Z",
+      "preview": "Found 2026-12-11 by thread 'Drain the strangulation milestones' (session_01VQDpPg2RGjqg4fd6gi7hFe) while working qou-ysqm.\n\n`scripts/nonexact-compute-audit.py` has no LP or MILP names in any cluster (`fit` = minimize, curve_fit, lstsq, nnls, ...). A float64 `scipy.optimize.linprog` or `milp` solve is therefore invisible: the three qou-ysqm producers (`benzene_assembly_spine`, `co_bond_order_active",
+      "file": "beans/defs/qou-9l34--nonexact-compute-audit-is-blind-to-linprog-lp-sol.md",
+      "page": "qou-9l34/"
     },
     {
       "id": "qou-9lew",
@@ -38770,14 +38785,14 @@
     {
       "id": "qou-brng",
       "title": "OPEN KERNEL: derive that the saturated nuclear binding fraction = ℏ_q² (mass/binding rung)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-v2om",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-21T15:05:00Z",
-      "updatedAt": "2026-12-04T09:50:00Z",
+      "updatedAt": "2026-12-11T15:40:00Z",
       "preview": "Arc bk-crossing-coordination, item 3b→1 crux (PR #5346). The mass/binding ℏ_q-rung split was\nattacked in `computations/binding_mass_rung_derivation_probe.py` /\n`docs/audits/2026-08-21-binding-mass-rung-derivation.md`. What CLOSED:\n\n- **Traced** — the mass multiplier's `1/ℏ_q²` is the CAL-2 muon-anchor cusp factor\n  (`m_μ/m_e = Vol(4₁)/ℏ_q²`), not a free choice; the binding ansatz `B = m_e·Vol·M` d",
       "file": "beans/defs/qou-brng--derive-saturated-binding-fraction-equals-hbarq-sq.md",
       "page": "qou-brng/"
@@ -39666,6 +39681,21 @@
       "preview": "Follow-up to PR #11305 (`ColourSingletFramingPhase.lean`). On three strands the singlet equation fixes only ν = κ⁶t³ = q⁶. On 3A strands the singlet (A,A,A) has full-twist eigenvalue q^{2c}, c = (3A² − 9A)/2, and normalisation κ^{3A(3A−1)} t^{3A}, which needs κ and t separately. The duality relation θ_{W*} = θ_W with Λ²W ≅ W* gives κ²t = q², the same equation. Find one more categorical relation (e",
       "file": "beans/defs/qou-c3kt--colour-singlet-framing-multi-baryon-aaa.md",
       "page": "qou-c3kt/"
+    },
+    {
+      "id": "qou-c45y",
+      "title": "co_bond_order_active_set: lift the Phi_1 marginals off float64 (math.log chain)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-n72n",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T16:40:00Z",
+      "updatedAt": "2026-12-11T16:40:00Z",
+      "preview": "Follow-up from qou-ysqm (2026-12-11, session_01VQDpPg2RGjqg4fd6gi7hFe). The bond-order LP is now solved exactly in Q, but its inputs m_k come from `covalent_channel_phi1` / `isolated_phi1`, which run on float64 `Q`, `HA` and `math.log`. Lift them to mpmath (`Q_MP`, `HA_MP`, `mp.log`) at the working precision.\n\nBlast radius to check first: `sigma_channel_eV` is read numerically by `folio/values/reg",
+      "file": "beans/defs/qou-c45y--co-bond-order-active-set-lift-the-phi-1-marginals.md",
+      "page": "qou-c45y/"
     },
     {
       "id": "qou-c46w",
@@ -56749,6 +56779,21 @@
       "page": "qou-iibg/"
     },
     {
+      "id": "qou-iicg",
+      "title": "Formalise in Lean D_{w0}(lambda) = s_lambda and its tableau expansion at the principal specialisation (prop:demazure-fiber-markov-trace, cited macdonald1995/kashiwara1991)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T17:00:00Z",
+      "updatedAt": "2026-12-11T17:00:00Z",
+      "preview": "prop:demazure-fiber-markov-trace (folio/quantum-observable-universe/mass-theory/demazure-fiber-markov-trace.ts) asserts that D_{w0}(lambda) is non-zero for q > 0. The Lean QOU.BraidsAndKnots.demazure_at_w0_equals_y_lambda_of_tableau_sum derives the non-vanishing (and the saturation T^Dem(lambda; w0) = y_lambda) from the hypothesis hD that D_{w0}(lambda), at x_i -> q^{i-1}, is a sum of powers of q ",
+      "file": "beans/defs/qou-iicg--formalise-demazure-w0-schur-tableau-expansion.md",
+      "page": "qou-iicg/"
+    },
+    {
       "id": "qou-iiz4",
       "title": "Lean formalization of Nguyen–Tran strong AJ for 4₁ (library/arxiv-2006.02042v1/2006.02042v1.pdf) — q-Weyl/q-holonomy infra reusable for keystone q-lift identification + q-difference connections corpus-wide",
       "status": "todo",
@@ -69918,6 +69963,81 @@
       "page": "qou-nk3h/"
     },
     {
+      "id": "qou-nk50",
+      "title": "Derive the Nilsson l² coefficient D_N (named choice N50, now 11/500)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-nt00",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T14:45:00Z",
+      "updatedAt": "2026-12-11T14:45:00Z",
+      "preview": "Opened 2026-12-11 on the owner card (verbatim) *\"Named choices, no number change\"* and the owner's words in thread \"Audit the production nuclear constants\": *\"try derive fitted\"*, *\"make sure tracked\"*. Audit: docs/audits/2026-12-11-production-nuclear-constants.md (PR #13437). Producer: computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py (#13354 arm_4).\n\nD_N = 11/500 (units of ħω₀",
+      "file": "beans/defs/qou-nk50--derive-nilsson-l2-coefficient-n50.md",
+      "page": "qou-nk50/"
+    },
+    {
+      "id": "qou-nk51",
+      "title": "Derive the two-level BCS gaps 27/26 and 33/26 E_TD (named choice N51)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-nt00",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T14:45:00Z",
+      "updatedAt": "2026-12-11T14:45:00Z",
+      "preview": "Opened 2026-12-11 on the owner card (verbatim) *\"Named choices, no number change\"* and the owner's words in thread \"Audit the production nuclear constants\": *\"try derive fitted\"*, *\"make sure tracked\"*. Audit: docs/audits/2026-12-11-production-nuclear-constants.md (PR #13437). Producer: computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py (#13354 arm_4).\n\nThe production arm reads t",
+      "file": "beans/defs/qou-nk51--derive-bcs-level-gaps-n51.md",
+      "page": "qou-nk51/"
+    },
+    {
+      "id": "qou-nk52",
+      "title": "Remove the reference mass number A_ref = 150 of the LN table (named choice N52)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-nt00",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T14:45:00Z",
+      "updatedAt": "2026-12-11T14:45:00Z",
+      "preview": "Opened 2026-12-11 on the owner card (verbatim) *\"Named choices, no number change\"* and the owner's words in thread \"Audit the production nuclear constants\": *\"try derive fitted\"*, *\"make sure tracked\"*. Audit: docs/audits/2026-12-11-production-nuclear-constants.md (PR #13437). Producer: computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py (#13354 arm_4).\n\nThe Strutinsky-smoothed Li",
+      "file": "beans/defs/qou-nk52--derive-strutinsky-reference-mass-n52.md",
+      "page": "qou-nk52/"
+    },
+    {
+      "id": "qou-nk53",
+      "title": "Derive or drop the 23/20 cap on the Lipkin–Nogami gap ratio (named choice N53)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-nt00",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T14:45:00Z",
+      "updatedAt": "2026-12-11T14:45:00Z",
+      "preview": "Opened 2026-12-11 on the owner card (verbatim) *\"Named choices, no number change\"* and the owner's words in thread \"Audit the production nuclear constants\": *\"try derive fitted\"*, *\"make sure tracked\"*. Audit: docs/audits/2026-12-11-production-nuclear-constants.md (PR #13437). Producer: computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py (#13354 arm_4).\n\nq_ln = min(23/20, Δ_eff^LN",
+      "file": "beans/defs/qou-nk53--derive-or-drop-ln-gap-ratio-cap-n53.md",
+      "page": "qou-nk53/"
+    },
+    {
+      "id": "qou-nk54",
+      "title": "Derive the pair-preformation factor 1/20 at N = 126 (named choice N54)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-nt00",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T14:45:00Z",
+      "updatedAt": "2026-12-11T14:45:00Z",
+      "preview": "Opened 2026-12-11 on the owner card (verbatim) *\"Named choices, no number change\"* and the owner's words in thread \"Audit the production nuclear constants\": *\"try derive fitted\"*, *\"make sure tracked\"*. Audit: docs/audits/2026-12-11-production-nuclear-constants.md (PR #13437). Producer: computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py (#13354 arm_4).\n\nFor α parents with N = 126",
+      "file": "beans/defs/qou-nk54--derive-preformation-factor-n126-n54.md",
+      "page": "qou-nk54/"
+    },
+    {
       "id": "qou-nk5h",
       "title": "DEFECT: HeckeCompletion.lean's header says the completed-system GS basis is NOT established, 18,663 lines above the theorem that proves it",
       "status": "completed",
@@ -80139,7 +80259,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T18:10:00Z",
-      "updatedAt": "2026-12-11T18:10:00Z",
+      "updatedAt": "2026-12-11T23:00:00Z",
       "preview": "Result-completeness drain vol3, 2026-12-11. cor:descartes-knot-eigenbasis is now provedIn jimbo1986 (main theorem at N = 2): for q not a root of unity, H_n(q) acts semisimply on V^{⊗n} (dim V = 2) and V^{⊗n} = ⊕_{λ ⊢ n, ℓ(λ) ≤ 2} V_λ ⊗ S_λ. Detection of each summand (identity braid, nonzero Markov weight) and spanning of the algebraic direct limit are argued in prf:descartes-knot-eigenbasis. The c",
       "file": "beans/defs/qou-qy9v--formalise-uq-sl2-hecke-schur-weyl-jimbo.md",
       "page": "qou-qy9v/"
@@ -86302,7 +86422,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T18:40:00Z",
-      "updatedAt": "2026-12-11T18:40:00Z",
+      "updatedAt": "2026-12-11T23:00:00Z",
       "preview": "Result-completeness drain vol3, 2026-12-11. thm:embeddability-closure now states only the genus bound g(K) <= 4, provedIn seifert1935 for g(T_{p,q}) = (p-1)(q-1)/2, with the twist-knot genus (4_1, 5_2 have genus 1) and the invariance of components under Hopf linking / colour-tube threading argued in prf:embeddability-closure. The Lean sibling embeddability-closure.lean stores the genus as a struct",
       "file": "beans/defs/qou-t0no--formalise-seifert-genus-torus-twist-knots.md",
       "page": "qou-t0no/"
@@ -96110,7 +96230,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T19:10:00Z",
-      "updatedAt": "2026-12-11T19:10:00Z",
+      "updatedAt": "2026-12-11T23:00:00Z",
       "preview": "Result-completeness drain vol3, 2026-12-11. prop:sw-period-residue-sum is provedIn forster1981 Thm. 10.21 (residue theorem). The Lean declaration period_eq_zero_of_total_residue_vanishes takes the period-residue identity as a structure field. Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\".\n\n## Done when\n\nA Lean statement, from Mathlib",
       "file": "beans/defs/qou-w8z3--formalise-residue-theorem-sw-period.md",
       "page": "qou-w8z3/"
@@ -99003,6 +99123,21 @@
       "preview": "",
       "file": "beans/defs/qou-xelm--formalize-two-walls-do-not-fail-independently-blow.md",
       "page": "qou-xelm/"
+    },
+    {
+      "id": "qou-xes2",
+      "title": "Formalise martelli2016 non-hyperbolicity of unlinks and the unknot in Lean (lem:degree-one-braid-trivial-volume, provedIn)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T18:00:00Z",
+      "updatedAt": "2026-12-11T18:00:00Z",
+      "preview": "lem:degree-one-braid-trivial-volume (folio/quantum-observable-universe/mass-theory/degree-one-braid-trivial-volume.ts) is provedIn martelli2016: Cor. 9.2.17 (hyperbolic 3-manifolds are irreducible) with §11.2 (a link complement is reducible exactly when the link is split), and Ex. 11.2.4 with Thm. 14.1.10 and the remark after it (the unknot is a torus knot; torus, satellite and hyperbolic knots ar",
+      "file": "beans/defs/qou-xes2--formalise-unlink-unknot-non-hyperbolic-in-lean.md",
+      "page": "qou-xes2/"
     },
     {
       "id": "qou-xevq",
@@ -102774,14 +102909,14 @@
     {
       "id": "qou-ysqm",
       "title": "Exact LP for the 3 paper-cited linprog producers: exact rational LP or an exact dual certificate",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-n72n",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T05:08:17Z",
-      "updatedAt": "2026-12-11T05:08:17Z",
+      "updatedAt": "2026-12-11T17:20:00Z",
       "preview": "These producers solve LPs with float64 scipy.optimize.linprog behind cited witnesses:\n\n- `computations/benzene_assembly_spine.py`: a box-bounded knapsack used to count vertices\n- `computations/co_bond_order_active_set.py`: linprog ×3, plus one minimize\n- `computations/rho_k_h3a_lp_dual.py`: linprog ×6\n\nRoute: solve the LP in exact rational arithmetic (Fraction simplex), or keep the solve and verif",
       "file": "beans/defs/qou-ysqm--3-linprog-producers-exact-rational-lp-or-dual-certificate.md",
       "page": "qou-ysqm/"
@@ -103524,6 +103659,21 @@
       "preview": "Orphan; the folio's keystone binding conjecture is phrased entirely in prolongation/jet vocabulary with no source for it.\n\nSource: `library/arxiv-2301.02038v1/2301.02038v1.pdf` — no `references.ts` entry yet\nRelevance: **supporting** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\nRESOLVED 2026-08-21 (be",
       "file": "beans/defs/qou-z2l7--add-reference-for-230102038v1pdf-at-contentschemar.md",
       "page": "qou-z2l7/"
+    },
+    {
+      "id": "qou-z2lc",
+      "title": "Formalise the Gröbner–Shirshov basis of H_n(q) (kangleeleeoh2002 Prop. 4.3) in Lean (prop:shell-closure-normal-form, provedIn)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T20:00:00Z",
+      "updatedAt": "2026-12-11T20:00:00Z",
+      "preview": "prop:shell-closure-normal-form (folio/quantum-observable-universe/predicted-spectra/shell-closure-normal-form.ts) is provedIn kangleeleeoh2002, §4, Prop. 4.3 (pp. 275–276): the quadratic relation, far commutation and the family T_{i+1,j}T_{i+1} − T_i T_{i+1,j} form a Gröbner–Shirshov basis of the type-A Iwahori–Hecke algebra, with n! standard monomials. Owner 2026-12-11, verbatim: \"external citati",
+      "file": "beans/defs/qou-z2lc--formalise-hecke-gs-basis-kllo-prop-4-3-in-lean.md",
+      "page": "qou-z2lc/"
     },
     {
       "id": "qou-z2ma",
@@ -104706,14 +104856,14 @@
     {
       "id": "qou-zl0p",
       "title": "master_atlas_jacobian_80dps: replace finite-difference Jacobians (≈45–50 good digits of 80) with exact derivatives",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-n72n",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T05:08:17Z",
-      "updatedAt": "2026-12-11T05:08:17Z",
+      "updatedAt": "2026-12-11T17:35:00Z",
       "preview": "`computations/master_atlas_jacobian_80dps.py` takes dO/dq₀ (and the implicit dq₀/d(m_p/m_e) via Φ_p′) by central differences, at eps = 1e-30 and eps_q = 1e-31, for every observable. Measured at #13420: swapping only the VSEPR angle routine moved the theta_* `jacobian.dO_dq0` at ~1e-46 relative, so the 80-digit `jacobian` and `sigma_pred` strings carry roughly 45–50 good digits; the rest are manufa",
       "file": "beans/defs/qou-zl0p--atlas-finite-difference-jacobians-to-exact-derivatives.md",
       "page": "qou-zl0p/"
@@ -111393,13 +111543,13 @@
         "status": "in-progress",
         "epics": 27,
         "total": 944,
-        "closed": 350,
-        "open": 594,
-        "inProgress": 27,
+        "closed": 351,
+        "open": 593,
+        "inProgress": 26,
         "todo": 567,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.3707627118644068,
+        "share": 0.3718220338983051,
         "page": "qou-10v9/"
       },
       {
@@ -111488,14 +111638,14 @@
         "file": "beans/defs/qou-sdx0--milestone-saddle-locations-in-exact-form-strangle-non.md",
         "status": "todo",
         "epics": 0,
-        "total": 13,
+        "total": 14,
         "closed": 6,
-        "open": 7,
+        "open": 8,
         "inProgress": 3,
-        "todo": 4,
+        "todo": 5,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.46153846153846156,
+        "share": 0.42857142857142855,
         "page": "qou-sdx0/"
       },
       {
@@ -111504,14 +111654,14 @@
         "file": "beans/defs/qou-nt00--milestone-n-table-to-zero-strangle-the-named-choi.md",
         "status": "todo",
         "epics": 7,
-        "total": 13,
+        "total": 18,
         "closed": 2,
-        "open": 11,
+        "open": 16,
         "inProgress": 1,
-        "todo": 10,
+        "todo": 15,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.15384615384615385,
+        "share": 0.1111111111111111,
         "page": "qou-nt00/"
       },
       {
@@ -111627,9 +111777,9 @@
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 477,
-    "openTotal": 2314,
-    "coveredOpen": 1824,
+    "orphanOpen": 481,
+    "openTotal": 2323,
+    "coveredOpen": 1829,
     "duplicateIds": 0
   }
 }

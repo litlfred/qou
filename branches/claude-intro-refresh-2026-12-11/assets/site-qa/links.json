@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 81385,
+ "pages": 81415,
  "unresolved": [
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
@@ -12617,8 +12617,16 @@
    "href": "https://litlfred.github.io/qou/branches/claude-intro-refresh-2026-12-11/en/cat-harness/translation-status/folio-assistant-sci/ar/processes/estimate-with-error/"
   },
   {
+   "page": "en/cat-harness/translation-status/folio-assistant-sci/ar/processes/formalise-literature-result/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-intro-refresh-2026-12-11/en/cat-harness/translation-status/folio-assistant-sci/ar/processes/formalise-literature-result/"
+  },
+  {
    "page": "en/cat-harness/translation-status/folio-assistant-sci/ar/processes/formalized-publication-authoring/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-intro-refresh-2026-12-11/en/cat-harness/translation-status/folio-assistant-sci/ar/processes/formalized-publication-authoring/"
+  },
+  {
+   "page": "en/cat-harness/translation-status/folio-assistant-sci/ar/processes/generalise-literature-result/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-intro-refresh-2026-12-11/en/cat-harness/translation-status/folio-assistant-sci/ar/processes/generalise-literature-result/"
   },
   {
    "page": "en/cat-harness/translation-status/folio-assistant-sci/ar/processes/lean-docs-publish/index.html",
@@ -12653,8 +12661,16 @@
    "href": "https://litlfred.github.io/qou/branches/claude-intro-refresh-2026-12-11/en/cat-harness/translation-status/folio-assistant-sci/es/processes/estimate-with-error/"
   },
   {
+   "page": "en/cat-harness/translation-status/folio-assistant-sci/es/processes/formalise-literature-result/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-intro-refresh-2026-12-11/en/cat-harness/translation-status/folio-assistant-sci/es/processes/formalise-literature-result/"
+  },
+  {
    "page": "en/cat-harness/translation-status/folio-assistant-sci/es/processes/formalized-publication-authoring/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-intro-refresh-2026-12-11/en/cat-harness/translation-status/folio-assistant-sci/es/processes/formalized-publication-authoring/"
+  },
+  {
+   "page": "en/cat-harness/translation-status/folio-assistant-sci/es/processes/generalise-literature-result/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-intro-refresh-2026-12-11/en/cat-harness/translation-status/folio-assistant-sci/es/processes/generalise-literature-result/"
   },
   {
    "page": "en/cat-harness/translation-status/folio-assistant-sci/es/processes/lean-docs-publish/index.html",
@@ -12689,8 +12705,16 @@
    "href": "https://litlfred.github.io/qou/branches/claude-intro-refresh-2026-12-11/en/cat-harness/translation-status/folio-assistant-sci/fr/processes/estimate-with-error/"
   },
   {
+   "page": "en/cat-harness/translation-status/folio-assistant-sci/fr/processes/formalise-literature-result/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-intro-refresh-2026-12-11/en/cat-harness/translation-status/folio-assistant-sci/fr/processes/formalise-literature-result/"
+  },
+  {
    "page": "en/cat-harness/translation-status/folio-assistant-sci/fr/processes/formalized-publication-authoring/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-intro-refresh-2026-12-11/en/cat-harness/translation-status/folio-assistant-sci/fr/processes/formalized-publication-authoring/"
+  },
+  {
+   "page": "en/cat-harness/translation-status/folio-assistant-sci/fr/processes/generalise-literature-result/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-intro-refresh-2026-12-11/en/cat-harness/translation-status/folio-assistant-sci/fr/processes/generalise-literature-result/"
   },
   {
    "page": "en/cat-harness/translation-status/folio-assistant-sci/fr/processes/lean-docs-publish/index.html",
@@ -12729,8 +12753,16 @@
    "href": "https://litlfred.github.io/qou/branches/claude-intro-refresh-2026-12-11/en/cat-harness/translation-status/folio-assistant-sci/ru/processes/estimate-with-error/"
   },
   {
+   "page": "en/cat-harness/translation-status/folio-assistant-sci/ru/processes/formalise-literature-result/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-intro-refresh-2026-12-11/en/cat-harness/translation-status/folio-assistant-sci/ru/processes/formalise-literature-result/"
+  },
+  {
    "page": "en/cat-harness/translation-status/folio-assistant-sci/ru/processes/formalized-publication-authoring/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-intro-refresh-2026-12-11/en/cat-harness/translation-status/folio-assistant-sci/ru/processes/formalized-publication-authoring/"
+  },
+  {
+   "page": "en/cat-harness/translation-status/folio-assistant-sci/ru/processes/generalise-literature-result/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-intro-refresh-2026-12-11/en/cat-harness/translation-status/folio-assistant-sci/ru/processes/generalise-literature-result/"
   },
   {
    "page": "en/cat-harness/translation-status/folio-assistant-sci/ru/processes/lean-docs-publish/index.html",
@@ -12765,8 +12797,16 @@
    "href": "https://litlfred.github.io/qou/branches/claude-intro-refresh-2026-12-11/en/cat-harness/translation-status/folio-assistant-sci/zh/processes/estimate-with-error/"
   },
   {
+   "page": "en/cat-harness/translation-status/folio-assistant-sci/zh/processes/formalise-literature-result/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-intro-refresh-2026-12-11/en/cat-harness/translation-status/folio-assistant-sci/zh/processes/formalise-literature-result/"
+  },
+  {
    "page": "en/cat-harness/translation-status/folio-assistant-sci/zh/processes/formalized-publication-authoring/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-intro-refresh-2026-12-11/en/cat-harness/translation-status/folio-assistant-sci/zh/processes/formalized-publication-authoring/"
+  },
+  {
+   "page": "en/cat-harness/translation-status/folio-assistant-sci/zh/processes/generalise-literature-result/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-intro-refresh-2026-12-11/en/cat-harness/translation-status/folio-assistant-sci/zh/processes/generalise-literature-result/"
   },
   {
    "page": "en/cat-harness/translation-status/folio-assistant-sci/zh/processes/lean-docs-publish/index.html",
