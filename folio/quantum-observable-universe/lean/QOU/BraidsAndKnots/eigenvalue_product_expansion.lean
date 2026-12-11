@@ -82,27 +82,18 @@ theorem lambdaSym_at_isospin_symmetric {K : Type*} [Field K] (q : K) (Z : ℕ) :
 /-- **Algebraic four-term logarithmic expansion** over any characteristic-zero field `K`
 in the logarithmic ring symbols `ℓ` (`ln q`) and `ℓ₂` (`ln([2]_q/2)`). -/
 -- Ref: [leitner2026] quantum-observable-universe/braids-and-knots/eigenvalue-product-expansion.md
-theorem log_lambdaSym_expansion_alg {K : Type*} [Field K] [CharZero K]
+theorem log_lambdaSym_expansion_alg {K : Type*} [CommRing K] [Invertible (2 : K)]
     (ell ell2 : K) (Z N : ℕ) :
     let A : K := (Z : K) + N
-    let T : K := ((Z : K) - N) / 2
+    let T : K := ⅟2 * ((Z : K) - N)
     ell * (halfCrossingExp Z N : K) + ell2 * ((Z * N : ℕ) : K)
-      = ell2 * A ^ 2 / 4 + ell * T * A - ell * T - ell2 * T ^ 2 := by
+      = ell2 * A ^ 2 * ⅟2 ^ 2 + ell * T * A - ell * T - ell2 * T ^ 2 := by
   intro A T
-  have h2 : (2 : K) ≠ 0 := by norm_num
-  have h4 : (4 : K) ≠ 0 := by norm_num
-  have hexp : (halfCrossingExp Z N : K) = T * (A - 1) := by
-    have hZ := congrArg (Int.cast : ℤ → K) (two_mul_halfCrossingExp Z N)
-    push_cast at hZ
-    simp only [A, T]
-    field_simp
-    linear_combination hZ
-  have hZN : ((Z * N : ℕ) : K) = A ^ 2 / 4 - T ^ 2 := by
-    simp only [A, T]
-    push_cast
-    field_simp
-    ring
-  rw [hexp, hZN]
-  ring
+  have e : (2 : K) * ⅟2 = 1 := mul_invOf_self 2
+  have hZ := congrArg (Int.cast : ℤ → K) (two_mul_halfCrossingExp Z N)
+  push_cast at hZ ⊢
+  simp only [A, T]
+  linear_combination (ell * ⅟2) * hZ
+    + (-(ell * (halfCrossingExp Z N : K)) - ell2 * (Z : K) * N * (1 + 2 * ⅟2)) * e
 
 end QOU.BraidKnot
