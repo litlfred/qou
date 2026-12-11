@@ -438,15 +438,15 @@ section RingForm
 variable {R : Type*} [CommRing R]
 
 /-- **The braiding** `Ř = P ∘ R` over a commutative ring, `si` standing for `s⁻¹`. -/
-noncomputable def rCheckMatOf (s si : R) (m m' : ℕ) :
+noncomputable def rCheckMatOf (s si : R) (hsi : s * si = 1) (m m' : ℕ) :
     Matrix (Fin (m' + 1) × Fin (m + 1)) (Fin (m + 1) × Fin (m' + 1)) R :=
-  (rMatOf s si m m').submatrix Prod.swap id
+  (rMatOf s si hsi m m').submatrix Prod.swap id
 
 end RingForm
 
 /-- **Over a field with `s² − s⁻² ≠ 0`, `rCheckMat` is the ring braiding at `si = s⁻¹`.** -/
 theorem rCheckMat_eq_rCheckMatOf {s : 𝕜} (hs : s ≠ 0) (hq2 : s ^ 2 - (s ^ 2)⁻¹ ≠ 0)
-    (m m' : ℕ) : rCheckMat s hs m m' = rCheckMatOf s s⁻¹ m m' := by
+    (m m' : ℕ) : rCheckMat s hs m m' = rCheckMatOf s s⁻¹ (mul_inv_cancel₀ hs) m m' := by
   rw [rCheckMat, rCheckMatOf, rMat_eq_rMatOf hs hq2]
 
 end QOU.Mass.QuantumSl2
