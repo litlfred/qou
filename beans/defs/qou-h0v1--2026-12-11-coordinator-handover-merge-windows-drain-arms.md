@@ -9,7 +9,7 @@ tags:
     - handover
     - swarm
 created_at: 2026-12-11T14:05:00Z
-updated_at: 2026-12-11T23:10:00Z
+updated_at: 2026-12-11T23:27:00Z
 related: [qou-n72n, qou-0wma, qou-dn2m, qou-9t44, qou-w1dk]
 ---
 
@@ -274,3 +274,4 @@ Carl at 23:06Z: *"update hadover"*. Newer than the 21:45Z section where they dif
 - **Still waiting on Carl:** the degree-6 pentagon card in "Build rational associator tower forms" (each row needs more than 13.5 GB).
 - **Open PRs at 23:10Z:** 91.
 - **Per-thread notes:** 58 threads were asked (47 at 21:45Z, 11 at 22:42Z). The index `/mnt/project-files/handover-2026-12-11/README.md` was regenerated at 23:10Z.
+- **23:25Z check:** no further merges since 23:07Z; 93 open PRs. Index regenerated (73 notes, 36 refreshed tonight). Pushed straight to the beans branch on Carl's "update handover doc and push" (23:26Z), because PR #13700 sat unmerged in the queue.
