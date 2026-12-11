@@ -1,0 +1,91 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0244",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Bond between two nucleons: explore all four options (A rule \"non-trivial at q = 1\" / B10, B V³, C σ − h/2, D TL cup–cap e) formalise-first, deriving in Lean what can be derived…",
+  "decides": "Bond between two nucleons: explore all four options (A rule \"non-trivial at q = 1\" / B10, B V³, C σ − h/2, D TL cup–cap e) formalise-first, deriving in Lean what can be derived…",
+  "statement": "Bond between two nucleons: explore all four options (A rule \"non-trivial at q = 1\" / B10, B V³, C σ − h/2, D TL cup–cap e) formalise-first, deriving in Lean what can be derived before any further comparison with data.",
+  "topics": [
+    "lean"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L157",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L157",
+      "quote": "Explore all the options. See what we can derive formalize first"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgFJTY1JKne1VE6u7AAoP3oB"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "project chat cmsg_01H9cBvdoT3vcjHkS7QAyTqgFJTY1JKne1VE6u7AAoP3oB; `docs/audits/2026-11-29-bond-word-options-formalised.md`; `QOU/Nuclear/BondWordOptions.lean`"
+    }
+  ],
+  "decidedAt": "2026-11-29",
+  "raisedAt": "2026-11-29",
+  "history": [
+    {
+      "at": "2026-11-29",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 157"
+    }
+  ],
+  "summary": "Bond between two nucleons: explore all four options (A rule \"non-trivial at q = 1\" / B10, B V³, C σ − h/2, D TL cup–cap e) formalise-first, deriving in Lean what can be derived…",
+  "createdAt": "2026-11-29",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L157",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

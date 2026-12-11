@@ -138,4 +138,63 @@ theorem t211_not_embeddable : ¬ embeddable 2 11 4 := by
 /-- The Euler characteristic of Σ₄ is −6. -/
 theorem euler_char_genus_4 : (2 : ℤ) - 2 * 4 = -6 := by decide
 
+
+/-! ## The statement, derived
+
+`prop:cohomological-embedding` (iv) deduces `g = 4` from the admissibility hypotheses; the record
+above fixes the genus by construction, so the deduction is proved here, together with the list
+of the six knots admitted at genus `4` (for every coprime `2 ≤ r < s`, not only the six) and the
+monotonicity behind the fiber degree of (ii). -/
+
+/-- **(iv) Genus four is forced.** -/
+theorem genus_four_forced (g : ℕ) (h23 : embeddable 2 3 g) (h29 : embeddable 2 9 g)
+    (h211 : ¬ embeddable 2 11 g) : g = 4 ∧ (2 : ℤ) - 2 * g = -6 := by
+  unfold embeddable seifertRank at h23 h29 h211
+  have hc : Nat.Coprime 2 11 := by decide
+  have h5 : ¬ (5 ≤ g) := fun h => h211 ⟨hc, by simpa using h⟩
+  have h4 : 4 ≤ g := by simpa using h29.2
+  have : g = 4 := by omega
+  subst this; norm_num
+
+/-- **(iv) The six knots.** At genus `4` the admitted torus knots `T_{r,s}`, `2 ≤ r < s`, are
+exactly `T_{2,3}, T_{2,5}, T_{2,7}, T_{2,9}, T_{3,4}, T_{3,5}`. -/
+theorem embeddable_at_four_iff (r s : ℕ) (hr : 2 ≤ r) (hrs : r < s) :
+    embeddable r s 4 ↔
+      (r, s) ∈ ([(2, 3), (2, 5), (2, 7), (2, 9), (3, 4), (3, 5)] : List (ℕ × ℕ)) := by
+  by_cases hs : s ≤ 10
+  · interval_cases s <;> interval_cases r <;> simp [embeddable, seifertRank] <;> decide
+  · have hbig : 5 ≤ seifertRank r s := by
+      unfold seifertRank
+      have h1 : 1 ≤ r - 1 := by omega
+      have h2 : 10 ≤ s - 1 := by omega
+      have : 10 ≤ (r - 1) * (s - 1) := by nlinarith
+      omega
+    constructor
+    · intro h; exact absurd h.2 (by omega)
+    · intro h
+      simp only [List.mem_cons, Prod.mk.injEq, List.mem_nil_iff, or_false] at h
+      omega
+
+/-- **(ii) Fiber degree.** The Seifert rank of `T_{r, p^k}` is monotone in `k`, so the admitted
+`k` form an initial segment and `k_max` is its largest element. -/
+theorem fiber_degree_monotone (r p : ℕ) (hp : 1 ≤ p) {k k' : ℕ} (h : k ≤ k') :
+    seifertRank r (p ^ k) ≤ seifertRank r (p ^ k') := by
+  unfold seifertRank
+  exact Nat.div_le_div_right
+    (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right (Nat.pow_le_pow_right hp h) 1))
+
+/-- **`prop:cohomological-embedding`, (ii)–(iv).** -/
+theorem cohomological_embedding_statement :
+    (∀ r p : ℕ, 1 ≤ p → ∀ {k k' : ℕ}, k ≤ k' → seifertRank r (p ^ k) ≤ seifertRank r (p ^ k'))
+    ∧ (∀ {R : Type} [Field R] (M : Matrix (Fin 4 ⊕ Fin 2) (Fin 2 ⊕ Fin 3) R),
+        (∀ i j, M (Sum.inl i) (Sum.inr j) = 0) → (∀ i j, M (Sum.inr i) (Sum.inl j) = 0) →
+        M.rank ≤ 4)
+    ∧ (∀ g : ℕ, embeddable 2 3 g → embeddable 2 9 g → ¬ embeddable 2 11 g →
+        g = 4 ∧ (2 : ℤ) - 2 * g = -6)
+    ∧ (∀ r s : ℕ, 2 ≤ r → r < s → (embeddable r s 4 ↔
+        (r, s) ∈ ([(2, 3), (2, 5), (2, 7), (2, 9), (3, 4), (3, 5)] : List (ℕ × ℕ)))) :=
+  ⟨fun r p hp _ _ h => fiber_degree_monotone r p hp h,
+    fun M h23 h32 => QOU.BringsSurface.TorusEvaluationBlockRank.rank_le_four_of_support M h23 h32,
+    genus_four_forced, embeddable_at_four_iff⟩
+
 end QOU.Archimedean

@@ -1,0 +1,98 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0828",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Register: N25 retired as derived from N20, with N20 reworded as totality (the mass formula is defined at every fugacity x ≥ 0 and every q > 1); N17 merged into N18, with N18…",
+  "decides": "Retire N25 into N20 as one totality rule?",
+  "statement": "Register: N25 retired as derived from N20, with N20 reworded as totality (the mass formula is defined at every fugacity x ≥ 0 and every q > 1); N17 merged into N18, with N18 reworded as extensivity over independent parts (pieces of a link, levels of a slot); the lepton slot restart (`LeptonSlotRestart`) filed under the open conjecture C-FW1, not a new named choice. Active named choices 26 → 24.",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "mass",
+    "named-choices",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Retire N25",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L891",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L891",
+      "quote": "Retire N25 … Apply both"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "thread \"Strangle the mass-tower named choices N16 to N25\"; ledger docs/audits/2026-12-04-mass-tower-unknowns-ledger.md"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 891"
+    }
+  ],
+  "summary": "Register: N25 retired as derived from N20, with N20 reworded as totality (the mass formula is defined at every fugacity x ≥ 0 and every q > 1); N17 merged into N18, with N18…",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L891",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -31,7 +31,7 @@
     "groebner-shirshov",
     "distribution-algebra"
   ],
-  "leanRef": "leitner2005:Leitner2005.dist_groebner_shirshov_presentation",
+  "leanRef": "leitner2005:Leitner2005.Thesis.DistPresentationFull.dist_presentation",
   "text": "dist-presentation.md",
   "provenance": "authored"
 }

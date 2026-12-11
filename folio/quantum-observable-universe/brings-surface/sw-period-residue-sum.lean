@@ -39,7 +39,7 @@ open scoped BigOperators
 
     The geometric *realisation* — that `λ_SW^{(n)}` is meromorphic with
     exactly these residues — is the manuscript content
-    (`prop:mi-sw-abelianisation`); here it is packaged as the structure's
+    (`conj:mi-sw-abelianisation`); here it is packaged as the structure's
     hypothesis so the residue-sum shape is available downstream.
 
     **`period_eq` is a hypothesis, not a consequence of the residue theorem

@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-binding-period-involution-statistic-degree",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:binding-period-involution-statistic-degree",
+  "kind": "remark",
+  "title": "Degree of the involution statistic polynomial and the minimal total hook length",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-binding-period-involution-statistic"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-binding-period-involution-statistic",
+  "cites": [
+    "references/stanley1999"
+  ],
+  "tags": [
+    "involution-statistic",
+    "hook-length",
+    "degree",
+    "staircase-partition"
+  ],
+  "text": "binding-period-involution-statistic-degree.md",
+  "provenance": "authored"
+}

@@ -54,6 +54,7 @@ import mpmath as mp
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _path_bridge  # noqa: F401, E402
+from _li_2_q_util import li_2_q as _li_2_q_cert  # noqa: E402 — certified Li_2^q (sums to working precision)
 from codata_2022_source import M_MU_OVER_M_E  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
@@ -137,14 +138,9 @@ def tr_M_figure_eight(h: mp.mpf, z: mp.mpf) -> mp.mpf:
 def li2q(z_arg: mp.mpf, q: mp.mpf, h: mp.mpf, max_terms: int = 300) -> mp.mpf:
     """Symmetric q-dilog Li_2^q(z) = Σ z^n / (n · [n]_q).
     [n]_q = (q^n - q^{-n}) / h.  Convergent for |z| < |q|."""
-    s = mp.mpf(0)
-    for n in range(1, max_terms + 1):
-        q_int_n = (q**n - q**(-n)) / h
-        t = z_arg**n / (n * q_int_n)
-        s += t
-        if mp.fabs(t) < mp.mpf(10) ** (-55):
-            break
-    return s
+    # Was a local loop stopping at |t| < 1e-55 (max_terms terms); now the certified
+    # series, summed to the working precision. h is q - 1/q at every caller.
+    return _li_2_q_cert(z_arg, q)
 
 
 # ── Lepton mass tower computation ───────────────────────────────

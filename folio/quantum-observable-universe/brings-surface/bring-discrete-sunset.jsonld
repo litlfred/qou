@@ -28,7 +28,7 @@
     "selection-rule",
     "graph-laplacian"
   ],
-  "leanRef": "qou:QOU.Brings.DiscreteSunset.discrete_sunset",
+  "leanRef": "qou:QOU.Brings.DiscreteSunset.discrete_sunset_statement",
   "text": "bring-discrete-sunset.md",
   "provenance": "authored"
 }
