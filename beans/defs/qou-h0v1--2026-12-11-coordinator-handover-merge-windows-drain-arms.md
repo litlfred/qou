@@ -224,3 +224,13 @@ All nine sibling sections are in. Where a section above disagrees with this one,
 - **Republish:** the site and PDF were dispatched on 82523a7 at 14:02Z.
 - **references.bib:** issue #13427 and bean qou-rbib.
 - **Still in the shared clone's `.git/objects/pack`:** 1.66 GB of orphaned `tmp_pack_*` files. The owner approved deleting them, but the session safety check refuses edits under `.git/`.
+
+## Coordinator: final check (2026-12-11 14:25Z) — PDF BUILD BROKEN, top priority
+
+- **#13428 landed** at 14:05Z, along with #13429, so window 2 landed 13 PRs. A site and PDF build on main `08df722` is running.
+- **The main paper's PDF fails on main.**
+  - The last good build was `84dcfbb` (#13411, 12:52Z). The first failing build is `6e4ccae` (#13380, run 48795741036, 13:48Z); `82523a7` failed too.
+  - The main paper reports `errors=4 undefined-citations=1952 latexmk-exit=12 → refusing to publish`. The other papers build cleanly.
+  - Suspects are the PRs landed between those two builds: #13402, #13421, #13420, **#13377** (it touched `references.ts` and `references.bib`, with a hand-resolved conflict), #13365 and #13380.
+  - 1952 undefined citations points to the bibliography step failing as a whole. Bare `_` and `^` in titles and notes is not the cause: 367 earlier entries have them and built fine.
+  - Next step: reproduce `build/paper/main.tex` locally at `6e4ccae` and at its parent, read the four real LaTeX or BibTeX errors (the CI log shows only the counts and a linter's false undefined-macro list), and fix forward in a small PR. Do not revert without the owner.
