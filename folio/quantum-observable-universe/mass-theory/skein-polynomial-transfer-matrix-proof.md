@@ -63,7 +63,7 @@ $[-k_i, k_i + 3]$ by $q^2 + 1$.  The denominator does not cancel in
 general (for one $\mathfrak{p}$-$\mathfrak{p}$ crossing,
 $\hat{V}_0 = (q^4+1)/(q^2+1)$).
 
-Writing $N_i = q^3 (M_i)_{11} + (q^2+1)(M_i)_{21}$ for this numerator, we have
+Writing $N_i = q^3 (M_i)_{11} + (q^2+1)(M_i)_{21}$ for this numerator, one has
 $(q^2+1)\,\hat{V}_i = N_i$, so multiplying the $A-1$ factors gives
 $(q^2+1)^{A-1} P_{\mathcal{N}}(q) = \prod_i N_i$, a Laurent polynomial.
 The product $P_{\mathcal{N}}(q) = \prod_i \hat{V}_i(q)$ is
