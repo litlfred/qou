@@ -1,0 +1,1 @@
+Nearest-neighbour skew-Cayley generators give $\mathrm{SU}(3)$ unitarity with a real positive determinant and a nonzero Jarlskog invariant; the CKM texture, strong CP and the running of the Weinberg angle are statements about these generators.

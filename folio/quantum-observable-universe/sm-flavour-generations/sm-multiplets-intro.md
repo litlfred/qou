@@ -1,0 +1,1 @@
+The splitting $V \otimes V^* = \operatorname{im} \mathrm{coev} \oplus \ker \mathrm{ev}$ and the three-strand weight diagrams give the octet and singlet splittings; magnetic and axial ratios close jointly on them.
