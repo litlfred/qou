@@ -16,8 +16,9 @@ export default proposition({
     "coulomb",
     "lagrangian",
   ],
-  lean: { ref: "qou:QOU.Braiding.betaStabilityLine",
-    validation: "not_checked",
+  lean: {
+    ref: "qou:QOU.Braiding.beta_stability_unique_minimiser_and_fixed_point",
+    validation: "leanok",
   },
   uses: ["def:skein-binding-lagrangian"],
 });

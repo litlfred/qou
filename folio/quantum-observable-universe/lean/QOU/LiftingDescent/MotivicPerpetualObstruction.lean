@@ -112,4 +112,27 @@ theorem motivic_perpetual_obstruction_frobenius
     perpetual_obstruction_from_trace (fun p => φ (hχ.frobenius_at p)) N h_bound
   exact ⟨S, fun p hp hu => hS p hp (hu.map φ)⟩
 
+
+/-- **`thm:motivic-perpetual-obstruction`, with the exceptional set named.** Under the
+    trace bound, `F_p` is not a unit for every prime `p ≥ N`: a ring homomorphism
+    carries units to units, and an integer of absolute value `> 1` is not a unit. -/
+theorem motivic_perpetual_obstruction_frobenius_ge
+    {K0 Mhat : Type*} [CommRing K0] [CommRing Mhat]
+    {Target : Place → Type*} [∀ v, CommRing (Target v)]
+    [MotivicBaseRing K0 Mhat Target]
+    {motiveA : Mhat}
+    (hχ : MotivicGaloisCharacter K0 Mhat Target motiveA)
+    (φ : Mhat →+* ℤ)
+    (N : ℕ)
+    (h_bound : ∀ p : Nat.Primes, (p : ℕ) ≥ N →
+      1 < (φ (hχ.frobenius_at p)).natAbs) :
+    ∀ p : Nat.Primes, (p : ℕ) ≥ N →
+      ¬IsUnit (hχ.frobenius_at p) ∧ hχ.frobenius_at p ≠ 1 := by
+  intro p hp
+  have hnu : ¬IsUnit (hχ.frobenius_at p) := fun hu => by
+    have := Int.isUnit_iff_natAbs_eq.mp (hu.map φ)
+    have := h_bound p hp
+    omega
+  exact ⟨hnu, fun h1 => hnu (h1 ▸ isUnit_one)⟩
+
 end QOU.LiftingDescent

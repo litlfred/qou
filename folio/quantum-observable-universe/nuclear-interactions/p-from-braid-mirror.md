@@ -9,7 +9,7 @@
 - *word reversal [Orientation reversal as Markov-trace word reversal (trace cyclicity dual)](#prop:t-from-trace-cyclicity),
   which reverses the order of the letters of a braid word.*
 
-The mirror here and the word reversal of [Orientation reversal as Markov-trace word reversal (trace cyclicity dual)](#prop:t-from-trace-cyclicity) are different maps. They commute, each is an involution, and their composite is braid inversion $\beta \mapsto \beta^{-1}$, the path in configuration space run backwards; the three form a Klein four-group with the identity. On every Markov trace word reversal is invisible, so there crossing reversal and inversion agree; on a palindromic word such as the electron $\sigma_0\sigma_1\sigma_0$ they agree as words (Lean `QOU.BraidsAndKnots.TwoTimeReversals`: `four_distinct`, `toFree_cpt`, `markov_cpt_eq_mirror`, `electron_cpt`). With the mirror read as parity $P$, word reversal is time reversal $T$, and braid inversion is their composite $PT$.
+The mirror here and the word reversal of [Orientation reversal as Markov-trace word reversal (trace cyclicity dual)](#prop:t-from-trace-cyclicity) are different maps. They commute, each is an involution, and their composite is braid inversion $\beta \mapsto \beta^{-1}$, the path in configuration space run backwards; the three form a Klein four-group with the identity. On every Markov trace word reversal is invisible, so there crossing reversal and inversion agree; on a palindromic word such as the electron $\sigma_0\sigma_1\sigma_0$ they agree as words. With the mirror read as parity $P$, word reversal is time reversal $T$, and braid inversion is their composite $PT$.
 
 ## The action
 
@@ -65,7 +65,7 @@ as bar-anti-symmetric, consistent: the bar-involution and the mirror both revers
 
 **The mirror is a map on braid words, not on $H_n(q)$.** The conjecture defines the mirror by $\sigma_i \mapsto \sigma_i^{-1}$ with $q$ held fixed. On the braid group $B_n$ this is an involution. It does not descend to the Hecke algebra: an algebra map of $H_n(q)$ that is linear over the scalars and sends a generator to its inverse forces $2(q - q^{-1}) = 0$, so it exists only when $q^2 = 1$ in characteristic other than $2$. The reason is that $\sigma_i^{-1}$ satisfies the Hecke relation at the parameter $q^{-1}$, not at $q$.
 
-**What does descend.** Let $P_+$ and $P_-$ be the idempotents of $\sigma_i$ for its eigenvalues $q$ and $-q^{-1}$, and let $e^- = \sigma_0\sigma_1\sigma_0$ with mirror $e^-_T = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$, the word of the [positron](#def:positron-knot), which also carries the dual weights. Three involutions send a letter to a letter, and they form a Klein four-group.
+**What does descend.** Let $P_+$ and $P_-$ be the idempotents of $\sigma_i$ for its eigenvalues $q$ and $-q^{-1}$, and let $e^- = \sigma_0\sigma_1\sigma_0$ with mirror $e^-_T = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$, the word of the positron, which also carries the dual weights. Three involutions send a letter to a letter, and they form a Klein four-group.
 
 - **The mirror $\sigma_i \mapsto \sigma_i^{-1}$ together with $q \mapsto q^{-1}$** is the bar involution on a letter. It keeps $P_+$ and $P_-$ and sends $e^-$ to $e^-_T$. It does not act on strand weights, so it is not $C$.
 - **The map $\sigma_i \mapsto -\sigma_i^{-1}$** keeps $q$, exchanges $P_+$ and $P_-$, and sends $e^-$ to $-e^-_T$. Its profile is that of $PT$.

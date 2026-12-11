@@ -44,7 +44,7 @@ carry opaque composite denominators `108, 27, 21870, 729, 688905, 295245, 265720
    - Passing from the logged saddle cumulants `z_k` to the unlogged formal exponential series
      `exp(∑_{k=1}^9 z_k (24 v)^k) = ∑_{k=0}^9 (A_k / B_k) · v^k / k!` via the exact Faà di Bruno /
      differential-equation cumulant recurrence `garoufalidisExpCoeff` (and cross-checked directly
-     against the truncated Taylor exponential `truncExpSeries4` through `k = 4`) produces in
+     against the degree-4 formal jet exponential `truncExpSeries4` in `ℚ[v]/(v⁵)` through `k = 4`) produces in
      lowest terms:
      * **OEIS `A301732` (`oeisA301732`):**
        `1, 11, 697, 724351, 278392949, 244284791741, 1140363907117019, 212114205337147471,
@@ -490,15 +490,26 @@ theorem garoufalidisMomentSeq_eq_garoufalidisExpCoeff :
     rw [if_neg (Nat.succ_ne_zero j), garoufalidisMomentSeq_eq_garoufalidisExpCoeff (n - j)]
 
 /-- **Partly-Integral Localisation Bridge (`garoufalidis_den_dvd_1925`):**
-Through `k = 9`, every `24^k · z_k` denominator (`[1, 1, 5, 1, 35, 5, 25, 35, 385]`) and every
-OEIS `A301733` denominator (`[1, 1, 1, 5, 5, 7, 35, 5, 5, 275]`) divides `1925 = 5² · 7 · 11`
-(coprime to `6`), so `garoufalidisMomentSeq` lives in any `[CommRing A]` inverting `5, 7, 11`
-(including characteristics `2` and `3`). -/
+Through `k = 9`, the reduced denominator of every scaled cumulant `24^k · z_k`
+(`[1, 1, 5, 1, 35, 5, 25, 35, 385]`, by `scaled24_z41_den_coprime_six`) and of every unlogged
+moment `garoufalidisExpCoeff n` (OEIS `A301733` = `[1, 1, 1, 5, 5, 7, 35, 5, 5, 275]`, by
+`oeis_A301732_A301733_bridge`) divides `1925 = 5² · 7 · 11` (coprime to `6`), so
+`garoufalidisMomentSeq` lives in any `[CommRing A]` inverting `5, 7, 11` (including
+characteristics `2` and `3`). -/
 theorem garoufalidis_den_dvd_1925 :
-    (∀ k ∈ ([1, 2, 3, 4, 5, 6, 7, 8, 9] : List ℕ), scaled24DenExpected k ∣ 1925) ∧
+    (∀ k ∈ ([1, 2, 3, 4, 5, 6, 7, 8, 9] : List ℕ), (scaledCumulant k).den ∣ 1925) ∧
+      (∀ n ∈ ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9] : List ℕ), (garoufalidisExpCoeff n).den ∣ 1925) ∧
+      Nat.Coprime 1925 6 := by
+  have htab : (∀ k ∈ ([1, 2, 3, 4, 5, 6, 7, 8, 9] : List ℕ), scaled24DenExpected k ∣ 1925) ∧
       (∀ n ∈ ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9] : List ℕ), oeisA301733 n ∣ 1925) ∧
       Nat.Coprime 1925 6 := by
-  decide
+    decide
+  refine ⟨fun k hk => ?_, fun n hn => ?_, htab.2.2⟩
+  · unfold scaledCumulant
+    rw [(scaled24_z41_den_coprime_six k hk).1]
+    exact htab.1 k hk
+  · rw [(oeis_A301732_A301733_bridge n hn).2.1]
+    exact htab.2.1 n hn
 
 /-! ## Bundled statement of `thm:garoufalidis-zagier-torsion-denominators` -/
 

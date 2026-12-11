@@ -20,8 +20,55 @@
         "severity": "major",
         "evidence": "FunctorialQOUModelsAndNaturality.lean:1488-1501 rank_two_and_emergent_unitarity: conjunct 1 is only (n.choose 2 = 1 <-> n = 2); conjunct 2 is the GL2 normal form + positive-definite H. transcription-fibre-rank-two.md item 1 states 'forcing n = 2 and rank tau(V_k) = k+1' outright, while the proof says it assumes base-change compatibility (fibre-rank naturality) and the .ts 2026-12-07 note says item 1 is Conditional.",
         "notes": "Item 2 agrees in full (bichon_rank_two_discriminant_identities + rank_two_emergent_unitarity, ordered field, no sqrt, no sorry/axiom by grep); item 3 agrees via FibreRankGrowth.polyBounded_iff_eq_two / eq_succ_of_two (not the ref). Item 1 is only arithmetic in Lean and overstated in prose. Proposed fix: label item 1 conditional on conj:fibre-rank-naturality in the statement, and make lean.ref (or a wrapper) cover item 2's discriminant identities and item 3."
+      },
+      {
+        "field_hash": {
+          "md": "a9c6bd4ac033",
+          "ts": "d97d8ff2727a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review3-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:42:36.588Z",
+        "reviewed_sha": "bafe5a6303bbbad1885238259c71cb04603a87e8",
+        "notes": "transcription_fibre_rank_two_statement covers all three items: (1) C(n,2) = 1 iff n = 2 and n = 2 under RankNaturality n s 1, which is the count the item reduces to once its base-change hypothesis gives rank C(n,2); (2) the Bichon identities, rational G with G^T E G = E_std and positive-definite H over an ordered field, q > 0, q != 1; (3) n = 2 and rank V_k = k + 1 from Clebsch-Gordan and polynomial growth. No sorry/axiom; the algebra checks (trace identity, E_std loop equation) are correct and the proof explains each item."
+      },
+      {
+        "field_hash": {
+          "md": "a9c6bd4ac033",
+          "ts": "f109feddef44"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review4-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:04:58.074Z",
+        "reviewed_sha": "1d94e3f5fa47daa8aa9211f13ee2440695b82d4b",
+        "severity": "major",
+        "evidence": "transcription-fibre-rank-two.md:1 'fundamental source object V_0 whose transcribed fibre tau(V_0) = R^n'; :21 'the simple objects V_k, with V_0 = 1 and V_1 the fundamental object ... d_0 = 1, d_1 = n'",
+        "notes": "Items 1 and 3 match transcription_fibre_rank_two_statement and item 2 matches bichon_rank_two_discriminant_identities + rank_two_emergent_unitarity (IsBichonRank2Matrix = det != 0 and 2ad-b^2-c^2 = -(q+1/q)det; all identities rechecked); the proof explains each item. But item 3 reuses V_0 for the unit (V_0 = 1, V_1 fundamental) while the preamble fixes V_0 as the fundamental object with tau(V_0) = R^n, so read literally n = 1; and the proof never names the item-2 declarations, which lean.ref does not reach. Fix: rename item 3's family (e.g. W_k with W_0 = 1, W_1 = V_0) and add one sentence in the item-2 proof citing bichon_rank_two_discriminant_identities and rank_two_emergent_unitarity as its formal check."
+      },
+      {
+        "field_hash": {
+          "md": "0fbaa8271d37",
+          "ts": "f109feddef44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review5-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:07:15.801Z",
+        "reviewed_sha": "d27ce13a0cdd1f16c576e7c9e4e9c776e9bcf304",
+        "notes": "Items 1 and 3 match transcription_fibre_rank_two_statement (choose-2 arithmetic, RankNaturality n s 1 -> n = 2, ClebschGordan + nonneg + PolyBounded -> rank 2 and k+1) and item 2 matches bichon_rank_two_discriminant_identities and rank_two_emergent_unitarity, which the proof now cites; item 3 uses W_k with W_1 = V_0, removing the V_0 clash. All identities rechecked (loop equation in off-diagonal basis, H = G^{-T}G^{-1}); no numbers or history wording."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:46:40.407Z"
+  "updated_at": "2026-12-08T01:07:15.801Z"
 }

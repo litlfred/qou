@@ -1,3 +1,5 @@
+import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.VTwoOfSumRule
+
 /-
 # The 5₂ saddle sum rule — algebraic skeleton and the reflection reduction
 
@@ -75,132 +77,23 @@ file:
 — is still unproved, but is **no longer needed**: it was the anticipated route
 to (SUM), and (SUM) was proved without it.
 
-Archimedean step: T2 sum_reflection_of_branch
-
 Per-theorem strangler (shard S1-nuclear): the ring-level skeleton (saddle cubic, cube-root
 parameter, factorizations, summed distribution relations) is in `QOU.Core.FiveTwoSaddleSumRule`.
 
 -- Ref: [leitner2026] docs/coordination/1ppq-qbeta.md, 2026-08-02 row
 -- Ref: [garoufalidis-gu-marino2023peacock] https://arxiv.org/abs/2012.00062 eq (233)–(234)
 -/
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Algebra.BigOperators.Fin
-import QOU.Core.FiveTwoSaddleSumRule
+
+/-!
+
+The earlier steps of this file are a chain of modules under `FiveTwoSaddleSumRule/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 pentagon_deriv_x_eq_zero
+-/
 
 namespace FiveTwo
-
 open Complex
-
-/-! ### Algebraic skeleton (generic commutative ring, §7c)
-
-The saddle cubic, the cube-root parameter, the factorizations and the summed distribution
-relations are in `QOU.Core.FiveTwoSaddleSumRule` (same namespace). -/
-
-/-! ### The branch data is a THEOREM, not an assumption
-
-`sum_reflection_of_branch` below takes the branch relation
-`2·log yⱼ − 3·log(1−yⱼ) = 2πi·εⱼ` as a hypothesis. It need not be assumed:
-it follows from the cubic alone, with no dilogarithm involved. -/
-
-/-- `exp (2·log y − 3·log(1−y)) = 1` whenever `y² = (1−y)³`.
-
-The exponential collapses the logarithms back to `y²/(1−y)³`, which the cubic
-makes `1`. No branch choice is made here — that is the point. -/
-theorem exp_branch_eq_one {y : ℂ} (hy : y ≠ 0) (hy1 : (1 : ℂ) - y ≠ 0)
-    (h : y ^ 2 = (1 - y) ^ 3) :
-    Complex.exp (2 * Complex.log y - 3 * Complex.log (1 - y)) = 1 := by
-  have e1 : Complex.exp (2 * Complex.log y) = y ^ 2 := by
-    rw [show (2 : ℂ) * Complex.log y = Complex.log y + Complex.log y by ring,
-      Complex.exp_add, Complex.exp_log hy]
-    ring
-  have e2 : Complex.exp (3 * Complex.log (1 - y)) = (1 - y) ^ 3 := by
-    rw [show (3 : ℂ) * Complex.log (1 - y)
-        = Complex.log (1 - y) + Complex.log (1 - y) + Complex.log (1 - y) by ring,
-      Complex.exp_add, Complex.exp_add, Complex.exp_log hy1]
-    ring
-  rw [Complex.exp_sub, e1, e2, h]
-  exact div_self (pow_ne_zero 3 hy1)
-
-/-- **The branch data of the 5₂ cubic, derived.**
-
-Every root of `y² = (1−y)³` satisfies `2·log y − 3·log(1−y) = k·(2πi)` for some
-integer `k`. Numerically `k = (+1, −1, 0)` at the three 5₂ roots, and this is
-the sole source of the `π²` in the sum rule.
-
-This discharges the `hbranch` hypothesis of `sum_reflection_of_branch` from the
-cubic alone — no dilogarithm, no analytic input. -/
-theorem branch_data_of_cubic {y : ℂ} (hy : y ≠ 0) (hy1 : (1 : ℂ) - y ≠ 0)
-    (h : y ^ 2 = (1 - y) ^ 3) :
-    ∃ k : ℤ, 2 * Complex.log y - 3 * Complex.log (1 - y)
-      = k * (2 * (Real.pi : ℂ) * I) := by
-  have hexp := exp_branch_eq_one hy hy1 h
-  rwa [Complex.exp_eq_one_iff] at hexp
-
-/-! ### The reflection reduction
-
-The analytic content of the partial derivation. `Li` is abstract: the only
-thing assumed about it is the reflection identity, so this theorem is exactly
-as strong as that identity and no stronger. -/
-
-/-- **Summing the dilogarithm reflection identity over the three roots.**
-
-Given the reflection identity `Li z + Li (1−z) = π²/6 − log z · log(1−z)` and
-the branch data of the cubic — `2·log yⱼ − 3·log(1−yⱼ) = 2πi·εⱼ`, which is
-what `y² = (1−y)³` gives after taking logarithms — the `Li` values at `1−yⱼ`
-are eliminated in favour of log-squares:
-
-    Σ Li(yⱼ) + Σ Li(1−yⱼ)
-      = π²/2 − (2/3)·Σ(log yⱼ)² + (2πi/3)·Σ εⱼ·log yⱼ
-
-This is **one equation in the two unknowns** `Σ Li(yⱼ)` and `Σ Li(1−yⱼ)`. It
-does not close the sum rule; see `FiveTwoDilogLadder`. -/
-theorem sum_reflection_of_branch
-    (Li : ℂ → ℂ) (y ε : Fin 3 → ℂ)
-    (hrefl : ∀ z : ℂ, Li z + Li (1 - z)
-      = (Real.pi : ℂ) ^ 2 / 6 - Complex.log z * Complex.log (1 - z))
-    (hbranch : ∀ j, 2 * Complex.log (y j) - 3 * Complex.log (1 - y j)
-      = 2 * (Real.pi : ℂ) * I * ε j) :
-    (∑ j, Li (y j)) + (∑ j, Li (1 - y j))
-      = (Real.pi : ℂ) ^ 2 / 2 - (2 / 3) * ∑ j, Complex.log (y j) ^ 2
-        + (2 * (Real.pi : ℂ) * I / 3) * ∑ j, ε j * Complex.log (y j) := by
-  have per : ∀ j, Li (y j) + Li (1 - y j)
-      = (Real.pi : ℂ) ^ 2 / 6 - (2 / 3) * Complex.log (y j) ^ 2
-        + (2 * (Real.pi : ℂ) * I / 3) * (ε j * Complex.log (y j)) := by
-    intro j
-    have hk : Complex.log (1 - y j)
-        = (2 * Complex.log (y j) - 2 * (Real.pi : ℂ) * I * ε j) / 3 := by
-      linear_combination (-1 / 3 : ℂ) * hbranch j
-    rw [hrefl (y j), hk]; ring
-  simp only [Fin.sum_univ_three]
-  linear_combination per 0 + per 1 + per 2
-
-/-! ### Bookkeeping consequences of the sum rule
-
-Easy algebra — recorded because they are the two claims the prose makes, and
-a claim worth asserting is worth checking. -/
-
-/-- **`π²/2` is the *unique* shift that centers the saddle values.**
-
-Given the sum rule, `Σⱼ (Vⱼ + c) = 0` holds for exactly one `c`, namely
-`π²/2`. So the corpus's "extraction convention" — long treated as an
-unexplained fudge absorbed by a fit — is forced, not chosen. -/
-theorem centering_constant_unique (V : Fin 3 → ℝ) (c : ℝ)
-    (hsum : ∑ j, V j = -3 * (Real.pi ^ 2 / 2)) :
-    (∑ j, (V j + c)) = 0 ↔ c = Real.pi ^ 2 / 2 := by
-  simp only [Fin.sum_univ_three] at hsum ⊢
-  constructor <;> intro h <;> linarith
-
-/-- **`V₃` is determined by `V₁`.**
-
-With `V₂ = conj V₁` (hence equal real parts), the sum rule forces
-`V₃ = −2·V₁ − 3π²/2`. Consequently `V₃` never needs to be carried as an
-independent numerical literal — which is what let the corpus keep a wrong
-one (`−2.7580990292`) unnoticed for months. -/
-theorem V_two_of_sum_rule (V : Fin 3 → ℝ)
-    (hsum : ∑ j, V j = -3 * (Real.pi ^ 2 / 2)) (hconj : V 1 = V 0) :
-    V 2 = -2 * V 0 - 3 * (Real.pi ^ 2 / 2) := by
-  simp only [Fin.sum_univ_three] at hsum
-  linarith
 
 /-! ### The carriers
 

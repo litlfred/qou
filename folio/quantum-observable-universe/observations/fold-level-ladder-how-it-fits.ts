@@ -6,4 +6,7 @@ export default remark({
   title: "The Fermi gas, the fold ladder and the Casimir together",
   tags: ["nuclear-binding", "symmetry-energy", "fold-level", "interpretation"],
   uses: ["prop:fold-level-ladder-scaling", "conj:pauli-ladder-fermi-spacing"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): FoldLevelLadder.lean" },
+  ],
 });

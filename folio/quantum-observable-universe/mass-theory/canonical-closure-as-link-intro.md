@@ -1,0 +1,1 @@
+Closing an $n$-strand composite braid canonically produces a multi-component link whose Markov trace mixes disconnected sub-cluster moments with genuinely irreducible $k$-body interactions; Möbius inversion over the subset lattice extracts connected cumulants that vanish on split links and factorize multiplicatively under connected sum along a shared strand.

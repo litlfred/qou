@@ -9,28 +9,17 @@ import { chapter, section } from "../../schema/builders";
  * collapse postulate are all consequences of how $\tau$ interacts
  * with the rigid-braided substrate; the chapter develops these as
  * categorical statements rather than additional postulates.
- *
- * Part IV chapter (Dynamics, Information, and Emergence). Consolidates
- * ~200 blocks of measurement / decoherence / fibre-functor content
- * currently scattered across braids-and-knots, observations,
- * information-theory, and the surreal-number appendix.
- *
- * Phase 6 scaffold (2026-05-25): chapter directory + manifest exist but
- * blocks not yet migrated.
  */
 export default chapter({
   title: "Measurement and Observation",
   label: "chap:measurement-observation",
   sections: [
     section({
-      title: "Introduction",
-      label: "sec:measurement-observation-intro",
-      blocks: ["measurement-observation-intro"],
-    }),
-    section({
-      title: "Bundle Structure and Observation",
+      title: "State-bundle initial conditions and projective observation",
       label: "sec:bundle-observation",
+      renamedFrom: ["sec:measurement-observation-intro"],
       blocks: [
+        "measurement-observation-intro",
         "bundle-observation-intro",
         "quarks-borromean-picture",
         "bundle-initial-conditions",

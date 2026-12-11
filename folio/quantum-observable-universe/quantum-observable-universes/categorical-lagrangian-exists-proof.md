@@ -8,4 +8,4 @@ Reading this from right to left, the inverse left unitor turns $A$ into $\mathbf
 $A \xrightarrow{\psi^*} \mathbf{1} \xrightarrow{\psi} A \xrightarrow{\mathcal{D}_\nabla} A$:
 the adjoint section measures its argument against $\psi$, the result is used as a coefficient of $\psi$, and the Dirac operator is applied. This too is an endomorphism of $A$.
 
-*The sum.* The category is $R$-linear, so $\mathrm{End}_{\mathbf{C}}(A)$ is an $R$-module and two endomorphisms of $A$ can be added. Hence $\mathcal{L}_q(\nabla, \psi) = \mathcal{D}_\nabla^2 + \psi^* \otimes \mathcal{D}_\nabla \psi$ is a well-defined element of $\mathrm{End}_{\mathbf{C}}(A)$. The Lean theorem constructs exactly this morphism from a given Dirac operator and state, with the adjoint section fixed by the formula above. $\square$
+*The sum.* The category is $R$-linear, so $\mathrm{End}_{\mathbf{C}}(A)$ is an $R$-module and two endomorphisms of $A$ can be added. Hence $\mathcal{L}_q(\nabla, \psi) = \mathcal{D}_\nabla^2 + \psi^* \otimes \mathcal{D}_\nabla \psi$ is a well-defined element of $\mathrm{End}_{\mathbf{C}}(A)$. $\square$

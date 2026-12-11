@@ -1,0 +1,5 @@
+Neither iterated [photon](#def:photon) insertions in $H_n(q)$ nor Seifert surfaces embedded across the [symmetry quotients of Bring's curve](#prop:bring-orbifold-signatures) can grow without bound: at fixed strand count $n$, normal-form filtration depth saturates at a finite stopping horizon, while linking neutrality selects a unique photon factorization of the three-strand Borromean core.
+
+On the topological side, an incompressible Seifert surface of a prime torus knot $T_{m,n}$ embeds into a compact Riemann surface $\Sigma_g$ if and only if its Seifert genus $(m-1)(n-1)/2$ does not exceed $g$. At the Descartes genus $g = 4$, this cohomological embedding bound admits a closed set of torus-knot generators that remains stable under all skein-theoretic knot-particle generation moves.
+
+Translating that topological genus cutoff back into the two-strand Iwahori--Hecke algebra reveals an exact algebraic mirror: the torus-knot evaluation matrix block-diagonalizes with rank bounded below five, and the degree of the minimal Chebyshev polynomial annihilating $T_{2,p}$ coincides identically with its Seifert genus $(p-1)/2$.

@@ -20,8 +20,25 @@
         "severity": "major",
         "evidence": "lean.ref = qp_up_sub_down (DiscreteQuantumPressure.lean:304) proves only part (c): 'qp κ ω A - qp (fun X Y => κ Y X) f A = ((∑ B, κ A B) - (∑ B, κ B A)) - (c - c')'. (a),(b),(d) exist as qp_levelGauge, qp_force_eq_deg_sub, plancherel_mass_conserved; (e) Young-lattice corner counting (deg_up - deg_down = 1, truncation to N rows, N=2 parity) has no Lean at all (file line 264: 'Nothing here uses Young diagrams'). Referenced declaration proves strictly less than the proposition.",
         "notes": "Bundle (a)-(d) in one theorem for lean.ref and either formalise (e) via Mathlib YoungDiagram corners or mark (e) as prose-only in the .md."
+      },
+      {
+        "field_hash": {
+          "md": "d4f6bfffb45e",
+          "ts": "8f72e8091ef3",
+          "lean": "4dbb538da2b9",
+          "lean_statement": "38135f4541de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-R1-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:27:47.725Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "evidence": "DiscreteQuantumPressure.lean:412 tower_quantum_pressure (a)-(d) match .md: (a) qp_levelGauge with 'κ A B ≠ 0 → lvl B = lvl A + 1', result '(∑ B, κ A B) - g (lvl A + 1) * Ring.inverse (g (lvl A)) * c'; (b) qp_force_eq_deg_sub; (c) qp_up_sub_down with reversed weights 'fun X Y => κ Y X'; (d) plancherel_mass_conserved by Finset.sum_comm double count. Pieri/branching enter only as eigen-hypotheses, as the .md states. Corner count is a Remark with an informal argument and is not claimed in the proposition; ts authorNote says it is not formalised. Sorry-free. Narrative opens with the unifying mechanism (pressure = degree minus eigenvalue)."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:46:15.807Z"
+  "updated_at": "2026-12-08T00:42:58.000Z"
 }

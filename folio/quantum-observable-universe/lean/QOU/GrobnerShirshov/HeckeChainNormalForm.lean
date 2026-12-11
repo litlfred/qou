@@ -372,7 +372,8 @@ theorem chainXi_normalForm_exists (hn : 0 < n) (L : Fin n → List (ℝ × ℝ))
 /-- **`prop:tm-gs-normal-form`, in the form proved here.** `Ξ` minus the chain form lies in
 the two-sided ideal of the Hecke relations alone; `Ξ` has a normal form under the completed
 Hecke system; and every normal form of `Ξ` is the chain form, up to `CoeffEq`. (The per-path
-statement and the step count `C(A−1, 2)` are not formalised; see the module docstring.) -/
+statement and the step count `C(A−1, 2)` are proved in `HeckeChainEveryPath.lean`, and
+the whole proposition is bundled there as `tm_gs_normal_form_full`.) -/
 theorem tm_gs_normal_form (hn : 0 < n) (L : Fin n → List (ℝ × ℝ)) :
     TwoIdeal (heckeOnlySet hp) (chainXi L - chainForm hp L)
       ∧ (∃ nf, ReducesToNF (heckeOrder n) (heckeCompletedRewritingSystem n hn hp)

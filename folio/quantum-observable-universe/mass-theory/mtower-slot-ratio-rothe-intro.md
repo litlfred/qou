@@ -1,0 +1,3 @@
+Passing from a single-level Markov trace to an infinite color tower replaces raw matrix traces by telescopic ratios $R_k$ between adjacent symmetric representations. Because each slot ratio depends only on local generator insertions, its logarithm decomposes additively across unlinked pieces with definite sign control on positive braids.
+
+Expanding the symmetric $q$-dilogarithm $\mathrm{Li}_2^q$ in powers of the base modulus identifies each tower rung with a symmetric Jackson integral and a Verma-module trace logarithm. At the formal power-series level, bilateral Rothe $q$-binomial summation proves the Jacobi triple product over any commutative ring, supplying the exact algebraic spine for colored-trace resummations.

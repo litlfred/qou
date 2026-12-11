@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "pendleton-ross1981",
+  "type": "article-journal",
+  "title": "Mass and mixing angle predictions from infra-red fixed points",
+  "author": [
+    {
+      "family": "Pendleton",
+      "given": "B."
+    },
+    {
+      "family": "Ross",
+      "given": "G. G."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "volume": "98",
+  "issue": "4",
+  "page": "291-294",
+  "issued": {
+    "date-parts": [
+      [
+        1981,
+        1
+      ]
+    ]
+  },
+  "DOI": "10.1016/0370-2693(81)90017-4",
+  "URL": "https://doi.org/10.1016/0370-2693(81)90017-4"
+}
