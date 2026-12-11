@@ -3040,6 +3040,7 @@ import QOU.Transcendental.MassTheory.KohnoTwoPoint
 import QOU.Transcendental.MassTheory.LeptonBundleNahmTauSelector
 import QOU.Transcendental.MassTheory.LevelWeightSign
 import QOU.Transcendental.MassTheory.Li2ZetaSixSeries
+import QOU.Transcendental.MassTheory.LiTwoFiveTermLogForm
 import QOU.Transcendental.MassTheory.LiWangRegulatorPeriods
 import QOU.Transcendental.MassTheory.LinearChainBondFactorization
 import QOU.Transcendental.MassTheory.LobachevskyDerivativeAnalytic
@@ -3108,6 +3109,7 @@ import QOU.Transcendental.MassTheory.QReebEigenphaseCompact.CompactEigenphaseBou
 import QOU.Transcendental.MassTheory.QReebEigenphaseCompact.EigenphaseBijectiveOnRange
 import QOU.Transcendental.MassTheory.QReebEigenphaseCompact.EigenphaseRecoversRatio
 import QOU.Transcendental.MassTheory.QReebEigenphaseCompact.NoRotationAngleOfBoost
+import QOU.Transcendental.MassTheory.QRogersPentagonEstimate
 import QOU.Transcendental.MassTheory.QWalkHeatKernel
 import QOU.Transcendental.MassTheory.ReebLinkingCWFReal
 import QOU.Transcendental.MassTheory.RelativeReebDatum
@@ -3123,6 +3125,7 @@ import QOU.Transcendental.MassTheory.SlotRealEvaluation
 import QOU.Transcendental.MassTheory.SlotRealEvaluation.SlotEConvergesTo
 import QOU.Transcendental.MassTheory.SlotSinhHornSplit
 import QOU.Transcendental.MassTheory.SurfaceExponentIsDimension
+import QOU.Transcendental.MassTheory.SymQIntReciprocalBound
 import QOU.Transcendental.MassTheory.TauLeptonicUniversalityReal
 import QOU.Transcendental.MassTheory.ThreeDividesKBreaks.CosFourPiThirdsAddNonneg
 import QOU.Transcendental.MassTheory.ThreeDividesKBreaks.CosOfThreeMul
