@@ -15,6 +15,7 @@
   "title": "Descartes theorem",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-brings-is-qou",
+    "papers/quantum-observable-universe/blocks/rem-brings-is-qou-passage",
     "papers/quantum-observable-universe/blocks/prop-genus-maximal-descent"
   ],
   "proofs": [

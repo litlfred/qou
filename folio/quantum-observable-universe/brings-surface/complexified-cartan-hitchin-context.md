@@ -1,6 +1,6 @@
 This remark collects the readings of [the complexified Cartan, modular double and Hitchin proposition](#prop:complexified-cartan-modular-double-hitchin) that its Lean does not prove.
 
-*The unit tangent bundle.* Under uniformisation by the orientation-preserving $(2,4,5)$ von Dyck triangle group $\Delta^+(2,4,5) = \langle a, b, c \mid a^2 = b^4 = c^5 = abc = 1 \rangle$, the surface subgroup $\Gamma = \ker(\Delta^+(2,4,5) \twoheadrightarrow S_5)$ has index $[\Delta^+(2,4,5) : \Gamma] = |S_5| = 120$ on oriented flags of the unit tangent bundle $T^1 B = \Gamma \backslash \mathrm{PSL}(2,\mathbb{R})$. The Gysin sequence of $S^1 \to T^1 B \to B$ splits at $g = 4$ to give*
+*The unit tangent bundle.* Under uniformisation by the orientation-preserving $(2,4,5)$ von Dyck triangle group $\Delta^+(2,4,5) = \langle a, b, c \mid a^2 = b^4 = c^5 = abc = 1 \rangle$, the surface subgroup $\Gamma = \ker(\Delta^+(2,4,5) \twoheadrightarrow S_5)$ has index $[\Delta^+(2,4,5) : \Gamma] = |S_5| = 120$ on oriented flags of the unit tangent bundle $T^1 B = \Gamma \backslash \mathrm{PSL}(2,\mathbb{R})$. The Gysin sequence of $S^1 \to T^1 B \to B$ splits at $g = 4$ to give
 
 $$
 H_1(T^1 B; \mathbb{Z}) \;\cong\; \mathbb{Z}^8 \oplus \mathbb{Z}/6\mathbb{Z},

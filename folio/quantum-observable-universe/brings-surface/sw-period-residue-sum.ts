@@ -2,10 +2,6 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:sw-period-residue-sum",
-  lean: {
-    ref: "qou:QOU.Brings.period_eq_zero_of_total_residue_vanishes",
-    validation: "validated",
-  },
   title: "The Seiberg–Witten period is an algebraic residue sum",
   cites: ["donagi1997", "forster1981", "ahlfors1979"],
   provedIn: { cite: "forster1981", locator: "Thm. 10.21 (residue theorem on a compact Riemann surface); the bounding-cycle form, the classical-jet vanishing and the bar-symmetry of the branch locus are argued in prf:sw-period-residue-sum" },
@@ -15,6 +11,7 @@ export default proposition({
   ],
   proofs: ["prf:sw-period-residue-sum"],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Fix round after independent review (2026-12-11): the lean field (formerly `QOU.Brings.period_eq_zero_of_total_residue_vanishes`) is dropped. That declaration does not formalise the cited result (see the caveat or status note), so it could not serve as the Lean proof of the statement; the block is case (c), proved by the citation in provedIn, and its Lean formalisation is tracked by bean qou-w8z3. The sibling .lean file is kept as a partial model." },
     { kind: "status", date: "2026-12-11", body: "Result-completeness drain (owner standing rule 2026-12-11): the residue-sum identity is the residue theorem, cited (provedIn forster1981); its Lean formalisation is tracked by bean qou-w8z3. The statement and proof no longer rely on conj:mi-sw-abelianisation (now a conjecture, qou-mgbh): $\\lambda_{\\mathrm{SW}}^{(n)}$ enters as a meromorphic form with poles at the branch points." },
     {
       kind: "caveat",

@@ -12,7 +12,7 @@ $\mathfrak{sl}_2(\mathbb{R})$ (the geodesic flow and the two horocycle flows; th
 fibre rotation is a combination of the horocycle generators) close into the
 **split** real form
 $\mathfrak{sl}_2(\mathbb{R})$. The **compact** $\mathfrak{su}(2)$ triad
-identified below is a statement about the quaternions $\mathbb{H} =
+of [the Reeb twist lemma](#lem:bring-cone-reeb-quaternionic-twist) is a statement about the quaternions $\mathbb{H} =
 \mathbb{C}^2$ — the local model of the cone at its smooth points, whose own link is the Hopf
 fibration $S^3$ at Euler number $-1$ — and is a local/frame statement, not a
 structure on $UT(\Sigma_4)$.

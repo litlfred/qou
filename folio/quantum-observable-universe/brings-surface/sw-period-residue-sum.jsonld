@@ -25,7 +25,6 @@
     "references/forster1981",
     "references/ahlfors1979"
   ],
-  "leanRef": "qou:QOU.Brings.period_eq_zero_of_total_residue_vanishes",
   "text": "sw-period-residue-sum.md",
   "leanSource": "sw-period-residue-sum.lean",
   "provenance": "authored"

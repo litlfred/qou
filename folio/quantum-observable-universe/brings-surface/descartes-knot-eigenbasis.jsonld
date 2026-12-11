@@ -28,7 +28,6 @@
     "hecke-algebra",
     "schur-weyl"
   ],
-  "leanRef": "qou:QOU.Archimedean.descartes_knot_eigenbasis",
   "text": "descartes-knot-eigenbasis.md",
   "leanSource": "descartes-knot-eigenbasis.lean",
   "provenance": "authored"
