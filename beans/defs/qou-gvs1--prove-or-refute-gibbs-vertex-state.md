@@ -1,0 +1,19 @@
+---
+# qou-gvs1
+$schema: bean/1.0.0
+title: 'Prove or refute that the vertex state is the Gibbs state of K on two doublet legs (conj:gibbs-vertex-state)'
+status: todo
+type: task
+priority: normal
+tags:
+    - result-completeness
+    - tracking
+created_at: 2026-12-11T19:40:00Z
+updated_at: 2026-12-11T19:40:00Z
+---
+
+Tracking bean for conj:gibbs-vertex-state (PR #12543, Conditional only, nothing wired). Claim: with K = diag(q, q^{-1}) on the doublet, (i) the vertex state is the Gibbs state omega(x) = tr(Kx)/[2], and (ii) the weak vertex is a two-dimensional representation sitting on two doublet legs; the vertex factor is then the uniform-state weight over the Gibbs weight of the occupied leg states. Lean: classes VertexOnExtremalLegs, TwoDoubletLegs, SymmetricBlockVertex, FlatDoubletPremise in QOU/Nuclear/GibbsVertexState.lean (no instance); the surrounding identities (Gibbs weights, KMS forces Gibbs, Haar = Gibbs at q^{-1}, Markov scalar z_D, Hecke relation, extremal ratio (1+o)^{-N}) are proved there, ring-first.
+
+## Done when
+
+The physical dictionary (which leg states the weak vertex occupies, and that its state is the Gibbs state of K) is derived from the categorical axioms, an instance of VertexOnExtremalLegs is given and the conjecture promoted; or a reading of the vertex that contradicts it is proved and the conjecture retired to fsh-guts with the owner's consent. The flat-limit premise (fibre dimension 2) is part of the same question.
