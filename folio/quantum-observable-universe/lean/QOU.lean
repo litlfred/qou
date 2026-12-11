@@ -3116,6 +3116,7 @@ import QOU.Transcendental.MassTheory.QReebEigenphaseCompact.EigenphaseBijectiveO
 import QOU.Transcendental.MassTheory.QReebEigenphaseCompact.EigenphaseRecoversRatio
 import QOU.Transcendental.MassTheory.QReebEigenphaseCompact.NoRotationAngleOfBoost
 import QOU.Transcendental.MassTheory.QRogersPentagonEstimate
+import QOU.Transcendental.MassTheory.QRogersSeriesLocatedCut
 import QOU.Transcendental.MassTheory.QWalkHeatKernel
 import QOU.Transcendental.MassTheory.ReebLinkingCWFReal
 import QOU.Transcendental.MassTheory.RelativeReebDatum
