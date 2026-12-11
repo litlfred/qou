@@ -2,7 +2,7 @@
 # qou-ysqm
 $schema: bean/1.0.0
 title: 'Exact LP for the 3 paper-cited linprog producers: exact rational LP or an exact dual certificate'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - compute-accuracy
     - lp-sdp-duals
 created_at: 2026-12-11T05:08:17Z
-updated_at: 2026-12-11T05:08:17Z
+updated_at: 2026-12-11T15:55:00Z
 parent: qou-n72n
 ---
 
@@ -27,3 +27,6 @@ Caution (compute-precision-auditor memory, 2026-12-04): these LP forms are NOT t
 ## Done when
 
 Each witness carries an exact optimum with a verified dual certificate, and no float64 linprog remains in a value path.
+
+
+Claimed 2026-12-11T15:55Z by thread 'Drain the strangulation milestones' (session_01VQDpPg2RGjqg4fd6gi7hFe), branch `claude/sleepy-sagan-34c977`. Precision increase (ask-owner exemption 1). Plan: exact rational LP + verified dual certificate in each of the three producers, re-stamp witnesses, lower the nonexact-compute baseline.
