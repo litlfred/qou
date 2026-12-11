@@ -79,7 +79,7 @@ theorem eta_geometric_cut {s : ℝ} (hs : 0 < s) (hs1 : s ≠ 1) :
     rw [← hsum.sum_add_tsum_nat_add N]
     have htail : HasSum (fun j => a s (j + N)) (∑' j, a s (j + N)) :=
       ((summable_nat_add_iff N).2 hsum).hasSum
-    refine ⟨le_add_of_nonneg_right (tsum_nonneg fun j => ha0 _), add_le_add_left ?_ _⟩
+    refine ⟨le_add_of_nonneg_right (tsum_nonneg fun j => ha0 _), add_le_add le_rfl ?_⟩
     have hgeo : ∀ m, ∑ j ∈ range m, (1 / 2 : ℝ) ^ (N + j + 1)
         = (1 / 2) ^ N * (1 - (1 / 2) ^ m) := fun m => by
       induction m with
@@ -99,6 +99,6 @@ theorem eta_geometric_cut {s : ℝ} (hs : 0 < s) (hs1 : s ≠ 1) :
         nlinarith
       rw [hre]
       exact hw.trans (mul_le_mul_of_nonneg_right hgeom (hd0 N))
-    exact tsum_le_of_sum_range_le htail.summable hwin
+    exact htail.summable.tsum_le_of_sum_range_le hwin
 
 end QOU.Transcendental.Zeta.HasseGeometricCut

@@ -263,7 +263,7 @@ theorem braided_closure_eq_markov {q qi : R} (E F : C) [ExactPairing F E]
     (s : (𝟙_ C ⟶ 𝟙_ C) →ₗ[R] R) (hs : s (𝟙 _) = 1)
     (T : HeckeCoset.MarkovTraceFamily R q qi (w * dinv)) (n : ℕ) (x : Hecke R q qi n) :
     dinv ^ (n + 1) * s ((braidedLeftTrace E F hquad d w hd hw).fullTr (n + 1)
-        ((HeckeCrossing.ofBraiding (R := R) E hquad).revAction n x)) = T.tr n x :=
+        ((HeckeCrossing.ofBraiding (R := R) E hquad).revAction n x).asHom) = T.tr n x :=
   (braidedLeftTrace E F hquad d w hd hw).markovFamily_eq s hs dinv hdinv T n x
 
 end LinearClosure

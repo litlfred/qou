@@ -654,7 +654,7 @@ theorem hahnExtonPhi_symm {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (b z : ℝ) :
     (fun j => (summable_phiKernel hQ0 hQ1 b z).comp_injective (fun i₁ i₂ h => by simpa using h))
   rw [hcomm]
   congr 1; ext i; congr 1; ext j
-  dsimp only
+  (try dsimp only)
   unfold phiKernel
   dsimp only
   rw [add_comm i j, add_comm (i * (i - 1) / 2) (j * (j - 1) / 2), mul_comm i j]
