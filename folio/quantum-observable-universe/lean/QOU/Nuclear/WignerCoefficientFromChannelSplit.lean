@@ -102,6 +102,35 @@ theorem kappa_W_from_edge_weights (z Del kW wPn wLike : R)
     24 * kW = 16 * z * (wPn - wLike) := by
   linear_combination 12 * hk + z * hsplit
 
+/-! ### Like pairs: what contact counting gives for the odd–even term
+
+Owner card 2026-12-11 (verbatim): *"B: derive G·A from V₀₁ like-pair edges (Recommended)"*.  For `n` like
+nucleons (`t = +1` on every like pair), an even pair has `st = −1`, hence `s = −1`: it is spin-singlet and
+carries `V₀₁`.  So the even like pairs number `N = Σ (1 − s)/2`, and Dirac's identity
+`4 Σ s = 4S(S+1) + n(n − 4)` gives `8N = n(n + 2) − 4S(S+1)` (`like_even_count`).  Paired fillings have
+`S = 0`, an odd nucleon `S = 1/2`.  The second difference across an even `n` is
+`N(n−1) + N(n+1) − 2N(n) = −1/2` (`like_even_count_staggering`, cleared by 8).  Under contact counting
+each even like pair carries `g · V₀₁` with `g` the contacts per even pair, so the odd–even gap is
+`Δ = g V₀₁ / 4`.  With `g ≈ 2z/A` this is `z V₀₁ / (2A)`: a `1/A` law with no `Ω`.  The quasi-spin gap
+`GΩ/2` (#13409) needs the coherence of a pair spread over `Ω` slots, which contact counting does not
+see.  So `G·A` is **not** derived by this route.
+-/
+
+/-- Even like pairs from Dirac's identity: `2N = n(n−1)/2 − Σs` and `4Σs = S2 + n(n−4)` give
+`8N = n(n+2) − S2`, with `S2 = 4S(S+1)`. -/
+theorem like_even_count (n S2 sumS N : R) (hdirac : 4 * sumS = S2 + n * (n - 4))
+    (hcount : 4 * N = n * (n - 1) - 2 * sumS) :
+    8 * N = n * (n + 2) - S2 := by
+  linear_combination 2 * hcount - hdirac
+
+/-- **Odd–even second difference of the even like-pair count.**  With `S2 = 0` at even `n` and
+`S2 = 3` at `n ± 1`: `8 (N(n−1) + N(n+1) − 2 N(n)) = −4`. -/
+theorem like_even_count_staggering (n Nm Np N0 : R)
+    (hm : 8 * Nm = (n - 1) * (n - 1 + 2) - 3) (hp : 8 * Np = (n + 1) * (n + 1 + 2) - 3)
+    (h0 : 8 * N0 = n * (n + 2) - 0) :
+    8 * (Nm + Np - 2 * N0) = -4 := by
+  linear_combination hm + hp - 2 * h0
+
 end Nucleus
 
 end QOU.Nuclear.WignerCoefficientFromChannelSplit
