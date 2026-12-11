@@ -731,7 +731,8 @@ def main() -> int:
             comp_r, stars_r, sh_zm_dict, b_pair, b_like, w_face, w_tet, w_hinge
         )
 
-    def eval_light_simplicial_mev(z_val: int, n_val: int, b_k4_singlet: mp.mpf) -> mp.mpf:
+    def eval_light_simplicial_mev(z_val: int, n_val: int, b_k4_singlet: mp.mpf,
+                                  terms: dict | None = None) -> mp.mpf:
         a_val = z_val + n_val
         reg = classify_simplicial_atlas(z_val, n_val)
         if reg == "subTetrahedralK2K3":
@@ -774,6 +775,14 @@ def main() -> int:
         else:
             st_v = eval_poly_continuous(poly_reg2_zm[a_val], mp.mpf(zl))
             oc_v = oct_reg2[a_val]
+        if terms is not None:  # diagnostic split (bean qou-sq2r); does not change the value
+            terms.update({
+                "st_v_poly_min_ZN": st_v, "octupole": w_oct * oc_v,
+                "symmetry": -a_kin_k2 * mp.mpf((n_val - z_val) ** 2) / mp.mpf(a_val),
+                "shell_jump": -shell_jump, "shell_table_Z": s_td_zm[z_val],
+                "shell_table_N": s_td_zm[n_val], "pairing": dp_l,
+                "coulomb": -zz1_norm * sy1_k2_light[a_val],
+            })
         return (
             st_v
             + w_oct * oc_v
@@ -1254,7 +1263,21 @@ def main() -> int:
                 row_b["Q_ground_to_ground_AME2020_MeV"] = fmt(qe_b)
                 row_b["err_pct"] = fmt((qp_b - qe_b) / qe_b * hundred)
             bench6_beta[nm_b] = row_b
+        c14_split: dict[str, Any] = {}
+        _bk4 = b_k4_singlet_y1 if coul_mode == "y1" else b_k4_singlet_dn
+        _tp: dict = {}
+        _td: dict = {}
+        _bp = eval_light_simplicial_mev(6, 8, _bk4, _tp)
+        _bd = eval_light_simplicial_mev(7, 7, _bk4, _td)
+        c14_split = {
+            "B_14C_MeV": fmt(_bp), "B_14N_MeV": fmt(_bd), "delta_B_14N_minus_14C_MeV": fmt(_bd - _bp),
+            "Q_n_cottingham_MeV": fmt(q_n_cott), "delta_Be_tfsd_MeV": fmt(delta_be_qbeta_tfsd_mev(6)),
+            "per_term_14C": {k: fmt(v) for k, v in _tp.items()},
+            "per_term_14N": {k: fmt(v) for k, v in _td.items()},
+            "per_term_delta": {k: fmt(_td[k] - _tp[k]) for k in _tp},
+        }
         arms_out[arm_name] = {
+            "c14_light_split": c14_split,
             "benchmarks_6_beta_ground_to_ground": bench6_beta,
             "binding_2548_median_pct": fmt(_median(rels_2548)),
             "binding_2548_mean_pct": fmt(_mean(rels_2548)),
