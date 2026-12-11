@@ -38,10 +38,38 @@ Forms
    is x ≥ 0. Optimum: x = n·e_{i*}, i* = argmin t. Dual: max n·y0 s.t.
    y0 + g_i y_i = t_i, y ≥ 0; y0 = min t, y_i = (t_i − y0)/g_i
    (lp_dual_solver's sign convention).
+
+5. psd2_pair_coupling_max(V, tol):
+       max Σ x_i  s.t. [[V_i, x_i], [x_i, V_{i+1}]] ⪰ 0,
+                       0 ≤ x_i ≤ (V_i + V_{i+1})/2       (V_i > 0).
+   Separable 2×2 SDP. Optimum x_i = √(V_i V_{i+1}) (det = 0; the box never
+   binds strictly, by AM–GM). Dual: min Σ ⟨Z_i, diag(V_i, V_{i+1})⟩ with
+   Z_i = [[a_i, −½], [−½, b_i]] ⪰ 0; a_i = ½√(V_{i+1}/V_i),
+   b_i = ½√(V_i/V_{i+1}) (det Z_i = 0, ⟨Z_i, M_i(x*)⟩ = 0). mpmath only.
+
+6. simplex_lp(c, A_ub, b_ub, A_eq, b_eq, bounds):
+       min c·x  s.t. A_ub x ≤ b_ub, A_eq x = b_eq, l ≤ x ≤ u
+   — any small LP. Exact two-phase rational simplex (Bland) over `Fraction`;
+   inputs are converted without rounding (a float64 as its shortest
+   round-trip decimal repr, an mpf as its binary value), and
+   the KKT certificate is re-checked in ℚ in the original variables. Lives in
+   `pyhecke.exact_simplex` (shared with `pyhecke.lp_dual_solver`) and is
+   re-exported here.
 """
 from __future__ import annotations
 
+import os as _os
+import sys as _sys
 from fractions import Fraction
+
+try:
+    from pyhecke.exact_simplex import (  # noqa: F401  (re-export)
+        CertificateError, frac_str, simplex_lp, to_fraction)
+except ImportError:  # dev checkout without pyhecke on sys.path
+    _sys.path.insert(0, _os.path.normpath(_os.path.join(
+        _os.path.dirname(_os.path.abspath(__file__)), "..", "tools", "pyhecke", "python")))
+    from pyhecke.exact_simplex import (  # noqa: F401  (re-export)
+        CertificateError, frac_str, simplex_lp, to_fraction)
 
 
 def _zero(x):
@@ -239,6 +267,54 @@ def as_lp_dual_result(r, backend="closed-form (exact_lp)", digits=80):
         out.y_star_exact = [str(v) for v in r["y_star"]]
         out.primal_obj_exact = str(r["primal_obj"])
     return out
+def psd2_pair_coupling_max(V, tol=None, dps=70):
+    """Closed form 4 above, with its dual certificate checked at `dps` digits.
+
+    `V` entries are converted to mpmath at `dps` (a float64 as its repr
+    decimal, like `simplex_lp`; strings at full width). Raises `CertificateError`
+    when the certificate fails and `ValueError` when some V_i <= 0 (then the
+    SDP is infeasible (V_i < 0) or its dual is not attained (V_i = 0)).
+    """
+    import mpmath
+    with mpmath.workdps(dps):
+        Vm = [v if isinstance(v, mpmath.mpf)
+              else mpmath.mpf(repr(v)) if isinstance(v, float) else mpmath.mpf(v)
+              for v in V]
+        Vm = [+v for v in Vm]
+        if tol is None:
+            tol = mpmath.mpf(10) ** (-(dps - 10))
+        if any(v <= 0 for v in Vm):
+            raise ValueError("psd2_pair_coupling_max: needs every V_i > 0")
+        n = len(Vm) - 1
+        x = [mpmath.sqrt(Vm[i] * Vm[i + 1]) for i in range(n)]
+        a = [mpmath.sqrt(Vm[i + 1] / Vm[i]) / 2 for i in range(n)]
+        b = [mpmath.sqrt(Vm[i] / Vm[i + 1]) / 2 for i in range(n)]
+        half = mpmath.mpf(1) / 2
+        det = [Vm[i] * Vm[i + 1] - x[i] ** 2 for i in range(n)]
+        cs = [a[i] * Vm[i] - 2 * half * x[i] + b[i] * Vm[i + 1] for i in range(n)]
+        primal = mpmath.fsum(x)
+        dual = mpmath.fsum(a[i] * Vm[i] + b[i] * Vm[i + 1] for i in range(n))
+        gap = abs(primal - dual)
+        checks = {}
+        _check("primal_feasible",
+               all(x[i] >= 0 and x[i] <= (Vm[i] + Vm[i + 1]) / 2 + tol and det[i] >= -tol
+                   for i in range(n)), checks)
+        _check("dual_feasible",
+               all(a[i] >= 0 and b[i] >= 0 and a[i] * b[i] - half ** 2 >= -tol
+                   for i in range(n)), checks)
+        _check("complementary_slackness", all(abs(v) <= tol for v in cs), checks)
+        _check("zero_duality_gap", gap <= tol, checks)
+        if not all(checks.values()):
+            raise CertificateError(f"psd2_pair_coupling_max: certificate failed: {checks}")
+        return {
+            "x_star": x, "Z_star": [[a[i], -half, b[i]] for i in range(n)],
+            "det_at_optimum": det,
+            "box_tight": [Vm[i] == Vm[i + 1] for i in range(n)],
+            "primal_obj": primal, "dual_obj": dual, "duality_gap": gap,
+            "certificate": checks, "certified": True, "tol": tol,
+            "method": ("closed form: x_i = sqrt(V_i V_{i+1}); dual "
+                       "Z_i = [[sqrt(V_{i+1}/V_i)/2, -1/2], [-1/2, sqrt(V_i/V_{i+1})/2]]"),
+        }
 
 
 def _selftest():
@@ -255,6 +331,10 @@ def _selftest():
     assert r["certified"] and r["selected"] == 1 and r["primal_obj"] == 2 and r["y_star"] == [F(5, 2), 0, F(13, 2)]
     r = simplex_lp_min([F(-1), F(-3)], F(5, 2), g=[F(2), F(1)])
     assert r["certified"] and r["selected"] == 1 and r["y_star"] == [F(1), 0] and r["dual_obj"] == F(-15, 2)
+    r = simplex_lp([F(-1), F(-1)], A_ub=[[1, 2], [3, 1]], b_ub=[4, 6])
+    assert r["certified"] and r["x"] == [F(8, 5), F(6, 5)]
+    r = psd2_pair_coupling_max(["1", "4", "9"])
+    assert r["certified"] and r["x_star"] == [2, 6]
     return True
 
 

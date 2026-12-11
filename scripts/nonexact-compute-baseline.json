@@ -2211,7 +2211,6 @@
 "literal": 5
 },
 "computations/pn_alpha_lp_dual.py": {
-"fit": 3,
 "literal": 1
 },
 "computations/pn_letter_causal_test_probe.py": {
@@ -7481,7 +7480,6 @@
 "literal": 9
 },
 "tools/pyhecke/python/pyhecke/lp_dual_solver.py": {
-"fit": 5,
 "literal": 3
 },
 "tools/pyhecke/python/pyhecke/regime_scanner.py": {
