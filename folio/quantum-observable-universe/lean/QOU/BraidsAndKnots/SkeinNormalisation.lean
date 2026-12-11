@@ -23,7 +23,7 @@ vanish. The two conventions are genuinely different relations.
 
 `hOne_eq_sSqrt_mul_barEven` gives the factorisation in the square-root
 variable `u` (`q = u²`, so no `Real.sqrt` is needed and the file stays over a
-generic field):
+generic commutative ring):
 
     h₁(u²) = s(u) · (u + u⁻¹)
 
@@ -53,7 +53,7 @@ STRICT rule and eight blocks in five chapters, and nothing proved here forces
 either reading. This file measures the split; it does not pick a side.
 Bean `qou-8bxv`.
 
-Ground ring: **generic field `K` throughout** (AGENTS.md §7c) — every
+Ground ring: **generic commutative ring `K`** (AGENTS.md §7c) — every
 statement here is an algebraic identity, so no archimedean construct appears
 and there is no `ℝ` companion. The numeric evaluation at the proton pin lives
 in `computations/skein-normalisation-two-conventions.witness.json`.
@@ -64,17 +64,25 @@ namespace QOU.Braiding.SkeinNormalisation
 
 open QOU.Braiding.WeakVertexT35
 
-variable {K : Type*} [Field K]
+section RingForms
+
+variable {K : Type*} [CommRing K]
+
+/-- `(u⁻¹)⁻¹ = u` for a unit `u`. -/
+theorem inverse_inverse_of_isUnit (u : K) (hu : IsUnit u) : Ring.inverse (Ring.inverse u) = u := by
+  have e := Ring.mul_inverse_cancel u hu
+  have et := Ring.mul_inverse_cancel _ (isUnit_ringInverse.2 hu)
+  linear_combination (-Ring.inverse (Ring.inverse u)) * e + u * et
 
 /-- The **(H)** bridge of `AGENTS.md` §7a: `h₁ = q − q⁻¹`. -/
-noncomputable def hOne (q : K) : K := QStep.stepTwo q q⁻¹
+noncomputable def hOne (q : K) : K := QStep.stepTwo q (Ring.inverse q)
 /-- The **(J)** bridge `s = q^{1/2} − q^{-1/2}`, written in the square-root
 variable `u` (so `sJ u` is `s` at `q = u²`). Stating it this way keeps the
-file over a generic field: no `Real.sqrt`, no ordering hypothesis. -/
-noncomputable def sJ (u : K) : K := u - u⁻¹
+file over a generic commutative ring: no `Real.sqrt`, no ordering hypothesis. -/
+noncomputable def sJ (u : K) : K := u - Ring.inverse u
 
 /-- The bar-even cofactor `u + u⁻¹` separating the two bridges. -/
-noncomputable def barEven (u : K) : K := u + u⁻¹
+noncomputable def barEven (u : K) : K := u + Ring.inverse u
 
 /-! ### The two conventions are not related by a rescaling -/
 
@@ -85,35 +93,74 @@ agree only at `q² = 1`, the classical point where both bridges vanish.
 
 This is the structural content of the finding: the two relations are not two
 spellings of one relation, and no normalisation constant reconciles them. -/
-theorem no_rescaling_of_skein_weights (q c : K) (hq : q ≠ 0)
-    (hplus : c * 1 = q) (hminus : c * (-1) = -q⁻¹) : q ^ 2 = 1 := by
-  have hc : c = q := by simpa using hplus
-  have hc' : c = q⁻¹ := by
-    have : -c = -q⁻¹ := by simpa using hminus
-    linear_combination -this
-  have hqq : q = q⁻¹ := hc ▸ hc'
-  field_simp at hqq
-  linear_combination hqq
+theorem no_rescaling_of_skein_weights (q c : K) (hq : IsUnit q)
+    (hplus : c * 1 = q) (hminus : c * (-1) = -Ring.inverse q) : q ^ 2 = 1 := by
+  have e := Ring.mul_inverse_cancel q hq
+  linear_combination e - q * hplus - q * hminus
 
 /-! ### The exact relation between the two bridges -/
 
 /-- **The (H) bridge factors through the (J) bridge.**
 `h₁(u²) = s(u) · (u + u⁻¹)`: the two Skein bridges differ by the bar-even
 cofactor `u + u⁻¹`. -/
-theorem hOne_eq_sSqrt_mul_barEven (u : K) (hu : u ≠ 0) :
+theorem hOne_eq_sSqrt_mul_barEven (u : K) (_hu : IsUnit u) :
     hOne (u ^ 2) = sJ u * barEven u := by
   unfold hOne sJ barEven
-  field_simp
+  simp only [QStep.stepTwo, ← Ring.inverse_pow]
   ring
+
+/-- **`h₁² = (q + q⁻¹)² − 4`** (ring form of `hOneSq_eq_twoQ_sq_sub_four`). -/
+theorem hOneSq_eq_sum_sq_sub_four (q : K) (hq : IsUnit q) :
+    hOne q ^ 2 = (q + Ring.inverse q) ^ 2 - 4 := by
+  have e := Ring.mul_inverse_cancel q hq
+  unfold hOne
+  simp only [QStep.stepTwo]
+  linear_combination (-4) * e
+
+/-- **`h₁² = ((q − 1)² q⁻¹) · ((q + q⁻¹) + 2)`** (ring form of
+`hOneSq_eq_sSq_mul_twoQ_add_two`). -/
+theorem hOneSq_eq_sSqR_mul_sum_add_two (q : K) (hq : IsUnit q) :
+    hOne q ^ 2 = (q - 1) ^ 2 * Ring.inverse q * ((q + Ring.inverse q) + 2) := by
+  have e := Ring.mul_inverse_cancel q hq
+  unfold hOne
+  simp only [QStep.stepTwo]
+  · linear_combination (-q^2 - q*Ring.inverse q + 2*Ring.inverse q) * e
+
+/-! ### Why bar parity cannot separate the two conventions -/
+
+/-- The cofactor between the bridges is **bar-even**: invariant under
+`u ↦ u⁻¹`. -/
+theorem barEven_bar_invariant (u : K) (hu : IsUnit u) :
+    barEven (Ring.inverse u) = barEven u := by
+  unfold barEven
+  rw [inverse_inverse_of_isUnit u hu]
+  ring
+
+/-- The (J) bridge itself is **bar-odd**: `s(u⁻¹) = −s(u)`. -/
+theorem sJ_bar_antiinvariant (u : K) (hu : IsUnit u) :
+    sJ (Ring.inverse u) = -sJ u := by
+  unfold sJ
+  rw [inverse_inverse_of_isUnit u hu]
+  ring
+
+/-- `(q⁻¹ + q) + 2 = (q + q⁻¹) + 2` (ring form of `twoQ_add_two_bar_invariant`). -/
+theorem sum_add_two_bar_invariant (q : K) (hq : IsUnit q) :
+    (Ring.inverse q + Ring.inverse (Ring.inverse q)) + 2 = (q + Ring.inverse q) + 2 := by
+  rw [inverse_inverse_of_isUnit q hq]
+  ring
+
+end RingForms
+
+/-! ### Field forms through `twoQ` and `sSq` -/
+
+variable {K : Type*} [Field K]
 
 /-- **`h₁² = [2]_q² − 4`.**  The (H) bridge squared is the fundamental
 quantum dimension squared minus its classical value squared — the
 square-root-free form of the factorisation above. -/
 theorem hOneSq_eq_twoQ_sq_sub_four (q : K) (hq : q ≠ 0) :
     hOne q ^ 2 = twoQ q ^ 2 - 4 := by
-  unfold hOne twoQ
-  field_simp
-  ring
+  rw [hOneSq_eq_sum_sq_sub_four q hq.isUnit, twoQ, Ring.inverse_eq_inv']
 
 /-- **`h₁² = s² · ([2]_q + 2)`** — the conversion factor between the two
 conventions, at the power the decay rate actually carries.
@@ -123,34 +170,15 @@ carries it once, so converting a rate from (J) to (H) multiplies by
 `[2]_q + 2`.  That factor is `4.01089686671` at the proton pin. -/
 theorem hOneSq_eq_sSq_mul_twoQ_add_two (q : K) (hq : q ≠ 0) :
     hOne q ^ 2 = sSq q * (twoQ q + 2) := by
-  unfold hOne sSq twoQ
-  field_simp
-  ring
-
-/-! ### Why bar parity cannot separate the two conventions -/
-
-/-- The cofactor between the bridges is **bar-even**: invariant under
-`u ↦ u⁻¹`. -/
-theorem barEven_bar_invariant (u : K) (hu : u ≠ 0) :
-    barEven u⁻¹ = barEven u := by
-  unfold barEven
-  field_simp
-  ring
-
-/-- The (J) bridge itself is **bar-odd**: `s(u⁻¹) = −s(u)`. -/
-theorem sJ_bar_antiinvariant (u : K) (hu : u ≠ 0) :
-    sJ u⁻¹ = -sJ u := by
-  unfold sJ
-  field_simp
-  ring
+  rw [hOneSq_eq_sSqR_mul_sum_add_two q hq.isUnit, sSq, twoQ, Ring.inverse_eq_inv',
+    div_eq_mul_inv]
 
 /-- The bridge-squared ratio `[2]_q + 2` is **bar-even**, so a bar-parity
 argument cannot tell the two conventions apart: the factor between them
 carries no sign under `q ↦ q⁻¹`. -/
 theorem twoQ_add_two_bar_invariant (q : K) (hq : q ≠ 0) :
     twoQ q⁻¹ + 2 = twoQ q + 2 := by
-  unfold twoQ
-  field_simp
-  ring
+  have := sum_add_two_bar_invariant q hq.isUnit
+  simpa [twoQ, Ring.inverse_eq_inv'] using this
 
 end QOU.Braiding.SkeinNormalisation
