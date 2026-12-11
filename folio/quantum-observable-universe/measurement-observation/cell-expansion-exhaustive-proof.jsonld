@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-cell-expansion-exhaustive",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:cell-expansion-exhaustive",
+  "kind": "proof",
+  "title": "Proof that the cell expansion is exhaustive and unique",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-cell-expansion-exhaustive",
+    "papers/quantum-observable-universe/blocks/def-cell-term"
+  ],
+  "tags": [
+    "mobius-inversion",
+    "inclusion-exclusion"
+  ],
+  "text": "cell-expansion-exhaustive-proof.md",
+  "provenance": "authored"
+}
