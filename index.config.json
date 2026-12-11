@@ -74,7 +74,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "3471ecf453c3383639772d168dc70aa94b92e613",
+          "ref": "962654f2406b7613ae2635e8fd85ed201060bb31",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -99,7 +99,7 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-12-05",
-              "ref": "3471ecf453c3383639772d168dc70aa94b92e613",
+              "ref": "962654f2406b7613ae2635e8fd85ed201060bb31",
               "evidence": "litlfred 2026-12-05T09:02Z tapped \"Yes, repin qou again\" on the card \"Repin qou again for tools 2635 and sci 280, landed after your tap?\" (cmsg_01CLiYvjTLE97k3bqmy2GDQMKgw7LXmqGvoQiXagqTh68s) in the project thread \"Land the platform chain\". Brings cat-harness-tools #2635 and folio-assistant-sci #280."
             }
           }
@@ -173,7 +173,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "3641e0f0d50c074c921017ab540351c1f36229f0",
+          "ref": "e1e250c0e751e2b0364ea1949995fb53bf621e2d",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -192,7 +192,7 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-12-06",
-              "ref": "3641e0f0d50c074c921017ab540351c1f36229f0",
+              "ref": "e1e250c0e751e2b0364ea1949995fb53bf621e2d",
               "evidence": "litlfred 2026-12-06T02:17Z, project chat: \"Merge and repin as me\" / \"As needed\" (cmsg_011bkBLBMGfXd4kzKFRJBWKuEdvxhUVo7P5MpPVpVMt2E6, cmsg_011bkBLBMGfXd5jVjQMZ1KMSYwnBKymyXws); re-pin to cat-harness-tools main 3641e0f, which carries #2644 (sqlite in folio-tabular-records/v1)"
             }
           }
