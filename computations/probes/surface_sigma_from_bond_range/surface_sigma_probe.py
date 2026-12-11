@@ -12,10 +12,10 @@ for p in (_ROOT / "tools" / "qou-substrate" / "python", _ROOT / "computations", 
 import mpmath as mp  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
-set_compute_dps(50); mp.mp.dps = 50
+set_compute_dps(50)
 import coulomb_energy as CE  # noqa: E402
 import mirror_nuclei_coulomb_systematics as MIR  # noqa: E402
-mp.mp.dps = 50
+set_compute_dps(50)
 
 
 def main() -> int:
