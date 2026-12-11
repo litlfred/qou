@@ -342,6 +342,8 @@ export default chapter({
         "q-dirac-weitzenbock-proof",
         "coaction-defect-composition",
         "coaction-defect-composition-proof",
+        "connection-jet-of-coaction",
+        "connection-jet-of-coaction-proof",
         "categorical-dirac-operator-unique",
         "rieffel-metric-quotient-faithfulness",
       ],

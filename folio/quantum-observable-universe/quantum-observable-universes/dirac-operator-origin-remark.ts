@@ -14,6 +14,7 @@ export default remark({
     "lem:coaction-defect-composition",
     "prop:dq-square-varying-parameter",
     "prop:q-dirac-weitzenbock",
+    "prop:connection-jet-of-coaction",
   ],
   tags: ["dirac", "coaction", "connection", "first-order-calculus", "heuristic"],
   authorNotes: [
