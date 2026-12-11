@@ -3,7 +3,7 @@
  "description": "Numerical (Borel-Pade) Stokes constants of the (-2,3,7) pretzel level-2 state integral at x=e^{0.1}: complex<-(-1.80) = Q(X+1/X), complex<-0.755 = -1, 1.247<-complex = -Q(X+1/X), -0.445<-complex = +-Q(X+1/X); Q=qtilde^{1/2}, X=xtilde^{1/2}.",
  "computation": "aomega-m3-pretzel-stokes-x-deformed",
  "engine": "python+mpmath",
- "scriptFile": "pretzel237_stokes_x/stokes.py",
+ "scriptFile": "aomega_m3_pretzel_stokes_x_exact_probe.py",
  "computedAt": "2026-12-11T18:13:57.712481+00:00",
  "durationMs": 0,
  "auditOnly": true,
@@ -25,7 +25,8 @@
    "0.755",
    "1.247"
   ],
-  "normalisation": "Phi_s = sqrt(i) exp(V0/hbar + T1)/sqrt(-2 V2) phi_s(hbar), hbar=2 pi i tau; -1.80 lift with msh=-1"
+  "normalisation": "Phi_s = sqrt(i) exp(V0/hbar + T1)/sqrt(-2 V2) phi_s(hbar), hbar=2 pi i tau; -1.80 lift with msh=-1",
+  "producers": "Borel-Pade producers (mpmath) kept outside the repo, in the project files folder pretzel-237-stokes-2026-12-11/producers; this witness records their output"
  },
  "data": {
   "entries": [
@@ -206,7 +207,7 @@
    },
    "evaluated_at_tau": "0.25^2 e^{30 deg i}",
    "relative_agreement": "1e-22 (next q-tilde order)",
-   "script": "pretzel237_stokes_x/exactS.py"
+   "script": "aomega_m3_pretzel_stokes_x_exact_probe.py (exact checks)"
   }
  },
  "verdict": "NUMERICAL: S+(x;0) entries at half-integer qtilde carry odd sigma = xtilde^{1/2}+xtilde^{-1/2}, matching the 2026-09-13 ring verdict entry by entry; moduli match GZ (2,1,2,2) at x=1. Region route: S_{I->II} = C_II C_I^{-1} from integer region data is unipotent with entries Q^c p(sigma), p in Z[sigma], parity of c = parity of p.",
