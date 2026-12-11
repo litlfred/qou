@@ -55,6 +55,7 @@ export default chapter({
         "meson-octet-intro",
         "meson-octet-decomposition",
         "meson-octet-decomposition-proof",
+        "meson-octet-naming",
         "meson-mass-splitting",
         "vector-meson-nonet",
         "strange-fusion-pair-selection-and-dashen-shift",
@@ -69,7 +70,6 @@ export default chapter({
       blocks: [
         "baryon-multiplets-intro",
         "flavoured-quantum-observable-universe",
-        "quantum-schur-weyl-duality",
         "schur-weyl-eightfold",
         "schur-weyl-eightfold-proof",
         "borromean-decuplet-derivation",
@@ -79,6 +79,7 @@ export default chapter({
         "u-spin-coleman-glashow",
         "baryon-octet-decomposition",
         "baryon-octet-decomposition-proof",
+        "baryon-decuplet-pointer",
       ],
     }),
 

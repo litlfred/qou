@@ -86,12 +86,21 @@ export default chapter({
       blocks: [
         "yekutieli-lifting-kummer-motivic-intro",
         "kummer-tower",
+        "adelic-substrate",
         "motivic-substrate",
         "hochschild-kummer-connection",
         "motivic-galois-character",
         "motivic-perpetual-obstruction",
         "motivic-perpetual-obstruction-proof",
         "motivic-perpetual-obstruction-euler",
+        "classical-limit-functor",
+        "classical-limit-functor-remark",
+        "quantum-gap-collapse",
+        "quantum-gap-collapse-proof",
+        "quantum-gap-collapse-serre-remark",
+        "classical-limit-obstruction",
+        "classical-limit-obstruction-remark",
+        "classical-limit-obstruction-properties",
       ],
     }),
 
@@ -126,6 +135,10 @@ export default chapter({
         "mass-brane-intro",
         "euler-char-stability",
         "euler-char-stability-proof",
+        "tower-geometric-lower-bound",
+        "tower-geometric-lower-bound-proof",
+        "level-selection-not-linear",
+        "level-selection-not-linear-proof",
       ],
     }),
 
@@ -254,6 +267,20 @@ export default chapter({
         "blowup-cohomological-address",
         "localized-knot-remark",
         "yekutieli-archimedean-band",
+      ],
+    }),
+
+    // ── Causal cone and the energy–momentum relation (owner, 2026-12-10: end of Volume I) ─
+    section({
+      title: "The causal cone and the energy--momentum relation",
+      label: "sec:causal-cone-energy-momentum",
+      blocks: [
+        "causal-cone-energy-momentum-intro",
+        "information-speed-of-light",
+        "energy-momentum-relation",
+        "energy-momentum-relation-proof",
+        "mass-energy-equivalence",
+        "mass-energy-legendre-proof",
       ],
     }),
   ],

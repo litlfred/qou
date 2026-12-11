@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-cellular-dirac-bridge",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:cellular-dirac-bridge",
+  "kind": "proposition",
+  "title": "The odd Dirac operator of a cell complex",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-odd-dirac-operator",
+    "papers/quantum-observable-universe/blocks/thm-odd-dirac-square-laplacian",
+    "papers/quantum-observable-universe/blocks/def-electrical-network"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-cellular-dirac-bridge"
+  ],
+  "cites": [
+    "references/eckmann1944",
+    "references/lim2020",
+    "references/kenyon2002"
+  ],
+  "tags": [
+    "dirac",
+    "laplacian",
+    "hodge",
+    "cell-complex",
+    "graph",
+    "electrical-network",
+    "ring-level"
+  ],
+  "leanRef": "qou:MathlibExt.Electrical.CellDiracBridge.cell_dirac_bridge",
+  "text": "cellular-dirac-bridge.md",
+  "provenance": "authored"
+}

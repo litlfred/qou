@@ -1,0 +1,13 @@
+import { remark } from "../../schema/builders";
+
+export default remark({
+  label: "rem:haar-integral-hypotheses",
+  title: "When a Haar integral exists",
+  tags: ["haar-integral", "cosemisimple", "root-of-unity", "pre-transcription"],
+  interprets: "def:quantum-universe",
+  uses: ["def:quantum-universe", "def:frobenius-hopf-aether"],
+  cites: ["larson-sweedler1969", "sweedler1969", "klimyk-schmudgen1997"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-10", body: "Owner card 2026-12-10, verbatim option: \"Haar integral remark, with hypotheses\". Cited background; the existence of the Haar integral is a hypothesis of def:quantum-universe, not a consequence of the other axioms. Section locators in Sweedler and Klimyk-Schmuedgen unverified." },
+  ],
+});

@@ -129,7 +129,7 @@
         "computations/atomic-tr-m-mpfr-50dps-proton.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/markov-trace-frobenius-selection.ts"
+        "folio/quantum-observable-universe/mass-endomorphism/markov-trace-frobenius-selection.ts"
       ],
       "scriptExists": true
     },
@@ -217,7 +217,7 @@
         "computations/borromean-markov-trace-h-expansion-50dps.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/borromean-markov-trace-closed-form.ts"
+        "folio/quantum-observable-universe/mass-endomorphism/borromean-markov-trace-closed-form.ts"
       ],
       "scriptExists": true
     },
@@ -361,7 +361,7 @@
         "computations/chirality-avg-content.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/chirality-writhe-ribbon-derivation.ts"
+        "folio/quantum-observable-universe/mass-endomorphism/chirality-writhe-ribbon-derivation.ts"
       ],
       "scriptExists": true
     },
@@ -583,7 +583,7 @@
         "computations/embeddable-knot-operator.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/molecular-construction/embeddable-knot-operator.ts"
+        "folio/quantum-observable-universe/braids-and-knots/embeddable-knot-operator.ts"
       ],
       "scriptExists": true
     },
@@ -1476,7 +1476,7 @@
         "computations/probes/frobenius-gram-matrix-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/frobenius-gram-matrix.ts"
+        "folio/quantum-observable-universe/mass-endomorphism/frobenius-gram-matrix.ts"
       ],
       "scriptExists": true
     },
@@ -1598,7 +1598,7 @@
         "computations/probes/hoefsmit-seminormal-form-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/hoefsmit-seminormal-form.ts"
+        "folio/quantum-observable-universe/braids-and-knots/hoefsmit-seminormal-form.ts"
       ],
       "scriptExists": true
     },
@@ -1709,7 +1709,7 @@
         "computations/probes/piece-a-corner-removal.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/piece-a-corner-removal-obligation.ts"
+        "folio/quantum-observable-universe/mass-endomorphism/piece-a-corner-removal-obligation.ts"
       ],
       "scriptExists": true
     },
@@ -2118,7 +2118,7 @@
         "computations/qbeta/qbessel-jackson-contiguity.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/jackson-q-bessel-contiguity.ts"
+        "folio/quantum-observable-universe/quantum-observable-universes/jackson-q-bessel-contiguity.ts"
       ],
       "scriptExists": true
     },
@@ -2216,7 +2216,7 @@
         "computations/qbeta/qbeta-frobenius-gram-h3.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-mass-binding-algorithms/twisted-star-gram-radical-quotient.ts"
+        "folio/quantum-observable-universe/mass-endomorphism/twisted-star-gram-radical-quotient.ts"
       ],
       "scriptExists": true
     },
@@ -2236,7 +2236,7 @@
         "computations/qbeta/qbeta-markov-trace-norm-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/t-beta-markov-frobenius-collapse.ts"
+        "folio/quantum-observable-universe/mass-endomorphism/t-beta-markov-frobenius-collapse.ts"
       ],
       "scriptExists": true
     },
@@ -2361,7 +2361,7 @@
         "computations/reeb-flow-garside-closed-form-verification.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/six-canonical-knot-operators.ts"
+        "folio/quantum-observable-universe/brings-surface/six-canonical-knot-operators.ts"
       ],
       "scriptExists": true
     },
