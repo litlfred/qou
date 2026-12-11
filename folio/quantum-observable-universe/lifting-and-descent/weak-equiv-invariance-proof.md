@@ -8,7 +8,7 @@ $$
 $$
 So the expectation value of $a$ does not change when the level is raised or lowered by one.
 
-*A zigzag.* In the [cosimplicial crossed groupoid](#prop:cosimplicial-crossed-groupoid) each coface raises the level by one through jet prolongation, and each codegeneracy lowers it by one through descent. Along a zigzag from level $n$ to level $m$ the expectation value is therefore unchanged at every step by the previous paragraph, and induction on the length of the zigzag gives $\tau(\iota_n(a|_n)) = \tau(\iota_m(a|_m))$.
+*A zigzag.* In the [cosimplicial crossed groupoid](#conj:cosimplicial-crossed-groupoid) each coface raises the level by one through jet prolongation, and each codegeneracy lowers it by one through descent. Along a zigzag from level $n$ to level $m$ the expectation value is therefore unchanged at every step by the previous paragraph, and induction on the length of the zigzag gives $\tau(\iota_n(a|_n)) = \tau(\iota_m(a|_m))$.
 
 *GNS vectors.* The GNS space $\mathcal{H}_\tau$, the completion of $\mathcal{A}_\infty/\{a : \tau(a^*a) = 0\}$ with inner product $\langle [a], [b] \rangle = \tau(a^* b)$, and its cyclic vector $\Omega = [1]$, are built from $\tau$ on the whole direct limit and do not refer to a level. Since every expectation value is the same whichever level it is computed at, the GNS data seen from level $n$ and from level $m$ agree.
 
