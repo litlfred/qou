@@ -130,14 +130,6 @@
     "classical-choice"
    ]
   },
-  "Nuclear/C1ConnectionAnalyticDischarge.lean": {
-   "infSideSeries": [
-    "limit-existence"
-   ],
-   "zeroSideSeries": [
-    "limit-existence"
-   ]
-  },
   "Nuclear/PressureRadiusGrowth.lean": {
    "lam0": [
     "limit-existence"
@@ -161,9 +153,6 @@
    ]
   },
   "QCalculus/GaroufalidisWheelerFigureEight.lean": {
-   "Bser": [
-    "limit-existence"
-   ],
    "f1": [
     "limit-existence"
    ]
