@@ -145,7 +145,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness",
-          "ref": "b323c0dc4506b8066b3ee62734d1785218309014",
+          "ref": "3d8e753de971e459adb51cbb9bd88cebf836214d",
           "overrides": {
             "cat-harness": {
               "whole": true
@@ -160,9 +160,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-05",
-              "ref": "b323c0dc4506b8066b3ee62734d1785218309014",
-              "evidence": "litlfred 2026-12-05T08:41Z tapped \"Yes, repin qou now\" on the card \"Tap to let me record your consent and repin qou now\" (cmsg_01CLiYvjTLE97k3bqmy2GDQM9DLQX64ybNsX5ffKtTMeTS) in the project thread \"Land the platform chain\", after his 08:32Z project-chat message \"Merge all green and ready.  Repin as meeded\". Brings core #947 (bibliography Cited in), cat-harness-tools #2633/#2634, folio-assistant-sci #278/#279, cat-harness #1480/#1481, bootstrap-tools 263a19f."
+              "on": "2026-12-11",
+              "ref": "3d8e753de971e459adb51cbb9bd88cebf836214d",
+              "evidence": "litlfred 2026-12-11 tapped \"Merge the three, then re-pin\" (cmsg_01CLiYvjTLE97k3bqmy2GDQMXaTaF6bPU2YJPkmLd4gQrT) in the project thread \"Fix the site's feedback panel with issue templates\". Brings cat-harness #1500 (regenerated feedback-panel script)."
             }
           }
         }
