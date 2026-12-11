@@ -129,6 +129,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b20f41065b7a",
+          "ts": "464fb4bf04ec",
+          "lean": "ebbef15d9328",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/FrobeniusSelfDualityForcesLPDualExtraction.lean"
+        },
+        "result": "fail",
+        "notes": "Ref is a structure taking trace, cyclicity and non-degeneracy as fields; radical, TL quotient and Frobenius claim unproved",
+        "reviewed_at": "2026-12-11T16:29:21.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Ref structure FrobeniusSelfDualityForcesLPDualExtraction (lean/QOU/BraidsAndKnots/FrobeniusSelfDualityForcesLPDualExtraction.lean:26) has fields τ, tau_cyclic, tau_add and nondegenerate assumed as data. The .md claims (radical I_n = blocks with ≥3 rows, H_n/I_n = TL_n(q), the trace descends non-degenerately) are not stated; non-degeneracy is assumed rather than derived."
       }
     ],
     "proof-no-self-assuming-projection": [

@@ -1193,6 +1193,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e7794874e994",
+          "ts": "4d5c9e096bb5",
+          "lean": "9564ac0e9b7f"
+        },
+        "result": "pass",
+        "notes": "Lean states finiteness and Lebesgue-null of the boundary set, with the .md's exclusions encoded; non-vacuous.",
+        "reviewed_at": "2026-12-11T17:03:55.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "phase-boundary-variety.lean:101 theorem PhaseBoundaryVariety [Fintype iota] (P D : iota -> R[X]) (Q) (hD : D l nonzero on Q) : (phaseBoundary P D Q).Finite and volume (phaseBoundary P D Q) = 0, where phaseBoundary (:65) is the union of ties |y_l| = |y_m| with tieDiff = (P_l D_m)^2 - (P_m D_l)^2 != 0 (i.e. y_l^2 not identically y_m^2) and zeros of y_l with P_l != 0. This matches the .md's B and its conclusion 'B is a finite subset of Q; ... Lebesgue measure zero' (Zariski-closedness of a finite subset of R is immediate)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1454,6 +1473,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e7794874e994",
+          "ts": "4d5c9e096bb5",
+          "lean": "9564ac0e9b7f"
+        },
+        "result": "pass",
+        "notes": "Objection (shadow prices as arbitrary polynomial ratios, not the actual u_lambda) rebutted: the theorem is universal over P, D.",
+        "reviewed_at": "2026-12-11T17:03:56.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) never builds u_lambda = w_lambda/d_lambda - 1/[k]_q!. Rebutted: it holds for every family of real rational functions P/D with nonvanishing denominators on Q, which is the .md's hypothesis on the y_lambda, and its exclusion conditions mirror the .md's 'y^2 not identically equal' and 'u not identically 0'."
       }
     ],
     "da-citation-misuse": [

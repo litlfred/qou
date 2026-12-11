@@ -61,7 +61,7 @@ that frame costs nothing.
 ## Base ring (§7c)
 
 `ℤ` throughout, and only because hook sums are doubled to avoid halving; no archimedean
-construct, nothing past the substrate wall.
+construct, nothing past the aether wall.
 
 -- Ref: [leitner2026] computations/deltalambda/rev_exact_maximiser_small_n_probe.py
 -/

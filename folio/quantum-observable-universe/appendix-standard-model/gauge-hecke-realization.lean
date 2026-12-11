@@ -46,7 +46,7 @@ content field asserts the embedding for *every* state — faithfulness
 means no gauge transformation is collapsed in the Hecke image.
 
 Intended instantiation: `S` = knot-state groupoid of the QOU
-substrate, `H` = `H_n(q)` under multiplication. Open: no instance
+aether, `H` = `H_n(q)` under multiplication. Open: no instance
 for that instantiation is known; providing one requires exhibiting
 the injective homs, which is precisely the open derivation. -/
 class GaugeHeckeRealization (S : Type u) [Groupoid.{v} S]

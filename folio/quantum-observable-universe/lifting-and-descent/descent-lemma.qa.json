@@ -1214,6 +1214,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f9edd25f29ec",
+          "ts": "e1f619cf2b34",
+          "lean": "0092f1900696"
+        },
+        "result": "pass",
+        "notes": "Block-diagonal surjective algebra hom, non-multiplicativity and matrix no-go all stated as in .md; tower/Hopf-map structural clauses not formalised.",
+        "reviewed_at": "2026-12-11T16:40:59.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.descentHom_surjective (descent-lemma.lean:256) proves compression r∘φ∘ℓ is a surjective algebra hom on blockEnd (commutant of e=ℓ∘r) given r∘ℓ=id, exactly the .md's main claim; descentCompression_not_multiplicative (:268) and not_surjective_matrix_algHom (:559) carry the negative clauses. The tower construction, n=1 return to (C,A,τ) and Hopf-ness of r,ℓ for O(G) are not in the Lean."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1512,6 +1531,25 @@
         "severity": "major",
         "evidence": "descent-lemma.md states three things about `𝔡ₙ : End_C(Aₙ) → End_C(A_{n-1})`: it is a surjective ALGEBRA homomorphism, it INTERTWINES the `G_q`-actions, and `(C, A_{n-1}, τ)` is again a QOU. The Lean encodes only the first, and until this commit encoded it as `→ₗ[R]` (a LinearMap — multiplicativity dropped entirely); descent-lemma.lean:82 now uses `→ₐ[R]`. The `G_q`-intertwining and the QOU-preservation claim have no counterpart in the Lean at all. The prior sidecar entry recorded `pass` on the weaker version.",
         "notes": "warn, not fail: the two remaining gaps are now stated in the module docstring (§'What is still unencoded') rather than implied, and closing them needs the brane tower, End_C(Aₙ) and the G_q-action, none of which exist in Lean. Scope-(a): the encoding is narrower than the .md, not wrong."
+      },
+      {
+        "field_hash": {
+          "md": "f9edd25f29ec",
+          "ts": "e1f619cf2b34",
+          "lean": "0092f1900696"
+        },
+        "result": "warn",
+        "notes": "Block-diagonal surjective algebra hom, non-multiplicativity and matrix no-go all stated as in .md; tower/Hopf-map structural clauses not formalised.",
+        "reviewed_at": "2026-12-11T16:40:59.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.descentHom_surjective (descent-lemma.lean:256) proves compression r∘φ∘ℓ is a surjective algebra hom on blockEnd (commutant of e=ℓ∘r) given r∘ℓ=id, exactly the .md's main claim; descentCompression_not_multiplicative (:268) and not_surjective_matrix_algHom (:559) carry the negative clauses. The tower construction, n=1 return to (C,A,τ) and Hopf-ness of r,ℓ for O(G) are not in the Lean."
       }
     ],
     "da-citation-misuse": [

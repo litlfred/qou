@@ -80,6 +80,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f8b27b33ae79",
+          "ts": "4c2aa5f46f83",
+          "lean": "acec0c857d9b"
+        },
+        "result": "warn",
+        "notes": "Honest no-instance carrier with real content (∃ algebraic upper-half-plane shapes with Σ n·D(z) = 2/(3π)), but weaker than the md: no knots, no Bring/S₅ embedding, no trace field Q(ζ₁₅), no Bloch cocycle condition; the md's 'field equivalence' theorem is a real-valued injectivity surrogate (Class B).",
+        "reviewed_at": "2026-12-11T15:58:48.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'There exists a finite multi-set {(K_i, n_i)} of hyperbolic knots K_i ⊂ S³. These knots embed in Bring's surface respecting a finite-index sub-symmetry of the S₅ automorphism group' with 'Σ n_i·D[Z_{K_i}] = 2/(3π)', the aggregate class in B(Q(ζ₁₅))⊗Q. Lean: class BringHyperbolicDecomposition with bw_sum_realised : ∃ (s : Finset ℂ) (n : ℂ → ℤ), (∀ z ∈ s, IsAlgebraic ℚ z ∧ 0 < z.im) ∧ Σ z ∈ s, (n z : ℝ) * BlochWigner_lob z = bringZeroModeValue (bring-hyperbolic-knot-bloch-decomposition.lean:131-139), no instance; theorem bring_hyperbolic_decomposition (l.153-156) unpacks it into BringZeroModeBlochClass. The r₂ computations (l.46-110) are genuine decide/totient facts. field_equivalence_via_uniqueness (l.303) uses class BlochWignerInjective (D : ℝ → ℝ), a real-level stand-in for the Bloch group, as its docstring admits."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -114,6 +133,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f8b27b33ae79",
+          "ts": "4c2aa5f46f83",
+          "lean": "acec0c857d9b"
+        },
+        "result": "warn",
+        "notes": "class encodes an algebraic Bloch-Wigner sum = 2/(3π) but drops the knots, Bring embedding and field",
+        "reviewed_at": "2026-12-11T16:42:56.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "bring_hyperbolic_decomposition (predicted-spectra/bring-hyperbolic-knot-bloch-decomposition.lean:153) transfers BringHyperbolicDecomposition.bw_sum_realised (∃ finite algebraic upper-half-plane shapes with integer weights whose Bloch–Wigner sum is 2/(3π)) to BringZeroModeBlochClass. The .md requires the shapes to come from hyperbolic knots embedded in Bring's surface and the class to lie in B(Q(ζ15)); those constraints are absent, so the encoding is weaker, though not trivially inhabited."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -492,6 +530,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f8b27b33ae79",
+          "ts": "4c2aa5f46f83",
+          "lean": "acec0c857d9b"
+        },
+        "result": "warn",
+        "notes": "honest but weaker encoding: knot, Bring-embedding and Q(ζ15) constraints dropped",
+        "reviewed_at": "2026-12-11T16:42:56.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: L(B) only says 2/(3π) is a ℤ-combination of Bloch–Wigner values at algebraic points, which is a much weaker claim than the knot decomposition. Partially rebutted: it is not vacuous (countably many such sums) and the Lean docstring says it insulates from Bloch-group infrastructure; the gap is not stated in the block."
       }
     ],
     "da-citation-misuse": [
@@ -2169,7 +2226,7 @@
           "in_degree": 0,
           "cone_size": 150,
           "depth": 29,
-          "pagerank": 0.000075,
+          "pagerank": 7.5e-05,
           "edge_span_max": 30,
           "edge_span_mean": 30,
           "worst_target": ""

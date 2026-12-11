@@ -1330,6 +1330,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8ee9ef51d308",
+          "ts": "83407a6f79e4",
+          "lean": "f2b779d53aba"
+        },
+        "result": "fail",
+        "notes": "Lean ref still names QLogarithm.exists_in_shuffle_hopf, which inhabits a QLogarithm record on any nonempty type with log_q = one = h, coprod := (h,h), counit := 0; nothing about exp_q, power series, compositional inverse or the stated coefficients.",
+        "reviewed_at": "2026-12-11T16:58:49.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QLogarithm.exists_in_shuffle_hopf (q-logarithm-exists.lean:65) proves Nonempty (QLogarithm H) for any Nonempty H via a degenerate witness. The .md claims a unique log_q(1+y) ∈ yR[[y]] with exp_q(log_q(1+y)) = 1+y, log_q(exp_q x) = x, and explicit coefficients through y³; the .ts caveat: 'the compositional inverse of exp_q stated here is not formalised'."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1650,6 +1669,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8ee9ef51d308",
+          "ts": "83407a6f79e4",
+          "lean": "f2b779d53aba"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) is a vacuous inhabitation unrelated to exp_q and is still the block's lean ref, so it fakes rather than states the conjecture.",
+        "reviewed_at": "2026-12-11T16:58:49.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: S(B) is compositional inversion of exp_q in R[[x]] with explicit low-order coefficients; L(B) (q-logarithm-exists.lean:65) never mentions exp_q or power series and is satisfied by a constant record on any nonempty type. The .ts status note concedes vacuity but keeps the lean.ref."
       }
     ],
     "da-citation-misuse": [

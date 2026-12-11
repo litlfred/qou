@@ -1259,6 +1259,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "694aeac55d12",
+          "ts": "1266f546df73",
+          "lean": "eec14e2a100f"
+        },
+        "result": "pass",
+        "notes": "Objection rebutted: no fake proof; the only derived theorem is the disclosed contrapositive",
+        "reviewed_at": "2026-12-11T16:30:47.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The strongest objection, that the class is inhabited at IsSolution = ⊥, does not survive as a divergence: at the intended predicate the field is exactly branch (B), no instance exists (:54), and levi_nondegenerate_somewhere_of_blowup (:249) is labelled as adding nothing; branch (A)'s withdrawal is backed by beltrami_levi_scalar (:82)."
       }
     ],
     "da-citation-misuse": [
@@ -1499,6 +1518,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "694aeac55d12",
+          "ts": "1266f546df73",
+          "lean": "eec14e2a100f"
+        },
+        "result": "warn",
+        "notes": "Honest and well matched in shape: class LeviDegeneracy IsSolution states branch (B) (Levi scalar vanishing on the high-vorticity set ⇒ vorticity bounded), the branch-(A) Beltrami counterexample is machine-checked, and the BdV–B contrapositive is derived from a cited-theorem class; but solution-hood of Navier–Stokes and curlDir = curl ξ are a caller-supplied predicate IsSolution and a free field, so the PDE content is carried by parameters (Class C).",
+        "reviewed_at": "2026-12-11T16:03:15.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: if for some Ω > 0 the Levi scalar ξ·curl ξ vanishes on H_Ω(t) for every t < T*, then u does not blow up; branch (A) is refuted by u = e^{-νt}(sin z, cos z, 0) with ξ·curl ξ = 1 and bounded |ω|; the BdV–B contrapositive is cited. Sibling levi-degeneracy-conjecture.lean: class LeviDegeneracy (IsSolution : FlowData → Prop) with degenerate_implies_regular : ∀ s, IsSolution s → s.IsVorticityDirection → s.LeviDegenerateOnHighVort → s.VorticityBounded (no instance); beltrami_refutes_branchA proves ξ·curl ξ = 1 and |ω|² ≤ 1 (the NS reduction to the heat equation is stated, beltrami_heat checks it componentwise); blowup_forces_direction_incoherence derives the contrapositive from class BeiraoDaVeigaBerselliCriterion. FlowData.curlDir is an arbitrary field and IsSolution is supplied by the caller, so neither the Navier–Stokes equations nor the curl relation is in the type."
       }
     ],
     "proof-statement-integrity": [
@@ -1514,6 +1552,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "694aeac55d12",
+          "ts": "1266f546df73",
+          "lean": "eec14e2a100f"
+        },
+        "result": "warn",
+        "notes": "Branch (B) stated honestly as a class with no instance; NS solution-hood delegated to a caller predicate IsSolution",
+        "reviewed_at": "2026-12-11T16:30:47.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class LeviDegeneracy (levi-degeneracy-conjecture.lean:240) states ∀ s, IsSolution s → IsVorticityDirection → LeviDegenerateOnHighVort (∃ Ω > 0, ξ·curl ξ = 0 on H_Ω(t) for t < T*, :185) → VorticityBounded — the conjecture's shape. IsSolution and the curl relation of curlDir are not defined in Lean, so the class is satisfiable at a degenerate predicate; no instance is given and the Beltrami counterexample to branch (A) (:76-86) is proved."
       }
     ],
     "proof-no-self-assuming-projection": [

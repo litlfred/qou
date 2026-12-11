@@ -113,7 +113,7 @@ theorem gram_determinant_plancherel_ratio
 -- that needs no assuming.
 --
 -- Worse than redundant, it was VACUOUS AS A PHYSICAL CLAIM. The docstring said "at the
--- substrate value q₀ ≈ 1.1097 for the genus-4 torus pair (T_{2,9}, T_{3,5}), κ ≈ 1.722",
+-- aether value q₀ ≈ 1.1097 for the genus-4 torus pair (T_{2,9}, T_{3,5}), κ ≈ 1.722",
 -- but the statement bound `κ` by an existential unconnected to `gramKappa` — no `q`, no
 -- `n`, no torus pair, no character data. It asserted only that SOME real lies within
 -- 0.001 of 1.722, which 1.722 does. AGENTS.md: "Never launder empirical fits through

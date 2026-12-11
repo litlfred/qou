@@ -1327,6 +1327,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1afce32077d2",
+          "ts": "8526b0b17d15",
+          "lean": "a67c91a49527"
+        },
+        "result": "pass",
+        "notes": "Lean states the .md's claim: defects of two local lifts of the same cocycle differ by the coboundary of a band-valued cochain; refinement-independence cited.",
+        "reviewed_at": "2026-12-11T16:41:01.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.QuantumCharClasses.defect_cohomologous (quantum-characteristic-classes-unique.lean:69) proves, for π with central kernel and lifts ξ, ξ' with π∘ξ' = π∘ξ, that β = ξ'ξ⁻¹ is kernel-valued and defect ξ' = δβ · defect ξ, i.e. the two Čech cocycles are cohomologous, which is the .md statement on a fixed cover."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1638,6 +1657,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1afce32077d2",
+          "ts": "8526b0b17d15",
+          "lean": "a67c91a49527"
+        },
+        "result": "pass",
+        "notes": "Lean states the .md's claim: defects of two local lifts of the same cocycle differ by the coboundary of a band-valued cochain; refinement-independence cited.",
+        "reviewed_at": "2026-12-11T16:41:01.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.QuantumCharClasses.defect_cohomologous (quantum-characteristic-classes-unique.lean:69) proves, for π with central kernel and lifts ξ, ξ' with π∘ξ' = π∘ξ, that β = ξ'ξ⁻¹ is kernel-valued and defect ξ' = δβ · defect ξ, i.e. the two Čech cocycles are cohomologous, which is the .md statement on a fixed cover."
       }
     ],
     "da-citation-misuse": [

@@ -1243,6 +1243,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1f24b2b0c8e8",
+          "ts": "76fb60b8f3fa",
+          "lean": "edd4086bb6ea",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/p1_nonlinear_uniqueness.lean"
+        },
+        "result": "warn",
+        "notes": "Now conj:. (a) and (b) are class fields returned unchanged, (c) follows trivially from an assumed Gronwall distance bound; all norms are free real functions, not tied to q-NS; the md gives no narrative proof.",
+        "reviewed_at": "2026-12-11T16:04:35.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "md: (a) ||B(v)|| <= C_q ||v|| ||d_q v||, (b) dOmega/dt <= Lambda_q Omega, (c) uniqueness. Lean: theorem p1_nonlinear_uniqueness (p1_nonlinear_uniqueness.lean:74) is refine with ctx.q_ladyzhenskaya (field, line 48) and ctx.enstrophy_bound for (a),(b), and derives (c) from the field distance_bound : dist t <= dist 0 * growth t. v_norm, dv_norm, B_norm, Omega are free R -> R. Honest hypothesis encoding with a concrete inequality shape, but the estimates are assumed and not linked to the q-NS system."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1312,6 +1332,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1f24b2b0c8e8",
+          "ts": "76fb60b8f3fa",
+          "lean": "edd4086bb6ea",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/p1_nonlinear_uniqueness.lean"
+        },
+        "result": "fail",
+        "notes": "(a) and (b) are returned class fields; (c) follows from an assumed Gronwall distance bound; norms are free functions unlinked to q-NS.",
+        "reviewed_at": "2026-12-11T16:30:22.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "p1_nonlinear_uniqueness.lean theorem p1_nonlinear_uniqueness [ctx : P1NonlinearUniquenessContext] : (B_norm t <= C_q v_norm t dv_norm t) and (Omega t <= Omega 0 exp(Lambda_q t)) and (dist 0 = 0 -> dist t = 0) := <ctx.q_ladyzhenskaya, ctx.enstrophy_bound, ...>; (c) is derived from field distance_bound : dist t <= dist 0 * growth t. v_norm, dv_norm, B_norm, Omega, distance_v1_v2 are free R -> R, so the .md's q-Ladyzhenskaya inequality, enstrophy bound and uniqueness for the q-NS system are assumed, not stated about solutions."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1616,6 +1656,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1f24b2b0c8e8",
+          "ts": "76fb60b8f3fa",
+          "lean": "edd4086bb6ea",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/p1_nonlinear_uniqueness.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) restates hypotheses (a), (b) and derives (c) from an assumed Gronwall bound, with no q-NS solution in sight.",
+        "reviewed_at": "2026-12-11T16:30:22.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: any functions satisfying the three inequalities inhabit the class, so L(B) proves nothing about divergence-free q-NS solutions; the content of (a)-(c) is exactly the assumed fields, and the .md states them as proved results."
       }
     ],
     "da-citation-misuse": [

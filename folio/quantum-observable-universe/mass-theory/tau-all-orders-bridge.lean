@@ -29,7 +29,7 @@ namespace QOU.MassTheory
 
     **CAVEAT (#1837 — trivially inhabited *for the probed dataset*).**
     The h⁶ empirical probe (`tau_all_orders_h6_empirical.py`) showed that
-    at a fixed substrate `q₀` both `α` and `κ` are constant sequences,
+    at a fixed aether `q₀` both `α` and `κ` are constant sequences,
     and `tauCoeff` has *independent free entries per row*, so every row
     `κ k = Σ_{j ≤ k} tauCoeff k j · α j` is a one-equation /
     `k`-unknowns underdetermined system solved on its own — *provided

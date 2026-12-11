@@ -38,7 +38,7 @@ derivation. See docs/audits/2026-07-11-qbeta-c3-keystone-rescope-anchor-blind.md
     you need the volume; do not cite this. -/
 noncomputable def Vol_4_1 : ℝ := 2.029883212819307
 
-/-- The topological substrate deformation parameter `u`. -/
+/-- The topological aether deformation parameter `u`. -/
 noncomputable def substrate_u : ℝ := 0.008505403136757
 
 /-- The topological crossing number of the electron trefoil (3_1). -/
@@ -52,7 +52,7 @@ noncomputable def interaction_factor : ℝ := crossings_T_3_5 / crossings_3_1
 
 /-- The proposed Q_beta c_3 keystone from the T_{3,5} and 4_1 knot interaction.
     -Vol(4_1) represents the Higgs 4_1 baseline.
-    `u` is the linear substrate deformation.
+    `u` is the linear aether deformation.
     `- interaction_factor * u^2` is the back-reaction. -/
 noncomputable def c_3_keystone (V_4_1 : ℝ) (u : ℝ) (interact : ℝ) : ℝ :=
   -V_4_1 + u - interact * u^2

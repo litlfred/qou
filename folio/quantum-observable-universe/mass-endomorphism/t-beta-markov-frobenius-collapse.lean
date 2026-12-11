@@ -19,7 +19,7 @@
   The twist is essential: the untwisted `τ (X * X)` is not positive on
   `H_n` for `n ≥ 3` (the block's `σ₁σ₂ − σ₂σ₁` example).
 
-  Replaces (bean `qou-uu6g`, 2026-11-22) a substrate-model statement
+  Replaces (bean `qou-uu6g`, 2026-11-22) an aether-model statement
   `(h : X = S) : X * X = S * S := by rw [h]`, which proved nothing about
   the minimum-norm claim.
 

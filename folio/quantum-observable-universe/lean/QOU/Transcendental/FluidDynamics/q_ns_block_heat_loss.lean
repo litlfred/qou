@@ -27,7 +27,7 @@ The energy lost on `[0, T]` is therefore
 ## Results
 
 * `blockLoss_tendsto_zero`: for nonnegative summable mode energies `e` that do not depend on
-  `q` (substrate-layer data, owner ruling 2026-11-27) and `T ≥ 0`,
+  `q` (aether-layer data, owner ruling 2026-11-27) and `T ≥ 0`,
   `blockLoss e T q → 0` as `q → 1⁺`.
 * `no_uniform_loss`: so no `δ > 0` bounds the loss below on a whole window `(1, q₀]`.
 

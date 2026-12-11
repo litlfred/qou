@@ -12,7 +12,7 @@ cancellation as an amplification.  The controlling quantity is the **cancellatio
   `κ(K) = |S(K)| / Σ_λ |t_λ(K)| ∈ [0, 1]`.
 
 This file proves the two facts that make `κ` the right diagnostic, for a general finite alternating
-sum (no substrate input, no `q₀`, no experimental number in the general lemmas):
+sum (no aether input, no `q₀`, no experimental number in the general lemmas):
 
 * `perturbed_sum_dist_le` — a per-block **relative** perturbation of sup-norm `ε` moves the sum by at
   most `ε · Σ|t_λ|`.  Combined with `Σ|t_λ| = |S| / κ`, that is a relative move of up to `ε / κ`:
@@ -112,7 +112,7 @@ theorem exists_annihilating_perturbation (s : Finset ι) (t : ι → ℝ)
 
 Values from `c-knot-cancellation-conditioning.witness.json` (convention D, experimental proton pin,
 `q₀ = 1.1099785827513808…`, exact mpmath at 50 dps, `free_parameters = 0`).  `S` here is the signed
-master sum's magnitude and `T = Σ_λ |t_λ|` its absolute-term total; both are substrate-derived, with
+master sum's magnitude and `T = Σ_λ |t_λ|` its absolute-term total; both are aether-derived, with
 no experimental input. -/
 
 /-- `|S(⁴He)|` — magnitude of the master binding sum at `H₁₂` (77 partitions). -/

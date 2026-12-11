@@ -113,6 +113,25 @@
         "reviewed_at": "2026-11-15T22:57:14.200Z",
         "reviewed_sha": "f84776ece33e7b2ccfa5cfa386fc4c0238ec4a2d",
         "evidence": "Re-review after 93cc4bbea (mass reading moved to a remark). The statement is now the bare identity [3][4] = [2]+[4]+[6], encoded exactly in meson-qcg-fusion-identity.lean (unchanged)."
+      },
+      {
+        "field_hash": {
+          "md": "cdb03cf624c0",
+          "ts": "34026fdab4a4",
+          "lean": "9aeb3e50026a"
+        },
+        "result": "pass",
+        "notes": "Equivalent: meson_qCG_3x4_qInt states [3]_q[4]_q = [2]_q + [4]_q + [6]_q for symmetric q-integers over any CommRing with q a unit and q − q⁻¹ invertible; proved sorry-free via the denominator-cleared ring identity meson_qCG_3x4, the same route as prf:meson-qcg-fusion-identity. Exposition is brief (\"direct expansion\") but names the mechanism.",
+        "reviewed_at": "2026-12-11T16:01:11.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement (.md): \"[3]_q · [4]_q = [2]_q + [4]_q + [6]_q\". Narrative proof (meson-qcg-fusion-identity-proof.md): with [n]_q = (q^n − q^{-n})/(q − q^{-1}), multiply by (q − q^{-1})² to get (q³ − q⁻³)(q⁴ − q⁻⁴) = (q − q⁻¹)((q² − q⁻²) + (q⁴ − q⁻⁴) + (q⁶ − q⁻⁶)), true by expansion. Sibling .lean: theorem meson_qCG_3x4 (q qi : R) (hq : q * qi = 1) proves exactly that cleared identity by factoring the difference through (q·qi − 1) and ring; theorem meson_qCG_3x4_qInt (q : Rˣ) [Invertible (q − q⁻¹)] proves qIntSym q 3 * qIntSym q 4 = qIntSym q 2 + qIntSym q 4 + qIntSym q 6 by linear_combination from it. Ring-first, no fractions in the core identity, no measured value in any proof (the 203 ppm kaon/pion figure appears only in the module docstring)."
       }
     ],
     "proof-statement-integrity": [
@@ -128,6 +147,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "cdb03cf624c0",
+          "ts": "34026fdab4a4",
+          "lean": "9aeb3e50026a"
+        },
+        "result": "pass",
+        "notes": "Fusion identity stated in multiplied and q-integer forms",
+        "reviewed_at": "2026-12-11T17:03:09.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "meson_qCG_3x4 (meson-qcg-fusion-identity.lean:48) states (q^3-q^-3)(q^4-q^-4) = (q-q^-1)((q^2-q^-2)+(q^4-q^-4)+(q^6-q^-6)) given q·qi = 1; meson_qCG_3x4_qInt (:75) states [3]_q[4]_q = [2]_q+[4]_q+[6]_q directly."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -389,6 +427,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "cdb03cf624c0",
+          "ts": "34026fdab4a4",
+          "lean": "9aeb3e50026a"
+        },
+        "result": "pass",
+        "notes": "Objection rebutted: identical identity",
+        "reviewed_at": "2026-12-11T17:03:09.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The referenced decl is the denominator-cleared form of [3][4] = [2]+[4]+[6]; :75 restates it with symmetric q-integers, so nothing is weakened."
       }
     ],
     "da-citation-misuse": [

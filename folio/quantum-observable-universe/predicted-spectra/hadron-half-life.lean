@@ -48,7 +48,7 @@ namespace QOU.Archimedean
     All quantities derived from q — no fitted parameters. -/
 -- Ref: [leitner2026] §6/hadron-half-life
 structure BetaDecayData where
-  /-- Substrate parameter q. -/
+  /-- Aether parameter q. -/
   q : ℝ
   /-- q > 1 (non-classical universe). -/
   q_gt_one : 1 < q

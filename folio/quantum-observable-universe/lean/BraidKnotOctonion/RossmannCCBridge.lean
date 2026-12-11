@@ -8,7 +8,7 @@ import Mathlib.Tactic.Linarith
 **This is a conditional conjecture carrier, NOT a derived result.**  See
 `docs/audits/2026-08-02-rossmann-cc-bridge-deltalambda-realization.md`.
 
-The arc proved (PR #4581) that no *algebraic* substrate grading forces the
+The arc proved (PR #4581) that no *algebraic* aether grading forces the
 single-degree concentration of `Δ_λ`: every genuine graded multiplicity tower
 spreads `V_λ` over both grade-parities and CANCELS to `|χ| < dim`, never `Δ_λ`.
 The one candidate that is *not* an algebraic grading is the **characteristic
@@ -16,7 +16,7 @@ cycle of the archimedean character**:
 
 * `tr_M = Σ_λ y_λ χ_λ` is a character (proved in corpus);
 * IF its archimedean evaluation is a Harish-Chandra invariant eigendistribution
-  `θ` on `𝔤𝔩_n` — **(IDENT), the open substrate identification** — then by
+  `θ` on `𝔤𝔩_n` — **(IDENT), the open aether identification** — then by
   Rossmann II its characteristic cycle `CC(θ)` is a Springer conormal cycle, and
   by Springer 1976 / Shoji the component at `λ` is `V_λ` concentrated in the
   single top degree `2n(λ)` — a **single grade-parity** object;
@@ -52,7 +52,7 @@ The **content field is `single_parity` — this is (IDENT)**: the claim that the
 characteristic cycle of the archimedean character is *single grade-parity*
 (concentrated / cancellation-free), the microlocal concentration Rossmann +
 Springer predict for a genuine invariant eigendistribution.  It is the OPEN
-substrate identification; there is deliberately **no instance** of this class. -/
+aether identification; there is deliberately **no instance** of this class. -/
 class RossmannCCConcentration (Λ : Type*) where
   /-- Wedderburn dimension `dim V_λ` (as a `ℤ`). -/
   dim : Λ → ℤ
@@ -68,7 +68,7 @@ class RossmannCCConcentration (Λ : Type*) where
   total : ∀ l, e l + o l = dim l
   /-- `Δ_λ` is the signed dimension. -/
   target_abs : ∀ l, |target l| = dim l
-  /-- **(IDENT) — the open substrate identification.**  The characteristic cycle
+  /-- **(IDENT) — the open aether identification.**  The characteristic cycle
   of the archimedean character is single grade-parity (cancellation-free). -/
   single_parity : ∀ l, e l = 0 ∨ o l = 0
   /-- The cycle's signed Euler characteristic has the sign of `Δ_λ`. -/

@@ -1645,6 +1645,72 @@
         "reviewed_at": "2026-08-15T21:15:41.696Z",
         "reviewed_sha": "0dd491577c9b9461f7ef4574271d009a5b5126e5"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "acda7d2e836a",
+          "ts": "d6b2123f65d2",
+          "lean": "f55b4f2e9479",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/ReebTuringClassical.lean"
+        },
+        "result": "warn",
+        "notes": "Cited external result (Cardona-Miranda-Peralta-Salas-Presas); Lean covers only the halting-problem consequence and no formalisation bean is named.",
+        "reviewed_at": "2026-12-11T16:08:29.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Lean: theorem ReebTuringClassical (ReebTuringClassical.lean:80), with a docstring (line 43) stating the Cardona–Miranda–Peralta-Salas–Presas result is genuine. The Lean states the halting-problem consequence only; the Reeb-flow construction is cited rather than formalised, and under the trichotomy a cited result should name a formalisation bean, which the block does not."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "acda7d2e836a",
+          "ts": "d6b2123f65d2",
+          "lean": "f55b4f2e9479",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/ReebTuringClassical.lean"
+        },
+        "result": "warn",
+        "notes": "Cited result (provedIn cardona2021); Lean is a disclosed computational shadow (halting problem), far weaker than the Reeb-flow theorem.",
+        "reviewed_at": "2026-12-11T16:31:37.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem ReebTuringClassical (ReebTuringClassical.lean:80) proves exists halts : Nat.Partrec.Code -> Prop, not ComputablePred halts via ComputablePred.halting_problem. The .md claims a Reeb field on a closed 3-manifold simulating any Turing machine with undecidable trajectory reachability; that is carried by the provedIn citation, and the Lean states only undecidability of the halting predicate, with no flow."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "acda7d2e836a",
+          "ts": "d6b2123f65d2",
+          "lean": "f55b4f2e9479",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/ReebTuringClassical.lean"
+        },
+        "result": "warn",
+        "notes": "Lean honest (no fake proof) but unrelated in content to the Reeb flow; the citation carries the result.",
+        "reviewed_at": "2026-12-11T16:31:37.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection: L(B) is Mathlib's halting problem and says nothing about Reeb fields. Rebuttal: the module docstring calls it the computational shadow and the block is cited (provedIn), so nothing is faked; but the Lean does not state the .md theorem."
+      }
     ]
   },
   "source_hashes": {

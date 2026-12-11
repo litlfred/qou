@@ -33,7 +33,7 @@
     "quantum-group",
     "braiding"
   ],
-  "leanRef": "qou:BraidKnotOctonion.r_matrix_braiding_structure",
+  "leanRef": "qou:QOU.Braiding.r_matrix_braiding_structure",
   "text": "r-matrix-braiding-structure.md",
   "leanSource": "r-matrix-braiding-structure.lean",
   "provenance": "authored"

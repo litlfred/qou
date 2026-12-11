@@ -243,13 +243,13 @@ section ConditionalMesonBridge
 
 /-- **Conjecture Carrier (`§3b-cond`, Content-Bearing, Zero Global Instances)**:
 Packages the working-assumption bridge identifying:
-1. a substrate parameter `q > 1`,
+1. an aether parameter `q > 1`,
 2. a positive electromagnetic coupling `α > 0` satisfying the `0`-`sorry` 1-loop Bring–Schwinger
    fixed-point relation (`s = +1`, `G = 4`, `c_loop = (hHecke q)²`), and
 3. the charged kaon-to-pion mass-squared ratio `mK_sq / mpi_sq` with
    `[3]_q [4]_q + (α / π) * (1 + log(1 + hbarQ q))`. -/
 class MesonKaonPionGMOREmBridgeClass (q α mK_sq mpi_sq : ℝ) : Prop where
-  /-- Substrate parameter lies in `q > 1`. -/
+  /-- Aether parameter lies in `q > 1`. -/
   one_lt_q : 1 < q
   /-- Electromagnetic coupling `α` is strictly positive. -/
   alpha_pos : 0 < α

@@ -4,7 +4,7 @@
   Sibling .lean for the `rem:q-beta-direction-sanity-gate` block.
   The §4(d) formalize-first invariant: any candidate Habiro element
   F(q) must have |F(q_0)| in the same order of magnitude as the
-  target observable's substrate ratio.
+  target observable's aether ratio.
 
   Canonical refutation precedent: PR #1850's trace-level Markov-
   stabilization attack (refuted-class row C12) was killed at the
@@ -19,7 +19,7 @@
      class PARAMETRIC over the candidate magnitude per Gemini review
      on PR #1890) — axiomatises the property
      `|m_candidate - target| ≤ threshold · |target|` (order-of-
-     magnitude match against the substrate target).
+     magnitude match against the aether target).
 
   2. `direction_sanity_gate_reject` — the gate rejection lemma: if a
      candidate predicts a magnitude `m` whose distance from target
@@ -45,7 +45,7 @@ namespace QOU.QBeta.DirectionSanityGate
 
 universe u
 
-/-- **The substrate target magnitude.**
+/-- **The aether target magnitude.**
 
     `Q_β^CODATA / (Q_A(q_0) · cos(α_eff(q_0))) ≈ 0.99824` at the
     proton-pinned q_0; the precision-ladder product
@@ -65,7 +65,7 @@ noncomputable def directionSanityThreshold : ℝ := 10
 
 /-- **Direction-sanity gate class (§3b-cond, PARAMETRIC).**
 
-    Parametric over the candidate's substrate magnitude `m_candidate`
+    Parametric over the candidate's aether magnitude `m_candidate`
     (per Gemini high-priority review on PR #1890): allows multiple
     candidates to be checked in the same environment by instantiating
     the class with each candidate's predicted F(q_0) magnitude.

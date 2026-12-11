@@ -1346,6 +1346,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c4a2326df487",
+          "ts": "6771e518470b",
+          "lean": "cbef3f270db2"
+        },
+        "result": "pass",
+        "notes": "Splitting r∘ℓ=id on T(A)=Sym_A(Ω) stated faithfully for any commutative R-algebra; T(O(G))=O(TG), Hopf maps cited; no-integral only for the additive group k[X].",
+        "reviewed_at": "2026-12-11T16:41:00.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.LiftingDescent.tangentRetract_comp_tangentSection (lean/QOU/LiftingDescent/TangentAlgebraSplitting.lean:44) states (tangentRetract).comp(tangentSection) = id for tangentAlgebra = SymmetricAlgebra S Ω[S/R], matching r∘ℓ=id_A. The Hopf structure of O(TG) is cited not formalised; additive_no_integral (TangentNoIntegral.lean:125) covers only k[X], not O(TG) for general G."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1659,6 +1678,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c4a2326df487",
+          "ts": "6771e518470b",
+          "lean": "cbef3f270db2"
+        },
+        "result": "warn",
+        "notes": "Splitting r∘ℓ=id on T(A)=Sym_A(Ω) stated faithfully for any commutative R-algebra; T(O(G))=O(TG), Hopf maps cited; no-integral only for the additive group k[X].",
+        "reviewed_at": "2026-12-11T16:41:00.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.LiftingDescent.tangentRetract_comp_tangentSection (lean/QOU/LiftingDescent/TangentAlgebraSplitting.lean:44) states (tangentRetract).comp(tangentSection) = id for tangentAlgebra = SymmetricAlgebra S Ω[S/R], matching r∘ℓ=id_A. The Hopf structure of O(TG) is cited not formalised; additive_no_integral (TangentNoIntegral.lean:125) covers only k[X], not O(TG) for general G."
       }
     ],
     "da-citation-misuse": [

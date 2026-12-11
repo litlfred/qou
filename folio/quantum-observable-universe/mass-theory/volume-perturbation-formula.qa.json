@@ -801,7 +801,7 @@
           "in_degree": 0,
           "cone_size": 1,
           "depth": 1,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1387,6 +1387,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c849c456baeb",
+          "ts": "37f13add2c92",
+          "lean": "d2aef898f6c2",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/volume_perturbation.lean"
+        },
+        "result": "fail",
+        "notes": "Self-assuming context: delta Phi_k is free and two fields assert it equals z^2 * Vol * [k-3]; uses the old z = 1/(sqrt q + 1/sqrt q), not q^3/(q^2+1); empirical checks absent.",
+        "reviewed_at": "2026-12-11T16:46:49.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "volume_perturbation (lean/QOU/BraidsAndKnots/volume_perturbation.lean:90) rewrites with the VolumePerturbationContext fields markov_peel_factor (δΦ k = z^2 · strandAmplitude k) and strand_amplitude_eq, over free δΦ, strandAmplitude, Vol_41; canonicalVolumePerturbationContext (:100) inhabits it by defining δΦ as the formula (rfl). The context's z_def is z(t^2+1) = t, i.e. z = 1/(√q + 1/√q), whereas the .md states z = q^3/(q^2+1); Vol(4_1) = 2.030 and the Ca/Fe comparisons are not stated."
       }
     ],
     "proof-no-self-assuming-projection": [

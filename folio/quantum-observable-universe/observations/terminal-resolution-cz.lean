@@ -29,9 +29,9 @@ LaTeX label: `ex:terminal-resolution-cz`
 
 namespace QOU.Examples
 
-/-- Numerical record of the lepton ratios at the substrate point. -/
+/-- Numerical record of the lepton ratios at the aether point. -/
 structure CZTerminalResolution where
-  /-- The substrate parameter `q₀`. -/
+  /-- The aether parameter `q₀`. -/
   q₀ : ℝ
   /-- `q₀ > 1`. -/
   q_gt_one : 1 < q₀

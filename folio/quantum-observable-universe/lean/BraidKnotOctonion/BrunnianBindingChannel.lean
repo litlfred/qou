@@ -39,7 +39,7 @@ What this does NOT close (still `qou-brng`): (i) the exact map from `n₊+n₋` 
 channel keeps the full q-dimension self-trace `lw`. Both are stated precisely in
 `docs/audits/2026-08-30-brunnian-binding-channel.md`; neither is asserted here.
 
-Ground ring `ℝ` (§7c: archimedean — uses `q⁻¹`, division, and the substrate ordering `1 < q`),
+Ground ring `ℝ` (§7c: archimedean — uses `q⁻¹`, division, and the aether ordering `1 < q`),
 matching `crossing-energy.lean`. `n₊`, `n₋` are crossing multiplicities (`ℕ`). No fit.
 -/
 import Mathlib.Data.Real.Basic
@@ -91,7 +91,7 @@ theorem brunnian_countChannel_eq (m : ℕ) (q : ℝ) :
   unfold countChannel
   ring
 
-/-- **Binding survives the Brunnian vanishing.** For a crossing pair (`m > 0`) at a substrate
+/-- **Binding survives the Brunnian vanishing.** For a crossing pair (`m > 0`) at an aether
 modulus `q > 1`, the count channel is strictly positive — so the mutual energy is nonzero even
 though the pairwise linking number is zero. This is the crux of `qou-brng`'s "surviving route":
 the coordination count is the correct, non-vanishing binding multiplier for a Brunnian nuclear

@@ -1383,6 +1383,27 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4cc10555660b",
+          "ts": "8a5cc98c1556",
+          "lean": "3f122931f9ec",
+          "lean_ref": "e1645750fe54",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/FibreRankGrowthDischarge.lean"
+        },
+        "result": "warn",
+        "notes": "Item 1 matches; item 2 is proved under N46 (FibreRanks + PolyBounded), not the rank-naturality hypotheses the .md states.",
+        "reviewed_at": "2026-12-11T17:00:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidsAndKnots.FibreRankGrowth.volume_from_rigidity_of_growth (FibreRankGrowthDischarge.lean:97) takes 2 regular, a skew pairing B, FibreRanks n d, d ≥ 0 and PolyBounded d, and proves (∀ v, B v v = 0) ∧ n = 2 ∧ exteriorSquareDim n = 1. The .md item 2 assumes rank-naturality with r = 1 instead."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1654,6 +1675,27 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4cc10555660b",
+          "ts": "8a5cc98c1556",
+          "lean": "3f122931f9ec",
+          "lean_ref": "e1645750fe54",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/FibreRankGrowthDischarge.lean"
+        },
+        "result": "warn",
+        "notes": "Partial, disclosed: the block header says 'derived given named choice N46, through the equivalent conj:fibre-rank-naturality', but the statement's item 2 hypotheses (s + r = n², s - r = n, r = 1) are not those of the Lean.",
+        "reviewed_at": "2026-12-11T17:00:29.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidsAndKnots.FibreRankGrowth.volume_from_rigidity_of_growth (FibreRankGrowthDischarge.lean:97) takes 2 regular, a skew pairing B, FibreRanks n d, d ≥ 0 and PolyBounded d, and proves (∀ v, B v v = 0) ∧ n = 2 ∧ exteriorSquareDim n = 1. The .md item 2 assumes rank-naturality with r = 1 instead."
       }
     ],
     "da-citation-misuse": [

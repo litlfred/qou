@@ -114,6 +114,25 @@
         "reviewed_at": "2026-12-11T15:36:48.779Z",
         "reviewed_sha": "d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1",
         "evidence": "q_gaussian_solves_q_heat_statement (q-gaussian-solves-q-heat.lean, new): heat eq with -Delta_q = q^-2 nabla^2 on Reeb-invariant data (stated hypothesis), unit mass + positivity, delta_0 limit via peak-function lemma for integrable g continuous at 0; kernel formula checked = standard heat kernel with D=q^-2. Axioms standard."
+      },
+      {
+        "field_hash": {
+          "md": "8c74c6a34a0e",
+          "ts": "e2a897fa68f0",
+          "lean": "bb17e111febe"
+        },
+        "result": "warn",
+        "notes": "Class B: the q-heat equation identity is genuinely proved, but the reduction of Delta_q and the delta_0 concentration limit are not formalised.",
+        "reviewed_at": "2026-12-11T16:08:28.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Lean: theorem qGaussianSolvesQHeat (q-gaussian-solves-q-heat.lean:44) with hq : 0 < q, together with qGaussian_classical_limit (line 142), qGaussian_variance (line 163) and qGaussian_integral_eq_one (line 185). The narrative's reduction of the q-Laplacian and the concentration to delta_0 have no Lean counterpart, so the formalisation is partial."
       }
     ],
     "proof-statement-integrity": [
@@ -129,6 +148,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8c74c6a34a0e",
+          "ts": "e2a897fa68f0",
+          "lean": "bb17e111febe"
+        },
+        "result": "warn",
+        "notes": "PDE identity genuine; the delta_0 initial-limit half of the statement is not stated.",
+        "reviewed_at": "2026-12-11T16:31:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "qGaussianSolvesQHeat (q-gaussian-solves-q-heat.lean:44) proves d/dt G_q = (q^2)^-1 * sum_i d^2/dr^2 G_q along each axis for t > 0, i.e. partial_t G = -Delta_q G with Delta_q = -q^-2 Laplacian; qGaussian_integral_eq_one (line 185) gives unit mass. The .md also asserts lim_{t->0} G_q(t,.) = delta_0, which its docstring says is not part of the statement."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -390,6 +428,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8c74c6a34a0e",
+          "ts": "e2a897fa68f0",
+          "lean": "bb17e111febe"
+        },
+        "result": "warn",
+        "notes": "Lean honest but omits the fundamental-solution limit.",
+        "reviewed_at": "2026-12-11T16:31:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection: 'fundamental solution' requires the delta_0 limit, absent from L(B). Partly rebutted: the heat equation is derived by differentiation and normalisation is proved, so concentration is the only missing piece, disclosed in the Lean docstring."
       }
     ],
     "da-citation-misuse": [

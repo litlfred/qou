@@ -797,7 +797,7 @@
           "in_degree": 0,
           "cone_size": 7,
           "depth": 6,
-          "pagerank": 0.000076,
+          "pagerank": 7.6e-05,
           "edge_span_max": 0,
           "edge_span_mean": 0,
           "worst_target": ""
@@ -1319,6 +1319,46 @@
         "reviewed_at": "2026-12-11T16:27:21.232Z",
         "reviewed_sha": "f03c166e2fdaef35e7e676d1192788aa0812f410",
         "evidence": "round 2: only the .ts title/tags changed; title now 'Dominant normal-form terms ... A<=3', matching the .md statement and knot_operator_nf; knot types now only in rem:knot-operator-transition-closures (title + tags)"
+      },
+      {
+        "field_hash": {
+          "md": "04139c786388",
+          "ts": "01e566cb701b",
+          "lean": "203d18f0a1b9",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/KnotOperatorTransition.lean"
+        },
+        "result": "warn",
+        "notes": "Ref repointed to knot_operator_nf, which proves the five H3(q) normal-form expansions for any shift c (dominant coefficient 1, others in hR), matching the table's Dominant NF column and proof Steps 1-2 coefficient for coefficient at c=1/2. The Knot type column (Step 3: closures are unknot / Hopf link via Markov moves) is not formalised (no link-isotopy infrastructure); it rests on the cited Markov theorem. Algebraic half agrees; topological half cited, not Lean.",
+        "reviewed_at": "2026-12-11T19:32:06.000Z",
+        "reviewed_sha": "39ae054e5133fceb3a492761336016804dea8dae",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/KnotOperatorTransition.lean:41"
+      },
+      {
+        "field_hash": {
+          "md": "04139c786388",
+          "ts": "01e566cb701b",
+          "lean": "203d18f0a1b9",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/KnotOperatorTransition.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Step 2 expansions match knot_operator_nf for a general shift c (checked at c=1/2 against the five displayed expansions; basis index 3 = L_-, 4 = L_+). The general reduced-word argument of Step 2 is replaced by explicit computation (fine), but Step 3 (closures: unknot, unknot, Hopf link via Markov moves) and Step 4 have no Lean counterpart. Class C.",
+        "reviewed_at": "2026-12-11T19:53:21.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/KnotOperatorTransition.lean:43"
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1388,6 +1428,46 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "04139c786388",
+          "ts": "122f9b9226d7",
+          "lean": "43336875b0cf",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/knot_operator_transition.lean"
+        },
+        "result": "fail",
+        "notes": "Library Lean is a lookup table (nucleonAdditionKnot by cases, rfl) and asserts a trefoil at A >= 3, contradicting the .md table (Hopf link T(2,2) for 4He); no NF/dominance claim encoded.",
+        "reviewed_at": "2026-12-11T16:38:28.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem knot_operator_transition (lean/QOU/BraidsAndKnots/knot_operator_transition.lean:58) proves nucleonAdditionKnot A = .trefoil for A >= 3 by rfl from a hand-written def. The .md claims dominant normal-form terms modulo h of explicit H_3 operators with knot types unknot/unknot/Hopf; none of that is stated, and the encoded knot type differs."
+      },
+      {
+        "field_hash": {
+          "md": "04139c786388",
+          "ts": "01e566cb701b",
+          "lean": "203d18f0a1b9",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/KnotOperatorTransition.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: knot_operator_nf is non-vacuous and ring-first (h, c free in a commutative ring), but it is marked 'Partial': the knot-type column, half of the proposition, is not formalised, and 'dominant term mod h' is only visible by inspection of the coefficient vectors, not stated. Electron word sigma_0 sigma_1 sigma_0 -> Hopf link is consistent with the ruling.",
+        "reviewed_at": "2026-12-11T19:53:21.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/KnotOperatorTransition.lean:43"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1892,6 +1972,46 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "04139c786388",
+          "ts": "122f9b9226d7",
+          "lean": "43336875b0cf",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/knot_operator_transition.lean"
+        },
+        "result": "fail",
+        "notes": "Library Lean is a lookup table (nucleonAdditionKnot by cases, rfl) and asserts a trefoil at A >= 3, contradicting the .md table (Hopf link T(2,2) for 4He); no NF/dominance claim encoded.",
+        "reviewed_at": "2026-12-11T16:38:28.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem knot_operator_transition (lean/QOU/BraidsAndKnots/knot_operator_transition.lean:58) proves nucleonAdditionKnot A = .trefoil for A >= 3 by rfl from a hand-written def. The .md claims dominant normal-form terms modulo h of explicit H_3 operators with knot types unknot/unknot/Hopf; none of that is stated, and the encoded knot type differs."
+      },
+      {
+        "field_hash": {
+          "md": "04139c786388",
+          "ts": "01e566cb701b",
+          "lean": "203d18f0a1b9",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/KnotOperatorTransition.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Strongest case: the block's headline (fourth nucleon is the first non-unknot closure) rests entirely on the unformalised Step 3; Lean covers only the Hecke algebra expansions.",
+        "reviewed_at": "2026-12-11T19:53:21.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/KnotOperatorTransition.lean:43"
       }
     ],
     "milnor-amalgamated-flow": [

@@ -11,7 +11,7 @@ generic commutative ring (§7c, ring-first), the branch equations of the
 fundamental 2-cycle `{q⁻¹, 1 + q⁻¹}`, the fixed-point and short-cycle
 classifications, domain non-invariance, generic termination from a descent
 measure, the `[2]_q`-adic valuation bookkeeping on `ℤ[q]`, and the arithmetic
-bundle `SkeinCollatzArith` induced by the substrate parameter `q`.
+bundle `SkeinCollatzArith` induced by the aether parameter `q`.
 
 The conjecture class `QCollatz` that this file used to carry was retired to the
 Recycle Bin on 2026-12-07 (see the note below); no declaration here assumes
@@ -313,21 +313,21 @@ theorem reaches_of_descent_of_forward {α : Type*} [DecidableEq α] (f : α → 
       obtain ⟨k, hk⟩ := IH (μ (f x)) hlt (f x) rfl (hfwd x hx hc)
       exact ⟨k + 1, by rw [Function.iterate_succ_apply]; exact hk⟩
 
-/-! ### The map's arithmetic descends from the QOU substrate parameter (Tier C #8, brick 1)
+/-! ### The map's arithmetic descends from the QOU aether parameter (Tier C #8, brick 1)
 
-A quantum observable universe furnishes a single substrate parameter `q`. The
+A quantum observable universe furnishes a single aether parameter `q`. The
 bundle below shows that the **entire** Skein-Collatz `q`-arithmetic — the
 `q`-integers `[2]_q`, `[3]_q`, the Skein divisibility identity, the contraction
 gap, and the Bézout coprimality — is *determined by `q` alone*, with every
 identity holding **by construction** (proved, not axiomatised). This makes
-explicit that the categorical data descends from the substrate parameter rather
+explicit that the categorical data descends from the aether parameter rather
 than being posited. Bricks 2–3 (see bean `qcz17`) link `q` to an actual
 `QuantumObservableUniverse` and its Reeb-bundle Skein module `𝒮(q) ≅ ℤ[q^{±1}]`. -/
 
-/-- The Skein-Collatz arithmetic induced by a substrate parameter `q`
+/-- The Skein-Collatz arithmetic induced by an aether parameter `q`
     (a QOU's `q₀`, as an element of the Skein ring `R`). -/
 structure SkeinCollatzArith (R : Type u) [CommRing R] where
-  /-- The substrate parameter furnished by the QOU. -/
+  /-- The aether parameter furnished by the QOU. -/
   q : R
 
 namespace SkeinCollatzArith
@@ -354,7 +354,7 @@ theorem coprime : a.qi3 - a.q * a.qi2 = 1 := by
 
 /-- The odd-branch defining equation at `q⁻¹` (the fundamental cycle) follows
     from the induced arithmetic whenever `q` is invertible — so the fundamental
-    2-cycle is likewise determined by the substrate parameter. -/
+    2-cycle is likewise determined by the aether parameter. -/
 theorem fundamental_odd_step (qinv : R) (hq : a.q * qinv = 1) :
     (1 + qinv) * a.qi2 = a.qi3 * qinv + 1 := by
   simp only [qi2, qi3]; linear_combination (-a.q) * hq

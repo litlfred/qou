@@ -2398,6 +2398,25 @@
         "severity": "major",
         "evidence": "q-heat-equation-unique.lean:41-44: theorem QHeatEquation.unique_solution (H₁ H₂ : QHeatEquation S) (h_dq : H₁.dq_u = H₂.dq_u) : H₁.dt_u = H₂.dt_u; md: 'for every u0 ∈ V there is exactly one solution with u(0) = u0, namely π_j u(t) = exp(-tΔ_q|V_j)π_j u0'.",
         "notes": "md claims existence and uniqueness of the solution of du/dt = -Δ_q u on V = ⊕V_j with u(0)=u0, given by π_j u(t) = exp(-tΔ_q|V_j)π_j u0. Lean QOU.QHeatEquation.unique_solution only shows two QHeatEquation records with equal dq_u have equal dt_u (rewrite through the evolves field); dt_u and dq_u are free fields not tied to u, no initial data, no exponential (Class A stub weakening; acknowledged in the .ts caveats). Proposed fix: formalise per-component on a finite-dim V_j: for a linear Δ on a finite-dim space, any differentiable u with u' = -Δu, u 0 = u0 equals exp(-tΔ)u0 (Mathlib NormedSpace.exp / ODE uniqueness via d/dt(exp(tΔ)u)=0), then sum over j; repoint lean.ref."
+      },
+      {
+        "field_hash": {
+          "md": "fb47ec3928f7",
+          "ts": "4efd3c2caddf",
+          "lean": "de8ceba9287c"
+        },
+        "result": "warn",
+        "notes": "Conjecture block (tracking qou-mpxa) whose lean.ref resolves to QHeatEquation.unique_solution, an honest but much weaker statement (equal dq_u => equal dt_u, a rewrite of the evolves field); it does not encode initial-value existence/uniqueness on a direct sum of finite-dim spaces (class A/B weakening, disclosed in the .ts caveats and Lean docstring). Not a fake proof.",
+        "reviewed_at": "2026-12-11T15:56:28.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md states 'for every u_0 in V there is exactly one solution with u(0) = u_0, namely pi_j u(t) = exp(-t Delta_q|_{V_j}) pi_j u_0'. q-heat-equation-unique.lean:40-44 proves 'theorem QHeatEquation.unique_solution {S} (H1 H2 : QHeatEquation S) (h_dq : H1.dq_u = H2.dq_u) : H1.dt_u = H2.dt_u' by 'rw [H1.evolves t x, h_dq, <- H2.evolves t x]', and its docstring calls this 'the algebraic-shadow uniqueness; the analytic uniqueness (full Cauchy data ...) is ... out of scope'. The 2026-12-08 status note says the Lean 'only shows that equal dq_u gives equal dt_u'. The accompanying argument (w(t) = exp(t Delta_q) pi_j u(t) has zero derivative) is a complete classical proof not reflected in Lean; header still reads prop:q-heat-equation-unique."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2537,6 +2556,25 @@
         "severity": "major",
         "evidence": "Full read at b7fc183094e: statement now explicit (algebraic direct sum of finite-dimensional Delta_q-stable V_j, solution = componentwise differentiable map) with the componentwise exponential formula.",
         "notes": "Consistent with proof-narrative-lean-equiv fail/major on this block: the Lean does not derive the .md claim (structure extensionality / rfl on a definition / weaker statement / unfolding / unconstrained context, as recorded there). Disclosed in the block's authorNotes or Lean docstring."
+      },
+      {
+        "field_hash": {
+          "md": "fb47ec3928f7",
+          "ts": "4efd3c2caddf",
+          "lean": "de8ceba9287c"
+        },
+        "result": "fail",
+        "notes": "Lean ref still names QHeatEquation.unique_solution, which only shows equal dq_u fields give equal dt_u fields (one rewrite of evolves); it states nothing about initial values, Δ_q on ⊕V_j, or the exp(-tΔ_q|V_j) formula.",
+        "reviewed_at": "2026-12-11T16:57:57.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QHeatEquation.unique_solution (q-heat-equation-unique.lean:42) proves H₁.dt_u = H₂.dt_u from H₁.dq_u = H₂.dq_u via evolves. The .md claims for every u_0 ∈ ⊕_j V_j exactly one solution with u(0) = u_0, namely π_j u(t) = exp(-tΔ_q|V_j) π_j u_0; the .ts caveat concedes the Lean 'does not formalise the initial-value uniqueness'."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -3015,6 +3053,25 @@
         "severity": "major",
         "evidence": "Full read at b7fc183094e: statement now explicit (algebraic direct sum of finite-dimensional Delta_q-stable V_j, solution = componentwise differentiable map) with the componentwise exponential formula.",
         "notes": "Consistent with proof-narrative-lean-equiv fail/major on this block: the Lean does not derive the .md claim (structure extensionality / rfl on a definition / weaker statement / unfolding / unconstrained context, as recorded there). Disclosed in the block's authorNotes or Lean docstring."
+      },
+      {
+        "field_hash": {
+          "md": "fb47ec3928f7",
+          "ts": "4efd3c2caddf",
+          "lean": "de8ceba9287c"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) is a near-tautology about record fields, far weaker than S(B), and is still presented as the block's Lean.",
+        "reviewed_at": "2026-12-11T16:57:57.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: S(B) is existence and uniqueness for the linear ODE on each finite-dimensional V_j; L(B) (q-heat-equation-unique.lean:42) never mentions u, u(0) or V_j and follows from the structure's own evolves field, so it is a vacuous stand-in, acknowledged as such in the .ts but not unlinked."
       }
     ],
     "da-citation-misuse": [

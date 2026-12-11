@@ -22,7 +22,8 @@
     "no-fitting",
     "uniqueness",
     "bring",
-    "residue"
+    "residue",
+    "open-conjecture"
   ],
   "leanRef": "qou:QOU.BraidKnot.bring_residue_equation",
   "text": "bring-residue-resolvent.md",

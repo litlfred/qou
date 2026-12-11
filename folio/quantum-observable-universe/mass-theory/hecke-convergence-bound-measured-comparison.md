@@ -1,0 +1,3 @@
+**Measured comparison.** The constants of the [Hecke convergence bound](#rem:hecke-convergence-bound) are fitted, not derived. The recorded mean absolute errors (MAE) of the numerical evaluations are about $0.10\%$ at $H_3$, $0.020\%$ at $H_4$ and $0.006\%$ at $H_5$. Successive ratios give a geometric-mean rate $r \approx 4.1$.
+
+Rounding to $C = 0.001$ and $r = 4$ gives the model error $0.001 \cdot 4^{-(k-3)}$. At $k = 11$ this is $0.001 \cdot 4^{-8} \approx 1.53 \times 10^{-8}$, below the $2 \times 10^{-8}$ floor set by the precision of $q_0$. Both constants were fitted to three data points, so this level is an extrapolation of a fit and not a prediction.

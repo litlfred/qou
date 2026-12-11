@@ -59,7 +59,7 @@ with `h = q - q⁻¹`.
 The `d = -h/2` case needs `q^2 + 1 ≠ 0` as a hypothesis. It is NOT provable
 without one: over a field with `q^2 = -1` the denominator `-(q + q⁻¹)/2`
 vanishes and the ratio is undefined. Carried as an explicit hypothesis rather
-than specialised to `ℝ`, per the §7c base-ring convention — the substrate
+than specialised to `ℝ`, per the §7c base-ring convention — the aether
 reading has `q` real and `> 1`, where it holds, but nothing here needs the
 ordering. -/
 
@@ -93,7 +93,7 @@ Needs BOTH hypotheses, and neither is removable:
   `q - h/2 = (q + q⁻¹)/2` is simply false;
 * `q ^ 2 + 1 ≠ 0` — where `q ^ 2 = -1` the denominator vanishes and the ratio
   is undefined.
-Both hold in the substrate reading (`q` real, `q > 1`), but the ordering is not
+Both hold in the aether reading (`q` real, `q > 1`), but the ordering is not
 what makes them true, so they are carried as hypotheses rather than by
 specialising to `ℝ` — §7c. -/
 theorem symAltRatio_half (q : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0)
@@ -128,7 +128,7 @@ to a single pair-count, and it is why `Phi_2` — unlike `Phi_1` — needs no
 Markov parameter and is therefore convention-independent.
 
 These are stated over a `CommRing` with no ordering and no `q` at all: `h` is a
-free variable, so nothing here depends on `h = q - q⁻¹`, on the substrate
+free variable, so nothing here depends on `h = q - q⁻¹`, on the aether
 anchor, or on the C/D convention. (§7c: generic base ring; the archimedean
 reading specialises later.) -/
 
@@ -177,7 +177,7 @@ Equivalently `1 + h^2/4 = ((q + q⁻¹)/2)^2 = ([2]_q / 2)^2` when `h = q - q⁻
 which is the form used in the notation register.
 
 `h` is free — nothing here fixes `h = q - q⁻¹`, so the statement is independent
-of the substrate anchor AND of the Markov convention (no `z` occurs). That
+of the aether anchor AND of the Markov convention (no `z` occurs). That
 independence is the load-bearing part: it is why the C→D excision moves `Phi_1`
 and leaves `Phi_2` alone. -/
 theorem detT_half (h : K) (h2 : (2 : K) ≠ 0) :

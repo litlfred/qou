@@ -135,6 +135,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fa1fc8c5e2d3",
+          "ts": "1a4ace6318d4",
+          "lean": "17fd4b199335"
+        },
+        "result": "pass",
+        "notes": "delta_q at the torus writhe equals h[w]_q, stated ring-first for q a unit; minimal-strand condition only fixes w.",
+        "reviewed_at": "2026-12-11T16:44:37.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "torus_deltaQ_eq_h_qbracket (torus-knot-delta-q-writhe.lean:82) proves deltaQ q (torusWrithe m p) = (q - q⁻¹) * qbracket q (torusWrithe m p) for every q : Rˣ, m, p, with torusWrithe m p = (m-1)p and qbracket the Laurent-polynomial [w]_q; qbracket_eq_div (:99) recovers the quotient form over a field. The .md's content is exactly this factorisation (the minimal-strand condition selects w and does not affect the identity)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -396,6 +415,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fa1fc8c5e2d3",
+          "ts": "1a4ace6318d4",
+          "lean": "17fd4b199335"
+        },
+        "result": "pass",
+        "notes": "Objection that the Lean ignores the m <= p condition is rebutted: the identity holds for every w, and the .md says the content is the factorisation.",
+        "reviewed_at": "2026-12-11T16:44:37.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) drops the braid-index hypothesis m ≤ p. Rebutted: the .md says 'the content of the statement is the factorisation q^w - q^{-w} = h[w]_q', which torus_deltaQ_eq_h_qbracket (torus-knot-delta-q-writhe.lean:82) proves for all (m,p), a strengthening; the condition only fixes which w is read off a given knot."
       }
     ],
     "da-citation-misuse": [
@@ -1523,7 +1561,7 @@
           "in_degree": 0,
           "cone_size": 2,
           "depth": 2,
-          "pagerank": 0.000078,
+          "pagerank": 7.8e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": "emits fwd-ref to quantum-observable-universe/predicted-spectra: prop:alpha-em-categorical-trace-ratio"

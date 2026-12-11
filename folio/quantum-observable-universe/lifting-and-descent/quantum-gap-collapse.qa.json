@@ -1251,6 +1251,25 @@
         "severity": "major",
         "evidence": "Lean proves items 1 and 4 only, over ℝ and only as q → 1⁺ (ℏ → 0, \\|Ω\\|→ ∞). Items 2 (d_q → d), 3 (R(q) → id⊗id), the claim 𝓛(A_q) = 𝒪(B_cl), and the Serre-duality descent are not encoded (docstring defers to a `braiding_trivializes` field). No `prf:` block",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "62a6316e9c13",
+          "ts": "8a565808cce5",
+          "lean": "c0411b519e9c"
+        },
+        "result": "pass",
+        "notes": "Equivalent: items 1, 2, 4 proved as real limits over ℝ in quantum_gap_collapse, item 3 as braiding_monodromy_collapse from the classical-limit clause; narrative explains each and matches",
+        "reviewed_at": "2026-12-11T15:54:30.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md states ħ_q = 1 - q⁻¹ → 0, d_q → d (over ℝ, every z ≠ 0, every polynomial), R(q) → id⊗id, Ω_q → ∞. Sibling quantum-gap-collapse.lean:177 theorem quantum_gap_collapse proves 'Tendsto planck (nhdsWithin 1 (Set.Ioi 1)) (nhds 0) ∧ (∀ p z, z ≠ 0 → Tendsto (fun q => jacksonDeriv q ...) (𝓝[≠] 1) (𝓝 (p.derivative.eval z))) ∧ Tendsto reebPeriod ... atTop' with planck q := 1 - q⁻¹ (line 47); braiding_monodromy_collapse (line 202) proves F.map (β_X Y ≫ β_Y X) = 𝟙 from the hβ clause, exactly the double-braiding argument of the -proof.md. No sorry; the narrative explains the difference-quotient and monodromy mechanisms rather than listing Lean facts."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1320,6 +1339,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "62a6316e9c13",
+          "ts": "8a565808cce5",
+          "lean": "c0411b519e9c"
+        },
+        "result": "pass",
+        "notes": "Items 1, 2, 4 stated as genuine real limits; item 3 derived as monodromy collapse from the classical-limit functor's braiding clause.",
+        "reviewed_at": "2026-12-11T16:41:01.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.AlgebraicSubstrate.quantum_gap_collapse (quantum-gap-collapse.lean:177) proves planck q = 1 - q⁻¹ → 0 as q→1⁺, the Jackson derivative of every real polynomial → p' at every z ≠ 0, and reebPeriod → ∞; braiding_monodromy_collapse (:202) gives F(σ_{Y,X}σ_{X,Y}) = 𝟙 for a monoidal F sending braidings to swaps. Matches the .md's items over ℝ as scoped."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1640,6 +1678,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "62a6316e9c13",
+          "ts": "8a565808cce5",
+          "lean": "c0411b519e9c"
+        },
+        "result": "pass",
+        "notes": "Items 1, 2, 4 stated as genuine real limits; item 3 derived as monodromy collapse from the classical-limit functor's braiding clause.",
+        "reviewed_at": "2026-12-11T16:41:01.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.AlgebraicSubstrate.quantum_gap_collapse (quantum-gap-collapse.lean:177) proves planck q = 1 - q⁻¹ → 0 as q→1⁺, the Jackson derivative of every real polynomial → p' at every z ≠ 0, and reebPeriod → ∞; braiding_monodromy_collapse (:202) gives F(σ_{Y,X}σ_{X,Y}) = 𝟙 for a monoidal F sending braidings to swaps. Matches the .md's items over ℝ as scoped."
       }
     ],
     "da-citation-misuse": [

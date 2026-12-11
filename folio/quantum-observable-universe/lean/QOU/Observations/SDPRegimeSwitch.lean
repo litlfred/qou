@@ -47,7 +47,7 @@ variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     positive-semidefiniteness is **derived** in `SDPRegimeSwitch`. -/
 class SDPRegimeSwitchContext (R : Type*) [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] where
-  /-- The substrate parameter `q`. -/
+  /-- The aether parameter `q`. -/
   q : R
   /-- Proton number `Z`. -/
   Z : ℕ

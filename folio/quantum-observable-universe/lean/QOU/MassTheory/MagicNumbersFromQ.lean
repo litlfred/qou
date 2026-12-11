@@ -23,7 +23,7 @@ LaTeX: `\label{conj:magic-numbers-from-q}`
 
 This file encodes:
 
-* no pinned substrate value: every statement takes `q` as a variable;
+* no pinned aether value: every statement takes `q` as a variable;
 * `Phi_signal` — defined as a **concrete tabulation of manuscript
   Table 1**, taking the values `(Z=8 → 33.2, Z=20 → 20.4,
   Z=28 → 4.4)` at `K = 10` and `0` elsewhere. The tabulation is
@@ -46,12 +46,12 @@ namespace QOU.AtomicMass
 
 open scoped BigOperators
 
-/-! ## Substrate parameter -/
+/-! ## Aether parameter -/
 
 /- No pinned decimal `q₀` here. The former `q_zero := 11097/10000` (the stale decimal
    `1.1097`) is retired (owner card 2026-12-11, "Restate symbolic, retire windows"; copy in fsh-guts
    `retired-lean/q-1-1097-literals-2026-12-11/`). The `Phi_signal` tabulation branches only
-   on `K` and `Z`, so every statement below holds at every substrate parameter `q`. -/
+   on `K` and `Z`, so every statement below holds at every aether parameter `q`. -/
 
 /-! ## Hoefsmit character signal — concrete tabulation
 
@@ -215,7 +215,7 @@ theorem mem_predictedMagicNumbers (Z : ℕ) :
 /-- **Magic numbers from `q`.** Each predicted magic number `Z` in
     `{8, 20, 28}` (the open-shell positions visible at the
     Hecke truncation `K = 10`) has positive second-difference
-    signal `δ² Φ_K(Z; q₀) > 0` at the pinned substrate value.
+    signal `δ² Φ_K(Z; q₀) > 0` at the pinned aether value.
 
     `Z = 2` is below the `K = 3` Hecke threshold and therefore not
     covered by this `K = 10` second-difference test (it appears at
@@ -273,7 +273,7 @@ theorem delta2_Phi_q_independent (K Z : ℕ) (q q' : ℝ) :
       Phi_signal_q_independent K (Z - 2) q q']
 
 /-- **The headline theorem holds at every `q`, not only at `q₀`.**
-    Pinning the substrate value in `magic_numbers_from_q` is
+    Pinning the aether value in `magic_numbers_from_q` is
     presentational: the same statement is provable at `q = 0`. -/
 theorem magic_numbers_from_q_holds_at_every_q (q : ℝ) :
     ∀ Z, Z ∈ [8, 20, 28] → delta2_Phi 10 Z q > 0 := by

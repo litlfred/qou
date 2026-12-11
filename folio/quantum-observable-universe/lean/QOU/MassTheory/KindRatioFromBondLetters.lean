@@ -88,7 +88,7 @@ noncomputable def zD (q : R) : R := q ^ 3 / (q ^ 2 + 1)
 
 /-- The Hecke quadratic constant `h = q − q⁻¹`. -/
 noncomputable def hq (q : R) : R := QStep.stepTwo q q⁻¹
-/-- The substrate flavour split `δ = (q−1)²(1 − q⁻⁴)/3`. -/
+/-- The aether flavour split `δ = (q−1)²(1 − q⁻⁴)/3`. -/
 noncomputable def flavorDelta (q : R) : R := (q - 1) ^ 2 * (1 - (q ^ 4)⁻¹) / 3
 
 /-- The production `pn` mixing weight, ctype `averaged_weighted`. -/
@@ -154,7 +154,7 @@ theorem rho_pp_div_rho_nn (q : R) (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
 /-- **The derived weighting leaves the uniform locus.** If the two like-pair
 kind-ratios coincided, the carrier would be back on the uniform premise
 `BrunnianTripleExhaustion` assumes. They coincide only where `q⁴ = 1`, and the
-substrate `q₀ ≈ 1.10998` is not such a point — so the escape
+aether `q₀ ≈ 1.10998` is not such a point — so the escape
 `KindDependentBondBreaksIntegrality` names is genuinely taken. Stated in the
 direction that needs no characteristic hypothesis. -/
 theorem kind_ratios_eq_of_q_pow_four_eq_one (q : R) (hq0 : q ≠ 0)

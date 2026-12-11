@@ -351,8 +351,9 @@ def riemannHurwitzTotalRam (g_X g_Y d : ℕ) : ℤ :=
     - Base-ring invertibility `2, 3, 5, 6, 120 ∈ Rˣ` (and Jacobian smoothness
       on integral-domain fibres);
     - **(1) Woronowicz 3D calculus**: `Module.finrank R (WoronowiczCotangent R) = 3`;
-    - **(2) Observability**: every Casimir intertwiner `V₀ → W` at the adjoint
-      spin-`1` Casimir (`q = 1`) vanishes over `R` (`Hom(1, V₁) = 0`);
+    - **(2) Observability**: for every `q, q⁻¹ ∈ R` with `[2]_q = q + q⁻¹ ∈ Rˣ`,
+      every Casimir intertwiner `V₀ → W` at the adjoint spin-`1` Casimir
+      vanishes over `R` (`Hom(1, V₁) = 0`); at `q = q⁻¹ = 1` the unit is `2`;
     - **(3) Yekutieli / Kummer obstruction**: for any `κ : ℕ → ℤ` satisfying
       `κ n = 0 ↔ (n : ℤ) ∣ bringsDerivedEuler` for `n > 0`, `κ n = 0 ↔ n ∈ {1, 2, 3, 6}`;
     - **(4) Euler characteristic**: `bringsDerivedGenus = 4` and `bringsDerivedEuler = −6`;
@@ -360,12 +361,12 @@ def riemannHurwitzTotalRam (g_X g_Y d : ℕ) : ℤ :=
       realised over `6` branch points (`2 · 3 + 4 · 2 = 14`). -/
 -- Ref: [leitner2026] brings-surface/brings-is-qou.md
 theorem brings_is_qou (R : Type*) [CommRing R] [Nontrivial R]
-    (h30 : IsUnit (30 : R)) :
+    (h30 : IsUnit (30 : R)) (q qinv : R) (h2q : IsUnit (q + qinv)) :
     (IsUnit (2 : R) ∧ IsUnit (3 : R) ∧ IsUnit (5 : R) ∧
       IsUnit (6 : R) ∧ IsUnit (120 : R)) ∧
     Module.finrank R (WoronowiczCotangent R) = 3 ∧
     (∀ (W : Type*) [AddCommGroup W] [Module R W]
-      (φ : CasimirIntertwiner R (qCasimir (1 : R) 1 0) (qCasimir (1 : R) 1 1) W),
+      (φ : CasimirIntertwiner R (qCasimir q qinv 0) (qCasimir q qinv 1) W),
         φ.1 = 0) ∧
     (∀ (κ : ℕ → ℤ),
       (∀ n : ℕ, 0 < n → (κ n = 0 ↔ (n : ℤ) ∣ bringsDerivedEuler)) →
@@ -382,11 +383,10 @@ theorem brings_is_qou (R : Type*) [CommRing R] [Nontrivial R]
   refine ⟨hunits, woronowicz_cotangent_finrank R, ?_, ?_, hg4, hchi, ?_, by norm_num⟩
   · intro W _ _ φ
     apply casimirIntertwiner_zero_of_isUnit
-    have hcas : qCasimir (1 : R) 1 1 - qCasimir (1 : R) 1 0 = (2 : R) := by
+    have hcas : qCasimir q qinv 1 - qCasimir q qinv 0 = q + qinv := by
       simp [qCasimir, qNat]
-      norm_num
     rw [hcas]
-    exact hunits.1
+    exact h2q
   · intro κ hκ n hn
     rw [hκ n hn, hchi, Int.dvd_neg]
     constructor
@@ -398,6 +398,17 @@ theorem brings_is_qou (R : Type*) [CommRing R] [Nontrivial R]
       simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
       rcases hmem with rfl | rfl | rfl | rfl <;> norm_num
   · simp [riemannHurwitzTotalRam, hg4]
+
+/-- At `q = 1` the hypothesis `[2]_q ∈ Rˣ` is `2 ∈ Rˣ`, which follows from `30 ∈ Rˣ`. -/
+-- Ref: [leitner2026] brings-surface/brings-is-qou.md
+theorem brings_is_qou_at_one (R : Type*) [CommRing R] [Nontrivial R]
+    (h30 : IsUnit (30 : R)) :
+    ∀ (W : Type*) [AddCommGroup W] [Module R W]
+      (φ : CasimirIntertwiner R (qCasimir (1 : R) 1 0) (qCasimir (1 : R) 1 1) W),
+        φ.1 = 0 := by
+  have h2 : IsUnit ((1 : R) + 1) := by
+    rw [one_add_one_eq_two]; exact (units_of_isUnit_thirty h30).1
+  exact (brings_is_qou R h30 1 1 h2).2.2.1
 
 /-! ## 4. Backward-compatible verification record (`BringsIsQOU`) -/
 

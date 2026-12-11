@@ -1581,6 +1581,26 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "evidence": "Lean ref QOU.CategoricalNeutron.exists is Nonempty of a two-real structure witnessed by zeros: no H_3(q), no braid word, no normal form. The typed crossings for (u,d,d) have no formal definition in H_3(q), so the element n cannot yet be stated in Lean. The bare Borromean braid part could be backed via HeckeTemperleyLieb/HeckeDim3Dim.sixBasis and Hecke.sigmaInv; left as a gap.",
         "notes": "Lean ref QOU.CategoricalNeutron.exists is Nonempty of a two-real structure witnessed by zeros: no H_3(q), no braid word, no normal form. The typed crossings for (u,d,d) have no formal definition in H_3(q), so the element n cannot yet be stated in Lean. The bare Borromean braid part could be backed via HeckeTemperleyLieb/HeckeDim3Dim.sixBasis and Hecke.sigmaInv; left as a gap."
+      },
+      {
+        "field_hash": {
+          "md": "983980a83773",
+          "ts": "1331981b42c8",
+          "lean": "ba5107acc62b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/BorromeanNormalForm.lean"
+        },
+        "result": "pass",
+        "notes": "Fix (a): proof rewritten to follow QOU.CategoricalNeutron.exists_in_hecke = BorromeanNF.borromean_word_well_defined: labels (u,d,d) are strand weights, so the neutron is the Borromean word (sigma_0 sigma_1^{-1})^3; inverse sigma_1 - c; right-multiplication rules on the six normal-form coordinates; induction. The old 'typed crossings for (u,d,d)' step (no Lean, not in def:categorical-neutron) is removed; LP-stability stays explicitly not claimed, matching the statement.",
+        "reviewed_at": "2026-12-11T19:39:16.000Z",
+        "reviewed_sha": "d8837fee88ac2a0460a199b5107e01af08bf2b93",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/MassTheory/BorromeanNormalForm.lean:124; folio/quantum-observable-universe/predicted-spectra/categorical-neutron-exists.lean:52; folio/quantum-observable-universe/predicted-spectra/categorical-neutron-exists-proof.md:3"
       }
     ]
   },

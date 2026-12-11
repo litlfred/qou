@@ -11,7 +11,7 @@
   are insufficient — the cross-level consistency constraints can only
   be enforced jointly.
 
-  Refs: conj:joint-tower-sdp-confinement (this block),
+  Refs: rem:joint-tower-sdp-confinement (this block),
         def:confined-particle, prop:confinement-sdp,
         conj:atom-knot-mass-derivation, prop:gb-spectral-sequence,
         prop:spectral-sequence-collapse,

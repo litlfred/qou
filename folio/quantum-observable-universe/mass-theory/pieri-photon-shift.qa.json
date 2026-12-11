@@ -3457,6 +3457,25 @@
         "reviewed_at": "2026-11-23T11:19:22.345Z",
         "reviewed_sha": "5711c86a1cbcf12581ade51054871dee77743e75",
         "evidence": "Narrative proof (two-row photon, cases b<=n-1 and b=n) matches Lean: case 1 = commute_photon_of_commute, case 2 containment mu ⊃ lam = pieri_one_box_shift (re-export of SeminormalRep.pieri_support, sorry-free, lean-direct exit 0 2026-11-23). Three-row vanishing on V^{⊗(n+1)} is the narrative Schur-Weyl step, not in Lean."
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "a43c9f39dd87",
+          "lean": "4d32f3370e38"
+        },
+        "result": "pass",
+        "notes": "Lean proves the general branching containment (case 2 before the V^(n+1) restriction) sorry-free for every m and lambda, and commute_photon_of_commute gives case 1 for the correct four-term photon 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^-1; the final two-row restriction is cited Schur-Weyl (Kassel), as the narrative says.",
+        "reviewed_at": "2026-12-11T16:02:27.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: for beta_m supported on lambda and gamma(phi) = 1 + phi0 sigma_a + phi1 sigma_b + phi01 sigma_a sigma_b^-1, case 1 supp in {lambda}; case 2 supp in {mu superset lambda, |mu| = n+1}, hence {lambda+box, lambda-box} on V^(n+1). Lean pieri_one_box_shift (mass-theory/pieri-photon-shift.lean:52) proves seminormalRep (m+1) (a * heckeIncl y) = 0 for every a in H_{m+1}(q) and every mu that is not lambda plus one corner, via pieri_support (BraidKnotOctonion/PieriSupport.lean, no sorry); commute_photon_of_commute proves Commute e (photon sigma0 sigma1 c) from Commute e sigma0 and Commute e sigma1, the narrative's e_lambda gamma beta = gamma e_lambda beta. The narrative proof explains linearity, centrality of e_lambda, and the branching rule in the same order; the three-row vanishing on V_box^(n+1) is cited \\cite{kassel1995} and not in Lean."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -3596,6 +3615,25 @@
         "severity": "major",
         "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound].",
         "notes": "Consistent with proof-narrative-lean-equiv fail/major on this block: the Lean does not derive the .md claim (structure extensionality / rfl on a definition / weaker statement / unfolding / unconstrained context, as recorded there). Disclosed in the block's authorNotes or Lean docstring."
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "a43c9f39dd87",
+          "lean": "4d32f3370e38"
+        },
+        "result": "warn",
+        "notes": "Lean states case 2's branching containment (support only on mu obtained from lambda by adding one corner) for every a in H_{m+1}, and case 1 only as a commutation lemma for the four-term photon; the two-row restriction to {lambda +- box} is cited Schur-Weyl, not in Lean.",
+        "reviewed_at": "2026-12-11T16:38:35.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem pieri_one_box_shift (pieri-photon-shift.lean:52) : for y supported on lambda and mu with m+2 cells not obtained by adding a corner to lambda, seminormalRep (m+1) (a * heckeIncl y) = 0, via pieri_support; commute_photon_of_commute : Commute e (photon sigma0 sigma1 c) from Commute e sigma0, Commute e sigma1, for photon 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^-1. Honest and correct photon form, but case 1's support statement and the final display are only partly encoded."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -4225,6 +4263,25 @@
         "severity": "major",
         "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound].",
         "notes": "Consistent with proof-narrative-lean-equiv fail/major on this block: the Lean does not derive the .md claim (structure extensionality / rfl on a definition / weaker statement / unfolding / unconstrained context, as recorded there). Disclosed in the block's authorNotes or Lean docstring."
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "a43c9f39dd87",
+          "lean": "4d32f3370e38"
+        },
+        "result": "warn",
+        "notes": "Lean states case 2's branching containment (support only on mu obtained from lambda by adding one corner) for every a in H_{m+1}, and case 1 only as a commutation lemma for the four-term photon; the two-row restriction to {lambda +- box} is cited Schur-Weyl, not in Lean.",
+        "reviewed_at": "2026-12-11T16:38:35.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem pieri_one_box_shift (pieri-photon-shift.lean:52) : for y supported on lambda and mu with m+2 cells not obtained by adding a corner to lambda, seminormalRep (m+1) (a * heckeIncl y) = 0, via pieri_support; commute_photon_of_commute : Commute e (photon sigma0 sigma1 c) from Commute e sigma0, Commute e sigma1, for photon 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^-1. Honest and correct photon form, but case 1's support statement and the final display are only partly encoded."
       }
     ],
     "da-citation-misuse": [

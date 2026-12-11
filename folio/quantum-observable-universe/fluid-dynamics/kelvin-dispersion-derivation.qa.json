@@ -1236,6 +1236,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2ed80ce4c242",
+          "ts": "98f7c6ee416e",
+          "lean": "245c17b2ae08"
+        },
+        "result": "fail",
+        "notes": "ts-ref composes two assumed class fields; dispersion and decay rates are field projections with free qInt.",
+        "reviewed_at": "2026-12-11T16:29:05.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "kelvin-dispersion-derivation.lean:85 kelvin_dispersion_derivation [ctx : KelvinDispersionContext] : ctx.laplacian k = -(ctx.qInt k)^2 := by rw [ctx.laplacian_def k, ctx.zDq_ladder k], where the ladder zDq k = qInt k and qInt itself are free class fields; kelvin_undamped_dispersion and kelvin_damped_decay return the fields dispersion and decay verbatim. The .md derives omega_k and gamma_k from the linearised q-Navier-Stokes equation; that derivation is assumed. The genuine monomial identity zDq_monomial (lean/QOU/FluidDynamics/kelvin_dispersion_derivation.lean:110) is not what lean.ref names and is not linked to the class."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1497,6 +1516,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2ed80ce4c242",
+          "ts": "98f7c6ee416e",
+          "lean": "245c17b2ae08"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the dispersion relation and decay rate, the .md's conclusions, are assumed fields; nothing in the .md discloses it.",
+        "reviewed_at": "2026-12-11T16:29:05.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) is satisfiable by any qInt, omega and gamma chosen to match the formulas, so it proves neither the eigenvalues [k]_q^2 of Delta_q nor omega_k, gamma_k from q-Navier-Stokes. The eigenvalue algebra is proved separately (zDq_monomial), but the headline derivation remains assumed and the .md does not say so."
       }
     ],
     "da-citation-misuse": [

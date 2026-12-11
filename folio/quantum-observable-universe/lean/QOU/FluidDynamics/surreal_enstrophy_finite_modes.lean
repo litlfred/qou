@@ -221,7 +221,7 @@ theorem pow_one_sub_infinitesimal {ε : K} (hε : Infinitesimal ε) (j : ℕ) :
       exact (ih.mul_finite hfin).add hε.neg
 
 /-- **S2.** `[k]_{1−ε} − k` is infinitesimal for every fixed `k`: at an
-    infinitesimally-perturbed substrate the q-integer eigenvalues sit
+    infinitesimally-perturbed aether the q-integer eigenvalues sit
     infinitesimally close to their classical values. -/
 -- Ref: [leitner2026] fluid-dynamics/regularity-breakdown (Obstruction 1)
 theorem qInt_one_sub_infinitesimal {ε : K} (hε : Infinitesimal ε) (k : ℕ) :
@@ -234,7 +234,7 @@ theorem qInt_one_sub_infinitesimal {ε : K} (hε : Infinitesimal ε) (k : ℕ) :
 
 /-! ### S3 — the finite-mode surreal enstrophy -/
 
-/-- The **finite-mode enstrophy** at substrate value `q`, truncation `N`, mode
+/-- The **finite-mode enstrophy** at aether value `q`, truncation `N`, mode
     amplitudes `a`: `Ω_N(q) = Σ_{k<N} [k]_q² · a k` (the enstrophy order
     parameter of `conj:regularity-breakdown` / `p2-critical-exponent`,
     truncated at `N` modes). -/
@@ -368,15 +368,15 @@ The corpus confinement window (`rem:golden-ratio-degeneration`,
 `deconfinement-golden-threshold`): the elliptic fiber is smooth and the
 confinement machinery intact on the **classical band** `q_gold < q < 1`, where
 `q_gold = 1/φ² = s²` with `s = 1/φ` the positive root of `s² + s = 1`. The
-substrate point `q = 1 − ε` of the surreal bridge lies in this band
+aether point `q = 1 − ε` of the surreal bridge lies in this band
 *automatically* for every positive infinitesimal `ε`, because
 `1 − q_gold = 1/φ > 1/2` is a non-infinitesimal margin. -/
 
 /-- **Golden-window membership.** For every positive infinitesimal `ε` the
-    surreal substrate point `q = 1 − ε` lies strictly inside the classical band
+    surreal aether point `q = 1 − ε` lies strictly inside the classical band
     `q_gold < q < 1` (`q_gold = s²`, `s` the positive root of `s² + s = 1`,
     i.e. `s = 1/φ`): the elliptic fiber is smooth and the confinement window's
-    hypotheses apply at the infinitesimally-perturbed substrate. -/
+    hypotheses apply at the infinitesimally-perturbed aether. -/
 -- Ref: [leitner2026] predicted-spectra/golden-ratio-degeneration, observations/deconfinement-golden-threshold
 theorem golden_window_mem {ε s : K} (hε : Infinitesimal ε) (hε0 : 0 < ε)
     (hs0 : 0 < s) (hgold : s ^ 2 + s = 1) :
@@ -413,7 +413,7 @@ theorem eps_mul_qInt (ε : K) (k : ℕ) :
     bounded *uniformly in the mode index*: `[k]_{1−ε} ≤ ε⁻¹` for every `k`
     (an infinite surreal bound, but `k`-independent) — in sharp contrast to
     `[k]_1 = k`, which is unbounded. This is the algebraic seed of UV
-    exhaustion: at the infinitesimally-perturbed substrate the spectral tower
+    exhaustion: at the infinitesimally-perturbed aether the spectral tower
     retains one-sided UV control that the classical point `q = 1` has lost
     (`conj:regularity-breakdown` Obstruction 1). -/
 -- Ref: [leitner2026] fluid-dynamics/regularity-breakdown (Obstruction 1)
@@ -971,7 +971,7 @@ must be; it is named and not asserted. -/
 /-- **Discrete quadratic bootstrap (local persistence).** If the low-mode block
     obeys the quadratic step `Ω_{n+1} ≤ Ω_n + δcΩ_n²` and the horizon satisfies
     `N·δ·c·Ω₀ ≤ 1/4`, then `Ω_n ≤ 2Ω₀` for every `n ≤ N`. No hypothesis on `ε`:
-    the local theory is uniform in the substrate deformation. -/
+    the local theory is uniform in the aether deformation. -/
 -- Ref: [leitner2026] fluid-dynamics/q-ns-wellposedness (local theory), p2-critical-exponent
 theorem local_bootstrap {δ c : K} (hδ : 0 ≤ δ) (hc : 0 ≤ c)
     (Ω : ℕ → K) (hnn : ∀ n, 0 ≤ Ω n)

@@ -1068,6 +1068,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2f7ccc67d15d",
+          "ts": "ad9b852c9bb4",
+          "lean": "89761302022f"
+        },
+        "result": "warn",
+        "notes": "Conjecture encoding honest but weak: velocityProfile is a free R -> R -> R, not required to solve q-NS or to arise from anti-parallel vortex data; Phase 3 singular-set claims are not encoded.",
+        "reviewed_at": "2026-12-11T16:04:35.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "md: in the q -> 1+ degeneration an anti-parallel vortex pair is posited to lose smoothness at T*, with d_H(Sigma) = 1, n* = 2 and a local-cohomology fibre V_{1/2} + V_{1/2}. Lean: class NSCounterexample (p5-counterexample.lean:43) with velocityProfile : R -> R -> R (line 47) and ns_counterexample_holds (line 62): unbounded on every left neighbourhood of T*. Any blowing-up function (e.g. 1/(T* - t)) inhabits it, so the conjecture about the q-NS limit is not stated; the singular-set items have no Lean."
       }
     ],
     "proof-statement-integrity": [
@@ -1083,6 +1102,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2f7ccc67d15d",
+          "ts": "ad9b852c9bb4",
+          "lean": "89761302022f"
+        },
+        "result": "fail",
+        "notes": "Conjecture class trivially inhabited by any blowing-up function; velocityProfile is not a q-NS limit and the singular-set items are absent.",
+        "reviewed_at": "2026-12-11T16:31:03.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "p5-counterexample.lean class NSCounterexample has singularityTime > 0, a free velocityProfile : R -> R -> R and ns_counterexample_holds (unbounded on every left neighbourhood of T*); 1/(T* - t) inhabits it. The .md conjecture concerns the q -> 1+ degeneration of a q-NS anti-parallel vortex pair, with d_H(Sigma) = 1, n* = 2 and a local-cohomology fibre; none of this constrains the class, so the conjecture is not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1344,6 +1382,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2f7ccc67d15d",
+          "ts": "ad9b852c9bb4",
+          "lean": "89761302022f"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) asserts the existence of some blowing-up profile, much weaker than and different from the q-NS scenario conjectured.",
+        "reviewed_at": "2026-12-11T16:31:03.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: an arbitrary function with finite-time blow-up satisfies the class, so L(B) is not the claim that the q -> 1+ limit of q-NS solutions loses smoothness, and the singular-set predictions are not encoded."
       }
     ],
     "da-citation-misuse": [

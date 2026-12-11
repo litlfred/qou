@@ -2237,6 +2237,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ec67b92b16e0",
+          "ts": "12b717f57d3b",
+          "lean": "d39af327495f"
+        },
+        "result": "pass",
+        "notes": "Crossed-module axioms for the scalar units with trivial action stated and proved.",
+        "reviewed_at": "2026-12-11T16:31:44.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "scalar_crossed_module (ccg-crossed-module-structure.lean:81) for an S-algebra A with bd = Units.map algebraMap proves central image, bd a = g bd(a) g^-1 (equivariance with trivial action) and b = a b a^-1 (Peiffer, S commutative). Matches the .md with G_n = units of the level algebra containing scalars."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2548,6 +2567,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ec67b92b16e0",
+          "ts": "12b717f57d3b",
+          "lean": "d39af327495f"
+        },
+        "result": "pass",
+        "notes": "No divergence.",
+        "reviewed_at": "2026-12-11T16:31:44.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md assumes G_n contains the scalars and that the action is trivial; the Lean proves the two crossed-module identities in that setting."
       }
     ],
     "da-citation-misuse": [

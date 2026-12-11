@@ -44,7 +44,7 @@ namespace QPochhammerMachinery
 Base ring is a generic `[CommRing R]` per AGENTS.md §7c: the q-Pochhammer
 symbol and its recursion are purely algebraic (`q ^ k` is `Monoid.npow`,
 `k : ℕ`), with no archimedean construct. The archimedean specialisation
-`R := ℝ` at the substrate `q₀` happens at the consumer sites. Only the
+`R := ℝ` at the aether `q₀` happens at the consumer sites. Only the
 Gaussian q-binomial (which divides) needs `[Field R]`. -/
 
 variable {R : Type*}

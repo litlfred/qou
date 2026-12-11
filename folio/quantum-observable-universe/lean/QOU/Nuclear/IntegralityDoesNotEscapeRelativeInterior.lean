@@ -28,7 +28,7 @@
 
   No polyhedron, no convexity, no topology, no ambient dimension. So it applies
   verbatim to a lattice feasible set — and a DENSE coefficient ring (which is
-  what `ℤ[q₀, q₀⁻¹]` is at the substrate pin, since `q₀ < θ_plastic` is below
+  what `ℤ[q₀, q₀⁻¹]` is at the aether pin, since `q₀ < θ_plastic` is below
   every Pisot number) supplies the two points at any interior point. The
   integer hull adds no faces because there is nothing for it to cut off.
 

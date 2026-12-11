@@ -153,6 +153,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e75d00e20f42",
+          "ts": "9a915abde30b",
+          "lean": "76ef584e7c7e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/EmbeddableKnotOperator.lean"
+        },
+        "result": "pass",
+        "notes": "orthogonal_channels_le_dim states the linear-algebra bound: nonzero pairwise-orthogonal vectors in R^3 number ≤ 3.",
+        "reviewed_at": "2026-12-11T16:34:42.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "orthogonal_channels_le_dim (lean/QOU/Observations/EmbeddableKnotOperator.lean:97): for v : ι → EuclideanSpace ℝ (Fin 3) with v i ≠ 0 and pairwise inner product 0, Fintype.card ι ≤ 3. This is the .md bound (\"Orthogonal nonzero vectors are linearly independent, so their number cannot exceed 3\"), unweakened and non-vacuous."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -667,6 +687,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e75d00e20f42",
+          "ts": "9a915abde30b",
+          "lean": "76ef584e7c7e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/EmbeddableKnotOperator.lean"
+        },
+        "result": "warn",
+        "notes": "The embedding of channels as orthogonal directions is a hypothesis in Lean, not derived from the embeddable-knot-operator definition.",
+        "reviewed_at": "2026-12-11T16:34:42.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the .md first asserts that each channel embeds as a direction with distinct channels orthogonal; the Lean takes the vectors and their orthogonality as hypotheses, so the step from knot operators to vectors is not formalised. The counting bound itself is faithful. Partial."
       }
     ],
     "da-citation-misuse": [
@@ -1878,7 +1918,7 @@
           "in_degree": 0,
           "cone_size": 1,
           "depth": 1,
-          "pagerank": 0.000079,
+          "pagerank": 7.9e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""

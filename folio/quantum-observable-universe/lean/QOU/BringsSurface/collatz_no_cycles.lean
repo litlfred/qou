@@ -92,7 +92,7 @@ theorem all_even_cycle_iff_zero {q : ℝ} (hq : 0 < q) {k : ℕ} (hk : 1 ≤ k) 
 
 /-- QOU-furnished context for the `collatz_no_cycles` claim. -/
 class CollatzNoCyclesContext where
-  /-- Substrate parameter `q : ℝ` of the QOU. -/
+  /-- Aether parameter `q : ℝ` of the QOU. -/
   q : ℝ
   /-- The q-integer `[2]_q`. -/
   q_int_2 : ℝ

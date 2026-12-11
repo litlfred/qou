@@ -33,7 +33,7 @@ section GenericField
 
 variable {K : Type*} [Field K]
 
-/-- Dimensionless Layer-I substrate grain `ℏ_q = 1 - q⁻¹`. -/
+/-- Dimensionless Layer-I aether grain `ℏ_q = 1 - q⁻¹`. -/
 def hbarQ (q : K) : K := QStep.stepBwd q⁻¹
 
 /-- Full-circuit Reeb/Planck tick `t_P(q) = ℏ_q⁻¹`. -/
@@ -92,7 +92,7 @@ section AtomicClockBridge
 
 variable {M : Type*} [AddCommMonoid M] {K : Type*} [Field K] [CharZero K]
 
-/-- Under `PlanckStepAtomicity`, any additive substrate clock `T` (e.g. Borel or
+/-- Under `PlanckStepAtomicity`, any additive aether clock `T` (e.g. Borel or
 Thomae–Jackson proper time) scales strictly proportionally to a Reeb clock `T_reeb`
 calibrated to `planckTick q` on the atomic generator `g`, with ratio `T g * hbarQ q`. -/
 theorem atomic_clock_scales_with_planckTick [PlanckStepAtomicity M]

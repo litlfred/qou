@@ -37,7 +37,7 @@ theorem norm_cyclotomicRoot (ℓ : ℕ) : ‖cyclotomicRoot ℓ‖ = 1 := by
     push_cast; ring
   rw [h, Complex.norm_exp_ofReal_mul_I]
 
-/-- For a substrate point `q₀ > 1`, no denominator `q₀ − ζ_ℓ` of the Term-6
+/-- For an aether point `q₀ > 1`, no denominator `q₀ − ζ_ℓ` of the Term-6
 series vanishes: `‖q₀‖ = q₀ > 1 = ‖ζ_ℓ‖`. -/
 theorem cyclotomicRoot_ne_substrate {q₀ : ℝ} (hq : 1 < q₀) (ℓ : ℕ) :
     (q₀ : ℂ) - cyclotomicRoot ℓ ≠ 0 := by

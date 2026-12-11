@@ -1750,6 +1750,26 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "evidence": "Gap: lean.ref CategoricalNeutron.unique_up_to_isotopy is structure extensionality under NeutronSameHeckeNF, whose fields assume every field equality (self-assuming). No H3(q), normal form or isotopy. Needs H3 normal-form infrastructure; not added.",
         "notes": "Gap: lean.ref CategoricalNeutron.unique_up_to_isotopy is structure extensionality under NeutronSameHeckeNF, whose fields assume every field equality (self-assuming). No H3(q), normal form or isotopy. Needs H3 normal-form infrastructure; not added."
+      },
+      {
+        "field_hash": {
+          "md": "7b0291c8da9f",
+          "ts": "6a99af77860d",
+          "lean": "ba5107acc62b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/BorromeanNormalForm.lean"
+        },
+        "result": "warn",
+        "notes": "Fix (a): proof rewritten to explain QOU.CategoricalNeutron.unique_normal_form (faithful left regular representation of H_3; conjugate generators with distinct normal forms) and to say the neutron and proton share one underlying word, so uniqueness is of the word's normal form. The old ref unique_up_to_isotopy (self-assuming class) is no longer the target. Warn: the Borromean-rings isotopy symmetry is cited, not formalised; the placement-dependence of the normal form is shown in Lean only for sigma_0 vs sigma_1 (statement-level, owner decision on prop:categorical-neutron-unique).",
+        "reviewed_at": "2026-12-11T19:39:16.000Z",
+        "reviewed_sha": "d8837fee88ac2a0460a199b5107e01af08bf2b93",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/MassTheory/BorromeanNormalForm.lean:182-206; folio/quantum-observable-universe/predicted-spectra/categorical-neutron-unique.lean:83; folio/quantum-observable-universe/predicted-spectra/categorical-neutron-unique-proof.md:1-7"
       }
     ]
   },

@@ -156,7 +156,7 @@ concrete field identities, so a wrong weight would fail the check.
 References: Jones (1987) `[jones1987]`, Wenzl (1988) `[wenzl1988]`. -/
 
 /-- Canonical Markov weight `w_{(3)} = w₀` of the trivial block, as a rational
-function of the substrate modulus `q` and the Markov parameter `z`. -/
+function of the aether modulus `q` and the Markov parameter `z`. -/
 noncomputable def markovWeight0 (q z : ℝ) : ℝ :=
   (q * z + 1) * (q ^ 3 * z + q * z + 1) / ((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1))
 

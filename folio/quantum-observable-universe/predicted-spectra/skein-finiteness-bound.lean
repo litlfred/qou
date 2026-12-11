@@ -45,7 +45,7 @@ namespace QOU.Archimedean
 -- proposition becomes provable either way.
 opaque skeinPolynomial (q : ℝ) (p n : ℕ) : ℝ := 0
 
-/-- A nuclear configuration (p,n) is stable at substrate parameter q
+/-- A nuclear configuration (p,n) is stable at aether parameter q
     if its Skein polynomial is positive. -/
 -- Ref: [leitner2026] §6/skein-finiteness-bound
 structure IsStable (q : ℝ) (p n : ℕ) where

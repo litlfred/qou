@@ -1490,6 +1490,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ff3f16390064",
+          "ts": "e5ee971f28d3",
+          "lean": "a83d414de067"
+        },
+        "result": "pass",
+        "notes": "Scale invariance of ratio constraints and non-determination of m_pi stated over an ordered comm ring.",
+        "reviewed_at": "2026-12-11T16:31:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "meson_scale_independence (meson-scale-independence.lean:68) proves for every c > 0 that c*m is positive and satisfies all RatioConstraints (b m_num = a m_den), and exists m' positive satisfying them with m' pi != m pi. Matches the .md's italic statement; Hecke-ratio and volume claims are marked not proved here."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1807,6 +1826,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ff3f16390064",
+          "ts": "e5ee971f28d3",
+          "lean": "a83d414de067"
+        },
+        "result": "pass",
+        "notes": "No divergence.",
+        "reviewed_at": "2026-12-11T16:31:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The objection that ratios are trivially scale invariant is exactly the .md's claim; nothing different is proved."
       }
     ],
     "da-citation-misuse": [

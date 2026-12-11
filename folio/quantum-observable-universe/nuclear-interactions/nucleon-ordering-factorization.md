@@ -1,4 +1,4 @@
-The Wedderburn--Artin decomposition of $H_3(q)$, combined with jet-descended confinement, factorizes the nuclear Markov trace. This factorization renders the ground-state ordering search trivial in two of the three channels.
+When the Markov trace of $H_3(q)$ decomposes by channel, as the Wedderburn--Artin theorem gives at generic $q$, the nuclear Markov trace factorizes. This factorization renders the ground-state ordering search trivial in two of the three channels.
 
 ## Statement
 

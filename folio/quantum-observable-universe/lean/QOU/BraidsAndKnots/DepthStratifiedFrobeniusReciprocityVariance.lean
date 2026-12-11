@@ -5,10 +5,10 @@ conjecture — the **archimedean** half of the §7c split.
 This module holds the measured, decimal-valued variance scoreboards that
 accompany `QOU.BraidKnot.DepthStratifiedFrobeniusReciprocity`. They are
 ordered comparisons of `ℝ` literals (empirical max/min ratios), so they sit
-on the observation side of the substrate→archimedean wall and are separated
+on the observation side of the aether→archimedean wall and are separated
 from the FR-weight algebra, which is stated over a generic
 `{R : Type*} [Field R]` in the sibling module (AGENTS.md §7c: a block belongs
-to the algebraic substrate or the archimedean specialisation, never both).
+to the algebraic aether or the archimedean specialisation, never both).
 
 WEIGHT FAMILY (added 2026-09-05).  **Every decimal in this file was measured
 under the textbook partition weight `w_λ = dim_q²/[n]_q!`** — the 1.82×

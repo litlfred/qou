@@ -8,7 +8,8 @@ left over is a fixed multiple and a fixed shift. Each comparison uses
 one hypothesis of the statement: the first rests on the two reductions of
 [the kernel lemma](#lem:mobius-energy-frobenius-kernel), the second on the
 regularisation hypothesis (R), and the third on the normalisation hypothesis
-(N). The construction does not yet derive these, so the result is conditional
+(N); hypothesis (L) then lets the pointwise comparison pass to the integrals.
+The construction does not yet derive these, so the result is conditional
 on them.
 
 *Step 1: the two-point kernel.* Away from the diagonal, the categorical
@@ -50,7 +51,7 @@ $\tfrac14 \lvert \varrho'(s) \rvert \lvert \varrho'(t) \rvert$.
 *Conclusion.* With Step 1 for the singular term, (R) for the subtraction and
 (N) for the prefactor, the limit of the categorical integrand is
 $\tfrac14$ times the classical integrand plus terms whose integral is
-independent of $\varrho$. Integrating over $S^1 \times S^1$, and taking the limit $q \to 1$ under the integral, gives
+independent of $\varrho$. Integrating over $S^1 \times S^1$, and using (L) to take the limit $q \to 1$ under the integral, gives
 $\lim_{q \to 1} E_{\mathrm{cat}}(\varrho) = \tfrac14 E(\varrho) + \text{const}$.
 The constant collects the $\varrho$-independent terms of (R); nothing in the
 argument pins it down, which is why the proposition records only the affine
@@ -70,4 +71,4 @@ $S^1 \times S^1$. Under a surreal lift (see
 and $\lim_{q \to 1}$ becomes $\mathrm{st} \circ \text{eval}_{q = 1 + \varepsilon}$;
 the right-hand side remains in $\mathbb{R}$ as an external anchor.
 
-From the two kernel reductions, (R) with its constant $c$, and (N), linearity of the integration functional rewrites the limiting integrand as $\tfrac14$ times the classical one plus the remainder and yields $\lim_{q \to 1} E_{\mathrm{cat}}(\varrho) = \tfrac14 E(\varrho) + c$ with the same $c$ for every curve, under the hypothesis that the limit passes under the integral. $\square$
+From the two kernel reductions, (R) with its constant $c$, and (N), linearity of the integration functional rewrites the limiting integrand as $\tfrac14$ times the classical one plus the remainder and yields $\lim_{q \to 1} E_{\mathrm{cat}}(\varrho) = \tfrac14 E(\varrho) + c$ with the same $c$ for every curve, by (L). $\square$

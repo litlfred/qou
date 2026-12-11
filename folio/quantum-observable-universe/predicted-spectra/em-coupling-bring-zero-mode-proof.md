@@ -10,7 +10,7 @@ $$
   \mathrm{Area}(M_{\text{Bring}}) \;=\; -2\pi\chi \;=\; 4\pi(g-1) \;=\; 12\pi .
 $$
 
-The tiling confirms this count directly. A hyperbolic triangle has area equal to its angle defect \cite[Theorems 7.13.1 and 10.4.3]{beardon1983}, \cite[Theorem 3.5.5]{ratcliffe}, which for angles $\pi/2, \pi/4, \pi/5$ is $\pi - \pi/2 - \pi/4 - \pi/5 = \pi/20$, and the $240$ triangles of the tiling give $240 \cdot \pi/20 = 12\pi$.
+The tiling confirms this count directly. A hyperbolic triangle has area equal to its angle defect \cite[Theorems 7.13.1 and 10.4.3]{beardon1983}, \cite[Theorem 3.5.5]{ratcliffe}, which for angles $\pi/2, \pi/4, \pi/5$ is $\pi - \pi/2 - \pi/4 - \pi/5 = \pi/20$, and the $240$ triangles of the tiling give $240 \cdot \pi/20 = 12\pi$. The same tiling also recounts the numerator: its $240$ faces, $360$ edges and $114$ vertices give $\chi = 114 - 360 + 240 = -6$, so $b_1 = 2 - \chi = 8 = 2g$ again, and both terms of the ratio are read off one finite combinatorial object.
 
 *The ratio.* Dividing,
 

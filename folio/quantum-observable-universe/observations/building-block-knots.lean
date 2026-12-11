@@ -160,13 +160,13 @@ theorem unknot_amphichiral (q : ℝ) :
     jones_unknot q = jones_unknot (q⁻¹) := rfl
 
 -- ═══════════════════════════════════════════════════════════════════
--- Derived masses from the CODATA substrate parameter q₀
+-- Derived masses from the CODATA aether parameter q₀
 -- ═══════════════════════════════════════════════════════════════════
 
 /- No decimal `q₀` here. The former `def q₀ : ℝ := 1.10998` and the lemmas that evaluated
    at it are retired (owner card 2026-12-11, "Restate symbolic, retire windows"); copies in fsh-guts `retired-lean/q0-decimal-literals-2026-12-11/`. Everything below is symbolic in `q`. -/
 
-/-- The crossing energy at substrate parameter q:
+/-- The crossing energy at aether parameter q:
     E_×(q) = (1/2)(q - q⁻¹). -/
 noncomputable def crossing_energy (q : ℝ) : ℝ :=
   (1 / 2) * (q - q⁻¹)
@@ -206,7 +206,7 @@ theorem muon_electron_ratio_mul_hbar_sq (q : ℝ) (hq0 : q ≠ 0) (hq1 : q ≠ 1
   exact div_mul_cancel₀ _ (pow_ne_zero 2 h)
 
 /-- The crossing energy in closed form: `E_×(q) = (q² − 1)/(2q)` for `q ≠ 0`. Its value
-    near `0.1045` at the substrate is prose. -/
+    near `0.1045` at the aether is prose. -/
 -- Ref: [leitner2026] Ch. 7, §Building block knots
 theorem crossing_energy_at_substrate (q : ℝ) (hq0 : q ≠ 0) :
     crossing_energy q = (q ^ 2 - 1) / (2 * q) := by

@@ -1416,6 +1416,26 @@
         "severity": "critical",
         "evidence": "lean/QOU/ParticleInteractions/atomic_lp_stability.lean did not establish either annihilator-existence claim, and its docstring asserted the opposite: \"Carries the genuine inputs ... but not the conclusion\" and \"Those two facts are therefore stated faithfully and end in sorry (disposition B)\". AtomicLPStabilityContext carried BOTH conclusions as the fields bare_unstable and dressed_stable, each the theorem statement verbatim, and both theorems ended in the projection with no sorry anywhere in the file. Fourth file in this drain with that shape (AGENTS.md 3b-cond item 5).",
         "notes": "Repaired to 1a disposition 3. The class was inhabitable by junk and that is now PROVED rather than argued: atomic_lp_stability_of_junk_data exhibits Candidate := Unit, normalised := fun _ => True, bareVolume := fun _ => 0, dressedVolume := fun _ => 1, satisfying both conclusions with data unrelated to hydrogen, H2(q) or any Markov trace. not_atomic_lp_stability_of_junk_data gives the other half. Satisfiable AND refutable at free data is the exact measure of what the claim constrains without the Hecke content - nothing - and is why a sorry would have been unsound. Verdict stays fail: nothing constructs sigma_0, the 2x2 Markov pairing, or the normalisation. Two side fixes: bare_ne_dressed_ratio generalises the sorry-free mechanism to every q > 1.1, removing a hardcoded CODATA-2018 muon literal from the statement (the proof never used more than q > 1.1, so the result is pin-independent); and six .md paths in the file pointed at particle-interactions/, a chapter that does not exist - the block is in nuclear-interactions/. Bean qou-z9ws."
+      },
+      {
+        "field_hash": {
+          "md": "3f506fb67a62",
+          "ts": "823105d166c3",
+          "lean": "c39e23b7b694",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/atomic_lp_stability.lean"
+        },
+        "result": "pass",
+        "notes": "Lean proves determinant identity, positivity and both directions of the unique (alpha, beta) solution",
+        "reviewed_at": "2026-12-11T16:40:36.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "atomic_lp_stability_solvable (lean/QOU/Confinement/atomic_lp_stability.lean:277) proves, for s^2 = (q-qi)s + 1, tr 1 = 1, tr s = z, z(q^2+1) = q^3, that alpha 1 + beta s is Markov-normalised and annihilates tr((.)(s-h)) iff alpha(q^4+q^2+1) = (q^2+1)^2 and beta q (q^4+q^2+1) = -(q^2+1); matches the .md alpha, beta."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1856,6 +1876,26 @@
         "reviewed_at": "2026-11-24T10:23:47.620Z",
         "reviewed_tree": "b3ab725b5a6d6393be5ecef6fc4de085d51b3408",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "3f506fb67a62",
+          "ts": "823105d166c3",
+          "lean": "c39e23b7b694",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/atomic_lp_stability.lean"
+        },
+        "result": "pass",
+        "notes": "Lean proves determinant identity, positivity and both directions of the unique (alpha, beta) solution",
+        "reviewed_at": "2026-12-11T16:40:36.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "atomic_lp_stability_solvable (lean/QOU/Confinement/atomic_lp_stability.lean:277) proves, for s^2 = (q-qi)s + 1, tr 1 = 1, tr s = z, z(q^2+1) = q^3, that alpha 1 + beta s is Markov-normalised and annihilates tr((.)(s-h)) iff alpha(q^4+q^2+1) = (q^2+1)^2 and beta q (q^4+q^2+1) = -(q^2+1); matches the .md alpha, beta."
       }
     ],
     "da-citation-misuse": [

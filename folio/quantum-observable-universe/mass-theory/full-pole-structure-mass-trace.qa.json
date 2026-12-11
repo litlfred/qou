@@ -1317,6 +1317,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "96719f6d68d6",
+          "ts": "9da46116f12e",
+          "lean": "be4f20117114"
+        },
+        "result": "fail",
+        "notes": "Ref class HabiroCompletion is trivially inhabited (file's own trivialOf); parts 1-3 not stated",
+        "reviewed_at": "2026-12-11T16:29:21.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Ref class HabiroCompletion (sibling full-pole-structure-mass-trace.lean:103) has free fields trace, coeff and tail_in_ideal; the same file's HabiroCompletion.trivialOf inhabits it for every polynomial and its docstring says 'The class as stated constrains nothing'. Neither the degree ≤ n−1 polynomiality of tr_M(T_w), N(T_w) ∈ Habiro ring for the actual trace, nor the q = i obstruction of part 3 is stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1578,6 +1597,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "96719f6d68d6",
+          "ts": "9da46116f12e",
+          "lean": "be4f20117114"
+        },
+        "result": "fail",
+        "notes": "Ref class HabiroCompletion is trivially inhabited (file's own trivialOf); parts 1-3 not stated",
+        "reviewed_at": "2026-12-11T16:29:22.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Ref class HabiroCompletion (sibling full-pole-structure-mass-trace.lean:103) has free fields trace, coeff and tail_in_ideal; the same file's HabiroCompletion.trivialOf inhabits it for every polynomial and its docstring says 'The class as stated constrains nothing'. Neither the degree ≤ n−1 polynomiality of tr_M(T_w), N(T_w) ∈ Habiro ring for the actual trace, nor the q = i obstruction of part 3 is stated."
       }
     ],
     "da-citation-misuse": [

@@ -14,7 +14,7 @@ eigenvalues: the symmetric / Jones–Markov (std) channel `q`, and the
 antisymmetric / alternating (Pauli) channel `-q⁻¹`. A bond contributes binding
 iff its channel suppression value is a *positive sub-unity* factor `0 < f < 1`
 (the strict bound test, audit §"Convention correction"). For any positive
-substrate `q`, the Pauli channel value `-q⁻¹` is **negative**, so it fails the
+aether `q`, the Pauli channel value `-q⁻¹` is **negative**, so it fails the
 criterion: identical-nucleon pairs (p-p, n-n), which Pauli antisymmetry forces
 into this channel, are **unbound** — leaving only the p-n bonds (the bipartite /
 complete graph).
@@ -42,9 +42,9 @@ convention-neutral and the difference is not cosmetic:
 * `z_D = q³/(q²+1)` is **unbounded** (`z_D → ∞` as `q → ∞`), and `z_D < 1`
   holds exactly when `q³ < q² + 1`, i.e. `q < 1.4655712…`.
 
-At the substrate anchor `q₀ ≈ 1.1099786` the condition is satisfied with room:
+At the aether anchor `q₀ ≈ 1.1099786` the condition is satisfied with room:
 `z_D ≈ 0.6126880` (against `z_C ≈ 0.4993203`).  So the binding argument's use
-of `0 < z < 1` survives the migration **at the substrate**, but it is now a
+of `0 < z < 1` survives the migration **at the aether**, but it is now a
 hypothesis on `q` rather than a free fact, and any downstream use at general `q`
 must carry it.
 
@@ -67,13 +67,13 @@ def Binds (f : ℝ) : Prop := 0 < f ∧ f < 1
     generator `(σ - q)(σ + q⁻¹) = 0`. -/
 noncomputable def pauliEigenvalue (q : ℝ) : ℝ := -q⁻¹
 
-/-- For a positive substrate `q`, the Pauli channel value `-q⁻¹` is negative. -/
+/-- For a positive aether `q`, the Pauli channel value `-q⁻¹` is negative. -/
 theorem pauliEigenvalue_neg {q : ℝ} (hq : 0 < q) : pauliEigenvalue q < 0 := by
   have hqi : 0 < q⁻¹ := inv_pos.mpr hq
   unfold pauliEigenvalue
   linarith
 
-/-- **Pauli channel is unbound.** For positive substrate `q`, the antisymmetric
+/-- **Pauli channel is unbound.** For positive aether `q`, the antisymmetric
     (Pauli) channel value `-q⁻¹` fails the binding criterion `0 < f < 1` because
     it is negative. Hence identical-nucleon (p-p, n-n) bonds — forced by Pauli
     antisymmetry into this channel — do not contribute binding. This is the

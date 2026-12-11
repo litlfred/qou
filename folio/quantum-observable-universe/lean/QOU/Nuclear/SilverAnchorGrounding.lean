@@ -11,7 +11,7 @@ defining relation of the silver ratio `q² − 2q − 1 = 0` (`q = 1 + √2`) th
 proves the two structural facts the existing silver-anchored `c_k` work *assumed*
 but never derived:
 
-1. **The silver locus is the Q_A decay-prefactor zero.** The substrate-branch
+1. **The silver locus is the Q_A decay-prefactor zero.** The aether-branch
    `Q_A` numerator factor `2q + 1 − q²` equals `−(q² − 2q − 1)`, so it vanishes
    exactly on the silver locus. The *true* `Q_β = |Δ(net)|·E₀` uses the
    GB-reduced `e⁻ = σ₀σ₁σ₀` coefficient (the electron word; closure the Hopf link,
@@ -21,7 +21,7 @@ but never derived:
    zero is *not* cancelled and `F = Q_β / [Q_A · cos α_eff]` has a **genuine
    pole** there — the "categorical derivation of `Q_A·cos α_eff`'s zero"
    direction flagged as productive in `QOU.QBeta.RationalCoeffRecurrence`.
-   **This pole is subdominant, not the dominant root.** In the substrate
+   **This pole is subdominant, not the dominant root.** In the aether
    variable it sits at `u_silver = u(1+√2) ≈ 0.321`, giving characteristic root
    `1/u_silver ≈ 3.12` (`RationalCoeffRecurrence.pole_reciprocal_is_char_root`),
    **not** the dominant tail ratio `1/u_substrate ≈ 117.4`
@@ -55,7 +55,7 @@ LaTeX label: `prop:qbeta-silver-anchor-grounding`
 - Silver-rung values grounded here: `QOU.QBeta.Cn_at_silver` (PR #1793);
   `docs/coordination/ck-dk-canonical-registry.md` (the c_8/c_9/c_10 row).
 - F-pole ⇒ reciprocal characteristic root: `QOU.QBeta.RationalCoeffRecurrence`.
-- `Q_A` substrate branch `(2q+1−q²)`: canonical chain Step 9 /
+- `Q_A` aether branch `(2q+1−q²)`: canonical chain Step 9 /
   `computations/free-neutron-decay.py`.
 -- Ref: [kassel1995] https://doi.org/10.1007/978-1-4612-0783-2
 -/
@@ -64,7 +64,7 @@ namespace QOU.QBeta
 
 variable {R : Type*} [CommRing R]
 
-/-- **The silver locus is the `Q_A` decay-prefactor zero.** The substrate-branch
+/-- **The silver locus is the `Q_A` decay-prefactor zero.** The aether-branch
 `Q_A` numerator factor `2q + 1 − q²` equals `−(q² − 2q − 1)`, so it vanishes
 exactly when `q` satisfies the silver relation `q² − 2q − 1 = 0`. This is where
 `F = Q_β/[Q_A·cos α_eff]` has its pole — the dominant `1/u_substrate`

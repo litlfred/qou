@@ -14,10 +14,8 @@
   "kind": "remark",
   "title": "Garside / Borromean trajectories have positive hyperbolic volume via Reeb",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-reeb-bundle-complement-equals-volume",
     "papers/quantum-observable-universe/blocks/rem-garside-as-compound-flow"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-reeb-bundle-complement-equals-volume",
   "tags": [
     "hyperbolic-volume",
     "borromean-rings",

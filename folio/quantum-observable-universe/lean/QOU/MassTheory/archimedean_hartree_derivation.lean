@@ -13,7 +13,7 @@ faithful Mathlib structure for `ρ_∞` exists), so per the vacuity-fix
 playbook pattern C it is **named** as a `def … : Prop` over the categorical
 context — honestly recording the conditional conjecture rather than faking
 a proof by projecting a context field.  The context class carries the
-genuine *inputs* (the substrate parameter, the CODATA constants and the
+genuine *inputs* (the aether parameter, the CODATA constants and the
 categorical `Φ₁` data); a Lean *instance* would be the conjecture (none =
 honest open state).
 -/
@@ -22,10 +22,10 @@ namespace QOU.Archimedean
 
 
 /-- Abstract context (inputs) for the `archimedean_hartree_derivation`
-    claim — the substrate parameter, the CODATA constants, and the
+    claim — the aether parameter, the CODATA constants, and the
     categorical `Φ₁` data.  No field asserts the conclusion. -/
 class ArchimedeanHartreeDerivationContext where
-  /-- Substrate parameter `q : ℝ`. -/
+  /-- Aether parameter `q : ℝ`. -/
   q : ℝ
   /-- Electron mass `m_e : ℝ` (CODATA input). -/
   m_e : ℝ

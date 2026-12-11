@@ -1278,6 +1278,25 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[first real review 2026-11-21; no hashed entry existed] lean.ref points at the class QOU.FluidDynamics.BlowupYekutieli, not at the theorem blowup_yekutieli. The class takes 'smooth iff every obstruction vanishes' as an input field, and the theorem derives 'not smooth iff some obstruction is nonzero' from it by not_forall. That is pure logic. Also the obstruction is typed N -> N, not as classes in H^2(S,B). The md's mathematical content is not encoded: that kappa_n(v) is nonzero for n > s when v is in H^s, the obstruction level n* = floor(s*) + 1, and that the n-th jet needs n derivatives. The md does not derive these either: 'the n-th jet is undefined for n > s' is asserted, while an H^s field has weak derivatives up to order s, so the exact level formula needs an argument. Fix: point lean.ref at the theorem, and either encode the Sobolev-level claim or move it to a remark."
+      },
+      {
+        "field_hash": {
+          "md": "79a34c6489f2",
+          "ts": "700087ae9483",
+          "lean": "6e9fc4ee7ffc"
+        },
+        "result": "warn",
+        "notes": "Definition block (def:blowup-yekutieli); Lean takes the smooth ⟺ all κ_n = 0 equivalence as a class field and derives only the contrapositive; κ_n modelled as ℕ, not classes in H²(S, B); class C/D",
+        "reviewed_at": "2026-12-11T15:54:02.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md defines smoothness through the tower and n*(v), and says 'By quantum lifting, applied level by level, v is smooth through the tower exactly when κ_n(v) = 0 for all n ≥ 0'. The sibling p3-blowup-yekutieli.lean:49 class BlowupYekutieli takes this as the field smooth_iff_all_obstructions_vanish with 'obstruction : ℕ → ℕ' and 'smooth : Prop' free; theorem blowup_yekutieli returns that field and derives '¬ ctx.smooth ↔ ∃ n, ctx.obstruction n ≠ 0' by not_forall. Honest as a definition encoding (no sorry, no True), but the step the .md attributes to prop:yekutieli-lifting is assumed, not linked, and the coefficient group is ℕ rather than H²(S, B). The .ts ref names QOU.FluidDynamics.BlowupYekutieli (the sibling class); a same-named parametrised class exists in lean/QOU/Transcendental/BringsSurface/ConditionalClasses.lean:261."
       }
     ],
     "proof-statement-integrity": [
@@ -1293,6 +1312,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "79a34c6489f2",
+          "ts": "700087ae9483",
+          "lean": "6e9fc4ee7ffc"
+        },
+        "result": "fail",
+        "notes": "Class with free Prop `smooth` and the smooth ⟺ all κ_n=0 equivalence as a field; the step the .md derives from quantum lifting is assumed; κ_n modelled as ℕ.",
+        "reviewed_at": "2026-12-11T16:41:01.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class BlowupYekutieli (p3-blowup-yekutieli.lean:49) has obstruction : ℕ → ℕ, smooth : Prop free, and field smooth_iff_all_obstructions_vanish; blowup_yekutieli (:70) returns that field and its not_forall contrapositive. The .md's equivalence 'by quantum lifting, applied level by level' is a free-Prop field, not derived, and κ_n ∈ H²(S,B) is a natural number."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1554,6 +1592,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "79a34c6489f2",
+          "ts": "700087ae9483",
+          "lean": "6e9fc4ee7ffc"
+        },
+        "result": "fail",
+        "notes": "Class with free Prop `smooth` and the smooth ⟺ all κ_n=0 equivalence as a field; the step the .md derives from quantum lifting is assumed; κ_n modelled as ℕ.",
+        "reviewed_at": "2026-12-11T16:41:01.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class BlowupYekutieli (p3-blowup-yekutieli.lean:49) has obstruction : ℕ → ℕ, smooth : Prop free, and field smooth_iff_all_obstructions_vanish; blowup_yekutieli (:70) returns that field and its not_forall contrapositive. The .md's equivalence 'by quantum lifting, applied level by level' is a free-Prop field, not derived, and κ_n ∈ H²(S,B) is a natural number."
       }
     ],
     "da-citation-misuse": [

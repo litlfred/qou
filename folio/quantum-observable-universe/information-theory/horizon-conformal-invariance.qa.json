@@ -93,6 +93,66 @@
         "reviewed_at": "2026-12-11T15:36:48.133Z",
         "reviewed_sha": "d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1",
         "evidence": "horizon_conformal_invariance_statement (HorizonConformalInvarianceStatement.lean:44-66): unit-stable submodule N with lambda N = N, equal quotients, membership invariance, pointwise vanishing of unit multiples; matches statement with the O(U)-module hypothesis now stated; proof explains the lambda^-1 argument. Axioms propext, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "2db859b5a7a4",
+          "ts": "c9ee4bc95396",
+          "lean": "04f46821619b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean"
+        },
+        "result": "fail",
+        "notes": "Self-assuming projection: horizon_conformal_invariance just returns the structure field degree_zero_vanishes; invariance under conformal rescaling is never stated.",
+        "reviewed_at": "2026-12-11T16:08:28.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The proposition claims the horizon is invariant under conformal rescaling. Lean: theorem horizon_conformal_invariance (JetHorizon.lean:267) closes with exact H.degree_zero_vanishes s (line 271), projecting the JetHorizon field degree_zero_vanishes (line 61). No rescaling map or invariance statement appears, so the Lean neither states nor proves the claim."
+      },
+      {
+        "field_hash": {
+          "md": "2db859b5a7a4",
+          "ts": "50308bdb56e1",
+          "lean": "5f5d90928820",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean"
+        },
+        "result": "pass",
+        "notes": "Fix (b): QOU.horizon_conformal_invariance restated to the claim itself over any CommRing O(U), A_0 a submodule N_k of modules A_1, A_2, restriction to H as quotient by h*A_k: span{u}*N_k = N_k, same after adding (g)*top, span{u*g}=span{g} and equal PrimeSpectrum zero loci. Proof: unit ideal is top, top_smul. Old statement kept as horizon_degree_zero_vanishes.",
+        "reviewed_at": "2026-12-11T19:19:53.000Z",
+        "reviewed_sha": "1e07de282ce0e25bcd99dd853898f168fa1320d9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "JetHorizon.lean:266; horizon-conformal-invariance-proof.md (lambda A_0 = A_0; restricted datum A_k/(A_0 + h A_k); (lambda g) = (g))"
+      },
+      {
+        "field_hash": {
+          "md": "2db859b5a7a4",
+          "ts": "50308bdb56e1",
+          "lean": "5f5d90928820",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Class B: the proof concludes 'the boundary datum depends only on that locus'. horizon_conformal_invariance proves only that rescaling the generator by a unit leaves (g) and its zeroLocus unchanged. Ideals with the same zero locus, such as (g) and (g^2), give different quotients M/(N + h M), so 'depends only on the locus' is not proved and is false in general.",
+        "reviewed_at": "2026-12-11T19:55:24.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/information-theory/horizon-conformal-invariance-proof.md:7; folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean:266"
       }
     ],
     "proof-statement-integrity": [
@@ -108,6 +168,46 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2db859b5a7a4",
+          "ts": "c9ee4bc95396",
+          "lean": "04f46821619b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean"
+        },
+        "result": "fail",
+        "notes": "Self-assuming projection; no rescaling or invariance statement.",
+        "reviewed_at": "2026-12-11T16:31:34.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem horizon_conformal_invariance (JetHorizon.lean:267) concludes s = H.algebra.zero 0 by exact H.degree_zero_vanishes s, projecting the JetHorizon structure field (line 61). The .md claims (A_1/lambda A_0, A_2/lambda A_0)|_H = (A_1/A_0, A_2/A_0)|_H for every unit lambda; no rescaling map appears in the Lean."
+      },
+      {
+        "field_hash": {
+          "md": "2db859b5a7a4",
+          "ts": "50308bdb56e1",
+          "lean": "5f5d90928820",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Genuine, if elementary: (u) . N = N, the same after adding (g) . top, and span{u g} = span{g} with equal zeroLocus, for a unit u, over any CommRing and modules. Not vacuous.",
+        "reviewed_at": "2026-12-11T19:55:24.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean:266"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -369,6 +469,46 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2db859b5a7a4",
+          "ts": "c9ee4bc95396",
+          "lean": "04f46821619b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the Lean proves a different, assumed statement.",
+        "reviewed_at": "2026-12-11T16:31:34.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "L(B) is a field projection asserting degree-0 sections vanish, which is neither the rescaling invariance nor implied-by-proof of it; nothing in the block text rebuts that the Lean states something different."
+      },
+      {
+        "field_hash": {
+          "md": "2db859b5a7a4",
+          "ts": "50308bdb56e1",
+          "lean": "5f5d90928820",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: The .md claims 'the boundary datum depends only on the conformal class of A_0 (its zero locus)'. The Lean shows invariance under unit multiples only, and the datum depends on the ideal, not its radical or locus. It also conflates the zero locus of A_0 with that of the horizon ideal.",
+        "reviewed_at": "2026-12-11T19:55:25.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/information-theory/horizon-conformal-invariance.md:11"
       }
     ],
     "da-citation-misuse": [

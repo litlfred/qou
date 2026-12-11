@@ -108,6 +108,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f99c596b29a7",
+          "ts": "10fb1fe01d4f",
+          "lean": "f60e7fc4d94f"
+        },
+        "result": "pass",
+        "notes": "Diagonal argument stated and proved exactly as in the .md.",
+        "reviewed_at": "2026-12-11T16:31:34.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "exists_noncomputable (incompleteness-implies-horizon.lean:95) over a TuringCompleteSystem with surjective enumerate : N -> Program and eval : Program -> (N -> N) concludes exists f, forall p, S.eval p != f, via the diagonal; computable_fragment_proper gives not Surjective eval. Matches the .md binders and conclusion; no sorry, no class fields."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -369,6 +388,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f99c596b29a7",
+          "ts": "10fb1fe01d4f",
+          "lean": "f60e7fc4d94f"
+        },
+        "result": "pass",
+        "notes": "Objection (system is abstract) rebutted: .md states exactly this abstract triple.",
+        "reviewed_at": "2026-12-11T16:31:35.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The strongest objection is that nothing ties Program to braids; but the .md statement quantifies over an arbitrary (P, e, eval) with surjective e, which is what the structure encodes, and the conclusion is identical."
       }
     ],
     "da-citation-misuse": [

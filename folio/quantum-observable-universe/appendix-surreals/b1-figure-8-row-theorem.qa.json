@@ -67,6 +67,26 @@
         "severity": "major",
         "evidence": "appendix-surreals/b1-figure-8-row-theorem.md:5 '\\ \\text{generates}\\ [\\mathrm{Vol}(4_1)] = [2\\,\\mathrm{Cl}_2(\\pi/3)] \\in \\mathcal{P}_2 / \\mathcal{P}_1.' vs lean/QOU/Observations/B1Figure8RowTheorem.lean:27-29 'theorem b1_figure_8_row [ctx : B1Figure8RowContext R] : ctx.depth_4_1 = 2 ∧ ctx.bloch_wigner_4_1 ≠ 0 := ⟨ctx.depth_eq_2, ctx.bloch_wigner_ne_zero⟩'",
         "notes": "Lean b1_figure_8_row (QOU/Observations/B1Figure8RowTheorem.lean:27, sorry-free) only returns two fields of an uninstantiated class B1Figure8RowContext over an arbitrary [Zero R] (depth = 2, a carrier element ≠ 0); it is hypothesis-assumes-conclusion and says nothing about tau_arch(e_(2,2)·Li_2^q(zeta_6)) generating [Vol(4_1)] in P_2/P_1. Fix: either formalise the generation statement (depth-2 quotient over Q(zeta_6) is 1-dim, element = 2·D(zeta_6) ≠ 0 with D(zeta_6)=Cl_2(pi/3) proved, e.g. over ℝ), or demote the block to a conjecture/provedIn citation with a bean."
+      },
+      {
+        "field_hash": {
+          "md": "848ac66e0676",
+          "ts": "d3bd934ae9c8",
+          "lean": "d10cb183a7af",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/B1Figure8RowTheorem.lean"
+        },
+        "result": "fail",
+        "notes": "Class A (self-assuming projection): b1_figure_8_row returns two assumed fields (depth_4_1 = 2, bloch_wigner_4_1 ≠ 0) of an uninstantiated context over [Zero R]; the conjectured generation of [Vol(4_1)] in P_2/P_1 is not stated, so the Lean neither proves nor honestly states the conjecture.",
+        "reviewed_at": "2026-12-11T15:56:32.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures that, given the trace evaluation 2D(ζ_6), τ_arch(e_(2,2) · Li_2^q(ζ_6)) generates [Vol(4_1)] = [2 Cl_2(π/3)] ∈ P_2/P_1. The ref resolves to lean/QOU/Observations/B1Figure8RowTheorem.lean:27, theorem b1_figure_8_row [ctx : B1Figure8RowContext R] : ctx.depth_4_1 = 2 ∧ ctx.bloch_wigner_4_1 ≠ 0 := ⟨ctx.depth_eq_2, ctx.bloch_wigner_ne_zero⟩, both conjuncts being class fields (:15-22). No Hecke idempotent, Markov trace, period filtration or generation statement appears; the block's own 2026-12-08 status note concedes the generation statement 'is not formalised'. A theorem that projects its own hypotheses is not an honest encoding of the conjecture."
       }
     ],
     "proof-statement-integrity": [
@@ -82,6 +102,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "848ac66e0676",
+          "ts": "d3bd934ae9c8",
+          "lean": "d10cb183a7af",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/B1Figure8RowTheorem.lean"
+        },
+        "result": "fail",
+        "notes": "Self-assuming projection: b1_figure_8_row returns two fields of an uninstantiated context.",
+        "reviewed_at": "2026-12-11T16:34:38.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "b1_figure_8_row [ctx : B1Figure8RowContext R] : ctx.depth_4_1 = 2 ∧ ctx.bloch_wigner_4_1 ≠ 0 := ⟨ctx.depth_eq_2, ctx.bloch_wigner_ne_zero⟩ (lean/QOU/Observations/B1Figure8RowTheorem.lean), both conjuncts being class fields over [Zero R]. The .md claim (τ_arch(e_(2,2)·Li_2^q(ζ_6)) generates [Vol(4_1)] in P_2/P_1) is not stated at all."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -343,6 +383,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "848ac66e0676",
+          "ts": "d3bd934ae9c8",
+          "lean": "d10cb183a7af",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/B1Figure8RowTheorem.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: Lean proves its own assumptions, not the generation statement.",
+        "reviewed_at": "2026-12-11T16:34:38.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the theorem is ⟨ctx.depth_eq_2, ctx.bloch_wigner_ne_zero⟩, a projection of assumed fields with no Hecke idempotent, trace or period filtration; the block's generation claim has no Lean counterpart. Nothing in the block rebuts this. Objection survives."
       }
     ],
     "da-citation-misuse": [

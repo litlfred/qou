@@ -94,6 +94,26 @@
         "reviewed_sha": "677b0a1284456bd582792110bdc22f48ab47322d",
         "severity": "major",
         "evidence": "Re-read 2026-11-17. photon_threading_mass rewrites with two context fields, crossing_energy_eq and mass_energy_equiv, so the headline formula is assumed, not derived. The Hecke steps of threading the photon strand through the braid are never constructed; n_steps and c_w_abs are free parameters."
+      },
+      {
+        "field_hash": {
+          "md": "9915c06330af",
+          "ts": "e38fdab69fdc",
+          "lean": "7dfcbcd55bec",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/photon_threading_mass.lean"
+        },
+        "result": "fail",
+        "notes": "Result follows by rw from two free context fields (crossing_energy_eq, mass_energy_equiv); no narrative proof explains the mass formula.",
+        "reviewed_at": "2026-12-11T16:08:28.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Lean: PhotonThreadingMassContext fields crossing_energy_eq (photon_threading_mass.lean:62) and mass_energy_equiv : m_H = E_H * (q - 1) ^ 2 (line 66); theorem photon_threading_mass (line 73) is rw [ctx.mass_energy_equiv, ctx.crossing_energy_eq]; ring (line 76). Both premises are assumed, so the result is a rewriting of hypotheses, and the block has no explanatory narrative proof (Class E)."
       }
     ],
     "proof-statement-integrity": [
@@ -109,6 +129,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9915c06330af",
+          "ts": "e38fdab69fdc",
+          "lean": "7dfcbcd55bec",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/photon_threading_mass.lean"
+        },
+        "result": "fail",
+        "notes": "Conclusion is a rewrite of two assumed context fields over free reals.",
+        "reviewed_at": "2026-12-11T16:31:35.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class PhotonThreadingMassContext (photon_threading_mass.lean:48) carries m_H, E_H, c_w_abs as free reals with fields crossing_energy_eq and mass_energy_equiv : m_H = E_H * (q - 1)^2; photon_threading_mass (line 73) is rw [ctx.mass_energy_equiv, ctx.crossing_energy_eq]; ring. Nothing links the sum to Hecke reductions of the augmented braid in B_{n+1}, so the class is trivially inhabited."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -370,6 +410,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9915c06330af",
+          "ts": "e38fdab69fdc",
+          "lean": "7dfcbcd55bec",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/photon_threading_mass.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: vacuously implied by the hypotheses.",
+        "reviewed_at": "2026-12-11T16:31:35.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Both premises of the .md identity are assumed as fields, and m_H, c_w are unconstrained data, so L(B) is a substitution of hypotheses and does not state the .md claim about the Groebner-Shirshov reduction cost of threading the photon strand."
       }
     ],
     "da-citation-misuse": [

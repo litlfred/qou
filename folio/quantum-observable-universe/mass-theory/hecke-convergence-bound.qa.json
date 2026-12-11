@@ -1253,6 +1253,63 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "hecke-convergence-bound.lean:16-19 fitted `convergenceRate : ℝ := 4.0`, `baseError : ℝ := 0.001`; :29-30 `theorem hecke_convergence_bound : predictedMAE 11 < 2e-8` — single numeric instance of a fitted model; the truncation bound |tr_M(W) − Σ_𝒜 …| ≤ C q^{−Δ} (.md:3-7) is unencoded; .ts:8 title states a different (MAE) claim",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "6944755710d5",
+          "ts": "5ab785cb557f",
+          "lean": "23023ff55dfd"
+        },
+        "result": "fail",
+        "notes": "Lean proves a different, numeric statement: predictedMAE 11 < 2e-8 for hardcoded constants convergenceRate := 4.0 and baseError := 0.001 fitted from observed H_3/H_4/H_5 errors; the .md bound |tr_M(W) - sum_{lambda in A} W_lambda tr_rho_lambda(W)| <= C q^{-Delta} (content-norm gap Delta, C depending on Coxeter length) does not appear. Fitted/empirical numbers stand in for the claim. Class A.",
+        "reviewed_at": "2026-12-11T16:03:43.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: '|tr_M(W) - sum_{lambda in A} W_lambda tr_{rho_lambda}(W)| <= C · q^{-Delta} where Delta is the gap in content norm between the active set and the next-leading partition'. Lean hecke-convergence-bound.lean: header 'Evidence: H₃ (0.10%), H₄ (0.020%), H₅ (0.006%). Geometric mean ratio r ≈ 4.1.'; noncomputable def convergenceRate : ℝ := 4.0; def baseError : ℝ := 0.001; def predictedMAE k := baseError * convergenceRate ^ (3 - k : ℤ); theorem hecke_convergence_bound : predictedMAE 11 < 2e-8 := by unfold ...; norm_num."
+      },
+      {
+        "field_hash": {
+          "md": "578eebae353e",
+          "ts": "ad1b79895132",
+          "lean": "f1a48a43f76c"
+        },
+        "result": "warn",
+        "notes": "Trace-truncation bound now formalised: tail identity over any CommRing, q^Δ·|error| ≤ β^ℓ·Σ_{λ∉A} a_λ dim λ over an ordered ring, character bound from generator norms. Narrative proof matches. Remaining hypotheses, stated as such in the narrative: weight decay |W_λ| q^Δ ≤ a_λ outside the active set, generator norm bound β, linear growth of Δ in n.",
+        "reviewed_at": "2026-12-11T19:20:20.000Z",
+        "reviewed_sha": "1e07de282ce0e25bcd99dd853898f168fa1320d9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:strengthen-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/hecke-convergence-bound.lean:134 hecke_trace_truncation_bound; md: 'The decay of the weights outside the active set is an input here, not derived'"
+      },
+      {
+        "field_hash": {
+          "md": "578eebae353e",
+          "ts": "ad1b79895132",
+          "lean": "f1a48a43f76c"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Narrative (tail identity over any ring; triangle inequality; weight decay |W_lambda| q^Delta <= a_lambda as input; character bound dim lambda beta^l via submultiplicativity) matches blockTrace_sub_active, hecke_trace_truncation_bound, norm_list_prod_le_pow, character_le_of_generator_norm; geometric error model matches predictedMAE_* and hecke_convergence_bound.",
+        "reviewed_at": "2026-12-11T19:53:20.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/hecke-convergence-bound.lean:134"
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1322,6 +1379,44 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6944755710d5",
+          "ts": "5ab785cb557f",
+          "lean": "23023ff55dfd"
+        },
+        "result": "fail",
+        "notes": "Fake numeric wrapper: norm_num on predictedMAE 11 = 0.001·4^(−8) < 2e−8 from fitted literals; the trace-truncation bound is not stated",
+        "reviewed_at": "2026-12-11T16:29:24.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "hecke_convergence_bound (sibling hecke-convergence-bound.lean:29) proves predictedMAE 11 < 2e-8, where convergenceRate := 4.0 and baseError := 0.001 are literals fitted to H₃–H₅ numerical errors. The .md bound |tr_M(W) − Σ_{λ∈A} W_λ tr_{ρ_λ}(W)| ≤ C·q^{−Δ} with Δ the content-norm gap and C depending on Coxeter length is not stated."
+      },
+      {
+        "field_hash": {
+          "md": "578eebae353e",
+          "ts": "ad1b79895132",
+          "lean": "f1a48a43f76c"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Non-vacuous and fraction-free, no fitted constants. But the whole decay content is the hypothesis hW (|W_l| q^Delta <= a_l) and Delta is a free natural number, not the content-norm gap; so the ref proves the triangle-inequality shell around an assumed decay. The md discloses this ('an input here, not derived').",
+        "reviewed_at": "2026-12-11T19:53:20.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/hecke-convergence-bound.lean:134"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1642,6 +1737,44 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6944755710d5",
+          "ts": "5ab785cb557f",
+          "lean": "23023ff55dfd"
+        },
+        "result": "fail",
+        "notes": "Fake numeric wrapper: norm_num on predictedMAE 11 = 0.001·4^(−8) < 2e−8 from fitted literals; the trace-truncation bound is not stated",
+        "reviewed_at": "2026-12-11T16:29:24.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "hecke_convergence_bound (sibling hecke-convergence-bound.lean:29) proves predictedMAE 11 < 2e-8, where convergenceRate := 4.0 and baseError := 0.001 are literals fitted to H₃–H₅ numerical errors. The .md bound |tr_M(W) − Σ_{λ∈A} W_λ tr_{ρ_λ}(W)| ≤ C·q^{−Δ} with Δ the content-norm gap and C depending on Coxeter length is not stated."
+      },
+      {
+        "field_hash": {
+          "md": "578eebae353e",
+          "ts": "ad1b79895132",
+          "lean": "f1a48a43f76c"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Strongest case: the italic statement asserts a bound with Delta = content-norm gap and C depending only on Coxeter length; the Lean's C also depends on a_lambda, dim lambda and beta, and nothing links Delta to contents or proves the linear growth in n. Also 'rapid decay of the quantum dimensions W_lambda' conflates Markov weights with quantum dimensions.",
+        "reviewed_at": "2026-12-11T19:53:20.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/hecke-convergence-bound.lean:134"
       }
     ],
     "da-citation-misuse": [

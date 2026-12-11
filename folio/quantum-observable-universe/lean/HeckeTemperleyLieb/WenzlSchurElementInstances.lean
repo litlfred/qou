@@ -9,7 +9,7 @@ it to any Hecke algebra. So the class is not the Geck–Pfeiffer theorem; it is 
 hypothesis about whatever predicate is passed in.
 
 **What is proved (sorry-free).**
-* `schurElementCriterion_iff_forall` — in the substrate regime `Q > 1`,
+* `schurElementCriterion_iff_forall` — in the aether regime `Q > 1`,
   `X ≤ 0` (where every Schur element is nonzero, `schurElement_ne_zero`), the
   class holds **iff** `semisimple n` holds for every `n`. So there it is
   literally the hypothesis "the predicate is true at every rank".
@@ -33,7 +33,7 @@ namespace QOU.MathlibExt.WenzlSchurElement.Instances
 
 open QOU.MathlibExt.WenzlSchurElement
 
-/-- In the substrate regime the class is equivalent to `∀ n, ss n`. -/
+/-- In the aether regime the class is equivalent to `∀ n, ss n`. -/
 theorem schurElementCriterion_iff_forall {Q X : ℝ} (hQ : 1 < Q) (hX : X ≤ 0)
     (ss : ℕ → Prop) : SchurElementCriterion Q X ss ↔ ∀ n, ss n := by
   constructor

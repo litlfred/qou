@@ -48,6 +48,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6fdb2f8374bf",
+          "ts": "7520f685ee98",
+          "lean": "8fb7741a3244",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/CasimirEpsilonVacuum.lean"
+        },
+        "result": "fail",
+        "notes": "Class A/B: the Lean class only posits the textbook target energyPerArea d = -p²/(720 d³) as a field; the conjecture's content (surreal-infinite unknot mode-count difference ∝ ε⁻¹, Casimir force as st of the ε-weighted gradient, conditional on vacuum-epsilon) is not stated.",
+        "reviewed_at": "2026-12-11T15:57:01.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures N_in(A,d) − N_out(A,d) = −(π²/720)(A/d³) ħ_q² ħc · ε⁻¹ + lower-birthday corrections, with F_Cas/A = −st((1/A) ∂_d[N_in − N_out] · ε), and says 'The textbook force is a physics target, not an input to any proof'. lean/QOU/Observations/CasimirEpsilonVacuum.lean:24, class CasimirEpsilonVacuum (p : ℝ) has energyPerArea : ℝ → ℝ and energyPerArea_eq : ∀ d > 0, energyPerArea d = −(p²)/(720 * d³): the textbook target itself, over ℝ, with no surreal field, standard part, unknot count or dependence on VacuumEpsilon (only imported). The Lean encodes the target the .md says must not be an input, not the conjecture."
       }
     ],
     "proof-statement-integrity": [
@@ -63,6 +83,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6fdb2f8374bf",
+          "ts": "7520f685ee98",
+          "lean": "8fb7741a3244",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/CasimirEpsilonVacuum.lean"
+        },
+        "result": "fail",
+        "notes": "Class only posits the textbook target over ℝ; trivially inhabited, no surreal content.",
+        "reviewed_at": "2026-12-11T16:34:39.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class CasimirEpsilonVacuum (p : ℝ) (lean/QOU/Observations/CasimirEpsilonVacuum.lean:24) has energyPerArea : ℝ → ℝ and energyPerArea_eq : ∀ d > 0, energyPerArea d = −p²/(720 d³), instantiable by taking that formula. The .md conjectures N_in − N_out = −(π²/720)(A/d³)ħ_q²ħc·ε⁻¹ + lower corrections and F_Cas/A as a standard part, and says the textbook force is a target, not an input; none of that is stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -324,6 +364,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6fdb2f8374bf",
+          "ts": "7520f685ee98",
+          "lean": "8fb7741a3244",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/CasimirEpsilonVacuum.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the Lean encodes the textbook target as a free field, not the surreal mode-count conjecture.",
+        "reviewed_at": "2026-12-11T16:34:39.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: energyPerArea is a field fixed by its own equation, so ⟨fun d => −p^2/(720 d^3), …⟩ instantiates the class; no ε, standard part or unknot count appears. Objection survives."
       }
     ],
     "da-citation-misuse": [

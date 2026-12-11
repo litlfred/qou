@@ -1,6 +1,6 @@
 /-
   Watson-uniqueness brick 2 — Gevrey-1 remainder ⇒ exp(−1/x) decay
-  (bean el8w tranche 5), split across the substrate→archimedean wall (§7c).
+  (bean el8w tranche 5), split across the aether→archimedean wall (§7c).
 
   Watson / Nevanlinna–Sokal uniqueness reduces to: a Gevrey-1 remainder bound
   `∀N, a ≤ C·N!·xᴺ` forces `a` to be exponentially small, `a ≲ e^{−1/x}`. That

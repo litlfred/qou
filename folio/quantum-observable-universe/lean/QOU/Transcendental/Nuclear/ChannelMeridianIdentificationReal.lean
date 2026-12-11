@@ -12,7 +12,7 @@ open QOU.Knot.DeformedMeridianWinding
 
 /-- **Boost dominance kills the winding.**  The meridian's imaginary part is
 `−2πk`, so `Im²u = 4π²k²`.  If the anchor is boost-dominated — `ϑ² < t²`, the
-`S > 0` branch of `s_channel_sign_pos` — and the substrate scale is subarchimedean
+`S > 0` branch of `s_channel_sign_pos` — and the aether scale is subarchimedean
 in the sense `|t| < 2π` (amply true at `t = ln q₀ ≈ 0.104`), then `k = 0`.
 
 There is no room here: the smallest nonzero winding already contributes

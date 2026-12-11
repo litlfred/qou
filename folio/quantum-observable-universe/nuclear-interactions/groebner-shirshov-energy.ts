@@ -25,6 +25,11 @@ export default theorem({
   cites: ["bergman1978"],
   authorNotes: [
     {
+      kind: "note",
+      date: "2026-12-11",
+      body: "lean.ref repointed from the definition groebner_shirshov_energy (a legacy step weight |c|(q - 1/q), not the word-length change) to the theorem groebner_shirshov_energy_spec, which conjoins nonHecke_rules_preserve_energy (item 1: Yang--Baxter, far commutativity and Bokut--Shiao rules preserve wordEnergy), energyPath_telescopes (item 2), heckeStep_energy_change and heckeStep_lowers_energy_of_lt (item 3), trace_hecke_skein_invariance (item 4) and beta_decay_energy_sub_shortModel. Confluence of the completed system is the cited Gröbner--Shirshov theorem.",
+    },
+    {
       kind: "status",
       date: "2026-12-11",
       body: "Merge with main (2026-12-11): statement items 1-2 and the Lean bundle groebner_shirshov_energy_statement are main's (owner card 2026-12-07: item 1 for terms isolated in xi, with the merge counterexample; item 2 given a common endpoint, confluence cited). From the drain branch: the aether-value and 11-letter-model observations moved to rem:groebner-shirshov-energy-scope (standing rule 3), and the narrative proof explains each item.",

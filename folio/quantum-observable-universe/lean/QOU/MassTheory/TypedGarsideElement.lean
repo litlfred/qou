@@ -24,13 +24,13 @@ deriving DecidableEq
 
 /-- Data for the typed Garside element `𝒢(t₀,…,t_{A-1})`.
 
-    A `definition` carrier: the substrate parameter `q`, the typed-crossing
+    A `definition` carrier: the aether parameter `q`, the typed-crossing
     coefficient table `d`, its four defining values (manuscript
     `d(p,p)=0`, `d(n,n)=-(q-q⁻¹)`, `d(p,n)=d(n,p)=-½(q-q⁻¹)`), the nucleon
     count `A`, and the crossing-factor count `= binom(A,2)` (one factor per
     nucleon pair). -/
 structure TypedGarsideElement where
-  /-- Substrate parameter `q`. -/
+  /-- Aether parameter `q`. -/
   q : ℝ
   /-- Typed-crossing coefficient `d(f_i, f_j)` in `C = σ + d`. -/
   d : Nucleon → Nucleon → ℝ

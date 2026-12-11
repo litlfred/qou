@@ -48,9 +48,9 @@ component conjectures and none is proved here.
 whose home is the Laurent ring $\mathbb{Z}[q, q^{-1}]$ — not the
 archimedean completion.  The trace codomain is therefore a generic
 `(R : Type*) [CommRing R]`, and the file never mentions `ℝ`.  An
-archimedean evaluation of the invariant at the substrate $q_0$ is the
+archimedean evaluation of the invariant at the aether $q_0$ is the
 instantiation `R := ℝ`, which belongs on the observation side of the
-substrate→archimedean wall.
+aether→archimedean wall.
 
 `CommRing` is documentation of the invariant's actual home rather than
 a proof obligation: the closure statement below is an equation between
@@ -94,7 +94,7 @@ action.  All three are **parameters**, so a `[CPTClosure R B tr cpt]` binder
 is a hypothesis about the caller's trace and action.
 
 No instance is supplied; the class *is* the conjecture. -/
--- Ref: [leitner2026] prop:cpt-orbit-closure-density (substrate-side density)
+-- Ref: [leitner2026] prop:cpt-orbit-closure-density (aether-side density)
 -- Ref: [leitner2026] def:bar-involution (categorical CPT building block)
 -- Ref: [wigner1937], [jones1987], [kassel1995]
 class CPTClosure (R : Type*) [CommRing R] (B : Type*)

@@ -1348,6 +1348,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "7ef2635a9455",
+          "ts": "72b8d90b80b3",
+          "lean": "27da7f7b7c9b"
+        },
+        "result": "pass",
+        "notes": "Lean defines ballot with the .md's recurrence and proves the hook-length formula ballot(a,b)(a+1)! b! = (a-b+1)(a+b)! for b ≤ a; the representation-theoretic reading is explicitly marked in the .md as not part of the proved statement.",
+        "reviewed_at": "2026-12-11T16:55:00.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "pawLei_dim (pawlowski-leitner-basis.lean:63) proves ballot a b * ((a+1)! * b!) = (a-b+1) * (a+b)! for b ≤ a, with def ballot (line 23) matching the .md's three cases (ballot(a,0)=1, ballot(0,b+1)=0, ballot(a+1,b+1) sum when b ≤ a else 0). The spin form with n=a+b, 2j=a-b is the same identity."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1619,6 +1638,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "7ef2635a9455",
+          "ts": "72b8d90b80b3",
+          "lean": "27da7f7b7c9b"
+        },
+        "result": "pass",
+        "notes": "Objection that the SU(2) Hom-dimension and PawLei basis are not formalised is pre-empted: the .md's Remark says 'The following is not part of the proved statement.'",
+        "reviewed_at": "2026-12-11T16:55:00.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: the block title promises a basis but L(B) is a combinatorial count; S(B)'s proved part is exactly the ballot recurrence and hook-length formula, which pawLei_dim (pawlowski-leitner-basis.lean:63) proves by induction, so no divergence."
       }
     ],
     "da-citation-misuse": [

@@ -1,0 +1,27 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "cd6fdfd5662f",
+          "ts": "02de84e9ad62",
+          "lean": "7c4d38725f95",
+          "lean_path": "folio/fothleitner2003-quaternionic-flags/lean/FothLeitner2003/RankErratum.lean"
+        },
+        "result": "warn",
+        "notes": "Erratum block: Lean is the as-printed (false) lemma with a citation sorry; refutation proved and matches erratum E3.1; printed proof does not explain",
+        "reviewed_at": "2026-12-11T16:15:38.000Z",
+        "reviewed_sha": "3b24c464eb76bb7087099c65048cd9e88d633ca6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'the rank of xi at any x in M is divisible by 4', proof 'an easy exercise in multi-linear algebra for the reader'. Lean lemma_3_6_as_printed (RankErratum.lean:183) states 4 ∣ rankOf K ξ for every 4-vector on K^8 and is closed by sorry (Erratum E3.1). The erratum paragraph's counterexample is formalised sorry-free as rank_xi (:113), rank_xi_not_dvd_four (:149), lemma_3_6_false (:193), so the erratum narrative and Lean agree. The result is withdrawn, not proved; the printed proof is not an explanation, so no pass."
+      }
+    ]
+  }
+}

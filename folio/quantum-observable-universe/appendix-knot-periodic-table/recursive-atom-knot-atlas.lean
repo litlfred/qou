@@ -6,8 +6,13 @@
   1. A canonical Hecke element T_w in H_{n_0}(q_0) expressed in
      σ_* generators (GB-NF source of truth, def:confined-particle).
   2. The Markov closure of T_w as a knot/link in S^3.
-  3. The mass-formula prediction B_pred = ρ · m_e · Vol_hyp(K).
-  4. The AME residual.
+  3. The prefactor ρ of the mass formula B_pred = ρ · m_e · Vol_hyp(K)
+     and the hyperbolic volume of the closure.
+
+  No measured value enters this file (owner ruling 2026-12-11, verbatim
+  option "Symbolic + remark (Recommended)"). The predicted and measured
+  masses, and the residuals, that the record used to carry are a
+  measured comparison, kept in rem:recursive-atom-knot-atlas-registry.
 
   The atlas is structurally recursive: composite particles
   ([K_1, ..., K_n]_p notation) reference their constituents at lower
@@ -48,8 +53,11 @@
 -/
 
 import Mathlib.Data.Real.Basic
+import QOU.StandardModel.StrandComponentLedger
 
 namespace QOU.BraidsAndKnots
+
+open QOU.StandardModel.StrandComponentLedger (Word numComponents lk2 comp)
 
 /-- Methodology tag: how the particle-knot identification was obtained.
     Only `principledDerivation`, `principledGbNf`,
@@ -64,26 +72,66 @@ inductive Methodology where
   | recursiveOn4He                   -- n · ⁴He + n_αα · c_αα recursion
   | deprecatedVolumeMatch            -- (provisional) reverse-engineered
 
+/-- The closure type of an atlas entry, with the number of components it has.
+    The component count is what the theorem `atlas_labels_checked` compares
+    with the closure permutation of the entry's braid word, so a closure
+    label that disagrees with the word's component count does not compile. -/
+inductive ClosureType where
+  | unknot          -- one component
+  | trefoil         -- 3_1 = T(2,3), one component
+  | figureEight     -- 4_1, one component
+  | hopfLink        -- L_H = closure of σ_1² ∈ B_2, two components
+  | borromean       -- B_3 = closure of (σ_1 σ_2⁻¹)³ ∈ B_3, three components
+  deriving DecidableEq
+
+/-- The number of components of a closure type. -/
+def ClosureType.components : ClosureType → ℕ
+  | .unknot => 1
+  | .trefoil => 1
+  | .figureEight => 1
+  | .hopfLink => 2
+  | .borromean => 3
+
+/-- The printed label of a closure type (the `closure_knot` string). -/
+def ClosureType.label : ClosureType → String
+  | .unknot => "unknot"
+  | .trefoil => "T(2,3) = 3_1 (trefoil)"
+  | .figureEight => "4_1 (figure-eight)"
+  | .hopfLink => "L_H (Hopf link)"
+  | .borromean => "B_3 (Borromean rings)"
+
+/-- One letter `(i, s)` of a ledger word, printed in the 1-based labels of
+    the atlas: `σ_{i+1}`, with `⁻¹` when the crossing is negative. -/
+def renderLetter (a : ℕ × Bool) : String :=
+  "σ_" ++ toString (a.1 + 1) ++ (if a.2 then "" else "⁻¹")
+
+/-- A ledger word printed as the atlas's `braid_word` string. -/
+def renderWord (w : Word) : String :=
+  " ".intercalate (w.map renderLetter)
+
 /-- A particle in the atlas at q_0: registry entry from the
-    confined-particle definition. -/
+    confined-particle definition.  The braid word is held twice: as the
+    structured ledger word `word` (0-based letters `(i, sign)`, the
+    encoding of `QOU.StandardModel.StrandComponentLedger`), from which the
+    closure is computed, and as the printed string `braid_word`;
+    `atlas_labels_checked` proves the two agree. -/
 structure AtlasEntry where
   name : String
   ell : ℕ           -- confinement level (0 = quark/lepton, 1 = nucleon, ...)
   n_0 : ℕ           -- coarse strand count
-  braid_word : String  -- in σ_i generators, GB-NF
-  closure_knot : String  -- Markov closure (e.g. "T_{2,3} = 3_1")
+  word : Word       -- the braid word, 0-based ledger letters
+  braid_word : String  -- the same word in σ_i generators, 1-based
+  closure : ClosureType  -- closure type of the word (checked)
+  closure_knot : String  -- printed label of `closure`
   rho_factor : ℕ    -- prefactor in B = ρ · m_e · Vol_hyp
   binding_link : String  -- "L_H" or knot name etc.
-  vol_hyp : ℝ       -- hyperbolic volume of closure
-  m_pred_MeV : ℝ    -- predicted mass in MeV
-  m_AME_MeV : ℝ     -- experimental mass / binding (AME 2020)
-  err_pct : ℝ       -- relative error %
-  err_ppb : ℝ       -- relative error ppb
+  vol_hyp : ℝ       -- hyperbolic volume of closure (geometric, not measured)
   methodology : Methodology  -- how the identification was obtained
 
 /-- The recursive atom-knot atlas: list of all confined particles and
-    atoms at q_0 with their Hecke-NF braid words, knot closures, and
-    mass predictions.  The `principledAtlas` filter excludes any entry
+    atoms at q_0 with their Hecke-NF braid words, knot closures, mass
+    prefactors and closure volumes. Masses and residuals are not part of
+    the record; they are the measured comparison in the atlas registry.  The `principledAtlas` filter excludes any entry
     tagged `deprecatedVolumeMatch`; statistical summaries cite the
     filtered list.
 
@@ -98,30 +146,69 @@ structure AtlasEntry where
 def atomKnotAtlas : List AtlasEntry := [
   { name := "proton",
     ell := 1, n_0 := 3,
+    word := [(0, true), (1, true), (0, true)],
     braid_word := "σ_1 σ_2 σ_1",
-    closure_knot := "T(2,3) = 3_1 (trefoil)",
+    closure := ClosureType.hopfLink,
+    closure_knot := "L_H (Hopf link)",
     rho_factor := 3,
-    binding_link := "trefoil",
-    vol_hyp := 0,                -- torus knot, hyperbolic volume 0
-    m_pred_MeV := 938.7228,       -- archived literal, no live producer (issue #8118);
-                                  -- the live convention-D tower is ≈ 944.404 MeV
-    m_AME_MeV := 938.27208943,    -- CODATA 2022
-    err_pct := 0.048,             -- 0.05% — tower mass slightly above CODATA
-    err_ppb := 480_000,
+    binding_link := "L_H",
+    vol_hyp := 0,                -- Hopf link is not hyperbolic: volume 0
     methodology := Methodology.principledDerivation },
   { name := "neutron",
     ell := 1, n_0 := 3,
+    word := [(0, true), (1, false), (0, true)],
     braid_word := "σ_1 σ_2⁻¹ σ_1",
-    closure_knot := "T(2,3)* = mirror trefoil",
+    closure := ClosureType.hopfLink,
+    closure_knot := "L_H (Hopf link)",
     rho_factor := 3,
-    binding_link := "trefoil-mirror",
-    vol_hyp := 0,
-    m_pred_MeV := 411.227,        -- six_term_consumer.py witness
-    m_AME_MeV := 939.56542194,    -- CODATA 2022
-    err_pct := 56.2,              -- ~528 MeV undershoot — open neutron-tower gap
-    err_ppb := 562_000_000,
+    binding_link := "L_H",
+    vol_hyp := 0,                -- Hopf link is not hyperbolic: volume 0
     methodology := Methodology.principledDerivation }
 ]
+
+/-- **The atlas labels are checked against the braid words.**  For every
+    entry: the printed `braid_word` is the rendering of the structured word;
+    every letter is a generator of `B_{n_0}`; the printed `closure_knot` is
+    the label of the closure type; and the closure permutation of the word
+    has exactly as many cycles (closure components) as the closure type
+    has components.  For the two seed entries, `σ_1 σ_2 σ_1` and
+    `σ_1 σ_2⁻¹ σ_1` permute the strands by the transposition `(1 3)`, so
+    their closures have two components: they cannot be the trefoil or its
+    mirror (one component), and the label is the Hopf link (owner ruling
+    2026-12-11, "Relabel as Hopf link (Recommended)"). -/
+theorem atlas_labels_checked :
+    ∀ e ∈ atomKnotAtlas,
+      renderWord e.word = e.braid_word ∧
+      (∀ a ∈ e.word, a.1 + 1 < e.n_0) ∧
+      e.closure_knot = e.closure.label ∧
+      numComponents e.n_0 e.word = e.closure.components := by
+  intro e he
+  simp only [atomKnotAtlas, List.mem_cons, List.not_mem_nil, or_false] at he
+  rcases he with rfl | rfl <;> decide
+
+/-- **Both seed closures are linked once.**  In each seed word the closure
+    components are the strand orbit `{0, 2}` and the fixed strand `1`, and
+    the signed count of crossings between them is `2`, so the linking
+    number is `+1`: the linking number of the Hopf link.  (That a
+    two-component closure with linking number `±1` from a three-letter
+    word on three strands is the Hopf link follows from the Markov moves
+    `σ_1 σ_2^{±1} σ_1 ∼ σ_1² σ_2^{±1} ∼ σ_1² ∈ B_2`, conjugation and
+    destabilisation; those moves are cited, not formalised here.) -/
+theorem nucleon_seed_hopf_linking :
+    ∀ e ∈ atomKnotAtlas,
+      comp e.n_0 e.word 0 = 0 ∧ comp e.n_0 e.word 2 = 0 ∧
+      comp e.n_0 e.word 1 = 1 ∧ lk2 e.n_0 e.word 0 1 = 2 := by
+  intro e he
+  simp only [atomKnotAtlas, List.mem_cons, List.not_mem_nil, or_false] at he
+  rcases he with rfl | rfl <;> decide
+
+/-- The proton seed word `σ_1 σ_2 σ_1` (1-based) is, letter for letter, the
+    electron word `σ_0 σ_1 σ_0 ∈ B_3` of the strand ledger (0-based), whose
+    closure is the Hopf link.  Recorded so the coincidence is visible. -/
+theorem proton_seed_word_eq_electron_word :
+    (atomKnotAtlas.head?.map AtlasEntry.word) =
+      some QOU.StandardModel.StrandComponentLedger.electron := by
+  decide
 
 /-- The principled sub-atlas: entries whose methodology is anything
     other than `deprecatedVolumeMatch`.  This is the list cited by

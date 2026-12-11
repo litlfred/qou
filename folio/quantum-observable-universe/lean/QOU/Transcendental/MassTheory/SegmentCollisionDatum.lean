@@ -5,7 +5,7 @@ Owner, 2026-10-12 (verbatim gist): two knot particles approach along a direction
 computational space-time; at the exceptional divisor it is not the whole knot that meets
 the point `p` but **one braid segment from each**; the collision should take the incoming
 angle that is a relative minimum of the rotational energy (O'Hara + Bring); the segment's
-contribution lives on the fundamental weights; the unknown substrate phase is the
+contribution lives on the fundamental weights; the unknown aether phase is the
 categorical trace of the γγ entanglement history, taken as a limit inside the two
 light cones. This file states the three structural claims that picture rests on, and
 proves what can be proved.

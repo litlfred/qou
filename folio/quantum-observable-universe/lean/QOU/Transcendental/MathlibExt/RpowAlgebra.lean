@@ -8,7 +8,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 set_option autoImplicit false
 
 /-!
-# `Real.rpow ↔ Real.sqrt` bridges for QOU substrate computations (transcendental boundary)
+# `Real.rpow ↔ Real.sqrt` bridges for QOU aether computations (transcendental boundary)
 
 Relocated behind `QOU/Transcendental/` under bean `qou-dk7p`. Provides the conversion lemmas
 needed when closed forms are stated in `Real.rpow` half-integer-exponent form and reduced to

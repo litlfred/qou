@@ -1757,6 +1757,48 @@
         "reviewed_sha": "5accae36f3fbbb57cf4ed8d7277892cf81bb0264",
         "notes": "Independent re-review after the rewording (reviewer did not author). Lean unchanged (a2-from-three-strands.lean hash e2fdc78b940d, as at the 2026-12-08 independent pass). The md changes are scope wording only ('used throughout this chapter' -> 'of the A_2 weight lattice' / 'what later chapters use'; quark-count coordinates -> counts n_i of the fibre basis vectors e_i). a2_from_three_strands still proves exactly what the 'What is machine-checked' paragraph lists (6x6 model of the Hecke and braid relations with involutions at q = q^-1, Cartan entries, the six roots as the integer vectors of Cartan norm 2, the quantum Killing entries); the cosine reading, root angles and the weight-lattice paragraph are declared standard inputs (humphreys1990). Narrative proof explains the chain m_12 -> Cartan -> roots -> weights. Not compiled (Lean unchanged since the compiled review)."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "9186cece60c0",
+          "ts": "e963ed13532f",
+          "lean": "e2fdc78b940d"
+        },
+        "result": "pass",
+        "notes": "a2_from_three_strands states exactly the machine-checked scope the .md declares (relations model, Cartan entries, six roots, quantum Killing entries).",
+        "reviewed_at": "2026-12-11T16:34:41.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "a2_from_three_strands (q : Rˣ) over any CommRing (a2-from-three-strands.lean:76): Hecke and braid relations for the 6×6 matrices L1, L2 (involutions at 0), cartan entries 2, 2, −1, −1, the six integer vectors of norm 2, and [2]_q, [−1]_q identities returning 2, −1 at q = 1. The .md Scope paragraph says exactly this is machine-checked and that the Cartan matrix enters as a definition; non-vacuous for the matrix and root parts."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "9186cece60c0",
+          "ts": "e963ed13532f",
+          "lean": "e2fdc78b940d"
+        },
+        "result": "warn",
+        "notes": "Lean covers the disclosed scope; the A2 identification is by construction and the Cartan conjunct is definitional (disclosed).",
+        "reviewed_at": "2026-12-11T16:34:41.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the cartan conjunct is decided on a defined matrix and the Killing entries are ring identities, so the headline \"H_3(q) has Coxeter type A_2 … supplies the (I_3, Y) coordinates\" is not proved. The .md concedes this (\"holds by construction\", Cartan \"enters the Lean as a definition\", weight-lattice paragraph \"not formalised\"). Honest but partial."
+      }
     ]
   },
   "updated_at": "2026-12-10T19:03:17.824Z",

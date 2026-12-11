@@ -61,7 +61,7 @@ theorem antisymmetricWeight_eq_sinh (q : ℝ) (hq : 0 < q) :
 
 /-- General identity: q = cosh(ln q) + sinh(ln q), for any q > 0.
     This is `eˣ = cosh x + sinh x` at x = ln q (so the RHS is e^{ln q} = q).
-    It holds for every q > 0 — it is NOT specific to the substrate value. -/
+    It holds for every q > 0 — it is NOT specific to the aether value. -/
 -- Ref: [leitner2026] Ch. 7, §crossing-energy-decomposition
 theorem q_eq_cosh_add_sinh (q : ℝ) (hq : 0 < q) :
     q = Real.cosh (Real.log q) + Real.sinh (Real.log q) := by

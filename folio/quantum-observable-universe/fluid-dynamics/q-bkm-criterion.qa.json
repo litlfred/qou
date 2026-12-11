@@ -1143,6 +1143,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "536e8d0e94e9",
+          "ts": "170a8c4534df",
+          "lean": "2771360f0c79",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/FluidDynamics/q_bkm_criterion.lean"
+        },
+        "result": "fail",
+        "notes": "Now conj:. The iff is the two directional class fields over the free Props extendsSmoothly and vorticityIntegralFinite; nothing about the q-vorticity integral is stated; the md has no narrative proof.",
+        "reviewed_at": "2026-12-11T16:04:35.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "md: v extends smoothly beyond T iff int_0^T ||omega_q(t)||_inf dt < infinity. Lean: theorem q_bkm_criterion (q_bkm_criterion.lean:69) is the pair (ctx.bkm_necessity, ctx.bkm_continuation), with extendsSmoothly : Prop (line 51) and vorticityIntegralFinite free Prop fields. The hypotheses restate the conclusion and the Props carry no mathematical content, although the docstring says the theorem proves the iff and does not assume it."
       }
     ],
     "proof-statement-integrity": [
@@ -1158,6 +1178,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "536e8d0e94e9",
+          "ts": "170a8c4534df",
+          "lean": "2771360f0c79",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/FluidDynamics/q_bkm_criterion.lean"
+        },
+        "result": "fail",
+        "notes": "The iff is the pair of two class fields over free Prop carriers extendsSmoothly and vorticityIntegralFinite.",
+        "reviewed_at": "2026-12-11T16:31:15.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "q_bkm_criterion.lean:69 q_bkm_criterion [ctx : QBKMContext R] : ctx.extendsSmoothly <-> ctx.vorticityIntegralFinite := <ctx.bkm_necessity, ctx.bkm_continuation>, with both Props free fields. The .md theorem (a q-NS solution extends smoothly beyond T iff int_0^T ||omega_q||_inf dt < infinity) is assumed direction by direction; no solution, vorticity or integral appears."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1419,6 +1459,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "536e8d0e94e9",
+          "ts": "170a8c4534df",
+          "lean": "2771360f0c79",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/FluidDynamics/q_bkm_criterion.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) is self-assuming; any two equivalent Props inhabit the class.",
+        "reviewed_at": "2026-12-11T16:31:15.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the class can be inhabited with both Props equal to True, so L(B) carries no content about q-NS continuation; its docstring's 'proves the iff, it does not assume it' is contradicted by the two directional fields."
       }
     ],
     "da-citation-misuse": [

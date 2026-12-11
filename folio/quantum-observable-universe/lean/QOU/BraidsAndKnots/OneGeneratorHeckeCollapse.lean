@@ -291,7 +291,7 @@ follows immediately, and `vHat_invChain` records it:
 
 **The consequence is sharp and is not comfortable.**  `|(−q)ⁿ|` grows like `qⁿ`,
 so `|V̂ₙ| → ∞` and only finitely many chain lengths keep `Φ_q` finite at all.
-Measured at the substrate `q`:
+Measured at the aether `q`:
 
     n = 4   |V̂|/q = 0.98053   ← the length the word actually uses
     n = 5   |V̂|/q = 0.49163
@@ -353,7 +353,7 @@ theorem factorProd_replicate (σ : R) (cd : R × R) (n : ℕ) :
 
 /-- **The closed form.**  `V̂ₙ = ((q⁻¹)ⁿ + (−q)ⁿ)/2`.
 
-Because `|−q| > 1` at the substrate, this grows without bound: only finitely
+Because `|−q| > 1` at the aether, this grows without bound: only finitely
 many chain lengths leave `|V̂ₙ| < q`, and the production word's `n = 4` is the
 last even one.  The 1.95 % margin between `V̂₄` and the `Φ_q` pole is therefore
 the whole of the headroom — see the section note above for what this does and

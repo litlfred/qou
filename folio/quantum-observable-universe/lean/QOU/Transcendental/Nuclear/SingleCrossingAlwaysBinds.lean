@@ -4,7 +4,7 @@ import QOU.Core.QStep
 import QOU.Core.SingleCrossingAlwaysBinds
 
 /-!
-# No single-crossing interface can unbind at the substrate anchor: the archimedean step
+# No single-crossing interface can unbind at the aether anchor: the archimedean step
 
 The algebraic part of this module lives in `QOU.Core.SingleCrossingAlwaysBinds` (same namespace, same
 declaration names). This file keeps what needs the real place.

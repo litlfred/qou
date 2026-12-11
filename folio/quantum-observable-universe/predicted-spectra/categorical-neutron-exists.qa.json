@@ -116,6 +116,25 @@
       },
       {
         "field_hash": {
+          "md": "7cd24ae74683",
+          "ts": "21edd12b7444",
+          "lean": "18944dee8aae"
+        },
+        "result": "warn",
+        "notes": "exists_in_hecke genuinely proves the bare Borromean word (σ₁σ₂⁻¹)³ has normal-form coordinates in any Hecke-relation algebra, but it drops the typed (u,d,d) crossings the narrative multiplies in, and asserts colour labels do not change the word while the md says the neutron's weights differ from the proton's; the file keeps the A2 Nonempty kernel and a header claiming 'LP-stable with two gluons', which the md says is not established (Class B/D).",
+        "reviewed_at": "2026-12-11T15:59:12.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'n = B₃(u, d, d) ∈ H₃(q)', with LP-stability 'expected but not established'; the proof multiplies B₃ = (σ₀σ₁⁻¹)³ by 'each typed crossing for the partition (u, d, d)' and notes 'the neutron's weights differ from the proton's'. Lean: theorem CategoricalNeutron.exists_in_hecke {R} [CommRing R] (q : Rˣ) : ∃ v : BorromeanNF.Coord R, ∀ ... BorromeanNF.eval s1 s2 v = (s1 * (s2 - (q - q⁻¹) • 1)) ^ 3 (categorical-neutron-exists.lean:52-59), via borromean_word_well_defined (no sorry); its docstring says 'The colour labels do not change the braid word'. CategoricalNeutron.exists : Nonempty CategoricalNeutron := ⟨{ skein_ud := 0, skein_dd := 0 }⟩ (l.40-45) remains, and the module header (l.8-9) still says 'LP-stable with two gluons'. Generator indexing σ₀,σ₁ (md) vs σ₁,σ₂ (Lean)."
+      },
+      {
+        "field_hash": {
           "md": "28be4a6019c9",
           "ts": "0a2d38715ef6",
           "lean": "18944dee8aae",
@@ -164,6 +183,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "7cd24ae74683",
+          "ts": "21edd12b7444",
+          "lean": "18944dee8aae"
+        },
+        "result": "pass",
+        "notes": "existence of NF coordinates evaluating to (σ1σ2⁻¹)³ in every Hecke-type algebra",
+        "reviewed_at": "2026-12-11T16:42:56.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "CategoricalNeutron.exists_in_hecke (predicted-spectra/categorical-neutron-exists.lean:52) proves ∃ v, for every R-algebra with Hecke-quadratic, braid-related s1, s2: s2 has inverse s2 − h and eval v = (s1(s2 − h))³. This is the Borromean word being a well-defined element of H₃(q), as the .md states; LP-stability is explicitly not claimed."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -489,6 +527,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "7cd24ae74683",
+          "ts": "21edd12b7444",
+          "lean": "18944dee8aae"
+        },
+        "result": "warn",
+        "notes": "quark labels (u,d,d) are not encoded; Lean is identical to the proton one",
+        "reviewed_at": "2026-12-11T16:42:56.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: L(B) is word-for-word the same statement as CategoricalProton.exists_in_hecke, so nothing neutron-specific is formalised. Partially rebutted: in the .md the labels decorate the strands of the same Borromean word, so the H₃(q) element is the same, but the block does not say the Lean ignores the labels."
       }
     ],
     "da-citation-misuse": [

@@ -66,7 +66,7 @@ never proved.
    Proof: (1) forces `k = 2m`, the positive half turns the monomial into `w^m`,
    and (3) excludes every `m`.
 5. `no_bar_even_small_height_monomial_hbarQ` — the capstone restated against
-   the production substrate `hbarQ` through the bridge
+   the production aether `hbarQ` through the bridge
    `MuPCarrierOrderWindow.hbarGen_eq_hbarQ`.
 6. `GapA4CorrectionAdmissible` + `monomial_not_admissible` — the admissibility
    class as a content-bearing `structure … : Prop` (pin in the window, bar-even
@@ -115,7 +115,7 @@ open QOU.BraidKnot.MuPCarrierOrderWindow
 
 /-! ## 1. Bar-even monomials are exactly the `w`-tower (converse half) -/
 
-/-- On `1 < q` the substrate is positive: `ℏ_q = 1 − q⁻¹ > 0`. -/
+/-- On `1 < q` the aether is positive: `ℏ_q = 1 − q⁻¹ > 0`. -/
 theorem hbarGen_pos (q : ℝ) (hq : 1 < q) : (0 : ℝ) < MuPCarrier.hbarQ q := by
   have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
   unfold MuPCarrier.hbarQ
@@ -251,7 +251,7 @@ theorem no_bar_even_small_height_monomial (q c t : ℝ) (k m : ℕ)
   rw [hbarGen_pow_two_mul_eq_wGen_pow q hq0' m]
   exact no_small_height_w_monomial q c t m hq0 hq1 hc0 hc1 htlo hthi
 
-/-- The capstone against the **production** substrate `hbarQ` (from
+/-- The capstone against the **production** aether `hbarQ` (from
 `MmuR9V9Closure`), via the bridge `hbarGen_eq_hbarQ`. -/
 theorem no_bar_even_small_height_monomial_hbarQ (q c t : ℝ) (k m : ℕ)
     (hq0 : (11099 : ℝ) / 10000 ≤ q) (hq1 : q ≤ (111 : ℝ) / 100)
@@ -269,7 +269,7 @@ theorem no_bar_even_small_height_monomial_hbarQ (q c t : ℝ) (k m : ℕ)
 /-! ## 5. The admissibility class, and the monomial family's absence from it -/
 
 /-- **Admissible GAP-A-4 correction factor.** A function `F : ℝ → ℝ` of the
-substrate modulus is an admissible carrier of the μ–p residual at the pin `q₀`
+aether modulus is an admissible carrier of the μ–p residual at the pin `q₀`
 when
 
 * `pin_window` — the pin lies in the window `[1.1099, 1.11]` (which contains

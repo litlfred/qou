@@ -23,7 +23,7 @@ non-vanishing of every denominator as an explicit hypothesis.
   only the algebra is proved here.
 * **Hadamard finite part.**  Dropping the pole `−2t/(1 − t)` at `t = 1` leaves
   `−1/u²`.  `hadamard_eq_neg_six_iff` says this equals `−6` exactly when
-  `u² = 1/6`, i.e. never at the substrate parameter (`u(q₀)² ≈ 0.0437`, probe).
+  `u² = 1/6`, i.e. never at the aether parameter (`u(q₀)² ≈ 0.0437`, probe).
 * **The fundamental object is finite.**  `qint_two` is `[2]_q = q + q⁻¹`,
   the value `tr(id_V) = dim_q(V)` takes on the fundamental `V`.
 

@@ -8,10 +8,10 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
 /-!
-# Substrate Parameter Locality and Varying-Constants Co-Variation (`qou-1u7x`, `qou-cweq`, `ovud`, `i5p0`, `qou-cgbd`)
+# Aether Parameter Locality and Varying-Constants Co-Variation (`qou-1u7x`, `qou-cweq`, `ovud`, `i5p0`, `qou-cgbd`)
 
 Formalizes the algebraic identities underlying:
-1. **`qou-1u7x` (`conj:substrate-parameter-locality`)**: The substrate parameter
+1. **`qou-1u7x` (`conj:substrate-parameter-locality`)**: The aether parameter
    `q₀` is an observed-local calibration parameter (pinned by CAL-2 / proton mass),
    not derived from a parameter-free equation. Under any slow spatial or cosmological
    perturbation `δ(ln q₀)`, all `q`-dependent dimensionless observables `O_i(q)`
@@ -38,7 +38,7 @@ Formalizes the algebraic identities underlying:
    (such as `log Φ_q(z) ~ Li₂(z) / ℏ_q`) cancels identically in a homogeneous
    per-braid lepton ratio `F̃_q(K_μ) / F̃_q(K_e) = F_0(K_μ) / F_0(K_e)`.
 
--- Ref: [leitner2026] conj:substrate-parameter-locality
+-- Ref: [leitner2026] conj:aether-parameter-locality
 -/
 
 namespace QOU.Observations
@@ -92,7 +92,7 @@ def kappaAlpha2 (q qi : F) : F :=
   -(q - qi) / (q + qi)
 
 /-- **Bean `qou-cweq`: Exact anchor-shift identity for `c_q`.**
-Between any two substrate pins `q_p, q_μ ≠ 1`, the relative shift in `c_q` is
+Between any two aether pins `q_p, q_μ ≠ 1`, the relative shift in `c_q` is
 `(c_q(q_p) − c_q(q_μ)) / c_q(q_p) = (q_μ − q_p) / (q_μ − 1)`. -/
 theorem cq_anchor_relative_shift (qp qmu : F) (hp : qp - 1 ≠ 0) (hmu : qmu - 1 ≠ 0) :
     (cq qp - cq qmu) / cq qp = (qmu - qp) / (qmu - 1) := by

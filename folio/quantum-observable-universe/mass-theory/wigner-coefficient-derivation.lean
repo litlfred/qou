@@ -6,7 +6,7 @@
   carries a factor `q^{-κ_λ}` and `f^λ` (`molienSum_eq_qFactorial`). This
   header said the false form until 2026-11-21.
 
-  Ref: [leitner2026] §5.7, prop:wigner-coefficient-derivation
+  Ref: [leitner2026] §5.7, conj:wigner-coefficient-derivation
 -/
 
 import HeckeTemperleyLieb.HeckeMassElement
@@ -29,7 +29,7 @@ noncomputable def qFactorial (n : ℕ) (q : ℝ) : ℝ :=
 noncomputable def wignerCoefficient (k : ℕ) (q m_e : ℝ) : ℝ :=
   qFactorial k q * m_e
 
-/-- **`[5]_q! · m_e` written out** (prop:wigner-coefficient-derivation).
+/-- **`[5]_q! · m_e` written out** (conj:wigner-coefficient-derivation).
 
     What this proves: the level-5 Wigner coefficient is the explicit product
     `[1]_q [2]_q [3]_q [4]_q [5]_q · m_e` displayed in the block. That is all.
@@ -45,7 +45,7 @@ noncomputable def wignerCoefficient (k : ℕ) (q m_e : ℝ) : ℝ :=
     coefficient, so the axiom put an empirical comparison inside a formal
     result (round-trip audit pass 2, C12; bean `qou-wg3c`). Axiom and bound
     are deleted. -/
--- Ref: [leitner2026] Ch. mass-theory, prop:wigner-coefficient-derivation
+-- Ref: [leitner2026] Ch. mass-theory, conj:wigner-coefficient-derivation
 theorem wigner_coefficient (q m_e : ℝ) :
     wignerCoefficient 5 q m_e =
       qInt 1 q * qInt 2 q * qInt 3 q * qInt 4 q * qInt 5 q * m_e := by
@@ -64,9 +64,9 @@ namespace QOU.BraidKnot.WignerCoefficient.ConditionalAudit
 
     The empirical Bethe–Weizsäcker liquid-drop coefficients
     (`λ_V, λ_S, λ_C, a_asym, …`) are each a product of quantum integers
-    `[n]_q = (q^n − q^{-n})/(q − q^{-1})` evaluated at the substrate
+    `[n]_q = (q^n − q^{-n})/(q − q^{-1})` evaluated at the aether
     parameter `q₀`, times the electron mass `m_e` — i.e. each empirical
-    coefficient equals a substrate-derived algebraic `q`-rational
+    coefficient equals an aether-derived algebraic `q`-rational
     multiple of `m_e`, not a free fit parameter.
 
     Concrete content (shape of the claim): for every empirical
@@ -75,7 +75,7 @@ namespace QOU.BraidKnot.WignerCoefficient.ConditionalAudit
 -- Ref: [leitner2026] conj:q-integer-mass-formula
 class QIntegerMassFormula : Prop where
   /-- Each liquid-drop coefficient is `m_e` scaled by a non-negative
-      substrate-derived `q`-rational ratio (existence of the ratio
+      aether-derived `q`-rational ratio (existence of the ratio
       family is the conjectural input). -/
   coeffs_are_q_rational :
     ∀ (m_e : ℝ), 0 ≤ m_e → ∀ _c : ℕ, ∃ r : ℝ, 0 ≤ r ∧ ∃ value : ℝ, value = r * m_e

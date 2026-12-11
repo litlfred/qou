@@ -28,7 +28,7 @@ the field `ℝ`, with `Q` fixed and generic). Hence:
 
 Both polynomials agree at `X = Q^r` for every `r ≥ n` (the proved
 specialisation, summed over the `f_λ`-weighted shapes of size `n`). For the
-substrate regime `Q > 1` the set `{Q^r : r ∈ ℕ}` is **infinite**, so
+aether regime `Q > 1` the set `{Q^r : r ∈ ℕ}` is **infinite**, so
 `Polynomial.eq_of_infinite_eval_eq` forces the two polynomials equal — hence the
 telescope holds for **all** `X`.
 
@@ -187,7 +187,7 @@ theorem eval_telescopeRHSPoly (Q X0 : ℝ) (n : ℕ) :
   simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_sub, Polynomial.eval_X]
   rw [show (1 - Q)⁻¹ * (1 - X0) = (1 - X0) / (1 - Q) from by ring]
 
-/-- **Brick 4 / the general-`X` hook telescope.** For the substrate regime
+/-- **Brick 4 / the general-`X` hook telescope.** For the aether regime
 `Q > 1`, the Macdonald hook telescope holds for **all** `X`:
 
   `Σ_{|ν|=n} f^ν · schurElement Q X ν.rowLens = ((1 − X)/(1 − Q))^n`.

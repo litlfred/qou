@@ -12,7 +12,7 @@ unchanged, in the same namespace, so every downstream name still resolves.
 namespace QOU.Mass.FreeEnergySigned
 
 /-- **The `(1,1)` factor is negative** for every `q > 0` and every non-positive
-offset. This is the whole obstruction, and it needs no substrate value. -/
+offset. This is the whole obstruction, and it needs no aether value. -/
 theorem minusFactor_neg {q d : ℝ} (hq : 0 < q) (hd : d ≤ 0) : -q⁻¹ + d < 0 := by
   have : 0 < q⁻¹ := by positivity
   linarith

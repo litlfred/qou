@@ -36,7 +36,7 @@ the two page-wide hypotheses is replaced by a check on `d`.
 The involution the corpus already has is the bar involution `q ↦ q⁻¹`, and
 `SelfDualSES` records that its even/odd parts are the `±1` eigenspaces of an
 involution — the same structure as `⋆_q`. So this is applicable, in principle,
-to the object the substrate axiom is about.
+to the object the aether axiom is about.
 
 ## 2. A bridge, so the legacy hypothesis can be discharged honestly
 

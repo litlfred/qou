@@ -2,13 +2,15 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:braid-closure-geometry",
-  lean: { ref: "qou:QOU.BraidsAndKnots.BraidClosure.lcm_componentLengths" },
+  lean: { ref: "qou:QOU.BraidsAndKnots.BraidClosure.braid_closure_geometry" },
   title: "Closed braids in the solid torus: components, period, a collision-free rotor model and the Seifert count",
   uses: ["def:braid-group"],
   cites: ["birman1974", "seifert1935"],
   proofs: ["prf:braid-closure-geometry"],
   tags: ["braid-closure", "permutation", "seifert-surface", "simulator", "rotor"],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Fail-drain 2026-12-11: `braid_closure_geometry` (same file) bundles items 1-4 and is the lean.ref; new lemma `odd_word_genus` proves the general odd-length genus $2g = L - 3$ in $B_3$. The component = cycle identification and $\\chi = n - L$ stay cited inputs (definition of `componentLengths`; hypothesis of `seifert_genus`), as the narrative proof now says." },
+
     {
       kind: "status",
       date: "2026-11-30",

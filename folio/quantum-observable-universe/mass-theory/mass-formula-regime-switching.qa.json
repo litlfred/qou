@@ -83,6 +83,44 @@
         "reviewed_at": "2026-11-16T07:13:31.114Z",
         "reviewed_sha": "5f209b510c5b50294fd755d263c17c75d49be3ed",
         "evidence": "Conjecture block: statement-to-Lean equivalence is not applicable; the Lean carrier is a conjecture class, not a proof."
+      },
+      {
+        "field_hash": {
+          "md": "e7752d97c15d",
+          "ts": "664ebb3f7893",
+          "lean": "ff13edf9f0d9"
+        },
+        "result": "warn",
+        "notes": "Conjecture now stated as a Prop (three admissible contributions summing to B with the dominant index equal to the pair-graph regime), not proved. Proved: index changes iff A∈{2,4}, dominance unique, and the Prop is trivially true without a uniformity constraint, which the md explains. The admissible class is a parameter: 'does not branch on A' is not formalised.",
+        "reviewed_at": "2026-12-11T19:20:21.000Z",
+        "reviewed_sha": "1e07de282ce0e25bcd99dd853898f168fa1320d9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:strengthen-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/mass-formula-regime-switching.lean:148 RegimeSwitchConjecture; :177 regimeSwitch_trivial_without_uniformity"
+      },
+      {
+        "field_hash": {
+          "md": "e7752d97c15d",
+          "ts": "664ebb3f7893",
+          "lean": "ff13edf9f0d9"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: No proof block (conjecture). The md's proved parts (dispatch for arbitrary evaluations; (A-3)(A-4)=0 iff 3<=A<=4; dominance unique; triviality without a uniformity class via B+2t / -t / -t) match regimeSwitchedBinding_regime*, regime_boundaries_pair_graph, regimeSwitch_dominant_unique, regimeSwitch_trivial_without_uniformity.",
+        "reviewed_at": "2026-12-11T19:53:21.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/mass-formula-regime-switching.lean:148"
       }
     ],
     "milnor-amalgamated-flow": [
@@ -117,6 +155,44 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9b1c8a63ff96",
+          "ts": "cb900962ad5c",
+          "lean": "198fe90a0f2e"
+        },
+        "result": "fail",
+        "notes": "Lean is a lookup table of hard-coded AME2020 binding energies dispatched on A; the existence of a single A-uniform evaluation changing character at the regime boundaries is not stated.",
+        "reviewed_at": "2026-12-11T16:38:31.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "def regimeSwitchedBinding (mass-formula-regime-switching.lean) branches on A <= 2 / A <= 4 to defs bindingSW, bindingBW, bindingBWShell whose values are measured MeV numbers (e.g. 28.29567 for 4He, commented 'AME 2020'), and the theorems (deuteron_regime etc.) only unfold the if. The .md's conjectured A-uniform evaluation and the B_SW/B_BW+chi/B_BW+shell forms are not encoded; measured values stand in for the claim."
+      },
+      {
+        "field_hash": {
+          "md": "e7752d97c15d",
+          "ts": "664ebb3f7893",
+          "lean": "ff13edf9f0d9"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: RegimeSwitchConjecture is a non-vacuous Prop and not proved (consistent with kind), no measured values. But its content sits in the free parameter Uniform, which is never instantiated with the paper's class of A-uniform Hecke evaluations, so the Lean statement is a schema; the Lean dispatch uses A<=2 while the md says A=2.",
+        "reviewed_at": "2026-12-11T19:53:21.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/mass-formula-regime-switching.lean:148"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -378,6 +454,44 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9b1c8a63ff96",
+          "ts": "cb900962ad5c",
+          "lean": "198fe90a0f2e"
+        },
+        "result": "fail",
+        "notes": "Lean is a lookup table of hard-coded AME2020 binding energies dispatched on A; the existence of a single A-uniform evaluation changing character at the regime boundaries is not stated.",
+        "reviewed_at": "2026-12-11T16:38:31.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "def regimeSwitchedBinding (mass-formula-regime-switching.lean) branches on A <= 2 / A <= 4 to defs bindingSW, bindingBW, bindingBWShell whose values are measured MeV numbers (e.g. 28.29567 for 4He, commented 'AME 2020'), and the theorems (deuteron_regime etc.) only unfold the if. The .md's conjectured A-uniform evaluation and the B_SW/B_BW+chi/B_BW+shell forms are not encoded; measured values stand in for the claim."
+      },
+      {
+        "field_hash": {
+          "md": "e7752d97c15d",
+          "ts": "664ebb3f7893",
+          "lean": "ff13edf9f0d9"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Strongest case: the md states the conjecture 'relative to the class of evaluations built uniformly from the Hecke data', but no such class is defined anywhere in Lean, so the formal conjecture is not the paper's conjecture until Uniform is supplied. The md also keeps process history ('identified after the cut-offs had been selected', md:18).",
+        "reviewed_at": "2026-12-11T19:53:21.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/mass-formula-regime-switching.lean:148"
       }
     ],
     "da-citation-misuse": [

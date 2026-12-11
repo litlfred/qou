@@ -153,6 +153,26 @@
         "severity": "major",
         "evidence": "lean/QOU/TopologicalMass/cat_eigenspace_decomposition.lean did not derive the decomposition. CatEigenspaceDecompositionContext carried the conclusion as the field \"decomposition\" and the theorem body was ctx.decomposition, under a docstring asserting the body was an honest sorry (3b-cond item 5). Sharper point: alpha, tau_hat, tr, nrm and m_rho were ALL fields, so the instance chose them - and nrm : R -> R is an arbitrary function, nothing making it a norm, sub-additive or even non-negative, tr likewise. So the equation was not a claim about traces and norms but about three unconstrained functions. The file had also been repaired once before: its own notes record that the prior version laundered alpha = alpha_descended + alpha_transient through a fictitious intermediate_sum.",
         "notes": "Repaired to 1a disposition 3, and the two halves are now separated. split_eq states the algebraic identity alpha = tau(alpha) + (alpha - tau(alpha)) AS A TAUTOLOGY - it holds for every tau whatever - because that is exactly what the pre-repair version laundered as the lemmas content; naming it trivial is what stops it being mistaken for the claim again. transient_antiInvariant is real derived content: given tau additive on differences and involutive, the transient component lies in the -1 eigenspace, tau(alpha - tau alpha) = -(alpha - tau alpha). That is the eigenspace statement the lemma name promises, sorry-free and independent of any norm. Verdict major not critical: the eigenspace half is derived. Still open: norm-additivity (Pythagoras for the star-compatible Frobenius pairing) is the whole content and cannot even be stated honestly while nrm is an arbitrary function - it is a claim about a norm INDUCED by a pairing, and no pairing is constructed. Verified lean-direct exit 0. Bean qou-z9ws."
+      },
+      {
+        "field_hash": {
+          "md": "bec977d7de85",
+          "ts": "621e73aa8f6a",
+          "lean": "775bacb96f3c",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/cat_eigenspace_decomposition.lean"
+        },
+        "result": "pass",
+        "notes": "Both .md identities stated with the .md's hypotheses: (S) self-adjointness as hS, the trace condition Re(...) = 0 as hre; sorry-free, no class",
+        "reviewed_at": "2026-12-11T16:30:53.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "cat_eigenspace_decomposition (lean/QOU/MassTheory/cat_eigenspace_decomposition.lean:74), with 𝔡∘ℓ = id and 'hS : ∀ x y, inner ℂ (ℓ (𝔡 x)) y = inner ℂ x (ℓ (𝔡 y))', concludes ⟨τ̂α, α − τ̂α⟩ = 0 ∧ ‖α‖² = ‖τ̂α‖² + ‖α − τ̂α‖²; cat_eigenspace_mass_sq (line 92) gives m² = ‖tr(τ̂α)‖² + ‖tr(α − τ̂α)‖² from 'hm : m = ‖tr α‖' and 'hre : (tr (ℓ (𝔡 α)) * conj (tr (α - ℓ (𝔡 α)))).re = 0'. These are the .md's assumptions (S) and the Re-condition; conclusions unweakened."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -684,6 +704,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bec977d7de85",
+          "ts": "621e73aa8f6a",
+          "lean": "775bacb96f3c",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/cat_eigenspace_decomposition.lean"
+        },
+        "result": "pass",
+        "notes": "Objection (mass identified with ‖tr α‖ by hypothesis hm) rebutted: the .md's second identity is about ‖tr‖ of the two pieces, and the necessity of the trace condition is itself formalised",
+        "reviewed_at": "2026-12-11T16:30:54.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: cat_eigenspace_mass_sq takes m = ‖tr α‖ as hypothesis hm rather than deriving 𝔪(ϱ). Rebutted for this block: the .md's second display only relates 𝔪(ϱ)² to the norms of the two trace values, i.e. it already reads 𝔪 as ‖tr α‖, and trace_orthogonality_needed (line 108) formalises the .md's parenthetical that orthogonality alone does not give the scalar identity."
       }
     ],
     "da-citation-misuse": [

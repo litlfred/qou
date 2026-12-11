@@ -13,7 +13,7 @@ Under **convention D** (`z = q³/(q²+1)`, owner ruling 2026-08-09) the Markov
 parameter is a rational function of `q`: no radical is taken anywhere in this
 file, so every statement below is ordered-field algebra and the scalars are a
 generic `R` with `[Field R] [LinearOrder R] [IsStrictOrderedRing R]`. The
-substrate evaluation `Var(σ_i) ≈ 0.75270211325196540159` at `q₀ ≈ 1.10998` is
+aether evaluation `Var(σ_i) ≈ 0.75270211325196540159` at `q₀ ≈ 1.10998` is
 the instantiation `R := ℝ` and lives on the archimedean side of the wall.
 
 ## Convention-D rewrite (2026-08-29)
@@ -36,7 +36,7 @@ the `.md` claims. `term1_pos` forces `q > 1`; `term2_pos` is `z < 1`, i.e.
 `q³ < q² + 1`, forcing `q < ψ` where `ψ = 1.465571231876768…` is the
 supergolden ratio. So the class was inhabited only on `q ∈ (1, ψ)` — a fact
 stated nowhere — while the `.md` claims positivity for **every** `q > 0`. The
-substrate `q₀ ≈ 1.10998` sits inside that window, which is why the restriction
+aether `q₀ ≈ 1.10998` sits inside that window, which is why the restriction
 went unnoticed.
 
 Worse for the block's two headline claims: `q = 1` is *excluded* (there

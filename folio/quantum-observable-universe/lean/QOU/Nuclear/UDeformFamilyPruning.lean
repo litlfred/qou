@@ -30,7 +30,7 @@ measured bar-odd flip `S(muon) ≈ +0.00968 > 0 > S(proton) ≈ −0.03946`:
 
 * **F1 — fixed-phase** (`Re = cx·d`, `Im = cy·d`):
   `familyIm = (√3/4)(cx² − cy²)d²`, EVEN in `d`. Its product across any two
-  substrate points is a perfect square (`fixed_phase_product_nonneg`), so the
+  aether points is a perfect square (`fixed_phase_product_nonneg`), so the
   sign is the SAME on both sides of `q*` and the family CANNOT sign-flip
   (`fixed_phase_family_excluded`). A scope-(b) structural sign exclusion
   (invariant proved), per AGENTS.md §refuted.
@@ -90,7 +90,7 @@ theorem familyIm_eq (x y : ℝ) :
 
 /-! ## F1 — fixed-phase family: even in `d`, cannot sign-flip -/
 
-/-- The fixed-phase family's product across any two substrate points is a
+/-- The fixed-phase family's product across any two aether points is a
     perfect square — the sign of `familyIm` is the SAME on both sides of `q*`.
     `familyIm(cx·d, cy·d) = (√3/4)(cx² − cy²)d²`, even in `d`. -/
 theorem fixed_phase_product_nonneg (cx cy qs q₁ q₂ : ℝ) :
@@ -187,7 +187,7 @@ theorem transverse_const_family_excluded {a c₀ qs q₁ q₂ : ℝ} (S : ℝ �
 /-! ## Surviving necessary condition — the sign flip forces a diagonal crossing -/
 
 /-- **The sign flip forces a diagonal crossing (surviving necessary
-    condition).** If `familyIm` is positive at one substrate point and negative
+    condition).** If `familyIm` is positive at one aether point and negative
     at another, the two `u`-values lie in OPPOSITE regions relative to the
     diagonal `|Re u| = |Im u|`: `|Im u₁| < |Re u₁|` but `|Re u₂| < |Im u₂|`. So
     any `u(q₀)` realizing the measured flip must CROSS that diagonal between the

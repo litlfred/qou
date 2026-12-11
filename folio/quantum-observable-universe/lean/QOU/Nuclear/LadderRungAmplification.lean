@@ -82,7 +82,7 @@ theorem c3Of_sub (Qc Qa cC cD u : R)
 
 Multiplying the rung gap by `u³` leaves a quantity with no `u`-scaling in it
 at all beyond the `(1 − u²)` prefactor — so the `1/u³ = 1.6×10⁶` at the
-substrate anchor is the entire magnification, not a coincidence of scale. -/
+aether anchor is the entire magnification, not a coincidence of scale. -/
 theorem c3Of_sub_mul_u_cubed (Qc Qa cC cD u : R)
     (hQa : Qa ≠ 0) (hC : cC ≠ 0) (hD : cD ≠ 0) (hu : u ≠ 0)
     (hu2 : 1 - u ^ 2 ≠ 0) :

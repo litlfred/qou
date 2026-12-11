@@ -1,3 +1,5 @@
+The statement is the case $n = 3$ of the Wedderburn–Artin decomposition of split semisimple Iwahori–Hecke algebras \cite{geckpfeiffer2000}, cited here; the argument below checks the case $n = 3$ directly.
+
 **Idea.** A six-dimensional algebra that has two non-isomorphic one-dimensional representations and one irreducible two-dimensional representation must be the product of the corresponding matrix algebras, because $1^2 + 2^2 + 1^2 = 6$ leaves no room for anything else. So it suffices to write down the three representations and check that they are irreducible and distinct at generic $q$.
 
 **Normalisation.** Write $Q = q^2$ and $T_i = q\,\sigma_i$. The Hecke relation $(\sigma_i - q)(\sigma_i + q^{-1}) = 0$ becomes $(T_i - Q)(T_i + 1) = 0$, that is $T_i^2 = (Q-1)T_i + Q$, and the braid relation $T_1T_2T_1 = T_2T_1T_2$ is unchanged. An eigenvalue $q$ of $\sigma_i$ is an eigenvalue $Q$ of $T_i$, and $-q^{-1}$ corresponds to $-1$. The algebra $H_3(R, q)$ is free over $R$ on the six words $T_w$, $w \in S_3$, so it has rank $6$.

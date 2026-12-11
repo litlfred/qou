@@ -36,10 +36,10 @@ open _root_.QPochhammer intervalIntegral Filter Topology
 
 /-- **Capstone — conditional W-P1 convergence (joint `(q,n)` filter).**
 
-    Let `l` be any filter on an index type `ι` carrying substrate data
+    Let `l` be any filter on an index type `ι` carrying aether data
     `q : ι → ℝ`, `n : ι → ℕ` and a fixed target `0 < x`.  Suppose along `l`:
 
-    * `q → 1` (the substrate limit, `hq`) with `1 < q` eventually (`hq1`);
+    * `q → 1` (the aether limit, `hq`) with `1 < q` eventually (`hq1`);
     * `x·qⁿ → 1⁻` (the going-up partition reaches the branch point, `hxqn`);
     * `1 − x·qⁿ ≥ c·(q − 1)` eventually, `c > 0` (the Diophantine no-resonance
       bound keeping the endpoint gap above the cell width, `hc` + `hbound`).

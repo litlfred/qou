@@ -7,6 +7,4 @@
 | slicing depth | GB filtration grade $\ell(w)$ (Coxeter length) |
 | slice traversal order | jet order |
 | non-abelian Stokes identity at adjacent slices | braid relations + Hecke quadratic |
-| associated graded $\mathrm{gr}_\bullet H_{n_0}(q)$ | $E_1$-page of the GB spectral sequence |
-| differentials $d_r$ vanishing past $E_\infty$ | **collapse** at $E_2$ for semisimple $H_n(q)$ at generic $q$ |
-| $E_\infty$-page identification | $\bigoplus_\lambda M_{d_\lambda}(\mathbb{Q}(q))$ (Wedderburn) |
+| finite-slice evaluation | Wedderburn decomposition $\bigoplus_\lambda M_{d_\lambda}(\mathbb{Q}(q))$ |

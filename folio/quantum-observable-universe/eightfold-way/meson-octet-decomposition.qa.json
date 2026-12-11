@@ -1785,6 +1785,48 @@
         "reviewed_sha": "f15f660ded7fd5d814343ebf69925f2782300a07",
         "notes": "Re-review after SM-0 cut (#13372): 'the meson octet' -> 'the octet' with 8 = (dim V)^2 - 1 at dim V = 3; the naming moved to rem:meson-octet-naming. Scoped statement (im c + ker e, irreducibility cited) and meson_octet_splitting unchanged; agreement holds."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "2c1194d233bf",
+          "ts": "d01ad8aca403",
+          "lean": "e0ea8aa362c3"
+        },
+        "result": "warn",
+        "notes": "Idempotent splitting genuinely proved in any k-linear category; dim ker e = 8 is only the arithmetic 9 = 8 + 1, as the Scope discloses.",
+        "reviewed_at": "2026-12-11T16:26:55.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "meson-octet-decomposition.lean:62 meson_octet_splitting (c : U -> W) (e : W -> U) (h : c >> e = d . 1_U) (hd : d != 0) : proj, coproj idempotent, proj + coproj = 1_W, proj >> coproj = 0, c >> proj = c, c >> coproj = 0, coproj >> e = 0, [3]_q != 0 for real q, and fundAntifundDim 3 = adjointDim 3 + 1. This states the .md splitting V (x) V* = im c (+) ker e; the dimensions 1 and 8 of the summands are not tied to the idempotents (the .md Scope: 'dim ker e = 8 ... not formalised'), and irreducibility is cited."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "2c1194d233bf",
+          "ts": "d01ad8aca403",
+          "lean": "e0ea8aa362c3"
+        },
+        "result": "warn",
+        "notes": "Partial, disclosed: splitting algebra proved, summand dimensions and irreducibility narrative/cited.",
+        "reviewed_at": "2026-12-11T16:26:55.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the 9 = 8 + 1 conjunct is arithmetic on definitions, not a dimension of ker e, so L(B) does not show the complement is 8-dimensional. Partly rebutted: the .md Scope states precisely that the machine-checked part is the idempotent algebra, [3]_q != 0 and the count, with rank-nullity and irreducibility left to the narrative and to fulton-harris1991."
+      }
     ]
   },
   "updated_at": "2026-12-10T23:33:23.127Z",

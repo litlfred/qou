@@ -5,7 +5,7 @@ import BraidKnotOctonion.HconvConventionBridge
 # QOU.MathlibExt.NormalizedSumUnconditional — `normalizedSum n q = 1`, unconditionally
 
 The general-`n` fake-degree residual `normalizedSum n q = 1` (bean `qou-3quc`) is now proved
-**unconditionally** (no hypotheses beyond the substrate regime `1 < q`), by discharging the last
+**unconditionally** (no hypotheses beyond the aether regime `1 < q`), by discharging the last
 hypothesis of the telescope-closure assembly
 `NormalizedSumClosure.normalizedSum_eq_one_of_convBridge` (#6011) with the now-proved convention
 bridge `HconvConventionBridge.hconv` (piece 3). The three inputs of the assembly are supplied from

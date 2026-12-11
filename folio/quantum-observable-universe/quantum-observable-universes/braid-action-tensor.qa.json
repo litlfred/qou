@@ -1277,6 +1277,25 @@
         "reviewed_sha": "c2d7484bedfb0441ba078662fcf81067f61f6880",
         "severity": "major",
         "evidence": "Independent re-check after the move (md 5df3230e072f, lean fff5ba2ea46c: unchanged from the 2026-12-07 fail, so the move did not invalidate that verdict; the ratchet's NEW flag is the path rename). Narrative: 'For each object V ... and each n >= 2, there is a group homomorphism rho_n: B_n -> Aut_C(V^{otimes n})'. Lean QOU.Braiding.braid_action_tensor (braid-action-tensor.lean:231) builds only BraidRepB3: gen1, gen2 on (V(x)V)(x)V and the single braid relation (yang_baxter_braiding). That is n = 3, with no far-commutativity, no invertibility packaged as Aut, and no homomorphism out of a presented B_n. Fix: narrow the statement to n = 3 (or cite Kassel XIII.1.3 via provedIn), or formalise general n."
+      },
+      {
+        "field_hash": {
+          "md": "5df3230e072f",
+          "ts": "87e5670f1e75",
+          "lean": "8710600e2bfd"
+        },
+        "result": "pass",
+        "notes": "Lean constructs the homomorphism B_n → Aut(V^{⊗n}) for every n over any braided monoidal category, by the same recursion, far-commutation and Yang–Baxter (hexagon + naturality) argument the narrative explains; no sorry or custom axiom. The QOU data (C, A, τ) is unused by both.",
+        "reviewed_at": "2026-12-11T16:02:36.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'for each object V in C and each n ≥ 2, there is a group homomorphism ρ_n : B_n → Aut_C(V^{⊗n})' with ρ_n(σ_i) = id^{⊗(i−1)} ⊗ c_{V,V} ⊗ id^{⊗(n−i−1)}; the proof reduces to invertibility, far commutation and the braid relation via the recursion V^{⊗(n+1)} = V^{⊗n} ⊗ V. Lean: def braid_action_tensor (V : C) (m : ℕ) : BraidGroup m →* Aut (tensorPow V (m + 1)) (braid-action-tensor.lean:403) built from gen_relators (l.385), with far_comm (l.345), braid_rel (l.366), yang_baxter_braiding (l.196) and braid_action_tensor_σ (l.408) giving the generator images; tensorPow and gen (l.264-273) are the left-nested recursion and right whiskering the narrative describes."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1346,6 +1365,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5df3230e072f",
+          "ts": "87e5670f1e75",
+          "lean": "8710600e2bfd"
+        },
+        "result": "pass",
+        "notes": "Genuine homomorphism B_{m+1} →* Aut(V^{⊗(m+1)}) from the Artin presentation, generators = braiding on factors i,i+1; no sorry, no free Prop.",
+        "reviewed_at": "2026-12-11T16:43:29.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "def braid_action_tensor (braid-action-tensor.lean:403) is PresentedGroup.toGroup (gen_relators V m) : BraidGroup m →* Aut (tensorPow V (m+1)) in any braided monoidal C, with braid_action_tensor_σ (line 408) sending σ_i to the braiding on factors i,i+1 (def gen, line 273); far_comm and braid_rel are proved from the braiding. This is the .md's ρ_n for every n≥2, unweakened."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1657,6 +1695,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5df3230e072f",
+          "ts": "87e5670f1e75",
+          "lean": "8710600e2bfd"
+        },
+        "result": "pass",
+        "notes": "Objection that the action is merely posited is rebutted: the relators are discharged from the hexagon/Yang–Baxter (yang_baxter_braiding), so L(B) constructs ρ_n.",
+        "reviewed_at": "2026-12-11T16:43:29.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: a def could smuggle the braid relation as data; here gen_relators (line 385) proves every Artin relator from far_comm and braid_rel, and yang_baxter_braiding (line 196) gives the YBE link the .md mentions. L(B) matches S(B)."
       }
     ],
     "da-citation-misuse": [

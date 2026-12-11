@@ -1191,6 +1191,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "22f259f46d9a",
+          "ts": "4c8e44134a19",
+          "lean": "74a3ca3fb1f1"
+        },
+        "result": "fail",
+        "notes": "Sibling re-exports QOU.AtomicMass.magic_numbers_from_q, a proved theorem over a hard-coded tabulation whose support is the magic set (input recovered as output, q-independent); it is a fake proof of the claim the md now explicitly disowns, not an honest conjecture encoding (Class A).",
+        "reviewed_at": "2026-12-11T15:56:14.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: δ²Φ 'is conjectured to carry nuclear shell structure' and 'What they do not establish is any relation between δ²Φ and the magic numbers'; 'The sign of δ²Φ is a parity test'. Lean (lean/QOU/MassTheory/MagicNumbersFromQ.lean:230): theorem magic_numbers_from_q : ∀ Z, Z ∈ [8, 20, 28] → delta2_Phi 10 Z q_zero > 0, proved from Phi_signal, 'a concrete tabulation of manuscript Table 1' that is non-zero only at Z ∈ {8,20,28}; the file itself proves Phi_signal_support (l.~292) and magic_numbers_from_q_holds_at_every_q (l.282). No Hoefsmit character or Wedderburn weight is computed, and the module header still claims δ²Φ is positive 'precisely at Z ∈ {8, 20, 28}', contradicting the md's parity finding. The sibling .lean only does #check @QOU.AtomicMass.magic_numbers_from_q."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1260,6 +1279,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "22f259f46d9a",
+          "ts": "4c8e44134a19",
+          "lean": "74a3ca3fb1f1"
+        },
+        "result": "fail",
+        "notes": "Fake numeric wrapper: tabulated, q-independent Phi_signal with the magic set as input.",
+        "reviewed_at": "2026-12-11T16:45:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "magic_numbers_from_q (MassTheory/MagicNumbersFromQ.lean:230) proves delta2_Phi 10 Z q_zero > 0 for Z in {8,20,28} from a tabulated Phi_signal that ignores q and is non-zero only at those Z, as the file's own scope section proves. The Hoefsmit-character construction of Phi(Z) in the .md is not formalised."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1594,6 +1632,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "22f259f46d9a",
+          "ts": "4c8e44134a19",
+          "lean": "74a3ca3fb1f1"
+        },
+        "result": "fail",
+        "notes": "Fake numeric wrapper: tabulated, q-independent Phi_signal with the magic set as input.",
+        "reviewed_at": "2026-12-11T16:45:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "magic_numbers_from_q (MassTheory/MagicNumbersFromQ.lean:230) proves delta2_Phi 10 Z q_zero > 0 for Z in {8,20,28} from a tabulated Phi_signal that ignores q and is non-zero only at those Z, as the file's own scope section proves. The Hoefsmit-character construction of Phi(Z) in the .md is not formalised."
       }
     ],
     "da-citation-misuse": [

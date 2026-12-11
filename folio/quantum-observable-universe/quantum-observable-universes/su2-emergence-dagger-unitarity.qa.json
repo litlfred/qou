@@ -2788,6 +2788,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "003cf5e5bfca",
+          "ts": "4d3207d8f0cc",
+          "lean": "c095e3ad39cb",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/su2_emergence_dagger_unitarity.lean"
+        },
+        "result": "pass",
+        "notes": "Inner-product preservation on C^2 implies membership in U(2): the .md statement.",
+        "reviewed_at": "2026-12-11T17:00:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.su2_emergence_dagger_unitarity (su2_emergence_dagger_unitarity.lean:49) assumes ∀ x y, star (g x) ⬝ (g y) = star x ⬝ y for g : Matrix (Fin 2) (Fin 2) ℂ and proves g ∈ Matrix.unitaryGroup (Fin 2) ℂ; this is a real derivation, not a restatement."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -3165,6 +3185,26 @@
         },
         "reviewed_tree": "7dff6187b11753d76af1a486615d4c442bc406f8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "003cf5e5bfca",
+          "ts": "4d3207d8f0cc",
+          "lean": "c095e3ad39cb",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/su2_emergence_dagger_unitarity.lean"
+        },
+        "result": "pass",
+        "notes": "Objection rebutted: the hypothesis is the .md's ⟨gx, gy⟩ = ⟨x, y⟩ for all x, y, and the conclusion is g ∈ unitaryGroup; the group version is su2_emergence_gauge_group_unitary.",
+        "reviewed_at": "2026-12-11T17:00:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.su2_emergence_dagger_unitarity (su2_emergence_dagger_unitarity.lean:49) assumes ∀ x y, star (g x) ⬝ (g y) = star x ⬝ y for g : Matrix (Fin 2) (Fin 2) ℂ and proves g ∈ Matrix.unitaryGroup (Fin 2) ℂ; this is a real derivation, not a restatement."
       }
     ],
     "da-citation-misuse": [

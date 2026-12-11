@@ -88,7 +88,7 @@ The algebra common to all of it is `sum_cost_mul_eq`, which needs no
 order on `R` at all and no sign hypotheses — the ordering enters only
 where non-negativity is genuinely required.
 
-## What the substrate actually is (2026-08-16, bean `qou/k4f8`)
+## What the aether actually is (2026-08-16, bean `qou/k4f8`)
 
 Computed exactly in `ℚ(q)` by
 `computations/operator_selection_lp_symbolic_qq.py` — 18/18 checks, no
@@ -155,7 +155,7 @@ built from `tr_M`.  A formulation that survives has to change the
 Nothing in the program is archimedean: feasibility, optimality and
 strong duality are statements about `Finset.sum`, `*` and `≤`, and a
 linear program makes sense over any ordered commutative ring.  The
-scalars are therefore a generic `R`, and the substrate evaluation is
+scalars are therefore a generic `R`, and the aether evaluation is
 the instantiation `R := ℝ`. -/
 
 namespace QOU.ParticleInteractions
@@ -222,7 +222,7 @@ variable {R : Type*} [CommRing R] [PartialOrder R] {d : ℕ}
 
 Existence is *not* automatic.  It asks whether `t` lies in the cone
 `{y₀·𝟙 + sᵀG : y₀ ∈ R, s ≥ 0}` — `d` equations in `d+1` unknowns with
-a sign constraint, a genuine Farkas-type question about the substrate
+a sign constraint, a genuine Farkas-type question about the aether
 data.  Bean `qou/k4f8`. -/
 def DualCertificateExists (t : Fin d → R) (G : Fin d → Fin d → R) : Prop :=
   ∃ (y_0 : R) (s : Fin d → R), (∀ i, 0 ≤ s i) ∧
@@ -717,7 +717,7 @@ theorem tightening_preserves_optimum {Tighter : (Fin ctx.d → R) → Prop}
 
 /-- Complementary slackness holds at `x*`, as a consequence of the
     class's `zero_gap` field.  This is the per-index statement a
-    substrate evaluation can check directly. -/
+    aether evaluation can check directly. -/
 theorem complementary_slackness_x_star :
     ∀ i, ctx.s i * (Finset.univ.sum fun j => ctx.G i j * ctx.x_star j) = 0 :=
   (zero_gap_iff_complementary_slackness ctx.x_star ctx.x_star_feasible).mp ctx.zero_gap

@@ -1,21 +1,23 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:knot-factor-frobenius-pairing",
+export default proposition({
+  label: "prop:knot-factor-frobenius-pairing",
+  renamedFrom: ["conj:knot-factor-frobenius-pairing"],
   title:
     "Knot factor as Frobenius self-pairing ratio",
-  lean: { ref: "qou:QOU.BraidKnot.HeckeFunctional.markovKnotFactor",
+  lean: { ref: "qou:QOU.BraidKnot.HeckeFunctional.markov_trace_eq_tau_mul_knotFactor",
     validation: "not_checked",
   },
   uses: [
-    "conj:nuclear-knot-classification",
-    "rem:fibre-functor-rigidity",
-    "conj:confinement-frobenius-reciprocity",
-    "def:q-casimir",
-    "rem:adjoint-trace",
-    "def:q-heat-equation",
-      ],
+    "prop:markov-trace-hecke-functional",
+    "def:mass-identity",
+  ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Restated as the proved braid-level half (owner card 2026-12-11, \"Apply all\"); kind conjecture -> proposition, label conj: -> prop:. The binding reading with the calibration constant E_0 (fixed by neutron beta decay) moved to a remark in the block body; it is a comparison against measurement, not part of the statement. Uses trimmed to what the braid-level proof needs. lean.ref now names the theorem markov_trace_eq_tau_mul_knotFactor rather than the def markovKnotFactor.",
+    },
     {
       kind: "note",
       date: "2026-11-28",

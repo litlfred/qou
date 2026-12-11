@@ -9,7 +9,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 (`mass-theory/flavor-split-habiro-derivation.lean`) proves that the proton/neutron
 crossing reversal `σ³ − σ⁻³` is the **central scalar** `h(h² + 3) = q³ − q⁻³`, and
 `conj:flavor-split-habiro-derivation` builds on that to propose an `H₄`
-alternating-channel route to the substrate flavour split
+alternating-channel route to the aether flavour split
 
     δ  =  (q−1)²(1 − q⁻⁴)/3  =  ℏ_q² · h · [2]_q / 3 ,   [2]_q = q + q⁻¹ .
 
@@ -392,7 +392,7 @@ theorem alternating_eq_neg_symmetric (q : ℝ) :
     alternatingValue q = -symmetricValue q := by
   unfold alternatingValue symmetricValue; ring
 
-/-- On the substrate branch `1 < q` the symmetric value is positive. -/
+/-- On the aether branch `1 < q` the symmetric value is positive. -/
 theorem symmetricValue_pos {q : ℝ} (hq : 1 < q) : 0 < symmetricValue q := by
   have hq0 : (0:ℝ) < q := lt_trans zero_lt_one hq
   have h2 : (1:ℝ) < q ^ 2 := by nlinarith

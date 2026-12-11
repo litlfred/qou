@@ -1727,6 +1727,50 @@
         "reviewed_sha": "010913ccc5ed27f4c9d0a050eb83f04bbff7b8d0",
         "evidence": "tower_geometric_lower_bound: wStd k = 0 for k < 3; for every real r ≥ 0 with r² ≤ 2 and k ≥ 3, r^k ≤ 30·wStd k (r = √2 gives the block's (1/30)(√2)^k ≤ w_std(k) without forming Real.sqrt); and k!/(81·2^k) ≤ wStd k²."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "d70422b98474",
+          "ts": "f44c5efaf076",
+          "lean": "f19ab7dceb21",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/TowerGeometricLowerBound.lean"
+        },
+        "result": "pass",
+        "notes": "Vanishing below 3, the (1/30)(√2)^k bound (as r^k ≤ 30 w for r²≤2) and the square bound k!/(81·2^k) ≤ w² are all stated for the concrete Plancherel w_std.",
+        "reviewed_at": "2026-12-11T16:41:02.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "tower_geometric_lower_bound (lean/QOU/MassTheory/Backing/TowerGeometricLowerBound.lean:21) proves wStd k = 0 for k<3, r^k ≤ 30·wStd k for 0≤r, r²≤2, k≥3 (r=√2 is the .md bound), and k!/(81·2^k) ≤ wStd k². wStd is defined concretely (WStdSuperExponential.lean:80) as Σ_λ dimSYT(λ)² f^{λ/(2,1)} / k!."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "d70422b98474",
+          "ts": "f44c5efaf076",
+          "lean": "f19ab7dceb21",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/TowerGeometricLowerBound.lean"
+        },
+        "result": "pass",
+        "notes": "Vanishing below 3, the (1/30)(√2)^k bound (as r^k ≤ 30 w for r²≤2) and the square bound k!/(81·2^k) ≤ w² are all stated for the concrete Plancherel w_std.",
+        "reviewed_at": "2026-12-11T16:41:02.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "tower_geometric_lower_bound (lean/QOU/MassTheory/Backing/TowerGeometricLowerBound.lean:21) proves wStd k = 0 for k<3, r^k ≤ 30·wStd k for 0≤r, r²≤2, k≥3 (r=√2 is the .md bound), and k!/(81·2^k) ≤ wStd k². wStd is defined concretely (WStdSuperExponential.lean:80) as Σ_λ dimSYT(λ)² f^{λ/(2,1)} / k!."
+      }
     ]
   },
   "source_hashes": {

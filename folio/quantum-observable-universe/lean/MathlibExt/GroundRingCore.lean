@@ -75,7 +75,7 @@ noncomputable def q_inv_param : R_q := LaurentPolynomial.T (-1)
     holds only there holds for the same reason `PUnit` satisfies a class with a
     propositional field.
 
-    Downstream, that hypothesis does **not** need adding to the substrate
+    Downstream, that hypothesis does **not** need adding to the aether
     classes. Anything stated over `R_q` gets it from here, which is why
     `QOU/Mathlib/HeckeExtOne.lean` can carry `[Nontrivial R]` in its general
     form and drop it entirely in `groundRing_not_splits_at_neg_one`. -/

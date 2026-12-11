@@ -1455,6 +1455,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "704c4cc1d77f",
+          "ts": "3b38142c3f92",
+          "lean": "9fa3ef90b6ff"
+        },
+        "result": "pass",
+        "notes": "field-level identity α_bare = h²/(q δ(T29) δ(T35)) under δ≠0; matches boxed formula",
+        "reviewed_at": "2026-12-11T16:42:55.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "alpha_em_categorical_trace_ratio (predicted-spectra/alpha-em-categorical-trace-ratio.lean:166) proves alpha_em_bare q = 1/(q[9][10]) equals h_skein²/(q·δ_q(T_{2,9})·δ_q(T_{3,5})) over a field, given δ_q(T_{2,9}) ≠ 0 and δ_q(T_{3,5}) ≠ 0, with δ_q(T_{2,n}) = qⁿ − q⁻ⁿ and δ_q(T_{3,5}) = q¹⁰ − q⁻¹⁰. The non-vanishing hypotheses are exactly what the .md division presupposes."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1775,6 +1794,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "704c4cc1d77f",
+          "ts": "3b38142c3f92",
+          "lean": "9fa3ef90b6ff"
+        },
+        "result": "pass",
+        "notes": "non-vanishing hypotheses are implicit in the .md quotient; no weakening",
+        "reviewed_at": "2026-12-11T16:42:55.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: the Lean adds δ ≠ 0 hypotheses and works over a field rather than R. Rebutted: the .md formula divides by both decorations, so it presupposes them invertible, and the identity is proved by linear_combination from δ·δ = h²[9][10], not assumed."
       }
     ],
     "da-citation-misuse": [

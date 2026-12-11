@@ -143,7 +143,7 @@ def gbCollapsesOfConcentrated (S : PagedSS R (ConcentratedPage R M)) :
     `QOU/Mathlib/PagedSpectralSequence.lean` declines to ship a trivial witness, and
     gives the reason: a named trivial model is a thing downstream code reaches for,
     and in `QOU/Mathlib/SpectralSequence.lean` one was reached for and then cited as
-    though the substrate axiom had been discharged.
+    though the aether axiom had been discharged.
 
     The same reasoning applies here, but the opposite question also needs an answer:
     a structure nothing can inhabit makes every theorem about it vacuous, and that is

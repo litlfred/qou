@@ -6,6 +6,8 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:neutron-proton-splitting",
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Lean strengthened (agent:strengthen-2026-12-11): the traced volumes are now built from the quark words, not taken as parameters. In QOU/LiftingDescent/neutron_proton_splitting.lean, tracedVolumeUud / tracedVolumeUdd are Σ_i log|V̂_i| over the convention-D cleared transfer matrices of PhysicsProofGapsClosure §1 (fourM0Uud, twoM1Uud, fourM0Udd, twoM1Udd) at z = q³/(q²+1); tracedVolumeUud_eq, tracedVolumeUdd_eq give the closed forms; tracedVolume_sub the difference log[q²(q⁴+q²+2)(q⁴+1)/(q²+1)³]; tracedVolume_order proves Φ(udd) ≤ Φ(uud) for q ≥ 1 with equality iff q = 1; neutron_proton_splitting_from_words gives the splitting, its non-negativity, and positivity iff α > 0 and q > 1. Lean ref moved to the word-level theorem. Archimedean (ℝ, Real.log); the closed forms rest on the ring-level conventionD_quark_traced_volumes_closed_form. The binding scale α = m_e·8G stays a free symbol." },
+    { kind: "status", date: "2026-12-11", body: "Lean made symbolic (owner ruling 2026-12-11, verbatim option \"Symbolic + remark (Recommended)\"): the pinned decimals (alpha = 3.7449, Phi(uud) = -0.6149, Phi(udd) = -0.8964, class NeutronProtonSplittingNumerics) are gone; QOU.Torsion.neutron_proton_splitting_traced_volume proves, over any linearly ordered commutative ring, that for alpha ≥ 0 and Phi(udd) ≤ Phi(uud) the splitting is alpha·(Phi(uud) - Phi(udd)), non-negative, and positive iff alpha > 0 and the volumes differ. The theorem was renamed from QOU.Torsion.neutron_proton_splitting, which clashed with the theorem of that name in knots-particles-confinement/categorical-neutron.lean; the lean ref was also wrong (QOU.LiftingDescent.*). The numbers and the CODATA comparison are in rem:neutron-proton-mass-splitting-comparison, which already held them. Once symbolic the theorem is elementary (opening an absolute value)." },
     { kind: "note", date: "2026-12-07", body: "Reclassified from a proposition to a remark: its only support is a fit or a comparison with measured data, so it is not proved (owner card 2026-12-07, thread \"Write mass-theory narrative proofs\")." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): the Lean formalization states only the model value." },
     {
@@ -53,7 +55,7 @@ export default remark({
         "traced-volumes to Lean so the pins become theorems.",
     },
   ],
-  lean: { ref: "qou:QOU.LiftingDescent.neutron_proton_splitting", validation: "not_checked" },
+  lean: { ref: "qou:QOU.Torsion.neutron_proton_splitting_from_words", validation: "not_checked" },
   computation: {
     engine: "python",
     script: "computations/markov_free_energy_qvalues.py",

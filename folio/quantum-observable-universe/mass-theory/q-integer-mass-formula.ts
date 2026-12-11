@@ -14,7 +14,7 @@ export default conjecture({
   label: "conj:q-integer-mass-formula",
   title: "Seven-term atomic mass formula with $q$-integer coefficients",
   lean: {
-    ref: "qou:QOU.Confinement.QIntegerMassFormula",
+    ref: "qou:QOU.Interactions.QIntegerMassFormulaSymbolic.q_integer_mass_formula",
     validation: "not_checked",
   },
   uses: [
@@ -32,6 +32,11 @@ export default conjecture({
     "exceptional-divisor",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Restated symbolically (owner ruling 2026-12-11, verbatim option \"Symbolic + remark (Recommended)\"). The Lean sibling now proves, for every q and m_e in a commutative ring, the four relations the q-integer form forces (`q_integer_mass_formula`, using QOU.Core.QIntegerMassFormulaCoefficients); the uninhabitable class with `fits_AME : ∀ B_AME` and the ℝ copies are retired, which also clears the name collision (bean qou-ltal) and the ref mismatch (the ref pointed at QOU.Confinement, the file declared QOU.Interactions). The MeV values and the AME comparison moved to rem:q-integer-mass-formula-measured-comparison. Flag: once symbolic, the Lean content is proved ring identities; the conjectural part (that these are the nuclear coefficients) is only the measured comparison, consistent with the M2 verdict NOT-A-CONJECTURE. Reclassification is an owner decision.",
+    },
     {
       kind: "deprecated",
       date: "2026-11-28",

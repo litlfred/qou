@@ -1,5 +1,7 @@
 import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.Data.Matrix.Basic
+import Mathlib.Tactic.Module
+import Mathlib.Tactic.LinearCombination
 import QOU.MassTheory.EmCouplingProjection
 
 
@@ -7,6 +9,14 @@ import QOU.MassTheory.EmCouplingProjection
 # QOU.Archimedean.em_spectral_completeness
 
 Two-strand spectral completeness over a commutative ring `R`.
+
+**Statement-block ref.**  `thm:em-spectral-completeness` points at
+`em_spectral_completeness_hecke` (end of this file): the Hecke
+normalisation over `ℤ[q^{±1}]` (owner ruling 2026-12-11), ring-first, with
+eigenvalues `q, −q⁻¹`, `U = q − σ`, `U² = [2]_q·U`, idempotents over
+`R[[2]_q⁻¹]` with their cleared forms, and `[3]_q + 1 = [2]_q²`.  The
+`SpectralRing` layer and `em_spectral_completeness` below are the older
+half-power normalisation, kept for the modules that import them.
 
 The endomorphism algebra `End(A ⊗ A)` of the fundamental object's
 two-fold tensor power has rank 2 as an `R`-module, splits into
@@ -147,5 +157,227 @@ theorem em_spectral_completeness (S : SpectralRing) [Nontrivial S.R] :
   · rw [hpm]; intro h
     have h11 := congrFun (congrFun h 1) 1
     simp at h11
+
+
+/-!
+## Hecke normalisation over `ℤ[q^{±1}]` (owner ruling 2026-12-11)
+
+The statement block `thm:em-spectral-completeness` is stated over
+`R = ℤ[q^{±1}]`, with only `[2]_q = q + q⁻¹` inverted, and only where the
+idempotents themselves are needed; `q − q⁻¹` is never inverted.  The
+braiding satisfies the Iwahori–Hecke relation `σ² = (q − q⁻¹)σ + 1`
+(eigenvalues `q` and `−q⁻¹`), and the unnormalised Temperley–Lieb element
+is `U = q − σ`.
+
+Everything below is ring-first: `R` is any commutative ring, `q : Rˣ` a
+unit, and `A` any (not necessarily commutative) `R`-algebra standing for
+`End(A ⊗ A)`.  No division and no field appear.  The cleared identities
+(`U² = [2]_q·U`, `U·(σ + q⁻¹) = 0`, `[3]_q + 1 = [2]_q²`, …) hold over `R`
+itself; the idempotents `e₋ = [2]_q⁻¹·U`, `e₊ = [2]_q⁻¹·(σ + q⁻¹)` need
+`[2]_q` to be a unit, passed as `u : Rˣ` with `u = q + q⁻¹`.
+
+The older `SpectralRing` layer above (half-power eigenvalues `q^{1/2}`,
+`−q^{-1/2}`) is kept unchanged for the downstream modules that import it.
+-/
+
+namespace HeckeTwoStrand
+
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
+
+/-- `q · q⁻¹ = 1` for a unit `q`, in the form used by the cleared identities. -/
+theorem q_mul_qinv (q : Rˣ) : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+
+/-- **Cleared Temperley–Lieb relation.**  If `σ` satisfies the Hecke relation
+`σ² = (q − q⁻¹)σ + 1`, then `U = q − σ` satisfies `U² = [2]_q · U`, with
+`[2]_q = q + q⁻¹`.  Only `q · q⁻¹ = 1` is used. -/
+theorem tl_sq (q : Rˣ) (σ : A)
+    (hσ : σ * σ = ((q : R) - ((q⁻¹ : Rˣ) : R)) • σ + 1) :
+    ((q : R) • (1 : A) - σ) * ((q : R) • (1 : A) - σ)
+      = ((q : R) + ((q⁻¹ : Rˣ) : R)) • ((q : R) • (1 : A) - σ) := by
+  have h := q_mul_qinv q
+  simp only [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, hσ]
+  match_scalars <;> first | ring1 | linear_combination (norm := ring1) h |
+    linear_combination (norm := ring1) -h
+
+/-- The complementary cleared element `σ + q⁻¹` also satisfies
+`(σ + q⁻¹)² = [2]_q · (σ + q⁻¹)`. -/
+theorem plus_sq (q : Rˣ) (σ : A)
+    (hσ : σ * σ = ((q : R) - ((q⁻¹ : Rˣ) : R)) • σ + 1) :
+    (σ + ((q⁻¹ : Rˣ) : R) • (1 : A)) * (σ + ((q⁻¹ : Rˣ) : R) • (1 : A))
+      = ((q : R) + ((q⁻¹ : Rˣ) : R)) • (σ + ((q⁻¹ : Rˣ) : R) • (1 : A)) := by
+  have h := q_mul_qinv q
+  simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, hσ]
+  match_scalars <;> first | ring1 | linear_combination (norm := ring1) h |
+    linear_combination (norm := ring1) -h
+
+/-- **Cleared orthogonality.**  `U · (σ + q⁻¹) = 0` and `(σ + q⁻¹) · U = 0`. -/
+theorem cleared_orth (q : Rˣ) (σ : A)
+    (hσ : σ * σ = ((q : R) - ((q⁻¹ : Rˣ) : R)) • σ + 1) :
+    ((q : R) • (1 : A) - σ) * (σ + ((q⁻¹ : Rˣ) : R) • (1 : A)) = 0 ∧
+    (σ + ((q⁻¹ : Rˣ) : R) • (1 : A)) * ((q : R) • (1 : A) - σ) = 0 := by
+  have h := q_mul_qinv q
+  constructor
+  · simp only [sub_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, hσ]
+    match_scalars <;> first | ring1 | linear_combination (norm := ring1) h
+  · simp only [add_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, hσ]
+    match_scalars <;> first | ring1 | linear_combination (norm := ring1) h
+
+/-- **Cleared eigenvalue equations.**  `σ · U = −q⁻¹ · U` and
+`σ · (σ + q⁻¹) = q · (σ + q⁻¹)`: the two eigenvalues are `q` and `−q⁻¹`. -/
+theorem cleared_eigen (q : Rˣ) (σ : A)
+    (hσ : σ * σ = ((q : R) - ((q⁻¹ : Rˣ) : R)) • σ + 1) :
+    σ * ((q : R) • (1 : A) - σ) = (-((q⁻¹ : Rˣ) : R)) • ((q : R) • (1 : A) - σ) ∧
+    σ * (σ + ((q⁻¹ : Rˣ) : R) • (1 : A))
+      = (q : R) • (σ + ((q⁻¹ : Rˣ) : R) • (1 : A)) := by
+  have h := q_mul_qinv q
+  constructor
+  · simp only [mul_sub, mul_smul_comm, mul_one, hσ]
+    match_scalars <;> first | ring1 | linear_combination (norm := ring1) h
+  · simp only [mul_add, mul_smul_comm, mul_one, hσ]
+    match_scalars <;> first | ring1 | linear_combination (norm := ring1) h |
+      linear_combination (norm := ring1) -h
+
+/-- **Cleared sum and spectral decomposition.**
+`U + (σ + q⁻¹) = [2]_q · 1` and `q · (σ + q⁻¹) − q⁻¹ · U = [2]_q · σ`. -/
+theorem cleared_sum_spectral (q : Rˣ) (σ : A) :
+    ((q : R) • (1 : A) - σ) + (σ + ((q⁻¹ : Rˣ) : R) • (1 : A))
+      = ((q : R) + ((q⁻¹ : Rˣ) : R)) • (1 : A) ∧
+    (q : R) • (σ + ((q⁻¹ : Rˣ) : R) • (1 : A)) - ((q⁻¹ : Rˣ) : R) • ((q : R) • (1 : A) - σ)
+      = ((q : R) + ((q⁻¹ : Rˣ) : R)) • σ := by
+  constructor
+  · module
+  · module
+
+/-- **Cleared trace identity.**  `[3]_q + 1 = [2]_q²` in any commutative ring
+with `q` a unit, where `[3]_q = q² + 1 + q⁻²` and `[2]_q = q + q⁻¹`. -/
+theorem q3_add_one (q : Rˣ) :
+    ((q : R) ^ 2 + 1 + ((q⁻¹ : Rˣ) : R) ^ 2) + 1 = ((q : R) + ((q⁻¹ : Rˣ) : R)) ^ 2 := by
+  linear_combination (-2 : R) * q_mul_qinv q
+
+/-- **Trace completeness, cleared.**  For any `R`-linear trace `τ` on `A` whose
+values on the idempotents are `τ(e₊) = [3]_q` and `τ(e₋) = 1`, additivity and
+`e₊ + e₋ = 1` force `τ(1) = [2]_q²`; so `[2]_q² · w± = τ(e±)` with
+`w₊ + w₋ = 1`. -/
+theorem trace_completeness (q : Rˣ) (τ : A →ₗ[R] R) (ep em : A) (hsum : ep + em = 1)
+    (hp : τ ep = (q : R) ^ 2 + 1 + ((q⁻¹ : Rˣ) : R) ^ 2) (hm : τ em = 1) :
+    τ 1 = ((q : R) + ((q⁻¹ : Rˣ) : R)) ^ 2 := by
+  rw [← hsum, map_add, hp, hm, q3_add_one]
+
+/-- **The idempotents over `R[[2]_q⁻¹]`.**  If `[2]_q = q + q⁻¹` is a unit `u`,
+then `e₋ = u⁻¹ · U` and `e₊ = u⁻¹ · (σ + q⁻¹)` are orthogonal idempotents
+summing to `1`, with cleared forms `[2]_q · e₋ = U`, `[2]_q · e₊ = σ + q⁻¹`,
+and `σ = q · e₊ − q⁻¹ · e₋`. -/
+theorem idempotents (q u : Rˣ) (hu : (u : R) = (q : R) + ((q⁻¹ : Rˣ) : R)) (σ : A)
+    (hσ : σ * σ = ((q : R) - ((q⁻¹ : Rˣ) : R)) • σ + 1) :
+    let em : A := ((u⁻¹ : Rˣ) : R) • ((q : R) • (1 : A) - σ)
+    let ep : A := ((u⁻¹ : Rˣ) : R) • (σ + ((q⁻¹ : Rˣ) : R) • (1 : A))
+    ep + em = 1 ∧ ep * em = 0 ∧ em * ep = 0 ∧ ep * ep = ep ∧ em * em = em ∧
+    (u : R) • em = (q : R) • (1 : A) - σ ∧
+    (u : R) • ep = σ + ((q⁻¹ : Rˣ) : R) • (1 : A) ∧
+    σ = (q : R) • ep - ((q⁻¹ : Rˣ) : R) • em := by
+  intro em ep
+  have hui : ((u⁻¹ : Rˣ) : R) * (u : R) = 1 := u.inv_mul
+  have hk : ((u⁻¹ : Rˣ) : R) * ((q : R) + ((q⁻¹ : Rˣ) : R)) = 1 := by rw [← hu]; exact hui
+  obtain ⟨ho1, ho2⟩ := cleared_orth q σ hσ
+  obtain ⟨hs1, hs2⟩ := cleared_sum_spectral q σ
+  have hU := tl_sq q σ hσ
+  have hP := plus_sq q σ hσ
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · simp only [ep, em]
+    rw [← smul_add, add_comm, hs1, smul_smul, hk, one_smul]
+  · simp only [ep, em, smul_mul_smul_comm, ho2, smul_zero]
+  · simp only [ep, em, smul_mul_smul_comm, ho1, smul_zero]
+  · simp only [ep, smul_mul_smul_comm, hP, smul_smul]
+    rw [mul_assoc, hk, mul_one]
+  · simp only [em, smul_mul_smul_comm, hU, smul_smul]
+    rw [mul_assoc, hk, mul_one]
+  · simp only [em, smul_smul, mul_comm (u : R), hui, one_smul]
+  · simp only [ep, smul_smul, mul_comm (u : R), hui, one_smul]
+  · simp only [ep, em, smul_smul]
+    have : (q : R) • (σ + ((q⁻¹ : Rˣ) : R) • (1 : A))
+        - ((q⁻¹ : Rˣ) : R) • ((q : R) • (1 : A) - σ)
+        = ((q : R) + ((q⁻¹ : Rˣ) : R)) • σ := hs2
+    calc σ = (((u⁻¹ : Rˣ) : R) * ((q : R) + ((q⁻¹ : Rˣ) : R))) • σ := by rw [hk, one_smul]
+      _ = ((u⁻¹ : Rˣ) : R) • ((q : R) • (σ + ((q⁻¹ : Rˣ) : R) • (1 : A))
+            - ((q⁻¹ : Rˣ) : R) • ((q : R) • (1 : A) - σ)) := by rw [this, smul_smul]
+      _ = _ := by module
+
+/-- The `2 × 2` matrix model of the braiding, diagonal in its eigenbasis:
+`σ₀ = diag(q, −q⁻¹)`. -/
+def sigmaModel (q : Rˣ) : Matrix (Fin 2) (Fin 2) R :=
+  Matrix.diagonal ![(q : R), -((q⁻¹ : Rˣ) : R)]
+
+/-- The matrix model satisfies the Hecke relation `σ₀² = (q − q⁻¹)σ₀ + 1`. -/
+theorem sigmaModel_hecke (q : Rˣ) :
+    sigmaModel q * sigmaModel q
+      = ((q : R) - ((q⁻¹ : Rˣ) : R)) • sigmaModel q + 1 := by
+  have h := q_mul_qinv q
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [sigmaModel, Matrix.mul_apply, Matrix.diagonal_apply] <;>
+    linear_combination (norm := ring1) h
+
+end HeckeTwoStrand
+
+open HeckeTwoStrand in
+/-- **Theorem (two-strand spectral completeness, Hecke normalisation).**
+
+Over any commutative ring `R` with `q` a unit, for any `R`-algebra `A`
+(standing for `End(A ⊗ A)`) and any `σ ∈ A` with `σ² = (q − q⁻¹)σ + 1`:
+
+* (cleared, over `R` itself) `U = q − σ` has `U² = [2]_q·U`; `σ·U = −q⁻¹·U`,
+  `σ·(σ + q⁻¹) = q·(σ + q⁻¹)`; `U·(σ + q⁻¹) = 0`; `U + (σ + q⁻¹) = [2]_q`;
+  and `[3]_q + 1 = [2]_q²`;
+* (over `R[[2]_q⁻¹]`) with `u = [2]_q` a unit, `e₋ = u⁻¹U` and
+  `e₊ = u⁻¹(σ + q⁻¹)` are orthogonal idempotents summing to `1`, with
+  `[2]_q·e₋ = U`, `[2]_q·e₊ = σ + q⁻¹` and `σ = q·e₊ − q⁻¹·e₋`;
+* (non-vacuity) for nontrivial `R`, the matrix model `σ₀ = diag(q, −q⁻¹)`
+  satisfies the Hecke relation and both of its idempotents are non-zero.
+
+No division, no field, and `q − q⁻¹` is never inverted. -/
+-- Ref: [jones1987] §3–§4 (Hecke representations of braid groups; the
+--      standard-block braiding eigenvalues q and −q⁻¹)
+-- Ref: [leitner2026] §5/em-spectral-completeness
+theorem em_spectral_completeness_hecke {R : Type*} [CommRing R] [Nontrivial R]
+    {A : Type*} [Ring A] [Algebra R A]
+    (q u : Rˣ) (hu : (u : R) = (q : R) + ((q⁻¹ : Rˣ) : R)) (σ : A)
+    (hσ : σ * σ = ((q : R) - ((q⁻¹ : Rˣ) : R)) • σ + 1) :
+    -- cleared relations over `R`
+    ((q : R) • (1 : A) - σ) * ((q : R) • (1 : A) - σ)
+        = ((q : R) + ((q⁻¹ : Rˣ) : R)) • ((q : R) • (1 : A) - σ) ∧
+    σ * ((q : R) • (1 : A) - σ) = (-((q⁻¹ : Rˣ) : R)) • ((q : R) • (1 : A) - σ) ∧
+    σ * (σ + ((q⁻¹ : Rˣ) : R) • (1 : A)) = (q : R) • (σ + ((q⁻¹ : Rˣ) : R) • (1 : A)) ∧
+    ((q : R) • (1 : A) - σ) * (σ + ((q⁻¹ : Rˣ) : R) • (1 : A)) = 0 ∧
+    ((q : R) • (1 : A) - σ) + (σ + ((q⁻¹ : Rˣ) : R) • (1 : A))
+        = ((q : R) + ((q⁻¹ : Rˣ) : R)) • (1 : A) ∧
+    ((q : R) ^ 2 + 1 + ((q⁻¹ : Rˣ) : R) ^ 2) + 1 = ((q : R) + ((q⁻¹ : Rˣ) : R)) ^ 2 ∧
+    -- idempotents over `R[[2]_q⁻¹]`
+    (∃ ep em : A, ep + em = 1 ∧ ep * em = 0 ∧ ep * ep = ep ∧ em * em = em ∧
+      (u : R) • em = (q : R) • (1 : A) - σ ∧
+      (u : R) • ep = σ + ((q⁻¹ : Rˣ) : R) • (1 : A) ∧
+      σ = (q : R) • ep - ((q⁻¹ : Rˣ) : R) • em) ∧
+    -- non-vacuity: the 2 × 2 model has two non-zero idempotents
+    (sigmaModel q * sigmaModel q = ((q : R) - ((q⁻¹ : Rˣ) : R)) • sigmaModel q + 1 ∧
+      ((u⁻¹ : Rˣ) : R) • ((q : R) • (1 : Matrix (Fin 2) (Fin 2) R) - sigmaModel q) ≠ 0 ∧
+      ((u⁻¹ : Rˣ) : R) • (sigmaModel q + ((q⁻¹ : Rˣ) : R) • (1 : Matrix (Fin 2) (Fin 2) R))
+        ≠ 0) := by
+  obtain ⟨e1, e2⟩ := cleared_eigen q σ hσ
+  obtain ⟨hs1, -⟩ := cleared_sum_spectral q σ
+  obtain ⟨i1, i2, -, i4, i5, i6, i7, i8⟩ := idempotents q u hu σ hσ
+  have hk : ((u⁻¹ : Rˣ) : R) * ((q : R) + ((q⁻¹ : Rˣ) : R)) = 1 := by rw [← hu]; exact u.inv_mul
+  refine ⟨tl_sq q σ hσ, e1, e2, (cleared_orth q σ hσ).1, hs1, q3_add_one q,
+    ⟨_, _, i1, i2, i4, i5, i6, i7, i8⟩, sigmaModel_hecke q, ?_, ?_⟩
+  · intro h
+    have h11 := congrFun (congrFun h 1) 1
+    have : ((u⁻¹ : Rˣ) : R) * ((q : R) + ((q⁻¹ : Rˣ) : R)) = 0 := by
+      simpa [sigmaModel, Matrix.smul_apply, Matrix.sub_apply, Matrix.diagonal_apply,
+        Matrix.one_apply, mul_add] using h11
+    rw [hk] at this; exact one_ne_zero this
+  · intro h
+    have h00 := congrFun (congrFun h 0) 0
+    have : ((u⁻¹ : Rˣ) : R) * ((q : R) + ((q⁻¹ : Rˣ) : R)) = 0 := by
+      simpa [sigmaModel, Matrix.smul_apply, Matrix.add_apply, Matrix.diagonal_apply,
+        Matrix.one_apply, mul_add] using h00
+    rw [hk] at this; exact one_ne_zero this
 
 end QOU.Archimedean

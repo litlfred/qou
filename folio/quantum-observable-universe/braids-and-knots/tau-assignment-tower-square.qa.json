@@ -996,7 +996,7 @@
           "in_degree": 0,
           "cone_size": 16,
           "depth": 7,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 15,
           "edge_span_mean": 9,
           "worst_target": ""
@@ -1695,6 +1695,50 @@
         "reviewed_at": "2026-12-07T20:56:34.781Z",
         "reviewed_sha": "8e6d914c30c5d398cdb4e1bb2118123f2b11652e",
         "notes": "Independent re-review at 8e6d914c30. tauAssignment_tower_square conjoins iota34_mulσ₀/σ₁, iota34_monodromyN, trM4_iota34_stabilizes, tauAssignment_tower_natural(_bar), tauAssignmentH4_surjective and tauAssignmentH4_not_injective_on_coker: items 1-5 exactly. Non-injectivity checked by hand: (Nw)(6) + i(Nw)(8) = 0 rules out Nw = e_6, and tau_4(e_6) = 0. The general-Coxeter paragraph is formalised in the declarations the proof's closing paragraph now names (pair_dependent, diagram/conj_coherent, swap_no_target_transition, groupoid naturality, paste, cellMarkovTrace_pairCoherent). Compiles; standard axioms only."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "5754689c2844",
+          "ts": "e8e58fba031a",
+          "lean": "f98689e860d7",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/HeckeTauAssignmentTower.lean"
+        },
+        "result": "warn",
+        "notes": "Items 1-5 stated at the H3→H4 rung (bar surjectivity omitted); the general-Coxeter 'Moreover' claims live in companion decls",
+        "reviewed_at": "2026-12-11T17:03:41.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "tauAssignment_tower_square (lean/HeckeTemperleyLieb/HeckeTauAssignmentTower.lean:148) states ι34 intertwining σ0, σ1, the q=i nilpotent, Markov-trace restriction, toFun and toFunBar naturality, surjectivity of tauAssignmentH4.toFun and non-injectivity; surjectivity of the conjugate assignment is not stated. The general-rank/coherence claims rest on separate decls (tauAssignment_paste, tauAssignmentGroupoidNat, …) named in the proof, not reviewed line by line here."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "5754689c2844",
+          "ts": "e8e58fba031a",
+          "lean": "f98689e860d7",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/HeckeTauAssignmentTower.lean"
+        },
+        "result": "warn",
+        "notes": "Referenced decl honest and non-vacuous; covers the numbered items, rest delegated to named companions",
+        "reviewed_at": "2026-12-11T17:03:41.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection: L(B) (:148) is the concrete rung only, while S(B) asserts statements for any Coxeter system. Partly rebutted: the proof narrative names companion decls (tauAssignment_pair_dependent, tauAssignment_conj_coherent, cellMarkovTrace_pairCoherent, …) that exist in lean/HeckeTemperleyLieb/; 'either assignment' surjectivity is stated only for toFun."
       }
     ]
   },

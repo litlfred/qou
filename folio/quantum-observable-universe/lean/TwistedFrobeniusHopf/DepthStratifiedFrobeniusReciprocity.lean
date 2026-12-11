@@ -20,7 +20,7 @@ Do not quote a k = 3 knot conclusion without naming the family.
 Ref: docs/audits/2026-09-05-phi-k-weight-family.md
 Ref: docs/audits/2026-09-05-k3-weight-family-labelling.md
 
-The parenthetical "named in prop:plancherel-term-7-formulation" that used
+The parenthetical "named in conj:plancherel-term-7-formulation" that used
 to sit on the k = 3 line is dropped: that block defines w_λ and names no
 knot, so it does not source the 4_1 identification.  The 4_1 result is
 PR #826's empirical test, at the textbook weight.
@@ -60,7 +60,7 @@ namespace QOU.BraidKnot
     §7c: the FR-pullback weight algebra below is pure field arithmetic
     (a `dim_q²·χ / ([n]_q!·Z)` ratio), so it is stated over a generic
     `{R : Type*} [Field R]`. This module is now wholly on the algebraic
-    side of the substrate→archimedean wall: the empirical decimal
+    side of the aether→archimedean wall: the empirical decimal
     *variance records* (ordered `ℝ` literals) that used to sit further
     down have been split out into the sibling
     `QOU.BraidKnot.DepthStratifiedFrobeniusReciprocityVariance`. -/

@@ -78,6 +78,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "864720b3d8ff",
+          "ts": "384244b384ef",
+          "lean": "052054d1dc98",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/HyperbolicVolumeTranscendence.lean"
+        },
+        "result": "fail",
+        "notes": "Class A2: CSEvaluationFaithful has a free tower decomposition vtd, and csFaithfulOfGeometric / csFaithful_4_1 inhabit it with a toy (vol/2)(1/2)^n decomposition, so the Lean appears to settle a block the .md says has 'No proof is known'",
+        "reviewed_at": "2026-12-11T15:58:24.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md (conj:cs-evaluation-faithfulness) conjectures κ_n ≠ 0 ⇒ Φ_n(K) ≠ 0 for the tower-level volume contributions of every hyperbolic K, and says 'No proof is known. The baseline volume-tower decompositions ... cannot satisfy the implication over a perpetual tower'. The ref'd structure CSEvaluationFaithful (lean/QOU/Transcendental/MassTheory/HyperbolicVolumeTranscendence.lean:459) has fields ylc, a free vtd : VolumeTowerDecomposition, and faithful : ∀ n, Nonempty (ylc.obstructionClass n) → vtd.levelContribution n ≠ 0. csFaithfulOfGeometric (same file, just below) inhabits it for any vol > 0 using geometricDecomposition (line 381, levelContribution := (vol/2)(1/2)^n), and csFaithful_4_1 / _5_2 do so for named knots. Φ_n(K) is not tied to K's actual decomposition, so the encoding is trivially satisfied and contradicts the .md's status."
       }
     ],
     "proof-statement-integrity": [
@@ -93,6 +113,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "864720b3d8ff",
+          "ts": "384244b384ef",
+          "lean": "052054d1dc98",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/HyperbolicVolumeTranscendence.lean"
+        },
+        "result": "fail",
+        "notes": "Conjecture carrier has a free VolumeTowerDecomposition and is inhabited by a toy geometric decomposition, so the Lean appears to settle what the .md says has no known proof; Φ_n(K) is not tied to K's Chern–Simons tower.",
+        "reviewed_at": "2026-12-11T16:41:04.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "structure CSEvaluationFaithful (lean/QOU/Transcendental/MassTheory/HyperbolicVolumeTranscendence.lean:459) has ylc, a free vtd : VolumeTowerDecomposition and faithful : ∀ n, Nonempty (obstructionClass n) → vtd.levelContribution n ≠ 0; csFaithfulOfGeometric (:482) inhabits it for any vol > 0. The .md's 'for every hyperbolic K, κ_n ≠ 0 ⇒ Φ_n(K) ≠ 0' over the actual tower decomposition is not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1493,6 +1533,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "864720b3d8ff",
+          "ts": "384244b384ef",
+          "lean": "052054d1dc98",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/HyperbolicVolumeTranscendence.lean"
+        },
+        "result": "fail",
+        "notes": "Conjecture carrier has a free VolumeTowerDecomposition and is inhabited by a toy geometric decomposition, so the Lean appears to settle what the .md says has no known proof; Φ_n(K) is not tied to K's Chern–Simons tower.",
+        "reviewed_at": "2026-12-11T16:41:04.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "structure CSEvaluationFaithful (lean/QOU/Transcendental/MassTheory/HyperbolicVolumeTranscendence.lean:459) has ylc, a free vtd : VolumeTowerDecomposition and faithful : ∀ n, Nonempty (obstructionClass n) → vtd.levelContribution n ≠ 0; csFaithfulOfGeometric (:482) inhabits it for any vol > 0. The .md's 'for every hyperbolic K, κ_n ≠ 0 ⇒ Φ_n(K) ≠ 0' over the actual tower decomposition is not stated."
       }
     ],
     "da-citation-misuse": [

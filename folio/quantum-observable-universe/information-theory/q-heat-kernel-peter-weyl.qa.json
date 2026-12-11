@@ -167,6 +167,25 @@
         "reviewed_at": "2026-12-11T15:36:48.799Z",
         "reviewed_sha": "d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1",
         "evidence": "qHeatKernel_reebLaplacian_block_eigenvalue (q-heat-kernel-peter-weyl.lean:196): reebLaplacianB (= sum q L_k + q^-1 L_k^-1 - (q+q^-1), HeckeReebHolonomyLaplacian.lean:132) acts on block lam by (q-q^-1)^2 mu_lam via the Wedderburn AlgEquiv; statement divides by (q-q^-1)^2 under q != q^-1. Seminormal-form proof explains it. Axioms standard."
+      },
+      {
+        "field_hash": {
+          "md": "9104f3b6e74d",
+          "ts": "e016920e313e",
+          "lean": "7bb7ebfe8dff"
+        },
+        "result": "warn",
+        "notes": "Class B: block eigenvalue lemma genuinely proved; weight-1 reduction, Reeb holonomy identification and q -> 1 limit unformalised.",
+        "reviewed_at": "2026-12-11T16:08:28.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Lean: qHeatKernel_reebLaplacian_block_eigenvalue (q-heat-kernel-peter-weyl.lean, around line 196) plus muLambda_classical (line 79), muLambda_single (line 101) and symInt_reflect (line 110), with dependencies in BraidKnotOctonion/SeminormalContentCasimir.lean free of sorry. The weight-1 reduction, the identification with Reeb holonomy and the q -> 1 limit argued in the md are not formalised."
       }
     ],
     "proof-statement-integrity": [
@@ -182,6 +201,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9104f3b6e74d",
+          "ts": "e016920e313e",
+          "lean": "7bb7ebfe8dff"
+        },
+        "result": "pass",
+        "notes": "Central eigenvalue formula stated and proved over a char-0 field, generic q.",
+        "reviewed_at": "2026-12-11T16:31:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "qHeatKernel_reebLaplacian_block_eigenvalue (q-heat-kernel-peter-weyl.lean:196) proves the Wedderburn image of reebLaplacianB on block lam equals ((q - q^-1)^2 * muLambda q lam) * 1, i.e. Delta_xi^(q) acts on V_lambda by mu_lambda(q) = sum [c]_q [c+1]_q, for q not a root of unity. This is the .md's explicit content-Casimir formula; no class fields or sorry."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -443,6 +481,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9104f3b6e74d",
+          "ts": "e016920e313e",
+          "lean": "7bb7ebfe8dff"
+        },
+        "result": "warn",
+        "notes": "Headline formula matched; the weight-1 and q->1 limit assertions in the statement are not formalised.",
+        "reviewed_at": "2026-12-11T16:31:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection: the .md statement also asserts the Reeb part enters with weight 1 and that the operator tends to sum X_k(X_k+1) as q->1, plus the heat-kernel spectral decomposition. Rebuttal: the eigenvalue formula, the core claim, is proved; the decomposition is explicitly a separate conjecture. The weight-1 and limit remarks remain unformalised."
       }
     ],
     "da-citation-misuse": [

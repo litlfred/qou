@@ -27,7 +27,7 @@ instance.
 Two things this file deliberately does not do.
 
 **It does not claim the series is the right object.** `(1 + ℏ_q³)` is labelled a
-"3-loop substrate-Planck" correction, not a geometric series, and nothing derives
+"3-loop aether-Planck" correction, not a geometric series, and nothing derives
 it (`docs/audits/2026-06-29-color-weighting-coverage-and-flavor-split-closed-form.md`,
 Parts B and C). Reading two terms as the start of a geometric series and summing
 them is a step nobody has justified.
@@ -45,7 +45,7 @@ order.
 
 ## What is proved
 
-Pure algebra over an ordered field, with no substrate constant in it. The physics
+Pure algebra over an ordered field, with no aether constant in it. The physics
 enters only as the hypothesis `K > 1` in `summing_cannot_close`, which says the
 outstanding gap exceeds the entire tail — a measured fact, stated as a hypothesis
 rather than smuggled in.

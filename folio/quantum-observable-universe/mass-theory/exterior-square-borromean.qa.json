@@ -118,6 +118,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "faaeb5332bbd",
+          "ts": "5c148e8dc114",
+          "lean": "3f15b27c4178"
+        },
+        "result": "fail",
+        "notes": "Ref decl projects dimension equalities from a context class (self-assuming); S10-module isomorphism unencoded",
+        "reviewed_at": "2026-12-11T16:29:20.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Ref QOU.WedderburnMass.exterior_square_borromean (lean/QOU/MassTheory/exterior_square_borromean.lean, def after class ExteriorSquareBorromeanContext) returns ctx.dim_ext_sq_eq etc., projections of class fields dim_ext_sq = 45, dim_V_9_1 = 9, dim_V_8_1_1 = 36. Sibling .lean only proves 9 + 36 = Nat.choose 10 2 by rfl. The .md isomorphism Λ²V_nat ≅ V_(9,1) ⊕ V_(8,1,1) under S_10 is not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -379,6 +398,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "faaeb5332bbd",
+          "ts": "5c148e8dc114",
+          "lean": "3f15b27c4178"
+        },
+        "result": "fail",
+        "notes": "Ref decl projects dimension equalities from a context class (self-assuming); S10-module isomorphism unencoded",
+        "reviewed_at": "2026-12-11T16:29:20.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Ref QOU.WedderburnMass.exterior_square_borromean (lean/QOU/MassTheory/exterior_square_borromean.lean, def after class ExteriorSquareBorromeanContext) returns ctx.dim_ext_sq_eq etc., projections of class fields dim_ext_sq = 45, dim_V_9_1 = 9, dim_V_8_1_1 = 36. Sibling .lean only proves 9 + 36 = Nat.choose 10 2 by rfl. The .md isomorphism Λ²V_nat ≅ V_(9,1) ⊕ V_(8,1,1) under S_10 is not stated."
       }
     ],
     "da-citation-misuse": [

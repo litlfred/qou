@@ -11,7 +11,7 @@ import QOU.StandardModel.OctonionColourTripletComplexType
 `Λ³W ≅ 𝟙`.
 
 **This is an axiom datum, not a derivation.**  Nothing below produces `W` from the
-substrate.  Every flavour-`SU(3)` statement that consumes this structure is a consequence of
+aether.  Every flavour-`SU(3)` statement that consumes this structure is a consequence of
 the *extended* axioms, and the honest label is "flavour `SU(3)_f` is postulated".  The
 anti-laundering rule of the corpus applies: do not cite a result proved from this structure
 as "derived from QOU".

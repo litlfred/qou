@@ -70,7 +70,7 @@ reduces by `rfl`.)
 
 ## Honest scope
 
-**This does not derive chirality from the substrate, and it is not scope-(b).**
+**This does not derive chirality from the aether, and it is not scope-(b).**
 What is established:
 
 * an `ι`-odd grading exists **iff** `ι` is free (`reeb_odd_grading_iff_free`);

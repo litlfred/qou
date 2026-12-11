@@ -149,14 +149,14 @@ theorem wenzlNormalisation_ne_zero {n : ℕ} {Q X : ℝ}
     div_ne_zero h_num_ne h_denom_ne
   exact pow_ne_zero n h_ratio_ne
 
-/-! ## Schur-element non-vanishing at the substrate regime
+/-! ## Schur-element non-vanishing at the aether regime
      (Wenzl-bridge stage 2, bean `qou-vndn`)
 
 Semisimplicity of $H_n(q)$ with Markov parameter $X$ is governed by the
 Schur elements of the symmetrizing trace: the algebra is semisimple iff
 every $s_{\lambda}$ is nonzero (Geck--Pfeiffer [geckpfeiffer2000] Thm 7.2.6).
 Here we prove — **sorry-free, on the concrete `schurElement` above** —
-that in the substrate regime $Q > 1$, $X \leq 0$ every Schur element is
+that in the aether regime $Q > 1$, $X \leq 0$ every Schur element is
 nonzero, carry the Geck--Pfeiffer criterion as a cited hypothesis class
 (`SchurElementCriterion`, no instance — the symmetrizing-trace theory
 is not in Mathlib), and compose: semisimplicity at every rank.
@@ -221,7 +221,7 @@ theorem one_sub_mul_zpow_ne_zero {Q X : ℝ} (hQ : 0 < Q) (hX : X ≤ 0)
   refine ne_of_gt ?_
   linarith
 
-/-- **Schur-element non-vanishing at the substrate regime
+/-- **Schur-element non-vanishing at the aether regime
     (sorry-free).**  For $Q > 1$ and $X \leq 0$, every Wenzl Schur
     element is nonzero: every content numerator is positive, every hook
     denominator is strictly negative (hook lengths are positive), and
@@ -258,7 +258,7 @@ class SchurElementCriterion (Q X : ℝ) (semisimple : ℕ → Prop) : Prop where
       (∀ lam : Partition, lam.size = n → schurElement Q X lam ≠ 0) →
       semisimple n
 
-/-- **Semisimplicity at every rank in the substrate regime (sorry-free
+/-- **Semisimplicity at every rank in the aether regime (sorry-free
     modulo the cited criterion).**  For $Q > 1$, $X \leq 0$: every rank
     is semisimple, with the Schur-element leg *computed*, not assumed.
     This is the Schur-theoretic discharge of the `WenzlCriterion`
@@ -413,27 +413,27 @@ theorem schurElement_tl_eq_zero_iff {Q : ℝ} (hQ : 1 < Q) (N : ℤ)
     exact schurElement_tl_ne_zero hQ hn h
   · exact schurElement_tl_eq_zero hQ
 
-/-- **The substrate regime lies strictly outside the TL degeneracy
+/-- **The aether regime lies strictly outside the TL degeneracy
     locus (sorry-free).**  Every Temperley--Lieb wall sits at a
     *positive* Markov parameter $X = Q^{-N}$ (since $Q > 1 \Rightarrow
-    Q^{-N} > 0$), whereas the physical substrate regime is $X \le 0$.
-    Hence at the substrate no content level $N$ can place $X$ on a wall:
+    Q^{-N} > 0$), whereas the physical aether regime is $X \le 0$.
+    Hence at the aether no content level $N$ can place $X$ on a wall:
     $X \ne Q^{-N}$ for every $N$.  This is the structural reason
     `schurElement_ne_zero` holds for *all* $\lambda$ at $X \le 0$ — the
     vanishing criterion `schurElement_tl_eq_zero_iff` can never fire, so
-    the substrate sits in the semisimple stratum away from every
+    the aether sits in the semisimple stratum away from every
     level-rank wall. -/
 theorem substrate_avoids_tl_locus {Q X : ℝ} (hQ : 1 < Q) (hX : X ≤ 0)
     (N : ℤ) : X ≠ Q ^ (-N) := by
   have hpos : (0 : ℝ) < Q ^ (-N) := zpow_pos (lt_trans one_pos hQ) _
   exact fun h => absurd (h ▸ hX) (not_le.mpr hpos)
 
-/-- **The substrate never lands on a TL wall of any partition
+/-- **The aether never lands on a TL wall of any partition
     (sorry-free).**  Packaging `substrate_avoids_tl_locus` against
     `schurElement_tl_eq_zero_iff`: for $Q > 1$, $X \le 0$ and any
     $\lambda$, if the level-$N$ vanishing criterion held then $X$ would
     equal the positive wall $Q^{-N}$, contradicting $X \le 0$.  So no
-    content level can degenerate the Schur element at the substrate —
+    content level can degenerate the Schur element at the aether —
     the semisimple-stratum reason behind `schurElement_ne_zero`. -/
 theorem substrate_not_tl_degenerate {Q X : ℝ} (hQ : 1 < Q) (hX : X ≤ 0)
     {N : ℤ} {lam : Partition} (hdeg : X = Q ^ (-N) ∧ HasContentCell lam N) :

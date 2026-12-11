@@ -157,7 +157,7 @@ def hval (q : K) : K := QStep.stepTwo q q⁻¹
     concrete `ρ(w₃)` — not an abstract or assumed trace — closes to the certified recursion.
 
     The hypothesis `q² + 1 ≠ 0` is the non-degeneracy `[2] = q + q⁻¹ ≠ 0` required to normalise the
-    Markov trace by `[2]³` (it holds at the substrate anchor `q₀ ≈ 1.11` and, more generally, off the
+    Markov trace by `[2]³` (it holds at the aether anchor `q₀ ≈ 1.11` and, more generally, off the
     roots `q² = −1`); it is algebraic, not archimedean — no ordering or `Real.*` is used. -/
 theorem deficitA3_eq_closed_form (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     deficitA3 q = (hval q) ^ 4 * ((hval q) ^ 2 + 3) / ((hval q) ^ 2 + 4) := by

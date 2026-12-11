@@ -18,7 +18,7 @@ namespace QOU.Torsion
     typed fields below; the `holds` field carries the `Prop`-valued
     claim of the lemma. -/
 class WeakEquivInvarianceContext where
-  /-- The substrate parameter `q : ℝ`. -/
+  /-- The aether parameter `q : ℝ`. -/
   q : ℝ
   /-- Vacuum-state evaluation `τ : 𝒜_∞ → ℝ`. -/
   τ_value : ℕ → ℝ
@@ -40,12 +40,12 @@ class WeakEquivInvarianceContext where
 Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe and let
 $\{A_n\}_{n \geq 0}$ be its recursive brane tower with cosimplicial
 crossed groupoid structure
-([cosimplicial crossed groupoid](#prop:cosimplicial-crossed-groupoid)); let $q$ denote the substrate parameter.  Let
+([cosimplicial crossed groupoid](#prop:cosimplicial-crossed-groupoid)); let $q$ denote the aether parameter.  Let
 $\tau \colon \mathcal{A}_\infty \to \mathbb{C}$ be the
 ([vacuum state](#prop:vacuum-state)).  A *weak equivalence* between
 brane levels $n$ and $m$ is a zigzag of coface and codegeneracy maps
 
-    The Lean encoding below states the manuscript claim over a context class and discharges it from the class's fields (§3b-conditional). The declaration type-checks as a complete term; the substantive mathematical content is carried by the context-class axioms, and a full derivation from substrate primitives remains pending. -/
+    The Lean encoding below states the manuscript claim over a context class and discharges it from the class's fields (§3b-conditional). The declaration type-checks as a complete term; the substantive mathematical content is carried by the context-class axioms, and a full derivation from aether primitives remains pending. -/
 -- Ref: [leitner2026] quantum-observable-universe/lifting-and-descent/weak-equiv-invariance.ts
 theorem weak_equiv_invariance [ctx : WeakEquivInvarianceContext] :
     ∀ n m : ℕ, ctx.weak_equiv n m → ctx.τ_value n = ctx.τ_value m :=

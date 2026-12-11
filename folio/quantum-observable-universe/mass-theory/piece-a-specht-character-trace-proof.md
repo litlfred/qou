@@ -2,7 +2,9 @@ $C_2$ is central, so by Schur's lemma \cite{serre1977} it acts on
 the irreducible
 $S^\mu$ by a scalar. That scalar is the common eigenvalue of $\sum_i L_i^2$ on
 the Gelfand–Tsetlin basis of $S^\mu$: each $L_i$ acts on a basis vector indexed
-by a standard tableau $T$ by the content of the cell holding $i$, so
+by a standard tableau $T$ by the content of the cell holding $i$ (the
+Jucys–Murphy content theorem \cite{jucys1974}, cited here and not
+re-proved), so
 $\sum_i L_i^2$ acts by $\sum_{\square \in \mu} c(\square)^2$ — the same value
 for every $T$, as centrality requires. The restricted operator is therefore
 $\bigl(\sum_{\square \in \mu} c(\square)^2\bigr) \cdot \mathrm{id}_{S^\mu}$,

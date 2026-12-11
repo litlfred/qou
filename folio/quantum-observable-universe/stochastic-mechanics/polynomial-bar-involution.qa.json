@@ -1211,6 +1211,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "66386f1d17df",
+          "ts": "3f6e4d711904",
+          "lean": "5f9fe70133da"
+        },
+        "result": "warn",
+        "notes": "The referenced declaration states only involutivity; the ring-map, parity and fixed-subring clauses are separate theorems in the same file.",
+        "reviewed_at": "2026-12-11T17:00:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidKnot.PolynomialBarInvolution.barPoly_involutive (polynomial-bar-involution.lean:87) proves barPoly (barPoly p) = p with barPoly p = p.comp (-X). The .md also claims it is a ring map, the parity of monomials, and that the fixed subring is R[X²] when 2 is not a zero divisor; these are companion theorems, not the referenced statement."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1532,6 +1551,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "66386f1d17df",
+          "ts": "3f6e4d711904",
+          "lean": "5f9fe70133da"
+        },
+        "result": "warn",
+        "notes": "Partial: barPoly_involutive covers one of six .md clauses; barPoly_add/mul, barPoly_X_pow_even/odd and barPoly_fixed_iff (with 2 a non-zero-divisor) cover the rest outside the ref.",
+        "reviewed_at": "2026-12-11T17:00:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidKnot.PolynomialBarInvolution.barPoly_involutive (polynomial-bar-involution.lean:87) proves barPoly (barPoly p) = p with barPoly p = p.comp (-X). The .md also claims it is a ring map, the parity of monomials, and that the fixed subring is R[X²] when 2 is not a zero divisor; these are companion theorems, not the referenced statement."
       }
     ],
     "da-citation-misuse": [

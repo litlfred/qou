@@ -1,9 +1,9 @@
 import Mathlib.Data.Real.Basic
 
--- Ref: [leitner2026] Ch. 7, §substrate-line-bundle
--- Substrate line bundle L_θ
+-- Ref: [leitner2026] Ch. 7, §aether-line-bundle
+-- Aether line bundle L_θ
 
-/-- The **substrate line bundle** L_θ associated to the substrate
+/-- The **aether line bundle** L_θ associated to the aether
     parameter field θ : M → ℝ_{>1}.
 
     This is the pullback of the canonical line bundle on ℝ_{>1}
@@ -11,5 +11,5 @@ import Mathlib.Data.Real.Basic
 structure SubstrateLineBundle where
   /-- Base manifold dimension. -/
   dim : Nat
-  /-- The substrate parameter is bounded below by 1. -/
+  /-- The aether parameter is bounded below by 1. -/
   q_lower_bound : ℝ := 1

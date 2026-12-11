@@ -82,7 +82,7 @@ theorem bar_inv' {x : R} (hx : x ≠ 0) :
         rw [← mul_assoc, inv_mul_cancel₀ hbx, one_mul]
     _ = (BarInvolution.bar x)⁻¹ := by rw [h, mul_one]
 
-/-- The bar action on the substrate parameter is an involution on `q`:
+/-- The bar action on the aether parameter is an involution on `q`:
     `bar q = q⁻¹` forces `bar q⁻¹ = q`. -/
 theorem bar_inv_eq {q : R} (hbarq : BarInvolution.bar q = q⁻¹) :
     BarInvolution.bar q⁻¹ = q := by

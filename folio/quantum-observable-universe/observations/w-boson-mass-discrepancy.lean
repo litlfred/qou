@@ -9,9 +9,9 @@ import Mathlib.Analysis.Real.Pi.Bounds
 /-!
 # QOU.Observations.WBoson — Electroweak boson vertex δq
 
-Applies the local substrate proposition (prop:local-aether-q) to
+Applies the local aether proposition (prop:local-aether-q) to
 electroweak boson mass measurements, deriving a zero-free-parameter
-formula for the vertex substrate perturbation δq at each collider.
+formula for the vertex aether perturbation δq at each collider.
 
 The formula is:
 
@@ -41,10 +41,10 @@ namespace QOU.Observations.WBoson
 
 /-! ## CODATA and topological constants -/
 
-/- No decimal `q₀` here (owner card 2026-12-11, "Restate symbolic, retire windows"): the substrate parameter is an argument `q₀`
+/- No decimal `q₀` here (owner card 2026-12-11, "Restate symbolic, retire windows"): the aether parameter is an argument `q₀`
    of every definition that uses it. The former `def q₀ : ℝ := 1.10998`, `q₀_minus_one_val`,
    `q₀_sq_bounds`, `sensitivity_range` and the measured comparison `forward_backward_agreement`
-   are archived in fsh-guts `retired-lean/q0-decimal-literals-2026-12-11/`; their evaluations at the substrate are prose. -/
+   are archived in fsh-guts `retired-lean/q0-decimal-literals-2026-12-11/`; their evaluations at the aether are prose. -/
 
 /-- The displacement from classicality: q₀ - 1. -/
 noncomputable def q₀_minus_one (q₀ : ℝ) : ℝ := q₀ - 1

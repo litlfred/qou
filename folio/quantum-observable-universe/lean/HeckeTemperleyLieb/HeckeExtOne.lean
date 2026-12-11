@@ -85,7 +85,7 @@ Two further facts finish the matter, both in `ExtensionClass`:
 * `twoQ_ne_zero_of_ordered` and `heckeSES_isSplit_of_ordered` — that locus is
   not real, so on the archimedean side of the §7c wall, where
   `phase-transition-boundary` lives (`abbrev R_q := ℝ` in its Lean sibling), the
-  sequence splits at **every** nonzero `q`. There is no real substrate value,
+  sequence splits at **every** nonzero `q`. There is no real aether value,
   root of unity or not, at which a non-split extension exists to be classified.
 
 Anyone quoting a value for this Ext group must say which relation they mean.

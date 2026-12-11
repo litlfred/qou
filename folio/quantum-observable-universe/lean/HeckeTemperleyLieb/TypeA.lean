@@ -148,7 +148,7 @@ involution at the canonical-basis level requires Hoefsmit basis
     re-scaling of the original quadratic.
 
     Stated over a `Field R` (so `q⁻¹` exists when `q ≠ 0`); the
-    framework's substrate `q_0 ≈ 1.11` is in this regime. -/
+    framework's aether `q_0 ≈ 1.11` is in this regime. -/
 theorem bar_image_hecke_quadratic
     {R : Type v} [Field R] (q : R) (hq : q ≠ 0) (X : R) :
     (X^2 - (q⁻¹ - 1) * X - q⁻¹) =

@@ -188,12 +188,12 @@ end TwoLoopBringFixedPointReal
 section ConditionalTwoLoopBridge
 
 /-- **Conjecture Carrier (`§3b-cond`, Content-Bearing, Zero Global Instances)**:
-Packages the working-assumption hypothesis that an electromagnetic coupling `α > 0` at substrate
+Packages the working-assumption hypothesis that an electromagnetic coupling `α > 0` at aether
 parameter `q > 1` with non-negative weight-3 Bloch-`B₃` defect `delta_B3 ≥ 0` satisfies the
 two-loop Bring–Schwinger fixed-point equation with fibre skein coefficient `(hHecke q)²` and
 archimedean two-loop coefficient `habiroNorm q * (delta_B3 / (Real.pi * firstBetti 4))`. -/
 class AlphaEmTwoLoopBlochSchwingerClass (q delta_B3 α : ℝ) : Prop where
-  /-- Substrate parameter lies in the hyperbolic / real-`q` regime `q > 1`. -/
+  /-- Aether parameter lies in the hyperbolic / real-`q` regime `q > 1`. -/
   one_lt_q : 1 < q
   /-- Weight-3 Bloch-`B₃` trilogarithm defect `Δ_{B₃}(q) = ζ(3) - Li₃(q⁻²)` is non-negative. -/
   delta_B3_nonneg : 0 ≤ delta_B3

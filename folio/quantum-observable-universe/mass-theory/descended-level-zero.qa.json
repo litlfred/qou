@@ -51,6 +51,26 @@
       },
       {
         "field_hash": {
+          "md": "79b61ad55cf2",
+          "ts": "c9d98a9cdc8f",
+          "lean": "b79035a7cbf6",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent/descended_level_zero.lean"
+        },
+        "result": "warn",
+        "notes": "Honest (named Prop, not asserted, no fake proof), but the lean.ref 'QOU.LiftingDescent.descended_level_zero' does not match the declaration's namespace (QOU.Descent), and the Prop is over a free desc_contrib : ℕ -> ℝ ('vanishes at every jet level >= 1'), not the .md's trace identity tr(tau_n(alpha^(n+1))) = tr alpha^(0) for the mass integrand; the link between the two forms is not formalised. Class C/D.",
+        "reviewed_at": "2026-12-11T15:59:30.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'For every jet level n >= 0 ... tr(tau_n(alpha^(n+1))) = tr alpha^(0). Equivalently, every transient part is traceless'. .ts lean.ref: qou:QOU.LiftingDescent.descended_level_zero. Lean QOU/LiftingDescent/descended_level_zero.lean:27 namespace QOU.Descent; :42 def descended_level_zero (desc_contrib : ℕ -> ℝ) : Prop := ∀ n, 1 <= n -> desc_contrib n = 0. No alpha, tau_n or trace appears; the docstring calls it 'the stabilisation of the descended projector'."
+      },
+      {
+        "field_hash": {
           "md": "20d831d95637",
           "ts": "645b03b526bf",
           "lean": "cb87c94f7474",
@@ -100,6 +120,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "79b61ad55cf2",
+          "ts": "c9d98a9cdc8f",
+          "lean": "b79035a7cbf6",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent/descended_level_zero.lean"
+        },
+        "result": "fail",
+        "notes": "Ref is a Prop-valued def on a free function desc_contrib : ℕ -> ℝ; no mass integrand alpha, descent projector tau_n or trace appears, so the conjecture is not stated",
+        "reviewed_at": "2026-12-11T16:40:31.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "descended_level_zero (lean/QOU/LiftingDescent/descended_level_zero.lean:42) is def descended_level_zero (desc_contrib : ℕ -> ℝ) : Prop := forall n, 1 <= n -> desc_contrib n = 0. The .md conjectures tr(tau_n(alpha^(n+1))) = tr alpha^(0), equivalently tr((1 - tau_n) alpha^(n+1)) = 0, for the actual mass integrand; the Lean predicate on an arbitrary real sequence says something different and is tied to none of these objects."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -361,6 +401,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "79b61ad55cf2",
+          "ts": "c9d98a9cdc8f",
+          "lean": "b79035a7cbf6",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent/descended_level_zero.lean"
+        },
+        "result": "fail",
+        "notes": "Ref is a Prop-valued def on a free function desc_contrib : ℕ -> ℝ; no mass integrand alpha, descent projector tau_n or trace appears, so the conjecture is not stated",
+        "reviewed_at": "2026-12-11T16:40:31.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "descended_level_zero (lean/QOU/LiftingDescent/descended_level_zero.lean:42) is def descended_level_zero (desc_contrib : ℕ -> ℝ) : Prop := forall n, 1 <= n -> desc_contrib n = 0. The .md conjectures tr(tau_n(alpha^(n+1))) = tr alpha^(0), equivalently tr((1 - tau_n) alpha^(n+1)) = 0, for the actual mass integrand; the Lean predicate on an arbitrary real sequence says something different and is tied to none of these objects."
       }
     ],
     "da-citation-misuse": [

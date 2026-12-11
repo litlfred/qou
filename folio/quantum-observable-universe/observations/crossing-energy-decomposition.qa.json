@@ -1338,6 +1338,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d7b42ce1e604",
+          "ts": "670c20276687",
+          "lean": "4db7ee557cea"
+        },
+        "result": "pass",
+        "notes": "All four claims stated, with cosh/sinh identified from (q +- q^-1)/2.",
+        "reviewed_at": "2026-12-11T16:45:29.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "crossing_energy_decomposition (crossing-energy-decomposition.lean:237) for q > 1 proves sym = (p-m)cosh(ln q), asym = (p+m)sinh(ln q), their sum is pq - mq^-1, mirror p<->m negates sym and fixes asym, pair sum = 2 asym, the m = 0 ratio tanh(ln q), and the general ratio ((p+m)/(p-m)) tanh(ln q), matching items 1-4 of the .md."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1566,6 +1585,25 @@
         "notes": "The Lean sibling folio/quantum-observable-universe/observations/crossing-energy-decomposition.lean fails compilation, causing divergence from the narrative.",
         "severity": "minor",
         "evidence": "The Lean sibling folio/quantum-observable-universe/observations/crossing-energy-decomposition.lean fails compilation, causing divergence from the narrative."
+      },
+      {
+        "field_hash": {
+          "md": "d7b42ce1e604",
+          "ts": "670c20276687",
+          "lean": "4db7ee557cea"
+        },
+        "result": "pass",
+        "notes": "All four claims stated, with cosh/sinh identified from (q +- q^-1)/2.",
+        "reviewed_at": "2026-12-11T16:45:29.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "crossing_energy_decomposition (crossing-energy-decomposition.lean:237) for q > 1 proves sym = (p-m)cosh(ln q), asym = (p+m)sinh(ln q), their sum is pq - mq^-1, mirror p<->m negates sym and fixes asym, pair sum = 2 asym, the m = 0 ratio tanh(ln q), and the general ratio ((p+m)/(p-m)) tanh(ln q), matching items 1-4 of the .md."
       }
     ],
     "da-citation-misuse": [

@@ -1533,6 +1533,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ce74ad952695",
+          "ts": "888beb1a41f4",
+          "lean": "f5a37b339126"
+        },
+        "result": "fail",
+        "notes": "lean.ref plancherel_term_7 is a def over free WedderburnBlock weights and characters; the Molien weight f^lambda q^-kappa dim_q V_lambda/[n]_q!, the block integrals and alpha = m_e 8G are not encoded, and no Prop is stated.",
+        "reviewed_at": "2026-12-11T16:38:35.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "noncomputable def plancherel_term_7 (alpha) (blocks : List WedderburnBlock) (k_max) := alpha * sum_{4 <= k <= k_max} phi_k k blocks (plancherel-term-7-formulation.lean), with WedderburnBlock carrying a free real weight, character and depth; the only theorem, log_unbounded, is a generic fact about log. The .md's weight w_lambda(q), kappa_lambda = sum of contents, and the residue formula with alpha = m_e 8G have no Lean counterpart beyond an unconstrained shape."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1963,6 +1982,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ce74ad952695",
+          "ts": "888beb1a41f4",
+          "lean": "f5a37b339126"
+        },
+        "result": "fail",
+        "notes": "lean.ref plancherel_term_7 is a def over free WedderburnBlock weights and characters; the Molien weight f^lambda q^-kappa dim_q V_lambda/[n]_q!, the block integrals and alpha = m_e 8G are not encoded, and no Prop is stated.",
+        "reviewed_at": "2026-12-11T16:38:35.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "noncomputable def plancherel_term_7 (alpha) (blocks : List WedderburnBlock) (k_max) := alpha * sum_{4 <= k <= k_max} phi_k k blocks (plancherel-term-7-formulation.lean), with WedderburnBlock carrying a free real weight, character and depth; the only theorem, log_unbounded, is a generic fact about log. The .md's weight w_lambda(q), kappa_lambda = sum of contents, and the residue formula with alpha = m_e 8G have no Lean counterpart beyond an unconstrained shape."
       }
     ],
     "da-citation-misuse": [

@@ -314,7 +314,7 @@ This is worth stating because the scope notes on the level-`r` files read as tho
 a live restriction — "at a root of unity `H_n(q)` is not semisimple and partitions stop indexing the
 irreducibles".  That is true of the *general* theory, and it is exactly why the hypothesis is there;
 but over the real base ring the excluded locus is `{q² = 1}` and nothing else.  In particular it does
-**not** exclude the substrate value: `q₀ ≈ 1.10998` has `q₀² ≈ 1.232 ≠ 1`, so the level-`r` Markov
+**not** exclude the aether value: `q₀ ≈ 1.10998` has `q₀² ≈ 1.232 ≠ 1`, so the level-`r` Markov
 trace exists there for every `r ≥ 1`.
 
 Reading this the other way is the caution: it does not say the general-`Q` statements are stronger

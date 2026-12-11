@@ -22,7 +22,7 @@
   Archimedean step: T2 summable_abs_qBorel_of_qGevrey1
 
   Why QOU needs it: The $Q_\beta$ precision ladder extracts coefficients
-  $c_k$ via q-factorial ratios on the substrate interval $q \in (1, 3/2)$.
+  $c_k$ via q-factorial ratios on the aether interval $q \in (1, 3/2)$.
   The q-Borel transform provides the analytic framework: the $c_k$
   extraction is exactly the q-Borel coefficient of the mass generating
   function. Connecting to the classical Borel engine (which feeds Watson

@@ -1426,6 +1426,69 @@
         "reviewed_at": "2026-08-15T21:15:41.696Z",
         "reviewed_sha": "0dd491577c9b9461f7ef4574271d009a5b5126e5"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "72d16ce6e3d9",
+          "ts": "942dd2ebcf6c",
+          "lean": "7641f0098969"
+        },
+        "result": "warn",
+        "notes": "Statement matches exactly and both proved facts are in Lean; but Lean also proves hyperchargeInvariant_of_two_orbits (class trivially satisfiable because I3 is unconstrained), which the .md does not disclose while calling non-factorization 'the sharp content'. Honest encoding, near-vacuous content.",
+        "reviewed_at": "2026-12-11T15:53:31.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures 'functions I_3, Y on states, constant on gauge orbits, satisfying ... Q = I_3 + Y/2 ... such that Y does not factor through the writhe w', and says two facts are proved: the factorization criterion and a forced writhe-degenerate pair. The sibling .lean class HyperchargeInvariant S Q w has exists_hypercharge : ∃ I3 Y, orbit-invariance of both ∧ ∀ X, Q X = I3 X + Y X / 2 ∧ ¬∃ f, ∀ X, Y X = f (w X) — an exact match — and proves factors_through_iff and HyperchargeInvariant.exists_writhe_degenerate_pair. The same file proves hyperchargeInvariant_of_two_orbits: the class holds for any Q, w with two non-connected states of equal writhe (I3 := Q − Y/2), so the conjecture as stated has almost no content; the .md presents the clause as 'the sharp content' without saying this."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "72d16ce6e3d9",
+          "ts": "942dd2ebcf6c",
+          "lean": "7641f0098969"
+        },
+        "result": "warn",
+        "notes": "Class matches the .md exactly, but the same file proves it trivially satisfiable when two orbits share a writhe.",
+        "reviewed_at": "2026-12-11T16:34:38.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class HyperchargeInvariant S Q w (sm-hypercharge-invariant.lean:71): ∃ I3 Y orbit-invariant with Q X = I3 X + Y X / 2 and ¬∃ f, Y = f ∘ w — clause-for-clause the .md conjecture; exists_writhe_degenerate_pair (:85) is the proved consequence. The file's 2026-11-28 audit and hyperchargeInvariant_of_two_orbits show I3 is unpinned, so the class holds for any S with two orbits of equal writhe; the .md does not say this."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "72d16ce6e3d9",
+          "ts": "942dd2ebcf6c",
+          "lean": "7641f0098969"
+        },
+        "result": "warn",
+        "notes": "Faithful statement, but near-vacuous as Lean (I3 unconstrained) and the .md does not disclose it.",
+        "reviewed_at": "2026-12-11T16:34:38.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the class is satisfiable by setting I3 := Q − Y/2 with any Y separating two equal-writhe orbits (sm-hypercharge-invariant.lean audit after :85), so as formalised the conjecture is almost free. The .md calls the non-factorization clause \"the sharp content\" and does not mention that I3 is unconstrained. Partial."
+      }
     ]
   },
   "updated_at": "2026-08-15T21:15:41.696Z",

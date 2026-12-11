@@ -64,7 +64,9 @@ theorem strong_duality (lp : OperatorSelectionLP) [hyp : HasFiniteLPDuality lp] 
   HasFiniteLPDuality.theorem_3_via_class lp
 
 /-- Theorem 3 of the partial proof: the duality gap of the operator-selection LP is
-zero at its certified optimum.  Conditional on `[HasFiniteLPDuality lp]`. -/
+zero at its certified optimum.  Conditional on `[HasFiniteLPDuality lp]`.
+
+    **Wrapper (2026-12-11).** The paper cites finite LP strong duality (`provedIn schrijver1986theory`); this declaration is a wrapper around the cited theorem and does not prove it. The certified optimal pair comes from the class `HasFiniteLPDuality`; LP duality itself is not proved here. Formalising the cited theorem in Lean is bean `qou-0eri`. -/
 -- Ref: [schrijver1986theory] Schrijver, "Theory of Linear and Integer Programming," Wiley 1986, §7.2
 theorem theorem_3_strong_duality (lp : OperatorSelectionLP) [hyp : HasFiniteLPDuality lp] :
     lp.duality_gap hyp.x hyp.y₀ hyp.w = 0 :=

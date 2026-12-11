@@ -1278,6 +1278,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c7b55ded4615",
+          "ts": "50fd08aa36d3",
+          "lean": "44de5f98dff5"
+        },
+        "result": "warn",
+        "notes": "Identification cot theta_W * trB = trW honestly stated with cotW a parameter; Higgs-vev rotation unencoded (disclosed).",
+        "reviewed_at": "2026-12-11T16:45:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class WeinbergAngleCategorical (weinberg-angle-categorical.lean:131) carries trM cyclicity, idempotent eW/eB, Hecke relations for sigma1, sigma5, trB != 0 and cot_identification : cotW * trB = trW for a caller-supplied cotW; it states the .md's ratio form of the identification, but cotW is not tied to the physical angle and the (W3,B) -> (Z,gamma) rotation is recorded as not formalised."
       }
     ],
     "da-citation-misuse": [
@@ -1505,6 +1524,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c7b55ded4615",
+          "ts": "50fd08aa36d3",
+          "lean": "44de5f98dff5"
+        },
+        "result": "warn",
+        "notes": "Honest no-instance conjecture carrier, but its claim field cot_identification is satisfiable by definition (cotW := trW/trB) since cotW is a free parameter; the n=6 Hoefsmit/pure-pattern identification is not encoded (Class B weak encoding).",
+        "reviewed_at": "2026-12-11T15:53:13.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'The Standard Model Weinberg angle θ_W is the categorical scalar in R given by cos θ_W := tr_M(e_W⁺·σ₁⁴)/√(...)'. Lean: class WeinbergAngleCategorical (weinberg-angle-categorical.lean:131-150) with no instance, fields trM_cyclic, eW_idem, eB_idem, hecke_σ₁, hecke_σ₅, trB_ne_zero, cot_identification : cotW * d.trB = d.trW. Because cotW is an unconstrained argument, the identification holds for cotW = trW/trB of any data meeting the structural fields, so the carrier records the definition, not a falsifiable identification; the CODATA comparison is correctly kept out of Lean. The proved lemmas cosSqWeinberg_add_sinSqWeinberg (l.92) and cosSqWeinberg_mul_cotSq_add_one (l.158) are honest conditional algebra; no sorry."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -1526,6 +1564,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c7b55ded4615",
+          "ts": "50fd08aa36d3",
+          "lean": "44de5f98dff5"
+        },
+        "result": "warn",
+        "notes": "Identification cot theta_W * trB = trW honestly stated with cotW a parameter; Higgs-vev rotation unencoded (disclosed).",
+        "reviewed_at": "2026-12-11T16:45:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class WeinbergAngleCategorical (weinberg-angle-categorical.lean:131) carries trM cyclicity, idempotent eW/eB, Hecke relations for sigma1, sigma5, trB != 0 and cot_identification : cotW * trB = trW for a caller-supplied cotW; it states the .md's ratio form of the identification, but cotW is not tied to the physical angle and the (W3,B) -> (Z,gamma) rotation is recorded as not formalised."
       }
     ],
     "proof-no-self-assuming-projection": [

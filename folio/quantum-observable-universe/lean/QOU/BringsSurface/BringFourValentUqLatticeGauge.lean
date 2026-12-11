@@ -190,7 +190,7 @@ on Bring's $\{5, 4\}$ cellular complex at real $q > 1$ (`0` instances declared; 
 proved combinatorial/convergence facts above from the open operator-domain and ground-space
 dimension identification). -/
 structure AgsBrBringHamiltonianSpec (R : Type*) [CommRing R] where
-  /-- Substrate deformation parameter $q$. -/
+  /-- Aether deformation parameter $q$. -/
   qParam : R
   /-- Heat-kernel / Casimir plaquette regulator scale $\beta_{\mathrm{reg}}$. -/
   plaquetteRegulator : R

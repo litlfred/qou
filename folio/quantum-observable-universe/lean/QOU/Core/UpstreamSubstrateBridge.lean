@@ -6,12 +6,12 @@ import MathlibExt.NonAbelianStokes
 import MathlibExt.PermutationEnumeration
 
 /-!
-# QOU.Mathlib.UpstreamSubstrateBridge — discharge substrate axioms via upstream
+# QOU.Mathlib.UpstreamSubstrateBridge — discharge aether axioms via upstream
 
 Connects the new `QOU.Mathlib.*` upstream-shaped scaffolding
 (`SpectralSequence`, `HeckeAlgebra`, `WenzlBridgeConcrete`,
 `RSKBridge`, `ArchimedeanRealization`, `NonAbelianStokes`,
-`PermutationEnumeration`) to the QOU substrate axioms in
+`PermutationEnumeration`) to the QOU aether axioms in
 `atom-knot-mass-derivation.lean`:
 
   S-Yekutieli-finite-slice  ← NonAbelianStokes.YekutieliFiniteSliceMultTrace
@@ -22,15 +22,15 @@ Connects the new `QOU.Mathlib.*` upstream-shaped scaffolding
   S-Wedderburn-iso          ← HeckeAlgebra.WedderburnIsomorphism
   S-Archimedean-realisation ← NOT COVERED (see Bridge 3)
 
-Each substrate axiom is a `def` over `Prop` in the QOU
-substrate file; this file provides downstream **theorems**
-deriving the substrate axiom from the upstream class instances.
+Each aether axiom is a `def` over `Prop` in the QOU
+aether file; this file provides downstream **theorems**
+deriving the aether axiom from the upstream class instances.
 This shows the upstream infrastructure is downstream-usable.
 
 **`S-Archimedean-realisation` is not covered** (2026-08-24, bean
 `qou-7nbx`).  This table read
 `S-Archimedean-realisation ← ArchimedeanRealization.ArchimedeanRealizationFunctor`,
-mapping a named substrate axiom onto a class whose entire content was
+mapping a named aether axiom onto a class whose entire content was
 `q0 = q_zero` — a pinned real number with no source category, no
 target category, no action on morphisms and no Hecke-compatibility
 square.  The class has been renamed to what it is
@@ -55,7 +55,7 @@ open NonAbelianStokes
 
 /-! ### Bridge 1: a collapsing spectral sequence exists — NOT the GB one
 
-    The QOU substrate axiom `S-GB-spectral-collapse` asserts that the
+    The QOU aether axiom `S-GB-spectral-collapse` asserts that the
     **Gröbner-filtration** spectral sequence collapses at `E_2`. This bridge
     does **not** establish that, and until 2026-08-24 it was named as though it
     did (bean `qou-fngs`).
@@ -72,7 +72,7 @@ open NonAbelianStokes
     `E_2`, witnessed by the trivial model.
 
     Was `gb_spectral_collapse_at_E2_discharged`, which read as though the
-    substrate axiom had been discharged. Nothing here mentions the Gröbner
+    aether axiom had been discharged. Nothing here mentions the Gröbner
     filtration, and the witness performs no computation: the statement is
     `∃ S, CollapsesAtE2 S`, which the constant-zero differential satisfies
     definitionally. Renamed so the name matches the content. -/
@@ -82,13 +82,13 @@ theorem exists_collapsing_spectralSequence (R : Type u) :
 
 /-! ### Bridge 2: RSK cardinality for n = 2..8
 
-    The QOU substrate axiom asserts the RSK identity
+    The QOU aether axiom asserts the RSK identity
     `Σ_{λ⊢n} (d_λ)² = n!`.  Upstream witness:
     `CohortRSKWitness n` in `WenzlBridgeConcrete.lean`.
-    Downstream: state explicitly that the substrate axiom
+    Downstream: state explicitly that the aether axiom
     is discharged for the QOU-relevant Hecke levels. -/
 
-/-- **Substrate-discharger**: for every `n ∈ {2..8}`, there
+/-- **Aether-discharger**: for every `n ∈ {2..8}`, there
     exists a `CohortRSKWitness n` (no upstream Mathlib RSK
     needed). -/
 theorem rsk_cardinality_discharged_n2_to_n8 :
@@ -113,7 +113,7 @@ theorem rsk_cardinality_discharged_n2_to_n8 :
 
 /-! ### Bridge 3: Archimedean evaluation — the scalar piece only
 
-    The QOU substrate axiom `S-Archimedean-realisation` asserts a
+    The QOU aether axiom `S-Archimedean-realisation` asserts a
     Hecke-compatible realisation functor `Real_q₀`.  This bridge does
     **not** establish that and, until 2026-08-24, the table above was
     written as though it did (bean `qou-7nbx`).
@@ -128,9 +128,9 @@ theorem rsk_cardinality_discharged_n2_to_n8 :
     `Mathlib.Algebra.IwahoriHecke`. -/
 
 /-- **Scalar Archimedean discharge**: the real-valued evaluation at the
-    substrate point is *unique*.  Any ring homomorphism `ℝ[q] → ℝ` that
+    aether point is *unique*.  Any ring homomorphism `ℝ[q] → ℝ` that
     fixes the constants and sends `q ↦ q₀` **is** `evalAtQZero` — so the
-    substrate axiom's `Real_q₀` is determined by its defining properties
+    aether axiom's `Real_q₀` is determined by its defining properties
     rather than merely asserted to exist.  This is the chain-independent
     piece of the Archimedean realisation.
 
@@ -149,19 +149,19 @@ theorem archimedean_eval_well_defined (f : Polynomial ℝ →+* ℝ)
   rw [hf]
   rfl
 
-/-- **Substrate `q_0 > 1` discharge**: the QOU substrate
+/-- **Aether `q_0 > 1` discharge**: the QOU aether
     parameter is in the analytic-continuation regime. -/
 theorem substrate_q0_in_regime : q_zero > 1 := q_zero_gt_one
 
 /-! ### Bridge 4: Wedderburn isomorphism for n = 2..6
 
-    The QOU substrate axiom asserts the Wedderburn iso
+    The QOU aether axiom asserts the Wedderburn iso
     `H_n(q) ≅ ⊕_λ M_{d_λ}(R)`.  Upstream: instances at
     `wedderburn_n2`, `wedderburn_n3`, `wedderburn_n4`,
     `wedderburn_n5`, `wedderburn_n6`.  Downstream: confirm the
     sum-of-squares-equals-factorial property holds at each. -/
 
-/-- **Substrate-discharger**: at every QOU-relevant Hecke
+/-- **Aether-discharger**: at every QOU-relevant Hecke
     level `n ∈ {2..6}`, the Wedderburn-block dimensions sum to
     `n.factorial`. -/
 theorem wedderburn_iso_n2_to_n6 (R : Type u) [CommRing R]
@@ -177,12 +177,12 @@ theorem wedderburn_iso_n2_to_n6 (R : Type u) [CommRing R]
 
 /-! ### Bridge 5: Yekutieli finite-slice multiplicative trace
 
-    The QOU substrate axiom asserts a multiplicative trace
+    The QOU aether axiom asserts a multiplicative trace
     `tr_M : H_n(q) → ℝ` satisfying the Markov axiom.  Upstream
     class: `YekutieliFiniteSliceMultTrace G z` (in NonAbelianStokes.lean).
     The `_canonical` instance discharges via `braidSurfaceMultTrace`. -/
 
-/-- **Substrate-discharger**: the finite-slice axioms *determine* the
+/-- **Aether-discharger**: the finite-slice axioms *determine* the
     Yekutieli multiplicative trace — for any group `G` with marked
     element `z : G`, every trace satisfying them is `z ^ n`.
 
@@ -208,10 +208,10 @@ theorem yekutieli_finite_slice_discharged (G : Type u) [Group G] (z : G)
     Y.trace n = z ^ n :=
   yekutieli_finite_slice_substrate Y n
 
-/-! ### Aggregate substrate-axiom discharge
+/-! ### Aggregate aether-axiom discharge
 
     Combines the bridges above into a single statement that
-    the entire substrate-axiom suite for `H_n(q)` at `n ∈ {2..6}`
+    the entire aether-axiom suite for `H_n(q)` at `n ∈ {2..6}`
     is discharged via the upstream `QOU.Mathlib.*` infrastructure. -/
 
 /-- **Master discharge theorem**: for every QOU-relevant Hecke
@@ -220,7 +220,7 @@ theorem yekutieli_finite_slice_discharged (G : Type u) [Group G] (z : G)
     - a Wedderburn isomorphism instance,
     - the Σ d_λ² = n! cardinality witness via cohort,
     - the GB spectral-sequence collapse-at-E_2 instance,
-    all without recourse to upstream-Mathlib substrate axioms. -/
+    all without recourse to upstream-Mathlib aether axioms. -/
 theorem upstream_discharge_complete (R : Type u) [CommRing R]
     (q : R) :
     (∃ S : SpectralSequence R, CollapsesAtE2 S) ∧
@@ -295,7 +295,7 @@ theorem simple_transposition_self_inverse {n : ℕ} (i : Fin n)
 
 /-! ### Final aggregate: complete upstream discharge
 
-    All 7 substrate-axiom bridges discharged via concrete
+    All 7 aether-axiom bridges discharged via concrete
     upstream instances. -/
 
 /-- **Final aggregate**: at any commutative ring `R` with
@@ -304,7 +304,7 @@ theorem simple_transposition_self_inverse {n : ℕ} (i : Fin n)
     - GB spectral-sequence collapse at E_2,
     - Wedderburn iso at n = 2, 3,
     - Markov-axiom recursion at H_1 → H_2 and H_2 → H_3,
-    - Substrate q₀ regime,
+    - Aether q₀ regime,
     - Existence of Yekutieli finite-slice trace.
     All as concrete (non-vacuous) theorems. -/
 theorem complete_upstream_discharge (R : Type u) [CommRing R]

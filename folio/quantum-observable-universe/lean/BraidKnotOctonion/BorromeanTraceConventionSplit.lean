@@ -26,7 +26,7 @@
      rationals, `norm_num`);
   3. `conventionD_ne_conventionC` — hence the two conventions are NOT the
      same function of t: the trace-convention split is a theorem, not a
-     numerical observation.  At the substrate q₀ the gap is ≈ 1.9554e-4
+     numerical observation.  At the aether q₀ the gap is ≈ 1.9554e-4
      (probe witness) — immaterial at the current 2.3× binding scale,
      material below 0.1 %.
 

@@ -13,8 +13,8 @@ That file no longer exists — the library was split, and `qExtDeriv` now lives 
 
 **Archimedean realisation.** This is the archimedean specialisation of the
 categorical `d_q` (cf. `def:categorical-q-ext-deriv`): the differential
-forms and the substrate field are evaluated over `ℝ` at the substrate
-point `q(p) = sp.field p`. The substrate parameter
+forms and the aether field are evaluated over `ℝ` at the aether
+point `q(p) = sp.field p`. The aether parameter
 (`QOU.ArchimedeanAetherField`) carries `field : M → ℝ`, so the per-point
 evaluation lives in `ℝ`.
 -/
@@ -24,7 +24,7 @@ namespace QOU
 universe u v
 
 /-- **q-Deformed exterior derivative** (archimedean realisation):
-    `d_q α = q⁻¹ dα + (1 − q⁻¹) θ ∧ L_ξ α`, evaluated at the substrate
+    `d_q α = q⁻¹ dα + (1 − q⁻¹) θ ∧ L_ξ α`, evaluated at the aether
     point `q(p) = sp.field p`.
 
     LaTeX: `\label{def:q-ext-deriv}` -/

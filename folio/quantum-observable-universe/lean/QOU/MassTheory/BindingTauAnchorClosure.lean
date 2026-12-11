@@ -12,7 +12,7 @@ production-wired prolonged Seiberg–Witten period anchors `a_D^(2)=1`, `a_D^(3)
 `a_D^(4)=(3q²+4+3q⁻²)/4`). **This file does not re-prove that identity** — it cites it — and adds the
 two facts that file does not:
 
-* `tauAnchor_gt_two` — `0 < q ⇒ 2 < τ` throughout the substrate regime, via the sum-of-squares
+* `tauAnchor_gt_two` — `0 < q ⇒ 2 < τ` throughout the aether regime, via the sum-of-squares
   positivity `504·(τ·den − 2·den) = 56(9q²−4q)² + (56q−36)² + 3240 > 0`;
 * `binding_extensive_at_substrate` — composing with `QOU.Mass.dominantRoot_gt_one` (the abstract
   `τ>2 ⇒ λ₊>1` spectral bridge), the depth-2 binding kernel `R = x²−τx+1` is **extensive**
@@ -58,13 +58,13 @@ theorem tauAnchor_closed_form {q : ℝ} (hq : 0 < q) :
   unfold tauAnchor aD3 aD4
   exact Lever1Tau.tau_kernel_closed_form q hq.ne' (by positivity)
 
-/-- **The wired trace exceeds `2` throughout the substrate regime.** For every `q > 0`, `2 < τ`.
+/-- **The wired trace exceeds `2` throughout the aether regime.** For every `q > 0`, `2 < τ`.
 The obstruction is the sum-of-squares positivity of the numerator `9q⁴ − 8q³ + 8q² − 8q + 9`. -/
 theorem tauAnchor_gt_two {q : ℝ} (hq : 0 < q) : 2 < tauAnchor q := by
   rw [tauAnchor_closed_form hq, lt_div_iff₀ (by positivity : (0 : ℝ) < 4 * q * (q + 1) ^ 2)]
   nlinarith [sq_nonneg (9 * q ^ 2 - 4 * q), sq_nonneg (56 * q - 36), hq, sq_nonneg q]
 
-/-- **The binding kernel is extensive at the substrate.** Given the wired anchors, the dominant root
+/-- **The binding kernel is extensive at the aether.** Given the wired anchors, the dominant root
 of `R(q,x) = x² − τx + 1` exceeds `1` for every `q > 0` — the extensive (A-scaling) growth a
 saturating multiplicative trace (`τ = 2`, `λ = 1`) cannot source. Composes `tauAnchor_gt_two` with
 the abstract spectral bridge `dominantRoot_gt_one`, for the dominant root `l` (`τ ≤ 2l`) carried
@@ -100,7 +100,7 @@ theorem aD5_closed_form {q : ℝ} (hq : 0 < q) :
   ring
 
 /-- **Strict positivity of the wired binding trace (`qou-k6ub`).**
-For every substrate parameter `q > 0`, `0 < tauAnchor q`, following from
+For every aether parameter `q > 0`, `0 < tauAnchor q`, following from
 `2 < tauAnchor q` (`tauAnchor_gt_two`). -/
 theorem tauAnchor_pos {q : ℝ} (hq : 0 < q) : 0 < tauAnchor q := by
   have h2 : 2 < tauAnchor q := tauAnchor_gt_two hq

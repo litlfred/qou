@@ -46,7 +46,7 @@ needed — only the inequality is used downstream).
 ## Base ring
 
 `ℤ` throughout, matching `PieceAGeneral` and `HookSumClosedForm`: no `ℝ`, no ordering on a
-substrate parameter, no archimedean input. Per AGENTS.md §7c this is a purely combinatorial
+aether parameter, no archimedean input. Per AGENTS.md §7c this is a purely combinatorial
 statement and must not be stated over `ℝ`.
 
 -- Ref: [leitner2026] computations/deltalambda/rev_sublinearity_closed_probe.py

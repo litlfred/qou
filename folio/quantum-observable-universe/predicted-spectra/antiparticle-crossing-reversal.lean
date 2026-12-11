@@ -17,7 +17,7 @@ LaTeX label: `prop:antiparticle-crossing-reversal`
 - [leitner2026] Ch. 6, §chirality-trefoil-electron-positron
 
 **Ground ring (§7c)**: a bare `CommRing R`.  The Coulomb channel and the
-bar-involution both use `q⁻¹`, but only ever of the substrate parameter itself,
+bar-involution both use `q⁻¹`, but only ever of the aether parameter itself,
 so `q` is carried as a **unit** `q : Rˣ` rather than a nonzero element of a
 field — the statements then hold verbatim over `ℤ[q,q⁻¹]`.  Halving the
 antisymmetric component needs only `[Invertible (2 : R)]` (written `⅟(2 : R)`),
@@ -29,13 +29,13 @@ namespace QOU.Torsion
 
 variable {R : Type*} [CommRing R] [Invertible (2 : R)]
 
-/-- A knot composite with crossing counts and a substrate parameter `q`. -/
+/-- A knot composite with crossing counts and an aether parameter `q`. -/
 structure KnotComposite (R : Type*) [CommRing R] where
   /-- Number of positive crossings. -/
   pos_crossings : ℕ
   /-- Number of negative crossings. -/
   neg_crossings : ℕ
-  /-- Substrate parameter `q`, carried as a unit (§7c). -/
+  /-- Aether parameter `q`, carried as a unit (§7c). -/
   q : Rˣ
 
 /-- Crossing energy: `+q` per positive crossing, `-q⁻¹` per negative crossing. -/

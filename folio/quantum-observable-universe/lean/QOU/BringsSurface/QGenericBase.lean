@@ -50,7 +50,7 @@ automatically available in every specialisation.
 
 ## No `ℝ` in this file (§7c)
 
-The archimedean specialisation — every real `q > 1` is `q`-generic, the substrate
+The archimedean specialisation — every real `q > 1` is `q`-generic, the aether
 anchor included — is a **separate file**,
 [`QGenericBaseReal.lean`](QGenericBaseReal.lean). §7c puts the specialisation past
 the wall in its own file even when the `ℝ` is warranted, and it is warranted there:
@@ -141,7 +141,7 @@ theorem qPow_sub_one_eq_mul_bracket (q : R) {n : ℕ} (hn : 0 < n) :
 
 This is the working content of "state the property, not the ring": a definition
 made over `IsQGeneric` is automatically available in every specialisation — the
-generic-`q` field `ℚ(q)`, an archimedean evaluation at the substrate `q₀`, a
+generic-`q` field `ℚ(q)`, an archimedean evaluation at the aether `q₀`, a
 neighbouring community's base — without restating anything. -/
 theorem IsQGeneric.map (f : R →+* S) (q : R) [IsQGeneric R q] : IsQGeneric S (f q) where
   isUnit_q := (IsQGeneric.isUnit_q (q := q)).map f

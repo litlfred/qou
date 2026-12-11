@@ -35,7 +35,7 @@ namespace QOU.Torsion
 
 /-! ## Minimum crossing energy -/
 
-/-- The **minimum crossing energy** (Skein weight) at substrate
+/-- The **minimum crossing energy** (Skein weight) at aether
     parameter `q`.  Each crossing in a braid word contributes at
     least this much energy.
 
@@ -280,7 +280,7 @@ theorem yang_mills_gap_lower_bound (ymg : YangMillsMassGap) :
     Ref: [jaffe2006] https://www.claymath.org/millennium/yang-mills-the-maths-gap/
     Ref: [leitner2026] speculative-open-problems/yang-mills-framing/yang-mills-mass-gap.md -/
 class HasYangMillsMassGap (q : ℝ) (tm : CategoricalTransferMatrix) : Prop where
-  /-- Substrate regime `1 < q`. -/
+  /-- Aether regime `1 < q`. -/
   hq : 1 < q
   /-- First excited eigenvalue bounded below by `Δ_q = ½(q - q⁻¹)(q - 1)²`. -/
   mass_gap : massGapBound q ≤ tm.gapValue

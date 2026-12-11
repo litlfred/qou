@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-borromean-baryon-mass-formula-measured-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:borromean-baryon-mass-formula-measured-comparison",
+  "kind": "remark",
+  "title": "Measured comparison: the Borromean common term at the proton and the neutron",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-borromean-baryon-mass-formula"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-borromean-baryon-mass-formula",
+  "cites": [
+    "references/codata2022"
+  ],
+  "tags": [
+    "borromean",
+    "baryon",
+    "mass-formula",
+    "measured-comparison"
+  ],
+  "text": "borromean-baryon-mass-formula-measured-comparison.md",
+  "provenance": "authored"
+}

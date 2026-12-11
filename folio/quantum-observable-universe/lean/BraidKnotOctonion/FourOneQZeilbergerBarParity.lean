@@ -31,7 +31,7 @@ summand recurrence and the P-C15 / WKB structural gates of the figure-eight (`4�
      of `a₂(N) u_{N+2} + a₁(N) u_{N+1} + a₀(N) u_N = 0` over `[CommRing R]`, the discrete
      Casoratian `W_N = f_N g_{N+1} - f_{N+1} g_N` satisfies `a₂(N) * W_{N+1} = a₀(N) * W_N`.
 
-3. **Section 3 — Classical `q = 1` Shadow Equality & Substrate Positivity (`1 < q`, `1 < x`):**
+3. **Section 3 — Classical `q = 1` Shadow Equality & Aether Positivity (`1 < q`, `1 < x`):**
    - Proves (`feA0_eq_feA2_at_q_one`) that `feA0 1 x = feA2 1 x = (x⁻¹)⁶ (x - 1)² (x + 1)`.
    - Proves (`feA0_feA2_pos_and_casoratian_sign`) over any strict ordered commutative ring with
      `1 < q` and `1 < x` that `0 < feA0 q x`, `0 < feA2 q x`, and `0 < W_N → 0 < W_{N+1}`.
@@ -285,7 +285,7 @@ theorem casoratian_abel_heine_cleared {R : Type*} [CommRing R]
 
 end AbelHeine
 
-/-! ## Section 3: Classical `q = 1` Shadow Equality & Substrate Positivity (`1 < q`, `1 < x`) -/
+/-! ## Section 3: Classical `q = 1` Shadow Equality & Aether Positivity (`1 < q`, `1 < x`) -/
 
 section ClassicalShadowAndPositivity
 
@@ -297,7 +297,7 @@ theorem feA0_eq_feA2_at_q_one {R : Type*} [CommRing R] (x : Rˣ) :
   · simp only [feA0, Units.val_one, one_pow, mul_one]; ring
   · simp only [feA0, feA2, Units.val_one, one_pow, mul_one]
 
-/-- **Substrate Positivity of `feA0` and `feA2` (`1 < q`, `1 < x`):**
+/-- **Aether Positivity of `feA0` and `feA2` (`1 < q`, `1 < x`):**
 Over any strict ordered commutative ring `R`, whenever `1 < (q : R)` and `1 < (x : R)` (holding at
 every colored-Jones rung `x = q^N`, `N ≥ 1`, on `q₀ > 1`), `0 < feA0 q x`, `0 < feA2 q x`, and
 any Abel–Heine step `feA2 q x * W_{N+1} = feA0 q x * W_N` preserves strict positivity `0 < W_N → 0 < W_{N+1}`. -/

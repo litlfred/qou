@@ -2957,6 +2957,25 @@
         "reviewed_at": "2026-11-21T16:07:04.000Z",
         "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
         "evidence": "Full read of the .md and both Leans at b7fc183094e (e1e657e3). The .md now states tr(id_A) = chi_eu(M_0) as a hypothesis, matching the library genus_maximal_descent and the sibling GenusMaximalDescent, which take chi = -6 and 2(1-g) = chi as inputs. Sibling docstrings no longer claim 'maximal genus'; lean-direct exit 0, #print axioms genus_eq_four / genus_unique = [propext, Classical.choice, Quot.sound]. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "76cdcebbd4f6",
+          "ts": "b24018485c57",
+          "lean": "bcd3bc9b497d"
+        },
+        "result": "pass",
+        "notes": "Identification is a hypothesis in both .md and Lean; g = 4 and |Aut| ≤ 252 derived",
+        "reviewed_at": "2026-12-11T16:29:37.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "genus_maximal_descent (lean/QOU/MassTheory/genus_maximal_descent.lean:55) assumes χ = 2(1-g), χ = -6 and the Hurwitz bound aut_order ≤ 84(g-1), and concludes g = 4 ∧ aut_order ≤ 252 — the .md's 'taking χ_eu(M_0) = -6 and 2(1-g) = χ_eu(M_0) as inputs determines g = 4 and the automorphism bound'."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -3490,6 +3509,25 @@
         "reviewed_at": "2026-11-21T16:07:04.000Z",
         "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
         "evidence": "Full read of the .md and both Leans at b7fc183094e (e1e657e3). The .md now states tr(id_A) = chi_eu(M_0) as a hypothesis, matching the library genus_maximal_descent and the sibling GenusMaximalDescent, which take chi = -6 and 2(1-g) = chi as inputs. Sibling docstrings no longer claim 'maximal genus'; lean-direct exit 0, #print axioms genus_eq_four / genus_unique = [propext, Classical.choice, Quot.sound]. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "76cdcebbd4f6",
+          "ts": "b24018485c57",
+          "lean": "bcd3bc9b497d"
+        },
+        "result": "pass",
+        "notes": "Objection (Gauss–Bonnet assumed) rebutted by the .md's own hypothesis clause",
+        "reviewed_at": "2026-12-11T16:29:37.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md says the χ identification is a hypothesis, not a consequence, and that the Hurwitz bound does not single out g = 4; genus_maximal_descent (:55) derives exactly g = 4 and 252 from those inputs, and no longer returns hhurwitz unchanged."
       }
     ],
     "da-citation-misuse": [

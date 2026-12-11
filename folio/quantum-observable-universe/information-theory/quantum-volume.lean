@@ -4,7 +4,7 @@
   The q-integer [2]_q = q + q⁻¹ controls the S³ fibre volume.
 
 **Ground ring**: archimedean specialisation over `ℝ` (AGENTS.md §7c).
-The substrate field `q = sp.field p : ℝ`; the combinatorial `q`-integer
+The aether field `q = sp.field p : ℝ`; the combinatorial `q`-integer
 content is generic to any field with the same `q`-data, but the
 positivity statements below are archimedean and so live over `ℝ`.
 -/

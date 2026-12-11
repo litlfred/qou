@@ -1,52 +1,80 @@
 *Proof.*
-Write $\lambda_+ = q^{1/2}$, $\lambda_- = -q^{-1/2}$ and $c = c_{A,A}$. The
-difference $\lambda_+ - \lambda_- = q^{1/2} + q^{-1/2}$ is a unit of $R$, because
-$(q^{1/2} + q^{-1/2})(q^{1/2} - q^{-1/2}) = q - q^{-1}$ is one. So the idempotents
-of the statement are defined, $e_+ = d\,(c - \lambda_-)$ and $e_- = d\,(\lambda_+ - c)$
-with $d = (\lambda_+ - \lambda_-)^{-1}$; both are polynomials in $c$.
+Everything in the theorem is forced by one quadratic equation, the Hecke
+relation $(c - q)(c + q^{-1}) = 0$. The idea is that a quadratic with two
+distinct roots splits an algebra into two pieces, one for each root, and the
+only price is dividing by the difference of the roots. Here that difference
+is $q - (-q^{-1}) = [2]_q$. This is why $[2]_q$, and nothing else, has to be
+inverted, and why every identity can first be stated in a cleared form over
+$\mathbb{Z}[q^{\pm 1}]$ and only then divided.
 
-*Item 1.* The sum $e_+ + e_-$ is $d\,(\lambda_+ - \lambda_-)\,\mathrm{id} = \mathrm{id}$.
-The product $e_+ e_-$ is $-d^2 (c - \lambda_+)(c - \lambda_-)$, which is zero by
-the Hecke relation (the two factors commute, being polynomials in $c$). Then
-$e_+^2 = e_+(\mathrm{id} - e_-) = e_+$, and likewise for $e_-$. Every element of $E$
-is $a\,\mathrm{id} + b\,c$ by the basis hypothesis, and $\mathrm{id} = e_+ + e_-$,
-$c = \lambda_+ e_+ + \lambda_- e_-$ (item 3), so every $x \in E$ has coordinates
-$x = \alpha e_+ + \beta e_-$. These coordinates are unique: a relation
-$\alpha e_+ + \beta e_- = 0$ rewritten in the basis $\{\mathrm{id}, c\}$ has
-coefficient $d(\alpha - \beta)$ on $c$, so $\alpha = \beta$, and then coefficient
-$\alpha\, d\,(\lambda_+ - \lambda_-) = \alpha$ on $\mathrm{id}$, so $\alpha = \beta = 0$.
-In coordinates, multiplication is componentwise,
-$(\alpha e_+ + \beta e_-)(\gamma e_+ + \delta e_-) = \alpha\gamma\, e_+ + \beta\delta\, e_-$.
-This gives centrality at once, and $e_\pm \neq 0$ because their coordinates are
-$(1, 0)$ and $(0, 1)$. For uniqueness, let $f + g = \mathrm{id}$ and $fg = 0$. Then
-$f^2 = f(\mathrm{id} - g) = f$. With $f = \alpha e_+ + \beta e_-$, the equation
-$f^2 = f$ reads $\alpha^2 = \alpha$, $\beta^2 = \beta$. Since $R$ is an integral domain
-(a localisation of the Laurent ring $\mathbb{Z}[q^{\pm 1/2}]$), $\alpha, \beta \in \{0, 1\}$,
-so $f \in \{0, e_+, e_-, \mathrm{id}\}$. The cases $f = 0$ and $f = \mathrm{id}$
-($g = 0$) are excluded, and $g = \mathrm{id} - f$ is the other idempotent.
+*The cleared identities (item 3, and the cleared half of item 1).* Expanding
+$U = q - c$ and replacing $c^{2}$ by $(q - q^{-1})c + 1$ gives
 
-*Item 2.* In coordinates $e_+ x e_+ = \alpha e_+$ and $e_- x e_- = \beta e_-$, so the
-corners are $R e_\pm$. In a category that splits idempotents, complementary
-idempotents $e_\pm$ with $e_+ + e_- = \mathrm{id}$ give the direct sum of their
-images, and the endomorphisms of the image of $e_\pm$ are the corner $e_\pm E e_\pm$.
+$$
+  U^{2} = q^{2} - 2qc + c^{2} = q^{2} + 1 - (q + q^{-1})\,c
+  = (q + q^{-1})(q - c) = [2]_q\, U ,
+$$
 
-*Item 3.* $\lambda_+ e_+ + \lambda_- e_- = d\,\bigl(\lambda_+ (c - \lambda_-) +
-\lambda_-(\lambda_+ - c)\bigr) = d\,(\lambda_+ - \lambda_-)\,c = c$. If
-$c\,x = \mu\,x$ with $x = \alpha e_+ + \beta e_- \neq 0$, comparing coordinates gives
-$(\lambda_+ - \mu)\alpha = 0$ and $(\lambda_- - \mu)\beta = 0$; one of $\alpha, \beta$
-is non-zero, so $\mu$ is $\lambda_+$ or $\lambda_-$ ($R$ has no zero divisors).
-Conversely $c\,e_\pm = \lambda_\pm e_\pm$.
+where the third equality uses only $q\,q^{-1} = 1$. The same substitution
+gives $cU = qc - c^{2} = q^{-1}c - 1 = -q^{-1}U$ and
+$c(c + q^{-1}) = qc + 1 = q(c + q^{-1})$. So $U$ and $c + q^{-1}$ are
+eigenvectors of multiplication by $c$, with eigenvalues $-q^{-1}$ and $q$.
+Their product $U(c + q^{-1}) = -(c - q)(c + q^{-1})$ is the Hecke relation
+itself, hence $0$, and their sum is $(q - c) + (c + q^{-1}) = [2]_q$. Finally,
+$q(c + q^{-1}) - q^{-1}U = (q + q^{-1})c = [2]_q\, c$. None of this divides
+by anything. The element $q - q^{-1}$ appears only as a coefficient of the
+relation (it is the sum of the two eigenvalues, $q + (-q^{-1})$), never
+as a denominator.
 
-*Item 4.* The trace is $R$-linear, so $\mathrm{tr}_q(e_+) + \mathrm{tr}_q(e_-) =
-\mathrm{tr}_q(e_+ + e_-) = \mathrm{tr}_q(\mathrm{id}_{A \otimes A})$, and the
-categorical dimension is multiplicative, $\dim_q(A \otimes A) = (\dim_q A)^2 = [2]_q^{\,2}$.
-With $[2]_v = v + v^{-1}$ and $[3]_v = v^2 + 1 + v^{-2}$, expanding the square gives
-$[2]_v^{\,2} = v^2 + 2 + v^{-2} = [3]_v + 1$. Subtracting, $\mathrm{tr}_q(e_-) = 1$ exactly
-when $\mathrm{tr}_q(e_+) = [3]_q$.
+*The idempotents (item 1).* The algebra $E$ is spanned by $\mathrm{id}$ and
+$c$; by Schur--Weyl--Hecke duality the two-strand Hecke algebra $H_2(R, q)$
+maps isomorphically onto it, so $E$ is free of rank $2$ and commutative.
+Over $R'$ one may divide the cleared identities by $[2]_q$. Then
+$e_- = U/[2]_q$ satisfies $e_-^{2} = U^{2}/[2]_q^{2} = U/[2]_q = e_-$, and
+likewise $e_+ = (c + q^{-1})/[2]_q$ is idempotent; they sum to $\mathrm{id}$
+because $U + (c + q^{-1}) = [2]_q$, and they multiply to $0$ because
+$U(c + q^{-1}) = 0$. They are central because $E$ is commutative. The ideals
+generated by $c - q$ and $c + q^{-1}$ are comaximal over $R'$, since their
+difference $[2]_q$ is a unit, so the Chinese remainder theorem gives
+$E \otimes_R R' \cong R' \times R'$ with $c \mapsto (q, -q^{-1})$ and
+$e_\pm$ going to the two coordinate idempotents. The ring $R'$ is a
+localisation of the domain $\mathbb{Z}[q^{\pm 1}]$, so it is a domain and
+its only idempotents are $0$ and $1$; hence $e_+$ and $e_-$ are the only two
+non-zero idempotents with sum $\mathrm{id}$ and product $0$. Without inverting
+$[2]_q$ no such splitting exists: the discriminant of
+$x^{2} - (q - q^{-1})x - 1$ is $(q - q^{-1})^{2} + 4 = [2]_q^{2}$, and at the
+specialisation $q = \sqrt{-1}$ the two roots $q$ and $-q^{-1}$ coincide.
 
-In Lean the hypothesis is the structure `TwoStrand` (basis $\{1, c\}$, the Hecke
-relation, an inverse $d$ of $\lambda_+ - \lambda_-$), and
-`em_spectral_completeness_two_strand` proves items 1–4 over any integral domain;
-`half_power_bezout` produces $d$ from the unit $q - q^{-1}$, and `qint_three_add_one`
-and `trace_singlet_iff` give the $q$-integer identity of item 4.
+*The summands and the singlet (item 2).* Each $e_\pm$ cuts out its image
+$V_\pm = e_\pm(A \otimes A)$, and $e_+ + e_- = \mathrm{id}$ with
+$e_+ e_- = 0$ gives $A \otimes A \cong V_+ \oplus V_-$. The singlet is
+visible in $U$: in the chosen pivotal structure $U$ is the composite
+$A \otimes A \to \mathbf{1} \to A \otimes A$ of the evaluation followed by
+the coevaluation, and the composite the other way round, closing one loop, is
+$\dim_q A = [2]_q$. That is exactly why $U^{2} = [2]_q U$. So $e_- = U/[2]_q$
+factors through $\mathbf{1}$ with the two maps composing to $\mathrm{id}_{\mathbf{1}}$,
+and its image $V_-$ is a copy of the unit object, of rank one. This is the
+quantum form of $A \otimes A = S^{2}A \oplus \Lambda^{2}A$ with
+$\Lambda^{2}A \cong \mathbf{1}$ for the fundamental of $\mathrm{SU}_q(2)$.
+
+*The decomposition of the braiding (item 3).* Dividing
+$[2]_q\, c = q(c + q^{-1}) - q^{-1}U$ by $[2]_q$ gives
+$c = q\,e_+ - q^{-1}\,e_-$: the braiding acts by $q$ on $V_+$ and by
+$-q^{-1}$ on $V_-$, and by item 1 there is no room for a third eigenvalue.
+
+*Traces (item 4).* The categorical trace is additive and
+$\mathrm{tr}_q(\mathrm{id}_{A \otimes A}) = (\dim_q A)^{2} = [2]_q^{2}$, so
+$[2]_q^{2}\, w_\pm = \mathrm{tr}_q(e_\pm) = \dim_q V_\pm$ is just the
+definition of $w_\pm$ with the denominator cleared. Closing $U$ gives one
+loop, $\mathrm{tr}_q(U) = [2]_q$, which matches $\dim_q V_- = 1$ through
+$[2]_q\, e_- = U$; the symmetric summand is the spin-$1$ representation,
+$\dim_q V_+ = [3]_q$. Additivity on $e_+ + e_- = \mathrm{id}$ then requires
+$[3]_q + 1 = [2]_q^{2}$, and this holds in $\mathbb{Z}[q^{\pm 1}]$:
+$[2]_q^{2} = q^{2} + 2\,q\,q^{-1} + q^{-2} = q^{2} + 2 + q^{-2} = [3]_q + 1$,
+again using only $q\,q^{-1} = 1$. It is the quantum-dimension shadow of the
+Clebsch--Gordan rule $2 \otimes 2 = 3 \oplus 1$. Dividing by $[2]_q^{2}$ in
+$R'$ gives $w_+ + w_- = 1$. This is the $n = 2$ case of the
+[Wedderburn trace identity](#prop:wedderburn-trace-identity) with
+multiplicities $1$. The squared form $(\dim_q V_\pm)^{2}/[2]_q!$ does not sum
+to $1$: it gives $([3]_q^{2} + 1)/[2]_q$, which is $5$ at $q = 1$.
 $\square$

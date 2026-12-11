@@ -121,7 +121,7 @@ noncomputable def crossingMixed (q : ℝ) : ℝ × ℝ :=
     4. Product: the factorization theorem (this file) -/
 -- Ref: [leitner2026] §6/markov-trace-factorization
 structure NuclearTraceFactorization where
-  /-- Substrate parameter. -/
+  /-- Aether parameter. -/
   q : ℝ
   /-- q > 1. -/
   q_gt_one : 1 < q

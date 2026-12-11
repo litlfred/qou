@@ -2,17 +2,17 @@ import QOU.BraidsAndKnots.TorusKnotMass
 import QOU.Core.CategoricalHiggsIdempotent
 
 /-!
-# QOU.BraidKnot.SubstrateEWHypotheses — three substrate→EW hypothesis scaffolds
+# QOU.BraidKnot.SubstrateEWHypotheses — three aether→EW hypothesis scaffolds
 
 **Scaffolds** for the three structural hypotheses identified by the
 empirical probe `ew_couplings_substrate_derivation_probe.py`
 (PR #1143). Each hypothesis is encoded as a Lean theorem with
 `sorry`; the proof obligations are documented in
-[`docs/audits/2026-05-24-ew-couplings-substrate-empirical-matches.md`](../../../../../docs/audits/2026-05-24-ew-couplings-substrate-empirical-matches.md).
+[`docs/audits/2026-05-24-ew-couplings-substrate-empirical-matches.md`](../../../../../docs/audits/2026-05-24-ew-couplings-aether-empirical-matches.md).
 
 ## The three hypotheses (each < 1% empirical match)
 
-  1. g = π · h_0          (SU(2)_L coupling from substrate; +0.26%)
+  1. g = π · h_0          (SU(2)_L coupling from aether; +0.26%)
   2. v_ratio = log(6)     (v_framework / v_SM = log|S_3|;  -0.50%)
   3. 171/143 = 6/5        (scalar/gauge factor ratio = |knot-op basis|/|H_4 blocks|; +0.35%)
 
@@ -81,12 +81,12 @@ namespace SubstrateEWHypotheses
 
 variable [TorusKnotMass] [CategoricalHiggsIdempotent]
 
-/-- The substrate's natural h-parameter at substrate parameter `q`: `h = q − q⁻¹`.
+/-- The aether's natural h-parameter at aether parameter `q`: `h = q − q⁻¹`.
     Symbolic in `q` (owner card 2026-12-11, "Restate symbolic, retire windows"): the stale decimal `q = 1.1097` is gone, and the
     value at the production `q₀` (about `0.209`) comes from the compute, not Lean. -/
 noncomputable def h_substrate_value (q : ℝ) : ℝ := q - 1 / q
 
-/-- **§3b-cond conjectural class** bundling the three substrate→EW
+/-- **§3b-cond conjectural class** bundling the three aether→EW
     structural hypotheses, parameterised by the non-angle transcendental ring
     symbols `piSym` (`π`) and `logCardS3Sym` (`log |S_3|`) per owner ruling
     2026-11-27 (`qou-dk7p`: non-angle magnitudes enter outside `QOU/Transcendental/`
@@ -94,7 +94,7 @@ noncomputable def h_substrate_value (q : ℝ) : ℝ := q - 1 / q
     `QOU.Transcendental.BraidsAndKnots.HiggsCategoricalMassFormulaReal`).
     **No global instance is provided** — the conjectural content lives entirely
     in these class fields. -/
--- Ref: [leitner2026] docs/audits/2026-05-24-ew-couplings-substrate-empirical-matches.md
+-- Ref: [leitner2026] docs/audits/2026-05-24-ew-couplings-aether-empirical-matches.md
 class SubstrateEWDerivations (q₀ piSym logCardS3Sym : ℝ) : Prop where
   /-- Hyp 1 (+0.26%): `g = π·h_0`.  Open: Yekutieli MI connection-1-form
       integration around a closed loop. -/

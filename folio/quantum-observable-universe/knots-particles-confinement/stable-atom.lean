@@ -14,14 +14,14 @@ namespace QOU.BraidKnot
 
 universe u
 
-/-- **Stable atom predicate** at substrate parameter `q : R`.
+/-- **Stable atom predicate** at aether parameter `q : R`.
 
     Records ILP feasibility of the Frobenius positivity constraints
     in the confinement filtration `J^ℓ(q)`. -/
 structure StableAtom (R : Type u) [CommRing R] where
   /-- The atom-knot. -/
   knot : AtomKnot
-  /-- Substrate parameter. -/
+  /-- Aether parameter. -/
   q : R
   /-- Boolean: ILP feasible at q. -/
   feasible : Bool

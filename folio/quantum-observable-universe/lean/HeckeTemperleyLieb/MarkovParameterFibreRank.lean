@@ -32,7 +32,7 @@ rank `N`, written without natural-number subtraction.  The results are:
   nonzero `zRank N q` forces `q^(2N) = 1`.
 
 Together these say: *no* fibre rank yields a bar-invariant Markov parameter
-whenever `q^(2N) ≠ 1` — in particular at any substrate `q₀ > 1` and any
+whenever `q^(2N) ≠ 1` — in particular at any aether `q₀ > 1` and any
 `N ≥ 1`.  So convention C's bar-invariance and a fibre reading of `z` cannot
 both be had, and the choice between them cannot be deferred to a search over
 `N`.
@@ -43,7 +43,7 @@ arising by some other route.
 
 Base ring: a general `Field R` per AGENTS §7c — the argument is purely
 algebraic, needing only inverses.  No ordering, no `Real.sqrt`, no archimedean
-hypothesis; those belong on the far side of the substrate wall.
+hypothesis; those belong on the far side of the aether wall.
 
 Companion compute:
 `computations/markov_z_fibre_rank_bar_covariance_probe.py`
@@ -94,7 +94,7 @@ theorem zRank_bar (N : ℕ) (q : R) (hq : q ≠ 0) (hN : q ^ (2 * N) - 1 ≠ 0) 
 `q^(2N) = 1`.
 
 Contrapositive reading: at any `q` with `q^(2N) ≠ 1` — in particular any real
-substrate `q₀ > 1` at any rank `N ≥ 1` — the rank-`N` Markov parameter is
+aether `q₀ > 1` at any rank `N ≥ 1` — the rank-`N` Markov parameter is
 **not** bar-invariant.  No fibre rank rescues bar-invariance. -/
 theorem pow_two_mul_eq_one_of_zRank_bar_invariant
     (N : ℕ) (q : R) (hq : q ≠ 0) (hN : q ^ (2 * N) - 1 ≠ 0)

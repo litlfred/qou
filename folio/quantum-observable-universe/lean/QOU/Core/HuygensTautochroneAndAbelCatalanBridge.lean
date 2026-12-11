@@ -19,7 +19,7 @@ This module formalizes over **arbitrary commutative rings `[CommRing R]`** (`0 s
 axioms only, `0` `[Field]` / `field_simp`, `0` `Real.*`) the exact algebraic structure of
 Christiaan Huygens's cycloidal tautochrone (*Horologium Oscillatorium*, 1673) and Niels Henrik
 Abel's fractional `1/2`-integral solution (1823/1826), showing how they sit directly inside QOU's
-Catalan / Temperley–Lieb and `PolyJet` period substrate (`#10046`, `#10050`, and `crates/qou-values`):
+Catalan / Temperley–Lieb and `PolyJet` period aether (`#10046`, `#10050`, and `crates/qou-values`):
 
 1. **§1–§2 Formal-Jet Abel Half-Integral & Exact Temperley–Lieb Catalan Inverse (`PowerSeries R`):**
    - Let `centralBinomSeries : PowerSeries R` be $B(X) = \sum_{n=0}^\infty \binom{2n}{n} X^n$

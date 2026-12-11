@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-depth-stratified-frobenius-reciprocity-measured",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:depth-stratified-frobenius-reciprocity-measured",
+  "kind": "remark",
+  "title": "Measured comparison: which knot ranks best at depth 3",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-depth-stratified-frobenius-reciprocity"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-depth-stratified-frobenius-reciprocity",
+  "tags": [
+    "measured-comparison",
+    "frobenius-reciprocity",
+    "curvature-rank"
+  ],
+  "text": "depth-stratified-frobenius-reciprocity-measured.md",
+  "provenance": "authored"
+}

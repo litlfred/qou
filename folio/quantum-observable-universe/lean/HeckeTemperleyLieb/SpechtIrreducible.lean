@@ -96,7 +96,7 @@ two consumers carry `[LinearOrder k] [IsStrictOrderedRing k]`.  That ordering is
 statement (`Σ (x d)^2 = 0 ⇒ x = 0` is false over `ℂ`), so these three
 declarations sit deliberately on the archimedean side of the wall.  They are
 additive — no existing generic-`R` or `CommRing` declaration was specialised,
-and the substrate-side layer above is untouched.  `ℝ` itself is still never
+and the aether-side layer above is untouched.  `ℝ` itself is still never
 mentioned: the statements stay over an abstract ordered field.
 
 This module carries **no** `sorry`.  It reproduces the brick-2

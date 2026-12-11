@@ -621,6 +621,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6f9c5ff9ab27",
+          "ts": "cee19f0930c3",
+          "lean": "0a1a688046e9"
+        },
+        "result": "warn",
+        "notes": "Items 1-2 proved for the hook-product weight; item 3 (bar-invariance of normal forms) absent",
+        "reviewed_at": "2026-12-11T16:40:37.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "bar_involution_invariance (bar-involution-invariance.lean:229) proves plancherelWeight lam (1/q) = plancherelWeight lam q and plancherelWeight lam^T = plancherelWeight lam for plancherelWeight = (prod over hooks [h]_q^-1)^2, q > 0, q != 1; the .md item 3, that every pair-production normal form satisfies bar(T_w) = T_w, is not stated."
       }
     ],
     "da-non-sequitur": [
@@ -1306,6 +1325,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "The ref covers parts 1–2 only, over `axiom Partition/hookLengths/partitionTranspose/hookLengths_transpose`, with w_λ defined as (∏[h]⁻¹)². Part 3 is a class-field projection. w_λ undefined in the md. Part 2 is false for convention-D Markov weights (they vanish on ℓ(λ)≥3, not on the transposes). Part 3 states T̄_w=T_w per normal form; the proof (`:7`) shows only that a sum of two bar-conjugates is invariant; T̄_w=T_w is false for w≠e. \"Conditional\" names no hypothesis"
+      },
+      {
+        "field_hash": {
+          "md": "6f9c5ff9ab27",
+          "ts": "cee19f0930c3",
+          "lean": "0a1a688046e9"
+        },
+        "result": "warn",
+        "notes": "Items (1)-(2) are proved and match the -proof.md (bar-invariance of [k]_q, hook multiset preserved by transpose), but (2) rests on PartitionHookData, a class with no instance standing for the standard hook-transpose fact; item (3) is a projection of SymmetricCrystalPairProduction over free HeckeNormalFormData whose barNormalForm is not the Hecke bar involution (the proof md itself notes the standard bar gives T_{w^{-1}}^{-1} ≠ T_w). Block is a conj:, honestly marked '(Conditional.)'. Class C.",
+        "reviewed_at": "2026-12-11T16:01:18.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: (1) w_λ(q̄) = w_λ(q); (2) w_λ = w_{λ^T}; (3) any pair-production normal form satisfies T̄_w = T_w. Lean (bar-involution-invariance.lean): theorem bar_involution_invariance (:229) concludes plancherelWeight lam (barInvolution q) = plancherelWeight lam q ∧ plancherelWeight (partitionTranspose lam) q = plancherelWeight lam q, via q_integer_bar_invariant (:77, field_simp-free rewriting) and List.Perm.prod_eq on the field hookLengths_transpose of class PartitionHookData (:108); plancherelWeight omits the λ-independent [n]_q! factor. normal_form_bar_invariant_conditional (:206) is inst.bar_invariant_outputs T h, with barNormalForm a field of class HeckeNormalFormData (:184)."
       }
     ],
     "proof-no-axiom-growth": [
@@ -1675,6 +1713,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6f9c5ff9ab27",
+          "ts": "cee19f0930c3",
+          "lean": "0a1a688046e9"
+        },
+        "result": "warn",
+        "notes": "Items 1-2 proved for the hook-product weight; item 3 (bar-invariance of normal forms) absent",
+        "reviewed_at": "2026-12-11T16:40:37.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "bar_involution_invariance (bar-involution-invariance.lean:229) proves plancherelWeight lam (1/q) = plancherelWeight lam q and plancherelWeight lam^T = plancherelWeight lam for plancherelWeight = (prod over hooks [h]_q^-1)^2, q > 0, q != 1; the .md item 3, that every pair-production normal form satisfies bar(T_w) = T_w, is not stated."
       }
     ],
     "proof-substantive": [

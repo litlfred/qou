@@ -1185,6 +1185,63 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "lean.ref names a class whose fields assume the vanishing and trivial-case properties; nothing about Hecke-module multiplicities, q-independence (Tits deformation) or the LR tableau rule is formalised. Needs Iwahori-Hecke representation theory and the LR rule, absent from Mathlib; too large for this pass."
+      },
+      {
+        "field_hash": {
+          "md": "64eaf87783ad",
+          "ts": "266d984b5656",
+          "lean": "b2c44033d931"
+        },
+        "result": "fail",
+        "notes": "Class A2/B: LRCoefficientHecke has a free coeff with only vanishing and c^mu_{mu,empty}=1 fields; neither the restriction-multiplicity meaning, the q-independence, nor the LR-tableau count (which the module docstring claims is a field) is encoded, and lr_coefficient_hecke_non_negative is Nat.zero_le. Narrative proof is good but proves far more than the Lean states.",
+        "reviewed_at": "2026-12-11T15:58:40.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: c^lambda_{mu nu} is the multiplicity of V_mu x V_nu in V_lambda restricted to H_{n1}(q) x H_{n2}(q), equals |LR(lambda/mu, nu)|, is a non-negative integer, zero if mu not in lambda or sizes mismatch. Lean class LRCoefficientHecke (mass-theory/lr-coefficient-hecke.lean:63) has coeff : Partition -> Partition -> Partition -> N, zero_of_not_contains, zero_of_size_mismatch, coeff_trivial only; the header lists '3. LR-tableau enumeration formula' as a class field but no such field exists. A coeff that is 1 on (mu,mu,[]) and 0 elsewhere inhabits the class, so it does not pin the LR coefficient. lr_coefficient_hecke_non_negative is ':= Nat.zero_le _'. The narrative proof (semisimplicity, Cramer/Tits deformation to q=1, cited Macdonald LR rule) has no Lean counterpart."
+      },
+      {
+        "field_hash": {
+          "md": "64eaf87783ad",
+          "ts": "ed2a00a6d23e",
+          "lean": "6c1c3d47e102"
+        },
+        "result": "warn",
+        "notes": "Fix (b)+(c): ref repointed to lr_coefficient_hecke_combinatorial, which proves for the concrete LR-tableau count LittlewoodRichardson.lrCoeff (Yamanouchi skew tableaux, MathlibExt/LittlewoodRichardson) the statement's combinatorial content: values in N, vanishing when mu is not contained in lambda or |lambda| != |mu|+|nu|, and c^mu_{mu,empty} = 1; header no longer claims the LR formula is a class field. Remaining scope gap (Class B): the identification of this count with the multiplicity of V_mu x V_nu in V_lambda restricted to H_{n1}(q) x H_{n2}(q), and its q-independence (proof Steps 1-3), are the cited theorem (provedIn macdonald1995 I.9 + Tits deformation) and are not formalised; Hecke module theory is not in the Lean tree. Statement and narrative unchanged.",
+        "reviewed_at": "2026-12-11T19:07:59.000Z",
+        "reviewed_sha": "c50a86b459e390332e0f7ad726979dcd27349e98",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/lr-coefficient-hecke.lean:144"
+      },
+      {
+        "field_hash": {
+          "md": "64eaf87783ad",
+          "ts": "ed2a00a6d23e",
+          "lean": "6c1c3d47e102"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Proof md Steps 1-2 (multiplicity is a dimension; q-independence by Cramer's rule / Tits deformation on the connected semisimple locus) are not formalised; Step 3 is cited. The ref lr_coefficient_hecke_combinatorial proves only support vanishing and c^mu_{mu,empty}=1 for the concrete LR count lrCoeff. Class C/B drift.",
+        "reviewed_at": "2026-12-11T19:53:21.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/lr-coefficient-hecke.lean:144"
       }
     ],
     "milnor-amalgamated-flow": [
@@ -1219,6 +1276,44 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "64eaf87783ad",
+          "ts": "266d984b5656",
+          "lean": "b2c44033d931"
+        },
+        "result": "fail",
+        "notes": "Class LRCoefficientHecke has a free coeff with only vanishing and c^mu_{mu,empty}=1 fields; the restriction-multiplicity meaning and the LR-tableau count are not stated, and non-negativity is Nat.zero_le.",
+        "reviewed_at": "2026-12-11T16:38:29.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class LRCoefficientHecke (lr-coefficient-hecke.lean) : coeff : Partition -> Partition -> Partition -> N with zero_of_not_contains, zero_of_size_mismatch, coeff_trivial; lr_coefficient_hecke_non_negative := Nat.zero_le _. Any coeff that is 1 on (mu,mu,[]) and 0 elsewhere inhabits it, so the .md's c^lambda_{mu nu} = |LR(lambda/mu,nu)| = restriction multiplicity is not stated."
+      },
+      {
+        "field_hash": {
+          "md": "64eaf87783ad",
+          "ts": "ed2a00a6d23e",
+          "lean": "6c1c3d47e102"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Non-vacuous for the concrete count (plus the decide check c^{321}_{21,21}=2), but the defining claim of the proposition (c is the multiplicity in the Hecke restriction, independent of q) is absent; the LRCoefficientHecke class with free coeff is unused by the ref. Lean header discloses this.",
+        "reviewed_at": "2026-12-11T19:53:21.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/lr-coefficient-hecke.lean:144"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1480,6 +1575,44 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "64eaf87783ad",
+          "ts": "266d984b5656",
+          "lean": "b2c44033d931"
+        },
+        "result": "fail",
+        "notes": "Class LRCoefficientHecke has a free coeff with only vanishing and c^mu_{mu,empty}=1 fields; the restriction-multiplicity meaning and the LR-tableau count are not stated, and non-negativity is Nat.zero_le.",
+        "reviewed_at": "2026-12-11T16:38:29.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class LRCoefficientHecke (lr-coefficient-hecke.lean) : coeff : Partition -> Partition -> Partition -> N with zero_of_not_contains, zero_of_size_mismatch, coeff_trivial; lr_coefficient_hecke_non_negative := Nat.zero_le _. Any coeff that is 1 on (mu,mu,[]) and 0 elsewhere inhabits it, so the .md's c^lambda_{mu nu} = |LR(lambda/mu,nu)| = restriction multiplicity is not stated."
+      },
+      {
+        "field_hash": {
+          "md": "64eaf87783ad",
+          "ts": "ed2a00a6d23e",
+          "lean": "6c1c3d47e102"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Strongest case: the statement defines c^lambda_{mu nu} as a Hecke restriction multiplicity; the Lean never mentions H_n(q), so the formal content is classical LR combinatorics only.",
+        "reviewed_at": "2026-12-11T19:53:21.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/lr-coefficient-hecke.lean:144"
       }
     ],
     "da-citation-misuse": [

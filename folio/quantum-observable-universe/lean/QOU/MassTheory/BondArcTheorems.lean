@@ -108,7 +108,7 @@ theorem ocr_exponent_fails_at_two {g : K} (hg : g < 0) : ¬ (0 ≤ ursell2 g) :=
 
 /-! ## 3. The pair layer
 
-`pair_layer_isospin_parity` evaluated these at the substrate `q₀`. They are
+`pair_layer_isospin_parity` evaluated these at the aether `q₀`. They are
 identities in `z` and `h`, so they hold at every `q`. -/
 
 /-- `f_pp = z` — the positive crossing. -/
@@ -268,7 +268,7 @@ theorem counts_affine (N : R) : ∀ Z : R,
   a sum over the 38 connected graphs on four vertices; the probe settles it by
   exhibiting 200 counterexamples and it is left there.
 * **`isovector / isoscalar > 1000`** depends on the numeric value of `δ` at the
-  substrate `q₀`; §3 proves the two quantities are `h/2` and `hδ/4`, so the
+  aether `q₀`; §3 proves the two quantities are `h/2` and `hδ/4`, so the
   ratio is `2/δ`, but that it exceeds `1000` is a fact about `δ`.
 * **The per-nucleon counts `(6,3,2)` and `(5,4,2)` in §5** are read off the
   implementation, not derived from the quark content. §5's theorems are exact

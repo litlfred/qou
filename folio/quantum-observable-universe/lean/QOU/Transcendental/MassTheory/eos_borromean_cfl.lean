@@ -21,10 +21,10 @@ namespace QOU.Transcendental.MassTheory
 
 
 /-- Abstract context (inputs) for the `eos_borromean_cfl` claim — the
-    substrate parameter, the two phase masses, the densities, pressures,
+    aether parameter, the two phase masses, the densities, pressures,
     gap and chemical potential.  No field asserts a conclusion. -/
 class EosBorromeanCflContext where
-  /-- Substrate parameter `q : ℝ`. -/
+  /-- Aether parameter `q : ℝ`. -/
   q : ℝ
   /-- Borromean baryon mass. -/
   M_B : ℝ
@@ -42,7 +42,7 @@ class EosBorromeanCflContext where
   P_D : ℝ
   /-- CFL gap `Δ_CFL = q + q⁻¹`. -/
   Δ_CFL : ℝ
-  /-- Substrate `ℏ_q = (q − 1)/q`. -/
+  /-- Aether `ℏ_q = (q − 1)/q`. -/
   hbar_q : ℝ
   /-- Quark chemical potential `μ_q`. -/
   μ_q : ℝ
@@ -50,7 +50,7 @@ class EosBorromeanCflContext where
 /-- **Manuscript statement** (full body):
 
 **Proposition.**
-Let $q > 1$ be the substrate parameter, $\hbar_q = (q-1)/q$,
+Let $q > 1$ be the aether parameter, $\hbar_q = (q-1)/q$,
 and $V_B = 7.32772$ the Borromean volume.  The two topological
 phases of dense quark matter have distinct equations of state:
 

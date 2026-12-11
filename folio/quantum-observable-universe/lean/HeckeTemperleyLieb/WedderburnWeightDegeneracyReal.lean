@@ -42,7 +42,7 @@ theorem y21_at_zD_pos (q : ℝ) (hq : q ≠ 0) : 0 < y21 q (zD q) := by
 /-- **The convention-C loop value never reaches 1**, for any `u > 0`: `z_C ≤ 1/2`.
 
 The corpus (`qbeta-counit-closed-form.md`) says the trivial loop value "is never
-attained on the substrate", which is a statement about `q_0`.  This is the
+attained on the aether", which is a statement about `q_0`.  This is the
 stronger fact: under convention C the Frobenius counit `ε = tr_M|_{z=1}` is
 unreachable as a Markov trace at EVERY `q`, not merely at the anchor. -/
 theorem zC_le_half (u : ℝ) (hu : 0 < u) : zC u ≤ 1 / 2 := by

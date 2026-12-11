@@ -74,7 +74,7 @@ theorem n5_degrees_lt_six :
 
 /-- **The muon block is pinned by level-7 root agreement.** A degree-`< 6` gauge-row
 polynomial agreeing with the muon value map `d((3,2)) = t⁴−3t²+1` at the six level-7
-fold points `2cos(kπ/7)` (`k = 1..6`) equals it identically — hence at the substrate
+fold points `2cos(kπ/7)` (`k = 1..6`) equals it identically — hence at the aether
 `t₀`.  The concrete `n = 5`, `N = 7` instance of `eq_of_root_family_agreement`. -/
 theorem muon_block_pinned_level7
     (bwPoly : ℝ[X]) (hbw : bwPoly.natDegree < 6)

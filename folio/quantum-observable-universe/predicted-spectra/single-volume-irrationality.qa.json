@@ -1259,6 +1259,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "138698e37d72",
+          "ts": "c4a1c24dbc5e",
+          "lean": "f6bdc0161d8b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/VolumeIrrationalityStatements.lean"
+        },
+        "result": "pass",
+        "notes": "concrete reals, stated as a Prop, never discharged",
+        "reviewed_at": "2026-12-11T16:43:02.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: the Prop might be over placeholders. Rebutted: the three volumes are concrete definitions matching the .md values."
       }
     ],
     "da-citation-misuse": [
@@ -1496,6 +1516,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "138698e37d72",
+          "ts": "c4a1c24dbc5e",
+          "lean": "f6bdc0161d8b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/VolumeIrrationalityStatements.lean"
+        },
+        "result": "pass",
+        "notes": "Honest conjecture statement: QOUVolumesIrrational is a def : Prop conjoining irrationality of the three volumes as explicit series/Bloch–Wigner values; nothing assumed, no instance, no fake proof; volume identities are cited.",
+        "reviewed_at": "2026-12-11T16:01:37.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'Vol(4₁) = 2Cl₂(π/3) ∉ Q, Vol(5₂) ∉ Q, Vol(B₃) ∉ Q', with the remark that it is open. Lean: def QOUVolumesIrrational : Prop := FigureEightVolumeIrrational ∧ FiveTwoVolumeIrrational ∧ BorromeanVolumeIrrational (lean/QOU/Transcendental/MassTheory/VolumeIrrationalityStatements.lean:67-68), with FiveTwoVolumeIrrational := Irrational volFiveTwoBloch (l.63) and the 4₁, B₃ numbers defined as 2·clausenPiThird and 8·catalanConstant (VolumeIrrationalityStatements/SummableInvSuccSq.lean:31-34). The header states the Thurston/Milnor and Neumann–Zagier volume identities are cited, not proved, matching the md. No sorry."
       }
     ],
     "proof-statement-integrity": [
@@ -1511,6 +1551,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "138698e37d72",
+          "ts": "c4a1c24dbc5e",
+          "lean": "f6bdc0161d8b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/VolumeIrrationalityStatements.lean"
+        },
+        "result": "pass",
+        "notes": "honest Prop: Irrational of each of the three concrete volumes",
+        "reviewed_at": "2026-12-11T16:43:02.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOUVolumesIrrational (lean/QOU/Transcendental/MassTheory/VolumeIrrationalityStatements.lean:67) is FigureEightVolumeIrrational ∧ FiveTwoVolumeIrrational ∧ BorromeanVolumeIrrational, each Irrational of the concrete volFigureEightSeries (2·Cl₂(π/3)), volFiveTwoBloch, volBorromeanSeries (8·Catalan). It states the conjecture and is not asserted."
       }
     ],
     "proof-no-self-assuming-projection": [

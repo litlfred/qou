@@ -7,7 +7,7 @@ import Mathlib.Tactic
 # QOU.HeckeAlgebra.Common — abstract Hecke-algebra-at-q₀ types
 
 Foundational types for the Iwahori-Hecke algebra `H_n(q)` at the
-QOU substrate parameter `q = q_0`, exposed at the level of detail
+QOU aether parameter `q = q_0`, exposed at the level of detail
 needed by the `QOU.BraidKnot.*` SDP-uniqueness theorems.
 
 ## What this module provides
@@ -49,7 +49,7 @@ namespace QOU.HeckeAlgebra
 
 /-- **Hecke-algebra dimension** at `n` strands.  For type `A_{n-1}`,
     `dim_ℂ H_n(q) = n!`.  We use this dimension count whether `q`
-    is a formal parameter or the QOU substrate value `q_0`. -/
+    is a formal parameter or the QOU aether value `q_0`. -/
 def heckeDim (n : ℕ) : ℕ := n.factorial
 
 /-- **Abstract Hecke-algebra element** at `n` strands and parameter

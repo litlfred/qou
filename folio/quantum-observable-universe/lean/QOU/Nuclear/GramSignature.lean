@@ -125,7 +125,7 @@ is small — and the `0` (D only) is `(1³)` killed by the row cap.
 
 **Two consequences worth stating plainly.**
 
-* The Lorentzian character is **not a property of the substrate**. Any matrix
+* The Lorentzian character is **not a property of the aether**. Any matrix
   algebra with `d ≥ 2` contributes `d(d−1)/2` negative directions, so the form
   is indefinite for *every* `q` and *every* convention with `y_(2,1) > 0`. It
   appears the moment the algebra has a two-dimensional irrep.
@@ -553,7 +553,7 @@ non-vanishing hypothesis and no division.
 vanishes there, so at `q² = 1` the `σ₀` row carries no information about
 `y₍₂,₁₎` and the three rows stop determining the weights. That is the
 classical `S₃` degeneration — `H₃(1) = ℂ[S₃]`, where the Markov parameter no
-longer separates the blocks. The substrate sits at `q₀ ≈ 1.11`, comfortably
+longer separates the blocks. The aether sits at `q₀ ≈ 1.11`, comfortably
 away from it. -/
 theorem antisym_weight_closed_form (q z y₃ y₂₁ y₁₃ : R) (hq : q ≠ 0)
     (hq1 : q ^ 2 - 1 ≠ 0)

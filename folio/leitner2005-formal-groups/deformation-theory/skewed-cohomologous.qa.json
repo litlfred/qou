@@ -1,0 +1,27 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8bd6bd84be1b",
+          "ts": "c8eeb8d91893",
+          "lean": "155f18eb4458",
+          "lean_path": "folio/leitner2005-formal-groups/lean/Leitner2005/Thesis/Items.lean"
+        },
+        "result": "pass",
+        "notes": "Lean exhibits the cochain φ with π_< − ½{,} = φ(ab) − aφ(b) − φ(a)b; erratum E2.8 check gives the same φ = ½Σ d_ij ∂_i∂_j argument",
+        "reviewed_at": "2026-12-11T16:15:38.000Z",
+        "reviewed_sha": "3b24c464eb76bb7087099c65048cd9e88d633ca6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: π_< and the KKS bracket are co-homologous. Lean lem_2_2_4 (Thesis/Items.lean:31) aliases PoissonAlgebra.skewedBracket_cohomologous (Algebra/Lie/SkewedPoisson.lean:116): for alternating br and Invertible 2, ∃ φ linear, skewedBracket br a b − C ⅟2 * kksBracket br a b = φ(a*b) − a*φ b − φ a * b, witnessed by skewedCochain, sorry-free. Erratum E2.8 explains the mechanism: D := π_< − ½{,} is a symmetric bi-derivation with d_ij, and φ = ½Σ d_ij ∂_i∂_j satisfies φ(ab) = aφ(b) + φ(a)b + D(a,b) — exactly the Lean identity and witness (skewedDefect symmetric)."
+      }
+    ]
+  }
+}

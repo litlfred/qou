@@ -1,6 +1,6 @@
 The idea is that dressing a particle with one more electron only enlarges the [confinement semidefinite program](#prop:confinement-sdp): one more strand is cabled in, so the Hecke algebra grows from $H_{A+Z-1}(q)$ to $H_{A+Z}(q)$, and the old problem sits inside the new one. If the old optimal dual point extends to a feasible point of the new dual problem with the same objective, the new maximum cannot be smaller, and this is the source of the monotonicity in claim 1. The extension is not automatic, because the newly opened Wedderburn blocks add dual constraints; that is why claim 1 carries the block-domination hypothesis, and the old constraints must survive the enlargement unchanged, which is the cost-splitting hypothesis. Claim 2 then describes what can happen at a closure index, where several blocks are tight at once. Throughout, $q > 1$ is real and generic, and no physical scale enters.
 
-**1. Monotone non-decrease (under block domination).** The Frobenius stability index is the optimal value of the dual problem
+**1. Monotone non-decrease (under the shadow-price inequality).** The Frobenius stability index is the optimal value of the dual problem
 
 $$
   \text{maximise } n_{\mathrm{target}}\, u_0
@@ -17,14 +17,14 @@ $$
   u_0^{*(Z-1)} I \preceq T_{\mathrm{new}}
 $$
 
-on every new block. This is the block-domination hypothesis of claim 1. Under it the extended point is feasible at step $Z$ with the same objective $n_{\mathrm{target}}\, u_0^{*(Z-1)}$, and the optimum at step $Z$ is at least the objective at any feasible point, so
+on every new block. This is the block-domination condition. Under it the extended point is feasible at step $Z$ with the same objective $n_{\mathrm{target}}\, u_0^{*(Z-1)}$, and the optimum at step $Z$ is at least the objective at any feasible point, so $u_0^{*(Z-1)} \le u_0^{*(Z)}$: block domination gives the shadow-price inequality. Claim 1 assumes this inequality directly, and the rest of the argument uses nothing else. Multiplying it by $n_{\mathrm{target}}$ gives
 
 $$
   \sigma_F(P^{(Z-1)}, q) = n_{\mathrm{target}}\, u_0^{*(Z-1)}
   \;\le\; n_{\mathrm{target}}\, u_0^{*(Z)} = \sigma_F(P^{(Z)}, q).
 $$
 
-Because $n_{\mathrm{target}} \ge 0$, the inequality between the shadow prices passes to the indices. Applying this at each step, the increments $\Delta\sigma_F(Z)$ are non-negative and telescope, so $\sigma_F$ is non-decreasing along the whole chain wherever block domination holds at each step.
+Because $n_{\mathrm{target}} \ge 0$, the inequality between the shadow prices passes to the indices. Applying this at each step, the increments $\Delta\sigma_F(Z)$ are non-negative and telescope, so $\sigma_F$ is non-decreasing along the whole chain wherever the shadow-price inequality holds at each step.
 
 **2. Marginal gain at a closure.** At a closure index the electrons fill every state of the closing shell, and the optimum becomes tight on $\mu(S_Z, q) \ge 2$ Wedderburn blocks at once; $\mu$ counts the blocks in the active dual support. One expects this multi-block tightness to make the increment at the closure step larger than the increments on either side. The argument of step 1 does not decide this: it shows each increment is non-negative, and says nothing about their relative sizes. Claim 2 therefore takes the comparison as its hypothesis, namely that the closure increment exceeds its neighbours, $\Delta\sigma_F(Z-1) < \Delta\sigma_F(Z)$ and $\Delta\sigma_F(Z+1) < \Delta\sigma_F(Z)$. What follows from step 1 is that such a peak is consistent with monotonicity: with all three increments non-negative, the sequence $\sigma_F(P^{(Z-2)}) \le \sigma_F(P^{(Z-1)}) < \sigma_F(P^{(Z)}) \le \sigma_F(P^{(Z+1)})$ still rises, while its second difference at the closure step is negative. 
 

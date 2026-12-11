@@ -30,11 +30,10 @@
     "q-dilogarithm",
     "li2q",
     "brane-tower",
-    "CAL-3",
     "open-conjecture",
     "open-rd-item-6"
   ],
-  "leanRef": "qou:QOU.BraidKnot.AlphaKCategoricalClosure",
+  "leanRef": "qou:QOU.BraidKnot.AlphaKClosure.AlphaKCategoricalClosure",
   "text": "alpha-k-categorical-closure.md",
   "leanSource": "alpha-k-categorical-closure.lean",
   "provenance": "authored"

@@ -90,7 +90,7 @@ Generic `{R : Type*} [CommRing R]`, with `[IsDomain R]` only where the proved
 uniqueness theorem needs to cancel a nonzero factor. `q⁻¹` is carried as a
 separate element `qi` constrained by `q * qi = 1`, so everything is
 division-free. No `ℝ`, no ordering, no numerical `q₀` — this is the fibre
-(formal `q`) side of the substrate/archimedean wall.
+(formal `q`) side of the aether/archimedean wall.
 
 ## Scope
 

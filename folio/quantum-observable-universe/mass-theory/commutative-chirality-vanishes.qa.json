@@ -1440,6 +1440,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b2b958362cbd",
+          "ts": "37c70cd410e2",
+          "lean": "84ca4b4def41"
+        },
+        "result": "warn",
+        "notes": "Limit proved only under an added hypothesis that Phi_3 has a finite limit at q=1; the two-term reduced formula is a def, not a theorem",
+        "reviewed_at": "2026-12-11T16:40:23.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "commutative_chirality_vanishes (commutative-chirality-vanishes.lean) proves Tendsto (fun q => (H_A q)^2 * Phi_3 q) (nhds 1) (nhds 0) given h_lim : Tendsto Phi_3 (nhds 1) (nhds L) for an arbitrary Phi_3 : ℝ -> ℝ. The .md asserts lim h_A^2 Phi_3 = 0 for the Wedderburn chirality term without that hypothesis and the reduction to m^class(Z,N) = ... + alpha(Phi_1 - 6 Phi_2); the latter is only the definition commutativeBindingCorrection. Honest, non-vacuous, partial."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1862,6 +1881,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b2b958362cbd",
+          "ts": "37c70cd410e2",
+          "lean": "84ca4b4def41"
+        },
+        "result": "warn",
+        "notes": "Limit proved only under an added hypothesis that Phi_3 has a finite limit at q=1; the two-term reduced formula is a def, not a theorem",
+        "reviewed_at": "2026-12-11T16:40:24.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "commutative_chirality_vanishes (commutative-chirality-vanishes.lean) proves Tendsto (fun q => (H_A q)^2 * Phi_3 q) (nhds 1) (nhds 0) given h_lim : Tendsto Phi_3 (nhds 1) (nhds L) for an arbitrary Phi_3 : ℝ -> ℝ. The .md asserts lim h_A^2 Phi_3 = 0 for the Wedderburn chirality term without that hypothesis and the reduction to m^class(Z,N) = ... + alpha(Phi_1 - 6 Phi_2); the latter is only the definition commutativeBindingCorrection. Honest, non-vacuous, partial."
       }
     ],
     "da-citation-misuse": [

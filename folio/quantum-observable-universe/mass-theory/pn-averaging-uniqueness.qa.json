@@ -153,6 +153,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3db572372875",
+          "ts": "4aa2dd94a8a7",
+          "lean": "bc436ad6aa3a"
+        },
+        "result": "pass",
+        "notes": "Lean states exactly the .md: over a field with q != 0, q^2+1 != 0, z - c h is bar-invariant iff (c(q) + c(q^-1) - 1) h = 0, and constant c with h != 0 forces 2c = 1.",
+        "reviewed_at": "2026-12-11T16:38:35.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem pn_averaging_bar_iff (pn-averaging-uniqueness.lean) : pnZD q - c q * pnH q = pnZD q^-1 - c q^-1 * pnH q^-1 <-> (c q + c q^-1 - 1) * pnH q = 0 with pnZD q = q^3/(q^2+1), pnH q = q - q^-1; pn_averaging_unique (the lean.ref) derives 2 * c = 1 for constant c and pnH q != 0; pn_averaging_uniform_bar gives the converse. Unweakened and non-vacuous."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -414,6 +433,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3db572372875",
+          "ts": "4aa2dd94a8a7",
+          "lean": "bc436ad6aa3a"
+        },
+        "result": "pass",
+        "notes": "Lean states exactly the .md: over a field with q != 0, q^2+1 != 0, z - c h is bar-invariant iff (c(q) + c(q^-1) - 1) h = 0, and constant c with h != 0 forces 2c = 1.",
+        "reviewed_at": "2026-12-11T16:38:35.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem pn_averaging_bar_iff (pn-averaging-uniqueness.lean) : pnZD q - c q * pnH q = pnZD q^-1 - c q^-1 * pnH q^-1 <-> (c q + c q^-1 - 1) * pnH q = 0 with pnZD q = q^3/(q^2+1), pnH q = q - q^-1; pn_averaging_unique (the lean.ref) derives 2 * c = 1 for constant c and pnH q != 0; pn_averaging_uniform_bar gives the converse. Unweakened and non-vacuous."
       }
     ],
     "da-citation-misuse": [

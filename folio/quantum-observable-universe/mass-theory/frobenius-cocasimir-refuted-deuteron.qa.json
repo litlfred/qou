@@ -79,6 +79,66 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "19a2a3b459c4",
+          "ts": "c27dd9953b43",
+          "lean": "7cf4ff16775c",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaRefutation.lean"
+        },
+        "result": "fail",
+        "notes": "Measured value inside a formal proof and no algebraic content: coCasimir_refuted_deuteron compares two hardcoded rational literals copied from a computation witness, one of them the empirical deuteron target -B_D/m_e (targetSigned, 'Empirical'); the co-Casimir sum Delta_lambda = 1/dim_q(lambda) is never computed in Lean, so the .md's 'algebraic refutation' is a numeric literal comparison. Violates the no-measured-values-in-proofs ruling.",
+        "reviewed_at": "2026-12-11T16:01:39.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'The signed binding density yields +0.145 m_e, missing the target -4.35 m_e ... This algebraic refutation eliminates the co-Casimir ansatz'. Lean QOU/BraidsAndKnots/DeltaLambdaRefutation.lean: def coCasimirSum : ℚ := 173120471677 / 1000000000000; def targetSigned : ℚ := -4353367491256 / 1000000000000 with docstring 'Empirical −B_D/m_e ... the deuteron binding-density target'; def tol : ℚ := 1; theorem coCasimir_refuted_deuteron : tol < |coCasimirSum - targetSigned| by norm_num; coCasimir_wrong_sign likewise on the literals."
+      },
+      {
+        "field_hash": {
+          "md": "4f86449b66d2",
+          "ts": "ea6bd31abdd4",
+          "lean": "59d0bbd32167",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaRefutation.lean"
+        },
+        "result": "warn",
+        "notes": "Sign lemma (the italic statement) fully proved. Positivity of the co-Casimir sum reduced: weights 1/dim_q positive, one-row character positive for q>0 on every braid word, positivity from one dominating block, combined with the sign lemma. OPEN: dominance of the one-row block at the deuteron braid in H6(q) (hypothesis hdom); the md states this.",
+        "reviewed_at": "2026-12-11T19:20:21.000Z",
+        "reviewed_sha": "1e07de282ce0e25bcd99dd853898f168fa1320d9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:strengthen-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaRefutation.lean:163 coCasimirSum_pos_of_dominant; md 'That dominance at the deuteron braid is the step not proved here'"
+      },
+      {
+        "field_hash": {
+          "md": "4f86449b66d2",
+          "ts": "ea6bd31abdd4",
+          "lean": "59d0bbd32167",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaRefutation.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: The sign argument (p>=0, t<0 give |p-t| = p-t >= -t > tau; positive rescaling keeps sign) is miss_ge_of_wrong_sign, coCasimir_refuted_deuteron and coCasimir_wrong_sign line for line.",
+        "reviewed_at": "2026-12-11T19:53:20.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaRefutation.lean:70"
       }
     ],
     "proof-statement-integrity": [
@@ -107,6 +167,46 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "19a2a3b459c4",
+          "ts": "c27dd9953b43",
+          "lean": "7cf4ff16775c",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaRefutation.lean"
+        },
+        "result": "fail",
+        "notes": "Fake numeric wrapper: norm_num on hard-coded ℚ literals, one of them an empirical target",
+        "reviewed_at": "2026-12-11T16:29:21.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "coCasimir_refuted_deuteron (lean/QOU/BraidsAndKnots/DeltaLambdaRefutation.lean) proves tol < |coCasimirSum − targetSigned| where coCasimirSum, targetSigned (empirical −B_D/m_e) and tol = 1 are ℚ literals defs. The co-Casimir prescription Δ_λ = 1/dim_q(λ) is never applied in Lean, so the refutation is a literal comparison, with a measured value inside the proof."
+      },
+      {
+        "field_hash": {
+          "md": "4f86449b66d2",
+          "ts": "ea6bd31abdd4",
+          "lean": "59d0bbd32167",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaRefutation.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Statement over a linearly ordered commutative ring with p, t, tau, rho as symbols; matches the md's italic statement exactly, uses no measured value (the numbers moved to the measured-comparison remark).",
+        "reviewed_at": "2026-12-11T19:53:20.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaRefutation.lean:70"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -621,6 +721,46 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "19a2a3b459c4",
+          "ts": "c27dd9953b43",
+          "lean": "7cf4ff16775c",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaRefutation.lean"
+        },
+        "result": "fail",
+        "notes": "Fake numeric wrapper: norm_num on hard-coded ℚ literals, one of them an empirical target",
+        "reviewed_at": "2026-12-11T16:29:21.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "coCasimir_refuted_deuteron (lean/QOU/BraidsAndKnots/DeltaLambdaRefutation.lean) proves tol < |coCasimirSum − targetSigned| where coCasimirSum, targetSigned (empirical −B_D/m_e) and tol = 1 are ℚ literals defs. The co-Casimir prescription Δ_λ = 1/dim_q(λ) is never applied in Lean, so the refutation is a literal comparison, with a measured value inside the proof."
+      },
+      {
+        "field_hash": {
+          "md": "4f86449b66d2",
+          "ts": "ea6bd31abdd4",
+          "lean": "59d0bbd32167",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaRefutation.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Strongest case: the block is titled as a refutation of the co-Casimir ansatz at the deuteron, but the formal content is a generic two-line ordered-ring inequality; the load-bearing fact (the co-Casimir sum at the deuteron braid is positive) is unproved, as the md honestly says (dominance of the one-row term is computed, not derived). The refutation is therefore computational, not formal.",
+        "reviewed_at": "2026-12-11T19:53:20.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaRefutation.lean:70"
       }
     ],
     "da-citation-misuse": [
@@ -2294,7 +2434,7 @@
         "reviewed_at": "2026-08-21T15:39:15.525Z",
         "reviewed_sha": "40546977cc6971e6bf214b8f2e101dc143bbee8a",
         "severity": "major",
-        "evidence": "Block-final line was the institutional slogan 'We strictly enforce the \"no empirical fits\" policy.' \u2014 a quotable policy closer carrying no mathematical content.",
+        "evidence": "Block-final line was the institutional slogan 'We strictly enforce the \"no empirical fits\" policy.' — a quotable policy closer carrying no mathematical content.",
         "notes": "FIXED: 'We strictly enforce the \"no empirical fits\" policy.' -> 'No rescaling was applied to $\\Delta_\\lambda$.' (preserves the substantive provenance recorded in the witness description, 'no rescaling applied to Delta_lambda^B', drops the slogan)."
       }
     ],
@@ -2363,7 +2503,7 @@
         },
         "reviewed_at": "2026-08-21T15:39:15.601Z",
         "reviewed_sha": "40546977cc6971e6bf214b8f2e101dc143bbee8a",
-        "evidence": "'This algebraic refutation eliminates the co-Casimir ansatz as a universal correction factor' generalises the opening scope rather than restating it \u2014 it is an over-claim (reported separately), not a restatement closer.",
+        "evidence": "'This algebraic refutation eliminates the co-Casimir ansatz as a universal correction factor' generalises the opening scope rather than restating it — it is an over-claim (reported separately), not a restatement closer.",
         "notes": "See trap-superlative notes: the scope wording is flagged structurally under the AGENTS.md refuted/ruled-out (a)/(b) rule."
       }
     ],
@@ -2434,7 +2574,7 @@
         "reviewed_sha": "40546977cc6971e6bf214b8f2e101dc143bbee8a",
         "severity": "minor",
         "evidence": "Unquantified intensifier 'The gap vastly exceeds the tolerance' plus de-hedged 'strictly enforce' in the closer.",
-        "notes": "FIXED: 'The gap vastly exceeds the tolerance.' -> 'The gap exceeds the tolerance.'; the 'strictly enforce' clause removed with the closer. STRUCTURAL (not edited): 'This algebraic refutation eliminates the co-Casimir ansatz as a universal correction factor' is a scope-(b) structural exclusion asserted from a single numerical probe at one isotope with no invariant cited; propose re-scoping to (a): 'The co-Casimir prescription, taken alone, does not close the deuteron binding equation.' Also 'algebraic refutation' mislabels a 70-dps mpmath evaluation at q_0 \u2014 candidate token substitution of 'algebraic' for 'numerical'."
+        "notes": "FIXED: 'The gap vastly exceeds the tolerance.' -> 'The gap exceeds the tolerance.'; the 'strictly enforce' clause removed with the closer. STRUCTURAL (not edited): 'This algebraic refutation eliminates the co-Casimir ansatz as a universal correction factor' is a scope-(b) structural exclusion asserted from a single numerical probe at one isotope with no invariant cited; propose re-scoping to (a): 'The co-Casimir prescription, taken alone, does not close the deuteron binding equation.' Also 'algebraic refutation' mislabels a 70-dps mpmath evaluation at q_0 — candidate token substitution of 'algebraic' for 'numerical'."
       }
     ],
     "trap-nonspeakable": [

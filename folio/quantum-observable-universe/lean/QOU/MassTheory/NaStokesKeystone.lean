@@ -64,7 +64,7 @@ The three selection-rule values fed as hypotheses are proved unconditionally on 
 `selection_rule_c1_eq_one`, `selection_rule_c2_eq_closed_form`,
 `selection_rule_c3_eq_family_a_q_form` (`climax-volume-mass/selection-rule-*.lean`).
 
-Ground ring `ℝ` (substrate-anchor regime: `0 < q` is used to clear denominators).
+Ground ring `ℝ` (aether-anchor regime: `0 < q` is used to clear denominators).
 AGENTS.md §3b-cond: the keystone is the *single* class-axiomatised conjectural input; the
 τ conclusion is **derived** from it (not carried as a class field), so the result is a
 rigorous conditional theorem, not a self-assuming projection.
@@ -167,7 +167,7 @@ The Hecke bar-involution `q ↦ q⁻¹` is `ξ ↦ −ξ`, under which `cosh` is
 This is exactly the "even/odd" split: `τ` is a rational function of the **even** gap alone
 (`tau_in_stokes_eigenvalue_gap`), hence bar-even — it is the algebraic face of
 `τ = 2 cosh θ_binding`. The lemmas below pin the even/odd dichotomy without leaving the
-substrate-algebra regime (no `Real.cosh`/`exp` needed; the bar-involution carries the parity).
+aether-algebra regime (no `Real.cosh`/`exp` needed; the bar-involution carries the parity).
 The bar-odd `q − q⁻¹` is the `sinh`-partner whose physical face is the bar-odd `Q_β` scale
 (canonical cheat sheet: `Q_β` = the `sinh` partner of the bar-even `cosh` meson scale `m_π`). -/
 

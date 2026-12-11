@@ -116,8 +116,8 @@ Identifying *any one* of the three candidates explicitly would:
 2. **Test joint-action commutativity at depth 3.** The Galois action
    on $\mathrm{Cl}_3(2\pi/5)$ via $\zeta_5 \mapsto \zeta_5^a$ should
    match the action on the geometric side (4-mfd cusps, knot CS,
-   or marked-point permutations) — a sharp test of
-   [Joint motivic-Galois $\times$ braid-group action on the bi-filtration $\mathcal{H}_q^{(n, K)}$](#conj:joint-galois-braid-action).
+   or marked-point permutations) — a sharp test of whether the
+   motivic-Galois and braid-group actions commute at depth 3.
 3. **Provide the Bring-natural depth-3 witness target.** The witness
    formalism
    (the canonical formalism)

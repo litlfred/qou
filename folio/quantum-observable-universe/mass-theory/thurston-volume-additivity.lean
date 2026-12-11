@@ -110,7 +110,9 @@ class HasThurstonTriangulation
     Bloch–Wigner sum equals the hyperbolic volume.
 
     The proof body has no `sorry`; the only unproved input is the
-    class instance, which is the classical [thurston1978] theorem. -/
+    class instance, which is the classical [thurston1978] theorem.
+
+    **Wrapper (2026-12-11).** The paper cites ideal-tetrahedron volume additivity (`provedIn thurston1978`); this declaration is a wrapper around the cited theorem and does not prove it. It encodes only the finite-sum skeleton. Formalising the cited theorem in Lean is bean `qou-6cbt`. -/
 theorem thurstonVolumeAdditivity
     (M : Type*) [TopologicalSpace M]
     (hypVol : M → ℝ)

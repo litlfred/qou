@@ -30,7 +30,7 @@
         "conj:proton-borromean-assembly"
       ]
     },
-    "conj:archimedean-functor-uniqueness": {
+    "prop:archimedean-functor-uniqueness": {
       "derived": [],
       "declared": [
         "conj:dilogarithm-archimedean-limit"
@@ -139,15 +139,6 @@
       "declared": [],
       "effective": [
         "tbl:mass-tower-coefficient-stratification-table1-data"
-      ]
-    },
-    "conj:on-p-modular-hecke": {
-      "derived": [
-        "tbl:on-p-modular-hecke-table-data"
-      ],
-      "declared": [],
-      "effective": [
-        "tbl:on-p-modular-hecke-table-data"
       ]
     },
     "conj:p-from-braid-mirror": {

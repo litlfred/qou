@@ -1340,6 +1340,25 @@
       },
       {
         "field_hash": {
+          "md": "371a6ddccb9f",
+          "ts": "d73957c6ae48",
+          "lean": "033bb989d8e5"
+        },
+        "result": "warn",
+        "notes": "Class B: toffoli_lp_stability is genuine, but lambda_min, kappa_quot, the one-dimensional radical, q_c and the *-Gram form are not formalised.",
+        "reviewed_at": "2026-12-11T16:08:29.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The lean.ref points at toffoli_lp_stability (lean/QOU/InformationTheory/ToffoliTransferAmplitudes.lean:332), which assumes a strictly ordered ring and hq : 0 < q and is proved. The md's statements about the minimal eigenvalue, the quotient condition number, the one-dimensional radical, the critical q_c and the *-Gram matrix are not represented, so the Lean covers only part of the proposition."
+      },
+      {
+        "field_hash": {
           "md": "5c0460831bf7",
           "ts": "c5c01551c630",
           "lean": "033bb989d8e5",
@@ -1403,6 +1422,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "371a6ddccb9f",
+          "ts": "d73957c6ae48",
+          "lean": "033bb989d8e5"
+        },
+        "result": "warn",
+        "notes": "Genuine sorry-free partial statement; numerical eigenvalue and condition-number items disclosed as not covered.",
+        "reviewed_at": "2026-12-11T16:31:38.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "toffoli_lp_stability (ToffoliTransferAmplitudes.lean:332) over an ordered ring with q > 0 proves the amplitude signs and q=1 zero sets, the Gram kernel vector (gramConvDCleared * antisymVec = 0), positivity of cone rows for q > 1, and the row-5 quintic sign for q >= 9/10. Its docstring says the numerical eigenvalue/condition number of item 3 and the location of q_c are not covered."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1664,6 +1702,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "371a6ddccb9f",
+          "ts": "d73957c6ae48",
+          "lean": "033bb989d8e5"
+        },
+        "result": "warn",
+        "notes": "Partial, disclosed coverage of a multi-item proposition.",
+        "reviewed_at": "2026-12-11T16:31:38.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection: items 3's lambda_min, kappa_quot and the critical q_c are not in L(B). Rebuttal: items 1-2 and the radical vector are derived, not assumed; the missing pieces are listed as not covered in the docstring."
       }
     ],
     "da-citation-misuse": [
@@ -2016,21 +2073,6 @@
         },
         "result": "pass",
         "reviewer": {
-          "kind": "agent",
-          "id": "agent:it-b5",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-08-15T12:04:32.865Z",
-        "reviewed_sha": "8e47117bbb5ff870fa9c5597b1456fdab3141d7e",
-        "evidence": "full-block agent read; no such construction present"
-      },
-      {
-        "field_hash": {
-          "md": "ac50a5bfab1c",
-          "ts": "cc4bffbb32f6"
-        },
-        "result": "pass",
-        "reviewer": {
           "kind": "script",
           "id": "content/pipeline/language-trap-audit.ts",
           "version": "v1",
@@ -2040,9 +2082,7 @@
         "reviewed_at": "2026-08-15T10:30:59.772Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no negation-contrast constructions"
-      }
-    ],
-    "trap-rhetorical-pivot": [
+      },
       {
         "field_hash": {
           "md": "ac50a5bfab1c",
@@ -2054,10 +2094,12 @@
           "id": "agent:it-b5",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:04:32.905Z",
+        "reviewed_at": "2026-08-15T12:04:32.865Z",
         "reviewed_sha": "8e47117bbb5ff870fa9c5597b1456fdab3141d7e",
         "evidence": "full-block agent read; no such construction present"
-      },
+      }
+    ],
+    "trap-rhetorical-pivot": [
       {
         "field_hash": {
           "md": "ac50a5bfab1c",
@@ -2074,9 +2116,7 @@
         "reviewed_at": "2026-08-15T10:30:59.772Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no rhetorical pivots"
-      }
-    ],
-    "trap-em-dash": [
+      },
       {
         "field_hash": {
           "md": "ac50a5bfab1c",
@@ -2088,10 +2128,12 @@
           "id": "agent:it-b5",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:04:32.943Z",
+        "reviewed_at": "2026-08-15T12:04:32.905Z",
         "reviewed_sha": "8e47117bbb5ff870fa9c5597b1456fdab3141d7e",
         "evidence": "full-block agent read; no such construction present"
-      },
+      }
+    ],
+    "trap-em-dash": [
       {
         "field_hash": {
           "md": "ac50a5bfab1c",
@@ -2108,9 +2150,7 @@
         "reviewed_at": "2026-08-15T10:30:59.772Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "dash density acceptable (2 in 317 words)"
-      }
-    ],
-    "trap-triples": [
+      },
       {
         "field_hash": {
           "md": "ac50a5bfab1c",
@@ -2122,10 +2162,12 @@
           "id": "agent:it-b5",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:04:32.983Z",
+        "reviewed_at": "2026-08-15T12:04:32.943Z",
         "reviewed_sha": "8e47117bbb5ff870fa9c5597b1456fdab3141d7e",
         "evidence": "full-block agent read; no such construction present"
-      },
+      }
+    ],
+    "trap-triples": [
       {
         "field_hash": {
           "md": "ac50a5bfab1c",
@@ -2142,9 +2184,7 @@
         "reviewed_at": "2026-08-15T10:30:59.772Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "triple density acceptable (0 in 317 words)"
-      }
-    ],
-    "trap-closing-aphorism": [
+      },
       {
         "field_hash": {
           "md": "ac50a5bfab1c",
@@ -2156,10 +2196,12 @@
           "id": "agent:it-b5",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:04:33.021Z",
+        "reviewed_at": "2026-08-15T12:04:32.983Z",
         "reviewed_sha": "8e47117bbb5ff870fa9c5597b1456fdab3141d7e",
         "evidence": "full-block agent read; no such construction present"
-      },
+      }
+    ],
+    "trap-closing-aphorism": [
       {
         "field_hash": {
           "md": "ac50a5bfab1c",
@@ -2176,9 +2218,7 @@
         "reviewed_at": "2026-08-15T10:30:59.772Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "closer is content, not aphorism"
-      }
-    ],
-    "trap-meta-commentary": [
+      },
       {
         "field_hash": {
           "md": "ac50a5bfab1c",
@@ -2190,10 +2230,12 @@
           "id": "agent:it-b5",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:04:33.062Z",
+        "reviewed_at": "2026-08-15T12:04:33.021Z",
         "reviewed_sha": "8e47117bbb5ff870fa9c5597b1456fdab3141d7e",
         "evidence": "full-block agent read; no such construction present"
-      },
+      }
+    ],
+    "trap-meta-commentary": [
       {
         "field_hash": {
           "md": "ac50a5bfab1c",
@@ -2210,9 +2252,7 @@
         "reviewed_at": "2026-08-15T10:30:59.772Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no meta-commentary on the block's own rhetoric"
-      }
-    ],
-    "trap-thesis-restatement": [
+      },
       {
         "field_hash": {
           "md": "ac50a5bfab1c",
@@ -2224,10 +2264,12 @@
           "id": "agent:it-b5",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:04:33.100Z",
+        "reviewed_at": "2026-08-15T12:04:33.062Z",
         "reviewed_sha": "8e47117bbb5ff870fa9c5597b1456fdab3141d7e",
         "evidence": "full-block agent read; no such construction present"
-      },
+      }
+    ],
+    "trap-thesis-restatement": [
       {
         "field_hash": {
           "md": "ac50a5bfab1c",
@@ -2244,9 +2286,7 @@
         "reviewed_at": "2026-08-15T10:30:59.772Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no thesis restatement"
-      }
-    ],
-    "trap-performed-warmth": [
+      },
       {
         "field_hash": {
           "md": "ac50a5bfab1c",
@@ -2258,10 +2298,12 @@
           "id": "agent:it-b5",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:04:33.140Z",
+        "reviewed_at": "2026-08-15T12:04:33.100Z",
         "reviewed_sha": "8e47117bbb5ff870fa9c5597b1456fdab3141d7e",
         "evidence": "full-block agent read; no such construction present"
-      },
+      }
+    ],
+    "trap-performed-warmth": [
       {
         "field_hash": {
           "md": "ac50a5bfab1c",
@@ -2278,9 +2320,7 @@
         "reviewed_at": "2026-08-15T10:30:59.772Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "register is institutional"
-      }
-    ],
-    "trap-superlative": [
+      },
       {
         "field_hash": {
           "md": "ac50a5bfab1c",
@@ -2292,10 +2332,12 @@
           "id": "agent:it-b5",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:04:33.178Z",
+        "reviewed_at": "2026-08-15T12:04:33.140Z",
         "reviewed_sha": "8e47117bbb5ff870fa9c5597b1456fdab3141d7e",
         "evidence": "full-block agent read; no such construction present"
-      },
+      }
+    ],
+    "trap-superlative": [
       {
         "field_hash": {
           "md": "ac50a5bfab1c",
@@ -2312,9 +2354,7 @@
         "reviewed_at": "2026-08-15T10:30:59.772Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "superlative density acceptable (0)"
-      }
-    ],
-    "trap-nonspeakable": [
+      },
       {
         "field_hash": {
           "md": "ac50a5bfab1c",
@@ -2326,10 +2366,12 @@
           "id": "agent:it-b5",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:04:33.216Z",
+        "reviewed_at": "2026-08-15T12:04:33.178Z",
         "reviewed_sha": "8e47117bbb5ff870fa9c5597b1456fdab3141d7e",
         "evidence": "full-block agent read; no such construction present"
-      },
+      }
+    ],
+    "trap-nonspeakable": [
       {
         "field_hash": {
           "md": "ac50a5bfab1c",
@@ -2346,6 +2388,21 @@
         "reviewed_at": "2026-08-15T10:30:59.772Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "sentence lengths speakable"
+      },
+      {
+        "field_hash": {
+          "md": "ac50a5bfab1c",
+          "ts": "cc4bffbb32f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:it-b5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:04:33.216Z",
+        "reviewed_sha": "8e47117bbb5ff870fa9c5597b1456fdab3141d7e",
+        "evidence": "full-block agent read; no such construction present"
       }
     ],
     "wall-base-ring-minimal": [

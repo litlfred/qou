@@ -2,7 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   authorNotes: [
-    { kind: "note", date: "2026-12-07", body: "Lean `trace_collapse` proves the partition-count bound (at most $n/2 + 1$ partitions), the finiteness clause that makes this definition well posed; its docstring describes the definition and says that only this clause is proved there." },
+    { kind: "note", date: "2026-12-11", body: "Lean (revised 2026-12-11): `twoRowPartitions n` is the set of pairs $(\\lambda_1, \\lambda_2)$ with $\\lambda_1 \\ge \\lambda_2$ and $\\lambda_1 + \\lambda_2 = n$; `eigenbasisAmplitude` is the weighted sum over it in any commutative ring, with the sector traces $\\mathrm{tr}_{S_\\lambda}(\\rho(\\beta))$ entering as data because the braid action on $S_\\lambda$ is not formalised; `trace_collapse` proves the index set has exactly $\\lfloor n/2 \\rfloor + 1$ elements, derived rather than read off a structure field as before. The Schur--Weyl decomposition itself stays a hypothesis, as in the statement." },
     {
       kind: "note",
       date: "2026-08-08",

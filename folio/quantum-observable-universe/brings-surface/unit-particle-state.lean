@@ -34,7 +34,7 @@ universe u v
     LaTeX: `\label{def:unit-particle-state}` -/
 structure UnitParticleState (C : Type u) [CategoryTheory.Category.{v} C]
     [CategoryTheory.MonoidalCategory C] where
-  /-- The substrate algebra object A. -/
+  /-- The aether algebra object A. -/
   substrate : C
   /-- The local cohomology object H¹_{𝔪₁}(A). -/
   cohomObj : C

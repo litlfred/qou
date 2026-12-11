@@ -4,10 +4,10 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 # QOU.Observations.CalibrationTriple — the three calibration inputs (definition)
 
 `def:three-calibration-discipline` names the three external calibration
-inputs and **defines** the substrate parameter `q₀` from the second one:
+inputs and **defines** the aether parameter `q₀` from the second one:
 
 * CAL-1 `m_e` — the mass unit;
-* CAL-2 — the substrate parameter `q₀`, defined as the unique `q > 1` with
+* CAL-2 — the aether parameter `q₀`, defined as the unique `q > 1` with
   `(1 - q⁻¹)² = Vol(4₁) / (m_μ/m_e)`; the ratio `m_μ/m_e` is the numerical
   proxy of the ideal CAL-2 observable (the neutron β-decay width);
 * CAL-3 `m_π` — the meson-sector scale.
@@ -61,7 +61,7 @@ theorem calibratedQ_unique {r q : ℝ} (hq : 1 < q) (h : (1 - q⁻¹) ^ 2 = r) :
 
 /-- **The calibration triple** (`def:three-calibration-discipline`).
 
-    The three external inputs, with the substrate parameter `q₀` defined
+    The three external inputs, with the aether parameter `q₀` defined
     from the CAL-2 proxy. `vol41` is the hyperbolic volume of the
     figure-eight knot, `2·Cl₂(π/3)`, supplied as data; `vol41_lt` says the
     ratio `Vol(4₁)/(m_μ/m_e)` lies below `1`, which is the range where the
@@ -82,7 +82,7 @@ structure CalibrationTriple where
 
 namespace CalibrationTriple
 
-/-- The substrate parameter `q₀` defined by CAL-2:
+/-- The aether parameter `q₀` defined by CAL-2:
     the root `q > 1` of `(1 - q⁻¹)² = Vol(4₁)/(m_μ/m_e)`. -/
 noncomputable def q0 (c : CalibrationTriple) : ℝ :=
   calibratedQ (c.vol41 / c.mu_over_e)

@@ -9,7 +9,7 @@ link of the merged reduction chain
   conj:schwinger-measure-computational-time
     ⇐ (REP) + classical Carleman–Stieltjes determinacy
     ⇐ SubstrateClockUniqueness (SCU) + representability + keystone (proved)
-    ⇐ **ATOMICITY of the substrate computation monoid**   [THIS FILE]
+    ⇐ **ATOMICITY of the aether computation monoid**   [THIS FILE]
 
 ## The prose → formal extraction
 
@@ -61,7 +61,7 @@ instance:
   clauses above (not `True`, not empty). It is a GENUINE restriction:
   `atomicity_fails_for_two_generators` PROVES (sorry-free,
   unconditional) that it FAILS for the rank-two step monoid `ℕ × ℕ`.
-  Creating an instance without deriving the substrate monoid's ℕ-shape
+  Creating an instance without deriving the aether monoid's ℕ-shape
   from categorical structure would be laundering; none exists.
 * **Conditional discharge (proved, sorry-free):**
   `substrateClockUniqueness_of_planckStepAtomicity` — the §3b dependent
@@ -102,7 +102,7 @@ the concrete monoid `ℕ × ℕ` (no field needed).
 --      def:information-theoretic-time; lifting-and-descent,
 --      prop:ordering-jet-compatibility;
 --      docs/audits/2026-07-25-planck-step-atomicity-formalization.md;
---      docs/audits/2026-07-25-substrate-clock-uniqueness-reduction.md §6
+--      docs/audits/2026-07-25-aether-clock-uniqueness-reduction.md §6
 -/
 
 import QOU.BringsSurface.SubstrateClockUniqueness
@@ -174,7 +174,7 @@ theorem atomic_generator_indivisible (g : M)
 /-- **The computation monoid is a copy of `ℕ`.** For an atomic generator
 the iterate map `n ↦ n • g` is a bijection `ℕ → M` (injective by
 freeness, surjective by generation) — the precise sense of the
-mission-level phrasing "the substrate computation monoid ≅ ℕ, generated
+mission-level phrasing "the aether computation monoid ≅ ℕ, generated
 by a single indivisible step". (It is additive by `add_nsmul`, so this
 is a monoid isomorphism onto `M`.) -/
 theorem stepIterate_bijective (g : M)
@@ -239,7 +239,7 @@ theorem atomicity_fails_for_two_generators :
   · exact hg1 hg0
 
 /-- **Conditional discharge of SCU (proved, sorry-free; §3b dependent
-pattern).** GIVEN Planck-step atomicity, substrate clock uniqueness
+pattern).** GIVEN Planck-step atomicity, aether clock uniqueness
 HOLDS: `[PlanckStepAtomicity M] → SubstrateClockUniqueness M K`, by the
 proved discharge map `unique_up_to_scale_of_atomic` (only the generation
 clause is consumed; freeness backs the remark's well-defined-count
@@ -257,7 +257,7 @@ instance substrateClockUniqueness_of_planckStepAtomicity
     exact unique_up_to_scale_of_atomic g hgen T T' hT hT'
 
 /-- **The merged chain end-to-end (proved, sorry-free, conditional).**
-ATOMICITY of the substrate computation monoid + the P2 clock premises
+ATOMICITY of the aether computation monoid + the P2 clock premises
 (`hb`, `hs`) + shared-variable representability `hrep` (OPEN) + the
 Lean-proved keystone identity `hkey` (`KeystoneBridgeC1Binding`, per the
 `_of_` discipline) ⇒ the binding normalizer is the unit factorial

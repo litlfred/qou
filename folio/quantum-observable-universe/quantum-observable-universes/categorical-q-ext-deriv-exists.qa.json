@@ -1398,6 +1398,27 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5aa7f5cd48c9",
+          "ts": "4ad805d867ed",
+          "lean": "9ab0e9346587",
+          "lean_ref": "cca0e1f953b9",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/QExtDerivUniversal.lean"
+        },
+        "result": "pass",
+        "notes": "Lean proves both component conditions (π_H∘d_q = q⁻¹π_H∘d, π_V∘d_q = π_V∘d) for idempotent π_V in any R-linear preadditive category, paper composition order; unweakened (unit hypothesis not even needed).",
+        "reviewed_at": "2026-12-11T16:50:49.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.QExtDeriv.dq_conditions (QExtDerivUniversal.lean:138) proves dq qinv d πV ≫ horiz πV = qinv • (d ≫ horiz πV) ∧ dq qinv d πV ≫ πV = d ≫ πV from πV ≫ πV = πV, with dq = qinv•d + (1-qinv)•(d ≫ πV), i.e. the .md's d_q = q⁻¹d + (1-q⁻¹)π_V∘d in diagrammatic order."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1704,6 +1725,27 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5aa7f5cd48c9",
+          "ts": "4ad805d867ed",
+          "lean": "9ab0e9346587",
+          "lean_ref": "cca0e1f953b9",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/QExtDerivUniversal.lean"
+        },
+        "result": "pass",
+        "notes": "Objection that the contact projection Θ_A∧ι_ξ and Ω^k(A) are not modelled is rebutted: the .md states the result for arbitrary idempotent π_V and gives the contact case as an 'in particular' under an explicit idempotence hypothesis.",
+        "reviewed_at": "2026-12-11T16:50:49.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: composition-order slips (π_V∘d vs d∘π_V) are a known pitfall here; the file fixes dq to d ≫ πV (paper's π_V∘d) and dq_conditions (QExtDerivUniversal.lean:138) proves items 1-2 exactly as S(B) states them."
       }
     ],
     "da-citation-misuse": [

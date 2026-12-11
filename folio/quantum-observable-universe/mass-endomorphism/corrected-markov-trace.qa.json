@@ -131,6 +131,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3a2769cfeca5",
+          "ts": "3a10876a3b5a",
+          "lean": "6468d0f2a1c4",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/corrected_markov_trace.lean"
+        },
+        "result": "pass",
+        "notes": "Lean proves tr(σ₀σ₁σ₀) = h z² + z for any cyclic normalised linear functional with the Hecke relation and the legitimate Markov instance tr(σ₀²σ₁) = z·tr(σ₀²).",
+        "reviewed_at": "2026-12-11T16:41:04.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.ParticleInteractions.corrected_markov_trace (lean/HeckeTemperleyLieb/corrected_markov_trace.lean:33) assumes σ₀² = hσ₀ + 1, cyclicity, tr 1 = 1, tr σ₀ = z and markov : tr(σ₀σ₀σ₁) = z·tr(σ₀σ₀) (σ₁ maximal index), and concludes tr(σ₀σ₁σ₀) = h z² + z, the .md's displayed claim."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -392,6 +412,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3a2769cfeca5",
+          "ts": "3a10876a3b5a",
+          "lean": "6468d0f2a1c4",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/corrected_markov_trace.lean"
+        },
+        "result": "pass",
+        "notes": "Lean proves tr(σ₀σ₁σ₀) = h z² + z for any cyclic normalised linear functional with the Hecke relation and the legitimate Markov instance tr(σ₀²σ₁) = z·tr(σ₀²).",
+        "reviewed_at": "2026-12-11T16:41:04.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.ParticleInteractions.corrected_markov_trace (lean/HeckeTemperleyLieb/corrected_markov_trace.lean:33) assumes σ₀² = hσ₀ + 1, cyclicity, tr 1 = 1, tr σ₀ = z and markov : tr(σ₀σ₀σ₁) = z·tr(σ₀σ₀) (σ₁ maximal index), and concludes tr(σ₀σ₁σ₀) = h z² + z, the .md's displayed claim."
       }
     ],
     "da-citation-misuse": [

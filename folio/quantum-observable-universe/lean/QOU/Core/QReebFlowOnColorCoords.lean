@@ -89,7 +89,7 @@ end QReebFlowOnColorCoords
 
 /-- The color-twist accumulated by a $k = +1$ sector over the full
     divisor traversal of latitude length `T`.  At `T = π` this is
-    the substrate-parameter advance of `q π`. -/
+    the aether-parameter advance of `q π`. -/
 def colorTwist (q T : ℝ) : ℝ := q * T
 
 theorem colorTwist_eq (q T : ℝ) : colorTwist q T = q * T := rfl

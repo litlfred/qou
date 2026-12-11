@@ -25,7 +25,7 @@
     "quantum-group",
     "central-element"
   ],
-  "leanRef": "qou:QOU.UqSl2.Uq.casimir_central",
+  "leanRef": "qou:QOU.BraidsAndKnots.QCasimirRing.q_casimir_exists",
   "text": "q-casimir-exists.md",
   "leanSource": "q-casimir-exists.lean",
   "provenance": "authored"

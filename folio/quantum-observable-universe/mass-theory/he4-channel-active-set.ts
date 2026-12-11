@@ -1,87 +1,28 @@
 import { remark } from "../../schema/builders";
 
 /**
- * ⁴He compositional channel active set via operator-selection LP.
+ * ⁴He compositional channel active set via the operator-selection LP,
+ * stated symbolically (owner ruling 2026-12-11, "Symbolic + remark").
  *
- * The ⁴He = (Z=2, N=2) bound state admits three primary
- * compositional channels (each summing to A = 4 nucleons):
+ * Channels D ⊕ D, T ⊕ p, ³He ⊕ n with residuals t_i and target n.
+ * For any n > 0 and 0 < t_Tp < t_He3n < t_DD the LP (G = I₃) has the
+ * unique primal optimum (0, n, 0), the unique dual optimum
+ * y0 = t_Tp, y = (t_DD − t_Tp, 0, t_He3n − t_Tp), zero gap, active set
+ * {DD, ³He+n} and ordering y_DD > y_He3n > y_Tp = 0.
  *
- *   D ⊕ D    : deuteron ⊕ deuteron
- *   T ⊕ p    : tritium  ⊕ proton
- *   ³He ⊕ n : helium-3 ⊕ neutron
- *
- * Define the **channel binding residual**
- *
- *   t_i := Δ_cat(⁴He) − Δ_cat(constituents of channel i)
- *
- * (how much ⁴He binding is left for the magic-shell coupling
- * after subtracting the channel's free-constituent sum).  From the
- * empirical anchor witness
- * (magic-shell-empirical-instantiation.witness.json):
- *
- *   t_{DD}  = 24.16 MeV    (4.05 sum, 24.16 residual)
- *   t_{Tp}  = 20.38 MeV
- *   t_{3He+n} = 21.18 MeV
- *
- * The operator-selection LP (prop:operator-selection-lp) with
- *
- *   primal:   minimise  t · x   subject to   G x ≥ 0,  Σ x ≥ n_target
- *   dual:     find shadow prices y_0, y_i ≥ 0
- *   G:        channel × channel pairing, identity at leading order
- *   n_target: Δ_coupling(2,2) = Δ_cat(⁴He) − 2·Δ_cat(³He) = 13.197 MeV
- *
- * solves uniquely at q_0 (strong duality holds, gap = 0):
- *
- *   primal weights x* = (0, 13.197, 0)
- *     ⇒ T⊕p channel is the *primal-saturating* decomposition.
- *
- *   dual shadow prices y* = (3.778, 0, 0.796)
- *     ⇒ D⊕D has the highest receptivity (most binding for a
- *       given coupling perturbation); ³He⊕n is secondary.
- *
- *   active_set = {DD, ³He+n}
- *     ⇒ the two channels whose dual constraints are tight.
- *
- * **Proposition.** The ⁴He operator-selection LP has
- *   1. unique primal optimum at the T⊕p channel,
- *   2. active set = {DD, ³He+n} (constraints tight),
- *   3. dual ordering y*_{DD} > y*_{³He+n} > y*_{Tp} = 0.
- *
- * **Conditional on** the empirical witness anchors
- * (Δ_cat values from magic-shell-empirical-instantiation.witness.json)
- * and the LP solution from he4-sdp-compositional-probe.witness.json.
- *
- * Per AGENTS.md §3b-cond the Lean version is axiomatised as a
- * class `HasHe4ChannelActiveSet` whose instance encodes the
- * witness-verified ordering.
- *
- * Used by:
- *   - rem:he4-magic-shell-fingerprint — physical interpretation:
- *     T⊕p decomposes the energy; D-pairing receives the magic
- *     shell.
- *
- * Witness:
- *   computations/he4-sdp-compositional-probe.witness.json
- * Probe:
- *   computations/probe_he4_sdp_compositional.py
- * Audit:
- *   docs/audits/2026-05-15-three-pr-integration.md §F1 ⁴He
+ * Lean: he4_channel_active_set over any linearly ordered commutative ring.
+ * The measured residuals and the probe witness are in
+ * rem:he4-channel-active-set-measured-comparison.
  */
 export default remark({
   label: "rem:he4-channel-active-set",
   title:
     "$^4\\mathrm{He}$ operator-selection LP: primal $\\mathrm{T} \\oplus p$, active set $\\{\\mathrm{D} \\oplus \\mathrm{D},\\,{}^3\\mathrm{He} \\oplus n\\}$",
+  interprets: "prop:operator-selection-lp",
   uses: [
     "prop:operator-selection-lp",
   ],
-  computation: {
-    engine: "scipy",
-    script: "computations/probes/he4_sdp_compositional_probe.py",
-    witness: "computations/he4-sdp-compositional-probe.witness.json",
-    status: "verified",
-    requires: ["numpy", "scipy"],
-  },
-  lean: { ref: "qou:QOU.BraidKnot.He4ChannelActiveSet.HasHe4ChannelActiveSet" },
+  lean: { ref: "qou:QOU.BraidKnot.He4ChannelActiveSet.he4_channel_active_set" },
   tags: [
     "he4",
     "doubly-magic",
@@ -91,15 +32,17 @@ export default remark({
     "compositional-channels",
     "f1-fingerprint",
     "deuteron-pairing",
-    "verified-empirically",
+    "symbolic",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Restated symbolically (owner ruling 2026-12-11, verbatim option \"Symbolic + remark (Recommended)\"). The residuals t_i and the target n are variables; the Lean theorem `he4_channel_active_set` solves the LP in closed form under 0 < n and 0 < t_Tp < t_He3n < t_DD, over any linearly ordered commutative ring, with no measured value. The witness-encoded class `HasHe4ChannelActiveSet` and its MeV instance are retired (Recycle Bin). The measured residuals, the probe witness and the resulting numbers moved to rem:he4-channel-active-set-measured-comparison. The block keeps its remark kind and label; with a proof it could become a proposition, which is an owner decision." },
     { kind: "note", date: "2026-12-07", body: "Reclassified from a proposition to a remark: its only support is a fit or a comparison with measured data, so it is not proved (owner card 2026-12-07, thread \"Write mass-theory narrative proofs\")." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): We load the empirical anchors from [`magic-shell-empirical-instantiation.witness.json`](computations/magic-shell-empirical-instantiation.witness.json).\n\n**(Conditional on [`he4-sdp-compositional-canonical evaluation.witness.json`](computations/he4-sdp-compositional-canonical evaluation.witness.json).)**\n\n We make this connection explicit in `rem:he4-magic-shell-fingerprint`." },
-    { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
+    { kind: "note", date: "2026-12-11", body: "Lean sibling is ring-first (§7c): `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`, no division, no ℝ. Superseded the earlier ℝ/ℚ class encoding, in which the measured MeV anchors were the instance data (Recycle Bin)." },
+    { kind: "note", body: "(Superseded 2026-12-11.) Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
     {
       kind: "status",
-      body: "Per the conditional-class pattern (AGENTS.md §3b-cond) the Lean\nversion is a class `HasHe4ChannelActiveSet` whose instance\nencodes the witness-verified ordering; the empirical\n$\\Delta_\\mathrm{cat}$ anchors and the LP solution are the sole\n`sorry` inputs.",
+      body: "(Superseded 2026-12-11.) Per the conditional-class pattern (AGENTS.md §3b-cond) the Lean\nversion is a class `HasHe4ChannelActiveSet` whose instance\nencodes the witness-verified ordering; the empirical\n$\\Delta_\\mathrm{cat}$ anchors and the LP solution are the sole\n`sorry` inputs.",
     },
   ],
 });

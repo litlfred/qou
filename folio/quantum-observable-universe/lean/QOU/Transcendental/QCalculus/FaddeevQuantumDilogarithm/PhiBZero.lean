@@ -29,7 +29,7 @@ true `Φ_b` is meromorphic with *poles* on the `1/b`-side (dual) lattice.  At a
 dual-lattice point (`e^{2πz/b} = −1`) an unguarded relation would force
 `Φ(z − i/(2b)) = 0 · Φ(z + i/(2b)) = 0` for ANY total `Φ`, while the intended
 object's value there is finite and non-zero — the meromorphic identity holds as
-`0 · ∞` (measured at the proton-anchor substrate `b` via the validated
+`0 · ∞` (measured at the proton-anchor aether `b` via the validated
 evaluator `computations/qbeta/phi_b_evaluator.py`:
 `|Φ_b(z − i/(2b))| ≈ 1.11e−6 ≠ 0` while the `k = 0` dual product factor at
 `z + i/(2b)` vanishes to `3e−34`).  An unguarded `∀ z` axiom is therefore
@@ -40,11 +40,11 @@ points are genuine *zeros* of `Φ_b` (numerator/compact half), where
 
 The `sorry`-free consequences below hold for *any* `Φ` in this class; the open
 conjecture is that the integral `Φ_b` **is** such a `Φ` (on the `Im b² > 0`
-substrate branch this is discharged by the modular-double product — see
+aether branch this is discharged by the modular-double product — see
 `QOU.MathlibExt.PhiBProd`; the `|q| = 1` fibre regime, real `b`, remains open). -/
 class FaddeevPhi (b : ℂ) (Φ : ℂ → ℂ) : Prop where
   /-- `Re b > 0` (covers real `b > 0` — the `|q| = 1` fibre regime — and the
-  product-supported substrate branch `arg b = π/4`). -/
+  product-supported aether branch `arg b = π/4`). -/
   hb : 0 < b.re
   /-- `b`-shift relation (the "compact half", same shape as `Φ_q`'s
   `q`-difference equation).  Unguarded: its prefactor zeros are genuine zeros. -/

@@ -1291,6 +1291,25 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "critical",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: two label references replaced by block titles. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Lean ref `gasLiquidCriticalTemp` is a `def` (and `s3BoundaryAction` is `η·ħ`, not the stated surface integral); the existence of a phase transition is not asserted. Checked: e₊ = (σ+q⁻¹)/[2], e₋ = (q−σ)/[2] are orthogonal idempotents summing to 1 ✓; ℤ[q^±]/([2]) ≅ ℤ[i] ✓. Physical claims (gas/liquid/solid temperatures) have no proof"
+      },
+      {
+        "field_hash": {
+          "md": "90e97a7bbe83",
+          "ts": "fc7990820d0c",
+          "lean": "be9021a48b81"
+        },
+        "result": "warn",
+        "notes": "Now a definition block; s3BoundaryAction is defined directly rather than as the Stokes boundary integral in the md; Z[i] claim unformalised.",
+        "reviewed_at": "2026-12-11T16:08:28.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The md defines the boundary action via a Stokes boundary integral. Lean: noncomputable def s3BoundaryAction (phase-transition-boundary.lean:45) is a direct product expression, with critical temperatures defined from it (lines 56, 63) and gasLiquidCriticalTemp_pos (line 66), liquidSolid_lt_gasLiquid (line 89) proved. The Stokes identification and the Z[i] remark are not formalised; the splitting cited is proved elsewhere (lean/MathlibExt/ExtensionClass.lean)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1360,6 +1379,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "90e97a7bbe83",
+          "ts": "fc7990820d0c",
+          "lean": "be9021a48b81"
+        },
+        "result": "n/a",
+        "notes": "Block is now def:phase-transition-boundary (definition), not a result block.",
+        "reviewed_at": "2026-12-11T16:31:35.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts now exports definition() with label def:phase-transition-boundary; the referenced gasLiquidCriticalTemp (phase-transition-boundary.lean) is a def. Statement integrity applies to result blocks. For the record, s3BoundaryAction is defined as eta*hbar, not the Stokes integral the .md writes."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1672,6 +1710,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "90e97a7bbe83",
+          "ts": "fc7990820d0c",
+          "lean": "be9021a48b81"
+        },
+        "result": "n/a",
+        "notes": "Definition block; Lean-narrative divergence of a result claim does not apply.",
+        "reviewed_at": "2026-12-11T16:31:35.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "def:phase-transition-boundary is a definition; the Lean defines the critical temperatures (lines 45-63) and proves positivity/ordering lemmas. Note: s3BoundaryAction is eta*hbar rather than the .md's Stokes surface integral, worth an author look but not a result-claim divergence."
       }
     ],
     "da-citation-misuse": [

@@ -152,6 +152,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ce550b76ac1c",
+          "ts": "9f2af230cd18",
+          "lean": "32b868b77c7a"
+        },
+        "result": "pass",
+        "notes": "Library Lean states the block-integral identity with factor (-1)^{p+n} q^{-2p} q^{2n} = (-1)^w q^{-2w}, its unit property and writhe-only dependence, over a genuine Hecke algebra with central-idempotent hypotheses for the trivial and sign characters.",
+        "reviewed_at": "2026-12-11T16:38:33.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem pauli_factor_wedderburn (lean/QOU/MassTheory/Backing/PauliFactorWedderburn.lean) : for tau linear and e0, e1 with e0 a = trivialChar a e0, e1 a = signChar a e1, tau(e1 * wordVal w) * tau e0 = pauliFactor q q' (nPos w) (nNeg w) * (tau(e0 * wordVal w) * tau e1). pauliFactor_mul_inv shows it is a unit and pauliFactor_eq_of_writhe that it depends only on p - n. This is the .md's displayed identity; F_Pauli is a definition."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -413,6 +432,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ce550b76ac1c",
+          "ts": "9f2af230cd18",
+          "lean": "32b868b77c7a"
+        },
+        "result": "pass",
+        "notes": "Library Lean states the block-integral identity with factor (-1)^{p+n} q^{-2p} q^{2n} = (-1)^w q^{-2w}, its unit property and writhe-only dependence, over a genuine Hecke algebra with central-idempotent hypotheses for the trivial and sign characters.",
+        "reviewed_at": "2026-12-11T16:38:33.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem pauli_factor_wedderburn (lean/QOU/MassTheory/Backing/PauliFactorWedderburn.lean) : for tau linear and e0, e1 with e0 a = trivialChar a e0, e1 a = signChar a e1, tau(e1 * wordVal w) * tau e0 = pauliFactor q q' (nPos w) (nNeg w) * (tau(e0 * wordVal w) * tau e1). pauliFactor_mul_inv shows it is a unit and pauliFactor_eq_of_writhe that it depends only on p - n. This is the .md's displayed identity; F_Pauli is a definition."
       }
     ],
     "da-citation-misuse": [

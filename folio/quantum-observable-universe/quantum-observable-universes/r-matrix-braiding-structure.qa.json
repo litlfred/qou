@@ -1378,6 +1378,25 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "lean.ref BraidKnotOctonion.r_matrix_braiding_structure resolves to lean/BraidKnotOctonion/r_matrix_braiding_structure.lean, which is 'intentionally empty' (no declarations); the sibling braids-and-knots/r-matrix-braiding-structure.lean:98 has 'def r_matrix_braiding_structure ... : Prop := YangBaxterHolds comp R12 R13 R23 ∧ BraidRelationHolds comp Rcheck1 Rcheck2' over caller-supplied arbitrary data -- a named proposition, not a theorem; its docstring says 'Stated here as a named proposition over an arbitrary system, not asserted'. No universal R-matrix is constructed, Yang-Baxter and the braid-group representation are never proved; RMatrixEigenData/su2_fundamental_r_matrix only records q + (-q^-1) and q*(-q^-1) = -1. The .md's YBE and braid-representation claims have no Lean proof: vacuous.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "eba52a989485",
+          "ts": "ade02102d844",
+          "lean": "c2f4ac4d0faa"
+        },
+        "result": "fail",
+        "notes": "REREVIEW 2026-12-11: The proof derives Yang-Baxter from the three quasitriangularity axioms, the braid relation from YBE, and the eigenvalues q, -q^-1. The lean.ref r_matrix_braiding_structure is a def : Prop over an arbitrary magma (comp, R12, R13, R23, Rcheck1, Rcheck2), asserted nowhere; none of the three steps is in Lean. su2_fundamental_r_matrix only checks the sum/product of q and -q^-1.",
+        "reviewed_at": "2026-12-11T19:53:03.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "r-matrix-braiding-structure.lean:98"
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1465,6 +1484,44 @@
         "severity": "minor",
         "evidence": "The Lean does not DERIVE the md claim, it NAMES it. r-matrix-braiding-structure.lean defines YangBaxterHolds, BraidRelationHolds and their conjunction r_matrix_braiding_structure as Prop-valued definitions over caller-supplied data, and asserts none of them. The md states the Yang-Baxter equation R12 R13 R23 = R23 R13 R12 and the braid representation as facts. The gap is deliberate: the md attributes both to standard theory ('The underlying R-matrix theory is standard') for the universal R-matrix of U_q(su(2)), which this development never constructs. RMatrixEigenData / su2_fundamental_r_matrix (the Hecke eigenvalue content) are proved and untouched.",
         "notes": "Recorded warn after a repair that is a strict improvement, and it was recorded PASS in the worse state. The previous encoding was RMatrixBraidingContext, a class carrying V3, comp, R12, R13, R23, Rcheck1, Rcheck2 AND both claims as its own FIELDS, with r_matrix_braiding_structure and braid_rep_from_R_check each returning a claim field. Because the data were fields the instance chose them: measured, V3 := Nat, comp := (*), R12 := 2, R13 := 3, R23 := 5 discharges the Yang-Baxter field by ring, and the braid relation forces Rcheck1 = Rcheck2 in any commutative model. So the binder assumed nothing (AGENTS.md 3b-cond item 5). Naming without asserting is AGENTS.md 1a disposition 3. Bean qou-z9ws."
+      },
+      {
+        "field_hash": {
+          "md": "eba52a989485",
+          "ts": "31636ba362e1",
+          "lean": "c2f4ac4d0faa"
+        },
+        "result": "warn",
+        "notes": "Cited result (provedIn kassel1995); the Lean only names YBE and the braid relation as Props over arbitrary caller data, not for the U_q(su2) R-matrix.",
+        "reviewed_at": "2026-12-11T17:00:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.Braiding.r_matrix_braiding_structure (r-matrix-braiding-structure.lean:98) is a def : Prop := YangBaxterHolds comp R12 R13 R23 ∧ BraidRelationHolds comp Rcheck1 Rcheck2 over arbitrary comp and elements; it is not asserted and never mentions U_q(su(2)). The .md claim about the universal R-matrix is provedIn kassel1995; the library file BraidKnotOctonion/r_matrix_braiding_structure.lean is intentionally empty."
+      },
+      {
+        "field_hash": {
+          "md": "eba52a989485",
+          "ts": "ade02102d844",
+          "lean": "c2f4ac4d0faa"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Nothing vacuous is asserted, but a proposition with a Lean ref that is an unasserted definition is not 'proved' under the three-way rule. YangBaxterHolds on a magma loses the leg indices, so even as a named Prop it does not express R_12 R_13 R_23 on a tensor cube. The YBE-from-quasitriangularity step is formalisable abstractly.",
+        "reviewed_at": "2026-12-11T19:53:03.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "r-matrix-braiding-structure.lean:82"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1775,6 +1832,44 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "eba52a989485",
+          "ts": "31636ba362e1",
+          "lean": "c2f4ac4d0faa"
+        },
+        "result": "warn",
+        "notes": "Honest naming, nothing faked, but the Lean does not state the claim for the universal R-matrix; the result is carried by the citation. lean.ref namespace BraidKnotOctonion does not match the QOU.Braiding declaration.",
+        "reviewed_at": "2026-12-11T17:00:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.Braiding.r_matrix_braiding_structure (r-matrix-braiding-structure.lean:98) is a def : Prop := YangBaxterHolds comp R12 R13 R23 ∧ BraidRelationHolds comp Rcheck1 Rcheck2 over arbitrary comp and elements; it is not asserted and never mentions U_q(su(2)). The .md claim about the universal R-matrix is provedIn kassel1995; the library file BraidKnotOctonion/r_matrix_braiding_structure.lean is intentionally empty."
+      },
+      {
+        "field_hash": {
+          "md": "eba52a989485",
+          "ts": "ade02102d844",
+          "lean": "c2f4ac4d0faa"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Lean docstring says the .md 'attributes both to standard R-matrix theory' and so neither is asserted; the current -proof.md now gives a full derivation from cited Drinfeld axioms. Docstring stale relative to the proof.",
+        "reviewed_at": "2026-12-11T19:53:03.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "r-matrix-braiding-structure.lean:27"
       }
     ],
     "da-citation-misuse": [

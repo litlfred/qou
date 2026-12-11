@@ -389,7 +389,7 @@ end Hecke21
 section BoundednessDiagnostic
 
 /-- **Elliptic Regime Bound (`0 ≤ h² < 1 → |-(1 + h²)| < 2`):**
-When `h = q - q⁻¹` satisfies `0 ≤ h² < 1` (covering the physical substrate `h₀² ≈ 0.0437 < 1`),
+When `h = q - q⁻¹` satisfies `0 ≤ h² < 1` (covering the physical aether `h₀² ≈ 0.0437 < 1`),
 `|tr(ρ_{(2,1)}(V))| = |-(1 + h²)| < 2`, placing `ρ_{(2,1)}(V) ∈ SL₂` strictly inside the
 elliptic interval `(-2, 2)`. -/
 theorem elliptic_V_trace_bound {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]

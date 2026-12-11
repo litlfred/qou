@@ -1316,6 +1316,25 @@
         "severity": "critical",
         "evidence": "Lean takes `hdef : ∀ t, Hq t = selfSum + mutualLk` (t-independent) as a hypothesis, so conservation is assumed; its docstring says the Euler equation \"is not established here\". Items 3–4 not encoded. Item 3 is false as written: the displayed J_L(q) = exp(Σₙ (1/n) tr(Řⁿ)(q−q⁻¹)ⁿ) does not depend on L, so it would give the unknot and the trefoil the same Jones polynomial",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "2022450adb93",
+          "ts": "727845a6a4cf",
+          "lean": "a6bb9ef8e5b4"
+        },
+        "result": "warn",
+        "notes": "Now conj:. Honest conditional, but conservation follows from hypothesis hdef (H_q(t) equals one time-independent expression), i.e. the conservation content is assumed; CWF and Moffatt-Ricca are hypotheses; part 4 (q -> 1) is unencoded; no narrative proof in the md.",
+        "reviewed_at": "2026-12-11T16:04:35.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "md: 1. the quantum Euler equation conserves H_q, 2. writhe/twist/linking decomposition, 3. Jones refinement, 4. classical limit. Lean: theorem helicity_conservation (helicity-conservation.lean:156) takes (hdef : forall t, Hq t = selfHelicitySum fs + mutualLk) (line 158) plus CWFHolds and SelfHelicityIsLinking hypotheses; the module docstring says hdef is where the quantum Euler equation would enter, that this is not established here, and that md part (4) has no encoding in the file. The decomposition sum (selfSum_eq_writhe_add_twist) and the closure/Markov-path algebra for part 3 are genuinely proved. As a conjecture the encoding is honest but carries part 1 as an assumption."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1403,6 +1422,25 @@
         "severity": "minor",
         "evidence": "helicity-conservation.lean now derives md parts (1) and (2) but encodes NEITHER part (3) (Jones-polynomial refinement, J_L(q) = exp(sum_n tr(Rcheck^n)(q-q^-1)^n/n)) NOR part (4) (the q->1 classical Moffatt limit). Two of four md claims have no Lean at all. The two that are encoded are conditional on three unproved hypotheses: hdef (that H_q(t) is the same filament data at every t -- where the quantum Euler equation would enter), CWFHolds (Calugareanu-White-Fuller, cited not proved) and SelfHelicityIsLinking (Moffatt-Ricca, cited not proved).",
         "notes": "Recorded warn after a repair that is a strict improvement. The previous encoding was HelicityContext, a class carrying Hq/writhe/twist/linking/Wr/Tw/Lk AND all three claims as its own fields, with helicity_conservation, helicity_decomposition and helicity_cwf_relation each returning one field. Hq := fun _ => 0 with every scalar 0 satisfies every field, so the [HelicityContext] binder assumed nothing and all three declarations asserted nothing (AGENTS.md 3b-cond item 5). It was recorded pass in that state. The replacement makes the data PARAMETERS and derives both conjuncts of helicity_conservation: the decomposition by summing CWF against the Moffatt-Ricca identity (selfSum_eq_writhe_add_twist, by induction), and time-independence as a CONSEQUENCE of H_q(t) equalling one time-independent expression rather than as a second assumption. Bean qou-z9ws."
+      },
+      {
+        "field_hash": {
+          "md": "2022450adb93",
+          "ts": "727845a6a4cf",
+          "lean": "a6bb9ef8e5b4"
+        },
+        "result": "fail",
+        "notes": "Conservation is assumed: hdef makes H_q(t) equal a t-independent expression; items 3-4 not stated.",
+        "reviewed_at": "2026-12-11T16:28:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "helicity-conservation.lean:156 theorem helicity_conservation (Hq : R -> R) (fs) (mutualLk) (hdef : forall t, Hq t = selfHelicitySum fs + mutualLk) (hCWF) (hSelf) : HelicityConserved Hq and forall t, Hq t = writheTerm fs + twistTerm fs + mutualLk. Since the right side of hdef has no t, conservation (.md item 1, 'the quantum Euler equation strictly conserves H_q') follows by rw from an assumption; the docstring says this is where the quantum Euler equation 'would enter and is not established here'. Item 2's decomposition is genuine (selfSum_eq_writhe_add_twist) but item 4 has no encoding."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1713,6 +1751,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2022450adb93",
+          "ts": "727845a6a4cf",
+          "lean": "a6bb9ef8e5b4"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) assumes time-independence of H_q, i.e. the conservation law it claims to prove.",
+        "reviewed_at": "2026-12-11T16:28:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: any function Hq equal to a constant satisfies HelicityConserved, so L(B) is vacuous for item 1; the quantum Euler equation never appears. Only the writhe/twist bookkeeping of item 2 (under cited per-filament identities) carries content."
       }
     ],
     "da-citation-misuse": [

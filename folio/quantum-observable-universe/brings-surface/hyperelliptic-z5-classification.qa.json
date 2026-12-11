@@ -1346,6 +1346,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d839a49a4a6a",
+          "ts": "74574b78125d",
+          "lean": "f9e0f1933a7c"
+        },
+        "result": "fail",
+        "notes": "Conclusion g = 2 is the hypothesis hg returned; classification and isomorphism not stated",
+        "reviewed_at": "2026-12-11T16:29:37.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "minimal_z5_classification (lean/BraidKnotOctonion/minimal_z5_classification.lean:52) assumes hg : g = 2 and concludes g = 2 ∧ branch_count = 2g+2 ∧ branch_count = 6. Minimality of genus 2 and X ≅ y^2 = x^5 - 1 are not stated; the sibling's minimal_z5_branch_size (:41) is only the Diophantine 'admissible even n ≥ 4 ⇒ n ≥ 6'."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1665,6 +1684,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d839a49a4a6a",
+          "ts": "74574b78125d",
+          "lean": "f9e0f1933a7c"
+        },
+        "result": "warn",
+        "notes": "Lean circular, but the result is cited provedIn Bolza §6 and the caveat discloses the gap",
+        "reviewed_at": "2026-12-11T16:29:37.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection survives that L(B) (:52) returns its own hypothesis g = 2; mitigated because the block's status note cites the classification provedIn bolza1887 §6 pp. 66-69 and the caveat says minimality and the isomorphism are not formalised."
       }
     ],
     "da-citation-misuse": [

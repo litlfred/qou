@@ -19,7 +19,7 @@ specialisation of the generic shared `q : R`"; the type said no such thing.
 `q_real` was an independent field, so a context could set `q_real := 37` while
 carrying a Hecke algebra over an entirely unrelated `q`, and every proposition
 downstream still held. The claims were archimedean statements about *a* real
-number, not about *this* universe's substrate parameter.
+number, not about *this* universe's aether parameter.
 
 ## What this fixes, and what it does not
 
@@ -30,7 +30,7 @@ gone, so the two can no longer disagree by construction.
 `q_real_one_of_q_one` is the payoff and the test of whether the tie is worth
 anything: `q = 1 → q_real = 1`. It is a one-line consequence of `eval` being a
 ring hom, and it was **not provable at all** before — with `q_real` independent,
-the classical limit of the substrate parameter said nothing about the classical
+the classical limit of the aether parameter said nothing about the classical
 limit of the real one.
 
 **This is not the archimedean τ-functor, and inhabiting it is not progress on
@@ -42,7 +42,7 @@ no functoriality, no naturality, and no reference to the braided category. So an
 `ArchimedeanEval` instance is not evidence that the functor exists. What the
 mixin buys is exactly one thing — `q_real` is *some* ring-homomorphic image of
 `q` rather than an unrelated real — and that is enough to make the three
-propositions statements about the substrate parameter.
+propositions statements about the aether parameter.
 
 The genuine τ-functor would *supply* this `eval` with provenance. Until it
 exists, `eval` is a hypothesis, and it is labelled as one.
@@ -88,7 +88,7 @@ class ArchimedeanEval extends MarkovTraceContext where
       docstring. The τ-functor that would supply it with provenance is open. -/
   eval : letI := ringR; R →+* ℝ
 
-/-- The real substrate parameter, **derived** as `eval q` rather than posited.
+/-- The real aether parameter, **derived** as `eval q` rather than posited.
 
     Kept under the name the three descendants already used, so every existing
     `ctx.q_real` call site reads identically: dot notation resolves to this
@@ -101,7 +101,7 @@ noncomputable def ArchimedeanEval.q_real (ctx : ArchimedeanEval) : ℝ :=
 
     This is the whole point of the mixin. With `q_real` an independent field it
     was not provable — `q = 1` constrained nothing about the real parameter, so
-    a context could sit at the classical value of the substrate parameter and at
+    a context could sit at the classical value of the aether parameter and at
     an arbitrary real one simultaneously. -/
 theorem ArchimedeanEval.q_real_one_of_q_one (ctx : ArchimedeanEval)
     (hq : letI := ctx.ringR; ctx.q = 1) : ctx.q_real = 1 := by

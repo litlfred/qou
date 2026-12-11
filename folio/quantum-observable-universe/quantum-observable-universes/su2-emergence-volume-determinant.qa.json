@@ -1374,6 +1374,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e466d7512202",
+          "ts": "bc42b270e442",
+          "lean": "823b437b852d",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/su2_emergence_volume_determinant.lean"
+        },
+        "result": "pass",
+        "notes": "Volume preservation with c a non-zero-divisor forces det g = 1 and g ∈ SL(2, R), over any commutative ring.",
+        "reviewed_at": "2026-12-11T17:00:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.StandardModel.su2_emergence_volume_determinant_of_preserves (su2_emergence_volume_determinant.lean:135) takes c with c*x = 0 → x = 0 and hpres : volForm c (g v) (g w) = volForm c v w, and proves g.det = 1 ∧ ∃ s : SpecialLinearGroup (Fin 2) R, s = g, with volForm c v w = c*(v0 w1 - v1 w0)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1645,6 +1665,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e466d7512202",
+          "ts": "bc42b270e442",
+          "lean": "823b437b852d",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/su2_emergence_volume_determinant.lean"
+        },
+        "result": "pass",
+        "notes": "Objection rebutted: the hypotheses (rank-two fibre, form with value c on the basis, c not a zero divisor, preservation) and conclusion match the .md.",
+        "reviewed_at": "2026-12-11T17:00:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.StandardModel.su2_emergence_volume_determinant_of_preserves (su2_emergence_volume_determinant.lean:135) takes c with c*x = 0 → x = 0 and hpres : volForm c (g v) (g w) = volForm c v w, and proves g.det = 1 ∧ ∃ s : SpecialLinearGroup (Fin 2) R, s = g, with volForm c v w = c*(v0 w1 - v1 w0)."
       }
     ],
     "da-citation-misuse": [

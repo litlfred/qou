@@ -11,7 +11,7 @@ The **archimedean wall crossing**: the canonical map from the
 pre-archimedean formal Hecke algebra
 `Hecke_formal R := R[q, q⁻¹]^{Fin (heckeDim n)}` to the
 archimedean form `HeckeElement n := EuclideanSpace ℝ (Fin
-(heckeDim n))` via evaluation at the QOU substrate parameter
+(heckeDim n))` via evaluation at the QOU aether parameter
 `q := q_0 ∈ ℝ`.
 
 ## ⚠ Architectural role of this module
@@ -58,7 +58,7 @@ Consequences:
 
 - QOU manuscript §"Archimedean realization functor" — the
   formal categorical-to-real map.
-- `QOU.HeckeAlgebra.QSubstrate.q_0` — the substrate parameter.
+- `QOU.HeckeAlgebra.QSubstrate.q_0` — the aether parameter.
 -/
 
 namespace QOU.HeckeAlgebra.Realification

@@ -160,7 +160,7 @@ theorem qouMotivicGaloisCharacter_nondegenerate
 
 /-- **Non-Vacuity / Satisfiability Witness (`habiroMotivicCoherenceTrivialWitness`)**:
     Concrete inhabited `def` witness of `HabiroMotivicCoherenceHypothesis` over the trivial
-    motivic substrate `(ℤ, ℤ, trivialTarget)`, where at each prime $p$ the $m = 0$ Habiro
+    motivic aether `(ℤ, ℤ, trivialTarget)`, where at each prime $p$ the $m = 0$ Habiro
     term is `(p.val : ℤ)` and all higher terms $m \ge 1$ vanish. Deliberately a `def` rather
     than an `instance` so typeclass search never silently discharges the hypothesis. -/
 def habiroMotivicCoherenceTrivialWitness :

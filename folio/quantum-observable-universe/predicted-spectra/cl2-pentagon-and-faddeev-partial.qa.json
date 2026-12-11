@@ -1227,6 +1227,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d25732eeb869",
+          "ts": "26c5bed07d44",
+          "lean": "41025ff283c9"
+        },
+        "result": "pass",
+        "notes": "the two boundary identities are stated verbatim",
+        "reviewed_at": "2026-12-11T16:42:57.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "partial_closures_at_boundary_statement (predicted-spectra/cl2-pentagon-and-faddeev-partial.lean:138) proves Cl_2 0 − Cl_2 0 + Cl_2 0 − Cl_2 0 + Cl_2 0 = 0 and ∀ q n, (1 − q)·log(partialProductLocal q 0 n) − LiTwo 0 = 0. These are exactly the two .md bullets."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1548,6 +1567,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d25732eeb869",
+          "ts": "26c5bed07d44",
+          "lean": "41025ff283c9"
+        },
+        "result": "pass",
+        "notes": "claims are trivial boundary cases and the .md says so; Lean matches",
+        "reviewed_at": "2026-12-11T16:42:57.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: both statements are near-trivial (Cl₂(0) = 0, Φ_n(0;q) = 1). Rebutted: the .md claims only these boundary cases, labelled as such, so L(B) neither overclaims nor weakens."
       }
     ],
     "da-citation-misuse": [

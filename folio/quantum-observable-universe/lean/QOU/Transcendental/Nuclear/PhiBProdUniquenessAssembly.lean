@@ -8,12 +8,12 @@ The capstones (`FaddeevUniquenessBoundedCapstone`, `FaddeevUniquenessCapstone`) 
 Faddeev–Volkov uniqueness leg for a **generic** `FaddeevPhi` reference `Φ₂`, modulo the two
 *structural* class hypotheses (`[FaddeevPhi b Φ₂]`, `(b²).im ≠ 0`) plus the single analytic
 endowment (strip boundedness, or same divisor). This file discharges **both structural
-hypotheses for the concrete `Φ_b = phiBProd`** on the substrate branch, using the two
-`PhiBProd` substrate facts:
+hypotheses for the concrete `Φ_b = phiBProd`** on the aether branch, using the two
+`PhiBProd` aether facts:
 
 * `faddeevPhi_phiBProd_substrate` — `phiBProd` *is* a `FaddeevPhi` solution at `substrateB t`
   (the modular-double product, `Multipliable` discharged for `Im b² > 0`);
-* `substrateB_sq_im_pos` — the substrate lattice is nondegenerate (`(b²).im > 0`).
+* `substrateB_sq_im_pos` — the aether lattice is nondegenerate (`(b²).im > 0`).
 
 So for the **explicit product** `Φ_b = phiBProd (substrateB t)`, Faddeev–Volkov uniqueness
 reduces to exactly **one** analytic input — the state-integral strip **boundedness** of the

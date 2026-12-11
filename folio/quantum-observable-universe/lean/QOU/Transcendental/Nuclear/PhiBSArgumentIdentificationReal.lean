@@ -47,7 +47,7 @@ theorem fibreB_sq {q₀ : ℝ} (h : 1 ≤ q₀) :
     fibreB q₀ ^ 2 = Real.log q₀ / (2 * Real.pi) :=
   Real.sq_sqrt (div_nonneg (Real.log_nonneg h) (by positivity))
 
-/-- **The fibre modular parameter at the substrate is the pure phase `e^{i · ln q₀ / 2}`.** -/
+/-- **The fibre modular parameter at the aether is the pure phase `e^{i · ln q₀ / 2}`.** -/
 theorem fibreQParam_fibreB {q₀ : ℝ} (h : 1 ≤ q₀) :
     fibreQParam (fibreB q₀)
       = Complex.exp (Complex.ofReal (Real.log q₀ / 2) * Complex.I) := by

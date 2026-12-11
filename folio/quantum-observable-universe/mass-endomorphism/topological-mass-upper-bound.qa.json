@@ -19,6 +19,25 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "minor",
         "evidence": "[first review 2026-11-21] The statement bounds m(rho) by norm tr_desc + sum_i norm tr_trans(rho, p_i). lean.ref QOU.Torsion.mass_upper_bound_localised resolves to the sibling. It proves, over any seminormed additive commutative group, that hsplit : total = descended + sum transient implies norm total <= norm descended + sum norm transient (norm_add_le, norm_sum_le); it is sorry-free. This is the inequality the statement asserts, with the split as a hypothesis. Not encoded: the split itself (tr(alpha) = tr_desc + sum tr_trans, supplied by the cat-eigenspace and cat-transient lemmas), and the identification m(rho) = norm of tr(alpha). Both are disclosed in the ts scope note, so this is an honest partial formalisation rather than a mismatch. The extra lemma transient_trace_eq_zero_of_global_compat is correct and relevant: under global trace compatibility every transient term vanishes. The module docstring calls the descent map an idempotent, a small slip; it is an involution whose +1 projection is idempotent."
+      },
+      {
+        "field_hash": {
+          "md": "378f4a42564d",
+          "ts": "f2f8f7a4b524",
+          "lean": "80cdeaf92e18"
+        },
+        "result": "warn",
+        "notes": "Lean proves the triangle-inequality step with the descended/transient split as hypothesis hsplit over an abstract seminormed group; split comes from sibling lemmas, not composed in Lean",
+        "reviewed_at": "2026-12-11T16:16:21.000Z",
+        "reviewed_sha": "3b24c464eb76bb7087099c65048cd9e88d633ca6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: m(ϱ) ≤ ‖tr_desc(ϱ)‖ + Σ_{i=1}^N ‖tr_trans(ϱ,p_i)‖. Lean QOU.Torsion.mass_upper_bound_localised (topological-mass-upper-bound.lean) takes total descended transient with hsplit : total = descended + Σ transient i and proves ‖total‖ ≤ ‖descended‖ + Σ ‖transient i‖ by norm_add_le and norm_sum_le, sorry-free. The categorical narrative proof (prf:topological-mass-categorical) is the same argument: linear trace splits via lem:topological-mass-cat-eigenspace/-transient, then the triangle inequality, and it explains why equality is not forced. Faithful to the final step, but the trace, ϱ and the split are abstracted away rather than instantiated."
       }
     ]
   },

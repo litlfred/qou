@@ -5,17 +5,18 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prf-categorical-lichnerowicz",
+  "@id": "papers/quantum-observable-universe/blocks/rem-categorical-lichnerowicz-argument",
   "@type": [
-    "folio-assistant-sci:Proof",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prf:categorical-lichnerowicz",
-  "kind": "proof",
-  "title": "Proof of Categorical Lichnerowicz identity from a $q$-Weitzenböck identity",
+  "label": "rem:categorical-lichnerowicz-argument",
+  "kind": "remark",
+  "title": "Where the two hypotheses of the conditional Lichnerowicz identity come from",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-lichnerowicz"
+    "papers/quantum-observable-universe/blocks/rem-categorical-lichnerowicz"
   ],
+  "interprets": "papers/quantum-observable-universe/blocks/rem-categorical-lichnerowicz",
   "cites": [
     "references/lichnerowicz1963"
   ],

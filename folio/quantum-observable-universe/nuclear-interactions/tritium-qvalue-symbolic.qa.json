@@ -802,7 +802,7 @@
           "in_degree": 0,
           "cone_size": 4,
           "depth": 4,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 5,
           "edge_span_mean": 5,
           "worst_target": ""
@@ -1410,6 +1410,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d4bcb4e117cb",
+          "ts": "865771b8eeaa",
+          "lean": "03f528f80ba0",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/tritium_qvalue_symbolic.lean"
+        },
+        "result": "pass",
+        "notes": "Closed form derived by algebra from the branching inputs a, b and Q = ab(a-b)m_e.",
+        "reviewed_at": "2026-12-11T16:45:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "tritium_qvalue_symbolic (Confinement/tritium_qvalue_symbolic.lean:69) rewrites Q = a*b*(a-b)*m_e with a = -h/2, b = -3(q^2-1)(q^2+1)^2/(4q^3), h = q - q^-1 and proves Q = m_e*3(q^2-1)^3(q^2+1)^2(3q^4+4q^2+3)/(32q^7), the .md's displayed closed form; the inputs are those of the cited branching factorisation."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1720,6 +1740,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d4bcb4e117cb",
+          "ts": "865771b8eeaa",
+          "lean": "03f528f80ba0",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/tritium_qvalue_symbolic.lean"
+        },
+        "result": "pass",
+        "notes": "Closed form derived by algebra from the branching inputs a, b and Q = ab(a-b)m_e.",
+        "reviewed_at": "2026-12-11T16:45:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "tritium_qvalue_symbolic (Confinement/tritium_qvalue_symbolic.lean:69) rewrites Q = a*b*(a-b)*m_e with a = -h/2, b = -3(q^2-1)(q^2+1)^2/(4q^3), h = q - q^-1 and proves Q = m_e*3(q^2-1)^3(q^2+1)^2(3q^4+4q^2+3)/(32q^7), the .md's displayed closed form; the inputs are those of the cited branching factorisation."
       }
     ],
     "da-citation-misuse": [

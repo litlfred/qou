@@ -27,6 +27,11 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-11",
+      body: "Restated (owner card 2026-12-11, \"Apply all\"): the degeneracy section no longer says the optimal value is identically zero. It says the optimal value is >= 0 (row 1 of G is the objective), with equality iff some feasible point has t.x = 0; the equality case is exhibited at n = 3 by the exact witness. The 2026-08-24 caveat's 'identically 0 for every n' is superseded by this.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-11",
       body: "Result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rules 3 and 4). The old lean.ref QOU.Confinement.operator_selection_lp did not resolve, and the declaration of that name assumed the zero-gap identity it was meant to prove. The statement is narrowed to items 1-4, exactly QOU.MassTheory.Backing.OperatorSelectionLp.operator_selection_lp_partial, now the lean.ref. The unproved claim that the optimal value is zero whenever feasible, the n = 3 vertex count, strong duality (cited) and complementary slackness moved to rem:operator-selection-lp-degeneracy.",
     },
     {

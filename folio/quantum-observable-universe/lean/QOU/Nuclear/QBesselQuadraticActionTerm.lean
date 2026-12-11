@@ -12,7 +12,7 @@ re-proposed. It is deliberately narrow — read the scope note before citing it.
 
 The qbk2 exploration asked whether the **second-kind Hahn–Exton q-Bessel
 "quadratic action" term**, weighted by the *forced* Markov measure `y_λ`
-(substrate-fixed, no free parameter), supplies the deuteron binding
+(aether-fixed, no free parameter), supplies the deuteron binding
 `B(D) = m_e · Σ_λ y_λ χ_λ Δ_λ`. With the forced weights the term collapses to
 1–6 % of `B(D)` — at least 15× too small. Mechanism of the deflation: `y_λ`
 concentrates on the low Wedderburn blocks (`[6]`, `[5,1]`, `y ≈ 0.059`, small

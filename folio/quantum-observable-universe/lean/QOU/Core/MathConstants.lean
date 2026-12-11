@@ -14,7 +14,7 @@ Formal declarations for the four fundamental derived constants
 of the Quantum Observable Universe: speed of light, operational
 entropy, Hausdorff dimension, and gravitational constant.
 
-These are algebraic functions of the substrate parameter q.
+These are algebraic functions of the aether parameter q.
 -/
 
 
@@ -61,7 +61,7 @@ noncomputable def operationalEntropy {M : Type*} (sp : ArchimedeanAetherField M)
 
 /-! ## §3  Hausdorff Dimension -/
 
-/-- **Hausdorff dimension** of the Julia set at substrate parameter q.
+/-- **Hausdorff dimension** of the Julia set at aether parameter q.
     d_H(q) = (2q - 1)^2 / q^3.
     Label: rem:hausdorff-dimension-recurrence -/
 noncomputable def hausdorffDimension {M : Type*} (sp : ArchimedeanAetherField M)

@@ -90,7 +90,7 @@ theorem bar_even_invariant_pure_uk_term {R : Type u} [CommRing R]
 /-- **The N=2 bar-even invariant test: $R(q,\xi) - R(q^{-1},\xi^{-1}) = 0$
     on the N=2 factor.**
 
-    The bar-involution acts on the symbolic substrate by $b \mapsto b$
+    The bar-involution acts on the symbolic aether by $b \mapsto b$
     (manifestly q-symmetric: $b^2(q^{-1}) = b^2(q)$ in the ring of
     Laurent polynomials, verified symbolically in
     `qbeta_symbolic_chain_alpha_b.py`) and $\hbar^2 \mapsto q^2 \cdot
@@ -103,7 +103,7 @@ theorem bar_even_invariant_pure_uk_term {R : Type u} [CommRing R]
     (root-of-unity case) — a formal statement matching the audit doc's
     "fibre-level / cyclotomic" framing.
 
-    For the substrate q in $1 < q < 1 + \sqrt{2}$ (proton-anchor region),
+    For the aether q in $1 < q < 1 + \sqrt{2}$ (proton-anchor region),
     the factor $q^4 - 1 \neq 0$, so the N=2 ladder factor IS bar-asymmetric
     at the archimedean level — exactly the obstruction PR #1840 flagged.
     The bar-even discriminant CORRECTLY identifies this asymmetry as the

@@ -47,7 +47,7 @@ variable {R : Type*}
 def kappa21 [Field R] (q : R) : R := (q - 1) ^ 3 * (q + 1) / q ^ 2
 
 /-- **The carrier is nonzero away from `q ∈ {0, 1, −1}`.** Hence
-    `S := c_3^odd / κ_(2,1)(q_0)` is well-defined at the substrate anchor
+    `S := c_3^odd / κ_(2,1)(q_0)` is well-defined at the aether anchor
     (`q_0 ≈ 1.11 ∉ {0,1,−1}`). -/
 theorem kappa21_ne_zero [Field R] (q : R) (h0 : q ≠ 0) (h1 : q ≠ 1)
     (hm1 : q ≠ -1) : kappa21 q ≠ 0 := by

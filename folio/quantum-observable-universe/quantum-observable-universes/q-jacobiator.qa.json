@@ -1388,6 +1388,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "01f9471a19f2",
+          "ts": "6a05c52930bc",
+          "lean": "18f6722f5547"
+        },
+        "result": "pass",
+        "notes": "Lean bundles antisymmetry of [·,·]_q, the Jacobiator formula -p(1-p)Σ_cyc dΘ(V,W)L_ξU for horizontal fields, Leibniz ⇒ Jac = 0, and the Darboux counterexample (U = zV, V = ∂_x + y∂_z, W = ∂_y) with Jac ≠ 0 over a domain for p ≠ 0,1; matches the .md, the global extension being a cited remark.",
+        "reviewed_at": "2026-12-11T16:58:11.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "q_jacobiator_statement (q-jacobiator.lean:185) proves qbr antisymmetry, jac Θ L p U V W = -(p(1-p))•(levi V W•L U + …) given Θ U = Θ V = Θ W = 0 and Θ[V,W] = -levi V W, jac = 0 under Leibniz, and in the Darboux model jac ≠ 0 and ¬Leibniz for p ≠ 0, 1 over an integral domain (darboux_jac_apply_x gives value -p(1-p) on x)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1708,6 +1727,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "01f9471a19f2",
+          "ts": "6a05c52930bc",
+          "lean": "18f6722f5547"
+        },
+        "result": "pass",
+        "notes": "Objection that the full contact-manifold claim is unproved is pre-empted: the .md marks the bump-function extension as 'Remark (not part of the proved statement)' and cites it.",
+        "reviewed_at": "2026-12-11T16:58:11.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: the Levi identity Θ[V,W] = -dΘ(V,W) is a hypothesis in the general formula; it is the standard Cartan identity for horizontal fields and is discharged concretely in the Darboux model (hlevi), so L(B) (q-jacobiator.lean:185) carries every proved clause of S(B)."
       }
     ],
     "da-citation-misuse": [

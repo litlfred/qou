@@ -68,7 +68,7 @@ noncomputable def quantumInt (n : ℕ) (q : ℝ) : ℝ :=
 Empirically discovered in PR #1781 to appear in BOTH m_μ V9 (rung 2,
 h⁴ jet) and Q_β c_3 (rung 1, h¹ jet). The `5²` denominator parallels
 the m_μ R9 `/5` denominator. Conjectural origin: T(2,5) cinquefoil
-framing factor of the substrate (see Theorem 5 below). -/
+framing factor of the aether (see Theorem 5 below). -/
 noncomputable def habiroT25 (q : ℝ) : ℝ := quantumInt 3 q / 25
 
 /-! ## m_μ closure components (R9 + V9) -/
@@ -188,7 +188,7 @@ The `1/n²` framing-ladder family is realised by
 **Proven** via the explicit witness.
 
 The DEEP CATEGORICAL CLAIM — that this family IS the T(2,n) cinquefoil
-framing factor at the substrate level, with the n=5 selection matching
+framing factor at the aether level, with the n=5 selection matching
 the muon's torus-knot assignment from
 [`lepton_t2n_torus_tower.py`](../../../../../computations/lepton_t2n_torus_tower.py)
 — is conjectural. It is open (bean `qou-n2un`). -/
@@ -374,7 +374,7 @@ theorem delta_total_mmu_factored (q : ℝ) :
   unfold delta_total_mmu delta_R9 delta_V9
   ring
 
-/-- **Theorem 17 (proved).** Substrate `ℏ_q` is strictly positive on
+/-- **Theorem 17 (proved).** Aether `ℏ_q` is strictly positive on
 the physical regime `q > 1`. Foundational positivity lemma needed for
 downstream sign-tracking in the closure formulas. -/
 theorem hbarQ_pos_of_one_lt_q (q : ℝ) (hq : 1 < q) : 0 < hbarQ q := by
@@ -435,7 +435,7 @@ class; that class was removed 2026-11-15 because it asserted nothing. -/
   Wenzl-Hoefsmit operator (currently unidentified in Lean).
 - `cinquefoil_framing_t25_origin` (Theorem 5 deep claim): the framing
   family `fun n r => [3]_r / n²` is the T(2,n) cinquefoil framing
-  factor at the substrate level. -/
+  factor at the aether level. -/
 /-! **Removed 2026-11-15: the `UniversalHabiroStructure` class itself.**
 Both fields were `True` and, since the 2026-08-21 correction below, no
 theorem took it as a hypothesis. The two open claims it named stay open and

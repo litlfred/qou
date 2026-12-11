@@ -41,7 +41,7 @@ $$
 *This verifies axiom~(4) of
 [quantum observable universe](#def:quantum-observable-universe).
 
-    The Lean encoding below states the manuscript claim over a context class and discharges it from the class's fields (§3b-conditional). The declaration type-checks as a complete term; the substantive mathematical content is carried by the context-class axioms, and a full derivation from substrate primitives remains pending. -/
+    The Lean encoding below states the manuscript claim over a context class and discharges it from the class's fields (§3b-conditional). The declaration type-checks as a complete term; the substantive mathematical content is carried by the context-class axioms, and a full derivation from aether primitives remains pending. -/
 -- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-4.ts
 theorem exists_axiom_4_volume {R : Type*} [ctx : ExistsAxiom4VolumeContext R] :
     ∀ g h : ctx.G, ctx.ε g = ctx.ε h := by

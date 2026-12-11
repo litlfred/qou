@@ -56,7 +56,7 @@ the pipeline is sound.
   log-log slope estimate `≈ 6.06`; it is now the exact valuation `6`.
 * The A=4 sign is now **derived**: the leading coefficient is `−96 < 0` at even
   order `6`, so `1 − τ₄ < 0` on a punctured neighbourhood of `q = 1`
-  (`(q−1)⁶ > 0` there), *and* the sign is exactly negative at the substrate pin.
+  (`(q−1)⁶ > 0` there), *and* the sign is exactly negative at the aether pin.
   Previously the sign entered only as the measured `tauL4Measured > 1`.
 * **Not claimed:** the closed form itself is not re-derived inside Lean — it is a
   degree-34 rational function in `s` produced by the witness-backed symbolic

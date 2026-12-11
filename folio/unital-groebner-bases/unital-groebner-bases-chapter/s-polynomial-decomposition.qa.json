@@ -26,6 +26,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2e1c243fc0cb",
+          "ts": "bc649d6a4e6a"
+        },
+        "result": "fail",
+        "notes": "No Lean resolves: the .ts has no lean field (meta formalStatus 'none') and no sibling .lean; the block is a proposition with a narrative proof but neither a Lean proof, a provedIn citation nor a conjecture status. The related library lemma covers only n = 2 over a Field (per the .ts caveat), so it is not a substitute.",
+        "reviewed_at": "2026-12-11T16:04:25.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: 'suppose that f_1, ..., f_n in A satisfy LM(f_i) = alpha and LC(f_i) in R^x. Then if f := sum_i c_i f_i ... satisfies LM(f) < alpha then we may write f = sum_{i != j} d_{i,j} S_{i,j}'. The .ts is proposition({label: 'prop:s-polynomial-decomposition', meta: { formalStatus: 'none' }, proofs: ['prf:s-polynomial-decomposition']}) with no lean and no provedIn; no s-polynomial-decomposition.lean exists. The caveat: 'The related UGB.UnitalGroebner.s_polynomial_decomposition ... cover only n = 2, over a Field, with nonzero leading coefficients in place of units of R.' The narrative proof is the telescoping sum c_1 a_1 S_{1,2} + (c_1 a_1 + c_2 a_2) S_{2,3} + ..., with the hypothesis read as sum c_i a_i = 0 (settled editorial note b)."
       }
     ],
     "voice-statement-no-interpretation": [
@@ -191,6 +209,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2e1c243fc0cb",
+          "ts": "bc649d6a4e6a"
+        },
+        "result": "fail",
+        "notes": "Proposition with no Lean and no provedIn citation.",
+        "reviewed_at": "2026-12-11T17:00:31.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts proposition has no lean ref and no provedIn; its note records 'No Lean statement formalizes Proposition 7'."
       }
     ],
     "voice-status-leak": [
@@ -1509,6 +1545,26 @@
         "reviewed_at": "2026-08-15T10:31:01.678Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "sentence lengths speakable"
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "2e1c243fc0cb",
+          "ts": "bc649d6a4e6a"
+        },
+        "result": "fail",
+        "notes": "No Lean backs the proposition and it is not provedIn-cited, so the objection (no formal statement) stands.",
+        "reviewed_at": "2026-12-11T17:00:31.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts proposition has no lean ref and no provedIn; its note records 'No Lean statement formalizes Proposition 7'."
       }
     ]
   },

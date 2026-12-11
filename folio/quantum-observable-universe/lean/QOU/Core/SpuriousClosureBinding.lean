@@ -25,7 +25,7 @@ this term and must subtract it before a physical binding is read off.
   assembly is exactly `m · log δ`.
 * `spuriousBinding_pos` — it is strictly positive whenever `δ > 1` and `m > 0`: the artefact always
   has the sign of *binding*, never of anti-binding, so it can never be spotted by a sign check.
-* `loopValue_gt_one` — the substrate is always in that regime (`q > 1 ⇒ q + q⁻¹ > 1`), so the
+* `loopValue_gt_one` — the aether is always in that regime (`q > 1 ⇒ q + q⁻¹ > 1`), so the
   artefact is never absent. (`ClosureNormalisationDefect.loopValue_ne_one` gives `≠ 1`; the strict
   inequality is what fixes the sign.)
 * `physicalBinding_eq` — the correction: the physical binding is the naive one minus `m · log δ`.

@@ -32,7 +32,7 @@ further mismatches are visible in the formalisation and are worth recording
 because they are independent of the `q = 1` collapse:
 
 * `wenzlClosedForm` carries the prefactor `QSubstrate.markovParameter ^ (n-1)`,
-  and `markovParameter` is a **bare constant** pinned at the substrate `q_0`.
+  and `markovParameter` is a **bare constant** pinned at the aether `q_0`.
   It does not depend on the `q` the statement quantifies over, so the claimed
   identity would have to hold for a `q`-varying sum against a `q`-independent
   prefactor.

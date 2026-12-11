@@ -6,7 +6,7 @@ import QOU.MassTheory.PairSkeinMassConventionD
 /-!
 # QOU.FlavorDressing.dressed_mass_from_substrate_split
 
-The substrate-pure derivation of the down–up dressed-quark
+The aether-pure derivation of the down–up dressed-quark
 mass splitting:
 
 ```
@@ -26,7 +26,7 @@ namespace QOU.FlavorDressing
 
 open Flavor
 
-/-- The leading-order substrate factor
+/-- The leading-order aether factor
 
     `s(q) = (q − 1)² · (1 − q⁻⁴) / 3 · q(q² + 1) / (q⁴ + 1)`
 
@@ -42,7 +42,7 @@ noncomputable def aether_split_factor (q : ℝ) : ℝ :=
 
 @[deprecated (since := "2026-11-27")] alias substrate_split_factor := aether_split_factor
 
-/-- **Classical limit at `q = 1` (proved):** the substrate splitting factor
+/-- **Classical limit at `q = 1` (proved):** the aether splitting factor
     `aether_split_factor q` vanishes identically at `q = 1` because of the
     `(q - 1)^2` prefactor. -/
 theorem aether_split_factor_at_one :
@@ -95,7 +95,7 @@ theorem pairSkeinNucleonSplit_of_nucleonMassD
     its own hypothesis (AGENTS.md §3b-cond item 5). The class now carries
     only the conjecture's input, the nucleon split, and the theorem derives
     the quark splitting from it. -/
--- Ref: [leitner2026] mass-theory/flavor-dressed-mass-from-substrate-split
+-- Ref: [leitner2026] mass-theory/flavor-dressed-mass-from-aether-split
 theorem dressed_mass_from_substrate_split
     (F : FlavorDressingFunctor) (m_p m_n q : ℝ)
     [h : FlavorSplitSubstrateMass m_p m_n q]

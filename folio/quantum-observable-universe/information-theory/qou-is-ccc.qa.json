@@ -27,25 +27,6 @@
     "bib-cite-resolves": [
       {
         "field_hash": {
-          "md": "29ad0f6178a8",
-          "ts": "1e283666b9f8",
-          "lean": "90e1e75ffecb",
-          "lean_statement": "6ff7241d221a"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-extended.ts",
-          "version": "v1",
-          "script_hash": "9b284af269a5",
-          "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72",
-          "deps_hash": "f80c1e975a60"
-        },
-        "reviewed_at": "2026-09-14T21:44:29.134Z",
-        "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
-      {
-        "field_hash": {
           "md": "6b2fa579a51c",
           "ts": "1e283666b9f8"
         },
@@ -62,6 +43,25 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "29ad0f6178a8",
+          "ts": "1e283666b9f8",
+          "lean": "90e1e75ffecb",
+          "lean_statement": "6ff7241d221a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-extended.ts",
+          "version": "v1",
+          "script_hash": "9b284af269a5",
+          "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72",
+          "deps_hash": "f80c1e975a60"
+        },
+        "reviewed_at": "2026-09-14T21:44:29.134Z",
+        "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
       }
     ],
     "milnor-amalgamated-flow": [
@@ -84,19 +84,6 @@
     ],
     "proof-narrative-lean-equiv": [
       {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Drifted Lean file found via module path components. Both Lean and MD files exist and appear substantive.",
-        "reviewed_at": "2026-07-08T01:05:41.000Z",
-        "reviewed_sha": "150027a6d84e5f98eba54dcf37e09e7dbbba2bc0",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
         "field_hash": {
           "md": "6b2fa579a51c",
           "ts": "1e283666b9f8"
@@ -112,6 +99,19 @@
         "notes": "block has no .lean sibling"
       },
       {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Drifted Lean file found via module path components. Both Lean and MD files exist and appear substantive.",
+        "reviewed_at": "2026-07-08T01:05:41.000Z",
+        "reviewed_sha": "150027a6d84e5f98eba54dcf37e09e7dbbba2bc0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
         "field_hash": {
           "md": "e93396f4b1b1",
           "ts": "73bc14b412a9"
@@ -125,6 +125,66 @@
         "reviewed_at": "2026-12-11T15:36:49.403Z",
         "reviewed_sha": "d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1",
         "evidence": "qou_is_ccc_statement (HorizonConformalInvarianceStatement.lean:68-80): CCC-1 lambda N = N; CCC-3 degree-0 classes vanish in M/N and equal boundary data iff difference in N. Matches narrowed statement; CCC-2 moved to conj:aeon-boundary-inheritance (tracking qou-e9sy, bean exists). Axioms propext, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "8a7b25aea24b",
+          "ts": "1e283666b9f8",
+          "lean": "04f46821619b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean"
+        },
+        "result": "fail",
+        "notes": "Self-assuming: qou_is_ccc projects the three JetHorizon fields that are its conclusions; CCC-1 (rescaling invariance of A1/A0, A2/A0) is not stated in Lean",
+        "reviewed_at": "2026-12-11T16:16:21.000Z",
+        "reviewed_sha": "3b24c464eb76bb7087099c65048cd9e88d633ca6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement CCC-1: the boundary datum (A_1/A_0, A_2/A_0)|_{S_b} 'is invariant under rescaling of A_0'; CCC-3: degree-0 vanishes and only degree ≥1 data crosses. Lean QOU.qou_is_ccc (InformationTheory/JetHorizon.lean:306) concludes (∀ s, s = H.algebra.zero 0) ∧ (∃ s, s ≠ zero 1) ∧ (∃ s, s ≠ zero 2) := ⟨H.degree_zero_vanishes, H.degree_one_leaks, H.degree_two_leaks⟩, three projections of structure fields (JetHorizon.lean:57-65) that are exactly the conclusions. Nothing about rescaling invariance, conformal class or the Frobenius pairing degenerating appears, so CCC-1 is not formalised and CCC-3 is assumed, not derived."
+      },
+      {
+        "field_hash": {
+          "md": "8a7b25aea24b",
+          "ts": "c3f8df4b13c1",
+          "lean": "5f5d90928820",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean"
+        },
+        "result": "pass",
+        "notes": "Fix (b): qou_is_ccc now states CCC-1 as rescaling invariance of the boundary datum for every unit (via horizon_conformal_invariance, not a projection) and CCC-3 as degree-0 vanishing (the defining property of a jet horizon, def:jet-horizon) plus identical vanishing of every degree-0 pairing that is zero on the zero section. CCC-2 is conjectural and excluded in the statement. The leak fields are no longer in the conclusion.",
+        "reviewed_at": "2026-12-11T19:19:53.000Z",
+        "reviewed_sha": "1e07de282ce0e25bcd99dd853898f168fa1320d9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "JetHorizon.lean:324; qou-is-ccc-proof.md CCC-1 and CCC-3 paragraphs"
+      },
+      {
+        "field_hash": {
+          "md": "8a7b25aea24b",
+          "ts": "c3f8df4b13c1",
+          "lean": "5f5d90928820",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Narrative CCC-1 (unit generates unit ideal, lambda A_0 = A_0, same zero locus) is exactly horizon_conformal_invariance as used in qou_is_ccc; CCC-3 (degree-0 sections are zero, any pairing zero on the zero section vanishes identically) matches the third conjunct. CCC-2 excluded in both.",
+        "reviewed_at": "2026-12-11T19:53:18.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean:324"
       }
     ],
     "proof-statement-integrity": [
@@ -140,6 +200,46 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8a7b25aea24b",
+          "ts": "1e283666b9f8",
+          "lean": "04f46821619b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean"
+        },
+        "result": "fail",
+        "notes": "Conclusion is three projections of the JetHorizon structure fields; CCC-1 rescaling invariance absent.",
+        "reviewed_at": "2026-12-11T16:31:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "qou_is_ccc (JetHorizon.lean:306) concludes (forall s, s = zero 0) and (exists s, s != zero 1) and (exists s, s != zero 2) := <H.degree_zero_vanishes, H.degree_one_leaks, H.degree_two_leaks>, exactly the structure fields (lines 57-65). The .md CCC-1 asserts invariance of (A_1/A_0, A_2/A_0)|_{S_b} under rescaling of A_0; no rescaling appears."
+      },
+      {
+        "field_hash": {
+          "md": "8a7b25aea24b",
+          "ts": "c3f8df4b13c1",
+          "lean": "5f5d90928820",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: qou_is_ccc is non-vacuous but near-tautological: CCC-1 is Ideal.span{u}=top for a unit u, with modules N1,N2 and generator g arbitrary and not connected to the JetHorizon H; CCC-3 is the structure field JetHorizon.degree_zero_vanishes (definitional, as the md admits). No measured values.",
+        "reviewed_at": "2026-12-11T19:53:18.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean:324"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -219,6 +319,21 @@
     ],
     "proof-rater-strategy-clarity": [
       {
+        "field_hash": {
+          "md": "6b2fa579a51c",
+          "ts": "1e283666b9f8"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-sweep.ts",
+          "actor": "local-sweep",
+          "version": "v1"
+        },
+        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
+        "notes": "block has no .lean sibling"
+      },
+      {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
         "reviewed_at": "2026-07-08T00:35:07.000Z",
@@ -233,21 +348,6 @@
         "score": {
           "value": 0.85
         }
-      },
-      {
-        "field_hash": {
-          "md": "6b2fa579a51c",
-          "ts": "1e283666b9f8"
-        },
-        "result": "n/a",
-        "reviewer": {
-          "kind": "script",
-          "id": "pipeline/qa-sweep.ts",
-          "actor": "local-sweep",
-          "version": "v1"
-        },
-        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
-        "notes": "block has no .lean sibling"
       }
     ],
     "proof-rater-goal-plausibility": [
@@ -270,6 +370,21 @@
     ],
     "proof-rater-novelty": [
       {
+        "field_hash": {
+          "md": "6b2fa579a51c",
+          "ts": "1e283666b9f8"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-sweep.ts",
+          "actor": "local-sweep",
+          "version": "v1"
+        },
+        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
+        "notes": "block has no .lean sibling"
+      },
+      {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
         "reviewed_at": "2026-07-08T00:35:07.000Z",
@@ -284,21 +399,6 @@
         "score": {
           "value": 0.85
         }
-      },
-      {
-        "field_hash": {
-          "md": "6b2fa579a51c",
-          "ts": "1e283666b9f8"
-        },
-        "result": "n/a",
-        "reviewer": {
-          "kind": "script",
-          "id": "pipeline/qa-sweep.ts",
-          "actor": "local-sweep",
-          "version": "v1"
-        },
-        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
-        "notes": "block has no .lean sibling"
       }
     ],
     "fit-section-chapter": [
@@ -330,19 +430,6 @@
     ],
     "da-false-claim": [
       {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound structural synthesis effectively linking cyclic conformal data natively to the filtered degree boundary.",
-        "reviewed_at": "2026-07-08T13:36:33.000Z",
-        "reviewed_sha": "c0f829bb4ff328ada0fa8c9f028756eea76cee91",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
         "field_hash": {
           "md": "6b2fa579a51c",
           "ts": "1e283666b9f8"
@@ -356,23 +443,23 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound structural synthesis effectively linking cyclic conformal data natively to the filtered degree boundary.",
+        "reviewed_at": "2026-07-08T13:36:33.000Z",
+        "reviewed_sha": "c0f829bb4ff328ada0fa8c9f028756eea76cee91",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
       }
     ],
     "da-vacuous": [
       {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound structural synthesis effectively linking cyclic conformal data natively to the filtered degree boundary.",
-        "reviewed_at": "2026-07-08T13:36:33.000Z",
-        "reviewed_sha": "c0f829bb4ff328ada0fa8c9f028756eea76cee91",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
         "field_hash": {
           "md": "6b2fa579a51c",
           "ts": "1e283666b9f8"
@@ -386,23 +473,23 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound structural synthesis effectively linking cyclic conformal data natively to the filtered degree boundary.",
+        "reviewed_at": "2026-07-08T13:36:33.000Z",
+        "reviewed_sha": "c0f829bb4ff328ada0fa8c9f028756eea76cee91",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
       }
     ],
     "da-circular": [
       {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound structural synthesis effectively linking cyclic conformal data natively to the filtered degree boundary.",
-        "reviewed_at": "2026-07-08T13:36:33.000Z",
-        "reviewed_sha": "c0f829bb4ff328ada0fa8c9f028756eea76cee91",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
         "field_hash": {
           "md": "6b2fa579a51c",
           "ts": "1e283666b9f8"
@@ -416,23 +503,23 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound structural synthesis effectively linking cyclic conformal data natively to the filtered degree boundary.",
+        "reviewed_at": "2026-07-08T13:36:33.000Z",
+        "reviewed_sha": "c0f829bb4ff328ada0fa8c9f028756eea76cee91",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
       }
     ],
     "da-overclaim": [
       {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound structural synthesis effectively linking cyclic conformal data natively to the filtered degree boundary.",
-        "reviewed_at": "2026-07-08T13:36:33.000Z",
-        "reviewed_sha": "c0f829bb4ff328ada0fa8c9f028756eea76cee91",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
         "field_hash": {
           "md": "6b2fa579a51c",
           "ts": "1e283666b9f8"
@@ -446,23 +533,23 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound structural synthesis effectively linking cyclic conformal data natively to the filtered degree boundary.",
+        "reviewed_at": "2026-07-08T13:36:33.000Z",
+        "reviewed_sha": "c0f829bb4ff328ada0fa8c9f028756eea76cee91",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
       }
     ],
     "da-hidden-dof": [
       {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound structural synthesis effectively linking cyclic conformal data natively to the filtered degree boundary.",
-        "reviewed_at": "2026-07-08T13:36:33.000Z",
-        "reviewed_sha": "c0f829bb4ff328ada0fa8c9f028756eea76cee91",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
         "field_hash": {
           "md": "6b2fa579a51c",
           "ts": "1e283666b9f8"
@@ -476,23 +563,23 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound structural synthesis effectively linking cyclic conformal data natively to the filtered degree boundary.",
+        "reviewed_at": "2026-07-08T13:36:33.000Z",
+        "reviewed_sha": "c0f829bb4ff328ada0fa8c9f028756eea76cee91",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
       }
     ],
     "da-non-sequitur": [
       {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound structural synthesis effectively linking cyclic conformal data natively to the filtered degree boundary.",
-        "reviewed_at": "2026-07-08T13:36:33.000Z",
-        "reviewed_sha": "c0f829bb4ff328ada0fa8c9f028756eea76cee91",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
         "field_hash": {
           "md": "6b2fa579a51c",
           "ts": "1e283666b9f8"
@@ -506,10 +593,38 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound structural synthesis effectively linking cyclic conformal data natively to the filtered degree boundary.",
+        "reviewed_at": "2026-07-08T13:36:33.000Z",
+        "reviewed_sha": "c0f829bb4ff328ada0fa8c9f028756eea76cee91",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
       }
     ],
     "da-lean-narrative-divergence": [
       {
+        "field_hash": {
+          "md": "6b2fa579a51c",
+          "ts": "1e283666b9f8"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-sweep.ts",
+          "actor": "local-sweep",
+          "version": "v1"
+        },
+        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
+        "notes": "block has no .lean sibling"
+      },
+      {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound structural synthesis effectively linking cyclic conformal data natively to the filtered degree boundary.",
         "reviewed_at": "2026-07-08T13:36:33.000Z",
@@ -524,35 +639,47 @@
       },
       {
         "field_hash": {
-          "md": "6b2fa579a51c",
-          "ts": "1e283666b9f8"
+          "md": "8a7b25aea24b",
+          "ts": "1e283666b9f8",
+          "lean": "04f46821619b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean"
         },
-        "result": "n/a",
+        "result": "fail",
+        "notes": "Objection survives: self-assuming and different from CCC-1.",
+        "reviewed_at": "2026-12-11T16:31:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
         "reviewer": {
-          "kind": "script",
-          "id": "pipeline/qa-sweep.ts",
-          "actor": "local-sweep",
-          "version": "v1"
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
         },
-        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
-        "notes": "block has no .lean sibling"
+        "evidence": "L(B) assumes CCC-3 as structure data and replaces CCC-1 by degree-0 vanishing; the block text does not rebut this."
+      },
+      {
+        "field_hash": {
+          "md": "8a7b25aea24b",
+          "ts": "c3f8df4b13c1",
+          "lean": "5f5d90928820",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Strongest case: the md says the boundary datum (A_1/A_0, A_2/A_0) depends only on the conformal class of the horizon ideal of the aeon boundary; the Lean's N1, N2, g are free and unrelated to H.algebra, so CCC-1 is a statement about every module and every unit, not about the aeon boundary. 'Only the degree>=1 quotient crosses, which is exactly the conformal data' is not formalised.",
+        "reviewed_at": "2026-12-11T19:53:18.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean:324"
       }
     ],
     "da-citation-misuse": [
       {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound structural synthesis effectively linking cyclic conformal data natively to the filtered degree boundary.",
-        "reviewed_at": "2026-07-08T13:36:33.000Z",
-        "reviewed_sha": "c0f829bb4ff328ada0fa8c9f028756eea76cee91",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
         "field_hash": {
           "md": "6b2fa579a51c",
           "ts": "1e283666b9f8"
@@ -566,23 +693,23 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound structural synthesis effectively linking cyclic conformal data natively to the filtered degree boundary.",
+        "reviewed_at": "2026-07-08T13:36:33.000Z",
+        "reviewed_sha": "c0f829bb4ff328ada0fa8c9f028756eea76cee91",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
       }
     ],
     "da-definitional-ambiguity": [
       {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound structural synthesis effectively linking cyclic conformal data natively to the filtered degree boundary.",
-        "reviewed_at": "2026-07-08T13:36:33.000Z",
-        "reviewed_sha": "c0f829bb4ff328ada0fa8c9f028756eea76cee91",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
         "field_hash": {
           "md": "6b2fa579a51c",
           "ts": "1e283666b9f8"
@@ -596,23 +723,23 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound structural synthesis effectively linking cyclic conformal data natively to the filtered degree boundary.",
+        "reviewed_at": "2026-07-08T13:36:33.000Z",
+        "reviewed_sha": "c0f829bb4ff328ada0fa8c9f028756eea76cee91",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
       }
     ],
     "da-empirical-fragility": [
       {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound structural synthesis effectively linking cyclic conformal data natively to the filtered degree boundary.",
-        "reviewed_at": "2026-07-08T13:36:33.000Z",
-        "reviewed_sha": "c0f829bb4ff328ada0fa8c9f028756eea76cee91",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
         "field_hash": {
           "md": "6b2fa579a51c",
           "ts": "1e283666b9f8"
@@ -626,23 +753,23 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound structural synthesis effectively linking cyclic conformal data natively to the filtered degree boundary.",
+        "reviewed_at": "2026-07-08T13:36:33.000Z",
+        "reviewed_sha": "c0f829bb4ff328ada0fa8c9f028756eea76cee91",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
       }
     ],
     "da-physical-implausibility": [
       {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound structural synthesis effectively linking cyclic conformal data natively to the filtered degree boundary.",
-        "reviewed_at": "2026-07-08T13:36:33.000Z",
-        "reviewed_sha": "c0f829bb4ff328ada0fa8c9f028756eea76cee91",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
         "field_hash": {
           "md": "6b2fa579a51c",
           "ts": "1e283666b9f8"
@@ -656,23 +783,23 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound structural synthesis effectively linking cyclic conformal data natively to the filtered degree boundary.",
+        "reviewed_at": "2026-07-08T13:36:33.000Z",
+        "reviewed_sha": "c0f829bb4ff328ada0fa8c9f028756eea76cee91",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
       }
     ],
     "da-reproducibility": [
       {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound structural synthesis effectively linking cyclic conformal data natively to the filtered degree boundary.",
-        "reviewed_at": "2026-07-08T13:36:33.000Z",
-        "reviewed_sha": "c0f829bb4ff328ada0fa8c9f028756eea76cee91",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
         "field_hash": {
           "md": "6b2fa579a51c",
           "ts": "1e283666b9f8"
@@ -686,23 +813,23 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound structural synthesis effectively linking cyclic conformal data natively to the filtered degree boundary.",
+        "reviewed_at": "2026-07-08T13:36:33.000Z",
+        "reviewed_sha": "c0f829bb4ff328ada0fa8c9f028756eea76cee91",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
       }
     ],
     "da-referee-verdict": [
       {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound structural synthesis effectively linking cyclic conformal data natively to the filtered degree boundary.",
-        "reviewed_at": "2026-07-08T13:36:33.000Z",
-        "reviewed_sha": "c0f829bb4ff328ada0fa8c9f028756eea76cee91",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
         "field_hash": {
           "md": "6b2fa579a51c",
           "ts": "1e283666b9f8"
@@ -716,6 +843,19 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound structural synthesis effectively linking cyclic conformal data natively to the filtered degree boundary.",
+        "reviewed_at": "2026-07-08T13:36:33.000Z",
+        "reviewed_sha": "c0f829bb4ff328ada0fa8c9f028756eea76cee91",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
       }
     ],
     "expo-milnor-clarity": [
@@ -751,6 +891,23 @@
     "voice-status-leak": [
       {
         "field_hash": {
+          "md": "6b2fa579a51c",
+          "ts": "1e283666b9f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-voice.ts",
+          "actor": "local-sweep",
+          "version": "v1",
+          "script_hash": "5af6856733f3",
+          "script_commit_sha": "unknown",
+          "def_hash": "e7148867194b"
+        },
+        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
+      },
+      {
+        "field_hash": {
           "md": "29ad0f6178a8",
           "ts": "1e283666b9f8",
           "lean": "90e1e75ffecb",
@@ -766,44 +923,9 @@
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
-      {
-        "field_hash": {
-          "md": "6b2fa579a51c",
-          "ts": "1e283666b9f8"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "pipeline/qa-checkers-voice.ts",
-          "actor": "local-sweep",
-          "version": "v1",
-          "script_hash": "5af6856733f3",
-          "script_commit_sha": "unknown",
-          "def_hash": "e7148867194b"
-        },
-        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
       }
     ],
     "voice-probe-narrative": [
-      {
-        "field_hash": {
-          "md": "29ad0f6178a8",
-          "ts": "1e283666b9f8",
-          "lean": "90e1e75ffecb",
-          "lean_statement": "6ff7241d221a"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-extended.ts",
-          "version": "v1",
-          "script_hash": "9fda9d8431d9",
-          "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72"
-        },
-        "reviewed_at": "2026-09-14T21:44:29.134Z",
-        "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -820,9 +942,7 @@
           "def_hash": "2cfefc829099"
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
-      }
-    ],
-    "cite-named-theorem": [
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -840,7 +960,9 @@
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
+      }
+    ],
+    "cite-named-theorem": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -857,9 +979,7 @@
           "def_hash": "340b4b0dd5c5"
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
-      }
-    ],
-    "voice-agent-speak": [
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -877,7 +997,9 @@
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
+      }
+    ],
+    "voice-agent-speak": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -894,11 +1016,46 @@
           "def_hash": "2cfefc829099"
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
+      },
+      {
+        "field_hash": {
+          "md": "29ad0f6178a8",
+          "ts": "1e283666b9f8",
+          "lean": "90e1e75ffecb",
+          "lean_statement": "6ff7241d221a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-extended.ts",
+          "version": "v1",
+          "script_hash": "9fda9d8431d9",
+          "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72"
+        },
+        "reviewed_at": "2026-09-14T21:44:29.134Z",
+        "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
       }
     ],
     "voice-emoji-content": [
       {
         "field_hash": {
+          "md": "6b2fa579a51c",
+          "ts": "1e283666b9f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-voice.ts",
+          "actor": "local-sweep",
+          "version": "v1",
+          "script_hash": "d3230d986a2b",
+          "script_commit_sha": "unknown",
+          "def_hash": "2cfefc829099"
+        },
+        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
+      },
+      {
+        "field_hash": {
           "md": "29ad0f6178a8",
           "ts": "7e6152c57a2c",
           "lean": "f05a8329ba02",
@@ -914,28 +1071,28 @@
         },
         "reviewed_at": "2026-08-09T13:00:44.975Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
-      },
-      {
-        "field_hash": {
-          "md": "6b2fa579a51c",
-          "ts": "1e283666b9f8"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "pipeline/qa-checkers-voice.ts",
-          "actor": "local-sweep",
-          "version": "v1",
-          "script_hash": "d3230d986a2b",
-          "script_commit_sha": "unknown",
-          "def_hash": "2cfefc829099"
-        },
-        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
       }
     ],
     "voice-first-person-work": [
       {
         "field_hash": {
+          "md": "6b2fa579a51c",
+          "ts": "1e283666b9f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-voice.ts",
+          "actor": "local-sweep",
+          "version": "v1",
+          "script_hash": "6d35011108e2",
+          "script_commit_sha": "unknown",
+          "def_hash": "2cfefc829099"
+        },
+        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
+      },
+      {
+        "field_hash": {
           "md": "29ad0f6178a8",
           "ts": "7e6152c57a2c",
           "lean": "f05a8329ba02",
@@ -951,46 +1108,11 @@
         },
         "reviewed_at": "2026-08-09T13:00:44.975Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
-      },
-      {
-        "field_hash": {
-          "md": "6b2fa579a51c",
-          "ts": "1e283666b9f8"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "pipeline/qa-checkers-voice.ts",
-          "actor": "local-sweep",
-          "version": "v1",
-          "script_hash": "6d35011108e2",
-          "script_commit_sha": "unknown",
-          "def_hash": "2cfefc829099"
-        },
-        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
       }
     ],
     "voice-time-stamped-notes": [
       {
         "field_hash": {
-          "md": "29ad0f6178a8",
-          "ts": "7e6152c57a2c",
-          "lean": "f05a8329ba02",
-          "lean_statement": "ee3a3d6c1b41"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-voice.ts",
-          "version": "v1",
-          "script_hash": "4dc9ee1f7d79",
-          "script_commit_sha": "d6d1ee85e6b33f01016fb2fd5941ff7ae3a3527e"
-        },
-        "reviewed_at": "2026-08-09T13:00:44.975Z",
-        "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
-      },
-      {
-        "field_hash": {
           "md": "6b2fa579a51c",
           "ts": "1e283666b9f8"
         },
@@ -1005,9 +1127,7 @@
           "def_hash": "2cfefc829099"
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
-      }
-    ],
-    "voice-unicode-crash": [
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -1020,12 +1140,14 @@
           "kind": "script",
           "id": "content/pipeline/qa-checkers-voice.ts",
           "version": "v1",
-          "script_hash": "c35d809edf9a",
+          "script_hash": "4dc9ee1f7d79",
           "script_commit_sha": "d6d1ee85e6b33f01016fb2fd5941ff7ae3a3527e"
         },
         "reviewed_at": "2026-08-09T13:00:44.975Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
-      },
+      }
+    ],
+    "voice-unicode-crash": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -1042,9 +1164,44 @@
           "def_hash": "63a6e57fead9"
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
+      },
+      {
+        "field_hash": {
+          "md": "29ad0f6178a8",
+          "ts": "7e6152c57a2c",
+          "lean": "f05a8329ba02",
+          "lean_statement": "ee3a3d6c1b41"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-voice.ts",
+          "version": "v1",
+          "script_hash": "c35d809edf9a",
+          "script_commit_sha": "d6d1ee85e6b33f01016fb2fd5941ff7ae3a3527e"
+        },
+        "reviewed_at": "2026-08-09T13:00:44.975Z",
+        "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
       }
     ],
     "voice-editorializing": [
+      {
+        "field_hash": {
+          "md": "6b2fa579a51c",
+          "ts": "1e283666b9f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-voice.ts",
+          "actor": "local-sweep",
+          "version": "v1",
+          "script_hash": "63a23ee6bec2",
+          "script_commit_sha": "unknown",
+          "def_hash": "340b4b0dd5c5"
+        },
+        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -1062,7 +1219,9 @@
         },
         "reviewed_at": "2026-08-09T13:00:44.975Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
-      },
+      }
+    ],
+    "voice-scholarly-default": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -1074,14 +1233,12 @@
           "id": "pipeline/qa-checkers-voice.ts",
           "actor": "local-sweep",
           "version": "v1",
-          "script_hash": "63a23ee6bec2",
+          "script_hash": "d33e313ad147",
           "script_commit_sha": "unknown",
-          "def_hash": "340b4b0dd5c5"
+          "def_hash": "90af5388e1e9"
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
-      }
-    ],
-    "voice-scholarly-default": [
+      },
       {
         "field_hash": {
           "md": "87f573961746",
@@ -1115,7 +1272,9 @@
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
+      }
+    ],
+    "voice-title-scholarly": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -1124,17 +1283,15 @@
         "result": "pass",
         "reviewer": {
           "kind": "script",
-          "id": "pipeline/qa-checkers-voice.ts",
+          "id": "pipeline/qa-checkers-extended.ts",
           "actor": "local-sweep",
           "version": "v1",
-          "script_hash": "d33e313ad147",
+          "script_hash": "9566207ee882",
           "script_commit_sha": "unknown",
-          "def_hash": "90af5388e1e9"
+          "def_hash": "a88562c76c07"
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
-      }
-    ],
-    "voice-title-scholarly": [
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -1152,7 +1309,9 @@
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
+      }
+    ],
+    "voice-ai-slop": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -1161,17 +1320,15 @@
         "result": "pass",
         "reviewer": {
           "kind": "script",
-          "id": "pipeline/qa-checkers-extended.ts",
+          "id": "pipeline/qa-checkers-voice.ts",
           "actor": "local-sweep",
           "version": "v1",
-          "script_hash": "9566207ee882",
+          "script_hash": "20fe4199458f",
           "script_commit_sha": "unknown",
-          "def_hash": "a88562c76c07"
+          "def_hash": "440226b73b33"
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
-      }
-    ],
-    "voice-ai-slop": [
+      },
       {
         "field_hash": {
           "md": "87f573961746",
@@ -1205,44 +1362,9 @@
         },
         "reviewed_at": "2026-08-09T13:00:44.975Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
-      },
-      {
-        "field_hash": {
-          "md": "6b2fa579a51c",
-          "ts": "1e283666b9f8"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "pipeline/qa-checkers-voice.ts",
-          "actor": "local-sweep",
-          "version": "v1",
-          "script_hash": "20fe4199458f",
-          "script_commit_sha": "unknown",
-          "def_hash": "440226b73b33"
-        },
-        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
       }
     ],
     "voice-author-notes-pollution": [
-      {
-        "field_hash": {
-          "md": "29ad0f6178a8",
-          "ts": "1e283666b9f8",
-          "lean": "90e1e75ffecb",
-          "lean_statement": "6ff7241d221a"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-extended.ts",
-          "version": "v1",
-          "script_hash": "9fda9d8431d9",
-          "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72"
-        },
-        "reviewed_at": "2026-09-14T21:44:29.134Z",
-        "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -1259,9 +1381,7 @@
           "def_hash": "2cfefc829099"
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
-      }
-    ],
-    "voice-status-section": [
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -1279,7 +1399,9 @@
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
+      }
+    ],
+    "voice-status-section": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -1296,9 +1418,44 @@
           "def_hash": "2cfefc829099"
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
+      },
+      {
+        "field_hash": {
+          "md": "29ad0f6178a8",
+          "ts": "1e283666b9f8",
+          "lean": "90e1e75ffecb",
+          "lean_statement": "6ff7241d221a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-extended.ts",
+          "version": "v1",
+          "script_hash": "9fda9d8431d9",
+          "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72"
+        },
+        "reviewed_at": "2026-09-14T21:44:29.134Z",
+        "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
       }
     ],
     "framework-canonical": [
+      {
+        "field_hash": {
+          "md": "6b2fa579a51c",
+          "ts": "1e283666b9f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "folio-assistant-sci/pipeline/qa-checkers-wall.ts",
+          "actor": "local-sweep",
+          "version": "v1",
+          "script_hash": "ba466a97a2d7",
+          "script_commit_sha": "unknown",
+          "def_hash": "2cfefc829099"
+        },
+        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -1316,44 +1473,9 @@
         },
         "reviewed_at": "2026-08-09T13:00:44.975Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
-      },
-      {
-        "field_hash": {
-          "md": "6b2fa579a51c",
-          "ts": "1e283666b9f8"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "folio-assistant-sci/pipeline/qa-checkers-wall.ts",
-          "actor": "local-sweep",
-          "version": "v1",
-          "script_hash": "ba466a97a2d7",
-          "script_commit_sha": "unknown",
-          "def_hash": "2cfefc829099"
-        },
-        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
       }
     ],
     "wall-side-correct": [
-      {
-        "field_hash": {
-          "md": "29ad0f6178a8",
-          "ts": "1e283666b9f8",
-          "lean": "90e1e75ffecb",
-          "lean_statement": "6ff7241d221a"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-voice.ts",
-          "version": "v1",
-          "script_hash": "37b3fa59a3bc",
-          "script_commit_sha": "f50bb44938e015f5d5be3c88b06bf3d7a33ed56a"
-        },
-        "reviewed_at": "2026-09-14T21:44:29.134Z",
-        "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -1371,6 +1493,24 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "29ad0f6178a8",
+          "ts": "1e283666b9f8",
+          "lean": "90e1e75ffecb",
+          "lean_statement": "6ff7241d221a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-voice.ts",
+          "version": "v1",
+          "script_hash": "37b3fa59a3bc",
+          "script_commit_sha": "f50bb44938e015f5d5be3c88b06bf3d7a33ed56a"
+        },
+        "reviewed_at": "2026-09-14T21:44:29.134Z",
+        "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
       }
     ],
     "q-usage-regime-detected": [
@@ -1496,24 +1636,6 @@
     "proof-no-bare-sorries": [
       {
         "field_hash": {
-          "md": "29ad0f6178a8",
-          "ts": "1e283666b9f8",
-          "lean": "90e1e75ffecb",
-          "lean_statement": "6ff7241d221a"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-extended.ts",
-          "version": "v1",
-          "script_hash": "5f54e3f82f73",
-          "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72"
-        },
-        "reviewed_at": "2026-09-14T21:44:29.134Z",
-        "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
-      {
-        "field_hash": {
           "md": "6b2fa579a51c",
           "ts": "1e283666b9f8"
         },
@@ -1529,9 +1651,7 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
-      }
-    ],
-    "proof-no-axiom-growth": [
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -1539,17 +1659,19 @@
           "lean": "90e1e75ffecb",
           "lean_statement": "6ff7241d221a"
         },
-        "result": "n/a",
+        "result": "pass",
         "reviewer": {
           "kind": "script",
           "id": "content/pipeline/qa-checkers-extended.ts",
           "version": "v1",
-          "script_hash": "e5bf3e1d32ef",
+          "script_hash": "5f54e3f82f73",
           "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72"
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
+      }
+    ],
+    "proof-no-axiom-growth": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -1567,9 +1689,7 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
-      }
-    ],
-    "proof-build-green": [
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -1582,12 +1702,14 @@
           "kind": "script",
           "id": "content/pipeline/qa-checkers-extended.ts",
           "version": "v1",
-          "script_hash": "492c533d3fbe",
+          "script_hash": "e5bf3e1d32ef",
           "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72"
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
+      }
+    ],
+    "proof-build-green": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -1605,9 +1727,7 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
-      }
-    ],
-    "proof-substantive": [
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -1615,17 +1735,19 @@
           "lean": "90e1e75ffecb",
           "lean_statement": "6ff7241d221a"
         },
-        "result": "pass",
+        "result": "n/a",
         "reviewer": {
           "kind": "script",
           "id": "content/pipeline/qa-checkers-extended.ts",
           "version": "v1",
-          "script_hash": "a5244d874f38",
+          "script_hash": "492c533d3fbe",
           "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72"
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
+      }
+    ],
+    "proof-substantive": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -1643,9 +1765,45 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "29ad0f6178a8",
+          "ts": "1e283666b9f8",
+          "lean": "90e1e75ffecb",
+          "lean_statement": "6ff7241d221a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-extended.ts",
+          "version": "v1",
+          "script_hash": "a5244d874f38",
+          "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72"
+        },
+        "reviewed_at": "2026-09-14T21:44:29.134Z",
+        "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
       }
     ],
     "proof-no-conj-propagation-violation": [
+      {
+        "field_hash": {
+          "md": "6b2fa579a51c",
+          "ts": "1e283666b9f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "folio-assistant-sci/pipeline/qa-checkers-extended.ts",
+          "actor": "local-sweep",
+          "version": "v1",
+          "script_hash": "8edc99dd3099",
+          "script_commit_sha": "unknown",
+          "deps_hash": "22292b18c779",
+          "def_hash": "e49f4f5d3843"
+        },
+        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -1664,46 +1822,9 @@
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
-      {
-        "field_hash": {
-          "md": "6b2fa579a51c",
-          "ts": "1e283666b9f8"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "folio-assistant-sci/pipeline/qa-checkers-extended.ts",
-          "actor": "local-sweep",
-          "version": "v1",
-          "script_hash": "8edc99dd3099",
-          "script_commit_sha": "unknown",
-          "deps_hash": "22292b18c779",
-          "def_hash": "e49f4f5d3843"
-        },
-        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
       }
     ],
     "proof-no-trivial-skeleton": [
-      {
-        "field_hash": {
-          "md": "29ad0f6178a8",
-          "ts": "1e283666b9f8",
-          "lean": "90e1e75ffecb",
-          "lean_statement": "6ff7241d221a"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-extended.ts",
-          "version": "v1",
-          "script_hash": "78239d5e66a5",
-          "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72",
-          "deps_hash": "21d9ff417741"
-        },
-        "reviewed_at": "2026-09-14T21:44:29.134Z",
-        "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -1722,9 +1843,7 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
-      }
-    ],
-    "proof-conditional-class-banner": [
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -1737,13 +1856,15 @@
           "kind": "script",
           "id": "content/pipeline/qa-checkers-extended.ts",
           "version": "v1",
-          "script_hash": "5857d128ab93",
+          "script_hash": "78239d5e66a5",
           "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72",
-          "deps_hash": "8285870ddd65"
+          "deps_hash": "21d9ff417741"
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
+      }
+    ],
+    "proof-conditional-class-banner": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -1762,9 +1883,7 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
-      }
-    ],
-    "proof-lean-compiles": [
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -1772,18 +1891,20 @@
           "lean": "90e1e75ffecb",
           "lean_statement": "6ff7241d221a"
         },
-        "result": "n/a",
+        "result": "pass",
         "reviewer": {
           "kind": "script",
           "id": "content/pipeline/qa-checkers-extended.ts",
           "version": "v1",
-          "script_hash": "badf9b8e012f",
+          "script_hash": "5857d128ab93",
           "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72",
-          "deps_hash": "16d8c7a8984e"
+          "deps_hash": "8285870ddd65"
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
+      }
+    ],
+    "proof-lean-compiles": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -1802,9 +1923,45 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "29ad0f6178a8",
+          "ts": "1e283666b9f8",
+          "lean": "90e1e75ffecb",
+          "lean_statement": "6ff7241d221a"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-extended.ts",
+          "version": "v1",
+          "script_hash": "badf9b8e012f",
+          "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72",
+          "deps_hash": "16d8c7a8984e"
+        },
+        "reviewed_at": "2026-09-14T21:44:29.134Z",
+        "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
       }
     ],
     "canonical-calibration-count": [
+      {
+        "field_hash": {
+          "md": "6b2fa579a51c",
+          "ts": "1e283666b9f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "folio-assistant-sci/pipeline/qa-checkers-extended.ts",
+          "actor": "local-sweep",
+          "version": "v1",
+          "script_hash": "f12b2babd290",
+          "script_commit_sha": "unknown",
+          "def_hash": "e7148867194b"
+        },
+        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -1822,7 +1979,9 @@
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
+      }
+    ],
+    "canonical-no-numerology": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -1834,14 +1993,12 @@
           "id": "folio-assistant-sci/pipeline/qa-checkers-extended.ts",
           "actor": "local-sweep",
           "version": "v1",
-          "script_hash": "f12b2babd290",
+          "script_hash": "52b4ba95f5c3",
           "script_commit_sha": "unknown",
-          "def_hash": "e7148867194b"
+          "def_hash": "bfbb93c220cc"
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
-      }
-    ],
-    "canonical-no-numerology": [
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -1859,7 +2016,9 @@
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
+      }
+    ],
+    "canonical-witness-pinned": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -1871,14 +2030,12 @@
           "id": "folio-assistant-sci/pipeline/qa-checkers-extended.ts",
           "actor": "local-sweep",
           "version": "v1",
-          "script_hash": "52b4ba95f5c3",
+          "script_hash": "359b3756c129",
           "script_commit_sha": "unknown",
-          "def_hash": "bfbb93c220cc"
+          "def_hash": "5d8325c49fea"
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
-      }
-    ],
-    "canonical-witness-pinned": [
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -1896,7 +2053,9 @@
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
+      }
+    ],
+    "canonical-script-not-deprecated": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -1908,14 +2067,12 @@
           "id": "folio-assistant-sci/pipeline/qa-checkers-extended.ts",
           "actor": "local-sweep",
           "version": "v1",
-          "script_hash": "359b3756c129",
+          "script_hash": "e81239fd83a2",
           "script_commit_sha": "unknown",
-          "def_hash": "5d8325c49fea"
+          "def_hash": "f0a866b13629"
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
-      }
-    ],
-    "canonical-script-not-deprecated": [
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -1933,7 +2090,9 @@
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
+      }
+    ],
+    "canonical-dilogarithm-context": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -1945,14 +2104,12 @@
           "id": "folio-assistant-sci/pipeline/qa-checkers-extended.ts",
           "actor": "local-sweep",
           "version": "v1",
-          "script_hash": "e81239fd83a2",
+          "script_hash": "38f0bc84dae6",
           "script_commit_sha": "unknown",
-          "def_hash": "f0a866b13629"
+          "def_hash": "5d8325c49fea"
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
-      }
-    ],
-    "canonical-dilogarithm-context": [
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -1970,7 +2127,9 @@
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
+      }
+    ],
+    "canonical-no-hardcoded-observable": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -1982,14 +2141,12 @@
           "id": "folio-assistant-sci/pipeline/qa-checkers-extended.ts",
           "actor": "local-sweep",
           "version": "v1",
-          "script_hash": "38f0bc84dae6",
+          "script_hash": "ac1833be5944",
           "script_commit_sha": "unknown",
-          "def_hash": "5d8325c49fea"
+          "def_hash": "2cfefc829099"
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
-      }
-    ],
-    "canonical-no-hardcoded-observable": [
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -2007,7 +2164,9 @@
         },
         "reviewed_at": "2026-08-09T13:00:44.975Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
-      },
+      }
+    ],
+    "canonical-cal4-acknowledged": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -2019,14 +2178,12 @@
           "id": "folio-assistant-sci/pipeline/qa-checkers-extended.ts",
           "actor": "local-sweep",
           "version": "v1",
-          "script_hash": "ac1833be5944",
+          "script_hash": "da489d748555",
           "script_commit_sha": "unknown",
-          "def_hash": "2cfefc829099"
+          "def_hash": "b5e2fdf9d66a"
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
-      }
-    ],
-    "canonical-cal4-acknowledged": [
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -2044,7 +2201,9 @@
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
+      }
+    ],
+    "canonical-ck-tiered-not-binary": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -2056,14 +2215,12 @@
           "id": "folio-assistant-sci/pipeline/qa-checkers-extended.ts",
           "actor": "local-sweep",
           "version": "v1",
-          "script_hash": "da489d748555",
+          "script_hash": "852b0645c90b",
           "script_commit_sha": "unknown",
-          "def_hash": "b5e2fdf9d66a"
+          "def_hash": "c8836d721722"
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
-      }
-    ],
-    "canonical-ck-tiered-not-binary": [
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -2081,7 +2238,9 @@
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
+      }
+    ],
+    "canonical-no-negative-result-in-paper": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -2093,14 +2252,12 @@
           "id": "folio-assistant-sci/pipeline/qa-checkers-extended.ts",
           "actor": "local-sweep",
           "version": "v1",
-          "script_hash": "852b0645c90b",
+          "script_hash": "ee603ee4f369",
           "script_commit_sha": "unknown",
-          "def_hash": "c8836d721722"
+          "def_hash": "791b80875ca1"
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
-      }
-    ],
-    "canonical-no-negative-result-in-paper": [
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -2118,44 +2275,9 @@
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
-      {
-        "field_hash": {
-          "md": "6b2fa579a51c",
-          "ts": "1e283666b9f8"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "folio-assistant-sci/pipeline/qa-checkers-extended.ts",
-          "actor": "local-sweep",
-          "version": "v1",
-          "script_hash": "ee603ee4f369",
-          "script_commit_sha": "unknown",
-          "def_hash": "791b80875ca1"
-        },
-        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
       }
     ],
     "compute-prop-has-probe": [
-      {
-        "field_hash": {
-          "md": "29ad0f6178a8",
-          "ts": "1e283666b9f8",
-          "lean": "90e1e75ffecb",
-          "lean_statement": "6ff7241d221a"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-extended.ts",
-          "version": "v1",
-          "script_hash": "2db4e9696dc0",
-          "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72"
-        },
-        "reviewed_at": "2026-09-14T21:44:29.134Z",
-        "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -2173,9 +2295,7 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
-      }
-    ],
-    "compute-prop-has-consumer": [
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -2188,12 +2308,14 @@
           "kind": "script",
           "id": "content/pipeline/qa-checkers-extended.ts",
           "version": "v1",
-          "script_hash": "209764615ecb",
+          "script_hash": "2db4e9696dc0",
           "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72"
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
+      }
+    ],
+    "compute-prop-has-consumer": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -2211,9 +2333,44 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "29ad0f6178a8",
+          "ts": "1e283666b9f8",
+          "lean": "90e1e75ffecb",
+          "lean_statement": "6ff7241d221a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-extended.ts",
+          "version": "v1",
+          "script_hash": "209764615ecb",
+          "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72"
+        },
+        "reviewed_at": "2026-09-14T21:44:29.134Z",
+        "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
       }
     ],
     "compute-witness-exists": [
+      {
+        "field_hash": {
+          "md": "6b2fa579a51c",
+          "ts": "1e283666b9f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "folio-assistant-sci/pipeline/qa-checkers-extended.ts",
+          "actor": "local-sweep",
+          "version": "v1",
+          "script_hash": "13ec1960e3ad",
+          "script_commit_sha": "unknown",
+          "def_hash": "bcd452a1177c"
+        },
+        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -2231,7 +2388,9 @@
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
+      }
+    ],
+    "compute-lp-dual-present": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -2243,14 +2402,12 @@
           "id": "folio-assistant-sci/pipeline/qa-checkers-extended.ts",
           "actor": "local-sweep",
           "version": "v1",
-          "script_hash": "13ec1960e3ad",
+          "script_hash": "6c278b93ad12",
           "script_commit_sha": "unknown",
           "def_hash": "bcd452a1177c"
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
-      }
-    ],
-    "compute-lp-dual-present": [
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -2268,26 +2425,27 @@
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
+      }
+    ],
+    "detangler-no-forward-ref": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
-          "ts": "1e283666b9f8"
+          "ts": "1e283666b9f8",
+          "graph": "dd6769cabd55"
         },
         "result": "pass",
         "reviewer": {
           "kind": "script",
-          "id": "folio-assistant-sci/pipeline/qa-checkers-extended.ts",
+          "id": "pipeline/qa-checkers-extended.ts",
           "actor": "local-sweep",
           "version": "v1",
-          "script_hash": "6c278b93ad12",
+          "script_hash": "9555791a2758",
           "script_commit_sha": "unknown",
-          "def_hash": "bcd452a1177c"
+          "def_hash": "f0a866b13629"
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
-      }
-    ],
-    "detangler-no-forward-ref": [
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -2306,27 +2464,27 @@
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
+      }
+    ],
+    "detangler-section-band": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
           "ts": "1e283666b9f8",
           "graph": "dd6769cabd55"
         },
-        "result": "pass",
+        "result": "n/a",
         "reviewer": {
           "kind": "script",
           "id": "pipeline/qa-checkers-extended.ts",
           "actor": "local-sweep",
           "version": "v1",
-          "script_hash": "9555791a2758",
+          "script_hash": "819473f60bdc",
           "script_commit_sha": "unknown",
-          "def_hash": "f0a866b13629"
+          "def_hash": "a88562c76c07"
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
-      }
-    ],
-    "detangler-section-band": [
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -2345,46 +2503,9 @@
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
-      {
-        "field_hash": {
-          "md": "6b2fa579a51c",
-          "ts": "1e283666b9f8",
-          "graph": "dd6769cabd55"
-        },
-        "result": "n/a",
-        "reviewer": {
-          "kind": "script",
-          "id": "pipeline/qa-checkers-extended.ts",
-          "actor": "local-sweep",
-          "version": "v1",
-          "script_hash": "819473f60bdc",
-          "script_commit_sha": "unknown",
-          "def_hash": "a88562c76c07"
-        },
-        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
       }
     ],
     "detangler-no-xchapter-fwd": [
-      {
-        "field_hash": {
-          "md": "29ad0f6178a8",
-          "ts": "1e283666b9f8",
-          "lean": "90e1e75ffecb",
-          "lean_statement": "6ff7241d221a",
-          "graph": "42a0d977976d"
-        },
-        "result": "n/a",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-extended.ts",
-          "version": "v1",
-          "script_hash": "b01f61430d2a",
-          "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72"
-        },
-        "reviewed_at": "2026-09-14T21:44:29.134Z",
-        "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -2403,9 +2524,7 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "not implemented: stub checker"
-      }
-    ],
-    "detangler-archimedean-wall": [
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -2419,12 +2538,14 @@
           "kind": "script",
           "id": "content/pipeline/qa-checkers-extended.ts",
           "version": "v1",
-          "script_hash": "3edb7220507a",
+          "script_hash": "b01f61430d2a",
           "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72"
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
+      }
+    ],
+    "detangler-archimedean-wall": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -2443,9 +2564,59 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "29ad0f6178a8",
+          "ts": "1e283666b9f8",
+          "lean": "90e1e75ffecb",
+          "lean_statement": "6ff7241d221a",
+          "graph": "42a0d977976d"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-extended.ts",
+          "version": "v1",
+          "script_hash": "3edb7220507a",
+          "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72"
+        },
+        "reviewed_at": "2026-09-14T21:44:29.134Z",
+        "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
       }
     ],
     "detangler-block-tanglement": [
+      {
+        "field_hash": {
+          "md": "6b2fa579a51c",
+          "ts": "1e283666b9f8",
+          "graph": "dd6769cabd55"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-extended.ts",
+          "actor": "local-sweep",
+          "version": "v1",
+          "script_hash": "c94bd6f761f1",
+          "script_commit_sha": "unknown",
+          "def_hash": "f0a866b13629"
+        },
+        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
+        "metrics": {
+          "fwd_emitted": 0,
+          "fwd_received": 0,
+          "tanglement_score": 0,
+          "out_degree": 1,
+          "in_degree": 1,
+          "cone_size": 97,
+          "depth": 28,
+          "pagerank": 0.000139,
+          "edge_span_max": 3,
+          "edge_span_mean": 3,
+          "worst_target": ""
+        }
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -2477,7 +2648,9 @@
           "edge_span_mean": 3,
           "worst_target": ""
         }
-      },
+      }
+    ],
+    "detangler-graph-energy": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -2490,27 +2663,17 @@
           "id": "pipeline/qa-checkers-extended.ts",
           "actor": "local-sweep",
           "version": "v1",
-          "script_hash": "c94bd6f761f1",
+          "script_hash": "858efa00043a",
           "script_commit_sha": "unknown",
           "def_hash": "f0a866b13629"
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "metrics": {
-          "fwd_emitted": 0,
-          "fwd_received": 0,
-          "tanglement_score": 0,
-          "out_degree": 1,
-          "in_degree": 1,
-          "cone_size": 97,
-          "depth": 28,
-          "pagerank": 0.000139,
-          "edge_span_max": 3,
-          "edge_span_mean": 3,
-          "worst_target": ""
+          "graph_energy": 0,
+          "fwd_edge_count": 0,
+          "worst_span": 0
         }
-      }
-    ],
-    "detangler-graph-energy": [
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -2534,32 +2697,27 @@
           "fwd_edge_count": 0,
           "worst_span": 0
         }
-      },
+      }
+    ],
+    "detangler-topic-coherence": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
           "ts": "1e283666b9f8",
           "graph": "dd6769cabd55"
         },
-        "result": "pass",
+        "result": "n/a",
         "reviewer": {
           "kind": "script",
           "id": "pipeline/qa-checkers-extended.ts",
           "actor": "local-sweep",
           "version": "v1",
-          "script_hash": "858efa00043a",
+          "script_hash": "97bd77959d5e",
           "script_commit_sha": "unknown",
-          "def_hash": "f0a866b13629"
+          "def_hash": "340b4b0dd5c5"
         },
-        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
-        "metrics": {
-          "graph_energy": 0,
-          "fwd_edge_count": 0,
-          "worst_span": 0
-        }
-      }
-    ],
-    "detangler-topic-coherence": [
+        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -2578,27 +2736,27 @@
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
+      }
+    ],
+    "detangler-no-dependency-cycle": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
           "ts": "1e283666b9f8",
           "graph": "dd6769cabd55"
         },
-        "result": "n/a",
+        "result": "pass",
         "reviewer": {
           "kind": "script",
           "id": "pipeline/qa-checkers-extended.ts",
           "actor": "local-sweep",
           "version": "v1",
-          "script_hash": "97bd77959d5e",
+          "script_hash": "aa75d0ebd53e",
           "script_commit_sha": "unknown",
-          "def_hash": "340b4b0dd5c5"
+          "def_hash": "f0a866b13629"
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
-      }
-    ],
-    "detangler-no-dependency-cycle": [
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -2617,46 +2775,9 @@
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
-      {
-        "field_hash": {
-          "md": "6b2fa579a51c",
-          "ts": "1e283666b9f8",
-          "graph": "dd6769cabd55"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "pipeline/qa-checkers-extended.ts",
-          "actor": "local-sweep",
-          "version": "v1",
-          "script_hash": "aa75d0ebd53e",
-          "script_commit_sha": "unknown",
-          "def_hash": "f0a866b13629"
-        },
-        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
       }
     ],
     "bib-cited-ref-has-url": [
-      {
-        "field_hash": {
-          "md": "29ad0f6178a8",
-          "ts": "1e283666b9f8",
-          "lean": "90e1e75ffecb",
-          "lean_statement": "6ff7241d221a"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-extended.ts",
-          "version": "v1",
-          "script_hash": "a730f195e37d",
-          "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72",
-          "deps_hash": "f80c1e975a60"
-        },
-        "reviewed_at": "2026-09-14T21:44:29.134Z",
-        "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -2675,9 +2796,7 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
-      }
-    ],
-    "bib-cited-ref-metadata-ok": [
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -2690,13 +2809,15 @@
           "kind": "script",
           "id": "content/pipeline/qa-checkers-extended.ts",
           "version": "v1",
-          "script_hash": "b7cc0ee7d062",
+          "script_hash": "a730f195e37d",
           "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72",
           "deps_hash": "f80c1e975a60"
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
+      }
+    ],
+    "bib-cited-ref-metadata-ok": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -2715,9 +2836,7 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
-      }
-    ],
-    "bib-cited-ref-has-screenshot": [
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -2730,13 +2849,15 @@
           "kind": "script",
           "id": "content/pipeline/qa-checkers-extended.ts",
           "version": "v1",
-          "script_hash": "d3202b194d13",
+          "script_hash": "b7cc0ee7d062",
           "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72",
           "deps_hash": "f80c1e975a60"
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
+      }
+    ],
+    "bib-cited-ref-has-screenshot": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -2755,9 +2876,47 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "29ad0f6178a8",
+          "ts": "1e283666b9f8",
+          "lean": "90e1e75ffecb",
+          "lean_statement": "6ff7241d221a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-extended.ts",
+          "version": "v1",
+          "script_hash": "d3202b194d13",
+          "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72",
+          "deps_hash": "f80c1e975a60"
+        },
+        "reviewed_at": "2026-09-14T21:44:29.134Z",
+        "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
       }
     ],
     "proof-not-machine-trivial": [
+      {
+        "field_hash": {
+          "md": "6b2fa579a51c",
+          "ts": "1e283666b9f8"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "folio-assistant-sci/pipeline/qa-checkers-triviality.ts",
+          "actor": "local-sweep",
+          "version": "v1",
+          "script_hash": "1eebf87b3f20",
+          "script_commit_sha": "unknown",
+          "deps_hash": "458b1a3606a3",
+          "def_hash": "30a1a029710e"
+        },
+        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
+        "notes": "block has no .lean sibling"
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -2780,48 +2939,9 @@
           "oracle": "lean-tactic-ladder(trivial|rfl|simp|decide|omega|aesop)",
           "oracle_closed": 0
         }
-      },
-      {
-        "field_hash": {
-          "md": "6b2fa579a51c",
-          "ts": "1e283666b9f8"
-        },
-        "result": "n/a",
-        "reviewer": {
-          "kind": "script",
-          "id": "folio-assistant-sci/pipeline/qa-checkers-triviality.ts",
-          "actor": "local-sweep",
-          "version": "v1",
-          "script_hash": "1eebf87b3f20",
-          "script_commit_sha": "unknown",
-          "deps_hash": "458b1a3606a3",
-          "def_hash": "30a1a029710e"
-        },
-        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
-        "notes": "block has no .lean sibling"
       }
     ],
     "proof-compile-cost": [
-      {
-        "field_hash": {
-          "md": "29ad0f6178a8",
-          "ts": "1e283666b9f8",
-          "lean": "90e1e75ffecb",
-          "lean_statement": "6ff7241d221a"
-        },
-        "result": "n/a",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-cost.ts",
-          "version": "v1",
-          "script_hash": "3eb5d65c22b2",
-          "script_commit_sha": "6f3cf6a0c1d29dd9e8c3da3f6073a776ad58c456",
-          "deps_hash": "4df6f652b039"
-        },
-        "reviewed_at": "2026-09-14T21:44:29.134Z",
-        "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f",
-        "notes": "no docs/audits/lean-profile.json"
-      },
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -2840,9 +2960,48 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "29ad0f6178a8",
+          "ts": "1e283666b9f8",
+          "lean": "90e1e75ffecb",
+          "lean_statement": "6ff7241d221a"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-cost.ts",
+          "version": "v1",
+          "script_hash": "3eb5d65c22b2",
+          "script_commit_sha": "6f3cf6a0c1d29dd9e8c3da3f6073a776ad58c456",
+          "deps_hash": "4df6f652b039"
+        },
+        "reviewed_at": "2026-09-14T21:44:29.134Z",
+        "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f",
+        "notes": "no docs/audits/lean-profile.json"
       }
     ],
     "proof-no-cost-regression": [
+      {
+        "field_hash": {
+          "md": "6b2fa579a51c",
+          "ts": "1e283666b9f8"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "folio-assistant-sci/pipeline/qa-checkers-cost.ts",
+          "actor": "local-sweep",
+          "version": "v1",
+          "script_hash": "96b9bdc29ac9",
+          "script_commit_sha": "unknown",
+          "deps_hash": "4df6f652b039",
+          "def_hash": "928b5cc3cbd7"
+        },
+        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
+        "notes": "block has no .lean sibling"
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -2862,28 +3021,32 @@
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f",
         "notes": "no docs/audits/lean-profile.json"
-      },
+      }
+    ],
+    "uses-editorial-hygiene": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
           "ts": "1e283666b9f8"
         },
-        "result": "n/a",
+        "result": "pass",
         "reviewer": {
           "kind": "script",
-          "id": "folio-assistant-sci/pipeline/qa-checkers-cost.ts",
+          "id": "pipeline/qa-checkers-uses.ts",
           "actor": "local-sweep",
           "version": "v1",
-          "script_hash": "96b9bdc29ac9",
+          "script_hash": "63814f2a6677",
           "script_commit_sha": "unknown",
-          "deps_hash": "4df6f652b039",
-          "def_hash": "928b5cc3cbd7"
+          "deps_hash": "34af1d8a2365",
+          "def_hash": "f0a866b13629"
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
-        "notes": "block has no .lean sibling"
-      }
-    ],
-    "uses-editorial-hygiene": [
+        "metrics": {
+          "uses_count": 1,
+          "broken_edges": 0,
+          "redundant_edges": 0
+        }
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -2907,32 +3070,28 @@
           "broken_edges": 0,
           "redundant_edges": 0
         }
-      },
+      }
+    ],
+    "uses-formal-coverage": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
           "ts": "1e283666b9f8"
         },
-        "result": "pass",
+        "result": "n/a",
         "reviewer": {
           "kind": "script",
-          "id": "pipeline/qa-checkers-uses.ts",
+          "id": "folio-assistant-sci/pipeline/qa-checkers-uses.ts",
           "actor": "local-sweep",
           "version": "v1",
-          "script_hash": "63814f2a6677",
+          "script_hash": "82fd1e2e6831",
           "script_commit_sha": "unknown",
-          "deps_hash": "34af1d8a2365",
-          "def_hash": "f0a866b13629"
+          "deps_hash": "794eb6c16a59",
+          "def_hash": "ce2b8102b97f"
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
-        "metrics": {
-          "uses_count": 1,
-          "broken_edges": 0,
-          "redundant_edges": 0
-        }
-      }
-    ],
-    "uses-formal-coverage": [
+        "notes": "block has no .lean sibling"
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -2956,28 +3115,30 @@
           "editorial_only_count": 0,
           "formal_only_sample": "def:big-bang-state, def:cmb-boundary-datum"
         }
-      },
+      }
+    ],
+    "lean-ref-owns-decl": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
           "ts": "1e283666b9f8"
         },
-        "result": "n/a",
+        "result": "pass",
         "reviewer": {
           "kind": "script",
           "id": "folio-assistant-sci/pipeline/qa-checkers-uses.ts",
           "actor": "local-sweep",
           "version": "v1",
-          "script_hash": "82fd1e2e6831",
+          "script_hash": "926f3fa820ec",
           "script_commit_sha": "unknown",
-          "deps_hash": "794eb6c16a59",
-          "def_hash": "ce2b8102b97f"
+          "deps_hash": "c378066449c5",
+          "def_hash": "d292915cbf8a"
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
-        "notes": "block has no .lean sibling"
-      }
-    ],
-    "lean-ref-owns-decl": [
+        "metrics": {
+          "decl_claimants": 1
+        }
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -2996,27 +3157,6 @@
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f",
-        "metrics": {
-          "decl_claimants": 1
-        }
-      },
-      {
-        "field_hash": {
-          "md": "6b2fa579a51c",
-          "ts": "1e283666b9f8"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "folio-assistant-sci/pipeline/qa-checkers-uses.ts",
-          "actor": "local-sweep",
-          "version": "v1",
-          "script_hash": "926f3fa820ec",
-          "script_commit_sha": "unknown",
-          "deps_hash": "c378066449c5",
-          "def_hash": "d292915cbf8a"
-        },
-        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "metrics": {
           "decl_claimants": 1
         }
@@ -3367,24 +3507,6 @@
     "wall-base-ring-minimal": [
       {
         "field_hash": {
-          "md": "29ad0f6178a8",
-          "ts": "1e283666b9f8",
-          "lean": "90e1e75ffecb",
-          "lean_statement": "6ff7241d221a"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-extended.ts",
-          "version": "v1",
-          "script_hash": "9fda9d8431d9",
-          "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72"
-        },
-        "reviewed_at": "2026-09-14T21:44:29.134Z",
-        "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
-      {
-        "field_hash": {
           "md": "6b2fa579a51c",
           "ts": "1e283666b9f8"
         },
@@ -3400,9 +3522,44 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "29ad0f6178a8",
+          "ts": "1e283666b9f8",
+          "lean": "90e1e75ffecb",
+          "lean_statement": "6ff7241d221a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-extended.ts",
+          "version": "v1",
+          "script_hash": "9fda9d8431d9",
+          "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72"
+        },
+        "reviewed_at": "2026-09-14T21:44:29.134Z",
+        "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
       }
     ],
     "render-math-mode-envelope": [
+      {
+        "field_hash": {
+          "md": "6b2fa579a51c",
+          "ts": "1e283666b9f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "folio-assistant-sci/pipeline/qa-checkers-render.ts",
+          "actor": "local-sweep",
+          "version": "v1",
+          "script_hash": "cd29c8f7fc72",
+          "script_commit_sha": "unknown",
+          "def_hash": "440226b73b33"
+        },
+        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -3420,44 +3577,9 @@
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
-      {
-        "field_hash": {
-          "md": "6b2fa579a51c",
-          "ts": "1e283666b9f8"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "folio-assistant-sci/pipeline/qa-checkers-render.ts",
-          "actor": "local-sweep",
-          "version": "v1",
-          "script_hash": "cd29c8f7fc72",
-          "script_commit_sha": "unknown",
-          "def_hash": "440226b73b33"
-        },
-        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
       }
     ],
     "lean-no-vacuous-instance-data": [
-      {
-        "field_hash": {
-          "md": "29ad0f6178a8",
-          "ts": "1e283666b9f8",
-          "lean": "90e1e75ffecb",
-          "lean_statement": "6ff7241d221a"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-extended.ts",
-          "version": "v1",
-          "script_hash": "9fda9d8431d9",
-          "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72"
-        },
-        "reviewed_at": "2026-09-14T21:44:29.134Z",
-        "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -3475,9 +3597,45 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "29ad0f6178a8",
+          "ts": "1e283666b9f8",
+          "lean": "90e1e75ffecb",
+          "lean_statement": "6ff7241d221a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-extended.ts",
+          "version": "v1",
+          "script_hash": "9fda9d8431d9",
+          "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72"
+        },
+        "reviewed_at": "2026-09-14T21:44:29.134Z",
+        "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
       }
     ],
     "lean-no-definitional-laundering": [
+      {
+        "field_hash": {
+          "md": "6b2fa579a51c",
+          "ts": "1e283666b9f8"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "folio-assistant-sci/pipeline/qa-checkers-vacuity.ts",
+          "actor": "local-sweep",
+          "version": "v1",
+          "script_hash": "f2d0ac51567e",
+          "script_commit_sha": "unknown",
+          "def_hash": "670f26d08110"
+        },
+        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
+        "notes": "block has no .lean sibling"
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -3500,45 +3658,9 @@
           "lambda_constant_fields": 0,
           "definitional_identities": 0
         }
-      },
-      {
-        "field_hash": {
-          "md": "6b2fa579a51c",
-          "ts": "1e283666b9f8"
-        },
-        "result": "n/a",
-        "reviewer": {
-          "kind": "script",
-          "id": "folio-assistant-sci/pipeline/qa-checkers-vacuity.ts",
-          "actor": "local-sweep",
-          "version": "v1",
-          "script_hash": "f2d0ac51567e",
-          "script_commit_sha": "unknown",
-          "def_hash": "670f26d08110"
-        },
-        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
-        "notes": "block has no .lean sibling"
       }
     ],
     "lean-docstring-honesty": [
-      {
-        "field_hash": {
-          "md": "29ad0f6178a8",
-          "ts": "1e283666b9f8",
-          "lean": "90e1e75ffecb",
-          "lean_statement": "6ff7241d221a"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-extended.ts",
-          "version": "v1",
-          "script_hash": "9fda9d8431d9",
-          "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72"
-        },
-        "reviewed_at": "2026-09-14T21:44:29.134Z",
-        "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
       {
         "field_hash": {
           "md": "6b2fa579a51c",
@@ -3556,9 +3678,45 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "29ad0f6178a8",
+          "ts": "1e283666b9f8",
+          "lean": "90e1e75ffecb",
+          "lean_statement": "6ff7241d221a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-extended.ts",
+          "version": "v1",
+          "script_hash": "9fda9d8431d9",
+          "script_commit_sha": "726d67976517fe6a36d604efa8540cd7bcf2cf72"
+        },
+        "reviewed_at": "2026-09-14T21:44:29.134Z",
+        "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
       }
     ],
     "foreshadows-point-forward": [
+      {
+        "field_hash": {
+          "md": "6b2fa579a51c",
+          "ts": "1e283666b9f8",
+          "graph": "dd6769cabd55"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-extended.ts",
+          "actor": "local-sweep",
+          "version": "v1",
+          "script_hash": "a5e024fc97a0",
+          "script_commit_sha": "unknown",
+          "def_hash": "f0a866b13629"
+        },
+        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -3577,27 +3735,24 @@
         },
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f"
-      },
+      }
+    ],
+    "dak-companion-present": [
       {
         "field_hash": {
           "md": "6b2fa579a51c",
-          "ts": "1e283666b9f8",
-          "graph": "dd6769cabd55"
+          "ts": "1e283666b9f8"
         },
         "result": "n/a",
         "reviewer": {
           "kind": "script",
-          "id": "pipeline/qa-checkers-extended.ts",
+          "id": "pipeline/qa-sweep.ts",
           "actor": "local-sweep",
-          "version": "v1",
-          "script_hash": "a5e024fc97a0",
-          "script_commit_sha": "unknown",
-          "def_hash": "f0a866b13629"
+          "version": "v1"
         },
-        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc"
-      }
-    ],
-    "dak-companion-present": [
+        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
+        "notes": "criterion applies to dak; block kind \"proposition\" is mathpaper"
+      },
       {
         "field_hash": {
           "md": "29ad0f6178a8",
@@ -3616,21 +3771,6 @@
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f",
         "notes": "criterion applies to dak; block kind \"proposition\" is paper"
-      },
-      {
-        "field_hash": {
-          "md": "6b2fa579a51c",
-          "ts": "1e283666b9f8"
-        },
-        "result": "n/a",
-        "reviewer": {
-          "kind": "script",
-          "id": "pipeline/qa-sweep.ts",
-          "actor": "local-sweep",
-          "version": "v1"
-        },
-        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
-        "notes": "criterion applies to dak; block kind \"proposition\" is mathpaper"
       }
     ],
     "dak-bpmn-has-process": [
@@ -3699,6 +3839,21 @@
     "dak-label-prefix-matches-kind": [
       {
         "field_hash": {
+          "md": "6b2fa579a51c",
+          "ts": "1e283666b9f8"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-sweep.ts",
+          "actor": "local-sweep",
+          "version": "v1"
+        },
+        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
+        "notes": "criterion applies to dak; block kind \"proposition\" is mathpaper"
+      },
+      {
+        "field_hash": {
           "md": "29ad0f6178a8",
           "ts": "1e283666b9f8",
           "lean": "90e1e75ffecb",
@@ -3715,21 +3870,6 @@
         "reviewed_at": "2026-09-14T21:44:29.134Z",
         "reviewed_sha": "8a2cfadb203179e2a5bf122147e307bb19da8d5f",
         "notes": "criterion applies to dak; block kind \"proposition\" is paper"
-      },
-      {
-        "field_hash": {
-          "md": "6b2fa579a51c",
-          "ts": "1e283666b9f8"
-        },
-        "result": "n/a",
-        "reviewer": {
-          "kind": "script",
-          "id": "pipeline/qa-sweep.ts",
-          "actor": "local-sweep",
-          "version": "v1"
-        },
-        "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
-        "notes": "criterion applies to dak; block kind \"proposition\" is mathpaper"
       }
     ],
     "proof-no-placeholder-stub": [

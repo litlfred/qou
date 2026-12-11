@@ -27,7 +27,7 @@
     "shell-correction",
     "exceptional-divisor"
   ],
-  "leanRef": "qou:QOU.Confinement.QIntegerMassFormula",
+  "leanRef": "qou:QOU.Interactions.QIntegerMassFormulaSymbolic.q_integer_mass_formula",
   "text": "q-integer-mass-formula.md",
   "leanSource": "q-integer-mass-formula.lean",
   "provenance": "authored"

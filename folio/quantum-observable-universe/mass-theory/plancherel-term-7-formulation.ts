@@ -16,6 +16,11 @@ export default conjecture({
     {
       kind: "status",
       date: "2026-12-11",
+      body: "Kind changed proposition -> definition (owner card 2026-12-11, \"Apply all\"): the block defines Phi_k and the residue m^{>=4}; it asserts no property, and the Lean plancherel_term_7 is a definition. The former proof block, which checks well-definedness, is now the remark rem:plancherel-term-7-well-defined. (Not applied, 2026-12-11 merge review: the merge with origin/main kept main's kind, conjecture `conj:plancherel-term-7-formulation` tracked by qou-j4cz, and main's proof block `prf:plancherel-term-7-formulation`, which now carries the well-definedness text; the definition label and the remark were not created. Which kind stands is for the owner: both changes cite rulings of 2026-12-11.)",
+    },
+    {
+      kind: "status",
+      date: "2026-12-11",
       body: "Restated as a conjecture by the result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rule 1), tracked by qou-j4cz. No theorem states the claim: the Lean plancherel_term_7 is a def over abstract blocks with the dim_q^2/[n]! weight, not the Molien weight of the statement, and alpha = m_e 8G is a physical constant. The prf: block is kept as a sketch.",
     },
     { kind: "note", date: "2026-12-03", body: "Moved from the prose by the old-language sweep (#11104): the functional was formerly defined against $\\dim_q^2 V_\\lambda/[n]_q!$ and now uses the Molien weight." },

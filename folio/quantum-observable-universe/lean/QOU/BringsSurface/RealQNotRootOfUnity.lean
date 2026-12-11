@@ -1,13 +1,13 @@
 import Mathlib.Data.Complex.Basic
 
 /-!
-# A real substrate parameter `q > 1` is not a root of unity
+# A real aether parameter `q > 1` is not a root of unity
 
 Archimedean companion of `QOU.BringsSurface.TraceCochainObstructions` (split per
 §7c). The finite (fusion) quotient of `Rep U_q(sl₂)` on which Turaev–Viro,
 Reshetikhin–Turaev and Levin–Wen constructions are defined exists only at a root
 of unity; this file proves the premise that a real `q > 1`, in particular the
-substrate value `q₀`, is not one. Used by `rem:tv-rt-string-net-root-of-unity-only`.
+aether value `q₀`, is not one. Used by `rem:tv-rt-string-net-root-of-unity-only`.
 -/
 
 namespace QOU.BringsSurface.RealQNotRootOfUnity

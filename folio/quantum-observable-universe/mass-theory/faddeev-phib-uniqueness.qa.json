@@ -1710,7 +1710,7 @@
           "in_degree": 0,
           "cone_size": 0,
           "depth": 0,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 0,
           "edge_span_mean": 0,
           "worst_target": ""
@@ -1741,7 +1741,7 @@
           "in_degree": 0,
           "cone_size": 0,
           "depth": 0,
-          "pagerank": 0.000075,
+          "pagerank": 7.5e-05,
           "edge_span_max": 0,
           "edge_span_mean": 0,
           "worst_target": ""
@@ -2954,6 +2954,26 @@
         },
         "reviewed_tree": "0f117934516f677cba9e5dfba032dc6ba78305c3",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "3438030c84b6",
+          "ts": "db3fedf6ef1d",
+          "lean": "3a0390e21c21",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/PhiBProdUniquenessMeromorphic.lean"
+        },
+        "result": "pass",
+        "notes": "Genuine theorem: shift-class + strip-growth + meromorphic/continuous solution is a scalar multiple of phiBProd; scope is b = substrateB t only",
+        "reviewed_at": "2026-12-11T16:29:20.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "phiBProd_uniqueUpToScalar_of_meromorphic (lean/QOU/Transcendental/Nuclear/PhiBProdUniquenessMeromorphic.lean:60) takes t > 0, [FaddeevPhi (substrateB t) Φ₁] (both shift equations), [FaddeevPhiStripGrowth] (= StripGrowthComparable to phiBProd), MeromorphicOn Φ₁ univ and continuity where phiBProd ≠ 0, and concludes ∃ c, ∀ z, phiBProd z ≠ 0 → Φ₁ z = c * phiBProd z; matches the .md statement. DA residue: .md says 'on the product-supported branch Im b² > 0', Lean covers only the physical ray b = substrateB t."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -3274,6 +3294,26 @@
         },
         "reviewed_tree": "0f117934516f677cba9e5dfba032dc6ba78305c3",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "3438030c84b6",
+          "ts": "db3fedf6ef1d",
+          "lean": "3a0390e21c21",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/PhiBProdUniquenessMeromorphic.lean"
+        },
+        "result": "warn",
+        "notes": "Genuine theorem: shift-class + strip-growth + meromorphic/continuous solution is a scalar multiple of phiBProd; scope is b = substrateB t only",
+        "reviewed_at": "2026-12-11T16:29:20.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "phiBProd_uniqueUpToScalar_of_meromorphic (lean/QOU/Transcendental/Nuclear/PhiBProdUniquenessMeromorphic.lean:60) takes t > 0, [FaddeevPhi (substrateB t) Φ₁] (both shift equations), [FaddeevPhiStripGrowth] (= StripGrowthComparable to phiBProd), MeromorphicOn Φ₁ univ and continuity where phiBProd ≠ 0, and concludes ∃ c, ∀ z, phiBProd z ≠ 0 → Φ₁ z = c * phiBProd z; matches the .md statement. DA residue: .md says 'on the product-supported branch Im b² > 0', Lean covers only the physical ray b = substrateB t."
       }
     ],
     "da-citation-misuse": [

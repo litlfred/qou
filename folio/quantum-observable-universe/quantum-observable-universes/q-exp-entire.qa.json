@@ -428,6 +428,50 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "notes": "QOU.QExp.qExpTerm_summable (Transcendental/Core/QExpEntire.lean) states for 1<q and every x:ℂ that ∑ xⁿ/[n]_q! is summable, exactly the statement; proof is the narrative's ratio test (qNat_succ_ge: qⁿ ≤ [n+1]_q, qFact_pos, ratio eventually ≤ 1/2). Balanced [n]_q is defined as (qⁿ−q⁻ⁿ)/(q−q⁻¹), equal to the stated sum for q>1. Sorry-free by grep; ring-first note: Core part uses ℝ division/inverses (archimedean by nature); 'q₀ ≈ 1.11' appears only in a docstring, not the proof."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "09553472dee1",
+          "ts": "7d5c3a621eaa",
+          "lean": "d182f447a4ed",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Core/QExpEntire.lean"
+        },
+        "result": "pass",
+        "notes": "Lean proves Summable (x^n/[n]_q!) for every x ∈ ℂ when q > 1, with [n]_q the balanced q-integer (q^n - q^{-n})/(q - q^{-1}); exactly the .md's convergence claim, by the same ratio test.",
+        "reviewed_at": "2026-12-11T16:56:26.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "qExpTerm_summable (Transcendental/Core/QExpEntire.lean:27) proves Summable (qExpTerm q x) for 1 < q and x : ℂ, where qExpTerm q x n = x^n / qFact q n and qNat q n = (q^n - q⁻¹^n)/(q - q⁻¹) (Core/QExpEntire.lean:40), equal to the balanced q^{n-1} + … + q^{-(n-1)}."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "09553472dee1",
+          "ts": "7d5c3a621eaa",
+          "lean": "d182f447a4ed",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Core/QExpEntire.lean"
+        },
+        "result": "pass",
+        "notes": "Objection that 'entire' (holomorphy) is stronger than pointwise summability is pre-empted: the .md states 'converges for every x ∈ ℂ; equivalently exp_q is entire', and summability everywhere of a power series is that.",
+        "reviewed_at": "2026-12-11T16:56:26.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: L(B) proves summability, not analyticity; for a power series, convergence at every x ∈ ℂ is the definition of an entire series, which S(B) itself equates, so qExpTerm_summable (QExpEntire.lean:27) carries S(B)."
+      }
     ]
   },
   "updated_at": "2026-12-07T23:46:54.203Z",

@@ -11,7 +11,7 @@ import Mathlib.Tactic.NormNum
 # The rank-two Hecke (Iwahori) algebra and its Ocneanu/Markov trace
 
 This file constructs, concretely and sorry-free, the **single-generator Hecke
-algebra** `H₂(q) = R[σ] / (σ² = h·σ + 1)` (with `h = q - q⁻¹` the substrate
+algebra** `H₂(q) = R[σ] / (σ² = h·σ + 1)` (with `h = q - q⁻¹` the aether
 bandwidth) as a rank-two free `R`-algebra, and equips it with the
 **Ocneanu/Markov trace** `tr(a·1 + b·σ) = a + z·b`.
 

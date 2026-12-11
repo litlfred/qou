@@ -1325,6 +1325,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "465f9f233777",
+          "ts": "35e9fb23b3ac",
+          "lean": "96b200611085"
+        },
+        "result": "pass",
+        "notes": "Lean proves two Lagrangians with the same Dirac operator and state coincide (costate and lagrangian forced by formula fields), the .md's 'uniquely determined by its defining formula for fixed (∇,ψ)'.",
+        "reviewed_at": "2026-12-11T16:49:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "CategoricalLagrangian.unique (categorical-lagrangian-unique.lean:38) proves L₁ = L₂ from L₁.dirac = L₂.dirac and L₁.state = L₂.state, using costate_formula and lagrangian_formula. The .md states uniqueness for fixed (∇, ψ) given the defining formula, which is this."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1596,6 +1615,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "465f9f233777",
+          "ts": "35e9fb23b3ac",
+          "lean": "96b200611085"
+        },
+        "result": "pass",
+        "notes": "Objection that uniqueness given the formula is trivial is accepted as the .md's own scope: S(B) claims exactly that, so L(B) is not weaker.",
+        "reviewed_at": "2026-12-11T16:49:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: conditional uniqueness on shared data looks tautological; but S(B) is explicitly 'for fixed (∇, ψ) ... uniquely determined by its defining formula', and L(B) (categorical-lagrangian-unique.lean:38) proves that, replacing a former false Subsingleton axiom."
       }
     ],
     "da-citation-misuse": [

@@ -105,7 +105,7 @@ Bean `qou-z9ws`.
     accuracy claim: for an isotope `(Z, N)`, the per-derivation
     assembled atomic mass `assembled_mass` and the measured AME
     atomic mass `measured_mass` (both in MeV, `measured_mass > 0`).
-    A categorical derivation of these from the substrate is open;
+    A categorical derivation of these from the aether is open;
     they are carried as hypotheses (pattern C), not asserted. -/
 class SixTermAssemblyData where
   /-- The per-derivation assembled atomic mass (MeV). -/

@@ -1376,6 +1376,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "93248bb0e8e1",
+          "ts": "d63c63dfd0e0",
+          "lean": "676a36481b02",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/observation_energy.lean"
+        },
+        "result": "pass",
+        "notes": "Context class holds only inputs (q>0, δq>0, ħ_x = 1 - x⁻¹, Taylor-remainder definition, chord-slope Lipschitz regularity standing in for C^{1,1}); the theorem derives the ħ difference and positivity, the O(δq²) expansion, and the sign-indeterminacy of classical energy. Matches the .md.",
+        "reviewed_at": "2026-12-11T16:54:47.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "observation_energy (observation_energy.lean:136) proves ħ(q+δq) - ħ(q) = δq/(q(q+δq)) ∧ 0 < that, S(q+δq) = S(q) + δq·dS_dq + R_2 δq with ∃ C, |R_2 δ| ≤ C δ² for |δ| ≤ δq, and two contexts agreeing on q, δq, ħ, S with E_classical increasing resp. decreasing. ObservationEnergyContext (line 39) carries no conclusion as a field."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1647,6 +1667,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "93248bb0e8e1",
+          "ts": "d63c63dfd0e0",
+          "lean": "676a36481b02",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/observation_energy.lean"
+        },
+        "result": "pass",
+        "notes": "Objection of a self-assuming [ctx] class is rebutted: fields are defining equations and the regularity hypothesis, and each conclusion is derived (field_simp, Lipschitz bound, explicit counter-contexts).",
+        "reviewed_at": "2026-12-11T16:54:47.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: dS_dq is a free real, not a derivative; but chordSlope_lipschitz forces the secant slope to approach dS_dq at rate L|δ|, which is the C^{1,1}-type hypothesis S(B) assumes, so L(B) (observation_energy.lean:136) carries S(B) without weakening."
       }
     ],
     "da-citation-misuse": [

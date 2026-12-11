@@ -22,7 +22,7 @@ variable {b : ℂ} {Φ : ℂ → ℂ}
 `shift_binv` and states a **false** property of the intended `Φ_b`: at those
 points the true `Φ_b(z − i/(2b))` is finite and non-zero, and the singular
 behavior is a **pole** of `Φ_b` at `z + i/(2b)` (dual lattice), not a zero at
-`z − i/(2b)`.  Measured at the substrate anchor: `|Φ_b(z − i/(2b))| ≈ 1.11e−6`
+`z − i/(2b)`.  Measured at the aether anchor: `|Φ_b(z − i/(2b))| ≈ 1.11e−6`
 with the `k = 0` dual product factor at `z + i/(2b)` vanishing (see the class
 docstring).  The asymmetry with `phi_b_zero` is structural: zeros of `Φ_b`
 come from the compact (numerator) half, poles from the dual (denominator)

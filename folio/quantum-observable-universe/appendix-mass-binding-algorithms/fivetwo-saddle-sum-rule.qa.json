@@ -1543,6 +1543,50 @@
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "severity": "Lean fiveTwo_saddle_sum_rule states exactly the existential of the statement with cLiTwoExt (genuine integral definition, agrees with the series on the disc). Rechecked Steps 4-6 algebra by hand (sum = pi^2/2 - 2 pi theta/3; sum l m = lambda^2 - 4theta^2/3 + 4 pi theta/3) and the final identity numerically (mpmath, 30 digits: 0.97173068146864825912777...). A^3 a = -t and (1-a)(1-t)=(1-ta)^2 rechecked. Cone (58 modules) compiled lean-direct; axioms standard."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "344cc89c3c5a",
+          "ts": "97013d4ae7ed",
+          "lean": "2dac53de3332",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/FiveTwoComplexPentagon.lean"
+        },
+        "result": "pass",
+        "notes": "fiveTwo_saddle_sum_rule states the existential sum rule exactly, with cLiTwoExt a concrete integral.",
+        "reviewed_at": "2026-12-11T16:34:37.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "fiveTwo_saddle_sum_rule (lean/QOU/Transcendental/QCalculus/FiveTwoComplexPentagon.lean:564): ∃ t : ℝ, a : ℂ with 0 < t < 1, 0 < a.im, t, a, conj a roots of y^3 − 2y^2 + 3y − 1, and cLiTwoExt a + cLiTwoExt (conj a) + cLiTwoExt t = −π²/6 − (log t)²/2 + (2/3)(arg a − π)². cLiTwoExt is −∫₀¹ log(1 − y z)/z dz (ComplexDilogarithm.lean:466). Matches the .md display term for term."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "344cc89c3c5a",
+          "ts": "97013d4ae7ed",
+          "lean": "2dac53de3332",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/FiveTwoComplexPentagon.lean"
+        },
+        "result": "pass",
+        "notes": "Objection (existential is weak) rebutted: the .md itself says the existence quantifier is essential and not a universal claim.",
+        "reviewed_at": "2026-12-11T16:34:37.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: an existential could be met by a convenient root. The .md explicitly states the claim is ∃ t, a and is proved by exhibiting the real and geometric roots, which the Lean does via SaddleRoots. Rebutted."
+      }
     ]
   },
   "updated_at": "2026-12-07T23:43:00.421Z"

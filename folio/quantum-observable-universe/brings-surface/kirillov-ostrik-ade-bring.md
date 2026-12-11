@@ -8,7 +8,7 @@ and only the exponent $h_j \in \mathbb{Q}$ enters below. Kirillov and Ostrik \ci
 
 2. The second local module of the $E_8$ algebra, $L_6 \oplus L_{12} \oplus L_{16} \oplus L_{22}$, has weights $\tfrac25, \tfrac25 + 1, \tfrac25 + 2, \tfrac25 + 4$. All of them are $\equiv \tfrac25 \pmod 1$, and the central charge $c = 3k/(k+2)$ is $\tfrac{14}{5}$. These are the twist and central charge of the Fibonacci category. At level $3$, $L_2$ has the same weight $\tfrac25$: this is the Fibonacci object that appears at a primitive fifth root of unity.
 
-3. The dimensions $d = (1, 2, 3, 4, 5, 6, 4, 2, 3)$ of the irreducible representations of the binary icosahedral group $2I$ satisfy $\tilde E_8\, d = 2d$ for the adjacency matrix of the affine $E_8$ graph. They also give $\sum_i d_i^2 = 120 = |2I|$ and $\sum_i d_i = 30 = 28 + 2$. So the double cover of the icosahedral $A_5$ of [Klein's bridge](#conj:klein-bring-icosahedral-bridge) \cite{klein1888} fixes the level $k = 28$.
+3. The dimensions $d = (1, 2, 3, 4, 5, 6, 4, 2, 3)$ of the irreducible representations of the binary icosahedral group $2I$ satisfy $\tilde E_8\, d = 2d$ for the adjacency matrix of the affine $E_8$ graph. They also give $\sum_i d_i^2 = 120 = |2I|$ and $\sum_i d_i = 30 = 28 + 2$. So the double cover of Klein's icosahedral group $A_5 \subset \mathrm{PGL}_2(\mathbb{C})$ \cite{klein1888} fixes the level $k = 28$.
 
 4. The integer-weight test is necessary but not sufficient. At $k = 13$ the label $10$ has integer weight, yet $L_0 \oplus L_{10}$ fails the positivity that modular invariance forces on $S$-matrix row sums, $\sin(\pi n/15) + \sin(11\pi n/15) \ge 0$ for $n = 1, \dots, 14$.
 

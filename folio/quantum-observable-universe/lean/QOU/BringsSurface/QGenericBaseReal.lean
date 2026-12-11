@@ -13,7 +13,7 @@ generic commutative ring.
 It also settles non-vacuity where it matters. `IsQGeneric` is not merely
 inhabitable by some toy ring; it is satisfied at the value the framework actually
 evaluates at (`q₀ ≈ 1.10998 > 1`), so a definition stated over `IsQGeneric`
-reaches the substrate.
+reaches the aether.
 
 -- Ref: [leitner2026] AGENTS.md §7c
 -/
@@ -25,7 +25,7 @@ namespace QOU.AlgebraicSubstrate
 open Polynomial
 
 /-- **The archimedean instance.** Every real `q > 1` is `q`-generic — the
-substrate anchor `q₀ ≈ 1.10998` included.
+aether anchor `q₀ ≈ 1.10998` included.
 
 `ℝ` here is not a §7c violation but the point of the exercise: this is the
 specialisation past the archimedean wall, and it genuinely needs the ordering
@@ -34,7 +34,7 @@ specialisation past the archimedean wall, and it genuinely needs the ordering
 
 It also settles non-vacuity where it matters. The class is not merely
 inhabitable by some toy ring; it is satisfied at the value the framework actually
-evaluates at, so a definition stated over `IsQGeneric` reaches the substrate. -/
+evaluates at, so a definition stated over `IsQGeneric` reaches the aether. -/
 theorem isQGeneric_real {q : ℝ} (hq : 1 < q) : IsQGeneric ℝ q where
   isUnit_q := isUnit_iff_ne_zero.mpr (by linarith)
   isUnit_cyclotomic d _ := isUnit_iff_ne_zero.mpr (cyclotomic_pos' d hq).ne'

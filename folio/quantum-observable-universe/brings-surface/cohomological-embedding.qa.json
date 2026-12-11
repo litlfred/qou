@@ -1228,6 +1228,44 @@
         "reviewed_at": "2026-12-11T15:39:03.854Z",
         "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
         "evidence": "md (ii)-(iv) vs cohomological-embedding.lean cohomological_embedding_statement: fiber_degree_monotone, block-support rank<=4 over any field, genus_four_forced from the T23/T29/not T2,11 hypotheses, embeddable_at_four_iff over all coprime 2<=r<s. (i) is the definition. Proof states which inputs are hypotheses (block support, admissibility). Hodge reading moved to rem:cohomological-embedding-hodge. Axioms standard."
+      },
+      {
+        "field_hash": {
+          "md": "4a5566786498",
+          "ts": "291786af47e2",
+          "lean": "a4b19e12ebc4"
+        },
+        "result": "warn",
+        "notes": "Lean cohomological_embedding_forced now derives (iv) from its hypotheses: T23,T29 embeddable and T2,11 not ⇒ g=4, χ=−6, and the embeddable T_{r,s} (2≤r<s) are exactly the six (embeddable_genus_four_iff), plus the rank-≤4 bound (iii). Warn: (i) is the definition embeddable; (ii)'s k_max initial-segment remark and the Hodge splitting display (cited farkas-kra1992) are not in Lean.",
+        "reviewed_at": "2026-12-11T19:23:07.000Z",
+        "reviewed_sha": "66c411712977f45404b9424f47d78574cedc41ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/brings-surface/cohomological-embedding.lean:169"
+      },
+      {
+        "field_hash": {
+          "md": "4a5566786498",
+          "ts": "291786af47e2",
+          "lean": "a4b19e12ebc4"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Class B: (ii) is argued in the proof (k_max from monotonicity in k), and cohomological_embedding_forced has no counterpart for it. (iii) is proved only for an arbitrary matrix with the stated block support; the narrative's input 'evaluation of T_{r,s} lives in H_r(q)' is a hypothesis in Lean, which says so. (iv) matches embeddable_genus_four_iff and the g = 4 derivation.",
+        "reviewed_at": "2026-12-11T19:55:23.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/brings-surface/cohomological-embedding.lean:169"
       }
     ],
     "milnor-amalgamated-flow": [
@@ -1262,6 +1300,44 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f8cd4389ce89",
+          "ts": "7eab2387c11f",
+          "lean": "40dc5640c1e9"
+        },
+        "result": "fail",
+        "notes": "Conclusion ∃ ce, ce.genus = 4 is closed by choosing genus := 4; 'genus 4 is forced' and 'exactly these six' not stated",
+        "reviewed_at": "2026-12-11T16:27:10.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "cohomological_embedding (cohomological-embedding.lean:109) states only ∃ ce : CohomologicalEmbedding, ce.genus = 4, proved by building ce with genus := 4, genus_eq := rfl. Item (iv) (T_{2,3}, T_{2,9} embeddable and T_{2,11} not ⇒ g = 4, exactly six knots) is not derived; only rank ≤ 4 (iii) via TorusEvaluationBlockRank and t211_not_embeddable (:132) carry content."
+      },
+      {
+        "field_hash": {
+          "md": "4a5566786498",
+          "ts": "291786af47e2",
+          "lean": "a4b19e12ebc4"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: (iii) never defines the Jones evaluations: the rank bound holds for every 6x5 matrix with that zero pattern, so it says nothing about the knots. The older cohomological_embedding (exists ce, ce.genus = 4, with genus_eq := rfl) is near-vacuous. The CohomologicalEmbedding docstring is stale and contradicts (iii): it says the knots' 'Jones polynomials span the space'.",
+        "reviewed_at": "2026-12-11T19:55:23.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/brings-surface/cohomological-embedding.lean:61, folio/quantum-observable-universe/brings-surface/cohomological-embedding.lean:109, folio/quantum-observable-universe/brings-surface/cohomological-embedding.lean:174"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1523,6 +1599,44 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f8cd4389ce89",
+          "ts": "7eab2387c11f",
+          "lean": "40dc5640c1e9"
+        },
+        "result": "fail",
+        "notes": "Objection survives: (iv) forcing is a self-chosen witness; undisclosed",
+        "reviewed_at": "2026-12-11T16:27:10.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: the existential in cohomological_embedding (:109) is satisfied by picking the answer, and no theorem takes the three embeddability hypotheses of (iv) to g = 4 or proves exhaustiveness of the six knots. The authorNotes discuss only the corrected item (iii)."
+      },
+      {
+        "field_hash": {
+          "md": "4a5566786498",
+          "ts": "291786af47e2",
+          "lean": "a4b19e12ebc4"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: The .md (iii) says 'The Jones evaluations ... form a block matrix of rank at most 4 for every q', but the Lean assumes the block support instead of computing any evaluation. (ii) is stated as a result with no Lean. Seifert rank uses truncating Nat division; this is safe for coprime r, s but not noted.",
+        "reviewed_at": "2026-12-11T19:55:23.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/brings-surface/cohomological-embedding.md:13; folio/quantum-observable-universe/brings-surface/cohomological-embedding.lean:174"
       }
     ],
     "da-citation-misuse": [

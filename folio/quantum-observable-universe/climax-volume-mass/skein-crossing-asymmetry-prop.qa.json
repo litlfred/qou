@@ -1339,6 +1339,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6b4f0a135873",
+          "ts": "74b135a88c8f",
+          "lean": "1042ef325d2a"
+        },
+        "result": "warn",
+        "notes": "Correction clause stated exactly and non-vacuously; ratio = tanh(ln q) and the q=1 / q->infinity limits are not in this declaration.",
+        "reviewed_at": "2026-12-11T17:03:56.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "skein-crossing-asymmetry-prop.lean:52 theorem skein_crossing_asymmetry (hq : 1 < q) : q^-1 < q and q - (1/2)(q + q^-1) = coulombCorrection q and 0 < coulombCorrection q, with coulombCorrection a def (q - q^-1)/2; this is the .md's delta_Coulomb display for q > 1. The ratio identity (q - q^-1)/(q + q^-1) = tanh(ln q) is proved elsewhere (tanh_log_eq_qDiffOverSum) and the limit sentences are not formalised."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1538,6 +1557,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6b4f0a135873",
+          "ts": "74b135a88c8f",
+          "lean": "1042ef325d2a"
+        },
+        "result": "warn",
+        "notes": "Partial: L(B) honestly proves the q>1 correction and its positivity; the ratio and limit clauses of S(B) rely on other or no Lean.",
+        "reviewed_at": "2026-12-11T17:03:56.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: S(B) has four claims (skein weights, delta_Coulomb > 0, ratio = tanh(ln q), limits at q = 1 and q -> infinity) and L(B) covers only the second. Rebutted for the headline correction clause; the ratio is covered by a separate proved lemma and the limits remain unformalised."
       }
     ],
     "da-citation-misuse": [

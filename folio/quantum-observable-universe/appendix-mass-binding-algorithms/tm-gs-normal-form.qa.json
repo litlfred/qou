@@ -1627,6 +1627,50 @@
         "reviewed_sha": "992085d573894ae717101935a70a25e969d4bb5d",
         "evidence": "Statement items 1-3 vs tm_gs_normal_form_full (lean/QOU/GrobnerShirshov/HeckeChainEveryPath.lean:362-377): ideal membership of Xi - chainForm in the Hecke-only ideal; every MultiStepReduction of Xi in heckeCompletedRewritingSystem (Hecke + far-comm + Yang-Baxter + Bokut-Shiao) is a heckeOnlySystem reduction (chainXi_every_reduction_heckeOnly, 217-226, via weak sortedness 45, 81-101, 103-122, 205-211); existence and uniqueness of the normal form up to CoeffEq; and the count sum_i(|L_i|-1) = C(n,2), n=A-1, now stated on the crossing lists L of Xi under |L_i| = n-i (chainXi_block_multiplications 346-353). chainForm uses blockCoeff (HeckeChainNormalForm.lean:225-227, 273-274), a foldr from (0,1) with (c a h + c b + d a, c a + d b), h = q - q^-1 (198), matching the statement's recurrence and the proof's new-factor-on-the-left step; I re-derived (c s+d)(a s+b) with s^2=(q-q^-1)s+1 by hand. Narrative proof (-proof.md) now has the every-path argument (weakly increasing index words are preserved by Hecke steps; every other leading word has a strict descent), the normality argument, and the block count sum (A-2-i) = C(A-1,2); it explains rather than copies Lean. Both previous flags fixed. lean-verify exit 0 sorry-free for this file and HeckeChainNormalForm.lean (docstring-only change); axioms propext, Classical.choice, Quot.sound. Minor: the per-block-multiplication-is-one-Hecke-use fact is lin_mul_lin (HeckeChainNormalForm.lean:234) and is not in the bundle; the module docstring (HeckeChainEveryPath.lean:28-30) cites stale paths QOU/TransferMatrices/GSNormalForm.lean (now QOU/BraidsAndKnots/GSNormalForm.lean) and appendix-transfer-matrices/ (now appendix-mass-binding-algorithms/)."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "6ab5a6db59a2",
+          "ts": "652a55b47dd7",
+          "lean": "caef3eda1f54",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/GrobnerShirshov/HeckeChainEveryPath.lean"
+        },
+        "result": "pass",
+        "notes": "tm_gs_normal_form_full states items 1-3 (Hecke-only paths, unique normal form, C(n,2) count).",
+        "reviewed_at": "2026-12-11T16:34:37.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "tm_gs_normal_form_full (lean/QOU/GrobnerShirshov/HeckeChainEveryPath.lean:362): Ξ − chainForm in the Hecke-only ideal; every MultiStepReduction of Ξ in heckeCompletedRewritingSystem (Hecke, far-commutation, Bokut–Shiao) is a heckeOnlySystem reduction; a normal form exists and every normal form is CoeffEq to the chain form; and Σ(|L_i| − 1) = C(n,2) when |L_i| = n − i. Matches the .md items 1-3 for arbitrary real coefficient lists."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "6ab5a6db59a2",
+          "ts": "652a55b47dd7",
+          "lean": "caef3eda1f54",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/GrobnerShirshov/HeckeChainEveryPath.lean"
+        },
+        "result": "pass",
+        "notes": "Objection (count is a list-length identity) rebutted: the .md frames it as block multiplications given the block sizes.",
+        "reviewed_at": "2026-12-11T16:34:38.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the C(A−1,2) count is a combinatorial identity on list lengths. The .md states it conditionally on block i carrying A−1−i crossings, which is exactly the Lean hypothesis; the every-path and normal-form claims are real rewriting statements. Rebutted."
+      }
     ]
   },
   "updated_at": "2026-12-08T00:43:34.691Z",

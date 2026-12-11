@@ -935,7 +935,7 @@ theorem toffoliNF_eq_cleared {F : Type*} [Field F] {q : F}
     try ring
 
 /-- **Canonical Convention-D Toffoli LP-Cone Theorem (`toffoli_all_eight_orderings_cone_pos_of_one_lt`):**
-Over any ordered field `F` and every substrate parameter `1 < q`, all $6$ Markov–Gram cone
+Over any ordered field `F` and every aether parameter `1 < q`, all $6$ Markov–Gram cone
 components `(G_D(q) · t(k₀, k₁, k₂, q))_i` are **strictly positive** across all $8$ strand-type
 orderings `(k₀, k₁, k₂) : Bool³`. -/
 -- Label: prop:toffoli-lp-stability

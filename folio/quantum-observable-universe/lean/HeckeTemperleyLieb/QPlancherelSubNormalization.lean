@@ -32,7 +32,7 @@ witness both phenomena (rationality + strict sub-normalization at `q ≠ 1`):
 
 Base ring: `ℝ` throughout (§7c). This is deliberate and justified — the load-bearing
 result is the *archimedean* strict inequality `Z₂(q) < 1` (a `0 < (q−1)²` fact), which
-lives past the substrate→archimedean wall; the companion rational-closed-form identities
+lives past the aether→archimedean wall; the companion rational-closed-form identities
 are stated over `ℝ` so that `positivity` discharges the (positive) denominators without
 threading nonvanishing hypotheses.
 

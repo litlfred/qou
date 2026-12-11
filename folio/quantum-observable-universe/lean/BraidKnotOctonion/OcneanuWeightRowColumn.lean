@@ -18,7 +18,8 @@ Notation: `[j] = levelBracket j (q²) = Σ_{i<j} q^{2i}`, `[k]! = Π_{h<k} [h+1]
 (`qi = q⁻¹` over a field).
 
 * `ocneanuWeight_row` (T1): `[k]! · w_{(k)}(q, z) = Π_{j<k} (1 + z q [j])`.
-* `ocneanuWeight_col` (T2): `[k]! · w_{(1^k)}(q, z) = Π_{j<k} (1 + (h − z) q [j])`.
+* `ocneanuWeight_col` (T2): `[k]! · w_{(1^k)}(q, z) = Π_{j<k} (1 + (h − z) q [j])`, `h = q − qi`,
+  `q · qi = 1`, over a commutative ring (field form `ocneanuWeight_col_of_ne_zero`).
 * `wenzlWeight_row` (T4): at `z = z_r`, the level-`r` Wenzl weight of `(k)` in the same form.
 
 The proof is one factorisation per cell: the numerator factor of the cell `(0, j)` is

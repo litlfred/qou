@@ -4,7 +4,7 @@ import HeckeTemperleyLieb.Hecke.MarkovTrace
 /-!
 # QOU.Shared.MarkovTraceClaim — shared context for Markov-trace claims
 
-A *Markov-trace claim* is any proposition that bundles a substrate
+A *Markov-trace claim* is any proposition that bundles an aether
 parameter `q`, a strand count `n`, an Iwahori–Hecke algebra
 `H_n(R, q)`, and a Markov-trace instance, and then asserts some
 identity about `tr_M(x)` for `x : H_n(R, q)`.
@@ -42,7 +42,7 @@ universe u
 
 /-- Shared context for any block whose claim involves a Markov trace
     on the Iwahori–Hecke algebra `H_n(R, q)`.  Bundles the coefficient
-    ring, substrate parameter, Hecke algebra, and Markov-trace
+    ring, aether parameter, Hecke algebra, and Markov-trace
     instance. -/
 class MarkovTraceContext where
   /-- The coefficient ring `R`. -/
@@ -52,7 +52,7 @@ class MarkovTraceContext where
   /-- Inverse function on `R` (needed for `q^{1/2} + q^{-1/2}` in the
       Markov parameter). -/
   invR : Inv R
-  /-- The substrate parameter `q : R`. -/
+  /-- The aether parameter `q : R`. -/
   q : R
   /-- The strand count `n`. -/
   n : ℕ

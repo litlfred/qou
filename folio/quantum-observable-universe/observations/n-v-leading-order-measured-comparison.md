@@ -1,0 +1,5 @@
+**Measured comparison.** The [leading-order closed form](#conj:n-v-leading-order-derivation) $N_v = 120 \cdot q^{90}$ is evaluated here at $q = q_0$ and compared with measured inputs: the electron mass $m_e = 0.51099895069$ MeV (CODATA \cite{codata2022}) and the electroweak scale $v = 246.220$ GeV.
+
+At $q_0 = 1.10998$ one has $q_0^{90} \approx 11\,977.435$, so the tower law predicts $v = 40\, q_0^{90}\, m_e \approx 244.79$ GeV. The measured ratio is $v/m_e \approx 481\,840.52$, which is $40.229\, q_0^{90}$; the relative residual is $\varepsilon \approx 0.005726$, so the closed form sits about $0.58\%$ below the measured value. A bound $\lvert \varepsilon \rvert \le 0.006$ holds with a headroom factor of only $1.048$.
+
+Read the other way, the measured value corresponds to $N_v = 120 \cdot q_0^{90.0558}$. The structural origin of this sub-leading correction is unresolved. The integers $120$ and $90$ were found by matching this measured ratio, so this agreement is a selection against the target and not a prediction.

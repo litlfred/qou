@@ -26,12 +26,12 @@ See `GroundRingAnnotations.lean`.
 namespace QOU.Torsion
 
 -- ═══════════════════════════════════════════════════════════════════
--- Substrate parameter and derived constants
+-- Aether parameter and derived constants
 -- ═══════════════════════════════════════════════════════════════════
 
-/- No decimal substrate parameter here (owner card 2026-12-11, "Restate symbolic, retire windows"): the former
+/- No decimal aether parameter here (owner card 2026-12-11, "Restate symbolic, retire windows"): the former
    `q_substrate := 1.10997` is archived in fsh-guts `retired-lean/q0-decimal-literals-2026-12-11/`, and every definition below takes
-   the substrate parameter `q` as an argument. -/
+   the aether parameter `q` as an argument. -/
 
 /-- Quantum Planck constant ℏ_q = 1 - 1/q. -/
 -- Ref: [leitner2026] §1/quantum-planck-constant

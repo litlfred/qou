@@ -127,7 +127,9 @@ theorem mem_adjoin_of_complexity_eq {R Skein FundamentalKnotIndex : Type*}
     **Derived, not assumed.** The proof is the strong induction above; the
     context supplies a terminating resolution, and the conclusion follows from
     it. A context whose `resolve` did not strictly decrease `complexity` would
-    not yield this. -/
+    not yield this.
+
+    **Wrapper (2026-12-11).** The paper cites freeness of Sk(S³) on the unknot (existence of HOMFLYPT) (`provedIn lickorish1997`); this declaration is a wrapper around the cited theorem and does not prove it. It proves subalgebra generation from the data of `SkeinGenerationContext`, not freeness. Formalising the cited theorem in Lean is bean `qou-r2uk`. -/
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/skein-generation.md
 theorem skein_generation {R Skein FundamentalKnotIndex : Type*}
     [CommRing R] [Ring Skein] [Algebra R Skein]

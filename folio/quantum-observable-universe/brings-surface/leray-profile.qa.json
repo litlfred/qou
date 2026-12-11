@@ -139,6 +139,25 @@
         "reviewed_sha": "a85e0f33491ad03b69589fc9712597acc4d3d680",
         "evidence": "Re-compared leray-profile.md with leray-profile.lean at a85e0f3349. The .md now says periodicity in s 'implies' the discrete scaling invariance and cites lerayField_discrete_scaling, which proves exactly that direction (DSS with period P gives v(x,t) = lambda v(x0 + lambda(x-x0), T - lambda^2(T-t)) for t < T, lambda = exp(P/2)). The converse is stated in prose with its one-line reason and explicitly marked as not formalised; checked by hand: substituting v = (T-t)^-0.5 V(y,s) into the invariance gives V(y,s) = V(y,s-P) for all y and all real s, so the prose converse is correct. The .ts authorNote now says 'implies' too. lerayField, DSSLerayProfile and dssLerayProfile_of_steady match the .md. No .lean changed since the previous QA (lean-direct exit 0, standard axioms only).",
         "notes": "Resolves the earlier minor warn ('equivalent' versus a one-directional Lean)."
+      },
+      {
+        "field_hash": {
+          "md": "efa58de3d8eb",
+          "ts": "1edc2be2a236",
+          "lean": "bb3aaa5a3679"
+        },
+        "result": "warn",
+        "notes": "Definition faithful (lerayField, DSSLerayProfile, steady ⇒ DSS) and the forward claim s-periodicity ⇒ discrete scaling invariance with λ = exp(P/2) is proved; but two further assertions in the block have no Lean: the converse (scaling invariance ⇒ periodicity) and \"v solves Navier–Stokes iff V solves the Leray system\" (Class B, partial coverage).",
+        "reviewed_at": "2026-12-11T16:03:01.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md defines y = (x − x₀)/√(T* − t), s = −log(T* − t), v = (T* − t)^{-1/2} V(y, s), DSS with period P iff V(y, s + P) = V(y, s), and asserts (a) periodicity ⇒ v(x,t) = λ v(x₀ + λ(x − x₀), T* − λ²(T* − t)) with λ = e^{P/2}, (b) \"Conversely, invariance ... gives back periodicity\", (c) a steady profile is DSS for every period, (d) v solves Navier–Stokes iff V solves the Leray system. Sibling leray-profile.lean: noncomputable def lerayField matches the formula; structure DSSLerayProfile V P {period_pos; periodic}; theorem lerayField_discrete_scaling proves (a) for t < T; theorem dssLerayProfile_of_steady proves (c). (b) and (d) are not stated in Lean (the .ts note concedes the converse \"is stated in prose and not formalised\")."
       }
     ],
     "proof-statement-integrity": [
@@ -169,6 +188,25 @@
         "reviewed_at": "2026-11-21T15:28:45.000Z",
         "reviewed_sha": "4cccbdca6fca7a29c8b4cb88b66e3e366001fa87",
         "evidence": "lerayField_discrete_scaling and dssLerayProfile_of_steady state non-trivial facts about the defined objects (the first is a real change-of-variables identity, not rfl), use their hypotheses, and contain no sorry or empirical value."
+      },
+      {
+        "field_hash": {
+          "md": "efa58de3d8eb",
+          "ts": "1edc2be2a236",
+          "lean": "bb3aaa5a3679"
+        },
+        "result": "warn",
+        "notes": "Definition block: structure matches; scaling and steady claims proved; converse and NS ⇔ Leray-system not stated",
+        "reviewed_at": "2026-12-11T16:30:18.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "DSSLerayProfile (leray-profile.lean:49) is P > 0 and V y (s+P) = V y s, the .md definition; lerayField_discrete_scaling (:58) proves v(x,t) = λ v(x0 + λ(x-x0), T - λ^2(T-t)) with λ = exp(P/2), and dssLerayProfile_of_steady (:96) the steady case. The converse (invariance ⇒ periodicity) and 'v solves NS iff V solves the Leray system' have no Lean."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -460,6 +498,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "efa58de3d8eb",
+          "ts": "1edc2be2a236",
+          "lean": "bb3aaa5a3679"
+        },
+        "result": "warn",
+        "notes": "Definition honest; two asserted equivalences unformalised and not disclosed",
+        "reviewed_at": "2026-12-11T16:30:18.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection: the .md asserts the converse and the NS ⇔ Leray-system equivalence as facts, but no declaration states them; the definition and the forward scaling (:58) and steady (:96) claims are faithful, so the objection is partial."
       }
     ],
     "da-citation-misuse": [

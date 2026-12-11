@@ -1312,6 +1312,26 @@
       },
       {
         "field_hash": {
+          "md": "249fb9507704",
+          "ts": "ab7b9fb8823a",
+          "lean": "4a84241ae184",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/qbeta_energy_scale.lean"
+        },
+        "result": "pass",
+        "notes": "Fix (b)+(c): new Qbeta_closed_of_typed_crossings computes Δ = NF(n) − NF(p) from the typed-crossing products in the H_3 normal-form basis (nfDelta_eq: shared σ0σ1 cancels), its coordinate sum h²/2 − h, the q-form (q²−1)(q²−2q−1)/(2q²), and the product with E0 = m_e/(q(q−1)); CommRing with q, q−1 units and ⅟2. This is exactly the proof's three steps. Lean docstrings no longer call ε a counit. Residual not in this criterion: statement block's scope section quotes measured percentages (owner call).",
+        "reviewed_at": "2026-12-11T19:34:36.000Z",
+        "reviewed_sha": "39ae054e5133fceb3a492761336016804dea8dae",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "qbeta-counit-closed-form.md:1-5; qbeta-counit-closed-form-proof.md (difference element, coordinate sum, product); lean/QOU/Confinement/qbeta_energy_scale.lean Qbeta_closed_of_typed_crossings, nfDelta_eq, coordSum_nfDelta_eq_epsNPq; lean-verify exit 0 sorry-free"
+      },
+      {
+        "field_hash": {
           "md": "eb8c70f5d110",
           "ts": "e789b7d34a25",
           "lean": "409d14f6559c",
@@ -1427,6 +1447,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "249fb9507704",
+          "ts": "6ff47e9dba5c",
+          "lean": "9790e2239393",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/qbeta_energy_scale.lean"
+        },
+        "result": "warn",
+        "notes": "Closed-form algebra correct, but epsilon(Delta) is a hardcoded definition, not computed from Delta.",
+        "reviewed_at": "2026-12-11T16:45:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Qbeta_closed (Confinement/qbeta_energy_scale.lean:88) proves epsNPq q * E0 me q d = me(q+1)(q^2-2q-1)/(2q^3) (division-free) with E0 = m_e/(q(q-1)); epsNPq is defined as (q^2-1)(q^2-2q-1)/(2q^2) (= h^2/2 - h via QBetaCounitTrace.epsNP_q) rather than derived as the coordinate sum of NF(n) - NF(p). The .md identity is matched given that input."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1850,6 +1890,26 @@
         "reviewed_at": "2026-11-24T09:17:42.955Z",
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "249fb9507704",
+          "ts": "6ff47e9dba5c",
+          "lean": "9790e2239393",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/qbeta_energy_scale.lean"
+        },
+        "result": "warn",
+        "notes": "Closed-form algebra correct, but epsilon(Delta) is a hardcoded definition, not computed from Delta.",
+        "reviewed_at": "2026-12-11T16:45:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Qbeta_closed (Confinement/qbeta_energy_scale.lean:88) proves epsNPq q * E0 me q d = me(q+1)(q^2-2q-1)/(2q^3) (division-free) with E0 = m_e/(q(q-1)); epsNPq is defined as (q^2-1)(q^2-2q-1)/(2q^2) (= h^2/2 - h via QBetaCounitTrace.epsNP_q) rather than derived as the coordinate sum of NF(n) - NF(p). The .md identity is matched given that input."
       }
     ],
     "da-citation-misuse": [
@@ -2396,21 +2456,6 @@
         },
         "result": "pass",
         "reviewer": {
-          "kind": "agent",
-          "id": "agent:pq_05",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-08-22T06:06:43.952Z",
-        "reviewed_sha": "58948c1379e292e74a94b9a240d906211f3812e9",
-        "evidence": "Full read (proposition, ~1.1kB). Verified the closed form algebraically: eps(Delta)=h^2/2-h with h=(q^2-1)/q times E_0=m_e/(q(q-1)) reduces exactly to m_e(q+1)(q^2-2q-1)/(2q^3); at proton q0 this is -0.78365 MeV, matching the documented Q_beta ~ 0.784. c_q^2 * hbar_q^E = 1/((q-1)q) also checks. No trap construction in any of the ten categories; the closing 'distinct from the Hecke parameter h' is load-bearing symbol disambiguation (h vs hbar_q^E), kept per the false-positive class."
-      },
-      {
-        "field_hash": {
-          "md": "43edcc1c6577",
-          "ts": "ca57dbc5d21b"
-        },
-        "result": "pass",
-        "reviewer": {
           "kind": "script",
           "id": "content/pipeline/language-trap-audit.ts",
           "version": "v1",
@@ -2420,9 +2465,7 @@
         "reviewed_at": "2026-08-15T10:31:01.396Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no negation-contrast constructions"
-      }
-    ],
-    "trap-rhetorical-pivot": [
+      },
       {
         "field_hash": {
           "md": "43edcc1c6577",
@@ -2434,10 +2477,12 @@
           "id": "agent:pq_05",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T06:06:43.996Z",
+        "reviewed_at": "2026-08-22T06:06:43.952Z",
         "reviewed_sha": "58948c1379e292e74a94b9a240d906211f3812e9",
         "evidence": "Full read (proposition, ~1.1kB). Verified the closed form algebraically: eps(Delta)=h^2/2-h with h=(q^2-1)/q times E_0=m_e/(q(q-1)) reduces exactly to m_e(q+1)(q^2-2q-1)/(2q^3); at proton q0 this is -0.78365 MeV, matching the documented Q_beta ~ 0.784. c_q^2 * hbar_q^E = 1/((q-1)q) also checks. No trap construction in any of the ten categories; the closing 'distinct from the Hecke parameter h' is load-bearing symbol disambiguation (h vs hbar_q^E), kept per the false-positive class."
-      },
+      }
+    ],
+    "trap-rhetorical-pivot": [
       {
         "field_hash": {
           "md": "43edcc1c6577",
@@ -2454,9 +2499,7 @@
         "reviewed_at": "2026-08-15T10:31:01.396Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no rhetorical pivots"
-      }
-    ],
-    "trap-em-dash": [
+      },
       {
         "field_hash": {
           "md": "43edcc1c6577",
@@ -2468,10 +2511,12 @@
           "id": "agent:pq_05",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T06:06:44.037Z",
+        "reviewed_at": "2026-08-22T06:06:43.996Z",
         "reviewed_sha": "58948c1379e292e74a94b9a240d906211f3812e9",
         "evidence": "Full read (proposition, ~1.1kB). Verified the closed form algebraically: eps(Delta)=h^2/2-h with h=(q^2-1)/q times E_0=m_e/(q(q-1)) reduces exactly to m_e(q+1)(q^2-2q-1)/(2q^3); at proton q0 this is -0.78365 MeV, matching the documented Q_beta ~ 0.784. c_q^2 * hbar_q^E = 1/((q-1)q) also checks. No trap construction in any of the ten categories; the closing 'distinct from the Hecke parameter h' is load-bearing symbol disambiguation (h vs hbar_q^E), kept per the false-positive class."
-      },
+      }
+    ],
+    "trap-em-dash": [
       {
         "field_hash": {
           "md": "43edcc1c6577",
@@ -2488,9 +2533,7 @@
         "reviewed_at": "2026-08-15T10:31:01.396Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "dash density acceptable (0 in 115 words)"
-      }
-    ],
-    "trap-triples": [
+      },
       {
         "field_hash": {
           "md": "43edcc1c6577",
@@ -2502,10 +2545,12 @@
           "id": "agent:pq_05",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T06:06:44.093Z",
+        "reviewed_at": "2026-08-22T06:06:44.037Z",
         "reviewed_sha": "58948c1379e292e74a94b9a240d906211f3812e9",
         "evidence": "Full read (proposition, ~1.1kB). Verified the closed form algebraically: eps(Delta)=h^2/2-h with h=(q^2-1)/q times E_0=m_e/(q(q-1)) reduces exactly to m_e(q+1)(q^2-2q-1)/(2q^3); at proton q0 this is -0.78365 MeV, matching the documented Q_beta ~ 0.784. c_q^2 * hbar_q^E = 1/((q-1)q) also checks. No trap construction in any of the ten categories; the closing 'distinct from the Hecke parameter h' is load-bearing symbol disambiguation (h vs hbar_q^E), kept per the false-positive class."
-      },
+      }
+    ],
+    "trap-triples": [
       {
         "field_hash": {
           "md": "43edcc1c6577",
@@ -2522,9 +2567,7 @@
         "reviewed_at": "2026-08-15T10:31:01.396Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "triple density acceptable (0 in 115 words)"
-      }
-    ],
-    "trap-closing-aphorism": [
+      },
       {
         "field_hash": {
           "md": "43edcc1c6577",
@@ -2536,10 +2579,12 @@
           "id": "agent:pq_05",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T06:06:44.152Z",
+        "reviewed_at": "2026-08-22T06:06:44.093Z",
         "reviewed_sha": "58948c1379e292e74a94b9a240d906211f3812e9",
         "evidence": "Full read (proposition, ~1.1kB). Verified the closed form algebraically: eps(Delta)=h^2/2-h with h=(q^2-1)/q times E_0=m_e/(q(q-1)) reduces exactly to m_e(q+1)(q^2-2q-1)/(2q^3); at proton q0 this is -0.78365 MeV, matching the documented Q_beta ~ 0.784. c_q^2 * hbar_q^E = 1/((q-1)q) also checks. No trap construction in any of the ten categories; the closing 'distinct from the Hecke parameter h' is load-bearing symbol disambiguation (h vs hbar_q^E), kept per the false-positive class."
-      },
+      }
+    ],
+    "trap-closing-aphorism": [
       {
         "field_hash": {
           "md": "43edcc1c6577",
@@ -2556,9 +2601,7 @@
         "reviewed_at": "2026-08-15T10:31:01.396Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "closer is content, not aphorism"
-      }
-    ],
-    "trap-meta-commentary": [
+      },
       {
         "field_hash": {
           "md": "43edcc1c6577",
@@ -2570,10 +2613,12 @@
           "id": "agent:pq_05",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T06:06:44.198Z",
+        "reviewed_at": "2026-08-22T06:06:44.152Z",
         "reviewed_sha": "58948c1379e292e74a94b9a240d906211f3812e9",
         "evidence": "Full read (proposition, ~1.1kB). Verified the closed form algebraically: eps(Delta)=h^2/2-h with h=(q^2-1)/q times E_0=m_e/(q(q-1)) reduces exactly to m_e(q+1)(q^2-2q-1)/(2q^3); at proton q0 this is -0.78365 MeV, matching the documented Q_beta ~ 0.784. c_q^2 * hbar_q^E = 1/((q-1)q) also checks. No trap construction in any of the ten categories; the closing 'distinct from the Hecke parameter h' is load-bearing symbol disambiguation (h vs hbar_q^E), kept per the false-positive class."
-      },
+      }
+    ],
+    "trap-meta-commentary": [
       {
         "field_hash": {
           "md": "43edcc1c6577",
@@ -2590,9 +2635,7 @@
         "reviewed_at": "2026-08-15T10:31:01.396Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no meta-commentary on the block's own rhetoric"
-      }
-    ],
-    "trap-thesis-restatement": [
+      },
       {
         "field_hash": {
           "md": "43edcc1c6577",
@@ -2604,10 +2647,12 @@
           "id": "agent:pq_05",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T06:06:44.238Z",
+        "reviewed_at": "2026-08-22T06:06:44.198Z",
         "reviewed_sha": "58948c1379e292e74a94b9a240d906211f3812e9",
         "evidence": "Full read (proposition, ~1.1kB). Verified the closed form algebraically: eps(Delta)=h^2/2-h with h=(q^2-1)/q times E_0=m_e/(q(q-1)) reduces exactly to m_e(q+1)(q^2-2q-1)/(2q^3); at proton q0 this is -0.78365 MeV, matching the documented Q_beta ~ 0.784. c_q^2 * hbar_q^E = 1/((q-1)q) also checks. No trap construction in any of the ten categories; the closing 'distinct from the Hecke parameter h' is load-bearing symbol disambiguation (h vs hbar_q^E), kept per the false-positive class."
-      },
+      }
+    ],
+    "trap-thesis-restatement": [
       {
         "field_hash": {
           "md": "43edcc1c6577",
@@ -2624,9 +2669,7 @@
         "reviewed_at": "2026-08-15T10:31:01.396Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no thesis restatement"
-      }
-    ],
-    "trap-performed-warmth": [
+      },
       {
         "field_hash": {
           "md": "43edcc1c6577",
@@ -2638,10 +2681,12 @@
           "id": "agent:pq_05",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T06:06:44.278Z",
+        "reviewed_at": "2026-08-22T06:06:44.238Z",
         "reviewed_sha": "58948c1379e292e74a94b9a240d906211f3812e9",
         "evidence": "Full read (proposition, ~1.1kB). Verified the closed form algebraically: eps(Delta)=h^2/2-h with h=(q^2-1)/q times E_0=m_e/(q(q-1)) reduces exactly to m_e(q+1)(q^2-2q-1)/(2q^3); at proton q0 this is -0.78365 MeV, matching the documented Q_beta ~ 0.784. c_q^2 * hbar_q^E = 1/((q-1)q) also checks. No trap construction in any of the ten categories; the closing 'distinct from the Hecke parameter h' is load-bearing symbol disambiguation (h vs hbar_q^E), kept per the false-positive class."
-      },
+      }
+    ],
+    "trap-performed-warmth": [
       {
         "field_hash": {
           "md": "43edcc1c6577",
@@ -2658,9 +2703,7 @@
         "reviewed_at": "2026-08-15T10:31:01.396Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "register is institutional"
-      }
-    ],
-    "trap-superlative": [
+      },
       {
         "field_hash": {
           "md": "43edcc1c6577",
@@ -2672,10 +2715,12 @@
           "id": "agent:pq_05",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T06:06:44.320Z",
+        "reviewed_at": "2026-08-22T06:06:44.278Z",
         "reviewed_sha": "58948c1379e292e74a94b9a240d906211f3812e9",
         "evidence": "Full read (proposition, ~1.1kB). Verified the closed form algebraically: eps(Delta)=h^2/2-h with h=(q^2-1)/q times E_0=m_e/(q(q-1)) reduces exactly to m_e(q+1)(q^2-2q-1)/(2q^3); at proton q0 this is -0.78365 MeV, matching the documented Q_beta ~ 0.784. c_q^2 * hbar_q^E = 1/((q-1)q) also checks. No trap construction in any of the ten categories; the closing 'distinct from the Hecke parameter h' is load-bearing symbol disambiguation (h vs hbar_q^E), kept per the false-positive class."
-      },
+      }
+    ],
+    "trap-superlative": [
       {
         "field_hash": {
           "md": "43edcc1c6577",
@@ -2692,9 +2737,7 @@
         "reviewed_at": "2026-08-15T10:31:01.396Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "superlative density acceptable (0)"
-      }
-    ],
-    "trap-nonspeakable": [
+      },
       {
         "field_hash": {
           "md": "43edcc1c6577",
@@ -2706,10 +2749,12 @@
           "id": "agent:pq_05",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T06:06:44.363Z",
+        "reviewed_at": "2026-08-22T06:06:44.320Z",
         "reviewed_sha": "58948c1379e292e74a94b9a240d906211f3812e9",
         "evidence": "Full read (proposition, ~1.1kB). Verified the closed form algebraically: eps(Delta)=h^2/2-h with h=(q^2-1)/q times E_0=m_e/(q(q-1)) reduces exactly to m_e(q+1)(q^2-2q-1)/(2q^3); at proton q0 this is -0.78365 MeV, matching the documented Q_beta ~ 0.784. c_q^2 * hbar_q^E = 1/((q-1)q) also checks. No trap construction in any of the ten categories; the closing 'distinct from the Hecke parameter h' is load-bearing symbol disambiguation (h vs hbar_q^E), kept per the false-positive class."
-      },
+      }
+    ],
+    "trap-nonspeakable": [
       {
         "field_hash": {
           "md": "43edcc1c6577",
@@ -2726,6 +2771,21 @@
         "reviewed_at": "2026-08-15T10:31:01.396Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "sentence lengths speakable"
+      },
+      {
+        "field_hash": {
+          "md": "43edcc1c6577",
+          "ts": "ca57dbc5d21b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:06:44.363Z",
+        "reviewed_sha": "58948c1379e292e74a94b9a240d906211f3812e9",
+        "evidence": "Full read (proposition, ~1.1kB). Verified the closed form algebraically: eps(Delta)=h^2/2-h with h=(q^2-1)/q times E_0=m_e/(q(q-1)) reduces exactly to m_e(q+1)(q^2-2q-1)/(2q^3); at proton q0 this is -0.78365 MeV, matching the documented Q_beta ~ 0.784. c_q^2 * hbar_q^E = 1/((q-1)q) also checks. No trap construction in any of the ten categories; the closing 'distinct from the Hecke parameter h' is load-bearing symbol disambiguation (h vs hbar_q^E), kept per the false-positive class."
       }
     ],
     "wall-base-ring-minimal": [

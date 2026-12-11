@@ -68,6 +68,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "mass-side-kernel-formalize-first-gates.lean:219-223 extends three classes; md:1 'all four mass-side gates'",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "a8287179d247",
+          "ts": "272caacc7e0f",
+          "lean": "722f6752c0df"
+        },
+        "result": "pass",
+        "notes": "Definition faithful: MassSideKernel extends the three gate classes; massSideKernel_iff proves bundle = conjunction; bar-even is not a field, as the .md says. No drift.",
+        "reviewed_at": "2026-12-11T15:52:36.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md says MassSideKernel bundles anchor stability, the q=1 shadow and direction sanity, that bar-even 'is not a field of the bundle', that direction sanity 'uses an additive threshold' and the shadow 'uses an Option ℝ parameter'. The sibling .lean defines class MassSideKernel (w swing anchor magnitude) extends MassAnchorStableGateClass, MassQOneShadowGateClass w anchor, MassDirectionSanityGateClass (additive |m - target| ≤ threshold·target), and theorem massSideKernel_iff proves the bundle is equivalent to the conjunction of the three gates in both directions, sorry-free. Side note (not equivalence drift): gate constants directionTarget := 2.46 and q_substrate are CODATA/substrate decimal literals in definitions, not in any proof of the block's claim."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -118,6 +137,25 @@
         "reviewed_at": "2026-08-31T12:11:21.394Z",
         "reviewed_sha": "2536d930fb364494915dc71f124a19f65bf473b0",
         "notes": "The block's own claim is an EQUIVALENCE ('instantiating BarEvenKernel is equivalent to clearing all four gates simultaneously' / 'requires clearing all four mass-side gates simultaneously'), and only the forward half had Lean. The three lifting lemmas each return the class field their type restates -- the accessor idiom (Group.mul_assoc), one direction of the equivalence, not a derivation. The converse was never stated. Added barEvenKernel_iff / massSideKernel_iff, so the equivalence the .md asserts is now in the Lean and the accessors are one half of it. RETRACTION of a hypothesis of mine: I suspected the theorem->def conversion in 7e9230d39a9 ('remediate 310 lean vacuity findings', 82 conversions across 69 files) had HIDDEN bar_even_kernel_implies_q_one_shadow from the detector, on the evidence that its two neighbours have vacuity-ledger entries and it has none. Measured: FALSE. A fresh lean-vacuity-axiom-audit run flags it at L122 as proof-no-self-assuming-projection despite being a def; it is absent from the ledger because it is EXEMPT ('canonical 3b placeholder projection (tracked; derivation pending)'), and exempt findings get no ledger entry. The kind change does not evade the detector. Bean qou-z9ws."
+      },
+      {
+        "field_hash": {
+          "md": "a8287179d247",
+          "ts": "272caacc7e0f",
+          "lean": "722f6752c0df"
+        },
+        "result": "pass",
+        "notes": "Class MassSideKernel extends the three real gate classes; massSideKernel_iff proves the bundle = conjunction.",
+        "reviewed_at": "2026-12-11T16:34:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class MassSideKernel (w swing anchor magnitude) extends MassAnchorStableGateClass, MassQOneShadowGateClass, MassDirectionSanityGateClass (mass-side-kernel-formalize-first-gates.lean:219); the gates are concrete inequalities/equalities (swing ≤ anchorTolerance, |m − target| ≤ threshold·target, w 1 = a) with reject theorems, and massSideKernel_iff (:273) proves the .md's \"requires clearing these three gates simultaneously\". Bar-even is not a field, as the .md says."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -379,6 +417,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a8287179d247",
+          "ts": "272caacc7e0f",
+          "lean": "722f6752c0df"
+        },
+        "result": "pass",
+        "notes": "Objection (class is a bundle of assumed fields) rebutted: the block is a definition and the .md claims only the bundling, which the Lean realises with an iff.",
+        "reviewed_at": "2026-12-11T16:34:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the lifting lemmas just project fields. But the block defines a class and claims only that instantiation = clearing three gates; massSideKernel_iff (mass-side-kernel-formalize-first-gates.lean:273) proves that, and the gates have refutation theorems, so they are not trivially true. Rebutted."
       }
     ],
     "da-citation-misuse": [
@@ -1595,7 +1652,7 @@
           "in_degree": 0,
           "cone_size": 140,
           "depth": 36,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""

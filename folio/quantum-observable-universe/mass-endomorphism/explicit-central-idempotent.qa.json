@@ -155,6 +155,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6d363cdc13b1",
+          "ts": "bde309100823",
+          "lean": "74efe6b4f1a0",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/ExplicitCentralIdempotentCentreBasis.lean"
+        },
+        "result": "pass",
+        "notes": "Every clause (J_k commute, diagonal action by q^{2c_T(k)}, boxed Lagrange formula, centrality, idempotency, orthogonality, sum to 1, primitivity, centre spanned) is stated at generic q.",
+        "reviewed_at": "2026-12-11T16:41:05.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidKnot.ExplicitCentralIdempotentCentreBasis.explicit_central_idempotent (lean/BraidKnotOctonion/ExplicitCentralIdempotentCentreBasis.lean:149) proves qJM commutation, seminormalRep(J_k) = diagonal q^{2·content}, centralIdem λ = Σ_T mulProj T (the boxed product of Lagrange projectors), centrality, e²=e, orthogonality, Σ e_λ = 1, e_λ ≠ 0, primitivity and that every central z is a combination of the e_λ."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -669,6 +689,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6d363cdc13b1",
+          "ts": "bde309100823",
+          "lean": "74efe6b4f1a0",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/ExplicitCentralIdempotentCentreBasis.lean"
+        },
+        "result": "pass",
+        "notes": "Every clause (J_k commute, diagonal action by q^{2c_T(k)}, boxed Lagrange formula, centrality, idempotency, orthogonality, sum to 1, primitivity, centre spanned) is stated at generic q.",
+        "reviewed_at": "2026-12-11T16:41:05.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidKnot.ExplicitCentralIdempotentCentreBasis.explicit_central_idempotent (lean/BraidKnotOctonion/ExplicitCentralIdempotentCentreBasis.lean:149) proves qJM commutation, seminormalRep(J_k) = diagonal q^{2·content}, centralIdem λ = Σ_T mulProj T (the boxed product of Lagrange projectors), centrality, e²=e, orthogonality, Σ e_λ = 1, e_λ ≠ 0, primitivity and that every central z is a combination of the e_λ."
       }
     ],
     "da-citation-misuse": [

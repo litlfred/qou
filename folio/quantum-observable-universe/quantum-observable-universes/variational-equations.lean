@@ -7,11 +7,12 @@ import Mathlib.LinearAlgebra.BilinearForm.Properties
 /-!
 # QOU.Core.variational_equations — Three variational equations
 
-From δS_q = 0, three variational equations emerge:
-
-1. Gravity: R_λ - ½ tr(R_λ) id_A = T_q[∇, ψ]  (Einstein)
-2. Gauge: d_∇ ⋆_q F_∇ = ⋆_q J_ψ  (Yang–Mills, (n−1)-forms)
-3. Matter: D_∇ ψ = 0  (transport)
+The proved content of `prop:variational-equations`: the abelian finite gauge
+equation (discrete Ampère, from the first variation of the abelian gauge action)
+and the transport equation `D_∇ ψ = 0` (from a non-degenerate pairing). The
+Einstein and non-abelian Yang–Mills readings are
+`conj:variational-einstein-yang-mills`; the structures below only record their
+shape and prove nothing about them.
 
 LaTeX label: `prop:variational-equations`
 
@@ -53,9 +54,9 @@ inductive VariationalEquationType
 structure VariationalEquation where
   /-- The type of variational equation. -/
   eqType : VariationalEquationType
-  /-- The substrate parameter q. (Positivity `0 < q` is archimedean and
+  /-- The aether parameter q. (Positivity `0 < q` is archimedean and
       not meaningful over `R_q`; it is imposed after the
-      substrate→archimedean specialisation `R_q → ℝ`.) -/
+      aether→archimedean specialisation `R_q → ℝ`.) -/
   q : R_q
   /-- The kinematic side (LHS). -/
   kinematic : R_q
@@ -104,7 +105,7 @@ theorem matter_eq_zero_source (m : MatterEquation) :
 /-- All three equations emerge from a single variational principle. -/
 -- Ref: [leitner2026] §1
 structure UnifiedAction where
-  /-- The substrate parameter. (Positivity `0 < q` is archimedean and
+  /-- The aether parameter. (Positivity `0 < q` is archimedean and
       not meaningful over `R_q`; imposed after `R_q → ℝ`.) -/
   q : R_q
   /-- The three equations. -/
@@ -128,20 +129,29 @@ theorem transport_of_variation {K M : Type*} [Field K] [AddCommGroup M] [Module 
     (h : ∀ δ : M, B Dψ δ = 0) : Dψ = 0 :=
   hB Dψ h
 
-/-- **The variational equations, items (2) and (3).** Item (2) in the abelian
-finite case: on a cochain complex with coboundary `d₁` the Stokes property is
-the adjointness of `d₁` and `d₁ᵀ`, and the first variation of the gauge action
-vanishes in every direction iff `d₁ᵀ d₁ A = J` (Ampère). Item (3): vanishing
-first variation of the matter term under a non-degenerate pairing gives
-`D_∇ψ = 0`. Item (1) is a hypothesis of the statement and is not derived. -/
+/-- **`prop:variational-equations` (narrowed to the abelian finite case).**
+Item 1 (gauge, abelian, finite): on a cochain complex with coboundary `d₁`, the
+abelian gauge action `S(A) = ⟨d₁A, d₁A⟩ − 2⟨A, J⟩` satisfies
+`S(A + t a) = S(A) + 2t⟨d₁ᵀd₁A − J, a⟩ + t²⟨d₁a, d₁a⟩`, so its first variation in
+direction `a` is `2⟨d₁ᵀd₁A − J, a⟩`, and that vanishes in every direction iff
+`d₁ᵀ d₁ A = J` (Ampère). Item 2 (matter): vanishing first variation
+`δ ↦ ⟨D_∇ψ, δ⟩` under a non-degenerate pairing gives `D_∇ψ = 0`. The gravity
+reading and the non-abelian categorical gauge reading are
+`conj:variational-einstein-yang-mills`, not proved here. -/
 theorem variational_equations {K : Type*} [Field K] {E F : Type*} [Fintype E] [Fintype F]
     [DecidableEq E] (d1 : Matrix F E K) (J A : E → K)
     {M : Type*} [AddCommGroup M] [Module K M] (B : LinearMap.BilinForm K M)
     (hB : B.Nondegenerate) (Dψ : M) :
-    ((∀ a : E → K, (d1.transpose.mulVec (d1.mulVec A) - J) ⬝ᵥ a = 0) ↔
-        d1.transpose.mulVec (d1.mulVec A) = J) ∧
+    ((∀ (a : E → K) (t : K),
+        QOU.Electromagnetism.DiscreteAmpere.gaugeAction d1 J (A + t • a) =
+          QOU.Electromagnetism.DiscreteAmpere.gaugeAction d1 J A
+            + 2 * t * ((d1.transpose.mulVec (d1.mulVec A) - J) ⬝ᵥ a)
+            + t ^ 2 * ((d1.mulVec a) ⬝ᵥ (d1.mulVec a))) ∧
+      ((∀ a : E → K, (d1.transpose.mulVec (d1.mulVec A) - J) ⬝ᵥ a = 0) ↔
+        d1.transpose.mulVec (d1.mulVec A) = J)) ∧
       ((∀ δ : M, B Dψ δ = 0) → Dψ = 0) :=
-  ⟨QOU.Electromagnetism.DiscreteAmpere.ampere_euler_lagrange d1 J A,
+  ⟨⟨fun a t => QOU.Electromagnetism.DiscreteAmpere.gaugeAction_expand d1 J A a t,
+    QOU.Electromagnetism.DiscreteAmpere.ampere_euler_lagrange d1 J A⟩,
     transport_of_variation B hB Dψ⟩
 
 -- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/variational-equations.ts

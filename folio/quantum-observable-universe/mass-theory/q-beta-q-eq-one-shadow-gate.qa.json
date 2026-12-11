@@ -118,6 +118,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "02283a35c30d",
+          "ts": "02e335fe36d1",
+          "lean": "9a6786a3d59e"
+        },
+        "result": "pass",
+        "notes": "H2/H3 hypotheses and both limit conclusions stated faithfully; real proof.",
+        "reviewed_at": "2026-12-11T16:34:42.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "qbeta_q_eq_one_shadow_anchors (q-beta-q-eq-one-shadow-gate.lean:93) assumes H2 as 1 + c2 q (b q ħ q^2)^2 = 1 - b q^2 ħ q^4 eventually near 1 with u ≠ 0, and H3 as c3 → hopfJonesAtQOne (= -1 - 1 = -2), and concludes c2 → -1 and c3 → -2 as q → 1; this is the .md claim with the same hypotheses and conclusion."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -379,6 +398,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "02283a35c30d",
+          "ts": "02e335fe36d1",
+          "lean": "9a6786a3d59e"
+        },
+        "result": "pass",
+        "notes": "Objection that the c3 anchor is assumed is answered by the .md itself (H3 is a hypothesis).",
+        "reviewed_at": "2026-12-11T16:34:42.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the c3 → -2 shadow is assumed rather than derived. Rebutted: the .md lists (H3) as a hypothesis, and qbeta_q_eq_one_shadow_anchors (q-beta-q-eq-one-shadow-gate.lean:93) derives c2 → -1 from H2 by cancelling the nonzero u^2, matching the stated conclusion; the refutation corollary qbeta_shadow_refutes_c2 (:114) encodes 'a candidate failing the shadow is refuted'."
       }
     ],
     "da-citation-misuse": [

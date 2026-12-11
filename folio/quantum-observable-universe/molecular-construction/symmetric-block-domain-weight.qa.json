@@ -802,7 +802,7 @@
           "in_degree": 2,
           "cone_size": 141,
           "depth": 48,
-          "pagerank": 0.000097,
+          "pagerank": 9.7e-05,
           "edge_span_max": 6,
           "edge_span_mean": 4,
           "worst_target": ""
@@ -1405,6 +1405,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "97fb3371275e",
+          "ts": "11162eabbd09",
+          "lean": "78f02c434ec2"
+        },
+        "result": "pass",
+        "notes": "Lean proves the trivial-rep Hecke relation, word weight q^length and the q^2 ratio",
+        "reviewed_at": "2026-12-11T16:40:36.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "symmetric_block_domain_weight_hecke (symmetric-block-domain-weight.lean:74) proves q*q = (q-q^-1)q + 1 for a unit q, that the product of q over a word of length l is q^l, and q^3 = q^2*q; this is the .md content (w_domain = q^l, ratio q^2) on the one-dimensional symmetric block."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1724,6 +1743,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "97fb3371275e",
+          "ts": "11162eabbd09",
+          "lean": "78f02c434ec2"
+        },
+        "result": "pass",
+        "notes": "Lean proves the trivial-rep Hecke relation, word weight q^length and the q^2 ratio",
+        "reviewed_at": "2026-12-11T16:40:36.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "symmetric_block_domain_weight_hecke (symmetric-block-domain-weight.lean:74) proves q*q = (q-q^-1)q + 1 for a unit q, that the product of q over a word of length l is q^l, and q^3 = q^2*q; this is the .md content (w_domain = q^l, ratio q^2) on the one-dimensional symmetric block."
       }
     ],
     "da-citation-misuse": [

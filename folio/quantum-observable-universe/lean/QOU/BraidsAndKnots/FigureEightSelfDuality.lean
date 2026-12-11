@@ -3,7 +3,7 @@
   CS(4_1)=0, formalized over a generic commutative ring with a bar-involution σ
   (NOT ℂ; §7c).
 
-  Context (vpug / keystone). The QOU complex volume splits a substrate element
+  Context (vpug / keystone). The QOU complex volume splits an aether element
   V into a bar-EVEN (cosh / Vol / binding / Re) part and a bar-ODD (sinh /
   Chern–Simons / Q_β / Im) part — the archimedean (ℂ) instance being
   Re/Im under complex conjugation. The figure-eight 4_1 (the Higgs) is

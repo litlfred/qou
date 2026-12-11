@@ -17,7 +17,7 @@ open _root_.BlochWignerLobachevsky
 /-- **The concavity result, transported to shape coordinates.**
 
 The cotangent Hessian is negative definite at the tetrahedron of *every* shape
-`z` in the upper half plane — in particular at a substrate shape parameter `z_q`,
+`z` in the upper half plane — in particular at an aether shape parameter `z_q`,
 once `Im z_q > 0` is supplied.  No new mathematics: `ofShape` plus
 `hessian_neg_definite`. -/
 theorem hessian_neg_definite_ofShape (z : ℂ) (hz : 0 < z.im)

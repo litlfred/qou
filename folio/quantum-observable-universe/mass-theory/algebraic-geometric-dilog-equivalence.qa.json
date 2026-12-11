@@ -1978,6 +1978,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "808e78dfd89d",
+          "ts": "8993bf6021f2",
+          "lean": "9c26c6045fe7"
+        },
+        "result": "warn",
+        "notes": "Partial: no fake proof (inputs are named open hypotheses, cited), but L(B) covers item 2 only conditionally on a free shape, and item 1 is weakened to root vanishing",
+        "reviewed_at": "2026-12-11T16:34:28.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection: with 'shape' a free field and pole_cusp_matched : volume = BlochWignerD shape, the class says only that the rescaled log partial product converges to some Bloch–Wigner value, not at the shape 'z(x)' seeded by the roots; and item 1's bijection is absent. Partly rebutted: the .md is explicitly 'conditional on conj:shared-denominator-cusp-holonomy', which the class carries as a hypothesis, and the docstrings say the class asserts 'exactly the open hypotheses'. The tetrahedra bijection remains unformalised."
       }
     ],
     "da-citation-misuse": [
@@ -2229,6 +2248,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "808e78dfd89d",
+          "ts": "8993bf6021f2",
+          "lean": "9c26c6045fe7"
+        },
+        "result": "warn",
+        "notes": "Conjecture honestly encoded (class AlgebraicGeometricEquivalence carries only the open inputs; item 2 derived), but item 1's pole-to-tetrahedron bijection is not in Lean: algebraic_geometric_equivalence proves only that x = q^{-k} are roots of (x;q)_n; class B",
+        "reviewed_at": "2026-12-11T16:02:33.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md's item 1 asserts the roots {q^{-k}} of (x;q)_n 'are in bijection with the n ideal tetrahedra of a hyperbolic triangulation of the Φ_q-piece K_S'; item 2 asserts the rescaled partial product tends to D(z(x)) = Vol(Δ_{z(x)}). Sibling algebraic-geometric-dilog-equivalence.lean:324 theorem algebraic_geometric_equivalence proves '(∃ z : Fin n → ℝ, (∀ k, z k = q ^ (-(k : ℤ))) ∧ (∀ k, denomPolyLocal q (z k) n = 0)) ∧ (∀ ε > 0, ∃ N, ∀ m ≥ N, ‖(1 - q) * Real.log (partialProductLocal q x m) - BlochWignerD h.shape‖ < ε)', the second half derived from class fields vc_asymptotic and pole_cusp_matched (class at line 195, shape : ℍ). Item 2 is an honest conditional; no triangulation or tetrahedron appears, so item 1's bijection is unencoded (the .md's own Note says n is not pinned). Measured S anchor values in the .md are in prose, not in the Lean."
       }
     ],
     "proof-statement-integrity": [
@@ -2244,6 +2282,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "808e78dfd89d",
+          "ts": "8993bf6021f2",
+          "lean": "9c26c6045fe7"
+        },
+        "result": "warn",
+        "notes": "Item 2 honestly conditional (volume-conjecture asymptotic + the .md's stated condition conj:shared-denominator-cusp-holonomy as class fields, no instance); item 1's pole-to-tetrahedron bijection is replaced by mere root vanishing; shape is a free field",
+        "reviewed_at": "2026-12-11T16:34:28.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "algebraic_geometric_equivalence (algebraic-geometric-dilog-equivalence.lean:324) concludes '(∃ z : Fin n → ℝ, (∀ k, z k = q ^ (-(k : ℤ))) ∧ (∀ k, denomPolyLocal q (z k) n = 0)) ∧ (∀ ε > 0, ∃ N, ∀ m ≥ N, ‖(1 - q) * Real.log (partialProductLocal q x m) - BlochWignerD h.shape‖ < ε)' from class AlgebraicGeometricEquivalence (line 195: free 'shape : ℍ', 'volume : ℝ', fields vc_asymptotic and pole_cusp_matched). The .md's item 1 asserts the roots 'are in bijection with the n ideal tetrahedra of a hyperbolic triangulation of the Φ_q-piece K_S'; no triangulation appears, so item 1 is unencoded beyond the algebraic root fact."
       }
     ],
     "proof-no-self-assuming-projection": [

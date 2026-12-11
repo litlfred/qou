@@ -27,7 +27,7 @@ one sorry-free Lean file:
     Fourier-series infrastructure for full Cl_2 functional
     equations.
 
-Base ring (§7c). (A)–(D) are substrate-side: (A) is over `ℕ` and (C) is now generic over a
+Base ring (§7c). (A)–(D) are aether-side: (A) is over `ℕ` and (C) is now generic over a
 `CommRing` ground ring (it used to be typed `ℝ → ℝ`, which mislabelled
 the `q = 1` Hecke specialisation as archimedean). The residual `ℝ` is
 confined to (E): `Cl_2` is the real Clausen function, so the pentagon
@@ -84,7 +84,7 @@ it needs a crystal structure, which Mathlib lacks. Recorded in bean
 /-! ## (C) Kazhdan-Lusztig classical-limit functor -/
 
 /-- The **classical-limit specialisation** sends a Hecke trace over the
-    ground ring `R`, at substrate parameter `q`, to its `q = 1` value.
+    ground ring `R`, at aether parameter `q`, to its `q = 1` value.
     Below this is a placeholder; the substantive content is the
     KL-basis specialisation `b_w → C_w ∈ ℤ[S_n]` which produces
     *integer ±1 permutation signs* in the limit.
@@ -93,7 +93,7 @@ it needs a crystal structure, which Mathlib lacks. Recorded in bean
     `H_n(R, q) → ℤ[S_n]` is a ring homomorphism of the Hecke ground
     ring and uses no archimedean structure — no ordering, no limit, no
     `Real.*`. It was previously typed `ℝ → ℝ`, which mislabelled a
-    substrate-side operation as archimedean; `CommRing` is the §7c
+    aether-side operation as archimedean; `CommRing` is the §7c
     class for the intended instance `ℤ[q, q⁻¹]`. -/
 -- Ref: [leitner2026] conj:kazhdan-lusztig-classical-limit
 def KLClassicalLimit {R : Type*} [CommRing R] (f : R → R) : R := f 1

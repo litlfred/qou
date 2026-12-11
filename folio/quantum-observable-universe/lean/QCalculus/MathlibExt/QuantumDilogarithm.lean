@@ -136,8 +136,8 @@ its reciprocal, is a plausible Mathlib contribution.
 -- Ref: [faddeev1994] https://doi.org/10.1007/BF02101594 — Faddeev, "Discrete
 --       Heisenberg–Weyl group and modular group" (the quantum dilogarithm).
 
-Note: the physical **quark-ordering volumes** `Φ(uud) ≈ -0.8785`,
-`Φ(udd) ≈ -1.2261` consumed by `QOU.Torsion.neutron_proton_splitting` are a
+Note: the physical **quark-ordering volumes** `Φ(uud)`, `Φ(udd)` that are the
+variables of `QOU.Torsion.neutron_proton_splitting_traced_volume` are a
 **different object** from this `Φ_q` q-Pochhammer.  They are the Hecke
 **traced-volume** `Φ(K) = Σᵢ log|V̂ᵢ(K)|` of the quark orderings
 (`computations/level1-qvalues.py`), which **does** have an exact closed form —

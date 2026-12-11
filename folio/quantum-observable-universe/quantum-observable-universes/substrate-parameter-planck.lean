@@ -4,7 +4,7 @@ import Mathlib.Tactic
 /-!
 # QOU.AlgebraicSubstrate.AetherParameterPlanck
 
-Substrate parameter and quantum Planck constant.
+Aether parameter and quantum Planck constant.
 
 LaTeX label: `def:aether-parameter-planck`
 -/
@@ -18,7 +18,7 @@ namespace QOU.AlgebraicSubstrate
 
     LaTeX: `\label{def:aether-parameter-planck}` -/
 structure AetherParameterPlanck where
-  /-- The substrate parameter `q ∈ ℂ`, nonzero. -/
+  /-- The aether parameter `q ∈ ℂ`, nonzero. -/
   q : ℂ
   /-- `q ≠ 0`, ensuring the Hopf algebra is well-defined. -/
   hq_ne_zero : q ≠ 0

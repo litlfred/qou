@@ -4,7 +4,7 @@ export default remark({
   label: "rem:categorical-chain-convergence-mechanisms",
   interprets: "rem:q-beta-categorical-precision-ladder",
   lean: {
-    ref: "qou:QOU.BraidKnot.categorical_chain_convergence_mechanisms",
+    ref: "qou:QOU.BraidKnot.markovTrace_disjointProduct_split",
     validation: "not_checked",
   },
   title:
@@ -29,6 +29,11 @@ export default remark({
     "1ppb-roadmap",
   ],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-11",
+      body: "Lean: Mechanism 2's split law is `markovTrace_disjointProduct_split`, proved from the Ocneanu axioms `IsMarkovTrace`; both now live in the library module `lean/QOU/BraidsAndKnots/MarkovTraceSplitLaw.lean` (moved from the sibling of prop:markov-trace-recursive-reducer, which imports it). The former sibling of this remark, whose `z^k` decoupling law is not the split law stated here, was retired to fsh-guts. Mechanism 1 is conj:archimedean-remainder-exponential-decay.",
+    },
     {
       kind: "status",
       date: "2026-12-07",

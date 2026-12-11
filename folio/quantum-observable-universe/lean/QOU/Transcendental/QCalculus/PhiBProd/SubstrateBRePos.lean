@@ -14,7 +14,7 @@ open Complex
 open QOU.MathlibExt.FaddeevQuantumDilogarithm
 variable {b z : ℂ}
 
-/-! ## The substrate b-map lands in the product-supported branch
+/-! ## The aether b-map lands in the product-supported branch
 
 The physical b-map pinned by the numerical battery (PR #3540,
 `computations/qbeta/phi-b-substrate-regime.witness.json`) is
@@ -24,7 +24,7 @@ that place it in scope: `Re b > 0` (the `FaddeevPhi.hb` precondition) and
 regime of `faddeevPhi_phiBProd`).  With the pending `Multipliable` discharge,
 `faddeevPhi_phiBProd (substrateB t) …` becomes the physical instance. -/
 
-/-- The substrate b-map `b(t) = √(t/2π)·e^{iπ/4}` (`t = ln q₀`). -/
+/-- The aether b-map `b(t) = √(t/2π)·e^{iπ/4}` (`t = ln q₀`). -/
 noncomputable def substrateB (t : ℝ) : ℂ :=
   (Real.sqrt (t / (2 * Real.pi)) : ℂ) * Complex.exp ((Real.pi / 4 : ℝ) * I)
 

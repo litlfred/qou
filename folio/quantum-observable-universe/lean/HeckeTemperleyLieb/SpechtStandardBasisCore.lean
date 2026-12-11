@@ -1829,7 +1829,7 @@ theorem card_col_labels (t : Specht.Tableau μ) (c : ℕ) :
 omit [CharZero k] in
 /-- **Column-`j` label content of a tableau, as a `Finset ℕ`** — the set of the labels
 sitting in column `j` (the image of the column-`j` label fibre under `Fin.val`). This is
-the order-statistics substrate for the column-word decrease: the Garnir shuffle only
+the order-statistics aether for the column-word decrease: the Garnir shuffle only
 changes the *contents* of columns `j` and `j+1`, and the resulting column-word change is
 governed by how these `Finset ℕ` contents compare (`orderStat_le_of_count_ge`). -/
 def colContent (t : Specht.Tableau μ) (j : ℕ) : Finset ℕ :=

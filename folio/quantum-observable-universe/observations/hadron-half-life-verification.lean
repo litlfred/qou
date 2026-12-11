@@ -461,7 +461,7 @@ noncomputable def bismuth210_prediction : HalfLifePrediction where
 -- ═══════════════════════════════════════════════════════════════════
 
 /-- All six beta emitters have QOU-predicted half-lives within 25%
-    of the NNDC observed values, using q (substrate parameter),
+    of the NNDC observed values, using q (aether parameter),
     μ₀ (dimensional unit choice), and the standard-physics value
     of G_F² m_e⁵ (which decomposes into q-dependent factors times
     μ₀, pending derivation of the weak-scale crossing count N_v). -/
@@ -522,7 +522,7 @@ theorem all_six_corrected_agree :
 -- ═══════════════════════════════════════════════════════════════════
 
 /- The decimal `q_substrate := 1.10997` is retired (owner card 2026-12-11, "Restate symbolic, retire windows"; copy in
-   fsh-guts `retired-lean/q0-decimal-literals-2026-12-11/`). `hbarQSq` takes the substrate parameter as an argument. -/
+   fsh-guts `retired-lean/q0-decimal-literals-2026-12-11/`). `hbarQSq` takes the aether parameter as an argument. -/
 
 /-- ℏ_q² = (1 − q⁻¹)² at substrate parameter `q` (≈ 0.009816 at the substrate, prose). -/
 -- Ref: [leitner2026] §6/hadron-half-life-verification

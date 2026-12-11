@@ -15,7 +15,7 @@ open QOU.Mass.KohnoAssembly QOU.SchurWeyl QOU.MathlibExt.OcneanuTrace _root_.KZH
 open QOU.MathlibExt.Braid
 
 /-- **Dependent conjecture (`n = 3`, strengthened).** A ring map `φ` sends each Artin generator of
-the substrate tower to a conjugate of the KZ monodromy generator at coupling `κ(t)`. -/
+the aether tower to a conjugate of the KZ monodromy generator at coupling `κ(t)`. -/
 class KZPullbackGeneratorsKZ {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
     (T : MarkovTrace R A) (φ : A →+* KZMat3) (ι : Fin 2 → ℕ) (c : ℂ) (t : ℝ) : Prop where
   /-- Each generator's image is conjugate to the KZ monodromy generator. -/

@@ -40,7 +40,7 @@ class GeomUniversalityContext where
   Geom : Knot → ℝ
   /-- The hyperbolic volume of `4₁`. -/
   Vol_4_1 : ℝ
-  /-- The squared substrate Planck constant `ℏ_q²` (positive). -/
+  /-- The squared aether Planck constant `ℏ_q²` (positive). -/
   hbar_q_sq : ℝ
   hbar_q_sq_pos : 0 < hbar_q_sq
   /-- Manuscript universality: every additive + normalised functional

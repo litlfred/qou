@@ -61,7 +61,7 @@ extracted below, not an axiom: the necessity lemma
 
 The base ring is a generic ordered commutative ring `{R : Type*}` with
 `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` (per the §7c
-substrate-side convention); `pi` is an abstract positive scalar, so nothing here
+aether-side convention); `pi` is an abstract positive scalar, so nothing here
 touches `Real.pi` or any archimedean construct.
 
 -- Ref: [rivin2003] Igor Rivin, "Combinatorial optimization in geometry",

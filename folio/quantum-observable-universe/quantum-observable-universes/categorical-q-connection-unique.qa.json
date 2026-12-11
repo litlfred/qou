@@ -1366,6 +1366,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bb9c6e1de419",
+          "ts": "fb34be507e46",
+          "lean": "b48ac3fe6534"
+        },
+        "result": "pass",
+        "notes": "Lean proves the scaling-law iff (general R), uniqueness of solutions with the explicit formula, and that every CategoricalQConnection obeys the scaling law; items 1-2 of the .md.",
+        "reviewed_at": "2026-12-11T16:50:31.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "CategoricalQConnection.scaling_iff (categorical-q-connection-unique.lean:39) proves q•(N-Θ) = ∇-Θ ↔ N = q⁻¹∇ + (1-q⁻¹)Θ over any R-linear category; CategoricalQConnection.unique (line 96) gives (1) two solutions are equal and equal the formula and (2) every CategoricalQConnection's nabla_q satisfies the law; nabla_q_eq covers equality of scaling-characterised structures."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1637,6 +1656,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bb9c6e1de419",
+          "ts": "fb34be507e46",
+          "lean": "b48ac3fe6534"
+        },
+        "result": "pass",
+        "notes": "Objection that uniqueness is mere cancellation of a unit is the .md's own claim; the iff and both numbered items are proved, nothing weaker.",
+        "reviewed_at": "2026-12-11T16:50:32.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: L(B)'s ref decl is stated over R_q while S(B) allows any commutative R; rebutted since scaling_iff (categorical-q-connection-unique.lean:39), which carries the iff, is stated for any CommRing R, and items 1-2 hold in L(B) as written."
       }
     ],
     "da-citation-misuse": [

@@ -25,7 +25,7 @@
     "quantum-group",
     "braid-group"
   ],
-  "leanRef": "qou:BraidKnotOctonion.QuantumWeylColourSwap.Tw_eps",
+  "leanRef": "qou:QOU.Braiding.QuantumWeylColourSwap.quantum_weyl_colour_swap",
   "text": "quantum-weyl-colour-swap.md",
   "provenance": "authored"
 }

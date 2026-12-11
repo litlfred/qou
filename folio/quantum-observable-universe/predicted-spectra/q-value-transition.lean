@@ -39,7 +39,7 @@ namespace QOU.Archimedean
     kinetic energies.  Classical energy conservation is NOT assumed. -/
 -- Ref: [leitner2026] §6/q-value-transition
 structure QqValue where
-  /-- Substrate parameter. -/
+  /-- Aether parameter. -/
   q : ℝ
   q_gt_one : 1 < q
   /-- Categorical action of parent nucleus S_q(N_par). -/
@@ -142,7 +142,7 @@ theorem singleCrossingDelta_classical : singleCrossingDelta 1 = 0 := by
     R2 moves in the Hecke algebra. -/
 -- Ref: [leitner2026] §6/q-value-transition
 structure QDeformedBalance where
-  /-- Original substrate parameter. -/
+  /-- Original aether parameter. -/
   q : ℝ
   q_gt_one : 1 < q
   /-- Mass number of parent. -/

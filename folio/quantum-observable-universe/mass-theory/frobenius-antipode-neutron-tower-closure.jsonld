@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Frobenius-antipode symmetrization closes the neutron tower",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-frobenius-antipode-unifies-chirality-and-tower",
+    "papers/quantum-observable-universe/blocks/rem-frobenius-antipode-unifies-chirality-and-tower-reading",
     "papers/quantum-observable-universe/blocks/def-six-term-mass-expression"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-frobenius-antipode-unifies-chirality-and-tower",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-frobenius-antipode-unifies-chirality-and-tower-reading",
   "cites": [
     "references/kassel1995"
   ],

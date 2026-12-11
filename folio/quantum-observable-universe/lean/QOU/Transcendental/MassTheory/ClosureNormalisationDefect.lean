@@ -40,7 +40,7 @@ unnormalised trace is `t` (indexing by `k = n − 1` keeps the exponent a natura
 * `freeEnergy_closureNorm_juxtapose` — hence the free energy is additive **up to `log δ`**, not
   additive.
 * `freeEnergy_closureNorm_additive_iff` — and it is genuinely additive **iff `δ = 1`**, which the
-  substrate does not satisfy: `[2]_q = 1` forces `q = 1`, excluded at `q₀ > 1`.
+  aether does not satisfy: `[2]_q = 1` forces `q = 1`, excluded at `q₀ > 1`.
 * `loopValue_ne_one` — `[2]_q ≠ 1` for `q > 1`, so the exception never applies here.
 
 ## What this does NOT say
@@ -98,7 +98,7 @@ theorem freeEnergy_closureNorm_juxtapose {δ : ℝ} (hδ : 0 < δ) (a b : ℕ) {
       Real.log_mul (ne_of_gt hAn) (ne_of_gt hBn)]
 
 /-- **Additivity holds exactly when the loop value is trivial.** So `freeEnergy_juxtapose`'s reading
-is correct precisely in the case the substrate excludes. -/
+is correct precisely in the case the aether excludes. -/
 theorem freeEnergy_closureNorm_additive_iff {δ : ℝ} (hδ : 0 < δ) (a b : ℕ) {A B : ℝ}
     (hA : 0 < A) (hB : 0 < B) :
     freeEnergy (closureNorm δ (a + b + 1) (A * B))

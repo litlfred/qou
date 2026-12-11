@@ -6,12 +6,12 @@ import { conjecture } from "../../schema/builders";
  * DERIVATION STATUS — partial. The dimensional formula is asserted by
  * direct transport from the standard QED virial-balance argument
  * (kinetic ℏ²/(m_e ℓ²) = Coulomb α ℏ c/ℓ at ℓ = ℏ/(m_e c α)). This
- * proposition does NOT yet derive the kinetic and Coulomb Markov-trace
+ * conjecture does NOT yet derive the kinetic and Coulomb Markov-trace
  * components Φ_1^kin and Φ_1^Coul from Hecke-algebraic structure;
  * those components are postulated by analogy with QED, not constructed
  * as Hecke quantities.
  *
- * The proposition is recorded with this caveat (not as a closed theorem)
+ * The conjecture is recorded with this caveat (not as a closed theorem)
  * to preserve the structural mapping between QOU and standard physics
  * while being honest that genuine categorical closure remains open.
  *
@@ -20,7 +20,7 @@ import { conjecture } from "../../schema/builders";
  */
 export default conjecture({
   label: "conj:bohr-radius-categorical",
-  lean: { ref: "qou:QOU.MassTheory.bohr_radius_categorical", validation: "not_checked" },
+  tracking: ["qou-cis9", "qou-x0k9"],
   title:
     "Categorical Bohr radius $a_0^{\\mathrm{cat}} = \\hbar/(m_e c\\,\\alpha_{EM})$ (transported from QED virial-balance; categorical derivation open)",
   tags: [
@@ -34,6 +34,7 @@ export default conjecture({
     "derivation-open",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Lean: the earlier encoding returned a field of a context class with free functions Phi_kin and Phi_Coul, so it said nothing about the claim; it is in fsh-guts at retired-lean/empty-conjecture-lean-2026-12-11/ (owner card 2026-12-11, \"Retire Lean + beans (Recommended)\"). The conjecture stands with no Lean link until its objects exist; the missing objects are tracked by qou-cis9." },
     {
       kind: "status",
       date: "2026-12-07",

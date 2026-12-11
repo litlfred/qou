@@ -3353,6 +3353,25 @@
         "reviewed_at": "2026-11-21T15:41:19.000Z",
         "reviewed_sha": "b4462291792db2960aeddb6ad2c5595c8a0af760",
         "evidence": "Lean docstring updated in b44622917: 'selected', L± closing to the unknot, witness stated as absent, Ref lines on nuclear-interactions/. Narrative and Lean now agree; lean-direct exit 0."
+      },
+      {
+        "field_hash": {
+          "md": "21a865ce0eca",
+          "ts": "49935c506389",
+          "lean": "ecc5700bd10a"
+        },
+        "result": "warn",
+        "notes": "Remark recording observed operator selections; the Lean is a hand-written lookup table observedRegime with a theorem proved by rfl, so it restates the recorded table rather than deriving any regime from the LP/demand construction, and the cited witness nuclear-binding-lp.witness.json is absent (per the block's own caveat). Not a defect for a remark, but the Lean adds no verification. Class A (restatement).",
+        "reviewed_at": "2026-12-11T16:03:32.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "md: '(Regime I) ... Φ_k = (σ0σ1)^2σ0 (k = 1, p → pp)', '(Regime II) ... Φ_k ∈ {L_+ = σ0σ1, L_- = σ1σ0}', '(Regime III) ... Φ_k ∈ {C_pp, C_pn, C_nn}'. Lean (nuclear-operator-regimes.lean): def observedRegime : ℕ → NuclearBindingRegime | 0 => .shellFilling | 1 => .magicClosure | 2 => .magicClosure | 3 => .magicClosure | _ => .openShell; theorem nuclearOperatorRegimes := ⟨rfl, rfl, rfl, rfl, rfl⟩. The .ts caveat (2026-11-21) records that the witness file is not in the tree and the regimes 'are recorded, not re-measured'."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -3422,6 +3441,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "21a865ce0eca",
+          "ts": "49935c506389",
+          "lean": "ecc5700bd10a"
+        },
+        "result": "n/a",
+        "notes": "Block is now a remark, not a result block; criterion not applicable.",
+        "reviewed_at": "2026-12-11T16:45:26.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/nuclear-interactions/nuclear-operator-regimes.ts uses the remark() builder, so no Lean statement-vs-claim comparison applies."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -3723,6 +3761,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "21a865ce0eca",
+          "ts": "49935c506389",
+          "lean": "ecc5700bd10a"
+        },
+        "result": "n/a",
+        "notes": "Block is now a remark, not a result block; criterion not applicable.",
+        "reviewed_at": "2026-12-11T16:45:26.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/nuclear-interactions/nuclear-operator-regimes.ts uses the remark() builder, so no Lean statement-vs-claim comparison applies."
       }
     ],
     "da-citation-misuse": [

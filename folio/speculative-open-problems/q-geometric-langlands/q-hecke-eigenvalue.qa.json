@@ -1228,6 +1228,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b6031afdb883",
+          "ts": "c244535fe8ea",
+          "lean": "b3d6146f9c27",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/QGeometricLanglands.lean"
+        },
+        "result": "fail",
+        "notes": "Self-assuming: q_hecke_eigenvalue is a projection of FibreFunctorRigidity.eigenvalue_unique, whose field is the uniqueness claim; the Aut⊗(τ)-equivariantisation reconstruction is not formalised",
+        "reviewed_at": "2026-12-11T16:16:39.000Z",
+        "reviewed_sha": "3b24c464eb76bb7087099c65048cd9e88d633ca6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: the eigenvalue L_q of a q-Hecke eigensheaf is uniquely determined by τ, L_q ≃ Aut⊗(τ)-equivariantisation of {V_λ^(q)(L_q)_x}. Lean QOU.q_hecke_eigenvalue (InformationTheory/QGeometricLanglands.lean:309) assumes [FibreFunctorRigidity M] and h_sp, h_res (equal substrate and holonomy residues) and returns inst.eigenvalue_unique es.eigenvalue es'.eigenvalue h_sp h_res; the class field (:293) states exactly that two QLocalSystems with equal sp and residues are equal. The hypothesis restates the claim, Hecke data and the fibre functor do not appear (_h_op unused), and the narrative's Tannaka–Krein reconstruction argument has no Lean counterpart (block caveat 2026-11-29)."
       }
     ],
     "proof-rater-strategy-clarity": [

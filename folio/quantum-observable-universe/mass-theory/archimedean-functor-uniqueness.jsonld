@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-archimedean-functor-uniqueness",
+  "@id": "papers/quantum-observable-universe/blocks/prop-archimedean-functor-uniqueness",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:archimedean-functor-uniqueness",
-  "kind": "conjecture",
+  "label": "prop:archimedean-functor-uniqueness",
+  "kind": "proposition",
   "title": "Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-dilogarithm-volume",
@@ -21,6 +21,9 @@
   ],
   "foreshadows": [
     "papers/quantum-observable-universe/blocks/conj-dilogarithm-archimedean-limit"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-archimedean-functor-uniqueness"
   ],
   "cites": [
     "references/suslin1991",
@@ -43,9 +46,9 @@
     "alpha-em",
     "fine-structure-constant",
     "pre-archimedean",
-    "conditional-class"
+    "conditional"
   ],
-  "leanRef": "qou:QOU.Archimedean.archimedean_functor_uniqueness",
+  "leanRef": "qou:QOU.Archimedean.archimedean_functor_eq_blochD",
   "text": "archimedean-functor-uniqueness.md",
   "leanSource": "archimedean-functor-uniqueness.lean",
   "provenance": "authored"

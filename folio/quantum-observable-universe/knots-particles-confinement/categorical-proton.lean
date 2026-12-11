@@ -40,13 +40,13 @@ structure CategoricalProton where
   chirality : ℤ := 1
 
 -- ═══════════════════════════════════════════════════════════════════
--- Derived mass from the CODATA substrate parameter q₀
+-- Derived mass from the CODATA aether parameter q₀
 -- ═══════════════════════════════════════════════════════════════════
 
 /- No decimal `q₀` here. The former `def q₀ : ℝ := 1.10998` and the lemmas that evaluated
    at it are retired (owner card 2026-12-11, "Restate symbolic, retire windows"); copies in fsh-guts `retired-lean/q0-decimal-literals-2026-12-11/`. Everything below is symbolic in `q`. -/
 
-/-- The proton mass as a function of the substrate parameter q.
+/-- The proton mass as a function of the aether parameter q.
     m_𝔭(q) = S_uu(q) + 2 · S_ud(q), where the pair Skein masses
     S_uu and S_ud are determined by the Borromean volume and
     crossing energy at q. -/

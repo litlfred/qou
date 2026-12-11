@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cromwell1989",
+  "type": "article-journal",
+  "title": "Homogeneous links",
+  "author": [
+    {
+      "family": "Cromwell",
+      "given": "Peter R."
+    }
+  ],
+  "container-title": "Journal of the London Mathematical Society (2)",
+  "volume": "39",
+  "issue": "3",
+  "page": "535-552",
+  "issued": {
+    "date-parts": [
+      [
+        1989
+      ]
+    ]
+  },
+  "DOI": "10.1112/jlms/s2-39.3.535",
+  "note": "For homogeneous (in particular positive) braid closures the Seifert-algorithm surface has minimal genus; cited by conj:electroweak-higgs-torus-link-triplet (2026-12-11)."
+}

@@ -5,10 +5,10 @@ import QOU.Transcendental.QCalculus.PhiBProdZeroIsolation
 # `phiBProd` uniqueness up to scalar (G5 specialization, `hΦ₂_iso` discharged)
 
 Specializes `FaddeevStripGrowthUniqueness.faddeevPhi_proportional_of_stripGrowth` to the
-physical substrate `Φ_b = phiBProd (substrateB t)`, discharging the zero-isolation input
+physical aether `Φ_b = phiBProd (substrateB t)`, discharging the zero-isolation input
 `hΦ₂_iso` via `PhiBProdZeroIsolation.phiBProd_eventually_ne_zero`.
 
-`phiBProd_uniqueUpToScalar_of_stripGrowth` — any `FaddeevPhi` solution `Φ₁` at the substrate
+`phiBProd_uniqueUpToScalar_of_stripGrowth` — any `FaddeevPhi` solution `Φ₁` at the aether
 that is `FaddeevPhiStripGrowth` (comparable in modulus to `phiBProd`), with the normal-form
 identity off `phiBProd`'s zeros (`hr_ratio`) and the two dense periodicity loci, is proportional
 to `phiBProd`. The strip-growth boundedness (`hbdd`) and the zero-isolation (`hΦ₂_iso`) are now
@@ -33,8 +33,8 @@ open QOU.MathlibExt.FaddeevQuantumDilogarithm
 
 namespace QOU.QBeta.PhiBProdUniquenessFinal
 
-/-- **`phiBProd` uniqueness up to scalar (substrate, `hΦ₂_iso` discharged).** For the physical
-substrate `Φ_b = phiBProd (substrateB t)` (`t > 0`): any `FaddeevPhi` solution `Φ₁` that is
+/-- **`phiBProd` uniqueness up to scalar (aether, `hΦ₂_iso` discharged).** For the physical
+aether `Φ_b = phiBProd (substrateB t)` (`t > 0`): any `FaddeevPhi` solution `Φ₁` that is
 `FaddeevPhiStripGrowth` (comparable to `phiBProd`), with the normal-form identity off
 `phiBProd`'s zeros and the two dense periodicity loci, is proportional to `phiBProd`. Both the
 `hbdd` growth bound and `phiBProd`'s zero isolation are internalized as theorems. -/

@@ -9,11 +9,11 @@ That file no longer exists — the library was split, and `qLieBracket` now live
   folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverse/Particles.lean
 
 The q-deformed Lie bracket is the **archimedean** realisation of the
-categorical q-Lie bracket. It is stated over `ℝ` because the substrate
+categorical q-Lie bracket. It is stated over `ℝ` because the aether
 parameter `q = sp.field p : ℝ` (`ArchimedeanAetherField.field`) is an
 ℝ-valued field with `q(p) ≥ 1`; the coefficient `q⁻¹` and the Planck
 constant `1 − q⁻¹` therefore live on the archimedean side of the
-substrate→archimedean wall.
+aether→archimedean wall.
 -/
 
 namespace QOU

@@ -66,6 +66,63 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "S↔L: atom-knot-mass-derivation.lean:183-185 `MassIdentity cert := B_pred ≥ 0 ∧ |B_pred − B_AME| ≤ B_AME/4` is a 25% empirical tolerance vs AME, not M = ν·[tr_M + tower + tr_M(C)] / B = m_e·M (md:4,10); class fields pred_nonneg/residual_bound (l.237-241) are the two conjuncts of the conclusion (self-assuming), IsPipelineDerived abstract; Yekutieli/E2 hyps are `Nonempty`/`2=2` (l.88,104). S↔P: proof concludes single-term `B = m_e·ν·tr_M(T_w)` (prf:95) — the retired shorthand — and never addresses tower(T_w) or tr_M(C_dim_q) of md:4; statement md:15 asserts \"ten AME-validated atoms ... proved to satisfy the identity\" (empirical, via ℝ literals); proof l.112-116 substitutes SnapPy volumes for ²H/³H/³He.",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: binding"
+      },
+      {
+        "field_hash": {
+          "md": "cad8bd778426",
+          "ts": "393e6400cdb9",
+          "lean": "c3f58d969dc8"
+        },
+        "result": "fail",
+        "notes": "Class A/B: the Lean 'mass identity' is MassIdentity cert := B_pred ≥ 0; atom_knot_mass_derivation derives only non-negativity from a class with free massInvariant, so M = ν_SDP[tr_M(T_w) + tower(T_w) + tr_M(C_dim_q)] is never stated; per-atom 'witness' theorems are norm_num on recorded B_pred literals",
+        "reviewed_at": "2026-12-11T16:03:58.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures M(𝔥) = ν_SDP · [tr_M(T_w) + tower(T_w) + tr_M(C_{dim_q})] and B(𝔥) = m_e · M(𝔥)|_{q=q₀}, and says the ten AME-validated atoms 'are proved to satisfy the identity directly'. Sibling atom-knot-mass-derivation.lean:274 theorem atom_knot_mass_derivation concludes 'MassIdentity cert', which the proof unfolds as 'show cert.B_pred_MeV ≥ 0', from class AtomKnotMassDerivationConjecture (line 247) whose massInvariant : MassDerivationCertificate → ℝ is free (no trace, tower or Casimir). mass_identity_deuterium … mass_identity_calcium40 (lines 325-397) prove B_pred ≥ 0 for certificates built from recorded B_pred values by norm_num, so 'proved to satisfy the identity' means only that a recorded prediction is non-negative. The narrative proof sketch derives B = m_e ν tr_M(T_w), which also omits the tower and Casimir terms of the statement."
+      },
+      {
+        "field_hash": {
+          "md": "04040f60a61b",
+          "ts": "f7e10751f7a3",
+          "lean": "c2194cdf152a"
+        },
+        "result": "warn",
+        "notes": "Identity M = ν[tr_M(T_w)+tower+tr_M(C)] proved on the actual H3(q) Markov trace (GB normal form of any B3 word, trace linearity merges the two trace terms, cyclicity, worked values for σ0σ1σ0 and σ0^3). Open and said so in the md: n>3 strands, the tower term is symbolic, C_dimq undefined at canonical z. Conjecture lean ref still proves only B ≥ 0 under the pipeline class.",
+        "reviewed_at": "2026-12-11T19:20:20.000Z",
+        "reviewed_sha": "1e07de282ce0e25bcd99dd853898f168fa1320d9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:strengthen-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation.lean:547 atom_knot_mass_identity; md: 'On three strands the trace terms are not symbols but the actual Markov trace'"
+      },
+      {
+        "field_hash": {
+          "md": "04040f60a61b",
+          "ts": "f7e10751f7a3",
+          "lean": "c2194cdf152a"
+        },
+        "result": "fail",
+        "notes": "REREVIEW 2026-12-11: Proof md argues Wedderburn finite-sum trace, Archimedean realization and volume-conjecture naming to reach B = m_e nu tr_M(T_w); the ref atom_knot_mass_derivation proves only MassIdentity cert (B_pred_MeV >= 0) from class fields realisation and massInvariant_nonneg. Class D drift. Proof md also says 'electron sigma_1^3 in H_2' (proof.md:104), contradicting the ruling electron = sigma_0 sigma_1 sigma_0 in B_3 and the statement md's own example, and keeps the 'collapsing spectral sequence ... E_infinity after one nontrivial differential' framing (proof.md:119) that the statement md says is contradicted (d_4 != 0, E_5).",
+        "reviewed_at": "2026-12-11T19:53:19.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation.lean:270"
       }
     ],
     "milnor-amalgamated-flow": [
@@ -100,6 +157,44 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "cad8bd778426",
+          "ts": "393e6400cdb9",
+          "lean": "c3f58d969dc8"
+        },
+        "result": "fail",
+        "notes": "MassIdentity is just B_pred ≥ 0; massInvariant is a free function (no tr_M, tower, Casimir); per-atom 'proofs' are norm_num on recorded predictions; a fake/weak version of the conjecture",
+        "reviewed_at": "2026-12-11T16:43:46.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "atom_knot_mass_derivation (atom-knot-mass-derivation.lean:277) concludes 'MassIdentity cert', unfolded by 'show cert.B_pred_MeV ≥ 0', from class AtomKnotMassDerivationConjecture (line 247), whose 'massInvariant : MassDerivationCertificate → ℝ' and 'IsPipelineDerived' are free, and whose Yekutieli hypothesis is Nonempty T_w (yekutieli_of_inhabited). The .md conjectures M(𝔥) = ν_SDP·[tr_M(T_w) + tower(T_w) + tr_M(C_{dim_q})] and B = m_e·M(𝔥)|_{q=q0}; none of these terms is defined, so the Lean proves a non-negativity statement, not the identity."
+      },
+      {
+        "field_hash": {
+          "md": "04040f60a61b",
+          "ts": "f7e10751f7a3",
+          "lean": "c2194cdf152a"
+        },
+        "result": "fail",
+        "notes": "REREVIEW 2026-12-11: The conclusion (B_pred >= 0) is far weaker than the displayed identity M = nu[tr_M(T_w)+tower+tr_M(C)], and follows immediately from two assumed fields of AtomKnotMassDerivationConjecture (realisation, massInvariant_nonneg) plus electronMass_nonneg: near self-assumption. The Yekutieli hypothesis is Nonempty T_w and unused (yekutieli_of_inhabited). The symbolic section (atom_knot_mass_identity, trM_electron_word) is real but not the ref.",
+        "reviewed_at": "2026-12-11T19:53:19.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation.lean:270"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -361,6 +456,44 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "cad8bd778426",
+          "ts": "393e6400cdb9",
+          "lean": "c3f58d969dc8"
+        },
+        "result": "fail",
+        "notes": "Objection survives: 'mass identity' in Lean means B_pred ≥ 0, and the .md's 'ten AME-validated atoms are proved to satisfy the identity' rests on norm_num of recorded values",
+        "reviewed_at": "2026-12-11T16:43:46.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: MassIdentity cert reduces to cert.B_pred_MeV ≥ 0, so atom_knot_mass_derivation and the per-atom mass_identity_* theorems (after line 300, closed by norm_num on recorded B_pred) establish only that recorded predictions are non-negative. The .md's identity with Markov trace, tower and Casimir terms is different and stronger; the block's 'taken as a hypothesis' caveat concerns pipeline provenance, not this gap."
+      },
+      {
+        "field_hash": {
+          "md": "04040f60a61b",
+          "ts": "f7e10751f7a3",
+          "lean": "c2194cdf152a"
+        },
+        "result": "fail",
+        "notes": "REREVIEW 2026-12-11: Strongest case: a reader of the md believes the end-to-end binding formula is formalised conditionally; the ref proves non-negativity of a number. Additionally the conjecture's Lean 'proves' its (weakened) statement, and the md keeps construction history ('corrected 2026-12-04', 'was removed on 2026-12-04'), against the no-history rule.",
+        "reviewed_at": "2026-12-11T19:53:19.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation.lean:270"
       }
     ],
     "da-citation-misuse": [

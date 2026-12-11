@@ -67,6 +67,26 @@
         "severity": "major",
         "evidence": "appendix-surreals/depth-2-identification-bloch-suslin.md:4 '\\tau_{\\mathrm{arch}}\\!\\bigl( G^{(2)}(\\mathcal{H}_q) \\big/ \\mathcal{P}_1 \\bigr)_F \\cong K_3^{\\mathrm{ind}}(F) \\otimes \\mathbb{Q},' vs lean/QOU/Observations/Depth2IdentificationBlochSuslin.lean:36-41 'theorem depth_2_identification [ctx : Depth2IdentificationContext] : Function.LeftInverse ctx.bs_inv ctx.bs_map ∧ Function.RightInverse ctx.bs_inv ctx.bs_map := by constructor · exact ctx.left_inverse · exact ctx.right_inverse'",
         "notes": "Lean depth_2_identification (QOU/Observations/Depth2IdentificationBlochSuslin.lean:36, sorry-free) returns the left_inverse/right_inverse fields of an uninstantiated class whose carriers G2_Hq and K3_ind_F_Q are arbitrary Types: hypothesis-restates-conclusion, with no Bloch group, Suslin isomorphism, regulator or tau_arch. Fix: the cited inputs (Suslin's K_3^ind ≅ B(F)⊗Q, Borel) should be provedIn citations, and the paper's own contribution (tau_arch(Li_2^q(z)) ≡ Li_2(z) mod P_1, and D satisfying the 5-term relation) should be formalised against concrete objects; otherwise restate as a conjecture with a bean."
+      },
+      {
+        "field_hash": {
+          "md": "f6e6a794fad2",
+          "ts": "fb5454f14446",
+          "lean": "fcab8d71d996",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/Depth2IdentificationBlochSuslin.lean"
+        },
+        "result": "fail",
+        "notes": "Class A (free carriers + self-assuming projection): G2_Hq and K3_ind_F_Q are free Types in Depth2IdentificationContext and depth_2_identification returns the context's own left/right-inverse fields; the aether Hopf algebra, τ_arch, K_3^ind(F) and the Bloch–Suslin regulator are absent.",
+        "reviewed_at": "2026-12-11T15:56:32.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: τ_arch(G^(2)(H_q)/P_1)_F ≅ K_3^ind(F) ⊗ Q, carrying the Bloch–Suslin regulator (D∘σ_j), with Step 3 (archimedean image of Li_2^q and generation) the open step. lean/QOU/Observations/Depth2IdentificationBlochSuslin.lean:36, theorem depth_2_identification [ctx : Depth2IdentificationContext] : Function.LeftInverse ctx.bs_inv ctx.bs_map ∧ Function.RightInverse ctx.bs_inv ctx.bs_map, proved by exact ctx.left_inverse / ctx.right_inverse, where G2_Hq K3_ind_F_Q : Type and bs_map, bs_inv are arbitrary fields. Any two equivalent types instantiate it; the Lean states the claim only by name."
       }
     ],
     "proof-statement-integrity": [
@@ -82,6 +102,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f6e6a794fad2",
+          "ts": "fb5454f14446",
+          "lean": "fcab8d71d996",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/Depth2IdentificationBlochSuslin.lean"
+        },
+        "result": "fail",
+        "notes": "Free Type carriers + self-assuming projection.",
+        "reviewed_at": "2026-12-11T16:34:39.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "depth_2_identification [ctx : Depth2IdentificationContext] : LeftInverse ctx.bs_inv ctx.bs_map ∧ RightInverse ctx.bs_inv ctx.bs_map, proved by ctx.left_inverse / ctx.right_inverse (lean/QOU/Observations/Depth2IdentificationBlochSuslin.lean), where G2_Hq, K3_ind_F_Q : Type and the maps are free fields. The .md claims τ_arch(G^(2)(H_q)/P_1)_F ≅ K_3^ind(F) ⊗ Q carrying the Bloch–Suslin regulator; any two equivalent types instantiate the context."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -343,6 +383,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f6e6a794fad2",
+          "ts": "fb5454f14446",
+          "lean": "fcab8d71d996",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/Depth2IdentificationBlochSuslin.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the Lean names the isomorphism and projects it from its hypotheses.",
+        "reviewed_at": "2026-12-11T16:34:39.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the context fields are two arbitrary types with mutually inverse maps, and the theorem returns those fields; no Hecke graded piece, K-group or regulator appears. Objection survives."
       }
     ],
     "da-citation-misuse": [

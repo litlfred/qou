@@ -1222,6 +1222,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9fe4e3ad2140",
+          "ts": "08e849560adb",
+          "lean": "2cb9362aae8f"
+        },
+        "result": "pass",
+        "notes": "maximality over ord-connected bar-invariant positive sets avoiding both nodes",
+        "reviewed_at": "2026-12-11T16:42:55.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "bar_self_dual_confinement_band_maximal (predicted-spectra/bar-self-dual-confinement-band.lean:203) proves confBand = Ioo (φ⁻¹)² φ² is ord-connected, positive, bar-invariant, excludes both nodes, and contains every ord-connected positive bar-invariant I that excludes both nodes. This is the .md maximality claim."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1543,6 +1562,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9fe4e3ad2140",
+          "ts": "08e849560adb",
+          "lean": "2cb9362aae8f"
+        },
+        "result": "pass",
+        "notes": "maximality is proved over all connected invariant sets, stronger than open intervals",
+        "reviewed_at": "2026-12-11T16:42:55.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: the Lean could prove maximality only among intervals of a fixed shape. Rebutted: the quantifier ranges over every OrdConnected set I with the stated properties, which covers all open subintervals."
       }
     ],
     "da-citation-misuse": [

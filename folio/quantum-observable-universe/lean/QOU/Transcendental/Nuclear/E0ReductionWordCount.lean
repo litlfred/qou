@@ -78,7 +78,7 @@ theorem leadingIdealPowers_sum {q : ℝ} (hq : 1 < q) :
   rw [tsum_congr e, tsum_mul_left, tsum_geometric_of_lt_one ht2 ht2']
   field_simp
 
-/-- **The two-generator free series diverges at the substrate.** For `1 < q ≤ 2`
+/-- **The two-generator free series diverges at the aether.** For `1 < q ≤ 2`
 the ratio `2t = 2/q ≥ 1`, so `Σ (2t)^k` is not summable: the counting reading does
 not extend to `H₃` as stated. -/
 theorem free_two_gen_diverges {q : ℝ} (hq : 1 < q) (hq2 : q ≤ 2) :

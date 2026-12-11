@@ -23,7 +23,7 @@ replaces the `VolDensity` black box with proper definitions:
   strictly out of scope. Vol enters only as a measured/literature constant.
 - **ρ(q)** — the **density**: the Hecke-energy linking weight, a purely
   *algebraic* rational function in `q`. This file proves its two forms agree.
-- **ℏ_q = (q−1)/q** — the substrate Planck quantum.
+- **ℏ_q = (q−1)/q** — the aether Planck quantum.
 
 ## Scope discipline (owner directive 2026-06-04: keep algebraic)
 
@@ -80,7 +80,7 @@ noncomputable def density_borromean (q : ℝ) : ℝ :=
     rational function of `q` — exactly what keeps the interface holonomy
     in the Hecke/algebraic world rather than the hyperbolic one. -/
 
-/-- **δ leading** = `(q − 1)²·(1 − q⁻⁴)/3` — the substrate flavor split
+/-- **δ leading** = `(q − 1)²·(1 − q⁻⁴)/3` — the aether flavor split
     `Δm/M_N` at leading order (`conj:flavor-split-aether-mass`). Equal to the
     existing `HadronicMass.delta_m_over_M_N_substrate q = (q−1)²(q⁴−1)/(3q⁴)`
     via `1 − q⁻⁴ = (q⁴ − 1)/q⁴`. -/
@@ -88,7 +88,7 @@ noncomputable def delta_leading (q : ℝ) : ℝ :=
   (q - 1) ^ 2 * (1 - q ^ (-4 : ℤ)) / 3
 
 /-- **δ subleading** = `δ_leading · (1 + ℏ_q³)` — the full flavor split
-    with the 3-loop substrate-Planck correction (`flavor_split_subleading`
+    with the 3-loop aether-Planck correction (`flavor_split_subleading`
     in `_li_2_q_util.py`; matches `_avg_color_delta()` to 2.6e-19). The
     factor `(1 + ℏ_q³)` is the algebraic image of the 3-loop term in the
     surface-ordered (non-abelian Stokes) holonomy expansion — see the P3/P4
@@ -202,7 +202,7 @@ noncomputable def pn_rapidity_leading (q : ℝ) : ℝ := delta_subleading q / 2
     gated on `conj:s5-so3-fiber-action`. This section formalises only the
     representation-theoretic level structure — unconditional as
     representation theory (no conjecture), with the one analytic side
-    condition `sinh η ≠ 0` (i.e. `q ≠ 1`, the substrate regime away from
+    condition `sinh η ≠ 0` (i.e. `q ≠ 1`, the aether regime away from
     the classical point) because the characters are written as ratios
     `[n]_q = sinh(nη)/sinh η`. NOTE: Lean division is total, so the ratio
     `so3_adjoint_character 0 = sinh 0 / sinh 0 = 0` (a junk value, NOT the

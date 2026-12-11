@@ -3,7 +3,7 @@ import Mathlib.Data.Nat.Basic
 /-!
 # Placement of knot-indexed convolutions in the bi-filtration grid
 
-Compiled formalisation of `prop:knot-indexed-convolution-grid`.
+Compiled formalisation of `conj:knot-indexed-convolution-grid`.
 Sibling docstub at `braids-and-knots/knot-indexed-convolution-grid.lean`.
 
 This proposition records the row-placement of the paper's knot-
@@ -14,7 +14,7 @@ cell — the placement function is well-defined.
 
 namespace QOU.BraidKnot.KnotIndexedConvolutionGrid
 
-/-- Abstract context for `prop:knot-indexed-convolution-grid`. -/
+/-- Abstract context for `conj:knot-indexed-convolution-grid`. -/
 class KnotIndexedConvolutionGridContext where
   /-- A knot-indexed convolution, indexed by ℕ. -/
   KnotConvolution : Type

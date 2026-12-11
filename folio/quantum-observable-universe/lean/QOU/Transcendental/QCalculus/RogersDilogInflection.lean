@@ -24,7 +24,7 @@ deforming the single shape modulus vanishes identically, and `g₂` must instead
 single modulus. Scope-(a): this prunes the single-modulus route; it does not exclude the octahedral
 `e₂` route.
 
-§7c: archimedean (`Real.log`, ordering) ⇒ base ring is `ℝ`, placed after the substrate wall.
+§7c: archimedean (`Real.log`, ordering) ⇒ base ring is `ℝ`, placed after the aether wall.
 
 The earlier steps of this file are a chain of modules under `RogersDilogInflection/`, one
 archimedean step each (issue #12834).

@@ -1,27 +1,9 @@
-The proof splits into two short verifiable observations:
+Both halves of the statement come from one fact: in $S_n$ every transposition is conjugate to every other, so in an abelian quotient all transpositions become the same element, and that element squares to $1$. The abelianisation is therefore at most $\mathbb{Z}/2$, and the sign shows it is exactly $\mathbb{Z}/2$. The character group of $\mathbb{Z}/2$ is computed by the same squaring argument in $\mathbb{C}^\times$.
 
-1. **Self-duality of $\mathbb{Z}/2$.** Every additive homomorphism
-   $\varphi \colon \mathbb{Z}/2 \to \mathbb{Z}/2$ is determined by
-   its value $\varphi(1) \in \mathbb{Z}/2$. There are exactly two
-   such values, giving the trivial character and the identity (sign)
-   character. The bijection
-   $\mathrm{Hom}(\mathbb{Z}/2, \mathbb{Z}/2) \leftrightarrow \mathbb{Z}/2$,
-   $\varphi \mapsto \varphi(1)$, is the canonical self-duality.
-   Composing with the standard embedding $\mathbb{Z}/2 \hookrightarrow
-   \mathbb{C}^\times$, $k \mapsto (-1)^k$, identifies
-   $\widehat{\mathbb{Z}/2} \cong \mathbb{Z}/2$.
+*The abelianisation.* The sign $\mathrm{sgn} \colon S_n \to \{\pm 1\}$ is a homomorphism to an abelian group, so it factors through $S_n^{\mathrm{ab}}$. For $n \geq 2$ it is onto, since the transposition $(0\;1)$ has sign $-1$. To see that the induced map is injective, write $[\sigma]$ for the class of $\sigma$ in $S_n^{\mathrm{ab}}$. Two conjugate elements have the same class, because $[c\,\tau\,c^{-1}] = [c][\tau][c]^{-1} = [\tau]$ in an abelian group; as all transpositions are conjugate, $[(x\;y)] = [(0\;1)]$ for every transposition, and $[(0\;1)]^2 = [1] = 1$. Every permutation is a product of transpositions, so by induction on the number of factors $[\sigma] = 1$ when $\sigma$ is even and $[\sigma] = [(0\;1)]$ when $\sigma$ is odd. Hence two permutations with the same sign have the same class, and $S_n^{\mathrm{ab}} \to \{\pm 1\}$, $[\sigma] \mapsto \mathrm{sgn}\,\sigma$, is an isomorphism.
 
-2. **Surjectivity of the sign homomorphism** $\mathrm{sgn} \colon
-   S_n \to \mathbb{Z}/2$ for $n \geq 2$. The transposition
-   $(0\;1) \in S_n$ has sign $-1$, witnessing the
-   non-trivial sign class. Combined with the identity (trivial
-   class), this realises both elements of $\mathbb{Z}/2$, so the
-   sign homomorphism is surjective. By the universal property of
-   abelianisation and the fact that $S_n$ for $n \geq 2$ has
-   abelianisation of order 2 (Coxeter group theory; equivalently,
-   the commutator subgroup is the alternating group $A_n$),
-   $S_n^{\mathrm{ab}} \cong \mathbb{Z}/2$.
+*The character group.* A character $\chi \colon \{\pm 1\} \to \mathbb{C}^\times$ is fixed by $\chi(-1)$, and $\chi(-1)^2 = \chi(1) = 1$. In the field $\mathbb{C}$ the only square roots of $1$ are $\pm 1$, so $\chi$ is either the trivial character or the inclusion $\{\pm 1\} \subset \mathbb{C}^\times$, and these two differ at $-1$. Thus $\mathrm{Hom}(\mathbb{Z}/2, \mathbb{C}^\times)$ has two elements and is $\mathbb{Z}/2$, with no choice involved: the trivial character goes to $0$ and the inclusion to $1$.
 
-Composing (1) and (2): $\widehat{S_n^{\mathrm{ab}}} \cong
-\widehat{\mathbb{Z}/2} \cong \mathbb{Z}/2 \cong S_n^{\mathrm{ab}}$,
-canonically. ∎
+*The identification.* Composing the inclusion character with $S_n \to S_n^{\mathrm{ab}} \cong \{\pm 1\}$ gives back $\sigma \mapsto \mathrm{sgn}\,\sigma \in \mathbb{C}^\times$. So the unique non-trivial character of $S_n^{\mathrm{ab}}$ is the sign, and $\widehat{S_n^{\mathrm{ab}}} \cong \mathbb{Z}/2 \cong S_n^{\mathrm{ab}}$ canonically. $\square$
+
+The closing identification of this $\mathbb{Z}/2$ with the one classified by the bar involution is a reading of the result, not part of the argument above.

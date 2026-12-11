@@ -128,6 +128,25 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[full review 2026-11-21; md changed] The md now opens with a conditional banner, 'conditional on exponential decay of the archimedean brane-tower truncation remainder' (conj:archimedean-remainder-exponential-decay). That is the right shape, but section 3b-cond is not met. The conjecture is not in uses[] (only prop:q-beta-categorical-precision-ladder is), and the Lean carries no class hypothesis for it. The Lean is unchanged. Mechanism 1 is still only the geometric-ratio algebra of a defined bound. Mechanism 2 still defines stab as t -> t*z and concludes tr(K1 disjoint K2) = tr(K1) tr(K2) z^k, which contradicts the statement's tr(K1) tr(K2): the normalised Ocneanu trace is multiplicative with no z^k."
+      },
+      {
+        "field_hash": {
+          "md": "d004d4b4d009",
+          "ts": "7868b413e62b",
+          "lean": "ff48574414e9"
+        },
+        "result": "fail",
+        "notes": "Class B/C: Lean Mechanism 2 gives tr = tr(K1)·tr(K2)·z^k for 'linking number zero' braids, the .md gives tr = tr(K1)·tr(K2) for split pairs only; Mechanism 1 Lean proves only the recursion of the bound, not |R_N| ≤ bound",
+        "reviewed_at": "2026-12-11T15:57:17.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md (rem:) states '|R_N| ≤ ħ_q^{2(N+1)}/(1 − ħ_q²)' and 'tr_M(K1 ⊔ K2) = tr_M(K1) · tr_M(K2) (split pair)', adding that 'Linking number zero is not enough'. Sibling categorical-chain-convergence-mechanisms.lean:167 theorem categorical_chain_convergence_mechanisms proves '∀ N, cKBound q (N + 1) = (hbarQ q)^2 * cKBound q N' (no residual R_N appears) and '∀ tau_K1 tau_K2 k, stabIter q k (tau_K1 * tau_K2) = tau_K1 * tau_K2 * (markovZ q) ^ k', where stabIter iterates the stab field of class MarkovDisjointStabilisation (line 105) on real numbers; inter_knot_decoupling's docstring still says '(linking number zero)'. The z^k factor and the lk = 0 hypothesis contradict the current .md, and neither statement is the trace of a disjoint union."
       }
     ],
     "proof-statement-integrity": [
@@ -156,6 +175,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d004d4b4d009",
+          "ts": "7868b413e62b",
+          "lean": "ff48574414e9"
+        },
+        "result": "fail",
+        "notes": "Mechanism 1 Lean proves only the recursion of the bound, not |R_N| ≤ bound; Mechanism 2 uses a trivially inhabited class of real maps stab t = t·z, not trace factorisation for split pairs.",
+        "reviewed_at": "2026-12-11T16:41:03.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidKnot.categorical_chain_convergence_mechanisms (categorical-chain-convergence-mechanisms.lean:167) proves cKBound q (N+1) = ħ_q²·cKBound q N and stabIter q k (t₁t₂) = t₁t₂·z^k, where MarkovDisjointStabilisation (:105) is a class with free stab : ℝ → ℝ and stab_spec stab t = t·markovZ q. Neither the residual bound |R_N| ≤ ħ^{2(N+1)}/(1−ħ²) nor tr_M(K₁ ⊔ K₂) = tr_M(K₁)·tr_M(K₂) for split pairs is stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -670,6 +708,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d004d4b4d009",
+          "ts": "7868b413e62b",
+          "lean": "ff48574414e9"
+        },
+        "result": "fail",
+        "notes": "Mechanism 1 Lean proves only the recursion of the bound, not |R_N| ≤ bound; Mechanism 2 uses a trivially inhabited class of real maps stab t = t·z, not trace factorisation for split pairs.",
+        "reviewed_at": "2026-12-11T16:41:03.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidKnot.categorical_chain_convergence_mechanisms (categorical-chain-convergence-mechanisms.lean:167) proves cKBound q (N+1) = ħ_q²·cKBound q N and stabIter q k (t₁t₂) = t₁t₂·z^k, where MarkovDisjointStabilisation (:105) is a class with free stab : ℝ → ℝ and stab_spec stab t = t·markovZ q. Neither the residual bound |R_N| ≤ ħ^{2(N+1)}/(1−ħ²) nor tr_M(K₁ ⊔ K₂) = tr_M(K₁)·tr_M(K₂) for split pairs is stated."
       }
     ],
     "da-citation-misuse": [

@@ -1357,6 +1357,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1eefe17cc0f5",
+          "ts": "ddc7b44486b0",
+          "lean": "aaba4a310d05"
+        },
+        "result": "fail",
+        "notes": "Ref proves uniqueness only, given a caller-supplied compatible trace family; existence of φ and its G_q-invariance are not stated, and the Lean-coverage gap is not disclosed in the block.",
+        "reviewed_at": "2026-12-11T16:41:02.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.Torsion.vacuum_functional_unique (vacuum-state.lean:109) proves that a descent-compatible ψ with ψ₀ u = 1 equals ft.trace at every level, where FrobeniusTraceSystem (the existing compatible functional) is a structure argument. Existence is thereby assumed, and G_q-invariance φ(g·a)=φ(a) appears nowhere; frobenius_trace_invariant (:65), docstring 'G_q-invariant', only proves trace(d(ℓ x)) = trace x from the retraction."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1670,6 +1689,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1eefe17cc0f5",
+          "ts": "ddc7b44486b0",
+          "lean": "aaba4a310d05"
+        },
+        "result": "fail",
+        "notes": "Ref proves uniqueness only, given a caller-supplied compatible trace family; existence of φ and its G_q-invariance are not stated, and the Lean-coverage gap is not disclosed in the block.",
+        "reviewed_at": "2026-12-11T16:41:02.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.Torsion.vacuum_functional_unique (vacuum-state.lean:109) proves that a descent-compatible ψ with ψ₀ u = 1 equals ft.trace at every level, where FrobeniusTraceSystem (the existing compatible functional) is a structure argument. Existence is thereby assumed, and G_q-invariance φ(g·a)=φ(a) appears nowhere; frobenius_trace_invariant (:65), docstring 'G_q-invariant', only proves trace(d(ℓ x)) = trace x from the retraction."
       }
     ],
     "da-citation-misuse": [

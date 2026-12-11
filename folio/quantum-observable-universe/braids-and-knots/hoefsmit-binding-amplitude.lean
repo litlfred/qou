@@ -11,9 +11,9 @@
   `[2]_q` / `[3]_q` — and each identity is a single
   `linear_combination` against `q.mul_inv : ↑q * ↑q⁻¹ = 1`. Nothing
   here uses an ordering, a radical, or any other archimedean construct,
-  so the statements live strictly on the substrate side of the wall;
+  so the statements live strictly on the aether side of the wall;
   the `.md` records the same fact ("exact in q, independent of the
-  substrate parameter").
+  aether parameter").
 
   In particular the square root that appears in the Hoefsmit
   off-diagonal is **deliberately avoided**: the amplitude enters only
@@ -197,5 +197,75 @@ theorem q_sq_ne_one_of_qInt3_eq_zero (h3 : (3 : K) ≠ 0) (h : qInt3 q = 0) :
   linear_combination hc - h4 - hq2
 
 end VanishingLocus
+
+/-! ## The amplitude is the Hoefsmit off-diagonal entry
+
+The two identities above are about the number `[3]_q/[2]_q²`. What makes that number the square
+of the off-diagonal entry `b` of `σ₂` on `V_(2,1)` is the computation below, from the seminormal
+entries themselves. Ring-first: the diagonal entries `a_{±2} = h/(1 − q^{∓4})` enter through their
+defining equations `a_{±2}·(1 − q^{∓4}) = h`, and `b` through the determinant condition
+`b² = a_2 a_{−2} + 1` of the Hecke relation, so no division and no square root is taken. -/
+
+section SeminormalEntries
+
+variable {D : Type*} [CommRing D] [IsDomain D] (q : Dˣ)
+
+omit [IsDomain D] in
+/-- `(1 − q⁻⁴)(1 − q⁴) = −h²[2]_q²`: the product of the two seminormal denominators. -/
+theorem seminormal_denominators_mul :
+    (1 - (↑q⁻¹ : D) ^ 4) * (1 - (q : D) ^ 4) = -((hecke_h q) ^ 2 * (qInt2 q) ^ 2) := by
+  have h : (q : D) * (↑q⁻¹ : D) = 1 := q.mul_inv
+  unfold hecke_h qInt2
+  linear_combination (-2 * ((q : D) * (↑q⁻¹ : D) + 1) + ((q : D) * (↑q⁻¹ : D)) ^ 3
+    + ((q : D) * (↑q⁻¹ : D)) ^ 2 + (q : D) * (↑q⁻¹ : D) + 1) * h
+
+omit [IsDomain D] in
+/-- `h ≠ 0` away from `q⁴ = 1`. -/
+theorem hecke_h_ne_zero (h4 : (q : D) ^ 4 ≠ 1) : hecke_h q ≠ 0 := by
+  intro h0
+  apply h4
+  have hu : (q : D) * (↑q⁻¹ : D) = 1 := q.mul_inv
+  have heq : (↑q⁻¹ : D) = (q : D) := by unfold hecke_h at h0; linear_combination -h0
+  rw [heq] at hu
+  linear_combination ((q : D) ^ 2 + 1) * hu
+
+/-- **The product of the seminormal diagonal entries is `−1/[2]_q²`**, division-free:
+`a_2 · a_{−2} · [2]_q² = −1` for `q⁴ ≠ 1`. -/
+theorem hoefsmit_diag_product (h4 : (q : D) ^ 4 ≠ 1) (a c : D)
+    (ha : a * (1 - (↑q⁻¹ : D) ^ 4) = hecke_h q) (hc : c * (1 - (q : D) ^ 4) = hecke_h q) :
+    a * c * (qInt2 q) ^ 2 = -1 := by
+  have hprod : (hecke_h q) ^ 2 * (a * c * (qInt2 q) ^ 2 + 1) = 0 := by
+    linear_combination (a * c) * seminormal_denominators_mul q - c * (1 - (q : D) ^ 4) * ha
+      - hecke_h q * hc
+  rcases mul_eq_zero.mp hprod with h0 | h1
+  · exact absurd (pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h0) (hecke_h_ne_zero q h4)
+  · linear_combination h1
+
+/-- **The Hoefsmit binding amplitude (`prop:hoefsmit-binding-amplitude`).** If `a_2, a_{−2}` are
+the seminormal diagonal entries of `σ₂` on `V_(2,1)` (`a_{±2}(1 − q^{∓4}) = h`) and the
+off-diagonal entry `b` satisfies the determinant condition `b² = a_2 a_{−2} + 1`, then
+`b² · [2]_q² = [3]_q` and `(1 − b²) · [2]_q² = 1`, for every unit `q` with `q⁴ ≠ 1` in an integral
+domain. -/
+theorem hoefsmit_offdiag_sq (h4 : (q : D) ^ 4 ≠ 1) (a c b : D)
+    (ha : a * (1 - (↑q⁻¹ : D) ^ 4) = hecke_h q) (hc : c * (1 - (q : D) ^ 4) = hecke_h q)
+    (hb : b ^ 2 = a * c + 1) :
+    b ^ 2 * (qInt2 q) ^ 2 = qInt3 q ∧ (1 - b ^ 2) * (qInt2 q) ^ 2 = 1 := by
+  have hm : b ^ 2 * (qInt2 q) ^ 2 = qInt3 q := by
+    rw [hb]
+    linear_combination hoefsmit_diag_product q h4 a c ha hc - qInt3_eq_qInt2_sq_minus_one q
+  exact ⟨hm, (binding_amplitude_iff q b).mp hm⟩
+
+end SeminormalEntries
+
+/-- **Ratio form of the proposition.** Over a field, with the same seminormal data,
+`b² = [3]_q/[2]_q²` and `1 − b² = 1/[2]_q²`. -/
+theorem hoefsmit_b_sq_ratio {K : Type*} [Field K] (q : Kˣ) (h4 : (q : K) ^ 4 ≠ 1) (a c b : K)
+    (ha : a * (1 - (↑q⁻¹ : K) ^ 4) = hecke_h q) (hc : c * (1 - (q : K) ^ 4) = hecke_h q)
+    (hb : b ^ 2 = a * c + 1) :
+    b ^ 2 = qInt3 q / (qInt2 q) ^ 2 ∧ 1 - b ^ 2 = 1 / (qInt2 q) ^ 2 := by
+  obtain ⟨h1, h2⟩ := hoefsmit_offdiag_sq q h4 a c b ha hc hb
+  have hq2 : (qInt2 q) ^ 2 ≠ 0 := by
+    intro h0; rw [h0, mul_zero] at h2; exact zero_ne_one h2
+  exact ⟨(eq_div_iff hq2).mpr h1, (eq_div_iff hq2).mpr h2⟩
 
 end QOU.BraidsAndKnots

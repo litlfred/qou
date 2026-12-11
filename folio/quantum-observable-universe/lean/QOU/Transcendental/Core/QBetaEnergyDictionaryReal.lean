@@ -19,7 +19,7 @@ noncomputable def boltzmann (β E : ℝ) : ℝ := Real.exp (-β * E)
 /-- Energy read off from a positive weight: `E = -ln y / β`. -/
 noncomputable def energyOf (β y : ℝ) : ℝ := -Real.log y / β
 
-/-- For the substrate regime `q > 1`, the inverse temperature `β = ln q` is positive. -/
+/-- For the aether regime `q > 1`, the inverse temperature `β = ln q` is positive. -/
 theorem logPos_of_one_lt {q : ℝ} (hq : 1 < q) : 0 < Real.log q :=
   Real.log_pos hq
 

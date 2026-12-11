@@ -11,11 +11,11 @@ observed A=3 magnitude lift `r* = μ₃/c₃ ≈ 1.585 > 1` to **exactly one fre
 freedom** — the anti-self-adjoint off-block amplitude `E := C + σ B` (deviation of the off-block
 `C` from its graded-self-adjoint value `−(σ B)`).  It proved `E ↦ factor` is an affine bijection
 (`factor = factor_sa − B·D⁻¹·E/A`, `amplitude_surjective`/`amplitude_injective`), and that any
-genuine lift **forces** `E ≠ 0` (`amplitude_nonzero`).  Deriving `E` from the substrate — never
+genuine lift **forces** `E ≠ 0` (`amplitude_nonzero`).  Deriving `E` from the aether — never
 fitting it to `r*` — is the open keystone `qou-jqof` (epic `qou-x631`, convergence bean
 `qou-3dya`).
 
-**This file's angle — the DT-invariant / 3d-index / graded-Euler substrate route.**  The corpus
+**This file's angle — the DT-invariant / 3d-index / graded-Euler aether route.**  The corpus
 already establishes that the per-partition binding factor is a Behrend-signed Donaldson–Thomas /
 3d-index graded Euler characteristic, `Δ_λ = (−1)^{n(λ)}·dim V_λ = DT(𝓑_λ)` (sorry-free, all `n`;
 `DeltaLambdaDTIndexGeneralN`), and that the DT/graded-Euler machinery over the Wedderburn blocks
@@ -24,7 +24,7 @@ lands integers — the sandwich normalization `Σ_{λ⊢3} Δ_λ = −2` and the
 
 > Does the DT-invariant / 3d-index graded-Euler DATA supply the numeric amplitude `E` that hits
 > `r*` — i.e. is `E` a Behrend-signed DT count / graded Euler characteristic of a
-> substrate-forced moduli?
+> aether-forced moduli?
 
 **Verdict — scope-(b) structural exclusion (invariant: bar-parity).**  **NO.**  The DT-index /
 3d-index / graded-Euler datum is, by definition, an **integer** (a Behrend-weighted virtual point
@@ -66,7 +66,7 @@ required — the §7c `[Field R]` inverse carve-out); the char≠2 collapse adds
 only archimedean-adjacent hypothesis, and the weakest one that gives `(2 : R) ≠ 0`; a
 `LinearOrderedField` such as `ℝ` is `CharZero`, so downstream specialisation is free).  No `ℝ`, no
 `Real.*`; the numerics `r* ≈ 1.585`, `μ₃`, `c₃`, and the DT integers `−2` / `3` live only in the
-Python witness / audit, downstream of the substrate→archimedean wall.
+Python witness / audit, downstream of the aether→archimedean wall.
 
 **Relation to the established corpus bar-parity invariant.**  The bar-parity *exclusion
 principle* is already accepted corpus infrastructure — `QOU.BraidKnot.BarParityInvariant`

@@ -1455,6 +1455,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e5bdc8974cca",
+          "ts": "843295dfa5ab",
+          "lean": "a45d935be603"
+        },
+        "result": "pass",
+        "notes": "Component count gcd(2,n) and knot/link parity derived from the braid permutation.",
+        "reviewed_at": "2026-12-11T16:31:41.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "t2_knot_iff_odd_link_iff_even (fermion-boson-knot-link.lean:121) proves closureComponents(braidPerm (sigma_0^n)) = 1 iff n odd and = 2 iff n even; t2_closure_components gives gcd(2,n). closureComponents counts orbits of the permutation; holds for all n."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1774,6 +1793,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e5bdc8974cca",
+          "ts": "843295dfa5ab",
+          "lean": "a45d935be603"
+        },
+        "result": "pass",
+        "notes": "No divergence.",
+        "reviewed_at": "2026-12-11T16:31:41.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Component count is computed from the permutation's orbits, not defined as gcd; the Lean covers n >= 2 and more."
       }
     ],
     "da-citation-misuse": [

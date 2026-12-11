@@ -5,7 +5,7 @@
   of the Reeb dynamics.  Inverse temperature β_q = 1/ℏ_q = t_P.
 
 **Ground ring**: archimedean specialisation over `ℝ` (AGENTS.md §7c).
-The substrate field `q = sp.field p : ℝ`; the underlying combinatorial
+The aether field `q = sp.field p : ℝ`; the underlying combinatorial
 content stays generic to any commutative ring carrying the same
 `q`-data, but the inequalities (`0 < q`, `q < 1`) and the division
 identities below are archimedean and so live over `ℝ`.

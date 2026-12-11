@@ -1265,6 +1265,25 @@
         "reviewed_sha": "d452093fabf877690aeba624197ad015c6b9aa74",
         "severity": "major",
         "evidence": "Lean rewrites fields of a scalar structure; a tautology, not the diagram. Commutativity of the functor square is not encoded."
+      },
+      {
+        "field_hash": {
+          "md": "ce0ba5c9feb4",
+          "ts": "223dc50654eb",
+          "lean": "6184dc509852"
+        },
+        "result": "fail",
+        "notes": "Lean models the four corners as free scalars in Z[q,q⁻¹] and each arrow as an assumed scalar equation; diagram_commutes is a two-line rewrite of those assumed fields. It does not encode the md's statement (top-right path selects q via the Levi-form coupling; left-bottom section lies in that solution space), and the Lean right column is (1−q⁻¹)·, not the coupling. Class A/C.",
+        "reviewed_at": "2026-12-11T15:58:29.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: commutativity 'in this sense: the top-right path assigns to each jet the aether value q, and with it the solution space ... and the left-bottom path sends the same jet to a section that lies in that solution space', under hypotheses q = 1 + |⟨L_Θ, F_A^+⟩| and transported sections satisfy Jħ_q ι_{ξ_q} D_A ψ = Ĥ_q ψ. Lean: structure MainCommutativeDiagram (main-commutative-diagram.lean) has free fields jetValue einsteinValue sectionValue schrodingerValue : R_q with euler_lagrange : jetValue = einsteinValue, parallel_transport : sectionValue = schrodingerValue, q_linearisation : sectionValue = (1 − qInv) * jetValue; theorem diagram_commutes : (1 − d.qInv) * d.einsteinValue = d.schrodingerValue := by rw [...]. No jets, Euler–Lagrange operator, Levi form, coupling or solution space appear; the -proof.md's argument (matching q through the variational equations) has no Lean counterpart."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1334,6 +1353,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ce0ba5c9feb4",
+          "ts": "223dc50654eb",
+          "lean": "6184dc509852"
+        },
+        "result": "fail",
+        "notes": "Fake scalar wrapper: four corners are free elements of Z[q,q^-1] and arrows are equations",
+        "reviewed_at": "2026-12-11T16:40:31.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "diagram_commutes (main-commutative-diagram.lean:87) proves (1-qInv)*einsteinValue = schrodingerValue from structure fields jetValue = einsteinValue, sectionValue = schrodingerValue, sectionValue = (1-qInv)*jetValue on free R_q scalars; no jet bundle, Euler-Lagrange operator, Ricci equation or Schrodinger solution space is modelled."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1653,6 +1691,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ce0ba5c9feb4",
+          "ts": "223dc50654eb",
+          "lean": "6184dc509852"
+        },
+        "result": "fail",
+        "notes": "Fake scalar wrapper: four corners are free elements of Z[q,q^-1] and arrows are equations",
+        "reviewed_at": "2026-12-11T16:40:31.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "diagram_commutes (main-commutative-diagram.lean:87) proves (1-qInv)*einsteinValue = schrodingerValue from structure fields jetValue = einsteinValue, sectionValue = schrodingerValue, sectionValue = (1-qInv)*jetValue on free R_q scalars; no jet bundle, Euler-Lagrange operator, Ricci equation or Schrodinger solution space is modelled."
       }
     ],
     "da-citation-misuse": [

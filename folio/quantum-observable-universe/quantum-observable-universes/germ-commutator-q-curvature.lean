@@ -7,7 +7,7 @@ import Mathlib.Tactic
 Germ-commutator = q-curvature (Route 2a of the local-q programme,
 [`docs/scope/2026-06-16-local-q-evolution-routes.md`]).
 
-At a point `p`, two independent observations perturb the substrate
+At a point `p`, two independent observations perturb the aether
 parameter by germ-level increments `δq₁, δq₂` living in the germ
 algebra `A/𝔪_p²` (generally **non-commutative** via the Hopf
 structure — see `rem:two-observer-parallelogram`). Their commutator is
@@ -45,7 +45,7 @@ namespace QOU.LocalQ
 variable {R : Type*} [Ring R]
 
 /-- The observation commutator (ring/Lie bracket) of two germ-level
-    substrate perturbations at a point `p`. Non-trivial precisely
+    aether perturbations at a point `p`. Non-trivial precisely
     because the germ algebra `A/𝔪_p²` is non-commutative. -/
 def obsCommutator (a b : R) : R := a * b - b * a
 
@@ -56,9 +56,9 @@ def obsCommutator (a b : R) : R := a * b - b * a
     parallelogram, and the parallelogram identity `[δq₁, δq₂] = F_q`
     is *derived* (`commutator_eq_curvature`). -/
 structure ObservationParallelogram (R : Type*) [Ring R] where
-  /-- First observer's germ-level perturbation of the substrate. -/
+  /-- First observer's germ-level perturbation of the aether. -/
   δq₁ : R
-  /-- Second observer's germ-level perturbation of the substrate. -/
+  /-- Second observer's germ-level perturbation of the aether. -/
   δq₂ : R
 
 namespace ObservationParallelogram

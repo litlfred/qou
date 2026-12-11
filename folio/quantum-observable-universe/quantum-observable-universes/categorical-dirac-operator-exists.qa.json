@@ -1331,6 +1331,25 @@
         "reviewed_at": "2026-12-10T18:49:51.258Z",
         "reviewed_sha": "421f7fa4d624f895fcbd5ef2a1a0b73ccbe34923",
         "notes": "Independent agreement review (reviewer did not author). CategoricalDirac.exists matches items 1-4 and the construction with Reeb term reebTerm = nabla >> (A whisker iota) >> mu; item 4 is reebTerm_eq_even_laplacian (b.inl >> D >> D >> b.fst = P). Narrative proof explains each item. Not compiled here (cone through QOU.Core.GaugeTheory); read carefully, no sorry in the file."
+      },
+      {
+        "field_hash": {
+          "md": "e104f3869b8e",
+          "ts": "9d79468b9185",
+          "lean": "4cdbbcd94ccd"
+        },
+        "result": "pass",
+        "notes": "Lean states and proves exactly the md's four properties (fraction-free equation, uniqueness of the solution, q = 1 limit, Reeb term as the A-block of the odd Dirac square) over an R-linear braided monoidal category, and the narrative proof explains each step in the same order; no sorry.",
+        "reviewed_at": "2026-12-11T16:03:03.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: P = μ ∘ (1_A ⊗ ι) ∘ ∇, D_∇ = q⁻¹N + (1 − q⁻¹)P with (1) qD_∇ = N + (q − 1)P, (2) uniqueness of E with qE = N + (q − 1)P, (3) q = 1 ⇒ D_∇ = N, (4) p_A ∘ D ∘ D ∘ i_A = P. Lean: theorem CategoricalDirac.exists (fh) (connection) (iota) (q qinv : R) (q_unit : q * qinv = 1) (N) : ∃ D, ... ∧ q • D.dirac = N + (q - 1) • (...) ∧ (∀ E, q • E = ... → E = D.dirac) ∧ (q = 1 → D.dirac = N) ∧ (∀ b : BinaryBicone ..., b.inl ≫ (oddDirac ... ≫ oddDirac ...) ≫ b.fst = D.reeb) (categorical-dirac-operator-exists.lean:104-143), using q_smul_dirac (l.56), eq_of_q_smul (l.65) and reebTerm_eq_even_laplacian (l.77). The narrative's 'Clearing the inverse', 'Uniqueness' and 'Reeb term as a Laplacian' paragraphs are these lemmas in words."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1400,6 +1419,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e104f3869b8e",
+          "ts": "9d79468b9185",
+          "lean": "4cdbbcd94ccd"
+        },
+        "result": "pass",
+        "notes": "Lean existential carries all four numbered properties of the .md (fraction-free equation, uniqueness, q=1 limit, Reeb term = A-block of odd Dirac square), with P = ∇ ≫ (A ◁ ι) ≫ μ; no sorry.",
+        "reviewed_at": "2026-12-11T16:44:55.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "CategoricalDirac.exists (categorical-dirac-operator-exists.lean:104) gives ∃ D with connection ∇, q, N, reeb = ∇ ≫ (A ◁ ι) ≫ μ, q•D.dirac = N + (q-1)•P, every E with q•E = N+(q-1)•P equals D.dirac, q=1 → D.dirac = N, and for every BinaryBicone b the A-block of oddDirac² is D.reeb. This is items 1-4 of the .md unweakened."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1671,6 +1709,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e104f3869b8e",
+          "ts": "9d79468b9185",
+          "lean": "4cdbbcd94ccd"
+        },
+        "result": "pass",
+        "notes": "Objection that existence is just a structure literal is rebutted: items 2-4 are genuine theorems (eq_of_q_smul, reebTerm_eq_even_laplacian), not fields.",
+        "reviewed_at": "2026-12-11T16:44:56.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: building D by a record with dirac_formula := rfl makes 'existence' trivial; but S(B)'s substance is properties 1-4, and L(B) proves uniqueness via cancellation of the unit q and the Laplacian identity via oddDirac_sq (categorical-dirac-operator-exists.lean:77), matching S(B)."
       }
     ],
     "da-citation-misuse": [

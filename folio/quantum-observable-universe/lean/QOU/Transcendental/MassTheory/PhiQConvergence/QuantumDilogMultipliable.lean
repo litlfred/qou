@@ -16,10 +16,12 @@ namespace QOU.MassEndomorphism.PhiQConvergence
 
       Φ_q(z) = ∏_{k≥1} (1 - q^{-k} z)^{-1}
 
-    is `Multipliable` — i.e. it converges to a well-defined non-zero real.
-    Each factor is non-zero by `quantumDilog_factors_nonzero`, and the
-    inverse-factor terms are summable by comparison with the geometric
-    series, so `Real.multipliable_one_add_of_summable` applies. -/
+    is `Multipliable`. Each factor is non-zero by `quantumDilog_factors_nonzero`,
+    and the deviations `(1 - q^{-(k+1)} z)⁻¹ - 1` of the factors from `1` are
+    summable by comparison with the geometric series (every denominator is at
+    least `1 - |z|/q > 0`), so `Real.multipliable_one_add_of_summable` applies.
+    That the value is positive, hence non-zero, is `quantumDilog_converges_pos`
+    (`QuantumDilogPositive.lean`). -/
 -- Ref: [leitner2026] prop:beta-decay-energy-scale §"calibration cross-check"
 -- Ref: [habiro2004cyclotomic] q-Pochhammer convergence
 theorem quantumDilog_multipliable {q z : ℝ} (hq : 1 < q) (hz : |z| < q) :

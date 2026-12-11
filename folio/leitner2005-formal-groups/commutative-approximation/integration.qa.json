@@ -1,0 +1,27 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "741c35d49f7c",
+          "ts": "d3785a258215",
+          "lean": "61bf16cb58d9",
+          "lean_path": "folio/leitner2005-formal-groups/lean/Leitner2005/Thesis/FormalGroups.lean"
+        },
+        "result": "fail",
+        "notes": "Class C: linked Lean is a related arXiv Thm 3.7 with different hypotheses, not Prop 6.2.13 (author note says so); 1-geometric reading (E6.22) absent",
+        "reviewed_at": "2026-12-11T16:15:38.000Z",
+        "reviewed_sha": "3b24c464eb76bb7087099c65048cd9e88d633ca6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: for an object of SPL1, D := TX/I is isomorphic as a k-module to Dist(H), weakly integrates star_1, and is the distribution bialgebra of a formal group. Lean Leitner2005.skew_poisson_integrates (Thesis/FormalGroups.lean:134) assumes a SkewedPoissonStructure ρ with hΔ : IsStronglyMultiplicative ... and hε, and concludes a basis of IntegrationQuotient plus a NoncommutativeFormalGroup. The block's own note: 'Its hypotheses differ from SPL1's ... A related result, not this statement'. The narrative proof (GS condition 6.2.4.1(a) for the k-module iso, Δ descends via strong multiplicativity) is not the Lean argument's hypothesis set, and the settled 1-geometric clause of E6.22 is not in the Lean."
+      }
+    ]
+  }
+}

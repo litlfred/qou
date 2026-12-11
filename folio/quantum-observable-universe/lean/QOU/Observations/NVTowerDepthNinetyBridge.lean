@@ -83,7 +83,7 @@ theorem ninety_structural_coincidence :
 /-- Preordered brane-tower carrier over `[CommRing R]` with additive Coxeter generation depth and
 multiplicative `q`-rescaling along monotone level transitions (`0` `[Field]`, `0 Real.*`). -/
 class GradedBraneTower (C : Type*) [Preorder C] (R : Type*) [CommRing R] where
-  /-- Substrate scaling parameter `q ∈ R`. -/
+  /-- Aether scaling parameter `q ∈ R`. -/
   q : R
   /-- Mass scale assigned to each tower level. -/
   scale : C → R

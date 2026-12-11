@@ -1032,7 +1032,7 @@
           "in_degree": 0,
           "cone_size": 0,
           "depth": 0,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 0,
           "edge_span_mean": 0,
           "worst_target": ""
@@ -2048,6 +2048,24 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "16b40aef1849",
+          "ts": "2509cec373d1"
+        },
+        "result": "pass",
+        "notes": "Change of variables stated derivation-generically and the loop-value identities (z z_- = 1/[2]^2, x = cosh 2eta as 2x = q^2 + q^-2) proved ring-first.",
+        "reviewed_at": "2026-12-11T16:44:37.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "toroidal_harmonics_delta_lambda (lean/QOU/MassTheory/Backing/ToroidalHarmonicsDeltaLambda.lean:122) proves, for any derivation D with D w = 1 and 2wu = 1, that 4 × (the Legendre operator in x = u - 1) equals 4w^2(4w-1) f'' + 16w^2 f' + (4n^2-1) f, and, for q and q^2+1 units, q(q^2+1) z_- = 1, z(q⁻¹) = z_-, [2]_q^2 z z_- = 1 and 2 z z_- (x+1) = 1 ⇒ 2x = q^2 + q^-2. This is the .md's proposition (the change of variables and the bar-invariant identification); the Δ_λ closure is stated as open."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2303,6 +2321,24 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "16b40aef1849",
+          "ts": "2509cec373d1"
+        },
+        "result": "pass",
+        "notes": "Objection that Δ_λ is not formalised is rebutted: the .md itself says the proposition is the change of variables and Δ_λ remains open.",
+        "reviewed_at": "2026-12-11T16:44:37.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the title promises a Δ_λ mass-gap result that L(B) does not touch. Rebutted: the .md states 'The proposition is the change of variables above' and that the Δ_λ closure and the z-recursion identification remain open; both formal parts are proved in ToroidalHarmonicsDeltaLambda.lean:122-135, including the negative z^2 reading via z(q⁻¹) = z_-."
       }
     ],
     "da-citation-misuse": [

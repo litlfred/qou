@@ -17,7 +17,7 @@ classical de Rham `d² = 0`).*
 
 The Lean encoding records the formula against an abstract
 `DqSquaredContext` carrying the differential-form data
-`(α, dΘ ∧ 𝓛_ξ α)` and the substrate parameter `q`.  Concretising
+`(α, dΘ ∧ 𝓛_ξ α)` and the aether parameter `q`.  Concretising
 to a real `Ω^k(M)` exterior algebra is downstream work.
 
 -- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/dq-squared.md
@@ -35,7 +35,7 @@ class DqSquaredContext where
   d_q_squared : ΩK → ΩK
   /-- The wedge product `dΘ ∧ 𝓛_ξ α` packaged as a function of `α`. -/
   dTheta_wedge_lieXi : ΩK → ΩK
-  /-- The substrate parameter `q`. -/
+  /-- The aether parameter `q`. -/
   q : ℝ
   /-- Positivity: `q > 0`. -/
   q_pos : 0 < q

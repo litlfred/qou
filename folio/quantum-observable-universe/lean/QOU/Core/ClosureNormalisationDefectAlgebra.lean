@@ -28,7 +28,7 @@ theorem inverse_nonneg_of_pos {q : K} (hq : 0 < q) : 0 ≤ Ring.inverse q := by
   · exact (QOU.Core.RingInverse.inverse_pos_of_pos hq hu).le
   · rw [Ring.inverse_non_unit _ hu]
 
-/-- **The substrate never sits at the exceptional point.** For `q > 1` the loop value exceeds one —
+/-- **The aether never sits at the exceptional point.** For `q > 1` the loop value exceeds one —
 `q + q⁻¹ > 1` — so `freeEnergy_closureNorm_additive_iff`'s escape hatch is closed and the `log δ`
 term is always present. At `q₀` it is `log 2.01089686671 = 0.6985808249` per juxtaposition. -/
 theorem loopValue_ne_one {q : K} (hq : 1 < q) : loopValue q ≠ 1 := by

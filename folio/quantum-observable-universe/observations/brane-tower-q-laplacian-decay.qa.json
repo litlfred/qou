@@ -1376,6 +1376,26 @@
         "reviewed_at": "2026-12-11T15:36:30.935Z",
         "reviewed_sha": "41cc9b43670112ba20fd98288a4c64cacb690640",
         "evidence": "brane-tower-q-laplacian-decay.lean:59 brane_tower_q_laplacian_decay in eigen-coordinates x_k = hbar^2 lambda_k >= 0, c_k square-summable: item 1 sum (r(x_k)c_k)^2 <= sum c_k^2; item 2 sum ((r(x_k)-x_k)c_k)^2 <= sum (x_k^2 c_k)^2 under summability of the Delta^2 coordinates (domain of Delta^2); item 3 HasSum of the alternating tower to r(x) for x<1 and non-summability of x^n for x>=1. The .md statement uses only lambda_k >= 0 and Parseval, which the proof states; 'for every q>1' is not used by either. Numbers moved to the comparison remark; none in the proof. lean-direct compiled 2026-12-11, #print axioms = propext, Classical.choice, Quot.sound (no sorryAx)"
+      },
+      {
+        "field_hash": {
+          "md": "d35902d83452",
+          "ts": "4fc289c62e41",
+          "lean": "d85d83140665",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/BraneTowerResolvent.lean"
+        },
+        "result": "warn",
+        "notes": "Per-mode scalar core is proved and the narrative tracks it step by step, but the operator-level claims (L² norms over the q-Laplacian, Parseval lift) and the tower=resolvent identification are not in Lean (Class B scope).",
+        "reviewed_at": "2026-12-11T15:53:48.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: '‖T(ρ) − ħ_q²Δ_q(ρ)‖_{L²} ≤ ħ_q⁴‖Δ_q²ρ‖_{L²}' plus boundedness and the series dichotomy. Lean: theorem resolventMode_sub_le (x : ℝ) (hx : 0 ≤ x) : |resolventMode x - x| ≤ x ^ 2 (lean/QOU/Transcendental/Observations/BraneTowerResolvent.lean:16), with alternatingTower_hasSum (l.28), plusTower_not_summable (l.43) and resolventMode_lt_one (Core/BraneTowerResolvent.lean:31). These are exactly the per-mode Steps 1-4 of the narrative proof, which says 'it suffices to prove it on one mode'; the Parseval summation over modes and the identification of the tower with the resolvent at s = ħ_q⁻² ('an input, not proved here', Core docstring) are not formalised. No sorry; narrative explains well."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1445,6 +1465,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d35902d83452",
+          "ts": "4fc289c62e41",
+          "lean": "d85d83140665",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/BraneTowerResolvent.lean"
+        },
+        "result": "warn",
+        "notes": "Per-mode scalar bound proved; the operator L2 / graph-norm statement is not assembled.",
+        "reviewed_at": "2026-12-11T16:45:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "resolventMode_sub_le (Transcendental/Observations/BraneTowerResolvent.lean:16) proves |x/(1+x) - x| <= x^2 for x >= 0, with alternatingTower_hasSum and plusTower_not_summable for item 3. The .md's boxed bound ||T(rho) - hbar^2 Delta rho||_L2 <= hbar^4 ||Delta^2 rho|| over the eigenmode expansion of Delta_q is not stated; only its scalar per-mode reduction is."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1665,6 +1705,26 @@
         "notes": "The referenced Lean file folio/quantum-observable-universe/observations/brane-tower-q-laplacian-decay.lean is missing, leading to complete divergence.",
         "severity": "minor",
         "evidence": "The referenced Lean file folio/quantum-observable-universe/observations/brane-tower-q-laplacian-decay.lean is missing, leading to complete divergence."
+      },
+      {
+        "field_hash": {
+          "md": "d35902d83452",
+          "ts": "4fc289c62e41",
+          "lean": "d85d83140665",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/BraneTowerResolvent.lean"
+        },
+        "result": "warn",
+        "notes": "Per-mode scalar bound proved; the operator L2 / graph-norm statement is not assembled.",
+        "reviewed_at": "2026-12-11T16:45:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "resolventMode_sub_le (Transcendental/Observations/BraneTowerResolvent.lean:16) proves |x/(1+x) - x| <= x^2 for x >= 0, with alternatingTower_hasSum and plusTower_not_summable for item 3. The .md's boxed bound ||T(rho) - hbar^2 Delta rho||_L2 <= hbar^4 ||Delta^2 rho|| over the eigenmode expansion of Delta_q is not stated; only its scalar per-mode reduction is."
       }
     ],
     "da-citation-misuse": [

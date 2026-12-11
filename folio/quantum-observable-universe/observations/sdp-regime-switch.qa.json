@@ -1274,6 +1274,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e1972b9e0985",
+          "ts": "35b2654ee8b7",
+          "lean": "95ea09060c8e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/SDPRegimeSwitch.lean"
+        },
+        "result": "fail",
+        "notes": "Lean proves only Sylvester's criterion (2×2 block PSD from assumed slacks), not the block's claim that c→0 drops the block from rank 2 to rank 1 and switches regime; the md ends in a bare □ with no narrative proof (Class B). Block is now rem:.",
+        "reviewed_at": "2026-12-11T15:57:08.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'A regime switch occurs at (Z, N) values where c_{λλ'} → 0. The PSD block drops from rank 2 to rank 1, the active-constraint set of the SDP jumps, and the atom's density matrix loses coherence between λ and λ′.' followed by □ and no proof. Lean: theorem SDPRegimeSwitch [ctx : SDPRegimeSwitchContext R] (l l' : ℕ) (x0 x1 : R) : 0 ≤ (μ l − y₀ − y l)·x0² + 2·c·x0·x1 + (μ l' − y₀ − y l')·x1² (lean/QOU/Observations/SDPRegimeSwitch.lean:87-106), derived from the class fields diag_nonneg and det_cond. Nothing about rank, (Z, N) dependence, YSN characters or the active set is stated; the Lean header says at c = 0 the block 'diagonalises', which leaves rank 2 when both diagonal slacks are positive."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1343,6 +1363,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e1972b9e0985",
+          "ts": "35b2654ee8b7"
+        },
+        "result": "n/a",
+        "notes": "Block is now a remark, not a result block; criterion not applicable.",
+        "reviewed_at": "2026-12-11T16:45:31.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/observations/sdp-regime-switch.ts uses the remark() builder, so no Lean statement-vs-claim comparison applies."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1563,6 +1601,24 @@
         "notes": "The referenced Lean file folio/quantum-observable-universe/observations/sdp-regime-switch.lean is missing, leading to complete divergence.",
         "severity": "minor",
         "evidence": "The referenced Lean file folio/quantum-observable-universe/observations/sdp-regime-switch.lean is missing, leading to complete divergence."
+      },
+      {
+        "field_hash": {
+          "md": "e1972b9e0985",
+          "ts": "35b2654ee8b7"
+        },
+        "result": "n/a",
+        "notes": "Block is now a remark, not a result block; criterion not applicable.",
+        "reviewed_at": "2026-12-11T16:45:31.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/observations/sdp-regime-switch.ts uses the remark() builder, so no Lean statement-vs-claim comparison applies."
       }
     ],
     "da-citation-misuse": [

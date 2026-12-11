@@ -1,5 +1,5 @@
 /-
-  Does a genuine GRADED substrate structure FORCE the single-degree
+  Does a genuine GRADED aether structure FORCE the single-degree
   (top-cohomology) concentration `H^{top}(𝓑_λ) = V_λ` that upgrades the proved
   VALUE identity `Δ_λ = (-1)^{n(λ)}·dim V_λ` to the full geometric
   "Behrend-signed DT count of the Springer fibre"?
@@ -34,7 +34,7 @@
   `[n(λ), …]`, Euler char `f_λ(-1) ≠ Δ_λ`)?
 
   ────────────────────────────────────────────────────────────────────────────
-  RESULT (this file): NO for every algebraic substrate grading — with a SINGLE
+  RESULT (this file): NO for every algebraic aether grading — with a SINGLE
   structural REASON that unifies all four dead routes, plus the exact external
   input a successful graded structure would have to supply.
 
@@ -64,7 +64,7 @@
   (`single_altSum_eq_deltaLambda`).
 
   READING / VERDICT (honest negative, scope-(a) LIMITATIVE).  Every algebraic
-  graded object the substrate produces is a genuine graded MULTIPLICITY space: it
+  graded object the aether produces is a genuine graded MULTIPLICITY space: it
   distributes the `dim V_λ` copies of `V_λ` across a run of consecutive grades
   `[n(λ), …]` (fake degree `f_λ(q)`), so it carries mass at both grade-parities and
   its signed Euler characteristic CANCELS to `f_λ(-1)`, strictly below `dim V_λ`.
@@ -79,14 +79,14 @@
 
   THE EXACT MISSING INPUT (beaned `qou-7ygi`).  A driver-internal construction of a
   space with a symmetric obstruction theory whose cohomology is concentrated in the
-  single degree `2n(λ)` with fibre `V_λ` (equivalently: a substrate-forced
+  single degree `2n(λ)` with fibre `V_λ` (equivalently: an aether-forced
   cancellation-free grading), i.e. the Springer top-cohomology isomorphism realized
   from the drivers rather than imported.  Absent that, `DeltaLambdaDTRealization`
   stays open — but now sharply: the missing ingredient is exactly the removal of
   the multiplicity-grading CANCELLATION, characterized here.
 
   This does NOT reopen the VALUE.  `Δ_λ = (-1)^{n(λ)}·dim V_λ` is a function of two
-  substrate SCALARS (the jet-order valuation parity `deltaSign_eq_nStat_parity` and
+  aether SCALARS (the jet-order valuation parity `deltaSign_eq_nStat_parity` and
   the Wedderburn dimension), both derived without any graded/geometric object; only
   the DT/Springer geometric REALIZATION is open.
 
@@ -199,7 +199,7 @@ theorem abs_altSum_eq_sum_of_single_parity (l : List ℕ)
 /-! ## THE FRONTIER: any graded realization of `Δ_λ` must be cancellation-free
 
     `|Δ_λ| = dim V_λ` (`binding_magnitude_eq_dim`), which is the ungraded total any
-    substrate grading of `V_λ` carries.  So a graded object can realize `Δ_λ` under
+    aether grading of `V_λ` carries.  So a graded object can realize `Δ_λ` under
     signed-Euler ONLY by saturating the ceiling — i.e. only if it is cancellation-
     free (single grade-parity).  This is the exact structural characterization of
     the missing input: NOT "some grade value", but the REMOVAL of the multiplicity-
@@ -286,12 +286,12 @@ theorem PartitionOf5.fake_cancels_ne_deltaLambda (p : PartitionOf5) (h : p.dim �
   rw [hbad, abs_deltaLambda_eq_dim] at hlt
   exact lt_irrefl _ hlt
 
-/-! ## THE CRUX: no algebraic graded substrate structure forces the concentration -/
+/-! ## THE CRUX: no algebraic graded aether structure forces the concentration -/
 
 /-- **THE CRUX (limitative — bean `qou-7ygi`).**  A single structural dichotomy
     settles the graded route.  Package it as: there are two graded assignments
     `single = G_λ` and `fake = H_λ` (`H_λ` = the honest jet-order / coinvariant
-    TOWER, the genuine graded object the substrate produces) such that, on every
+    TOWER, the genuine graded object the aether produces) such that, on every
     non-trivial block,
 
       • BOTH carry the ungraded Wedderburn dimension `dim V_λ` (`same_total`);
@@ -303,7 +303,7 @@ theorem PartitionOf5.fake_cancels_ne_deltaLambda (p : PartitionOf5) (h : p.dim �
         object realizing `Δ_λ` must be cancellation-free (single grade-parity),
         i.e. the top-cohomology concentration, not a genuine multiplicity grading.
 
-    Since every algebraic substrate grading (jet-order/coinvariant tower, KLR in the
+    Since every algebraic aether grading (jet-order/coinvariant tower, KLR in the
     semisimple regime, Demazure) is a genuine graded multiplicity space — mass at
     both parities — none forces `G_λ`.  The single-degree concentration
     `H^{2n(λ)}(𝓑_λ) = V_λ` (Springer 1978) is a GEOMETRIC categorification input the

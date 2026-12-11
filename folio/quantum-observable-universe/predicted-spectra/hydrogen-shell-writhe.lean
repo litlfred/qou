@@ -74,7 +74,7 @@ canonical class from the sibling stub file instead. -/
     mass scale set by the Borromean volume — not a bare `True`. -/
 class BorromeanQuark where
   /-- The bare baryon mass scale (the proton anchor for the electron
-      trefoil), as a function of the substrate parameter `q`. -/
+      trefoil), as a function of the aether parameter `q`. -/
   bareMass : ℝ → ℝ
   /-- **Conjectural positivity.**  The baryon mass scale is strictly
       positive for every physical `q > 1` (a genuine `q`-quantified
@@ -84,7 +84,7 @@ class BorromeanQuark where
 /-- Witness theorem: this file's proposition is conditional on
     `BorromeanQuark` per CLAUDE.md §3b-cond.  Conditional on the
     Borromean-baryon model, the proton anchor of the electron trefoil
-    has a strictly positive mass scale at the substrate value
+    has a strictly positive mass scale at the aether value
     `q = 11/10 > 1` — derived from the class field, not asserted as
     `True`. -/
 theorem hydrogen_shell_writhe_conditional_on_borromean_quark

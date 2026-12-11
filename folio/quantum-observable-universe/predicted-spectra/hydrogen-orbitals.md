@@ -60,10 +60,6 @@ This sum reproduces the observed capacity for all $n$.
 
 **Note on geometric counting.**
 
-The sum $\sum(2\ell + 1) = n^2$ matches standard quantum mechanics. The backup trefoil model identifies $\ell$ with trefoil resonance modes and $n$ with the writhe framing number. The remaining step requires a proof:
-
-*The space of sections of the normal bundle $N_{T_{2,3}}$ of the trefoil in the :refterm[Bring's surface]{#brings-surface}, at total framing twist $k = 2(n-1)$, has dimension $n^2$.*
-
-This is stated as [The orbital space at shell $n$ is the space of framing-$k$ sections of the normal bundle](#conj:orbital-space-normal-bundle) in the Bring's-surface chapter.
+The sum $\sum(2\ell + 1) = n^2$ matches standard quantum mechanics. The backup trefoil model identifies $\ell$ with trefoil resonance modes and $n$ with the writhe framing number. The trefoil model does not supply the $2\ell + 1$ factor: Fourier modes of a section along the trefoil give two states for each $\ell \geq 1$ in each normal direction, not $2\ell + 1$. The count is not derived from the normal bundle of the trefoil in the :refterm[Bring's surface]{#brings-surface}.
 
 The two ingredients of the count have different sources, and only one of them is representation-theoretic. The $2\ell + 1$ orientations are the dimension of the irreducible $\mathrm{SO}(3)$ representation $V_\ell$ carried by the mode, matching the spherical harmonics $Y_\ell^m$. The cutoff $\ell \leq n - 1$ is not: it is the length-and-framing bound already used above, that only modes of wavelength at least $L/n$ fit along the Seifert surface. In the eigenvalue form $\lambda_\ell \leq \lambda_{n-1}$ this is an arithmetic consequence rather than a group-theoretic one, and it is proved with no symmetry group entering the argument.

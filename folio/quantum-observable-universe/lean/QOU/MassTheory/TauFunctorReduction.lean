@@ -21,7 +21,7 @@ What is proved here (sorry-free, genuine):
 
 * `observationFrame ev tr` — the observation frame `τ_∞ = ev ∘ tr_M`, with the
   archimedean wall F4 modelled as an arbitrary ring hom `ev : R →+* ℝ`
-  ("specialize the formal `q` to the substrate `q₀`") composed with a Markov
+  ("specialize the formal `q` to the aether `q₀`") composed with a Markov
   trace `tr : H → R`.
 * `observationFrame_cyclic` / `observationFrame_add` — GIVEN a `MarkovTrace`
   instance, `τ_∞` is cyclic (gauge-invariant) and additive. Derived, not
@@ -44,7 +44,7 @@ nothing and wires nothing.
 
 Base ring (§7c): everything upstream of the wall is generic over `[CommRing R]`;
 `ℝ` enters ONLY through `ev : R →+* ℝ`, the archimedean evaluation — exactly the
-substrate→archimedean cut.
+aether→archimedean cut.
 
 -- Ref: [wenzl1988] https://doi.org/10.1007/BF01239526
 -- Ref: [braden-disney-hogg-2022] https://arxiv.org/abs/2208.13692
@@ -64,7 +64,7 @@ open Matrix
 /-- **The observation frame `τ_∞`.** Modelling the two composable halves of the
 observation side of τ: the Markov trace `tr : H → R` (the Frobenius pairing
 `tr_M`, pre-wall, generic `R`) followed by the archimedean evaluation
-`ev : R →+* ℝ` (the wall F4 — "specialize `q` to the substrate `q₀`", a ring
+`ev : R →+* ℝ` (the wall F4 — "specialize `q` to the aether `q₀`", a ring
 hom). `τ_∞ = ev ∘ tr_M`. This is the *observation* half; the full τ additionally
 carries the monoidal/braided structure (F1/F2) and the reality→Hodge lift (F5),
 none of which this composition supplies. -/

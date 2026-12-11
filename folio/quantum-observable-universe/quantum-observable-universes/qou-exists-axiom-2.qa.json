@@ -5673,6 +5673,26 @@
         "reviewed_at": "2026-11-21T17:06:46.000Z",
         "reviewed_sha": "d973e91a6788f6968303febe4e8dd3af6cbc6548",
         "evidence": "Re-read at d973e91a678. Only the .ts changed (7ef229ee25a): tags now observability, adjoint-action, lie-algebra, sl2 (peter-weyl and compact-quantum-group dropped), and the authorNote now says the statement is the Lie-algebra one and the O_q(G) adjoint-coaction reading is excluded, which matches the .md ('The statement concerns the adjoint representation of the Lie algebra ... not the adjoint coaction of O_q(G)'). .md and Lean unchanged. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "3bf70574b119",
+          "ts": "07f61b366553",
+          "lean": "969e00a29aa8",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/exists_axiom_2_observability.lean"
+        },
+        "result": "pass",
+        "notes": "maxTrivSubmodule = ⊥ for sl2(K), K a domain with 2 ≠ 0: the .md claim exactly.",
+        "reviewed_at": "2026-12-11T17:00:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.QuantumObservableUniverse.exists_axiom_2_observability (Core/exists_axiom_2_observability.lean:33) takes [CommRing K] [IsDomain K] (h2 : 2 ≠ 0) and proves LieModule.maxTrivSubmodule K (sl (Fin 2) K) (sl (Fin 2) K) = ⊥, i.e. no nonzero x with [y, x] = 0 for all y, as the .md states."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -7035,6 +7055,26 @@
         "reviewed_sha": "d973e91a6788f6968303febe4e8dd3af6cbc6548",
         "severity": "minor",
         "evidence": "Re-read at d973e91a678. Only the .ts changed (7ef229ee25a): tags now observability, adjoint-action, lie-algebra, sl2 (peter-weyl and compact-quantum-group dropped), and the authorNote now says the statement is the Lie-algebra one and the O_q(G) adjoint-coaction reading is excluded, which matches the .md ('The statement concerns the adjoint representation of the Lie algebra ... not the adjoint coaction of O_q(G)'). .md and Lean unchanged. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "3bf70574b119",
+          "ts": "07f61b366553",
+          "lean": "969e00a29aa8",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/exists_axiom_2_observability.lean"
+        },
+        "result": "pass",
+        "notes": "Objection rebutted: maxTrivSubmodule is the set of x with [y,x] = 0 for all y, so = ⊥ is the stated vanishing; hypotheses match.",
+        "reviewed_at": "2026-12-11T17:00:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.QuantumObservableUniverse.exists_axiom_2_observability (Core/exists_axiom_2_observability.lean:33) takes [CommRing K] [IsDomain K] (h2 : 2 ≠ 0) and proves LieModule.maxTrivSubmodule K (sl (Fin 2) K) (sl (Fin 2) K) = ⊥, i.e. no nonzero x with [y, x] = 0 for all y, as the .md states."
       }
     ],
     "da-citation-misuse": [

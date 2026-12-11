@@ -68,6 +68,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "S↔L: the ref `qbeta_g_simple_pole_at_u_substrate` returns the class field `pole_location_is_u_substrate : qBetaCandidatePoleLocation = u_substrate` (lean:91-92, 105), a self-assuming projection. Its subject is an unconditional `axiom qBetaCandidatePoleLocation : ℝ` (lean:66), alongside `axiom qBetaLadderCoefficients : ℕ → ℝ` (lean:57), which is never used. Nothing links the pole to the series g(u) = Σ c_k u^k, and \"simple pole\" is not formalised at all. `u_substrate : ℝ := 0.008517234550156142` (lean:75) is a numerical anchor; `gate_satisfied_at_exact_match` is `x = x := rfl` (lean:136-138). The ts says the class is \"over `CommRing R`\" (ts:46), but the file is ℝ throughout. S↔P: Steps 1-2 (rational generating function, ratio and flatness signatures) are correct mathematics. The load-bearing Step 3, though, infers an exact simple pole at u_substrate from finitely many numerically pinned coefficients: \"c_2, …, c_10 exhibit exactly the simple-pole signature … within the resolution of the k ≤ 10 window\" (prf:47-59). Finite data cannot determine the dominant pole, so the statement's exact claim (md:1) exceeds what is proved. The c_k come from \"canonical SDP extraction\" at a proton-pinned q_0 (prf:3-5, 86) and the anchor is a \"proton–muon re-pin\" (prf:60-62, 75-76): data-anchored inputs. The 10⁻⁶ tolerance is \"calibrated\" from that swing (prf:74-79), a chosen threshold presented as part of the proposition (md:3).",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "17ce1cf08898",
+          "ts": "e1979d987119",
+          "lean": "a80b6e23c079"
+        },
+        "result": "fail",
+        "notes": "Class A2 + measured value in Lean: the class says only that a free real field qBetaCandidatePoleLocation equals a hard-coded decimal u_substrate = 0.008517234550156142 (stale-pin numeric), unrelated to g(u) = sum c_k u^k; the ref'd theorem returns that field. Simple-pole / uniqueness / dominance are not encoded. Audit M2: EMPIRICAL-IN-STATEMENT; deprecated.",
+        "reviewed_at": "2026-12-11T16:04:03.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: g(u) = sum_{k>=2} c_k u^k has a unique dominant singularity, a simple pole at u = b hbar_q^2 ~ 0.00852. Lean qbeta_g_simple_pole_at_u_substrate (mass-theory/q-beta-radius-of-convergence-gate.lean:103) returns hC.pole_location_is_u_substrate : F.qBetaCandidatePoleLocation = u_substrate, where QBetaCandidate has free fields qBetaLadderCoefficients and qBetaCandidatePoleLocation (never linked) and 'noncomputable def u_substrate : R := 0.008517234550156142' is a numerical extraction literal rather than b hbar_q^2. The docstring says it is a 'Trivial restatement of the class field'; gate_satisfied_at_exact_match is u_substrate = u_substrate := rfl."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -102,6 +121,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "17ce1cf08898",
+          "ts": "e1979d987119",
+          "lean": "a80b6e23c079"
+        },
+        "result": "fail",
+        "notes": "Conjecture class is trivially inhabited: free pole-location field equated to a numeric literal; g and its singularity never encoded.",
+        "reviewed_at": "2026-12-11T16:34:42.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "RadiusOfConvergenceGateClass (q-beta-radius-of-convergence-gate.lean:~90) has the single field pole_location_is_u_substrate : F.qBetaCandidatePoleLocation = u_substrate, where qBetaCandidatePoleLocation is a free structure field never linked to qBetaLadderCoefficients and u_substrate := 0.008517234550156142 is a numeric literal, not b hbar_q^2; qbeta_g_simple_pole_at_u_substrate (:103) is the field projection. The .md claim (g = sum c_k u^k has a unique dominant singularity, a simple pole at u = b hbar_q^2) is not stated, and the class is inhabited by any F whose field equals the literal."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -363,6 +401,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "17ce1cf08898",
+          "ts": "e1979d987119",
+          "lean": "a80b6e23c079"
+        },
+        "result": "fail",
+        "notes": "Objection survives: Lean says nothing about g's singularity, only a free field = literal.",
+        "reviewed_at": "2026-12-11T16:34:42.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the Lean conjecture is vacuously satisfiable and states something different from S(B). It survives: qbeta_g_simple_pole_at_u_substrate (q-beta-radius-of-convergence-gate.lean:103) returns hC.pole_location_is_u_substrate, an equation between an unconstrained field and a decimal literal; no generating function, no pole order, no uniqueness of the dominant singularity appear."
       }
     ],
     "da-citation-misuse": [

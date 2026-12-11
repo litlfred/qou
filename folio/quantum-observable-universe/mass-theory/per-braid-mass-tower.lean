@@ -59,7 +59,7 @@ structure JSJStratification (W : Braid) where
 class PerBraidMassTower (W : Braid) where
   /-- Markov trace of a sub-braid as a real value. -/
   trM : Braid → ℝ
-  /-- Quantum dilogarithm Φ_q at the substrate parameter. -/
+  /-- Quantum dilogarithm Φ_q at the aether parameter. -/
   phiQ : ℝ → ℝ
   /-- Markov weight `z = 1/(q^{1/2} + q^{-1/2})`. -/
   mark_z : ℝ

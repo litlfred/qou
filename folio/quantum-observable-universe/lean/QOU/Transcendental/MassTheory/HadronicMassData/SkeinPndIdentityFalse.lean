@@ -108,7 +108,7 @@ agreement, so the gap is ~800× that.
 **It is not a tolerance problem.** The quartic has exactly two real roots,
 `s ≈ −1.000172` and `s ≈ 1.083034`. The only positive one gives
 `q ≈ 1.17296190`, a **5.7 %** shift from `q₀`; so the instantiation fails at every
-`q` near the substrate, whichever pin is used. Also, the `m_zero` that would make it
+`q` near the aether, whichever pin is used. Also, the `m_zero` that would make it
 exact at `q = 1.1097` is **1867.894 MeV**, which is `m_d − 7.72 MeV` and matches no
 quantity in the framework.
 
@@ -134,10 +134,10 @@ crossing is an open modelling question and is deliberately not answered here.
 
 Bean `qou-z9ws`; `docs/audits/2026-08-30-skein-mass-relation-is-false.lean`. -/
 
-/-- **The Skein instantiation at a real substrate parameter `q > 0`.**
+/-- **The Skein instantiation at a real aether parameter `q > 0`.**
 `q·m_p − q⁻¹·m_n = (q^{1/2} − q^{-1/2})·m_d` holds iff `s = q^{1/2}` is a root of
 `m_p s⁴ − m_d s³ + m_d s − m_n`. Symbolic in `q` and the three masses. At the CODATA
-masses the only positive root is `q ≈ 1.17296`, not the substrate (prose above). -/
+masses the only positive root is `q ≈ 1.17296`, not the aether (prose above). -/
 theorem skein_pnd_identity_iff_quartic (q mp mn md : ℝ) (hq : 0 < q) :
     q * mp - q⁻¹ * mn = (q ^ (1/2 : ℝ) - q ^ (-(1/2 : ℝ))) * md ↔
       mp * (q ^ (1/2 : ℝ)) ^ 4 - md * (q ^ (1/2 : ℝ)) ^ 3 + md * q ^ (1/2 : ℝ) - mn = 0 := by

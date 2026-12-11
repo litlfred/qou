@@ -109,7 +109,7 @@ theorem ggm_full_alternation_forces (q : K) (y : ℕ → K)
   exact ggm_solution_no_double_flip q y hy m h
     ⟨halt m, by rw [mul_comm]; exact halt (m + 1)⟩
 
-/-- **At any `q < 2` — every physical substrate value — no solution of the GGM recurrence
+/-- **At any `q < 2` — every physical aether value — no solution of the GGM recurrence
 alternates at every level.** The hypothesis of `twoOp_residual_kills_residue` cannot be
 supplied by the corpus's Door-v carrier; only the from-level-`n₀` form can. -/
 theorem ggm_full_alternation_impossible_of_lt_two (q : K) (hq : q < 2) (y : ℕ → K)

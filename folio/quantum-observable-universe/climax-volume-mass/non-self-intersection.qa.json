@@ -1297,6 +1297,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0f7f01a61c60",
+          "ts": "639f30551e14",
+          "lean": "b847e32c912b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/nsi_q_deformed_kernel.lean"
+        },
+        "result": "fail",
+        "notes": "Lean assumes the divergence hg of the near-pair contribution, which the .md derives from (K); m, g are free functions with no kernel.",
+        "reviewed_at": "2026-12-11T17:03:55.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "nsi_q_deformed_kernel.lean:210 theorem non_self_intersection_of_divergent_bound (h B0 : K) (m g : K -> K) (hg : forall M, exists delta > 0, forall d, h < d -> d < h + delta -> M <= g d) (hm : forall d, h < d -> g d + B0 <= m d) : m unbounded as d decreases to h. hm is (B), but hg (blow-up of the closest-pair integral) is an extra hypothesis not among the .md's (K), (B), and (K), q > 0, q != 1 and hbar_q never appear; the Lean is the final linarith step only."
       }
     ],
     "proof-no-self-assuming-projection": [

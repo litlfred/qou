@@ -66,6 +66,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "knot-mass-formula-unified.lean structure fields `unified_identity : total_mass = descended - tower + frobenius_correction`, `tower_is_li2q_sum : tower = (∑ i, li2q (-(vhat i))) + z ^ 2 * …` (md:9-11 has '− z² Σ'); :196 `knot_mass_unified (U) (hn : U.n = 3)` rewrites the fields, n = 3 only",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "7247f32f1ab6",
+          "ts": "02293ae33350",
+          "lean": "75b13b552210"
+        },
+        "result": "fail",
+        "notes": "Self-assuming encoding (Class A2): UnifiedKnotMass carries the boxed formula as structure fields over free data (markovTrace, vhat, li2q, total_mass), so knot_mass_unified just rewrites with those fields; nothing ties markovTrace to T_w or total_mass to a vortex's mass. .ts status itself says 'its Lean assumes the formula as a structure field'.",
+        "reviewed_at": "2026-12-11T15:57:40.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: m(rho) = |tr_M(T_w)| - [sum Li2^q(-|V_i|) + z^2 sum Li2^q(-|V_i V_j|)] + m_e tr_M(C_{dim_q}). Lean structure UnifiedKnotMass (mass-theory/knot-mass-formula-unified.lean) has fields unified_identity : total_mass = descended - tower + frobenius_correction, descended_is_markov, tower_is_li2q_sum, frobenius_is_codim_trace, with markovTrace, li2q, vhat, z, total_mass all free reals. knot_mass_unified (line 196) proves U.total_mass = |U.markovTrace| - U.tower + U.mE * (2 + 1/(U.q + U.q^-1)) by rw with those fields plus the genuinely proved partitionInverseDimSum_three. Any reals satisfying the defining equations inhabit the structure, so the conjectured formula is assumed, not stated as a claim about T_w; only the co-Casimir partition sums for n<=5 are real content."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -100,6 +119,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "7247f32f1ab6",
+          "ts": "02293ae33350",
+          "lean": "75b13b552210"
+        },
+        "result": "fail",
+        "notes": "Self-assuming: the boxed formula is a structure field over free reals (unified_identity, descended_is_markov, tower_is_li2q_sum), and knot_mass_unified rewrites with those fields.",
+        "reviewed_at": "2026-12-11T16:38:28.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "structure UnifiedKnotMass (knot-mass-formula-unified.lean) has free q, markovTrace, vhat, li2q, z, total_mass and fields unified_identity : total_mass = descended - tower + frobenius_correction etc.; knot_mass_unified (n = 3) is rw with those fields plus partitionInverseDimSum_three. Nothing ties markovTrace to tr_M(T_w) or total_mass to the vortex mass, so the .md's theorem is assumed, not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -361,6 +399,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "7247f32f1ab6",
+          "ts": "02293ae33350",
+          "lean": "75b13b552210"
+        },
+        "result": "fail",
+        "notes": "Self-assuming: the boxed formula is a structure field over free reals (unified_identity, descended_is_markov, tower_is_li2q_sum), and knot_mass_unified rewrites with those fields.",
+        "reviewed_at": "2026-12-11T16:38:28.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "structure UnifiedKnotMass (knot-mass-formula-unified.lean) has free q, markovTrace, vhat, li2q, z, total_mass and fields unified_identity : total_mass = descended - tower + frobenius_correction etc.; knot_mass_unified (n = 3) is rw with those fields plus partitionInverseDimSum_three. Nothing ties markovTrace to tr_M(T_w) or total_mass to the vortex mass, so the .md's theorem is assumed, not stated."
       }
     ],
     "da-citation-misuse": [

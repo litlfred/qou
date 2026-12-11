@@ -2227,6 +2227,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b888dd8ea1d2",
+          "ts": "8a2bbd2dc1bc",
+          "lean": "c95d70601c16"
+        },
+        "result": "pass",
+        "notes": "Unique root q > 1 of (1 - q^-1)^2 = V/r for 0 < V < r, with explicit formula.",
+        "reviewed_at": "2026-12-11T16:45:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "local_aether_q_unique_root (local-substrate-q.lean:102) for 0 < V < r proves existence and uniqueness of q > 1 with (1 - q^-1)^2 = V/r and that it equals (1 - sqrt(V/r))^-1, the mathematical content of the .md; no measured value enters the statement."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2386,6 +2405,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b888dd8ea1d2",
+          "ts": "8a2bbd2dc1bc",
+          "lean": "c95d70601c16"
+        },
+        "result": "pass",
+        "notes": "Unique root q > 1 of (1 - q^-1)^2 = V/r for 0 < V < r, with explicit formula.",
+        "reviewed_at": "2026-12-11T16:45:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "local_aether_q_unique_root (local-substrate-q.lean:102) for 0 < V < r proves existence and uniqueness of q > 1 with (1 - q^-1)^2 = V/r and that it equals (1 - sqrt(V/r))^-1, the mathematical content of the .md; no measured value enters the statement."
       }
     ],
     "da-vacuous": [

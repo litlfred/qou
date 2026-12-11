@@ -6,7 +6,7 @@ import Mathlib.Tactic
 The one route by which Option B yields a **derived** (non-fiat) separation —
 though of something strictly weaker than abstract `P ≠ NP`.
 
-The corpus's **Bekenstein / bandwidth bound** says a substrate computation
+The corpus's **Bekenstein / bandwidth bound** says an aether computation
 processes at most `𝔅(q)` q-bits per Planck step, so in `t` steps it can access
 at most `t · 𝔅` bits.  If *deciding* an instance of size `n` genuinely requires
 `info(n)` bits of the degree-0 obstruction, then a correct bandwidth-limited
@@ -173,7 +173,7 @@ theorem steps_superPoly_of_info (B : ℕ) (hB : 0 < B) (info steps : ℕ → ℕ
 The corpus derives the physical input `info(n)` — the information the degree-0
 answer requires — from the **skein resolution tree**.  A `c`-crossing link has a
 `3^c`-leaf resolution tree (three skein channels per crossing).  At a
-**non-torsion** substrate `q₀` (`qt.q ^ c ≠ 1`), `nontorsion_full_tree` proves
+**non-torsion** aether `q₀` (`qt.q ^ c ≠ 1`), `nontorsion_full_tree` proves
 both the non-torsion certificate `qt.q ^ c ≠ 1` and the exact branch-space
 cardinality `Fintype.card (ResolutionTreeBranch c) = 3^c ≥ 3`; the physical
 non-cancellation hypothesis (that no resolution paths cancel in the degree-0
@@ -197,7 +197,7 @@ theorem two_pow_le_resolutionTreeSize (n : ℕ) :
     _ = 3 ^ (3 * n) := by rw [show (27 : ℕ) = 3 ^ 3 by norm_num, ← pow_mul]
 
 /-- **QOU physical intractability (sorry-free, conditional on the two named
-    inputs).**  For the non-torsion substrate, if a bandwidth-`B` device
+    inputs).**  For the non-torsion aether, if a bandwidth-`B` device
     correctly extracts the full surviving `3^{3n}`-leaf resolution tree for the
     boundary family, then — given the standard fact that `2^n` dominates every
     polynomial — its step count is super-polynomial: **no bandwidth-limited

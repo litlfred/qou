@@ -1580,6 +1580,50 @@
         "reviewed_sha": "d492e6a3e46898bc2ecdfe13c7f96cf13f371a08",
         "notes": "Re-review after statement scoping. The earlier hypothesis mismatch is fixed. The .md now reads 'Over any field, for q ≠ 0 with [3]_q ≠ 0, the quantum dimensions ... satisfy the identity', matching '(hq : q ≠ 0) (hb3 : qBracket3 q ≠ 0)' at :299. The headline (dim 10 at dim V = 3, dim 4 at dim V = 2, ten distinct weights, Borromean = carrier not selector) is backed as follows. The 10 and 4 are finrank of MvPolynomial.homogeneousSubmodule (Fin 3/Fin 2) K 3 (:300-301), genuine. Distinct weights: decuplet_weights_nodup (OctetWeightDegeneracy.lean:89, decide on a literal list); I recomputed the list from the monomials u^a d^b s^c and"
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "bed609671390",
+          "ts": "56598f41be35",
+          "lean": "bf561823c460",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay/HyperbolicMesonClaspAndDiquarkSplit.lean"
+        },
+        "result": "pass",
+        "notes": "Lean states dim 10 at N=3 and 4 at N=2 for the degree-3 weight diagram, plus the quantum-dimension cube identity; non-vacuous.",
+        "reviewed_at": "2026-12-11T16:26:25.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "HyperbolicMesonClaspAndDiquarkSplit.lean:192 quantum_cube_3x3x3_and_decuplet_10 (hqi : q * qi = 1) : Fintype.card (weightDiagram 3 3) = 10 and Fintype.card (weightDiagram 2 3) = 4 and ..., where weightDiagram N n = {d : Fin N ->0 N | d.degree = n} (SymmetricChannelDimension.lean:88) and card_weightDiagram gives (N+n-1).choose n. This is the .md's '(3) channel is 10-dimensional with ten pairwise distinct weights at dim V = 3; 4-dimensional at dim V = 2' (distinct points of a set of exponent vectors)."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "bed609671390",
+          "ts": "56598f41be35",
+          "lean": "bf561823c460",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay/HyperbolicMesonClaspAndDiquarkSplit.lean"
+        },
+        "result": "warn",
+        "notes": "Partial, disclosed: L(B) counts the degree-3 weight lattice; the identification with the Hecke (3)-channel and the Borromean carrier remark are narrative.",
+        "reviewed_at": "2026-12-11T16:26:25.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) counts monomials of degree 3, not the image of the Hecke symmetriser on V^(x)3, so the 'channel lambda = (3)' part of S(B) is not in Lean. Partly rebutted: the proof states the symmetriser step is not formalised, and Sym^3 V having that monomial basis is standard; the 'consistent carrier, not a selector' sentence makes no formal claim."
+      }
     ]
   },
   "updated_at": "2026-12-08T00:03:05.363Z",

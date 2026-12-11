@@ -89,11 +89,11 @@ def IsLaurentInfinitesimal (f : LaurentPolynomial R) : Prop :=
 def laurentSt (f : LaurentPolynomial R) : R :=
   laurentCoeff f 0
 
-/-- Big-Bang surreal substrate parameter `q_BB := 1 + ε = 1 + T (-1)` in `LaurentPolynomial R`. -/
+/-- Big-Bang surreal aether parameter `q_BB := 1 + ε = 1 + T (-1)` in `LaurentPolynomial R`. -/
 noncomputable def qBigBang : LaurentPolynomial R :=
   1 + T (-1)
 
-/-- Heat-Death surreal substrate parameter `q_HD := ω = T 1` in `LaurentPolynomial R`. -/
+/-- Heat-Death surreal aether parameter `q_HD := ω = T 1` in `LaurentPolynomial R`. -/
 noncomputable def qHeatDeath : LaurentPolynomial R :=
   T 1
 

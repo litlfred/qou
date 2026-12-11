@@ -1709,6 +1709,26 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "90c4d8f78cc5",
+          "ts": "01f88bfcc385",
+          "lean": "cd34fe3e9003",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/MarkovBranchingThreeTerm.lean"
+        },
+        "result": "pass",
+        "notes": "Lean states the integer-index q-integer recursion, branching coherence for all n, k, and the clearing identity making them equivalent at m = n − 2k, under [2]_q a unit.",
+        "reviewed_at": "2026-12-11T16:41:07.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.MassTheory.Backing.MarkovBranchingThreeTerm.markov_branching_three_term (lean/QOU/MassTheory/Backing/MarkovBranchingThreeTerm.lean:73) proves [m+2]+[m] = [2][m+1] for all m : ℤ, y(n+1,k) + y(n+1,k+1) = y(n,k) for all n, k, the defect identity after multiplying by [2]^{n+1}, and the iff; y is [n−2k+1]/[2]^n as in the .md, with IsUnit [2]_q the .md's stated hypothesis."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2027,6 +2047,26 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "90c4d8f78cc5",
+          "ts": "01f88bfcc385",
+          "lean": "cd34fe3e9003",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/MarkovBranchingThreeTerm.lean"
+        },
+        "result": "pass",
+        "notes": "Lean states the integer-index q-integer recursion, branching coherence for all n, k, and the clearing identity making them equivalent at m = n − 2k, under [2]_q a unit.",
+        "reviewed_at": "2026-12-11T16:41:07.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.MassTheory.Backing.MarkovBranchingThreeTerm.markov_branching_three_term (lean/QOU/MassTheory/Backing/MarkovBranchingThreeTerm.lean:73) proves [m+2]+[m] = [2][m+1] for all m : ℤ, y(n+1,k) + y(n+1,k+1) = y(n,k) for all n, k, the defect identity after multiplying by [2]^{n+1}, and the iff; y is [n−2k+1]/[2]^n as in the .md, with IsUnit [2]_q the .md's stated hypothesis."
       }
     ],
     "da-citation-misuse": [

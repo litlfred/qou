@@ -8,7 +8,7 @@ Companion to [`KeystoneLRModulusFold.lean`](KeystoneLRModulusFold.lean) and
 value map `d_q(λ) = [mark λ]_q` (`KeystoneMcKayValueMap`) is a **global Laurent
 polynomial** in `q` — equivalently a polynomial in the fold parameter
 `t = q + q⁻¹` via the Chebyshev quantum integer `qi` — so the passage from the
-root-of-unity fibre value (`t = φ = 2cos(π/5)`) to the real substrate value
+root-of-unity fibre value (`t = φ = 2cos(π/5)`) to the real aether value
 (`t = q₀ + q₀⁻¹ ≈ 2.01090`) is **evaluation of one fixed polynomial at two
 points**, not an analytic continuation of transcendental data.
 
@@ -27,7 +27,7 @@ one structurally interesting feature — the **fold/unfold** of the muon block:
   ratio of `qi` polynomials, hence continues by evaluation — the honest content of
   "the continuation is not the wall."
 
-The numeric continuation at the substrate `q₀` is recorded in the witness
+The numeric continuation at the aether `q₀` is recorded in the witness
 `computations/probes/wlambda-q0-continuation.witness.json`.
 
 Base ring: generic `{R : Type*} [CommRing R]` — the value map and its continuation
@@ -67,7 +67,7 @@ theorem muon_folds_at_root {φ : R} (hφ : φ ^ 2 = φ + 1) : dq32 φ = 0 :=
 
 /-- **The muon block unfolds off the fold**: the *same* quantum-dimension is the
 polynomial `d((3,2))(t) = t⁴ − 3t² + 1`, non-trivial for generic `t`.  Evaluated at
-the substrate `t = q₀ + q₀⁻¹` this is the physical `[5]_{q₀} ≈ 5.22`, not `0` — the
+the aether `t = q₀ + q₀⁻¹` this is the physical `[5]_{q₀} ≈ 5.22`, not `0` — the
 archimedean continuation unfolds the root degeneracy. -/
 theorem muon_unfolds_generic (t : R) : dq32 t = t ^ 4 - 3 * t ^ 2 + 1 := by
   show qi t 5 = _; rw [qi_five]; ring

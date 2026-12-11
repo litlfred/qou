@@ -9,7 +9,7 @@ The formal adjoint of `d_q` with respect to the Webster inner product is
 `⟨d_q α, β⟩_θ = ⟨α, δ_q β⟩_θ`.
 
 Works over an arbitrary commutative ring `R` (e.g. `ℤ`, `ℤ[q, q⁻¹]`, `ℝ`).
-The substrate parameter `q` is taken as a unit in `R`.
+The aether parameter `q` is taken as a unit in `R`.
 
 LaTeX label: `prop:q-codifferential-formula`
 

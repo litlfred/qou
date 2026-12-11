@@ -1327,6 +1327,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fc194d06e2aa",
+          "ts": "7ea0871df84a",
+          "lean": "b2c0417161d7"
+        },
+        "result": "pass",
+        "notes": "Lean proves that for an invertible L = s + Δ_q in a monoid, L⁻¹ is the unique R with L·R = 1; the .md's claim is exactly this cancellation, stated for End_C(A).",
+        "reviewed_at": "2026-12-11T16:59:05.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "q_resolvent_existsUnique (q-resolvent-unique.lean:14) proves ∃! R : A, (L : A) * R = 1 for L : Aˣ in any monoid A, via q_resolvent_unique (left inverse times right inverse). The .md: if s + Δ_q is invertible in End_C(A), R_q(s) is the unique morphism with (s + Δ_q)∘R = id."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1599,6 +1618,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fc194d06e2aa",
+          "ts": "7ea0871df84a",
+          "lean": "b2c0417161d7"
+        },
+        "result": "pass",
+        "notes": "Objection that the Lean ignores the structure of Δ_q is rebutted: the .md's hypothesis is only invertibility of s + Δ_q, so the monoid-level statement is exactly S(B) in its stated generality.",
+        "reviewed_at": "2026-12-11T16:59:05.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: L(B) is a generic monoid fact, which might look weaker; but S(B) assumes nothing about Δ_q beyond invertibility of s + Δ_q, and End_C(A) is a monoid under composition, so q_resolvent_existsUnique (q-resolvent-unique.lean:14) is S(B) instantiated."
       }
     ],
     "da-citation-misuse": [

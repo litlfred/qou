@@ -10,7 +10,7 @@ The crossing energy of a composite H with braid word β is defined as
 the sum over crossings:
   E_cross(H) = Σ (positive crossings) q + Σ (negative crossings) (−q⁻¹)
 
-where q is the substrate parameter and the sign convention follows
+where q is the aether parameter and the sign convention follows
 the Skein relation q L₊ − q⁻¹ L₋ = (q^{1/2} − q^{−1/2}) L₀.
 
 LaTeX label: `def:crossing-energy`
@@ -22,7 +22,7 @@ LaTeX label: `def:crossing-energy`
 
 **Ground ring**: this Lean sibling is the archimedean specialisation
 over `ℝ` (AGENTS.md §7c): the energy uses `q⁻¹` and the half-sum
-`/2`, both of which require division.  The substrate parameter
+`/2`, both of which require division.  The aether parameter
 `q : ℝ` is `q ↦ q₀` under `ι : ℤ[q, q⁻¹] → ℝ`.  The combinatorial
 crossing-count content is generic to any commutative ring.
 -/
@@ -58,7 +58,7 @@ theorem BraidWord.pos_plus_neg_eq_total (w : BraidWord) :
     cases b <;> simp_all <;> omega
 
 /-- **Crossing energy** of a knot composite with braid word β and
-    substrate parameter q.
+    aether parameter q.
 
     Each positive crossing contributes `q`, each negative crossing
     `−q⁻¹`, following the Skein sign convention of `def:crossing-energy`:
@@ -91,10 +91,10 @@ theorem BraidWord.pos_plus_neg_eq_total (w : BraidWord) :
 structure CrossingEnergy where
   /-- The braid word representing the linking pattern. -/
   braidWord : BraidWord
-  /-- Substrate parameter q. -/
+  /-- Aether parameter q. -/
   q : ℝ
   -- Physical constraints `0 < q` (so `q⁻¹` is well-defined) and
-  -- `1 < q` (substrate constraint) are omitted: the algebraic
+  -- `1 < q` (aether constraint) are omitted: the algebraic
   -- identities below hold for all `q : ℝ`.
 
 /-- The crossing energy value: n₊ · q − n₋ · q⁻¹ (Skein sign). -/

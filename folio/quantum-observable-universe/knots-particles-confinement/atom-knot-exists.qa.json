@@ -1374,6 +1374,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "40ee5dcee1b4",
+          "ts": "0c0f6e0f3249",
+          "lean": "3487eb1b5b8a"
+        },
+        "result": "pass",
+        "notes": "Existence of the block braid and its Hecke image stated as in the .md.",
+        "reviewed_at": "2026-12-11T16:31:38.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "atom_knot_exists_borromean (atom-knot-exists.lean:407) for Z+N >= 1 and any per-crossing exponent epsilon gives beta in BraidGroup(3M+2) with strandCount 3(Z+N), beta = protonPart * neutronPart * interPart, and heckeImage beta = blockEmbed(pureTensor heckeImage borromean) * heckeImage(interPart). Matches T_beta = iota(T_B3^{tensor(Z+N)}) T_inter; no class fields."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1632,6 +1651,25 @@
         "reviewed_at": "2026-08-23T12:26:28.879671+00:00",
         "reviewed_sha": "3b295c8270f3fc7f674a71605bda83bdf0feca0a",
         "notes": "Invalidated: the prior 'fail' verdict is grounded on 'atom-knot-exists.lean fails to compile', and it does. Compiled lean-direct against a built import cone: exit 0. The prior entry is from the 2026-07-07 qa-agent-drain batch, which recorded missing-olean and statement-extractor parse errors as compile failures. A false ground leaves this criterion unsupported rather than disproven, so this is n/a pending re-review, not pass. Recurrence of the batch drained in PR #2775 on the proof-* axis; see bean qou-zkia."
+      },
+      {
+        "field_hash": {
+          "md": "40ee5dcee1b4",
+          "ts": "0c0f6e0f3249",
+          "lean": "3487eb1b5b8a"
+        },
+        "result": "pass",
+        "notes": "Objection (definitional construction) rebutted: blockEmbed is a genuine algebra map and the image identity is proved.",
+        "reviewed_at": "2026-12-11T16:31:38.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The Hecke-image equality uses heckeShift homomorphisms and blockEmbed built from TensorProduct.lift with far commutation; nothing is assumed beyond q*qi = 1."
       }
     ],
     "da-citation-misuse": [

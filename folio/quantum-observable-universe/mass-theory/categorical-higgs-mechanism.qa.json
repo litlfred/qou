@@ -48,6 +48,63 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0dfde7380551",
+          "ts": "144b79c24275",
+          "lean": "582905ae51dc"
+        },
+        "result": "warn",
+        "notes": "Honest conjecture carrier (class CategoricalHiggsMechanism, no instance, no fake proof), but its fields range over free data (lk, e, beta, m, scale, cotW) not tied to closed-braid linking numbers or Goldstone fusion, so the carrier is satisfiable by choosing that data (e.g. e photon = 0) and does not pin the .md claim 'Goldstone boson consumption corresponds exactly to topological linking'. Lean docstring cites '.md Steps A-D' that the .md does not contain. Class C.",
+        "reviewed_at": "2026-12-11T15:55:09.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'Goldstone boson consumption corresponds exactly to the topological linking of closed braids ... The mass of each post-breaking boson evaluates as the Markov trace of its new 2-component link, weighted by the appropriate Hoefsmit projector.' Lean categorical-higgs-mechanism.lean:207 class CategoricalHiggsMechanism (lk : EWBoson -> ℤ) (e β : EWBoson -> A) (scale : R) (m : EWBoson -> R) with fields mass_eigenstate_count : MassEigenstateCountThree lk (:79), mass_formula : CategoricalMassFormula (:89), photon_massless; lk is an arbitrary function, not a linking number of any braid closure. Conditional consequences photon_projected_trace_eq_zero (:226) and linked_iff_ne_photon_of_higgs (:241) are genuine derivations from the fields. No sorry."
+      },
+      {
+        "field_hash": {
+          "md": "0dfde7380551",
+          "ts": "144b79c24275",
+          "lean": "582905ae51dc"
+        },
+        "result": "fail",
+        "notes": "Conjecture carrier is vacuous in effect: CategoricalHiggsMechanism ranges over free lk, e, beta, m, scale (and its upstream WeinbergAngleCategorical over a free cotW), so an instance exists by choosing the data (e.g. cotW := trW/trB, e photon := 0, m := scale * trM(...)); nothing ties lk to linking numbers of closed braids or to Goldstone fusion, which is the .md's claim. Lean docstring cites '.md Steps A-D' that the .md does not contain. Class A2/C (free carrier stands in for the claim).",
+        "reviewed_at": "2026-12-11T15:55:57.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'Goldstone boson consumption corresponds exactly to the topological linking of closed braids ... The mass of each post-breaking boson evaluates as the Markov trace of its new 2-component link, weighted by the appropriate Hoefsmit projector.' Lean categorical-higgs-mechanism.lean:207 class CategoricalHiggsMechanism (lk : EWBoson -> ℤ) (e β : EWBoson -> A) (scale : R) (m : EWBoson -> R) with fields q_generic, mass_eigenstate_count : MassEigenstateCountThree lk (:79), mass_formula : CategoricalMassFormula (:89), photon_massless; lk is an arbitrary function, not a linking number of any braid closure, and WeinbergAngleCategorical (:159) has cot_identification : cotW * d.trB = d.trW with cotW free. The conditional theorems photon_projected_trace_eq_zero (:226) and linked_iff_ne_photon_of_higgs (:241) are genuine but only about the free data. No sorry."
+      },
+      {
+        "field_hash": {
+          "md": "0dfde7380551",
+          "ts": "144b79c24275",
+          "lean": "582905ae51dc"
+        },
+        "result": "warn",
+        "notes": "Supersedes this reviewer's earlier same-day entries. Honest conjecture carrier (class CategoricalHiggsMechanism, no instance, no fake proof), but it is a predicate on caller-supplied lk, e, beta, scale, m (and cotW upstream) and nothing constructs the canonical data: lk is not tied to linking numbers of closed braids or to Goldstone fusion, which is the .md's claim. Lean docstring cites '.md Steps A-D' that the .md does not contain. Class C.",
+        "reviewed_at": "2026-12-11T16:00:04.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'Goldstone boson consumption corresponds exactly to the topological linking of closed braids ... The mass of each post-breaking boson evaluates as the Markov trace of its new 2-component link, weighted by the appropriate Hoefsmit projector.' Lean categorical-higgs-mechanism.lean:207 class CategoricalHiggsMechanism ... (lk : EWBoson -> ℤ) (e β : EWBoson -> A) (scale : R) (m : EWBoson -> R) with fields q_generic, mass_eigenstate_count : MassEigenstateCountThree lk (:79), mass_formula : CategoricalMassFormula (:89), photon_massless; upstream WeinbergAngleCategorical (:159) has cot_identification : cotW * d.trB = d.trW. Conditional consequences photon_projected_trace_eq_zero (:226) and linked_iff_ne_photon_of_higgs (:241) are genuine derivations. No sorry."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -82,6 +139,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0dfde7380551",
+          "ts": "144b79c24275",
+          "lean": "582905ae51dc"
+        },
+        "result": "warn",
+        "notes": "Honest no-instance conjecture class, not used to fake a proof, but lk, e, beta, m are free parameters unconnected to braid/Goldstone data, so it captures only the shape of the claim",
+        "reviewed_at": "2026-12-11T16:40:22.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class CategoricalHiggsMechanism (categorical-higgs-mechanism.lean:207) takes lk : EWBoson -> ℤ, e beta : EWBoson -> A, scale, m as free parameters with fields q_generic, MassEigenstateCountThree lk, CategoricalMassFormula (m X = scale * trM (e X * beta X * e X)) and photon_massless; no instance. The .md's 'Goldstone consumption corresponds exactly to topological linking of closed braids' is not encoded since beta and lk are not built from any braid closure; honest but partial."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -460,6 +536,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0dfde7380551",
+          "ts": "144b79c24275",
+          "lean": "582905ae51dc"
+        },
+        "result": "warn",
+        "notes": "Honest no-instance conjecture class, not used to fake a proof, but lk, e, beta, m are free parameters unconnected to braid/Goldstone data, so it captures only the shape of the claim",
+        "reviewed_at": "2026-12-11T16:40:22.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class CategoricalHiggsMechanism (categorical-higgs-mechanism.lean:207) takes lk : EWBoson -> ℤ, e beta : EWBoson -> A, scale, m as free parameters with fields q_generic, MassEigenstateCountThree lk, CategoricalMassFormula (m X = scale * trM (e X * beta X * e X)) and photon_massless; no instance. The .md's 'Goldstone consumption corresponds exactly to topological linking of closed braids' is not encoded since beta and lk are not built from any braid closure; honest but partial."
       }
     ],
     "da-citation-misuse": [

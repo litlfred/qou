@@ -1295,6 +1295,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e129ae706177",
+          "ts": "dd0d16ea481c",
+          "lean": "3e2c51ca7a9a"
+        },
+        "result": "pass",
+        "notes": "The three proved clauses (non-degenerate descended pairing, no algebra hom equals ∫_A for n≥2, degeneracy on H_n for n≥3) are stated faithfully over a generic q; framing-corrected invariance lives on another carrier.",
+        "reviewed_at": "2026-12-11T16:41:03.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.SchurWeyl.CategoricalMassMarkovStatement.categorical_mass_markov (lean/BraidKnotOctonion/CategoricalMassMarkovStatement.lean:82) proves, for q ≠ 0 not a root of unity in char 0: the quotient pairing is non-degenerate, no →ₐ[K] map A → K equals quotTrace, and wtrace is degenerate on Hecke (m+2)... (n ≥ 3). The mass is a definition (singleLevelMass); the framing-corrected braid-class invariance and ρ: B_n → A are not part of this declaration."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1809,6 +1828,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e129ae706177",
+          "ts": "dd0d16ea481c",
+          "lean": "3e2c51ca7a9a"
+        },
+        "result": "warn",
+        "notes": "The three proved clauses (non-degenerate descended pairing, no algebra hom equals ∫_A for n≥2, degeneracy on H_n for n≥3) are stated faithfully over a generic q; framing-corrected invariance lives on another carrier.",
+        "reviewed_at": "2026-12-11T16:41:03.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.SchurWeyl.CategoricalMassMarkovStatement.categorical_mass_markov (lean/BraidKnotOctonion/CategoricalMassMarkovStatement.lean:82) proves, for q ≠ 0 not a root of unity in char 0: the quotient pairing is non-degenerate, no →ₐ[K] map A → K equals quotTrace, and wtrace is degenerate on Hecke (m+2)... (n ≥ 3). The mass is a definition (singleLevelMass); the framing-corrected braid-class invariance and ρ: B_n → A are not part of this declaration."
       }
     ],
     "da-citation-misuse": [

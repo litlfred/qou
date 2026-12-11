@@ -1247,6 +1247,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a463653b847c",
+          "ts": "511ea27d65c6",
+          "lean": "f67d65928ddb"
+        },
+        "result": "fail",
+        "notes": "Conjecture class bundles a free histogram field; trivially inhabited for every Z",
+        "reviewed_at": "2026-12-11T16:40:35.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class PalindromicityOrbitalType (palindromicity-orbital-type.lean:75) has a free field histogram with palindromic_iff_s_type : IsPalindromic histogram <-> Z <= 4; for any Z one can supply a palindromic or non-palindromic list to match, so the class does not constrain the quotient-atom NF histogram of the .md."
       }
     ],
     "da-citation-misuse": [
@@ -1513,6 +1532,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a463653b847c",
+          "ts": "511ea27d65c6",
+          "lean": "f67d65928ddb"
+        },
+        "result": "fail",
+        "notes": "Class A2: the conjecture class takes the histogram as its own free field, so it is inhabitable at every Z by choosing a suitable list; the provided Z=2 instance hard-codes [0,1,1,0] instead of computing the NF histogram (h3_histogram is defined but unused), so it presents a 'verified case' that proves nothing about the NF. The md's 2ℓ grading conjecture has no Lean.",
+        "reviewed_at": "2026-12-11T16:00:03.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'The word-length histogram of the quotient atom NF is palindromic ... if and only if all occupied sub-shells have angular momentum ℓ = 0'; defect should equal 2ℓ. Lean (palindromicity-orbital-type.lean): class PalindromicityOrbitalType (Z : ℕ) with fields histogram : List ℕ and palindromic_iff_s_type : IsPalindromic histogram ↔ Z ≤ 4; 'instance : PalindromicityOrbitalType 2 where histogram := [0, 1, 1, 0]' proved via helium_histogram_palindromic (IsPalindromic [0,1,1,0] by decide). Nothing links histogram to h3_histogram or any NF element."
       }
     ],
     "proof-statement-integrity": [
@@ -1528,6 +1566,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a463653b847c",
+          "ts": "511ea27d65c6",
+          "lean": "f67d65928ddb"
+        },
+        "result": "fail",
+        "notes": "Conjecture class bundles a free histogram field; trivially inhabited for every Z",
+        "reviewed_at": "2026-12-11T16:40:34.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class PalindromicityOrbitalType (palindromicity-orbital-type.lean:75) has a free field histogram with palindromic_iff_s_type : IsPalindromic histogram <-> Z <= 4; for any Z one can supply a palindromic or non-palindromic list to match, so the class does not constrain the quotient-atom NF histogram of the .md."
       }
     ],
     "proof-no-self-assuming-projection": [

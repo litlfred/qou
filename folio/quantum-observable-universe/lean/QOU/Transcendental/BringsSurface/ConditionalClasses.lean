@@ -238,7 +238,7 @@ class CriticalExponent (enstrophy : ℝ → ℝ) (α : ℝ) : Prop where
 
     **Why it took a second look.** The carrier was left vacuous on the stated
     grounds that its docstring named "an explicit constant determined by the
-    substrate scale" without saying which, so any bound would have been chosen
+    aether scale" without saying which, so any bound would have been chosen
     by an agent rather than transcribed — and an audit concluded the rate is
     nowhere in the corpus and "its conjecture block does not exist". The first
     half stands: **there is still no Yekutieli blow-up rate in the corpus**, and

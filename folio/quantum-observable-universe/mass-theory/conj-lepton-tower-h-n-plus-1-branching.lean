@@ -106,7 +106,7 @@ theorem two_plus_h_sq_mul_br2_eq_br4 (q : Rˣ) :
     Holds over any commutative ring, with no non-vanishing hypotheses.
 
     The categorical derivation (why this form arises from the per-braid
-    mass tower at the H_3 substrate via the conj's "(m+1, 1) std irrep
+    mass tower at the H_3 aether via the conj's "(m+1, 1) std irrep
     in S_{m+2}" identification) remains open. -/
 theorem muon_xi_cross_mul (q : Rˣ) :
     br3 q * br2 q * (2 + (heckeH q) ^ 2)
@@ -153,7 +153,7 @@ section RatioForm
 
 variable {K : Type*} [Field K]
 
-/-- Lepton-tower ξ_m structural factor (without the 1/ℏ_q² substrate
+/-- Lepton-tower ξ_m structural factor (without the 1/ℏ_q² aether
     scalar; the full closure is `lepton_xi · (1/ℏ_q²)`).
 
     The unifying formula is ξ_m = [2m-1]_q · [m]_q / [2m]_q:
@@ -175,7 +175,7 @@ noncomputable def lepton_xi (q : Kˣ) : LeptonIndex → K
 
     **Non-vanishing hypotheses:** `[4]_q ≠ 0` (LHS denominator) and
     `2 + h² ≠ 0` (RHS denominator) ensure the equality is non-vacuous.
-    Both hold at the substrate `q_0 ≈ 1.110` and over any field of
+    Both hold at the aether `q_0 ≈ 1.110` and over any field of
     characteristic zero where `q` is not a primitive 8th root of unity.
     Per gemini-code-assist PR #1254 review. The underlying identity
     `muon_xi_cross_mul` needs neither hypothesis. -/
@@ -193,7 +193,7 @@ theorem lepton_xi_muon_eq_closed_form (q : Kˣ)
 
     **Non-vanishing hypotheses:** `[6]_q ≠ 0` (LHS denominator) plus
     `[2]_q ≠ 0` and `1 + h² ≠ 0` (RHS denominator factors). All hold
-    at the substrate `q_0 ≈ 1.110` and over any field of characteristic
+    at the aether `q_0 ≈ 1.110` and over any field of characteristic
     zero where `q` is not a primitive 12th root of unity.
     Per gemini-code-assist PR #1254 review. The underlying identity
     `tau_xi_cross_mul` needs none of them. -/

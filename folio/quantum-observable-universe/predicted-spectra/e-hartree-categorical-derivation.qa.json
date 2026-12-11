@@ -62,6 +62,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "44b2f75365ca",
+          "ts": "3f155845884e",
+          "lean": "10bd16caf084"
+        },
+        "result": "fail",
+        "notes": "Conjecture discharged by an all-zero 'canonical' instance; the class is free ring tokens with one product equation, encodes the superseded J¹-vanishing form rather than the md's ρ_(2,2) = C(q)α² headline, and the conditional 'theorems' are True := trivial or return the class field (Class A).",
+        "reviewed_at": "2026-12-11T15:59:25.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement (corrected headline): 'ρ_(2,2) = χ_(2,2)^dressed/(q[9]_q[10]_q)² = C(q) α_EM², C(q) = h(dim_q V_(2,2))²', with α_EM = 1/(q[9]_q[10]_q) ∈ R. Lean: class EHartreeCategoricalDerivation with free fields m_e_cat, c_q_sq, alpha_sq, c_2, E_h_cat : R_q and hartree_identity : E_h_cat = c_2 * m_e_cat * c_q_sq * alpha_sq (e-hartree-categorical-derivation.lean:69-85); noncomputable instance canonical sets every field to 0 and proves the identity by ring (l.88-94). bohr_radius_from_hartree and force_carrier_from_hartree are def ... : True := trivial (l.103-122), and hartree_dimensional_consistency returns inst.hartree_identity (l.127-129). No Hecke character, Wedderburn channel (2,2) or q-integer appears; the header still describes the superseded J¹-vanishing route."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -96,6 +115,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "44b2f75365ca",
+          "ts": "3f155845884e",
+          "lean": "10bd16caf084"
+        },
+        "result": "fail",
+        "notes": "free-token class with a trivial all-zero instance; C(q), ρ_(2,2) not encoded",
+        "reviewed_at": "2026-12-11T16:42:57.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "EHartreeCategoricalDerivation (predicted-spectra/e-hartree-categorical-derivation.lean:69) has free fields m_e_cat, c_q_sq, alpha_sq, c_2, E_h_cat : R_q with hartree_identity E_h_cat = c_2·m_e·c_q²·α², and a noncomputable instance setting all to 0. The .md conjectures ρ_(2,2) = χ/(q[9][10])² = h(dim_q V_(2,2))²·α²; the class is trivially inhabited and states none of it."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -421,6 +459,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "44b2f75365ca",
+          "ts": "3f155845884e",
+          "lean": "10bd16caf084"
+        },
+        "result": "fail",
+        "notes": "vacuous: c_2 is free and an all-zero instance discharges the class",
+        "reviewed_at": "2026-12-11T16:42:57.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: with c_2 and every token free, the identity can be met by anything, and the file supplies the zero instance. The objection that L(B) is vacuously implied survives."
       }
     ],
     "da-citation-misuse": [

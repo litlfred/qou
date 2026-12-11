@@ -18,7 +18,7 @@ pure-`ℚ` Catalan–Apéry module `QOU.StandardModel.AlphaEmBlochCatalanConditi
    - Combines `archimedeanLimit_zero` (`x = 0`) and `archimedeanLimit_Ioo` (`0 < x < 1`,
      `DilogPartAConvergence.lean`) into `archimedeanLimit_Ico_zero_one : ∀ x ∈ [0, 1), ArchimedeanLimit x`,
      paired with `not_archimedeanLimit_of_lt_neg_one` (`x < -1`).
-   - Proves (`archimedeanLimit_hyperbolic_inv_sq`) that for every hyperbolic substrate parameter
+   - Proves (`archimedeanLimit_hyperbolic_inv_sq`) that for every hyperbolic aether parameter
      `1 < q` (including the proton pin `q₀^{(p)}`), `q⁻² ∈ (0, 1)`, so `ArchimedeanLimit (q⁻²)`
      and `ArchimedeanLimit (q⁻¹)` hold **unconditionally** with zero open Tauberian assumptions.
 

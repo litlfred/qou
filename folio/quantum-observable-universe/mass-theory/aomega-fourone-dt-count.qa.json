@@ -938,7 +938,7 @@
           "in_degree": 0,
           "cone_size": 19,
           "depth": 11,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1672,6 +1672,50 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "QOU.MassTheory.Backing.AomegaFouroneDtCount.aomega_fourone_dt_count: conditional on the bridge class (two identifications, no value) and the cited GGM eq-(59a) extraction -2*S(4_1) = (A W B W^T C)_01, it computes S(4_1) = 3 from the actual integer matrix product and transports it to dtInvariant = bpsDim = 3. The old theorem took the value 3 as a hypothesis (and Splus0 0 1 = 3 was a table lookup)."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "9a07dd96f8d1",
+          "ts": "072b89405b5f",
+          "lean": "f52766145099",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/AomegaFouroneDtCount.lean"
+        },
+        "result": "pass",
+        "notes": "Conditional exactly as the .md says: bridge class (two identifications, no value) + cited GGM extraction hGGM; the value 3 is computed from the integer matrix product, not assumed",
+        "reviewed_at": "2026-12-11T16:43:21.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "aomega_fourone_dt_count (lean/QOU/MassTheory/Backing/AomegaFouroneDtCount.lean:26) takes [StokesDTBPSBridge Knot] (QOU/Nuclear/StokesDTBPSBridge.lean:86: stokes_eq_dt, dt_eq_bps, no value field) and 'hGGM : -2 * B.stokesConstant fourOne = sandwich 0 1', computes 'sandwich 0 1 = -2 * 3' by ggm_sandwich_qzero + decide, and concludes stokesConstant = dtInvariant = bpsDim = 3 at 4_1. The .md: 'Conditional on … conj:stokes-dt-bps-bridge' and 'The value 3 enters only from the certified Stokes computation; the bridge class asserts no value'."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "9a07dd96f8d1",
+          "ts": "072b89405b5f",
+          "lean": "f52766145099",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/AomegaFouroneDtCount.lean"
+        },
+        "result": "pass",
+        "notes": "Objection (value 3 smuggled in, or bridge vacuous) rebutted: 3 comes from decide on the GGM matrix product, and the result is declared conditional on the bridge",
+        "reviewed_at": "2026-12-11T16:43:22.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: an older version took 3 as a hypothesis, and the bridge class has free functions so could be inhabited arbitrarily. Rebutted: in aomega_fourone_dt_count (line 26) the only numeric input is sandwich 0 1, evaluated by decide; the bridge carries only the two identifications, which the .md names as the open conjecture ('no instance of the bridge is discharged'), and hGGM is the cited GGM eq-(59a) extraction."
       }
     ]
   },

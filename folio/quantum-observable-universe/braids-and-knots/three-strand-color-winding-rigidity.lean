@@ -6,10 +6,10 @@
   with 1 - q² invertible; by Cayley–Hamilton it satisfies the ζ₃ quadratic
   M² = -M - 1 and hence cubes to the identity — the compact ζ₃
   (color/triality) winding of the (3,k) torus-link tower is exact and
-  q-independent (rigid: it does not flow with the substrate modulus).
+  q-independent (rigid: it does not flow with the aether modulus).
 
   Base ring (CLAUDE.md §7c). Everything is stated over a generic
-  `{R : Type*} [CommRing R]` with the substrate modulus carried as a
+  `{R : Type*} [CommRing R]` with the aether modulus carried as a
   **unit** `q : Rˣ`, so `↑q⁻¹` is a `Units` coercion and no ring inverse
   or division appears. Two square roots / quotients are avoided:
 
@@ -35,7 +35,7 @@
   (entry-level algebra); no Mathlib matrix API is required.
 
   Machine-verified counterpart of the sympy probe
-  computations/substrate/toroidal-level-selection-three-strand-probe.witness.json.
+  computations/aether/toroidal-level-selection-three-strand-probe.witness.json.
 
   -- Ref: [jones1987] https://doi.org/10.2307/1971403
   -- Ref: [wenzl1988c] https://doi.org/10.1007/BF01388470

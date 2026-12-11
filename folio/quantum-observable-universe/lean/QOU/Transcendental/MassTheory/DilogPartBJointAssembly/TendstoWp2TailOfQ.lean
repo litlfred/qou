@@ -17,7 +17,7 @@ open _root_.DilogPartBWP1Capstone
 open Filter Topology _root_.QPochhammer
 
 /-- **W-P2 Euler-tail along the joint filter.**  The regularized negative-factor tail,
-    written with the substrate variable `p = 1/q`, converges to `π²/6` along any filter on
+    written with the aether variable `p = 1/q`, converges to `π²/6` along any filter on
     which `q → 1` (with `1 < q` eventually).  Immediate from `euler_tail_asymptotic`
     (`Tendsto _ (𝓝[<] 1) (𝓝 π²/6)`) composed with `1/q → 1⁻`: `q → 1` gives `(q)⁻¹ → 1`, and
     `1 < q` gives `(q)⁻¹ < 1`, so `(q)⁻¹ → 1⁻` lands in `𝓝[<] 1`. -/

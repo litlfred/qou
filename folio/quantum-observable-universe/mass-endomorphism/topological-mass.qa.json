@@ -1196,6 +1196,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "Ref resolves to library `QOU.Torsion.mass_decomposition_categorical` (lean/QOU/Torsion/mass_decomposition_categorical.lean:51). Its context class carries `mass_decomposes : Prop`, `decomposition_active : mass_decomposes` and `impl_… : mass_decomposes → mass = Σ_{n<N} mass_level n`, so it is self-assuming with a free-Prop carrier. It also states a different decomposition (a sum over tower levels) from the theorem's ‖tr_desc‖ + Σᵢ‖tr_trans(ϱ,pᵢ)‖. The sibling `.lean` proves only the triangle inequality, and equality under non-negativity hypotheses. prf:topological-mass says itself that it gives only an upper bound, and that equality is \"open\". prf:topological-mass-categorical cites lem:topological-mass-cat-eigenspace as an additive split ‖tr τα‖ + ‖tr(α−τα)‖, but that lemma states the Pythagorean m² = a² + b² and stresses \"not additively\". So the proof contradicts the lemma it cites. Its transient step uses the false \"disjoint supports ⇒ norm of sum = sum of norms\". The statement also says the orthogonal splitting makes the mass \"decompose additively\", which is the same error (Pythagoras gives √(a²+b²))"
+      },
+      {
+        "field_hash": {
+          "md": "c3e0bf18e396",
+          "ts": "e58508aa1d6a",
+          "lean": "5872e19ece21"
+        },
+        "result": "warn",
+        "notes": "Conjecture (demoted from thm) with no lean ref; sibling .lean proves the triangle upper bound and equality under explicit non-negativity hypotheses (the .md's common-ray reduction), but for a single transient summand, not Σ_i over blow-up centres, and docstrings still call it 'Theorem'; class B/D",
+        "reviewed_at": "2026-12-11T16:01:13.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures 𝔪(ϱ) = ‖tr_desc(ϱ)‖ + Σ_{i=1}^N ‖tr_trans(ϱ, p_i)‖ and says equality 'holds if and only if the descended trace value and all transient trace values lie pairwise on a common ray'. The .ts carries no lean field (the old ref mass_decomposition_categorical was dropped on demotion). Sibling topological-mass.lean: mass_upper_bound (line 70) proves ‖total‖ ≤ ‖desc‖ + ‖trans‖ by norm_add_le, and mass_decomposition_exact (line 109) proves equality given h_desc_nonneg and h_trans_nonneg, with MassDecomposition (line 46) carrying a single transientTrace : R. No fake proof of the conjecture (the sign condition is an explicit hypothesis), but the Lean covers N = 1 only and is not linked from the block."
       }
     ],
     "proof-statement-integrity": [
@@ -1224,6 +1243,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c3e0bf18e396",
+          "ts": "e58508aa1d6a",
+          "lean": "5872e19ece21"
+        },
+        "result": "warn",
+        "notes": "Conjecture (bean qou-27ys) with no lean ref; sibling proves the triangle bound and equality under explicit sign hypotheses for ONE transient summand; honest, not the conjecture itself",
+        "reviewed_at": "2026-12-11T16:30:22.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts (conj:topological-mass) has no lean field. Sibling topological-mass.lean: mass_upper_bound (line 70) proves ‖total‖ ≤ ‖desc‖ + ‖trans‖ by norm_add_le; mass_decomposition_exact (line 109) proves equality given h_desc_nonneg and h_trans_nonneg over MassDecomposition ℝ (line 46), which carries a single 'transientTrace : R'. The .md conjectures 𝔪(ϱ) = ‖tr_desc(ϱ)‖ + Σ_{i=1}^N ‖tr_trans(ϱ, p_i)‖; the sign condition is a hypothesis, not assumed away, but N = 1 and the categorical traces are free ring elements."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1738,6 +1776,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c3e0bf18e396",
+          "ts": "e58508aa1d6a",
+          "lean": "5872e19ece21"
+        },
+        "result": "warn",
+        "notes": "Partial: Lean is honest (bound + conditional equality, matching the .md's common-ray reformulation) but covers N = 1 with free trace values; docstrings still say 'Theorem'",
+        "reviewed_at": "2026-12-11T16:30:22.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection: the sibling's docstrings ('Ref: … Theorem: Topological decomposition of mass', 'Exact mass decomposition') read as a proof of the conjecture. Partly rebutted: mass_decomposition_exact (topological-mass.lean:109) keeps the non-negativity hypotheses explicit, matching the .md's 'holds if and only if … lie pairwise on a common ray', and the .ts records the demotion and the open equality. The remaining gap (Σ over N centres; traces tied to τ̂_n) is disclosed in the .ts notes, not in the Lean."
       }
     ],
     "da-citation-misuse": [

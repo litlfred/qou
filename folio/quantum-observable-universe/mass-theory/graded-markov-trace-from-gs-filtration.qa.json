@@ -143,6 +143,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "abb8f42e3942",
+          "ts": "6779117c80d8",
+          "lean": "8ab8a29f5e38",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/GradedMarkovTraceFromGSFiltration.lean"
+        },
+        "result": "pass",
+        "notes": "General descent theorem: descends iff tr vanishes on J′, unique, trace-preserving, and non-degenerate ⇒ (iff J′ = 0)",
+        "reviewed_at": "2026-12-11T16:29:22.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "graded_trace_descent (lean/QOU/BraidsAndKnots/GradedMarkovTraceFromGSFiltration.lean:203), for submodules J′ ≤ J of an R-algebra A and linear tr, proves existence of g on J/J′ with g∘π = tr|_J iff tr vanishes on J′, uniqueness, the trace property when J is two-sided, and, for a non-degenerate trace form and right ideal J′, (tr vanishes on J′) ↔ J′ = ⊥. This is the .md statement for arbitrary filtrations, including the GS one."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -657,6 +677,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "abb8f42e3942",
+          "ts": "6779117c80d8",
+          "lean": "8ab8a29f5e38",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/GradedMarkovTraceFromGSFiltration.lean"
+        },
+        "result": "pass",
+        "notes": "General descent theorem: descends iff tr vanishes on J′, unique, trace-preserving, and non-degenerate ⇒ (iff J′ = 0)",
+        "reviewed_at": "2026-12-11T16:29:22.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "graded_trace_descent (lean/QOU/BraidsAndKnots/GradedMarkovTraceFromGSFiltration.lean:203), for submodules J′ ≤ J of an R-algebra A and linear tr, proves existence of g on J/J′ with g∘π = tr|_J iff tr vanishes on J′, uniqueness, the trace property when J is two-sided, and, for a non-degenerate trace form and right ideal J′, (tr vanishes on J′) ↔ J′ = ⊥. This is the .md statement for arbitrary filtrations, including the GS one."
       }
     ],
     "da-citation-misuse": [

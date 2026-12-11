@@ -25,7 +25,7 @@ namespace QOU.Core
 class VariationalEquationsContext where
   /-- Categorical action `S_q` (abstract). -/
   EndA : Type
-  /-- Substrate parameter `q : ℝ`. -/
+  /-- Aether parameter `q : ℝ`. -/
   q : ℝ
   /-- Ricci-like endomorphism `R_∫ : EndA`. -/
   R_int : EndA

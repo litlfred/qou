@@ -1347,6 +1347,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b831e19f7a95",
+          "ts": "9f84b4dd1bdc",
+          "lean": "bb337d957ef6"
+        },
+        "result": "pass",
+        "notes": "Automorphism #, # o # = id, and the fixed-point criterion under the cited hypothesis stated.",
+        "reviewed_at": "2026-12-11T16:31:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "shell_schur_weyl_self_duality (shell-schur-weyl-self-duality.lean:149) over any CommRing proves hash sigma_i = (q - qi) - sigma_i, hash o hash = id, and for linearly independent e with involution star and hypothesis hash(e l) = e(star l), hash(sum x_l e_l) = sum x_l e_l iff x_l = x_{star l}. The .md states #(e_lambda) = e_{lambda*} as a hypothesis labelled cited."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1666,6 +1685,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b831e19f7a95",
+          "ts": "9f84b4dd1bdc",
+          "lean": "bb337d957ef6"
+        },
+        "result": "pass",
+        "notes": "No divergence; the cited input is a disclosed hypothesis.",
+        "reviewed_at": "2026-12-11T16:31:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection that #e_lambda = e_lambda* is assumed is answered by the .md, which states it as a hypothesis and cites it."
       }
     ],
     "da-citation-misuse": [

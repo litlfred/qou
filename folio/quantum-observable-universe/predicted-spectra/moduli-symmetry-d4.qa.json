@@ -184,6 +184,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6fd8ca3554c7",
+          "ts": "23abbee3c987",
+          "lean": "b24ca1007cee"
+        },
+        "result": "pass",
+        "notes": "D4 relations, faithful (injective) orbit of φ, real/imaginary split, octic root set",
+        "reviewed_at": "2026-12-11T16:43:00.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "moduli_symmetry_d4_statement (predicted-spectra/moduli-symmetry-d4.lean:244) proves σ⁴ = id, τ² = id, (στ)² = id on ℂˣ, injectivity of the 8 images of φ, the σ- and τ-orbit structure, the real/imaginary characterisation, the factorisation to z⁸ − 7z⁴ + 1, and that its roots are exactly the octet."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1581,6 +1600,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6fd8ca3554c7",
+          "ts": "23abbee3c987",
+          "lean": "b24ca1007cee"
+        },
+        "result": "pass",
+        "notes": "faithfulness follows from the 8 distinct images; all table claims covered",
+        "reviewed_at": "2026-12-11T16:43:00.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: \"faithful action\" is not stated literally. Rebutted: injectivity of the orbit map of φ from the 8 group elements implies faithfulness."
       }
     ],
     "da-citation-misuse": [

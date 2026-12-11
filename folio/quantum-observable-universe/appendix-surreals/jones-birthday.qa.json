@@ -48,6 +48,46 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "89eb402a7bd1",
+          "ts": "006475eddea8",
+          "lean": "1ab2966d277b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/Conjectures.lean"
+        },
+        "result": "fail",
+        "notes": "Class C (free refinement carrier): in class JonesBirthday the refinement  and its support are free fields not tied to Hoefsmit tableau / YJM-depth contributions, and birthday locality is weakened to α ≤ maxBirthday k; any Jones-coincident pair with maxBirthday ≥ 1 satisfies it by splitting one polynomial across two grades, so strict refinement is not the stated claim.",
+        "reviewed_at": "2026-12-11T15:58:04.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: J̃_K stratifies the Markov-trace tableau contributions by birthday; (2) 'J̃_K(α) depends only on tableau contributions of YJM depth ≤ α'; (3) there exist K1, K2 with equal Jones polynomials but J̃_{K1} ≠ J̃_{K2}, with test pair 11n34/11n42. lean/QOU/Observations/Conjectures.lean:541, class JonesBirthday (KnotType) (jonesPoly : KnotType → LaurentPolynomial ℤ) (maxBirthday) with free fields supp, refined, recovers_jones : Σ_{α∈supp k} refined k α = jonesPoly k, birthday_locality : α ∈ supp k → α ≤ maxBirthday k, strict_refinement : ∃ k1 k2, jonesPoly k1 = jonesPoly k2 ∧ refined k1 ≠ refined k2. No tableau, Hoefsmit or YJM data constrains , so clause 3 is satisfiable without any birthday structure; the derived theorems (witness_knots_distinct, coincident_pair_requires_two_birthdays) are correct but only about this weakened class."
+      },
+      {
+        "field_hash": {
+          "md": "89eb402a7bd1",
+          "ts": "006475eddea8",
+          "lean": "1ab2966d277b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/Conjectures.lean"
+        },
+        "result": "fail",
+        "notes": "Class C (free refinement carrier): in class JonesBirthday the fields refined and supp are free, not tied to Hoefsmit tableau / YJM-depth contributions, and birthday locality is weakened to α ≤ maxBirthday k; any Jones-coincident pair with maxBirthday ≥ 1 satisfies it by splitting one polynomial across two grades, so strict refinement is not the stated claim.",
+        "reviewed_at": "2026-12-11T15:58:15.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: J̃_K stratifies the Markov-trace tableau contributions by birthday; (2) \"J̃_K(α) depends only on tableau contributions of YJM depth ≤ α\"; (3) there exist K1, K2 with equal Jones polynomials but J̃_{K1} ≠ J̃_{K2}, test pair 11n34/11n42. lean/QOU/Observations/Conjectures.lean:541, class JonesBirthday (KnotType) (jonesPoly : KnotType → LaurentPolynomial ℤ) (maxBirthday) with free fields supp, refined, recovers_jones : Σ_{α∈supp k} refined k α = jonesPoly k, birthday_locality : α ∈ supp k → α ≤ maxBirthday k, strict_refinement : ∃ k1 k2, jonesPoly k1 = jonesPoly k2 ∧ refined k1 ≠ refined k2. No tableau, Hoefsmit or YJM data constrains refined, so clause 3 is satisfiable without any birthday structure; the derived theorems (witness_knots_distinct, coincident_pair_requires_two_birthdays) are correct but only about this weakened class."
       }
     ],
     "proof-statement-integrity": [
@@ -63,6 +103,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "89eb402a7bd1",
+          "ts": "006475eddea8",
+          "lean": "1ab2966d277b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/Conjectures.lean"
+        },
+        "result": "fail",
+        "notes": "Free refinement carrier: refined/supp are unconstrained fields, so any Jones-coincident pair instantiates it.",
+        "reviewed_at": "2026-12-11T16:34:40.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class JonesBirthday KnotType jonesPoly maxBirthday (lean/QOU/Observations/Conjectures.lean:541) has free fields supp, refined with recovers_jones (Σ refined = jonesPoly), birthday_locality (α ≤ maxBirthday k) and strict_refinement (∃ k1 k2, equal jonesPoly, refined k1 ≠ refined k2). Nothing ties refined to tableau / YJM-depth contributions, so any two Jones-coincident knots let one split J differently and instantiate it; the .md's J̃_K and its YJM-depth locality are not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -324,6 +384,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "89eb402a7bd1",
+          "ts": "006475eddea8",
+          "lean": "1ab2966d277b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/Conjectures.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: as stated the class is trivially satisfiable given any Jones-coincident pair.",
+        "reviewed_at": "2026-12-11T16:34:40.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: choose supp k = {0,1}, refined k1 = (J, 0) and refined k2 = (0, J) for a Jones-coincident pair; all four fields hold. The .md's refinement is the specific birthday-graded Markov-trace stratification, absent here. Objection survives."
       }
     ],
     "da-citation-misuse": [

@@ -1269,6 +1269,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bc2730cbe6ad",
+          "ts": "8e2c47c440b3",
+          "lean": "096ff229b4e0",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/TFromTraceCyclicityAll.lean"
+        },
+        "result": "pass",
+        "notes": "Objection (trace of reversed product is not generally equal) rebutted: Lean uses the Hecke relations via cyclic_reverse, not bare cyclicity; claim covered for every n and d",
+        "reviewed_at": "2026-12-11T16:30:04.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: tr(ABC) ≠ tr(CBA) for arbitrary matrices, so a bare-cyclicity proof would be wrong. Rebutted: markovTrace_orientationReversal (TFromTraceCyclicityAll.lean, before line 82) routes through cyclic_reverse with genFamily_hecke (quadratic, braid, far-commutation relations of ρ), the .md's 'generator-fixing anti-involution combined with trace cyclicity'. The Jones-polynomial and PT remarks in the .md are consequences/citations (jones1985), not part of the stated package."
       }
     ],
     "da-citation-misuse": [
@@ -1548,6 +1568,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bc2730cbe6ad",
+          "ts": "8e2c47c440b3",
+          "lean": "096ff229b4e0",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/TFromTraceCyclicityAll.lean"
+        },
+        "result": "pass",
+        "notes": "Package states all four .md claims for every n, d and HeckeRep: character reversal invariance, R² = id, length preserved, signed-generator multiset preserved; unconditional, built on cyclic_reverse",
+        "reviewed_at": "2026-12-11T16:30:04.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "t_from_trace_cyclicity_package (lean/QOU/BraidsAndKnots/TFromTraceCyclicityAll.lean:82) concludes 'markovTrace ρ (orientationReversal w) = markovTrace ρ w ∧ orientationReversal (orientationReversal w) = w ∧ (orientationReversal w).length = w.length ∧ (orientationReversal w).Perm w' for every ρ : HeckeRep n d and signed word w. The trace part comes from cyclic_reverse (HeckeTemperleyLieb/HeckeTraceReversal.lean:239: every cyclic functional on an algebra with a Hecke family is reversal invariant), which also covers the Markov trace functional; the TFromTraceCyclicity instance is derived from it, not assumed."
       }
     ],
     "proof-no-self-assuming-projection": [

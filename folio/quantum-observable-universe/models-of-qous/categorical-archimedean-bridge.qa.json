@@ -802,7 +802,7 @@
           "in_degree": 1,
           "cone_size": 21,
           "depth": 12,
-          "pagerank": 0.000095,
+          "pagerank": 9.5e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1242,6 +1242,25 @@
         "severity": "critical",
         "evidence": "Lean: `bridge : τ.map (π_V ≫ d) = contactOp` is a structure field and the theorem returns it (self-assuming); `contactOp` is an arbitrary morphism, not Θ∧ℒ_ξ. Narrative: Cartan gives π_V(dα) = Θ∧ι_ξdα = Θ∧(ℒ_ξα − dι_ξα); the step \"because ℒ_ξΘ = 0 the identity π_V(dα) = Θ∧ℒ_ξα holds in all cases\" is false. Counterexample: standard contact ℝ³, Θ = dz − y dx, ξ = ∂_z, α = xΘ. Then ℒ_ξα = 0, so Θ∧ℒ_ξα = 0, but ι_ξdα = −dx and Θ∧ι_ξdα = −dz∧dx ≠ 0. The bridge holds only for horizontal α (ι_ξα = 0)",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "5bc0017970a0",
+          "ts": "40f8c2e03f43",
+          "lean": "364a75c72ed0"
+        },
+        "result": "fail",
+        "notes": "Class A: the Lean theorem returns a structure field (cab.bridge) equating τ(π_V ≫ d) with an unconstrained morphism contactOp; it assumes the square and computes nothing (the proof md says so itself). Also the .md and -proof.md each contain two superseded variants of the statement/proof back to back, and proj_V ≫ d is the reverse composition order of π_V ∘ d.",
+        "reviewed_at": "2026-12-11T15:58:13.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: under τ, π_V ∘ d corresponds to Θ ∧ ι_ξ d, a commuting square, with τ(d_q) = q⁻¹d + (1 − q⁻¹)Θ ∧ L_ξ on horizontal forms. Lean: theorem categorical_archimedean_bridge (categorical-archimedean-bridge.lean) : cab.fibreFunctor.map (cab.proj_V ≫ cab.d_classical) = cab.contactOp := cab.bridge, where structure CategoricalArchimedeanBridge has free fields proj_V, d_classical, contactOp and the field bridge stating exactly that equation. The -proof.md admits: 'it assumes the square itself, which is more than the compatibility hypothesis of the statement, and does not compute the bottom arrow' and notes the reversed diagrammatic order."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1311,6 +1330,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5bc0017970a0",
+          "ts": "40f8c2e03f43",
+          "lean": "364a75c72ed0"
+        },
+        "result": "fail",
+        "notes": "Self-assuming projection := cab.bridge",
+        "reviewed_at": "2026-12-11T16:40:31.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "categorical_archimedean_bridge (categorical-archimedean-bridge.lean:62) is := cab.bridge, returning the commuting square fibreFunctor.map (proj_V >> d) = contactOp as a field of the structure CategoricalArchimedeanBridge; the .md's derived square is assumed."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1630,6 +1668,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5bc0017970a0",
+          "ts": "40f8c2e03f43",
+          "lean": "364a75c72ed0"
+        },
+        "result": "fail",
+        "notes": "Self-assuming projection := cab.bridge",
+        "reviewed_at": "2026-12-11T16:40:31.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "categorical_archimedean_bridge (categorical-archimedean-bridge.lean:62) is := cab.bridge, returning the commuting square fibreFunctor.map (proj_V >> d) = contactOp as a field of the structure CategoricalArchimedeanBridge; the .md's derived square is assumed."
       }
     ],
     "da-citation-misuse": [

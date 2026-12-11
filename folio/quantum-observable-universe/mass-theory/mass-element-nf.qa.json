@@ -976,7 +976,7 @@
           "in_degree": 0,
           "cone_size": 35,
           "depth": 12,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 10,
           "edge_span_mean": 10,
           "worst_target": ""
@@ -1204,6 +1204,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb5223396570",
+          "ts": "684c59746118",
+          "lean": "c5b0b2aaaf02"
+        },
+        "result": "pass",
+        "notes": "Library Lean states the .md proposition exactly: given the descended part in span{gamma}, the transient part in the span of the other five basis vectors, and swap symmetry, Phi has the a_0, a_1, a_3, a_5 normal form.",
+        "reviewed_at": "2026-12-11T16:38:31.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem mass_element_nf (lean/QOU/MassTheory/Backing/MassElementNF.lean) : for a basis b : Fin 6 -> H, a linear s permuting it by swapIdx, Phi = Phi_desc + Phi_trans with Phi_desc in span{b 0}, Phi_trans in span{b i : i != 0} and s Phi = Phi, there exist a0 a1 a3 a5 with Phi_desc = a0 b0, Phi_trans = a1(b1+b2) + a3(b3+b4) + a5 b5. Hypotheses 1-2 and the conclusion match; positivity of a_i is correctly left out (the .md calls it a numerical reading)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1465,6 +1484,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb5223396570",
+          "ts": "684c59746118",
+          "lean": "c5b0b2aaaf02"
+        },
+        "result": "pass",
+        "notes": "Library Lean states the .md proposition exactly: given the descended part in span{gamma}, the transient part in the span of the other five basis vectors, and swap symmetry, Phi has the a_0, a_1, a_3, a_5 normal form.",
+        "reviewed_at": "2026-12-11T16:38:31.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem mass_element_nf (lean/QOU/MassTheory/Backing/MassElementNF.lean) : for a basis b : Fin 6 -> H, a linear s permuting it by swapIdx, Phi = Phi_desc + Phi_trans with Phi_desc in span{b 0}, Phi_trans in span{b i : i != 0} and s Phi = Phi, there exist a0 a1 a3 a5 with Phi_desc = a0 b0, Phi_trans = a1(b1+b2) + a3(b3+b4) + a5 b5. Hypotheses 1-2 and the conclusion match; positivity of a_i is correctly left out (the .md calls it a numerical reading)."
       }
     ],
     "da-citation-misuse": [

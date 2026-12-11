@@ -1348,6 +1348,25 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Ref jm_esymm_central_hecke derives centrality of e_d(J_0..J_n) in the presented Hecke algebra (and jm_elements_commute_hecke the commutation), but the third clause (P_l acts on V_lambda as e_l of the q^{2c} contents) is only the structure field spectrum_theorem of HeckeJMSpectrum: assumed, not proved. Partial backing only."
+      },
+      {
+        "field_hash": {
+          "md": "1dd801a83aee",
+          "ts": "95b7190e43e0",
+          "lean": "af5174890048"
+        },
+        "result": "pass",
+        "notes": "Commutation and centrality of e_l(J) are genuinely derived from the Hecke relations over any CommRing (no sorry); the block-spectrum clause is cited (provedIn Mathas/Murphy) and carried as a structure field, as the narrative's Step 3 cites it. Narrative Step 2 matches jm_pair_symm_commute.",
+        "reviewed_at": "2026-12-11T15:56:42.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: multiplicative JM elements J_{k+1} = sigma_k J_k sigma_k commute, P_l = e_l(J_1..J_n) lies in Z(H_n(q)) and acts on V_lambda by e_l({q^{2c(box)}}). Lean ref jm_esymm_central_hecke (mass-theory/jucys-murphy-central-elements-qou.lean:198) proves heckeJMElemSymm R q qi n d * x = x * heckeJMElemSymm R q qi n d for all x in QOU.SchurWeyl.Hecke R q qi n via heckeJM_elemSymm_central (HeckeTemperleyLieb/GeneralNJucysMurphyAndBernsteinCenter.lean:1157, file header '0 sorry'); jm_elements_commute_hecke gives pairwise commutation. jm_pair_symm_commute (same file) is the narrative's Step 2 computation sigma_k(J_k+J_{k+1}) and sigma_k J_k J_{k+1}. The spectrum is HeckeJMSpectrum.spectrum_theorem, a field matching the cited Mathas Thm 3.20 / Murphy 1992, as the .ts status note states."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1417,6 +1436,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1dd801a83aee",
+          "ts": "95b7190e43e0",
+          "lean": "af5174890048"
+        },
+        "result": "pass",
+        "notes": "Commutation and centrality of e_ℓ(J₁..J_n) proved over any CommRing; the scalar action on V_λ is a cited spectrum field",
+        "reviewed_at": "2026-12-11T16:29:26.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "jm_elements_commute_hecke (sibling jucys-murphy-central-elements-qou.lean:186) proves the J_k commute and jm_esymm_central_hecke (:198) proves heckeJMElemSymm d · x = x · heckeJMElemSymm d for every x in H_n(q) with q·qi = 1, i.e. P_ℓ ∈ Z(H_n(q)), via heckeJM_elemSymm_central. The .md clause that P_ℓ acts on V_λ by e_ℓ({q^{2c(□)}}) rests on HeckeJMSpectrum.spectrum_theorem, a structure field matching the cited Mathas Thm 3.20 / Murphy 1992, not a Lean proof."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1841,6 +1879,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1dd801a83aee",
+          "ts": "95b7190e43e0",
+          "lean": "af5174890048"
+        },
+        "result": "warn",
+        "notes": "Commutation and centrality of e_ℓ(J₁..J_n) proved over any CommRing; the scalar action on V_λ is a cited spectrum field",
+        "reviewed_at": "2026-12-11T16:29:27.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "jm_elements_commute_hecke (sibling jucys-murphy-central-elements-qou.lean:186) proves the J_k commute and jm_esymm_central_hecke (:198) proves heckeJMElemSymm d · x = x · heckeJMElemSymm d for every x in H_n(q) with q·qi = 1, i.e. P_ℓ ∈ Z(H_n(q)), via heckeJM_elemSymm_central. The .md clause that P_ℓ acts on V_λ by e_ℓ({q^{2c(□)}}) rests on HeckeJMSpectrum.spectrum_theorem, a structure field matching the cited Mathas Thm 3.20 / Murphy 1992, not a Lean proof."
       }
     ],
     "da-citation-misuse": [

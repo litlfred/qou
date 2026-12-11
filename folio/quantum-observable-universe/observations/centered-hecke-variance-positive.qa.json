@@ -1402,6 +1402,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6a880b887d68",
+          "ts": "87f28be6b15a",
+          "lean": "00b4eac53ddc",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/centered_hecke_variance_positive.lean"
+        },
+        "result": "pass",
+        "notes": "Closed form, positivity, minimum 3/4 at q^2 = 1, gap to 1 and Wenzl identity all stated.",
+        "reviewed_at": "2026-12-11T16:45:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "centered_hecke_variance_positive (Observations/centered_hecke_variance_positive.lean:209) for q != 0 proves Var = (q^4+q^2+1)/(q^2+1)^2, 0 < Var, 3/4 <= Var < 1, Var = 3/4 iff q^2 = 1, 1 - Var = q^2/(q^2+1)^2 (giving the limits) and Var*[2]^3 = [4]+[2]; centeredVariance_eq_trace ties it to tr(sigma~^2) in H_2."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1749,6 +1769,26 @@
         "reviewed_at": "2026-11-24T11:20:35.352Z",
         "reviewed_tree": "40c7b5a1b411cff4e20b9f5ed4ed24249aa0a100",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "6a880b887d68",
+          "ts": "87f28be6b15a",
+          "lean": "00b4eac53ddc",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/centered_hecke_variance_positive.lean"
+        },
+        "result": "pass",
+        "notes": "Closed form, positivity, minimum 3/4 at q^2 = 1, gap to 1 and Wenzl identity all stated.",
+        "reviewed_at": "2026-12-11T16:45:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "centered_hecke_variance_positive (Observations/centered_hecke_variance_positive.lean:209) for q != 0 proves Var = (q^4+q^2+1)/(q^2+1)^2, 0 < Var, 3/4 <= Var < 1, Var = 3/4 iff q^2 = 1, 1 - Var = q^2/(q^2+1)^2 (giving the limits) and Var*[2]^3 = [4]+[2]; centeredVariance_eq_trace ties it to tr(sigma~^2) in H_2."
       }
     ],
     "da-citation-misuse": [

@@ -69,7 +69,7 @@ ties the five `decide`-counts to `centralBinom n / (n+1)`.
 ## Base ring (§7c)
 
 Pure `ℕ` / `Fin n` combinatorics — no `R`, no ordering on a base ring, no
-`Real`, no archimedean construct, no substrate `q₀`. The free-probability
+`Real`, no archimedean construct, no aether `q₀`. The free-probability
 *algebra* stays generic in `FreeCumulants.lean`; this file only counts
 partitions.
 -/

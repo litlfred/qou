@@ -139,6 +139,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "655345ed20e6",
+          "ts": "f190999cdd6f",
+          "lean": "64ac69fdd024",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/FigureEightSelfDuality.lean"
+        },
+        "result": "fail",
+        "notes": "Item 1 (all N) weakened to the ordinary Jones polynomial; item 2 reduced to a generic real-number lemma",
+        "reviewed_at": "2026-12-11T17:03:41.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "figure_eight_self_dual_real_volume (lean/QOU/BraidsAndKnots/FigureEightSelfDuality.lean:375) states a mirror-word/flip witness, laurentBar jonesFigureEight = jonesFigureEight (N = 2 only), the trefoil contrast, and ∀ cs p, cs+cs = k p → cs ≡ 0 or p/2. The .md's J_N(4_1;q) = J_N(4_1;q^-1) for all N, CS(4_1) = 0 and item 3 are not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -544,6 +564,26 @@
         "reviewed_at": "2026-11-24T12:46:43.378Z",
         "reviewed_tree": "8be87afe11abbc9de6e68f0b1774c4d482650705",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "655345ed20e6",
+          "ts": "f190999cdd6f",
+          "lean": "64ac69fdd024",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/FigureEightSelfDuality.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: ∀N claim formalised only at N=2, undisclosed",
+        "reviewed_at": "2026-12-11T17:03:41.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: L(B) (:375) checks bar-invariance of one Jones polynomial and a generic modular-arithmetic fact about reals, while S(B) item 1 quantifies over all colours N; items 2-3 rest on citations (neumann-zagier1985, neumann-reid) and no authorNote records that the Lean covers only N = 2."
       }
     ],
     "da-citation-misuse": [

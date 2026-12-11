@@ -1285,6 +1285,46 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "db95f502be2f",
+          "ts": "1e6f91026251",
+          "lean": "91a76433bb00",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent/neutron_proton_splitting.lean"
+        },
+        "result": "pass",
+        "notes": "Traced volumes built from the quark words uud/udd via the convention-D transfer matrices at z=q^3/(q^2+1); closed forms, ordering Φ(udd) ≤ Φ(uud) for q ≥ 1 with equality iff q=1, splitting α·log[q²(q⁴+q²+2)(q⁴+1)/(q²+1)³], positivity iff α>0 ∧ q>1. Narrative proof explains exactly these steps. No measured value.",
+        "reviewed_at": "2026-12-11T19:20:20.000Z",
+        "reviewed_sha": "1e07de282ce0e25bcd99dd853898f168fa1320d9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:strengthen-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/LiftingDescent/neutron_proton_splitting.lean:227 neutron_proton_splitting_from_words"
+      },
+      {
+        "field_hash": {
+          "md": "db95f502be2f",
+          "ts": "1e6f91026251",
+          "lean": "91a76433bb00",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent/neutron_proton_splitting.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Prose derivation (per-generator traced volumes at z=q^3/(q^2+1), closed forms of Phi(uud), Phi(udd), difference log[q^2(q^4+q^2+2)(q^4+1)/(q^2+1)^3], factorisation (q^2-1)(q^8+2q^6+4q^4+2q^2+1), ordering with equality iff q=1, splitting >=0 and >0 iff alpha>0 and q>1) matches tracedVolumeUud_eq, tracedVolumeUdd_eq, tracedVolume_sub, tracedVolume_order and neutron_proton_splitting_from_words step for step.",
+        "reviewed_at": "2026-12-11T19:52:59.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "neutron_proton_splitting.lean:227"
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1386,6 +1426,46 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5437a69493f9",
+          "ts": "e64c8841bb56",
+          "lean": "97deae90bb48",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent/neutron_proton_splitting.lean"
+        },
+        "result": "fail",
+        "notes": "Lean pins Phi(uud), Phi(udd) and alpha as decimal class fields (-0.6149, -0.8964, 3.7449) and derives 3.7449 * 0.2815 by arithmetic; that Phi are the quantum-dilogarithm volumes of the quark orderings is not stated (fake numeric wrapper).",
+        "reviewed_at": "2026-12-11T16:38:32.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem neutron_proton_splitting [NeutronProtonSplittingNumerics] (lean/QOU/LiftingDescent/neutron_proton_splitting.lean:113, namespace QOU.Torsion) proves predictedNeutronProtonSplitting = 3.7449 * 0.2815 from fields alpha_val : alpha = 3.7449, Phi_uud_val : Phi_uud = -0.6149, Phi_udd_val : Phi_udd = -0.8964. Its docstring admits the traced-volume construction is not ported, so the .md's Delta m = alpha |Phi(udd) - Phi(uud)| with Phi the Markov traced volumes is replaced by hypothesised decimals."
+      },
+      {
+        "field_hash": {
+          "md": "db95f502be2f",
+          "ts": "1e6f91026251",
+          "lean": "91a76433bb00",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent/neutron_proton_splitting.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: neutron_proton_splitting_from_words: volumes built from the quark words via the cleared convention-D transfer matrices, alpha and q free, no decimal in any statement or proof (decimals only in the module docstring), hypotheses hα, hq used; non-vacuous iff conclusion. Archimedean (Real.log) is intrinsic to the log volume.",
+        "reviewed_at": "2026-12-11T19:52:59.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "neutron_proton_splitting.lean:227"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1808,6 +1888,46 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "5437a69493f9",
+          "ts": "e64c8841bb56",
+          "lean": "97deae90bb48",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent/neutron_proton_splitting.lean"
+        },
+        "result": "fail",
+        "notes": "Lean pins Phi(uud), Phi(udd) and alpha as decimal class fields (-0.6149, -0.8964, 3.7449) and derives 3.7449 * 0.2815 by arithmetic; that Phi are the quantum-dilogarithm volumes of the quark orderings is not stated (fake numeric wrapper).",
+        "reviewed_at": "2026-12-11T16:38:32.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem neutron_proton_splitting [NeutronProtonSplittingNumerics] (lean/QOU/LiftingDescent/neutron_proton_splitting.lean:113, namespace QOU.Torsion) proves predictedNeutronProtonSplitting = 3.7449 * 0.2815 from fields alpha_val : alpha = 3.7449, Phi_uud_val : Phi_uud = -0.6149, Phi_udd_val : Phi_udd = -0.8964. Its docstring admits the traced-volume construction is not ported, so the .md's Delta m = alpha |Phi(udd) - Phi(uud)| with Phi the Markov traced volumes is replaced by hypothesised decimals."
+      },
+      {
+        "field_hash": {
+          "md": "db95f502be2f",
+          "ts": "1e6f91026251",
+          "lean": "91a76433bb00",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent/neutron_proton_splitting.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Strongest case: the prose's 'positive uu / negative dd crossing' sign language has no Lean counterpart (Lean only has the d-shift 0,-h/2,-h), and the comparison label rem:neutron-proton-mass-splitting-comparison is cited only in a Lean docstring. Neither changes the claim; no divergence in content.",
+        "reviewed_at": "2026-12-11T19:52:59.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "neutron_proton_splitting.lean:178"
       }
     ],
     "da-citation-misuse": [

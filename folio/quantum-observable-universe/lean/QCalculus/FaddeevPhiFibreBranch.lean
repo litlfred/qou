@@ -4,7 +4,7 @@
 This is the **payoff** of the Φ_b combinatorial workplan (bean `qou-lgpb`,
 PR #3768): a *genuine, sorry-free* discharge of a Faddeev-Φ-style shift structure
 on the `|q| = 1` **root-of-unity fibre branch**, complementing
-`QOU.MathlibExt.PhiBProd`'s discharge on the `Im b² > 0` **substrate branch**.
+`QOU.MathlibExt.PhiBProd`'s discharge on the `Im b² > 0` **aether branch**.
 Together the two branches close gap **G2** (fibre-regime construction) of
 `docs/audits/2026-07-13-phib-proof-status-and-monodromy-datum-gap-audit.md`.
 

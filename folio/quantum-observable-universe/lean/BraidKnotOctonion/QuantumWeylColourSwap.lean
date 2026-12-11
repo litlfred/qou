@@ -81,4 +81,14 @@ theorem Tw_not_swap (q : K) (c : K) (H : ∀ w, Tw q w = fun a b d => c * swapT 
   simp [Tw, swapT, sw, e] at h
   linear_combination -h
 
+/-- **Items 1–3 of `prop:quantum-weyl-colour-swap`, for `Tw` as tabulated here.** `Tw` commutes with
+both Jimbo braidings, fixes `ε_q`, and is a scalar multiple of the bare relabelling only if
+`q² = 1`. That `Tw` is Lusztig's `T` acting through the iterated coproduct is the exact probe's
+computation, not proved in this file. -/
+theorem quantum_weyl_colour_swap (q : K) (hq : q ≠ 0) :
+    (∀ w : T3 K, R12 q (Tw q w) = Tw q (R12 q w) ∧ R23 q (Tw q w) = Tw q (R23 q w)) ∧
+    Tw q (eps q) = eps q ∧
+    ∀ c : K, (∀ w, Tw q w = fun a b d => c * swapT w a b d) → q ^ 2 = 1 :=
+  ⟨fun w => ⟨Tw_R12 q hq w, Tw_R23 q hq w⟩, Tw_eps q hq, fun c H => Tw_not_swap q c H⟩
+
 end QOU.Braiding.QuantumWeylColourSwap

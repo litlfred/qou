@@ -156,7 +156,7 @@ is afforded by the seminormal matrices
 
 Both have spectrum `{q, -q⁻¹}` (trace `q - q⁻¹`, determinant `-1`), so each satisfies the quadratic
 relation by Cayley–Hamilton; the braid relation is the genuine `2×2` identity verified here for all
-`q ≠ 0`.  This crosses the substrate→archimedean wall (§7c), so we specialise to `K := ℝ`. -/
+`q ≠ 0`.  This crosses the aether→archimedean wall (§7c), so we specialise to `K := ℝ`. -/
 
 section Seminormal21
 

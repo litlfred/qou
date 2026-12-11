@@ -262,7 +262,7 @@ theorem variational_transport {C : Type u} [CategoryTheory.Category.{v} C]
 /-! ### The rank-2 field space and the bridge back to the scalars
 
 Added 2026-09-15 with the retype (`qou-h0ou`).  Two things keep the retype
-honest.  The field space is inhabited by something the substrate already
+honest.  The field space is inhabited by something the aether already
 carries, so the new slots are not empty by construction; and the scalar
 equation this file stated before the retype is *recoverable* from the rank-2
 one, so the change is a refactor rather than a replacement.
@@ -281,7 +281,7 @@ co-pairing used here. -/
     `fh.obj ⊗ fh.obj ⟶ 𝟙_ C` verbatim — a `PairingSpace`.
 
     So the retyped Einstein and stress slots have an inhabitant supplied by the
-    substrate itself; the rank-2 field space is not a wider type with nothing
+    aether itself; the rank-2 field space is not a wider type with nothing
     in it. -/
 def frobeniusPairing {C : Type u} [CategoryTheory.Category.{v} C]
     [CategoryTheory.MonoidalCategory C]
@@ -356,7 +356,7 @@ structure Observation (C : Type u) [CategoryTheory.Category.{v} C]
   morphism : fh.obj ⟶ fh.obj
   /-- **Frobenius compatibility**: `λ ∘ O = λ`. -/
   frobenius_compat : morphism ≫ fh.frobeniusForm = fh.frobeniusForm
-  /-- **Substrate perturbation**: the induced shift `δq`. -/
+  /-- **Aether perturbation**: the induced shift `δq`. -/
   substrate_shift : (𝟙_ C) ⟶ (𝟙_ C)
 
 /-! ### Archimedean observation -/

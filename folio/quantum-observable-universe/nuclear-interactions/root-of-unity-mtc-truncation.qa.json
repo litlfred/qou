@@ -1260,6 +1260,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ceafd6e8a7e7",
+          "ts": "f3d18c3afbd9",
+          "lean": "4adf1ed38f6e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/RootOfUnityMTCTruncation.lean"
+        },
+        "result": "fail",
+        "notes": "Free columnCount/inTruncation make the class trivially inhabited; q is not a root of unity and MTC_k is absent.",
+        "reviewed_at": "2026-12-11T16:45:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class RootOfUnityMTCTruncation (RootOfUnityMTCTruncation.lean:45) has free columnCount and inTruncation with truncation_holds; the file's def canonical (columnCount := 0) inhabits it. q is unconstrained, and the MTC structure, anyon identification and LR fusion rules of the .md are not encoded."
       }
     ],
     "da-citation-misuse": [
@@ -1499,6 +1519,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ceafd6e8a7e7",
+          "ts": "f3d18c3afbd9",
+          "lean": "4adf1ed38f6e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/RootOfUnityMTCTruncation.lean"
+        },
+        "result": "fail",
+        "notes": "Vacuous class: columnCount/inTruncation are free fields (the trivial def canonical inhabits it), q is never constrained to e^{2πi/k}, and the MTC_k/anyon identification the md calls the conjecture is absent; the .ts deprecation note records the statement as FALSE; no tracking beans",
+        "reviewed_at": "2026-12-11T16:08:07.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class RootOfUnityMTCTruncation (R) (q : R) (k : ℕ) (RootOfUnityMTCTruncation.lean:40) has free fields inTruncation, columnCount, inTruncation_iff and truncation_holds : ∀ T, inTruncation (C.nodeOf T). def canonical sets columnCount _ := 0 and inTruncation v := 0 < 2, and the file's own docstring says the class is then discharged 'not by a sorry and not by the conjecture'. The md's claim — simple MTC_k objects are the aether's non-abelian anyons, with fusion matching LR coefficients — has no Lean counterpart. The .ts 2026-11-28 audit note says simple H_n(q)-modules are labelled by e-restricted partitions, so the claim is FALSE as stated."
       }
     ],
     "proof-statement-integrity": [
@@ -1514,6 +1554,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ceafd6e8a7e7",
+          "ts": "f3d18c3afbd9",
+          "lean": "4adf1ed38f6e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/RootOfUnityMTCTruncation.lean"
+        },
+        "result": "fail",
+        "notes": "Free columnCount/inTruncation make the class trivially inhabited; q is not a root of unity and MTC_k is absent.",
+        "reviewed_at": "2026-12-11T16:45:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class RootOfUnityMTCTruncation (RootOfUnityMTCTruncation.lean:45) has free columnCount and inTruncation with truncation_holds; the file's def canonical (columnCount := 0) inhabits it. q is unconstrained, and the MTC structure, anyon identification and LR fusion rules of the .md are not encoded."
       }
     ],
     "proof-no-self-assuming-projection": [

@@ -4543,6 +4543,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "46b57ceb7d64",
+          "ts": "6f8f32bf3d13",
+          "lean": "70f9a263fa34",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/LiftingDescent/tm_dilogarithm_evaluation.lean"
+        },
+        "result": "warn",
+        "notes": "Conjecture (tracked qou-8p6w, qou-3mzf) honestly carried: the open chart evaluation is the class field chart_eval over opaque MI, z, lnq; but negLi2q is DEFINED as the integral, so the .md's second equality ∫ = −Li₂^q(−z) with the series is not formalised despite the name; class D",
+        "reviewed_at": "2026-12-11T16:01:53.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures ‖MI∫_{E_i}(∇_A q, L ∧ F⁺)‖ = ∫_0^{z_i} ln_q(1+t)/t dt = −Li₂^q(−z_i) with Li₂^q(z) = Σ z^n/(n[n]_q). Library theorem tm_dilogarithm_evaluation (lean/QOU/Transcendental/LiftingDescent/tm_dilogarithm_evaluation.lean:112) proves 'MI i = negLi2q (z i)' from class TmDivisorChartInputs (chart_eval : ∀ i, MI i = ∫ t in 0..z i, lnq (1 + t) / t), with negLi2q w := ∫ t in 0..w, lnq (1 + t) / t; lnq and z are opaque. That is an honest hypothesis encoding of the open first equality (the -proof.md sketch names the same missing step), but the series side −Li₂^q(−z) never appears in Lean: the docstring says the series identity is 'not proved here'."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -4612,6 +4632,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "46b57ceb7d64",
+          "ts": "6f8f32bf3d13"
+        },
+        "result": "warn",
+        "notes": "Conjecture honestly carried as a hypothesis class over opaque MI, z, lnq (not free fields, no instance); but ln_q is opaque and the series side −Li₂^q(−z) = Σ z^n/(n[n]_q) is not stated",
+        "reviewed_at": "2026-12-11T16:32:13.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "tm_dilogarithm_evaluation (lean/QOU/Transcendental/LiftingDescent/tm_dilogarithm_evaluation.lean:112) proves 'MI i = negLi2q (z i)' from class TmDivisorChartInputs (line 84: 'chart_eval : ∀ i : ℕ, MI i = ∫ t in (0 : ℝ)..(z i), lnq (1 + t) / t'), with negLi2q defined as that integral (line 77) and MI, lnq, z opaque (lines 57-66). The .md's first equality is thus the class field (the open part, honestly a hypothesis); its second equality with the series Li₂^q is only in a docstring ('termwise integration; not proved here')."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -6178,6 +6216,24 @@
         "reviewed_at": "2026-11-21T21:45:00.000Z",
         "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
         "evidence": "Re-read at 6f81356. The closing note now reads 'The series converges for |z| < q; for other z_i > -1 both sides are meant by analytic continuation. The Lean field chart_eval carries no hypothesis on the domain of z_i.' in place of 'and z_i > -1, so that ln_q(1+t) is defined on the whole interval of integration'. Fixed: the .md now states that the Lean field has no domain hypothesis, so the two statements no longer differ silently."
+      },
+      {
+        "field_hash": {
+          "md": "46b57ceb7d64",
+          "ts": "6f8f32bf3d13"
+        },
+        "result": "warn",
+        "notes": "Partial: open chart evaluation is an explicit hypothesis, not faked; the theorem is the field plus a definitional rewrite, and the series identity of S(B) is absent; disclosed in docstrings",
+        "reviewed_at": "2026-12-11T16:32:13.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection: tm_dilogarithm_evaluation (line 112) is ctx.chart_eval composed with the rfl lemma negLi2q_integral_representation, so it proves nothing beyond its hypothesis, and lnq being opaque means the right side is not the q-logarithm integral of the .md. Partly rebutted: the docstrings say 'Not derived here: this returns the class field' and the earlier rfl-tautology was removed (bean qou-t4cv). The −Li₂^q(−z_i) series equality remains unencoded."
       }
     ],
     "da-citation-misuse": [

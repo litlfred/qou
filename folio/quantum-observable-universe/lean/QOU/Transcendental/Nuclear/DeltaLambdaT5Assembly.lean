@@ -19,7 +19,7 @@ where `cuspModulus = √3/4` is the proved geometric datum and
   expands to S(q₀) = A_ω · κ · (Re²u − Im²u). This is pure composition:
   `S_eq` (channel) + `imV₄₁` (cusp geometry).
 
-* `s_channel_at_substrate` — specializes to the substrate meridian: if
+* `s_channel_at_substrate` — specializes to the aether meridian: if
   `Re(u(q₀)) = ln q₀`, then S(q₀) = A_ω · κ · (ln²q₀ − ϑ_K²) where
   `ϑ_K = Im(u(q₀))`.
 
@@ -29,7 +29,7 @@ where `cuspModulus = √3/4` is the proved geometric datum and
   a bean and a probe docstring before it was caught (PR #4513, bean `qou-5nze`).
   Nothing below establishes `hRe`; it is assumed wherever it appears.
 
-  The one corpus object that could discharge it does not: the substrate-matched
+  The one corpus object that could discharge it does not: the aether-matched
   Murakami meridian (`Knot.DeformedMeridianWinding`) has real part `N·ln q₀`,
   so `hRe` would force the degenerate colour `N = 1`, and the resulting
   quantization `Im u = −2πk` is refuted by the measured anchor signs. Proved
@@ -69,7 +69,7 @@ theorem s_channel_expanded {S : ℝ → ℝ} [ch : SDeformedVolumeChannel S]
   rw [h1, hV]
   exact binding_formula_of_imV₄₁ ch.A_ω (ch.u q₀)
 
-/-- **T5 at substrate: S = A_ω · κ · (ln²q₀ − ϑ²).** For a channel whose
+/-- **T5 at aether: S = A_ω · κ · (ln²q₀ − ϑ²).** For a channel whose
 deformation map `u` has `Re(u(q₀)) = ln q₀` (`hRe` — an ASSUMPTION on the
 channel, not a proved fact; see the module docstring) and `Im(u(q₀)) = ϑ` (the
 open angular deformation), the S-leak becomes explicit two-parameter
@@ -85,7 +85,7 @@ theorem s_channel_at_substrate {S : ℝ → ℝ} [ch : SDeformedVolumeChannel S]
     S q₀ = ch.A_ω * cuspModulus * (Real.log q₀ ^ 2 - ϑ ^ 2) := by
   rw [s_channel_expanded hV hq, hRe, hIm]
 
-/-- **T5 sign characterization.** Under the substrate specialization: S > 0
+/-- **T5 sign characterization.** Under the aether specialization: S > 0
 iff |ϑ_K| < |ln q₀| (boost-dominated, muon-type), S < 0 iff |ϑ_K| > |ln q₀|
 (spin-dominated, proton-type). Conditional on A_ω > 0. -/
 theorem s_channel_sign_pos {S : ℝ → ℝ} [ch : SDeformedVolumeChannel S]
@@ -111,7 +111,7 @@ theorem s_channel_sign_neg {S : ℝ → ℝ} [ch : SDeformedVolumeChannel S]
   linarith
 
 /-- **T5 boost-spin critical balance (`qou-w49j`).** At the critical angular
-threshold `ϑ² = (ln q₀)²`, the substrate S-channel vanishes identically (`S q₀ = 0`). -/
+threshold `ϑ² = (ln q₀)²`, the aether S-channel vanishes identically (`S q₀ = 0`). -/
 theorem s_channel_eq_zero_of_sq_eq {S : ℝ → ℝ} [ch : SDeformedVolumeChannel S]
     (hV : ch.V = V₄₁) {q₀ : ℝ} (hq : 1 < q₀)
     (hRe : (ch.u q₀).re = Real.log q₀)

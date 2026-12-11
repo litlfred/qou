@@ -901,7 +901,7 @@ With `ElectroweakDressingFactor` discharged unconditionally by Woronowicz's norm
 on `O_q(SU(2))` (`electroweakDressingFactor_iff_half_qInt2`), the entire electroweak weak-scale
 conditional chain reduces to this single geometric scale-identification premise (`qou-vewd`). -/
 class BringZeroModeScaleIdentification (q Nv : ℝ) : Prop where
-  /-- Substrate deformation parameter lies in `1 < q`. -/
+  /-- Aether deformation parameter lies in `1 < q`. -/
   one_lt_q : 1 < q
   /-- Weak-to-proton crossing scale `N_v = v_weak / m_p` is strictly positive. -/
   Nv_pos : 0 < Nv

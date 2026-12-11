@@ -67,7 +67,7 @@ And the ratio the data can be checked against is scale-free:
   packing whose surface count obeys `A_surf = c·A^{2/3}`. That is standard packing geometry
   and is *stated as a hypothesis* everywhere it is used; proving an isoperimetric bound for
   sphere packings is not attempted.
-* **NOT derived, and this is the honest gap:** that the substrate *emits* such a coordination
+* **NOT derived, and this is the honest gap:** that the aether *emits* such a coordination
   graph. #6611's decision frame §5.2 asks for an edge set derived **from the braid geometry**;
   this file assumes a packing instead, which is a weaker input. The linking-vs-self-energy
   amplitude assignment (`qou-brng`) remains the open input, exactly as

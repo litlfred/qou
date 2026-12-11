@@ -6,7 +6,7 @@ import Mathlib.Data.Real.Basic
 **Proposition** ([`prop:non-self-intersection`](../../../quantum-observable-universe/braids-and-knots/non-self-intersection.md)).
 
 *Let `ϱ` be a knot embedding with categorical Möbius energy
-`E_cat(ϱ)`, and let `q ≠ 1` be the substrate parameter.  The
+`E_cat(ϱ)`, and let `q ≠ 1` be the aether parameter.  The
 non-cocommutativity of the Hopf structure at `q ≠ 1` provides a
 categorical obstruction to self-intersection: the energy
 `𝔪(ϱ)` diverges whenever two non-adjacent strands of `ϱ` approach
@@ -23,7 +23,7 @@ namespace QOU.Braiding
 
 /-- Abstract context for the non-self-intersection divergence claim. -/
 class NonSelfIntersectionContext where
-  /-- The substrate parameter `q`, with `q ≠ 1`. -/
+  /-- The aether parameter `q`, with `q ≠ 1`. -/
   q : ℝ
   q_ne_one : q ≠ 1
   /-- The categorical Möbius energy of a knot embedding `ϱ`. -/

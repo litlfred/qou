@@ -1,6 +1,9 @@
 import Mathlib.Algebra.Ring.Units
 import Mathlib.Algebra.Group.Invertible.Basic
 import Mathlib.Tactic.Ring
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Q_β energy scale: per-Hecke-step energy and the counit closed form
@@ -11,15 +14,16 @@ Companion to `QOU/Interactions/qbeta_counit_vs_trace.lean` and the audit
 The β-decay Q-value is the framework's relation
 `Q_β = ε(Δ) · 𝔈₀`, where
 
-* `ε(Δ)` is the **Frobenius counit** of the neutron−proton normal-form
-  difference (the *net reduction content* — see the companion file), and
+* `ε(Δ)` is the **coordinate-sum functional** `σ ↦ 1` (not a counit: it is not
+  multiplicative) evaluated on the neutron−proton normal-form difference (the
+  *net reduction content*), and
 * `𝔈₀` is the **energy of one Hecke reduction step** `σ² → hσ + 𝟙`
   (`content/.../particle-interactions/energy-scale-planck.md`):
   `𝔈₀ = m_e · c_q² · ℏ_q^E` with information-speed-squared
   `c_q² = 1/(q−1)²` and action-per-tick `ℏ_q^E = (q−1)/q`.
 
 So `Q_β = (net reduction content) × (energy per Hecke step)` — a
-**counit (transition) observable**, categorically distinct from the
+**coordinate-sum (transition) observable**, categorically distinct from the
 Markov-trace (static loop / partition-function) mass. These lemmas pin the
 two algebraic facts the resolution rests on:
 
@@ -104,5 +108,56 @@ theorem Qbeta_closed (me : R) (q d : Rˣ) (hd : (d : R) = (q : R) - 1) :
           * (((↑d⁻¹ : R) * (d : R)) * ((↑d⁻¹ : R) * (d : R))) := by ring
     _ = me * ((q : R) + 1) * ((q : R) ^ 2 - 2 * (q : R) - 1) * ⅟(2 : R)
             * (↑q⁻¹ : R) ^ 3 := by rw [hdi, mul_one, mul_one]
+
+/-! ## The difference element `Δ = NF(n) − NF(p)` and its coordinate sum -/
+
+/-- Product `(a₀ + a₁σ₀)(b₀ + b₁σ₁)` in `H₃(q)`, in the normal-form basis
+    `(1, σ₀, σ₁, σ₀σ₁, σ₁σ₀, σ₀σ₁σ₀)`. No Hecke reduction is needed: `σ₀σ₁` is a basis word. -/
+def linProd (a0 a1 b0 b1 : R) : Fin 6 → R := ![a0 * b0, a1 * b0, a0 * b1, a1 * b1, 0, 0]
+
+/-- Single-wrap proton normal form `NF(p) = σ₀(σ₁ − h/2)`. -/
+def nfProton (h : R) : Fin 6 → R := linProd 0 1 (-(h * ⅟(2 : R))) 1
+
+/-- Single-wrap neutron normal form `NF(n) = (σ₀ − h/2)(σ₁ − h)`. -/
+def nfNeutron (h : R) : Fin 6 → R := linProd (-(h * ⅟(2 : R))) 1 (-h) 1
+
+/-- `Δ = NF(n) − NF(p)`. -/
+def nfDelta (h : R) : Fin 6 → R := nfNeutron h - nfProton h
+
+/-- Coordinate-sum functional `σ ↦ 1` on the normal-form basis. -/
+def coordSum (v : Fin 6 → R) : R := v 0 + v 1 + v 2 + v 3 + v 4 + v 5
+
+/-- The shared `σ₀σ₁` term cancels: `Δ = (h²/2)·1 − (h/2)σ₀ − (h/2)σ₁`. -/
+theorem nfDelta_eq (h : R) :
+    nfDelta h = ![h ^ 2 * ⅟(2 : R), -(h * ⅟(2 : R)), -(h * ⅟(2 : R)), 0, 0, 0] := by
+  have h2 : (2 : R) * ⅟(2 : R) = 1 := mul_invOf_self 2
+  funext i
+  fin_cases i <;> simp [nfDelta, nfNeutron, nfProton, linProd] <;>
+    first | ring1 | linear_combination h * h2
+
+/-- `ε(Δ) = h²/2 − h`. -/
+theorem coordSum_nfDelta (h : R) : coordSum (nfDelta h) = h ^ 2 * ⅟(2 : R) - h := by
+  simp [coordSum, nfDelta, nfNeutron, nfProton, linProd]
+  ring
+
+/-- With `h = q − q⁻¹`, `ε(Δ) = (q²−1)(q²−2q−1)/(2q²)`. -/
+theorem coordSum_nfDelta_eq_epsNPq (q : Rˣ) :
+    coordSum (nfDelta ((q : R) - (↑q⁻¹ : R))) = epsNPq q := by
+  rw [coordSum_nfDelta]
+  have hqi : (q : R) * (↑q⁻¹ : R) = 1 := Units.mul_inv q
+  have h2 : (2 : R) * ⅟(2 : R) = 1 := mul_invOf_self 2
+  unfold epsNPq
+  linear_combination ((q : R) - (↑q⁻¹ : R)) * h2
+    - ⅟(2 : R) * (((q : R) - (↑q⁻¹ : R)) * ((q : R) - 2) + (q : R) * ((q : R) - 2 - (↑q⁻¹ : R))
+      + (q : R) * ((q : R) - 2) * ((q : R) * (↑q⁻¹ : R) - 1)) * hqi
+
+/-- **`prop:qbeta-counit-closed-form`.** For the single-wrap typed-crossing normal forms,
+    the coordinate sum of `Δ = NF(n) − NF(p)` times the per-Hecke-step energy is
+    `ε(Δ) · 𝔈₀ = m_e (q+1)(q²−2q−1) / (2q³)`. -/
+theorem Qbeta_closed_of_typed_crossings (me : R) (q d : Rˣ) (hd : (d : R) = (q : R) - 1) :
+    coordSum (nfDelta ((q : R) - (↑q⁻¹ : R))) * E0 me q d
+      = me * ((q : R) + 1) * ((q : R) ^ 2 - 2 * (q : R) - 1) * ⅟(2 : R)
+          * (↑q⁻¹ : R) ^ 3 := by
+  rw [coordSum_nfDelta_eq_epsNPq, Qbeta_closed me q d hd]
 
 end QOU.Interactions.QBetaEnergyScale

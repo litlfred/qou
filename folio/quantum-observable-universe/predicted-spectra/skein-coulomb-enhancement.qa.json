@@ -1172,6 +1172,25 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: the electron label T_{2,3} replaced by e^- and the outgoing state now 'exits the Hopf link', in line with the 2026-11-21 electron ruling (sigma0 sigma1 sigma0, Hopf closure); the Lean and the enhancement formula are unchanged. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: The Lean ref `skein_coulomb_enhancement` (sibling .lean:247) is a `noncomputable def`, not a proposition. The theorems around it (F ≥ 1, limit 1, monotone in η) are genuine but generic facts about x/(1−e^{−x}). They say nothing about the claim that the Skein crossings *produce* F. The Lean also uses a different coupling: `sommerfeldParam` (.lean:33-34) takes η = (q−q⁻¹)·λ_α·Z/β with λ_α free, while md:18 sets α_EM(q) = q⁻¹/([9]_q[10]_q). Inline derivation (md:20-51) is a non sequitur. Z crossings of weight q give a coherent product q^Z (md:33). The text then switches to Coulomb partial-wave phases arg Γ(ℓ+1+iη_q) (md:36-38) and the textbook Sommerfeld/Fermi factor (md:41-49) with no link from q^Z. False step: md:33 calls an electron-proton crossing \"between two like-charge constituents\"; e⁻ and p are opposite charge, and the attractive sign is what makes F ≥ 1 for β⁻. Physical/empirical content: the decay rate ∝ \\ | ψ_e(0)\\ | ²."
+      },
+      {
+        "field_hash": {
+          "md": "aa332a050616",
+          "ts": "87a566020ccb",
+          "lean": "1aa71a49d4c4"
+        },
+        "result": "warn",
+        "notes": "Now rem:, honestly labelled heuristic in both md and Lean; the Lean proves analytic facts about F(η) = 2πη/(1−e^{−2πη}), but its Sommerfeld parameter uses (q − 1/q)·λ_α in place of the md's α_EM(q) = q⁻¹/([9]_q[10]_q) (Class D/C drift).",
+        "reviewed_at": "2026-12-11T16:01:37.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'F_q(Z, E) = 2πη_q/(1 − e^{−2πη_q})', 'η_q = α_EM(q)·Z/β_e', 'α_EM(q) = q⁻¹/([9]_q·[10]_q)', and 'the factor F_q is a modelling identification rather than a result'. Lean: def sommerfeldParam (q) (lambda_alpha) (Z) (beta_e) : ℝ := (q - 1/q) * lambda_alpha * Z / beta_e (skein-coulomb-enhancement.lean:37-38), skeinCoulombFactor (l.43), skein_coulomb_enhancement := skeinCoulombFactor (sommerfeldParam ...) (l.251-253), with skeinCoulombFactor_ge_one (l.50), skeinCoulombFactor_limit_one (l.84) and skeinCoulombFactor_monotone_eta (l.169) proved. The coupling in Lean is a free λ_α times q − q⁻¹, not the q-integer formula of prop:em-coupling-projection; the header correctly says nothing derives the Sommerfeld factor from crossings."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -1206,6 +1225,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "aa332a050616",
+          "ts": "87a566020ccb",
+          "lean": "1aa71a49d4c4"
+        },
+        "result": "n/a",
+        "notes": "block is now a remark; no result-block Lean statement to judge",
+        "reviewed_at": "2026-12-11T16:43:02.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Current .ts kind is remark, so the statement-integrity and Lean/narrative divergence criteria do not apply."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1531,6 +1569,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "aa332a050616",
+          "ts": "87a566020ccb",
+          "lean": "1aa71a49d4c4"
+        },
+        "result": "n/a",
+        "notes": "block is now a remark; no result-block Lean statement to judge",
+        "reviewed_at": "2026-12-11T16:43:03.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Current .ts kind is remark, so the statement-integrity and Lean/narrative divergence criteria do not apply."
       }
     ],
     "da-citation-misuse": [

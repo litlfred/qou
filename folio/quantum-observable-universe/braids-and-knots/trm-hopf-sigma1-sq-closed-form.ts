@@ -3,13 +3,19 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:trm-hopf-sigma1-sq-closed-form",
   lean: {
-    ref: "qou:BraidKnotOctonion.TrMHopfSigma1SqClosedForm",
+    ref: "qou:QOU.BraidsAndKnots.TrMHopfSigma1SqFromHecke.trM_sigma0_sq_conventionD",
     validation: "not_checked",
   },
   title: "Closed form for the canonical Markov trace of $\\sigma_1^2$ (positive Hopf braid)",
   tags: ["hecke-algebra", "markov-trace", "closed-form", "hopf-braid", "binomial-series"],
   uses: ["thm:markov-trace-ring-level"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body:
+        "Formalised under the owner ruling of 2026-12-11 (\"Formalise now\"). New module `QOU/BraidsAndKnots/TrMHopfSigma1SqFromHecke.lean` computes $\\mathrm{tr}(\\sigma_1^2)$ on the presented Iwahori–Hecke tower `QOU.SchurWeyl.Hecke` (a `RingQuot` of the free algebra) for every `MarkovTraceFamily`: `trM_sigma0_sq` gives $(q-q_i)z + q q_i$ on every level from the quadratic relation, linearity, $\\mathrm{tr}(1)=1$, $\\mathrm{tr}(\\sigma_1)=z$ and the consistency axiom; `trM_sigma0_sq_conventionD` gives $(q^4+1)/(q^2+1)$ at $q_i = q^{-1}$, $z = q^3/(q^2+1)$; `conventionD_alt_forms` proves the two other closed forms; `eps_expansion` fixes the Taylor coefficients through $\\varepsilon^9$ by a ring identity; `hecke2_trace_sigma_sq_conventionD` checks the value on the concrete rank-two Hecke algebra. Remaining gap: the existence of a Markov trace family on the whole tower at $z \\ne 0$ (Ocneanu) is not formalised in this repository, so the theorem is stated for every such family; bean `qou-gru6`. The comparison with the $c_n$ of $\\mathfrak{Q}_\\beta$ is a remark and is not formalised. The old class `BraidKnotOctonion.TrMHopfSigma1SqClosedForm` is kept.",
+    },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration TrMHopfSigma1SqClosedForm is a class whose field asserts the closed form; the identity $(q-q^{-1})z + 1 = (q^4+1)/(q^2+1)$ at $z = q^3/(q^2+1)$ is proved as `QOU.QBeta.JonesNormalisation.trace_sigma_sq_conventionD`, while the step $\\mathrm{tr}_M(\\sigma_1^2) = (q-q^{-1})z + 1$ from the quadratic relation and the Markov property, the alternative closed forms and the $\\varepsilon$-expansion are not formalised." },
     {
       kind: "note",

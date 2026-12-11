@@ -12,13 +12,12 @@
   ],
   "label": "prf:vertex-algebra-jet-relations",
   "kind": "proof",
-  "title": "Proof of QU/QUO and cohomological relations on the jet bundle",
+  "title": "Proof of observability at every level of the jet bundle",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-vertex-algebra-jet-relations",
-    "papers/quantum-observable-universe/blocks/prop-vertex-algebra-relations",
-    "papers/quantum-observable-universe/blocks/rem-prolongation-categorical"
+    "papers/quantum-observable-universe/blocks/prop-vertex-algebra-relations"
   ],
-  "leanRef": "qou:QOU.VertexAlgebra.JetRelations.euler_level_stable",
+  "leanRef": "qou:QOU.VertexAlgebra.JetRelations.jet_observability",
   "text": "vertex-algebra-jet-relations-proof.md",
   "provenance": "authored"
 }

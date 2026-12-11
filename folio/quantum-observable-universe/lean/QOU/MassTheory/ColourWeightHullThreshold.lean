@@ -21,7 +21,7 @@ WHAT IS PROVED.
     why the letter is affine rather than arbitrary: it is `σ⁻¹ = σ − h` in
     coordinates, not an assumption.
   * `colourWeights_nonneg_iff` — both weights are non-negative **iff** |δ| ≤ 2.
-    An iff, so it says both that the substrate value is admissible and what
+    An iff, so it says both that the aether value is admissible and what
     would have to change for it not to be.
   * `affine_le_max_of_nonneg` — inside the hull, the two-point bound.
   * `target_above_max_forces_outside_hull` — the converse that carries the
@@ -35,7 +35,7 @@ WHAT IS PROVED.
 MEASURED COMPANION.  `computations/meson/delta_freedom_buys_no_magnitude_probe.py`
 supplies the numbers this file's hypotheses are about: δ(q₀) = 0.001375710807,
 weights 0.50034 / 0.49966 (inside), and the target `√B_AME` requiring
-δ = 15.493 — 11262× the substrate value and far past the 2 proved here.
+δ = 15.493 — 11262× the aether value and far past the 2 proved here.
 
 `ℝ` is genuine (§7c): every statement is an inequality between real
 magnitudes.  Nothing here is q-symbolic and nothing needs to be.

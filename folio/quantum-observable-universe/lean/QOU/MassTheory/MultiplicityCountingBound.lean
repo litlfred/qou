@@ -1,7 +1,7 @@
 /-
 # The counting bound behind the multiplicity channel — generic base ring
 
-The substrate half of `QOU/Mass/MultiplicityNotExtensive.lean` (bean
+The aether half of `QOU/Mass/MultiplicityNotExtensive.lean` (bean
 `qou-brng`). Split out under AGENTS.md §7c: nothing in this file needs an
 ordering beyond a linearly ordered ring, no `Real.log`, no `Real.sqrt`, no
 `q`, no anchor. The archimedean consequences — the log-amplitude form, the

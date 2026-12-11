@@ -25,7 +25,7 @@ with explicit **categorical closed-form** entries (sympy-computed,
 verified to 1e-16 against `gram-matrix-dual.witness.json` at q_0).
 
 Each of the 21 upper-triangle entries is a Laurent polynomial in
-`u = √q`, where `q > 0` (substrate hypothesis). The entries with
+`u = √q`, where `q > 0` (aether hypothesis). The entries with
 ONLY even powers of `u` are equivalent to rational functions in `q`;
 the entries with ODD powers carry an explicit `√q` factor.
 
@@ -63,7 +63,7 @@ Over `ℚ(q, z)`, with `z` free, the determinant factors as
 
 and the third factor is `(q²+1)z − q³`. It vanishes **identically in q**
 exactly at `z = q³/(q²+1)` — convention D. So D is not a frame in which this
-Gram happens to be singular at the substrate anchor: **D is a root of the H_3
+Gram happens to be singular at the aether anchor: **D is a root of the H_3
 Gram determinant as a polynomial in `z`.** Under D the form has rank 5, a
 one-dimensional radical spanned by the three-strand q-antisymmetriser, and a
 negative eigenvalue at `q₀` besides.
@@ -116,7 +116,7 @@ Derivation and the six cross-checks (including that this file's own
     `u ≈ 0.6823278038`              (root of `u³ + u − 1 = 0`)
   Equivalently `q ≈ 0.4656` (root of `q³ + 2q² + q − 1 = 0`).
   The original hypothesis `0 < u ∧ u ≠ 1` was therefore too weak.
-  Strengthened to `u > 1` here — covers the framework substrate
+  Strengthened to `u > 1` here — covers the framework aether
   (q_0 ≈ 1.110 ⟹ u_0 ≈ 1.054 > 1) and makes the factorization
   positivity argument tractable in Lean. See
   `docs/audits/2026-05-25-gram-h3-det-second-root-correctness-finding.md`.
@@ -223,7 +223,7 @@ theorem gramMatrix_top_left (u : ℝ) : gramMatrix u 0 0 = 1 := by
 
     revealing a SECOND positive real root at `u ≈ 0.6823278` (the
     real root of `u³+u-1 = 0`) — the older hypothesis `u ≠ 1` was
-    insufficient. The framework substrate has `q_0 ≈ 1.110 > 1`,
+    insufficient. The framework aether has `q_0 ≈ 1.110 > 1`,
     so `u_0 > 1` is the natural domain.
 
     **Proof strategy** (factor-by-factor positivity for `u > 1`):
@@ -242,7 +242,7 @@ theorem gramMatrix_top_left (u : ℝ) : gramMatrix u 0 0 = 1 := by
     - `det(gramMatrix 1) = 0`                    (classical limit)
     - `det(gramMatrix 0.6823278) = 0`            (newly-found root)
     - `det(gramMatrix u_0) ≈ −0.189` at `u_0 ≈ 1.054`
-    - `rank(gramMatrix u_0) = 6`                 (full rank at substrate)
+    - `rank(gramMatrix u_0) = 6`                 (full rank at aether)
 
     -- Ref: [leitner2026]
     The `sorry` is conjectural-conditional per AGENTS.md §3b-cond;
@@ -263,7 +263,7 @@ where
 
 The numerator has degree 44 in u; the only positive real roots are
 `u = 1` (classical limit) and `u ≈ 0.6823` (root of u³+u−1). For
-the framework's substrate domain `u > 1`, all six factors are
+the framework's aether domain `u > 1`, all six factors are
 strictly positive, so the determinant is non-zero.
 
 This section proves the six positivity lemmas + the main theorem
@@ -552,7 +552,7 @@ Three things change and one does not:
 * **The determinant is identically zero**, not merely small: `z_D` is a root
   of the determinant factor `(q²+1)z − q³` (`markovWeightD_root`), so the
   vanishing is an identity in `q`, not a numerical coincidence at the
-  substrate anchor. Proved here by exhibiting the radical rather than by a
+  aether anchor. Proved here by exhibiting the radical rather than by a
   `det_fin_six` expansion — cheaper, and it produces the null direction
   instead of merely asserting one exists.
 * **Positive-definiteness fails.** It fails already from the radical, before
@@ -673,7 +673,7 @@ theorem gramRadicalD_ne_zero (q : ℝ) : gramRadicalD q ≠ 0 := by
 set_option maxHeartbeats 2000000 in
 /-- **THEOREM.** The q-antisymmetriser is annihilated by the canonical Gram:
     `G_D(q) *ᵥ v = 0`, for every real `q` — no positivity, no `q ≠ 0`, no
-    substrate hypothesis. Six row identities, each closed by clearing the
+    aether hypothesis. Six row identities, each closed by clearing the
     `(q²+1)` denominators. -/
 theorem gramMatrixD_mulVec_radical (q : ℝ) :
     (gramMatrixD q).mulVec (gramRadicalD q) = 0 := by
@@ -700,7 +700,7 @@ theorem gramMatrixD_det_eq_zero (q : ℝ) : (gramMatrixD q).det = 0 := by
     This retracts, in the canonical frame, the positive-definiteness reading
     that the C-frame positivity chain (`detFactor1_pos` … `detFactor6_pos`)
     supports. Note what the proof does *not* need: no spectrum, no `q > 1`,
-    no substrate anchor — a single non-zero vector in the radical settles it.
+    no aether anchor — a single non-zero vector in the radical settles it.
     At `q₀` the D-frame spectrum is in fact indefinite (one zero AND one
     negative eigenvalue), which is strictly worse than this theorem says. -/
 theorem gramMatrixD_not_posDef (q : ℝ) : ¬ Matrix.PosDef (gramMatrixD q) := by

@@ -41,7 +41,7 @@ block — the two-row cap takes the carrier from 2 blocks to 1, not from 3 to 2.
 Base ring: a commutative ring `R` per AGENTS.md §7c, with `x⁻¹` read as `Ring.inverse x`
 and the needed denominators (`q`, `2`, `q² + 1`, `q² ± q + 1`) assumed units; over a field
 these are the usual non-vanishing hypotheses. Nothing here is archimedean —
-no ordering, no `Real.sqrt`, no substrate pin.
+no ordering, no `Real.sqrt`, no aether pin.
 
 -- Ref: [leitner2026] bean `qou-cds1`; probe
 --      computations/qbeta/qbeta_d_frame_two_block_forced_weights_probe.py

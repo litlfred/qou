@@ -9,7 +9,7 @@ The lever-1 binding-kernel identification (audits
 `docs/audits/2026-06-24-keystone-bring-jacobian-E4-elliptic-W-plane.md`) targets the
 W-plane monodromy trace
 
-    tr B = 3(3q⁴ + 8q² + 3) / (4q(q+1)²)  ≈ 2.6423863  at the substrate q₀ ≈ 1.10998,
+    tr B = 3(3q⁴ + 8q² + 3) / (4q(q+1)²)  ≈ 2.6423863  at the aether q₀ ≈ 1.10998,
 
 and the 2026-06-24 keystone audit framed the realizing matrix as
 "`M ∈ SL₂(ℤ)` acting on `H¹(E)` with char. poly `x² − (tr M)x + 1`". That framing is
@@ -103,7 +103,7 @@ theorem two_lt_trB {q : ℚ} (h1 : 1 ≤ q) : 2 < trB q := by
   nlinarith [sq_nonneg (q ^ 2 - q), sq_nonneg (q - 1), sq_nonneg (q ^ 2)]
 
 /-- Upper bound: `trB q < 3` for `q ∈ [1, 6/5]`. The interval `[1, 6/5]` contains
-every documented substrate pin (q₀ ≈ 1.10998, muon- or proton-anchored). -/
+every documented aether pin (q₀ ≈ 1.10998, muon- or proton-anchored). -/
 theorem trB_lt_three {q : ℚ} (h1 : 1 ≤ q) (h2 : q ≤ 6 / 5) : trB q < 3 := by
   have hq : (0 : ℚ) < q := lt_of_lt_of_le one_pos h1
   have hden : (0 : ℚ) < 4 * q * (q + 1) ^ 2 := by positivity

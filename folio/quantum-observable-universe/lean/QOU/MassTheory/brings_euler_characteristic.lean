@@ -228,7 +228,7 @@ theorem brings_euler_characteristic (K : Type*) [Field K] :
 
 /-- Geometric context for the Euler-characteristic interface over a ground ring `R`. -/
 class BringsEulerCharacteristicContext (R : Type*) [CommRing R] where
-  /-- Substrate parameter `q₀ ∈ R`. -/
+  /-- Aether parameter `q₀ ∈ R`. -/
   q0 : R
   /-- Genus of Bring's surface. -/
   g : ℕ

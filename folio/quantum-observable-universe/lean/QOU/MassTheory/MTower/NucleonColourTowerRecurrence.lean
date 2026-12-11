@@ -5,6 +5,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.RingTheory.PowerSeries.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
@@ -66,11 +68,21 @@ strictly over arbitrary commutative rings `[CommRing R]` (`0` `sorry`, `0` custo
      sample thresholds $K \ge 81$ ($p$) and $K \ge 93$ ($n$), and $z$-degree exclusion $D \ge 146$
      for order-$2$ scalar ladders on $K = 450$ colours.
 
+5. **Colour-One Polynomials Computed from the Braid Closures (`§5`):**
+   - `heckeGenMat`, `braidMat`, `closureJones3`: the colour-one Jones polynomial of the closure
+     of a `3`-braid word, as the framing-corrected quantum trace `q^{-2wr}([4] q^{wr} + [2] tr ρ(β))`
+     over the two `U_q(sl₂)` channels of `V^{⊗3}`; braid, inverse and Hecke relations and
+     conjugation invariance are proved.
+   - `clearedJ1Word{A,B,C,D,F}_eq_closure`, `nucleon_colour_one_from_braid_closures`: the cleared
+     polynomials of `§4` are computed from the eleven-letter words `a, b, c, d, f`.
+   - `mtower_nucleon_colour_recurrence_and_jtp`: the block theorem (items 1–3).
+
 -- Ref: [garoufalidis-le-2005] Garoufalidis & Lê, Geometry & Topology 9 (2005), 1253–1293
 -- Ref: [koekoek-lesky-swarttouw2010] Koekoek, Lesky & Swarttouw (2010), §14.12
 -- Ref: [gasper-rahman-2004] Gasper & Rahman, Basic Hypergeometric Series (2004), §1.14 & Ex. 1.24
 -- Ref: [kalfagianni-tran2015] Kalfagianni & Tran, arXiv:1501.01574 (coloured Jones degree & slopes)
 -- Ref: [wenzl1988] Wenzl, Invent. Math. 92 (1988), 349–383
+-- Ref: [jones1987] Jones, Ann. of Math. 126 (1987), 335–388 (Hecke algebra representations, Markov trace)
 -/
 
 set_option autoImplicit false
@@ -567,5 +579,304 @@ theorem garoufalidis_le_and_annihilator_bounds :
   refine ⟨by decide, fun r D hr hD => by nlinarith, fun r D hr hD => by nlinarith, fun D => by omega⟩
 
 end NucleonSymbolicAndSlopeObstruction
+
+/-! ## §5. Colour-One Nucleon Polynomials Computed from the Braid Closures
+
+The colour-one coloured Jones polynomial of the closure of a `3`-braid is computed here from the
+braid itself. The braid group `B₃` acts on `V^{⊗3} = V_{3/2} ⊕ V_{1/2}^{⊕2}` (`V` the spin-`1/2`
+module of `U_q(sl₂)`): on the one-dimensional multiplicity space of `V_{3/2}` each generator acts
+by `q`, and on the two-dimensional multiplicity space of `V_{1/2}` the generators act by the
+Hecke matrices `heckeGenMat` (eigenvalues `q` and `-q⁻¹`). The quantum trace weights the two
+channels by the quantum dimensions `[4] = q³ + q + q⁻¹ + q⁻³` and `[2] = q + q⁻¹`, and the factor
+`q^{-2 wr}` removes the framing. Everything is stated with `x = q` and `u = q⁻¹` in a commutative
+ring with `x u = 1`. -/
+
+section BraidClosureJones
+
+variable {R : Type*} [CommRing R]
+
+/-- A letter of a `3`-braid word: `(i, true)` is `σᵢ`, `(i, false)` is `σᵢ⁻¹` (`i ∈ {0, 1}`). -/
+abbrev BraidLetter := Fin 2 × Bool
+
+/-- The Hecke-algebra action of a letter on the two-dimensional multiplicity space of `V_{1/2}`
+in `V^{⊗3}`, with `x = q` and `u = q⁻¹`. -/
+def heckeGenMat (x u : R) (l : BraidLetter) : Matrix (Fin 2) (Fin 2) R :=
+  if l.1 = 0 then (if l.2 then !![x, 1; 0, -u] else !![u, 1; 0, -x])
+  else (if l.2 then !![-u, 0; 1, x] else !![-x, 0; 1, u])
+
+/-- The matrix of a braid word: the product of its letters, left to right. -/
+def braidMat (x u : R) (w : List BraidLetter) : Matrix (Fin 2) (Fin 2) R :=
+  (w.map (heckeGenMat x u)).prod
+
+/-- The writhe (exponent sum) of a braid word. -/
+def writhe (w : List BraidLetter) : ℤ :=
+  (w.map fun l => if l.2 then (1 : ℤ) else -1).sum
+
+/-- The integer power `q^n` written with `x = q` and `u = q⁻¹`. -/
+def intPow (x u : R) (n : ℤ) : R :=
+  if 0 ≤ n then x ^ n.toNat else u ^ (-n).toNat
+
+/-- The quantum integer `[4] = q³ + q + q⁻¹ + q⁻³`. -/
+def qInt4 (x u : R) : R := x ^ 3 + x + u + u ^ 3
+
+/-- The quantum integer `[2] = q + q⁻¹`. -/
+def qInt2 (x u : R) : R := x + u
+
+/-- The framing-corrected colour-one Jones polynomial of the closure of a `3`-braid word:
+`q^{-2 wr} ([4] q^{wr} + [2] tr ρ_{(2,1)}(β))`. -/
+def closureJones3 (x u : R) (w : List BraidLetter) : R :=
+  intPow x u (-2 * writhe w) *
+    (qInt4 x u * intPow x u (writhe w) + qInt2 x u * Matrix.trace (braidMat x u w))
+
+theorem intPow_nat (x u : R) (n : ℕ) : intPow x u (n : ℤ) = x ^ n := by
+  simp [intPow]
+
+theorem intPow_neg_nat (x u : R) (n : ℕ) : intPow x u (-(n : ℤ)) = u ^ n := by
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · simp [intPow]
+  · have : ¬ (0 : ℤ) ≤ -(n : ℤ) := by omega
+    rw [intPow, if_neg this]
+    simp
+
+/-- With `x = q` and `u = q⁻¹` for a unit `q`, `intPow` is the integer power of `q`. -/
+theorem intPow_units (q : Rˣ) (n : ℤ) : intPow (q : R) (↑q⁻¹ : R) n = ((q ^ n : Rˣ) : R) := by
+  rcases Int.eq_nat_or_neg n with ⟨m, rfl | rfl⟩
+  · rw [intPow_nat, zpow_natCast, Units.val_pow_eq_pow_val]
+  · rw [intPow_neg_nat, zpow_neg, zpow_natCast, ← inv_pow, Units.val_pow_eq_pow_val]
+
+theorem braidMat_append (x u : R) (w v : List BraidLetter) :
+    braidMat x u (w ++ v) = braidMat x u w * braidMat x u v := by
+  simp [braidMat, List.map_append, List.prod_append]
+
+theorem writhe_append (w v : List BraidLetter) : writhe (w ++ v) = writhe w + writhe v := by
+  simp [writhe, List.map_append, List.sum_append]
+
+/-- Each inverse letter inverts its letter (given `x u = 1`). -/
+theorem heckeGenMat_inv (x u : R) (h : x * u = 1) (i : Fin 2) :
+    heckeGenMat x u (i, true) * heckeGenMat x u (i, false) = 1 ∧
+      heckeGenMat x u (i, false) * heckeGenMat x u (i, true) = 1 := by
+  have h' : u * x = 1 := by rw [mul_comm]; exact h
+  fin_cases i <;> refine ⟨?_, ?_⟩ <;> ext a b <;> fin_cases a <;> fin_cases b <;>
+    simp [heckeGenMat, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;>
+    first | linear_combination h | linear_combination h' | ring
+
+/-- The braid relation `σ₀ σ₁ σ₀ = σ₁ σ₀ σ₁`. -/
+theorem heckeGenMat_braid (x u : R) (h : x * u = 1) :
+    heckeGenMat x u (0, true) * heckeGenMat x u (1, true) * heckeGenMat x u (0, true) =
+      heckeGenMat x u (1, true) * heckeGenMat x u (0, true) * heckeGenMat x u (1, true) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [heckeGenMat, Matrix.mul_apply, Fin.sum_univ_two] <;>
+    first
+      | linear_combination (-(u + x)) * h
+      | linear_combination (u + x) * h
+      | linear_combination (-1 : R) * h
+      | linear_combination h
+
+/-- The Hecke quadratic relation `(σᵢ - q)(σᵢ + q⁻¹) = 0`. -/
+theorem heckeGenMat_quadratic (x u : R) (i : Fin 2) :
+    (heckeGenMat x u (i, true) - x • 1) * (heckeGenMat x u (i, true) + u • 1) = 0 := by
+  ext a b
+  fin_cases i <;> fin_cases a <;> fin_cases b <;>
+    simp [heckeGenMat, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;> ring
+
+/-- The closure value depends only on the conjugacy class: `β γ` and `γ β` have the same
+closure value. -/
+theorem closureJones3_conj (x u : R) (w v : List BraidLetter) :
+    closureJones3 x u (w ++ v) = closureJones3 x u (v ++ w) := by
+  simp only [closureJones3, writhe_append, braidMat_append, add_comm (writhe w),
+    Matrix.trace_mul_comm (braidMat x u w)]
+
+/-- The first six letters `(σ₀ σ₁⁻¹)³` shared by the five lift words (the Borromean core). -/
+def nucleonHead : List BraidLetter :=
+  [(0, true), (1, false), (0, true), (1, false), (0, true), (1, false)]
+
+theorem braidMat_nucleonHead (x u : R) :
+    braidMat x u nucleonHead =
+      !![-x^6 + 3*x^4 + 2*x^2*u^2 - 3*x^2 + u^4 - 2*u^2 + 1, x^4*u + x^2*u^3 - 2*x^2*u + u^5 - 2*u^3 + u;
+        -x^4*u - x^2*u^3 + 2*x^2*u - u^5 + 2*u^3 - u, x^2*u^2 - u^6 + 2*u^4 - u^2] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [braidMat, nucleonHead, heckeGenMat, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+
+/-- The eleven-letter Borromean-core lift word `a`. -/
+def nucleonWordA : List BraidLetter := nucleonHead ++ [(0, true), (0, true), (1, true), (0, true), (0, true)]
+
+/-- The eleven-letter Borromean-core lift word `b`. -/
+def nucleonWordB : List BraidLetter := nucleonHead ++ [(0, true), (0, true), (1, false), (0, true), (0, true)]
+
+/-- The eleven-letter Borromean-core lift word `c`. -/
+def nucleonWordC : List BraidLetter := nucleonHead ++ [(0, true), (0, false), (1, true), (0, true), (0, true)]
+
+/-- The eleven-letter Borromean-core lift word `d`. -/
+def nucleonWordD : List BraidLetter := nucleonHead ++ [(0, true), (0, false), (1, false), (0, true), (0, true)]
+
+/-- The eleven-letter Borromean-core lift word `f`. -/
+def nucleonWordF : List BraidLetter := nucleonHead ++ [(0, false), (0, false), (1, false), (0, true), (0, true)]
+
+/-- `q^18`-cleared colour-one Jones polynomial of the closure of word `a`, computed
+from the braid closure (writhe `5`). -/
+theorem clearedJ1WordA_eq_closure (x u : R) (h : x * u = 1) :
+    x ^ 18 * closureJones3 x u nucleonWordA = clearedJ1WordA x := by
+  have hw : writhe nucleonWordA = 5 := by decide
+  unfold closureJones3
+  rw [hw]
+  rw [show (-2 * 5 : ℤ) = -((10 : ℕ) : ℤ) by norm_num, intPow_neg_nat,
+    show (5 : ℤ) = ((5 : ℕ) : ℤ) by norm_num, intPow_nat]
+  rw [nucleonWordA, braidMat_append, braidMat_nucleonHead]
+  simp [braidMat, heckeGenMat, Matrix.trace_fin_two_of, qInt4, qInt2,
+    clearedJ1WordA]
+  linear_combination (x^28*u^10 + x^27*u^11 - 2*x^26*u^10 - x^25*u^11 + 2*x^25*u^9 - 2*x^24*u^12 + x^24*u^10 + 2*x^24*u^8 - x^23*u^13 - x^23*u^11 - x^23*u^9 + 2*x^23*u^7 + 2*x^22*u^12 + x^22*u^10 - x^22*u^8 + 2*x^22*u^6 + x^21*u^15 + x^21*u^11 + 2*x^21*u^9 - x^21*u^7 + 2*x^21*u^5 + 2*x^20*u^16 - x^20*u^14 + 2*x^20*u^8 - x^20*u^6 + 2*x^20*u^4 - x^19*u^19 + x^19*u^17 + x^19*u^15 + 2*x^19*u^7 - x^19*u^5 + 2*x^19*u^3 - x^18*u^20 + 2*x^18*u^18 - x^18*u^16 + x^18*u^12 + 2*x^18*u^6 - x^18*u^4 + 2*x^18*u^2 - x^17*u^17 + 2*x^17*u^15 - x^17*u^13 + x^17*u^11 + 2*x^17*u^5 - x^17*u^3 + 2*x^17*u - x^16*u^16 + 2*x^16*u^14 - x^16*u^12 + x^16*u^10 + 2*x^16*u^4 - x^16*u^2 + 2*x^16 - x^15*u^15 + 2*x^15*u^13 - x^15*u^11 + x^15*u^9 + 2*x^15*u^3 - x^15*u - x^14*u^14 + 2*x^14*u^12 - x^14*u^10 + x^14*u^8 + 2*x^14*u^2 - x^14 - x^13*u^13 + 2*x^13*u^11 - x^13*u^9 + x^13*u^7 + 2*x^13*u - x^12*u^12 + 2*x^12*u^10 - x^12*u^8 + x^12*u^6 + 2*x^12 - x^11*u^11 + 2*x^11*u^9 - x^11*u^7 + x^11*u^5 - x^10*u^10 + 2*x^10*u^8 - x^10*u^6 + x^10*u^4 - x^9*u^9 + 2*x^9*u^7 - x^9*u^5 + x^9*u^3 - x^8*u^8 + 2*x^8*u^6 - x^8*u^4 + x^8*u^2 - x^7*u^7 + 2*x^7*u^5 - x^7*u^3 + x^7*u - x^6*u^6 + 2*x^6*u^4 - x^6*u^2 + x^6 - x^5*u^5 + 2*x^5*u^3 - x^5*u - x^4*u^4 + 2*x^4*u^2 - x^4 - x^3*u^3 + 2*x^3*u - x^2*u^2 + 2*x^2 - x*u - 1) * h
+
+/-- `q^18`-cleared colour-one Jones polynomial of the closure of word `b`, computed
+from the braid closure (writhe `3`). -/
+theorem clearedJ1WordB_eq_closure (x u : R) (h : x * u = 1) :
+    x ^ 18 * closureJones3 x u nucleonWordB = clearedJ1WordB x := by
+  have hw : writhe nucleonWordB = 3 := by decide
+  unfold closureJones3
+  rw [hw]
+  rw [show (-2 * 3 : ℤ) = -((6 : ℕ) : ℤ) by norm_num, intPow_neg_nat,
+    show (3 : ℤ) = ((3 : ℕ) : ℤ) by norm_num, intPow_nat]
+  rw [nucleonWordB, braidMat_append, braidMat_nucleonHead]
+  simp [braidMat, heckeGenMat, Matrix.trace_fin_two_of, qInt4, qInt2,
+    clearedJ1WordB]
+  linear_combination (x^29*u^5 + x^28*u^6 + x^28*u^4 - 3*x^27*u^5 + x^27*u^3 - 2*x^26*u^6 - 3*x^26*u^4 + x^26*u^2 - x^25*u^7 + 4*x^25*u^5 - 3*x^25*u^3 + x^25*u - x^24*u^8 - x^24*u^6 + 4*x^24*u^4 - 3*x^24*u^2 + x^24 - x^23*u^9 + x^23*u^7 - 4*x^23*u^5 + 4*x^23*u^3 - 3*x^23*u - x^22*u^8 + 3*x^22*u^6 - 4*x^22*u^4 + 4*x^22*u^2 - 3*x^22 + x^21*u^11 - 2*x^21*u^7 + 5*x^21*u^5 - 4*x^21*u^3 + 4*x^21*u + x^20*u^12 + x^20*u^10 + x^20*u^8 - 2*x^20*u^6 + 5*x^20*u^4 - 4*x^20*u^2 + 4*x^20 + x^19*u^13 - x^19*u^11 + 2*x^19*u^9 + x^19*u^7 - 2*x^19*u^5 + 5*x^19*u^3 - 4*x^19*u - x^18*u^16 + 2*x^18*u^14 + x^18*u^12 - 3*x^18*u^10 + 3*x^18*u^8 + x^18*u^6 - 2*x^18*u^4 + 5*x^18*u^2 - 4*x^18 - x^17*u^17 + 3*x^17*u^15 - 4*x^17*u^13 + 5*x^17*u^11 - 4*x^17*u^9 + 3*x^17*u^7 + x^17*u^5 - 2*x^17*u^3 + 5*x^17*u - x^16*u^16 + 3*x^16*u^14 - 4*x^16*u^12 + 5*x^16*u^10 - 4*x^16*u^8 + 3*x^16*u^6 + x^16*u^4 - 2*x^16*u^2 + 5*x^16 - x^15*u^15 + 3*x^15*u^13 - 4*x^15*u^11 + 5*x^15*u^9 - 4*x^15*u^7 + 3*x^15*u^5 + x^15*u^3 - 2*x^15*u - x^14*u^14 + 3*x^14*u^12 - 4*x^14*u^10 + 5*x^14*u^8 - 4*x^14*u^6 + 3*x^14*u^4 + x^14*u^2 - 2*x^14 - x^13*u^13 + 3*x^13*u^11 - 4*x^13*u^9 + 5*x^13*u^7 - 4*x^13*u^5 + 3*x^13*u^3 + x^13*u - x^12*u^12 + 3*x^12*u^10 - 4*x^12*u^8 + 5*x^12*u^6 - 4*x^12*u^4 + 3*x^12*u^2 + x^12 - x^11*u^11 + 3*x^11*u^9 - 4*x^11*u^7 + 5*x^11*u^5 - 4*x^11*u^3 + 3*x^11*u - x^10*u^10 + 3*x^10*u^8 - 4*x^10*u^6 + 5*x^10*u^4 - 4*x^10*u^2 + 3*x^10 - x^9*u^9 + 3*x^9*u^7 - 4*x^9*u^5 + 5*x^9*u^3 - 4*x^9*u - x^8*u^8 + 3*x^8*u^6 - 4*x^8*u^4 + 5*x^8*u^2 - 4*x^8 - x^7*u^7 + 3*x^7*u^5 - 4*x^7*u^3 + 5*x^7*u - x^6*u^6 + 3*x^6*u^4 - 4*x^6*u^2 + 5*x^6 - x^5*u^5 + 3*x^5*u^3 - 4*x^5*u - x^4*u^4 + 3*x^4*u^2 - 4*x^4 - x^3*u^3 + 3*x^3*u - x^2*u^2 + 3*x^2 - x*u - 1) * h
+
+/-- `q^18`-cleared colour-one Jones polynomial of the closure of word `c`, computed
+from the braid closure (writhe `3`). -/
+theorem clearedJ1WordC_eq_closure (x u : R) (h : x * u = 1) :
+    x ^ 18 * closureJones3 x u nucleonWordC = clearedJ1WordC x := by
+  have hw : writhe nucleonWordC = 3 := by decide
+  unfold closureJones3
+  rw [hw]
+  rw [show (-2 * 3 : ℤ) = -((6 : ℕ) : ℤ) by norm_num, intPow_neg_nat,
+    show (3 : ℤ) = ((3 : ℕ) : ℤ) by norm_num, intPow_nat]
+  rw [nucleonWordC, braidMat_append, braidMat_nucleonHead]
+  simp [braidMat, heckeGenMat, Matrix.trace_fin_two_of, qInt4, qInt2,
+    clearedJ1WordC]
+  linear_combination (x^27*u^7 + x^26*u^8 + x^26*u^6 - x^25*u^7 + x^25*u^5 - x^24*u^8 - x^24*u^6 + x^24*u^4 - x^23*u^9 + x^23*u^3 - x^22*u^8 + x^22*u^2 + x^21*u^11 - x^21*u^7 + x^21*u^5 + x^21*u - x^20*u^14 + x^20*u^12 + x^20*u^10 + x^20*u^8 + x^20*u^4 + x^20 - x^19*u^15 + x^19*u^13 + x^19*u^9 + x^19*u^7 + x^19*u^3 - x^18*u^14 + x^18*u^12 + x^18*u^8 + x^18*u^6 + x^18*u^2 - x^17*u^13 + x^17*u^11 + x^17*u^7 + x^17*u^5 + x^17*u - x^16*u^12 + x^16*u^10 + x^16*u^6 + x^16*u^4 + x^16 - x^15*u^11 + x^15*u^9 + x^15*u^5 + x^15*u^3 - x^14*u^10 + x^14*u^8 + x^14*u^4 + x^14*u^2 - x^13*u^9 + x^13*u^7 + x^13*u^3 + x^13*u - x^12*u^8 + x^12*u^6 + x^12*u^2 + x^12 - x^11*u^7 + x^11*u^5 + x^11*u - x^10*u^6 + x^10*u^4 + x^10 - x^9*u^5 + x^9*u^3 - x^8*u^4 + x^8*u^2 - x^7*u^3 + x^7*u - x^6*u^2 + x^6 - x^5*u - x^4) * h
+
+/-- `q^18`-cleared colour-one Jones polynomial of the closure of word `d`, computed
+from the braid closure (writhe `1`). -/
+theorem clearedJ1WordD_eq_closure (x u : R) (h : x * u = 1) :
+    x ^ 18 * closureJones3 x u nucleonWordD = clearedJ1WordD x := by
+  have hw : writhe nucleonWordD = 1 := by decide
+  unfold closureJones3
+  rw [hw]
+  rw [show (-2 * 1 : ℤ) = -((2 : ℕ) : ℤ) by norm_num, intPow_neg_nat,
+    show (1 : ℤ) = ((1 : ℕ) : ℤ) by norm_num, intPow_nat]
+  rw [nucleonWordD, braidMat_append, braidMat_nucleonHead]
+  simp [braidMat, heckeGenMat, Matrix.trace_fin_two_of, qInt4, qInt2,
+    clearedJ1WordD]
+  linear_combination (x^28*u^2 + x^27*u^3 + x^27*u - 2*x^26*u^2 + x^26 - x^25*u^3 - 2*x^25*u - x^24*u^4 + 2*x^24*u^2 - 2*x^24 - x^23*u^5 - 2*x^23*u^3 + 2*x^23*u - 3*x^22*u^2 + 2*x^22 + x^21*u^7 + x^21*u^3 - 2*x^21*u + x^20*u^8 + x^20*u^2 - 2*x^20 - x^19*u^11 + x^19*u^9 + 2*x^19*u^7 - x^19*u^5 + 2*x^19*u - x^18*u^12 + 2*x^18*u^10 - 2*x^18*u^8 + 3*x^18*u^6 + x^18*u^2 + 2*x^18 - x^17*u^11 + 2*x^17*u^9 - 2*x^17*u^7 + 3*x^17*u^5 + x^17*u - x^16*u^10 + 2*x^16*u^8 - 2*x^16*u^6 + 3*x^16*u^4 + x^16 - x^15*u^9 + 2*x^15*u^7 - 2*x^15*u^5 + 3*x^15*u^3 - x^14*u^8 + 2*x^14*u^6 - 2*x^14*u^4 + 3*x^14*u^2 - x^13*u^7 + 2*x^13*u^5 - 2*x^13*u^3 + 3*x^13*u - x^12*u^6 + 2*x^12*u^4 - 2*x^12*u^2 + 3*x^12 - x^11*u^5 + 2*x^11*u^3 - 2*x^11*u - x^10*u^4 + 2*x^10*u^2 - 2*x^10 - x^9*u^3 + 2*x^9*u - x^8*u^2 + 2*x^8 - x^7*u - x^6) * h
+
+/-- `q^18`-cleared colour-one Jones polynomial of the closure of word `f`, computed
+from the braid closure (writhe `-1`). -/
+theorem clearedJ1WordF_eq_closure (x u : R) (h : x * u = 1) :
+    x ^ 18 * closureJones3 x u nucleonWordF = clearedJ1WordF x := by
+  have hw : writhe nucleonWordF = -1 := by decide
+  unfold closureJones3
+  rw [hw]
+  rw [show (-2 * -1 : ℤ) = ((2 : ℕ) : ℤ) by norm_num, intPow_nat,
+    show (-1 : ℤ) = -((1 : ℕ) : ℤ) by norm_num, intPow_neg_nat]
+  rw [nucleonWordF, braidMat_append, braidMat_nucleonHead]
+  simp [braidMat, heckeGenMat, Matrix.trace_fin_two_of, qInt4, qInt2,
+    clearedJ1WordF]
+  linear_combination (x^29*u + x^28*u^2 + 2*x^28 - 2*x^27*u - x^26*u^2 - 3*x^26 + x^25*u - x^24*u^2 - x^23*u - x^22*u^8 + x^22*u^6 + x^22*u^4 + x^22 - x^21*u^9 + 2*x^21*u^7 - x^21*u^5 + x^21*u^3 - 2*x^20*u^8 + 3*x^20*u^6 + x^20 - x^19*u^9 + x^19*u^7 + 2*x^19*u^3 + x^19*u - x^18*u^8 + x^18*u^6 + 2*x^18*u^2 + x^18 - x^17*u^7 + x^17*u^5 + 2*x^17*u - x^16*u^6 + x^16*u^4 + 2*x^16 - x^15*u^5 + x^15*u^3 - x^14*u^4 + x^14*u^2 - x^13*u^3 + x^13*u - x^12*u^2 + x^12 - x^11*u - x^10) * h
+
+/-- **Colour-one nucleon polynomials from the braid closures.** The cleared proton and neutron
+colour-one polynomials are the braid-closure values `q^{18}(J(a) + J(b) + J(c) + J(d))` and
+`q^{18}(J(b) + 2 J(d) + J(f))`, and each pure closure takes the value `4 = 2²` at `q = 1`. -/
+theorem nucleon_colour_one_from_braid_closures (x u : R) (h : x * u = 1) :
+    x ^ 18 * (closureJones3 x u nucleonWordA + closureJones3 x u nucleonWordB +
+        closureJones3 x u nucleonWordC + closureJones3 x u nucleonWordD) =
+      clearedFourJ1Proton x ∧
+    x ^ 18 * (closureJones3 x u nucleonWordB + 2 * closureJones3 x u nucleonWordD +
+        closureJones3 x u nucleonWordF) = clearedFourJ1Neutron x ∧
+    (closureJones3 (1 : ℤ) 1 nucleonWordA = 4 ∧ closureJones3 (1 : ℤ) 1 nucleonWordB = 4 ∧
+      closureJones3 (1 : ℤ) 1 nucleonWordC = 4 ∧ closureJones3 (1 : ℤ) 1 nucleonWordD = 4 ∧
+      closureJones3 (1 : ℤ) 1 nucleonWordF = 4) := by
+  have hA := clearedJ1WordA_eq_closure x u h
+  have hB := clearedJ1WordB_eq_closure x u h
+  have hC := clearedJ1WordC_eq_closure x u h
+  have hD := clearedJ1WordD_eq_closure x u h
+  have hF := clearedJ1WordF_eq_closure x u h
+  have one : ∀ (w : List BraidLetter) (c : ℤ → ℤ),
+      ((1 : ℤ) ^ 18 * closureJones3 (1 : ℤ) 1 w = c 1) → c 1 = 4 →
+        closureJones3 (1 : ℤ) 1 w = 4 := by
+    intro w c hw hc
+    rw [one_pow, one_mul] at hw
+    rw [hw, hc]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [clearedFourJ1Proton, ← hA, ← hB, ← hC, ← hD]; ring
+  · rw [clearedFourJ1Neutron, ← hB, ← hD, ← hF]; ring
+  · exact one _ clearedJ1WordA (clearedJ1WordA_eq_closure 1 1 (mul_one 1)) (by
+      norm_num [clearedJ1WordA])
+  · exact one _ clearedJ1WordB (clearedJ1WordB_eq_closure 1 1 (mul_one 1)) (by
+      norm_num [clearedJ1WordB])
+  · exact one _ clearedJ1WordC (clearedJ1WordC_eq_closure 1 1 (mul_one 1)) (by
+      norm_num [clearedJ1WordC])
+  · exact one _ clearedJ1WordD (clearedJ1WordD_eq_closure 1 1 (mul_one 1)) (by
+      norm_num [clearedJ1WordD])
+  · exact one _ clearedJ1WordF (clearedJ1WordF_eq_closure 1 1 (mul_one 1)) (by
+      norm_num [clearedJ1WordF])
+
+/-- **Block theorem (`prop:mtower-nucleon-colour-recurrence-and-jtp`).** For a unit `q` of a
+commutative ring:
+1. the unknot character obeys `(q - q⁻¹) U_k = q^{k+1} - q^{-(k+1)}` and the three-term
+   recurrence, and the positive Hopf sum obeys its cleared closed form and the order-two
+   `q`-holonomic recurrence;
+2. the cleared colour-one proton and neutron polynomials are the stated polynomials and are
+   computed from the five braid closures `a, b, c, d, f`, each of value `4` at `q = 1`;
+3. under the stated extreme-degree laws, the degree spans have second differences `22` and `26`
+   under every framing twist `τ`, so they differ from every span curvature `≤ 6`.
+(The Hahn–Exton contiguity of item 1 is `hahnExtonSeries_three_term_recurrence`, and the
+cleared continued-fraction step is `cleared_three_term_ratio_identity`.) -/
+theorem mtower_nucleon_colour_recurrence_and_jtp (q : Rˣ) (k : ℕ) (τ : ℤ → ℤ) (m sRef : ℤ)
+    (hs : sRef ≤ 6) :
+    (((q : R) - ((q⁻¹ : Rˣ) : R)) * unknotColouredJones q k =
+        (q : R) ^ (k + 1) - ((q⁻¹ : Rˣ) : R) ^ (k + 1) ∧
+      unknotColouredJones q (k + 2) =
+        ((q : R) + ((q⁻¹ : Rˣ) : R)) * unknotColouredJones q (k + 1) - unknotColouredJones q k ∧
+      ((q : R) - ((q⁻¹ : Rˣ) : R)) * hopfColouredJones q k =
+        (q : R) - ((q⁻¹ : Rˣ) : R) ^ (2 * k ^ 2 + 4 * k + 1) ∧
+      ((q : R) ^ 10 * ((q : R) ^ k) ^ 4 * ((q : R) ^ 6 * ((q : R) ^ k) ^ 4 - 1)) *
+          (hopfColouredJones q (k + 2) - hopfColouredJones q (k + 1)) =
+        ((q : R) ^ 10 * ((q : R) ^ k) ^ 4 - 1) *
+          (hopfColouredJones q (k + 1) - hopfColouredJones q k)) ∧
+    ((q : R) ^ 18 * (closureJones3 (q : R) ((q⁻¹ : Rˣ) : R) nucleonWordA +
+          closureJones3 (q : R) ((q⁻¹ : Rˣ) : R) nucleonWordB +
+          closureJones3 (q : R) ((q⁻¹ : Rˣ) : R) nucleonWordC +
+          closureJones3 (q : R) ((q⁻¹ : Rˣ) : R) nucleonWordD) =
+        (q : R) ^ 26 - (q : R) ^ 24 - (q : R) ^ 22 + 3 * (q : R) ^ 20 - 2 * (q : R) ^ 18 +
+          9 * (q : R) ^ 16 - 3 * (q : R) ^ 14 + 7 * (q : R) ^ 12 + 2 * (q : R) ^ 10 -
+          2 * (q : R) ^ 8 + 6 * (q : R) ^ 6 - 6 * (q : R) ^ 4 + 5 * (q : R) ^ 2 - 2 ∧
+      (q : R) ^ 18 * (closureJones3 (q : R) ((q⁻¹ : Rˣ) : R) nucleonWordB +
+          2 * closureJones3 (q : R) ((q⁻¹ : Rˣ) : R) nucleonWordD +
+          closureJones3 (q : R) ((q⁻¹ : Rˣ) : R) nucleonWordF) =
+        (q : R) ^ 30 - (q : R) ^ 28 + 2 * (q : R) ^ 26 - 4 * (q : R) ^ 24 + 2 * (q : R) ^ 22 +
+          (q : R) ^ 20 + (q : R) ^ 18 + 9 * (q : R) ^ 16 - 2 * (q : R) ^ 14 +
+          8 * (q : R) ^ 12 - 2 * (q : R) ^ 10 + 3 * (q : R) ^ 6 - 4 * (q : R) ^ 4 +
+          3 * (q : R) ^ 2 - 1 ∧
+      (closureJones3 (1 : ℤ) 1 nucleonWordA = 4 ∧ closureJones3 (1 : ℤ) 1 nucleonWordB = 4 ∧
+        closureJones3 (1 : ℤ) 1 nucleonWordC = 4 ∧ closureJones3 (1 : ℤ) 1 nucleonWordD = 4 ∧
+        closureJones3 (1 : ℤ) 1 nucleonWordF = 4)) ∧
+    (secondDiff (degSpan (fun j => pMaxDeg j + τ j) (fun j => pnMinDeg j + τ j)) m = 22 ∧
+      secondDiff (degSpan (fun j => nMaxDeg j + τ j) (fun j => pnMinDeg j + τ j)) m = 26 ∧
+      secondDiff (degSpan (fun j => pMaxDeg j + τ j) (fun j => pnMinDeg j + τ j)) m ≠ sRef ∧
+      secondDiff (degSpan (fun j => nMaxDeg j + τ j) (fun j => pnMinDeg j + τ j)) m ≠ sRef) := by
+  have h : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := Units.mul_inv q
+  obtain ⟨hp, hn, h1⟩ := nucleon_colour_one_from_braid_closures (q : R) ((q⁻¹ : Rˣ) : R) h
+  obtain ⟨-, hP, hN, -⟩ := symbolic_j1_nucleon_identities_and_link_separation
+  have hsp := nucleon_slopes_and_framing_invariant_spans m
+  have h22 : secondDiff (degSpan (fun j => pMaxDeg j + τ j) (fun j => pnMinDeg j + τ j)) m = 22 := by
+    rw [(framing_twist_span_invariant pMaxDeg pnMinDeg τ).2]; exact hsp.2.2.2.1
+  have h26 : secondDiff (degSpan (fun j => nMaxDeg j + τ j) (fun j => pnMinDeg j + τ j)) m = 26 := by
+    rw [(framing_twist_span_invariant nMaxDeg pnMinDeg τ).2]; exact hsp.2.2.2.2.2.2
+  refine ⟨⟨unknotColouredJones_mul_h q k, unknotColouredJones_three_term q k,
+    hopfColouredJones_mul_h q k, hopfColouredJones_order_two_qholonomic q k⟩,
+    ⟨hp.trans (hP (q : R)), hn.trans (hN (q : R)), h1⟩, h22, h26, by omega, by omega⟩
+
+end BraidClosureJones
 
 end QOU.MassTheory.MTower.NucleonColourTowerRecurrence

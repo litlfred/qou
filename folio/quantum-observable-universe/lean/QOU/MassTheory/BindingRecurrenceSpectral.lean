@@ -30,11 +30,11 @@ The real roots `lambdaPlus τ = (τ + √(τ²−4))/2` and `lambdaMinus τ`, an
 proof that `lambdaPlus` is the dominant root, live behind the boundary in
 `QOU.Transcendental.MassTheory.BindingRecurrenceSpectralReal`.
 
-The `τ > 2` hypothesis is **discharged for every substrate** `0 < q` (no fit, no
+The `τ > 2` hypothesis is **discharged for every aether** `0 < q` (no fit, no
 geometric input) in `QOU.Mass.BindingTauAnchorClosure`: the selection-rule trace
 `τ = (a_D^(2)+a_D^(4))/a_D^(3) = 3(3[2]_q²+2)/(4([2]_q+2))` satisfies `0 < q ⇒ 2 < τ`
 (`tauAnchor_gt_two`, sum-of-squares), and `binding_extensive_at_substrate` composes
-it with `lambdaPlus_gt_one` below to give `λ₊ > 1` for the whole substrate family.
+it with `lambdaPlus_gt_one` below to give `λ₊ > 1` for the whole aether family.
 
 So `τ > 2 ⇒ λ₊ > 1`: the kernel encodes the extensive (A-scaling) binding the
 saturating multiplicative trace (sitting at the degenerate `τ = 2`, `λ = 1`

@@ -7,7 +7,7 @@ import Mathlib.Tactic.Ring
 # QOU.Substrate.ProtonMassEMSignBlock
 
 Conditional-class formalization of the proton-mass identity EM correction
-hypothesis from PR #1645 item 1 (the m_p Yekutieli substrate-derivation).
+hypothesis from PR #1645 item 1 (the m_p Yekutieli aether-derivation).
 
 ## Conjecture (provisional, NOT a proved theorem)
 
@@ -43,7 +43,7 @@ as an explicit hypothesis until the structural derivation lands.
   - merged PR #1581, #1617, #1629
   - `mp_yekutieli_plancherel_scaffold.py` (numerical match)
   - `mp_yekutieli_sign_block_discrimination.py` (Fermi-stat argument)
-  - `QOU.Substrate.MuOverDetermination` (related substrate structure)
+  - `QOU.Substrate.MuOverDetermination` (related aether structure)
 -/
 
 namespace QOU

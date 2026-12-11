@@ -24,7 +24,7 @@ pair count `C(A,2)`, the multiplicative binding is **not** pairwise-additive and
 its 4-body cumulant is **generically nonzero** — the multiplicative route can
 carry connected 4-body content the additive route structurally cannot.
 
-The accompanying probe evaluates that cumulant 0-fit at the substrate `q₀` and
+The accompanying probe evaluates that cumulant 0-fit at the aether `q₀` and
 finds it reaches only **≈6.3 %** (production pn = z) / **≈36 %** (bar-invariant
 pn = z − h/2) of the ⁴He AME target `b₄ ≈ 9.243 MeV`.  That magnitude
 undershoot is a *scope-(a)* numerical result (the multiplicative connected

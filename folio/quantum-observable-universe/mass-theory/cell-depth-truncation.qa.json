@@ -71,6 +71,63 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "Items 1–3 are the general stratum statements: Lean stratum, le_kstar / stratum_eq_zero_of_gt (item 1), tower_stable (item 2, any weights, any K ≥ k⋆), tower_total (item 3, Σ e_λ = 1). Item 4 is kstar_eq_of_max_in_supp, with the Kazhdan–Lusztig input that braid images meet the top cell cited, as the statement says. Item 5 is phiTrunc_succ_ne and no_stable_phi_tower over a field with the same no-pole hypothesis. Sorry-free.",
         "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      },
+      {
+        "field_hash": {
+          "md": "dcf943cecf36",
+          "ts": "8fb9e375c97f",
+          "lean": "a1a2bfe3c355"
+        },
+        "result": "warn",
+        "notes": "Lean proves the abstract depth-stratification core (items 1-3, 5) and an abstract vacuity lemma; identification of strata with tau(E_k x) in H_n(K,q) and item 4 (k_star = C(n,2) on braids, via KL cells) are not formalised; narrative explains well. Class B (scope).",
+        "reviewed_at": "2026-12-11T15:53:38.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: items 1-3 for traces on split semisimple H_n(K,q) with E_k = sum of e_lambda over a(lambda)=k, item 4 'If x=T_w ... then k_star(x)=binom n 2', item 5 Phi_q truncation does not stabilise. Lean cell-depth-truncation.lean: stratum_eq_zero_of_gt (:48), tower_stable (:59), tower_total (:73) work over an abstract block coefficient vector c : iota -> R and depth d, so the Hecke-algebra identification c l = tau(e_l x) is not in the statement; kstar_eq_of_max_in_supp (:103) is item 4 only abstractly (the index-character support fact and a-function max are not formalised); phiTrunc_succ_ne (:127) and no_stable_phi_tower (:147) match item 5 exactly. Narrative proof tracks the same argument and the .ts caveat (2026-11-29) discloses the gap."
+      },
+      {
+        "field_hash": {
+          "md": "dcf943cecf36",
+          "ts": "bd4f4da2c366",
+          "lean": "6925ec9affcb"
+        },
+        "result": "pass",
+        "notes": "Items 1-5 now have Lean counterparts in the narrative's own form. Identification: stratum_eq_trace shows the depth-k stratum of tau(e_lambda x) is tau(E_k x); trace_factor derives tau(e_lambda x) = y_lambda chi_lambda(x) from tau = sum y_mu chi_mu and chi_mu(e_lambda z) = delta chi_lambda(z) (the two facts the narrative proof uses); trace_strata / trace_strata_of_characters state items 1-3 with k_star(x) = max{a(lambda) : chi_lambda(x) != 0} read off the characters, as in the md. Item 4: aDepth_le proves a(lambda) = sum C(lambda_i,2) <= C(n,2) over Nat.Partition n with equality at (n) (aDepth_indiscrete), and kstar_eq_choose_of_isUnit proves k_star(x) = C(n,2) for every unit x once the (n)-character is an algebra map, which is the narrative proof's argument (index character sends T_w and braid images to units). Item 5: phiTrunc_succ_ne / no_stable_phi_tower. Cited, not formalised, and stated as cited in the block: that H_n(K,q) is split semisimple with these characters, that T_w and braid images are units, and that sum C(lambda_i,2) is Lusztig's a-function of the KL cell (the md defines GB-depth by that formula via prop:cellular-depth-filtration).",
+        "reviewed_at": "2026-12-11T18:58:43.000Z",
+        "reviewed_sha": "9c7e8c31897022bc230fd4a66b479849505bccad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:scope-gap-fix-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/cell-depth-truncation.lean:149; folio/quantum-observable-universe/mass-theory/cell-depth-truncation.lean:173; folio/quantum-observable-universe/mass-theory/cell-depth-truncation.lean:223; folio/quantum-observable-universe/mass-theory/cell-depth-truncation.lean:286; folio/quantum-observable-universe/mass-theory/cell-depth-truncation.lean:304; folio/quantum-observable-universe/mass-theory/cell-depth-truncation.lean:333"
+      },
+      {
+        "field_hash": {
+          "md": "dcf943cecf36",
+          "ts": "bd4f4da2c366",
+          "lean": "6925ec9affcb"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Items 1-3 narrative (tau(e_lambda x)=y_lambda chi_lambda(x); strata above k* vanish; Sum E_k = 1) matches trace_factor/trace_strata_of_characters; item 4 (index character is an algebra map, units map to units, a(lambda)<=C(n,2) with equality at (n)) matches kstar_eq_choose_of_isUnit, aDepth_le, aDepth_indiscrete; item 5 matches phiTrunc_succ_ne and no_stable_phi_tower.",
+        "reviewed_at": "2026-12-11T19:53:19.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/cell-depth-truncation.lean:75"
       }
     ],
     "voice-status-leak": [
@@ -1669,6 +1726,86 @@
         },
         "reviewed_at": "2026-11-24T09:24:50.508Z",
         "reviewed_tree": "729a709e7cd0596513a84d479f9325d430d12344"
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "dcf943cecf36",
+          "ts": "8fb9e375c97f",
+          "lean": "a1a2bfe3c355"
+        },
+        "result": "warn",
+        "notes": "Lean proves items 1-3 and 5 over an abstract coefficient vector; the Hecke instantiation c_l = tau(e_l x), the chi-based k_star and item 4's KL input are not in the statement",
+        "reviewed_at": "2026-12-11T16:40:22.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "cell-depth-truncation.lean: stratum_eq_zero_of_gt (:48), tower_stable (:59), tower_total (:73) work over c : iota -> R with kstar = sup of d over supp c, and kstar_eq_of_max_in_supp (:103) is item 4 with the maximal-block-in-support fact as a hypothesis; no_stable_phi_tower (:147) is item 5. The .md defines k_star via chi_lambda(x) != 0 on H_n(K,q) and asserts k_star(T_w) = binom n 2; the Lean is honest and non-vacuous but the Hecke-specific parts are not stated."
+      },
+      {
+        "field_hash": {
+          "md": "dcf943cecf36",
+          "ts": "bd4f4da2c366",
+          "lean": "6925ec9affcb"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: The ref tower_stable is only item 2, on an abstract coefficient vector c with k* computed from supp c, not from chi_lambda(x); the trace-level statement of items 1-3 is trace_strata_of_characters, item 4 is kstar_eq_choose_of_isUnit and item 5 no_stable_phi_tower. The ref therefore under-states the proposition. All decls are non-vacuous, ring-first, no measured values.",
+        "reviewed_at": "2026-12-11T19:53:19.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/cell-depth-truncation.lean:75"
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "dcf943cecf36",
+          "ts": "8fb9e375c97f",
+          "lean": "a1a2bfe3c355"
+        },
+        "result": "warn",
+        "notes": "Lean proves items 1-3 and 5 over an abstract coefficient vector; the Hecke instantiation c_l = tau(e_l x), the chi-based k_star and item 4's KL input are not in the statement",
+        "reviewed_at": "2026-12-11T16:40:22.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "cell-depth-truncation.lean: stratum_eq_zero_of_gt (:48), tower_stable (:59), tower_total (:73) work over c : iota -> R with kstar = sup of d over supp c, and kstar_eq_of_max_in_supp (:103) is item 4 with the maximal-block-in-support fact as a hypothesis; no_stable_phi_tower (:147) is item 5. The .md defines k_star via chi_lambda(x) != 0 on H_n(K,q) and asserts k_star(T_w) = binom n 2; the Lean is honest and non-vacuous but the Hecke-specific parts are not stated."
+      },
+      {
+        "field_hash": {
+          "md": "dcf943cecf36",
+          "ts": "bd4f4da2c366",
+          "lean": "6925ec9affcb"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Strongest case: someone checking the ref sees an abstract finite-sum lemma (true for any depth function, as the md itself says) rather than the trace statement; the KL a-function identification and cell-irreducible correspondence are cited only. Mechanical fix: add a capstone conjoining items 1-5 and point lean.ref at it.",
+        "reviewed_at": "2026-12-11T19:53:19.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/cell-depth-truncation.lean:75"
       }
     ]
   },

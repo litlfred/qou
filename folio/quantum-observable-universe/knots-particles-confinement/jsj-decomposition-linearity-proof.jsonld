@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-jsj-decomposition-linearity",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:jsj-decomposition-linearity",
+  "kind": "proof",
+  "title": "Proof of JSJ additivity of nucleon braids",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-jsj-decomposition-linearity"
+  ],
+  "cites": [
+    "references/birman1974",
+    "references/thurston1978",
+    "references/gromov1982",
+    "references/soma1981"
+  ],
+  "leanRef": "qou:QOU.BraidsKnots.JSJ_volume_additivity",
+  "text": "jsj-decomposition-linearity-proof.md",
+  "provenance": "authored"
+}

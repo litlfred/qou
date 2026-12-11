@@ -242,7 +242,7 @@ theorem ladderPhaseCoeff_zD_eq (q : ℝ) :
   field_simp
   ring
 
-/-- **`z_D(q) > 1/2` throughout the substrate regime `q > 1`.** -/
+/-- **`z_D(q) > 1/2` throughout the aether regime `q > 1`.** -/
 theorem markovZD_gt_half (q : ℝ) (hq : 1 < q) : 1 / 2 < markovZD q := by
   have hden : (0 : ℝ) < q ^ 2 + 1 := by positivity
   rw [markovZD, lt_div_iff₀ hden]
@@ -351,7 +351,7 @@ is dischargeable by a matrix built *from `α` itself* (`circularWitness` there).
 What the repair buys is real but bounded: the class now constrains its argument
 instead of asserting nothing, and the theorem below is a genuine implication
 rather than a `ring` identity. What it does **not** buy is any evidence about
-the substrate. Branch 1, `M` in the braid image, is *excluded* — by
+the aether. Branch 1, `M` in the braid image, is *excluded* — by
 `QOU.QBeta.BraidImageEigenphaseAlgebraic.coeffs_zero_of_surjective_nonpos`,
 sorry-free, which forces every coefficient polynomial of a putative algebraic
 relation to vanish by zero-counting ("a polynomial with infinitely many roots is

@@ -6,12 +6,12 @@ the search criterion is proximity of `Vol` to `B_AME / (ρ · m_e)`
 (`docs/audits/2026-08-25-knot-id-is-an-admitted-fit.md`). That audit measured
 where the apparent selectivity comes from — **0** census manifolds beat `6₂`
 inside the tabulated low-crossing links, **796** beat it without that
-restriction — and closed by asking whether the substrate independently supplies
+restriction — and closed by asking whether the aether independently supplies
 the restriction.
 
 `computations/probes/substrate_complexity_bound_probe.py` measures what it does
 supply. The canonical atom word on `A` nucleons has exactly `10 * A - 2` genuine
-braid letters and uses exactly `3 * A` strands, so the substrate bounds any
+braid letters and uses exactly `3 * A` strands, so the aether bounds any
 closure by
 
   `crossings ≤ 10 * A - 2`   and   `braid index ≤ 3 * A`.
@@ -29,7 +29,7 @@ search, which is already 796-fold degenerate.
 
 **Scope (a)** for the census route. Nothing here excludes a derived nucleus→link
 map; it excludes recovering one by volume-matching inside the class the
-substrate actually cuts out.
+aether actually cuts out.
 
 No `sorry`. Everything is over `ℕ`; `omega` discharges the truncated
 subtraction, so `10 * A - 2` needs no side conditions beyond those stated.
@@ -42,11 +42,11 @@ import Mathlib.Data.Nat.Basic
 
 namespace QOU.Mass.SubstrateComplexityBound
 
-/-- Crossing bound the substrate supplies at mass number `A`: the number of
+/-- Crossing bound the aether supplies at mass number `A`: the number of
 genuine braid letters in the canonical atom word, measured as `10 * A - 2`. -/
 abbrev crossingBound (A : ℕ) : ℕ := 10 * A - 2
 
-/-- Braid-index bound the substrate supplies at mass number `A`: the atom
+/-- Braid-index bound the aether supplies at mass number `A`: the atom
 occupies three strands per nucleon, so its closure has braid index at most
 `3 * A`. -/
 abbrev braidIndexBound (A : ℕ) : ℕ := 3 * A
@@ -57,7 +57,7 @@ structure LinkData where
   braidIndex : ℕ
   deriving DecidableEq
 
-/-- A link is admissible at `A` when it satisfies both substrate bounds. -/
+/-- A link is admissible at `A` when it satisfies both aether bounds. -/
 def Admissible (A : ℕ) (L : LinkData) : Prop :=
   L.crossings ≤ crossingBound A ∧ L.braidIndex ≤ braidIndexBound A
 
@@ -80,7 +80,7 @@ theorem braidIndexBound_lt_of_lt {A B : ℕ} (h : A < B) :
   omega
 
 /-- **Admissibility only grows.** A link admissible at `A` stays admissible at
-every larger mass number, so the substrate bound never removes a candidate. -/
+every larger mass number, so the aether bound never removes a candidate. -/
 theorem admissible_mono {A B : ℕ} (h : A ≤ B) {L : LinkData}
     (hL : Admissible A L) : Admissible B L := by
   obtain ⟨hc, hb⟩ := (admissible_iff A L).mp hL

@@ -2,7 +2,7 @@
 # The bar involution's domain obstruction — why the parity read-off needs a pair
 
 Companion to `HabiroEvaluationTrichotomy.lean` (PR #5084), which showed a Habiro
-series admits a continuous evaluation only at roots of unity, so the substrate
+series admits a continuous evaluation only at roots of unity, so the aether
 anchor `q₀ ≈ 1.10998 > 1` has no such value. This file formalizes the
 complementary — and sharper — obstruction, which is about *domains* rather than
 convergence:
@@ -10,7 +10,7 @@ convergence:
 **the bar involution `q ↦ q⁻¹` does not preserve the unit ball.**
 
 A carrier written as a q-series has a domain contained in some ball; the
-convergent side of the substrate bar-pair is `q₀⁻¹ ≈ 0.90092 < 1`. But then
+convergent side of the aether bar-pair is `q₀⁻¹ ≈ 0.90092 < 1`. But then
 `q₀` itself is *outside* that domain, so the bar-even and bar-odd projections
 
     F^even(q) = (F(q) + F(q⁻¹))/2,     F^odd(q) = (F(q) − F(q⁻¹))/2
@@ -41,13 +41,13 @@ The results, generic-first per §7c:
   | locus | bar-stable? | Habiro evaluation? |
   |---|---|---|
   | roots of unity (`\|q\| = 1`) | yes | yes (eventually zero) |
-  | substrate anchor (`q₀ > 1`) | no | no (diverges) |
+  | aether anchor (`q₀ > 1`) | no | no (diverges) |
   | bar partner (`q₀⁻¹ < 1`) | no | no (nonzero limit) |
 
-  Neither archimedean member of the substrate bar-pair is bar-stable, and
+  Neither archimedean member of the aether bar-pair is bar-stable, and
   neither admits the evaluation. The one locus that has both is the circle.
 
-* `substrate_pair_straddles_unit_circle` — instantiated at the substrate: for
+* `substrate_pair_straddles_unit_circle` — instantiated at the aether: for
   `1 < q`, `q` is outside the closed ball and `q⁻¹` is strictly inside. The pair
   straddles the circle rather than sitting on it.
 
@@ -133,9 +133,9 @@ theorem bar_modulus_stable_iff_abs_eq_one {K : Type*} [Field K] [LinearOrder K] 
     rw [h]
     simp
 
-/-! ## Instantiated at the substrate -/
+/-! ## Instantiated at the aether -/
 
-/-- **The substrate bar-pair straddles the unit circle.** For real `q > 1` the
+/-- **The aether bar-pair straddles the unit circle.** For real `q > 1` the
 anchor is outside the closed unit ball and its bar-partner is strictly inside.
 
 So neither member sits on the modulus-fixed locus of
@@ -148,7 +148,7 @@ theorem substrate_pair_straddles_unit_circle {q : ℝ} (hq : 1 < q) :
   refine ⟨by rw [habs]; exact hq, ?_⟩
   exact (abs_inv_lt_one_iff hq0).mpr (by rw [habs]; exact hq)
 
-/-- Neither member of a substrate bar-pair is modulus-stable. -/
+/-- Neither member of an aether bar-pair is modulus-stable. -/
 theorem substrate_pair_not_bar_stable {q : ℝ} (hq : 1 < q) :
     |q⁻¹| ≠ |q| := by
   have hq0 : q ≠ 0 := by linarith

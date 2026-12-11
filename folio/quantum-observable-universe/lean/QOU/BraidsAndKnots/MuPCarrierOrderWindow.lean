@@ -10,7 +10,7 @@ Probe: `docs/audits/scripts/mu_p_carrier_order_window_probe.py`.
 This is the **archimedean** half of the μ–p carrier prune; the generic
 bar-parity algebra lives in `QOU/BraidKnot/MuPCarrierBarParity.lean`. The split
 follows AGENTS.md §7c: the results below are statements about *magnitudes at
-the substrate pin* and about `ℝ`-valued production definitions, so `ℝ` is the
+the aether pin* and about `ℝ`-valued production definitions, so `ℝ` is the
 correct base ring here, while the parity bookkeeping needs no ordering at all.
 
 ## The datum (probe, proton pin, 60 dps)
@@ -61,7 +61,7 @@ namespace QOU.BraidKnot.MuPCarrierOrderWindow
 
 open QOU.BraidKnot.MuPCarrier
 
-/-! ## 1. The generic substrate agrees with the production one on `ℝ` -/
+/-! ## 1. The generic aether agrees with the production one on `ℝ` -/
 
 /-- The generic `ℏ` of `MuPCarrierBarParity` agrees with the production `hbarQ`
 on `ℝ`, so the parity results there apply verbatim to the definitions below. -/
@@ -79,7 +79,7 @@ that concrete. -/
 /-- **`delta_R9` is not bar-even.** Witness `q = 2`:
 `δ_R9(1/2) = 1/10` but `δ_R9(2) = 1/160`.
 
-At the substrate pin the violation is not marginal — the probe measures
+At the aether pin the violation is not marginal — the probe measures
 `δ_R9(1/q₀)/δ_R9(q₀) = 1.5180`. -/
 theorem delta_R9_not_bar_even : delta_R9 ((2 : ℝ)⁻¹) ≠ delta_R9 (2 : ℝ) := by
   unfold delta_R9 QOU.BraidKnot.hbarQ
@@ -98,7 +98,7 @@ theorem delta_V9_not_bar_even : delta_V9 ((2 : ℝ)⁻¹) ≠ delta_V9 (2 : ℝ)
 /-- **Order window.** Suppose the μ–p correction has the monomial form
 `t = |c| · h^k`, where
 
-* `h = ℏ_q ∈ [0.098, 0.100]` (the substrate at any pin in the legitimate μ–p
+* `h = ℏ_q ∈ [0.098, 0.100]` (the aether at any pin in the legitimate μ–p
   window; the probe measures `ℏ_{q₀} = 0.09908171604`),
 * `|c| ∈ [1/5, 5]` is a *small-height* coefficient, and
 * `t ∈ [1.8e-7, 2.4e-7]` is the measured residual `209.755 ppb`, a window that

@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Categorical Lichnerowicz conjecture: $\\Delta_\\nabla^q = \\mathfrak{D}_\\nabla^2 + \\tfrac{1}{4}\\,\\mathrm{Sc}_q$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-lichnerowicz",
+    "papers/quantum-observable-universe/blocks/rem-categorical-lichnerowicz",
     "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
     "papers/quantum-observable-universe/blocks/def-q-hodge-star",
     "papers/quantum-observable-universe/blocks/def-categorical-instanton",

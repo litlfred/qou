@@ -6,7 +6,7 @@ import Mathlib.Tactic
 **"QOU axioms → q-dilogarithm naturally": the Mac Lane pentagon coherence of the
 monoidal associator is *equivalent* to being a q-dilogarithm evaluation map.**
 
-The substrate category `𝐂` is rigid monoidal, so its associator `α_{X,Y,Z}`
+The aether category `𝐂` is rigid monoidal, so its associator `α_{X,Y,Z}`
 satisfies the Mac Lane **pentagon** coherence. Passing to the shuffle Hopf
 algebra `ℋ_q` of the braiding, that coherence descends to a functional equation
 on the level-2 primitive: the five reassociations of a fourfold tensor collapse

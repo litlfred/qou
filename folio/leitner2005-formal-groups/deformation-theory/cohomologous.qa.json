@@ -1,0 +1,27 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1e0380215c6f",
+          "ts": "84c740f6f4d7",
+          "lean": "959dc29bf02d",
+          "lean_path": "folio/leitner2005-formal-groups/lean/Leitner2005/Thesis/Pending.lean"
+        },
+        "result": "fail",
+        "notes": "Lean statement faithful but proof is sorry; this-edition narrative proof (transport along id - λφ) not formalised and thesis prints no proof to cite",
+        "reviewed_at": "2026-12-11T16:15:38.000Z",
+        "reviewed_sha": "3b24c464eb76bb7087099c65048cd9e88d633ca6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: the KKS-bracket ½{ , } on Sg can be integrated iff π_< can. Lean Leitner2005.Thesis.prop_2_2_5 (Thesis/Pending.lean:28) states ∃ Deformation with star 1 = ⅟2 • kksBracketBilin ↔ ∃ Deformation with star 1 = skewedBracketBilin, for alternating br and Invertible 2 — a faithful (slightly general) encoding. Its proof is 'sorry' with Ref '(no proof printed; erratum E2.9)'. The narrative proof (this edition) transports along f = id − λφ using lem_2_2_4; that argument is not in Lean, and since the thesis gives no proof there is no external citation to carry the sorry."
+      }
+    ]
+  }
+}

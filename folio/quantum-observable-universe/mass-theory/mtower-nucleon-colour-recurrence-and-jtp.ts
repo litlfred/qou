@@ -26,9 +26,11 @@ export default proposition({
     "gasper-rahman-2004",
     "kalfagianni-tran2015",
     "wenzl1988",
+    "jones1987",
   ],
   tags: ["mass-tower", "coloured-jones", "q-holonomic", "q-bessel", "little-q-jacobi"],
   authorNotes: [
+    { kind: "note", date: "2026-12-11", body: "Supporting theorem (owner ruling 2026-12-11, \"Formalise now\"; not the lean.ref): `QOU.MassTheory.MTower.NucleonColourTowerRecurrence.mtower_nucleon_colour_recurrence_and_jtp` in `QOU/MassTheory/MTower/NucleonColourTowerRecurrence.lean`, sorry-free. The lean.ref bundle `nucleon_colour_recurrence_items` proves the two items of the statement as it stands. This theorem proves additionally the colour-one polynomials that the statement leaves to `rem:mtower-nucleon-colour-symbolic-data`, computed from the braid words rather than written down: `closureJones3` is the framing-corrected quantum trace $q^{-2\\,\\mathrm{wr}}([4]q^{\\mathrm{wr}} + [2]\\,\\mathrm{tr}\\,\\rho(\\beta))$ over the two $U_q(\\mathfrak{sl}_2)$ channels of $V^{\\otimes 3}$, with the braid, inverse and Hecke relations of $\\rho$ and conjugation invariance proved, and `clearedJ1Word{A,B,C,D,F}_eq_closure` compute $q^{18}J_1(w)$ for the five eleven-letter words (each $4$ at $q = 1$). So the remark's sentence that these polynomials are not derived from the braid closures is out of date, and they could return to the statement with the remaining input cited (2026-12-11 merge review: offered to the owner). Not formalised: (i) the agreement of this trace with the Markov trace across strand numbers, which makes it a link invariant (cited to Jones 1987); (ii) $J_k$ of the closures for $k \\ge 2$ and the extreme-degree laws, which item 2 takes as hypotheses. Both are tracked in bean qou-faxu. `nucleon_not_qAskey_or_torus_span` and the other earlier declarations are kept." },
     {
       kind: "status",
       date: "2026-12-11",

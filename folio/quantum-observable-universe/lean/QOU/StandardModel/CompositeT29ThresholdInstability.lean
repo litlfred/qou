@@ -54,7 +54,7 @@ generic ordered fields (`[Field K] [LinearOrder K] [IsStrictOrderedRing K]`) per
        `3(q³ + q⁻³) < q⁹ + q⁻⁹ ↔ 6 < (q³ + q⁻³)²`.
      * `continuant_subadditive_on_low_q` & `tauTorusOdd_subadditive_on_low_q`: for `1 < q ≤ 6/5`
        (continuant/Chebyshev) and `1 < q ≤ 8/7` (Convention-D Markov trace and toroidal
-       `InhomogeneousLoopResolvent`, both strictly containing the `q ≈ 1.11` substrate regime),
+       `InhomogeneousLoopResolvent`, both strictly containing the `q ≈ 1.11` aether regime),
        unsubtracted traces satisfy `E(T_{2,9}; q) < 3 E(T_{2,3}; q)` (**kinematically closed**),
        crossing into `E(T_{2,9}; q) > 3 E(T_{2,3}; q)` for `4/3 ≤ q`.
    - **Arm B — Universal Super-Additivity of Subtracted / Hook / Quantum-Integer Functionals:**
@@ -507,7 +507,7 @@ theorem continuant_and_chebyshev_threshold_iff {q : K} (hq : 1 < q) :
       linarith
 
 /-- **Arm A Sub-Additivity (`1 < q ≤ 6/5`) vs Super-Additivity (`4/3 ≤ q`) for `f_n` and `q^n + q⁻ⁿ`:**
-in the low-`q` window `1 < q ≤ 6/5` (which contains the `q ≈ 1.11` substrate regime), unsubtracted
+in the low-`q` window `1 < q ≤ 6/5` (which contains the `q ≈ 1.11` aether regime), unsubtracted
 continuants and Chebyshev sums are **strictly sub-additive** (`E(9) < 3 E(3)`), whereas for `q ≥ 4/3`
 they are **strictly super-additive** (`3 E(3) < E(9)`). -/
 theorem continuant_sub_vs_super_crossover :
@@ -564,7 +564,7 @@ theorem continuant_sub_vs_super_crossover :
     exact ⟨hiff.2.2.2.1.mpr hpoly_gt, hiff.2.2.2.2.mpr h2⟩
 
 /-- **Arm A Sub-Additivity (`1 < q ≤ 8/7`) for Convention-D Markov Trace `tauTorusOdd`:**
-in the low-`q` substrate window `1 < q ≤ 8/7` (`8/7 ≈ 1.1428 > q₀`), unsubtracted
+in the low-`q` aether window `1 < q ≤ 8/7` (`8/7 ≈ 1.1428 > q₀`), unsubtracted
 `τ_D(σ₁⁹) < 3 τ_D(σ₁³)` (3-body channel kinematically closed). -/
 theorem tauTorusOdd_subadditive_low_q (q : K) (hq1 : 1 < q) (hqle : q ≤ 8 / 7) :
     tauTorusOdd q 4 < 3 * tauTorusOdd q 1 := by

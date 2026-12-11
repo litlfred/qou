@@ -57,7 +57,7 @@ verbatim in the conclusion.
 `q` is the Hecke deformation parameter, `alexander_weight` its Alexander
 evaluation `[3]_q = q² + 1 + q⁻²`, and `Φ₁` the LP objective. The proofs
 need division, an order and `positivity`/`linarith` -- an ordered field -- but
-nothing archimedean, so the scalars are a generic `R` and the substrate
+nothing archimedean, so the scalars are a generic `R` and the aether
 evaluation is `R := ℝ`.
 -/
 
@@ -74,7 +74,7 @@ inductive BenzeneConfig
   deriving DecidableEq
 
 /-- Data of the benzene threading-emergence claim. All fields are
-    *inputs* (geometry counts, the substrate parameter, the Alexander
+    *inputs* (geometry counts, the aether parameter, the Alexander
     evaluation, and the `Φ₁`-functional); none is a conclusion. -/
 class BenzeneThreadingEmergenceContext (R : Type*) [Field R] [LinearOrder R]
     [IsStrictOrderedRing R] where
@@ -97,7 +97,7 @@ class BenzeneThreadingEmergenceContext (R : Type*) [Field R] [LinearOrder R]
       order is `Fintype.card (DihedralGroup 6)` (definitional input). -/
   symmetry_order_def : symmetry_order = Fintype.card (DihedralGroup 6)
   /-- The (real) deformation parameter at which the Alexander weight is
-      evaluated (the substrate `q₀` in the physical reading). -/
+      evaluated (the aether `q₀` in the physical reading). -/
   q : R
   /-- Alexander polynomial weight of the threading configuration at `q`. -/
   alexander_weight : R

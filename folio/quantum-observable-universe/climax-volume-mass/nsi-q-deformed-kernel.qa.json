@@ -1351,6 +1351,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3e9a10aa4312",
+          "ts": "5e486bc39db3",
+          "lean": "b847e32c912b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/nsi_q_deformed_kernel.lean"
+        },
+        "result": "warn",
+        "notes": "Hypothesis (K) = hK, q != 0,1 match; conclusion proves unboundedness (hard singularity), not that the pole is simple.",
+        "reviewed_at": "2026-12-11T17:03:55.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "nsi_q_deformed_kernel.lean:179 theorem nsi_q_deformed_kernel (rho) (chordSep) (K_cat) (hq0 : q != 0) (hq1 : q != 1) (hK : forall s t, K_cat s t = qDeformedKernel q (chordSep (rho s - rho t))) : forall M > 0, exists delta > 0, ... -> M < |K_cat s t| near separation |hbarQ q|. This is the .md's hard singularity under (K) with the same q hypotheses; the parenthetical '(a simple pole)' (pole order one) is not stated in Lean."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1655,6 +1675,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3e9a10aa4312",
+          "ts": "5e486bc39db3",
+          "lean": "b847e32c912b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/nsi_q_deformed_kernel.lean"
+        },
+        "result": "warn",
+        "notes": "Partial: blow-up is proved under (K); the simple-pole order is argued only in the narrative.",
+        "reviewed_at": "2026-12-11T17:03:55.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: S(B) claims a simple pole, while L(B) proves only |K_cat| -> infinity near |hbar_q|, which a pole of any order (or an essential singularity) satisfies. Rebutted for the 'hard singularity' clause, which is exactly L(B) with hK = (K); the simple-pole refinement is narrative-only."
       }
     ],
     "da-citation-misuse": [

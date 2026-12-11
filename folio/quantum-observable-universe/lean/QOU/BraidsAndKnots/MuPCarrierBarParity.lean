@@ -25,7 +25,7 @@ must be **bar-even**, i.e. fixed by `q ↦ q⁻¹`.
 
 ## What this file proves
 
-Under the bar involution the substrate is *not* fixed: `ℏ_{q⁻¹} = −q·ℏ_q`
+Under the bar involution the aether is *not* fixed: `ℏ_{q⁻¹} = −q·ℏ_q`
 (`hbarGen_bar`). Hence a monomial `ℏ_q^k · q^m` picks up the factor
 `(−1)^k q^{k−m}`, which is `1` for all `q` exactly when `k` is even and
 `m = k/2`. So:
@@ -57,7 +57,7 @@ namespace QOU.BraidKnot.MuPCarrier
 
 variable {K : Type*} [Field K]
 
-/-- Substrate `ℏ_q = 1 − q⁻¹`, over a generic field. Agrees with the production
+/-- Aether `ℏ_q = 1 − q⁻¹`, over a generic field. Agrees with the production
 `QOU.BraidKnot.hbarQ` on `ℝ` (see `MuPCarrierOrderWindow.hbarGen_eq_hbarQ`). -/
 def hbarQ (q : K) : K := QStep.stepBwd q⁻¹
 /-- `w := [2]_q − 2 = q + q⁻¹ − 2`, over a generic field. -/
@@ -81,7 +81,7 @@ theorem wGen_bar (q : K) : wGen q⁻¹ = wGen q := by
   rw [inv_inv]
   ring
 
-/-- `w` is the `q`-dressed square of the substrate: `w_q = q · ℏ_q²`. -/
+/-- `w` is the `q`-dressed square of the aether: `w_q = q · ℏ_q²`. -/
 theorem wGen_eq_q_mul_hbarGen_sq (q : K) (hq : q ≠ 0) :
     wGen q = q * hbarQ q ^ 2 := by
   unfold wGen hbarQ

@@ -1,5 +1,5 @@
 /-
-# Substrate clock uniqueness — the one-clock reduction of the
+# Aether clock uniqueness — the one-clock reduction of the
 # Borel/proper-time identification (Attack D)
 
 Reduction attack on `conj:schwinger-measure-computational-time` (the
@@ -83,7 +83,7 @@ therefore:
           and pins scale+unit via the proved keystone]
        + kernel representability (positivity + integrability — OPEN)
        + shared-variable representability `hrep` (OPEN)
-    ⇐ ATOMICITY of the substrate computation monoid  [discharges the
+    ⇐ ATOMICITY of the aether computation monoid  [discharges the
           class, `unique_up_to_scale_of_atomic`] + the two premises above.
 
 Base ring (§7c): generic `{K : Type*} [Field K] [CharZero K]` and generic
@@ -97,7 +97,7 @@ needs only `Field`.
 -- Ref: [leitner2026] predicted-spectra, conj:schwinger-measure-computational-time;
 --      information-theory, def:information-theoretic-time;
 --      lifting-and-descent, prop:ordering-jet-compatibility;
---      docs/audits/2026-07-25-substrate-clock-uniqueness-reduction.md;
+--      docs/audits/2026-07-25-aether-clock-uniqueness-reduction.md;
 --      docs/audits/2026-07-25-r2core-schwinger-measure-exploration.md §5
 -/
 
@@ -153,7 +153,7 @@ theorem map_nsmul_of_additive (T : M → K)
 /-- **Primary conjecture (open — NO instance; §3b-tax).** THE SUBSTRATE
 HAS ONE CLOCK: any two clocks of the substrate's computation monoid
 differ by a single nonzero scale — the scale freedom that owner premise
-P1 (substrate scale-freedom) already quotients out. The field is
+P1 (aether scale-freedom) already quotients out. The field is
 parameter-quantified over all clock pairs; it is a genuine structural
 restriction on `M` (rank-one-ness of the computation monoid), FALSE for a
 two-generator step monoid (`uniqueness_fails_for_two_generators`) and
@@ -162,8 +162,8 @@ discharged by atomicity of the step monoid
 Planck step, `rem:discrete-planck-step`, currently prose-only). An
 unproved primary conjecture is honestly represented by this
 content-bearing class with no instance; creating an instance without
-proving the substrate monoid's rank-one structure would be laundering. -/
--- Ref: [leitner2026] docs/audits/2026-07-25-substrate-clock-uniqueness-reduction.md
+proving the aether monoid's rank-one structure would be laundering. -/
+-- Ref: [leitner2026] docs/audits/2026-07-25-aether-clock-uniqueness-reduction.md
 class SubstrateClockUniqueness (M : Type*) [AddCommMonoid M]
     (K : Type*) [Field K] [CharZero K] : Prop where
   /-- Any two clocks differ by a nonzero scale: the substrate's

@@ -15,7 +15,6 @@ import QOU.Confinement.AtomicityRankOneOrderSeparation
 import QOU.Confinement.ConfinementSDP
 import QOU.Core.OperatorSelectionLP
 import QOU.MassTheory.brings_euler_characteristic
-import QOU.Observations.ClassicalLimitStpart
 import QOU.Observations.ShellClosureNfTermCount
 import ToricConicOpt.LpDualityHypothesisClass
 
@@ -43,10 +42,9 @@ transcendental-boundary leakage**), while strictly preserving `AGENTS.md §3b-ta
      `raising` and `lowering` operators) and `sl2NonzeroCemeteryModel` (`tauImage false = 1 ≠ 0`,
      `inCemetery` closed under crystal lowering), kept as explicit `def`s rather than global
      polymorphic `instance`s per `§3b-tax`.
-4. **Section 4 — 8-Plateau `ShellClosureNFTermCount` Staircase & Non-Zero `ClassicalLimitStpart`:**
+4. **Section 4 — 8-Plateau `ShellClosureNFTermCount` Staircase:**
    - Constructs `magicShellStaircase` matching the proved Helium count `n(1) = n(2) = 2` and
-     jumping strictly across every magic number in `{2, 8, 20, 28, 50, 82, 126}`, plus
-     `qIntegerClassicalLimitModel n` (`cl_value 1 = n`).
+     jumping strictly across every magic number in `{2, 8, 20, 28, 50, 82, 126}`.
 5. **Section 5 — Certified Rational `OperatorSelectionLP`, `HasFiniteLPDuality`, & `HasStrictComplementarity`:**
    - Constructs `heckeTwoFrobeniusLP` (`Λ := Fin 2`, non-diagonal Frobenius Gram matrix
      `G = ![![1, -1], ![-1, 2]]`, `t = ![3, 1]`), instantiating both `HasFiniteLPDuality`
@@ -124,7 +122,7 @@ instance instBringsEulerCharacteristicContextInt :
     QOU.ArchimedeanUniverse.BringsEulerCharacteristicContext ℤ :=
   bringsContextOf245 1
 
-/-- Canonical `BringsEulerCharacteristicContext R_q` instance at the formal substrate parameter
+/-- Canonical `BringsEulerCharacteristicContext R_q` instance at the formal aether parameter
 `q = LaurentPolynomial.T 1 ∈ ℤ[q, q⁻¹]`. -/
 noncomputable instance instBringsEulerCharacteristicContextRq :
     QOU.ArchimedeanUniverse.BringsEulerCharacteristicContext QOU.Archimedean.R_q :=
@@ -254,7 +252,7 @@ def sl2TwoLevelGradingModel (R : Type) [CommRing R] (q : R) :
 
 end CrystalAndCemeteryModels
 
-/-! ## Section 4: 8-Plateau `ShellClosureNFTermCount` Staircase & Non-Zero `ClassicalLimitStpart` -/
+/-! ## Section 4: 8-Plateau `ShellClosureNFTermCount` Staircase -/
 
 section ShellAndClassicalLimitModels
 
@@ -297,23 +295,6 @@ theorem magicShellStaircase_plateaus_and_jumps :
       magicShellStaircase.nf_term_count 83 = 8 ∧
       magicShellStaircase.nf_term_count 127 = 9 := by
   decide
-
-/-- **Non-zero polynomial $q$-integer `ClassicalLimitStpart` model:**
-evaluates $[n]_q = \sum_{k < n} q^k$ via $q = 1 + \varepsilon$, replacing the `0 = 0` skeleton
-`QOU.AppendixSurreals.canonical` with a family taking value $n$ at $q = 1$ (kept as a `def` per
-`§3b-tax`). -/
-def qIntegerClassicalLimitModel (n : ℕ) : QOU.AppendixSurreals.ClassicalLimitStpart where
-  cl_value q := ∑ k ∈ Finset.range n, q ^ k
-  st_part x := x
-  q_quantity_at ε := ∑ k ∈ Finset.range n, (1 + ε) ^ k
-  cl_via_stpart_holds q _ := by
-    refine Finset.sum_congr rfl fun k _ => ?_
-    rw [add_sub_cancel]
-
-/-- At $q = 1$, `qIntegerClassicalLimitModel n` evaluates to the classical dimension $n$. -/
-theorem qIntegerClassicalLimitModel_at_one (n : ℕ) :
-    (qIntegerClassicalLimitModel n).cl_value 1 = (n : ℝ) := by
-  simp [qIntegerClassicalLimitModel]
 
 end ShellAndClassicalLimitModels
 

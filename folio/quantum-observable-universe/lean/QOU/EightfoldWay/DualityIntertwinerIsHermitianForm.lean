@@ -135,7 +135,7 @@ that is missing.
    across all six corpus-grep paths: the corpus's reality/conjugation arc and its
    Lagrangian arc do not touch anywhere -- zero matches in either direction.  In
    particular `ψ* = ∫_A ∘ S(ψ)` puts the antipode `S` inside `ℒ_q`, but the QOU
-   Frobenius–Hopf substrate nowhere asserts `S² = id`, so `S` is not known to be an
+   Frobenius–Hopf aether nowhere asserts `S² = id`, so `S` is not known to be an
    involution and this file's `hσ` hypothesis has no supplier upstream.
 
 -/

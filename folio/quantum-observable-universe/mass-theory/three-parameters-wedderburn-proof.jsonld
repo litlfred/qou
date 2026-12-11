@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-three-parameters-wedderburn",
     "papers/quantum-observable-universe/blocks/rem-calibration-inputs"
   ],
+  "cites": [
+    "references/geckpfeiffer2000"
+  ],
   "text": "three-parameters-wedderburn-proof.md",
   "provenance": "authored"
 }

@@ -51,7 +51,7 @@ namespace QOU.LiftingDescent.H3BraneTowerScaffold
 
 open scoped LinearMap
 
-/-- Substrate parameter `q_0`.  Bound here to the canonical 50-dps
+/-- Aether parameter `q_0`.  Bound here to the canonical 50-dps
     literal from
     `computations/full-twist-delta-n2-verification.witness.json`
     (`q_0` field), produced by the proton-anchor re-pin of 2026-05-28
@@ -62,10 +62,10 @@ open scoped LinearMap
     `m_e_cat`: the consumer side of this scaffold (`tau_hat_0_idem`)
     treats `q0` as an opaque scalar — no consumer reads its value, so
     binding to a literal does not constrain any downstream proof.  A
-    future refactor will rebind this `def` to a substrate-derivation
+    future refactor will rebind this `def` to an aether-derivation
     output once the q_0 categorical pipeline returns a Lean-typed real
     (the symbolic `findroot` evaluation in `qou_substrate.constants`). -/
--- Ref: [leitner2026] §6, Definition: Substrate parameter
+-- Ref: [leitner2026] §6, Definition: Aether parameter
 -- Ref: q-pinning-50-digit.witness.json (proton-anchor re-pin, 2026-05-28)
 -- One home for the q₀ literal (Carl's card 2026-12-11, "One home, others reference it"): the value lives only in `QOU.HeckeAlgebra.QSubstrate.q_0`; this name points at it.
 noncomputable def q0 : ℝ := QOU.HeckeAlgebra.QSubstrate.q_0

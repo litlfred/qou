@@ -1409,6 +1409,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5ea0d19199d3",
+          "ts": "133a6f4d8e05",
+          "lean": "6704c58a135f"
+        },
+        "result": "pass",
+        "notes": "Boxed factorisation stated and derived: R-matrix trace on V^{⊗3}, seminormal χ^(2,1) = 2 − 3h⁴ − h⁶ with h⁴-coeff −3, H_3 Markov trace closed form, power-series h⁴-coeff = (−3)·w with 4w = 1, and [2]^{-2} = 1/4 at q = 1; over any CommRing",
+        "reviewed_at": "2026-12-11T16:50:19.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "borromean_h4_categorical_derivation (lean/QOU/MassTheory/Backing/BorromeanH4CategoricalDerivation.lean:210), with q·qi = 1 and (q+qi)u = 1, proves trace((σ1⁻¹σ2)^3) on the 8×8 R-matrix rep = 4 + 2(2 − 3h⁴ − h⁶), the seminormal trace = (2 − 3X⁴ − X⁶)(h), its coeff 4 = −3, the H_3 Markov trace = 1 + u²(χ − 2), (h² + 4)u² = 1, the h⁴ coefficient of f with f(4 + X²) = 4 + X² − 3X⁴ − X⁶ equals (−3)·w when 4w = 1, and 4u² = 1 at q = 1. This is the .md's boxed (−3)·(1/4) = −3/4 with both factors derived."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1548,6 +1567,27 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5ea0d19199d3",
+          "ts": "133a6f4d8e05",
+          "lean": "6704c58a135f",
+          "lean_ref": "02372b35370d",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/BorromeanH4CategoricalDerivation.lean"
+        },
+        "result": "pass",
+        "notes": "Objection (Schur–Weyl not formalised) rebutted: both sides of the Schur–Weyl trace identity are computed explicitly, so the −3 is derived on the R-matrix side and on the seminormal side",
+        "reviewed_at": "2026-12-11T16:50:19.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the .md says −3 is 'derived from the U_q(sl_2) R-matrix … via Schur–Weyl duality', but no Schur–Weyl functor exists in the Lean. Rebutted: borromean_h4_categorical_derivation (line 210) computes the R-matrix trace on V^{⊗3} (= 4·1 + 2·χ^(2,1)) and the seminormal χ^(2,1) independently, which is the content of the duality used, and the Markov normalisation factor is derived from (h² + 4)u² = 1."
       }
     ],
     "da-overclaim": [

@@ -160,7 +160,7 @@ cancels between them exactly rather than approximately.
 
 This supplies **one** of the two premises
 `rem:isospin-mass-split-em-localisation` was missing. The other, the trace
-tower, is false at the substrate — `QOU.MassTheory.TraceSignFlipRegime`. -/
+tower, is false at the aether — `QOU.MassTheory.TraceSignFlipRegime`. -/
 theorem coCasimir_sector_contributes_zero (ι : X → X) (nq : X → ℕ × R)
     (G : ℕ × R → R) (hnq : ∀ x, nq (ι x) = nq x) (x : X) :
     split ι (G ∘ nq) x = 0 :=

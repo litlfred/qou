@@ -9,9 +9,9 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-!
-# QOU.BraidKnot.jet_convergence_classical_limit — `[CommRing]` `q`-Wedderburn / Branching Algebra & §3b Carrier (`cj8c`)
+# QOU.BraidKnot.jet_convergence_classical_limit — `[CommRing]` `q`-Wedderburn / Branching Algebra (`cj8c`)
 
-Formalisation for content block
+Supporting algebra for content block
 [`conj:jet-convergence-classical-limit`](../../../quantum-observable-universe/mass-theory/jet-convergence-classical-limit.md):
 *At $k = 3$, the jet-filtered knot invariant evaluates exactly using the $q$-deformed Wedderburn
 weights, the $q$-hook corrections fail to factorize across Young branching while enhancing the
@@ -41,13 +41,12 @@ the classical dimension-weighted limit $a_\infty(\beta)$.*
      `PowerSeries R` (`qJetTwoDef`), the enhancement / branching generator `[2]_{1+X} - 2` has
      vanishing `X⁰` and `X¹` coefficients and unit `X²` coefficient (`qJetTwoDef_jet_order_two`).
 
-3. **Section 3 — §3b-cond Conjecture Carrier `jet_convergence_classical_limit` (No Global Instance):**
-   - Encodes Part C over generic `[CommRing R] [LinearOrder R]` via cleared-multiplier order
-     convergence (`∀ M ≥ 1, ∀ ε > 0, ∃ N₀, ∀ k ≥ N₀, -ε < M * (a k - aInfty) < ε`), requiring
-     zero `[Field]`, zero `Real.*`, and zero `Filter.Tendsto` / `nhds` imports.
-   - Preserves **no global instance** per `AGENTS.md` §3b-tax & rule 13a, and proves unconditionally
-     `limit_unique`, `shifted_converges`, `succ_sub_converges_zero`, and the cleared Féray–Méliot
-     squared-rate sufficient condition `of_cleared_sq_rate_bound`.
+3. **Section 3 — Cleared-multiplier order convergence (`SeqOrderConverges`):**
+   - Defines order convergence over generic `[CommRing R] [LinearOrder R]`
+     (`∀ M ≥ 1, ∀ ε > 0, ∃ N₀, ∀ k ≥ N₀, -ε < M * (a k - aInfty) < ε`) and proves the cleared
+     Féray–Méliot squared-rate sufficient condition `seqOrderConverges_of_sq_rate_bound`.
+   - The convergence statement of the conjecture itself (Part C) is not encoded: the per-level
+     invariant `a_k(β)` is not yet defined in Lean.
 -/
 
 set_option autoImplicit false
@@ -230,7 +229,7 @@ theorem qJetTwoDefect_jet_order_two :
 
 end BranchingAndPolyJet
 
-/-! ## Section 3: §3b-cond Conjecture Carrier `jet_convergence_classical_limit` (No Global Instance) -/
+/-! ## Section 3: Cleared-multiplier order convergence and a rate criterion -/
 
 /-- Cleared-multiplier sequential order convergence `u_k → L` over any `[CommRing R] [LinearOrder R]`
 (equivalent to standard `ε`-`N` convergence over `ℚ`, requiring zero `[Field]` or `Filter.Tendsto`). -/
@@ -239,69 +238,11 @@ def SeqOrderConverges {R : Type*} [CommRing R] [LinearOrder R] (u : ℕ → R) (
     ∃ N₀ : ℕ, ∀ k : ℕ, N₀ ≤ k →
       -ε < (M : R) * (u k - L) ∧ (M : R) * (u k - L) < ε
 
-/-- **Jet-convergence classical limit** $a_k(\beta) \to a_\infty(\beta)$
-([`conj:jet-convergence-classical-limit`](../../../quantum-observable-universe/mass-theory/jet-convergence-classical-limit.md)).
-
-Content-bearing §3b-cond carrier with **no global instance** (`AGENTS.md` §3b-tax, rule 13a). -/
-class jet_convergence_classical_limit (R : Type*) [CommRing R] [LinearOrder R] where
-  /-- Per-jet-level knot invariant $a_k(\beta)$. -/
-  a : ℕ → R
-  /-- Limiting $q$-dimension-weighted average $a_\infty(\beta)$. -/
-  aInfty : R
-  /-- **The conjecture** (Part C): cleared-multiplier order convergence $a_k \to a_\infty$. -/
-  converges : SeqOrderConverges a aInfty
-
--- Per AGENTS.md §3b-tax & rule 13a we provide NO global instance.
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/jet-convergence-classical-limit.ts
-
 namespace jet_convergence_classical_limit
 
 section GenericOrderedRing
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-
-/-- **Uniqueness of the classical jet limit (`0 [Field]`):**
-Any order limit `L` of `a_k(β)` coincides with `a_∞(β)` over every strict ordered commutative ring. -/
-theorem limit_unique [c : jet_convergence_classical_limit R] {L : R}
-    (hL : SeqOrderConverges c.a L) :
-    L = c.aInfty := by
-  by_contra hne
-  rcases lt_or_gt_of_ne hne with hlt | hgt
-  · have hε : 0 < c.aInfty - L := sub_pos.mpr hlt
-    rcases hL 2 (by decide) (c.aInfty - L) hε with ⟨N₁, hN₁⟩
-    rcases c.converges 2 (by decide) (c.aInfty - L) hε with ⟨N₂, hN₂⟩
-    let k := max N₁ N₂
-    have b1 := (hN₁ k (le_max_left _ _)).2
-    have b2 := (hN₂ k (le_max_right _ _)).1
-    push_cast at b1 b2
-    linarith
-  · have hε : 0 < L - c.aInfty := sub_pos.mpr hgt
-    rcases hL 2 (by decide) (L - c.aInfty) hε with ⟨N₁, hN₁⟩
-    rcases c.converges 2 (by decide) (L - c.aInfty) hε with ⟨N₂, hN₂⟩
-    let k := max N₁ N₂
-    have b1 := (hN₁ k (le_max_left _ _)).1
-    have b2 := (hN₂ k (le_max_right _ _)).2
-    push_cast at b1 b2
-    linarith
-
-omit [IsStrictOrderedRing R] in
-/-- **Shift invariance of the jet-level limit:** shifting by `m` levels preserves convergence. -/
-theorem shifted_converges [c : jet_convergence_classical_limit R] (m : ℕ) :
-    SeqOrderConverges (fun k => c.a (k + m)) c.aInfty := by
-  intro M hM ε hε
-  rcases c.converges M hM ε hε with ⟨N₀, hN₀⟩
-  exact ⟨N₀, fun k hk => hN₀ (k + m) (Nat.le_add_right_of_le hk)⟩
-
-/-- **Asymptotic vanishing of successive jet-level increments (`a_{k+1} - a_k → 0`):** -/
-theorem succ_sub_converges_zero [c : jet_convergence_classical_limit R] :
-    SeqOrderConverges (fun k => c.a (k + 1) - c.a k) 0 := by
-  intro M hM ε hε
-  rcases c.converges (2 * M) (by omega) ε hε with ⟨N₀, hN₀⟩
-  refine ⟨N₀, fun k hk => ?_⟩
-  have b_succ := hN₀ (k + 1) (Nat.le_succ_of_le hk)
-  have b_cur := hN₀ k hk
-  push_cast at b_succ b_cur ⊢
-  constructor <;> linarith
 
 /-- **Féray–Méliot Squared-Rate Criterion (`(a_k - a_∞)² (k - 3) ≤ C² ⟹ SeqOrderConverges`):**
 Whenever `R` admits natural thresholds beating `(M · C)² / ε² + 3` (holding unconditionally on `ℚ`

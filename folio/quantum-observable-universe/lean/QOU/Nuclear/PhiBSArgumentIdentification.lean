@@ -43,7 +43,7 @@ for a structural argument map `zExp : Q → R` and phase evaluator `phaseEval : 
 evaluating `phaseEval q₀ (zExp q₀)` on `1 < q₀` reproduces `S q₀`. -/
 class SArgumentExponentMatch {Q R : Type*} [LT Q] [One Q] [CommRing R]
     (phaseEval : Q → R → R) (zExp S : Q → R) : Prop where
-  /-- Exact algebraic readout at every substrate parameter `1 < q₀`. -/
+  /-- Exact algebraic readout at every aether parameter `1 < q₀`. -/
   readout_eq : ∀ q₀ : Q, 1 < q₀ → phaseEval q₀ (zExp q₀) = S q₀
 
 /-- Generic `[CommRing R]` Stokes-scaled deformed-volume channel (`§3b` open class, zero instances):
@@ -96,12 +96,12 @@ theorem algebraic_imV_eq_zero_of_S_eq_zero {Q R : Type*} [LT Q] [One Q]
 
 /-- **The `S_K`-channel of the complex-volume conjecture (`§3b` class, zero instances).**
 Carries the three open inputs of the binding side of `conj:binding-qbeta-complex-volume`:
-* `u : ℝ → ℂ` — substrate-to-deformation map (log meridian holonomy);
+* `u : ℝ → ℂ` — aether-to-deformation map (log meridian holonomy);
 * `V : ℂ → ℂ` — deformed complex volume `𝔙(u) = Vol(u) + i · CS(u)`;
 * `A_ω : ℝ` — GGM Stokes constant (`= 3` for `4₁`);
 * `S_eq` — channel identity `S(q₀) = A_ω * (V (u q₀)).im` for `1 < q₀`. -/
 class SDeformedVolumeChannel (S : ℝ → ℝ) where
-  /-- Substrate-to-deformation map `u(q₀)`. -/
+  /-- Aether-to-deformation map `u(q₀)`. -/
   u : ℝ → ℂ
   /-- Deformed complex volume `𝔙(u) = Vol(u) + i · CS(u)`. -/
   V : ℂ → ℂ
@@ -110,7 +110,7 @@ class SDeformedVolumeChannel (S : ℝ → ℝ) where
   /-- Channel identity `S(q₀) = A_ω * (V (u q₀)).im` on `1 < q₀`. -/
   S_eq : ∀ q₀ : ℝ, 1 < q₀ → S q₀ = A_ω * (V (u q₀)).im
 
-/-- Pointwise vanishing Chern–Simons part at any substrate point `1 < q₀` where `S q₀ = 0`
+/-- Pointwise vanishing Chern–Simons part at any aether point `1 < q₀` where `S q₀ = 0`
 and `A_ω ≠ 0` (algebraic field cancellation, requiring no continuity or IVT). -/
 theorem cs_im_eq_zero_of_S_eq_zero {S : ℝ → ℝ} [ch : SDeformedVolumeChannel S]
     {q₀ : ℝ} (hq : 1 < q₀) (hS : S q₀ = 0) (hA : ch.A_ω ≠ 0) :

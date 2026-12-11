@@ -64,6 +64,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5f42a9e27e1e",
+          "ts": "b113654e6960",
+          "lean": "91bdc54084ef",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/ResidueAtRoot.lean"
+        },
+        "result": "warn",
+        "notes": "Lean covers only the part the .md calls proved: class ResidueAtRoot is a family of ring homs R ->+* target n, with a genuine Habiro instance (QHabiro.instResidueAtRoot, cyclotomic projection). The conjectural remainder (Phi_q · tr_{M,l}(T_w) lies in the Habiro completion, its residue at zeta_l is real, and it depends only on T_w mod J^{l+1}) is not stated anywhere; the class itself is satisfied by any ring homs (e.g. identity). Class B.",
+        "reviewed_at": "2026-12-11T16:03:21.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'Res_{q -> zeta_l}[Phi_q(u) · tr_{M,l}(T_w)] in R is a well-defined real number ... depends only on l and the equivalence class of T_w modulo J^{l+1}(q)'; 'The conjectural content is the remainder'. Lean BraidKnotOctonion/ResidueAtRoot.lean:49 class ResidueAtRoot (R) with target : ℕ -> Type, targetRing, project : (n : ℕ) -> R →+* target n; def residue := r.project n x; BraidKnotOctonion/QHabiroCompletion.lean:178 noncomputable instance instResidueAtRoot : ResidueAtRoot Habiro. No reality or J-invariance statement."
       }
     ],
     "proof-statement-integrity": [
@@ -79,6 +99,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5f42a9e27e1e",
+          "ts": "b113654e6960",
+          "lean": "91bdc54084ef",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/ResidueAtRoot.lean"
+        },
+        "result": "warn",
+        "notes": "Lean constructs only the cyclotomic projection ring hom (the part the .md says is proved); reality and J-invariance of the residue are not stated",
+        "reviewed_at": "2026-12-11T16:29:23.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Ref class ResidueAtRoot (lean/BraidKnotOctonion/ResidueAtRoot.lean:49) has target rings and project : (n : ℕ) → R →+* target n, with instance instResidueAtRoot : ResidueAtRoot Habiro (QHabiroCompletion.lean:178). This matches the .md 'What is proved' paragraph, but the conjecture proper (Φ_q·tr_{M,ℓ}(T_w) in the Habiro ring, its residue real, dependence only on T_w mod J^{ℓ+1}) has no Lean statement. Honest and disclosed, but the conjecture is unstated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -569,6 +609,26 @@
         "reviewed_at": "2026-11-24T07:48:56.472Z",
         "reviewed_tree": "9e79dabe586786c4ca930079177425044e3c5f8f",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "5f42a9e27e1e",
+          "ts": "b113654e6960",
+          "lean": "91bdc54084ef",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/ResidueAtRoot.lean"
+        },
+        "result": "warn",
+        "notes": "Lean constructs only the cyclotomic projection ring hom (the part the .md says is proved); reality and J-invariance of the residue are not stated",
+        "reviewed_at": "2026-12-11T16:29:23.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Ref class ResidueAtRoot (lean/BraidKnotOctonion/ResidueAtRoot.lean:49) has target rings and project : (n : ℕ) → R →+* target n, with instance instResidueAtRoot : ResidueAtRoot Habiro (QHabiroCompletion.lean:178). This matches the .md 'What is proved' paragraph, but the conjecture proper (Φ_q·tr_{M,ℓ}(T_w) in the Habiro ring, its residue real, dependence only on T_w mod J^{ℓ+1}) has no Lean statement. Honest and disclosed, but the conjecture is unstated."
       }
     ],
     "da-citation-misuse": [

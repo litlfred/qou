@@ -6,7 +6,7 @@ import Mathlib.CategoryTheory.Linear.Basic
 # QOU.CategoricalDirac.unique — uniqueness of the categorical Dirac operator
 
 `𝒟_∇` is uniquely determined by its defining formula once the connection
-`∇`, the substrate parameter `q` (with inverse `qinv`), and the Reeb data
+`∇`, the aether parameter `q` (with inverse `qinv`), and the Reeb data
 (`nablaEndo`, `reeb`) are fixed: the `dirac_formula` field forces the Dirac
 morphism, so two operators sharing those data coincide.
 
@@ -26,7 +26,7 @@ universe u v
 
 /-- **Uniqueness of the categorical Dirac operator.**
 
-    Given fixed connection, substrate parameter `q` / inverse `qinv`, and
+    Given fixed connection, aether parameter `q` / inverse `qinv`, and
     Reeb data `nablaEndo` (`∇`) and `reeb` (`ι_ξ∇`), the operator
     `𝒟_∇ = q⁻¹ ∇ + (1 - q⁻¹) ι_ξ∇` is uniquely determined: the `dirac`
     morphism is forced by [`def:categorical-dirac-operator`]'s

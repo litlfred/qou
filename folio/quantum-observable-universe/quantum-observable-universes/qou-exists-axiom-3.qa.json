@@ -1349,6 +1349,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "098fa11803a7",
+          "ts": "c6e9ab6ec472",
+          "lean": "9f54e393e29a"
+        },
+        "result": "pass",
+        "notes": "Transport of an isomorphism-invariant class through τ, with the vanishing iff, as the .md states.",
+        "reviewed_at": "2026-12-11T17:00:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.QuantumObservableUniverse.Axiom3.exists_axiom_3_chern (qou-exists-axiom-3.lean:27) assumes hc : (X ≅ Y) → c X = c Y and e : τ.obj AdA ≅ AdP and proves catChern τ c AdA = c AdP ∧ (catChern τ c AdA = 0 ↔ c AdP = 0), with catChern τ c X := c (τ.obj X), matching the .md for each c_i."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1621,6 +1640,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "098fa11803a7",
+          "ts": "c6e9ab6ec472",
+          "lean": "9f54e393e29a"
+        },
+        "result": "pass",
+        "notes": "Objection rebutted: the .md claim is itself the transport c_i(Ad A) = c_i(Ad P) under τ(Ad A) ≅ Ad P; Lean states it for any isomorphism invariant c, the cited isomorphism-invariance of Chern classes entering as hypothesis hc.",
+        "reviewed_at": "2026-12-11T17:00:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.QuantumObservableUniverse.Axiom3.exists_axiom_3_chern (qou-exists-axiom-3.lean:27) assumes hc : (X ≅ Y) → c X = c Y and e : τ.obj AdA ≅ AdP and proves catChern τ c AdA = c AdP ∧ (catChern τ c AdA = 0 ↔ c AdP = 0), with catChern τ c X := c (τ.obj X), matching the .md for each c_i."
       }
     ],
     "da-citation-misuse": [

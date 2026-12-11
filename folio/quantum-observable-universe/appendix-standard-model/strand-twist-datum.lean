@@ -134,7 +134,7 @@ Narrowing it requires the per-strand braid word — the gap that stays open.
 
 Base ring: `ℚ` — the SM quantum numbers are rationals; no ordering,
 `Real.sqrt`, or other archimedean structure appears, so this stays below
-the substrate→archimedean wall (§7c: `ℚ` is the minimal field carrying
+the aether→archimedean wall (§7c: `ℚ` is the minimal field carrying
 these charges, not a gratuitous `ℝ`). -/
 
 /-- **Candidate hypercharge** on a framed state with writhe-derived isospin

@@ -31,12 +31,12 @@ in `computations/`), not projected from a stored field.
 
 namespace QOU.ParticleInteractions
 
-/-- Context for the tritium `Q`-value: the substrate parameter, electron
+/-- Context for the tritium `Q`-value: the aether parameter, electron
     mass, and the two branching-factorisation channel sums `a`, `b` carried
     as their categorical-input *definitions* (not the conclusion — the
     rational closed form is derived from them in `tritium_qvalue_symbolic`). -/
 class TritiumQvalueContext where
-  /-- Substrate parameter `q : ℝ`. -/
+  /-- Aether parameter `q : ℝ`. -/
   q : ℝ
   q_gt_one : 1 < q
   /-- Hecke differential `h = q − q⁻¹`. -/

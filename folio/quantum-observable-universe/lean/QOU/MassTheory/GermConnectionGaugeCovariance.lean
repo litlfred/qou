@@ -24,7 +24,7 @@ left open whether the pairing `Ω₂` is nevertheless covariant. It is not.
 ## What is proved (sorry-free, generic `Ring R`)
 
 Everything is stated for a bare **derivation** `D` of a ring `R` and **units**
-of `R`. The substrate reading is `D = q ∂_q`, `R` = the matrix algebra of a
+of `R`. The aether reading is `D = q ∂_q`, `R` = the matrix algebra of a
 Hecke representation, `u = ρ(σ_i)`, `b = B(q)` the `q`-dependent basis change;
 but no such interpretation is needed for the algebra.
 
@@ -88,7 +88,7 @@ variable {R : Type*} [Ring R]
 /-! ## 1. Derivations -/
 
 /-- A derivation of a ring, as a bare predicate on a function (no module or
-    algebra structure required). The substrate reading is `D = q ∂_q`. -/
+    algebra structure required). The aether reading is `D = q ∂_q`. -/
 structure IsDeriv (D : R → R) : Prop where
   map_add : ∀ x y, D (x + y) = D x + D y
   leibniz : ∀ x y, D (x * y) = D x * y + x * D y
@@ -169,7 +169,7 @@ theorem adAct_injective (b : Rˣ) {x y : R} (h : adAct b x = adAct b y) : x = y 
   rwa [adAct_inv_adAct, adAct_inv_adAct] at h'
 
 /-- The **germ** (right logarithmic derivative) of a unit:
-    `α(u) = (D u) u⁻¹`. Substrate reading: `δq_i = q (∂_q ρ(σ_i)) ρ(σ_i)⁻¹`. -/
+    `α(u) = (D u) u⁻¹`. Aether reading: `δq_i = q (∂_q ρ(σ_i)) ρ(σ_i)⁻¹`. -/
 def germ (D : R → R) (u : Rˣ) : R := D (u : R) * ((u⁻¹ : Rˣ) : R)
 
 /-- **The germ is a 1-cocycle**: `α(uv) = α(u) + Ad(u) α(v)`. This is the
@@ -301,7 +301,7 @@ open Polynomial
     carrier only — no archimedean content (§7c). -/
 abbrev W : Type := Matrix (Fin 2) (Fin 2) (Polynomial ℚ)
 
-/-- The witness derivation: entrywise `d/dX`. Substrate reading: `q ∂_q`. -/
+/-- The witness derivation: entrywise `d/dX`. Aether reading: `q ∂_q`. -/
 noncomputable def dW (A : W) : W := A.map (Polynomial.derivative (R := ℚ))
 
 theorem isDeriv_dW : IsDeriv dW := by
@@ -399,7 +399,7 @@ def cupSq (D : R → R) (u v : Rˣ) : R := curvComm (germ D u) (adAct u (germ D 
 /-- The group coboundary of a 1-cochain `β`. -/
 def coboundary (β : Rˣ → R) (u v : Rˣ) : R := adAct u (β v) - β (u * v) + β u
 
-/-- The **second germ** `β = D ∘ α`. Substrate reading: `q ∂_q (q ∂_q ρ · ρ⁻¹)`. -/
+/-- The **second germ** `β = D ∘ α`. Aether reading: `q ∂_q (q ∂_q ρ · ρ⁻¹)`. -/
 def secondGerm (D : R → R) (u : Rˣ) : R := D (germ D u)
 
 /-- **A derivation fails to commute with the adjoint action by exactly one
@@ -462,7 +462,7 @@ theorem trace_adAct {A : Type*} [AddCommGroup A] (τ : R →+ A)
     connection law because the inhomogeneous term `(1 − Ad u) Θ` is
     trace-annihilated.
 
-    Substrate reading: `τ(δq(w)) = q ∂_q log det ρ(w)`, which sees only
+    Aether reading: `τ(δq(w)) = q ∂_q log det ρ(w)`, which sees only
     `det ρ` — i.e. the abelianisation of the braid group, i.e. the writhe /
     framing. That is precisely the datum already walled by
     `no_writhe_only_framing`, so the surviving invariant linear functional of

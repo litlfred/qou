@@ -29,7 +29,7 @@ namespace QOU
 structure ReebBundle (M : Type*) (q : ℝ) where
   /-- The exceptional divisor (base space) -/
   base : QOU.ArchimedeanUniverse.ExceptionalDivisor M
-  /-- The substrate parameter controlling the connection holonomy -/
+  /-- The aether parameter controlling the connection holonomy -/
   substrate : q > 1
   /-- The holonomy of the Reeb connection around a fibre generator
       equals exp(2πi / [2]_q) where [2]_q = q + q⁻¹ -/

@@ -23,7 +23,7 @@ class ReidemeisterActionTableContext where
   Z : ℕ
   /-- Neutron number `N`. -/
   N : ℕ
-  /-- Substrate parameter `q : ℝ`. -/
+  /-- Aether parameter `q : ℝ`. -/
   q : ℝ
   /-- Markov parameter `z = 1/(q^{1/2} + q^{-1/2})`. -/
   z : ℝ

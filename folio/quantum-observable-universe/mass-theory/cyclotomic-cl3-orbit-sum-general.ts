@@ -2,16 +2,17 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Owner ruling 2026-12-11 (\"Fix errors + stale (Recommended)\"), after the tie-break review (agent:tiebreak-2026-12-11); metadata only. The lean.ref is `QOU.Transcendental.BraidKnotOctonion.CyclotomicCl3OrbitSumReal.cl3_orbit_sum_real` (`QOU/Transcendental/BraidKnotOctonion/CyclotomicCl3OrbitSumReal.lean`). For every N ≥ 1 it proves Σ_{k=1}^{N−1} Σ'_m cos(2πkm/N)/m³ = cl3OrbitSumPredicted N (Σ'_m 1/m³): ζ(3) enters as the series itself, not as a free argument, so the conclusion is the real identity and not a tautology. The notes below of 2026-11-21 (which names `cl3_orbit_sum`) and 2026-08-08 (which name `orbit_sum_general`, a free argument `zeta3 : ℝ`, and an `rfl` conclusion with a `TheoremB` class) describe declarations that are no longer the ref; the `rfl` caveat no longer applies. The ℝ codomain is still correct by meaning (ζ(3) and the cosine series are real quantities; the file sits in the Transcendental layer)." },
     {
       kind: "status",
       date: "2026-11-21",
-      body: "Lean proof added (owner card, 2026-11-21): `cl3_orbit_sum` proves the identity for every N >= 1, with Cl_3(theta) the series sum over m of cos(m theta)/m^3 and zeta(3) the series sum of 1/m^3. The Lean route is the roots-of-unity character sum (sum over k of cos(2 pi k m/N) is N or 0) plus summing over multiples of N, the same content as the multiplication formula in the prose proof.",
+      body: "(Superseded 2026-12-11: the ref is now `cl3_orbit_sum_real`; see the 2026-12-11 note.) Lean proof added (owner card, 2026-11-21): `cl3_orbit_sum` proves the identity for every N >= 1, with Cl_3(theta) the series sum over m of cos(m theta)/m^3 and zeta(3) the series sum of 1/m^3. The Lean route is the roots-of-unity character sum (sum over k of cos(2 pi k m/N) is N or 0) plus summing over multiples of N, the same content as the multiplication formula in the prose proof.",
     },
     {
       kind: "note",
       date: "2026-08-08",
       body:
-        "**§7c base-ring note.** The Lean sibling's only `ℝ` is the argument " +
+        "(Superseded 2026-12-11; see the 2026-12-11 note.) **§7c base-ring note.** The Lean sibling's only `ℝ` is the argument " +
         "`zeta3 : ℝ` of `orbit_sum_general`, fed to " +
         "`cl3OrbitSumPredicted N zeta3`. That argument is **ζ(3)** — Apéry's " +
         "constant, a transcendental period with no generic-ring counterpart — " +
@@ -22,7 +23,7 @@ export default proposition({
       kind: "caveat",
       date: "2026-08-08",
       body:
-        "**Flagged for the vacuity queue, not fixed here.** The declaration " +
+        "(Superseded 2026-12-11: no longer applies; the current ref `cl3_orbit_sum_real` proves the real identity.) **Flagged for the vacuity queue, not fixed here.** The declaration " +
         "concludes `cl3OrbitSumPredicted N zeta3 = cl3OrbitSumPredicted N " +
         "zeta3`, closed by `rfl` — a tautology under §\"Strict Lean " +
         "Discipline\" item 5. The substantive identification with the actual " +
@@ -35,7 +36,7 @@ export default proposition({
   title:
     "General orbit-sum identity: $\\sum_k \\mathrm{Cl}_3(2\\pi k/N) = -(N^2-1)/N^2 \\cdot \\zeta(3)$ at every $N \\geq 2$",
   lean: {
-    ref: "qou:QOU.BraidKnot.CyclotomicCl3OrbitSum.cl3_orbit_sum",
+    ref: "qou:QOU.Transcendental.BraidKnotOctonion.CyclotomicCl3OrbitSumReal.cl3_orbit_sum_real",
     validation: "not_checked",
   },
   computation: {

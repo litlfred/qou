@@ -20,7 +20,7 @@ Unlike `MuArchContinuumLimit`, the GNS construction is **not
 conjectural**: it is the Jones–Wenzl subfactor machinery
 ([jones1985], [wenzl1988]). Under convention D the trace factors through
 Temperley–Lieb with loop value `[2]_q = q + q⁻¹ ≥ 2`, so positivity holds for
-every real `q > 0` (Jones), including the QOU substrate `q_0 ≈ 1.11`. The old
+every real `q > 0` (Jones), including the QOU aether `q_0 ≈ 1.11`. The old
 "regime `q^{1/2} + q^{-1/2} > 2`" only excluded `q = 1`. The per-block
 weights are proved positive in `QOU.SchurWeyl.ocneanuWeight_conventionD_pos_of_two_rows`.
 

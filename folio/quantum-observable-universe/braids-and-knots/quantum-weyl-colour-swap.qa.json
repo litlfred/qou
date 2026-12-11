@@ -19,6 +19,90 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "lean.ref names Tw_eps (lean/BraidKnotOctonion/QuantumWeylColourSwap.lean:61; actual namespace QOU.Braiding.QuantumWeylColourSwap, the ref says BraidKnotOctonion.QuantumWeylColourSwap) which states only item 2, 'Tw q (eps q) = eps q'. Items 1 and 3 are Tw_R12/Tw_R23 (:66,:71) and Tw_not_swap (:76), not referenced. Moreover T is defined in the statement as Lusztig's quantum Weyl element acting through the iterated coproduct, while Lean's Tw is a hand-entered 27-entry table; the file says 'That identification is the probe's; what this file proves is about Tw as defined here', so the identification of Tw with Lusztig's T is unformalised (computed by a Python probe).",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "c1f8f0aaafa8",
+          "ts": "191ff7475fc8",
+          "lean": "0b94ed43a51c",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/QuantumWeylColourSwap.lean"
+        },
+        "result": "warn",
+        "notes": "Fix (c)+(b-lite): lean.ref repointed from an unresolvable name to the new bundle quantum_weyl_colour_swap (items 1-3 for the tabulated Tw: commutes with R12 and R23, fixes eps_q, scalar multiple of the relabelling only if q^2 = 1). Remaining gap, hence warn not pass: the statement defines T as Lusztig's quantum Weyl element through the iterated coproduct; the identification of that T with the 27x27 table Tw is the exact Python probe's computation, not Lean. Owner decision recorded in a .ts caveat.",
+        "reviewed_at": "2026-12-11T19:24:58.000Z",
+        "reviewed_sha": "66c411712977f45404b9424f47d78574cedc41ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "lean/BraidKnotOctonion/QuantumWeylColourSwap.lean: quantum_weyl_colour_swap (end), header lines 7-13 'That identification is the probe's'"
+      },
+      {
+        "field_hash": {
+          "md": "c1f8f0aaafa8",
+          "ts": "191ff7475fc8",
+          "lean": "0b94ed43a51c",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/QuantumWeylColourSwap.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Class B drift. The narrative proof derives the 27x27 matrix from Lusztig's formula through the iterated coproduct, then checks (1)-(3). The Lean takes the matrix as the definition Tw, a table produced by the Python probe, and proves (1)-(3) about the table (Tw_R12, Tw_R23, Tw_eps, Tw_not_swap). The derivation step is not in Lean, and the narrative does not say so.",
+        "reviewed_at": "2026-12-11T19:55:23.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/BraidKnotOctonion/QuantumWeylColourSwap.lean:30, folio/quantum-observable-universe/lean/BraidKnotOctonion/QuantumWeylColourSwap.lean:88"
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "c1f8f0aaafa8",
+          "ts": "191ff7475fc8",
+          "lean": "0b94ed43a51c",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/QuantumWeylColourSwap.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: quantum_weyl_colour_swap is a statement about a hard-coded matrix named Tw, not about Lusztig's T. The hypothesis 'T is Lusztig's element via the coproduct', which the .md statement makes, is a computational input (quantum_weyl_colour_swap_probe.py) with no Lean proof. The proved facts themselves are non-vacuous; checked: 36 nonzero entries, and the (0,1,0) entry on e110 is 1 - q^2.",
+        "reviewed_at": "2026-12-11T19:55:23.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/BraidKnotOctonion/QuantumWeylColourSwap.lean:30"
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "c1f8f0aaafa8",
+          "ts": "191ff7475fc8",
+          "lean": "0b94ed43a51c",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/QuantumWeylColourSwap.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Strongest case: if the probe's table differed from Lusztig's T in any entry, all three Lean facts would still hold for the table and the .md claim would be unsupported. The .ts caveat records this, but the .md statement and proof present T as Lusztig's element without qualification.",
+        "reviewed_at": "2026-12-11T19:55:23.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/braids-and-knots/quantum-weyl-colour-swap.md:1"
       }
     ]
   },

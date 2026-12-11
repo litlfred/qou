@@ -1505,6 +1505,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "38f383009c25",
+          "ts": "6845559be346",
+          "lean": "ea5d5d97da46"
+        },
+        "result": "pass",
+        "notes": "Lean proves the boxed factorisation tr(prod_i (a_i g_i + b_i)) = prod_i (a_i z + b_i) on ascending one-letter-per-generator words for every genuine Markov trace, matching the .md's grouping hypothesis.",
+        "reviewed_at": "2026-12-11T16:38:30.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem tr_chainWord (lean/HeckeTemperleyLieb/OcneanuChainFactorisation.lean:93) : T.tr (T.chainWord a b n k) = prod_{i<k} (a(n+i) * T.z + b(n+i)), by peeling with the Markov axiom. The .md's X_i = a_i sigma_i + b_i (transfer-matrix reduced) and increasing order are exactly the chainWord hypothesis; the asymptotic-ratio paragraph is prose outside the italic statement and is not claimed by this Lean."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1927,6 +1946,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "38f383009c25",
+          "ts": "6845559be346",
+          "lean": "ea5d5d97da46"
+        },
+        "result": "pass",
+        "notes": "Lean proves the boxed factorisation tr(prod_i (a_i g_i + b_i)) = prod_i (a_i z + b_i) on ascending one-letter-per-generator words for every genuine Markov trace, matching the .md's grouping hypothesis.",
+        "reviewed_at": "2026-12-11T16:38:30.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem tr_chainWord (lean/HeckeTemperleyLieb/OcneanuChainFactorisation.lean:93) : T.tr (T.chainWord a b n k) = prod_{i<k} (a(n+i) * T.z + b(n+i)), by peeling with the Markov axiom. The .md's X_i = a_i sigma_i + b_i (transfer-matrix reduced) and increasing order are exactly the chainWord hypothesis; the asymptotic-ratio paragraph is prose outside the italic statement and is not claimed by this Lean."
       }
     ],
     "da-citation-misuse": [

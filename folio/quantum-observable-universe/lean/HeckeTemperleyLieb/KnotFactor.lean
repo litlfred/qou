@@ -3,7 +3,7 @@ import HeckeTemperleyLieb.TauSchurElement
 /-!
 # QOU.Hecke.KnotFactor — every trace on `H_n(q)` is the τ-pairing with a central knot factor
 
-The braid-level half of `conj:knot-factor-frobenius-pairing` says: the Markov trace of
+The braid-level half of `prop:knot-factor-frobenius-pairing` says: the Markov trace of
 a braid equals its Frobenius pairing with a fixed "knot factor".  Read in the
 Hecke algebra, with the Frobenius pairing `⟨x, y⟩ = τ(x y)` given by the canonical
 symmetrizing trace `τ`, this is a **theorem**, and it holds for *every* trace, not

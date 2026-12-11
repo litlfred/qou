@@ -14,7 +14,7 @@ namespace QOU.BraidKnot
 
 universe u
 
-/-- **Knot operator energy** at substrate parameter `q : R`.
+/-- **Knot operator energy** at aether parameter `q : R`.
 
     `dualValue` is the LP-dual value map `(λ, q) ↦ y_λ(q)`, carried as a
     **parameter** — a function of the indexing data — rather than as a free

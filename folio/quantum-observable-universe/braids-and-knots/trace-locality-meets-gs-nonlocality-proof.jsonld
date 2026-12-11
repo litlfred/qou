@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-trace-locality-meets-gs-non-locality"
   ],
+  "cites": [
+    "references/jones1987"
+  ],
   "text": "trace-locality-meets-gs-nonlocality-proof.md",
   "provenance": "authored"
 }

@@ -1380,6 +1380,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9278d136c310",
+          "ts": "cbd5af44314e",
+          "lean": "af8caf9bd70c",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/MarkovIdentificationInstance.lean"
+        },
+        "result": "pass",
+        "notes": "Lean proves |eigenbasis amplitude| = |tr_M(x)| for any Markov trace family at z = q³/(q²+1), generic q; the two-row restriction, the explicit w_λ formula and the ⌊n/2⌋+1 term count are not in this declaration.",
+        "reviewed_at": "2026-12-11T16:41:05.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.FeynmanPathIntegrals.abs_amplitude_eq_abs_markovTrace (lean/QOU/StandardModel/MarkovIdentificationInstance.lean:145) proves |amplitudeEigenbasis (Ocneanu weights, seminormal traces of x)| = |T.tr n x| for a MarkovTraceFamily T at z = q³/(q²+1), via markov_identification_of_markovTrace. Matches the .md's displayed identity and mass clause; the sector weights are Ocneanu weights over all diagrams rather than the .md's two-row [λ₁−λ₂+1]_q/[2]_q^n."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1884,6 +1904,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9278d136c310",
+          "ts": "cbd5af44314e",
+          "lean": "af8caf9bd70c",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/MarkovIdentificationInstance.lean"
+        },
+        "result": "warn",
+        "notes": "Lean proves |eigenbasis amplitude| = |tr_M(x)| for any Markov trace family at z = q³/(q²+1), generic q; the two-row restriction, the explicit w_λ formula and the ⌊n/2⌋+1 term count are not in this declaration.",
+        "reviewed_at": "2026-12-11T16:41:05.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.FeynmanPathIntegrals.abs_amplitude_eq_abs_markovTrace (lean/QOU/StandardModel/MarkovIdentificationInstance.lean:145) proves |amplitudeEigenbasis (Ocneanu weights, seminormal traces of x)| = |T.tr n x| for a MarkovTraceFamily T at z = q³/(q²+1), via markov_identification_of_markovTrace. Matches the .md's displayed identity and mass clause; the sector weights are Ocneanu weights over all diagrams rather than the .md's two-row [λ₁−λ₂+1]_q/[2]_q^n."
       }
     ],
     "bib-cite-resolves": [

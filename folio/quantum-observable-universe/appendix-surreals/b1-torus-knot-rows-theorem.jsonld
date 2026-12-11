@@ -29,7 +29,6 @@
     "tate-twist",
     "graded-mikusinski"
   ],
-  "leanRef": "qou:QOU.AppendixSurreals.B1TorusKnotRowsTheorem.b1_torus_knot_rows",
   "text": "b1-torus-knot-rows-theorem.md",
   "provenance": "authored"
 }

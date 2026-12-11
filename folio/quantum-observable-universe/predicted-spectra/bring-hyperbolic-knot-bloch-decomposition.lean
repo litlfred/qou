@@ -270,7 +270,7 @@ theorem cyclotomic_compositum_3_4_5 :
 
 /-- **Field equivalence via uniqueness (conditional on
     `BWQIndependence`-style injectivity).** If two Bloch-group
-    classes — one from the QOU substrate side (NF-product
+    classes — one from the QOU aether side (NF-product
     closure), one from the Bring geometry side (Hodge /
     Gauss-Bonnet) — both have BW image `2/(3π)`, then by the
     injectivity of `D ⊗ Q : B(F)⊗Q → ℝ^{r_2(F)}` for any number
@@ -283,7 +283,7 @@ theorem cyclotomic_compositum_3_4_5 :
     `BlochWignerInjective` to keep this file independent of the
     full BW infrastructure; an instance is implied by any
     `BlochSuslinUniqueness D` instance. The conclusion is a
-    sorry-free identification of the substrate-derived class with
+    sorry-free identification of the aether-derived class with
     the geometry-derived class. -/
 class BlochWignerInjective (D : ℝ → ℝ) : Prop where
   /-- Injectivity of the regulator. The argument `x` stands for a
@@ -294,8 +294,8 @@ class BlochWignerInjective (D : ℝ → ℝ) : Prop where
       class asserted nothing (bean `qou-kwse`). -/
   inj : Function.Injective D
 
-/-- Field equivalence of substrate and geometry routes (sorry-free,
-    conditional on `BlochWignerInjective D`): if the substrate class
+/-- Field equivalence of aether and geometry routes (sorry-free,
+    conditional on `BlochWignerInjective D`): if the aether class
     and the geometry class both have BW image `2/(3π)`, they are the
     same class. -/
 -- Ref: [leitner2026] prop:archimedean-functor-uniqueness

@@ -151,6 +151,25 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "lean.ref QOU.BraidsAndKnots.figureEightOp_eigenvalue_unit_modulus (figure-eight-reeb-rotation.lean:298) proves the main claim faithfully: explicit Hoefsmit seminormal σ₁, σ₂ on V_(2,1) (braid and Hecke relations proved), M_{4₁} = (σ₁σ₂⁻¹)², 'hφ : q ^ 2 < q + 1', 'hφinv : 1 < q ^ 2 + q', det(M − λ) = 0 ⇒ ‖λ‖ = 1. Sorry-free, non-vacuous. But the statement also asserts 'At the endpoints q ∈ {φ⁻¹, φ} the eigenvalue is 1, and for q > φ or 0 < q < φ⁻¹ the eigenvalues are real and not of unit modulus'. Not in the referenced declaration; figureEightTrace_golden (line 109) covers only q = φ's trace, nothing covers φ⁻¹, and the outside-window claim is unformalised (the .ts caveat says so). Lean proves less than stated. Fix: prove trace = 2 at q² + q = 1 and |t| > 2 ⇒ real non-unit roots outside the window and bundle them, or move the endpoint/outside sentence out of the statement into a remark.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "b904b2a968c8",
+          "ts": "c6cacbc0a25b",
+          "lean": "b9e2afec9775"
+        },
+        "result": "warn",
+        "notes": "TIE-BREAK: Steps 1-5 of figure-eight-reeb-rotation-proof.md match the Lean step for step: Hoefsmit matrices seminormalsigma1/seminormalsigma2 with BindingSq b^2 = [3]/[2]^2, braid relation seminormal_braid, sigma2^-1 = sigma2 - h (seminormalsigma2_mul_inv), det = 1 (figureEightOp_det), trace = figureEightTrace (figureEightOp_trace), the t+2 square and t-2 golden factorisation (figureEightTrace_add_two, figureEightTrace_sub_two_factored), unit modulus (figureEightOp_eigenvalue_unit_modulus). Not a fail. Warn because the final paragraph (endpoints give eigenvalue 1; q > phi or q < phi^-1 give real non-unit eigenvalues) has no Lean counterpart beyond figureEightTrace_golden, so the narrative proves more than the Lean (class D).",
+        "reviewed_at": "2026-12-11T17:13:14.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/braids-and-knots/figure-eight-reeb-rotation.lean:162-176, 182, 215, 248, 283, 298-321; folio/quantum-observable-universe/braids-and-knots/figure-eight-reeb-rotation.lean:83-109"
       }
     ],
     "proof-statement-integrity": [
@@ -166,6 +185,44 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b904b2a968c8",
+          "ts": "c6cacbc0a25b",
+          "lean": "b9e2afec9775"
+        },
+        "result": "warn",
+        "notes": "Main claim stated faithfully; the endpoint and outside-window clauses of the statement are not in Lean (disclosed in a caveat).",
+        "reviewed_at": "2026-12-11T16:34:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "figureEightOp_eigenvalue_unit_modulus (figure-eight-reeb-rotation.lean:298): for 0 < q, BindingSq q b (b² = (q² + 1 + q⁻²)/(q + q⁻¹)², the Hoefsmit coupling), q² < q + 1 and 1 < q² + q (i.e. φ⁻¹ < q < φ), every λ with det(M_{4₁} − λ) = 0 has ‖λ‖ = 1, M_{4₁} = (σ₁σ₂⁻¹)² from explicit seminormal matrices. The .md also states eigenvalue 1 at q ∈ {φ⁻¹, φ} and real non-unit eigenvalues outside; the 2026-12-07 caveat says these are proved in the narrative only."
+      },
+      {
+        "field_hash": {
+          "md": "b904b2a968c8",
+          "ts": "c6cacbc0a25b",
+          "lean": "b9e2afec9775"
+        },
+        "result": "warn",
+        "notes": "TIE-BREAK: the ref figureEightOp_eigenvalue_unit_modulus is faithful and non-vacuous for the main clause: hypotheses 0 < q, q^2 < q+1 (q < phi), 1 < q^2 + q (q > phi^-1) and BindingSq q b (satisfiable, the Hoefsmit amplitude), conclusion ||lam|| = 1 for every complex root of det(M - lam) = 0. No True, free Prop or measured value. Warn because the md statement has two more clauses (eigenvalue 1 at the endpoints; real non-unit-modulus eigenvalues outside the window) that no Lean declaration states, so the formal statement covers one of three clauses. The .ts caveat of 2026-12-07 discloses this.",
+        "reviewed_at": "2026-12-11T17:13:14.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/braids-and-knots/figure-eight-reeb-rotation.lean:298-302; md last paragraph"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -427,6 +484,44 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b904b2a968c8",
+          "ts": "c6cacbc0a25b",
+          "lean": "b9e2afec9775"
+        },
+        "result": "warn",
+        "notes": "Lean honest for the main clause; the remaining two clauses are disclosed as narrative-only.",
+        "reviewed_at": "2026-12-11T16:34:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: two of the three asserted clauses (endpoint eigenvalue 1; real, non-unit eigenvalues for q > φ or q < φ⁻¹) have no Lean. The .ts caveat says \"The real non-unit eigenvalues outside the window are proved in the narrative only\". Partial, disclosed."
+      },
+      {
+        "field_hash": {
+          "md": "b904b2a968c8",
+          "ts": "c6cacbc0a25b",
+          "lean": "b9e2afec9775"
+        },
+        "result": "warn",
+        "notes": "TIE-BREAK: the strongest case is the unformalised third clause: the md asserts that for q > phi or 0 < q < phi^-1 the eigenvalues are real and not of unit modulus, and that the endpoints give eigenvalue 1; only the narrative argues this (golden factors share a sign, so t > 2). The argument is correct and short, and the main claim is exactly the Lean, so the divergence is a coverage gap, not a contradiction. The legacy figure_eight_det_one ((-1)^4 = 1) in the same file is a trivial numeral fact, but it is not the ref.",
+        "reviewed_at": "2026-12-11T17:13:14.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/braids-and-knots/figure-eight-reeb-rotation.lean:25, 109-118, 298-302"
       }
     ],
     "da-citation-misuse": [

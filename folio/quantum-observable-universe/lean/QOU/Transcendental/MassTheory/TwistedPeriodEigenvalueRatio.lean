@@ -35,7 +35,7 @@ already handles means matching the **ratio**: `e^{2πiμ} = −q²`.
 
 ## What is NOT established
 
-Nothing here says the substrate connection *is* a twisted period, or derives `μ`. It says what
+Nothing here says the aether connection *is* a twisted period, or derives `μ`. It says what
 `μ` would have to be if it were — a non-real exponent carrying `ln q₀` — and that a
 real-exponent twist is excluded. Under the 2026-08-02 forever-gate `q₀` is an input, so `μ(q₀)`
 is a label, not a derivation; the twist itself remains the one thing the framework does not

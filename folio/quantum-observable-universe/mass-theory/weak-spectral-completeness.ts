@@ -23,6 +23,11 @@ export default proposition({
     "provable",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Item 4 moved to a remark (owner card 2026-12-11, \"Apply all\"): the ranks 11/9/11 of the joint projectors in H_6(q) and the pure-vector multiplicities and trace were computed with exact symbolic arithmetic and are not in the Lean; they now sit in a computation remark in the block body together with the counting argument that explains them. The proposition is items 1-3, which weak_spectral_completeness, joint_idempotent, joint_orthogonal and joint_sum_eq_one prove.",
+    },
     { kind: "status", date: "2026-12-11", body: "Items 1–3 are the statement, and `QOU.Conjectures.weak_spectral_completeness` proves them. The former item 4 (ranks on the seminormal module) and the pure-vector trace, which have no Lean proof, are in `rem:weak-spectral-completeness-ranks` (result-completeness standing rule 3)." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): from\nthe [weak-sector symmetric-channel Plancherel normalization](#prop:weak-symmetric-normalization) (a downstream block that itself uses this conjecture)" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): — the substrate-level\n[bar T-duality](#prop:bar-t-duality-aether) at the trace level" },

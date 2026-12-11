@@ -1233,6 +1233,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b5f8bba4d4ef",
+          "ts": "9da0c259874e",
+          "lean": "f6e264872f9f",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/VolumeIndependenceAudit.lean"
+        },
+        "result": "warn",
+        "notes": "Honest no-instance Prop: algebraic independence over ℚ of 2Cl₂(π/3), 3D(z), 8G; the Q(q₀) clause is not formalised",
+        "reviewed_at": "2026-12-11T16:29:25.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "def VolumeTripleAlgebraicallyIndependent (lean/QOU/Transcendental/MassTheory/VolumeIndependenceAudit.lean:77) states ∀ z root of the 5₂ shape cubic with Im z > 0, AlgebraicIndependent ℚ ![2·Cl₂(π/3), 3·D(z), 8·G], the three volumes in symbolic form, with no instance. Independence over ℚ[q, q⁻¹] with q formal is equivalent to independence over ℚ, so the main claim is stated; the .md's further clause over ℚ(q₀) is not."
       }
     ],
     "da-citation-misuse": [
@@ -1460,6 +1480,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b5f8bba4d4ef",
+          "ts": "9da0c259874e",
+          "lean": "f6e264872f9f",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/VolumeIndependenceAudit.lean"
+        },
+        "result": "pass",
+        "notes": "Conjecture honestly stated as an uninstantiated Prop def over symbolic volumes; matches the headline algebraic-independence claim (the Q(q0) consequence clause is not encoded).",
+        "reviewed_at": "2026-12-11T15:54:17.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: the set {Vol(4_1), Vol(5_2), Vol(B_3)} is algebraically independent, restated in the block as 2Cl2(pi/3), 3D(z), 8G algebraically independent over Q. Lean def VolumeTripleAlgebraicallyIndependent (lean/QOU/Transcendental/MassTheory/VolumeIndependenceAudit.lean:77) is exactly 'forall z, fiveTwoShapeCubic z = 0 -> 0 < z.im -> AlgebraicIndependent Q ![2 * Cl_2 (pi/3), 3 * BlochWigner_lob z, 8 * catalan_G]' with no instance, so it is an honest conjecture encoding; the same file proves the old literal-based carriers false (not_hyperbolicVolumeIndependence). The narrative's extra clause over Q(q0) is not formalised."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -1494,6 +1534,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b5f8bba4d4ef",
+          "ts": "9da0c259874e",
+          "lean": "f6e264872f9f",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/VolumeIndependenceAudit.lean"
+        },
+        "result": "pass",
+        "notes": "Honest no-instance Prop: algebraic independence over ℚ of 2Cl₂(π/3), 3D(z), 8G; the Q(q₀) clause is not formalised",
+        "reviewed_at": "2026-12-11T16:29:25.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "def VolumeTripleAlgebraicallyIndependent (lean/QOU/Transcendental/MassTheory/VolumeIndependenceAudit.lean:77) states ∀ z root of the 5₂ shape cubic with Im z > 0, AlgebraicIndependent ℚ ![2·Cl₂(π/3), 3·D(z), 8·G], the three volumes in symbolic form, with no instance. Independence over ℚ[q, q⁻¹] with q formal is equivalent to independence over ℚ, so the main claim is stated; the .md's further clause over ℚ(q₀) is not."
       }
     ],
     "proof-no-self-assuming-projection": [

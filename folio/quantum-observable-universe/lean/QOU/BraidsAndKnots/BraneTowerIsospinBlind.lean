@@ -36,7 +36,7 @@ carry a split, but at the cost of Markov-invariance (and with inverted sign,
 `docs/audits/2026-06-18-he3-brane-tower-structural-gap.md`).
 
 Base ring: generic `[CommRing R]` per AGENTS.md §7c — no archimedean construct
-appears (the `z`, `z²` values are purely algebraic; the substrate
+appears (the `z`, `z²` values are purely algebraic; the aether
 specialisation `z ≈ 0.499` lives downstream over `ℝ`).
 
 The pair stratum `T₃ = (C(n-1,2)) • z⁴` is isospin-blind by the identical

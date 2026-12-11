@@ -8,7 +8,7 @@ import Mathlib.Tactic.Ring
 The q-dimension decoration of the α_{basis-knot} couplings:
 `δ_q(T_{2,k}) = q^k − q^{-k} = h·[k]_q`, `h = q − q⁻¹`, `[k]_q = (q^k−q^{-k})/h`.
 
-A trivial but pre-archimedean identity — it lives entirely in the substrate
+A trivial but pre-archimedean identity — it lives entirely in the aether
 ring (no `ℝ`, no `π`); only the invertibility of `h = q − q⁻¹` is needed for
 the division.
 Underlies `prop:alpha-em-categorical-trace-ratio`
@@ -17,7 +17,7 @@ Underlies `prop:alpha-em-categorical-trace-ratio`
 
 LaTeX label: `prop:alpha-basis-knot-delta-q`.
 
-**Ground ring (§7c)**: a generic `[CommRing R]`, i.e. the substrate ring
+**Ground ring (§7c)**: a generic `[CommRing R]`, i.e. the aether ring
 `ℤ[q, q⁻¹]` itself — *not* a field.  The two inverses the statement needs are
 carried as **units** rather than field divisions:
 
@@ -27,7 +27,7 @@ carried as **units** rather than field divisions:
   "nonzero" and "unit" coincide, so no generality is lost and the field
   instance is recovered by `Units.mk0`.
 
-`[k]_q` is therefore `(q^k − q^{-k})·h⁻¹`, a genuine element of the substrate
+`[k]_q` is therefore `(q^k − q^{-k})·h⁻¹`, a genuine element of the aether
 ring, and the identity below is a Laurent identity rather than field algebra.
 -/
 
@@ -35,7 +35,7 @@ namespace QOU.AlphaBasisKnot
 
 variable {R : Type*} [CommRing R]
 
-/-- q-dimension decoration `δ_q(T_{2,k}) = q^k − q^{-k}`, over the substrate
+/-- q-dimension decoration `δ_q(T_{2,k}) = q^k − q^{-k}`, over the aether
     ring with `q` a unit. -/
 def deltaQ (q : Rˣ) (k : ℕ) : R := (q : R) ^ k - (↑q⁻¹ : R) ^ k
 

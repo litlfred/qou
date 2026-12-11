@@ -30,18 +30,21 @@ term $-2$ is $-2\,q\,q^{-1}$. This is $(2T_{pn})^2 = [2]_q^2\,I$. Where $2$ is
 invertible, dividing by $4$ gives the same computation for $T_{pn}$ itself:
 
 $$
-  \begin{pmatrix} h/2 & 1 \\ 1 & -h/2 \end{pmatrix}^2
+  \begin{pmatrix} h & 2 \\ 2 & -h \end{pmatrix}^2
   =
-  \begin{pmatrix} h^2/4 + 1 & 0 \\ 0 & 1 + h^2/4 \end{pmatrix}.
+  \begin{pmatrix} h^2 + 4 & 2h - 2h \\ 2h - 2h & 4 + h^2 \end{pmatrix}
+  =
+  (h^2 + 4)\, I .
 $$
 
-The diagonal entries are $(h/2)(h/2) + 1 \cdot 1 = h^2/4 + 1$,
-and the off-diagonals vanish: $(h/2)(1) + 1(-h/2) = 0$.  Then
+The off-diagonal entries cancel for the same reason as in (i): the two diagonal entries of $2T_{pn}$ are negatives of each other, so the products through the off-diagonal $2$ meet with opposite signs. The diagonal is the single scalar $h^2 + 4$, and this is where $q$ being a unit enters:
 
 $$
-  1 + \frac{h^2}{4}
-  = 1 + \frac{(q - q^{-1})^2}{4}
-  = \frac{4 + q^2 - 2 + q^{-2}}{4}
-  = \frac{(q + q^{-1})^2}{4}
-  = \frac{[2]_q^2}{4}. \qquad\square
+  h^2 + 4 = q^2 - 2qq^{-1} + q^{-2} + 4 = q^2 + 2 + q^{-2} = (q + q^{-1})^2 = [2]_q^2 ,
+$$
+
+using $qq^{-1} = 1$ twice. So $(2T_{pn})^2 = [2]_q^2\, I$ holds over any commutative ring in which $q$ is a unit, with no division. When $2$ is also a unit, $T_{pn} = \tfrac12 (2T_{pn})$ has entries in the ring and $(2T_{pn})^2 = 4\,T_{pn}^2$; dividing by $4$ gives
+
+$$
+  T_{pn}^2 = \frac{[2]_q^2}{4}\, I . \qquad\square
 $$

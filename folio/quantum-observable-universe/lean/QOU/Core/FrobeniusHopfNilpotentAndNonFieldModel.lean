@@ -45,7 +45,7 @@ idempotents `Obj R` below carries a `FrobeniusHopfData` on every object `A = eR`
 * The model's `A` is a **proper direct summand** of the unit, so it is a retract
   of `𝟙`, exactly as `retract_of_unit` requires of every model. It shows that
   the field hypothesis of the dichotomy is not necessary for its conclusion; it
-  is **not** a "non-trivial substrate" in the sense of bean `qou-aawz`.
+  is **not** a "non-trivial aether" in the sense of bean `qou-aawz`.
 * `retract_of_unit` answers the first limit recorded in
   `FrobeniusHopfModelDichotomy` (the non-linear case) **for the convolution
   condition**: under `ConvolutionLeft`, `A` is a retract of `𝟙` in every

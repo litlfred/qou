@@ -1343,6 +1343,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "988c19ddc5ba",
+          "ts": "a48303e96c19",
+          "lean": "53e21c21dbf2"
+        },
+        "result": "pass",
+        "notes": "Lean existential pins a CategoricalQConnection to the given A, Ω¹, ∇, ι_ξ∇, θ_∇, q, q⁻¹ with nabla_q = q⁻¹∇ + (1-q⁻¹)(ι_ξ∇ ≫ θ_∇); exactly the .md's existence-by-construction claim.",
+        "reviewed_at": "2026-12-11T16:50:31.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "CategoricalQConnection.exists (categorical-q-connection-exists.lean:53) proves ∃ cqc, cqc.A = A ∧ cqc.Omega1 = Omega1 ∧ HEq of ∇, ι_ξ∇, θ_∇ ∧ cqc.q = q ∧ cqc.qinv = qinv ∧ HEq cqc.nabla_q (qinv•nabla + (1-qinv)•(xi_contract_nabla ≫ theta_nabla)), over an R_q-linear braided monoidal C. The .md states existence by construction and disclaims further properties."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1614,6 +1633,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "988c19ddc5ba",
+          "ts": "a48303e96c19",
+          "lean": "53e21c21dbf2"
+        },
+        "result": "pass",
+        "notes": "Objection that existence is by construction is pre-empted: the .md says 'The existence is by construction' and excludes any further property, so L(B) carries all of S(B).",
+        "reviewed_at": "2026-12-11T16:50:31.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: a record literal proves only definability; S(B) claims exactly that, and L(B) (categorical-q-connection-exists.lean:53) pins every field including the nabla_q formula, so no gap."
       }
     ],
     "da-citation-misuse": [

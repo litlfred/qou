@@ -1489,6 +1489,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "96553d059106",
+          "ts": "a8170904835a",
+          "lean": "07322a2a854a"
+        },
+        "result": "fail",
+        "notes": "Headline identity is the structure field period_eq; ts ref theorem proves only a vanishing corollary.",
+        "reviewed_at": "2026-12-11T16:20:07.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "ts lean.ref QOU.Brings.period_eq_zero_of_total_residue_vanishes (sw-period-residue-sum.lean) is rw [S.period_eq, h, mul_zero]; the .md identity oint_gamma lambda = 2 pi i sum_{p in E} Res_p is only the field period_eq : period = twoPiI * sum p, residues p of structure SWPeriodResidue, and sw_period_eq_residue_sum := S.period_eq is a self-assuming projection (its own docstring says so). No contour, subset E or meromorphic form appears."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1799,6 +1818,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "96553d059106",
+          "ts": "a8170904835a",
+          "lean": "07322a2a854a"
+        },
+        "result": "fail",
+        "notes": "Objection survives: Lean assumes the claimed identity as a field and proves a different (vanishing) statement.",
+        "reviewed_at": "2026-12-11T16:20:07.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "L(B) = period_eq_zero_of_total_residue_vanishes concludes S.period = 0 from total residue zero, a different statement from the .md residue-sum identity over the enclosed subset E; the identity itself is the hypothesis field period_eq, so the claim is assumed, not proved."
       }
     ],
     "da-citation-misuse": [

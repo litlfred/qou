@@ -51,10 +51,10 @@ which `Λ^±H^*` is well-formed at all.
 unit circle bundle in `T*S` over Bring's surface, a Riemann surface of real
 dimension 2 — so `M_S` is **3**-dimensional, `rank_ℝ H = 2`, and `Λ²H^*` is
 **one**-dimensional.  There is no splitting to have.  Yet nineteen lines later
-the same block defines the substrate parameter as
+the same block defines the aether parameter as
 `q(p) = 1 + |⟨L_Θ, F_A^+⟩|(p)`.
 
-So the framework's single substrate modulus is defined, in its own defining
+So the framework's single aether modulus is defined, in its own defining
 block, by a quantity that does not exist at the dimension that block assigns.
 
 ## The three-way collision, stated plainly

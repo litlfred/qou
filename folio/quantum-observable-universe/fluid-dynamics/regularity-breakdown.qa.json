@@ -1402,6 +1402,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4cee422b2f7e",
+          "ts": "47dc0ffdfd92",
+          "lean": "b93c2901f4b1"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) is a property of periodic positive functions, not the existence claim about Navier-Stokes, and omits Part A.",
+        "reviewed_at": "2026-12-11T16:32:58.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: S(B) is an existence statement about solutions of classical NS (Part B) plus a q-family divergence (Part A); L(B) only says any periodic, somewhere-positive E gives Leray-scaled blow-up, which is a lemma about the ansatz, not the conjecture."
       }
     ],
     "da-citation-misuse": [
@@ -1676,6 +1695,25 @@
         "evidence": "Re-compared regularity-breakdown.md with regularity-breakdown.lean at a85e0f3349. No .lean changed since 4cccbdca6f; the .md edit touched only the second opening paragraph. The class RegularityBreakdown carries P > 0, E periodic, E positive somewhere; RegularityBreakdown.enstrophy_blowup derives consequence 1 via lerayEnstrophy_blowup (lean-direct exit 0 at the previous QA, axioms propext/Classical.choice/Quot.sound only).",
         "notes": "Unchanged from the previous review: the Lean carrier is a disclosed partial formalisation. Part A is not formalised; for Part B the class does not encode the Navier--Stokes/Leray equations, existence, the |y|^-1 decay class or V not in L^3, and any positive constant E satisfies it. The Lean docstring says so openly. Pre-existing on this PR, not introduced by the a85e0f3349 edit.",
         "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "4cee422b2f7e",
+          "ts": "47dc0ffdfd92",
+          "lean": "b93c2901f4b1"
+        },
+        "result": "warn",
+        "notes": "Conjecture carrier encodes Part B only at the profile-enstrophy level (E periodic, positive somewhere), which any positive constant satisfies; it is not tied to a Navier-Stokes Leray profile, and Part A is unencoded. The enstrophy blow-up consequence is genuinely derived.",
+        "reviewed_at": "2026-12-11T16:04:35.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "md: Part A (Omega(q) -> infinity as q -> 1+) and Part B ('There exists a nonzero backward discretely self-similar solution of the classical Navier--Stokes equation'). Lean: class RegularityBreakdown (E : R -> R) (T P : R) (regularity-breakdown.lean:56) with period_pos, profile_periodic : Function.Periodic E P (line 60), profile_nonzero; theorem RegularityBreakdown.enstrophy_blowup (line 69) derives consequence 1 via lerayEnstrophy_blowup. E is a free parameter, so the carrier does not assert existence of an NS solution, and Part A has no Lean."
       }
     ],
     "proof-statement-integrity": [
@@ -1706,6 +1744,25 @@
         "reviewed_at": "2026-11-21T15:28:45.000Z",
         "reviewed_sha": "4cccbdca6fca7a29c8b4cb88b66e3e366001fa87",
         "evidence": "The one theorem in the sibling, RegularityBreakdown.enstrophy_blowup, states exactly what consequence 1 of the .md attributes to it (enstrophy (T-t)^{-1/2} E(-log(T-t)) unbounded as t -> T-), and its proof uses all three class fields. The three negative examples each refute one field. No sorry, no native_decide, no empirical value."
+      },
+      {
+        "field_hash": {
+          "md": "4cee422b2f7e",
+          "ts": "47dc0ffdfd92",
+          "lean": "b93c2901f4b1"
+        },
+        "result": "fail",
+        "notes": "Conjecture carrier is a predicate on a free function E, satisfied by E = 1; it asserts no NS solution exists, and Part A has no Lean.",
+        "reviewed_at": "2026-12-11T16:32:58.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "regularity-breakdown.lean class RegularityBreakdown (E : R -> R) (T P : R) : Prop with period_pos, profile_periodic : Function.Periodic E P, profile_nonzero : exists s, 0 < E s; the constant E = 1 with P = 1 inhabits it, so it does not state Part B ('There exists a nonzero backward discretely self-similar solution of the classical Navier-Stokes equation'), since nothing ties E to an NS profile. Part A (Omega(q) -> infinity as q -> 1+) is not encoded. The derived enstrophy_blowup is genuine but conditional on this carrier."
       }
     ],
     "proof-no-self-assuming-projection": [

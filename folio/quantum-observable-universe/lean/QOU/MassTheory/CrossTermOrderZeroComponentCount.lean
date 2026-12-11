@@ -22,7 +22,7 @@ This file carries the two elementary statements that join them:
    positive q-adic order — a pure q-deformation effect.
 2. `one_sub_tauBorromean_eq_h4_mul` / `one_sub_tauBorromean_le` — the Brunnian deficit is `h⁴`
    times a bounded factor (`≤ 1` for `h² ≤ 1`, and `< 1` always, since `(3+h²)/(h²+4) < 1`), so
-   at the substrate pin, where `h = q₀ − q₀⁻¹ ≈ 0.209`, it is bounded by `h⁴ ≈ 1.9 × 10⁻³`. The
+   at the aether pin, where `h = q₀ − q₀⁻¹ ≈ 0.209`, it is bounded by `h⁴ ≈ 1.9 × 10⁻³`. The
    framework's classical cross terms are `O(1)`; the missing 3-body magnitude the Δ_λ audit names
    (quoted there as `μ₃ ≈ 0.47 MeV` against `E₀ ≈ 4.19 MeV`, i.e. `≈ 0.11` in trace units) sits
    between the two classes. Nothing here evaluates a target; the inequalities are exact bounds.
@@ -78,7 +78,7 @@ theorem brunnian_factor_lt_one (h : ℝ) : (3 + h ^ 2) / (h ^ 2 + 4) < 1 := by
   rw [div_lt_one hd]; linarith
 
 /-- **The Brunnian deficit is bounded by `h⁴`**: `0 ≤ 1 − τ_Borr(h) ≤ h⁴`, with the upper bound
-strict for `h ≠ 0`. At the substrate pin `h ≈ 0.209` this is `≈ 1.9 × 10⁻³` — a pure
+strict for `h ≠ 0`. At the aether pin `h ≈ 0.209` this is `≈ 1.9 × 10⁻³` — a pure
 q-deformation quantity two orders below the `O(1)` classical cross terms. -/
 theorem one_sub_tauBorromean_le (h : ℝ) : 1 - tauBorromean h ≤ h ^ 4 := by
   rw [one_sub_tauBorromean_eq_h4_mul]

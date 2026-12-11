@@ -31,7 +31,7 @@ the archimedean wall in §3.3):
      involution `mirrorWord` ($\sigma_i^{\pm 1} \mapsto \sigma_i^{\mp 1}$), and the underlying
      strand permutation `wordPerm`, proving:
      * exact mirror-pair writhe cancellation `writheWord (w ++ mirrorWord w) = 0`,
-     * amphicheiral substrate zero writhe on $\beta_{4_1} = \sigma_1 \sigma_2^{-1} \sigma_1 \sigma_2^{-1}$
+     * amphicheiral aether zero writhe on $\beta_{4_1} = \sigma_1 \sigma_2^{-1} \sigma_1 \sigma_2^{-1}$
        and $\beta_{\mathrm{Bor}} = (\sigma_1 \sigma_2^{-1})^3$,
      * non-zero chirality $w(T_{2,9}) = +9 \neq 0$ vs closed mirror-pair cancellation
        $w(T_{2,9} \oplus \overline{T_{2,9}}) = 0$,
@@ -141,7 +141,7 @@ def borromeanBraidWord : List BraidCrossing :=
 def t29GluonBraidWord : List BraidCrossing :=
   List.replicate 9 ⟨0, true⟩
 
-/-- Exact writhe audit on the substrate vacuum $4_1$, Borromean link, chiral single $T(2,9)$,
+/-- Exact writhe audit on the aether vacuum $4_1$, Borromean link, chiral single $T(2,9)$,
     and closed mirror-paired $T(2,9) \oplus \overline{T(2,9)}$ vacuum loop. -/
 theorem substrate_and_gluon_writhe_identities :
     writheWord figEightBraidWord = 0 ∧
@@ -1221,7 +1221,7 @@ end CasimirAndStringTensionOrdered
 -- ============================================================================
 
 /-! Signed framing phases $q^m$ ($m \in \mathbb{Z}$) are taken through the ring inverse
-(`ringZpow`), and the substrate action of bar is the division-free `bar q · q = 1`
+(`ringZpow`), and the aether action of bar is the division-free `bar q · q = 1`
 (`ThetaQcdFramingCp.IsPurePhase`). Over a field these are the former `zpow` / `bar q = q⁻¹`
 statements. -/
 
@@ -1308,7 +1308,7 @@ theorem colorSectorCPEvenOfMirrorPair_eq_one (R : Type*) [CommRing R] [Nontrivia
 
 end CPEvenRing
 
-/-- **Strict exclusion of $\theta_{\mathrm{top}} = \pi$ at an ordered substrate $q > 0$, $q \ne 1$**,
+/-- **Strict exclusion of $\theta_{\mathrm{top}} = \pi$ at an ordered aether $q > 0$, $q \ne 1$**,
     over an ordered commutative ring with `bar q · q = 1`: `IsCPEven (q ^ m)` holds iff $m = 0$,
     which forces $q^m = +1$ and rules out $q^m = -1$; a single unpaired $T(2,9)$ tube ($m = 9$) is
     not CP-even. Signed powers through the ring inverse. -/

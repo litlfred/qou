@@ -1381,6 +1381,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "309df216ed13",
+          "ts": "e1765d88e7b5",
+          "lean": "957e093f2ca9",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/shell_filling_fill_to_level.lean"
+        },
+        "result": "warn",
+        "notes": "LP duality and complementary slackness genuine; aufbau/Hund conclusions are projections of context fields (the .md calls them hypotheses)",
+        "reviewed_at": "2026-12-11T16:40:35.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "shell_filling_rule_fill_to_level (lean/QOU/Observations/shell_filling_fill_to_level.lean:77) derives a dual optimum with zero gap and complementary slackness for ElectronAssignmentLP; its first two conjuncts come from ShellFillingRuleContext fields inner_shells_maximised and the Hund field, which the .md states as hypotheses, so the 'reproduces aufbau and Hund' part is assumed."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1707,6 +1727,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "309df216ed13",
+          "ts": "e1765d88e7b5",
+          "lean": "957e093f2ca9",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/shell_filling_fill_to_level.lean"
+        },
+        "result": "warn",
+        "notes": "LP duality and complementary slackness genuine; aufbau/Hund conclusions are projections of context fields (the .md calls them hypotheses)",
+        "reviewed_at": "2026-12-11T16:40:35.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "shell_filling_rule_fill_to_level (lean/QOU/Observations/shell_filling_fill_to_level.lean:77) derives a dual optimum with zero gap and complementary slackness for ElectronAssignmentLP; its first two conjuncts come from ShellFillingRuleContext fields inner_shells_maximised and the Hund field, which the .md states as hypotheses, so the 'reproduces aufbau and Hund' part is assumed."
       }
     ],
     "da-citation-misuse": [

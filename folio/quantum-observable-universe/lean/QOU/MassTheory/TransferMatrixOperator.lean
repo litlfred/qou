@@ -19,11 +19,11 @@ namespace QOU.Archimedean
 
 /-- Data for the transfer-matrix reduction `(cσ+d)(aσ+b) → a'σ + b'`.
 
-    A `definition` carrier: the substrate `q` and the two reduced
+    A `definition` carrier: the aether `q` and the two reduced
     coordinates `reduceA = a'`, `reduceB = b'` pinned to the Hecke-reduced
     coefficients of the product. -/
 structure TransferMatrixOperator (R : Type*) [Field R] where
-  /-- Substrate parameter `q`. -/
+  /-- Aether parameter `q`. -/
   q : R
   /-- Reduced `σ`-coefficient `a'` of `(cσ+d)(aσ+b)`. -/
   reduceA : R → R → R → R → R

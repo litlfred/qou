@@ -29,7 +29,7 @@ Formalisation for content block
      Proves `qCurvature 1 F = 0` (`q = 1` flatness), `constantCoeff (qCurvature qJet F) = 0`,
      first-order semi-classical curvature extraction `coeff 1 (qCurvature qJet F) = constantCoeff F`,
      and Euler-derivation compatibility `coeff 1 (eulerThetaR (qCurvature qJet F)) = constantCoeff F`.
-   - **Leg 3 (Langlands Dual Substrate Involution `q ↦ q⁻¹`):**
+   - **Leg 3 (Langlands Dual Aether Involution `q ↦ q⁻¹`):**
      Proves `q⁻¹ = 1 ↔ q = 1` on `Rˣ` and shows `qJet` and `qJetInv` share classical value `1`
      at `X = 0` while flipping first-order Lie-algebraic tangent sign `+1 ↔ -1` (`coeff 1 (qJet + qJetInv) = 0`).
 

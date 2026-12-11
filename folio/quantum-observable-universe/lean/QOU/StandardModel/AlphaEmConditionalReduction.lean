@@ -433,7 +433,7 @@ Form-B `α_EM` (and Form-B `R_∞`) rests solely on:
 2. Additive self-energy assembly `1 / α = q [9]_q [10]_q + b₁(Bring) / Area(Bring) + c₀ α + c₁ α²`
    with Form-B ladder coefficients `formBCoeff (q + q⁻¹) (hHecke q) μ₁` (`Δ₂` dropped). -/
 class FormBMinimalKernelClass (q μ₁ a₀ α : ℝ) : Prop where
-  /-- Hyperbolic substrate regime `1 < q`. -/
+  /-- Hyperbolic aether regime `1 < q`. -/
   one_lt_q : 1 < q
   /-- Strictly positive electromagnetic coupling `0 < α`. -/
   alpha_pos : 0 < α

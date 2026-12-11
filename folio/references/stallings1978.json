@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "stallings1978",
+  "type": "paper-conference",
+  "title": "Constructions of fibred knots and links",
+  "author": [
+    {
+      "family": "Stallings",
+      "given": "John R."
+    }
+  ],
+  "container-title": "Algebraic and Geometric Topology (Proc. Sympos. Pure Math., Stanford Univ., 1976), Part 2",
+  "collection-title": "Proceedings of Symposia in Pure Mathematics",
+  "volume": "32",
+  "publisher": "American Mathematical Society",
+  "page": "55-60",
+  "issued": {
+    "date-parts": [
+      [
+        1978
+      ]
+    ]
+  },
+  "note": "The closure of a positive braid is fibred, with the Seifert-algorithm surface as fibre, so that surface has minimal genus; cited by conj:electroweak-higgs-torus-link-triplet (2026-12-11)."
+}

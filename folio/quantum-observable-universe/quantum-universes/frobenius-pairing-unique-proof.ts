@@ -6,5 +6,6 @@ export default proof({
   uses: ["prop:frobenius-pairing-unique", "def:frobenius-pairing"],
   authorNotes: [
     { kind: "note", date: "2026-12-09", body: "Relocated from the block prose by the one-voice drain (qou-6dtd): The Lean declaration `QOU.FrobeniusHopfData.frobeniusForm_unique_of_schur` proves a different case: in a preadditive category with kernels, with $A$ simple and the unit simple, two nonzero forms $A \\to \\mathbf{1}$ are both isomorphisms and therefore differ by an automorphism of $\\mathbf{1}$. The central symmetric case argued here is not formalised." },
+    { kind: "note", date: "2026-12-11", body: "Superseded in part: the argument here is now checked by QOU.frobeniusForm_unique_central_symmetric (twist element a, centrality of a and of its inverse twist from symmetry, c·d = 1 from injectivity of R → B) and QOU.eq_smul_of_faithful_linear (faithfulness of τ), in the sibling frobenius-pairing-unique.lean." },
   ],
 });

@@ -107,6 +107,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "90fa89b2b0cc",
+          "ts": "fc3808831edd",
+          "lean": "830d92c8b827",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/TwoFiltrationBridge.lean"
+        },
+        "result": "fail",
+        "notes": "Conjecture class has free dII and free isChiralPair predicate; trivially inhabited (dII = 2 on self-conjugate, 0 else; isChiralPair = False); e_lambda and iterated-integral depth not encoded.",
+        "reviewed_at": "2026-12-11T16:45:39.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class TwoFiltrationBridge (lean/BraidKnotOctonion/TwoFiltrationBridge.lean:53) has fields dII : YoungDiagram → ℕ, isChiralPair : YoungDiagram → Prop and bridge (self-conjugate ⇒ dII = 2, isChiralPair ⇒ dII = 3, otherwise dII ≤ gbDepth). Both data are unconstrained, so taking isChiralPair := False and dII := 2 on self-conjugate diagrams, 0 elsewhere inhabits it. The .md conjecture (each e_λ has a canonical iterated-integral lift whose depth is so related) is not stated; gbDepth itself is a real definition."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -485,6 +505,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "90fa89b2b0cc",
+          "ts": "fc3808831edd",
+          "lean": "830d92c8b827",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/TwoFiltrationBridge.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: free depth-lift and free chiral predicate make the class self-satisfying.",
+        "reviewed_at": "2026-12-11T16:45:39.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the class constrains only data it chooses. It survives: TwoFiltrationBridge.lean:53-67 never ties dII to G^(n), Li_n^q or e_λ, and isChiralPair is not the pair {λ, λ'} but an arbitrary predicate."
       }
     ],
     "da-citation-misuse": [

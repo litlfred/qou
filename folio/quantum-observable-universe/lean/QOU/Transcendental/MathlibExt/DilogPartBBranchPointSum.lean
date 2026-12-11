@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.DilogPartBBranchPointSum.ErrorUpEq
 /-!
 # Part B of `conj:dilogarithm-archimedean-limit` — the positive-factor branch-point sum (V3)
 
-The `W-P1` half of the Part-B cusp cancellation: for the substrate side `q > 1`,
+The `W-P1` half of the Part-B cusp cancellation: for the aether side `q > 1`,
 the positive factors `k ≤ k*` (`k* = log_q(1/x)`, `x qᵏ < 1`) give a geometric
 Riemann sum running **up to the branch point** `x u = 1`, converging to
 `Li₂(x) − π²/6`.

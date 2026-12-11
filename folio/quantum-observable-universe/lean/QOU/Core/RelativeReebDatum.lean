@@ -5,7 +5,7 @@ The corpus has a single-knot Reeb angle per irrep
 (`QOU.BraidsAndKnots.BringFiberActionInstance.reebAngle`, `θ_λ = arccos(χ_λ(C₅)/dim λ)`)
 and no datum relating *two* knots' flows (bean `qou-jfx8`; the q-stochastic analysis,
 ingredient I6). The owner's specification: the relative angle between two knot particles
-"is the evaluation/trace of the substrate phase space at the point", the phase space
+"is the evaluation/trace of the aether phase space at the point", the phase space
 being the common entanglement light cone of the two histories; the knot convolution is
 `a ⋈_{⟨K, phase⟩} b`; with no prior shared γγ history the phase space contributes nothing.
 
@@ -15,7 +15,7 @@ an instance is proposed:
 
 * `lightCone a b : A` — the common entanglement light cone of two particles, an element
   of the composite algebra; its block vector `λ ↦ y_λ χ_λ(lightCone a b)` is the
-  evaluation of the substrate phase space (`phaseSpace`), and its trace is the sum of that
+  evaluation of the aether phase space (`phaseSpace`), and its trace is the sum of that
   vector (`sum_phaseSpace`);
 * `compose_eq` — the knot convolution is the free product twisted by the light cone,
   `a ⋈ b = (a ⊗ b) · lightCone a b` (the corpus's `K = ρ(atom) ρ(free)⁻¹`,
@@ -89,7 +89,7 @@ namespace RelativeReebDatum
 
 variable (B : BranchingData ℝ A₁ A₁ A Λ₁ Λ₁ Λ) [RelativeReebDatum B]
 
-/-- The evaluation of the substrate phase space on the light cone: its block vector
+/-- The evaluation of the aether phase space on the light cone: its block vector
 `λ ↦ y_λ χ_λ(lightCone a b)`. -/
 noncomputable def phaseSpace (a b : A₁) : Λ → ℝ :=
   fun l => B.D.y l * B.D.χ l (lightCone (B := B) a b)

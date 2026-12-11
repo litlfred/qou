@@ -17,3 +17,5 @@ $$
 So $\mathrm{tr}(\tilde\sigma^{2}) > 0$ and $\mathrm{tr}(\tilde\sigma^{3}) < 0$; at $q = 2$, $\mathrm{tr}(\tilde\sigma^{3}) = -357/250$.
 
 In particular the Hecke generators under the Jones–Markov trace do **not** satisfy the hypotheses of Blitvić's two-parameter non-commutative central limit theorem (Theorem 2 of \cite{blitvic2012-clt}): its Condition 2(1) requires $\varphi(b_i b_i) = 0$ for each variable $b_i$ of the sequence, and with $b_i = \tilde\sigma_i := \sigma_i - z \cdot 1$ and $\varphi = \mathrm{tr}$ the value is $\mathrm{tr}(\tilde\sigma_i\tilde\sigma_i) > 0$.
+
+Only Condition 2(1) is shown to fail. The other natural obstruction, that adjacent Hecke generators satisfy no scalar commutation relation of the form required by equation (10) of \cite{blitvic2012-clt}, is not proved here.

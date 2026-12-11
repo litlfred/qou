@@ -30,7 +30,7 @@ predicted values `(n★^D,n★^T,n★^{3He}) = (14,27,20)` diverge `10⁵–10�
 the magnitude *up*, exactly as `lift_is_coefficient_ratio` predicts (more strands
 ⇒ larger `κ`).  So no derived rule that *raises* the level helps either.
 
-**Verdict: WALL (scope-(a)).**  No substrate-derived cable width / brane-tower
+**Verdict: WALL (scope-(a)).**  No aether-derived cable width / brane-tower
 level closes the A=3 residual `1.6×` at `0` fit: the derived (color) width gives
 the near-miss `0.297`, and the only alternate derived rule is refuted.  A closing
 coefficient always exists *mathematically* (pick `κ★ = μ₃/(E₀h⁴)`), but it is not
@@ -59,7 +59,7 @@ def cableWidthColor : ℕ := 3
 /-- The A=3 derived level is `H₉`: three nucleons × derived color width `3`. -/
 theorem derived_level_A3 : jointTraceStrands 3 cableWidthColor = 9 := rfl
 
-/-- **Substrate width rule, as a predicate ON a given width function.**
+/-- **Aether width rule, as a predicate ON a given width function.**
 
 `w` is a per-nucleon-count cable width; `SubstrateWidthRule w` asserts that this
 particular `w` is the `SU(3)_color` rule.
@@ -154,7 +154,7 @@ theorem derived_width_not_closes {E0 h κ : ℝ}
 /-- **A closing coefficient always exists mathematically** — for `E₀ ≠ 0`, `h ≠ 0`
 take `κ★ = μ₃/(E₀·h⁴)`.  This is the crux of the WALL: closure is a *coefficient
 existence*, so the physics question is not "does some `κ` close?" (it always does)
-but "is the closing `κ` **substrate-derived**?" — and the derived (color) width's
+but "is the closing `κ` **aether-derived**?" — and the derived (color) width's
 coefficient gives `0.297`, not `μ₃`. -/
 theorem closing_coefficient_exists {E0 h : ℝ} (hE : E0 ≠ 0) (hh : h ≠ 0) :
     ∃ κ : ℝ, levelMagnitude E0 h κ = μ₃ := by
@@ -187,7 +187,7 @@ theorem closing_needs_larger_coefficient {E0 h κ₉ κc : ℝ}
 the A=3 residual `0`-fit.**  At the derived (color) width `w = 3` (level `H₉`) the
 magnitude is strictly positive (sign derived, `#4360`) but `≠ μ₃` (near-miss,
 `0.63× μ₃`); and any level that *does* close needs a strictly larger derived
-`h⁴`-coefficient (ratio `μ₃/0.297 > 1`), which no substrate rule supplies — the
+`h⁴`-coefficient (ratio `μ₃/0.297 > 1`), which no aether rule supplies — the
 one candidate (`n★ = ℓ·n₀ + k`) is refuted, overshooting.  Right sign, right order,
 exact closure open — not a fit, not a hard structural exclusion. -/
 theorem cable_width_wall {E0 h κ₉ : ℝ}

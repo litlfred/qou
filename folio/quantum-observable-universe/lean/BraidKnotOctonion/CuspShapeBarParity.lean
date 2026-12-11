@@ -23,7 +23,7 @@ at the exceptional divisor": the meridian is the bar-odd (boost) cycle.
 
 ## Boost / rapidity structure — "one meridian turn = one knot operation"
 
-The meridian holonomy is multiplication by the substrate `q` (one turn = one
+The meridian holonomy is multiplication by the aether `q` (one turn = one
 `R`-matrix application = one crossing).  Under the bar split:
 
 * `q` sits on the **boost hyperbola** `barEven q ² − barOdd q ² = 4`
@@ -34,7 +34,7 @@ The meridian holonomy is multiplication by the substrate `q` (one turn = one
   `2·barEven(qq') = barEven q · barEven q' + barOdd q · barOdd q'` (and the odd
   companion).  Additive rapidity ⇔ multiplicative holonomy.
 
-At a real substrate `q₀ > 1` the turn is a genuine boost of rapidity `ln q₀`
+At a real aether `q₀ > 1` the turn is a genuine boost of rapidity `ln q₀`
 (`≈ 0.104`); only at a root of unity (`|q| = 1`) is it a compact `U(1)` spin.
 That real-vs-compact split is the fibre-vs-observable `Im q` wall — the bar-odd
 `sinh` axis carries the boost, exactly the axis along which the cusp shape sits

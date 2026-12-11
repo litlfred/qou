@@ -21,7 +21,7 @@ namespace QOU.BraidKnot
     scale `E₀`, the deformation `h`, and the q-integers `[2]_q`, `[3]_q`,
     each pinned to its manuscript value (`q⁻¹ = Ring.inverse q`). -/
 structure MagicShellCouplingKappa (R : Type*) [CommRing R] where
-  /-- Substrate parameter `q`. -/
+  /-- Aether parameter `q`. -/
   q : R
   /-- `q` is a unit (over a field: `q ≠ 0`). -/
   q_ne : IsUnit q
@@ -56,7 +56,7 @@ theorem br3_eq_br2_sq_sub_one {R : Type*} [CommRing R]
 
 /-! ## The `v`-level passage (`q = v²`) and `1/g = 5g(1 + x/5)` criticality identity (`qou-xajh`)
 
-Operationalizes the half-power (`v = √q`, `q = v²`) passage connecting the substrate deformation
+Operationalizes the half-power (`v = √q`, `q = v²`) passage connecting the aether deformation
 `h = q - q⁻¹` to the `v`-level symmetric quantum integer `[2]_v = v + v⁻¹` and deformation
 parameter `x = (v - v⁻¹)²`:
 1. `q - q⁻¹ = v² - v⁻² = (v - v⁻¹) · [2]_v`.

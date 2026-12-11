@@ -20,7 +20,7 @@ and nothing more, so it is stated over a generic `{R : Type*} [CommRing R]`
 and the carrier `QAngularMomentum R` takes the q-number as *data*. Only the
 specific real-exponent q-number `[n]_q = (qⁿ - q⁻ⁿ)/(q - q⁻¹)` needs `ℝ`,
 because `q ^ n` at a real `n` is `Real.rpow`; that lives below the
-substrate→archimedean wall as `qNumberReal` and is one instantiation of the
+aether→archimedean wall as `qNumberReal` and is one instantiation of the
 generic development, not its ground.
 
 This file previously opened with `abbrev R_q := ℝ` and
@@ -44,7 +44,7 @@ bracket the instance supplies. `PartialOrder R` is required only to state
 structure QAngularMomentum (R : Type*) [CommRing R] [PartialOrder R] where
   /-- The q-number `[·]_q` this instance is built over. -/
   qNumber : R → R → R
-  /-- Substrate parameter `q`. -/
+  /-- Aether parameter `q`. -/
   q : R
   /-- Spin quantum number `j`. -/
   j : R
@@ -81,7 +81,7 @@ def casimir [PartialOrder R] (A : QAngularMomentum R) : R :=
 
 /-! ### Archimedean specialisation
 
-Below the substrate→archimedean wall: `q ^ n` at a real exponent is
+Below the aether→archimedean wall: `q ^ n` at a real exponent is
 `Real.rpow`, so these declarations are `ℝ` and say so. -/
 
 /-- The q-number `[n]_q = (qⁿ - q⁻ⁿ)/(q - q⁻¹)` at **real** exponents.
@@ -102,8 +102,8 @@ theorem qNumberReal_zero (q : ℝ) : qNumberReal q 0 = 0 := by
   unfold qNumberReal
   simp
 
-/-- The spin-½ q-Casimir `[1/2]_q · [3/2]_q` at substrate parameter `q` (classical
-value `3/4` at `q = 1`). Symbolic in `q` (owner card 2026-12-11, "Restate symbolic, retire windows"); at the substrate it is
+/-- The spin-½ q-Casimir `[1/2]_q · [3/2]_q` at aether parameter `q` (classical
+value `3/4` at `q = 1`). Symbolic in `q` (owner card 2026-12-11, "Restate symbolic, retire windows"); at the aether it is
 about `0.818`, which is prose. -/
 -- Ref: [leitner2026] §6/q-angular-momentum
 noncomputable def spinHalfCasimirIllustration (q : ℝ) : ℝ :=

@@ -15,7 +15,7 @@ import QOU.Core.QStep
 # QOU.MassDerivation — Topological Mass-Parameter Derivation
 
 Formalizes the relationship between the figure-eight knot volume, a mass ratio `R`
-(symbolic), and the substrate parameter `q`. No measured value enters a statement: the
+(symbolic), and the aether parameter `q`. No measured value enters a statement: the
 evaluation at CODATA `m_μ/m_e` is prose (owner card 2026-12-11, "Restate symbolic, retire
 windows").
 
@@ -23,7 +23,7 @@ windows").
 
 1. **Axioms**: The Topological Mass Conjecture
 2. **Constants**: knot volume and the quantum Planck constant
-3. **Derivation**: Solving for the substrate parameter `q` in terms of `R`
+3. **Derivation**: Solving for the aether parameter `q` in terms of `R`
 
 ## Approach to Approximation
 
@@ -107,7 +107,7 @@ theorem topological_mass_conjecture (tmf : TopologicalMassFormula) :
 -- claim regardless. Found by scripts/known-constant-literal-audit.py.
 noncomputable def vol_figure_eight : ℝ := 2.029883212819307250042405
 
-/-- The quantum Planck constant derived from substrate parameter q.
+/-- The quantum Planck constant derived from aether parameter q.
     `ℏ_q = 1 - 1/q` for `q > 1`. -/
 noncomputable def quantum_planck (q : ℝ) : ℝ := QStep.stepBwd (1 / q)
 /- The CODATA literal `experimental_mu_e_ratio` and the stale muon-pin decimal
@@ -185,7 +185,7 @@ lemma mass_ratio_from_volume (q R : ℝ) (_hq : q > 1) (hR : R ≠ 0) :
 | Vol(4₁)      | Hyperbolic Geometry        | 2.029883212819307250042405 (OEIS A091518)| `vol_figure_eight`    |
 | m_μ / m_e    | CODATA 2022 (prose only)   | 206.7682827(46)                | variable `R`          |
 | ℏ_q          | Quantum Planck Field       | `1 - 1/q`                      | `quantum_planck q`    |
-| q            | Substrate Coupling         | `1 / (1 - v)`, `v² = Vol/R`    | `derive_substrate_q`  |
+| q            | Aether Coupling         | `1 / (1 - v)`, `v² = Vol/R`    | `derive_substrate_q`  |
 -/
 
 end QOU.MassDerivation

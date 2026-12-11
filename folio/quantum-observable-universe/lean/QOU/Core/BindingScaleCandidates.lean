@@ -15,7 +15,7 @@ multiplication by `Ring.inverse`, and every `x ≠ 0` hypothesis is `IsUnit x`. 
 
 ## What is proved
 
-**The scale candidates are identities in the substrate constants.**
+**The scale candidates are identities in the aether constants.**
 `E₀ = m·c_q²·ℏ_q` (`E0_eq_planck`), `1 − ℏ_q² = (2q−1)/q²` (`one_sub_hbarQ_sq`), the
 tower-summed scale `E₀^full = m·q / ((q−1)(2q−1))` (`E0full_closed`) and the ratio of the two
 derived forms `q²/(2q−1)` (`E0full_div_E0`), independent of the anchor `m`.
@@ -35,16 +35,16 @@ namespace QOU.Hecke.BindingScaleCandidates
 
 open QOU.Core.RingInverse
 
-/-! ## §1. The scale candidates as identities in the substrate constants -/
+/-! ## §1. The scale candidates as identities in the aether constants -/
 
 section Generic
 
 variable {R : Type*} [CommRing R]
 
-/-- `c_q = 1/(q−1)`, the substrate speed of information (`rem:energy-scale-planck`). -/
+/-- `c_q = 1/(q−1)`, the aether speed of information (`rem:energy-scale-planck`). -/
 noncomputable def cQ (q : R) : R := Ring.inverse (q - 1)
 
-/-- `ℏ_q = 1 − q⁻¹`, the substrate Planck parameter (`qou-6bla`). -/
+/-- `ℏ_q = 1 − q⁻¹`, the aether Planck parameter (`qou-6bla`). -/
 noncomputable def hbarQ (q : R) : R := QStep.stepBwd (Ring.inverse q)
 
 /-- Quantum integer `[2]_q = q + q⁻¹`. -/

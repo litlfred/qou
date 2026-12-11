@@ -35,7 +35,7 @@ Formalizes the mathematical core of Standard Model Package 3 (`qou-ewsb`, `Q-Gap
        `κ_S = (q² - 1)⁴` satisfies `0 < κ_S < 1 / 256 < 1 / 30` and `κ_S⁻¹ > 256 > 100`
        (`sweedler_fourHop_escapes_su2_wall_of_sq_lt_five_fourths`), avoiding the `α₂ > 1 / 30`
        contradiction of `su2_coupling_not_selfConsistent`.
-     * Conversely, on the rational substrate bracket `1109 / 1000 < q < 1111 / 1000`,
+     * Conversely, on the rational aether bracket `1109 / 1000 < q < 1111 / 1000`,
        `ewDressedTreeComplexity q < 280 < 300 < ((q² - 1)⁴)⁻¹`
        (`ewDressedTreeComplexity_lt_sweedlerFourHopInv_of_rational_bracket`), proving rigorously
        that `(q² - 1)⁻⁴` does **not** equal the Bring–Schwinger tree product at tree level, while

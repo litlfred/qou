@@ -3018,6 +3018,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "39c1069a776f",
+          "ts": "7219fbbdc012",
+          "lean": "af20f188adfd"
+        },
+        "result": "pass",
+        "notes": "root set, factorisation, φ·φ⁻¹ = 1 and the two √5 sign flips, as stated",
+        "reviewed_at": "2026-12-11T16:42:58.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "golden_quartet_galois_statement (predicted-spectra/golden-quartet-galois.lean:174) proves {x | x⁴ − 3x² + 1 = 0} = {φ⁻¹, −φ, φ, −φ⁻¹}, the factorisation, φ·φ⁻¹ = 1, and (1 − √5)/2 = −φ⁻¹, (−√5 − 1)/2 = −φ. The .md explicitly places the finer Galois structure outside the formal statement."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -3453,6 +3472,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "39c1069a776f",
+          "ts": "7219fbbdc012",
+          "lean": "af20f188adfd"
+        },
+        "result": "pass",
+        "notes": "scope disclaimer in .md matches what Lean omits",
+        "reviewed_at": "2026-12-11T16:42:58.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: the Galois-orbit and Z/2×Z/2 claims are not formalised. Rebutted: the .md itself says they are argued in the proof but not part of the formal statement."
       }
     ],
     "da-citation-misuse": [

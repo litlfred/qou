@@ -14,6 +14,12 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-11",
+      body:
+        "Supporting module (owner ruling 2026-12-11, \"Formalise now\"; not the lean.ref): `QOU/BringsSurface/BringSmoothnessResolution.lean`, namespace `QOU.BringsSurface.SmoothnessResolution`, sorry-free. It repeats the smoothness proof of the lean.ref (`bring_transverse_in_P4`, the same Vandermonde and two-value argument) and proves additionally the algebraic core of `rem:brings-intrinsic-resolution`, which is not part of this statement: for the three colour values $r_1,r_2,r_3$ over $z$ and a branch point $z_c$, `intrinsic_resolution` gives the exact identity $(r_1-r_2)^2\,W = -(z-z_c)\,Q(z,z_c)$ with $W = ((r_1-r_3)(r_2-r_3))^2$, $Q(z_c,z_c) = D'(z_c) \neq 0$ (Bézout certificate, `branch_point_simple`), and $W \neq 0$ at the branch point (`no_triple_root`), so $z - z_c$ is a unit times $\delta^2$. Its bundle `brings_smoothness_resolution` (smoothness and this identity) is therefore stronger than the statement; the remark still says the resolution is not in Lean (2026-12-11 merge review: offered to the owner).",
+    },
+    {
+      kind: "status",
+      date: "2026-12-11",
       body: "Result-completeness drain (owner standing rule 2026-12-11, rule 3): the statement keeps smoothness, which the Lean proves (`bring_transverse_in_P4`: on the cone $p_1 = p_2 = p_3 = 0$ every non-zero point has a non-vanishing $3\\times3$ Jacobian minor). Item 2, the intrinsic resolution of the branch points, is analytic and not in Lean; it moves with its proof to `rem:brings-intrinsic-resolution`. lean.ref moves from the bundle `brings_smoothness_resolution` (whose item 2 was a ring identity and which added a $C_5$ conjunct) to `bring_transverse_in_P4`.",
     },
     {

@@ -25,7 +25,7 @@ into `2(q−1)`, giving `f₀ = 2X − 1`. Its degree is still `2·0+1 = 1`, so 
 formula is uniform, but its leading coefficient is `2` rather than `1`.
 
 Base ring is `ℤ` (per §7c: this is pure algebra over a domain — no ordering,
-no `Real.sqrt`, nothing archimedean; the substrate/archimedean wall is not
+no `Real.sqrt`, nothing archimedean; the aether/archimedean wall is not
 crossed here).
 
 -- Ref: [leitner2026] docs/audits/2026-08-08-c1-inf-degree-law-proved.md

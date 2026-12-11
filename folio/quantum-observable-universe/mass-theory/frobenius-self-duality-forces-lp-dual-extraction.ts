@@ -12,22 +12,23 @@ import { conjecture } from "../../schema/builders";
  * In the operator-selection LP, the primal variable is the
  * nuclear braid x ∈ H_n; the dual variable u ∈ H_n* lives in
  * the dual space. Frobenius self-duality identifies these two
- * spaces — strong duality is structural, not analytic.
+ * spaces — conjecturally, strong duality is structural, not analytic.
  *
  * Consequence: the Observation Frame (the τ-extraction of an
  * observable) does not "choose" between primal and dual — it
  * extracts both simultaneously. Each mass-formula coefficient
- * is therefore canonically a *shadow price*, not a primal
- * value. This is the structural reason every BW-style
+ * would then be canonically a *shadow price*, not a primal
+ * value. This would explain why every BW-style
  * coefficient at every filtration level ℓ is an LP-dual.
  *
- * This block is the foundation for
+ * Status: conjecture. This block is the intended foundation for
  * prop:mass-formula-iterative-lp-dual.
  */
 export default conjecture({
   label: "conj:frobenius-self-duality-forces-lp-dual-extraction",
   tracking: ["qou-zyed"],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Kind change proposition -> conjecture (owner card 2026-12-11, \"Apply all\"). Open: that the trace pairing on TL_n(q) is unimodular over R (not only non-degenerate over the fraction field), and that tau-extraction gives the LP shadow prices rather than being renamed as them. Bean qou-zyed. The argument is kept in the proof block `prf:frobenius-self-duality-forces-lp-dual-extraction`, which opens by saying it supports and does not prove the conjecture (the merge with origin/main kept main's block, so the planned label rem:frobenius-self-duality-forces-lp-dual-extraction-argument was not created)." },
     {
       kind: "status",
       date: "2026-12-11",

@@ -29,7 +29,7 @@
     "derivation",
     "term-5"
   ],
-  "leanRef": "qou:QOU.BraidKnot.ChiralityWritheRibbon.chirality_writhe_ribbon",
+  "leanRef": "qou:QOU.Transcendental.BraidsAndKnots.ChiralityWritheRibbonFirstOrder.chirality_writhe_ribbon_first_order",
   "text": "chirality-writhe-ribbon-derivation.md",
   "provenance": "authored"
 }

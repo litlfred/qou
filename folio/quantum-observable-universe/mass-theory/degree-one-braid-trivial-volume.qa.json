@@ -106,6 +106,25 @@
       {
         "field_hash": {
           "md": "13b63c676abd",
+          "ts": "7cc2f5b489ff",
+          "lean": "27263f2fe754"
+        },
+        "result": "warn",
+        "notes": "Lean formalises only the 'volume is not linear' clause (linear functional vanishing on a set vanishes on its span) and the photon span fact; the headline word-level claim Vol(closure)=0 for 1, sigma_i^{+-1} and the photon support words is a topological fact not formalised (disclosed in the .ts caveat). Photon uses the correct 1+phi0 s0+phi1 s1+phi01 s0 s1^{-1} form. Class B (scope).",
+        "reviewed_at": "2026-12-11T15:54:11.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'Every braid word in the support of gamma has a non-hyperbolic closure ... Vol(w-bar) = 0 for every word w in {1, sigma_1^{+-1}, ...}' and 'No linear map on H_n(q) agrees with the hyperbolic volume on all braid words'. Lean degree-one-braid-trivial-volume.lean: linearVol_eq_zero_of_mem_span (:53), no_linear_vol_of_span_top (:65), photon_mem_span_support (:74), linearVol_photon_eq_zero (:89); the module docstring itself says the word-level closure fact 'is a topological fact about closures and is not encoded here'. Narrative proof explains both halves (unlink closures non-hyperbolic; span argument with Vol(4_1) != 0 cited to Thurston), matching the Lean for the half that is formalised."
+      },
+      {
+        "field_hash": {
+          "md": "13b63c676abd",
           "ts": "f1211628e9c2",
           "lean": "27263f2fe754",
           "lean_statement": "4912aa61ffff"
@@ -170,6 +189,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "13b63c676abd",
+          "ts": "7cc2f5b489ff",
+          "lean": "27263f2fe754"
+        },
+        "result": "fail",
+        "notes": "The lemma's headline claim (closures of 1 and sigma_i^±1 are unlinks, so Vol = 0 word by word) has no Lean statement; the ref is a generic 'linear map vanishing on a set vanishes on its span' fact",
+        "reviewed_at": "2026-12-11T16:40:29.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "linearVol_eq_zero_of_mem_span (degree-one-braid-trivial-volume.lean:53) proves vol x = 0 for any linear vol : M ->ₗ[R] R vanishing on S and x in span S; no_linear_vol_of_span_top and linearVol_photon_eq_zero are corollaries. The module docstring says the word-level closure/volume fact 'is a topological fact about closures and is not encoded here', so the .md's Vol(w-bar) = 0 for w in {1, sigma_i^±1} is not stated, and the 'no linear map agrees with Vol' part needs the spanning and Vol(4_1) != 0 inputs as hypotheses."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -431,6 +469,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "13b63c676abd",
+          "ts": "7cc2f5b489ff",
+          "lean": "27263f2fe754"
+        },
+        "result": "fail",
+        "notes": "The lemma's headline claim (closures of 1 and sigma_i^±1 are unlinks, so Vol = 0 word by word) has no Lean statement; the ref is a generic 'linear map vanishing on a set vanishes on its span' fact",
+        "reviewed_at": "2026-12-11T16:40:29.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "linearVol_eq_zero_of_mem_span (degree-one-braid-trivial-volume.lean:53) proves vol x = 0 for any linear vol : M ->ₗ[R] R vanishing on S and x in span S; no_linear_vol_of_span_top and linearVol_photon_eq_zero are corollaries. The module docstring says the word-level closure/volume fact 'is a topological fact about closures and is not encoded here', so the .md's Vol(w-bar) = 0 for w in {1, sigma_i^±1} is not stated, and the 'no linear map agrees with Vol' part needs the spanning and Vol(4_1) != 0 inputs as hypotheses."
       }
     ],
     "da-citation-misuse": [

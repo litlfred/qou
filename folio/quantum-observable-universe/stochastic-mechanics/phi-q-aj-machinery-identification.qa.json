@@ -2854,6 +2854,25 @@
         "reviewed_sha": "027d229622e6dc44603823bdd1d73544bcb7839c",
         "evidence": "Full read at 027d2296 (rebased onto main cf14745a; main's sidecar was taken in the rebase, so entries re-made against the merged text). Pre-existing, identical to main's entry (re-stamp): this PR adds only the prose 'Sources for the two readings' paragraph, which ends 'none of them discharges those inputs'; the Lean/narrative gap is unchanged.",
         "severity": "major"
+      },
+      {
+        "field_hash": {
+          "md": "ebf371b11eb4",
+          "ts": "25d3a60ab2a2",
+          "lean": "30de3dee81df"
+        },
+        "result": "fail",
+        "notes": "lean.ref phi_q_li2_q_unified_via_aj only proves a real q in (0,1) is not a root of unity - not the conjecture (class A). The conjectural classes PhiQRegulator/Li2QRegulator leave saddleTower free and unlinked to Phi_q or Li_2^q, so saddleTower := 0 inhabits them given QuantumAPolynomial (vacuous carrier); the stated conditioning on conj:quantum-langlands-dual and conj:dim-master-pentagon is absent from every Lean signature (class C).",
+        "reviewed_at": "2026-12-11T16:01:09.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: '**Conditional on Quantum Langlands duality ... + Ding-Iohara-Miki master Pentagon** ... The Phi_q (Faddeev) and Li_2^q (Rogers) asymptotic regulators ... are specific saddle-point regimes of the AJ machinery A_K(L, M; q) . J_N(K; q) = 0'. The .ts lean ref resolves to 'theorem phi_q_li2_q_unified_via_aj (N) (hN : 2 <= N) (q : R) (h0 : 0 < q) (h1 : q < 1) : not (q ^ N = 1 and q != 1)' (phi-q-aj-machinery-identification.lean:~236-239), i.e. saddle_regimes_disjoint. 'class PhiQRegulator ... where saddleTower : F -> N -> F; saddle_annihilated : ... Annihilates ahat q (saddleTower q)' and the analogous Li2QRegulator never mention Faddeev's Phi_q or Li_2^q, and the zero tower is annihilated by any homogeneous operator. No binder refers to quantum Langlands or the DIM pentagon."
       }
     ],
     "proof-statement-integrity": [
@@ -2869,6 +2888,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ebf371b11eb4",
+          "ts": "25d3a60ab2a2",
+          "lean": "30de3dee81df"
+        },
+        "result": "fail",
+        "notes": "The referenced declaration only proves that a real q in (0,1) is not an N-th root of unity; it does not state the AJ identification.",
+        "reviewed_at": "2026-12-11T17:00:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidKnot.PhiQAJMachineryIdentification.phi_q_li2_q_unified_via_aj (phi-q-aj-machinery-identification.lean:247) proves ¬ (q^N = 1 ∧ q ≠ 1) for 0 < q < 1, N ≥ 2. The .md conjectures that Φ_q and Li_2^q are the root-of-unity and real saddles of the AJ recursion Â_K J_N(K;q) = 0."
       }
     ],
     "proof-no-trivial-true": [
@@ -3304,6 +3342,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ebf371b11eb4",
+          "ts": "25d3a60ab2a2",
+          "lean": "30de3dee81df"
+        },
+        "result": "fail",
+        "notes": "Objection survives: phi_q_li2_q_unified_via_aj is unrelated to Â_K J_N = 0 or the saddle identification; the conditional theorems elsewhere in the file are not the ref.",
+        "reviewed_at": "2026-12-11T17:00:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidKnot.PhiQAJMachineryIdentification.phi_q_li2_q_unified_via_aj (phi-q-aj-machinery-identification.lean:247) proves ¬ (q^N = 1 ∧ q ≠ 1) for 0 < q < 1, N ≥ 2. The .md conjectures that Φ_q and Li_2^q are the root-of-unity and real saddles of the AJ recursion Â_K J_N(K;q) = 0."
       }
     ],
     "da-citation-misuse": [

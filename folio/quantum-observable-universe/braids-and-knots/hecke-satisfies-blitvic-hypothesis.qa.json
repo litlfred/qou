@@ -178,6 +178,46 @@
         "reviewed_at": "2026-12-11T15:10:21.759Z",
         "reviewed_sha": "e48d33dc1507d1c1ab010c17d8e77f413c134b75",
         "evidence": "Lean hecke_satisfies_blitvic_hypothesis (lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean:293-303) over an ordered CommRing with q>0, q*qi=1, z(q^2+1)=q^3 (= md hypotheses) proves BlitvicMoments (:244-254): both moment formulas, (q^2+1)^2 tr(s~^2)=q^4+q^2+1, tr(s~^2)>0, q(q^2+1)^3 tr(s~^3)=-(q^4+1)(q^4+q^2+1), tr(s~^3)<0, q=2 -> 250 tr(s~^3)=-357, for every HeckeGenTrace (any K-algebra element with s^2=h s+1, tr 1=1, tr s=z; more general than H_1) and for ofMarkovTraceUnit of every MarkovTraceFamily (:231-240; tr_1(sigma_0)=z via param_eq = Markov axiom at x=1, MarkovTraceUnique.lean:96). sympy (/tmp/revA/c.py) confirms the two K[X] division identities of the proof and the closed form -(q^4+1)(q^4+q^2+1)/(q(q^2+1)^3); 17*21=357, 2*125=250. Proof narrative follows the Lean (reduce mod p, trace of aX+b, clearing denominators with the two relations, sign argument as in blitvicMoments_of :271-278). Blitvic's Condition 2(1) reading is a cited, explicitly unformalised step (Lean docstring :51-53); could not re-verify arXiv:1205.4003 (host blocked). Not vacuous."
+      },
+      {
+        "field_hash": {
+          "md": "cb4dbf9e4da1",
+          "ts": "505d0c459823",
+          "lean": "e769996414dc",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean"
+        },
+        "result": "warn",
+        "notes": "TIE-BREAK: the computational steps of hecke-satisfies-blitvic-hypothesis-proof.md match the Lean exactly, including the polynomial reductions: (X-z)^2 = p + (h-2z)X + (1+z^2) is the 'key' in centred_sq; (X-z)^3 = (X+h-3z)p + ... is the 'key' in centred_cube; Markov restriction at x = 1 = ofMarkovTrace; q = 2 value = centred_cube_at_two; general q = centred_cube_conventionD; variance positivity = centred_sq_conventionD / centred_sq_pos_conventionD (Condition 2(1)). Warn because the second obstruction (commutation relation (10) fails: braid relation gives no scalar mu, and mu = 1 forces q_B t^-1 = 1) is narrative-only, with no Lean.",
+        "reviewed_at": "2026-12-11T17:13:45.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean:89-111, 130-142, 155-213"
+      },
+      {
+        "field_hash": {
+          "md": "372664c9f12b",
+          "ts": "7ab556b19ec5",
+          "lean": "d277b734cb89",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: The narrative proof's polynomial-division moments match centred_sq/centred_cube. The cleared forms match centred_sq_conventionD and the hcube certificate in blitvicMoments_of. The positivity argument matches centred_sq_pos_conventionD, and the Markov-trace restriction matches ofMarkovTraceUnit. q = 2 gives -357/250, checked.",
+        "reviewed_at": "2026-12-11T19:55:22.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean:214, folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean:257"
       }
     ],
     "proof-statement-integrity": [
@@ -193,6 +233,66 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "cb4dbf9e4da1",
+          "ts": "505d0c459823",
+          "lean": "e769996414dc",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean"
+        },
+        "result": "warn",
+        "notes": "Ref states the displayed third-moment formula faithfully, but not the headline claim (Blitvić hypotheses fail).",
+        "reviewed_at": "2026-12-11T16:34:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "markovTrace_centred_cube_ne_zero_of_pos (lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean:180): for q > 0 in an ordered field and any MarkovTraceFamily at z = q³/(q² + 1), tr(σ̃³) ≠ 0 — the .md's third-moment display, non-vacuous. The headline (\"do not satisfy the hypotheses of Blitvić's two-parameter non-commutative central limit theorem … for two independent reasons\") is not a Lean statement: Condition 2(1) is only the positivity of hz + 1 − z² in a separate lemma, and the failure of the scalar commutation relation (10) is not formalised."
+      },
+      {
+        "field_hash": {
+          "md": "cb4dbf9e4da1",
+          "ts": "505d0c459823",
+          "lean": "e769996414dc",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean"
+        },
+        "result": "warn",
+        "notes": "TIE-BREAK: the ref markovTrace_centred_cube_ne_zero_of_pos is a sound, non-vacuous statement (any ordered field, any q > 0, any MarkovTraceFamily at z = q^3/(q^2+1); conclusion tr(sigma~^3) != 0 from the closed form, no True / free Prop / self-assumption / measured value). Not a fail. Warn because it states the third-moment fact that the md's own Remark says 'is not itself an obstruction', not the block's headline (Blitvic's hypotheses fail). The declaration that carries Condition 2(1), centred_sq_pos_conventionD, is in the same file but is not the ref, and relation (10) is stated nowhere.",
+        "reviewed_at": "2026-12-11T17:13:45.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean:180-187 (ref), 203-213 (centred_sq_pos_conventionD)"
+      },
+      {
+        "field_hash": {
+          "md": "372664c9f12b",
+          "ts": "7ab556b19ec5",
+          "lean": "d277b734cb89",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Ring-first over an ordered CommRing with q*qi = 1 and z(q^2+1) = q^3, no division. Non-vacuous: ofMarkovTraceUnit instantiates HeckeGenTrace from any Markov trace family. No measured values.",
+        "reviewed_at": "2026-12-11T19:55:22.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean:231"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -631,6 +731,66 @@
         "reviewed_at": "2026-11-24T08:46:54.965Z",
         "reviewed_tree": "f7831fc66d8715f3ffecd5f3d3c9b33ac7daec6c",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "cb4dbf9e4da1",
+          "ts": "505d0c459823",
+          "lean": "e769996414dc",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the referenced Lean proves the fact the .md Remark says is not an obstruction, not the stated non-satisfaction.",
+        "reviewed_at": "2026-12-11T16:34:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) is tr(σ̃³) ≠ 0, which the .md Remark says \"is not itself an obstruction\"; the two reasons that make up the claim (Condition 2(1), relation (10)) are not stated in Lean as a failure of Blitvić's hypotheses. Objection survives."
+      },
+      {
+        "field_hash": {
+          "md": "cb4dbf9e4da1",
+          "ts": "505d0c459823",
+          "lean": "e769996414dc",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean"
+        },
+        "result": "fail",
+        "notes": "TIE-BREAK: the objection survives. The md's conclusion is that the Hecke generators fail Blitvic's Theorem 2 hypotheses, for two named reasons, and its Remark says the nonzero third moment is not an obstruction. The .ts lean ref names exactly that non-obstruction (markovTrace_centred_cube_ne_zero_of_pos). Of the two real obstructions, 2(1) is proved in centred_sq_pos_conventionD but unreferenced, and (10) (no scalar commutation between adjacent generators) has no Lean at all; 'no scalar relation' is asserted, not proved, in the narrative too. Fix is a ref repoint plus a Lean statement for (10).",
+        "reviewed_at": "2026-12-11T17:13:45.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean:180-187, 203-213; md item 2 and Remark"
+      },
+      {
+        "field_hash": {
+          "md": "372664c9f12b",
+          "ts": "7ab556b19ec5",
+          "lean": "d277b734cb89",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: The lean.ref centred_sq_pos_conventionD proves only tr(sigma~^2) > 0. The two displayed moment formulas, the cleared third moment, tr(sigma~^3) < 0 and -357/250 are in hecke_satisfies_blitvic_hypothesis (same file), not in the ref. The owner set this ref on 2026-12-11.",
+        "reviewed_at": "2026-12-11T19:55:22.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean:214, folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean:293"
       }
     ],
     "da-citation-misuse": [
@@ -2211,21 +2371,6 @@
         },
         "result": "pass",
         "reviewer": {
-          "kind": "agent",
-          "id": "agent:q06",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-08-15T21:04:10.914Z",
-        "reviewed_sha": "6b39cae7b551a388b0af1e89078272138c479d9c",
-        "evidence": "Agent full-block read (agent:q06, all ten categories judged in context); no negation-contrast construction present."
-      },
-      {
-        "field_hash": {
-          "md": "e56957c90597",
-          "ts": "b4be58f394a8"
-        },
-        "result": "pass",
-        "reviewer": {
           "kind": "script",
           "id": "content/pipeline/language-trap-audit.ts",
           "version": "v1",
@@ -2235,9 +2380,7 @@
         "reviewed_at": "2026-08-15T10:30:58.549Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no negation-contrast constructions"
-      }
-    ],
-    "trap-rhetorical-pivot": [
+      },
       {
         "field_hash": {
           "md": "e56957c90597",
@@ -2249,10 +2392,12 @@
           "id": "agent:q06",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T21:04:10.955Z",
+        "reviewed_at": "2026-08-15T21:04:10.914Z",
         "reviewed_sha": "6b39cae7b551a388b0af1e89078272138c479d9c",
-        "evidence": "Agent full-block read (agent:q06, all ten categories judged in context); no rhetorical-pivot construction present."
-      },
+        "evidence": "Agent full-block read (agent:q06, all ten categories judged in context); no negation-contrast construction present."
+      }
+    ],
+    "trap-rhetorical-pivot": [
       {
         "field_hash": {
           "md": "e56957c90597",
@@ -2269,9 +2414,7 @@
         "reviewed_at": "2026-08-15T10:30:58.549Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no rhetorical pivots"
-      }
-    ],
-    "trap-em-dash": [
+      },
       {
         "field_hash": {
           "md": "e56957c90597",
@@ -2283,10 +2426,12 @@
           "id": "agent:q06",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T21:04:10.998Z",
+        "reviewed_at": "2026-08-15T21:04:10.955Z",
         "reviewed_sha": "6b39cae7b551a388b0af1e89078272138c479d9c",
-        "evidence": "Agent full-block read (agent:q06, all ten categories judged in context); no load-bearing em-dash construction present."
-      },
+        "evidence": "Agent full-block read (agent:q06, all ten categories judged in context); no rhetorical-pivot construction present."
+      }
+    ],
+    "trap-em-dash": [
       {
         "field_hash": {
           "md": "e56957c90597",
@@ -2303,9 +2448,7 @@
         "reviewed_at": "2026-08-15T10:30:58.549Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "dash density acceptable (0 in 72 words)"
-      }
-    ],
-    "trap-triples": [
+      },
       {
         "field_hash": {
           "md": "e56957c90597",
@@ -2317,10 +2460,12 @@
           "id": "agent:q06",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T21:04:11.043Z",
+        "reviewed_at": "2026-08-15T21:04:10.998Z",
         "reviewed_sha": "6b39cae7b551a388b0af1e89078272138c479d9c",
-        "evidence": "Agent full-block read (agent:q06, all ten categories judged in context); no compulsive-triple construction present."
-      },
+        "evidence": "Agent full-block read (agent:q06, all ten categories judged in context); no load-bearing em-dash construction present."
+      }
+    ],
+    "trap-triples": [
       {
         "field_hash": {
           "md": "e56957c90597",
@@ -2337,9 +2482,7 @@
         "reviewed_at": "2026-08-15T10:30:58.549Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "triple density acceptable (0 in 72 words)"
-      }
-    ],
-    "trap-closing-aphorism": [
+      },
       {
         "field_hash": {
           "md": "e56957c90597",
@@ -2351,10 +2494,12 @@
           "id": "agent:q06",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T21:04:11.084Z",
+        "reviewed_at": "2026-08-15T21:04:11.043Z",
         "reviewed_sha": "6b39cae7b551a388b0af1e89078272138c479d9c",
-        "evidence": "Agent full-block read (agent:q06, all ten categories judged in context); no closing-aphorism construction present."
-      },
+        "evidence": "Agent full-block read (agent:q06, all ten categories judged in context); no compulsive-triple construction present."
+      }
+    ],
+    "trap-closing-aphorism": [
       {
         "field_hash": {
           "md": "e56957c90597",
@@ -2371,9 +2516,7 @@
         "reviewed_at": "2026-08-15T10:30:58.549Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "closer is content, not aphorism"
-      }
-    ],
-    "trap-meta-commentary": [
+      },
       {
         "field_hash": {
           "md": "e56957c90597",
@@ -2385,10 +2528,12 @@
           "id": "agent:q06",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T21:04:11.126Z",
+        "reviewed_at": "2026-08-15T21:04:11.084Z",
         "reviewed_sha": "6b39cae7b551a388b0af1e89078272138c479d9c",
-        "evidence": "Agent full-block read (agent:q06, all ten categories judged in context); no meta-commentary construction present."
-      },
+        "evidence": "Agent full-block read (agent:q06, all ten categories judged in context); no closing-aphorism construction present."
+      }
+    ],
+    "trap-meta-commentary": [
       {
         "field_hash": {
           "md": "e56957c90597",
@@ -2405,9 +2550,7 @@
         "reviewed_at": "2026-08-15T10:30:58.549Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no meta-commentary on the block's own rhetoric"
-      }
-    ],
-    "trap-thesis-restatement": [
+      },
       {
         "field_hash": {
           "md": "e56957c90597",
@@ -2419,10 +2562,12 @@
           "id": "agent:q06",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T21:04:11.168Z",
+        "reviewed_at": "2026-08-15T21:04:11.126Z",
         "reviewed_sha": "6b39cae7b551a388b0af1e89078272138c479d9c",
-        "evidence": "Closer 'provides the required input for the QOU q-CLT' is a cross-reference pointer to the downstream consumer; bookkeeping FP class."
-      },
+        "evidence": "Agent full-block read (agent:q06, all ten categories judged in context); no meta-commentary construction present."
+      }
+    ],
+    "trap-thesis-restatement": [
       {
         "field_hash": {
           "md": "e56957c90597",
@@ -2439,9 +2584,7 @@
         "reviewed_at": "2026-08-15T10:30:58.549Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no thesis restatement"
-      }
-    ],
-    "trap-performed-warmth": [
+      },
       {
         "field_hash": {
           "md": "e56957c90597",
@@ -2453,10 +2596,12 @@
           "id": "agent:q06",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T21:04:11.213Z",
+        "reviewed_at": "2026-08-15T21:04:11.168Z",
         "reviewed_sha": "6b39cae7b551a388b0af1e89078272138c479d9c",
-        "evidence": "Agent full-block read (agent:q06, all ten categories judged in context); no performed-warmth construction present."
-      },
+        "evidence": "Closer 'provides the required input for the QOU q-CLT' is a cross-reference pointer to the downstream consumer; bookkeeping FP class."
+      }
+    ],
+    "trap-performed-warmth": [
       {
         "field_hash": {
           "md": "e56957c90597",
@@ -2473,9 +2618,7 @@
         "reviewed_at": "2026-08-15T10:30:58.549Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "register is institutional"
-      }
-    ],
-    "trap-superlative": [
+      },
       {
         "field_hash": {
           "md": "e56957c90597",
@@ -2487,10 +2630,12 @@
           "id": "agent:q06",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T21:04:11.257Z",
+        "reviewed_at": "2026-08-15T21:04:11.213Z",
         "reviewed_sha": "6b39cae7b551a388b0af1e89078272138c479d9c",
-        "evidence": "Agent full-block read (agent:q06, all ten categories judged in context); no superlative-inflation construction present."
-      },
+        "evidence": "Agent full-block read (agent:q06, all ten categories judged in context); no performed-warmth construction present."
+      }
+    ],
+    "trap-superlative": [
       {
         "field_hash": {
           "md": "e56957c90597",
@@ -2507,9 +2652,7 @@
         "reviewed_at": "2026-08-15T10:30:58.549Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "superlative density acceptable (0)"
-      }
-    ],
-    "trap-nonspeakable": [
+      },
       {
         "field_hash": {
           "md": "e56957c90597",
@@ -2521,10 +2664,12 @@
           "id": "agent:q06",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T21:04:11.300Z",
+        "reviewed_at": "2026-08-15T21:04:11.257Z",
         "reviewed_sha": "6b39cae7b551a388b0af1e89078272138c479d9c",
-        "evidence": "Agent full-block read (agent:q06, all ten categories judged in context); no non-speakable syntax construction present."
-      },
+        "evidence": "Agent full-block read (agent:q06, all ten categories judged in context); no superlative-inflation construction present."
+      }
+    ],
+    "trap-nonspeakable": [
       {
         "field_hash": {
           "md": "e56957c90597",
@@ -2541,6 +2686,21 @@
         "reviewed_at": "2026-08-15T10:30:58.549Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "sentence lengths speakable"
+      },
+      {
+        "field_hash": {
+          "md": "e56957c90597",
+          "ts": "b4be58f394a8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:04:11.300Z",
+        "reviewed_sha": "6b39cae7b551a388b0af1e89078272138c479d9c",
+        "evidence": "Agent full-block read (agent:q06, all ten categories judged in context); no non-speakable syntax construction present."
       }
     ],
     "wall-base-ring-minimal": [

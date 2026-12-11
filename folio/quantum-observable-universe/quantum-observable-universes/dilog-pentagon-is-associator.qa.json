@@ -1254,7 +1254,7 @@
           "in_degree": 1,
           "cone_size": 40,
           "depth": 21,
-          "pagerank": 0.000095,
+          "pagerank": 9.5e-05,
           "edge_span_max": 12,
           "edge_span_mean": 8,
           "worst_target": ""
@@ -2540,6 +2540,24 @@
         "severity": "major",
         "evidence": "lean/QOU/Core/DilogPentagonAssociator.lean:81 'structure QDilogData (H : Type*) [Add H] where args : DilogArgs H; eval : H -> H; five_term : FiveTerm args eval' and :101 'theorem pentagon_iff_isDilog ... : FiveTerm A f <-> exists L : QDilogData H, L.args = A and L.eval = f' proved by '<<A, f, hf>, rfl, rfl>' / 'L.five_term'; the .md itself says 'a q-dilogarithm datum is defined by this pentagon, so it restates that definition'.",
         "notes": "Definitional laundering: the structure's field is the claim, so the biconditional is a field projection and carries no content (the .ts caveat of 2026-11-21 concedes this). The .md and the Lean agree with each other, but the block is titled and kinded as a proposition 'pentagon coherence is equivalent to being a q-dilogarithm' while neither proves anything beyond the definition; the substantive categorical-to-scalar descent is cited, not proved. DilogArgs also leaves complement/division abstract rather than 1-x and x/y."
+      },
+      {
+        "field_hash": {
+          "md": "b0e5b326283e",
+          "ts": "15fbec746127"
+        },
+        "result": "n/a",
+        "notes": "Conjecture block (tracking qou-61dc) with no lean ref and no sibling .lean; the former pointer pentagon_iff_isDilog was dropped as definitional (author note 2026-12-08). No Lean claim to compare.",
+        "reviewed_at": "2026-12-11T15:54:08.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts is conjecture({label: 'conj:dilog-pentagon-is-associator', tracking: ['qou-61dc']}) with no lean field, and no dilog-pentagon-is-associator.lean exists. The .md says 'The content of the conjecture is the descent from the categorical pentagon to the scalar one ... the analytic five-term relation at q != 1 is a further open step.' The 2026-12-08 author note records that the former Lean pointer 'proves only that FiveTerm A f holds iff some QDilogData record has that field, a projection of the structure's definition', so it was rightly removed rather than offered as a proof."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2610,6 +2628,26 @@
         },
         "reviewed_tree": "0f117934516f677cba9e5dfba032dc6ba78305c3",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "b0e5b326283e",
+          "ts": "15fbec746127",
+          "lean": "cb08ea74f3a2",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/DilogPentagonAssociator.lean"
+        },
+        "result": "n/a",
+        "notes": "Conjecture with no lean ref and no sibling .lean; the former pointer pentagon_iff_isDilog was dropped because it holds by definition of QDilogData. No Lean states the categorical-to-scalar descent.",
+        "reviewed_at": "2026-12-11T16:51:53.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts has no lean ref and no categorical-dilog sibling exists; its authorNotes record that DilogPentagonAssociator.pentagon_iff_isDilog (Core/DilogPentagonAssociator.lean) 'proves only that FiveTerm A f holds iff some QDilogData record has that field'. The .md's conjectured descent from the Mac Lane pentagon to the five-term relation has no Lean statement."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2940,6 +2978,26 @@
         "reviewed_at": "2026-11-24T09:44:50.254Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "b0e5b326283e",
+          "ts": "15fbec746127",
+          "lean": "cb08ea74f3a2",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/DilogPentagonAssociator.lean"
+        },
+        "result": "n/a",
+        "notes": "No Lean is attached to this conjecture; the earlier definitional biconditional was unlinked and is disclosed as contentless in the .ts caveat.",
+        "reviewed_at": "2026-12-11T16:51:53.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "With no L(B) there is nothing to diverge; the .md itself says the scalar correspondence 'is a matter of definition' and that 'the content of the conjecture is the descent', which no Lean declaration states."
       }
     ],
     "da-citation-misuse": [

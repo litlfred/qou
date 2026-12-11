@@ -89,7 +89,7 @@ corollaries the corpus cares about (`markovWeight_conventionD`:
 * that `f^{(2)} = f^{(1,1)} = 1`.  Both are `1`, which is why the normalisation
   below is a bare sum; the `S_n`-dimension is not formalised here and the `f^λ`
   are not mentioned in any statement.
-* anything about which rank the substrate axioms supply — still bean `qou-j3w6`.
+* anything about which rank the aether axioms supply — still bean `qou-j3w6`.
 
 ## Numerical cross-check against the producer
 

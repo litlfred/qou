@@ -6,7 +6,7 @@ Beans `qou-ndt5` and `qou-fi93`; probe
 
 `qou-ndt5` settles the algebra: the colour-curve modulus is `z = s − 1/s` with
 `s² = q`, `r` is a polynomial in `z`, and `s ↦ −1/s` is the unique lift of the
-substrate bar `q ↦ 1/q` preserving the degeneration locus `s² + s − 1`.
+aether bar `q ↦ 1/q` preserving the degeneration locus `s² + s − 1`.
 `qou-fi93` measures a 7.878 % asymmetry as `r(z) − r(−z)` and reads it as a
 candidate matter/antimatter defect.
 
@@ -44,7 +44,7 @@ variable {K : Type*} [Field K]
 /-- The colour-curve modulus `z = s − 1/s`, with `s² = q`. -/
 def zOf (s : K) : K := s - s⁻¹
 
-/-- The substrate bar `q ↦ 1/q`, lifted to `s`.  `qou-ndt5`: this is the
+/-- The aether bar `q ↦ 1/q`, lifted to `s`.  `qou-ndt5`: this is the
 unique lift preserving the degeneration locus `s² + s − 1`. -/
 def barLift (s : K) : K := -s⁻¹
 

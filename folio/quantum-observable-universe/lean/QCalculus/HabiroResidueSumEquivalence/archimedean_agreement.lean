@@ -69,7 +69,7 @@ one the corpus does not assert.
 
 `ℝ` is required, not a gratuitous specialisation: the conjecture is *about* the
 archimedean evaluation of a polynomial at `u₀ = √q₀`, and the quantity compared
-is a mass. This carrier sits on the observable side of the substrate wall by
+is a mass. This carrier sits on the observable side of the aether wall by
 construction, which is the whole content of the word "archimedean" in its name.
 -/
 

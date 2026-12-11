@@ -16,13 +16,13 @@ Consequently, at integer level `r = k` that cell contributes the factor
 annihilated** — for any `Q`, in any field.
 
 Why this matters (stated without over-claiming): the effective level `r` of the
-substrate specialisation tends to `2` in the combinatorial limit, so this lemma is
+aether specialisation tends to `2` in the combinatorial limit, so this lemma is
 the reason the `ℓ(λ) ≥ 3` stratum *degenerates* there, and the reason a ladder of
 level-integer points exists at all.
 
 **Scope.**  These are statements about partitions and about a formal product over
 contents.  They are NOT statements about any binding energy, about `Δ_λ`, or about
-where any sign crossing sits; nothing here evaluates the substrate modulus, and
+where any sign crossing sits; nothing here evaluates the aether modulus, and
 nothing here is evidence for a physical magnitude.  Base ring is a generic
 `Field K` (§7c) — needed only because the exponent `k + c` is an *integer* and may
 be negative; no ordering, no archimedean construct, and in particular no `ℝ`.

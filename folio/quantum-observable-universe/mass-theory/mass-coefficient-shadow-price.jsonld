@@ -26,8 +26,6 @@
     "wedderburn",
     "derived-coefficient"
   ],
-  "leanRef": "qou:QOU.BraidKnot.MassCoefficientShadowPrice",
   "text": "mass-coefficient-shadow-price.md",
-  "leanSource": "mass-coefficient-shadow-price.lean",
   "provenance": "authored"
 }

@@ -964,7 +964,7 @@
           "in_degree": 0,
           "cone_size": 1,
           "depth": 1,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 0,
           "edge_span_mean": 0,
           "worst_target": "emits fwd-ref to quantum-observable-universe/appendix-surreals-archimedean: def:ecalle-borel-resummation"
@@ -1693,6 +1693,50 @@
         "reviewed_at": "2026-12-07T23:43:08.751Z",
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "severity": "Lean HabiroTailStar.star over a Field with a != 0 is the statement verbatim (masbaumC, qPoch, gaussBinom via Pascal). Exponent bookkeeping of Step 3 rechecked (F(n,k) = -2k(n+1)). Spot check of the masbaumC formula: C_1 = -(q^4+q^2) at q=a^2 agrees with the Habiro expansion of the 5_2 Jones polynomial. lean-verify exit 0 sorry-free (a 'ring failed, try ring_nf' info message only); axioms standard."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "d379c0c1cd4c",
+          "ts": "ecdbf65ab590",
+          "lean": "ffe31d357dcb",
+          "lean_path": "folio/quantum-observable-universe/lean/QCalculus/HabiroTailStar.lean"
+        },
+        "result": "pass",
+        "notes": "star states the identity over a field for a ≠ 0, every n, with explicit masbaumC.",
+        "reviewed_at": "2026-12-11T16:34:37.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "HabiroTailStar.star (lean/QCalculus/HabiroTailStar.lean:280): for a ≠ 0 and every n, masbaumC a n · qPoch(a²) n² · a^{−(5n²+7n)} = (−1)^n · qPoch((a²)⁻¹) n² · Σ_k ((a²)⁻¹)^{k(n+1)} [n,k]_{(a²)⁻¹}, the .md display with q̄ = a², q̃ = a⁻². Non-vacuous ring identity."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "d379c0c1cd4c",
+          "ts": "ecdbf65ab590",
+          "lean": "ffe31d357dcb",
+          "lean_path": "folio/quantum-observable-universe/lean/QCalculus/HabiroTailStar.lean"
+        },
+        "result": "warn",
+        "notes": "Lean pins C_n(a) by an explicit formula (masbaumC) that the .md never writes down.",
+        "reviewed_at": "2026-12-11T16:34:37.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: masbaumC (HabiroTailStar.lean:272) is defined by a closed formula, and nothing in the Lean or the .md statement checks it against the Masbaum cyclotomic expansion of 5_2, which the .md names only as \"the n-th Masbaum cyclotomic coefficient\". The identity is faithful given that definition; the identification is implicit. Partial."
       }
     ]
   },

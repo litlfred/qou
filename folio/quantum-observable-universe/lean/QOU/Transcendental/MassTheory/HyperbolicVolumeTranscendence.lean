@@ -297,7 +297,7 @@ that connects the cosimplicial tower to the volume. -/
     The hyperbolic volume of a knot K decomposes as a convergent sum
     of Chern–Simons period integrals, one per tower level.
 
-    LaTeX: `\label{prop:volume-tower-decomposition}` -/
+    LaTeX: `\label{conj:volume-tower-decomposition}` -/
 structure VolumeTowerDecomposition where
   /-- The brane tower providing the cosimplicial structure. -/
   tower : QOU.Torsion.RecursiveBraneTower
@@ -374,9 +374,10 @@ noncomputable def baselineDecomposition
     Resolves bean `qou-1vu3`: unlike `baselineDecomposition` (which sets
     `Φ_n = 0` for `n ≥ 1` and is therefore incompatible with
     `CSEvaluationFaithful` over any perpetually obstructed tower), every
-    level contribution of `geometricDecomposition` is strictly positive, so
-    `CSEvaluationFaithful` is inhabited for `Vol(4₁)`, `Vol(5₂)`, and
-    `Vol(𝓑₃)` over any `YekutieliLiftingCondition ℝ`. -/
+    level contribution of `geometricDecomposition` is strictly positive.
+    This is a toy decomposition (a geometric series chosen by hand), not the
+    Chern–Simons decomposition of the volume; it does not bear on
+    `conj:cs-evaluation-faithfulness`. -/
 -- Ref: [turaev2010] Turaev, "Quantum Invariants of Knots and 3-Manifolds," de Gruyter 2010
 noncomputable def geometricDecomposition
     (tower : QOU.Torsion.RecursiveBraneTower) (vol : ℝ) (hvol : 0 < vol) :
@@ -445,7 +446,7 @@ theorem volumeTowerDecomp_canonical_levels_ne_zero
    geometricDecomposition_level_ne_zero tower vol_5_2 vol_5_2_pos n,
    geometricDecomposition_level_ne_zero tower vol_B3 vol_B3_pos n⟩
 
-/-! ## §6  Chern–Simons evaluation faithfulness (Proposition)
+/-! ## §6  Chern–Simons evaluation faithfulness (shape of the open conjecture)
 
 A non-trivial obstruction κ_n ≠ 0 produces a non-zero volume
 contribution Φ_n(K) ≠ 0.  This is the bridge from cohomology
@@ -455,7 +456,10 @@ to analysis. -/
     If the Yekutieli obstruction class κ_n is non-trivial, then
     the Chern–Simons period integral at level n is non-zero.
 
-    LaTeX: `\label{conj:cs-evaluation-faithfulness}` -/
+    The decomposition `vtd` is arbitrary data here: the Chern–Simons
+    decomposition of a volume is not yet constructed, so this structure is
+    the shape of `conj:cs-evaluation-faithfulness`, not a formalisation of
+    it, and no inhabitant is provided. -/
 structure CSEvaluationFaithful where
   /-- The lifting condition with obstruction classes. -/
   ylc : QOU.Torsion.YekutieliLiftingCondition ℝ
@@ -476,31 +480,6 @@ theorem infinitely_many_nonzero
     (h_tower : ∀ n, Nonempty (csf.ylc.obstructionClass n)) :
     ∀ n, csf.vtd.levelContribution n ≠ 0 :=
   fun n => csf.faithful n (h_tower n)
-
-/-- Concrete `CSEvaluationFaithful` witness built from `geometricDecomposition`
-    for any positive volume `vol > 0` and any `YekutieliLiftingCondition ℝ`. -/
-noncomputable def csFaithfulOfGeometric
-    (ylc : QOU.Torsion.YekutieliLiftingCondition ℝ) (vol : ℝ) (hvol : 0 < vol) :
-    CSEvaluationFaithful where
-  ylc := ylc
-  vtd := geometricDecomposition ylc.tower vol hvol
-  tower_eq := rfl
-  faithful := fun n _ => geometricDecomposition_level_ne_zero ylc.tower vol hvol n
-
-/-- Concrete `CSEvaluationFaithful` witnesses for `Vol(4₁)`, `Vol(5₂)`, and
-    `Vol(𝓑₃)` using the non-collapsing canonical decompositions
-    `volumeTowerDecomp_4_1`, `volumeTowerDecomp_5_2`, and `volumeTowerDecomp_B3`. -/
-noncomputable def csFaithful_4_1
-    (ylc : QOU.Torsion.YekutieliLiftingCondition ℝ) : CSEvaluationFaithful :=
-  csFaithfulOfGeometric ylc vol_4_1 vol_4_1_pos
-
-noncomputable def csFaithful_5_2
-    (ylc : QOU.Torsion.YekutieliLiftingCondition ℝ) : CSEvaluationFaithful :=
-  csFaithfulOfGeometric ylc vol_5_2 vol_5_2_pos
-
-noncomputable def csFaithful_B3
-    (ylc : QOU.Torsion.YekutieliLiftingCondition ℝ) : CSEvaluationFaithful :=
-  csFaithfulOfGeometric ylc vol_B3 vol_B3_pos
 
 /-! ## §7  Algebraic independence conjecture
 

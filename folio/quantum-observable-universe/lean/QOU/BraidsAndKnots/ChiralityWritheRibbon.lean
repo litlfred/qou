@@ -53,7 +53,7 @@ LaTeX label: `prop:chirality-writhe-ribbon-derivation`
 
 namespace QOU.BraidKnot.ChiralityWritheRibbon
 
-/-! ## §1  Algebraic substrate: content and Plancherel weight -/
+/-! ## §1  Algebraic aether: content and Plancherel weight -/
 
 /-- A Wedderburn channel is a partition `λ ⊢ n`, encoded here by
     its total Jucys–Murphy content `κ_λ = Σ c(x)` and its
@@ -154,7 +154,7 @@ theorem h3_fullTwist_eigenvalues (q : ℝ) :
 
     Ref: [kassel1995] Ch. XIV; [mathas1999] §3. -/
 class RibbonTwistEigenvalue (q : ℝ) where
-  /-- `q > 0` (substrate regime). -/
+  /-- `q > 0` (aether regime). -/
   q_pos : 0 < q
   /-- The eigenvalue of `θ_n^{w}` on `V_λ` is `q^{2w·κ_λ}` (Kauffman framing:
       the ribbon twist acts as `q^{2κ_λ}`, so a writhe-`w` framing change
@@ -392,7 +392,7 @@ noncomputable def pnCrossingProduct (q : ℝ) (crossings : List PNCrossing) : �
     and is left open. -/
 -- Ref: [leitner2026] braids-and-knots / chirality-writhe-ribbon-derivation
 class PNCrossingRule (q : ℝ) where
-  /-- `q > 0` (substrate regime). -/
+  /-- `q > 0` (aether regime). -/
   q_pos : 0 < q
   /-- Chirality factor assigned to a signed `pn`-crossing list. -/
   a_K_of_crossings : List PNCrossing → ℝ

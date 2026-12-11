@@ -75,8 +75,8 @@ ordered field and a propagation argument. Two routes, different weak points;
 ## Base ring
 
 Generic `[Field R]` throughout (AGENTS.md §7c). Nothing here orders `R`, takes
-a root, or evaluates at a substrate value, so specialising to `ℝ` would be
-gratuitous. The genericity hypothesis on `Q` is discharged at the substrate by
+a root, or evaluates at an aether value, so specialising to `ℝ` would be
+gratuitous. The genericity hypothesis on `Q` is discharged at the aether by
 `WenzlWeight.not_root_of_unity_of_pos_ne_one`, which lives after the
 archimedean wall.
 

@@ -31,7 +31,7 @@ Pure algebraic, combinatorial, and ordered-field formalisation (`0 sorry`, `0` `
      `(1 / 4) * frobSq (1 - K_Lᵀ * K_R^(v₁)) ≤ (1 / 2) * (frobSq (1 - K_L) + frobSq (1 - K_R^(v₁)))`.
 3. **Certified Rational Enclosures (`SpectralLoopCurrentBridge` + `K₃ / K₄` Diagnostics):**
    * Encloses `q * ℳ₁(q⁻¹) * b₁(²H)` (`1.007 < ratio < 1.009`) and `ℳ₁(q⁻¹) * b₁(²H)`
-     (`0.907 < ratio < 0.909`) on the rational substrate bracket `110997/100000 ≤ q ≤ 110998/100000`.
+     (`0.907 < ratio < 0.909`) on the rational aether bracket `110997/100000 ≤ q ≤ 110998/100000`.
    * Encloses `(F(Δ³) / β₁(K₄)) * R_wire(K₄)` in `(11.084, 11.086)` (`0.871 < Pred/Ref < 0.872`)
      together with the `K₃` `K = 2` colour-tower and `Δ³ -> Δ²` hinge-fold cheek enclosures, and
      certifies `r_k4_le2 < r_k4_1` across all evaluated 12-strand `K₄` routes (`7.484..7.691 < 8.213`).

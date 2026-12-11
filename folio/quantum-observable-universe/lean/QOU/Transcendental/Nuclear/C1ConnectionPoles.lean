@@ -144,7 +144,7 @@ nothing mathematical turns on it.
   distinction was being lost. Recorded so this is neither re-scoped as cheap
   nor written off as hopeless.
 
-  Independently: the statement itself is checked to hold at our substrate in
+  Independently: the statement itself is checked to hold at our aether in
   `computations/qbeta/c3_w2_c1_theta_zero_count.py`, so what is missing is a
   formalisation gap and not a mathematical doubt.
 * **That these zeros are poles of `P`.** That needs the analytic construction
@@ -736,7 +736,7 @@ only one, so the zero set is exactly `−p^ℤ` and the C1 pole divisor is exact
 rather than `⊇`. That is `QOU/QBeta/C1ThetaZeroLocus.lean`, which consumes this
 theorem: `qThetaC_eq_zero_iff` and `qThetaC_analyticOrderAt_neg_zpow`.
 
-Checked numerically at our substrate in
+Checked numerically at our aether in
 `computations/qbeta/c3_w2_c1_theta_zero_count.py`. -/
 theorem qTheta_winding_step (P : ℝ) (hP : 1 < P) (ρ : ℝ) (hρ : 0 < ρ)
     (hne : ∀ z : ℂ, ‖z‖ = ρ → qThetaC P z ≠ 0) :

@@ -101,7 +101,7 @@ theorem denomPoly_eq_zero_iff [IsDomain R] (q x : R) (n : ℕ) :
       · exact Or.inl h
 
 /-- Algebraic cusp-completeness predicate: a Hecke normal-form word
-    at GB-depth `n` is algebraically cusp-complete at substrate `q`
+    at GB-depth `n` is algebraically cusp-complete at aether `q`
     and shape `x` when the denominator polynomial `(x; q)_n` vanishes.
     The geometric reading (parallel transport around the matched
     ideal-tetrahedron cusp yields holonomy 1) is recorded as a

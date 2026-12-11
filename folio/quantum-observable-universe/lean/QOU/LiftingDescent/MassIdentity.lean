@@ -10,7 +10,7 @@ integration (Yekutieli): `m = ‖MI∫_Σ (∇_A q, L ∧ F⁺)‖`.
 
 `GroundRingAnnotations` lists `Torsion/` as **generic `k`, formal chain ✓**,
 while this structure was `ℝ`-valued throughout.  That was an in-tree
-contradiction, not an inference.  Resolved by splitting at the substrate wall,
+contradiction, not an inference.  Resolved by splitting at the aether wall,
 following the pattern `QOU/Torsion/HeckeMassElement.lean` already establishes
 one file away: a generic core, then a separate archimedean realisation.
 

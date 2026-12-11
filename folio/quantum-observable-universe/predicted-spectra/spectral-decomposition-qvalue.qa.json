@@ -1469,6 +1469,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ec72d6d8a2ed",
+          "ts": "9a962394eee6",
+          "lean": "dcb9b3d7a23a"
+        },
+        "result": "warn",
+        "notes": "product collapse, genus ≤ 4 embeddability and degree-3 exclusion proved; Q decomposition itself not stated",
+        "reviewed_at": "2026-12-11T16:43:03.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "spectral_decomposition_qvalue_genus_four (predicted-spectra/spectral-decomposition-qvalue.lean:278) proves ∏ shellFactor = active factor when inactive ones are non-embeddable or cancel, (r−1)(s−1) ≤ 8 ↔ (r,s) ∈ embeddableOnBrings, and a degree-3 bound. The headline Q = Q_bare × ∏F is not in the Lean; the .ts caveat says so."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1794,6 +1813,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ec72d6d8a2ed",
+          "ts": "9a962394eee6",
+          "lean": "dcb9b3d7a23a"
+        },
+        "result": "warn",
+        "notes": "Lean covers items (iv)-(v) only; gap disclosed in .ts caveat",
+        "reviewed_at": "2026-12-11T16:43:03.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: L(B) never mentions Q, P(q), log_q or ħ_q. Partially rebutted: those parts are largely definitional, the combinatorial collapse and finiteness are proved, and the .ts caveat discloses that the decomposition of Q is not formalised."
       }
     ],
     "da-citation-misuse": [

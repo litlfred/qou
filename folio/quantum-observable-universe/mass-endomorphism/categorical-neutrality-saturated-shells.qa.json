@@ -103,6 +103,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "\"Proposition (Conjecture …)\"; no proof. Ref resolves to the sibling class `QOU.ShellNeutrality.SaturatedShellConjecture`, whose fields `neutrality_left/right` are the claim, over a free monoid `Endo` with free `fullTwist`, `phi` (nothing ties `phi` to Φ_n or `fullTwist` to Δ_n²). The sibling docstring's \"equivalently, Φ_n is supported on self-conjugate partitions (content-sum zero)\" is false: λ = (6,3,2,2,2) ⊢ 15 has content sum 0 and is not self-conjugate (also (5,5,2,1,1,1) ⊢ 15, (7,2,2,2,2,1) ⊢ 16). The same false implication is a class field in the library `QOU.BraidKnot.ShellNeutrality.KappaZeroImpliesSelfConjugate` (lean/QOU/BraidKnot/ShellNeutrality.lean:298), gated only by the empty `class Saturated : Prop` (any instance `⟨⟩` exists), and `YoungDiagram` is any content multiset, so the file's own counterexample {1,2,−3} already refutes it; that class is uninhabitable, and the library `SaturatedShellConjecture` extends it"
+      },
+      {
+        "field_hash": {
+          "md": "f35d34879004",
+          "ts": "1a61df9217a0",
+          "lean": "bd00aff81aba"
+        },
+        "result": "warn",
+        "notes": "Conjecture, no fake proof, but the encoding does not state it: sibling class has free Endo/fullTwist/phi (Unit satisfies it, as its own vacuity note says); the ref'd library class states a different shell ↔ θ_n-trivial-on-V_λ equivalence; free-carrier class C",
+        "reviewed_at": "2026-12-11T15:57:17.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures 'Δ_n² · Φ_n = Φ_n · Δ_n² = Φ_n for all n ∈ 𝔐' for the categorical mass endomorphism Φ_n. Sibling categorical-neutrality-saturated-shells.lean:83 class SaturatedShellConjecture extends MassEndoModule, whose Endo, fullTwist and phi are free fields; its docstring says 'As encoded this class does **not** state the conjecture ... the trivial monoid (Endo := Unit) satisfies both neutrality fields'. The .ts ref QOU.ShellNeutrality.SaturatedShellConjecture resolves to lean/BraidKnotOctonion/ShellNeutrality.lean:360, which carries 'shell_iff_full_twist_trivial : StableCompletedShell lam ↔ fullTwistTrivial lam q' about Young diagrams, not Φ_n. No sorry or fake proof, so not a fail, but no honest encoding of the stated claim."
       }
     ],
     "proof-statement-integrity": [
@@ -131,6 +150,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f35d34879004",
+          "ts": "1a61df9217a0",
+          "lean": "bd00aff81aba"
+        },
+        "result": "fail",
+        "notes": "Ref'd library class states a different shell ⟺ twist-trivial equivalence; the sibling class has free Endo/fullTwist/phi and its own docstring says Unit satisfies it, so Δ_n²·Φ_n = Φ_n for the categorical mass is not stated.",
+        "reviewed_at": "2026-12-11T16:41:03.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The ref QOU.ShellNeutrality.SaturatedShellConjecture (lean/BraidKnotOctonion/ShellNeutrality.lean) carries shell_iff_full_twist_trivial, not the .md's fixed-point claim. The sibling class SaturatedShellConjecture (categorical-neutrality-saturated-shells.lean:83) extends MassEndoModule with free Endo, fullTwist, phi; its docstring says the trivial monoid satisfies both neutrality fields."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -645,6 +683,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f35d34879004",
+          "ts": "1a61df9217a0",
+          "lean": "bd00aff81aba"
+        },
+        "result": "fail",
+        "notes": "Ref'd library class states a different shell ⟺ twist-trivial equivalence; the sibling class has free Endo/fullTwist/phi and its own docstring says Unit satisfies it, so Δ_n²·Φ_n = Φ_n for the categorical mass is not stated.",
+        "reviewed_at": "2026-12-11T16:41:03.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The ref QOU.ShellNeutrality.SaturatedShellConjecture (lean/BraidKnotOctonion/ShellNeutrality.lean) carries shell_iff_full_twist_trivial, not the .md's fixed-point claim. The sibling class SaturatedShellConjecture (categorical-neutrality-saturated-shells.lean:83) extends MassEndoModule with free Endo, fullTwist, phi; its docstring says the trivial monoid satisfies both neutrality fields."
       }
     ],
     "da-citation-misuse": [

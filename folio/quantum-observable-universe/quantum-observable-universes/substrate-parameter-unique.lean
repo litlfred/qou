@@ -39,5 +39,5 @@ theorem aether_parameter_unique' {K : Type*} [Field K] [LinearOrder K] [IsStrict
     (0 < q ↔ ¬ 0 < -q⁻¹) ∧ ∀ p : K, (p = q ∨ p = -q⁻¹) → 0 < p → p = q :=
   ⟨exactly_one_positive hq.ne', fun _ hp hpos => aether_parameter_unique hq hp hpos⟩
 
--- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/substrate-parameter-unique.ts
+-- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/aether-parameter-unique.ts
 end QOU.AetherParameterAlgebra

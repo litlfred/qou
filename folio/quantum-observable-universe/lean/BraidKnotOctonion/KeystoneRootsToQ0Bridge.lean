@@ -8,7 +8,7 @@ Companion to the sibling keystone result (PR #4973,
 proved:
 
 * if **both** sides of `bwS0_eq_hecke` are *rational* in `q`, agreement at all
-  roots of unity already forces agreement at the substrate `q₀`; and
+  roots of unity already forces agreement at the aether `q₀`; and
 * the concrete RT/Seifert row (monomial twist `θ_λ = q^{c(λ)}`) is rational, so
   the gate forces `f · c(λ) = 0`, hence `f = 0` — the tautological framing.
 
@@ -16,7 +16,7 @@ That is a scope-(b) exclusion of the **rational** row only. It explicitly leaves
 open the **non-rational** BW rows (non-monomial / root-dependent / correction-term
 twists), and the natural vehicle for those is the analytic route — the Faddeev /
 Andersen–Kashaev state integral, whose kernel is transcendental (so it is *not*
-pinned by roots of unity) and which converges at the substrate anchor
+pinned by roots of unity) and which converges at the aether anchor
 (`τ = b² = −0.0166i`, in-domain; route-selection probe
 `state_integral_domain_substrate_anchor_probe.py`).
 
@@ -71,7 +71,7 @@ open Set Filter
 
 variable {α β : Type*}
 
-/-- **The gate value at `q₀` is arbitrary.** If the substrate point `q₀` is not
+/-- **The gate value at `q₀` is arbitrary.** If the aether point `q₀` is not
 itself in the gate set `S`, then for any target `f` and any prescribed value `v`
 there is a function agreeing with `f` at every gate point yet taking the value `v`
 at `q₀`.
@@ -88,13 +88,13 @@ theorem q0_value_arbitrary_on_gate [DecidableEq α]
     simp [hzq]
   · simp
 
-/-- **The gate does not determine the substrate value.** For any gate set `S` with
+/-- **The gate does not determine the aether value.** For any gate set `S` with
 `q₀ ∉ S` and any two distinct values `v₁ ≠ v₂`, there exist two functions that
 agree with each other (and with the target `f`) at **every** point of `S` but
 disagree at `q₀`.
 
 So "matches the Hecke row at all roots of unity" is, by itself, consistent with
-*any* value at the substrate anchor. Determination requires an extra hypothesis
+*any* value at the aether anchor. Determination requires an extra hypothesis
 tying `q₀` to `S` — rationality (the sibling's route, which then forces `f = 0`)
 or an analytic bridge. Absent that, the root-of-unity gate is silent at `q₀`. -/
 theorem gate_does_not_determine_q0 [DecidableEq α]

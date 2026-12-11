@@ -157,6 +157,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c54dd9a9d0a3",
+          "ts": "97d37e8d7fcc",
+          "lean": "d405ceaa45a4",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/StaircaseCornerHook.lean"
+        },
+        "result": "pass",
+        "notes": "Arm, leg and hook are computed from the staircase cell set, not defined as k-1.",
+        "reviewed_at": "2026-12-11T16:41:40.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "staircase_corner_hook (lean/QOU/MassTheory/Backing/StaircaseCornerHook.lean:71) proves cornerArm k = k-1, cornerLeg k = k-1 and cornerHook k = 2k-1 for k ≥ 1, where staircase k is the cell set {(i,j) : i + j < k} (row i has k-i cells, row_card) and cornerArm/cornerLeg count its cells in row 0 / column 0 beyond (0,0); this is the .md lemma, stronger than its stated 'final arithmetic step'."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -806,6 +826,26 @@
         },
         "reviewed_tree": "7dff6187b11753d76af1a486615d4c442bc406f8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "c54dd9a9d0a3",
+          "ts": "97d37e8d7fcc",
+          "lean": "d405ceaa45a4",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/StaircaseCornerHook.lean"
+        },
+        "result": "pass",
+        "notes": "Objection that the arm/leg are read off rather than proved is rebutted: Lean derives them from the diagram.",
+        "reviewed_at": "2026-12-11T16:41:40.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the .md says the formal statement is only (k-1)+(k-1)+1 = 2k-1. Rebutted in the stronger direction: cornerArm_eq and cornerLeg_eq (lean/QOU/MassTheory/Backing/StaircaseCornerHook.lean:~48-68) compute arm and leg from the staircase Finset, so L(B) covers the full statement."
       }
     ],
     "da-citation-misuse": [

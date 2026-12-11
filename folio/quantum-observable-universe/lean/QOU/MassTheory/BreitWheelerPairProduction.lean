@@ -18,11 +18,11 @@ namespace QOU.Archimedean
 
 /-- Data for the bare Breit–Wheeler photon pair `γγ = σ₀²`.
 
-    A `definition` carrier: the substrate `q > 1`, the Hecke normal-form
+    A `definition` carrier: the aether `q > 1`, the Hecke normal-form
     coefficients of `σ₀²` (`σ₀`-part `q − q⁻¹`, constant `1`), and the net
     weight `net = 1 + (q − q⁻¹)`, the sum of the normal-form coefficients. -/
 structure BreitWheelerPairProduction where
-  /-- Substrate parameter `q`. -/
+  /-- Aether parameter `q`. -/
   q : ℝ
   /-- QOU regime `q > 1`. -/
   hq : 1 < q

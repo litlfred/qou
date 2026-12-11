@@ -1233,6 +1233,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "aa12f3cd7c5b",
+          "ts": "c61524e1433c"
+        },
+        "result": "n/a",
+        "notes": "Conjecture with no lean ref and no sibling .lean (demoted 2026-11-15 when its Lean was found generic); nothing to compare, no fake proof. Trichotomy note: no tracking field, beans named only in author notes (qou-hlx8, qou-qs0e)",
+        "reviewed_at": "2026-12-11T16:04:38.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures 'There is a fibre element F, specified independently of the binding and Q_β data, such that the binding trace is read off the bar-even part of F and the Q_β residue is read off its bar-odd part', and its Status paragraph explains why the generic decomposition lemma does not support it and why F = 𝔫 − 𝔭 fails. The .ts has no lean field; its 2026-11-15 status note says the former Lean evenPart_add_oddPart 'proves that ANY element of ANY module splits' and was kept as lem:bar-involution-parity-decomposition. There is no bar-parity-split.lean. With no Lean claimed, this criterion does not apply; the negative results cited (ruledTrace_not_bar_odd etc.) belong to other blocks."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1302,6 +1320,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "aa12f3cd7c5b",
+          "ts": "c61524e1433c"
+        },
+        "result": "n/a",
+        "notes": "Conjecture (demoted 2026-11-15; beans qou-hlx8, qou-qs0e) with no lean field and no sibling .lean",
+        "reviewed_at": "2026-12-11T16:44:04.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts uses the conjecture builder with no lean field; its note records that the former Lean evenPart_add_oddPart 'proves that ANY element of ANY module splits' and was kept as lem:bar-involution-parity-decomposition, and there is no bar-parity-split.lean. The .md conjecture (a fibre element F whose bar-even/odd parts give the binding trace and Q_β residue) has no Lean statement to judge."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1612,6 +1648,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "aa12f3cd7c5b",
+          "ts": "c61524e1433c"
+        },
+        "result": "n/a",
+        "notes": "No L(B): conjecture without Lean; the formerly cited vacuous lemma is no longer attached",
+        "reviewed_at": "2026-12-11T16:44:05.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "No Lean is attached to conj:bar-parity-split; the earlier generic splitting lemma was detached precisely because it was vacuous for this claim (.ts note, 2026-11-15), so there is no L(B) for the divergence objection to target."
       }
     ],
     "da-citation-misuse": [

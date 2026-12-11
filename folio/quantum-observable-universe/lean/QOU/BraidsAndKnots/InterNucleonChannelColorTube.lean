@@ -40,7 +40,7 @@ closed form of `W_{c₁c₂}` as a tensor in the SO(3)-fiber data over Bring
 structure (open question 2). No global instance is provided; downstream
 results consume `[InterNucleonChannelColorTube]` as a genuine hypothesis.
 
-The substrate-pure realisation of the flavor-only projection is implemented
+The aether-pure realisation of the flavor-only projection is implemented
 in `computations/closed_form_tau_M.py` under
 `pn_convention="bring_color_weighted"` (PROVED, PR #690/#942).
 

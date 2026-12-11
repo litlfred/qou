@@ -288,6 +288,7 @@ export default chapter({
         "n-v-bring-action",
         "n-v-tower-depth-ninety",
         "n-v-leading-order-derivation",
+        "n-v-leading-order-measured-comparison",
         "half-life-shell-worked",
         "half-life-shell-worked-table-data",
         "half-life-as-q-probe",
@@ -328,7 +329,6 @@ export default chapter({
         // full-seven-magic-numbers ↔ S₅-stable Bring period-lattice
         // ranks, sibling to conj:magic-numbers-from-q's {2,8,20,28}
         // derivation.
-        "magic-numbers-bring",
         "k12-barrier-bypass",
         "q-deformed-nuclear-models-comparison",
         "non-magic-Li6-diagram",

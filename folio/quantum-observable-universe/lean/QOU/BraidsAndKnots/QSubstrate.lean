@@ -5,14 +5,14 @@ import QOU.Core.QStep
 /-!
 # QOU.HeckeAlgebra.QSubstrate — q_0 specialisation
 
-The QOU substrate parameter `q_0 ≈ 1.10998` is the unique
+The QOU aether parameter `q_0 ≈ 1.10998` is the unique
 positive real root of the equation `m_μ / m_e = 206.7682830`
 under the categorical mass-ratio formula (per
 `def:m-mu-over-m-e-calibration`).
 
 ## What this module provides
 
-- `q_0 : ℝ` — the QOU substrate parameter, axiomatised at this
+- `q_0 : ℝ` — the QOU aether parameter, axiomatised at this
   abstraction level (Mathlib doesn't have the categorical-
   derivation Lean infra to compute it from first principles
   yet; the Python compute layer derives the 50-dps value).
@@ -43,7 +43,7 @@ number existence claim.
 
 namespace QOU.HeckeAlgebra.QSubstrate
 
-/-- **The QOU substrate parameter** `q_0`.
+/-- **The QOU aether parameter** `q_0`.
 
     **`def` form** (was previously an `axiom`).  Discharged
     2026-06-07 in PR #1978 via the same placeholder-literal pattern
@@ -60,7 +60,7 @@ namespace QOU.HeckeAlgebra.QSubstrate
     namespace but don't read the symbol — they parameterise on `q`
     generically. Locking `q_0` to a literal therefore does not
     constrain any downstream proof; a future refactor will rebind
-    this `def` to the substrate-derivation pipeline output once the
+    this `def` to the aether-derivation pipeline output once the
     `def:m-mu-over-m-e-calibration` Lean port lands. -/
 -- Ref: q-pinning-50-digit.witness.json (proton-anchor re-pin, 2026-05-28)
 -- Ref: [leitner2026] def:m-mu-over-m-e-calibration
@@ -112,7 +112,7 @@ noncomputable def markovParameter : ℝ :=
   q_0 ^ 3 / (q_0 ^ 2 + 1)
 
 
-/-- **A square root of the substrate parameter** — a real `t` with `t² = q_0`.
+/-- **A square root of the aether parameter** — a real `t` with `t² = q_0`.
 
 The Wenzl–Markov data lives in the half-power variable `t` (`q = t²`), but a
 square root of `q_0` is an analytic object, so this module only *asks* for one

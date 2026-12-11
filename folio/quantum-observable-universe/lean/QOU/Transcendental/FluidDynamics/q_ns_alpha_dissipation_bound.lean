@@ -6,7 +6,7 @@ import QOU.FluidDynamics.DECNavierStokes
 # is bounded below by `1` exactly when the energy loss does not vanish
 
 Bean `qou-d2tt` (item 5 of `qou-innq`: the true `α` from the q-NS spectrum).
-Owner ruling 2026-11-27: Part A holds its data fixed in the **substrate** layer,
+Owner ruling 2026-11-27: Part A holds its data fixed in the **aether** layer,
 so `q → 1⁺` is a vanishing-viscosity limit `ν_q = (1 − q⁻¹)/2 → 0`.
 
 Part A asks whether `Ω_max(q) ~ (q − 1)^{−α}`. The corpus records two values,

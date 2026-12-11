@@ -1,6 +1,6 @@
 /-
   Δ_λ = DT-count of the Springer fibre `𝓑_λ`: the target constraint
-  UNDER-DETERMINES the moduli — sharpening the open substrate-derivation crux
+  UNDER-DETERMINES the moduli — sharpening the open aether-derivation crux
   (epic `qou-r2nh`, bean `qou-ylot`).
 
   Context.  The just-landed DT / 3d-index unification (`DeltaLambdaDTIndex.lean`,
@@ -12,12 +12,12 @@
   with the a-function grade `n(λ)` the Behrend `(-1)^{dim moduli}` sign and the
   Wedderburn dimension `dim V_λ` the virtual count.  That file honestly flags the
   OPEN leg as a content-bearing primary conjecture `DeltaLambdaDTRealization`
-  (no instance): does the QOU substrate *force* the DT moduli `𝓑_λ` — a space of
+  (no instance): does the QOU aether *force* the DT moduli `𝓑_λ` — a space of
   complex dimension `n(λ)` whose Behrend-weighted count is `dim V_λ` — from the 13
   categorical drivers, so that `Δ_λ` is its DT invariant, rather than the
   `(n(λ), dim V_λ)` data being read off `Δ_λ` after the fact?
 
-  This file attacks that crux from the substrate-derivation angle and lands a
+  This file attacks that crux from the aether-derivation angle and lands a
   precise NEGATIVE bound on what the `Δ_λ = DT-count` *identification alone* can
   force — the exact sense in which the toy assignment merely READS the answer.
   We work with the realization predicate abstractly:
@@ -28,7 +28,7 @@
   `Δ_λ` as a Behrend-signed DT count.  Two results:
 
   1. **The count is forced up to sign, the moduli DIMENSION is forced only mod 2.**
-     Any realization with the substrate count `vc = dim V_λ` has its Behrend sign
+     Any realization with the aether count `vc = dim V_λ` has its Behrend sign
      `(-1)^{md λ}` pinned to `(-1)^{n(λ)}` (`dt_moduliDim_sign_forced`) — but the
      *value* `md λ` is not pinned: `n(λ)` and `n(λ)+2` are BOTH valid realizations
      (`dt_moduliDim_underdetermined`).  So matching `Δ_λ` sees only the PARITY of
@@ -38,7 +38,7 @@
   correct categorical HOME, but it constrains the moduli only to *parity + count*
   — it does NOT single out the Springer fibre `𝓑_λ` (dimension exactly `n(λ)`).
   The Springer *dimension* `n(λ)` must therefore enter from an INDEPENDENT
-  substrate map — the a-function = Gröbner–Shirshov jet-order fake-degree
+  aether map — the a-function = Gröbner–Shirshov jet-order fake-degree
   valuation (`docs/coordination/option-e.md`, 2026-07-18) — not from the DT-count
   identification.  And the geometric moduli object itself (a variety with a
   Behrend function / symmetric obstruction theory) is not produced by the drivers
@@ -84,7 +84,7 @@ theorem shifted_dt_realization :
   intro p; cases p <;> decide
 
 /-- **Count forced up to sign; sign forced.**  Any DT realization that uses the
-    substrate count `vc = dim V_λ` has its Behrend sign `(-1)^{md λ}` pinned to
+    aether count `vc = dim V_λ` has its Behrend sign `(-1)^{md λ}` pinned to
     `(-1)^{n(λ)}` — the target `Δ_λ` determines the parity of the moduli
     dimension exactly.  (The count itself is `dim V_λ` by the landed
     `binding_magnitude_eq_dim`; here we isolate the sign leg.) -/
@@ -101,11 +101,11 @@ theorem dt_moduliDim_sign_forced (md : PartitionOf5 → ℕ)
 /-- **THE CRUX (limitative).**  The `Δ_λ = Behrend-signed DT-count` target
     UNDER-DETERMINES the moduli dimension: two DISTINCT moduli-dimension
     assignments — the Springer value `n(λ)` and `n(λ)+2` — both realize `Δ_λ`
-    with the substrate count `dim V_λ`.  So matching `Δ_λ` constrains the moduli
+    with the aether count `dim V_λ`.  So matching `Δ_λ` constrains the moduli
     dimension only *mod 2* (its Behrend-sign parity), never the actual Springer
     value `n(λ) = dim_ℂ 𝓑_λ`.  The `Δ_λ = DT-count` identification therefore does
     NOT force the Springer fibre `𝓑_λ`; the dimension `n(λ)` must come from an
-    independent substrate map (the a-function / GS jet-order valuation).  This is
+    independent aether map (the a-function / GS jet-order valuation).  This is
     the precise sense in which the toy `moduliDim := nStat` merely READS the
     answer — the open internal derivation (`DeltaLambdaDTRealization`, bean
     `qou-ylot`) is not closed by the DT identity. -/

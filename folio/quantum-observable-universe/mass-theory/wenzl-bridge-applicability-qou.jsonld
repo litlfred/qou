@@ -30,7 +30,7 @@
     "uniqueness",
     "qou-axioms"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.wenzl_bridge_applicability_qou",
+  "leanRef": "qou:QOU.BraidsAndKnots.wenzl_bridge_applicability_qou_unique",
   "text": "wenzl-bridge-applicability-qou.md",
   "leanSource": "wenzl-bridge-applicability-qou.lean",
   "provenance": "authored"

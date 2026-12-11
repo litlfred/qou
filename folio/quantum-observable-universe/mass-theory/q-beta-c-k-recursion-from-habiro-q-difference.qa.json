@@ -104,6 +104,25 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "Full review 2026-11-21. Lean unchanged: ref QOU.QBeta.CKRecursion.CKRecursion is the data structure (depth, kernel : Fin depth -> R), never asserted, so neither the depth-d recursion c_{k+1} = sum a_j c_{k+1-j} nor its derivation from the q-difference equation F(q xi) = R F(xi) is stated or proved. The md change replaces 'We formally prove that' with 'Consequently' (removing a false formal-proof claim, an improvement) and adds the reason that a_j = e_j of j bar-odd rates alternates parity. That reason rests on the same false premise as before: r_lambda = (q-1) mu_lambda is not bar-odd, since q-1 maps to (1-q)/q under q -> 1/q, so the alternation is unsupported. The constant-coefficient recursion from a q-difference equation is still asserted without argument, and 'the recursion generates c_3..c_8 automatically' is unproved. No photon/electron ruling conflict."
+      },
+      {
+        "field_hash": {
+          "md": "7ff72cb264c3",
+          "ts": "15e7d5225ad6",
+          "lean": "4b3de3a6fbc2"
+        },
+        "result": "fail",
+        "notes": "No conjecture statement encoded (Class A): lean.ref CKRecursion is a data structure (depth, kernel) with an applyRecursion def; nothing states that c_k satisfy a depth-d recursion induced by F's q-difference equation. Side lemma esymm_bar_parity assumes exact bar-oddness, whereas the .md says the rates are bar-odd only up to the q twist.",
+        "reviewed_at": "2026-12-11T16:03:21.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: if F(q xi) = R(q,xi) F(xi) of depth d, the ladder coefficients satisfy c_{k+1} = sum_{j=1}^d a_j c_{k+1-j} with a_j extracted from R via the Habiro change of basis; a_j alternate bar-parity up to q^j. Lean structure CKRecursion (mass-theory/q-beta-c-k-recursion-from-habiro-q-difference.lean:72) is 'depth : N, kernel : Fin depth -> R', with applyRecursion and applyRecursion_linear; no F, no q-difference equation, no c_k sequence. esymm_bar_parity proves bar(e_j r) = (-1)^j e_j r under hodd : bar (r i) = - r i, but the .md says (q^-1 - 1) = -(q-1)/q is bar-odd only up to the monomial twist q. The .ts caveat states the existence of the recursion 'is not formalised'."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -138,6 +157,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "7ff72cb264c3",
+          "ts": "15e7d5225ad6",
+          "lean": "4b3de3a6fbc2"
+        },
+        "result": "fail",
+        "notes": "lean.ref CKRecursion is a data structure (depth, kernel) with an applyRecursion def; no F, no q-difference equation and no c_k sequence appear, so the conjectured depth-d recursion is not stated; the bar-parity lemma assumes exact bar-oddness, which the .md says holds only up to a q twist.",
+        "reviewed_at": "2026-12-11T16:38:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "structure CKRecursion (q-beta-c-k-recursion-from-habiro-q-difference.lean) : depth : N, kernel : Fin depth -> R; applyRecursion_linear is linearity of a finite sum. esymm_bar_parity proves bar(e_j r) = (-1)^j e_j r under hodd : bar (r i) = - r i, whereas the .md states (q^-1 - 1) = -(q-1)/q is bar-odd only up to the monomial twist q. The conjecture (F(q xi) = R F(xi) implies c_{k+1} = sum a_j c_{k+1-j}) is absent."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -399,6 +437,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "7ff72cb264c3",
+          "ts": "15e7d5225ad6",
+          "lean": "4b3de3a6fbc2"
+        },
+        "result": "fail",
+        "notes": "lean.ref CKRecursion is a data structure (depth, kernel) with an applyRecursion def; no F, no q-difference equation and no c_k sequence appear, so the conjectured depth-d recursion is not stated; the bar-parity lemma assumes exact bar-oddness, which the .md says holds only up to a q twist.",
+        "reviewed_at": "2026-12-11T16:38:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "structure CKRecursion (q-beta-c-k-recursion-from-habiro-q-difference.lean) : depth : N, kernel : Fin depth -> R; applyRecursion_linear is linearity of a finite sum. esymm_bar_parity proves bar(e_j r) = (-1)^j e_j r under hodd : bar (r i) = - r i, whereas the .md states (q^-1 - 1) = -(q-1)/q is bar-odd only up to the monomial twist q. The conjecture (F(q xi) = R F(xi) implies c_{k+1} = sum a_j c_{k+1-j}) is absent."
       }
     ],
     "da-citation-misuse": [

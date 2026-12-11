@@ -5,21 +5,20 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-poincare-lefschetz-borromean",
+  "@id": "papers/quantum-observable-universe/blocks/prop-poincare-lefschetz-borromean",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:poincare-lefschetz-borromean",
-  "kind": "conjecture",
+  "label": "prop:poincare-lefschetz-borromean",
+  "kind": "proposition",
   "title": "Poincaré–Lefschetz duality on Borromean complement — cohomology ↔ homology of manifold-with-cusps",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/conj-borromean-bloch-group-element",
-    "papers/quantum-observable-universe/blocks/conj-reeb-bundle-complement-equals-volume"
-  ],
   "cites": [
     "references/lefschetz1926",
-    "references/neumann-zagier1985"
+    "references/neumann-zagier1985",
+    "references/hatcher2002",
+    "references/birman1974",
+    "references/thurston1978"
   ],
   "tags": [
     "tier:S",
@@ -28,10 +27,9 @@
     "borromean-complement",
     "manifold-with-cusps",
     "cohomology-homology",
-    "axiom-class",
-    "open-problem"
+    "axiom-class"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.PoincareLefschetzBorromean",
+  "leanRef": "qou:QOU.BraidsAndKnots.poincareLefschetz_borromean",
   "text": "poincare-lefschetz-borromean.md",
   "leanSource": "poincare-lefschetz-borromean.lean",
   "provenance": "authored"

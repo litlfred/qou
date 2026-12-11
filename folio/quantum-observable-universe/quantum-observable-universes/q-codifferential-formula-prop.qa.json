@@ -1372,6 +1372,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d93911c0d313",
+          "ts": "e21b690b6318",
+          "lean": "6ef2c132150b"
+        },
+        "result": "warn",
+        "notes": "Referenced decl proves the adjoint relation and closed formula for δ_q honestly from adjointness fields (δ⊣d, ι_ξ⊣θ∧, L_ξ*⊣L_ξ); the .md's 'uniquely characterised' is only in the sibling δq_unique, under an explicit non-degeneracy hypothesis.",
+        "reviewed_at": "2026-12-11T16:55:34.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "q_codifferential_formula (q-codifferential-formula-prop.lean:182) proves ∃ δ_q, (∀ α β, inner (dq q α) β = inner α (δ_q β)) ∧ δ_q β = q⁻¹•δβ + (1-q⁻¹)•L_ξ*(ι_ξ β), over a ContactFormAlgebra whose fields are the three classical adjointness relations. Uniqueness is δq_unique (line 228), needing hnd (non-degeneracy) which the .md leaves implicit; degenerate_adjoint_not_unique shows it is required."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1692,6 +1711,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d93911c0d313",
+          "ts": "e21b690b6318",
+          "lean": "6ef2c132150b"
+        },
+        "result": "warn",
+        "notes": "Partial: the cited Lean carries existence and the closed formula; uniqueness is proved separately and only with a non-degeneracy hypothesis the .md does not state.",
+        "reviewed_at": "2026-12-11T16:55:34.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: S(B) asserts δ_q is uniquely characterised by the adjoint relation, while L(B) (q-codifferential-formula-prop.lean:182) only exhibits one adjoint. Rebutted in substance by δq_unique (line 228), but that needs a non-degenerate pairing, so the Lean is honest and slightly more careful than the .md, yet the ref omits uniqueness."
       }
     ],
     "da-citation-misuse": [

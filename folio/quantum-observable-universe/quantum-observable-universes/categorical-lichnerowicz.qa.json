@@ -150,6 +150,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "12f27950f7ae",
+          "ts": "45c124c11b6c",
+          "lean": "e0380023d064"
+        },
+        "result": "pass",
+        "notes": "The .md result is conditional (assume Weitzenböck and C = ¼Sc_q); Lean states exactly that conditional with both conclusions, no Prop carrier or True. Content is substitution, as the .md's own statement is.",
+        "reviewed_at": "2026-12-11T16:50:10.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "categorical_lichnerowicz (categorical-lichnerowicz.lean:22) assumes hW : Δ = D*D + C and hC : C = ⅟4 • Sc in an R-algebra A with 4 invertible and concludes Δ = D*D + ⅟4•Sc ∧ (Sc = 0 → Δ = D*D). These are the .md's assumptions 1-2 and both conclusions; the saddle condition is subsumed since hC is taken outright."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1549,6 +1568,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "12f27950f7ae",
+          "ts": "45c124c11b6c",
+          "lean": "e0380023d064"
+        },
+        "result": "pass",
+        "notes": "Objection that L(B) is a one-line substitution is rebutted by S(B)'s own form: it is stated as a consequence of two assumptions, and the .md routes the real content to conj:categorical-lichnerowicz.",
+        "reviewed_at": "2026-12-11T16:50:10.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: L(B) is vacuously implied by its hypotheses; but S(B) asserts nothing more than 'assume (1),(2), then ...' and explicitly says that the assumptions holding for every connection is a separate conjecture, so L(B) (categorical-lichnerowicz.lean:22) matches S(B) without hiding a gap."
       }
     ],
     "da-citation-misuse": [

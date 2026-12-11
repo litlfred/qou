@@ -1,7 +1,7 @@
 /-
   Bar-parity energy decomposition — the bar-skew reinterpretation.
 
-  Every binding energy splits under the bar involution σ (the substrate
+  Every binding energy splits under the bar involution σ (the aether
   q ↦ q⁻¹) into a bar-EVEN "retained" channel (cosh — binding proper) and a
   bar-ODD "emitted" channel (sinh — the radiated γγ̄ / bar-skew sector P_skew).
   This is the complex-volume 𝔙 = Vol + i·CS shape read at the energy level,

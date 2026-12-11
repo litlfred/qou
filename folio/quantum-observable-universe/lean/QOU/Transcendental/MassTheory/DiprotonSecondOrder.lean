@@ -93,7 +93,7 @@ theorem bound_at_small_h_sq {α h r : ℝ} (hα : 0 < α) (hr : 0 < r) (hh : h �
   linarith
 
 /-- The same statement at the proton pin's bound, written on `q` so the chain from the
-substrate modulus to the order is visible: `1 < q ≤ 23/20` forces the `h²` ceiling. -/
+aether modulus to the order is visible: `1 < q ≤ 23/20` forces the `h²` ceiling. -/
 theorem bound_on_q_interval {α q r : ℝ} (hα : 0 < α) (hr : 0 < r) (hq1 : 1 < q)
     (hq2 : q ≤ 23 / 20) :
     |-α * Real.log (1 + (q - q⁻¹) ^ 2 * r)| ≤ α * r / 10 := by

@@ -1415,6 +1415,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "178dcdad1c16",
+          "ts": "551b1f77a0a0",
+          "lean": "1fd228534799"
+        },
+        "result": "pass",
+        "notes": "Lean conjunction states all three items with the .md's hypotheses (non-degenerate Frobenius pairing ⇒ A ≅ A^∨; ρ ↦ 2ρ-1 bijection with inverse t(X+1) and the σ-shift bijection when 2t=1; maxTrivSubmodule of sl₂ over a domain with 2≠0 is ⊥).",
+        "reviewed_at": "2026-12-11T16:53:00.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "fiber_adjoint_involution (fiber-adjoint-involution.lean:155) proves Function.Bijective (pairing lam) ∧ BijOn (ρ ↦ 2ρ-1) {ρ²=ρ, tr=1} {X²=1, tr=0} ∧ InvOn (X ↦ t•(X+1)) ∧ BijOn (ρ ↦ ρ - t•1) onto {(2X)²=1, tr=0} ∧ LieModule.maxTrivSubmodule D sl₂ sl₂ = ⊥, i.e. items 1-3 of the .md."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1686,6 +1705,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "178dcdad1c16",
+          "ts": "551b1f77a0a0",
+          "lean": "1fd228534799"
+        },
+        "result": "pass",
+        "notes": "Objection that item 3 is classical sl₂ and not the QOU's Ad(A) is pre-empted: the .md states item 3 for the adjoint representation of sl₂ and defers general gauge groups to the conjecture.",
+        "reviewed_at": "2026-12-11T16:53:00.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: Mathlib's maxTrivSubmodule = ⊥ might be weaker than Hom(1, Ad(A)) = 0; it is the invariant-vector formulation the .md uses ('no nonzero invariant vector'), so L(B) (fiber-adjoint-involution.lean:155) carries S(B) in full."
       }
     ],
     "da-citation-misuse": [

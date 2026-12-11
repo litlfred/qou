@@ -148,7 +148,7 @@ theorem allPn_ratio_eq_two {wpn : R} (hne : wpn ≠ 0) :
   unfold muTripleMiddleLight muPair
   field_simp
 
-/-- `d_for_ctype "averaged_weighted"` is `-h(1/2 - δ/4)`, with `δ` the substrate
+/-- `d_for_ctype "averaged_weighted"` is `-h(1/2 - δ/4)`, with `δ` the aether
 flavour split `(m_n - m_p)/M_N`. In units of `h`, that is the `pn` weight below;
 `pp` and `nn` are untouched by the colour weighting. -/
 def wpnColour (δ : R) : R := -(1/2 - δ/4)

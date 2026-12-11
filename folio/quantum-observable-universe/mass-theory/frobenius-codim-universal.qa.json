@@ -1732,6 +1732,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b4c39214568c",
+          "ts": "cf75bbd84c07",
+          "lean": "406982342e70"
+        },
+        "result": "pass",
+        "notes": "Centrality and trace identity proved for central p_λ with the stated invertibility hypotheses (general algebra form)",
+        "reviewed_at": "2026-12-11T16:29:21.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "frobenius_codim_central_trace (sibling frobenius-codim-universal.lean:971): for central p λ in an R-algebra A, R-linear τ, c λ·(d λ·τ(p λ)) = 1 and d λ·u λ = 1, proves Σ c λ • p λ ∈ center and τ(Σ c λ • p λ) = Σ u λ, i.e. C_{dim_q} ∈ Z(A) and τ(C) = Σ 1/dim_q(λ); hypotheses mirror τ(p_λ) ≠ 0 and are weaker than the Frobenius setting."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2043,6 +2062,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b4c39214568c",
+          "ts": "cf75bbd84c07",
+          "lean": "406982342e70"
+        },
+        "result": "pass",
+        "notes": "Centrality and trace identity proved for central p_λ with the stated invertibility hypotheses (general algebra form)",
+        "reviewed_at": "2026-12-11T16:29:21.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "frobenius_codim_central_trace (sibling frobenius-codim-universal.lean:971): for central p λ in an R-algebra A, R-linear τ, c λ·(d λ·τ(p λ)) = 1 and d λ·u λ = 1, proves Σ c λ • p λ ∈ center and τ(Σ c λ • p λ) = Σ u λ, i.e. C_{dim_q} ∈ Z(A) and τ(C) = Σ 1/dim_q(λ); hypotheses mirror τ(p_λ) ≠ 0 and are weaker than the Frobenius setting."
       }
     ],
     "da-citation-misuse": [

@@ -5,7 +5,7 @@ import QOU.Transcendental.QCalculus.PhiBProdLociDensity.DualPrefactorZerosCounta
 
 Discharges the last carried inputs of
 `PhiBProdUniquenessComplete.phiBProd_uniqueUpToScalar` — the density of the two periodicity
-loci `S₀, S₁` — for the concrete substrate `phiBProd`, giving a `phiBProd` uniqueness statement
+loci `S₀, S₁` — for the concrete aether `phiBProd`, giving a `phiBProd` uniqueness statement
 whose **only** remaining hypothesis is the honest regularity `MeromorphicNFOn Φ₁`.
 
 The loci are taken as the explicit membership sets, so `hmem₀`/`hmem₁` are definitional. Their
@@ -31,7 +31,7 @@ open QOU.QBeta.PhiBProdDivisor
 
 namespace QOU.QBeta.PhiBProdLociDensity
 
-/-- **`phiBProd` uniqueness up to scalar — loci discharged.** Any substrate `FaddeevPhi` +
+/-- **`phiBProd` uniqueness up to scalar — loci discharged.** Any aether `FaddeevPhi` +
 `FaddeevPhiStripGrowth` solution `Φ₁` in meromorphic normal form is proportional to `phiBProd`.
 The dense periodicity loci are constructed explicitly and their density is proved from the
 countability of the prefactor and `phiBProd`-zero sets. The **only** remaining hypothesis is the

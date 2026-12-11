@@ -1,6 +1,6 @@
 /-
   The Faddeev modular involution `b² ↦ 1/b²` cannot bridge the `|q| = 1` fibre
-  regime and the real-`q` substrate regime, because it fixes each of them.
+  regime and the real-`q` aether regime, because it fixes each of them.
 
   WHY THIS FILE EXISTS.  `qou-pdix` needs a transcendental carrier for the
   `Q_β` ladder's `α` eigenphase; route 5 of its route table names Faddeev's
@@ -35,7 +35,7 @@
 
   and complex inversion fixes the real axis and the imaginary axis SETWISE.  So
   each locus maps into itself and neither can be reached from the other:
-  `modular_cannot_bridge`.  On the substrate locus inversion additionally flips
+  `modular_cannot_bridge`.  On the aether locus inversion additionally flips
   the sign of `Im b²` (`substrate_inv_im_neg`), so it sends the `Im b² > 0`
   branch to its own reflection — the only motion it has there.
 
@@ -44,7 +44,7 @@
   (`loci_inter_eq_zero`).
 
   PRIOR ART, AND WHAT THIS ADDS.  The corpus already excluded the modular double
-  as a bridge, **quantitatively and at the substrate pin**:
+  as a bridge, **quantitatively and at the aether pin**:
   `computations/qbeta/qbeta_modular_double_reciprocity.py` (scope-(b), landed
   2026-09-07) proves `log q · log q̃ = 4π²` identically in `y`, which at the
   proton pin forces `|log q̃| = 4π²/ln q₀ = 378.36` and hence `q̃ ≈ 4.8e-165` —
@@ -52,13 +52,13 @@
   anything here.
 
   What this file adds is a different statement, not a better one: the exclusion
-  is **structural and holds at EVERY pin**, not just at the substrate.  The
+  is **structural and holds at EVERY pin**, not just at the aether.  The
   reciprocity result says the dual is far away *at this `q₀`*; the lemmas below
   say the involution never crosses between the two regimes *at any `q₀`*,
   because it fixes each locus setwise.  Neither subsumes the other.
 
   `FaddeevPhi`'s class docstring independently records the same boundary — "on
-  the `Im b² > 0` substrate branch this is discharged by the modular-double
+  the `Im b² > 0` aether branch this is discharged by the modular-double
   product — see `QOU.MathlibExt.PhiBProd`; the `|q| = 1` fibre regime, real `b`,
   remains open."  Worth flagging as a trap: that class's `hb : 0 < b.re` reads
   like a mild positivity hypothesis and is in fact what keeps the branches
@@ -90,10 +90,10 @@ open Complex
 `q = exp(iπb²)` has `|q| = exp(-π Im b²)`, this is exactly `Im b² = 0`. -/
 def InFibreLocus (w : ℂ) : Prop := w.im = 0
 
-/-- The substrate regime on its principal branch: `q` real positive with
+/-- The aether regime on its principal branch: `q` real positive with
 `Re b² = 0`, i.e. `b²` purely imaginary.  (`q = exp(iπb²)` is real positive iff
 `Re b² ∈ 2ℤ`; the principal branch is the `0` cell, which is the one the
-`arg b = π/4` substrate branch lands in.) -/
+`arg b = π/4` aether branch lands in.) -/
 def InSubstrateLocus (w : ℂ) : Prop := w.re = 0
 
 /-! ### Each locus is inversion-invariant -/
@@ -104,13 +104,13 @@ theorem fibre_inv_mem {w : ℂ} (h : InFibreLocus w) : InFibreLocus w⁻¹ := by
   rw [Complex.inv_im, h]
   simp
 
-/-- Inversion fixes the imaginary axis: the substrate locus maps into itself. -/
+/-- Inversion fixes the imaginary axis: the aether locus maps into itself. -/
 theorem substrate_inv_mem {w : ℂ} (h : InSubstrateLocus w) : InSubstrateLocus w⁻¹ := by
   simp only [InSubstrateLocus] at h ⊢
   rw [Complex.inv_re, h]
   simp
 
-/-- On the substrate locus inversion FLIPS the sign of `Im b²`.  So it carries
+/-- On the aether locus inversion FLIPS the sign of `Im b²`.  So it carries
 the `Im b² > 0` branch — the one `PhiBProd` supports — to its own reflection,
 and that is the only motion it has there. -/
 theorem substrate_inv_im_neg {w : ℂ} (h : InSubstrateLocus w) (hpos : 0 < w.im) :
@@ -133,16 +133,16 @@ theorem loci_inter_eq_zero {w : ℂ} (hf : InFibreLocus w) (hs : InSubstrateLocu
 
 /-- **Attack B's mechanism is excluded.**  For a nonzero `b²` in the fibre
 locus, the modular partner `1/b²` is *still* in the fibre locus and is NOT in
-the substrate locus.  Modular inversion therefore cannot carry the `|q| = 1`
-elliptic regime to the real-`q` substrate. -/
+the aether locus.  Modular inversion therefore cannot carry the `|q| = 1`
+elliptic regime to the real-`q` aether. -/
 theorem modular_cannot_bridge {w : ℂ} (hf : InFibreLocus w) (hw : w ≠ 0) :
     InFibreLocus w⁻¹ ∧ ¬ InSubstrateLocus w⁻¹ := by
   refine ⟨fibre_inv_mem hf, fun hs => ?_⟩
   have := loci_inter_eq_zero (fibre_inv_mem hf) hs
   exact hw (inv_eq_zero.mp this)
 
-/-- The same statement from the substrate side: a nonzero purely-imaginary `b²`
-has a purely-imaginary modular partner, never a real one.  So the substrate
+/-- The same statement from the aether side: a nonzero purely-imaginary `b²`
+has a purely-imaginary modular partner, never a real one.  So the aether
 cannot reach the fibre regime either — the exclusion is symmetric. -/
 theorem modular_cannot_bridge' {w : ℂ} (hs : InSubstrateLocus w) (hw : w ≠ 0) :
     InSubstrateLocus w⁻¹ ∧ ¬ InFibreLocus w⁻¹ := by

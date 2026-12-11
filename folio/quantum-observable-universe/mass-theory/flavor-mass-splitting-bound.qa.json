@@ -231,6 +231,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0038d86c6a5f",
+          "ts": "1de43a925e27",
+          "lean": "d51a5bb6789c",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay/FlavorMassSplittingBound.lean"
+        },
+        "result": "pass",
+        "notes": "Conditional two-sided bound proved from the named conjecture class and pair-skein hypothesis",
+        "reviewed_at": "2026-12-11T16:29:20.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "flavor_mass_splitting_bound (lean/QOU/EightfoldWay/FlavorMassSplittingBound.lean:207) with [FlavorSplitSubstrateMass m_p m_n q] and h_skein : PairSkeinNucleonSplit proves 0 < μ_d − μ_u ≤ M_N((q−1)/q)²(q−q⁻¹)(q+q⁻¹)/3 < M_N(...) with M_N = (m_p+m_n)/2, exactly the .md chain; q > 1 comes from the class."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -792,6 +812,26 @@
         },
         "reviewed_tree": "79e3606c557a078c9b34eacf3e55ba7533459ccb",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "0038d86c6a5f",
+          "ts": "1de43a925e27",
+          "lean": "d51a5bb6789c",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay/FlavorMassSplittingBound.lean"
+        },
+        "result": "pass",
+        "notes": "Conditional two-sided bound proved from the named conjecture class and pair-skein hypothesis",
+        "reviewed_at": "2026-12-11T16:29:20.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "flavor_mass_splitting_bound (lean/QOU/EightfoldWay/FlavorMassSplittingBound.lean:207) with [FlavorSplitSubstrateMass m_p m_n q] and h_skein : PairSkeinNucleonSplit proves 0 < μ_d − μ_u ≤ M_N((q−1)/q)²(q−q⁻¹)(q+q⁻¹)/3 < M_N(...) with M_N = (m_p+m_n)/2, exactly the .md chain; q > 1 comes from the class."
       }
     ],
     "da-citation-misuse": [

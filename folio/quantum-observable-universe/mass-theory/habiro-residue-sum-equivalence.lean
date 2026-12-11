@@ -48,14 +48,14 @@ open Polynomial
 /-- **Equivalence of the two Markov-trace constructions.**
 
     A `HabiroResidueSumEquivalence` instance records, for one fixed
-    braid word `T_w` and one fixed substrate parameter `q_0 ∈ ℝ`,
+    braid word `T_w` and one fixed aether parameter `q_0 ∈ ℝ`,
     the agreement of the polynomial-ring evaluation of the Habiro
     trace polynomial at `u_0 = q_0^{1/2}` with the GB residue-sum
     mass — both viewed in `ℝ` via the archimedean realization
     `ρ_∞ : Ẑ[q] → ℝ`.
 
     Fields:
-    * `q_0`              — the substrate parameter (archimedean evaluation point).
+    * `q_0`              — the aether parameter (archimedean evaluation point).
     * `habiro_trace`     — the Habiro polynomial trace, in `ℤ[u]`.
     * `gb_mass`          — the GB residue-sum mass value, in `ℝ`.
     * `archimedean_agreement` — the substantive axiom:
@@ -74,7 +74,7 @@ open Polynomial
 class HabiroResidueSumEquivalence where
   /-- Archimedean evaluation point. -/
   q_0 : ℝ
-  /-- Non-negativity of the substrate parameter (so `q_0^{1/2}` is real). -/
+  /-- Non-negativity of the aether parameter (so `q_0^{1/2}` is real). -/
   q_0_nonneg : 0 ≤ q_0
   /-- The Habiro polynomial trace in `ℤ[u]` (matches
       `HabiroCompletion.trace`). -/
@@ -82,7 +82,7 @@ class HabiroResidueSumEquivalence where
   /-- The GB residue-sum mass value in `ℝ` (matches
       `GBResidueSpectralSum.mass`). -/
   gb_mass : ℝ
-  /-- **Analytic identity (substrate axiom).**
+  /-- **Analytic identity (aether axiom).**
 
       The archimedean realization of the Habiro polynomial trace at
       `u_0 = q_0^{1/2}` agrees with the GB residue-sum mass.
@@ -172,7 +172,7 @@ structure HabiroGBData where
     *same* element of `Ẑ[q]` — an equality of polynomial representatives, hence in
     the Habiro ring. This is the GS-filtration ↔ cyclotomic-projection
     identification (`prop:graded-markov-trace-from-gs-filtration` +
-    `prop:residue-at-root`), deferred to the algebraic-substrate layer; it is
+    `prop:residue-at-root`), deferred to the algebraic-aether layer; it is
     **algebraic**, not an analytic continuation. No instance is provided (the
     honest open state). -/
 class HabiroGBSameElement (D : HabiroGBData) : Prop where

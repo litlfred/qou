@@ -14,7 +14,7 @@ noncomputable section
     For q > 1, ν_q > 0 provides genuine dissipation.
     At q = 1, ν_q = 0 recovers the Euler equation. -/
 structure QNavierStokes where
-  /-- Substrate parameter q > 1. -/
+  /-- Aether parameter q > 1. -/
   q : ℝ
   q_gt_one : 1 < q
   /-- Quantum kinematic viscosity ν_q = (1 − q⁻¹)/2. -/

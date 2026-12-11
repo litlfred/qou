@@ -1,13 +1,20 @@
-*The model neutron-proton mass splitting derives from the quantum dilogarithm volumes:*
+*The model neutron-proton mass splitting derives from the quark-ordering volumes:*
 
 $$
   \Delta m := \alpha \cdot \lvert \Phi(\mathfrak{u}\mathfrak{d}\mathfrak{d}) -
     \Phi(\mathfrak{u}\mathfrak{u}\mathfrak{d}) \rvert
-  \approx 1.054 \; \mathrm{MeV}
 $$
 
-*where $\Phi$ evaluates the respective quark ordering and $\alpha = m_e \times 8G$ sets the binding scale.*
+*where $\Phi$ is the traced volume of the respective quark ordering and $\alpha = m_e \times 8G$ sets the binding scale.*
 
-Replacing one positive $\mathfrak{u}\mathfrak{u}$ crossing with a negative $\mathfrak{d}\mathfrak{d}$ crossing causes the splitting. The $\mathfrak{d}\mathfrak{d}$ crossing carries more confinement energy. This makes the model :refterm[neutron]{#categorical-neutron} heavier. The volumes are evaluated with the canonical Markov parameter $z = q^3/(q^2+1)$ at the :refterm[proton]{#categorical-proton} value of $q_0$, pairing each strand with every later strand. With $\alpha \approx 3.7449$, $\Phi(\mathfrak{u}\mathfrak{u}\mathfrak{d}) \approx {{ qou.computations.markov-free-energy-qvalues.decays.0.Phi_dau | precision: 4 }}$ and $\Phi(\mathfrak{u}\mathfrak{d}\mathfrak{d}) \approx {{ qou.computations.markov-free-energy-qvalues.decays.0.Phi_par | precision: 4 }}$, the magnitude difference is $\lvert\Delta\Phi\rvert \approx {{ qou.computations.markov-free-energy-qvalues.decays.0.dF | precision: 4 }}$ and the model value is $3.7449 \times {{ qou.computations.markov-free-energy-qvalues.decays.0.dF | precision: 4 }} \approx 1.0542$ MeV.
+Replacing one positive $\mathfrak{u}\mathfrak{u}$ crossing with a negative $\mathfrak{d}\mathfrak{d}$ crossing causes the splitting, and the volumes can be computed from the two words to see why. Each word has one transfer matrix per Hecke generator: generator $0$ pairs the first strand with each later strand, so for $\mathfrak{u}\mathfrak{u}\mathfrak{d}$ it is the product of a $\mathfrak{u}\mathfrak{u}$ and a $\mathfrak{u}\mathfrak{d}$ crossing matrix, and for $\mathfrak{u}\mathfrak{d}\mathfrak{d}$ the product of two $\mathfrak{u}\mathfrak{d}$ matrices; generator $1$ pairs the last two strands, giving one $\mathfrak{u}\mathfrak{d}$ matrix for the proton and one $\mathfrak{d}\mathfrak{d}$ matrix for the neutron. The traced volume of a generator is $\hat V = z\,M_{10} + M_{11}$ at the canonical Markov parameter $z = q^3/(q^2+1)$, where the crossing matrix is $T = \begin{pmatrix} h + d & 1 \\ 1 & d\end{pmatrix}$ with $h = q - q^{-1}$ and $d = 0$, $-h/2$, $-h$ for a $\mathfrak{u}\mathfrak{u}$, $\mathfrak{u}\mathfrak{d}$, $\mathfrak{d}\mathfrak{d}$ crossing, and the traced volume of a word is $\Phi = \sum_i \log\lvert \hat V_i\rvert$. The matrix products multiply out to closed forms,
 
-**Comparison with measurement.** The CODATA 2022 \cite{codata2022} splitting is $m_{\mathfrak{n}} - m_{\mathfrak{p}} \approx {{ folio-assistant-sci.library.codata-2022.neutron-mass-energy-equivalent-in-mev }} - {{ folio-assistant-sci.library.codata-2022.proton-mass-energy-equivalent-in-mev }} = {{ folio-assistant-sci.library.codata-2022.neutron-proton-mass-difference-energy-equivalent-in-mev }}$ MeV. The model value is about $18.5\%$ below it. This comparison is the empirical claim of the block; the mathematical statement is the model value only.
+$$
+  \Phi(\mathfrak{u}\mathfrak{u}\mathfrak{d}) = \log\frac{(q^4+q^2+2)(q^4+1)}{4q(q^2+1)^2},
+  \qquad
+  \Phi(\mathfrak{u}\mathfrak{d}\mathfrak{d}) = \log\frac{q^2+1}{4q^3},
+$$
+
+for every $q > 0$. Their difference is the logarithm of $q^2(q^4+q^2+2)(q^4+1)/(q^2+1)^3$, and the numerator minus the denominator factors as $(q^2-1)(q^8+2q^6+4q^4+2q^2+1)$. The second factor is positive, so the ratio is $1$ at $q = 1$, where the two words have the same volume (isospin symmetry), and exceeds $1$ for every $q > 1$. Hence $\Phi(\mathfrak{u}\mathfrak{d}\mathfrak{d}) \le \Phi(\mathfrak{u}\mathfrak{u}\mathfrak{d})$ for $q \ge 1$, with equality only at $q = 1$: the $\mathfrak{d}\mathfrak{d}$ crossing lowers the volume.
+
+The absolute value then opens as $\Delta m = \alpha\,(\Phi(\mathfrak{u}\mathfrak{u}\mathfrak{d}) - \Phi(\mathfrak{u}\mathfrak{d}\mathfrak{d})) = \alpha\log\bigl[q^2(q^4+q^2+2)(q^4+1)/(q^2+1)^3\bigr]$. This is non-negative for $\alpha \ge 0$ and strictly positive exactly when $\alpha > 0$ and $q > 1$; this is what makes the model :refterm[neutron]{#categorical-neutron} heavier. No value of $q$ or $\alpha$ is fixed in these statements. The evaluation at the :refterm[proton]{#categorical-proton} value of $q_0$, the model splitting and its comparison with the measured splitting are in the remark comparing the model and measured neutron–proton splittings, in the chapter on physical observations.

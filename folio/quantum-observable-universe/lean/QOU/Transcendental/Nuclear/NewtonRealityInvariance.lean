@@ -25,7 +25,7 @@ invariant is conjugation equivariance plus closedness of the real axis.
 in particular the 4₁ gluing polynomial `z(z−1)·w(w−1) − 1` at real meridian
 and its derivative — satisfy it, and the concrete polynomial instance is
 provided (`conjEquivariant_realPolynomial`). Nothing here claims which map
-the substrate assigns; the open link `u(q₀)` is untouched.
+the aether assigns; the open link `u(q₀)` is untouched.
 
 ## References
 

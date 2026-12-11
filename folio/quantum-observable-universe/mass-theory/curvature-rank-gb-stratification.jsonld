@@ -18,7 +18,6 @@
     "papers/quantum-observable-universe/blocks/def-hecke-curvature-2-cocycle",
     "papers/quantum-observable-universe/blocks/def-curvature-rank"
   ],
-  "leanRef": "qou:QOU.WedderburnMass.CurvatureRankGbStratificationContext",
   "text": "curvature-rank-gb-stratification.md",
   "leanSource": "curvature-rank-gb-stratification.lean",
   "provenance": "authored"

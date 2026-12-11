@@ -1208,6 +1208,44 @@
         "reviewed_at": "2026-12-11T15:39:04.659Z",
         "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
         "evidence": "md vs descartes-elliptic-curve.lean descartes_elliptic_curve_statement (q>0, s=q^(1/2)): shifted colour cubic = x^3 + weierstrass_p q x + weierstrass_r q, with s-forms and factor (s^2+s-1); weierstrass_p/r defs match the q-forms of the md. 'Elliptic iff 4p^3+27r^2 != 0' is the standard criterion, stated in the proof. Axioms standard."
+      },
+      {
+        "field_hash": {
+          "md": "10564c9703ce",
+          "ts": "ec9b12f21b67",
+          "lean": "2fdf45e6b030"
+        },
+        "result": "pass",
+        "notes": "Lean descartes_elliptic_curve_weierstrass: colour cubic F(x−(z+1)/3,z)=x^3+p x+r (ring-first shift lemma with 3t=1), s-forms 3s^2 p and 27s^3 r with the (s^2+s−1) factor (ring-first with su=1), and q-forms weierstrass_p/r. Narrative proof explains shift, substitution and q-forms in that order.",
+        "reviewed_at": "2026-12-11T19:23:06.000Z",
+        "reviewed_sha": "66c411712977f45404b9424f47d78574cedc41ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/brings-surface/descartes-elliptic-curve.lean:219"
+      },
+      {
+        "field_hash": {
+          "md": "10564c9703ce",
+          "ts": "ec9b12f21b67",
+          "lean": "2fdf45e6b030"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: The narrative proof's Weierstrass shift, s-forms and q-forms are descartesColourCubic_shift (3t = 1, ring-first), descartes_p_sForm and descartes_r_sForm (s*u = 1), and descartes_elliptic_curve, bundled in descartes_elliptic_curve_weierstrass. The p(q) and r(q) formulas were checked by hand from z^2 = (q-1)^2/q and z^3 = (q-1)^3/q^{3/2}.",
+        "reviewed_at": "2026-12-11T19:55:23.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/brings-surface/descartes-elliptic-curve.lean:219"
       }
     ],
     "milnor-amalgamated-flow": [
@@ -1242,6 +1280,44 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "10564c9703ce",
+          "ts": "d84cd68c4614",
+          "lean": "74c29c88de91"
+        },
+        "result": "warn",
+        "notes": "q-reparametrisation of the coefficients proved; reduction of E_z to that Weierstrass form not stated",
+        "reviewed_at": "2026-12-11T16:28:15.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "descartes_elliptic_curve (descartes-elliptic-curve.lean:77) states, for q > 0, s = q^(1/2), z = s - s^-1, that p_z = 2/3 z^2 + 1/3 z + 2/3 and r_z = 20/27 z^3 + 5/9 z^2 + 5/9 z + 20/27 equal weierstrass_p q, weierstrass_r q. p_z, r_z are posited as let-bindings; the .md's claim that y^2 = F(X,z) is this Weierstrass curve (depressing the cubic) is not stated."
+      },
+      {
+        "field_hash": {
+          "md": "10564c9703ce",
+          "ts": "ec9b12f21b67",
+          "lean": "2fdf45e6b030"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Polynomial identities with explicit linear_combination certificates; the q-form stage uses rpow over R with q > 0, as stated. Non-vacuous; no measured values.",
+        "reviewed_at": "2026-12-11T19:55:23.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/brings-surface/descartes-elliptic-curve.lean:187"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1503,6 +1579,44 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "10564c9703ce",
+          "ts": "d84cd68c4614",
+          "lean": "74c29c88de91"
+        },
+        "result": "warn",
+        "notes": "Partial: Lean covers the q-form identities, not the curve identification; undisclosed",
+        "reviewed_at": "2026-12-11T16:28:15.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection: L(B) (:77) never mentions F(X,z), so it proves that two coefficient formulas agree, not that E_z has those coefficients. Partly rebutted: the depressed-cubic step (shift X by -(z+1)/3) is elementary and p_z checks against it by hand, but it is not formalised."
+      },
+      {
+        "field_hash": {
+          "md": "10564c9703ce",
+          "ts": "ec9b12f21b67",
+          "lean": "2fdf45e6b030"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Strongest case: the .md calls E_q 'the elliptic curve' for all q > 0 without proving Delta != 0, and its premise chi_eu(M_0) = -6 is never used. Both are framing inherited from prop:color-elliptic, which restricts to D(z,1) != 0. Minor, not a divergence of the proved content.",
+        "reviewed_at": "2026-12-11T19:55:23.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/brings-surface/descartes-elliptic-curve.md:1"
       }
     ],
     "da-citation-misuse": [

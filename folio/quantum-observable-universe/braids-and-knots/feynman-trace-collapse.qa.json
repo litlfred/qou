@@ -1281,6 +1281,66 @@
         "reviewed_sha": "677b0a1284456bd582792110bdc22f48ab47322d",
         "severity": "major",
         "evidence": "Re-read 2026-11-17. trace_collapse is eigenbasis_decomposition again: a partition-count bound returned from a structure field. The collapse of the path integral to a finite weighted sum over V_lambda (x) S_lambda is not encoded, and the path integral itself has no Lean counterpart."
+      },
+      {
+        "field_hash": {
+          "md": "61db5a41ddaf",
+          "ts": "9067ef30fb97",
+          "lean": "1bc854167c66",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/FeynmanPathIntegrals.lean"
+        },
+        "result": "fail",
+        "notes": "Class A (self-assuming projection): trace_collapse returns decomp.partitions.length ≤ n/2 + 1, which is literally the structure field SchurWeylDecomposition.partitions_length (via eigenbasis_decomposition); the amplitude Σ w_λ tr_{S_λ}(ρ(β)) is not defined in Lean, and the finiteness clause is assumed rather than derived from the two-row count.",
+        "reviewed_at": "2026-12-11T16:00:48.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md (now a definition) defines ⟨ψ_f|ψ_i⟩ := Σ_{λ ⊢ n, ℓ(λ) ≤ 2} w_λ · tr_{S_λ}(ρ(β)) and says the sum needs no regularisation because V_λ ≠ 0 only for the ⌊n/2⌋ + 1 two-row partitions. lean/QOU/StandardModel/FeynmanPathIntegrals.lean:136, theorem trace_collapse (decomp : SchurWeylDecomposition) : decomp.partitions.length ≤ decomp.n / 2 + 1 := eigenbasis_decomposition decomp, and eigenbasis_decomposition is decomp.partitions_length, a field of the structure at lean/QOU/StandardModel/PathIntegrals.lean:414. The bound is a hypothesis carried by the structure (the eigenbasis_decomposition docstring itself notes it is not provable from partitions without Nodup), and no weighted trace sum, ρ(β) or w_λ appears; class MarkovIdentification (x y : ℝ) with a refl instance carries no content."
+      },
+      {
+        "field_hash": {
+          "md": "61db5a41ddaf",
+          "ts": "e7d8912491c8",
+          "lean": "6f47b2f1a74e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/FeynmanPathIntegrals.lean"
+        },
+        "result": "pass",
+        "notes": "Fixed (b): trace_collapse no longer projects a structure field. twoRowPartitions n is defined by λ1 ≥ λ2, λ1+λ2 = n; eigenbasisAmplitude is the weighted sum Σ w_λ·t_λ over it in any CommRing; trace_collapse derives card = n/2 + 1 from the injective parametrisation k ↦ (n-k, k). The Schur–Weyl decomposition is a hypothesis in both the .md ('Suppose ...') and the Lean; the sector traces tr_{S_λ}(ρ(β)) and Markov weights enter as data, matching the .md's definition.",
+        "reviewed_at": "2026-12-11T19:08:51.000Z",
+        "reviewed_sha": "52392a9fb1da5c3928156c4610b8f8572bfde1f8",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/StandardModel/FeynmanPathIntegrals.lean:128 (twoRowPartitions), :151 (eigenbasisAmplitude), :163 (trace_collapse, card = n/2+1 by card_image_of_injective); .md: sum over λ ⊢ n, ℓ(λ) ≤ 2 with ⌊n/2⌋+1 partitions"
+      },
+      {
+        "field_hash": {
+          "md": "61db5a41ddaf",
+          "ts": "e7d8912491c8",
+          "lean": "6f47b2f1a74e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/FeynmanPathIntegrals.lean"
+        },
+        "result": "n/a",
+        "notes": "REREVIEW 2026-12-11: Definition with no proof block.",
+        "reviewed_at": "2026-12-11T19:55:22.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/StandardModel/FeynmanPathIntegrals.lean:151"
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1350,6 +1410,46 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "61db5a41ddaf",
+          "ts": "9067ef30fb97",
+          "lean": "1bc854167c66",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/FeynmanPathIntegrals.lean"
+        },
+        "result": "fail",
+        "notes": "trace_collapse returns the same assumed field; the defined amplitude does not appear in Lean.",
+        "reviewed_at": "2026-12-11T16:34:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "trace_collapse (decomp : SchurWeylDecomposition) : decomp.partitions.length ≤ decomp.n / 2 + 1 := eigenbasis_decomposition decomp (lean/QOU/StandardModel/FeynmanPathIntegrals.lean:136), i.e. the structure field partitions_length. The block is a definition of ⟨ψ_f|ψ_i⟩ := Σ w_λ tr_{S_λ}(ρ(β)); the only asserted fact (finitely many two-row sectors) is projected, and the amplitude is not defined."
+      },
+      {
+        "field_hash": {
+          "md": "61db5a41ddaf",
+          "ts": "e7d8912491c8",
+          "lean": "6f47b2f1a74e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/FeynmanPathIntegrals.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: trace_collapse derives #twoRowPartitions n = n/2 + 1 from the filter definition (injective k -> (n-k, k)), not from a structure field. eigenbasisAmplitude is an honest weighted sum over any CommRing, with the sector traces as data.",
+        "reviewed_at": "2026-12-11T19:55:22.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/StandardModel/FeynmanPathIntegrals.lean:163"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1922,6 +2022,46 @@
         "reviewed_at": "2026-12-07T15:46:51.000Z",
         "reviewed_sha": "2f4b88be8b2ac6cd3535ca191d5c6353c142746d",
         "evidence": "re-stamped after removing construction-history notes"
+      },
+      {
+        "field_hash": {
+          "md": "61db5a41ddaf",
+          "ts": "9067ef30fb97",
+          "lean": "1bc854167c66",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/FeynmanPathIntegrals.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the Lean carries neither the definition nor a non-assumed well-posedness fact.",
+        "reviewed_at": "2026-12-11T16:34:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the finiteness clause the note says is proved is the input field partitions_length passed through, and no Lean object is the defined amplitude. Objection survives."
+      },
+      {
+        "field_hash": {
+          "md": "61db5a41ddaf",
+          "ts": "e7d8912491c8",
+          "lean": "6f47b2f1a74e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/FeynmanPathIntegrals.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: The .md asserts more than the Lean defines or proves: semisimplicity of H_n(R,q) away from roots of unity, d_(n-k,k) = C(n,k) - C(n,k-1), and V_lambda != 0 only for two-row lambda. The sector traces tr_{S_lambda}(rho(beta)) are free data t in eigenbasisAmplitude. The neighbouring eigenbasis_decomposition reads its bound off the structure field partitions_length (self-assumption).",
+        "reviewed_at": "2026-12-11T19:55:22.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/StandardModel/FeynmanPathIntegrals.lean:151, folio/quantum-observable-universe/lean/QOU/StandardModel/FeynmanPathIntegrals.lean:117"
       }
     ],
     "milnor-amalgamated-flow": [

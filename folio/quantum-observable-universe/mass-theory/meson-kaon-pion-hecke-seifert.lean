@@ -7,7 +7,7 @@
   Base ring (§7c): the file splits at the two very different inverses it uses.
 
   * The **Hecke character** is a Laurent identity in `q` — the only inverse it
-    forms is `q⁻¹`, and `q` is the substrate parameter, invertible by fiat.
+    forms is `q⁻¹`, and `q` is the aether parameter, invertible by fiat.
     It is therefore stated over `[CommRing R]` with `q : Rˣ` carried as a unit:
     no field, no `q ≠ 0` side condition.
   * The **Seifert–Euler** side genuinely needs a field. `e(T(2,n)) = 1 − 1/2 −
@@ -22,7 +22,7 @@
   invertible to recover the ratio — a different modelling decision, not a
   de-specialisation of this one.
 
-  The substrate evaluation (q at q₀) lives downstream.
+  The aether evaluation (q at q₀) lives downstream.
 
   -- Ref: [jones1987] https://doi.org/10.2307/1971403
   -- Ref: [kassel1995] https://doi.org/10.1007/978-1-4612-0783-2

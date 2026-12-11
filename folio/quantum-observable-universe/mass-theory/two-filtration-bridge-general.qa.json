@@ -133,6 +133,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4e99edae363a",
+          "ts": "2cf98c3217af",
+          "lean": "c9bea85d5181",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BringsSurface/TwoFiltrationBridgeGeneral.lean"
+        },
+        "result": "fail",
+        "notes": "Self-assuming: depth is given by a context field equal to the if-then-else formula; the existence of a non-degenerate realisation (the stated content) is absent.",
+        "reviewed_at": "2026-12-11T16:45:39.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "bridge_map_general (lean/QOU/BringsSurface/TwoFiltrationBridgeGeneral.lean:43) rewrites with ctx.depth_formula (depth λ = if conj λ = λ then 2 else 3) to get self-conjugate ⇒ 2, otherwise ⇒ 3, over free PartitionIdx, conj, depth in TwoFiltrationBridgeContext. The .md itself says the boxed formula restates the definition and the content is 'the existence of a realisation for which it is non-degenerate'; that is not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -647,6 +667,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4e99edae363a",
+          "ts": "2cf98c3217af",
+          "lean": "c9bea85d5181",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BringsSurface/TwoFiltrationBridgeGeneral.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) is the definition read back from a context field; the conjectural content is missing.",
+        "reviewed_at": "2026-12-11T16:45:39.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) projects depth_formula and is satisfiable by any context. It survives: TwoFiltrationBridgeGeneral.lean:43-50 has no realisation map, H-match or H-parity; the .md's own scope note concedes the formula is definitional, so the Lean formalises nothing beyond it."
       }
     ],
     "da-citation-misuse": [

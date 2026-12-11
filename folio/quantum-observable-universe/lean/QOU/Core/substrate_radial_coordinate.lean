@@ -4,9 +4,9 @@ import QOU.Core.QStep
 /-!
 # QOU.aether_radial_coordinate — Reeb rotation `𝓛_ξ Z = J·ℏ_q·Z`
 
-**Proposition** ([`prop:aether-radial-coordinate`](../../../quantum-observable-universe/quantum-observable-universes/substrate-radial-coordinate.md)).
+**Proposition** ([`prop:aether-radial-coordinate`](../../../quantum-observable-universe/quantum-observable-universes/aether-radial-coordinate.md)).
 
-*Within the contact affine chart `U_ξ`, the substrate parameter
+*Within the contact affine chart `U_ξ`, the aether parameter
 `q` governs the radial and phase coordinates of the state.  Let
 `Z` be the affine coordinate of a state.  Then `Z → 0` as `q → ∞`
 (deep-quantum origin) and `Z → ∞` as `q → 1` (classical boundary).
@@ -22,7 +22,7 @@ the complex structure on the affine chart.*
 The Lean encoding records the eigenvalue-equation form of the
 Reeb-flow generator against an abstract `SubstrateRadialContext`.
 
--- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/substrate-radial-coordinate.md
+-- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/aether-radial-coordinate.md
 -/
 
 namespace QOU
@@ -41,7 +41,7 @@ class SubstrateRadialContext where
   smul : ℝ → Z_type → Z_type
   /-- The Reeb-flow generator `𝓛_ξ`. -/
   lieXi : Z_type → Z_type
-  /-- The substrate parameter `q`. -/
+  /-- The aether parameter `q`. -/
   q : ℝ
   /-- Positivity / generic position: `q > 1`. -/
   q_gt_one : 1 < q
@@ -56,7 +56,7 @@ class SubstrateRadialContext where
 /-- **Reeb-rotation eigenvalue equation** ([`prop:aether-radial-coordinate`]).
 
     For every affine coordinate `Z`, `𝓛_ξ Z = J(ℏ_q · Z)`. -/
--- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/substrate-radial-coordinate.md
+-- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/aether-radial-coordinate.md
 theorem aether_radial_coordinate
     [ctx : SubstrateRadialContext] (Z : ctx.Z_type) :
     ctx.lieXi Z = ctx.J (ctx.smul (quantumPlanck ctx.q) Z) :=

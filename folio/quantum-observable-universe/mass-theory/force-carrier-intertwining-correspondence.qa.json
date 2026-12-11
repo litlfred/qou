@@ -1268,6 +1268,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "force-carrier-intertwining-correspondence.lean:55-57 `theorem force_carrier_intertwining_correspondence (n p q : ℕ) (hp : p ≤ n) (hq : Nat.gcd p q = 1) : p + (n - p) * 1 = n` — partition-sum arithmetic only; the Wedderburn-weight selection (.md:1-6) is unencoded; .md:9 support is one empirical n=4 evaluation",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "219f63ad8e0e",
+          "ts": "ec8980b4512a",
+          "lean": "1ca2f016450b"
+        },
+        "result": "fail",
+        "notes": "Stub weakening: the lean.ref theorem proves only p + (n - p) * 1 = n (the shape (p,1^{n-p}) has n boxes); the claim that T_{p,q} puts the dominant Wedderburn weight on (p,1,...,1) is not stated, and the support is computational ('Empirical evaluation on H_2 bound states'). Class A.",
+        "reviewed_at": "2026-12-11T16:01:15.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'When the torus-knot force carrier T_{p,q} applies to an n-strand molecular braid, the dominant non-trivial Wedderburn weight rests strictly on the intertwining partition lambda = (p,1,1,...,1).' Lean force-carrier-intertwining-correspondence.lean:55 theorem force_carrier_intertwining_correspondence (n p q : ℕ) (hp : p <= n) (hq : Nat.gcd p q = 1) : p + (n - p) * 1 = n := by rw [Nat.mul_one]; omega. The file's own comment says the Specht-module construction and the dominant-weight verification are 'downstream of the Mathlib representation-theory roadmap'."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1337,6 +1356,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "219f63ad8e0e",
+          "ts": "ec8980b4512a",
+          "lean": "1ca2f016450b"
+        },
+        "result": "fail",
+        "notes": "Lean proves p + (n − p)·1 = n; dominant-weight claim not stated",
+        "reviewed_at": "2026-12-11T16:29:21.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "force_carrier_intertwining_correspondence (sibling force-carrier-intertwining-correspondence.lean:55) concludes p + (n - p) * 1 = n from p ≤ n, a Nat arithmetic tautology. The .md claim that the dominant non-trivial Wedderburn weight of T_{p,q} on an n-strand braid is λ = (p,1,...,1) is not encoded."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1667,6 +1705,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "219f63ad8e0e",
+          "ts": "ec8980b4512a",
+          "lean": "1ca2f016450b"
+        },
+        "result": "fail",
+        "notes": "Lean proves p + (n − p)·1 = n; dominant-weight claim not stated",
+        "reviewed_at": "2026-12-11T16:29:21.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "force_carrier_intertwining_correspondence (sibling force-carrier-intertwining-correspondence.lean:55) concludes p + (n - p) * 1 = n from p ≤ n, a Nat arithmetic tautology. The .md claim that the dominant non-trivial Wedderburn weight of T_{p,q} on an n-strand braid is λ = (p,1,...,1) is not encoded."
       }
     ],
     "da-citation-misuse": [

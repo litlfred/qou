@@ -25,7 +25,7 @@ vanish at the fixed point `q = q⁻¹ = 1` for free, but the certified DT offset
 **not** such an object — it is a cross-chirality difference whose non-trivial
 content lives at `q → 0`, with its own zero-crossing at a small finite `q` in the
 rational cut `(893108/10⁷, 893109/10⁷)` of `QOU.Mass.SaddleOffsetZeroCut` (a
-substrate-free point inside the region of convergence).
+aether-free point inside the region of convergence).
 
 ## The two gradings
 

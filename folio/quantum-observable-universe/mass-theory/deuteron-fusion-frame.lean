@@ -121,7 +121,7 @@ theorem deformation_split (g x : F) (hg : g ≠ 0) (h : g ^ 2 * (5 + x) = 1) :
 
 /-! ### E_unit parity exclusion (D5)
 
-The bar involution `σ` (the substrate `q ↦ q⁻¹`, an order-2 ring
+The bar involution `σ` (the aether `q ↦ q⁻¹`, an order-2 ring
 endomorphism) splits energies into bar-even (`σ x = x`, the binding / cosh
 channel) and bar-odd (`σ x = -x`, the 𝔔_β / sinh decay channel). The
 deuteron unit `E_unit = B/(5g)` is a quotient of bar-even quantities, hence

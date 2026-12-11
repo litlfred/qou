@@ -1720,6 +1720,48 @@
         "severity": "major",
         "evidence": "Lean proves only the n=4 instance (C4 palindromic, first moment 0). General n needs f^(lambda')=f^lambda via transpose of standard tableaux, and C_n(1)=I(n) needs RSK; neither is instantiated."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "b1ef17764a89",
+          "ts": "9fad554e0ad7",
+          "lean": "dc25b7f17861"
+        },
+        "result": "warn",
+        "notes": "Ref proves only the n=4 instance; the general-n palindromy rests on a generic anti-involution lemma not instantiated at partition conjugation, plus the provedIn Stanley citation; C_n(1)=I(n) not formalised.",
+        "reviewed_at": "2026-12-11T16:41:04.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.Mass.ContentGenfun.C4_palindromic (content-genfun-palindromic.lean:57) proves C_4(q) = C_4(q⁻¹) for the explicit five-term C4, and C4_first_moment_zero (:65) is a decide on the n=4 integers. The .md claims palindromy and O((q−1)²) for every n ≥ 1; MathlibExt/AntiInvolutionPalindrome.lean gives the abstract lemma, but f^{λ'}=f^λ and content(λ')=−content(λ) are not instantiated, and the general result is carried by the Stanley citation."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "b1ef17764a89",
+          "ts": "9fad554e0ad7",
+          "lean": "dc25b7f17861"
+        },
+        "result": "warn",
+        "notes": "Ref proves only the n=4 instance; the general-n palindromy rests on a generic anti-involution lemma not instantiated at partition conjugation, plus the provedIn Stanley citation; C_n(1)=I(n) not formalised.",
+        "reviewed_at": "2026-12-11T16:41:04.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.Mass.ContentGenfun.C4_palindromic (content-genfun-palindromic.lean:57) proves C_4(q) = C_4(q⁻¹) for the explicit five-term C4, and C4_first_moment_zero (:65) is a decide on the n=4 integers. The .md claims palindromy and O((q−1)²) for every n ≥ 1; MathlibExt/AntiInvolutionPalindrome.lean gives the abstract lemma, but f^{λ'}=f^λ and content(λ')=−content(λ) are not instantiated, and the general result is carried by the Stanley citation."
+      }
     ]
   },
   "source_hashes": {

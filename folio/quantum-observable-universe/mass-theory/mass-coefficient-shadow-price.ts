@@ -23,12 +23,10 @@ import { conjecture } from "../../schema/builders";
  */
 export default conjecture({
   label: "conj:mass-coefficient-shadow-price",
+  tracking: ["qou-963q", "qou-3f2n"],
   renamedFrom: ["prop:mass-coefficient-shadow-price"],
   title:
     "Mass-formula coefficients as shadow prices of the Frobenius positivity constraints",
-  lean: { ref: "qou:QOU.BraidKnot.MassCoefficientShadowPrice",
-    validation: "validated",
-  },
   uses: [
     "conj:wigner-coefficient-derivation",
     "prop:operator-selection-lp",
@@ -43,6 +41,7 @@ export default conjecture({
     "derived-coefficient",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Lean: the earlier encoding stored the factorisation as class fields over free data, so it said nothing about the claim; it is in fsh-guts at retired-lean/empty-conjecture-lean-2026-12-11/ (owner card 2026-12-11, \"Retire Lean + beans (Recommended)\"). The conjecture stands with no Lean link until its objects exist; the missing objects are tracked by qou-963q." },
     { kind: "status", date: "2026-12-07", body: "Open conjecture; the work to prove, refute or narrow it is tracked by bean qou-3f2n." },
     { kind: "status", date: "2026-12-07", body: "Conjecture: the factorisation u*_lambda = C_lambda S_lambda, the independence of the scaling functions and the identification of each mass-formula coefficient with one dual are asserted, not derived. The usable proved part (the partition-indexed program and its dual) is the Evidence paragraph." },
     { kind: "caveat", date: "2026-11-29", body: "The lean.ref names the class MassCoefficientShadowPrice, which carries the coefficients $C_\\lambda$ as data; no declaration proves that each coefficient is the shadow price of the corresponding partition-indexed Frobenius positivity constraint." },

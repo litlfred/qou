@@ -10,7 +10,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Canonical Quantum Planck Parameter `hbarQ` = `1 - q⁻¹` (`[CommRing R]`, Bean `qou-6bla`)
 
-Establishes the single canonical spelling and division-free body for the substrate quantum Planck
+Establishes the single canonical spelling and division-free body for the aether quantum Planck
 parameter (`ℏ_q = 1 - q⁻¹`) across the corpus (`qou-6bla`, Half One):
 
 * **Canonical identifier:** `hbarQ` (and squared companion `hbarQSq`);
@@ -33,7 +33,7 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- **Canonical substrate quantum Planck parameter (`qou-6bla`):**
+/-- **Canonical aether quantum Planck parameter (`qou-6bla`):**
 `ℏ_q = 1 - q⁻¹` over any commutative ring `R` for a unit `q : Rˣ`. -/
 def hbarQ (q : Rˣ) : R :=
   1 - (↑q⁻¹ : R)

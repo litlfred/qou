@@ -1,9 +1,9 @@
 /-
-# The crossing-energy discriminant does not depend on the substrate phase
+# The crossing-energy discriminant does not depend on the aether phase
 
 Bean `qou-hjs8`; issue #7278.
 
-`conj:complex-chirality-rotation` writes a substrate phase `θ` into `q = |q|e^{iθ}`
+`conj:complex-chirality-rotation` writes an aether phase `θ` into `q = |q|e^{iθ}`
 and reads off an "experimental discriminant"
 
   δ_CP = (|S_c(T)| − |S_c(T^σ)|) / (|S_c(T)| + |S_c(T^σ)|) ∼ O(θ²),
@@ -21,7 +21,7 @@ rule, which inverts the modulus rather than conjugating a phase
 Nothing here proves anything about electrons, crossing energies, or CP.  It
 proves two facts about the *shape* of the discriminant, which is what the
 disagreement between the blocks is actually about.  The numerical evaluation at
-the substrate anchor lives in
+the aether anchor lives in
 `computations/cp/delta_cp_theta_order_and_mass_asymmetry_probe.py`, per §7c —
 nothing below needs an anchor, so nothing below mentions one.
 

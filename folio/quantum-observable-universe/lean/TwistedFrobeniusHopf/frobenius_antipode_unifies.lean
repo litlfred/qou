@@ -4,7 +4,8 @@ import Mathlib.Tactic
 # QOU.BraidKnot.frobenius_antipode_unifies — Kazhdan–Lusztig bar-semilinear `σᵢ ↦ σᵢ⁻¹`
 
 Canonical Lean for content block
-[`conj:frobenius-antipode-unifies-chirality-and-tower`](../../../mass-theory/frobenius-antipode-unifies-chirality-and-tower.md).
+[`lem:frobenius-antipode-unifies-chirality-and-tower`](../../../mass-theory/frobenius-antipode-unifies-chirality-and-tower.md)
+(main result: `hecke_inv_antipode_lemma`).
 
 ## Group-level inverse vs. Hecke Kazhdan–Lusztig bar-semilinearity (`TN-6`)
 
@@ -33,26 +34,26 @@ namespace QOU.BraidKnot
 def frobeniusAntipode {G : Type*} [Group G] : G → G := fun g => g⁻¹
 
 /-- **Generator inverse on `G`:** `S(σᵢ) = σᵢ⁻¹`. -/
--- Ref: [leitner2026] conj:frobenius-antipode-unifies-chirality-and-tower (S(σᵢ) = σᵢ⁻¹)
+-- Ref: [leitner2026] lem:frobenius-antipode-unifies-chirality-and-tower (S(σᵢ) = σᵢ⁻¹)
 theorem frobeniusAntipode_generator {G : Type*} [Group G] (σ : ℕ → G) (i : ℕ) :
     frobeniusAntipode (σ i) = (σ i)⁻¹ := rfl
 
 /-- **Anti-homomorphism on `G`:** `S(a·b) = S(b)·S(a)`. -/
--- Ref: [leitner2026] conj:frobenius-antipode-unifies-chirality-and-tower (S(ab) = S(b)S(a))
+-- Ref: [leitner2026] lem:frobenius-antipode-unifies-chirality-and-tower (S(ab) = S(b)S(a))
 theorem frobeniusAntipode_antihom {G : Type*} [Group G] (a b : G) :
     frobeniusAntipode (a * b) = frobeniusAntipode b * frobeniusAntipode a := by
   unfold frobeniusAntipode
   exact mul_inv_rev a b
 
 /-- **Involution on `G`:** `S(S g) = g`. -/
--- Ref: [leitner2026] conj:frobenius-antipode-unifies-chirality-and-tower
+-- Ref: [leitner2026] lem:frobenius-antipode-unifies-chirality-and-tower
 theorem frobeniusAntipode_involutive {G : Type*} [Group G] (g : G) :
     frobeniusAntipode (frobeniusAntipode g) = g := by
   unfold frobeniusAntipode
   exact inv_inv g
 
-/-- **Group-level synthesis statement** of `conj:frobenius-antipode-unifies-chirality-and-tower`. -/
--- Ref: [leitner2026] conj:frobenius-antipode-unifies-chirality-and-tower
+/-- **Group-level synthesis statement** of `lem:frobenius-antipode-unifies-chirality-and-tower`. -/
+-- Ref: [leitner2026] lem:frobenius-antipode-unifies-chirality-and-tower
 theorem frobenius_antipode_unifies {G : Type*} [Group G] (σ : ℕ → G) :
     (∀ i, frobeniusAntipode (σ i) = (σ i)⁻¹) ∧
     (∀ a b : G, frobeniusAntipode (a * b)
@@ -91,6 +92,18 @@ theorem kl_bar_preserves_hecke_quadratic {R : Type*} [CommRing R]
     (σ σ_inv h : R) (hinv : σ * σ_inv = 1) (hquad : σ ^ 2 - h * σ - 1 = 0) :
     σ_inv ^ 2 - (-h) * σ_inv - 1 = 0 := by
   linear_combination -σ_inv ^ 2 * hquad + (σ * σ_inv + 1 - h * σ_inv) * hinv
+
+/-- **Lemma (`lem:frobenius-antipode-unifies-chirality-and-tower`).** Let `σ` be a unit
+    of a commutative ring with `σ² = h σ + 1`. Then `σ⁻¹` satisfies the bar-twisted
+    relation `(σ⁻¹)² = -h σ⁻¹ + 1`, and it satisfies the untwisted relation
+    `(σ⁻¹)² = h σ⁻¹ + 1` only if `2h = 0`. -/
+-- Ref: [kazhdan-lusztig1979] https://doi.org/10.1007/BF01390031
+theorem hecke_inv_antipode_lemma {R : Type*} [CommRing R]
+    (σ σ_inv h : R) (hinv : σ * σ_inv = 1) (hquad : σ ^ 2 - h * σ - 1 = 0) :
+    σ_inv ^ 2 - (-h) * σ_inv - 1 = 0 ∧
+      (σ_inv ^ 2 - h * σ_inv - 1 = 0 → 2 * h = 0) :=
+  ⟨kl_bar_preserves_hecke_quadratic σ σ_inv h hinv hquad,
+   fun h_rlin => no_rlinear_hecke_inv_antihom σ σ_inv h hinv hquad h_rlin⟩
 
 /-- **Kazhdan–Lusztig bar-semilinear anti-involution** on an `R`-algebra `H`
     with coefficient bar involution `barR : R →+* R` (`barR q = q⁻¹`, `barR h = -h`). -/

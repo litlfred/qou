@@ -100,6 +100,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "804bb561a5c4",
+          "ts": "fa0c67c0ead3",
+          "lean": "5d2fac852964"
+        },
+        "result": "fail",
+        "notes": "Ref Lean is a self-assuming context: free real fields with mass_sum_strata and mass_stratum_decomp assumed, read back by the theorem; no c_lambda, no Wedderburn blocks",
+        "reviewed_at": "2026-12-11T16:40:23.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "chirality_residue_mass_term (lean/QOU/MassTheory/chirality_residue_mass_term.lean:56) rewrites with ctx.mass_sum_strata and ctx.mass_stratum_decomp, fields of ChiralityResidueMassTermContext whose mass, mass_achiral, mass_chiral are free reals (inhabited by all zeros). The .md's split over c_lambda = 0 Wedderburn blocks with w_lambda log|int rho(beta_K) T| is not stated; the sibling's mass_tower_split_by_predicate is only Finset.sum_filter_add_sum_filter_not."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -361,6 +380,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "804bb561a5c4",
+          "ts": "fa0c67c0ead3",
+          "lean": "5d2fac852964"
+        },
+        "result": "fail",
+        "notes": "Ref Lean is a self-assuming context: free real fields with mass_sum_strata and mass_stratum_decomp assumed, read back by the theorem; no c_lambda, no Wedderburn blocks",
+        "reviewed_at": "2026-12-11T16:40:23.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "chirality_residue_mass_term (lean/QOU/MassTheory/chirality_residue_mass_term.lean:56) rewrites with ctx.mass_sum_strata and ctx.mass_stratum_decomp, fields of ChiralityResidueMassTermContext whose mass, mass_achiral, mass_chiral are free reals (inhabited by all zeros). The .md's split over c_lambda = 0 Wedderburn blocks with w_lambda log|int rho(beta_K) T| is not stated; the sibling's mass_tower_split_by_predicate is only Finset.sum_filter_add_sum_filter_not."
       }
     ],
     "da-citation-misuse": [

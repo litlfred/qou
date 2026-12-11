@@ -12,7 +12,7 @@ appears below: every statement is about an arbitrary real datum.
 
 ## Set-up
 
-A **chart** at the substrate point is a unit `Λ` (MeV per categorical unit) and a categorical
+A **chart** at the aether point is a unit `Λ` (MeV per categorical unit) and a categorical
 weight `w X` for each object `X`; its physical value is `Λ · w X`. The three calibrations, as
 the model sees them, are one dimensionful number and two dimensionless ratios:
 

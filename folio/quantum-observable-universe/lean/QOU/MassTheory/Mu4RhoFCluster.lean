@@ -19,7 +19,7 @@ content is `≤ 0` (a Weierstrass union bound), yet `μ₃ = +0.4708 > 0`.  So n
 pairwise ρ_F cluster equals `μ₃` — a scope-(b) **proved sign exclusion** of the
 multiplicative route (the convention-D bound `z = q³/(q²+1) < 1` for
 `q³ < q² + 1`, which holds at `q₀ ≈ 1.110` (`markovZD_lt_one_iff`), forecloses the
-only pairwise escape `fᵢ > 1` at the substrate value).  The 4-body residual `μ₄ < 0` is
+only pairwise escape `fᵢ > 1` at the aether value).  The 4-body residual `μ₄ < 0` is
 sign-*consistent* with the (also non-positive) 4-body cluster content, but that is
 **not** a derivation: `μ₄`'s magnitude is dominated by the *derived graded*
 reference's own 4-body simplex coefficient `g₄ = +8.37` being subtracted, not by an

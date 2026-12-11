@@ -1235,6 +1235,50 @@
         "severity": "major",
         "evidence": "QOU.BraidKnot.PieceACornerRemoval.corner_removal proves 1 + sum_{j<s}(2h(r,j)-1) + sum_{i<r}(2h(i,s)-1) = (s-r)^2 + 2|mu| - 1 over Z for every removable corner (s+1 = rowLen r, rowLen(r+1) <= s), with hook = arm+leg+1; sorry-free, standard axioms only."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "8bbf1508aa47",
+          "ts": "df9be7210b55",
+          "lean": "287c84ee60f5",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/PieceACornerRemoval.lean"
+        },
+        "result": "pass",
+        "notes": "corner_removal states exactly the .md identity for every removable corner, over Z, sorry-free",
+        "reviewed_at": "2026-12-11T16:51:20.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "corner_removal (lean/BraidKnotOctonion/PieceACornerRemoval.lean:118), with hypotheses 's + 1 = μ.rowLen r' and 'μ.rowLen (r + 1) ≤ s' (removable corner), concludes '1 + ∑ j ∈ range s, (2 * hook μ (r, j) - 1) + ∑ i ∈ range r, (2 * hook μ (i, s) - 1) = ((s : ℤ) - r) ^ 2 + 2 * (μ.cells.card : ℤ) - 1', the .md's identity with n = |μ| and h = arm+leg+1. No class, no sorry."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "8bbf1508aa47",
+          "ts": "df9be7210b55",
+          "lean": "287c84ee60f5",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/PieceACornerRemoval.lean"
+        },
+        "result": "pass",
+        "notes": "Objection (hook convention or corner condition differs) rebutted: same hypotheses, same hook, same conclusion",
+        "reviewed_at": "2026-12-11T16:51:21.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection would be a hook or corner convention mismatch. The Lean hook is rowLen + colLen − i − j − 1 (hookZ_eq), which is the .md's h(i,j) = (λ_i − j) + (colLen(j) − i) − 1, and the corner hypotheses are the .md's s = λ_r − 1, row r+1 shorter. corner_removal (PieceACornerRemoval.lean:118) concludes the same equation, so nothing weaker is proved."
+      }
     ]
   },
   "updated_at": "2026-12-07T19:39:09.201Z"

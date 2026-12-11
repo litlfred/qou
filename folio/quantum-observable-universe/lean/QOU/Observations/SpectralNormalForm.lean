@@ -88,7 +88,7 @@ over with a degenerate instance.
 `SurrealField.ofReal`, the embedding that is part of the structure itself, and
 through `IsInfinitesimal`'s comparison against embedded reals — both inherited
 from the corpus's own definitions rather than introduced here. No numerical
-substrate value appears, and nothing is compared against a measured quantity.
+aether value appears, and nothing is compared against a measured quantity.
 -/
 
 namespace QOU.AppendixSurreals

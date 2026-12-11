@@ -65,8 +65,7 @@ Quantitative consequences differ between the two mechanisms:
    - **(a) is open** — accessible via the explicit $Q_m$ P_skew
      content given above.
 
-2. **Resolving the canonical lepton-mass formula** $F_\ell(q)$
-   ([Canonical operator-level lepton-mass-tower formula](lepton-mass-tower-canonical.md)):
+2. **Resolving the canonical lepton-mass formula** $F_\ell(q)$:
    the ratio $|\mathrm{tr}_M(K_\mu)| / |\mathrm{tr}_M(K_e)|$ is
    robust against $\mathrm{Im}(q)$ at leading order (modulus
    projection invariance), but **NOT** robust against the

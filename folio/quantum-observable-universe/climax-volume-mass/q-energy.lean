@@ -22,7 +22,7 @@ theorem — is stated over a generic `{R : Type*} [Field R]`, with the
 q-number carried as *data* on the structure. Only two facts need `ℝ`: the
 real-exponent bracket `[n]_q = (qⁿ - q⁻ⁿ)/(q - q⁻¹)`, where `q ^ n` at a real
 `n` is `Real.rpow`, and the crossing-energy asymmetry, which is an ordering
-statement. Both sit below the substrate→archimedean wall and say `ℝ`.
+statement. Both sit below the aether→archimedean wall and say `ℝ`.
 
 This file previously opened with `abbrev R_q := ℝ`,
 `def q_param : R_q := 1.1097` and `def hbarQ_q (q : R_q) : R_q`, all inside
@@ -45,7 +45,7 @@ bracket the instance supplies. -/
 structure QEnergy (R : Type*) [Field R] where
   /-- The q-number `[·]_q` this instance is built over. -/
   qNumber : R → R → R
-  /-- Substrate parameter. -/
+  /-- Aether parameter. -/
   q : R
   /-- Spin quantum number `j`. -/
   j : R
@@ -99,7 +99,7 @@ theorem total_rest (qn : R → R → R) (h : ∀ q, qn q 0 = 0) (q S : R) :
 
 /-! ### Archimedean specialisation
 
-Below the substrate→archimedean wall: a real exponent is `Real.rpow`, and an
+Below the aether→archimedean wall: a real exponent is `Real.rpow`, and an
 asymmetry is an ordering claim. -/
 
 /-- The q-number `[n]_q = (qⁿ - q⁻ⁿ)/(q - q⁻¹)` at **real** exponents. -/

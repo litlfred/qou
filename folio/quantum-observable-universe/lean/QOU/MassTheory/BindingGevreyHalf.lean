@@ -25,7 +25,7 @@ level-1 Borel transform of `Σ a_D^(n) xⁿ` is entire (no finite singularities 
 alien derivatives live in that plane) and the canonical plane is the level-1/2
 Borel (Écalle acceleration). Numerical companion:
 `computations/lever1_gevrey_order_pin.py` (asserts both inequalities to `n = 60`
-and measures the level-1/2 structure; at the substrate `q₀` the class deforms
+and measures the level-1/2 structure; at the aether `q₀` the class deforms
 further, toward q-Gevrey).
 
 Base ring: `ℕ` (pure combinatorial integers; no archimedean content — §7c wall-safe).

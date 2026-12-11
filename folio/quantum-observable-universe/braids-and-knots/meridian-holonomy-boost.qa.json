@@ -1725,6 +1725,50 @@
         "evidence": "QOU.Knot.CuspShapeBarParity.meridian_holonomy_boost (lean/BraidKnotOctonion/CuspShapeBarParity.lean:105): Field R, q!=0, any q': barEven q^2 - barOdd q^2 = 4, 2 barEven(qq') = barEven q barEven q' + barOdd q barOdd q', 2 barOdd(qq') = barOdd q barEven q' + barEven q barOdd q' with barEven x = x+x^-1, barOdd x = x-x^-1. All three identities of the statement over a generic field. #print axioms: propext, Classical.choice, Quot.sound only.",
         "notes": "Independent re-review after the lean.ref bundling fix; reviewer did not author the fix. Bean qou-kmab."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "dd277ba6079d",
+          "ts": "fed146742819",
+          "lean": "4864886c2013",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/CuspShapeBarParity.lean"
+        },
+        "result": "pass",
+        "notes": "All three .md identities stated over a field with q ≠ 0",
+        "reviewed_at": "2026-12-11T17:03:09.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "meridian_holonomy_boost (lean/BraidKnotOctonion/CuspShapeBarParity.lean:105) states barEven q^2 - barOdd q^2 = 4 ∧ the two addition laws 2 barEven(qq') = ... and 2 barOdd(qq') = ..., under q ≠ 0 over [Field R] — exactly the three identities of the .md."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "dd277ba6079d",
+          "ts": "fed146742819",
+          "lean": "4864886c2013",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/CuspShapeBarParity.lean"
+        },
+        "result": "pass",
+        "notes": "Objection rebutted: Lean matches the three displayed identities",
+        "reviewed_at": "2026-12-11T17:03:09.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "meridian_holonomy_boost (:105) is the conjunction of the hyperbola and both addition laws; the boost/rapidity reading is interpretation, not an additional formal claim."
+      }
     ]
   },
   "updated_at": "2026-12-08T00:19:56.214Z",

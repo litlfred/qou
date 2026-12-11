@@ -25,10 +25,10 @@ crossings) or `λ_σ − h/2` (averaged crossings).
 ## Base ring (§7c): pre-wall, minimal
 
 Nothing here is archimedean — no ordering, no `Real.sqrt`/`log`/`exp`,
-no evaluation at the substrate anchor. The statement is a Laurent
+no evaluation at the aether anchor. The statement is a Laurent
 identity in `q`, so it is stated over a **generic `CommRing R`** with
 
-* `q : Rˣ` — the substrate parameter carried as a **unit**, so `q⁻¹` is
+* `q : Rˣ` — the aether parameter carried as a **unit**, so `q⁻¹` is
   a `Units` inverse (the division-free target pattern) rather than a
   field division. This also discharges the old `hq : q ≠ 0` /
   `hlam : λ_σ ≠ 0` side conditions: a unit is invertible by

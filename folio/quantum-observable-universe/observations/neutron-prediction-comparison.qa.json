@@ -1373,6 +1373,25 @@
         "reviewed_sha": "845e2f8200142fec69a10571d6695218dce8525e",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice only ('We compare' became 'Compare'). No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] Lean `stable_neutron_max_error` picks `n_obs := predicted_neutron_number p`, so \\ | Δ\\ | = 0 ≤ 8 trivially: no observed data enters. `stable_neutron_mean_discrepancy` is `∃ mean, 0 < mean < 2` with witness 1.8155: vacuous. md says max \\ | Δn\\ | = 7, Lean says ≤ 8. Checked c = (q₀−q₀⁻¹)[6]/(6[2][7]) = 0.0145158 at the proton pin (md ≈ 0.01452 ✓). The md is honest that c is assigned, not derived. This is a comparison block, so empirical content belongs here; the defect is the Lean, which certifies nothing about the comparison."
+      },
+      {
+        "field_hash": {
+          "md": "4989a2fb9563",
+          "ts": "d0c97f7e8d1a",
+          "lean": "1f7b21d4cb55"
+        },
+        "result": "fail",
+        "notes": "Both theorems are vacuous existentials (n_obs := n_pred gives discrepancy 0; ∃ mean, 0 < mean < 2 by the literal 1.8155), and predicted_mass_number is a different inversion from the md's fixed point A* = p(2 + c A*^{2/3}) (Class A + B). Block is now rem:.",
+        "reviewed_at": "2026-12-11T15:56:45.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'n_pred(p) = A*(p) − p, where A* is the fixed point of A* = p(2 + c A*^{2/3})', mean discrepancy ≈ 1.82, maximum |Δn| = 7 at p = 52. Lean: theorem stable_neutron_max_error : ∀ p, 1 ≤ p → p ≤ 103 → ∃ (n_obs : ℤ), |predicted_neutron_number p - n_obs| ≤ 8, closed by refine ⟨predicted_neutron_number p, ?_⟩; simp (neutron-prediction-comparison.lean:66-71), which its own docstring calls 'trivially closeable'; stable_neutron_mean_discrepancy : ∃ (mean : ℝ), mean < 2 ∧ 0 < mean := ⟨1.8155, ...⟩ (l.75-79). predicted_mass_number p := 2p / (1 - c·(2p)^{2/3}) (l.45-48) is, per the header, 'a different inversion and is not what produced those figures'."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1442,6 +1461,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4989a2fb9563",
+          "ts": "d0c97f7e8d1a",
+          "lean": "1f7b21d4cb55"
+        },
+        "result": "n/a",
+        "notes": "Block is now a remark, not a result block; criterion not applicable.",
+        "reviewed_at": "2026-12-11T16:45:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/observations/neutron-prediction-comparison.ts uses the remark() builder, so no Lean statement-vs-claim comparison applies."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1700,6 +1738,25 @@
         "reviewed_at": "2026-08-23T12:26:28.879671+00:00",
         "reviewed_sha": "3b295c8270f3fc7f674a71605bda83bdf0feca0a",
         "notes": "Invalidated: the prior 'fail' verdict is grounded on 'neutron-prediction-comparison.lean fails to compile', and it does. Compiled lean-direct against a built import cone: exit 0. The prior entry is from the 2026-07-07 qa-agent-drain batch, which recorded missing-olean and statement-extractor parse errors as compile failures. A false ground leaves this criterion unsupported rather than disproven, so this is n/a pending re-review, not pass. Recurrence of the batch drained in PR #2775 on the proof-* axis; see bean qou-zkia."
+      },
+      {
+        "field_hash": {
+          "md": "4989a2fb9563",
+          "ts": "d0c97f7e8d1a",
+          "lean": "1f7b21d4cb55"
+        },
+        "result": "n/a",
+        "notes": "Block is now a remark, not a result block; criterion not applicable.",
+        "reviewed_at": "2026-12-11T16:45:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/observations/neutron-prediction-comparison.ts uses the remark() builder, so no Lean statement-vs-claim comparison applies."
       }
     ],
     "da-citation-misuse": [

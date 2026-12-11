@@ -27,7 +27,7 @@ in the quantum Planck constant `ℏ_q = 1 − q⁻¹`**, vanishing at the symmet
 point `q = 1` (`ℏ_q = 0`). This DERIVES Gemini's "magnitude scales with `ℏ_q`"
 intuition and simultaneously **refutes** its `sinh/cosh` transfer-matrix ansatz:
 the true dependence is linear, not hyperbolic. (At the fibre level `q` may be
-complex, giving a non-radial offset; at the archimedean substrate `Im q₀ = 0`,
+complex, giving a non-radial offset; at the archimedean aether `Im q₀ = 0`,
 so the offset is radial.)
 
 Exact saddle locus (`BraidKnotOctonion.ColourCubicDiscriminant`): on the colour

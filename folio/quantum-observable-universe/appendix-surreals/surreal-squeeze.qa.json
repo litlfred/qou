@@ -791,6 +791,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "222c8ae5471d",
+          "ts": "2a3b681d2c36",
+          "lean": "34cbb80b1616"
+        },
+        "result": "pass",
+        "notes": "Objection (Lean is about a generic field, not Der(A)) rebutted: the inequality lives in the ordered field, which the Lean covers in general.",
+        "reviewed_at": "2026-12-11T16:34:41.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the .md places ε in Der(A), the Lean in an ordered field. The inequality the .md asserts is in R(ε) ⊂ No, an instance of the Lean's F, and the hyperreal instance shows the hypotheses are satisfiable. Rebutted."
       }
     ],
     "da-non-sequitur": [
@@ -1975,6 +1994,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "222c8ae5471d",
+          "ts": "2a3b681d2c36",
+          "lean": "34cbb80b1616"
+        },
+        "result": "pass",
+        "notes": "surreal_squeeze_nonarchimedean is a faithful generalisation to any ordered field with an infinitesimal.",
+        "reviewed_at": "2026-12-11T16:34:41.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "surreal_squeeze_nonarchimedean (surreal-squeeze.lean:74): for any linearly ordered field F, strictly monotone ι : ℝ →+* F, ε > 0 with ε < ι r for all r > 0, and δ > 0, ε^3 < (ι δ)^2·ε⁻¹ — the .md's δ²ε⁻¹ > ε³ in R(ε) ⊂ No, generalised; surreal_squeeze_hyperreal instantiates it on ℝ*."
       }
     ],
     "proof-substantive": [

@@ -3,20 +3,20 @@ import QOU.Nuclear.ObservableComplexVolumeVsFullPotential
 set_option autoImplicit false
 
 /-!
-# QOU.QBeta.ModularRayDiagonalPrune — the substrate ray is the diagonal (A2)
+# QOU.QBeta.ModularRayDiagonalPrune — the aether ray is the diagonal (A2)
 
 The A2 modular-involution prune (bean `qou-x341`, 2026-08-15 attack-options
 ledger): a proved constraint on the `u(q₀)` argument BEFORE any scan.
 
-The corpus's fibre→observable bridge sets the substrate fluctuation variable
+The corpus's fibre→observable bridge sets the aether fluctuation variable
 imaginary, `2πb² = i·ln q₀`, i.e. `b = √(ln q₀/2π)·e^{iπ/4}`
 (`OhtsukiTowerBarParity`, header) — so `b²` is purely imaginary and the
-substrate `b` sits ON the ray `arg = π/4`. This file proves what that
+aether `b` sits ON the ray `arg = π/4`. This file proves what that
 implies for the corrected NZ leading form `Im 𝔙(u) = κ_pot·(Re²u − Im²u)`:
 
 * `Re²u − Im²u = Re(u²)` (`imComplexVolume_eq_sq_re`), so the diagonal
   vanishing locus `|Re u| = |Im u|` is exactly `Re(u²) = 0`;
-* the substrate-ray condition `Re(b²) = 0` therefore puts every REAL
+* the aether-ray condition `Re(b²) = 0` therefore puts every REAL
   multiple of `b` on that locus: `Im 𝔙(b·t) = 0` for all real `t`
   (`imCV_zero_on_substrate_ray`);
 * the modular involution `b ↦ b⁻¹` preserves the condition
@@ -25,17 +25,17 @@ implies for the corrected NZ leading form `Im 𝔙(u) = κ_pot·(Re²u − Im²u
 
 **Prune (scope-(a), stated as the theorems above).** Any candidate
 deformation family of the form `u(q) = b(q)·t(q)` with `t(q)` REAL and
-`b(q)` on the substrate ray has leading `Im 𝔙 ≡ 0` identically — it cannot
+`b(q)` on the aether ray has leading `Im 𝔙 ≡ 0` identically — it cannot
 produce ANY nonzero leading-order `S`, independent of the (conditional)
-sign-flip premise. A viable `u(q₀)` must leave the substrate ray by a
+sign-flip premise. A viable `u(q₀)` must leave the aether ray by a
 non-real scaling, not merely rescale along it. This complements the
 real-seed scope-(b) exclusion (`NewtonRealityInvariance`): the real axis
-and the substrate diagonal ray are BOTH now proof-excluded as leading-order
+and the aether diagonal ray are BOTH now proof-excluded as leading-order
 `S` carriers.
 
 ## Honesty
 
-The substrate-ray condition `(b²).re = 0` is an explicit hypothesis (the
+The aether-ray condition `(b²).re = 0` is an explicit hypothesis (the
 `2πb² = i·ln q₀` bridge relation is corpus-established prose + Lean
 elsewhere; this file does not re-derive it). Nothing here constructs
 `u(q₀)`, decides the A-binary (`TauNormalizationChoice`), or touches the
@@ -45,7 +45,7 @@ open link (`qou-82w7`).
 
 - [neumann-zagier1985] Neumann & Zagier, "Volumes of hyperbolic
   three-manifolds," Topology 24 (1985). https://doi.org/10.1016/0040-9383(85)90004-7
-- [leitner2026] QOU/QBeta/OhtsukiTowerBarParity.lean (the imaginary-substrate bridge);
+- [leitner2026] QOU/QBeta/OhtsukiTowerBarParity.lean (the imaginary-aether bridge);
   docs/audits/2026-07-26-sdeformed-channel-signflip.md (the corrected leading form).
 -/
 
@@ -62,10 +62,10 @@ theorem imComplexVolume_eq_sq_re (s : ℝ) (u : ℂ) :
   congr 1
   simp [sq, Complex.mul_re]
 
-/-- **The substrate ray is the diagonal.** If `b² ` is purely imaginary (the
-`2πb² = i·ln q₀` substrate condition), every real multiple of `b` lies on the
+/-- **The aether ray is the diagonal.** If `b² ` is purely imaginary (the
+`2πb² = i·ln q₀` aether condition), every real multiple of `b` lies on the
 diagonal vanishing locus of the leading form: `Im 𝔙(b·t) = 0` for all real
-`t`. A real-scaling family along the substrate ray carries NO leading-order
+`t`. A real-scaling family along the aether ray carries NO leading-order
 `S`. -/
 theorem imCV_zero_on_substrate_ray (s : ℝ) {b : ℂ} (hb : (b ^ 2).re = 0) (t : ℝ) :
     imComplexVolume s (b * (t : ℂ)) = 0 := by

@@ -1,0 +1,27 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a1da9a90abdd",
+          "ts": "d05bec7d15f2",
+          "lean": "155f18eb4458",
+          "lean_path": "folio/leitner2005-formal-groups/lean/Leitner2005/Thesis/Items.lean"
+        },
+        "result": "pass",
+        "notes": "Lean proves both Leibniz slots for π_< on MvPolynomial (no hypothesis on k); narrative monomial computation is the same Leibniz argument",
+        "reviewed_at": "2026-12-11T16:15:38.000Z",
+        "reviewed_sha": "3b24c464eb76bb7087099c65048cd9e88d633ca6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: π_< as in (2.2.2) is a bi-derivation on Sg. Lean prop_2_2_3_left / prop_2_2_3_right (Thesis/Items.lean:29-30) alias PoissonAlgebra.skewedBracket_mul_left/_mul_right (Algebra/Lie/SkewedPoisson.lean:46,55): skewedBracket br (a*a') b = a*skewedBracket br a' b + skewedBracket br a b * a' and the right-slot analogue, proved termwise by Derivation.leibniz and ring, sorry-free. The narrative proof expands π_<(x^I x^J, x^K) on monomials and matches it with x^I π_<(x^J,x^K) + x^J π_<(x^I,x^K), which is the Leibniz rule for ∂_i per summand; the Q-algebra hypothesis is noted as unnecessary in both."
+      }
+    ]
+  }
+}

@@ -33,6 +33,63 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0196163364d1",
+          "ts": "632efd5ab9e8",
+          "lean": "8468d7726f73"
+        },
+        "result": "pass",
+        "notes": "Honest conjecture encoding as explicit postulate classes matching the md's selection principle, sector assignment and triplet.",
+        "reviewed_at": "2026-12-11T16:08:29.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Lean: class EWSelectionPrinciple (electroweak-higgs-torus-link-triplet.lean:83), EWSectorEnumeration (line 101), EWSectorAssignment (line 139) and EWHiggsTorusLinkTriplet (line 172) state the md's postulates as named hypotheses and the conjectured triplet as a separate class. This is a faithful conjecture encoding with no claim of proof."
+      },
+      {
+        "field_hash": {
+          "md": "0196163364d1",
+          "ts": "632efd5ab9e8",
+          "lean": "8468d7726f73"
+        },
+        "result": "warn",
+        "notes": "TIE-BREAK: the four lattice nodes C1/C2/C_sector/C_top match EWSelectionPrinciple/EWSectorEnumeration/EWSectorAssignment/EWHiggsTorusLinkTriplet one to one, and the free W/Z label matches t3Label. But the top node EWHiggsTorusLinkTriplet.identification only fixes a free crossings tuple to (4,6,8) plus restated sector bits, so the Lean carries less than the narrative identification (class B drift: Lean strictly weaker). The 'proved base' and the Scope-of-closure numerics live in other files, not in this ref.",
+        "reviewed_at": "2026-12-11T17:10:40.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet.lean:172-184 (crossings : Fin 3 -> N; identification : crossings 0 = 4 ...); md 'C_top identification | The full map above'"
+      },
+      {
+        "field_hash": {
+          "md": "ead2cc36675f",
+          "ts": "a420af40ef14",
+          "lean": "b51575d7bc26"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: C2 narrative (sigma_1^c closes to T(2,c); parity gives components; Seifert algorithm chi=2-c gives g=k-1; window 0<g<4) matches numComponents_even/odd, isCanonicalGenus_even_iff, isEWCarrier_torusLink_iff; enumeration/order argument matches ew_enumeration and ewTriplet_iff; sector argument matches sector_not_forced_by_link ((q^c)^2 != +-1).",
+        "reviewed_at": "2026-12-11T19:53:18.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet.lean:268"
       }
     ],
     "milnor-amalgamated-flow": [
@@ -54,6 +111,63 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0196163364d1",
+          "ts": "632efd5ab9e8",
+          "lean": "8468d7726f73"
+        },
+        "result": "fail",
+        "notes": "Top class carries a free crossings function whose only field is the conclusion; selection predicate free.",
+        "reviewed_at": "2026-12-11T16:31:41.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class EWHiggsTorusLinkTriplet (electroweak-higgs-torus-link-triplet.lean:172) has a free crossings : Fin 3 -> N with identification : crossings 0 = 4 and 1 = 6 and 2 = 8 plus sector bits copied from EWSectorAssignment, itself free Bool/Int labels; EWSelectionPrinciple has a free isCarrier predicate. crossings := ![4,6,8] inhabits the top class; no object for W, Z or H is linked to T(2,4), T(2,6), T(2,8)."
+      },
+      {
+        "field_hash": {
+          "md": "0196163364d1",
+          "ts": "632efd5ab9e8",
+          "lean": "8468d7726f73"
+        },
+        "result": "fail",
+        "notes": "TIE-BREAK: every class is trivially instantiable. EWSelectionPrinciple.isCarrier is a free predicate (take isCarrier k := k=2 or k in {2,3,4}); EWSectorAssignment.isSinglet/t3Label are free functions whose fields are their own values; EWHiggsTorusLinkTriplet.crossings is a free Fin 3 -> N whose only field is crossings = (4,6,8). The conjecture is therefore vacuous: no instance can fail to exist, so it states nothing about W, Z, H or links. Matches the 2026-11-28 audit verdict VACUOUS-LEAN in the .ts.",
+        "reviewed_at": "2026-12-11T17:10:40.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet.lean:85-91, 142-160, 175-184"
+      },
+      {
+        "field_hash": {
+          "md": "ead2cc36675f",
+          "ts": "a420af40ef14",
+          "lean": "b51575d7bc26"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Ref EWHiggsTorusLinkTriplet is the conjecture predicate on an assignment L, stated on actual braid words; ewTriplet_iff proves it equivalent to EWSelectionPrinciple + CrossingOrdered, and mirror_selection/mirror_not_triplet show C1 alone does not force it. Non-vacuous, ring-first sector part, no measured values. Lean does not prove the physical identification, consistent with kind conjecture.",
+        "reviewed_at": "2026-12-11T19:53:18.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet.lean:268"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1321,6 +1435,63 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0196163364d1",
+          "ts": "632efd5ab9e8",
+          "lean": "8468d7726f73"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the identification is restated as trivially satisfiable labels.",
+        "reviewed_at": "2026-12-11T16:31:41.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The conjecture is the physical identification W <-> T(2,4), Z <-> T(2,6), H <-> T(2,8); L(B) encodes it as numeric labels any instance can supply, so it does not state the identification. The class docstrings are candid that t3Label is a free choice."
+      },
+      {
+        "field_hash": {
+          "md": "0196163364d1",
+          "ts": "632efd5ab9e8",
+          "lean": "8468d7726f73"
+        },
+        "result": "fail",
+        "notes": "TIE-BREAK: strongest case survives. The narrative asserts a physical identification W<->T(2,4), Z<->T(2,6), H<->T(2,8) resting on a selection principle about Bring's genus-4 fiber; the Lean has no particle objects, no links, no genus function (raw k-1 inline) and no Bring surface, and every class is satisfiable by choosing the free data. A reader cannot recover any falsifiable content of the md from EWHiggsTorusLinkTriplet.",
+        "reviewed_at": "2026-12-11T17:10:40.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet.lean:65 ('raw k - 1 / 4 is used inline'), 175-184; md lines 1-9"
+      },
+      {
+        "field_hash": {
+          "md": "ead2cc36675f",
+          "ts": "a420af40ef14",
+          "lean": "b51575d7bc26"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Strongest case: 'Seifert genus' in the selection rule is the genus of the Seifert-algorithm surface (IsCanonicalGenus), with minimality cited (Stallings/Cromwell) and unused, as the md says. The 'Scope of the closure' numerics (N_v, G_F, m_Z/m_W at 50 dps, measured comparisons) have no Lean in this file and live in a conjecture block; acceptable as scope prose but they should not read as derived.",
+        "reviewed_at": "2026-12-11T19:53:18.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet.lean:268"
       }
     ],
     "da-citation-misuse": [

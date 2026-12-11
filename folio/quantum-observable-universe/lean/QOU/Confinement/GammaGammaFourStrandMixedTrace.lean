@@ -10,7 +10,7 @@ At m = 6 exactly six γγ words pass reading 3 without being pure braids. For ea
   `q₀ ≈ 1.10998` (`mixedN_Jb_trace_neg`). The sign comes from one polynomial per word, bounded
   after the substitution `q = 1 + t`, `0 ≤ t ≤ 13/100`.
 
-Archimedean statements (ordering on `ℝ`) sit after the substrate→archimedean wall, in the second section.
+Archimedean statements (ordering on `ℝ`) sit after the aether→archimedean wall, in the second section.
 No empirical number enters: `113/100` is a chosen interval, not a fitted value.
 No `sorry`, no axiom, no `native_decide`, no class.
 

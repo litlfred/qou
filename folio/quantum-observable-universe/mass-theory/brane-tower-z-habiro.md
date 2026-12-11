@@ -40,10 +40,7 @@ If true, the conjecture:
 
 The level-selection rule $n_\star$ forms the open part. A correct $n_\star$ must be a structural invariant of $\mathfrak{H}$, reproduce the empirical $B(\mathfrak{H})$ across atoms, and be derivable without external calibration.
 
-**Empirical observation.** A uniform-depth numerical evaluation sweeping $k \in \{1, 2, 3, 4, 5, 6, 8, 10\}$ across $\{D, T, {}^3\mathrm{He}\}$ shows:
-1. The absolute formula overshoots at every uniform $k$.
-2. The subtractive form has a sign-flip at $k = 2$.
-3. ${}^3\mathrm{He}$ overshoots at every $k \geq 2$ in subtractive form.
+How the probed candidates compare with the measured binding energies is recorded in [the measured comparison](#rem:brane-tower-z-habiro-measured-comparison).
 
 ## Relation to the $q$-Habiro picture
 
@@ -55,9 +52,13 @@ The conjecture is falsifiable by computation:
 1. Pick a candidate $n_\star$ rule.
 2. Compute the projection at $q_0$ for each isotope.
 3. Form the binding $B(\mathfrak{H})$.
-4. Compare with the AME \cite{ame2020} values $\{2.224566, 8.481798, 7.71806\}$ MeV.
+4. Compare with the measured binding energies.
 
-A candidate rule closing all three to within $\sim 5\%$ without per-atom retuning constitutes the empirical signature.
+A candidate rule that closes the light isotopes within a fixed relative tolerance $\varepsilon$, without per-atom retuning, is the empirical signature. Logically, one isotope that every level misses by more than $\varepsilon$ already rules out every level-selection rule for that tolerance, and one isotope missed at depth $k$ rules out the uniform depth $k$. The tolerance used and the measured values are in [the measured comparison](#rem:brane-tower-z-habiro-measured-comparison).
+
+## Formal statement
+
+The two claims are stated separately, and neither is asserted. The first is ring-first: for a unit $q$ in a commutative ring $R$ and the partial sums $S_N \in R[z]$, *Cauchy in the $z$-Habiro topology* means that for every level $n$ the $S_N$ eventually agree modulo $P_n(q,z) = \prod_{k=1}^{n}(1 - q^{-k}z)$. Since $P_m$ divides $P_n$ for $m \le n$, Cauchy at a level implies Cauchy at every lower level. The partial sums are built from the per-generator volumes: with $\Phi$ the per-generator summand (the truncated quantum dilogarithm in $z$, evaluated on a volume), $S_N = \sum_{i<N} \Phi(\hat V_i)$, so $S_{N+1} = S_N + \Phi(\hat V_N)$. This turns the first claim into a statement about single summands. If the partial sums are Cauchy at level $n$ from $N$ on, then each later summand $\Phi(\hat V_i) = (S_{i+1} - S_N) - (S_i - S_N)$ is a difference of two multiples of $P_n$, so it is a multiple of $P_n$. Conversely, if every summand from $N$ on is a multiple of $P_n$, then $S_M - S_N$ is a finite sum of such summands and is a multiple too. So the tower is Cauchy exactly when, at every level, its summands are eventually divisible by $P_n(q,z)$: the summands tend to zero in the $z$-Habiro topology, as in any non-archimedean completion. In particular a tower that stops after finitely many generators is Cauchy, and so is one whose $i$-th summand is divisible by $P_{n(i)}$ for a depth $n(i)$ that grows without bound. Which summand family reproduces $\Phi_q$, and whether its summands are so divisible, is the open part. The second claim takes the projections, the target bindings and the tolerance as symbols. The refutation of a candidate rule is the symbolic statement above: one isotope missed at every level empties the class. No measured value enters either statement.
 
 ## Surviving claims after closure attempts
 

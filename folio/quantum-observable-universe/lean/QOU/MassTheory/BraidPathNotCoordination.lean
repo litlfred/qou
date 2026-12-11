@@ -72,7 +72,7 @@ The linear chain built on these bonds is separately excluded scope **(b)** at
 `q ≠ 1` by `QOU.MassTheory.ChainBondOrderDependence.orderIndependent_iff` with
 `QOU.QBeta.InterfaceScalar.charge_independence_iff` (bean `qou-m07y`). Together:
 the braid's bond set is a path, the path's count is not a degree, and the path
-is not even well defined as a binding functional at the substrate.
+is not even well defined as a binding functional at the aether.
 
 Consistent with `QOU.Mass.CoordinationSaturation`: a bounded-degree bond set
 gives constant `B/A` (the braid's mean degree is `2(A-1)/A → 2`), the complete

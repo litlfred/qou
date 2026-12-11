@@ -2,10 +2,6 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:q-beta-categorical-precision-ladder",
-  lean: {
-    ref: "qou:QOU.BraidKnot.q_beta_categorical_precision_ladder",
-    validation: "not_checked",
-  },
   title:
     "$\\mathfrak{Q}_\\beta$ categorical-derivation precision ladder",
   uses: [],
@@ -38,6 +34,7 @@ export default remark({
     status: "experimental",
   },
   authorNotes: [
+    { kind: "note", date: "2026-12-11", body: "Owner ruling 2026-12-11 (\"Fix errors + stale (Recommended)\"), after the tie-break review (agent:tiebreak-2026-12-11). Dropped the Lean ref `qou:QOU.BraidKnot.q_beta_categorical_precision_ladder`: that theorem only unfolds a definition, so it supported nothing in the remark. A remark needs no Lean (content conventions: Lean optional for `remark`), so the block now carries none. The rung count is made consistent: the boxed product has five rungs after the Form A baseline (the cosine factor and four correction factors), so the prose reads \"five-rung\" throughout (it previously said \"four-rung\" in one place and \"five rungs\" in another)." },
     { kind: "note", date: "2026-12-07", body: "Reclassified from a proposition to a remark: its only support is a fit or a comparison with measured data, so it is not proved (owner card 2026-12-07, thread \"Write mass-theory narrative proofs\")." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): (per [$\\mathfrak{Q}_\\beta$ spectral bridge](#conj:q-beta-spectral-bridge))" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): from [Symbolic $Q$-value of free neutron decay](#prop:neutron-qvalue-symbolic)" },

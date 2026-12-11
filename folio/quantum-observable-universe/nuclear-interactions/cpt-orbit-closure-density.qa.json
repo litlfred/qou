@@ -17,7 +17,7 @@
     "voice-branch-jargon": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Both the \"(\u00a77c)\" tag and \"This block\" are gone from the archimedean boilerplate, which now reads \"What follows invokes real- or complex-analytic constructs\".",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Both the \"(§7c)\" tag and \"This block\" are gone from the archimedean boilerplate, which now reads \"What follows invokes real- or complex-analytic constructs\".",
         "reviewed_at": "2026-08-08T12:00:00Z",
         "reviewer": {
           "kind": "agent",
@@ -1066,7 +1066,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:57.126461Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "The claims in 'CPT-saturation as Type-B fold-orbit closure: deriving $\\\\rho_F \\\\in \\\\{m_e, 2m_e\\\\}$ from crystal structure' are non-vacuous as they make concrete conjectures about 'transpose involution $\\lambda \\mapsto \\lambda^{T}$ \u2014 the Dynkin involution on the $A_{n-1}$ crystal that, after foldi...'.",
+        "notes": "The claims in 'CPT-saturation as Type-B fold-orbit closure: deriving $\\\\rho_F \\\\in \\\\{m_e, 2m_e\\\\}$ from crystal structure' are non-vacuous as they make concrete conjectures about 'transpose involution $\\lambda \\mapsto \\lambda^{T}$ — the Dynkin involution on the $A_{n-1}$ crystal that, after foldi...'.",
         "severity": "minor"
       }
     ],
@@ -1177,6 +1177,25 @@
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
         "notes": "The Lean sibling folio/quantum-observable-universe/particle-interactions/cpt-orbit-closure-density.lean uses a class-conjecture pattern, matching the conjectural nature of 'CPT-saturation as Type-B fold-orbit closure: deriving $\\\\rho_F \\\\in \\\\{m_e, 2m_e\\\\}$ from crystal structure'.",
         "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "537113658fe6",
+          "ts": "893de84bd7cd",
+          "lean": "c620ecc87b1f"
+        },
+        "result": "fail",
+        "notes": "Density is defined by the if-then-else being 'derived'; the conjecture holds by unfolding",
+        "reviewed_at": "2026-12-11T16:40:40.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "cpt_orbit_closure_density (cpt-orbit-closure-density.lean:257) unfolds frobeniusPackingDensityValue, defined (:246) as if isCPTSaturated L then 2*scaleMe else scaleMe, and closes by if_pos; the .md claim that rho_F is a derived consequence of crystal structure is assumed in the definition."
       }
     ],
     "da-citation-misuse": [
@@ -1286,7 +1305,7 @@
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
         "notes": "The Lean sibling folio/quantum-observable-universe/particle-interactions/cpt-orbit-closure-density.lean fails compilation, indicating a reproducibility failure.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/particle-interactions/cpt-orbit-closure-density.lean:1 \u2014 folio/quantum-observable-universe/particle-interactions/cpt-orbit-closure-density.lean:43:51: error: unexpected identifier; expected 'lemma'"
+        "evidence": "folio/quantum-observable-universe/particle-interactions/cpt-orbit-closure-density.lean:1 — folio/quantum-observable-universe/particle-interactions/cpt-orbit-closure-density.lean:43:51: error: unexpected identifier; expected 'lemma'"
       },
       {
         "field_hash": {
@@ -1362,6 +1381,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "537113658fe6",
+          "ts": "893de84bd7cd",
+          "lean": "c620ecc87b1f"
+        },
+        "result": "fail",
+        "notes": "Class A: ρ_F is *defined* by the dichotomy (frobeniusPackingDensityValue := if isCPTSaturated Λ then 2·m_e else m_e), so cpt_orbit_closure_density is if_pos and cpt_boolean_eq_orbit_closure is rfl; the conditional stub class SymmetricCrystalPairProduction has a field whose premise is literally the definition of isCPTSaturated, so it is trivially true. Neither the conjectured identification of the physical Frobenius packing density nor the 'fold = intrinsic bar involution' claim is stated.",
+        "reviewed_at": "2026-12-11T16:02:10.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "md: 'the Frobenius packing-density rule is a derived consequence of crystal structure: ρ_F(K) = m_e if CPTSat(K) is false, 2 m_e if CPTSat(K) is true'. Lean (cpt-orbit-closure-density.lean): noncomputable def frobeniusPackingDensityValue (scaleMe) (Λ) : ℝ := if isCPTSaturated Λ then 2 * scaleMe else scaleMe; theorem cpt_orbit_closure_density ... := by unfold frobeniusPackingDensityValue; exact if_pos hsat; class SymmetricCrystalPairProduction with pair_production : ∀ n Λ, (∀ lam ∈ Λ, partitionTranspose lam ∈ Λ) → isCPTSaturated Λ, where def isCPTSaturated Λ := ∀ lam ∈ Λ, partitionTranspose lam ∈ Λ. The genuine content in the file is partitionTranspose_involutive_of_genuine, which the md does not claim."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -1396,6 +1434,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "537113658fe6",
+          "ts": "893de84bd7cd",
+          "lean": "c620ecc87b1f"
+        },
+        "result": "fail",
+        "notes": "Density is defined by the if-then-else being 'derived'; the conjecture holds by unfolding",
+        "reviewed_at": "2026-12-11T16:40:40.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "cpt_orbit_closure_density (cpt-orbit-closure-density.lean:257) unfolds frobeniusPackingDensityValue, defined (:246) as if isCPTSaturated L then 2*scaleMe else scaleMe, and closes by if_pos; the .md claim that rho_F is a derived consequence of crystal structure is assumed in the definition."
       }
     ],
     "proof-no-self-assuming-projection": [

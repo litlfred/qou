@@ -221,6 +221,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0c26765dfe71",
+          "ts": "723b367de296",
+          "lean": "80acdd65de5d"
+        },
+        "result": "pass",
+        "notes": "proves α_shift(T29)=9, α_shift(T35)=10 and the chain equality q[9][10], ring-universally",
+        "reviewed_at": "2026-12-11T16:42:55.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "alpha_em_shift_chain_statement (predicted-spectra/alpha-em-shift-multiplicative-chain.lean:291) proves alphaShift 2 9 = 9, alphaShift 3 5 = 10, q·[α(T29)]·[α(T35)] = q[9][10] in R_q and under every ring map, plus the seminormal valuation characterisation tying alphaShift to the trace of γ^p. Matches the .md, which explicitly does not claim the product is α⁻¹."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -455,6 +474,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07T23:33:29.067070+00:00"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0c26765dfe71",
+          "ts": "723b367de296",
+          "lean": "80acdd65de5d"
+        },
+        "result": "pass",
+        "notes": "shift values tied to seminormal traces, not just rfl constants; scope disclaimer matches",
+        "reviewed_at": "2026-12-11T16:42:55.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: the shift values are rfl on a definition. Rebutted: the same declaration ties alphaShift to v(trace) of seminormalRep(γ^9), γ^5 via alpha_shift_torus_knot_seminormal, and the .md limits itself to the chain equality."
       }
     ],
     "da-citation-misuse": [

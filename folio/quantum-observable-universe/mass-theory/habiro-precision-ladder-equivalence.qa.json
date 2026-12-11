@@ -160,6 +160,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8a7daa7303fb",
+          "ts": "2d3b7b586d0e",
+          "lean": "21f152165534"
+        },
+        "result": "pass",
+        "notes": "Ref proves the italic claim exactly: unique finite Habiro expansion of any ℤ[u] polynomial with deg a_m ≤ m and the triangle depth bound",
+        "reviewed_at": "2026-12-11T16:29:24.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "habiro_expansion_atomic (sibling habiro-expansion-atomic.lean:385) proves for every p : ℤ[X] a HabiroExpansion (a_m ∈ ℤ[X], deg a_m ≤ m, p = Σ_{m<M} a_m (u;u)_m), coefficientwise uniqueness, and M(M−1) ≤ 2·deg p with M one past the top index (= M_top(M_top+1)/2 ≤ deg p). The .md statement is about the numerator p_w 'like every polynomial in ℤ[u]', so the general form matches."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -421,6 +440,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8a7daa7303fb",
+          "ts": "2d3b7b586d0e",
+          "lean": "21f152165534"
+        },
+        "result": "pass",
+        "notes": "Ref proves the italic claim exactly: unique finite Habiro expansion of any ℤ[u] polynomial with deg a_m ≤ m and the triangle depth bound",
+        "reviewed_at": "2026-12-11T16:29:24.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "habiro_expansion_atomic (sibling habiro-expansion-atomic.lean:385) proves for every p : ℤ[X] a HabiroExpansion (a_m ∈ ℤ[X], deg a_m ≤ m, p = Σ_{m<M} a_m (u;u)_m), coefficientwise uniqueness, and M(M−1) ≤ 2·deg p with M one past the top index (= M_top(M_top+1)/2 ≤ deg p). The .md statement is about the numerator p_w 'like every polynomial in ℤ[u]', so the general form matches."
       }
     ],
     "da-citation-misuse": [

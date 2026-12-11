@@ -308,7 +308,7 @@ theorem pair_knot_Z_N_trace_invariance
 
     This is the load-bearing positive finding (2) from the PR
     #638 closure work: AME data confirms this symmetry directly
-    (substrate-binding difference between ³He and ³H vanishes
+    (aether-binding difference between ³He and ³H vanishes
     after Coulomb correction, to ~0.03 MeV ≈ 0.5%). -/
 -- Ref: [leitner2026] prop:spin-involution-lp-dual-invariance §"Corollary"
 theorem mirror_nucleus_trace_equality

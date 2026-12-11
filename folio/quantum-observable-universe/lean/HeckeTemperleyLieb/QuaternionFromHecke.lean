@@ -62,7 +62,7 @@ LaTeX label: `prop:quaternion-from-hecke-eigenspaces`
 namespace QOU.BraidKnot
 
 /-- The Hecke eigenvalue pair (+q, -q⁻¹) on V ⊗ V, parameterised
-    by the substrate parameter q. At q = 1, recovers the swap
+    by the aether parameter q. At q = 1, recovers the swap
     eigenvalues (+1, -1). -/
 structure HeckeEigenvalues (R : Type*) [Field R] where
   q : R
@@ -83,7 +83,7 @@ structure HeckeEigenvalues (R : Type*) [Field R] where
     modified relation i² = j² = k² = -q⁻¹ (NOT -1), which is
     the Hecke-deformation of the classical quaternion algebra. -/
 class QuaternionFromHecke (R : Type*) [Field R] where
-  /-- The substrate parameter q. -/
+  /-- The aether parameter q. -/
   q : R
   q_ne_zero : q ≠ 0
   /-- The fundamental representation V = R² (spin-½). -/

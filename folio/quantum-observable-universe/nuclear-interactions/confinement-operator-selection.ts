@@ -17,6 +17,11 @@ export default proposition({
   uses: ["prop:frobenius-gram-matrix"],
   authorNotes: [
     {
+      kind: "note",
+      date: "2026-12-11",
+      body: "lean.ref repointed from QOU.Confinement.confinement_operator_selection (which composes fields of the context class BorromeanConfinement, with no instance, and adds a general-n dichotomy the statement does not make) to QOU.Knots.TL.borromean_confinement_selection in QOU/BraidsAndKnots/KauffmanTL3.lean. It conjoins borromean_crossing_minimal (Borromean pure, Brunnian, Jones-nontrivial, 6 crossings; no shorter word nontrivial Brunnian) and the new pure_brunnian_below6_freely_trivial (every pure Brunnian word of length below 6 freely reduces to the empty word), both by decide +kernel; native_decide removed. Jones-polynomial invariance is cited.",
+    },
+    {
       kind: "refined-framing",
       date: "2026-06-17",
       body:

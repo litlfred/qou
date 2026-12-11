@@ -4,7 +4,7 @@ import Mathlib.Tactic
 # QOU.QuantumObservableUniverses.GActionOnSubstrate — conjecture carrier (content-bearing, no instance)
 
 **§3b-cond class axiomatisation** for content block
-[`conj:g-action-on-aether`](../../../quantum-observable-universe/knots-particles-confinement/g-action-on-substrate.md): *Categorical $G = \\mathrm{SU}(2)_L \\times \\mathrm{U}(1)_Y$ action on the Frobenius–Hopf substrate*.
+[`conj:g-action-on-aether`](../../../quantum-observable-universe/knots-particles-confinement/g-action-on-substrate.md): *Categorical $G = \\mathrm{SU}(2)_L \\times \\mathrm{U}(1)_Y$ action on the Frobenius–Hopf aether*.
 
 This is a **conjecture**, and the honest open state is a **content-bearing class
 with no instance** (AGENTS.md §3b-tax). `GActionOnSubstrate` carries the four axioms below — the conjecture's content, not a placeholder.
@@ -19,15 +19,15 @@ is thereby **conditional on it** — rigorous modulo this single named input, pe
 
 namespace QOU.QuantumObservableUniverses
 
-/-- Categorical $G = \\mathrm{SU}(2)_L \\times \\mathrm{U}(1)_Y$ action on the Frobenius–Hopf substrate
+/-- Categorical $G = \\mathrm{SU}(2)_L \\times \\mathrm{U}(1)_Y$ action on the Frobenius–Hopf aether
 
     Conjectural class — see [`conj:g-action-on-aether`](../../../quantum-observable-universe/knots-particles-confinement/g-action-on-substrate.md). -/
 class GActionOnSubstrate where
   -- Witness: computations/none
   /- **Conjecture statement** (from manuscript):
 
-      Let $A$ be a Frobenius–Hopf substrate
-([substrate axioms](#def:frobenius-hopf-aether)) in $\mathbf{C} =
+      Let $A$ be a Frobenius–Hopf aether
+([aether axioms](#def:frobenius-hopf-aether)) in $\mathbf{C} =
 \mathbf{Rep}(\mathrm{SU}_q(2))$. Then $A$ admits a unique
 $G$-equivariant structure for $G = \mathrm{SU}(2)_L \times
 \mathrm{U}(1)_Y$ compatible with the path-α torus-link identification
@@ -98,7 +98,7 @@ end GActionOnSubstrate
 /-! ## Open conjecture — hypothesis-only (no global instance)
 
 The conjecture is the *existence* of a `GActionOnSubstrate` instance:
-that the substrate admits the unique `G`-equivariant structure of
+that the aether admits the unique `G`-equivariant structure of
 Axioms (G-1)–(G-4), from which a closed form for `N_sym(q)` is intended to follow (the
 composition rule across hosts is open; see the `N_sym` docstring).  Per
 `AGENTS.md §3b-cond` we provide **no global instance** (which would

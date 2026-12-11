@@ -337,6 +337,7 @@ export default chapter({
         // before the stability arc; its dep def:atom-knot is at the head of
         // this section, so the edge is now backward and intra-chapter.
         "jsj-decomposition-linearity",
+        "jsj-decomposition-linearity-proof",
         "stable-atom",
         "stable-atom-properties",
         "stable-atom-decidable",

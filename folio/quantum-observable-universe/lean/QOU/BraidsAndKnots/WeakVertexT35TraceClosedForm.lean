@@ -53,7 +53,7 @@ trace is `−1` (`chi21_T35`); on the trivial block it is `q¹⁰`.  Hence
 positive braid on three strands.  This is an identity of Laurent polynomials, independent of the
 Wedderburn route, and pins the result to a published invariant.
 
-## Value at the substrate
+## Value at the aether
 
 At the input `q₀`, `W(q₀) ≈ 1.18748` (an evaluation, with no Lean: owner card 2026-12-11).  The value
 `≈ 0.7036` published in `obs:hadron-half-life-verification` is reproduced by neither convention's

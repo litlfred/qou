@@ -29,8 +29,6 @@
     "groebner-shirshov",
     "mass-endomorphism"
   ],
-  "leanRef": "qou:QOU.ParticleInteractions.CrossingGradedMassExpansion",
   "text": "crossing-graded-mass-expansion.md",
-  "leanSource": "crossing-graded-mass-expansion.lean",
   "provenance": "authored"
 }

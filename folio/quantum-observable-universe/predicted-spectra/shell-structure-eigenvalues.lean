@@ -141,7 +141,7 @@ end QOU.Archimedean
 The shell-structure proposition is conditional on
 [`def:borromean-quark`](../observations/borromean-quark.md): the
 ground-state energy scale `E₀` is supplied by the electron-proton
-crossing energy at the substrate parameter, which is the Borromean-quark
+crossing energy at the aether parameter, which is the Borromean-quark
 mass calibration. We axiomatise that single conjectural input as a
 content-bearing class (per AGENTS.md §3b-tax — fields carry the
 conjecture's content, not a bare `True`), then **derive** the genuine

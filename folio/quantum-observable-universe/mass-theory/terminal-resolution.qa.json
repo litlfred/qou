@@ -1919,6 +1919,25 @@
         "reviewed_at": "2026-11-21T17:30:00.000Z",
         "reviewed_sha": "df85ca0b9cd707f7e4e793afb1c901254ac9ccee",
         "evidence": "Independent re-QA of #8897 at df85ca0b9c. Lean proves the stated propositions, not weaker ones: (i) unconditional identity, (ii) injective and surjective under the four stated nonvanishing hypotheses. Lean sibling lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms surjective/terminal_resolution/injective/det_eq = [propext, Classical.choice, Quot.sound]."
+      },
+      {
+        "field_hash": {
+          "md": "383ee651f7a2",
+          "ts": "d223a81d5497",
+          "lean": "4e52d6d521f9"
+        },
+        "result": "pass",
+        "notes": "Splitting identity and bijection stated over a field with the .md's hypotheses; determinant in companion det_eq.",
+        "reviewed_at": "2026-12-11T16:42:40.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "terminal_resolution (terminal-resolution.lean:141) assumes q ≠ 0, q^2+1 ≠ 0, q^4+1 ≠ 0, 3 ≠ 0 and proves neutronMass - protonMass = kappaD q (d - u), injectivity and surjectivity of (u, d) ↦ (protonMass, neutronMass), with protonMass = S_uu + 2 S_ud, neutronMass = 2 S_ud + S_dd and S the convention-D pair trace pairMassD; det_eq (:91) gives determinant 3κ^2. This is the .md (i) and (ii)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2577,6 +2596,25 @@
         "reviewed_at": "2026-11-21T17:30:00.000Z",
         "reviewed_sha": "df85ca0b9cd707f7e4e793afb1c901254ac9ccee",
         "evidence": "Independent re-QA of #8897 at df85ca0b9c. Lean and .md now state the same hypotheses and the same bijection; see proof-narrative-lean-equiv."
+      },
+      {
+        "field_hash": {
+          "md": "383ee651f7a2",
+          "ts": "d223a81d5497",
+          "lean": "4e52d6d521f9"
+        },
+        "result": "pass",
+        "notes": "Objection that S_ab is not the .md's closed form is rebutted by pairMassD_eq; all parts proved.",
+        "reviewed_at": "2026-12-11T16:42:40.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: pairSkein is the H2A Markov trace, not (q^3 μ_a + q^{-1} μ_b)/(q^2+1). Rebutted: neutron_sub_proton (terminal-resolution.lean:71) rewrites via pairMassD_eq and kappaD_eq, and the bijection is proved by explicit inverse (injective, surjective) under κ ≠ 0, 3 ≠ 0, so S(B) is fully covered."
       }
     ],
     "da-citation-misuse": [

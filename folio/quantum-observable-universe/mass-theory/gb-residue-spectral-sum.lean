@@ -31,7 +31,7 @@ residue values.  The narrative form of those fields is given by:
 A full constructive Lean formalisation of those propositions
 requires the Hecke-algebra + GS-filtration + Habiro-ring
 infrastructure (multi-week effort, deferred to the algebraic-
-substrate layer in `QOU.AlgebraicSubstrate`).  The class-based
+aether layer in `QOU.AlgebraicSubstrate`).  The class-based
 form below is sufficient to (a) drop the `opaque` axioms,
 (b) discharge the proof obligation in `spectral_sum_finite`, and
 (c) make the instance data explicit at the call site.
@@ -101,7 +101,7 @@ class GBResidueSpectralSum (R : Type*) [CommRing R] [LinearOrder R] where
   /-- The confinement-level cutoff `ℓ(K, q)`.  Strata above this
       give zero contribution. -/
   levelBound : ℕ
-  /-- The substrate parameter. -/
+  /-- The aether parameter. -/
   q : R
   /-- The roots of unity indexed by filtration level. -/
   roots : Fin levelBound → RootOfUnity R

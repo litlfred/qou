@@ -52,7 +52,7 @@ theorem instantiates, never restated verbatim in the conclusion.
 done to its values is `≤`; the strand counts and valences are `ℕ`. Nothing is
 measured and nothing is archimedean, so the `Φ₁` values live in a generic
 ordered `R` (contrast `ch4_lp_dual_binding`, whose `E_bind_CH` is a measured
-bond energy and is `ℝ` by meaning). The substrate evaluation is `R := ℝ`. -/
+bond energy and is `ℝ` by meaning). The aether evaluation is `R := ℝ`. -/
 
 namespace QOU.Molecular
 

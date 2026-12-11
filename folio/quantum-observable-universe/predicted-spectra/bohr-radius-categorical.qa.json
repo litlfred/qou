@@ -78,6 +78,46 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4b2130a2f532",
+          "ts": "edfca09e6464",
+          "lean": "99efc1f78f54",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/bohr_radius_categorical.lean"
+        },
+        "result": "fail",
+        "notes": "Self-assuming projection: Phi_kin and Phi_Coul are free functions in the context and claim_virial_balance is a field the theorem returns, so the context is inhabited by Phi_kin = Phi_Coul; the ts ref QOU.MassTheory.bohr_radius_categorical does not match the declared namespace QOU.Archimedean; the md (a conj:) still opens with '**Proposition.**' (Class A).",
+        "reviewed_at": "2026-12-11T15:58:13.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: a candidate a₀^cat = ℏ/(m_e c α_EM) 'at which a postulated kinetic Markov-trace contribution Φ₁^kin and a postulated EM-coupling Coulomb contribution Φ₁^Coul are equal', with α_EM = 1/(q[9]_q[10]_q), and the admission that defining Φ₁^kin, Φ₁^Coul as Hecke-algebraic objects is open. Lean: class BohrRadiusCategoricalContext with Phi_kin Phi_Coul : ℝ → ℝ and claim_virial_balance : Phi_kin (bohrRadiusCategorical ...) = Phi_Coul (bohrRadiusCategorical ...) (lean/QOU/MassTheory/bohr_radius_categorical.lean:32-54); theorem bohr_radius_categorical [ctx] ... := by refine ctx.claim_virial_balance (l.59-62), in namespace QOU.Archimedean (l.25). The Hecke algebra, the dressed transfer matrix and the q-formula for α_EM are absent, and the 'theorem' restates its hypothesis."
+      },
+      {
+        "field_hash": {
+          "md": "4b2130a2f532",
+          "ts": "cf6532c885d3",
+          "lean": "99efc1f78f54",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/bohr_radius_categorical.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Conjecture with no narrative proof, yet the Lean has a theorem bohr_radius_categorical that 'proves' the virial balance by returning the class field claim_virial_balance; there is nothing in the prose for it to be equivalent to.",
+        "reviewed_at": "2026-12-11T19:53:02.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "bohr_radius_categorical.lean:59"
       }
     ],
     "proof-statement-integrity": [
@@ -93,6 +133,46 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4b2130a2f532",
+          "ts": "edfca09e6464",
+          "lean": "99efc1f78f54",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/bohr_radius_categorical.lean"
+        },
+        "result": "fail",
+        "notes": "self-assuming projection: := ctx.claim_virial_balance with free Phi_kin, Phi_Coul",
+        "reviewed_at": "2026-12-11T16:42:56.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "bohr_radius_categorical (lean/QOU/MassTheory/bohr_radius_categorical.lean:59) \"proves\" Phi_kin(a0) = Phi_Coul(a0) by refine ctx.claim_virial_balance, where BohrRadiusCategoricalContext has free Phi_kin, Phi_Coul : ℝ → ℝ. The class is trivially inhabited (both zero) and the theorem fakes a proof of the conjectured balance."
+      },
+      {
+        "field_hash": {
+          "md": "4b2130a2f532",
+          "ts": "cf6532c885d3",
+          "lean": "99efc1f78f54",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/bohr_radius_categorical.lean"
+        },
+        "result": "fail",
+        "notes": "REREVIEW 2026-12-11: Self-assuming projection: BohrRadiusCategoricalContext carries claim_virial_balance as a field and the theorem is `refine ctx.claim_virial_balance`. Phi_kin and Phi_Coul are instance-chosen fields, so Phi_kin := Phi_Coul makes the class trivially inhabited; the statement is vacuous.",
+        "reviewed_at": "2026-12-11T19:53:02.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "bohr_radius_categorical.lean:53"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -471,6 +551,46 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4b2130a2f532",
+          "ts": "edfca09e6464",
+          "lean": "99efc1f78f54",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/bohr_radius_categorical.lean"
+        },
+        "result": "fail",
+        "notes": "Lean is a projection of the claim from a trivially inhabitable context",
+        "reviewed_at": "2026-12-11T16:42:56.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: L(B) is a theorem whose body is the class field carrying its own conclusion, and Phi_kin, Phi_Coul are unconstrained functions, so any instance can set them equal. The objection survives; the .md says the kinetic/Coulomb pieces are only postulated, which the Lean does not reflect."
+      },
+      {
+        "field_hash": {
+          "md": "4b2130a2f532",
+          "ts": "cf6532c885d3",
+          "lean": "99efc1f78f54",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/bohr_radius_categorical.lean"
+        },
+        "result": "fail",
+        "notes": "REREVIEW 2026-12-11: Block is conj: but the .md opens with '**Proposition.**' and the Lean cites prop:bohr-radius-categorical at a stale archimedean-universe path. The prose also claims the formulation 'establishes' the relationship and quotes a numeric value 5.29e-11 m at q_0; Lean has neither the dressed transfer matrix nor alpha_EM = 1/(q[9]_q[10]_q).",
+        "reviewed_at": "2026-12-11T19:53:02.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "bohr_radius_categorical.lean:7"
       }
     ],
     "da-citation-misuse": [

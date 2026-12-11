@@ -1263,6 +1263,25 @@
         "severity": "major",
         "evidence": "categorical-fourier-transform-exists.md:1 'Over the categorical-coordinate ring R[i, q^±1], the Wick rotation F[f](xi) := L[f](-i xi) ... is well defined and equals the categorical Fourier transform tr_M(exp_q(i xi .) . f)'; categorical-fourier-transform-exists.lean:44-46 '(L : CategoricalLaplace A) (s : Irreps → R_q) : ∃ F : CategoricalFourier A Irreps, ∀ j f, F.project j f = L.transform f (s j)'; QIntegralTransforms.lean:46-48 'monoidal_mul : ∀ (f g : A → A) (s) (q_conv : (A → A) → (A → A) → (A → A)), transform (q_conv f g) s = fun x => transform f s (transform g s x)' and :54-56 'monoidal_unit : ∀ s, transform id s = id'",
         "notes": "Vacuous hypothesis structure: because monoidal_mul quantifies over every q_conv, taking q_conv := fun _ _ => id with monoidal_unit gives T_f ∘ T_g = id for all f, g, hence (g = id) transform f s = id for every f - every CategoricalLaplace is the constant identity, so the Fourier witness is exactly the input-ignoring id the docstring says it replaced (CategoricalFourier.project_const in the -unique file proves the same degeneracy on the Fourier side). Also class C/B: R_q is Z[q,q^-1] (no i, which the narrative proof says is required), s is an arbitrary family rather than -i xi, and the identification with tr_M(exp_q(i xi .) f) is absent. Smallest fix: strengthen the Lean - make the q-convolution a single fixed field/parameter of CategoricalLaplace (not ∀ q_conv), type spectral values over CategoricalCoordinateRing and set s = -i_coord * xi; the tr_M identification needs the pairing as data."
+      },
+      {
+        "field_hash": {
+          "md": "d0fb16a25ef9",
+          "ts": "8636218b030d",
+          "lean": "349f2951d83e"
+        },
+        "result": "fail",
+        "notes": "Conjecture (bean qou-kdos, no lean.ref) whose sibling 'proves' existence by copying L.monoidal_mul, a law quantified over every q_conv, i.e. exactly the unfixed convolution the md names as the reason the statement is open; the structure is degenerate (project_const in the -unique sibling) and the spectral parameter is a free s, not −iξ (Class A, fake proof of an open claim).",
+        "reviewed_at": "2026-12-11T16:03:35.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: F[f](ξ) := L[f](−iξ) 'is well defined and equals ... tr_M(exp_q(iξ·)·f)' and, if L is monoidal, F(f ∗_q g) = F(f)·F(g); 'The statement is open because the q-convolution ∗_q has not been fixed as a single product'. Lean: theorem CategoricalFourier.exists (L : CategoricalLaplace A) (s : Irreps → R_q) : ∃ F, ∀ j f, F.project j f = L.transform f (s j) with monoidal := fun j f g q_conv => L.monoidal_mul f g (s j) q_conv (categorical-fourier-transform-exists.lean:42-49). CategoricalLaplace.monoidal_mul and CategoricalFourier.monoidal quantify over all q_conv : (A → A) → (A → A) → (A → A) (lean/QOU/Core/QIntegralTransforms.lean:34-36, 46-48), which forces project j to be constant (CategoricalFourier.project_const in the -unique sibling). No tr_M, exp_q or i appears; docstring still says \\label{prop:categorical-fourier-exists}."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1332,6 +1351,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d0fb16a25ef9",
+          "ts": "8636218b030d",
+          "lean": "349f2951d83e"
+        },
+        "result": "fail",
+        "notes": "Co-located Lean 'proves' existence of a CategoricalFourier built from a CategoricalLaplace whose monoidal law quantifies over every q_conv, which forces the transform to be constant (=id); the existence is vacuous and does not state the conjecture.",
+        "reviewed_at": "2026-12-11T16:47:08.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "CategoricalFourier.exists (categorical-fourier-transform-exists.lean:42) builds project j f := L.transform f (s j) and inherits monoidal from L.monoidal_mul; in QIntegralTransforms.lean:46-56 monoidal_mul ranges over all q_conv and monoidal_unit pins transform id s = id, so every L.transform f s = id (cf. CategoricalFourier.project_const). The .md conjecture (Wick rotation over R[i,q^±1] equals tr_M(exp_q(iξ·)·f), convolution theorem) is not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1604,6 +1642,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d0fb16a25ef9",
+          "ts": "8636218b030d",
+          "lean": "349f2951d83e"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the sibling Lean presents a vacuous existence (degenerate structure) as 'existence of the categorical Fourier transform', while the conjecture's actual content has no Lean statement.",
+        "reviewed_at": "2026-12-11T16:47:09.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: S(B) is an open conjecture about the Wick rotation F[f](ξ)=L[f](-iξ) and a convolution theorem; L(B) (categorical-fourier-transform-exists.lean:42) gives an existential over structures that, by the all-q_conv monoidal law, collapse to constant projections, so it is vacuously satisfied and proves a fake version. The .ts drops the lean ref but the sibling docstring still claims existence."
       }
     ],
     "da-citation-misuse": [

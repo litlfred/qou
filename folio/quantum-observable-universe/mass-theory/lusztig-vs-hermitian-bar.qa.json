@@ -117,6 +117,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3141be6f548d",
+          "ts": "ce63459a8724",
+          "lean": "45bb630e5649"
+        },
+        "result": "pass",
+        "notes": "Lean states exactly the .md claim on the parameter: q^-1 = (conj q)^-1 iff Im q = 0, for q != 0.",
+        "reviewed_at": "2026-12-11T16:38:29.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem lusztig_eq_hermitian_iff_real (q : C) (hq : q != 0) : q^-1 = (conj q)^-1 <-> q.im = 0 (lusztig-vs-hermitian-bar.lean), proved via inv_inj and conj_im. This is the .md's 'coincide on the parameter q iff Im(q) = 0'; the four-channel table is explicitly non-claimed."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -378,6 +397,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3141be6f548d",
+          "ts": "ce63459a8724",
+          "lean": "45bb630e5649"
+        },
+        "result": "pass",
+        "notes": "Lean states exactly the .md claim on the parameter: q^-1 = (conj q)^-1 iff Im q = 0, for q != 0.",
+        "reviewed_at": "2026-12-11T16:38:29.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem lusztig_eq_hermitian_iff_real (q : C) (hq : q != 0) : q^-1 = (conj q)^-1 <-> q.im = 0 (lusztig-vs-hermitian-bar.lean), proved via inv_inj and conj_im. This is the .md's 'coincide on the parameter q iff Im(q) = 0'; the four-channel table is explicitly non-claimed."
       }
     ],
     "da-citation-misuse": [

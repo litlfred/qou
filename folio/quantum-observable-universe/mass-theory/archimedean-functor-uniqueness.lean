@@ -2,6 +2,7 @@ import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Topology.ContinuousOn
 import Mathlib.Tactic
+import QOU.Transcendental.MassTheory.BlochRigidity.Instance
 
 
 /-!
@@ -290,5 +291,51 @@ theorem blochSuslinUniqueness_iff (D : ℝ → ℝ) :
     real line (`D(x) = Im Li₂(x) + arg(1-x) log|x| = 0` for real `x`). -/
 instance instBlochSuslinUniquenessZero : BlochSuslinUniqueness (0 : ℝ → ℝ) :=
   (blochSuslinUniqueness_iff 0).mpr rfl
+
+/-! ## The statement on `ℂ ∖ {0,1}` (2026-12-11)
+
+The real-slice theorem `archimedean_functor_uniqueness` above is degenerate
+(`blochSuslinUniqueness_iff`).  The block's statement lives on
+`ℂ ∖ {0,1}`, with Suslin's orientation of the five-term relation and the two
+Bloch–Wigner symmetries `D(1/z) = -D(z)`, `D(z̄) = -D(z)`.  On that domain
+hypothesis (C2), Bloch–Suslin rigidity, is no longer an assumption: it is the
+proved instance `blochSuslinRigidity_blochD` for the full-plane Bloch–Wigner
+function `FiveTermProof.blochD`.  So (C1) alone gives uniqueness up to one real
+scalar, and one non-zero normalisation fixes the scalar. -/
+
+/-- **Uniqueness up to one real scalar, on `ℂ ∖ {0,1}`.**  Any functional
+    `τ_arch` that is continuous off `{0,1}`, has the Bloch–Wigner symmetries and
+    satisfies Suslin's five-term relation (hypothesis (C1)) is a real multiple of
+    the Bloch–Wigner dilogarithm.  Hypothesis (C2) is discharged by the proved
+    instance `blochSuslinRigidity_blochD`. -/
+theorem archimedean_functor_uniqueness_blochD (τ_arch : ℂ → ℝ)
+    (h_cont : ContinuousOn τ_arch {0, 1}ᶜ) (h_sym : BlochSymmetric τ_arch)
+    (h_five : SuslinFiveTerm τ_arch) :
+    ∃ c : ℝ, ∀ z : ℂ, z ≠ 0 → z ≠ 1 → τ_arch z = c * FiveTermProof.blochD z :=
+  archimedean_functor_uniqueness_complex FiveTermProof.blochD τ_arch h_cont h_sym h_five
+
+/-- **The normalisation fixes the scalar.**  If in addition `τ_arch` agrees with
+    the Bloch–Wigner dilogarithm at one point where `D ≠ 0` (here `z = i`, where
+    `D(i) > 0`), then `τ_arch = D` on all of `ℂ ∖ {0,1}`: the scalar is `1`.  The
+    archimedean-limit requirement of the statement supplies such agreement. -/
+theorem archimedean_functor_eq_blochD (τ_arch : ℂ → ℝ)
+    (h_cont : ContinuousOn τ_arch {0, 1}ᶜ) (h_sym : BlochSymmetric τ_arch)
+    (h_five : SuslinFiveTerm τ_arch)
+    (h_norm : τ_arch Complex.I = FiveTermProof.blochD Complex.I) :
+    ∀ z : ℂ, z ≠ 0 → z ≠ 1 → τ_arch z = FiveTermProof.blochD z := by
+  obtain ⟨c, hc⟩ := archimedean_functor_uniqueness_blochD τ_arch h_cont h_sym h_five
+  have hI0 : Complex.I ≠ 0 := Complex.I_ne_zero
+  have hI1 : Complex.I ≠ 1 := by
+    intro h; have := congrArg Complex.im h; simp at this
+  have hpos := FiveTermProof.blochD_I_pos
+  have hc1 : c = 1 := by
+    have h1 := hc Complex.I hI0 hI1
+    rw [h_norm] at h1
+    have : (c - 1) * FiveTermProof.blochD Complex.I = 0 := by linarith
+    rcases mul_eq_zero.mp this with h | h
+    · linarith
+    · exact absurd h hpos.ne'
+  intro z hz0 hz1
+  rw [hc z hz0 hz1, hc1, one_mul]
 
 end QOU.Archimedean

@@ -28,7 +28,6 @@
     "keystone-discharge",
     "graded-mikusinski"
   ],
-  "leanRef": "qou:QOU.AppendixSurreals.B1SoftSharpnessTheorem.b1_soft_sharpness",
   "text": "b1-soft-sharpness-theorem.md",
   "provenance": "authored"
 }

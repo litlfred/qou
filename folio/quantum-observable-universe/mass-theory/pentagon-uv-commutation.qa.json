@@ -48,6 +48,66 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d11cb6ffb240",
+          "ts": "b36ce9b8b29a",
+          "lean": "8de2579a1f63",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/PentagonUvCommutation.lean"
+        },
+        "result": "warn",
+        "notes": "Conjecture with an honest conditional Lean, but the conditions restate the claim: u, v, tau_desc are free structure data and residual_in_descended plus hker (tau_desc R_q = 0) force R_q = 0 directly; u, v are not tied to level-shift conjugates of V_i (Class A2/C). Disclosed in the .ts status; rests on conj:descended-level-zero.",
+        "reviewed_at": "2026-12-11T16:01:23.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: level-shift conjugates U_i, V_j at adjacent jet levels satisfy U_i V_j = q V_j U_i on ker tau_n, so the Faddeev-Kashaev pentagon applies. Lean pentagon_uv_commutation_inter_level (lean/QOU/StandardModel/PentagonUvCommutation.lean:273) takes d : PentagonInterLevelDescent R A (fields q, u, v : A, tau_desc idempotent, residual_in_descended : tau_desc (u*v - q.(v*u)) = u*v - q.(v*u)) and hker : d.tau_desc d.residual = 0, and concludes u*v = q.(v*u) by rewriting. The two hypotheses together are equivalent to the conclusion, so the theorem is a restatement; the jet-sequence model jetPentagonDescent shows the structure is inhabited, but by operators unrelated to V_i. No unconditional claim is faked, and the .ts status note states the conditionality."
+      },
+      {
+        "field_hash": {
+          "md": "d11cb6ffb240",
+          "ts": "b36ce9b8b29a",
+          "lean": "8de2579a1f63",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/PentagonUvCommutation.lean"
+        },
+        "result": "fail",
+        "notes": "TIE-BREAK: the md carries a '## Proof' section (steps 1-4) and reads as an established remark, while the Lean only shows the inter-level relation under hypotheses that already contain it. Step-by-step: step 1 cites the braid relation, but the Lean step is hatV_pair_commutes_of_farCommuting (far commutation, a different relation); steps 2-3 match tau_hat_involutive and descended_scalars_commute; step 4, the decisive one, is pentagon_uv_commutation_inter_level, whose structure fields make u, v free elements with no tie to 'level-shift conjugates of V_i, V_j'. The narrative presents as derived what the Lean assumes (class A2/C), and it never states the conjectural status that the .ts records (owner 2026-11-30).",
+        "reviewed_at": "2026-12-11T17:15:17.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/StandardModel/PentagonUvCommutation.lean:168-185, 273-281; folio/quantum-observable-universe/mass-theory/pentagon-uv-commutation.md '## Proof' steps 1-4"
+      },
+      {
+        "field_hash": {
+          "md": "b028f93cdb55",
+          "ts": "b4b8bef22f9e",
+          "lean": "8de2579a1f63",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/PentagonUvCommutation.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Conjecture; the prose 'What is established' paragraph accurately describes the Lean: tau_hat_involutive / tau_hat_tau_desc / tau_hat_tau_trans for an idempotent projection, and pentagon_uv_commutation_inter_level only under residual_in_descended plus hker, which the prose itself says already give the conclusion.",
+        "reviewed_at": "2026-12-11T19:53:00.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "PentagonUvCommutation.lean:273"
       }
     ],
     "milnor-amalgamated-flow": [
@@ -82,6 +142,66 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d11cb6ffb240",
+          "ts": "b36ce9b8b29a",
+          "lean": "8de2579a1f63",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/PentagonUvCommutation.lean"
+        },
+        "result": "fail",
+        "notes": "The Lean 'proves' u v = q v u from hypotheses equivalent to it (residual_in_descended field plus hker : tau_desc R_q = 0) over free u, v, tau_desc; nothing ties u, v to level-shift conjugates of V_i, so the conjecture is restated, not stated.",
+        "reviewed_at": "2026-12-11T16:38:34.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem pentagon_uv_commutation_inter_level (lean/QOU/StandardModel/PentagonUvCommutation.lean:273) takes d : PentagonInterLevelDescent R A (free q, u, v, idempotent tau_desc, residual_in_descended : tau_desc(u v - q v u) = u v - q v u) and hker : tau_desc residual = 0, concluding u * v = q * (v * u). The two hypotheses together are the conclusion; the .md's claim about U_i, V_j at adjacent jet levels on ker tau_n is not encoded (disclosed as conditional in .ts, but a proof-shaped restatement)."
+      },
+      {
+        "field_hash": {
+          "md": "d11cb6ffb240",
+          "ts": "b36ce9b8b29a",
+          "lean": "8de2579a1f63",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/PentagonUvCommutation.lean"
+        },
+        "result": "fail",
+        "notes": "TIE-BREAK: self-assumption. PentagonInterLevelDescent.residual_in_descended says tau_desc(R_q) = R_q, and the theorem's hypothesis hker says tau_desc(R_q) = 0, so together they give R_q = u*v - q*(v*u) = 0, which is the conclusion; the proof is two rewrites. u, v, q and tau_desc are free structure data. The witness jetPentagonDescent only shows the hypotheses can hold for operators (jetScaleQ, jetAscend) that are not the md's U_i, V_j; it does not make the statement about the brane tower non-circular.",
+        "reviewed_at": "2026-12-11T17:15:17.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/StandardModel/PentagonUvCommutation.lean:181-185, 273-281, 444-458"
+      },
+      {
+        "field_hash": {
+          "md": "b028f93cdb55",
+          "ts": "b4b8bef22f9e",
+          "lean": "8de2579a1f63",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/PentagonUvCommutation.lean"
+        },
+        "result": "fail",
+        "notes": "REREVIEW 2026-12-11: The lean.ref pentagon_uv_commutation_inter_level is self-assuming: the structure field residual_in_descended (tau_desc R_q = R_q) plus hypothesis hker (tau_desc R_q = 0) give R_q = 0 directly, i.e. u v = q (v u) is assumed. u, v are abstract fields, not level-shift conjugates of V-hat_i. A conjecture's Lean ref names a theorem that 'proves' the conjecture's display by assumption.",
+        "reviewed_at": "2026-12-11T19:53:00.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "PentagonUvCommutation.lean:183"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -343,6 +463,66 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d11cb6ffb240",
+          "ts": "b36ce9b8b29a",
+          "lean": "8de2579a1f63",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/PentagonUvCommutation.lean"
+        },
+        "result": "fail",
+        "notes": "The Lean 'proves' u v = q v u from hypotheses equivalent to it (residual_in_descended field plus hker : tau_desc R_q = 0) over free u, v, tau_desc; nothing ties u, v to level-shift conjugates of V_i, so the conjecture is restated, not stated.",
+        "reviewed_at": "2026-12-11T16:38:34.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem pentagon_uv_commutation_inter_level (lean/QOU/StandardModel/PentagonUvCommutation.lean:273) takes d : PentagonInterLevelDescent R A (free q, u, v, idempotent tau_desc, residual_in_descended : tau_desc(u v - q v u) = u v - q v u) and hker : tau_desc residual = 0, concluding u * v = q * (v * u). The two hypotheses together are the conclusion; the .md's claim about U_i, V_j at adjacent jet levels on ker tau_n is not encoded (disclosed as conditional in .ts, but a proof-shaped restatement)."
+      },
+      {
+        "field_hash": {
+          "md": "d11cb6ffb240",
+          "ts": "b36ce9b8b29a",
+          "lean": "8de2579a1f63",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/PentagonUvCommutation.lean"
+        },
+        "result": "fail",
+        "notes": "TIE-BREAK: objection survives. The md asserts U_i V_j = q V_j U_i for level-shift conjugates of the traced volumes V_i, V_j at adjacent jet levels, and calls the argument a proof. The Lean has no jet levels, no level-shift operator and no link between u, v and hatV; its conditional theorem is equivalent to its hypotheses. The .ts also flags QOU.MTowerF10.no_qWeyl_of_character (no q-Weyl relation with r != 1 for adjacent Hecke letters with equal non-zero character values), which the md does not mention and which bears directly on the premise.",
+        "reviewed_at": "2026-12-11T17:15:17.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/StandardModel/PentagonUvCommutation.lean:273-281; pentagon-uv-commutation.ts:28"
+      },
+      {
+        "field_hash": {
+          "md": "b028f93cdb55",
+          "ts": "b4b8bef22f9e",
+          "lean": "8de2579a1f63",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/PentagonUvCommutation.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Lean module docstring is stale against the prose: it says the operators 'satisfy the quantum-torus relation' on B_lambda^trans and cites a 'Substantive derivation: 4 steps in the narrative .md' (hatV_pair_commutes_of_farCommuting, hatV_braid_quadratic_swap), while the .md says 'This is not a proof' and contains no 4-step derivation.",
+        "reviewed_at": "2026-12-11T19:53:00.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "PentagonUvCommutation.lean:1"
       }
     ],
     "da-citation-misuse": [

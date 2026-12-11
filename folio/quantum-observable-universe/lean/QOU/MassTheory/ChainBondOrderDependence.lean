@@ -1,7 +1,7 @@
 import Mathlib.Tactic
 
 /-!
-# The linear-chain bond sum is ordering-dependent unless the substrate is classical
+# The linear-chain bond sum is ordering-dependent unless the aether is classical
 
 `atom_braid_word_3A` builds an atom's braid word from
 `ordering = ['p']*Z + ['n']*N` — a hard-coded arrangement of the nucleons on a
@@ -37,7 +37,7 @@ chain arrangement-dependent, at every `A ≥ 3`.
 `QOU/QBeta/InterfaceScalar.charge_independence_iff` proves (sorry-free)
 `L_pp = L_nn ↔ h = 0 ↔ q = 1`. Combining it with `not_orderIndependent_of_ne`:
 **the linear-chain bond sum is arrangement-independent only in the classical
-limit**, where the Hecke structure collapses. At the substrate `q₀ ≠ 1` there is
+limit**, where the Hecke structure collapses. At the aether `q₀ ≠ 1` there is
 no assignment of bond scalars that repairs it.
 
 Scope **(b)**, invariant named (the two `A = 3` rearrangements above). What it

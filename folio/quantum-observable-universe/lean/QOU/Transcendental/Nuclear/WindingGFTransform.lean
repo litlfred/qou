@@ -18,7 +18,7 @@ lies outside the annulus: the physical effective Stokes coefficient
 requires analytic continuation. The continuation vehicle is the DGG
 quantum A-polynomial annihilator (eq C.7 of [dimofte-gaiotto-gukov2013],
 glyph-decoded and grid-certified in-corpus by
-`qbeta_g3_annihilator_certification.py`, re-certified at the substrate
+`qbeta_g3_annihilator_certification.py`, re-certified at the aether
 point by the qou-3bp8 W1 probe), whose expanded scalar form is carried
 here as the conditional class `FourOneIndexAnnihilated` (§3b-cond: a
 cited literature input, NOT proved here — everything downstream is
@@ -92,7 +92,7 @@ hypotheses for the three rows at their arguments — row `m` at `w`, row
   `c₋ · F_{m−1}(w/s) + P_m(w) · F_m(w) + c₊ · F_{m+1}(s·w) = 0`
 
 with `c₋ = −s^{m+1}w + s^{−m−1}w⁻¹`, `c₊ = −s^{m−1}w + s^{−m+1}w⁻¹`, and
-`P_m` the middle Laurent polynomial. Since `|1/s| > 1` at the substrate,
+`P_m` the middle Laurent polynomial. Since `|1/s| > 1` at the aether,
 solving for `F_{m−1}(w/s)` is the exact outward continuation step. -/
 theorem gf_three_term {s : ℝ} (hs : 0 < s) {I : ℤ → ℤ → ℝ}
     [A : FourOneIndexAnnihilated s I] {m : ℤ} {w : ℂ} (hw : w ≠ 0)
@@ -212,7 +212,7 @@ theorem A_omega_eq_tsum (S : ℝ → ℝ)
 /-! ## Entirety of square-dominated winding families
 
 The qou-3bp8 decay finding: the leading q̃-power of `I(0,e)` grows
-quadratically (`lead(e) = T(⌈e/2⌉) ≈ e²/8`), which forces the substrate
+quadratically (`lead(e) = T(⌈e/2⌉) ≈ e²/8`), which forces the aether
 values to decay SUPER-exponentially in `e` once past the pre-asymptotic
 hump (measured onset ≈ e ≈ 30–40: `I(0,28) ~ 0.09`, `I(0,40) ~ 2·10⁻⁵`).
 The #4433 "radius of convergence exactly 1" diagnostic sampled only

@@ -804,7 +804,7 @@
           "in_degree": 1,
           "cone_size": 58,
           "depth": 19,
-          "pagerank": 0.00009,
+          "pagerank": 9e-05,
           "edge_span_max": 3,
           "edge_span_mean": 3,
           "worst_target": ""
@@ -1433,6 +1433,25 @@
           "agent_model": "claude-opus-4-8",
           "agent_date": "2026-07-11"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3b3b3aa55366",
+          "ts": "50f422180357",
+          "lean": "66fe0884d526"
+        },
+        "result": "fail",
+        "notes": "Placeholder trace: existential witnessed by tr = (n/2+1)·x, trSummand = id; carries no information",
+        "reviewed_at": "2026-12-11T16:28:38.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "descartes_knot_eigenbasis (descartes-knot-eigenbasis.lean:577) states ∃ mt : DescartesMarkovTrace D, ∀ n i, ∃ x, mt.trSummand n i x ≠ 0 and is proved by choosing z := 1, tr := (n/2+1)·x, trSummand := fun _ _ x => x (:580-585), independent of the Hecke algebra. The .md's eigenbasis of V_phys is not stated (caveat concedes)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1800,6 +1819,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3b3b3aa55366",
+          "ts": "50f422180357",
+          "lean": "66fe0884d526"
+        },
+        "result": "warn",
+        "notes": "Vacuous existential, but the caveat discloses that the corollary is not formalised",
+        "reviewed_at": "2026-12-11T16:28:38.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection survives: the existential in :577 is satisfied by a trace unrelated to V^⊗n; mitigated because the caveat says the trace is a placeholder and the corollary is not formalised, and companion descartes_n3_both_detected (:618) is honest about not separating channels."
       }
     ],
     "da-citation-misuse": [

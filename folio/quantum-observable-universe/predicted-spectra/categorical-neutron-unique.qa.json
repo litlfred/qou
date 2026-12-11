@@ -1384,6 +1384,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "341613a98569",
+          "ts": "59ae30da9095",
+          "lean": "401d5527553b"
+        },
+        "result": "pass",
+        "notes": "uniqueness of NF coordinates for the Borromean word; position dependence (L1 ≠ L2) included",
+        "reviewed_at": "2026-12-11T16:42:56.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "CategoricalNeutron.unique_normal_form (predicted-spectra/categorical-neutron-unique.lean:83) proves any coordinate vector evaluating to (s1(s2 − c))³ in all Hecke-type algebras equals borromeanPow c 3, and BorromeanNF.L1 c ≠ BorromeanNF.L2 c. This matches the .md claim that the normal form of a fixed word is unique and depends on positions."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1701,6 +1720,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "341613a98569",
+          "ts": "59ae30da9095",
+          "lean": "401d5527553b"
+        },
+        "result": "warn",
+        "notes": "labels and the S₃ closure-isotopy claim are not encoded; Lean identical to the proton one",
+        "reviewed_at": "2026-12-11T16:42:56.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: L(B) has no quark labels and no statement about closure isotopy under S₃ permutation, and is the same as CategoricalProton.unique_normal_form. Partially rebutted: the normal-form uniqueness, the core claim, is faithful; the isotopy sentence is unformalised and undisclosed."
       }
     ],
     "da-citation-misuse": [

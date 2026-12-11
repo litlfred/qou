@@ -1269,6 +1269,25 @@
         "reviewed_at": "2026-12-11T15:39:04.635Z",
         "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
         "evidence": "md items 1-3 vs descartes-braid-structure.lean descartes_braid_structure_statement: Rcheck braid relation and match with BurauB3.rck, rho3 (on V3 = V^{x3}) injective generically and under any injective specialisation t->q^{-2}; Dic3 card 12, psi(sigma2)=xa 4 = alpha^2 beta, braid relation, closure = top, onto S3 with images (0 1),(1 2); colour-sector embeddings injective, S5-conjugate, distinct. Axioms standard (compiled with private BurauB3Faithful olean)."
+      },
+      {
+        "field_hash": {
+          "md": "05c6e69a8d5f",
+          "ts": "733ff1fda1ef",
+          "lean": "6eb7fe27da20"
+        },
+        "result": "pass",
+        "notes": "Equivalent, sorry-free: descartes_braid_structure_faithful bundles the Hecke/braid relations of the U_q(sl2) R-matrix, injectivity of the Burau-based ρ_3 under any injective specialisation of Z[t,t⁻¹] (item 1, the narrative Magnus–Peluso / Δ⁴ argument), |Dic_3| = 12 with braid relation and generation (item 2), Dic_3 ↠ S_3 and three distinct S_5-conjugate colour embeddings (item 3). Minor Class D: Lean σ₂ = xa 2 (βα²) vs .md α²β, and ψ into SU(2) is modelled by abstract QuaternionGroup 3.",
+        "reviewed_at": "2026-12-11T16:02:40.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: (1) ρ_3 : B_3 → Aut(V^⊗3) faithful for transcendental q; (2) σ1 ↦ β, σ2 ↦ α²β gives ψ : B_3 → SU(2) with image Dic_3 of order 12, not faithful; (3) B_3 → Dic_3 ↠ S_3 surjective, composed with conjugate copies S_3 ↪ S_5. Sibling descartes-braid-structure.lean:405, theorem descartes_braid_structure_faithful (hq : q * qinv = 1) proves the conjunction of descartes_braid_structure (Ř braid relation, Fintype.card Dic3 = 12, dic3 braid relation, Subgroup.closure {σ1, σ2} = ⊤, Function.Surjective dic3ToS3, colourSectorHom injective and pairwise distinct), rCheckOp = BurauB3.rck, Function.Injective (rho3 tL), and injectivity of rho3 qU for every injective φ : Z[T,T⁻¹] → S with T ↦ q⁻². The narrative proof (descartes-braid-structure-proof.md) explains the same route: Burau summand at t = q⁻², kernel of the t = −1 specialisation ⟨Δ⁴⟩, Δ² ↦ t³I, plus the q^{e(b)} twist on V_{3/2}."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1338,6 +1357,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "05c6e69a8d5f",
+          "ts": "733ff1fda1ef",
+          "lean": "6eb7fe27da20"
+        },
+        "result": "warn",
+        "notes": "Items 1-3 substantively stated; 'ψ not faithful' and 'mutually conjugate' copies not stated explicitly",
+        "reviewed_at": "2026-12-11T16:28:15.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "descartes_braid_structure_faithful (descartes-braid-structure.lean:405) states the R-matrix braid relation, R-check = Burau rck, injectivity of rho3 at generic q and under any injective φ with T 1 ↦ q^-2 (item 1), |Dic3| = 12 with braid relation and generation (item 2), Dic3 ↠ S3 surjective, colour-sector maps injective with distinct images (item 3). Non-faithfulness of ψ and mutual conjugacy of the S3 copies are not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1645,6 +1683,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "05c6e69a8d5f",
+          "ts": "733ff1fda1ef",
+          "lean": "6eb7fe27da20"
+        },
+        "result": "warn",
+        "notes": "Objection largely rebutted; two minor sub-claims left implicit",
+        "reviewed_at": "2026-12-11T16:28:15.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection that faithfulness is asserted, not proved, is rebutted by QOU.BurauB3.rho3_generic_injective inside :405. Remaining gap: the .md's 'ψ is not faithful' (needs B3 infinite) and 'mutually conjugate copies' are not in the conjunction; small and not disclosed."
       }
     ],
     "da-citation-misuse": [

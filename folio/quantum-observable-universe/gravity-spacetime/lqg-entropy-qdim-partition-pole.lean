@@ -617,7 +617,7 @@ theorem qou_lqg_partition_pole_instance {q : ℝ} (hq : 1 < q) :
 
 /-- **Unconditional resolution of the `LQGEntropyQDimPartitionPole` hypotheses**
     for genuine QOU quantum-group data `([2j + 1]_q, [j]_q[j + 1]_q)` over all
-    non-trivial punctures `j ∈ ½ℤ_{>0}` and every substrate parameter `q > 1`. -/
+    non-trivial punctures `j ∈ ½ℤ_{>0}` and every aether parameter `q > 1`. -/
 theorem qou_lqg_partition_pole_holds (q : ℝ) (hq : 1 < q) :
     ∃ lo hi : ℝ, 0 < lo ∧
       LQGEntropyQDimPartitionPole (qouPunctureQDim q) (qouCasimir q) lo hi :=

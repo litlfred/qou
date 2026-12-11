@@ -8,7 +8,7 @@ import Mathlib.Tactic.LinearCombination
 
 **What this settles.** Two normalised Markov traces on `H₃(q)` circulate in the
 corpus and give *different* values on the Borromean braid `β_Bor` (they differ
-by `1.9554e-4` at the substrate — the "convention D vs convention C" split of
+by `1.9554e-4` at the aether — the "convention D vs convention C" split of
 [`docs/audits/2026-06-09-binding-trace-convention-split.md`]):
 
 * **convention D** — the Jones / Temperley–Lieb closure, weight vector
@@ -44,7 +44,7 @@ expanded in the Frobenius basis `tr = Σ_λ y_λ χ^λ` over `λ ⊢ 3`. The `H�
 hypotheses `hnorm`, `hsigma`, `hsigmasigma` below are exactly these three
 equations). `q⁻¹` is carried as a separate element `qi` with `q * qi = 1`, so
 every statement here is **division-free** and lives over a generic commutative
-domain — the fibre (formal `q`) side of the substrate/archimedean wall, per
+domain — the fibre (formal `q`) side of the aether/archimedean wall, per
 AGENTS §7c. Nothing below mentions `ℝ`, an ordering, or a numerical `q₀`.
 
 ## The result

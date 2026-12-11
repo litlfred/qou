@@ -56,7 +56,7 @@ What is NOT in that prior art, and is what this file contributes:
 
 1. **The `iff`, quantified over `q`** — `bondOfTz_even_iff` /
    `bondOfTz_even_iff_classical`.  The prior work computes the difference at the
-   substrate; this characterises *when it vanishes at all*, and the answer is
+   aether; this characterises *when it vanishes at all*, and the answer is
    only `q = 1`.  That turns a measured defect into a structural exclusion.
 2. **The energy level, including the writhe term** — `writheExponent_odd` shows
    the writhe normalisation is *itself* purely `T_z`-odd, so it adds a second odd
@@ -161,7 +161,7 @@ theorem hq_eq_zero_iff {q : ℝ} (hq0 : 0 < q) : hq q = 0 ↔ q = 1 := by
 /-- **The bond layer is charge-symmetric only in the classical limit.**
 
 For every `q > 0`, the interface family is even in `T_z` iff `q = 1`.  So at any
-genuine deformation — the substrate sits at `q₀ ≈ 1.10998` — the bond channel
+genuine deformation — the aether sits at `q₀ ≈ 1.10998` — the bond channel
 carries a nonzero `T_z`-odd part, and it is the deformation itself that breaks
 charge symmetry.  No choice of `q > 1` avoids this. -/
 theorem bondOfTz_even_iff_classical {q : ℝ} (hq0 : 0 < q) :
@@ -196,7 +196,7 @@ theorem writheExponent_odd (tz : ℝ) : weightOfTz tz - 1 / 2 = -tz / 2 := by
   unfold weightOfTz; ring
 
 /-- **The p–p and n–n bond energies differ**, for every `q` whose deformation
-lies in `(0,1)` — which includes the substrate, where `h(q₀) ≈ 0.209`.
+lies in `(0,1)` — which includes the aether, where `h(q₀) ≈ 0.209`.
 
 This is the energy-level form of §3 and is a one-line consequence of
 `bondL_strictMono`, already proved in the imported file: the bond energy is

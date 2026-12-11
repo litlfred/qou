@@ -68,7 +68,7 @@ theorem qexp_barSplit (u : ℂ) : Complex.exp u = Complex.cosh u + Complex.sinh 
   (Complex.cosh_add_sinh u).symm
 
 /-- **Single-`τ` non-independence (conjecture, §3b).** The bar-odd channel
-`barOdd(a)` (the `c₃`/`Q_β` swing across substrate anchors `a`) and the bar-even
+`barOdd(a)` (the `c₃`/`Q_β` swing across aether anchors `a`) and the bar-even
 channel `barEven(a)` (the mass/binding correction) both **factor through one**
 elliptic modular parameter `τ(a)`: there are fixed profiles `f, g` (the
 θ-even/θ-odd quotients of the elliptic `R`) with `barOdd = f ∘ τ` and
@@ -101,7 +101,7 @@ theorem channels_locked {barOdd barEven τ : ℝ → ℝ}
 (`FaddeevPhiEllipticFreedom.faddeevPhi_mul_elliptic`) lives on the period lattice
 `⟨ib, i/b⟩`; the modular parameter of that lattice is the period ratio
 `τ = ω₂/ω₁ = (i/b)/(ib) = 1/b²`. So the single modular parameter of
-`SingleTauChannelClosure` is **substrate-derived** — a fixed function `τ = 1/b²`
+`SingleTauChannelClosure` is **aether-derived** — a fixed function `τ = 1/b²`
 of the Faddeev modulus `b`, **not** a free fit. This is the concrete object whose
 (archimedean) evaluation the `c₃` cross-anchor swing would have to track; it turns
 the "single `τ`" from an abstract hypothesis into a computable prediction. The

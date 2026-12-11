@@ -11,10 +11,9 @@ import { conjecture } from "../../schema/builders";
  * is the deuteron (A=2) base case accumulated through the
  * Littlewood-Richardson weight tower.
  *
- * Conditional-class status (AGENTS.md §3b-cond): the missing
- * `WenzlAOperator` instance (universal H_9+ extracts, research-grade)
- * IS the conjecture; the convergence theorem is fully Lean-verified
- * (`Nat.rec`) modulo that instance hypothesis. The downstream
+ * Conjecture: the class `WenzlAOperator` carries the boxed recursion as
+ * its field and has no instance; the Lean theorem only iterates that
+ * field (`Nat.rec`), so it does not prove the recursion (bean qou-qkev). The downstream
  * dependency cone reaches `conj:crystal-graph-realization` through
  * `prop:crystal-r-matrix-sub-lemma`.
  *
@@ -27,7 +26,7 @@ export default conjecture({
   label: "conj:operator-valued-combiner-convergence",
   tracking: ["qou-qkev"],
   title:
-    "Operator-valued combiner convergence: " +
+    "Operator-valued combiner recursion: " +
     "$\\chi^\\lambda(\\beta_{\\mathrm{atom}})$ assembles from the deuteron base case",
   uses: [
     "prop:crystal-r-matrix-sub-lemma",
@@ -35,6 +34,7 @@ export default conjecture({
   ],
   cites: ["wenzl1988"],
   defines: [],
+  tracking: ["qou-qkev", "qou-30to"],
   lean: {
     ref: "qou:QOU.BraidKnot.OperatorValuedCombiner.WenzlAOperator.operator_valued_combiner_convergence",
     validation: "stub",
@@ -59,6 +59,11 @@ export default conjecture({
     "section-3b-cond",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Kind changed proposition -> conjecture (owner card 2026-12-11, \"Apply all\"): the boxed recursion is the field WenzlAOperator.branching_recursion of a class with no instance, and the Lean theorem only iterates it; cv(A) and w(A) are not tied to a character or an LR weight. Tracking bean qou-qkev (prove or refute the recursion; earlier bean qou-30to).",
+    },
     {
       kind: "status",
       date: "2026-12-11",

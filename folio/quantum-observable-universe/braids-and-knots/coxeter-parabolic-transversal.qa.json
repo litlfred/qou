@@ -1700,6 +1700,50 @@
         "evidence": "QOU.Machinery.CoxeterParabolic.coxeter_parabolic_transversal (lean/HeckeTemperleyLieb/CoxeterCommutingTransversal.lean:364): any CoxeterSystem, for M i j = 3 with [i,j,i] reduced (resp. M i j = 2, [i,j] reduced): parabolic membership <-> image of the 6 (resp. 4) cell words + injectivity [item 1]; uniqueness of IsMinRep in a coset, bijectivity of (minreps x cell) -> W (gives existence), length additivity [item 2]; braid relation (resp. commutation) of mulStep descent actions on W -> R over any CommRing [item 3]. #print axioms: standard three only.",
         "notes": "Independent re-review after the lean.ref bundling fix; reviewer did not author the fix. Bean qou-kmab."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "53fef2426170",
+          "ts": "f0277d7deea6",
+          "lean": "5b1d990f4507",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/CoxeterCommutingTransversal.lean"
+        },
+        "result": "pass",
+        "notes": "coxeter_parabolic_transversal states items 1-3 for m = 3 and m = 2 under the single reducedness hypothesis.",
+        "reviewed_at": "2026-12-11T16:34:42.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "coxeter_parabolic_transversal (lean/HeckeTemperleyLieb/CoxeterCommutingTransversal.lean:364): under M i j = 3 and IsReduced [i,j,i] (resp. M i j = 2, IsReduced [i,j]) — parabolic membership iff image of the 6 (resp. 4) cell words with injectivity; uniqueness of minimal coset representatives, bijectivity of (minreps × cell) → W and ℓ(u·x) = ℓ u + ℓ x; braid relation (resp. commutation) of the mulStep actions on W → R over any CommRing. Same hypotheses and conclusions as the .md."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "53fef2426170",
+          "ts": "f0277d7deea6",
+          "lean": "5b1d990f4507",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/CoxeterCommutingTransversal.lean"
+        },
+        "result": "pass",
+        "notes": "Objection (reducedness hypothesis) rebutted: the .md states it as the hypothesis and discharges it elsewhere.",
+        "reviewed_at": "2026-12-11T16:34:42.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the reducedness of s_i s_j s_i is assumed. The .md makes it the explicit hypothesis (\"suppose the single word … is reduced\") and explains it is discharged by the geometric representation / residue collapse. Rebutted."
+      }
     ]
   },
   "updated_at": "2026-12-08T00:19:59.195Z",

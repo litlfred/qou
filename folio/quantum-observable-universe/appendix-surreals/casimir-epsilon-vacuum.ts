@@ -2,12 +2,9 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:casimir-epsilon-vacuum",
+  tracking: ["qou-8kbo"],
   title:
     "Casimir force as $\\mathrm{st}$-image of $\\varepsilon$-vacuum density gradient",
-  lean: {
-    ref: "qou:QOU.Observations.CasimirEpsilonVacuum",
-    validation: "stub",
-  },
   uses: [
     "conj:vacuum-epsilon",
     "conj:archimedean-stpart",
@@ -44,6 +41,7 @@ export default conjecture({
     status: "experimental",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Lean: the earlier encoding stored the Casimir energy formula as a class field (with QOU.Transcendental.Observations.CasimirEpsilonVacuumReal deriving from it), so it said nothing about the claim; it is in fsh-guts at retired-lean/empty-conjecture-lean-2026-12-11/ (owner card 2026-12-11, \"Retire Lean + beans (Recommended)\"). The conjecture stands with no Lean link until its objects exist; the missing objects are tracked by qou-8kbo. The plate mode-count scaffolding QOU.Observations.CasimirModeCountFunctor stays, without its bridge instance." },
     {
       kind: "refined-framing",
       date: "2026-05-31",

@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 /-!
 # QOU.Conjectures.KnotFactorFrobeniusPairing — binding as a Markov-trace defect
 
-The **binding** carrier of `conj:knot-factor-frobenius-pairing`
+The **binding** carrier of `prop:knot-factor-frobenius-pairing`
 (`folio/quantum-observable-universe/mass-theory/knot-factor-frobenius-pairing.md`):
 
   `B_bulk(Z, N) = E₀ · (|tr_M(W_free)| − |tr_M(W_atom)|)`.
@@ -28,7 +28,7 @@ multiplicative trace), the log form is additive over the summands
 The braid-level half (Markov trace = pairing with a central knot factor) is a
 theorem: `QOU.BraidKnot.KnotFactorFrobeniusPairing`, `QOU.Hecke.KnotFactor`.
 
-LaTeX label: `conj:knot-factor-frobenius-pairing`
+LaTeX label: `prop:knot-factor-frobenius-pairing`
 
 ## References
 

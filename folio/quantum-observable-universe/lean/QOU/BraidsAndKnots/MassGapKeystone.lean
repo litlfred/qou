@@ -57,13 +57,13 @@ Contents (all sorry-free):
     `QOU.Torsion.massGapBound`;
   * `substrateGap_of_uniform_gapValue` — if every tower level's
     `gapValue` (first excited eigenvalue) is ≥ `massGapBound q`,
-    the substrate gap holds (uses `vacuum_eigenvalue` +
+    the aether gap holds (uses `vacuum_eigenvalue` +
     `eigenvalues_mono`);
   * `CrossingFiltration` + `substrateGap_of_crossingFiltration` —
     S1c strategy (iii) "min-energy-per-crossing" reduced to a single
     named hypothesis: if every non-vacuum eigenvalue carries at least
     one crossing's energy `E_×(q)`, then for `1 < q ≤ 2` the
-    substrate gap follows (since `Δ_q = E_×(q)·(q−1)² ≤ E_×(q)`
+    aether gap follows (since `Δ_q = E_×(q)·(q−1)² ≤ E_×(q)`
     there). What remains for S1c is *establishing* the filtration
     for the concrete tower — the research-grade step.
 
@@ -177,7 +177,7 @@ theorem massGapBound_one_add_eps_bounds {ε : ℝ} (h0 : 0 < ε) :
 def towerSpectrum (tms : ℕ → CategoricalTransferMatrix) : ℕ → Set ℝ :=
   fun n => Set.range (tms n).eigenvalues
 
-/-- Uniform-in-`n` substrate gap, conditional form (§3b-cond
+/-- Uniform-in-`n` aether gap, conditional form (§3b-cond
     conditional-class pattern), parametrized by the level-`n`
     excitation spectrum.  Downstream consumers take this class as an
     explicit `[Instance]` hypothesis per the conditional-class
@@ -193,7 +193,7 @@ class SubstrateGap (q : ℝ) (spectrum : ℕ → Set ℝ) : Prop where
     transfer matrices has its first excited eigenvalue (`gapValue`)
     bounded below by `massGapBound q` — i.e. the per-level
     `YangMillsMassGap.mass_gap` inequality holds uniformly — then the
-    uniform-in-`n` substrate gap holds on the tower spectrum.
+    uniform-in-`n` aether gap holds on the tower spectrum.
 
     The proof uses exactly the spectral interface of
     `def:categorical-transfer-matrix`: the vacuum eigenvalue is `0`
@@ -230,9 +230,9 @@ class CrossingFiltration (q : ℝ) (tms : ℕ → CategoricalTransferMatrix) : P
   per_crossing : ∀ n k, (tms n).eigenvalues k ≠ 0 →
     minCrossingEnergy q ≤ (tms n).eigenvalues k
 
-/-- **S1c-(iii) reduction.** In the substrate window `1 < q ≤ 2`
+/-- **S1c-(iii) reduction.** In the aether window `1 < q ≤ 2`
     (which contains the physical `q₀ ≈ 1.11`), the crossing-energy
-    filtration implies the uniform substrate gap: there
+    filtration implies the uniform aether gap: there
     `(q − 1)² ≤ 1`, so `Δ_q = E_×(q)·(q−1)² ≤ E_×(q)`, and any
     eigenvalue dominating one crossing's energy dominates the gap
     bound.

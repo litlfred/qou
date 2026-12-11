@@ -26,11 +26,12 @@ Main results (provable from the FilteredAlgebra axioms alone):
 3. `J_quot_decomposes` : the `J` filtration produces a strictly
    descending chain at each rank where the algebra is non-trivial.
 
-Consequence: spectral sequence pages E_r^{ℓ,*} stratify by
-curvature-rank, and the six-term mass formula is the rank-by-rank
-decomposition of the Markov-trace pairing.
+These are facts about an abstract filtered algebra. The stratification of
+the GB filtration by curvature-rank (`conj:curvature-rank-gb-stratification`)
+is open and is not encoded here: the GB filtration of `H_n(q)` is not yet
+constructed as a `FilteredAlgebra`.
 
--- Ref: [leitner2026] prop:curvature-rank-gb-stratification
+-- Ref: [leitner2026] conj:curvature-rank-gb-stratification
 -/
 
 namespace QOU.WedderburnMass
@@ -124,37 +125,5 @@ theorem J_strict_chain
   lt_of_le_of_ne (Φ.J_decreasing r) (fun heq => h.2 (heq ▸ h.1))
 
 end FilteredAlgebra
-
-/-- **Curvature-rank is the GB filtration depth** (corollary of the
-    structure proved above): the unique non-negative integer `r`
-    such that `T ∈ J^r \ J^{r+1}`, when finite. -/
-def gbDepth {R : Type u} {A : Type v}
-    [CommRing R] [Ring A] [Algebra R A]
-    (Φ : FilteredAlgebra R A) (T : A) (r : ℕ) : Prop :=
-  FilteredAlgebra.InStratum Φ r T
-
-/-- **Mass-formula stratification (statement form).**
-    The Markov-trace pairing `tr : A → R` decomposes as a
-    telescoping sum over GB strata:
-
-      tr T = Σ_{r=0}^∞ [tr (T mod J^{r+1}) - tr (T mod J^r)]
-
-    Each term is the trace of the curvature-rank-`r` stratum
-    contribution.  This is the categorical statement; the explicit
-    six-term identification is in
-    `prop:curvature-rank-gb-stratification` (.md).  -/
-theorem mass_formula_stratification_existence
-    {R : Type u} {A : Type v}
-    [CommRing R] [Ring A] [Algebra R A]
-    (Φ : FilteredAlgebra R A)
-    (tr : A →ₗ[R] R) :
-    -- Existence claim: the trace functional descends through the
-    -- filtration to a sequence of stratum-functionals.
-    ∃ (tr_strat : ℕ → A →ₗ[R] R),
-      ∀ T : A, ∀ r : ℕ, T ∈ Φ.J r → tr_strat r T = tr T := by
-  -- For each r, take tr_strat r = tr restricted via inclusion.
-  refine ⟨fun _ => tr, ?_⟩
-  intro T r _hT
-  rfl
 
 end QOU.WedderburnMass

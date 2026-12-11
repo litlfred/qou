@@ -1333,6 +1333,25 @@
         "reviewed_sha": "06a3439cc5ff0cdc91182a4199f03868f80ab9b8",
         "severity": "major",
         "evidence": "nuclear_knot_classification proves classifyByMassNumber A = borromean for A >= 4, a lookup unrelated to the md claim (a(N) = product of (1 - eps_i)). eps_i ('Frobenius norm deviation') is not defined; the A=3 row lists one pair where A=3 has three; the factor targets the empirical BW formula."
+      },
+      {
+        "field_hash": {
+          "md": "f894cdb883db",
+          "ts": "31f1ef209a3c",
+          "lean": "bb7cf7de44a3"
+        },
+        "result": "fail",
+        "notes": "Intent mismatch (Class A/B): the .md states a(N) = prod (1 - eps_i) with eps = h^2 (amphicheiral) and -h (chiral); the ref'd Lean only unfolds a hand-written if-chain classifyByMassNumber to return .borromean for A >= 4. The pair-product claim is not encoded; bindingScale carries decimal volume literals.",
+        "reviewed_at": "2026-12-11T16:00:15.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: the closure of N(Z,N) in H_3(R,q) gives a(N) = prod_{i} (1 - eps_i), eps = h^2 = (q-q^-1)^2 for pp/nn pairs and eps = -h for pn pairs. Lean nuclear_knot_classification (mass-theory/nuclear-knot-classification.lean) is '(Z N : N) (hA : Z + N >= 4) : classifyByMassNumber (Z + N) = .borromean', proved by unfolding the def classifyByMassNumber (if A <= 1 ... else .borromean) and rw [if_neg ...]. That is true by definition of a lookup the file itself chose and is unrelated to the product formula; neither eps_i, h, nor a(N) appears. The proof .md is labelled 'Argument (not a proof)' and also argues a different (4_1 / Borromean identification) claim."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1402,6 +1421,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f894cdb883db",
+          "ts": "31f1ef209a3c",
+          "lean": "bb7cf7de44a3"
+        },
+        "result": "fail",
+        "notes": "lean.ref unfolds a hand-written if-chain classifyByMassNumber to return .borromean for A >= 4; the .md's pair product a(N) = prod (1 - eps_i) with eps = h^2 or -h is not encoded.",
+        "reviewed_at": "2026-12-11T16:38:32.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem nuclear_knot_classification (Z N) (hA : Z + N >= 4) : classifyByMassNumber (Z + N) = .borromean (nuclear-knot-classification.lean), proved by rw [if_neg ...] on a def the file itself chooses; bindingScale carries decimal volume literals. Neither eps_i, h = q - q^-1 nor a(N) appears, so the Lean states a different (and definitional) claim."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1823,6 +1861,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f894cdb883db",
+          "ts": "31f1ef209a3c",
+          "lean": "bb7cf7de44a3"
+        },
+        "result": "fail",
+        "notes": "lean.ref unfolds a hand-written if-chain classifyByMassNumber to return .borromean for A >= 4; the .md's pair product a(N) = prod (1 - eps_i) with eps = h^2 or -h is not encoded.",
+        "reviewed_at": "2026-12-11T16:38:32.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem nuclear_knot_classification (Z N) (hA : Z + N >= 4) : classifyByMassNumber (Z + N) = .borromean (nuclear-knot-classification.lean), proved by rw [if_neg ...] on a def the file itself chooses; bindingScale carries decimal volume literals. Neither eps_i, h = q - q^-1 nor a(N) appears, so the Lean states a different (and definitional) claim."
       }
     ],
     "da-citation-misuse": [

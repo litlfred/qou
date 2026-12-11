@@ -55,7 +55,7 @@ primitive data with polynomial hypotheses `c * δ = 1` and `w * (δ² − 1) = 1
 §7c is satisfied for free — nothing here is over `ℝ`, nothing needs an ordering,
 and no square root or division appears.
 
-At the substrate `δ = q + q⁻¹ ≈ 2.01` with `q ≈ 1.11`, so `δ² − 1 ≈ 3.05`; both
+At the aether `δ = q + q⁻¹ ≈ 2.01` with `q ≈ 1.11`, so `δ² − 1 ≈ 3.05`; both
 hypotheses hold with room.
 
 ## What this does NOT do

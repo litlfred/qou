@@ -16,7 +16,7 @@ cosh-vs-cos discrepancy"* — the idea being that `q₀` is close enough to `1` 
 hyperbolic ratio is a small perturbation of the trigonometric one.
 
 **That explanation is false, and this file is the reason stated as a theorem rather
-than as arithmetic at one point.** For *every* admissible `η` — not just the substrate
+than as arithmetic at one point.** For *every* admissible `η` — not just the aether
 value — the two ratios sit on **opposite sides of `1`**:
 
     `cosh(aη)/cosh(bη) < 1 < cos(aη)/cos(bη)`     for `0 < aη < bη < π/2`.
@@ -24,7 +24,7 @@ value — the two ratios sit on **opposite sides of `1`**:
 So swapping `cosh` for `cos` does not perturb the answer by a percent; it moves it
 across `1`, in the direction *away* from the SM value `0.8814 < 1`. A residual below
 `1` cannot be "the cost of using `cosh`", because `cos` is worse. Measured at the
-substrate point, the `cosh ↔ cos` difference is `30.6 %`, against the `1.07 %` being
+aether point, the `cosh ↔ cos` difference is `30.6 %`, against the `1.07 %` being
 explained.
 
 The mechanism is the sign of the quadratic term: `cosh x = 1 + x²/2 + …` and
@@ -37,7 +37,7 @@ supports directly.
 The specific decimals — `0.890836`, `1.163849`, `30.6 %`, the `5.11 %` shift in `η₀`
 that would make the `cosh` form exact — are numerics at one point, checked at 30
 digits with `mpmath`. They are not restated here as Lean theorems: proving a decimal
-expansion of `cosh` at a substrate constant needs interval arithmetic and would add no
+expansion of `cosh` at an aether constant needs interval arithmetic and would add no
 confidence to the claim that actually does the work, which is the *structural*
 separation below. That one holds for the whole admissible range and is what makes the
 refutation independent of the value of `q₀`.
@@ -83,7 +83,7 @@ theorem cosh_div_lt_one_lt_cos_div {a b : ℝ} (ha : 0 < a) (hab : a < b) (hb : 
   exact hab
 
 /-- The scaled form, as the cheat sheet uses it: with integer channel indices `p < r`
-and a positive substrate parameter `η` small enough that `r·η` stays inside `(0, π/2)`,
+and a positive aether parameter `η` small enough that `r·η` stays inside `(0, π/2)`,
 the two candidate readings of the same ratio bracket `1`. -/
 theorem cosh_div_lt_one_lt_cos_div_scaled {p r η : ℝ}
     (hη : 0 < η) (hp : 0 < p) (hpr : p < r) (hr : r * η < π / 2) :

@@ -25,7 +25,7 @@ Markov trace `z_D = q³/(q²+1)`, with shadow `ε : H_∞(q) → ℤ[1/2]` lying
   `gLim_braid`, `gLim_far`, and `ε(q) = 1`. The shadow ring `ℤ[1/2]` is nonzero
   (`shadow_nontrivial`), so `subsingleton_of_isUnit_h` does not bite: `q − q⁻¹` is not a unit of `R`.
 
-**What this does NOT do.** It does not say that the substrate connection's monodromy *is* this
+**What this does NOT do.** It does not say that the aether connection's monodromy *is* this
 tower; the class is still the Step-2 conjecture, and this is a model of it that uses the actual
 Hecke tower and the actual convention-D trace rather than a rank-one stand-in. No numerical value
 of `q` enters.

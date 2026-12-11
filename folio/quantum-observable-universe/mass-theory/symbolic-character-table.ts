@@ -9,6 +9,16 @@ export default conjecture({
   authorNotes: [
     { kind: "status", date: "2026-12-11", body: "Restated as a conjecture (result-completeness standing rule 1, bean qou-d7kc): the lean.ref named no declaration, and the Lean in the tree proves only the tableau counts $c_\\lambda = f^\\lambda/2$ (`QOU.BraidKnot.ClambdaColumn`), not that the Hecke character is $c_\\lambda h$. The argument (Hoefsmit's seminormal form, a tableau count, and an exact computation for the $[3,1,1]$ pair characters) is kept as `rem:symbolic-character-table-argument`." },
     {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Narrowed (owner card 2026-12-11, \"Apply all\"): the statement is now chi_lambda(sigma_1) = c_lambda h for the four self-conjugate shapes, which is what symbolic_character_table proves. The rational form for every lambda of n <= 7 and the [3,1,1] pair/triple characters moved to a computation remark in the block body (probe-computed; class-constancy cited to geckpfeiffer2000).",
+    },
+    {
+      kind: "caveat",
+      date: "2026-12-11",
+      body: "Lean ref repointed from the unresolvable `BraidKnotOctonion.symbolic_character_table` to the declaration `QOU.BraidKnot.symbolic_character_table` (`lean/BraidKnotOctonion/symbolic_character_table.lean`, sorry-free): $\\chi_\\lambda(\\sigma_1) = c_\\lambda h$ for the four self-conjugate shapes, with $\\chi$ the diagonal seminormal $\\sigma_1$-character. Still not in Lean: that the seminormal form is an $H_n$-representation, the first sentence for every $\\lambda \\vdash n \\le 7$, and the three $[3,1,1]$ pair/triple characters (recorded only as definitions). Those parts are compute-verified by the probe.",
+    },
+    {
       kind: "note",
       date: "2026-07-19",
       body:

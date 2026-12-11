@@ -51,7 +51,7 @@ archimedean tell, and it is present.
 
 The checker misses it because its `WEAK` pattern is `(0\s*<|<\s*1|≤|≥)` — it
 matches the idioms `0 < x` and `x < 1` but **not `1 < x`**, which is this
-corpus's substrate-regime idiom (`schurElement_ne_zero (hQ : 1 < Q)`, and the
+corpus's aether-regime idiom (`schurElement_ne_zero (hQ : 1 < Q)`, and the
 whole telescope development).  Measured over the library tree: **13 other files**
 are flagged for exactly this reason.
 

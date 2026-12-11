@@ -2070,6 +2070,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9f4b03c42530",
+          "ts": "07a58871ace5",
+          "lean": "bd6e0508cee5",
+          "lean_path": "folio/quantum-observable-universe/lean/ToricConicOpt/TypeBFoldedCrystalCombinatorics.lean"
+        },
+        "result": "pass",
+        "notes": "All three .md claims stated, for every cell list (stronger than partitions); self-duality as List.Perm (set equality), matching λ = λ^T",
+        "reviewed_at": "2026-12-11T16:33:07.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "type_b_folded_crystal_combinatorics_statement (lean/ToricConicOpt/TypeBFoldedCrystalCombinatorics.lean:151) concludes '(∀ x : Cell, x.content + x.transpose.content = 0) ∧ (∀ P : PartitionWithCells, P.content_sum + P.transpose.content_sum = 0) ∧ (∀ P, P.cells.Perm P.transpose.cells → P.content_sum = 0)', with Cell.content = col − row (line 46) and content_sum the list sum (line 76). PartitionWithCells is any list of cells, so the Lean is at least as strong as the .md; the chirality application is prose, not part of the claim."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2380,6 +2400,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9f4b03c42530",
+          "ts": "07a58871ace5",
+          "lean": "bd6e0508cee5",
+          "lean_path": "folio/quantum-observable-universe/lean/ToricConicOpt/TypeBFoldedCrystalCombinatorics.lean"
+        },
+        "result": "pass",
+        "notes": "Objection (list equality overreach / cells not a partition) rebutted: self-duality is List.Perm, and quantifying over all cell lists only strengthens the claim",
+        "reviewed_at": "2026-12-11T16:33:07.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: an earlier version used list equality for λ = λ^T, which is false for valid self-dual diagrams listed in a different order. Rebutted: part (iii) of the ref (line 151) now assumes 'P.cells.Perm P.transpose.cells'. The structure PartitionWithCells (line 71) does not enforce the partition shape, which generalises rather than weakens the .md's 'for every partition λ'."
       }
     ],
     "da-citation-misuse": [

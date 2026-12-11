@@ -5,7 +5,7 @@ description: >-
   ratchet baseline, when merging a qou PR, when a lean-qa ratchet goes red on
   main, or when starting or closing a strangler migration (transcendental
   boundary, per-theorem transcendental, generic base ring, MathlibExt namespace,
-  divided powers, Coev routing, local classical use, pre-transcription functor
+  divided powers, half-powers of q, Coev routing, local classical use, pre-transcription functor
   boundaries T0..T5). Runs every strict lean-qa ratchet diff-scoped, so only crossings the
   change itself adds are reported, and refuses baseline growth.
 ---
@@ -59,6 +59,24 @@ compares against an origin/main that is ahead of HEAD.
   `⅟n`, `Invertible n` or `Ring.inverse n`; clear the denominator or state it
   with divided powers, following the corpus's divided-power files
   (`qou-lean-rules` §7c).
+- **half-power** (owner 2026-12-11, *"add to comm ring R/divided poweere
+  strangulation milestone - where can restate w/o q^½ do so"*; milestone
+  qou-ifwe, epic qou-dk7p): `scripts/half-power-audit.py` counts square roots
+  of q per file (Lean `q ^ (1/2 : ℝ)`, `Real.sqrt q`, `qHalf`/`q_half`
+  variables, `s ^ 2 = q` hypotheses; content `q^{1/2}`, `q^{\pm 1/2}`,
+  `q^{3/2}`, `\sqrt{q}`). Restate over ℤ[q^{±1}]: by the parameter change
+  q^½ ↦ q (Hecke normalisation: eigenvalues q, −q⁻¹, loop value [2]_q, as in
+  the em-spectral-completeness ruling of the same day), or by clearing the
+  half-power factor (multiply through by a power of q^½ so only integer powers
+  remain). q^½ stays only where it is genuinely needed: a comparison with
+  classical Jones / Kauffman values, framing factors, modular-double
+  b-parameters. Such a new use is a designed admit (`Strangler-admit:
+  half-power <n> — <reason>`). After a drop, lower the baseline
+  (`docs/audits/half-power-baseline.json`) with `--shrink`. Uses that came in
+  from main after the baseline was seeded are admitted with `--admit-moved --base
+  origin/main --bean qou-ewqp` (raises a file only to its count at the merge base,
+  never for growth on the branch; recorded under `admitted`). Survey:
+  `docs/audits/2026-12-11-half-power-survey.md`; drain bean `qou-ewqp`.
 - **mathlibext-namespace:** use the namespace Mathlib would use, or move the
   file out of `MathlibExt/` if it is QOU-specific.
 - **transcendental-per-theorem** (owner 2026-12-04): move algebraic lemmas of the

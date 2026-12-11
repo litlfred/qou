@@ -17,7 +17,7 @@ $$
   \bigl(|c|\,|h|\,(\ell - 1) + |c|\,(\ell - 2)\bigr) - |c|\,\ell \;=\; |c|\,\bigl(|h|\,(\ell - 1) - 2\bigr).
 $$
 
-For $c = 1$, $h = 1/5$, $\ell = 2$ this evaluates to $-9/5 < 0$, so a Hecke step can lower $E$. When a new term merges with an existing one, the change also depends on that term's coefficient.
+The factor $|c|$ is positive for $c \neq 0$, so the sign of the change is the sign of $|h|\,(\ell - 1) - 2$: the step lowers $E$ exactly when $|h|\,(\ell - 1) < 2$, which is the regime of short words and small $|h|$. For $c = 1$, $h = 1/5$, $\ell = 2$ the change is $-9/5 < 0$. When a new term merges with an existing one, the change also depends on that term's coefficient.
 
 *Part 4.*
 Over any commutative ring $R$, let $\tau \colon M \to R$ be an $R$-linear map on an $R$-module $M$. Whenever $w_{\mathrm{sq}} = h \cdot w_{\mathrm{lin}} + w_{\mathrm{id}}$, $R$-linearity gives $\tau(w_{\mathrm{sq}}) = h\,\tau(w_{\mathrm{lin}}) + \tau(w_{\mathrm{id}})$. Substituting $\tau(1) = 1$, $\tau(\sigma_i) = z$, and $\tau(\sigma_1\sigma_2) = z^2$ yields $\tau(\sigma_i^2) = h\,z + 1$ and $\tau(\sigma_1^2\sigma_2) = h\,z^2 + z = z\,(1 + h\,z)$; by trace cyclicity $\tau(\sigma_1\sigma_2\sigma_1) = \tau(\sigma_1^2\sigma_2) = z\,(1 + h\,z)$.

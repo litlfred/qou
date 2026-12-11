@@ -47,7 +47,7 @@ open QOU.FluidDynamics.LowModeBlock
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- The physical viscosity is uniformly bounded below on the substrate
+/-- The physical viscosity is uniformly bounded below on the aether
     window: `1 < q ≤ 2` gives `1/4 ≤ 1/(2q)`.  (The whole campaign
     works at `q = 1 + ε` with small `ε > 0`, so `q ≤ 2` is not a
     restriction in practice; it is stated explicitly rather than
@@ -193,7 +193,7 @@ Together: **every solution is eventually regular, with an ε-uniform
 bound on the irregular window** — blow-up, if any, is confined to
 `[0, 4E₀/(δθ*)]` where `θ*` is the basin threshold.  The
 basin-invariance hypothesis is *named, not smuggled*: GP4
-(`global_persistence_subthreshold`, substrate layer) proves exactly
+(`global_persistence_subthreshold`, aether layer) proves exactly
 this shape; instantiating it in the physical layer (converting its
 threshold through `def:qns-unit-layers` without straddling) is the
 recorded follow-up, not assumed here.

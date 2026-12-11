@@ -10,7 +10,7 @@ import Mathlib.Tactic.Ring
 Extracted from folio/quantum-observable-universe/lean/ for content-block co-location.
 Source: folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverse/Particles.lean
 
-**Archimedean realisation**: the substrate parameter `q : M → ℝ` is the
+**Archimedean realisation**: the aether parameter `q : M → ℝ` is the
 `field` of a `ArchimedeanAetherField`. The categorical `q`-connection specialises
 to `A_q = q⁻¹ A + (1 − q⁻¹) ι_ξ A · θ`. At `q = 1` this recovers the full
 instanton connection `A`.

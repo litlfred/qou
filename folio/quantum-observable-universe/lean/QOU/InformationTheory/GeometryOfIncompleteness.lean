@@ -15,12 +15,12 @@ Gödel sentence's truth value) is **behind the jet horizon** when it is
   `qou_physical_intractability_unconditional`, derived from the `3^{3n}`
   resolution tree).
 
-The capstone below assembles both into: *a Turing-complete substrate has a
+The capstone below assembles both into: *a Turing-complete aether has a
 nonempty horizon — degree-0 truth is inaccessible.*  Honest scope: the formal
 witness is Gödel incompleteness (standard, taken as the hypothesis
 `¬ formallyProvable`); the physical witness is **derived** here; the identity
 "horizon = this inaccessibility" is the framework's degree-0 reading.  This is
-an **existence/necessity** statement about substrate structure — it does *not*
+an **existence/necessity** statement about aether structure — it does *not*
 assert `P ≠ NP` (which needs the separate, open counting→decision transfer).
 -/
 
@@ -93,7 +93,7 @@ theorem not_inaccessible_of_all_provable {Datum : Type u}
 
 /-- **The geometry of incompleteness (capstone, sorry-free).**  Given
     (i) a Gödel datum that is formally unprovable — the incompleteness witness,
-    forced in any Turing-complete substrate — and
+    forced in any Turing-complete aether — and
     (ii) a boundary datum whose bandwidth-`B` extractor must read the full
     `3^{3n}` surviving resolution tree — the physical witness —
     the jet horizon is **nonempty**: some degree-0 truth is inaccessible.  The
@@ -116,7 +116,7 @@ theorem geometry_of_incompleteness {Datum : Type u}
 
 /-- **The horizon is nonempty (sorry-free).**  Corollary: under the same
     hypotheses there exists an inaccessible degree-0 datum — the jet horizon
-    `Γ(𝓗, A₀) = 0` is realised.  A Turing-complete substrate necessarily hosts
+    `Γ(𝓗, A₀) = 0` is realised.  A Turing-complete aether necessarily hosts
     a region where degree-0 truth is inaccessible: the event horizon is the
     geometry of incompleteness. -/
 theorem horizon_nonempty {Datum : Type u}

@@ -29,7 +29,6 @@ export default chapter({
             "borel-partial-resolution-table1-data",
             "borel-partial-resolution-depth-rows",
             "depth-2-identification-bloch-suslin",
-            "depth-2-identification-bloch-suslin-proof",
             "qou-infra-discharges-goncharov-zeta5",
             "qou-infra-discharges-goncharov-zeta5-table2-data",
             "qou-infra-discharges-goncharov-zeta5-table1-data",
@@ -41,11 +40,8 @@ export default chapter({
           blocks: [
             "intro-surreal-b1-theorem-rows",
             "b1-soft-sharpness-theorem",
-            "b1-soft-sharpness-theorem-proof",
             "b1-figure-8-row-theorem",
-            "b1-figure-8-row-theorem-proof",
             "b1-torus-knot-rows-theorem",
-            "b1-torus-knot-rows-theorem-proof",
             "b1-torus-knot-rows-theorem-table-data",
             "b1-hyperbolic-rows-theorem",
             "b1-hyperbolic-rows-theorem-table2-data",
@@ -141,7 +137,6 @@ export default chapter({
       blocks: [
         "intro-relaxing-strict-equalities",
         "bigbang-heatdeath",
-        "infinitesimal-observability",
         "vacuum-epsilon",
         "casimir-epsilon-vacuum",
         "casimir-first-q-correction",
@@ -213,17 +208,14 @@ export default chapter({
       ],
     }),
     section({
-      title: "Archimedean specialisation: Diophantine birthday and characteristic-$p$ companions",
+      title: "Archimedean specialisation: Diophantine birthday and limit-transfer companions",
       label: "sec:surreals-archimedean-speculative",
       blocks: [
         "intro-surreals-archimedean-speculative",
         "diophantine-birthday",
         "diophantine-birthday-trajectory",
         "diophantine-birthday-trajectory-proof",
-        "infinitesimal-frobenius",
         "surreal-limit-transfer",
-        "on-p-modular-hecke",
-        "on-p-modular-hecke-table-data",
       ],
     }),
     section({
@@ -232,7 +224,6 @@ export default chapter({
       blocks: [
         "intro-surreals-archimedean-positivity",
         "os-reflection-positivity-from-reeb",
-        "wenzl-positivity-implies-substrate-positivity",
         "surreal-appendix-conclusion",
       ],
     }),

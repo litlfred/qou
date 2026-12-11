@@ -57,7 +57,7 @@ namespace QOU.ParticleInteractions
     hypotheses, NOT the conclusion (`Δ(net)` and the `Q`-value are derived
     from them below). -/
 class BorromeanQuark where
-  /-- Substrate parameter `q : ℝ`. -/
+  /-- Aether parameter `q : ℝ`. -/
   q : ℝ
   q_gt_one : 1 < q
   /-- Hecke differential `h = q − q⁻¹`. -/
@@ -71,11 +71,11 @@ class BorromeanQuark where
   net_n : ℝ
   /-- The Q-value `Q_β : ℝ`. -/
   Q_β : ℝ
-  /-- Substrate-regime bound on the Hecke differential: `0 < h`. Holds at
-      the substrate `q₀ ≈ 1.11` (`h ≈ 0.21`); carried as an explicit input
+  /-- Aether-regime bound on the Hecke differential: `0 < h`. Holds at
+      the aether `q₀ ≈ 1.11` (`h ≈ 0.21`); carried as an explicit input
       so the `|Δ(net)|` resolution is rigorous, not assumed silently. -/
   h_pos : 0 < h
-  /-- Substrate-regime bound: `h < 2`. Holds at `q₀ ≈ 1.11`; needed to
+  /-- Aether-regime bound: `h < 2`. Holds at `q₀ ≈ 1.11`; needed to
       resolve the absolute value `|h² − 2h| = 2h − h²`. -/
   h_lt_two : h < 2
   /-- Conjectural input (i): proton NF net `= 1 − h/2`. -/
@@ -121,7 +121,7 @@ theorem neutron_delta_net [inst : BorromeanQuark] :
 theorem neutron_qvalue_formA [inst : BorromeanQuark] :
     inst.Q_β = inst.m_e * (2 - inst.h) * inst.h / (2 * inst.q * (inst.q - 1)) := by
   have hden : inst.q * (inst.q - 1) ≠ 0 := borromeanQuark_denom_ne_zero
-  -- Resolve |Δ(net)| = (2h − h²)/2 using 0 < h < 2 (substrate regime).
+  -- Resolve |Δ(net)| = (2h − h²)/2 using 0 < h < 2 (aether regime).
   have hdelta : inst.net_n - inst.net_p = (inst.h ^ 2 - 2 * inst.h) / 2 :=
     neutron_delta_net
   have hneg : (inst.h ^ 2 - 2 * inst.h) / 2 ≤ 0 := by
@@ -133,7 +133,7 @@ theorem neutron_qvalue_formA [inst : BorromeanQuark] :
   rw [inst.qvalue_ansatz, habs]
   field_simp
 
-/-- In the substrate regime `0 < h < 2`, the quadratic factor `h * (2 - h)` is strictly positive. -/
+/-- In the aether regime `0 < h < 2`, the quadratic factor `h * (2 - h)` is strictly positive. -/
 theorem borromeanQuark_h_quad_pos [inst : BorromeanQuark] :
     0 < inst.h * (2 - inst.h) := by
   have hh0 : 0 < inst.h := inst.h_pos

@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Cited result (owner card 2026-12-11, verbatim option \"Cite + Lean bean (Recommended)\"): the result is proved in hoefsmit1974 (see provedIn), and this paper does not re-prove it in Lean. The lean.ref `QOU.BraidsAndKnots.hoefsmit_seminormal_form` reads the matrix-entry case split off the context class `HoefsmitSeminormalContext`; it is a wrapper around the cited theorem and does not prove that the matrices define a representation of $H_n(R,q)$. Formalising the cited theorem in Lean is bean qou-kaz0." },
     {
       kind: "status",
       date: "2026-12-09",
@@ -11,6 +12,7 @@ export default proposition({
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "prop:hoefsmit-seminormal-form",
+  tracking: ["qou-kaz0"],
   title:
     "Hoefsmit seminormal matrices as $R$-matrix evaluations in $H_n(q)$",
   lean: { ref: "qou:QOU.BraidsAndKnots.hoefsmit_seminormal_form",

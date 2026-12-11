@@ -1795,6 +1795,26 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "evidence": "lean.ref BraidKnotOctonion.sorting_color_energy does not resolve; the library file lean/BraidKnotOctonion/sorting_color_energy.lean has namespace QOU.BraidKnot. Its theorems match items 1 and 3 (sorting_color_energy_of_heckeRelation, heckeProjector_add_eq_one, heckeProjector_mul_eq_zero, crossingEnergyGap_eq) and part of item 4 (inversionCount_swap_adj: one adjacent swap lowers inv by one; three_socks_inversion_table). Not formalised: that inv(pi) is the minimum number of adjacent swaps (lower bound plus bubble-sort attainment), and item 2's statement that no element of <sigma_i> maps the wedge square onto Sym^2. Repoint lean.ref to QOU.BraidKnot.sorting_color_energy_of_heckeRelation.",
         "notes": "lean.ref BraidKnotOctonion.sorting_color_energy does not resolve; the library file lean/BraidKnotOctonion/sorting_color_energy.lean has namespace QOU.BraidKnot. Its theorems match items 1 and 3 (sorting_color_energy_of_heckeRelation, heckeProjector_add_eq_one, heckeProjector_mul_eq_zero, crossingEnergyGap_eq) and part of item 4 (inversionCount_swap_adj: one adjacent swap lowers inv by one; three_socks_inversion_table). Not formalised: that inv(pi) is the minimum number of adjacent swaps (lower bound plus bubble-sort attainment), and item 2's statement that no element of <sigma_i> maps the wedge square onto Sym^2. Repoint lean.ref to QOU.BraidKnot.sorting_color_energy_of_heckeRelation."
+      },
+      {
+        "field_hash": {
+          "md": "fa0c36dcfe3e",
+          "ts": "8687ea90c857",
+          "lean": "6bb1d9e25172",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/sorting_color_energy.lean"
+        },
+        "result": "pass",
+        "notes": "Statement lean.ref now resolves (QOU.BraidKnot.sorting_color_energy_of_heckeRelation, item 1). The two gaps of the 2026-12-07 review are closed in the same file: item 2, ring-first (q and [2]_q units), symProjA_mul_adjoin_mul_wedgeProjA (x in adjoin R {σ} commutes with e₋, so e₊ x e₋ = 0) and no_adjoin_element_moves_wedge_to_sym (a vector of im e₊ reached from im e₋ is 0, via e₊² = e₊); item 3, inversionCount_eq_min_adjSwaps (inv(w) swaps sort w; k swaps ending sorted force k ≥ inv(w)), from inversionCount_adjSwap_le, exists_adjSwap_of_pos and inversionCount_eq_zero_iff_sorted. The proof narrative (items 2 and 3 rewritten) explains this route: commutativity of the generated algebra, idempotence of e₊, inv as a potential changing by at most one, existence of an adjacent descent while inv > 0.",
+        "reviewed_at": "2026-12-11T19:38:13.000Z",
+        "reviewed_sha": "0d107ebab9d01f84acb980fcf0380b5e69275989",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/BraidKnotOctonion/sorting_color_energy.lean:466; folio/quantum-observable-universe/lean/BraidKnotOctonion/sorting_color_energy.lean:339"
       }
     ]
   },

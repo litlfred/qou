@@ -149,6 +149,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2653cd3810ec",
+          "ts": "0f4c251ece6a",
+          "lean": "1a932e503fd5"
+        },
+        "result": "pass",
+        "notes": "Lean states the quotient construction claims unweakened, non-vacuous.",
+        "reviewed_at": "2026-12-11T16:34:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "bloch_group_quotient_construction (bloch-group-quotient-construction.lean:439) over any field F: quot : PreBlochGroup F →+ BlochGroup F is surjective, kills every rogersGenerator, and the universal property (∃! φ with φ.comp quot = f for f vanishing on the generators). This is the .md claim (AddCommGroup quotient, projection, universal property, Rogers generators to 0); no class hypothesis or projection."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -475,6 +494,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2653cd3810ec",
+          "ts": "0f4c251ece6a",
+          "lean": "1a932e503fd5"
+        },
+        "result": "pass",
+        "notes": "Objection (Lean proves only quotient-group generalities) rebutted: the .md claims exactly the construction and its universal property, and says it is the ambient group, not B(F).",
+        "reviewed_at": "2026-12-11T16:34:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the Lean is generic QuotientAddGroup facts. The .md itself claims only that construction (projection, universal property, Rogers generators mapping to 0) and says it is P(F), not B(F); bloch-group-quotient-construction.lean:439 proves those three over any Field F. Objection rebutted."
       }
     ],
     "da-citation-misuse": [

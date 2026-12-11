@@ -20,7 +20,7 @@ vanishes identically on the real ray. -/
 noncomputable def nzReVolume (r φ : ℝ) : ℝ := -((Real.sqrt 3 / 2) * r ^ 2 * Real.sin (2 * φ))
 
 /-- **Real ray ⇒ Volume-deviation off (corrected).** `sin 0 = 0`: on the real
-substrate ray the Volume face is the undeformed `Vol` exactly. The old
+aether ray the Volume face is the undeformed `Vol` exactly. The old
 `nzReVolume r 0 = (√3/2)r²` (and its `≠ 0` / `> 0` corollaries) belonged to the
 CS face. -/
 theorem nzReVolume_real_ray (r : ℝ) : nzReVolume r 0 = 0 := by

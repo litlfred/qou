@@ -45,7 +45,7 @@
     circumcentre falls outside the triangle the corresponding piece enters with
     a MINUS sign.  Nothing here depends on that yet, but H4-3/H4-5 will, and it
     is the flagged place to go wrong (`qou-w3eg`).
-  * **Nothing wired.**  No mass, binding, or substrate claim.
+  * **Nothing wired.**  No mass, binding, or aether claim.
 
   Archimedean (ℝ): `sqrt`, ordering -- §7c.
 

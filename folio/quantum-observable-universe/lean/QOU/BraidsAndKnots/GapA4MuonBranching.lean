@@ -33,7 +33,7 @@ class GenerationBranchingFunctor (H5 H3 : Type) where
     The muon mass acquires a structural correction factor `F(E_{(3,2)}, q_0)`
     from the Wedderburn projector corresponding to its generation degree ℓ=2.
     This factor must algebraically compensate for the 210 ppb mismatch 
-    (the H1 substrate repin shift). -/
+    (the H1 aether repin shift). -/
 structure GapA4MuonMass (q0 : ℝ) where
   topological_mass : ℝ
   wedderburn_correction : ℝ

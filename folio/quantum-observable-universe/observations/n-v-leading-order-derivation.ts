@@ -10,8 +10,7 @@ import { conjecture } from "../../schema/builders";
 // endomorphism` cone) for the audit that flagged this.
 export default conjecture({
   label: "conj:n-v-leading-order-derivation",
-  title: "Leading-order $N_v = |S_5| \\cdot q_0^{90}$ ($= 120 \\cdot q_0^{90}$)",
-  cites: ["codata2022"],
+  title: "Leading-order $N_v = |S_5| \\cdot q^{90}$ ($= 120 \\cdot q^{90}$)",
   uses: [
     "conj:n-v-bring-action",
     "conj:n-v-tower-depth-ninety",
@@ -19,6 +18,11 @@ export default conjecture({
   ],
   defines: [],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Restated symbolically (owner ruling 2026-12-11, verbatim option \"Symbolic + remark (Recommended)\"). The Lean theorem `n_v_leading_order` now takes q, v, m_e and N_v as symbols in any commutative ring, with the two upstream conjectures as explicit hypotheses (s = 120, d = 90, and the tower law 3v = s·q^d·m_e); the decimal literals and the norm_num bridge are retired. The −0.58 % comparison, the electroweak-scale figure and the sub-leading exponent moved to rem:n-v-leading-order-measured-comparison. Flag: once symbolic the theorem is a one-line computation; all open content is in the two hypotheses (bean qou-5lib). The title now reads q, not q_0, because the statement holds for any q.",
+    },
     {
       kind: "caveat",
       date: "2026-11-28",

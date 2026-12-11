@@ -1,10 +1,10 @@
 -- Ref: [leitner2026] Ch. 4, Borromean baryon section
--- Substrate identity for the proton-neutron Skein difference.
+-- Aether identity for the proton-neutron Skein difference.
 -- Conditional on conj:borromean-baryon-mass-formula via the
 -- BorromeanCommonScale class hypothesis
 -- (AGENTS.md §3b-cond conditional-class exception).
 --
--- This file states the substrate identity ΔS(n − p) = (Q_β + m_e)/m_e
+-- This file states the aether identity ΔS(n − p) = (Q_β + m_e)/m_e
 -- as a Lean lemma that holds whenever the common-scale class is in
 -- scope.  The 1 015 ppm empirical agreement is recorded numerically
 -- in the witness JSON next door, not in Lean.
@@ -37,7 +37,7 @@ def hbarQSq (q : ℝ) : ℝ := (hbarQ q) ^ 2
 def deltaMassOverMe (q_beta m_e : ℝ) : ℝ :=
   (q_beta + m_e) / m_e
 
-/-- Substrate identity for ΔS(n − p), conditional on the
+/-- Aether identity for ΔS(n − p), conditional on the
     common-scale hypothesis.
 
     Under [BorromeanCommonScale] (i.e. λ_scale is a single value
@@ -80,7 +80,7 @@ def deltaSkeinTilde
   ((q_beta + m_e) / m_e) / vol_over_hbar2
 
 -- Empirical numerical witness at q₀ = 1.1097…, m_e = 0.51099895 MeV,
--- substrate Q_β = 0.78174… MeV:
+-- aether Q_β = 0.78174… MeV:
 --   deltaSkeinTilde ≈ 0.0033943
 --   empirical       ≈ 0.0033908   (1 015 ppm agreement)
 -- See computations/m-baryon-volume-form.witness.json

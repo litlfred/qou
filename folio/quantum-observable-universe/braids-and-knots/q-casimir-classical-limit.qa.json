@@ -128,6 +128,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "15f1a49f1b7a",
+          "ts": "487f7c6eb327",
+          "lean": "ed8a53d2e3d3"
+        },
+        "result": "pass",
+        "notes": "Both limits stated over ℝ on the punctured neighbourhood of 1",
+        "reviewed_at": "2026-12-11T17:03:40.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QCasimirEigenvalue_classical_limit (q-casimir-classical-limit.lean:127) states Tendsto (q ↦ [j]_q[j+1]_q) (𝓝[≠] 1) (𝓝 (j(j+1))) for every j : ℤ, with QCasimirEigenvalue = qNumberSym q j * qNumberSym q (j+1) (:53); qNumberSym_classical_limit (:102) gives lim [n]_q = n."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -389,6 +408,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "15f1a49f1b7a",
+          "ts": "487f7c6eb327",
+          "lean": "ed8a53d2e3d3"
+        },
+        "result": "pass",
+        "notes": "Objection rebutted: both displayed limits formalised",
+        "reviewed_at": "2026-12-11T17:03:40.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md's two limits are qNumberSym_classical_limit (:102) and QCasimirEigenvalue_classical_limit (:127); the wall remark is interpretation."
       }
     ],
     "da-citation-misuse": [
@@ -1496,7 +1534,7 @@
           "in_degree": 0,
           "cone_size": 2,
           "depth": 2,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""

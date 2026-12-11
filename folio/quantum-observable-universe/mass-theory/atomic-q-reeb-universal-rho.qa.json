@@ -1249,6 +1249,66 @@
         "reviewed_sha": "6f1455d0ab9615f49c05a0c7dbb4a77df86747d1",
         "notes": "block has no .lean sibling"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "93483f1f6244",
+          "ts": "8a3cb5d9cdbe"
+        },
+        "result": "n/a",
+        "notes": "Conjecture with tracking bean qou-6y28 and no Lean (no lean field, no sibling .lean); nothing to compare and no fake proof. Side note: the .md asserts ρ ≈ 18.5 MeV/rad is fixed 'without empirical fits' with no derivation shown",
+        "reviewed_at": "2026-12-11T16:03:58.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures B(K) = ρ · S(K) with S(K) = Σ_λ y_λ dim_λ |Δθ_λ(K)| and reports a ρ-free A = 3 mirror ratio 1.1173 against AME 1.0990. The .ts (conj:atomic-q-reeb-universal-rho, tracking ['qou-6y28']) has no lean field, and its status note says the block 'carries no proof or Lean formalisation'; there is no atomic-q-reeb-universal-rho.lean. A conjecture with beans needs no Lean under the result trichotomy, so this criterion does not apply."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "93483f1f6244",
+          "ts": "8a3cb5d9cdbe"
+        },
+        "result": "n/a",
+        "notes": "Conjecture (tracking qou-6y28) with no lean field and no sibling .lean",
+        "reviewed_at": "2026-12-11T16:44:04.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts is conj:atomic-q-reeb-universal-rho with 'tracking: [\"qou-6y28\"]' and no lean field; its note says the block 'carries no proof or Lean formalisation'; there is no atomic-q-reeb-universal-rho.lean. The conjectured B(K) = ρ·S(K) has no Lean statement to judge."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "93483f1f6244",
+          "ts": "8a3cb5d9cdbe"
+        },
+        "result": "n/a",
+        "notes": "No L(B): tracked conjecture without Lean",
+        "reviewed_at": "2026-12-11T16:44:04.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "No Lean declaration is attached to conj:atomic-q-reeb-universal-rho, so no L(B) can diverge from the conjectured proportionality B(K) = ρ·S(K); the open work is tracked in bean qou-6y28."
+      }
     ]
   },
   "source_hashes": {

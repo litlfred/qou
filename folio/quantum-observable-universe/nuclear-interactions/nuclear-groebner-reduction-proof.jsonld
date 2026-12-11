@@ -19,7 +19,8 @@
   ],
   "cites": [
     "references/bokut2001",
-    "references/bergman1978"
+    "references/bergman1978",
+    "references/kangleeleeoh2002"
   ],
   "text": "nuclear-groebner-reduction-proof.md",
   "provenance": "authored"

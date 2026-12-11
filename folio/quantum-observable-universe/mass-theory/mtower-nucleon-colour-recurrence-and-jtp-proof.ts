@@ -5,4 +5,5 @@ export default proof({
   title:
     "Proof of the symbolic coloured Jones identities, Hahn–Exton contiguity, and $q$-Askey span obstructions",
   uses: ["prop:mtower-nucleon-colour-recurrence-and-jtp"],
+  cites: ["jones1987"],
 });

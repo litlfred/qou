@@ -15,7 +15,7 @@ B_pred(Z,N) = E₀ · τ_p^Z τ_n^N · (1 − ε(Z,N)),   ε(Z,N) = z^{Z−1}(z 
 b_pred(A)   = log_{q₀}(τ_p/τ_n) + log[(1 − ε(N,Z))/(1 − ε(Z,N))] / ((N − Z)·ln q₀)
 ```
 
-with the measured substrate values `z ≈ 0.4994` and `z − h ≈ 0.2903`, **both `< 1` in absolute
+with the measured aether values `z ≈ 0.4994` and `z − h ≈ 0.2903`, **both `< 1` in absolute
 value**.  The derived claim (this file, sorry-free):
 
 * **`epsilon_tendsto_zero`** — since `|z| < 1`, the interface term `ε` vanishes geometrically

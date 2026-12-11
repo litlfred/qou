@@ -1253,6 +1253,25 @@
         "severity": "major",
         "evidence": "Lean: `def` returning three context fields (self-assuming). The statement asserts, unconditionally and without proof, separation decay, ‖ω*‖ ≥ c/(T*−t) and BKM divergence for the q → 1 weak limit, i.e. loss of regularity. The `.ts` `uses` lists `conj:q-aubin-lions`, but the `.md` carries no \"conditional\" label (root-of-unity-truncation does list it as a hypothesis). Should be a conjecture or carry its conditions",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "d5f0bb460769",
+          "ts": "7123b2107a32",
+          "lean": "9513c3e61ae7"
+        },
+        "result": "warn",
+        "notes": "Now conj:. (a) and (b) are concrete inequalities but over free dist/vortNorm not tied to v*; (c) is a free Prop parameter bkmIntegralDiverges; the def returns the fields while its docstring calls the result derived.",
+        "reviewed_at": "2026-12-11T16:04:35.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "md: conditional on q-Aubin-Lions, c1 sqrt(T*-t) <= d(t) <= c2 sqrt(T*-t), ||omega*(t)||_inf >= c1/(T*-t), and int_0^{T*} ||omega*||_inf dt = +infinity. Lean: def vorticity_lower_bound_conditional (vorticity-lower-bound.lean:85) returns separation_decay, vorticity_lower and bkm_diverges : bkmIntegralDiverges (line 69), with vortNorm : R -> R free (line 41). The .ts note records 'Nothing derives the three claims'. Honest as a carrier for (a),(b); (c) has no content."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1322,6 +1341,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d5f0bb460769",
+          "ts": "7123b2107a32",
+          "lean": "9513c3e61ae7"
+        },
+        "result": "fail",
+        "notes": "Conjecture carrier with free dist, vortNorm (trivially inhabited) and (c) a free Prop parameter; the ref returns its three fields.",
+        "reviewed_at": "2026-12-11T16:33:27.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "vorticity-lower-bound.lean def vorticity_lower_bound_conditional [ctx : VorticityLowerBoundContext bkmIntegralDiverges] := <ctx.separation_decay, ctx.vorticity_lower, ctx.bkm_diverges>. dist and vortNorm are bare R -> R fields, so choosing dist t = c1 sqrt(T* - t), vortNorm t = c1/(T* - t) inhabits (a), (b), and bkmIntegralDiverges is an arbitrary Prop (e.g. True). Nothing ties them to the q-NS limit solution omega*, so the .md's conjectured bounds and BKM divergence are not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1650,6 +1688,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d5f0bb460769",
+          "ts": "7123b2107a32",
+          "lean": "9513c3e61ae7"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) projects assumed fields about arbitrary functions; (c) has no content.",
+        "reviewed_at": "2026-12-11T16:33:27.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) holds for functions chosen to satisfy the inequalities and any true Prop, so it neither states nor supports the vorticity lower bound for anti-parallel vortex data; the docstring's 'does not assume its own conclusion' is contradicted by the field projection."
       }
     ],
     "da-citation-misuse": [

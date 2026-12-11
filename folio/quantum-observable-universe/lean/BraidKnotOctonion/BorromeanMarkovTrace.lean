@@ -281,7 +281,7 @@ noncomputable def Q_borromean (h : ℚ) : ℚ :=
     bar-anti-symmetric (Coulomb / EM-channel) component in its
     Markov trace. This contrasts with the torus family `T(2, 2m)`,
     whose `Q_m` is non-zero and equals `sinh((2m+1) η) / (2 cosh η)`
-    at substrate (PR #1153).
+    at aether (PR #1153).
 
     Closes the `Q_borromean_eq_zero : True := trivial` placeholder
     in `QOU.BraidKnot.BarSymmetricBarAntiSymmetricIdentities` (added
@@ -368,7 +368,7 @@ def linking_weight_family_a_h (h : ℚ) : ℚ :=
       `linking_weight_family_a_h(h) − linking_weight_bridge(h)
         = (3/4)·h² + (12·h⁴ + 4·h⁶) / (h² + 4)`
 
-    Numerically at the substrate `h₀ ≈ 0.209` this gap is `≈ 0.0385`,
+    Numerically at the aether `h₀ ≈ 0.209` this gap is `≈ 0.0385`,
     which matches the empirical residual reported in PR #1272's
     γγ-decomposition probe witness.
 

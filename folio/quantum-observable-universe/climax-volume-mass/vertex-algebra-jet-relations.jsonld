@@ -12,18 +12,16 @@
   ],
   "label": "prop:vertex-algebra-jet-relations",
   "kind": "proposition",
-  "title": "QU/QUO and cohomological relations on the jet bundle",
+  "title": "Observability at every level of the jet bundle",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-vertex-algebra-relations",
-    "papers/quantum-observable-universe/blocks/rem-prolongation-categorical"
+    "papers/quantum-observable-universe/blocks/def-recursive-brane-tower"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-vertex-algebra-jet-relations"
   ],
   "cites": [
-    "references/kassel1995",
-    "references/jones1987",
-    "references/yekutieli2010"
+    "references/kassel1995"
   ],
   "tags": [
     "vertex-operator",
@@ -33,7 +31,7 @@
     "knot-coordinates",
     "relations"
   ],
-  "leanRef": "qou:QOU.VertexAlgebra.JetRelations.euler_level_stable",
+  "leanRef": "qou:QOU.VertexAlgebra.JetRelations.jet_observability",
   "text": "vertex-algebra-jet-relations.md",
   "leanSource": "vertex-algebra-jet-relations.lean",
   "provenance": "authored"

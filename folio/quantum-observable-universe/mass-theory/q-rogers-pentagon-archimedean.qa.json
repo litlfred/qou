@@ -125,6 +125,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3800be70efee",
+          "ts": "3895d491f9e8",
+          "lean": "2fa840cd32f8",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/QRogersPentagonArchimedean.lean"
+        },
+        "result": "fail",
+        "notes": "Backing class has a free Prop carrier inhabited by q=1; the O((q-1)^2) pentagon asymptotic is not stated.",
+        "reviewed_at": "2026-12-11T16:34:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QRogersAnalyticContinuation (lean/BraidKnotOctonion/QRogersPentagonArchimedean.lean:87) has fields q_rogers_holds_at : K → K → K → Prop and q_rogers_holds_classical : ∀ u v, q_rogers_holds_at u v 1, inhabited by the witness qRogersAnalyticContinuation_qEqOne (:94) reading it as q = 1. The .md proposition (five-term Li_2^q relation with log_q product correction plus O((q-1)^2), uniformly on compacts) is never stated; Li_2^q and log_q are not defined."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -639,6 +659,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3800be70efee",
+          "ts": "3895d491f9e8",
+          "lean": "2fa840cd32f8",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/QRogersPentagonArchimedean.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: free-Prop class vacuously satisfied; claim absent from Lean.",
+        "reviewed_at": "2026-12-11T16:34:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) is vacuous. It survives: the referenced class QRogersAnalyticContinuation (lean/BraidKnotOctonion/QRogersPentagonArchimedean.lean:87) is a free Prop carrier with a trivial q = 1 witness (:94); nothing in the file states the q-Rogers pentagon with the log_q^2 correction or its O((q-1)^2) error."
       }
     ],
     "da-citation-misuse": [

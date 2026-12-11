@@ -132,7 +132,7 @@ structure FrobeniusHopfData (C : Type u) [CategoryTheory.Category.{v} C]
       the structure now requires `[BraidedCategory C]`: "reverses" is not
       statable without a way to exchange the two tensor factors.  That is no
       new demand on the framework — `def:frobenius-hopf-aether` already
-      says the substrate is available at the level of a *quantum universe*,
+      says the aether is available at the level of a *quantum universe*,
       and `def:quantum-universe` is braided monoidal.
 
       **This axiom family REPLACED the convolution condition on 2026-09-15**
@@ -206,7 +206,7 @@ end FrobeniusHopfData
     A triple `(C, A, ω)` where `C` is a `k`-linear **braided** monoidal
     category, `A` is a Frobenius–Hopf object in `C`, and `ω` is a fibre
     functor.  The deformation parameter `q` is not part of the base
-    definition; it enters via the substrate parameter
+    definition; it enters via the aether parameter
     (Definition 1.x, `ArchimedeanAetherField`).
 
     **Rigidity is deliberately absent here.**  A quantum universe is
@@ -248,7 +248,7 @@ structure QuantumUniverse (R : Type w) [CommRing R] where
   [braidedInst : @CategoryTheory.BraidedCategory C catInst monInst]
   /-- **The balancing twist** `θ_X : X ⟶ X` (axiom 1, categorical half).
 
-      This is what makes the substrate parameter `q` *derivable rather than
+      This is what makes the aether parameter `q` *derivable rather than
       carried*.  On the defining representation the twist axiom forces
       `θ_V = q^{1/2} · id_V` (`rem:sqrt-q-ribbon-structure`), so `q` is read
       off the structure; there is deliberately **no `q` field**, since a
@@ -349,7 +349,7 @@ attribute [local instance] QuantumUniverse.catInst QuantumUniverse.monInst
     Factored out of `QuantumUniverse` and `QuantumObservableUniverse` so that infinite
     Peter–Weyl coordinate algebras (such as `O(SU(2))` and `O_q(SU(2))`) and nilpotent jet
     thickenings satisfy the 3-axiom `QuantumUniverse` / `QuantumObservableUniverse` definitions
-    directly, while finite semisimple substrates and `n`-strand Iwahori–Hecke quotients `H_n(q)`
+    directly, while finite semisimple aethers and `n`-strand Iwahori–Hecke quotients `H_n(q)`
     (away from roots of unity, `[n]_q! ∈ Rˣ`) carry their orthogonal central idempotents and
     invertible Frobenius weights / quantum dimensions explicitly via `SemisimpleBlockData U`. -/
 structure SemisimpleBlockData {R : Type w} [CommRing R]

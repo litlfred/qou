@@ -227,9 +227,9 @@ structure TorsionPoint where
 -- `order`. Left as a gap rather than a vacuous theorem; see
 -- docs/audits/2026-08-07-lean-vacuous-existential-audit.md.
 
-/-- A non-torsion substrate element: `q ^ k ≠ 1` for all `k ≥ 1`. -/
+/-- A non-torsion aether element: `q ^ k ≠ 1` for all `k ≥ 1`. -/
 structure NonTorsionReal where
-  /-- The substrate parameter value in `R_q`. -/
+  /-- The aether parameter value in `R_q`. -/
   q : R_q
   /-- Non-torsion condition: `q` is not a root of unity (`q ^ k ≠ 1` for all `k ≥ 1`). -/
   not_root_of_unity : ∀ k : ℕ, k ≥ 1 → q ^ k ≠ 1

@@ -33,7 +33,7 @@ with q-dimension sum matching the regular representation
 invariants are rational functions of `q`, so the file is stated over a
 generic field `{R : Type*} [Field R]` (e.g. `ℚ(q)`), never specialised
 to `ℝ`. There is no archimedean construct (no ordering, no `Real.*`);
-the substrate→archimedean evaluation at `q₀ ∈ ℝ` happens elsewhere.
+the aether→archimedean evaluation at `q₀ ∈ ℝ` happens elsewhere.
 
 LaTeX label: `rem:h3-hecke-idempotents`
 -/

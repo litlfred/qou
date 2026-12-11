@@ -18,7 +18,7 @@ The `.md` states that the categorical mass of a vortex `ϱ` is the sum of six
 ```
 
 and adds that *"every term evaluates uniquely from the canonical braid word
-and substrate parameter."*
+and aether parameter."*
 
 ## 2026-09-02 — this file encodes the SHAPE, not the formula
 

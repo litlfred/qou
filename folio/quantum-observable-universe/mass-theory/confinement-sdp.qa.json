@@ -86,6 +86,25 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Lean carries strong duality as a structure field of ConfinementSDPData (claim-carrying context) plus one 2x2 example; conic/Slater duality is not in Mathlib. Narrative cites Boyd-Vandenberghe."
+      },
+      {
+        "field_hash": {
+          "md": "d7b77dbd94ec",
+          "ts": "39fdde403c6a",
+          "lean": "15049cb89527"
+        },
+        "result": "warn",
+        "notes": "Lean confinement_strong_duality proves primal/dual attainment and zero gap over R (conditional on SlaterSeparation, instantiated at the real place); complementary-slackness matrix equation and the Z_i pair multipliers of the statement are not in the Lean conclusion; narrative proof does not mention the reduction to the single trace constraint. Class B (partial scope).",
+        "reviewed_at": "2026-12-11T15:53:38.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: primal optimum attained; under strict feasibility strong duality, dual attained, and 'complementary slackness applies as the matrix equation Phi*(T - y0* I - sum y_lambda* pi_lambda - sum P_i Z_i* P_i^T) = 0'. Lean QOU/Core/SDPStrongDuality.lean:1079 confinement_strong_duality [SlaterSeparation] for symmetric T, PSD pi_l, nT>0 gives Phi_s optimal, y0 optimal among dual-feasible (y, yl >= 0), and traceInner T Phi_s = nT * y0; the pair-PSD constraints are dropped (justified in the statement's last paragraph) and complementary slackness from exists_optimal_pair' is discarded ('-' pattern). The sibling confinement-sdp.lean realConfinementSDP (:108) and realConfinementSDP_slater (:124) instantiate the context without a supplied strong_duality field. Narrative proof (Lagrangian dual, Slater) matches the mathematics and cites Boyd-Vandenberghe 5.9 via provedIn."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -137,6 +156,25 @@
         "reviewed_at": "2026-09-07T19:05:00.000Z",
         "reviewed_sha": "1ae1599a6ec210ed0980379bc88b741bfa33c1a2",
         "notes": "FAIL, and recorded as one rather than passed to clear the sweep. The only prior entry is [EXPIRED-NO-FIELD-HASH] ('Heuristic: No recent signature drift detected'), which carries no field_hash and adjudicated nothing, so this block has never had a real proof-statement-integrity verdict. The .md states a full primal-dual SDP: a primal with THREE named constraints (per-block Frobenius positivity <pi_lambda, Phi> >= 0; adjacent-pair 2x2 PSD; tr(Phi) = n_target), a dual with the matrix inequality y_0 I + sum y_lambda pi_lambda - T <= 0, and the assertion that at the generic-q optimum strong duality holds AND complementary slackness applies as a matrix equation. The Lean derives none of it. (1) The three constraints are not encoded; they sit inside an opaque carried predicate `Feasible`. (2) The dual matrix inequality is not stated at all -- `y0Star` is a bare real. (3) Complementary slackness is absent entirely. (4) Strong duality is a class FIELD whose type is the theorem's own conclusion (`primalOpt = nTarget * y0Star`), so `confinement_sdp` projects it: AGENTS.md 3b-cond item 5, a self-assuming projection. WHAT THIS COMMIT CHANGED, and it is the antecedent only: `slaterStrictFeasible` was a Prop-universe field, so the implication's hypothesis was whatever the instance chose and `True` made `strong_duality` unconditional. It is now `exists Phi, PosDef Phi and Feasible Phi` over a carried cone, so the hypothesis has Slater's SHAPE. That is a real narrowing and it does not touch defects (1)-(4). Closing this needs the SDP duality layer Mathlib does not have -- measured in docs/audits/2026-09-04-mathlib-infrastructure-inventory.md section U7 (semidefinite program 0, strict complementarity 0, KKT 0, duality gap 0, LinearProgram 0 at the pinned revision), bean qou-apcl CONFIRMED. Until then the block is honestly conditional and this criterion honestly fails."
+      },
+      {
+        "field_hash": {
+          "md": "d7b77dbd94ec",
+          "ts": "39fdde403c6a",
+          "lean": "15049cb89527"
+        },
+        "result": "warn",
+        "notes": "provedIn-cited SDP duality; Lean specialisation is honest but drops the adjacent-pair PSD constraints and complementary slackness and assumes SlaterSeparation",
+        "reviewed_at": "2026-12-11T16:40:24.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "confinement_strong_duality [SlaterSeparation] (lean/QOU/Core/SDPStrongDuality.lean:1079) gives for Hermitian T, PSD pi_l and nT > 0 a PSD optimal Phi_s with trace nT, a dual-optimal y0 and traceInner T Phi_s = nT * y0. The .md's program also has the adjacent-pair PSD blocks P_i^T Phi P_i and the matrix complementary-slackness equation; these are not in the Lean, and the general result is cited to Boyd-Vandenberghe §5.9."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -398,6 +436,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d7b77dbd94ec",
+          "ts": "39fdde403c6a",
+          "lean": "15049cb89527"
+        },
+        "result": "warn",
+        "notes": "provedIn-cited SDP duality; Lean specialisation is honest but drops the adjacent-pair PSD constraints and complementary slackness and assumes SlaterSeparation",
+        "reviewed_at": "2026-12-11T16:40:24.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "confinement_strong_duality [SlaterSeparation] (lean/QOU/Core/SDPStrongDuality.lean:1079) gives for Hermitian T, PSD pi_l and nT > 0 a PSD optimal Phi_s with trace nT, a dual-optimal y0 and traceInner T Phi_s = nT * y0. The .md's program also has the adjacent-pair PSD blocks P_i^T Phi P_i and the matrix complementary-slackness equation; these are not in the Lean, and the general result is cited to Boyd-Vandenberghe §5.9."
       }
     ],
     "da-citation-misuse": [

@@ -16,7 +16,7 @@ This module states the manuscript claim over a context class so the `lean.ref` U
 `P_{7,7} = (q + √q − 1) / (q + 1)`. The square root is carried as a symbol `t`
 with `t ≥ 0`, `t² = q` (bean `qou-dk7p`), and the block stays at `ℝ`.  The whole
 family of amplitudes is stated at the same specialisation for coherence, so the
-block sits after the substrate→archimedean wall.  Reviewed under bean
+block sits after the aether→archimedean wall.  Reviewed under bean
 `qou-mtcx`; do not "port" it to `R` to reduce an `ℝ` count.
 
 `q_real` is genuinely used (it is `t²`) and is now
@@ -24,7 +24,7 @@ block sits after the substrate→archimedean wall.  Reviewed under bean
 `QOU.Shared.ArchimedeanEval`, which carries an assumed evaluation
 `eval : R →+* ℝ` and derives `q_real := eval q`.  It used to be an independent
 field, so sub-claim (v) — the classical limit `q_real = 1 → P_flip k = 0` —
-could hold at `q_real = 1` while the substrate parameter sat anywhere at all.
+could hold at `q_real = 1` while the aether parameter sat anywhere at all.
 The evaluation is assumed, not constructed: it is **not** the archimedean
 τ-functor, and `ArchimedeanEval.ofRingHom` machine-checks how little it takes
 to inhabit.
@@ -125,7 +125,7 @@ Then:*
 
 1.
 
-    The Lean encoding below states the manuscript claim over a context class and discharges it from the class's fields (§3b-conditional). The declaration type-checks as a complete term; the substantive mathematical content is carried by the context-class axioms, and a full derivation from substrate primitives remains pending. -/
+    The Lean encoding below states the manuscript claim over a context class and discharges it from the class's fields (§3b-conditional). The declaration type-checks as a complete term; the substantive mathematical content is carried by the context-class axioms, and a full derivation from aether primitives remains pending. -/
 -- Ref: [leitner2026] quantum-observable-universe/information-theory/toffoli-transfer-matrix.ts
 noncomputable def toffoli_transfer_matrix [ctx : ToffoliTransferMatrixContext] :
     (∀ k : ℕ × ℕ, ctx.V_hat_1 k = ctx.z_real * ctx.c k + ctx.d k) ∧

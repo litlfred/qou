@@ -1224,6 +1224,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ba3058c312c9",
+          "ts": "08323ba0b1f5",
+          "lean": "1cca5b8a6e51"
+        },
+        "result": "fail",
+        "notes": "Class A (named predicate over free morphisms): def topological_charge_quantization A Φ Res_xi : Prop := Res_xi ≫ Φ = Φ only names a condition on arbitrary morphisms and asserts nothing (it holds at Res_xi = 𝟙); the residue at z = 1, the differential ω, the Frobenius pairing and the Reeb derivation are absent. The label is thm: but the .ts kind is conjecture; either way the Lean neither proves nor states the claim.",
+        "reviewed_at": "2026-12-11T16:04:46.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: \"The topological charge of the unit particle is quantized ... Res_q(ω, 1) = Φ(Res_ξ(ω)) = 1\", following from non-degeneracy of the Frobenius pairing and periodicity of ξ_q. Sibling topological-charge-quantization.lean: def topological_charge_quantization (A : C) (Φ : A ⟶ 𝟙_ C) (Res_xi : A ⟶ A) : Prop := Res_xi ≫ Φ = Φ in an arbitrary monoidal category; the docstring says \"Named (§3b), not asserted\" and that the Gauss–Bonnet content \"lives in the substrate, not at this abstraction\". No class, hypothesis or theorem asserts the predicate for the QOU data, and Res_xi ≫ Φ = Φ is not the stated equation Φ(Res_ξ(ω)) = 1 (no ω appears)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1293,6 +1312,44 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ba3058c312c9",
+          "ts": "08323ba0b1f5",
+          "lean": "1cca5b8a6e51"
+        },
+        "result": "fail",
+        "notes": "Theorem backed only by an unasserted Prop-valued def; no theorem states the claim.",
+        "reviewed_at": "2026-12-11T16:20:24.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "topological-charge-quantization.lean:50-54 def topological_charge_quantization (A : C) (Phi : A --> 1_C) (Res_xi : A --> A) : Prop := Res_xi >> Phi = Phi, in an arbitrary monoidal category; its docstring says 'Named (§3b), not asserted'. The .md theorem asserts Res_q(omega,1) = Phi(Res_xi(omega)) = 1 for the QOU substrate; nothing proves it."
+      },
+      {
+        "field_hash": {
+          "md": "ba3058c312c9",
+          "ts": "08323ba0b1f5",
+          "lean": "1cca5b8a6e51"
+        },
+        "result": "warn",
+        "notes": "Block is now a conjecture (conj:topological-charge-quantization); Lean honestly names the predicate without asserting it, but only abstractly, not for the QOU substrate. Supersedes this reviewer's earlier fail entry.",
+        "reviewed_at": "2026-12-11T16:32:41.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "topological-charge-quantization.lean:50 def topological_charge_quantization (A : C) (Phi : A --> 1_C) (Res_xi : A --> A) : Prop := Res_xi >> Phi = Phi, 'Named (§3b), not asserted'; no theorem or class fakes it, so it is not a fake proof. But the conjecture Res_q(omega,1) = Phi(Res_xi(omega)) = 1 for the QOU's Frobenius-Hopf substrate is not stated as a closed Prop: A, Phi, Res_xi are arbitrary arguments in any monoidal category."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1420,7 +1477,7 @@
         "reviewed_at": "2026-07-07T14:26:55.005215Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "Proof is content-free (self-assuming projection / P -> P).",
-        "evidence": "topological-charge-quantization.lean:180-181 \u2014 Res_xi \u226b \u03a6 = \u03a6 := h_reeb_residue",
+        "evidence": "topological-charge-quantization.lean:180-181 — Res_xi ≫ Φ = Φ := h_reeb_residue",
         "severity": "major"
       },
       {
@@ -1601,6 +1658,44 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ba3058c312c9",
+          "ts": "08323ba0b1f5",
+          "lean": "1cca5b8a6e51"
+        },
+        "result": "fail",
+        "notes": "Objection survives: Lean names a predicate and proves nothing about the substrate.",
+        "reviewed_at": "2026-12-11T16:20:24.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "L(B) is a Prop definition with no theorem asserting it for any data, so it is strictly weaker than (indeed silent on) the .md theorem that the residue equals unity via Frobenius non-degeneracy and xi_q periodicity."
+      },
+      {
+        "field_hash": {
+          "md": "ba3058c312c9",
+          "ts": "08323ba0b1f5",
+          "lean": "1cca5b8a6e51"
+        },
+        "result": "warn",
+        "notes": "Conjecture: L(B) is an honest but generic predicate; the substrate-specific claim is not encoded. Supersedes this reviewer's earlier fail entry.",
+        "reviewed_at": "2026-12-11T16:32:41.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the predicate holds for some data and fails for others in any monoidal category, so L(B) does not pin down the conjectured identity for the unit particle. Partly rebutted: the docstring says it names the condition rather than asserting it, and nothing downstream treats it as proved."
       }
     ],
     "da-citation-misuse": [
@@ -1914,7 +2009,7 @@
         "reviewed_at": "2026-08-09T11:32:20.413Z",
         "reviewed_sha": "f689f12d2d06aee2959002f13b9ac39c1a79e3cf",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/brings-surface/topological-charge-quantization.md:5: Bonnet theorem \u2014 named result, no citation in block"
+        "evidence": "folio/quantum-observable-universe/brings-surface/topological-charge-quantization.md:5: Bonnet theorem — named result, no citation in block"
       }
     ],
     "voice-agent-speak": [

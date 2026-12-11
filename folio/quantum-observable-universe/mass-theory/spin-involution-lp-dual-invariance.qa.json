@@ -118,6 +118,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "37cd01e2be20",
+          "ts": "87ccb78ed476",
+          "lean": "12241c6569fe"
+        },
+        "result": "pass",
+        "notes": "LP, hypotheses and dual-variable invariance stated faithfully (slightly more general: no centrality needed); real proof via dual-feasibility transfer.",
+        "reviewed_at": "2026-12-11T16:41:40.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts ref resolves to LPData.dual_var_invariant (lean/QOU/MassTheory/Backing/SpinInvolutionLPDualInvariance.lean:119): under Hyp (trace symmetric, * and σ involutive, σ anti-multiplicative, τ∘σ = τ, σ commutes with *, σ c = c, σ permutes the π_i) and n(σ(β)*) = n β, y₀ is an optimal dual variable of LP(σ(β)*) iff of LP(β), with the LP (min τ(c x), τ(β*β x) = n β, τ(π_λ x) ≥ 0) and its dual defined at :50-66; this is the .md's y₀*(σ(β)*) = y₀*(β)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -379,6 +398,27 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "37cd01e2be20",
+          "ts": "87ccb78ed476",
+          "lean": "12241c6569fe",
+          "lean_ref": "a6f1f6ae5e78",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/SpinInvolutionLPDualInvariance.lean"
+        },
+        "result": "pass",
+        "notes": "Objection that 'the optimal dual variable' presumes uniqueness is rebutted by the iff on optimal-dual sets.",
+        "reviewed_at": "2026-12-11T16:41:40.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the .md speaks of the optimal y₀* as a function, which needs uniqueness, and the Lean drops central idempotents. Rebutted: dual_var_invariant (lean/QOU/MassTheory/Backing/SpinInvolutionLPDualInvariance.lean:119) proves the sets of optimal y₀ coincide, which gives the stated equality whenever y₀* is defined, and dropping centrality only generalises the hypotheses."
       }
     ],
     "da-citation-misuse": [

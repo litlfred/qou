@@ -744,7 +744,7 @@
           "in_degree": 1,
           "cone_size": 100,
           "depth": 27,
-          "pagerank": 0.000095,
+          "pagerank": 9.5e-05,
           "edge_span_max": 7,
           "edge_span_mean": 5,
           "worst_target": ""
@@ -1163,6 +1163,25 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The Lean sibling folio/quantum-observable-universe/observations/color-superconductivity-borromean.lean uses a class-conjecture pattern, matching the conjectural nature of 'Color superconductivity as Borromean-to-Hopf topological reconfiguration'.",
         "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "4af00842bbc7",
+          "ts": "b80c661277df",
+          "lean": "d67782d562b5"
+        },
+        "result": "fail",
+        "notes": "Ref theorem is |1 - 0| = 1 over a free milnor_mu; the phase transition is not stated.",
+        "reviewed_at": "2026-12-11T16:45:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "first_order_transition (color-superconductivity-borromean.lean:17) assumes milnor_mu borromean = 1 and milnor_mu hopf_cfl = 0 for an uninterpreted LinkingInvariants class and concludes |1 - 0| = 1. None of the .md's four claims (Borromean disruption, Hopf diquark pairing, CFL symmetry breaking, density-driven transition) is encoded."
       }
     ],
     "da-citation-misuse": [
@@ -1367,6 +1386,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4af00842bbc7",
+          "ts": "b80c661277df",
+          "lean": "d67782d562b5"
+        },
+        "result": "fail",
+        "notes": "Conjecture's Lean is a trivial arithmetic theorem (|1-0|=1 from hypotheses that assume both Milnor values) over an opaque milnor_mu, not an honest encoding of the phase-transition conjecture (Class A, self-assuming).",
+        "reviewed_at": "2026-12-11T15:53:58.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'At baryon densities ρ > ρ_c, the ground state of strange quark matter undergoes a topological phase transition' with Borromean disruption, Hopf diquark pairing, CFL symmetry breaking and μ̄(123) jumping 1 → 0. Lean: theorem first_order_transition ... (h_borr : inv.milnor_mu borromean = 1) (h_hopf : inv.milnor_mu hopf_cfl = 0) : |inv.milnor_mu borromean - inv.milnor_mu hopf_cfl| = 1 := by rw [h_borr, h_hopf]; decide (color-superconductivity-borromean.lean:17-24), where milnor_mu is an arbitrary field of class LinkingInvariants with no link-theoretic content. The theorem assumes the two invariant values and proves 1 - 0 = 1; nothing about density, the transition, CFL locking or first-order-ness is stated, and it is proved rather than left as a conjecture carrier."
       }
     ],
     "proof-statement-integrity": [
@@ -1382,6 +1420,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4af00842bbc7",
+          "ts": "b80c661277df",
+          "lean": "d67782d562b5"
+        },
+        "result": "fail",
+        "notes": "Ref theorem is |1 - 0| = 1 over a free milnor_mu; the phase transition is not stated.",
+        "reviewed_at": "2026-12-11T16:45:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "first_order_transition (color-superconductivity-borromean.lean:17) assumes milnor_mu borromean = 1 and milnor_mu hopf_cfl = 0 for an uninterpreted LinkingInvariants class and concludes |1 - 0| = 1. None of the .md's four claims (Borromean disruption, Hopf diquark pairing, CFL symmetry breaking, density-driven transition) is encoded."
       }
     ],
     "proof-no-self-assuming-projection": [

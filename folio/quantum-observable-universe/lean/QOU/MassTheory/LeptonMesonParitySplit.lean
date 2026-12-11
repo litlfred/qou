@@ -16,7 +16,7 @@
       Goldstone) component unreachable from the lepton world.
 
   This is the algebraic root of the three calibrations: CAL-1 = m_e (the real
-  bar-even lepton scale, H_2), CAL-2 = q_0 (the substrate modulus), CAL-3 = m_pi
+  bar-even lepton scale, H_2), CAL-2 = q_0 (the aether modulus), CAL-3 = m_pi
   (the orthogonal C≠bar meson class, H_3). One real scale + one modulus + one
   orthogonal class = 3.
 

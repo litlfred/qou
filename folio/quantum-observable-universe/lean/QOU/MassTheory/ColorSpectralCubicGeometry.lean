@@ -14,7 +14,7 @@ with Seiberg–Witten differential `λ_SW = X dz`. Its ramification (branch) poi
 in `z` — where two color sheets collide — are the zeros of the `X`-discriminant
 `disc_X C_z`. They are the locations of the exceptional divisors `S_c` over which
 the abelianised Cartan connection (`mi-sw-abelianisation-cartan`) and the
-jet-prolongation `λ_SW^(n)` live, so the branch locus is the geometric substrate
+jet-prolongation `λ_SW^(n)` live, so the branch locus is the geometric aether
 of the prolongation residues.
 
 This file formalises the (a)-baseline geometry that the Lever-1 first probe
@@ -38,7 +38,7 @@ is the explicit `λ_SW^(n)` on `S_c`, not this geometry.
 
 Ground ring is a generic `[CommRing R]` (§7c): the identities are q-rational at
 the fibre level — pure field algebra, closed by `ring` / `field_simp`, with no
-archimedean construct (the substrate-anchor specialisation `R := ℝ` at the
+archimedean construct (the aether-anchor specialisation `R := ℝ` at the
 spacetime ratio `z = √q − 1/√q` happens at the consumer). Only the palindromic
 lemma (which inverts `z`) needs `[Field R]`.
 -/

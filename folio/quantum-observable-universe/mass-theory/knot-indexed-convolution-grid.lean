@@ -11,11 +11,11 @@ inductive ExistingOperation where
 def placement_depth : ExistingOperation → ℕ
   | _ => 0
 
-/-- **Proposition (`prop:knot-indexed-convolution-grid`).**
+/-- **Placement table for `conj:knot-indexed-convolution-grid`** (a lookup table only; it does not formalise the conjecture, bean qou-55ub).
     All operational knot-indexed convolutions live at depth 0. -/
 theorem existing_operations_depth_zero (op : ExistingOperation) :
     placement_depth op = 0 := by
-  -- Ref: [leitner2026] prop:knot-indexed-convolution-grid
+  -- Ref: [leitner2026] conj:knot-indexed-convolution-grid
   cases op <;> rfl
 
 end QOU.BraidKnot.KnotIndexedConvolutionGrid

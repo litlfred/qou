@@ -1361,6 +1361,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a365ec8ad5c9",
+          "ts": "2f5b5ad98216",
+          "lean": "15e509bbb875"
+        },
+        "result": "fail",
+        "notes": "Ref proves full − truncated = tail from full = truncated + tail (ring); the pipeline is not stated",
+        "reviewed_at": "2026-12-11T16:29:25.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "hoefsmit_pipeline_conditional (sibling hoefsmit-scattering-pipeline.lean:108) under [SingleVolumeIrrational] [PLCorrectnessHypotheses] takes h_split : full = truncated + tail and concludes full − truncated = tail (via pipeline_truncation_well_defined, rw; ring); pipeline_functoriality is distributivity. The Hoefsmit amplitudes a_ρ, b_ρ, the trace J_K(q) = Σ w_λ χ_λ(β)/dim λ and the map to Geom(K)·m_e are not stated."
       }
     ],
     "da-citation-misuse": [
@@ -1588,6 +1607,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a365ec8ad5c9",
+          "ts": "2f5b5ad98216",
+          "lean": "15e509bbb875"
+        },
+        "result": "fail",
+        "notes": "Stub weakening: lean.ref hoefsmit_pipeline_conditional proves full - truncated = tail from the hypothesis full = truncated + tail (by ring), under unused class binders; pipeline_functoriality is m_e*(geom*jK) = (m_e*geom)*jK. None of the four pipeline stages (Hoefsmit seminormal matrices with a_rho, b_rho; Markov trace J_K = sum w_lambda chi_lambda/dim lambda; the fibre-functor evaluation; the m_e scaling of the mass) is stated. The .md also presents a 'Proposition' inside a conj block. Class A.",
+        "reviewed_at": "2026-12-11T16:04:33.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: the mass 'computes via the following functorial pipeline: beta -> prod rho_lambda(sigma_i) -> J_K(q) -> Geom(K) -> m', with Stage 1 amplitudes a_rho = h/(1 - q^{-2 rho}), b_rho = sqrt(a_rho a_{-rho} + 1) and Stage 2 J_K(q) = sum_lambda w_lambda chi_lambda(beta)/dim(lambda). Lean hoefsmit-scattering-pipeline.lean:108 theorem hoefsmit_pipeline_conditional [SingleVolumeIrrational] [PLCorrectnessHypotheses] (full truncated tail : R) (h_split : full = truncated + tail) : full - truncated = tail := pipeline_truncation_well_defined ...; :93 pipeline_truncation_well_defined := by rw [h_split]; ring; :74 pipeline_functoriality by ring; only scatteringAmplitudeForward (:48) touches Stage 1, with no theorem about it."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -1622,6 +1660,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a365ec8ad5c9",
+          "ts": "2f5b5ad98216",
+          "lean": "15e509bbb875"
+        },
+        "result": "fail",
+        "notes": "Ref proves full − truncated = tail from full = truncated + tail (ring); the pipeline is not stated",
+        "reviewed_at": "2026-12-11T16:29:25.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "hoefsmit_pipeline_conditional (sibling hoefsmit-scattering-pipeline.lean:108) under [SingleVolumeIrrational] [PLCorrectnessHypotheses] takes h_split : full = truncated + tail and concludes full − truncated = tail (via pipeline_truncation_well_defined, rw; ring); pipeline_functoriality is distributivity. The Hoefsmit amplitudes a_ρ, b_ρ, the trace J_K(q) = Σ w_λ χ_λ(β)/dim λ and the map to Geom(K)·m_e are not stated."
       }
     ],
     "proof-no-self-assuming-projection": [

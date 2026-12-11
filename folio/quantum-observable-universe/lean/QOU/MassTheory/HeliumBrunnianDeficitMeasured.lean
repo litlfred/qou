@@ -5,7 +5,7 @@
 Companion to `QOU.MassTheory.HeliumFourBodyCluster` (#4376).  That file proved the
 A=4 sign wall `mu4_ne_brunnian4Cluster` **scope-(b) CONDITIONAL on** the 4-component
 Brunnian level deficit being non-negative (`τ_L₄ ≤ 1`), exactly the #4360 invariant
-for the bare Borromean.  Whether that antecedent actually holds at the substrate
+for the bare Borromean.  Whether that antecedent actually holds at the aether
 `q₀` for a *genuine* 4-component Brunnian link was the open companion input.
 
 **The measurement (Task 3, `a4-h12-brunnian-deficit-measure.witness.json`).**  A
@@ -14,7 +14,7 @@ of pure-braid band generators, `w₄ = [[A₀₁, A₁₂], A₂₃]`, and its B
 verified EXACTLY: the strand-forgetting map `d_k` collapses the nested commutator to
 the identity braid for every `k`, so all four proper sub-links are the unlink
 (trace deficit machine-zero, ~1e-15).  The genuine-Brunnian joint-trace deficit at
-the substrate is
+the aether is
 
     τ_L₄  = g_link / g_unlink ≈ 1.000146  >  1,
     1 − τ_L₄ ≈ −1.46·10⁻⁴  <  0     (leading Milnor order O(h⁶) = 2·(4−1), measured n≈6.06),
@@ -27,7 +27,7 @@ and across the `|χ|`-vs-signed perblock convention.  So the Brunnian deficit is
 `c₄ = E₀·(1 − τ_L₄)` is NEGATIVE (mirror of `brunnian4Cluster_nonneg`), i.e. it has
 the **SAME sign** as the derived `μ₄ = −4.591 < 0`.  The sign OBSTRUCTION the merged
 wall asserted (a non-negative Brunnian deficit `≠` a negative `μ₄`) therefore does
-NOT arise at the substrate: on sign grounds the genuine Brunnian cluster is
+NOT arise at the aether: on sign grounds the genuine Brunnian cluster is
 *compatible* with `μ₄`.  The A=4 recipe is REOPENED on sign; the magnitude question
 (`|c₄|` vs `|μ₄| = 4.591`) becomes the live test.  This file does **not** assume the
 antecedent to make the wall unconditional, and does **not** modify the merged
@@ -44,7 +44,7 @@ Base ring (§7c): `ℝ`, because every statement is an archimedean ordering/sign
 (`< 1`, `1 <`, `0 <`, a numeric value `<` a numeric target).
 
 -- Ref: [leitner2026] computations/deltalambda/a4-h12-brunnian-deficit-measure.witness.json
-   (Task 3 measured input; genuine Brunnian w₄=[[A₀₁,A₁₂],A₂₃], substrate q₀).
+   (Task 3 measured input; genuine Brunnian w₄=[[A₀₁,A₁₂],A₂₃], aether q₀).
 -/
 import Mathlib.Tactic
 
@@ -66,9 +66,9 @@ the unlink, `c₄ = E₀·(1 − τ)` (mirror of `HeliumFourBodyCluster.brunnian
 with the level trace `τ` supplied as a scalar rather than a function). -/
 noncomputable def brunnian4Cluster (E0 τ : ℝ) : ℝ := E0 * (1 - τ)
 
-/-! ### The MEASURED substrate values (Task 3 witness) -/
+/-! ### The MEASURED aether values (Task 3 witness) -/
 
-/-- Measured genuine-Brunnian level trace at the substrate `q₀`:
+/-- Measured genuine-Brunnian level trace at the aether `q₀`:
 `τ_L₄ = g_link/g_unlink ≈ 1.000146 > 1` for `w₄ = [[A₀₁, A₁₂], A₂₃]` (base n=4,
 robust to representative + convention + width-3 cabling).  This is an *empirically
 measured input*, cited to the witness — not a derived closed form. -/
@@ -76,7 +76,7 @@ noncomputable def tauL4Measured : ℝ := 1.000145898
 
 theorem tauL4Measured_gt_one : 1 < tauL4Measured := by unfold tauL4Measured; norm_num
 
-/-- Measured A=3 Borromean level trace at the substrate: `τ_Borr ≈ 0.99837 < 1`
+/-- Measured A=3 Borromean level trace at the aether: `τ_Borr ≈ 0.99837 < 1`
 (the POSITIVE-deficit, O(h⁴) case that #4360 proved). -/
 noncomputable def tauBorr3Measured : ℝ := 0.9983666226
 
@@ -97,7 +97,7 @@ theorem brunnian4Cluster_neg_of_tau_gt_one {E0 τ : ℝ} (hE : 0 < E0) (hτ : 1 
   unfold brunnian4Cluster
   exact mul_neg_of_pos_of_neg hE (by linarith)
 
-/-- The measured genuine-Brunnian cluster is negative at the substrate. -/
+/-- The measured genuine-Brunnian cluster is negative at the aether. -/
 theorem brunnian4Cluster_measured_neg {E0 : ℝ} (hE : 0 < E0) :
     brunnian4Cluster E0 tauL4Measured < 0 :=
   brunnian4Cluster_neg_of_tau_gt_one hE tauL4Measured_gt_one
@@ -107,7 +107,7 @@ theorem brunnian4Cluster_measured_neg {E0 : ℝ} (hE : 0 < E0) :
 /-- **(CAPSTONE, sign) The measured Brunnian cluster is sign-COMPATIBLE with `μ₄`.**
 Both `μ₄ = −4.591 < 0` and the measured `c₄ = E₀·(1 − τ_L₄) < 0` are negative, so the
 sign-exclusion the merged conditional wall asserts under `τ ≤ 1` does NOT arise at the
-substrate: on sign grounds the genuine 4-component Brunnian binding cluster *could*
+aether: on sign grounds the genuine 4-component Brunnian binding cluster *could*
 match `μ₄`.  The Route-3 sign wall does **not** close unconditionally — its antecedent
 is measured false — and the A=4 recipe reopens on sign.  (This is NOT a magnitude
 derivation of `μ₄`; the magnitude test is separate and unfitted.) -/

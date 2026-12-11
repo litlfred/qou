@@ -114,6 +114,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3e5de9de3689",
+          "ts": "13b73e130508",
+          "lean": "33a03ec220c6"
+        },
+        "result": "pass",
+        "notes": "Genera 1,2,3, monotonicity, <= 4 and enumeration stated; genus derived from Euler characteristic.",
+        "reviewed_at": "2026-12-11T16:31:41.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "electroweak_triplet_bring_embedding (electroweak-triplet-bring-embedding.lean:82) proves IsSeifertGenus 4/6/8 g iff g = 1/2/3, strict increase with g4 <= 4, and for all k, IsSeifertGenus (2k) g -> (1 <= g <= 3 iff k in {2,3,4}). IsSeifertGenus (line 46) is chi = 2 - 2g - mu with chi = 2 - c and mu = closureComponents, so g = k - 1 is derived."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1531,6 +1550,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3e5de9de3689",
+          "ts": "13b73e130508",
+          "lean": "33a03ec220c6"
+        },
+        "result": "pass",
+        "notes": "No divergence.",
+        "reviewed_at": "2026-12-11T16:31:41.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection that genus is defined as k-1 is rebutted: IsSeifertGenus uses the Seifert-algorithm Euler characteristic and computed component count, and isSeifertGenus_iff derives g = k-1."
       }
     ],
     "da-citation-misuse": [

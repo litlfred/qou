@@ -126,7 +126,7 @@ in the discriminant** `−3 ↦ +5`:
 | golden (degenerate) | `z²−z−1` | `² = +5` | `= 1` (rational) | `barEven = √5` (**real** ⇒ **no CS**) |
 
 This is the algebraic shadow of the pole→cusp phase obstruction: seeding
-Thurston's Newton with the **real** substrate pole `q₀^{-k}` flows to the golden
+Thurston's Newton with the **real** aether pole `q₀^{-k}` flows to the golden
 (real, `√5`) branch — `Vol = 0`, `CS = 0` — never the cusp. Only **complexifying**
 the seed (the phase `φ(q₀)`) moves the special coordinate from the real `√5` to the
 imaginary `√−3`, i.e. turns on the CS = bar-odd `S`. The phase is precisely the

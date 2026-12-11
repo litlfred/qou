@@ -167,6 +167,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ef645c82ba54",
+          "ts": "7faa14f8fbab",
+          "lean": "d6865feae35b"
+        },
+        "result": "pass",
+        "notes": "items 1-3 stated; continuity rendered as clopen truth set (locally constant), counterexample given",
+        "reviewed_at": "2026-12-11T16:42:55.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "bar_apply_transfer_statement (predicted-spectra/bar-apply-transfer.lean:152) proves for bar-invariant P and a > 0: the lower-bound transfer iff, a witness Q showing the two-sided extension fails in general, extension to all q > 0 when {q | P q} is clopen in ℝ>0, and the negation transfer. Matches .md items 1-3."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -492,6 +511,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ef645c82ba54",
+          "ts": "7faa14f8fbab",
+          "lean": "d6865feae35b"
+        },
+        "result": "pass",
+        "notes": "reading continuous Prop as clopen truth set is the standard meaning; no weakening",
+        "reviewed_at": "2026-12-11T16:42:55.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: \"P continuous\" is not defined for a Prop-valued P. Rebutted: the Lean takes the only sensible reading (truth set clopen in ℝ>0, i.e. locally constant) and also proves the general failure claimed in item 2."
       }
     ],
     "da-citation-misuse": [

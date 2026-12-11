@@ -43,7 +43,7 @@ variable {K : Type*} [CommRing K]
 
 local notation "ri" => Ring.inverse
 
-/-- `h = q - q⁻¹`, the substrate difference. Convention-free. -/
+/-- `h = q - q⁻¹`, the aether difference. Convention-free. -/
 noncomputable def hq (q : K) : K := QStep.stepTwo q (ri q)
 /-- The convention-D Markov parameter `z_D = q³/(q²+1)` (owner ruling 2026-08-15 R1). -/
 noncomputable def zD (q : K) : K := q ^ 3 * ri (q ^ 2 + 1)
@@ -213,7 +213,7 @@ theorem bridgePhase_D_bar_defect (h2u : IsUnit (2 : K)) (q : K) (hq0 : IsUnit q)
     ← Ring.inverse_pow]
   linear_combination ri 2 * (ri q * ri (q ^ 2 + 1) * (2 + (q * ri q - 1)) * (ri q - q) - (q - ri q) * ri (q ^ 2 + 1) * q ^ 3 + q ^ 2 - 3 - (q * ri q - 1) - (2 + (q * ri q - 1)) * (q ^ 2 - 2)) * e + ri 2 * ((q - ri q) * ri q * (q ^ 2 - 1)) * e2
 
-/-- The defect vanishes only at `q = ±1`, never on the substrate where `q > 1`.
+/-- The defect vanishes only at `q = ±1`, never on the aether where `q > 1`.
 So the bar-oddness convention C enjoys is genuinely **unavailable** under D — not
 merely unproved — and the cos-resummation's stated justification fails with it. -/
 theorem bridgePhase_D_not_bar_odd [IsDomain K] (h2u : IsUnit (2 : K)) (q : K) (hq0 : IsUnit q)

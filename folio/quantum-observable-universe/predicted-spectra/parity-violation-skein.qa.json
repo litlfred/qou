@@ -1230,6 +1230,27 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "652130abfeb4",
+          "ts": "e30b0509e3fe",
+          "lean": "64cf5c0b96de",
+          "lean_ref": "8958d3bba342",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/parity_violation_skein.lean"
+        },
+        "result": "pass",
+        "notes": "SkeinParityInvariant q ↔ q = 1 for q > 0, with a proportionality-based invariance notion",
+        "reviewed_at": "2026-12-11T16:43:01.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "parity_violation_skein_of_hecke (lean/QOU/MassTheory/parity_violation_skein.lean:230) proves, over an ordered commutative ring with q > 0, the factored Hecke relation, the inverse relation, and SkeinParityInvariant q ↔ q = 1, where invariance means the mirrored skein coefficients are a scalar multiple of the originals (:150)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1551,6 +1572,27 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "652130abfeb4",
+          "ts": "e30b0509e3fe",
+          "lean": "64cf5c0b96de",
+          "lean_ref": "8958d3bba342",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/parity_violation_skein.lean"
+        },
+        "result": "pass",
+        "notes": "invariance is defined up to scalar (not trivially), and the iff is proved",
+        "reviewed_at": "2026-12-11T16:43:01.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: SkeinParityInvariant could be defined as q = 1. Rebutted: it is ∃ c, skeinMirror = c • skeinCoeffs, and the iff goes via the proved q⁴ = 1 criterion plus positivity."
       }
     ],
     "da-citation-misuse": [

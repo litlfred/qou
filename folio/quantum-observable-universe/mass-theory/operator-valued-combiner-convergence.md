@@ -1,4 +1,4 @@
-*Let $\beta_{\mathrm{atom}}$ be the canonical $A$-nucleon :refterm[atomic braid]{#atomic-braid} in $\mathbf{H}_{3A}(q)$, with inter-nucleon interfaces at the peel levels $n_k = 3(A - k + 1)$. Write $\mathrm{cv}(A) := \chi^\lambda_A := \chi^\lambda(\beta_{\mathrm{atom}})$ for the level-$A$ character, and $w(A)$ for the Littlewood–Richardson weight of the peel from level $A$ to level $A+1$. The iterated application of the operator-valued Sub-lemma 2.1 assembles into a finite telescoping product. The value at level $A + 1$ is the LR-weighted value at level $A$:*
+*Let $\beta_{\mathrm{atom}}$ be the canonical $A$-nucleon :refterm[atomic braid]{#atomic-braid} in $\mathbf{H}_{3A}(q)$, with inter-nucleon interfaces at the peel levels $n_k = 3(A - k + 1)$. Write $\mathrm{cv}(A) := \chi^\lambda_A := \chi^\lambda(\beta_{\mathrm{atom}})$ for the level-$A$ character, and $w(A)$ for the Littlewood–Richardson weight of the peel from level $A$ to level $A+1$. Then the iterated application of the operator-valued Sub-lemma 2.1 assembles into a finite telescoping product: the value at level $A + 1$ is the LR-weighted value at level $A$,*
 
 $$
   \boxed{\;\;

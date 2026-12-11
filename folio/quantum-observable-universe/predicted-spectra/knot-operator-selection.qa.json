@@ -166,6 +166,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2c0b74493e3a",
+          "ts": "fdbd5e0827e1",
+          "lean": "0751df2546a8"
+        },
+        "result": "warn",
+        "notes": "only item (iii) Gram degeneracy/radical stated; items (i)-(ii) absent",
+        "reviewed_at": "2026-12-11T16:42:59.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "knot_operator_selection_iii (predicted-spectra/knot-operator-selection.lean:129) proves det G = 0, the radical vector is non-zero and spans the kernel, the image is the orthogonal of the radical, and solutions are unique up to the radical. The Schur spectral decomposition (i) and the multi-channel action (ii) have no Lean."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -492,6 +511,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2c0b74493e3a",
+          "ts": "fdbd5e0827e1",
+          "lean": "0751df2546a8"
+        },
+        "result": "warn",
+        "notes": "Lean faithful to (iii) only; name discloses the scope, the block does not",
+        "reviewed_at": "2026-12-11T16:42:59.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: two of three items are unformalised. Partially rebutted: (iii) is fully and non-vacuously stated and the declaration name marks its scope; (i)-(ii) are partly definitional but still uncovered."
       }
     ],
     "da-citation-misuse": [

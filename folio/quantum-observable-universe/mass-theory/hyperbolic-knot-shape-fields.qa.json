@@ -1574,6 +1574,170 @@
         "reviewed_at": "2026-12-11T15:34:12.379Z",
         "reviewed_sha": "51955dbf0c73e5d987b56e22501174a8d663541e",
         "evidence": "Statement (every complex root t of P; shapes avoid 0,1; all edge equations; 4_1 both cusp equations) = lean/QOU/MassTheory/Backing/HyperbolicKnotShapeFields.lean hyperbolic_knot_shape_fields (GeneratedGluing minpolys match the table; triangulation ht carries ≠0,1; fig8_cusp gives both 4_1 cusp rows); compiled, axioms standard. Proof explains clearing denominators, divisibility by P at every root, 4_1 worked in full. Minimality/discriminants moved to rem:hyperbolic-knot-shape-field-degrees (I rechecked the mod-p irreducibility claims there)."
+      },
+      {
+        "field_hash": {
+          "md": "473e5d9b2bf0",
+          "ts": "271dad71eb0d",
+          "lean": "88eb6e95657d",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/HyperbolicKnotShapeFields.lean"
+        },
+        "result": "warn",
+        "notes": "RE-REVIEW after ref repoint: the new ref hyperbolic_knot_shape_fields_edges matches the narrative's core method: each edge equation, with shapes polynomial in a root t of P, is proved at every root by linear_combination edge_k ht (the narrative's 'exhibit G/P'), for 4_1, 5_2, 6_1, 7_2 (Cert41..Cert72.satisfiesEdgeEquations); the polynomials in GeneratedGluing K41..K72 match the md table. The 4_1 cusp paragraph matches fig8_cusp. Warn: (D) the narrative's 'The fields' step (irreducibility mod 2/3, discriminants -3, -23, 257, 4409, degree 5 for 7_2) has no Lean, as the Lean header itself says; and fig8_cusp is a separate theorem, not part of the ref.",
+        "reviewed_at": "2026-12-11T17:17:40.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/HyperbolicKnotShapeFields.lean:3-10, 18-38, 43-58; folio/quantum-observable-universe/lean/BraidKnotOctonion/GeneratedCertified.lean:81, 134, 197, 260"
+      },
+      {
+        "field_hash": {
+          "md": "473e5d9b2bf0",
+          "ts": "271dad71eb0d",
+          "lean": "d92f9d457f87",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/HyperbolicKnotShapeFields.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Edge-equation part matches hyperbolic_knot_shape_fields_edges (every complex root, shapes avoid 0,1). But the proof narrative also proves irreducibility of the four polynomials by reduction mod 2/3/2 and the discriminants -3,-23,257,4409 (both checked correct with sympy), which the Lean header says are NOT proved; and the 4_1 cusp equations are a separate theorem fig8_cusp, not in the ref. Class C drift.",
+        "reviewed_at": "2026-12-11T19:53:20.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/HyperbolicKnotShapeFields.lean:44"
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "473e5d9b2bf0",
+          "ts": "e9c819c529e6",
+          "lean": "eecf25b36f99",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/GeneratedGluing.lean"
+        },
+        "result": "warn",
+        "notes": "Ref K61.edge_0 is a single edge identity; the Backing theorem covers all edge equations and the 4₁ cusp, but not the minimal-polynomial/discriminant columns",
+        "reviewed_at": "2026-12-11T16:29:25.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts ref QOU.Knot.GeneratedGluing.K61.edge_0 (lean/BraidKnotOctonion/GeneratedGluing.lean, namespace K61 at :209) is one edge equation of 6₁, weaker than the claim. hyperbolic_knot_shape_fields_edges (lean/QOU/MassTheory/Backing/HyperbolicKnotShapeFields.lean:43) proves every edge equation of 4₁, 5₂, 6₁, 7₂ at every complex root of the tabulated polynomial, and fig8_cusp (:20) both 4₁ cusp equations; its header says irreducibility over ℚ and the discriminants are not proved."
+      },
+      {
+        "field_hash": {
+          "md": "473e5d9b2bf0",
+          "ts": "271dad71eb0d",
+          "lean": "88eb6e95657d",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/HyperbolicKnotShapeFields.lean"
+        },
+        "result": "warn",
+        "notes": "RE-REVIEW after ref repoint: the ref is a genuine, non-vacuous statement: for every complex root t of each tabulated P, the generated triangulation satisfies SatisfiesEdgeEquations (forall k, prod param^exp = 1) for the SnapPy gluing data. No True, no free Prop, no self-assumption, no measured value. Warn because it covers one of the md statement's three clauses: the 4_1 cusp clause is only in fig8_cusp (not in the ref conjunction, although the ref docstring says 'plus the 4_1 cusp'), and 'the shape parameters lie in the stated field' with the minimal-polynomial and discriminant columns is not formalised (irreducibility unproved).",
+        "reviewed_at": "2026-12-11T17:17:40.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/HyperbolicKnotShapeFields.lean:42-58 (docstring line 42 vs conjunction); folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/HyperbolicKnotShapeFields.lean:8-9"
+      },
+      {
+        "field_hash": {
+          "md": "473e5d9b2bf0",
+          "ts": "271dad71eb0d",
+          "lean": "d92f9d457f87",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/HyperbolicKnotShapeFields.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Ref is non-vacuous and exact (no floating point), but under-states the italic statement: 'lie in the stated field' with the 'minimal polynomial' column needs irreducibility, and the statement includes the 4_1 cusp equations. Mechanical: add irreducibility (mod-p) and fold fig8_cusp into a capstone, or point the ref at a conjunction.",
+        "reviewed_at": "2026-12-11T19:53:21.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/HyperbolicKnotShapeFields.lean:44"
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "473e5d9b2bf0",
+          "ts": "e9c819c529e6",
+          "lean": "eecf25b36f99",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/GeneratedGluing.lean"
+        },
+        "result": "warn",
+        "notes": "Ref K61.edge_0 is a single edge identity; the Backing theorem covers all edge equations and the 4₁ cusp, but not the minimal-polynomial/discriminant columns",
+        "reviewed_at": "2026-12-11T16:29:25.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts ref QOU.Knot.GeneratedGluing.K61.edge_0 (lean/BraidKnotOctonion/GeneratedGluing.lean, namespace K61 at :209) is one edge equation of 6₁, weaker than the claim. hyperbolic_knot_shape_fields_edges (lean/QOU/MassTheory/Backing/HyperbolicKnotShapeFields.lean:43) proves every edge equation of 4₁, 5₂, 6₁, 7₂ at every complex root of the tabulated polynomial, and fig8_cusp (:20) both 4₁ cusp equations; its header says irreducibility over ℚ and the discriminants are not proved."
+      },
+      {
+        "field_hash": {
+          "md": "473e5d9b2bf0",
+          "ts": "271dad71eb0d",
+          "lean": "88eb6e95657d",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/HyperbolicKnotShapeFields.lean"
+        },
+        "result": "warn",
+        "notes": "RE-REVIEW after ref repoint: strongest case: a reader taking the ref as the proposition's Lean gets edge equations only; the md's field/degree claims (including the headline point that 7_2 has a quintic shape field on four tetrahedra) rest on the narrative's irreducibility-mod-p argument alone, and the ref docstring overstates its content by promising the 4_1 cusp. Neither is a contradiction: what the Lean states is true and is what the md says it verifies; the gaps are coverage, and the md's Scope section correctly disclaims that the triangulations are of the named knots.",
+        "reviewed_at": "2026-12-11T17:17:41.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/HyperbolicKnotShapeFields.lean:42-58; md 'The degree is not bounded', 'Scope'"
+      },
+      {
+        "field_hash": {
+          "md": "473e5d9b2bf0",
+          "ts": "271dad71eb0d",
+          "lean": "d92f9d457f87",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/HyperbolicKnotShapeFields.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Strongest case: a reader takes the table's 'minimal polynomial' and 'discriminant' columns as formally checked; only the gluing identities are. The triangulation exponent matrices are SnapPy input data (disclosed).",
+        "reviewed_at": "2026-12-11T19:53:21.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/HyperbolicKnotShapeFields.lean:44"
       }
     ]
   },

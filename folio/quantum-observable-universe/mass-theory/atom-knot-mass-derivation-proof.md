@@ -101,8 +101,8 @@ The proof above presumes the joint-tower SDP is constructively in
 place (step 1 of the algorithm). Within the present implementation:
 
 - For `principled-derivation` entries (electron, proton, neutron)
- the explicit $\sigma$-words are direct (electron $\sigma_1^3$ in
- $H_2$, proton/neutron $(\sigma_1 \sigma_2^{-1})^3$ in $B_3$); steps
+ the explicit $\sigma$-words are direct (electron $\sigma_0\sigma_1\sigma_0$ in
+ $B_3$, proton/neutron $(\sigma_1 \sigma_2^{-1})^3$ in $B_3$); steps
  2–6 of the algorithm run end-to-end. $\nu_{\mathrm{SDP}} = 1$ by definition.
 - For `manual-historical` entries (${}^2$H, ${}^{3}$H, ${}^{3}$He) step 1 is pending;
  the post-Archimedean naming (volume from SnapPy) is substituted
@@ -116,10 +116,4 @@ place (step 1 of the algorithm). Within the present implementation:
  reverse-engineers the knot from the AME \cite{ame2020} target rather than deriving
  it from the categorical pipeline.
 
-The collapsing-spectral-sequence framing
-([the Hochschild length-filtration spectral sequence](#prop:gb-spectral-sequence),
-[collapse of the Gröbner–Shirshov spectral sequence](#prop:spectral-sequence-collapse))
-is what allows step 2 (Markov trace) to be a *finite* sum: $E_\infty$-page
-identifications recover Wedderburn after one nontrivial differential,
-so no infinite-page resolution is needed and no asymptotic content
-enters the categorical leg.
+Step 2 (the Markov trace) is a *finite* sum because the trace on the finite-dimensional semisimple algebra $H_n(q)$ is a finite sum over its Wedderburn blocks; no infinite resolution is needed and no asymptotic content enters the categorical leg.

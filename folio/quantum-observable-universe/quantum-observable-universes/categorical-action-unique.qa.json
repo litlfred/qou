@@ -1329,6 +1329,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "09d9e7eea555",
+          "ts": "bb58b05a00e3",
+          "lean": "6ea666ffa156"
+        },
+        "result": "pass",
+        "notes": "Lean proves the action computed with a second right dual and the transported swap equals the original, matching the .md exactly; non-vacuous (replaces an earlier transitivity tautology).",
+        "reviewed_at": "2026-12-11T16:44:22.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "CategoricalAction.unique (categorical-action-unique.lean:67) proves categoricalAction with pairing p₂ and transportSwap p₁ p₂ swap = categoricalAction with p₁ and swap, where transportSwap = (A ◁ φ⁻¹) ≫ swap ≫ (φ ▷ A) and φ = rightDualIso p₁ p₂. This is the .md statement verbatim in Lean."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1649,6 +1668,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "09d9e7eea555",
+          "ts": "bb58b05a00e3",
+          "lean": "6ea666ffa156"
+        },
+        "result": "pass",
+        "notes": "Objection of a trivial uniqueness (S₁=𝔖→S₂=𝔖→S₁=S₂) is rebutted: the current theorem compares two genuinely different composites via rightDualIso coherence.",
+        "reviewed_at": "2026-12-11T16:44:22.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: 'uniqueness' theorems are often transitivity of equality; here L(B) (categorical-action-unique.lean:67) equates η₂≫(Φ▷D₂)≫transported swap≫ε₂ with η₁≫(Φ▷D₁)≫swap≫ε₁, proved through coevaluation_comp_rightAdjointMate and rightAdjointMate_comp_evaluation, which is exactly S(B)."
       }
     ],
     "da-citation-misuse": [

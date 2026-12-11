@@ -153,7 +153,7 @@ def qGaussianVariance (q t : ℝ) (n : ℕ) : ℝ := (n : ℝ) * t / q ^ 2
 
 /-- **Variance rescaling**: `G_q` has variance `σ²_q = n·t/q²`, i.e. the
     classical variance `n·t` rescaled by `q⁻²`; and at the physical
-    substrate `q > 1` the `q`-Gaussian is strictly narrower than classical
+    aether `q > 1` the `q`-Gaussian is strictly narrower than classical
     (`σ²_q < n·t`) for `n, t > 0`.
 
     Both are *derived*: the rescaling identity `σ²_q · q² = n·t` by

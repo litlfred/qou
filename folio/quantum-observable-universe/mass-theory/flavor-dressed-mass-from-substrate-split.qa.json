@@ -176,6 +176,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "18e01bc4c749",
+          "ts": "4de2cacd4cf2",
+          "lean": "194a4fdd424f",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/FlavorDressedMassFromSubstrateSplit.lean"
+        },
+        "result": "pass",
+        "notes": "Conditional theorem proves both displays from the named conjecture class and pair-skein hypothesis",
+        "reviewed_at": "2026-12-11T16:29:20.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "flavor_dressed_mass_from_substrate_split (lean/QOU/MassTheory/Backing/FlavorDressedMassFromSubstrateSplit.lean:17) assumes [FlavorSplitSubstrateMass m_p m_n q] (the conditional conjecture) and PairSkeinNucleonSplit, and proves μ_d − μ_u = M_N (q−1)²(1−q⁻⁴)/3 · q(q²+1)/(q⁴+1), the factored (M_N/3)(1−q⁻¹)²(q−q⁻¹)(q+q⁻¹)κ⁻¹ form, and μ_d = μ_u + M_N·aether_split_factor q; matches the .md displays (exact form of the leading term)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -626,6 +646,26 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "18e01bc4c749",
+          "ts": "4de2cacd4cf2",
+          "lean": "194a4fdd424f",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/FlavorDressedMassFromSubstrateSplit.lean"
+        },
+        "result": "pass",
+        "notes": "Conditional theorem proves both displays from the named conjecture class and pair-skein hypothesis",
+        "reviewed_at": "2026-12-11T16:29:20.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "flavor_dressed_mass_from_substrate_split (lean/QOU/MassTheory/Backing/FlavorDressedMassFromSubstrateSplit.lean:17) assumes [FlavorSplitSubstrateMass m_p m_n q] (the conditional conjecture) and PairSkeinNucleonSplit, and proves μ_d − μ_u = M_N (q−1)²(1−q⁻⁴)/3 · q(q²+1)/(q⁴+1), the factored (M_N/3)(1−q⁻¹)²(q−q⁻¹)(q+q⁻¹)κ⁻¹ form, and μ_d = μ_u + M_N·aether_split_factor q; matches the .md displays (exact form of the leading term)."
       }
     ],
     "da-citation-misuse": [

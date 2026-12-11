@@ -18,7 +18,7 @@ For λ = (2,1) ⊢ 3:
 ## Significance for the proton mass identity
 
 Per `docs/audits/2026-05-25-proton-mass-identity-12-me-ocneanu.md`,
-the factor "2" in the substrate identity
+the factor "2" in the aether identity
 
   m_p = 2 · m_μ · F_Bor(q₀) − 12 · m_e
 
@@ -67,7 +67,7 @@ theorem hookProduct_21 : hookProduct [2, 1] = 3 := by decide
 /-- **dim V_{(2,1)} = 2** — the classical dimension of the standard
     irrep of S₃ indexed by the partition (2,1).
 
-    This is the factor "2" in the proton substrate identity
+    This is the factor "2" in the proton aether identity
     `m_p = dim V_{(2,1)} · m_μ · F_Bor(q₀) − 12 · m_e`. -/
 -- Ref: [leitner2026] Frame–Robinson–Thrall hook-length formula (1954)
 theorem dim_V_21_eq_two : classicalDim [2, 1] = 2 := by decide

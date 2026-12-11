@@ -47,7 +47,7 @@ attempt**, and the coefficients are solved from the matrix entries rather than
 remembered.
 
 **The regime claim** (`one_lt_anisotropy`) needs an ordering and so is stated
-over `ℝ`, after the substrate→archimedean wall, in its own section.
+over `ℝ`, after the aether→archimedean wall, in its own section.
 
 -- Ref: [jones1985] https://doi.org/10.1090/S0273-0979-1985-15304-2
 -- Ref: [jimbo1986] https://doi.org/10.1007/BF00400222
@@ -108,9 +108,9 @@ section Archimedean
 /-! ### The regime claim
 
 This section needs an ordering, so it is stated over `ℝ` and sits after the
-substrate→archimedean wall (AGENTS.md §7c). -/
+aether→archimedean wall (AGENTS.md §7c). -/
 
-/-- **The substrate is in the massive (Ising-like) regime.** For real `q > 0`
+/-- **The aether is in the massive (Ising-like) regime.** For real `q > 0`
 with `q ≠ 1`, the XXZ anisotropy exceeds `1`.
 
 This is what makes Bethe strings *stable bound states* rather than scattering
@@ -118,7 +118,7 @@ states: `Δ > 1` is the gapped, Ising-like phase of the XXZ chain, whereas
 `|Δ| < 1` is the massless phase where no such bound states survive.
 
 It carries **no calibration input and no free parameter**: the conclusion
-follows from `q ≠ 1` alone, so it is forced by the substrate being a genuine
+follows from `q ≠ 1` alone, so it is forced by the aether being a genuine
 deformation rather than fitted to reproduce anything. The numerical value at
 `q₀` is `Δ - 1 ≈ 5.448e-3`, agreeing between the two documented pins to
 ~1.2 ppb (measured in the probe cited above) — so the verdict does not depend
@@ -136,7 +136,7 @@ theorem one_lt_anisotropy {q : ℝ} (hpos : 0 < q) (hne : q ≠ 1) :
 
 /-- Contrapositive form: an anisotropy at or below `1` forces `q = 1`, i.e. the
 undeformed (classical) point. There is no real `q ≠ 1` giving a massless chain,
-so the massless phase is unreachable from a real substrate parameter — it
+so the massless phase is unreachable from a real aether parameter — it
 requires `|q| = 1`, which the corpus's `q₀ ≈ 1.10998` is not. -/
 theorem eq_one_of_anisotropy_le {q : ℝ} (hpos : 0 < q)
     (h : xxzAnisotropy q ≤ 1) : q = 1 := by

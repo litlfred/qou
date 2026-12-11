@@ -1,4 +1,4 @@
-*Resolve each averaged letter of the canonical word of the
+*The following is conjectured. Resolve each averaged letter of the canonical word of the
 [atomic braid](#def:atomic-braid) to a crossing sign (either branch) and
 freely reduce. The result is a* **chain form**
 
@@ -38,7 +38,9 @@ sublinks of consecutive pairs are *not* $(2, 2\,\mathrm{lk})$-torus links, and
 the components are not unknots -- which is a second, independent reason the
 Borromean (Brunnian) picture does not describe this closure.
 
-## Proof
+## Argument
+
+The argument below is a sketch; it is not yet a proof. The chain form and its exponents are checked by computation, and the components are identified from their Jones polynomials.
 
 *Chain form.* Each nucleon block uses generator $3k$ seven times and generator
 $3k+1$ four times, in that order, and the interface to the next block is the

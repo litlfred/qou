@@ -14,7 +14,7 @@ open Complex
 open QOU.MathlibExt.FaddeevQuantumDilogarithm
 variable {b z : ℂ}
 
-/-- **The unconditional physical instance.**  At the substrate b-map
+/-- **The unconditional physical instance.**  At the aether b-map
 `substrateB t` (`t = ln q₀ > 0`), `phiBProd` satisfies every `FaddeevPhi`
 axiom with no remaining hypotheses — the conjecture-class is a theorem-class
 on the physical branch.  What stays open is only the `|q| = 1` fibre regime

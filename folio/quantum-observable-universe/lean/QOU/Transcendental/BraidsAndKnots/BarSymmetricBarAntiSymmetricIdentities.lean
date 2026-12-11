@@ -22,7 +22,7 @@ $T(2, 2m)$ torus link family.
   ✓ diff (I4):         P_m − Q_m = e^{-(2m+1)η} / (2 cosh η)
 
 Plus the **per-particle tanh ladder corollary** (PR #1153 finding):
-At substrate η_0, Q_m(η_0)/P_m(η_0) = tanh((2m+1)·η_0) gives:
+At aether η_0, Q_m(η_0)/P_m(η_0) = tanh((2m+1)·η_0) gives:
   m=2 (W): tanh(5 η_0) ≈ 0.478
   m=3 (Z): tanh(7 η_0) ≈ 0.622
   m=4 (H): tanh(9 η_0) ≈ 0.734
@@ -62,7 +62,7 @@ noncomputable def P_m (m : ℕ) (η : ℝ) : ℝ :=
 noncomputable def Q_m (m : ℕ) (η : ℝ) : ℝ :=
   Real.sinh ((2 * m + 1) * η) / (2 * Real.cosh η)
 
-/-- The quantum integer $[2]_q$ at substrate η: $[2]_q = q + q^{-1} = 2 \cosh η$. -/
+/-- The quantum integer $[2]_q$ at aether η: $[2]_q = q + q^{-1} = 2 \cosh η$. -/
 noncomputable def bracket_2_q (η : ℝ) : ℝ := 2 * Real.cosh η
 
 /-- The Pythagorean identity:
@@ -70,7 +70,7 @@ noncomputable def bracket_2_q (η : ℝ) : ℝ := 2 * Real.cosh η
 
     This is the KEY structural generalization from PR #1181 — all
     torus knots T(2, 2m) satisfy the same Pythagorean constraint at
-    substrate.
+    aether.
 
     Proof: direct from cosh²(x) − sinh²(x) = 1. -/
 theorem pythagorean_identity (m : ℕ) (η : ℝ) (h_cosh_ne_zero : Real.cosh η ≠ 0) :
@@ -112,7 +112,7 @@ theorem P_minus_Q (m : ℕ) (η : ℝ) :
 
 /-! ## Per-particle tanh ladder (PR #1153 finding)
 
-The Q_m/P_m = tanh((2m+1)η) identity at substrate η_0 gives:
+The Q_m/P_m = tanh((2m+1)η) identity at aether η_0 gives:
   m=2 (W): tanh(5η_0)
   m=3 (Z): tanh(7η_0)
   m=4 (H): tanh(9η_0)

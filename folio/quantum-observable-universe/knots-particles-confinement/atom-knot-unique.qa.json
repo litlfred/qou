@@ -2579,6 +2579,25 @@
         "severity": "major",
         "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q).",
         "notes": "Consistent with proof-narrative-lean-equiv fail/major on this block: the Lean does not derive the .md claim (structure extensionality / rfl on a definition / weaker statement / unfolding / unconstrained context, as recorded there). Disclosed in the block's authorNotes or Lean docstring."
+      },
+      {
+        "field_hash": {
+          "md": "cc3d410e22ab",
+          "ts": "2bd5af8ee979",
+          "lean": "ceb54b8037ce"
+        },
+        "result": "pass",
+        "notes": "Equal Hecke images give equal exponent sum and equal normalised Markov trace at generic q.",
+        "reviewed_at": "2026-12-11T16:31:38.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "atom_knot_unique_markov (atom-knot-unique.lean:161) with q*qi = 1 and q not a root of unity proves exponentSum b1 = exponentSum b2, T.tr equality, and normalisedMarkovTrace equality for all d, c, from heckeRep b1 = heckeRep b2. Matches the .md; isotopy is disclaimed in both."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -3106,6 +3125,25 @@
         "severity": "major",
         "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q).",
         "notes": "Consistent with proof-narrative-lean-equiv fail/major on this block: the Lean does not derive the .md claim (structure extensionality / rfl on a definition / weaker statement / unfolding / unconstrained context, as recorded there). Disclosed in the block's authorNotes or Lean docstring."
+      },
+      {
+        "field_hash": {
+          "md": "cc3d410e22ab",
+          "ts": "2bd5af8ee979",
+          "lean": "ceb54b8037ce"
+        },
+        "result": "pass",
+        "notes": "No divergence; exponent-sum equality is real content via the character q^e.",
+        "reviewed_at": "2026-12-11T16:31:39.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The objection that trace equality is trivial from equal images is answered by the exponent-sum part, derived from the character sigma_i -> q and injectivity of k -> q^k, which the normalisation needs."
       }
     ],
     "da-citation-misuse": [

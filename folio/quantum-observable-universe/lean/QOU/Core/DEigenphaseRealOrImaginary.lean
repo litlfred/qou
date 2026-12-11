@@ -39,7 +39,7 @@ above 1 is an imaginary phase `α = i a`, where `cos(i a) = cosh a ≥ 1`
    (`f (conj w) = conj (f w)`) that is bar-odd (`f w⁻¹ = −f w`) is real on the
    real axis and purely imaginary on `‖w‖ = 1`. So `cos ∘ f` is `≤ 1` on the
    real axis and is a `cosh` (`≥ 1`) on the unit circle.
-3. **The D ladder phase is real at the substrate** (`alphaD_neg`,
+3. **The D ladder phase is real at the aether** (`alphaD_neg`,
    `alphaD_eq_zero_iff`, `alphaD_bar_sum`, `betaD_bar_odd`,
    `cube_lt_of_lt_six_fifths`). `α_D = (z_D − 1)·h/2` is a real rational
    function of `q`; for `1 < q` with `q³ < q² + 1` (true for `q < 6/5`, hence
@@ -106,7 +106,7 @@ theorem bar_odd_real_coeff_im_on_circle (f : ℂ → ℂ)
   rw [Complex.conj_re, Complex.neg_re] at hre
   linarith
 
-/-! ## 3. The convention-D ladder phase is real at the substrate -/
+/-! ## 3. The convention-D ladder phase is real at the aether -/
 
 /-- `z_D = q³/(q²+1)`, the convention-D Markov parameter. -/
 noncomputable def zD (q : ℝ) : ℝ := q ^ 3 / (q ^ 2 + 1)
@@ -117,7 +117,7 @@ noncomputable def alphaD (q : ℝ) : ℝ := (zD q - 1) * (q - q⁻¹) / 2
 /-- `β_D = α_D − h²/4`, the bar-odd part. -/
 noncomputable def betaD (q : ℝ) : ℝ := alphaD q - (q - q⁻¹) ^ 2 / 4
 
-/-- The substrate window: every `q ∈ (1, 6/5)` has `q³ < q² + 1`. -/
+/-- The aether window: every `q ∈ (1, 6/5)` has `q³ < q² + 1`. -/
 theorem cube_lt_of_lt_six_fifths {q : ℝ} (h1 : 1 < q) (h2 : q < 6 / 5) :
     q ^ 3 < q ^ 2 + 1 := by
   nlinarith [sq_nonneg q, mul_pos (by linarith : (0:ℝ) < q) (by linarith : (0:ℝ) < q)]
@@ -129,7 +129,7 @@ theorem zD_sub_one (q : ℝ) : zD q - 1 = (q ^ 3 - q ^ 2 - 1) / (q ^ 2 + 1) := b
   rw [sub_mul, div_mul_cancel₀ _ hd, one_mul, div_mul_cancel₀ _ hd]
   ring
 
-/-- **At the substrate window the D phase is real and strictly negative.** -/
+/-- **At the aether window the D phase is real and strictly negative.** -/
 theorem alphaD_neg {q : ℝ} (h1 : 1 < q) (h2 : q ^ 3 < q ^ 2 + 1) : alphaD q < 0 := by
   have hz : zD q - 1 < 0 := by
     rw [zD_sub_one]; exact div_neg_of_neg_of_pos (by linarith) (by positivity)

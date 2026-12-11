@@ -12,7 +12,7 @@ magnitude lift `r* = μ₃/c₃ ≈ 1.585` to EXACTLY ONE free real degree of fr
 anti-self-adjoint off-block amplitude `E`.  Its `amplitude_nonzero` proved any genuine
 lift forces `E ≠ 0`; its `amplitude_surjective`/`amplitude_injective` proved `E ↦ factor`
 is a bijection, so pinning `E` to hit `r*` **without an independent derivation is a FIT**.
-Deriving `E` from the substrate is the open keystone (`qou-jqof`, epic `qou-x631`).
+Deriving `E` from the aether is the open keystone (`qou-jqof`, epic `qou-x631`).
 
 This file asks the assigned question — **can the local Stokes-constant / resurgence /
 Écalle-Borel route supply `E`?** — and answers it with a rigorous **WALL**, extending the

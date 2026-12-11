@@ -1274,7 +1274,7 @@ end QOU.BraidKnot.HeckeFunctional
 
 
 /-!
-# The binding half of `conj:knot-factor-frobenius-pairing`, read through the knot factor
+# The binding half of `prop:knot-factor-frobenius-pairing`, read through the knot factor
 
 The braid half is a theorem: every cyclic trace `t` on `H_n(q)`, `q ≠ 0`, is the
 Frobenius pairing `t x = τ(x κ)` with a unique central knot factor `κ = Σ_λ y_λ s_λ e_λ`

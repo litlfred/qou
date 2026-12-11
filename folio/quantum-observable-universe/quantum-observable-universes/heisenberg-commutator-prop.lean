@@ -42,7 +42,7 @@ noncomputable section
 /-- Ground ring `R_q = ℤ[q, q⁻¹]` (Laurent polynomials over ℤ).
     See `QOU.Archimedean.GroundRing` for the compiled definition. -/
 abbrev R_q := LaurentPolynomial ℤ
-/-- The substrate parameter `q` as the Laurent monomial `T 1`. -/
+/-- The aether parameter `q` as the Laurent monomial `T 1`. -/
 def q_param : R_q := LaurentPolynomial.T 1
 /-- The inverse parameter `q⁻¹` as the Laurent monomial `T (-1)`. -/
 def q_inv_param : R_q := LaurentPolynomial.T (-1)
@@ -59,7 +59,7 @@ variable {R : Type*} [CommRing R]
     rather than an appeal to a junk-value convention. -/
 def hbarOfInv (u : R) : R := 1 - u
 
-/-- The q-deformed Planck constant: `ℏ_q = 1 - q⁻¹`, for a substrate parameter
+/-- The q-deformed Planck constant: `ℏ_q = 1 - q⁻¹`, for an aether parameter
     carried as a unit `q : Rˣ`.
     Classical limit: q → 1 gives ℏ_q → 0.
     Maximal uncertainty: q → ∞ gives ℏ_q → 1. -/
@@ -74,7 +74,7 @@ theorem hbarQ_classical_limit : hbarQ (1 : Rˣ) = (0 : R) := by
 
     This captures the structural content of the commutator on the
     fibre `P¹(ℂ)`, where `J` is the complex structure on the Levi
-    distribution (`J² = -Id`) and `q` is the substrate parameter.
+    distribution (`J² = -Id`) and `q` is the aether parameter.
     Encoded over a commutative ring with `q` a unit, the commutator is `J`
     scaled by the q-Planck constant `ℏ_q(q) = 1 - q⁻¹`, so the statement
     reduces to the definition of `hbarQ`.
@@ -164,7 +164,7 @@ theorem qHeisenberg_relation_inv (J u : R) :
     _ = C (J * (1 - u)) * (X * f) := by rw [h1, h2]; simp only [C_mul, C_sub, C_1]; ring
     _ = X * (C (J * (1 - u)) * f) := by ring
 
-/-- **The `q`-deformed Heisenberg relation.** For a substrate parameter `q`
+/-- **The `q`-deformed Heisenberg relation.** For an aether parameter `q`
     carried as a unit of the commutative ring `R`, the position and momentum
     observables `X̂ = x·` and `P̂ = J · D_{q⁻¹}` on the fibre satisfy
 

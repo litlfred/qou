@@ -802,7 +802,7 @@
           "in_degree": 0,
           "cone_size": 139,
           "depth": 46,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1327,6 +1327,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8f7a12398dfb",
+          "ts": "7087e1829bd9",
+          "lean": "4e06e7bdd687"
+        },
+        "result": "pass",
+        "notes": "Lean gives the symmetric central idempotent; lambda-independence disclosed in the Lean docstring",
+        "reviewed_at": "2026-12-11T16:40:32.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "symmetric_assembly_projector_idempotent (assembly-projector-exists.lean:104) proves, for Poincare polynomial P(q^2) != 0, an E in the Iwahori-Hecke algebra with E*E = E, E != 0, central, and sigma_i*E = q*E; the docstring explains the element does not depend on lambda, so it serves every strand-partition as the .md claims."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1644,6 +1663,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8f7a12398dfb",
+          "ts": "7087e1829bd9",
+          "lean": "4e06e7bdd687"
+        },
+        "result": "pass",
+        "notes": "Lean gives the symmetric central idempotent; lambda-independence disclosed in the Lean docstring",
+        "reviewed_at": "2026-12-11T16:40:32.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "symmetric_assembly_projector_idempotent (assembly-projector-exists.lean:104) proves, for Poincare polynomial P(q^2) != 0, an E in the Iwahori-Hecke algebra with E*E = E, E != 0, central, and sigma_i*E = q*E; the docstring explains the element does not depend on lambda, so it serves every strand-partition as the .md claims."
       }
     ],
     "da-citation-misuse": [

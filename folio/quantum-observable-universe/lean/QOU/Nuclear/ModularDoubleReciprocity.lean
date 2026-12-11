@@ -1,16 +1,16 @@
 /-
-# The modular double degenerates at the substrate — and it is forced, not chosen
+# The modular double degenerates at the aether — and it is forced, not chosen
 
 Option **B** of the front-(a) triage (`qou-dvlt`): is the `|q̃| ≈ 1e-165`
-suppression of Faddeev's modular dual at the substrate an artifact of the
+suppression of Faddeev's modular dual at the aether an artifact of the
 `arg b = +pi/4` convention, or intrinsic? **Intrinsic**, and the reason is
 algebraic rather than analytic — which is why this file needs no `Real.pi`.
 
-The substrate regime of `computations/qbeta/phi_b_evaluator.py` takes
+The aether regime of `computations/qbeta/phi_b_evaluator.py` takes
 `b = sqrt(ln q0 / 2pi) * exp(i pi/4)`, so `b^2 = i * ln q0/(2pi)` is purely
 imaginary and
 
-    q  = exp( 2 pi i b^2)  = exp(-ln q0) = 1/q0    (real, as the substrate needs)
+    q  = exp( 2 pi i b^2)  = exp(-ln q0) = 1/q0    (real, as the aether needs)
     q~ = exp(-2 pi i/b^2)  = exp(-4 pi^2 / ln q0)
 
 Write `b^2 = i y` with `y > 0`, and put `c = 2pi`. Then `log q = -c y` and
@@ -38,7 +38,7 @@ Consequences, proved here:
 a single q-series cannot supply the bar-even projection, and that the object
 required is a *pair* — the Garoufalidis-Zagier shape, whose second entry is
 exactly this modular dual. `phi_b_evaluator` already realises that pair at the
-substrate. But the substrate sits at `q0 ~ 1.10998`, so `|log q| = 0.10434`
+aether. But the aether sits at `q0 ~ 1.10998`, so `|log q| = 0.10434`
 against the balanced value `2pi = 6.28319` — **60.2x too close to 1** — and the
 reciprocity then forces `|log q~| = 378.3`, i.e. `|q~| ~ 4.8e-165`.
 
@@ -64,7 +64,7 @@ is a statement about those stipulations. `modular_reciprocity` is
 3. anything whatsoever about `Phi_b`.
 
 The identification is standard in the Faddeev / modular-double literature and is
-**verified numerically at the substrate** by the companion probe (`Re(b^2) = 0`
+**verified numerically at the aether** by the companion probe (`Re(b^2) = 0`
 exactly, `q = 1/q0` exactly, reciprocity to 0.0 relative error) — but at that
 point only, and by evaluating `exp`, not by proof.
 
@@ -76,11 +76,11 @@ upgrade this to "Lean proves the modular double degenerates".
 **Scope-(b), invariant named**: the reciprocity holds identically in `y`. Under
 the imported identification that covers every real-`q` regime, which is the
 Option-B claim. It excludes *any* attempt to obtain a usable modular dual at a
-substrate near `1`. It says nothing about the state integral at other `q`, and
+aether near `1`. It says nothing about the state integral at other `q`, and
 nothing about (H1) `c_3^even = -Vol(4_1)`.
 
 Companion probe: `computations/qbeta/qbeta_modular_double_reciprocity.py`
-(reciprocity to 0.0 relative error at the substrate; `Re(b^2) = 0` exactly).
+(reciprocity to 0.0 relative error at the aether; `Re(b^2) = 0` exactly).
 -/
 
 import Mathlib.Algebra.Order.Field.Basic
@@ -150,7 +150,7 @@ theorem self_dual_iff_y_eq_one {c y : ℝ} (hc : 0 < c) (hy : 0 < y) :
 strictly the more negative, so `|q~| < |q|`; by `logQDual_eq_div` the gap widens
 reciprocally as `y → 0`.
 
-The substrate has `y = ln q0 / (2pi) ≈ 0.0166`, which is this case — and the
+The aether has `y = ln q0 / (2pi) ≈ 0.0166`, which is this case — and the
 resulting `|log q~| ≈ 378` is the `4.8e-165`. -/
 theorem dual_lt_of_y_lt_one {c y : ℝ} (hc : 0 < c) (hy : 0 < y) (h1 : y < 1) :
     logQDual c y < logQ c y := by

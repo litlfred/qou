@@ -1550,6 +1550,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c704898094bc",
+          "ts": "90096ad225e4",
+          "lean": "31c7f264e9ac"
+        },
+        "result": "pass",
+        "notes": "Master theorem covers the three boxed forms, zero set, silver-mean items and limits.",
+        "reviewed_at": "2026-12-11T16:45:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "silver_ratio_beta_decay_null_complete (silver-ratio-beta-decay-null.lean:273) proves Delta(net) = h(h-2)/2 = (q^2-1)(q^2-2q-1)/(2q^2) = 2E(E-1), zero iff h in {0,2} iff E in {0,1} iff q in {1, 1+sqrt2} for q > 0, items 1-2 at the silver mean (sigma^2 = 2sigma+1, eigenvalues, net(p) = net(n) = 0), the hbar^2 values and the q -> infinity limits, with net(p), net(n) defined as in the .md."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2200,6 +2219,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c704898094bc",
+          "ts": "90096ad225e4",
+          "lean": "31c7f264e9ac"
+        },
+        "result": "pass",
+        "notes": "Master theorem covers the three boxed forms, zero set, silver-mean items and limits.",
+        "reviewed_at": "2026-12-11T16:45:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "silver_ratio_beta_decay_null_complete (silver-ratio-beta-decay-null.lean:273) proves Delta(net) = h(h-2)/2 = (q^2-1)(q^2-2q-1)/(2q^2) = 2E(E-1), zero iff h in {0,2} iff E in {0,1} iff q in {1, 1+sqrt2} for q > 0, items 1-2 at the silver mean (sigma^2 = 2sigma+1, eigenvalues, net(p) = net(n) = 0), the hbar^2 values and the q -> infinity limits, with net(p), net(n) defined as in the .md."
       }
     ],
     "da-citation-misuse": [

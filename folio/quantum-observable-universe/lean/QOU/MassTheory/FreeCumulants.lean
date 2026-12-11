@@ -64,7 +64,7 @@ then feeds the general Speicher recursion `m_n = ∑_{s} κ_s ∑_{i₁+…+i_s
 
 Generic `{R : Type*} [CommRing R]` throughout — every statement is a
 polynomial identity in the formal cumulants `κ_k` (or a `ℕ`-valued count).
-No ordering, no `Real`, no archimedean construct, no substrate `q₀`.
+No ordering, no `Real`, no archimedean construct, no aether `q₀`.
 -/
 import Mathlib.Algebra.Ring.Defs
 import Mathlib.Tactic.Ring

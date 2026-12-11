@@ -2313,6 +2313,25 @@
           "agent_model": "claude-opus-4-8",
           "agent_date": "2026-07-11"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ad8476568132",
+          "ts": "863627bc4521",
+          "lean": "3270bb60c50f"
+        },
+        "result": "pass",
+        "notes": "Main claim stated both directions over any CommRing and any power-series R (depth-d polynomial is the special case r_j = 0 for j > d); derived from coefficient extraction, non-vacuous",
+        "reviewed_at": "2026-12-11T16:46:38.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "qdifference_iff_recurrence (lean/QOU/MassTheory/BindingGenfunQDifference.lean:25) proves 'rescale q (mk B) = mk r * mk B ↔ ∀ n, (q ^ n - r 0) * B n = ∑ j ∈ Finset.range n, r (n - j) * B j', i.e. G(qx) = R·G iff (q^n − r_0)B_n = Σ_{j≥1} r_j B_{n−j}, the .md's recurrence and its converse; with r_j = 0 for j > d the sum truncates at min(n,d). No hypothesis carries the conclusion."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2611,6 +2630,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ad8476568132",
+          "ts": "863627bc4521",
+          "lean": "3270bb60c50f"
+        },
+        "result": "warn",
+        "notes": "Partial: the q-difference ⇔ recurrence equivalence is fully proved, but the .md's further claims (confluent q→1 limit to x∂_x G = ρG; the q = 2 non-constant-coefficient example) have no Lean",
+        "reviewed_at": "2026-12-11T16:46:38.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection: the .md also asserts that under R = 1 + (q−1)ρ + O((q−1)²) the equation passes to x∂_x G = ρ(x)G, and that B_n = 1/(q;q)_n at q = 2 satisfies no constant-coefficient recurrence of depth 1 or 2; qdifference_iff_recurrence (line 25) covers neither. Rebutted for the headline equivalence, which is what the block marks as its result; the confluent limit is described as 'the standard passage' but is not formalised."
       }
     ],
     "da-citation-misuse": [

@@ -1602,6 +1602,26 @@
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
         "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "3b05ca4547f1",
+          "ts": "36f9ca0820b5",
+          "lean": "5f625bba7999",
+          "lean_path": "folio/quantum-observable-universe/lean/MathlibExt/JetModuleSplitting.lean"
+        },
+        "result": "pass",
+        "notes": "Every clause (algebra maps, r∘ℓ=id, ker r = I/I² ≅ Ω) stated for any commutative R-algebra S, unweakened.",
+        "reviewed_at": "2026-12-11T16:41:00.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "JetModuleSplitting.jetRetract_comp_jetSection (lean/MathlibExt/JetModuleSplitting.lean:77) proves jetRetract.comp jetSection = AlgHom.id on J¹(S)=(S⊗S)/I², both →ₐ[R]; ker_jetRetract_eq_cotangentIdeal and kaehlerEquivKerJetRetract give ker r = I/I² ≅ Ω[S/R], matching the .md."
       }
     ],
     "proof-no-self-assuming-projection": [

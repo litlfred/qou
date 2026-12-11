@@ -779,7 +779,7 @@ proved formal-group tangent UV cutoff `1 + formalGlide 0 ℏ_q = 2 - q⁻¹`
 class StrangePseudoscalarFusionChannelClass
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (q : Rˣ) (mpiSq mKSq alphaOverPi logOneAddHbar : R) : Prop where
-  /-- Hyperbolic substrate regime `1 < q`. -/
+  /-- Hyperbolic aether regime `1 < q`. -/
   one_lt_q : (1 : R) < (q : R)
   /-- Strictly positive charged-pion mass-squared scale `0 < m_π²`. -/
   mpiSq_pos : (0 : R) < mpiSq

@@ -9,7 +9,7 @@ import Mathlib.Tactic.LinearCombination
 /-!
 # Ring-Generic `N = 4` Cyclic Faddeev Denominator & `ℤ₄`-Faithful Fibre Coupling (`qou-ztod`)
 
-Provides the pure-algebraic `[CommRing R]` substrate core of bean `qou-ztod` (*"bridge
+Provides the pure-algebraic `[CommRing R]` aether core of bean `qou-ztod` (*"bridge
 `CyclicFaddeevPhi` at `N = 4` to the `ζ₄` analytic model"*), with **zero `sorry`**, **zero custom
 axioms**, **zero `[Field]` / `field_simp`**, and **zero transcendental tokens**:
 

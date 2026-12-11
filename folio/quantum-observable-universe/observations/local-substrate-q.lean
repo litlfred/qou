@@ -5,7 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 /-!
 # QOU.Experimental.local_substrate_q — Local value of q
 
-In any sufficiently small neighbourhood U ⊂ M, the substrate
+In any sufficiently small neighbourhood U ⊂ M, the aether
 parameter q satisfies:
 
   q|_U = 1.1097 ± 0.001
@@ -22,7 +22,7 @@ LaTeX label: `prop:local-aether-q`
 ## References
 
 - CODATA 2018 recommended values
-- [leitner2026] §11-experimental-evidence/local-substrate-q
+- [leitner2026] §11-experimental-evidence/local-aether-q
 
 **Ground ring**: `ℝ` (archimedean realisation).
 Evaluates formal results at q₀ ≈ 1.1098 for comparison with
@@ -32,9 +32,9 @@ See `GroundRingAnnotations.lean`.
 
 namespace QOU.Experimental
 
-/-- **Local substrate parameter determination**.
+/-- **Local aether parameter determination**.
 
-    The substrate parameter q is determined by requiring that the
+    The aether parameter q is determined by requiring that the
     lepton mass ratio prediction matches the CODATA value.
 
     q is the unique real root > 1 of:
@@ -47,7 +47,7 @@ structure LocalAetherQ where
   vol_figure_eight : ℝ
   /-- The CODATA muon-electron mass ratio. -/
   muon_electron_ratio : ℝ
-  /-- The derived substrate parameter. -/
+  /-- The derived aether parameter. -/
   q : ℝ
   /-- q > 1. -/
   q_gt_one : 1 < q

@@ -2,12 +2,9 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:gs-graded-markov-trace-existence",
+  tracking: ["qou-31mb"],
   title:
     "Existence of the graded Markov trace on the GS filtration (categorical existence)",
-  lean: {
-    ref: "qou:QOU.IwahoriHecke.MarkovTrace.GradedMarkovTraceExistence",
-    validation: "not_checked",
-  },
   uses: [
     "prop:gb-spectral-sequence",
     "prop:graded-markov-trace-from-gs-filtration",
@@ -38,6 +35,7 @@ export default conjecture({
     "phase-2-sprint-4-discharge",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Lean: the earlier encoding (QOU.IwahoriHecke.MarkovTrace.GradedMarkovTraceExistence) constrained descended functionals of an opaque trace on an undefined filtration, so it said nothing about the claim; it is in fsh-guts at retired-lean/empty-conjecture-lean-2026-12-11/ (owner card 2026-12-11, \"Retire Lean + beans (Recommended)\"). The conjecture stands with no Lean link until its objects exist; the missing objects are tracked by qou-31mb." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): **Lean encoding.** In `gb-residue-spectral-sum.lean`, this is encoded as the abstract class field `gradedTrace : Fin levelBound → ℝ` on `GBResidueSpectralSum`. Each atomic instance supplies its per-level values. Constructing a fully verifiable `def` requires Mathlib infrastructure for filtered algebras and remains tracked downstream.\n\n\n\nPromoting the formal Lean counterpart to a theorem requires formalising $\\mathrm{ConfinementLevel}$, constructing" },
   ],
 });

@@ -173,6 +173,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2460828ded72",
+          "ts": "2aa0721c9502",
+          "lean": "525231f8dbee"
+        },
+        "result": "pass",
+        "notes": "Lean proves exactly the anti-self-reciprocity of the stated degree-20 integer polynomial.",
+        "reviewed_at": "2026-12-11T16:41:07.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidKnot.markovTraceAntipodePolynomialSymmetry (markov-trace-antipode-polynomial-symmetry.lean:90) proves shiftedReverse20 protonClosedFormPolynomial = −protonClosedFormPolynomial over ℤ[X], i.e. q²⁰p(1/q) = −p(q), c_k = −c_{20−k}. The .md claims only this polynomial fact and disclaims the proton identification."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -687,6 +706,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2460828ded72",
+          "ts": "2aa0721c9502",
+          "lean": "525231f8dbee"
+        },
+        "result": "pass",
+        "notes": "Lean proves exactly the anti-self-reciprocity of the stated degree-20 integer polynomial.",
+        "reviewed_at": "2026-12-11T16:41:07.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidKnot.markovTraceAntipodePolynomialSymmetry (markov-trace-antipode-polynomial-symmetry.lean:90) proves shiftedReverse20 protonClosedFormPolynomial = −protonClosedFormPolynomial over ℤ[X], i.e. q²⁰p(1/q) = −p(q), c_k = −c_{20−k}. The .md claims only this polynomial fact and disclaims the proton identification."
       }
     ],
     "da-citation-misuse": [

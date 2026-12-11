@@ -40,7 +40,7 @@ Markov conventions), and no accuracy claim. It exists so that the naming
 decision rests on a theorem rather than on a symbolic run.
 
 Base ring `ℝ`, per §7c: `Real.cos` is genuinely archimedean, so this belongs
-on the real side of the substrate/archimedean wall.
+on the real side of the aether/archimedean wall.
 
 -- Ref: [leitner2026] bean `qou-f09n` (owner naming ruling, 2026-08-16);
 -- `computations/qbeta/qbeta_ck_cache.py` (the `c₂ = −1` factor);

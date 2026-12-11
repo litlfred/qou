@@ -118,6 +118,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "71c5b405ffcb",
+          "ts": "ec079b6a866a",
+          "lean": "d683132d905f",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/HoefsmitBridge.lean"
+        },
+        "result": "pass",
+        "notes": "hoefsmit_is_surreal_construction_full states items 1-3 (injectivity, length n−1, values, ± append, non-surjectivity).",
+        "reviewed_at": "2026-12-11T16:34:39.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "hoefsmit_is_surreal_construction_full n (lean/QOU/Observations/HoefsmitBridge.lean:824): injectivity of hoefsmitSurrealSignSeq n and hoefsmitGonshor n, sequence length n − 1, values 0 at n = 0, 1 and n − 1 (positive for n ≥ 2) on the one-row tableau, row-1/row-2 extension appends plus/minus, and for n ≥ 3 a length-(n−1) word hit by no tableau. These are the .md items 1-3 with Φ = g ∘ s into Q."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -379,6 +399,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "71c5b405ffcb",
+          "ts": "ec079b6a866a",
+          "lean": "d683132d905f",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/HoefsmitBridge.lean"
+        },
+        "result": "pass",
+        "notes": "Objection (Hoefsmit/YJM content not in Lean) rebutted: the statement is the tableau-to-sign-word map, and the surreal reading is deferred to a remark.",
+        "reviewed_at": "2026-12-11T16:34:40.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the Lean is combinatorics of two-row tableaux, not the Hoefsmit seminormal form. The .md claim is the map Φ = g ∘ s and items 1-3, all proved; the YJM diagonalisation is context and the birthday reading is sent to rem:hoefsmit-is-surreal-construction-context. Rebutted."
       }
     ],
     "da-citation-misuse": [

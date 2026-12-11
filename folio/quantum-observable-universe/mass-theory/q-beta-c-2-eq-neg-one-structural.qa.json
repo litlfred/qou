@@ -154,6 +154,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bd2e16e2f892",
+          "ts": "39eaadb4e493",
+          "lean": "431acb46faf8"
+        },
+        "result": "pass",
+        "notes": "Lean states the .md's (self-described) re-reading identity 1 - b^2 hbar^4 = 1 + (-1)(b hbar^2)^2 over any CommRing, plus uniqueness of c_2 = -1 when (b hbar^2)^2 is a non-zero-divisor; the .md says it does not derive the N=2 factor.",
+        "reviewed_at": "2026-12-11T16:38:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem c_2_eq_neg_one_structural (q-beta-c-2-eq-neg-one-structural.lean) : (1 : R) - b^2 * hbar^4 = 1 - (b * hbar^2)^2 by ring; c_2_value writes it with c_2 = -1, and c_2_unique_of_mul_right_cancel derives c_2 = -1 from 1 + c_2 u^2 = 1 - b^2 hbar^4 under regularity of u^2. The .md claims exactly this structural identity and explicitly disclaims deriving the N=2 factor, so the Lean is faithful, if elementary."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -415,6 +434,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bd2e16e2f892",
+          "ts": "39eaadb4e493",
+          "lean": "431acb46faf8"
+        },
+        "result": "pass",
+        "notes": "Lean states the .md's (self-described) re-reading identity 1 - b^2 hbar^4 = 1 + (-1)(b hbar^2)^2 over any CommRing, plus uniqueness of c_2 = -1 when (b hbar^2)^2 is a non-zero-divisor; the .md says it does not derive the N=2 factor.",
+        "reviewed_at": "2026-12-11T16:38:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem c_2_eq_neg_one_structural (q-beta-c-2-eq-neg-one-structural.lean) : (1 : R) - b^2 * hbar^4 = 1 - (b * hbar^2)^2 by ring; c_2_value writes it with c_2 = -1, and c_2_unique_of_mul_right_cancel derives c_2 = -1 from 1 + c_2 u^2 = 1 - b^2 hbar^4 under regularity of u^2. The .md claims exactly this structural identity and explicitly disclaims deriving the N=2 factor, so the Lean is faithful, if elementary."
       }
     ],
     "da-citation-misuse": [

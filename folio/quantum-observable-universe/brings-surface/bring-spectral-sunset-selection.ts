@@ -11,6 +11,12 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-11",
+      body:
+        "Supporting module (owner ruling 2026-12-11, \"Formalise now\"; not the lean.ref): `QOU/BringsSurface/BringSchurSelection.lean`, sorry-free, standard axioms. The lean.ref `spectral_sunset_statement` proves the statement as it stands, with (S) a hypothesis. This module proves additionally the abstract form of the Schur argument of `rem:bring-sunset-selection-schur`: `trilinear_eq_zero_of_invariants_bot` (an invariant trilinear form vanishes when the triple tensor product has no invariants, by averaging over the group), `finrank_invariants_tprod` (that dimension is the character average $|G|^{-1}\\sum_g \\chi_a\\chi_b\\chi_c$, i.e. $N$), `trilinear_eq_zero_of_parity` (odd total parity) and `integral_selection` for $\\int u v w$ on any commutative algebra of functions with a group of algebra automorphisms preserving $\\int$. `SchurTypedCut` takes the triple products to be the integrals $\\int\\varphi_a\\varphi_b\\varphi_c$ and derives (S) (`SchurTypedCut.selection`); `schur_sunset_by_type` is the sunset regrouping on that structure. Its remaining input, the field `forbidden`, records that $S_5\\times C_2$ acts on $L^2(\\mathcal{B})$ preserving the measure with the typed eigenspaces carrying the characters $m\\,\\chi_\\rho$ (cited; Mathlib has no Riemannian surface $\\mathcal{B}$). So (S) could be replaced by that weaker, representation-theoretic hypothesis, and the remark's sentence that neither step is formalised is out of date (2026-12-11 merge review: offered to the owner). Bean `qou-u81q` context; gap bean `qou-vyjx`. The older `TypedCut` and `sunset_by_type` are kept.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-11",
       body: "Result-completeness drain (owner standing rule 2026-12-11, rules 2 and 3): the selection rule, which the Lean takes as the field `TypedCut.selection`, is now the stated hypothesis (S); its justification (isometry invariance and Schur's lemma) moves to `rem:bring-sunset-selection-schur`. lean.ref names the bundle `spectral_sunset_statement` (`QOU/Core/BringSpectralSunsetStatement.lean`): under (S), the allowed-only sum, the vanishing forbidden partials and the counts. Formalising (S) is tracked by bean `qou-kmno`.",
     },
     {

@@ -1220,6 +1220,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "72c33ca08dfa",
+          "ts": "f0e7583135da"
+        },
+        "result": "fail",
+        "notes": "Lean only shows diag(1,0), diag(0,1) are complementary nonzero idempotents in 2x2 matrices over a ring; End(A⊗A), 'exactly two', the singlet, the braiding decomposition and trace completeness are absent",
+        "reviewed_at": "2026-12-11T16:40:32.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "em_spectral_completeness (lean/QOU/MassTheory/EmSpectralCompleteness.lean:120) proves ∃ p_plus p_minus : Matrix (Fin 2) (Fin 2) S.R with p_plus + p_minus = 1, p_plus * p_minus = 0 and both nonzero, and the witnesses reduce to diagonal ![1,0] and ![0,1]. The .md theorem asserts that E = End_C(A ⊗ A) is free of rank 2 with exactly two central idempotents, V_- ≅ 1, c_{A,A} = q^{1/2} e_+ - q^{-1/2} e_- and w_+ + w_- = 1; the Lean states a much weaker, generic matrix fact."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1481,6 +1499,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "72c33ca08dfa",
+          "ts": "f0e7583135da"
+        },
+        "result": "fail",
+        "notes": "Lean only shows diag(1,0), diag(0,1) are complementary nonzero idempotents in 2x2 matrices over a ring; End(A⊗A), 'exactly two', the singlet, the braiding decomposition and trace completeness are absent",
+        "reviewed_at": "2026-12-11T16:40:32.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "em_spectral_completeness (lean/QOU/MassTheory/EmSpectralCompleteness.lean:120) proves ∃ p_plus p_minus : Matrix (Fin 2) (Fin 2) S.R with p_plus + p_minus = 1, p_plus * p_minus = 0 and both nonzero, and the witnesses reduce to diagonal ![1,0] and ![0,1]. The .md theorem asserts that E = End_C(A ⊗ A) is free of rank 2 with exactly two central idempotents, V_- ≅ 1, c_{A,A} = q^{1/2} e_+ - q^{-1/2} e_- and w_+ + w_- = 1; the Lean states a much weaker, generic matrix fact."
       }
     ],
     "da-citation-misuse": [

@@ -19,7 +19,7 @@ needed by the QOU mass-formula chain:
 
 with basic positivity / nonvanishing lemmas for `q > 1`.
 
-These constructions are the **concrete substrate** behind the
+These constructions are the **concrete aether** behind the
 abstract Wedderburn-weight `\tilde w_lam = dim_q²(lam) / [n]_q!` and the
 Wenzl Schur element `s_{lam,X}(Q)` used in the canonical Markov-trace
 decomposition (per

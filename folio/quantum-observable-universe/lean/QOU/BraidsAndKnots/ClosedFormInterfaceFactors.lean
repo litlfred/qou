@@ -22,7 +22,7 @@ the field statements):
   δ = (s²−1)²·(1 − s⁻⁸)/3.
 
 **The `s` substitution is now vestigial.** It existed to express `√q` without
-`Real.sqrt`, so the file could stay on the substrate side of the AGENTS.md §7c
+`Real.sqrt`, so the file could stay on the aether side of the AGENTS.md §7c
 wall while carrying convention C's `z = 1/(√q + 1/√q)`. Convention D has no
 square root in it, so `s` buys nothing here any more; rewriting the file in `q`
 is a separate follow-up (see the `markovZ` docstring). Migrated 2026-08-26,
@@ -159,7 +159,7 @@ a change of variable rather than a change of form.
 
 **The `s` apparatus is now VESTIGIAL, and that is the follow-up this commit does
 not do.** The entire reason for `s` was to express `√q` without `Real.sqrt`, so
-the file could stay on the substrate side of the AGENTS.md §7c wall. Convention D
+the file could stay on the aether side of the AGENTS.md §7c wall. Convention D
 has no square root in it at all — `q³/(q²+1)` is rational in `q` directly — so
 the substitution buys nothing here any more, and `s⁶/(s⁴+1)` is strictly uglier
 than the `q` form it encodes. Rewriting the file in `q` is the right cleanup and
@@ -173,7 +173,7 @@ noncomputable def markovZ (s : R) : R := s ^ 6 * Ring.inverse (s ^ 4 + 1)
 /-- Hecke skein parameter `h = q − q⁻¹ = s² − s⁻²`. -/
 noncomputable def heckeH (s : R) : R := s ^ 2 - Ring.inverse (s ^ 2)
 
-/-- Substrate Planck parameter `ℏ_q = 1 − q⁻¹` (in `s`: `1 − s⁻²`). -/
+/-- Aether Planck parameter `ℏ_q = 1 − q⁻¹` (in `s`: `1 − s⁻²`). -/
 noncomputable def hbarQ (s : R) : R := QStep.stepBwd (Ring.inverse (s ^ 2))
 /-- Quantum integer `[2]_q = q + q⁻¹` (in `s`: `s² + s⁻²`). -/
 noncomputable def quantumTwo (s : R) : R := s ^ 2 + Ring.inverse (s ^ 2)

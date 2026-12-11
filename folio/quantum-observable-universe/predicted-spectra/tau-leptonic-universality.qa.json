@@ -110,6 +110,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "dc935370e193",
+          "ts": "93c03789be2a",
+          "lean": "c2dfdaae865c",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/tau_leptonic_universality.lean"
+        },
+        "result": "pass",
+        "notes": "from factored BRs with a shared non-zero weak-vertex factor, ratio = phase-space ratio",
+        "reviewed_at": "2026-12-11T16:43:03.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "tau_leptonic_universality (lean/QOU/MassTheory/tau_leptonic_universality.lean:84) rewrites BR_e, BR_μ by their factored forms and cancels the common non-zero weak-vertex trace square to get BR_e/BR_μ = f(x_e)/f(x_μ). The .md states universality is an assumption of the factorised model and the ratio is its consequence."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -435,6 +455,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "dc935370e193",
+          "ts": "93c03789be2a",
+          "lean": "c2dfdaae865c",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/tau_leptonic_universality.lean"
+        },
+        "result": "pass",
+        "notes": "assumption is disclosed in the .md; the cancellation is proved, not projected",
+        "reviewed_at": "2026-12-11T16:43:03.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: universality is built into the context. Rebutted: the .md says exactly that (\"an assumption of the factorised model rather than an output\"), and the conclusion is derived by mul_div_mul_left."
       }
     ],
     "da-citation-misuse": [

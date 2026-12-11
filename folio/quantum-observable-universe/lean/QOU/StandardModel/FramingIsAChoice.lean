@@ -24,7 +24,7 @@ It does not, and the reason is structural rather than a missing lemma.
 `framing_unobservable_iff_trivial_twist`: the framing weight is blind to `T`
 **exactly** when `θ = 1`.
 
-So at `q ≠ 1` — the whole substrate regime, `q₀ ≈ 1.11` — the framing is
+So at `q ≠ 1` — the whole aether regime, `q₀ ≈ 1.11` — the framing is
 *observable*: distinct `T` give distinct weights. A quantity that changes the
 prediction cannot be fixed by the axioms that leave it free; it has to be
 **pinned by a stated convention**. "`T = 0`" is therefore a normalisation
@@ -72,7 +72,7 @@ theorem zero_framing_is_weight_one {M : Type*} [CommGroup M] (θ : M) :
 /-- **The framing is unobservable exactly when the twist is trivial.**
 
 If every framing gives the same weight then `θ = 1`; conversely `θ = 1` makes
-every weight `1`. So at `θ ≠ 1` — i.e. `q ≠ 1`, the substrate regime — distinct
+every weight `1`. So at `θ ≠ 1` — i.e. `q ≠ 1`, the aether regime — distinct
 framings give distinct predictions, and `T` must be fixed by a stated
 convention. This is why `T = 0` cannot be a theorem of the ribbon axioms: they
 are precisely the axioms that leave `T` free. -/

@@ -48,6 +48,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2d7b8d54c947",
+          "ts": "e9d47aebdbff",
+          "lean": "97e47dbce11f"
+        },
+        "result": "fail",
+        "notes": "Vacuous carrier, admitted in the .md itself: emptyDecomp meets every field of PSDTraceOrthogonalDecomp with empty shape families, psdTraceOrthogonalityHolds_vacuous inhabits the conjecture class with no Hecke input, and the lean.ref theorem psd_trace_orthogonality_holds_for_all_atoms closes with 'trivial'. Class A2.",
+        "reviewed_at": "2026-12-11T15:57:29.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'The partitions maximising the Hecke Markov-trace weight |y_lambda(q_0)| are 1- or 2-row long-string partitions. The partitions minimising the PSD-cone scaling eigenvalue are 3+row ... No partition belongs to both classes.' The .md's own Lean paragraph: 'psdTraceOrthogonalityHolds_vacuous says the conjecture carrier PSDTraceOrthogonalityHolds is inhabited with no Hecke-algebra input. So the Lean class records no content'. Lean conj-psd-trace-orthogonality.lean:87 class PSDTraceOrthogonalDecomp, :106 class PSDTraceOrthogonalityHolds, :114 psd_trace_orthogonality_holds_for_all_atoms (refine ⟨..., trivial⟩), :131 def emptyDecomp, :142 psdTraceOrthogonalityHolds_vacuous."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -82,6 +101,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2d7b8d54c947",
+          "ts": "e9d47aebdbff",
+          "lean": "97e47dbce11f"
+        },
+        "result": "fail",
+        "notes": "Ref theorem concludes ∃ _, True and the carrier class is inhabited by empty shape families (the .md's own Lean paragraph says it records no content)",
+        "reviewed_at": "2026-12-11T16:40:26.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "psd_trace_orthogonality_holds_for_all_atoms (conj-psd-trace-orthogonality.lean:114) proves forall A >= 2, ∃ (_inst : PSDTraceOrthogonalDecomp A), True from [PSDTraceOrthogonalityHolds], and psdTraceOrthogonalityHolds_vacuous (:142) inhabits that class with emptyDecomp. The .md's disjointness of Markov-trace-maximising and PSD-minimising partitions of H_3A(q) is not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -343,6 +381,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2d7b8d54c947",
+          "ts": "e9d47aebdbff",
+          "lean": "97e47dbce11f"
+        },
+        "result": "fail",
+        "notes": "Ref theorem concludes ∃ _, True and the carrier class is inhabited by empty shape families (the .md's own Lean paragraph says it records no content)",
+        "reviewed_at": "2026-12-11T16:40:26.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "psd_trace_orthogonality_holds_for_all_atoms (conj-psd-trace-orthogonality.lean:114) proves forall A >= 2, ∃ (_inst : PSDTraceOrthogonalDecomp A), True from [PSDTraceOrthogonalityHolds], and psdTraceOrthogonalityHolds_vacuous (:142) inhabits that class with emptyDecomp. The .md's disjointness of Markov-trace-maximising and PSD-minimising partitions of H_3A(q) is not stated."
       }
     ],
     "da-citation-misuse": [

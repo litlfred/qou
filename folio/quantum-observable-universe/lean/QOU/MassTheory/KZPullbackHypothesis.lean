@@ -6,16 +6,16 @@ import Mathlib.Tactic
 
 Bean `qou-d0qq`, plan step 5 of
 `docs/audits/2026-09-07-route-c-step3-and-kz-level-plans.md` §B. The Step-2 conjecture
-`QOU.Mass.HeckeMonodromy` says the substrate connection's monodromy generators satisfy the
+`QOU.Mass.HeckeMonodromy` says the aether connection's monodromy generators satisfy the
 Hecke quadratic; option C names *which* connection. This file carries that name as a
 **dependent** conjecture class (§3b-tax): its content is the hypothesis, and the quadratic
 is **derived** from it (`quad_of_kz`), so the class does not restate the conclusion.
 
-**The hypothesis.** The substrate connection is the `𝔰𝔩₂` Knizhnik–Zamolodchikov connection on
+**The hypothesis.** The aether connection is the `𝔰𝔩₂` Knizhnik–Zamolodchikov connection on
 `Conf₃(ℂ)`, pulled back along the root map `z ↦ {X₁(z), X₂(z), X₃(z)}` of the colour cubic, at the
-level fixed by the substrate parameter: `k + 2 = iπ / ln q` in Kohno's convention `q = e^{iπ/(k+2)}`
+level fixed by the aether parameter: `k + 2 = iπ / ln q` in Kohno's convention `q = e^{iπ/(k+2)}`
 (`q₀` is an *input* here; nothing derives it). Concretely, for every lasso `i` around a branch
-point the substrate generator `T.g i` is **conjugate** in the tower to a KZ monodromy generator
+point the aether generator `T.g i` is **conjugate** in the tower to a KZ monodromy generator
 `k` that satisfies the Hecke quadratic with the level's `q`:
 
 * the conjugacy is what `computations/probes/colour_cubic_braid_monodromy_probe.py` measured
@@ -30,7 +30,7 @@ measured conjugators differ from lasso to lasso), so they stay explicit — and 
 over `q ↦ 1`. The tower is over a commutative ring `R` with `q : Rˣ`, matching the restated
 `HeckeMonodromy` (issue #7992).
 
-**What is not claimed.** That the substrate connection *is* the pulled-back KZ connection is the
+**What is not claimed.** That the aether connection *is* the pulled-back KZ connection is the
 open hypothesis this class names; no instance is provided, and none should be until the
 connection is constructed (option C's remaining work). Kohno 1987 is held in
 `library/kohno1987-aif/` (NUMDAM open access); Drinfeld 1985 and 1990 are cited-only.
@@ -45,13 +45,13 @@ namespace QOU.Mass
 
 open QOU.MathlibExt.OcneanuTrace
 
-/-- **Dependent conjecture (Step-2 option C).** Each substrate generator is conjugate, in the
+/-- **Dependent conjecture (Step-2 option C).** Each aether generator is conjugate, in the
 tower, to a Knizhnik–Zamolodchikov monodromy generator satisfying the Hecke quadratic with the
 level's `q`. The class carries the hypothesis; the quadratic on `T.g i` is derived below. -/
 class KZPullbackGenerators {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
     (T : MarkovTrace R A) (q : Rˣ) : Prop where
   /-- For every lasso there is a KZ generator `k` with the Hecke quadratic (Kohno–Drinfeld) and a
-  unit `u` conjugating it to the substrate generator (the measured half-twist lift). -/
+  unit `u` conjugating it to the aether generator (the measured half-twist lift). -/
   conj_kz : ∀ i, ∃ k : A, (k * k = ((q : R) - ↑q⁻¹) • k + 1) ∧ ∃ u : Aˣ, T.g i = ↑u * k * ↑u⁻¹
 
 namespace KZPullbackGenerators
@@ -72,7 +72,7 @@ theorem quad_of_conj {k : A} {h : R} (hk : k * k = h • k + 1) (u : Aˣ) :
         rw [mul_add, add_mul, mul_one, mul_smul_comm, smul_mul_assoc]
     _ = h • (↑u * k * ↑u⁻¹) + 1 := by rw [hu']
 
-/-- **Derived:** every substrate generator satisfies the Hecke quadratic. -/
+/-- **Derived:** every aether generator satisfies the Hecke quadratic. -/
 theorem quad_of_kz [KZPullbackGenerators T q] (i : ℕ) :
     T.g i * T.g i = ((q : R) - ↑q⁻¹) • T.g i + 1 := by
   obtain ⟨k, hk, u, hu⟩ := KZPullbackGenerators.conj_kz (T := T) (q := q) i
@@ -94,7 +94,7 @@ theorem heckeMonodromy_of_kz [KZPullbackGenerators T q] {B : Type*} [Ring B] (ε
 /-! ## Polynomial inverse and common-conjugator relation transport (`bean qou-d0qq`)
 
 From the derived quadratic `T.g i * T.g i = ((q : R) - ↑q⁻¹) • T.g i + 1`, every
-substrate generator `T.g i` has the explicit polynomial inverse
+aether generator `T.g i` has the explicit polynomial inverse
 `T.g i - ((q : R) - ↑q⁻¹) • 1` (`pullback_gen_mul_shifted_eq_one`). Furthermore,
 when two generators `k₁, k₂ : A` are conjugated by the *same* unit `u : Aˣ`, both
 the three-strand braid relation and far commutation transport across conjugation
@@ -152,8 +152,8 @@ the class is **equivalent** to the Hecke quadratic on every generator (`iff_quad
 `quad` field of `HeckeMonodromy`. Consequently every `HeckeMonodromy` instance yields the class
 (`of_heckeMonodromy`), and the rank-one Laurent model `HeckeMonodromy.LaurentModel.tower` inhabits
 it (`laurentModel`). The open mathematical content named in the module docstring, that the
-substrate connection *is* the pulled-back `𝔰𝔩₂` KZ connection, is therefore **not encoded** in this
-type. These are statements about the class, not an instance for the substrate tower. The
+aether connection *is* the pulled-back `𝔰𝔩₂` KZ connection, is therefore **not encoded** in this
+type. These are statements about the class, not an instance for the aether tower. The
 strengthened class that names the KZ monodromy generators is
 `QOU.Mass.KZPullbackKZ.KZPullbackGeneratorsKZ` (owner ruling 2026-12-04). -/
 
@@ -172,7 +172,7 @@ theorem of_heckeMonodromy {B : Type*} [Ring B] (ε : A →+* B) [HeckeMonodromy 
   (iff_quad T q).2 (HeckeMonodromy.quad (ε := ε))
 
 /-- **Inhabitation witness.** The rank-one Laurent tower over `ℤ[q, q⁻¹]` (commutative, one
-generator `q`) satisfies the class. It is a model of the axioms, not the substrate tower, and it
+generator `q`) satisfies the class. It is a model of the axioms, not the aether tower, and it
 is stated as a theorem rather than registered as an instance. -/
 theorem laurentModel :
     KZPullbackGenerators HeckeMonodromy.LaurentModel.tower HeckeMonodromy.LaurentModel.qU :=

@@ -38,7 +38,7 @@ ledger `docs/coordination/s5-so3-keystone.md`.
 **Base ring (§7c).** The identity is pure algebra (a ratio in a field); stated
 over a generic `{R : Type*} [Field R]`, no ℝ — the archimedean `q₀` evaluation
 of the balanced q-integers `d_q ∈ {[1],[4],[5],[4][3]/[2]}` happens downstream,
-past the substrate→archimedean wall.
+past the aether→archimedean wall.
 -/
 
 namespace QOU.BraidKnot

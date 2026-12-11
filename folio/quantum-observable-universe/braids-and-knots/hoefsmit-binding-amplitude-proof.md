@@ -28,3 +28,5 @@ $$
   b^2 = \frac{[2]_q^2 - 1}{[2]_q^2} = \frac{[3]_q}{[2]_q^2}.
   \qquad\square
 $$
+
+The same two steps can be run without dividing, which shows the identity holds over any integral domain. Carry $a_{\pm\rho}$ through their defining equations $a_{\pm 2}(1 - q^{\mp 4}) = h$ and carry $b$ through the determinant condition $b^2 = a_\rho a_{-\rho} + 1$. Multiplying the two defining equations and using $(1 - q^{-4})(1 - q^4) = -h^2[2]_q^2$ gives $h^2\,(a_\rho a_{-\rho}[2]_q^2 + 1) = 0$; since $q^4 \neq 1$ forces $h \neq 0$, this is $a_\rho a_{-\rho}[2]_q^2 = -1$, the product computed above. Then $b^2[2]_q^2 = [2]_q^2 - 1 = [3]_q$ and $(1 - b^2)[2]_q^2 = 1$ hold in any integral domain, and dividing by $[2]_q^2$, which is nonzero because $(1-b^2)[2]_q^2 = 1$, gives the two quotients of the statement.

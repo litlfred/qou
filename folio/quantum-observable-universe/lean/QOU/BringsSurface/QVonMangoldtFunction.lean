@@ -26,7 +26,7 @@ structure QVonMangoldtFunction where
   Idx : Type
   /-- Norm `N(𝔪)` — the residue-field cardinality. -/
   N : Idx → ℝ
-  /-- Substrate `q`-Planck constant `ℏ_q`. -/
+  /-- Aether `q`-Planck constant `ℏ_q`. -/
   hbar_q : ℝ
   /-- Whether `𝔪` is a fundamental defect (lies over a prime of the centre). -/
   isFundamentalDefect : Idx → Prop

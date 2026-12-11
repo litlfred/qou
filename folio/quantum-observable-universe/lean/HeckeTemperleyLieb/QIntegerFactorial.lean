@@ -127,7 +127,7 @@ theorem qInt_pos {q : ℝ} (hq : 0 < q) {n : ℕ} (hn : 0 < n) : 0 < qIntGeo q n
 
 /-- **The quantum factorial is positive for `q > 0` (sorry-free).**  A
     product of positive quantum integers.  In particular it is nonzero,
-    strengthening the genericity fact in the archimedean substrate
+    strengthening the genericity fact in the archimedean aether
     regime. -/
 theorem qFactorial_pos {q : ℝ} (hq : 0 < q) (n : ℕ) : 0 < qFactorial q n := by
   rw [qFactorial]
@@ -135,8 +135,8 @@ theorem qFactorial_pos {q : ℝ} (hq : 0 < q) (n : ℕ) : 0 < qFactorial q n := 
   intro k _
   exact qInt_pos hq (Nat.succ_pos k)
 
-/-- **The real substrate is generic at every rank (sorry-free).**  Any
-    real `q > 1` — in particular the substrate `q₀ ≈ 1.10998` — has
+/-- **The real aether is generic at every rank (sorry-free).**  Any
+    real `q > 1` — in particular the aether `q₀ ≈ 1.10998` — has
     `[n]_q! ≠ 0` for every `n` (indeed `> 0` by `qFactorial_pos`): no
     quantum integer vanishes, so the parameter-side hypothesis of
     Wenzl's criterion is discharged.  Bridges to

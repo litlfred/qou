@@ -13,7 +13,7 @@
   in the shape of the claim — not `True`, not an empty marker. Supporting
   facts (bar-even ladder, exact Whipple argument involution, 50-dps
   degree–order exchange with Gamma-shift laws) are verified in
-  computations/substrate/whipple-rotation-involution-probe.witness.json;
+  computations/aether/whipple-rotation-involution-probe.witness.json;
   the forced mu = 1/2 order is prop:hoefsmit-toroidal-ladder-locus
   (QOU.BraidsAndKnots.toroidal_locus_forced, sorry-free).
 

@@ -185,7 +185,7 @@ the latter contributes `(−1)^{|λ|}` which merges with the numerator's `(−1)
 `(−1)^{#below}`.  So a *global* property of the diagram (its size) is invisible, and only the
 *deep* cells matter.
 
-Hypotheses are the honest minimum: `Q > 1` (the substrate regime `q > 1`), hooks positive
+Hypotheses are the honest minimum: `Q > 1` (the aether regime `q > 1`), hooks positive
 (automatic for a Young diagram), and no cell exactly on the threshold (`hnd`) — without which
 the parity is genuinely undefined, not merely hard to prove. -/
 theorem wenzl_sign {Q QR : ℝ} (hQ : 1 < Q) (nlam : ℕ)

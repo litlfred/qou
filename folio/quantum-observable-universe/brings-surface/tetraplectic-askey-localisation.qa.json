@@ -679,7 +679,7 @@
           "in_degree": 0,
           "cone_size": 2,
           "depth": 2,
-          "pagerank": 0.000076,
+          "pagerank": 7.6e-05,
           "edge_span_max": 4,
           "edge_span_mean": 4,
           "worst_target": ""
@@ -1002,6 +1002,66 @@
         "reviewed_at": "2026-08-29T19:41:07.409Z",
         "reviewed_sha": "fbc2be0054ae0bbc25ef80999af93c64a9dfb13f",
         "notes": "criterion applies to dak; block kind \"conjecture\" is paper"
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "971298e44601",
+          "ts": "d175cc3b5d3e"
+        },
+        "result": "warn",
+        "notes": "Conjecture with no Lean at all (no sibling .lean, no lean.ref, no Lean file names the block) and no open tracking bean (qou-wy6d, the promotion bean, is completed). Nothing to compare, so no drift, but the trichotomy wants a conjecture with tracking beans. The 2026-11-28 audit note in the .ts also calls it NOT-A-CONJECTURE (framing): Hermite/Bessel local profiles are generic unless the lambda index is matched to Askey parameters.",
+        "reviewed_at": "2026-12-11T16:08:11.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": ".md: \"This is stated as framing. No local model has been computed at any singularity of the cone\"; .ts authorNote: \"Verdict: NOT-A-CONJECTURE (framing, self-declared)\""
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "971298e44601",
+          "ts": "d175cc3b5d3e"
+        },
+        "result": "n/a",
+        "notes": "Conjecture with no Lean formalisation (no sibling .lean, no lean.ref).",
+        "reviewed_at": "2026-12-11T16:20:14.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts carries no lean field and there is no sibling .lean; the block is a conjecture, so neither statement integrity nor Lean/narrative divergence applies."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "971298e44601",
+          "ts": "d175cc3b5d3e"
+        },
+        "result": "n/a",
+        "notes": "Conjecture with no Lean formalisation (no sibling .lean, no lean.ref).",
+        "reviewed_at": "2026-12-11T16:20:14.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts carries no lean field and there is no sibling .lean; the block is a conjecture, so neither statement integrity nor Lean/narrative divergence applies."
       }
     ]
   },

@@ -2945,6 +2945,25 @@
         "reviewed_sha": "f580598611f843423a7ffeda54fea222ce5f4b73",
         "evidence": "The carrier encodes the fold and its orbit count with ℕ division n / 2 (= floor), so it agrees with the new B_{floor(n/2)}. Its docstrings still write 'rank n/2' / 'B_{n/2}' in ℕ notation (same value). The carrier explicitly does not encode the type-B label or the weights ('a root-system / Cartan-matrix type must grow first'), and the .md paragraph is exposition beyond the encoded legs, not a contradiction.",
         "notes": "Full read of .md (with the 'Rank and wall weight' paragraph added by #8774), .ts (cites lusztig2003) and the unchanged .lean carrier; carrier lean-direct exit 0 (-DautoImplicit=false -s 65536), #print axioms on typeBFold_no_global_chirality_grading / _refutable_on_crystal / _orbit_complete_invariant / _label_free_of_odd_strands: propext, Classical.choice, Quot.sound only."
+      },
+      {
+        "field_hash": {
+          "md": "c51959e1ef00",
+          "ts": "209f07781220",
+          "lean": "7f864e1a44fe"
+        },
+        "result": "warn",
+        "notes": "Fold, Hecke relations and matter/antimatter split honestly encoded; Lusztig quasisplit folded algebra and CPT decomposition not stated.",
+        "reviewed_at": "2026-12-11T16:45:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class TypeBFoldingCpt (type-b-folding-cpt.lean:124) requires Hecke quadratic and braid relations, distinct generators, theta(T i) = T(n-i), theta involutive, and defines stable/anti as theta-fixed/moved; consequences (swapped pairs and middle orbit stable) are derived and each leg is refutable. The .md's identification of the fold with the unequal-parameter type-B Hecke algebra and the C x P x T decomposition are not encoded."
       }
     ],
     "da-citation-misuse": [
@@ -3282,6 +3301,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c51959e1ef00",
+          "ts": "209f07781220",
+          "lean": "7f864e1a44fe"
+        },
+        "result": "warn",
+        "notes": "Honest, refutable Hecke-level carrier with derived fold consequences, but it encodes only the diagram fold θ and stable/anti by definition; the type-B weight function and the CPT = C⊗P⊗T decomposition (the conjecture's content) are not encoded (disclosed); the .ts has no tracking beans",
+        "reviewed_at": "2026-12-11T16:08:55.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class TypeBFoldingCpt (type-b-folding-cpt.lean:124) takes caller-supplied T, θ : A →ₐ[R] A and stable/anti, with quadratic, braid_far/near, theta_gen : θ (T i) = T (n - i), stable_iff_fixed and anti_iff_moved. typeBFold_pair_fixed, typeBFold_middle_fixed and typeBFold_gen_anti_iff are genuinely derived, and the typeBFoldingCpt_refutable_* theorems show the class is not trivially true. The file's 'What is NOT encoded' section admits that type B_{⌊n/2⌋} with weights 1, 2, 3 and the md's composite CPT decomposition are absent."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -3303,6 +3341,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c51959e1ef00",
+          "ts": "209f07781220",
+          "lean": "7f864e1a44fe"
+        },
+        "result": "warn",
+        "notes": "Fold, Hecke relations and matter/antimatter split honestly encoded; Lusztig quasisplit folded algebra and CPT decomposition not stated.",
+        "reviewed_at": "2026-12-11T16:45:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class TypeBFoldingCpt (type-b-folding-cpt.lean:124) requires Hecke quadratic and braid relations, distinct generators, theta(T i) = T(n-i), theta involutive, and defines stable/anti as theta-fixed/moved; consequences (swapped pairs and middle orbit stable) are derived and each leg is refutable. The .md's identification of the fold with the unequal-parameter type-B Hecke algebra and the C x P x T decomposition are not encoded."
       }
     ],
     "proof-no-self-assuming-projection": [

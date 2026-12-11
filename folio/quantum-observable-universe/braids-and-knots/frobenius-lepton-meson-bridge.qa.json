@@ -172,6 +172,63 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "lean.ref QOU.BraidsAndKnots.standard_restricts_to_both_leptons (braids-and-knots/frobenius-lepton-meson-bridge.lean:501) is '(branchingH3H2 1 0 = 1 ∧ branchingH3H2 1 1 = 1) ∧ (∀ a b c : ℤ, (σ2-invariance of both axes for mesonSigma2Lin a b c) ↔ b = 0)', proved by '⟨⟨rfl, rfl⟩, ...⟩'. The restriction/multiplicity claim is read off a hand-written lookup table branchingH3H2 (definitional laundering), and the decoupling conjunct is a generic fact about any symmetric 2x2 integer matrix, not about the Hoefsmit block with b = sqrt(a_ρ a_-ρ + 1). The substantive content (mesonStandard_restrict_equiv :315, hom_restrict_leptonSym/Anti_equiv) exists in the file but is not the referenced declaration.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "80689ba1cb56",
+          "ts": "4b47adbeabe3",
+          "lean": "a2f21a219599"
+        },
+        "result": "pass",
+        "notes": "Fix (b)+(c): new theorem frobenius_lepton_meson_bridge bundles the substantive declarations already in the file (explicit H2-isomorphism Res V_(2,1) = V_(2) + V_(1,1), Schur non-isomorphism, decoupling iff b = 0 for the actual Hoefsmit entries P.b, rank-one Hom spaces on both sides of Frobenius reciprocity), replacing the lookup-table reference. Narrative proof rewritten to follow the Lean's route (seminormal basis, sigma_1 diagonal, [2]_q != 0 forces multiplicity one, restriction-coinduction adjunction); Ind = Coind for the symmetric Hecke algebras is cited (geckpfeiffer2000). Lean holds for any seminormal data satisfying the Hecke and braid relations.",
+        "reviewed_at": "2026-12-11T19:14:33.000Z",
+        "reviewed_sha": "1e07de282ce0e25bcd99dd853898f168fa1320d9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "braids-and-knots/frobenius-lepton-meson-bridge.lean: frobenius_lepton_meson_bridge (end of file); frobenius-lepton-meson-bridge-proof.md:1"
+      },
+      {
+        "field_hash": {
+          "md": "80689ba1cb56",
+          "ts": "d0bfc903cb51",
+          "lean": "a2f21a219599"
+        },
+        "result": "pass",
+        "notes": "Re-recorded after the .ts gained a status note naming the Lean declarations (voice-leak pass) so the field hash is current; substance as the previous entry: frobenius_lepton_meson_bridge bundles the explicit restriction isomorphism, Schur, decoupling iff b = 0 and rank-one Frobenius reciprocity.",
+        "reviewed_at": "2026-12-11T19:22:39.000Z",
+        "reviewed_sha": "66c411712977f45404b9424f47d78574cedc41ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "braids-and-knots/frobenius-lepton-meson-bridge.lean frobenius_lepton_meson_bridge"
+      },
+      {
+        "field_hash": {
+          "md": "80689ba1cb56",
+          "ts": "d0bfc903cb51",
+          "lean": "a2f21a219599"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: The narrative proof's steps (restriction splits, intertwiner V_(2) -> V_(1,1) is zero when [2]_q != 0, decoupling iff b = 0, rank-one Hom, restriction-coinduction adjunction) are mesonStandard_restrict_equiv, leptonSym_to_anti_hom_eq_zero, sigma2_preserves_H2_summands_iff_b_eq_zero, hom_restrict_*_equiv and frobeniusReciprocityEquiv, bundled in frobenius_lepton_meson_bridge. Coind = Ind is cited (geckpfeiffer2000) in both.",
+        "reviewed_at": "2026-12-11T19:55:22.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/braids-and-knots/frobenius-lepton-meson-bridge.lean:786"
       }
     ],
     "proof-statement-integrity": [
@@ -187,6 +244,44 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "80689ba1cb56",
+          "ts": "3010433f709f",
+          "lean": "1ced2de52bd2"
+        },
+        "result": "fail",
+        "notes": "Restriction multiplicities read off a hand-written lookup table; decoupling conjunct is generic.",
+        "reviewed_at": "2026-12-11T16:34:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "standard_restricts_to_both_leptons (frobenius-lepton-meson-bridge.lean:501) is (branchingH3H2 1 0 = 1 ∧ branchingH3H2 1 1 = 1) ∧ (∀ a b c : ℤ, σ₂-invariance of both lepton submodules under mesonSigma2Lin a b c ↔ b = 0), proved by ⟨⟨rfl, rfl⟩, …⟩; branchingH3H2 (:487) is a typed table of multiplicities. The .md claims Res V_(2,1) = V_(2) ⊕ V_(1,1) with multiplicity 1 by Frobenius reciprocity; the Lean states table lookups, and the decoupling is for a generic integer matrix, not the Hoefsmit b = sqrt(a_ρ a_−ρ + 1)."
+      },
+      {
+        "field_hash": {
+          "md": "80689ba1cb56",
+          "ts": "d0bfc903cb51",
+          "lean": "a2f21a219599"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Every part of frobenius_lepton_meson_bridge is under a HoefsmitStandardParams q hypothesis (five polynomial constraints on a, b, c), and the file never builds an instance. Nothing in Lean shows the hypotheses can be satisfied together, so the bundle could be vacuous. By hand Hoefsmit's a = -q^-2/[2], c = q^2/[2], b^2 = [3]/[2]^2 satisfy all five, so a witness exists over a field where [3]/[2]^2 is a square.",
+        "reviewed_at": "2026-12-11T19:55:22.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/braids-and-knots/frobenius-lepton-meson-bridge.lean:250"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -448,6 +543,44 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "80689ba1cb56",
+          "ts": "3010433f709f",
+          "lean": "1ced2de52bd2"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the multiplicity claim is a fake numeric wrapper.",
+        "reviewed_at": "2026-12-11T16:34:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: branchingH3H2 1 0 = 1 is rfl on a hand-written table, so the restriction/multiplicity statement is laundered, and the b = 0 equivalence is about an arbitrary symmetric integer block. Objection survives."
+      },
+      {
+        "field_hash": {
+          "md": "80689ba1cb56",
+          "ts": "d0bfc903cb51",
+          "lean": "a2f21a219599"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: (1) The .md and proof write sigma_2 = [[a_rho, b], [b, a_-rho]] with a_rho = h/(1 - q^{-2rho}). With rho = 2 the top-left entry is q^2/[2], but the Lean's braid_offdiag (q a - q^-1 c = -1) forces top-left = -q^-2/[2], so the sign convention of rho must be the opposite and is never stated. (2) The .md omits the hypotheses [2]_q != 0 and integral domain. (3) The displayed Ind is Coind in the Lean (identified by citation).",
+        "reviewed_at": "2026-12-11T19:55:22.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/braids-and-knots/frobenius-lepton-meson-bridge.md:7; folio/quantum-observable-universe/braids-and-knots/frobenius-lepton-meson-bridge.lean:256"
       }
     ],
     "da-citation-misuse": [

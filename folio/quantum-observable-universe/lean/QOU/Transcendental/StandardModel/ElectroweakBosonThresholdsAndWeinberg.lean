@@ -119,14 +119,14 @@ end OrderedFieldBounds
 section ConditionalElectroweakThresholdBridge
 
 /-- **Conjecture Carrier (`§3b-cond`, Content-Bearing, Zero Global Instances)**:
-Packages the coupled working-assumption electroweak threshold system at substrate modulus `q > 1`:
+Packages the coupled working-assumption electroweak threshold system at aether modulus `q > 1`:
 1. `α_em > 0` satisfies the two-loop Bring–Schwinger fixed-point equation (`AlphaEmTwoLoopBlochSchwinger`);
 2. `α_v > 0` satisfies the Bring Seifert–Hodge + 1-loop Schwinger weak-VEV equation (`v = m_p / α_v`);
 3. `(M_W², M_Z², m_H², λ_H)` are generated from `(π α_em, v, plancherelSinSq, 1 - Δr, c_loop)` with
    `Δr < 1` and `c_loop > 0` (zero empirical `M_W`, `M_Z`, or `m_H` inputs). -/
 class ElectroweakBosonThresholdSystemClass
     (q delta_B3 α_em α_v m_p delta_r c_loop : ℝ) : Prop where
-  /-- Hyperbolic real-`q` substrate regime `q > 1`. -/
+  /-- Hyperbolic real-`q` aether regime `q > 1`. -/
   one_lt_q : 1 < q
   /-- Non-negative weight-3 Bloch-`B₃` trilogarithm defect `Δ_{B₃}(q) ≥ 0`. -/
   delta_B3_nonneg : 0 ≤ delta_B3

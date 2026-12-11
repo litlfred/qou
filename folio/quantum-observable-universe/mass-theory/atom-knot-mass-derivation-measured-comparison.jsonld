@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-atom-knot-mass-derivation-measured-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:atom-knot-mass-derivation-measured-comparison",
+  "kind": "remark",
+  "title": "Measured comparison: recorded binding predictions against AME for ten atoms",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-atom-knot-mass-derivation"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-atom-knot-mass-derivation",
+  "cites": [
+    "references/ame2020"
+  ],
+  "tags": [
+    "mass-derivation",
+    "binding-energy",
+    "measured-comparison"
+  ],
+  "text": "atom-knot-mass-derivation-measured-comparison.md",
+  "provenance": "authored"
+}

@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-exterior-square-borromean"
   ],
+  "cites": [
+    "references/fulton-harris1991"
+  ],
   "text": "exterior-square-borromean-proof.md",
   "provenance": "authored"
 }

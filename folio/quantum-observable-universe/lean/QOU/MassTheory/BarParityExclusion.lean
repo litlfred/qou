@@ -21,7 +21,7 @@
   specialise to — the missing (b)-grade invariant.
 
   Base ring (§7c): generic `[Field R] [NeZero (2 : R)]` — purely algebraic; the
-  only requirement is `2 ≠ 0` (the substrate is not characteristic 2), which is
+  only requirement is `2 ≠ 0` (the aether is not characteristic 2), which is
   strictly weaker than `CharZero` (admits finite fields of characteristic
   `p > 2`). No q₀, no archimedean construct.
 -/

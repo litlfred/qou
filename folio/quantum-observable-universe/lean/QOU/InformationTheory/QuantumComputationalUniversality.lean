@@ -41,7 +41,7 @@ but the universality itself is *assumed*, never proved. The classical `q = 1`
 Reeb-Turing shadow that IS proved lives separately in
 `QOU.Information.ReebTuringClassical` (cited, external theorem).
 
-**Archimedean (§7c).** The block sits on the archimedean side of the substrate
+**Archimedean (§7c).** The block sits on the archimedean side of the aether
 wall — universality is an analytic density statement in operator norm — so a
 `MetricSpace` / `dist` / `ℝ` formulation is the correct base, not a generic ring.
 

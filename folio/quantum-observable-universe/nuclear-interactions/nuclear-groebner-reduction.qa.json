@@ -1513,6 +1513,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "dbb1efd24109",
+          "ts": "5b506b3ab900",
+          "lean": "d295e84da4ea"
+        },
+        "result": "fail",
+        "notes": "lean.ref is a def Prop satisfied by the empty normal form; unique GS normal form not stated.",
+        "reviewed_at": "2026-12-11T16:45:26.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.Archimedean.nuclear_groebner_reduction (MassTheory/NuclearGroebnerReduction.lean:132) is a noncomputable def : Prop asserting some HeckeElement whose words are reduced, nodup and short; nf := [] satisfies it and it does not mention the braid word. The .md claim (G with the Bokut-Shiao family is a GS basis over Z[q,q^-1], giving a unique path-independent normal form) is not stated here; the old uniqueness axiom was removed as defective."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1773,6 +1792,25 @@
         "reviewed_at": "2026-08-23T12:26:28.879671+00:00",
         "reviewed_sha": "3b295c8270f3fc7f674a71605bda83bdf0feca0a",
         "notes": "Invalidated: the prior 'fail' verdict is grounded on 'nuclear-groebner-reduction.lean fails to compile', and it does. Compiled lean-direct against a built import cone: exit 0. The prior entry is from the 2026-07-07 qa-agent-drain batch, which recorded missing-olean and statement-extractor parse errors as compile failures. A false ground leaves this criterion unsupported rather than disproven, so this is n/a pending re-review, not pass. Recurrence of the batch drained in PR #2775 on the proof-* axis; see bean qou-zkia."
+      },
+      {
+        "field_hash": {
+          "md": "dbb1efd24109",
+          "ts": "5b506b3ab900",
+          "lean": "d295e84da4ea"
+        },
+        "result": "fail",
+        "notes": "lean.ref is a def Prop satisfied by the empty normal form; unique GS normal form not stated.",
+        "reviewed_at": "2026-12-11T16:45:26.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.Archimedean.nuclear_groebner_reduction (MassTheory/NuclearGroebnerReduction.lean:132) is a noncomputable def : Prop asserting some HeckeElement whose words are reduced, nodup and short; nf := [] satisfies it and it does not mention the braid word. The .md claim (G with the Bokut-Shiao family is a GS basis over Z[q,q^-1], giving a unique path-independent normal form) is not stated here; the old uniqueness axiom was removed as defective."
       }
     ],
     "da-citation-misuse": [

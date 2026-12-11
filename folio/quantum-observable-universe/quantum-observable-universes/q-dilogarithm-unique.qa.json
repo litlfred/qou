@@ -1222,6 +1222,25 @@
         "severity": "major",
         "evidence": "lean/QOU/Core/QAnalysisUniqueness.lean:115-120: (pentagon_rigid : ∀ f : H → H, (∀ x y, f y + f x = f (L₁.mul x y) + ...) → f = 0) — applied to f := L₁.Li2_eval using L₁.pentagon gives L₁.Li2_eval = 0; q-dilogarithm-unique-proof.md: 'Rigidity is the one-dimensionality of the solution space'.",
         "notes": "Lean QOU.QDilogarithm.eval_unique_of_pentagon_rigid literally matches the md statement, but the rigidity hypothesis is self-assuming: L1.Li2_eval itself satisfies the five-term relation (field pentagon), so pentagon_rigid forces L1.Li2_eval = 0, and likewise L2.Li2_eval = 0 via h_mul/h_compl/h_div; uniqueness is then degenerate (both maps are zero). The proof's gloss 'rigidity is one-dimensionality of the solution space' contradicts the stated zero-dimensional hypothesis. Proposed fix: state rigidity as 'every solution is a scalar multiple of a fixed f0' plus a normalisation (e.g. value at one point) and conclude equality from the shared normalisation; or restate as conjecture with tracking bean."
+      },
+      {
+        "field_hash": {
+          "md": "8c1db56a7f01",
+          "ts": "5bc881502544",
+          "lean": "219ff807ec1a"
+        },
+        "result": "fail",
+        "notes": "Conjecture block whose lean.ref still resolves to eval_unique_of_pentagon_rigid, whose pentagon_rigid hypothesis (only solution f = 0) is vacuous - the .md itself says this form 'cannot be the hypothesis' since it forces Li2_eval = 0. The Lean does not encode the conjectured rank-one solution module (class A/C); not an honest conjecture encoding. Also .md statement lacks a 'Conjecture.' marker.",
+        "reviewed_at": "2026-12-11T15:55:20.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures that solutions of the five-term relation on H_q 'form a free R-module of rank one: there is a solution f_0 with every solution equal to c f_0', and says 'Rigidity in the zero-dimensional form \"the only solution is f = 0\" cannot be the hypothesis: the evaluation map of every q-dilogarithm structure is a solution, so that form forces it to vanish.' The .ts lean ref is 'qou:QOU.QDilogarithm.eval_unique_of_pentagon_rigid', which at QOU/Core/QAnalysisUniqueness.lean:111-133 takes exactly '(pentagon_rigid : forall f : H -> H, (forall x y, f y + f x = ...) -> f = 0)' and concludes L1.Li2_eval = L2.Li2_eval. The 2026-12-08 status note concedes the hypothesis 'is self-assuming ... forces Li2_eval = 0'. The block is a conjecture (tracking qou-4vnx), but its Lean pointer is the vacuous statement rather than a statement of the rank-one claim."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1291,6 +1310,27 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8c1db56a7f01",
+          "ts": "5bc881502544",
+          "lean": "219ff807ec1a",
+          "lean_ref": "35b80d516633",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/QAnalysisUniqueness.lean"
+        },
+        "result": "fail",
+        "notes": "The lean ref still names eval_unique_of_pentagon_rigid, whose hypothesis pentagon_rigid (every five-term solution is 0) is self-defeating: L₁.Li2_eval is itself a solution, so it forces Li2_eval = 0. The .md says exactly this form 'cannot be the hypothesis'; the rank-one conjecture is not stated.",
+        "reviewed_at": "2026-12-11T16:56:09.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QDilogarithm.eval_unique_of_pentagon_rigid (QAnalysisUniqueness.lean:111) assumes pentagon_rigid : ∀ f, (five-term relation for L₁'s data) → f = 0 and concludes L₁.Li2_eval = L₂.Li2_eval. The .md conjectures the solutions form a free rank-one R-module and that agreement at one torsion-free point fixes Li₂^q-eval, and states 'Rigidity in the zero-dimensional form \"the only solution is f = 0\" cannot be the hypothesis'."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1563,6 +1603,27 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8c1db56a7f01",
+          "ts": "5bc881502544",
+          "lean": "219ff807ec1a",
+          "lean_ref": "35b80d516633",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/QAnalysisUniqueness.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) is vacuous (its hypothesis contradicts any non-zero evaluation map) and is still the block's lean ref, while the .md's rank-one statement has no Lean.",
+        "reviewed_at": "2026-12-11T16:56:09.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: S(B) is the one-dimensionality conjecture; L(B) (QAnalysisUniqueness.lean:111) replaces it by zero-dimensional rigidity, which the .md itself rejects as forcing the evaluation map to vanish. The .ts status note concedes the Lean is vacuous yet keeps it as lean.ref, so the encoding is a fake version rather than an honest statement."
       }
     ],
     "da-citation-misuse": [

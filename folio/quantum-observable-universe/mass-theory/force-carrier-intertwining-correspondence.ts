@@ -20,9 +20,7 @@ import { conjecture } from "../../schema/builders";
  * explained: a single T_{2,9} insertion cannot intertwine two
  * simultaneous disjoint pairs).
  *
- * This is the round-18 reframing of conj:e-hartree-categorical-derivation
- * (after the user-supplied "intertwining" insight reframed round-17's
- * apparent falsification as a confirmation on the correct partitions).
+ * Related: conj:e-hartree-categorical-derivation.
  */
 export default conjecture({
   label: "conj:force-carrier-intertwining-correspondence",
@@ -42,5 +40,6 @@ export default conjecture({
   ],
   authorNotes: [
     { kind: "status", date: "2026-11-21", body: "Demoted from `conj:force-carrier-intertwining-correspondence` (owner, #8526, 2026-11-21; bean qou-tm3c). The claim that a torus-knot carrier $T_{p,q}$ puts the dominant non-trivial Wedderburn weight of an $n$-strand braid on $(p, 1^{n-p})$ rests on the $n = 4$ computation only, and 'dominant' is not made precise. The Lean proves only that the parts of $(p, 1^{n-p})$ sum to $n$." },
+    { kind: "status", date: "2026-12-11", body: "'Dominant' made precise (owner card 2026-12-11, \"Apply all\"; bean qou-tm3c): channel weight W_lambda(x) = |w_lambda chi_lambda(x)| for the Markov trace at q_0, dominant non-trivial channel = strict maximiser over lambda != (n). The Lean still proves only the partition-sum fact." },
   ],
 });

@@ -26,6 +26,7 @@ VALID_CRITERIA = {
     "proof-no-unused-hypotheses", "proof-no-false-premise",
     "proof-rater-goal-plausibility", "proof-rater-strategy-clarity",
     "proof-rater-novelty",
+    "proof-narrative-lean-equiv", "da-lean-narrative-divergence",
 }
 
 
@@ -36,13 +37,23 @@ def file_hash(path: str) -> str | None:
         return hashlib.sha256(f.read()).hexdigest()[:12]
 
 
-def field_hash(qa: str) -> dict:
+def field_hash(qa: str, lean_file: str | None = None) -> dict:
+    """sha256[:12] of the block's .md/.ts/.lean. When the block has no sibling
+    .lean, `lean_file` (the library file its lean.ref resolves to) is hashed as
+    `lean`, so an edit to the Lean the verdict judged makes it stale."""
     base = qa[: -len(".qa.json")]
     out = {}
     for ext in ("md", "ts", "lean"):
         h = file_hash(f"{base}.{ext}")
         if h:
             out[ext] = h
+    if lean_file and os.path.abspath(lean_file) != os.path.abspath(f"{base}.lean"):
+        h = file_hash(lean_file)
+        if h:
+            # the library file the lean.ref names; with a sibling .lean present
+            # it is recorded beside it, so an edit to either expires the verdict
+            out["lean_ref" if "lean" in out else "lean"] = h
+            out["lean_path"] = os.path.relpath(lean_file)
     return out
 
 
@@ -53,6 +64,13 @@ def main() -> int:
     ap.add_argument("result")
     ap.add_argument("--notes", required=True)
     ap.add_argument("--score", type=float, default=None)
+    ap.add_argument("--evidence", default=None,
+                    help="the reasoning behind the verdict (quote the block and the Lean)")
+    ap.add_argument("--reviewer-id", default="local/qa-agent-drain")
+    ap.add_argument("--lean-file", default=None,
+                    help="library .lean the block's lean.ref resolves to (no sibling .lean)")
+    ap.add_argument("--create", action="store_true",
+                    help="create the sidecar when the block has none")
     args = ap.parse_args()
 
     if args.result not in VALID_RESULTS:
@@ -61,6 +79,9 @@ def main() -> int:
     if args.criterion not in VALID_CRITERIA:
         print(f"bad criterion {args.criterion!r}; want one of {sorted(VALID_CRITERIA)}", file=sys.stderr)
         return 2
+    if not os.path.exists(args.qa) and args.create and os.path.exists(args.qa[: -len(".qa.json")] + ".md"):
+        with open(args.qa, "w", encoding="utf-8") as f:
+            f.write('{\n  "$schema": "block-qa/v1",\n  "criteria": {}\n}\n')
     if not os.path.exists(args.qa):
         print(f"no such sidecar: {args.qa}", file=sys.stderr)
         return 2
@@ -73,19 +94,21 @@ def main() -> int:
         d = json.load(f)
     crit = d.setdefault("criteria", {})
     entry = {
-        "field_hash": field_hash(args.qa),
+        "field_hash": field_hash(args.qa, args.lean_file),
         "result": args.result,
         "notes": args.notes,
         "reviewed_at": now,
         "reviewed_sha": head,
         "reviewer": {
             "kind": "agent",
-            "id": "local/qa-agent-drain",
+            "id": args.reviewer_id,
             "agent_skill": "local/qa-agent-drain",
-            "agent_model": "claude-opus-4-8",
+            "agent_model": os.environ.get("QA_AGENT_MODEL", "claude-opus-5-5"),
             "agent_date": today,
         },
     }
+    if args.evidence:
+        entry["evidence"] = args.evidence
     if args.score is not None:
         entry["score"] = {"max": 1, "value": args.score}
     crit.setdefault(args.criterion, []).append(entry)

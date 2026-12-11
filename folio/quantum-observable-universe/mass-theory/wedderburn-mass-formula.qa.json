@@ -1215,6 +1215,25 @@
         "reviewed_at": "2026-12-11T14:21:13.645Z",
         "reviewed_sha": "82523a7fc5a981c0bf59b8a3d53d7fac5ed874f1",
         "evidence": "Re-reviewed after the 2026-12-10 fix: the md's last paragraph now names only (n), (1^n) via Phi_2, Phi_3 plus the Markov readout Phi_1 (no (n-1,1) readout claim). Items 1-3 match three_invariant_readouts (wedderburn-mass-formula.lean:227; chainAt = chain of drop (i+1) = prod_{j>i} X_j; transfer_chain :101, det_transfer :136, trace_transfer :144, markov_readout :151). Phi_1..Phi_3 and Phi_2 +- Phi_3 match phi1_eq :186, phi2_eq :192, phi2_add_phi3 :205 for any L multiplicative on nonzero elements (L = ln|.|; the statement's ln|sym/alt| equals the Lean difference since both are nonzero). Weights: hecke_sq :249, weights_relation :254, wedderburnFunctional_eq :266. n>=4 partitions: extra_partitions_of_four_le :282; block correspondence cited geckpfeiffer2000 Ch 7-8 as in the statement; n = 3 list uses prop:three-parameters-wedderburn. Proof steps 1-7 explain each formal check. Compiled lean-direct, axioms propext/Classical.choice/Quot.sound, no sorry."
+      },
+      {
+        "field_hash": {
+          "md": "c06d00d80a5b",
+          "ts": "936a9d16d54b",
+          "lean": "c5fcc5859bea"
+        },
+        "result": "pass",
+        "notes": "Lean proves items 1-3 over any commutative ring with q a unit, the log readouts for any multiplicative-to-additive L, the weight relation and the n≥4 partition facts; the -proof.md explains the same seven steps and cites each Lean lemma as the formal check. Block-partition correspondence is cited (Geck-Pfeiffer).",
+        "reviewed_at": "2026-12-11T15:56:28.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement items 1-3: T multiplicative, det M_i = λ^sym λ^alt, tr M_i = λ^sym + λ^alt, τ_z(X_(i)) = z(M_i)_12 + (M_i)_22; plus Φ2 ± Φ3 identities and 2β3 + β2 + 6 = 0. Lean: theorem three_invariant_readouts (wedderburn-mass-formula.lean:227) bundles chainMat = transfer (chainAt), det = epsSym*epsAlt, trace = epsSym+epsAlt and markov = z*M01 + M11; phi2_add_phi3, weights_relation, hecke_sq and extra_partitions_of_four_le prove the rest, all without sorry. The proof narrative opens with the mechanism (chains stay in the 2-dim algebra A, whose two characters diagonalise multiplication) and walks Steps 1-7 matching these lemmas."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -1242,6 +1261,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c06d00d80a5b",
+          "ts": "936a9d16d54b",
+          "lean": "c5fcc5859bea"
+        },
+        "result": "pass",
+        "notes": "Capstone covers items 1-3; Phi and weight identities proved in the same file",
+        "reviewed_at": "2026-12-11T16:40:28.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "three_invariant_readouts (wedderburn-mass-formula.lean:227) proves chainMat = transfer(chainAt), det = epsSym*epsAlt, trace = epsSym+epsAlt, markov z = z*M01 + M11; epsSym_mul/epsAlt_mul, phi1_eq/phi2_eq/phi2_add_phi3 and weights_relation (:108-254) cover the character, Phi and 2b3+b2+6=0 claims; weights (W) are disclosed as choices in the .md."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1539,6 +1577,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c06d00d80a5b",
+          "ts": "936a9d16d54b",
+          "lean": "c5fcc5859bea"
+        },
+        "result": "pass",
+        "notes": "Capstone covers items 1-3; Phi and weight identities proved in the same file",
+        "reviewed_at": "2026-12-11T16:40:28.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "three_invariant_readouts (wedderburn-mass-formula.lean:227) proves chainMat = transfer(chainAt), det = epsSym*epsAlt, trace = epsSym+epsAlt, markov z = z*M01 + M11; epsSym_mul/epsAlt_mul, phi1_eq/phi2_eq/phi2_add_phi3 and weights_relation (:108-254) cover the character, Phi and 2b3+b2+6=0 claims; weights (W) are disclosed as choices in the .md."
       }
     ],
     "da-citation-misuse": [

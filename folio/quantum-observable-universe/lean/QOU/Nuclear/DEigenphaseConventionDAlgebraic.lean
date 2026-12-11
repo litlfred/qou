@@ -20,7 +20,7 @@ Given `q, q_inv : R` with `q * q_inv = 1`:
 
 Proves over arbitrary `[CommRing R]` (and strict ordered `[CommRing R]` for sign):
 1. `(q² + 1) z_D = q³` implies `(q² + 1)(z_D - 1) = q³ - q² - 1`;
-2. On the substrate window `1 < q` (`q_inv < q`) and `q³ < q² + 1`, `alphaDCleared q q_inv < 0`;
+2. On the aether window `1 < q` (`q_inv < q`) and `q³ < q² + 1`, `alphaDCleared q q_inv < 0`;
 3. When `q - q_inv` is non-zero-divisor (e.g. `q_inv < q` in a strict ordered ring),
    `alphaDCleared q q_inv = 0 ↔ q³ = q² + 1`;
 4. Cleared bar defect: `q ^ 2 * alphaDCleared q_inv q + alphaDCleared q q_inv =
@@ -80,7 +80,7 @@ section OrderedCore
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- On the substrate window (`q_inv < q` and `q³ < q² + 1`), `alphaDCleared q q_inv < 0`. -/
+/-- On the aether window (`q_inv < q` and `q³ < q² + 1`), `alphaDCleared q q_inv < 0`. -/
 theorem alphaD_neg_cleared {q q_inv : R} (h_ord : q_inv < q) (h_win : q ^ 3 < q ^ 2 + 1) :
     alphaDCleared q q_inv < 0 := by
   unfold alphaDCleared zDSubOneCleared

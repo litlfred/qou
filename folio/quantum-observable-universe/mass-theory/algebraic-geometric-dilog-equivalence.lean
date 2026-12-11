@@ -163,7 +163,7 @@ theorem shape_ne_zero_ne_one (z : ℍ) : (z : ℂ) ≠ 0 ∧ (z : ℂ) ≠ 1 :=
   ⟨by simpa using shape_ne_real z 0, by simpa using shape_ne_real z 1⟩
 
 /-- The algebraic-geometric equivalence, as a §3b-cond
-    hypothesis-carrying class over the substrate parameter `q` and the
+    hypothesis-carrying class over the aether parameter `q` and the
     state variable `x` (both real; each instance pins one `(q, x)` pair).  Per
     AGENTS.md §3b-cond rule 5, the fields axiomatise the conjecture's
     *inputs* — NOT its conclusion:

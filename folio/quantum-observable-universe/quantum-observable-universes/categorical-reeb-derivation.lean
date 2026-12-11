@@ -6,7 +6,7 @@ import Mathlib.CategoryTheory.Monoidal.Preadditive
 /-!
 # QOU.AlgebraicSubstrate.CategoricalReebDerivation
 
-The categorical Reeb derivation on a Frobenius–Hopf substrate,
+The categorical Reeb derivation on a Frobenius–Hopf aether,
 encoding observer drift via the contact structure.
 
 LaTeX label: `def:categorical-reeb-derivation`
@@ -14,7 +14,7 @@ LaTeX label: `def:categorical-reeb-derivation`
 This file is verified standalone.  `ReebAlgebraData` below is a
 file-local three-field carrier — object, multiplication, unit — inlined
 so the derivation block elaborates without an inter-sibling import.  It
-is **not** the Frobenius–Hopf substrate, which is the eight-field
+is **not** the Frobenius–Hopf aether, which is the eight-field
 `FrobeniusHopfAether` of `frobenius-hopf-substrate.lean`
 (`def:frobenius-hopf-aether`) and carries eleven laws this one does
 not, the two antipode axioms among them.
@@ -41,7 +41,7 @@ universe u v
     Reeb derivation below consumes, and nothing else.
 
     This is a file-local minimal carrier, **not** a Frobenius–Hopf
-    substrate.  It was named `FrobeniusHopfAether` until 2026-09-15,
+    aether.  It was named `FrobeniusHopfAether` until 2026-09-15,
     which collided — at the *fully qualified* name
     `QOU.AlgebraicSubstrate.FrobeniusHopfAether` — with the canonical
     eight-field structure in `frobenius-hopf-substrate.lean` and with a

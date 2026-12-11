@@ -6,7 +6,7 @@ import Mathlib.Analysis.Complex.Basic
 # QOU.BraidKnot.QZeroComplexExtension
 
 Records the structural admissibility of complex $q$ with $|q| > 1$
-as a specialization of the polymorphic pre-Archimedean substrate.
+as a specialization of the polymorphic pre-Archimedean aether.
 
 Instantiates the polymorphic `[CommRing R]` Hecke algebra `H2A` / `H3A`,
 the Hecke quadratic `σ² = (q − q⁻¹)σ + 1`, the Lusztig bar involution
@@ -30,7 +30,7 @@ namespace QOU.BraidKnot.QZeroComplexExtension
 open QOU.Machinery.H3
 
 /-- Structural admissibility witness: if `1 < ‖q‖` in `ℂ` then `q`
-    is a unit, so the polymorphic substrate identities (Hecke
+    is a unit, so the polymorphic aether identities (Hecke
     quadratic, bar involution, Frobenius pairing, Markov trace)
     specialize at `R = ℂ` without modification. -/
 theorem complex_q_is_unit (q : ℂ) (hq : 1 < ‖q‖) : IsUnit q := by

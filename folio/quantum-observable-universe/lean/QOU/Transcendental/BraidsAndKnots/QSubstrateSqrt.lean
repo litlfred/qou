@@ -2,7 +2,7 @@ import QOU.BraidsAndKnots.QSubstrate
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
-# `√q₀ > 0` — the one real-power fact about the substrate pin
+# `√q₀ > 0` — the one real-power fact about the aether pin
 
 Split out of `QOU.BraidsAndKnots.QSubstrate` (qou-dk7p, boundary blind spot): that module is
 algebra over the pinned `q₀`; this real power is the only analytic statement it carried, so it

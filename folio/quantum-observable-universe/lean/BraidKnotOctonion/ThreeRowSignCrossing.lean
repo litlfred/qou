@@ -12,7 +12,7 @@ The probe studies, for a nuclide braid `β_K` and the PROVED value-only weight
   `F_K(q) = Σ_{λ ⊢ 3A, ℓ(λ) ≥ 3} y_λ(q) · χ^λ(β_K;q) · Δ_λ`
 
 and finds, for the deuteron (`n = 6`), that `F_D` is positive just above `q = 1`
-and negative at the substrate `q₀`, with the change driven by a *two-block
+and negative at the aether `q₀`, with the change driven by a *two-block
 overtake*: near `q = 1` the total is set by the `(4,1,1)` block (`Δ = −10`, term
 positive), while by `q₀` the `(3,2,1)` block (`Δ = +16`, the largest `|Δ_λ|` in
 the ≥3-row stratum of 6, term negative) has overtaken it.

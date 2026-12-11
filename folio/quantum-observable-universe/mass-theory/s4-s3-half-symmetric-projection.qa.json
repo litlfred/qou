@@ -139,6 +139,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bc4c07ca16f9",
+          "ts": "f4ff950b246e",
+          "lean": "113f786bd00d",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/S4S3HalfSymmetricProjection.lean"
+        },
+        "result": "warn",
+        "notes": "Arithmetic is honest but the S4 dimensions and S3-trivial branching multiplicities are hand-entered data, not derived.",
+        "reviewed_at": "2026-12-11T16:37:46.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "s4_s3_half_symmetric_projection (lean/BraidKnotOctonion/S4S3HalfSymmetricProjection.lean:86) proves halfSymTotalDim = 5, halfSymTrivialS3 = 2, s3TrivialFactor = 2/5, where these fold over halfSymRepresentatives, a literal list giving (4): dim 1, trivial 1; (3,1): dim 3, trivial 1; (2,2): dim 2, trivial 0, weight 1/2. The .md conclusions match, but the representation-theoretic inputs (dimensions, restriction multiplicities S4↓S3) are assumed in a table rather than computed."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -653,6 +673,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bc4c07ca16f9",
+          "ts": "f4ff950b246e",
+          "lean": "113f786bd00d",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/S4S3HalfSymmetricProjection.lean"
+        },
+        "result": "warn",
+        "notes": "Partial: totals verified, branching data assumed (correct per James but not formalised).",
+        "reviewed_at": "2026-12-11T16:37:46.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) is arithmetic over a hard-coded table, so it would 'prove' 2/5 for any entered multiplicities. Partly rebutted: the table values (S4 dims 1,3,2 and trivial-S3 multiplicities 1,1,0) are the standard ones and the .md claim is the resulting weighted ratio, which is verified (S4S3HalfSymmetricProjection.lean:73-88); the branching itself is cited, not proved."
       }
     ],
     "da-citation-misuse": [

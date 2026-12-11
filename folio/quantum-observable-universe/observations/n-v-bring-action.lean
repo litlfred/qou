@@ -46,7 +46,7 @@ noncomputable opaque tau_M_C_dim_q_EW (slice : ElectroweakSlice) : ℝ
     EW-scale invariant `N_v / q_0^L`. -/
 noncomputable opaque rescale_EW (slice : ElectroweakSlice) : ℝ
 
-/- ## The substrate claim (S_5-EW-1)
+/- ## The aether claim (S_5-EW-1)
 
    Until 2026-09-03 this was an `axiom`. It is now the content of the
    `NVBringAction` class below, carried as an explicit hypothesis rather
@@ -80,14 +80,14 @@ noncomputable opaque rescale_EW (slice : ElectroweakSlice) : ℝ
           dimension of the irreducible component carrying the
           Markov trace).
 
-    Status: bona fide substrate axiom, not a `sorry` — its formal
-    proof requires categorical constructions (Bring-substrate
+    Status: bona fide aether axiom, not a `sorry` — its formal
+    proof requires categorical constructions (Bring-aether
     fibre-functor, EW-slice definition) that don't yet exist on
     the paper side.
 
     Ref: \cite{bring1786}, \cite{klein1888} for the Bring/Klein
     curve and its `S_5` automorphism group;
-    [leitner2026] `prop:brings-is-qou` for the Bring-as-QOU-substrate
+    [leitner2026] `prop:brings-is-qou` for the Bring-as-QOU-aether
     identification. -/
 /-- **`conj:n-v-bring-action` (axiomatised as a typeclass).**
 

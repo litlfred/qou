@@ -1328,6 +1328,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ccd156c8be09",
+          "ts": "dd654b1965bb",
+          "lean": "4679e63d9196"
+        },
+        "result": "pass",
+        "notes": "Lean proves s + Σλ_j π_j has a two-sided inverse in any R-algebra when π_j are orthogonal idempotents summing to 1 and every s + λ_j is a unit; exactly the .md's hypotheses and conclusion.",
+        "reviewed_at": "2026-12-11T16:59:05.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "q_resolvent_exists (q-resolvent-exists.lean:35) proves ∃ Rq, (algebraMap R A s + Σ lam i • e i) * Rq = 1 ∧ Rq * (…) = 1, given IsotypicDecomp e (e i * e j = δ_ij e i, Σ e i = 1) over a Fintype ι and hs : ∀ i, IsUnit (s + lam i), with witness Σ (s + lam i)⁻¹ • e i."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1599,6 +1618,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ccd156c8be09",
+          "ts": "dd654b1965bb",
+          "lean": "4679e63d9196"
+        },
+        "result": "pass",
+        "notes": "Objection that the Laplace-transform construction is not formalised is pre-empted: the .md marks it as a Remark 'not part of the proved statement'.",
+        "reviewed_at": "2026-12-11T16:59:05.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: IsotypicDecomp could be a self-assuming carrier; its fields are the .md's orthogonality and completeness hypotheses, and the inverse is constructed explicitly, so q_resolvent_exists (q-resolvent-exists.lean:35) matches S(B) for the finite decomposition the .md assumes."
       }
     ],
     "da-citation-misuse": [

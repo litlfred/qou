@@ -44,7 +44,7 @@ namespace QOU.MassComputationChain
 
 /-! ## Gap 1: CAL-2 q_0 inversion from m_μ/m_e
 
-The substrate parameter q_0 is defined by `q-pinning-50-digit.witness.json`
+The aether parameter q_0 is defined by `q-pinning-50-digit.witness.json`
 as the unique real q > 1 such that an explicit function `M_ratio(q)`
 equals the CODATA m_μ/m_e ratio. The inversion is empirically pinned
 at q_0 ≈ 1.10998 (50 dps in the witness).
@@ -55,7 +55,7 @@ and gives a Lipschitz amplification factor for error propagation.
 
 /-! ### §3b-cond axiomatisation of the M_ratio inversion
 
-The QOU substrate predicts m_μ/m_e as a function of q via
+The QOU aether predicts m_μ/m_e as a function of q via
 `M_ratio_QOU(q)`, with the inversion `q_0` defined as the unique
 real q ∈ (1, 2) satisfying `M_ratio_QOU(q_0) = M_ratio_codata`
 (CODATA 206.7682830).
@@ -64,7 +64,7 @@ Empirically verified at q_0 ≈ 1.10998 to 50 dps in
 `q-pinning-50-digit.witness.json`. The Lean theorem below is
 **conditional on the strict-monotonicity class
 `MRatioInversionMonotone`** axiomatising the underlying mass-ratio
-function's well-posedness in the substrate window.
+function's well-posedness in the aether window.
 
 This is a §3b-cond-style class hypothesis: the conjectural input
 is the existence of a strictly monotone, continuous `M_ratio_QOU`
@@ -75,8 +75,8 @@ intermediate value ⇒ at least one preimage).
 -/
 
 /-- The QOU mass-ratio inversion class (§3b-cond axiomatisation).
-    Given the substrate-defined `M_ratio_QOU : ℝ → ℝ`, the
-    inversion is well-posed on the substrate window (1, 2) if the
+    Given the aether-defined `M_ratio_QOU : ℝ → ℝ`, the
+    inversion is well-posed on the aether window (1, 2) if the
     function is strictly monotone and surjects onto the value of
     `M_ratio_codata` (the latter is a one-point reachability claim).
 
@@ -85,17 +85,17 @@ intermediate value ⇒ at least one preimage).
     well-posedness of the substrate's M_ratio function, NOT a
     missing proof of the uniqueness theorem below — which is a
     pure consequence of the class hypotheses. -/
--- Ref: [leitner2026] def:q-substrate-pinning
+-- Ref: [leitner2026] def:q-aether-pinning
 -- Ref: [leitner2026] prop:m-mu-m-e-pinning-equation
 class MRatioInversionMonotone (M_ratio_codata : ℝ) where
   /-- The QOU-predicted m_μ/m_e ratio as a function of q. -/
   M_ratio_QOU : ℝ → ℝ
-  /-- Strict monotonicity on the substrate window (1, 2). -/
+  /-- Strict monotonicity on the aether window (1, 2). -/
   mono : ∀ {q q'}, 1 < q → q < q' → q' < 2 → M_ratio_QOU q < M_ratio_QOU q'
   /-- Existence: some q ∈ (1, 2) hits the CODATA value. -/
   exists_q : ∃ q, 1 < q ∧ q < 2 ∧ M_ratio_QOU q = M_ratio_codata
 
--- Ref: [leitner2026] def:q-substrate-pinning
+-- Ref: [leitner2026] def:q-aether-pinning
 -- Ref: [leitner2026] prop:m-mu-m-e-pinning-equation
 /-- The m_μ/m_e → q_0 inversion is uniquely solvable, conditional
     on the substrate's M_ratio function being strictly monotone on
@@ -454,7 +454,7 @@ New files added in this branch (per owner directive 2026-05-11
     Replaces the tautological `recoversBinding := True` in the
     existing `brane-tower-z-habiro.lean` instance with a substantive
     `RecoversWithRelativeError` predicate. Adds the β-decay-sector
-    witness with n_⋆ = 2 (three substrate-derived candidates agree:
+    witness with n_⋆ = 2 (three aether-derived candidates agree:
     Habiro m_max, Coxeter length, generator rank of H_3).
 
 What remains OPEN after cycle 3:

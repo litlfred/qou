@@ -60,7 +60,7 @@ cannot see it, which is exactly what a `1 - r ~ c/k` tail looks like.
 
 ## Scope
 
-Everything here is a statement about real sequences: no substrate, no `q`, no
+Everything here is a statement about real sequences: no aether, no `q`, no
 anchor. `ℝ` rather than a generic `CommRing` is correct under §7c because every
 statement uses the ordering. Nothing is wired; the file's role is to say which
 readings of a measured ratio sequence are licensed and which are not.

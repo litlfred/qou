@@ -9,7 +9,7 @@ meridian eigenvalue `m` (parabolic `m = 1`): with `ρ(u) = [[m,1],[0,m⁻¹]]`,
   `c(m) = −(m⁴ − m² + 1)/m²`
 
 (reducible `c = 0` ⟺ `m⁴ − m² + 1 = 0` ⟺ the Alexander-polynomial roots `m² = e^{±iπ/3}`; parabolic
-`m = 1 ⟹ c = −1`, the flat/pinched rep). Because the substrate pins the single knob `m ↔ q₀`, the
+`m = 1 ⟹ c = −1`, the flat/pinched rep). Because the aether pins the single knob `m ↔ q₀`, the
 coloring has **no residual freedom** — the downstream `e₂`/`g₂` is a forward number, not a scan.
 
 This file records the exact algebraic backbone: the coloring's **deviation from the flat value `−1`

@@ -29,8 +29,6 @@
     "stratification",
     "coordination"
   ],
-  "leanRef": "qou:QOU.BraidKnot.mass_tower_coefficient_stratification",
   "text": "mass-tower-coefficient-stratification.md",
-  "leanSource": "mass-tower-coefficient-stratification.lean",
   "provenance": "authored"
 }

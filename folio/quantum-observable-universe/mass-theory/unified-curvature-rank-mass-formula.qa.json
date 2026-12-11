@@ -1142,6 +1142,25 @@
         "reviewed_sha": "06a3439cc5ff0cdc91182a4199f03868f80ab9b8",
         "severity": "major",
         "evidence": "lean.ref is a def (the weighted sum), not a theorem. The md says the categorical mass 'decomposes perfectly' as sum alpha_k m^(k); with arbitrary alpha_k this is a regrouping only when alpha_k = 1, and alpha_k and depth(lambda) are not defined in the md."
+      },
+      {
+        "field_hash": {
+          "md": "2e138917af61",
+          "ts": "8f405026c56d",
+          "lean": "d3ec27376474"
+        },
+        "result": "warn",
+        "notes": "Conjecture block; the Lean ref is a definition of the right-hand side over free StratumBlock data plus true list-algebra lemmas. Nothing is faked, but the conjectured equality with the categorical mass and the open depth(λ) assignment are not stated in Lean. Class B (claim absent).",
+        "reviewed_at": "2026-12-11T15:55:31.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'Conjecture. The categorical mass decomposes over discrete GB-filtration depths k: m_{q,K}(T) = Σ_{k=0}^{n−1} α_k·m^{(k)}_{q,K}(T)', with depth(λ) and α_k open. Lean: noncomputable def unified_curvature_rank_mass (alphas : ℕ → ℝ) (blocks : List StratumBlock) (n : ℕ) (unified-curvature-rank-mass-formula.lean) folds alphas k * Phi_at_depth k blocks, where StratumBlock carries a user-supplied depth, weight and character. The theorems term_6_plus_term_7_eq_high_strata and paper_terminology_mapping are genuine list-algebra proofs (induction, linarith) that the sum splits into k<3 and k≥3 parts. No Lean statement equates this sum with a categorical mass, so the conjecture is named, not encoded."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -1176,6 +1195,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2e138917af61",
+          "ts": "8f405026c56d",
+          "lean": "d3ec27376474"
+        },
+        "result": "fail",
+        "notes": "Referenced decl is a def of the weighted depth sum; the conjecture (e_lambda carry a GB depth; decomposition of the categorical mass) is not asserted.",
+        "reviewed_at": "2026-12-11T16:45:39.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "unified_curvature_rank_mass (unified-curvature-rank-mass-formula.lean:47) is a noncomputable def folding Σ_{k<n} alphas k * Phi_at_depth k blocks over caller-supplied blocks; the only theorem nearby (term_6_plus_term_7_eq_high_strata, via foldl_add_eq :69) is list algebra. The .md conjecture m_q,K(T) = Σ_k α_k m^(k) with m^(k) = Σ_{depth λ = k} w_λ log|∫_{A_λ} ρ(β_K) T| is not stated as a proposition."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1437,6 +1475,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2e138917af61",
+          "ts": "8f405026c56d",
+          "lean": "d3ec27376474"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) is a definition plus list identities, not the conjectured decomposition.",
+        "reviewed_at": "2026-12-11T16:45:39.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: no Lean statement relates the categorical mass to the depth sum. It survives: unified-curvature-rank-mass-formula.lean:47-49 only defines the sum, and the open items named in the .md (depth of e_λ, values of α_k) have no carrier or hypothesis."
       }
     ],
     "da-citation-misuse": [

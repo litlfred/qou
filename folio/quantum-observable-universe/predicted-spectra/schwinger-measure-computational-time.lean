@@ -11,7 +11,7 @@ Content block: `conj:schwinger-measure-computational-time`
 `docs/audits/2026-07-25-r2core-schwinger-measure-exploration.md`.
 
 THE IDENTIFICATION (open): the binding sector's (q-)Borel variable and the
-one-loop Schwinger proper-time variable are the same substrate object —
+one-loop Schwinger proper-time variable are the same aether object —
 under owner premise P2 ("proper time is computational time"), both are the
 substrate's computation-step count. Its quantitative shadow is the single
 class field below: the keystone-forced binding normalizer `N(n)` is the

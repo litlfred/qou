@@ -4,12 +4,12 @@ import QOU.Transcendental.MassTheory.KZUnitModulusPrune.UnitModulusNeRealGtOne
 # A unit-modulus monodromy eigenvalue is never the real pin `q₀` (Step-2 option C, the prune)
 
 Option **C-prune** of `docs/audits/2026-09-06-step-2-plan-hecke-monodromy.md`. The corpus's prose
-says the substrate connection is Knizhnik–Zamolodchikov, "flat at `q₀`", with monodromy the
+says the aether connection is Knizhnik–Zamolodchikov, "flat at `q₀`", with monodromy the
 `U_q(su₂)` R-matrix and `q = e^{2πi/(k+2)}` (`mass-theory/lifted-crossing-locality.md:15`,
 `vertex-operator-dictionary.md:1,3`). Kohno–Drinfeld monodromy of a KZ connection at a **real**
-level has eigenvalues of the form `exp(iθ)`, `θ ∈ ℝ`, hence of **modulus one**; the substrate pin
+level has eigenvalues of the form `exp(iθ)`, `θ ∈ ℝ`, hence of **modulus one**; the aether pin
 `q₀ ≈ 1.11` is real and greater than one. So no such eigenvalue equals `q₀`: either the level is
-imaginary (a non-unitary KZ connection) or the substrate connection is not KZ. The corpus wording
+imaginary (a non-unitary KZ connection) or the aether connection is not KZ. The corpus wording
 must name a non-unitary level or be reworded; that edit is the owner's call and is not made here.
 
 Only the one-line analytic fact is proved (`Complex.norm_exp_ofReal_mul_I`); the identification of

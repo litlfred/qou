@@ -43,7 +43,7 @@ construction. See
 Fully generic, with **no real-field type anywhere**: `Γ` is any linearly
 ordered cancellative additive monoid, `R` any commutative domain, and the
 scalars `S` any commutative ring acting on `R`. Nothing here is ordered against
-a numerical substrate value and no archimedean construct is used. Surreal
+a numerical aether value and no archimedean construct is used. Surreal
 callers instantiate `S` at the reals; this module does not have to know that,
 which is also what keeps it clear of the §7c mixed-regime rule.
 -/

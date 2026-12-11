@@ -21,7 +21,7 @@ The 6×6 entry table and the factored determinant were derived symbolically in
 was cross-checked numerically (e.g. at `z = 3, h = 2` both sides of
 `gramMatrix_det` equal `-736`) before the Lean proofs were attempted.  Nothing
 is trusted from the computation — `gramMatrix_eq` re-derives every entry from
-the `trM`/`mulNF` substrate of `MarkovTraceOnHecke.lean` inside Lean.
+the `trM`/`mulNF` aether of `MarkovTraceOnHecke.lean` inside Lean.
 
 ## The determinant and its degeneracy locus
 
@@ -84,7 +84,7 @@ def gramMatrix (z h : R) : Matrix (Fin 6) (Fin 6) R :=
 set_option maxHeartbeats 6400000 in
 /-- `gramMatrix` **is** the Gram matrix of the Markov-trace pairing: entry
 `(i, j)` is `tr_M(bᵢ · bⱼ)` for the basis vectors `bᵢ = Pi.single i 1`.
-Re-derives every entry of the sympy table from the `trM`/`mulNF` substrate. -/
+Re-derives every entry of the sympy table from the `trM`/`mulNF` aether. -/
 theorem gramMatrix_eq (z h : R) (i j : Fin 6) :
     gramMatrix z h i j = trM z h (mulNF h (Pi.single i 1) (Pi.single j 1)) := by
   fin_cases i <;> fin_cases j <;>

@@ -48,6 +48,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "392e2aa182c5",
+          "ts": "cca8e103156a",
+          "lean": "24de712316dd"
+        },
+        "result": "warn",
+        "notes": "Honest Lean (definition plus proved q-bracket identities, no fake proof of the conjecture), but it does not match the statement: lepton_xi is defined only for m = 1,2,3 and sets the electron value to 1 'by convention' whereas the .md formula gives [1]_q[1]_q/[2]_q = 1/[2]_q at m=1; the module docstring adds a factor 1/hbar_q^2 absent from the .md; the conjectural content (the factor is the mass-tower branching factor derived from H_{2m+1}) is not stated. Class B/C/D.",
+        "reviewed_at": "2026-12-11T15:57:28.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'The conjectured mass-tower branching factor is xi_m = [2m-1]_q [m]_q / [2m]_q', electron m=1. Lean conj-lepton-tower-h-n-plus-1-branching.lean:168 noncomputable def lepton_xi (q : Kˣ) : LeptonIndex -> K with electron => 1, muon => br3*br2/br4, tau => br5*br3/br6; lepton_xi_muon_eq_closed_form (:182) and lepton_xi_tau_eq_reduced_form (:200) are algebraic identities; lepton_xi_electron_eq_one (:211) is rfl. Module docstring: 'xi_m = [2m-1]_q · [m]_q / [2m]_q · (1/ℏ_q²)' 'derived from the empirical matches'."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -82,6 +101,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "392e2aa182c5",
+          "ts": "cca8e103156a",
+          "lean": "24de712316dd"
+        },
+        "result": "warn",
+        "notes": "Lean defines xi_m and proves its algebraic closed forms; the conjecture that xi_m is the lepton mass-tower branching factor is not stated (the .md says the derivation is open)",
+        "reviewed_at": "2026-12-11T16:40:25.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "lepton_xi (conj-lepton-tower-h-n-plus-1-branching.lean:168) is a def sending electron to 1, muon to br3*br2/br4, tau to br5*br3/br6, with lepton_xi_muon_eq_closed_form (:182), lepton_xi_tau_eq_reduced_form (:200) and lepton_xi_electron_eq_one (:211) algebraic identities. No Lean statement ties xi_m to lepton masses; honest and non-vacuous, but only the formula is formalised."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -343,6 +381,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "392e2aa182c5",
+          "ts": "cca8e103156a",
+          "lean": "24de712316dd"
+        },
+        "result": "warn",
+        "notes": "Lean defines xi_m and proves its algebraic closed forms; the conjecture that xi_m is the lepton mass-tower branching factor is not stated (the .md says the derivation is open)",
+        "reviewed_at": "2026-12-11T16:40:25.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "lepton_xi (conj-lepton-tower-h-n-plus-1-branching.lean:168) is a def sending electron to 1, muon to br3*br2/br4, tau to br5*br3/br6, with lepton_xi_muon_eq_closed_form (:182), lepton_xi_tau_eq_reduced_form (:200) and lepton_xi_electron_eq_one (:211) algebraic identities. No Lean statement ties xi_m to lepton masses; honest and non-vacuous, but only the formula is formalised."
       }
     ],
     "da-citation-misuse": [

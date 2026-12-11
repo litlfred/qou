@@ -996,7 +996,7 @@
           "in_degree": 0,
           "cone_size": 0,
           "depth": 0,
-          "pagerank": 0.000076,
+          "pagerank": 7.6e-05,
           "edge_span_max": 0,
           "edge_span_mean": 0,
           "worst_target": ""
@@ -1295,6 +1295,105 @@
         "reviewed_at": "2026-12-11T15:22:18.415Z",
         "reviewed_sha": "e48d33dc1507d1c1ab010c17d8e77f413c134b75",
         "evidence": "lean.ref QOU.MassTheory.Backing.ChiSymAltClosedForm.chi_sym_alt_closed_form (lean/QOU/MassTheory/Backing/ChiSymAltClosedForm.lean:251-291): CommRing R, q*qi=1, HeckeAlgebra R (q^2) M with symmetric M (relations quadratic+braid, HeckeTemperleyLieb/IwahoriHeckeAlgebra.lean:98-104); chi_sym/chi_alt are indexRep/signRep AlgHoms (T->q^2, T->-1), so sigma->q, -qi (:67-75). Conjuncts match the statement exactly: sigma^2 = H_A sigma + 1 (:78-91), multiplicativity by induction using map_mul (:94-106), 4f(d)=(2d+H_A)^2-H_A^2-4 (:109), 4^{n_ud}-cleared closed form for any ClassOK classification (:128-188, P unconstrained so the Lean is at least as general), colour-blind corollary with (-1)^{#beta} (:192-244), and the divided form for 2*i2=1 with (1+H_A^2 i2^2)^{n_ud} (:278-291). Non-vacuous: characters are genuine algebra maps out of the quotient algebra. Narrative proof explains each step (roots of x^2-H_A x-1, letter-by-letter induction, multiplying by i2^{2n}). Nit: Lean's classification is a function of the letter (g,d), so two identical letters cannot be split between classes; the statement's 'sort the letters' reads per-position, which only matters in degenerate overlaps (e.g. P vs ud at the same d) and does not change the identity. Sibling chi-sym-alt-closed-form.lean correctly marked SUPERSEDED (:1-20)."
+      },
+      {
+        "field_hash": {
+          "md": "116063b5daa5",
+          "ts": "4776c81f4b2f",
+          "lean": "3f39b78717b3"
+        },
+        "result": "pass",
+        "notes": "TIE-BREAK: each step of the proof narrative (chi-sym-alt-closed-form-proof.md) has a Lean counterpart: per-factor product = chiSym_mul_chiAlt_eq / chiSym_mul_chiAlt_eq_perFactorOfD; stationarity 4f(d) = (2d+H_A)^2 - H_A^2 - 4 = four_mul_perFactorOfD (CommRing, no division, as the md says); f(0)=f(-H_A)=-1 and f(-H_A/2) = -(1+H_A^2/4) = chiPairPerFactor_eq_perFactorOfD; closed form = chiPairProductC_eq (sign exponent nBlind = n_sigma+n_sigma^-1+n_ud); specialisation n_ud = 2A, one pn letter = canonicalAtomicColourWord_counts/_closed_form; delta=0 corollary = chiPairProductC_delta_zero. Minor class-B gap only: the narrative's derivation of the two characters from sigma^2 = H_A sigma + 1 is not in Lean (characters are defined as q+d, -q^-1+d).",
+        "reviewed_at": "2026-12-11T17:11:49.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/braids-and-knots/chi-sym-alt-closed-form.lean:322-344 (chiPairProductC_eq), 255-257, 355-360, 372-382, 474-495"
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "116063b5daa5",
+          "ts": "4776c81f4b2f",
+          "lean": "3f39b78717b3"
+        },
+        "result": "pass",
+        "notes": "chiPairProductC_eq states the closed form; per-letter values are linked to χ_sym·χ_alt by separate proved lemmas.",
+        "reviewed_at": "2026-12-11T16:34:42.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "chiPairProductC_eq (H_A : ℝ) (w : ColourWord) (chi-sym-alt-closed-form.lean:322): chiPairProductC H_A w = (−1)^{nBlind w}·(1 + H_A²/4)^{nUdC w}·pnProduct H_A w, the .md closed form. The per-factor values are tied to the characters by chiSym_mul_chiAlt_eq (:372, d² − 1 + d(q − q⁻¹) over any CommRing), chiPairPerFactor_eq_perFactorOfD (:202), and stationarity is four_mul_perFactorOfD (:255). Non-vacuous."
+      },
+      {
+        "field_hash": {
+          "md": "116063b5daa5",
+          "ts": "4776c81f4b2f",
+          "lean": "3f39b78717b3"
+        },
+        "result": "pass",
+        "notes": "TIE-BREAK: chiPairProductC_eq is a universally quantified identity over all H_A : R and all ColourWord w, proved by induction with no hypothesis; no True, no free Prop, no self-assumption. The pn factor is carried as itself (pnProduct), so the statement is not weakened to the colour-blind case. Measured values (delta ~ 0.001376, residual 5.11e-9) appear only in docstrings, never in a statement or proof. Caveat for authors: the legacy chi_sym_alt_closed_form (line 155) is a trivial existential with a replicate witness, but it is not the ref.",
+        "reviewed_at": "2026-12-11T17:11:49.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/braids-and-knots/chi-sym-alt-closed-form.lean:322-325, 155-162"
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "116063b5daa5",
+          "ts": "4776c81f4b2f",
+          "lean": "3f39b78717b3"
+        },
+        "result": "warn",
+        "notes": "Multiplicativity over the Hecke word is built into chiPairProductC by definition; the ref covers only the closed-form paragraph.",
+        "reviewed_at": "2026-12-11T16:34:42.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: chiPairProductC is defined as the list product of per-letter values (:287), so the .md's χ_sym(β)χ_alt(β) for a Hecke word is replaced by that product without a Hecke algebra; multiplicativity is definitional. For one-dimensional characters this is standard, and the per-letter link to χ_sym·χ_alt is proved, but the referenced declaration covers only the closed form. Partial."
+      },
+      {
+        "field_hash": {
+          "md": "116063b5daa5",
+          "ts": "4776c81f4b2f",
+          "lean": "3f39b78717b3"
+        },
+        "result": "warn",
+        "notes": "TIE-BREAK: the strongest objection partly survives. The narrative says 'the whole proposition rests on' the multiplicativity of the 1-dim characters on Hecke words; in Lean there is no Hecke algebra: chiPairProductC is defined as the product of per-letter values, so multiplicativity holds by definition and the link to the algebra's representations is only the per-letter lemma chiSym_mul_chiAlt_eq. H_A is also a free real in chiPairProductC_eq rather than q - q^-1. The algebra is correct, so this is a modelling gap, not a wrong claim.",
+        "reviewed_at": "2026-12-11T17:11:49.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/braids-and-knots/chi-sym-alt-closed-form.lean:287-289 (chiPairProductC def), 365-382 (chiSym, chiAlt)"
       }
     ]
   },

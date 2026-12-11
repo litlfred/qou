@@ -81,7 +81,7 @@ instance instNonemptyCarrier (H : IwahoriHeckeAlgebra n R q h_unit) :
 
 Note: These relation classes assume an `Algebra R H.carrier`
 instance providing the scalar action `R → H.carrier`. The inverse
-`q⁻¹` is taken via the substrate unit witness `h_unit : IsUnit q`
+`q⁻¹` is taken via the aether unit witness `h_unit : IsUnit q`
 — i.e. `↑(h_unit.unit)⁻¹ : R` — so the whole API stays over a generic
 `[CommRing R]` (per AGENTS.md §7c base-ring convention); no `[Field R]`
 specialisation is needed, which also removes the `CommRing`/`Field`

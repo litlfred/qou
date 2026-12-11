@@ -28,13 +28,13 @@ import QOU.BringsSurface.WignerAxiom
 /-!
 # QOU.AlgebraicSubstrate — Chapter 8 aggregator
 
-Aggregator module for the algebraic-substrate chapter:
+Aggregator module for the algebraic-aether chapter:
 
-- **Adelic substrate** (`AdelicBaseRing.lean`) — the rational adele
+- **Adelic aether** (`AdelicBaseRing.lean`) — the rational adele
   ring `𝔸_ℚ` interface used for Tate-thesis factorisations.
 - **Reeb infinitesimal** (`ReebEpsilon.lean`) — the categorical
   primitive `ε = d/dt|_{t=0} Φ_t` of the Reeb flow.
-- **`q = 1 + ε`** (`QFromEpsilon.lean`) — the substrate parameter
+- **`q = 1 + ε`** (`QFromEpsilon.lean`) — the aether parameter
   as a derived surreal-valued scalar.
 - **Surreal rate calculus** (`SurrealRateCalculus.lean`) — the
   four classical-limit rate laws.

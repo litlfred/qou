@@ -424,10 +424,10 @@ end BarSymmetricHabiroSeries
 
 section UniversalQouSubring
 
-/-- Universal affine QOU substrate datum over `[CommRing R]`, representing an $R$-point of
+/-- Universal affine QOU aether datum over `[CommRing R]`, representing an $R$-point of
 $\mathrm{Spec}\,\mathbb{Z}[q, q^{-1}, (q - 1)^{-1}, (q^2 + 1)^{-1}]$ (`0` `ℚ`, `0` `ℝ`, `0` `[Field]`). -/
 structure QouUniversalInput (R : Type*) [CommRing R] where
-  /-- Substrate unit $q \in R^\times$. -/
+  /-- Aether unit $q \in R^\times$. -/
   q : Rˣ
   /-- Invertibility witness for $q - 1 \in R^\times$. -/
   qSubOne : Rˣ
@@ -442,7 +442,7 @@ section Observables
 
 variable {R : Type*} [CommRing R] (I : QouUniversalInput R)
 
-/-- Dimensionless substrate Planck parameter $\hbar_q = 1 - q^{-1} \in R$. -/
+/-- Dimensionless aether Planck parameter $\hbar_q = 1 - q^{-1} \in R$. -/
 def hbarQ : R :=
   1 - ((I.q⁻¹ : Rˣ) : R)
 
@@ -462,7 +462,7 @@ def barSymmUUnit : Rˣ :=
 def convDWeightZ : R :=
   (I.q : R) ^ 3 * ((I.qSqAddOne⁻¹ : Rˣ) : R)
 
-/-- Fundamental substrate energy ratio $E_0 / m_e = q^{-1}(q - 1)^{-1} \in R$. -/
+/-- Fundamental aether energy ratio $E_0 / m_e = q^{-1}(q - 1)^{-1} \in R$. -/
 def e0OverMe : R :=
   ((I.q⁻¹ : Rˣ) : R) * ((I.qSubOne⁻¹ : Rˣ) : R)
 

@@ -20,10 +20,10 @@ namespace QOU.AlgebraicSubstrate
 
 universe u v
 
-/-- **Frobenius–Hopf substrate**: a self-dual Frobenius–Hopf algebra
+/-- **Frobenius–Hopf aether**: a self-dual Frobenius–Hopf algebra
     object `A` in a rigid monoidal category `C`.
 
-    The substrate carries multiplication, comultiplication, antipode,
+    The aether carries multiplication, comultiplication, antipode,
     Frobenius form, and a self-duality isomorphism `A ≅ A∨` induced
     by the non-degenerate Frobenius pairing.
 
@@ -83,7 +83,7 @@ structure FrobeniusHopfAether (C : Type u) [Category.{v} C]
       `μ ≫ S = (S ⊗ S) ≫ β ≫ μ`, in elements `S(ab) = S(b)S(a)`.
 
       The braiding is why this structure requires `[BraidedCategory C]`.  That
-      is no new demand: the narrative already places the substrate at the level
+      is no new demand: the narrative already places the aether at the level
       of a *quantum universe*, which is braided monoidal. -/
   antipode_anti_mul :
     mul ≫ antipode = (antipode ⊗ₘ antipode) ≫ (BraidedCategory.braiding obj obj).hom ≫ mul
@@ -104,7 +104,7 @@ structure FrobeniusHopfAether (C : Type u) [Category.{v} C]
 @[deprecated FrobeniusHopfAether (since := "2026-11-27")]
 abbrev FrobeniusHopfSubstrate := @FrobeniusHopfAether
 
-/-- **Pivotal & modular-twisted Frobenius–Hopf substrate** (`TN-1`), replacing
+/-- **Pivotal & modular-twisted Frobenius–Hopf aether** (`TN-1`), replacing
     `S² = id` and `S ≫ λ = λ` with `S ≫ S = pivotalAut.hom` and
     `S ≫ λ = modulusShift ≫ λ` for `q ≠ 1` quantum groups and non-unimodular
     Hopf algebras. -/

@@ -99,7 +99,7 @@
   uniqueness needs cancellation and so takes `[NoZeroDivisors F]`, with `2` a
   unit carried as an explicit hypothesis rather than assumed (`x⁻¹` read as
   `Ring.inverse x`). Over a field all of this is `(2 : F) ≠ 0`. Nothing
-  archimedean — no ordering, no `Real.sqrt` — so the substrate→archimedean wall
+  archimedean — no ordering, no `Real.sqrt` — so the aether→archimedean wall
   is not crossed.
 
   -- Ref: [leitner2026] bean `qou-cds1`; `docs/audits/2026-08-25-qbeta-ck-ladder-convention-d-eigenphase-window.md`

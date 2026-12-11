@@ -792,7 +792,7 @@
           "in_degree": 0,
           "cone_size": 8,
           "depth": 5,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1352,6 +1352,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3c28c437e004",
+          "ts": "ae0986a830be",
+          "lean": "50181a1614af"
+        },
+        "result": "fail",
+        "notes": "Ref T3 theorem is a projection of the class field dualityGapZero; T2's Lean class is proved empty, so T2 is vacuous; the LP is OperatorSelectionLP, not the .md's partition-indexed LP",
+        "reviewed_at": "2026-12-11T16:40:24.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem_3_strong_duality (confinement-nf-partial-proof.lean) returns HasFiniteLPDuality.theorem_3_via_class, i.e. the class field dualityGapZero : lp.duality_gap x y0 w = 0 (cited to Schrijver §7.2); theorem_2_shift_decomposition reads bbl.shift_decomp_bound off HasBranchingBlockLemma, which hasBranchingBlockLemma_isEmpty proves has no instance, so T2 holds vacuously. The .md states T1-T3 for a partition-indexed LP and itself says carrying them to the operator-selection program 'is not done here', yet the Lean is stated on OperatorSelectionLP."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1664,6 +1683,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3c28c437e004",
+          "ts": "ae0986a830be",
+          "lean": "50181a1614af"
+        },
+        "result": "fail",
+        "notes": "Ref T3 theorem is a projection of the class field dualityGapZero; T2's Lean class is proved empty, so T2 is vacuous; the LP is OperatorSelectionLP, not the .md's partition-indexed LP",
+        "reviewed_at": "2026-12-11T16:40:24.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem_3_strong_duality (confinement-nf-partial-proof.lean) returns HasFiniteLPDuality.theorem_3_via_class, i.e. the class field dualityGapZero : lp.duality_gap x y0 w = 0 (cited to Schrijver §7.2); theorem_2_shift_decomposition reads bbl.shift_decomp_bound off HasBranchingBlockLemma, which hasBranchingBlockLemma_isEmpty proves has no instance, so T2 holds vacuously. The .md states T1-T3 for a partition-indexed LP and itself says carrying them to the operator-selection program 'is not done here', yet the Lean is stated on OperatorSelectionLP."
       }
     ],
     "da-citation-misuse": [

@@ -85,6 +85,25 @@
         "reviewed_at": "2026-11-16T07:07:16.199Z",
         "reviewed_sha": "06a3439cc5ff0cdc91182a4199f03868f80ab9b8",
         "evidence": "Lean proves sign-flip invariance of eigWord under the class CrystalEigenlineSignBlind, which encodes exactly the md's stated modelling choice (q=0 actions of sigma and sigma^-1 set equal by definition). Faithful, though the result is a direct consequence of that definition."
+      },
+      {
+        "field_hash": {
+          "md": "4f83ca211b70",
+          "ts": "80cefd3a73fa",
+          "lean": "0160c3282157"
+        },
+        "result": "pass",
+        "notes": "Faithful: the model input (sigma_i and sigma_i^{-1} have the same q=0 eigenvalue on each SYT line) is a class field, stated as a modelling choice in both .md and Lean; crystal_isospin_degeneracy proves per-eigenline invariance under any sign-flip set by induction, matching the narrative; the trace/Plancherel summation step is immediate from per-line equality and is not separately formalised (minor). Narrative explains the mechanism and the H_n(q) contrast.",
+        "reviewed_at": "2026-12-11T15:58:23.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'Inverting the sign of any subset of generators leaves the crystal-limit shell-correction sum invariant ... a property of the model, which sets the q = 0 actions of sigma_i and sigma_i^{-1} equal by definition'. Lean crystal-isospin-degeneracy.lean:125 class CrystalEigenlineSignBlind with eigLetter_sign_blind and eigWord_cons/eigWord_nil; :187 crystal_isospin_degeneracy_aux (induction on the word), :214 crystal_isospin_degeneracy (flipAt flip w), :241 crystal_T_helium3_degeneracy. The proof .md argues 'mu_T(beta) is unchanged under beta -> beta' since each factor is' then sums over SYT(lambda) and Plancherel weights; no sorry."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -119,6 +138,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4f83ca211b70",
+          "ts": "80cefd3a73fa",
+          "lean": "0160c3282157"
+        },
+        "result": "warn",
+        "notes": "Invariance is correctly derived from the sign-blind class, which the .md calls a model definition; but the class is about an abstract per-eigenline product eigWord, not the shell-correction sum S_crystal",
+        "reviewed_at": "2026-12-11T16:40:27.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "crystal_isospin_degeneracy (crystal-isospin-degeneracy.lean:214) proves eigWord (flipAt flip w) = eigWord w under [CrystalEigenlineSignBlind R], whose fields are eigLetter_sign_blind : eigLetter (pos i) = eigLetter (neg i), eigWord_nil and a cons rule; it is derived by induction, not projected. The .md asserts invariance of S_crystal(beta_A); the Lean's eigWord is a free per-eigenline product, and its identification with the crystal-limit shell-correction sum is not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -380,6 +418,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4f83ca211b70",
+          "ts": "80cefd3a73fa",
+          "lean": "0160c3282157"
+        },
+        "result": "warn",
+        "notes": "Invariance is correctly derived from the sign-blind class, which the .md calls a model definition; but the class is about an abstract per-eigenline product eigWord, not the shell-correction sum S_crystal",
+        "reviewed_at": "2026-12-11T16:40:27.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "crystal_isospin_degeneracy (crystal-isospin-degeneracy.lean:214) proves eigWord (flipAt flip w) = eigWord w under [CrystalEigenlineSignBlind R], whose fields are eigLetter_sign_blind : eigLetter (pos i) = eigLetter (neg i), eigWord_nil and a cons rule; it is derived by induction, not projected. The .md asserts invariance of S_crystal(beta_A); the Lean's eigWord is a free per-eigenline product, and its identification with the crystal-limit shell-correction sum is not stated."
       }
     ],
     "da-citation-misuse": [

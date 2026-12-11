@@ -26,6 +26,46 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5863cdc80d66",
+          "ts": "1cf3b51daaf4",
+          "lean": "2177cad23770",
+          "lean_path": "folio/leitner2005-formal-groups/lean/Leitner2005/RingTheory/GroebnerShirshov/LiePBW.lean"
+        },
+        "result": "fail",
+        "notes": "Class B/C: lean.ref cor_3_2_2_pbw (= lie_normalFormBasis_sorted) proves sorted words are a k-basis of k<G>/(xy - yx - [x,y]) only for g with a FINITE basis having two elements of different rank, with no identification with S g or Mathlib's UniversalEnvelopingAlgebra; the .md statement has no freeness hypothesis at all (false in general per its own proposed erratum b, Cohn 1963) and asserts U g =~ S g. Narrative proof is a short pointer ('exactly as in [mora1994] or [degraaf2000]') rather than an explanation of the Groebner-basis check.",
+        "reviewed_at": "2026-12-11T16:04:42.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: 'Let g be a Lie algebra over R, a commutative ring with unity ... Then: U g = T g / J ... is isomorphic as an R-module to S g', with editorial note (b) 'Without a basis the statement is false'. LiePBW.lean:63-70: 'theorem lie_normalFormBasis_sorted [DecidableEq k] {g} [LieRing g] [LieAlgebra k g] (B : Module.Basis G k g) (rk : G -> N) (hrk : Function.Injective rk) (hne : exists x y : G, rk y < rk x) : NormalFormBasis (rankDegLex rk hrk) (...).sys' under the file-wide '[Fintype G]'; the module doc lists 'The basis is finite (Fintype G) and has at least two elements of different rank' and 'not identified with Mathlib's UniversalEnvelopingAlgebra'. The prf:pbw narrative: 'The argument that G is a Groebner basis is exactly as in [mora1994] or [degraaf2000] which makes use of (Theorem 8) ... The corollary follows.'"
+      },
+      {
+        "field_hash": {
+          "md": "5863cdc80d66",
+          "ts": "1cf3b51daaf4",
+          "lean": "155f18eb4458",
+          "lean_path": "folio/leitner2005-formal-groups/lean/Leitner2005/Thesis/Items.lean"
+        },
+        "result": "fail",
+        "notes": "Statement (no basis/finiteness hypothesis, Ug ≅ Sg) is broader than linked Lean (finite free basis, ≥2 ranks, normal-form basis of the presentation only); freeness erratum unsettled",
+        "reviewed_at": "2026-12-11T16:15:58.000Z",
+        "reviewed_sha": "3b24c464eb76bb7087099c65048cd9e88d633ca6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: for a Lie algebra g over R, Ug = Tg/J 'is isomorphic as an R-module to Sg'; editorial note (b) says without a basis the statement is false (Cohn 1963) and the freeness reading is 'not yet settled by the author'. Lean Leitner2005.Thesis.cor_3_2_2_pbw (Thesis/Items.lean:34, alias of lie_normalFormBasis_sorted, LiePBW.lean:63) needs Module.Basis G k 𝔤 with [Fintype G] and hne : ∃ x y, rk y < rk x, and concludes only NormalFormBasis of the presentation, with no Sg isomorphism. The block's 2026-12-04 caveat itself calls it a 'related statement'. The narrative proof (GS basis via Buchberger, monic leading terms) matches the Lean route but not its scope."
       }
     ],
     "voice-statement-no-interpretation": [
@@ -255,6 +295,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5863cdc80d66",
+          "ts": "1cf3b51daaf4",
+          "lean": "155f18eb4458",
+          "lean_path": "folio/leitner2005-formal-groups/lean/Leitner2005/Thesis/Items.lean"
+        },
+        "result": "fail",
+        "notes": "Weaker: finite basis with at least two ranks, normal-form (sorted) words a basis of T𝔤/J; the R-module isomorphism with S𝔤 is not stated.",
+        "reviewed_at": "2026-12-11T17:00:31.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Leitner2005.Thesis.cor_3_2_2_pbw (Thesis/Items.lean:34) aliases GroebnerShirshov.lie_normalFormBasis_sorted (LiePBW.lean:63), which for a Lie algebra with basis B indexed by G, injective rk and ∃ x y, rk y < rk x proves NormalFormBasis of the Lie presentation. The .md claims U𝔤 ≅ S𝔤 as R-modules."
       }
     ],
     "voice-status-leak": [
@@ -2934,6 +2994,28 @@
           "def_hash": "f0a866b13629"
         },
         "reviewed_tree": "641505028c5d0ee255ab7e270422fc1ff1bb3e4d"
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "5863cdc80d66",
+          "ts": "1cf3b51daaf4",
+          "lean": "155f18eb4458",
+          "lean_path": "folio/leitner2005-formal-groups/lean/Leitner2005/Thesis/Items.lean"
+        },
+        "result": "warn",
+        "notes": "Disclosed in the block note ('related statement linked'; infinite bases and the identification not formalised).",
+        "reviewed_at": "2026-12-11T17:00:31.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Leitner2005.Thesis.cor_3_2_2_pbw (Thesis/Items.lean:34) aliases GroebnerShirshov.lie_normalFormBasis_sorted (LiePBW.lean:63), which for a Lie algebra with basis B indexed by G, injective rk and ∃ x y, rk y < rk x proves NormalFormBasis of the Lie presentation. The .md claims U𝔤 ≅ S𝔤 as R-modules."
       }
     ]
   },

@@ -119,7 +119,7 @@ theorem exists_geometricShape : ∃ z : ℂ, GeometricShape z :=
      im_pos := by simp }⟩
 
 /-- The shared-denominator conjecture, packaged as a typeclass over a
-    state variable `x`, substrate parameter `q`, depth `n`, and the
+    state variable `x`, aether parameter `q`, depth `n`, and the
     **cusp shape assignment** `shape : Fin n → ℂ`.
 
     An instance asserts that whenever the algebraic denominator `(x; q)_n`

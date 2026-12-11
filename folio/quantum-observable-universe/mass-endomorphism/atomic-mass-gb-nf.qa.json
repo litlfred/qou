@@ -2189,6 +2189,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b2127e524aa2",
+          "ts": "c986b41b3a82",
+          "lean": "fe8c3dd1b707"
+        },
+        "result": "pass",
+        "notes": "Definition block: atomicMassGBNF is exactly m_e·ρ·|tr_M(NF_GS β_K)| and the uniqueness of ρ_K is proved, not assumed; the .md itself says ρ_K has no predictive content.",
+        "reviewed_at": "2026-12-11T16:41:02.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidKnot.GBNFAlgebra.atomicMassGBNF (atomic-mass-gb-nf.lean:110) defines m_e * ρ_K * |tr_M (NF_GS β_K)|, matching M_GS(K;ρ); categoricalDensity_existsUnique (:132) proves ∃! ρ > 0 with M_GS = m given m_e>0, m>0, tr_M(NF_GS β_K) ≠ 0, the .md's defining uniqueness clause."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2718,6 +2737,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b2127e524aa2",
+          "ts": "c986b41b3a82",
+          "lean": "fe8c3dd1b707"
+        },
+        "result": "pass",
+        "notes": "Definition block: atomicMassGBNF is exactly m_e·ρ·|tr_M(NF_GS β_K)| and the uniqueness of ρ_K is proved, not assumed; the .md itself says ρ_K has no predictive content.",
+        "reviewed_at": "2026-12-11T16:41:02.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidKnot.GBNFAlgebra.atomicMassGBNF (atomic-mass-gb-nf.lean:110) defines m_e * ρ_K * |tr_M (NF_GS β_K)|, matching M_GS(K;ρ); categoricalDensity_existsUnique (:132) proves ∃! ρ > 0 with M_GS = m given m_e>0, m>0, tr_M(NF_GS β_K) ≠ 0, the .md's defining uniqueness clause."
       }
     ],
     "da-citation-misuse": [

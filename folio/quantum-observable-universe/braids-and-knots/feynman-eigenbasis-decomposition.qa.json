@@ -1368,6 +1368,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "238d64304d1d",
+          "ts": "b73d446d5654",
+          "lean": "1bc854167c66",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/FeynmanPathIntegrals.lean"
+        },
+        "result": "fail",
+        "notes": "Self-assuming projection: eigenbasis_decomposition returns the structure field partitions_length.",
+        "reviewed_at": "2026-12-11T16:34:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "eigenbasis_decomposition (decomp : SchurWeylDecomposition) : decomp.partitions.length ≤ decomp.n / 2 + 1 := decomp.partitions_length (lean/QOU/StandardModel/FeynmanPathIntegrals.lean:117); the bound is a field of the input structure (PathIntegrals.lean:384). The .md lemma (V^{⊗n} ≅ ⊕ V_λ ⊗ S_λ over two-row λ, braid action through H_n, ⌊n/2⌋ + 1 summands) is cited (provedIn jimbo1986) but the referenced Lean asserts it by projection."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1871,6 +1891,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "238d64304d1d",
+          "ts": "b73d446d5654",
+          "lean": "1bc854167c66",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/FeynmanPathIntegrals.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the Lean proves the count from its own hypothesis; the caveat discloses it, and the lemma is cited.",
+        "reviewed_at": "2026-12-11T16:34:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the only Lean is a projection of SchurWeylDecomposition.partitions_length, so L(B) is vacuous and the decomposition is not stated. The block discloses this and cites Jimbo, which makes the block honest but does not make the Lean a statement of the lemma. Objection survives."
       }
     ],
     "milnor-amalgamated-flow": [

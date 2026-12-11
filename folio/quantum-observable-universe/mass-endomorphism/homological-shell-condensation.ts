@@ -19,6 +19,7 @@ export default conjecture({
     "ariki1996",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): ([prop:graded-trace-residue-split](#prop:graded-trace-residue-split))" },
     { kind: "note", date: "2026-11-21", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: break each loop): ([prop:graded-trace-residue-split](#prop:graded-trace-residue-split))" },
     {
       kind: "status",
@@ -28,7 +29,7 @@ export default conjecture({
     {
       kind: "note",
       date: "2026-11-20",
-      body: "Formalize-first derivation (`QOU.ShellCondensation.SelectorPrune`, sorry-free). (i) `offDiag_vanish_iff_pure`: the statement is equivalent to purity of the induced filtration on cohomology, every $H^k$ sitting in filtration degree $k$; it is not the vanishing of $H^{\\geq 1}$. (ii) `not_upward_closed` / `not_downward_closed`: no predicate on $n$ that is preserved by $n \\mapsto n+1$, or by its reverse, matches the magic set on $0..126$. Semisimplicity of $H_n$ at a root of unity is upward closed in $n$, so it cannot be the selector. Open readings: Hochschild with a chosen coefficient module, and the Bring-surface lattices of `conj:magic-numbers-bring`. Bean `qou-6qbv`.",
+      body: "Formalize-first derivation (`QOU.ShellCondensation.SelectorPrune`, sorry-free). (i) `offDiag_vanish_iff_pure`: the statement is equivalent to purity of the induced filtration on cohomology, every $H^k$ sitting in filtration degree $k$; it is not the vanishing of $H^{\\geq 1}$. (ii) `not_upward_closed` / `not_downward_closed`: no predicate on $n$ that is preserved by $n \\mapsto n+1$, or by its reverse, matches the magic set on $0..126$. Semisimplicity of $H_n$ at a root of unity is upward closed in $n$, so it cannot be the selector. Open readings: Hochschild with a chosen coefficient module, and S5-stable Bring-surface period lattices (the earlier `conj:magic-numbers-bring` is retired to fsh-guts, retired-blocks/observations/, as false in its second form). Bean `qou-6qbv`.",
     },
     {
       kind: "note",
@@ -49,8 +50,5 @@ export default conjecture({
     "brane-tower",
     "homological-condensation",
     "open-problem",
-  ],
-  authorNotes: [
-    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): ([prop:graded-trace-residue-split](#prop:graded-trace-residue-split))" },
   ],
 });

@@ -24,7 +24,7 @@ is now a definition (`def:leray-profile`) whose Lean sibling is
 
 ## Formalisation notes
 - **Base ring (§7c).** Generic `{R : Type*} [CommRing R]` — no `ℝ`.  The
-  reconstruction identity is linear algebra over the substrate ring; the
+  reconstruction identity is linear algebra over the aether ring; the
   rescaling `√(T* − t)` is archimedean context that lives in the `.md`
   (a post-wall specialisation), not in the statement proved here.
 - **Import fix.** The previous file imported the renamed (removed) module

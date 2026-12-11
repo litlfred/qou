@@ -23,7 +23,7 @@ The per-braid mass tower is built on `tr_M`; the `Q_β` ansatz uses `ε`.
 These lemmas pin the precise relation between the two: they coincide
 exactly at the trivial loop `z = 1`, and differ by `h·(z − 1)` otherwise.
 
-All statements hold over an arbitrary field (the substrate→archimedean
+All statements hold over an arbitrary field (the aether→archimedean
 wall is not crossed: no ordering, no `Real.sqrt`). See AGENTS.md §7c.
 -/
 

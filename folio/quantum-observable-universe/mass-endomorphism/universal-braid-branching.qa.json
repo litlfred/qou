@@ -1196,6 +1196,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9f20e6d22f62",
+          "ts": "0fe9e0ed40b1",
+          "lean": "a9e6c434dd23"
+        },
+        "result": "warn",
+        "notes": "Lean proves the Young-lattice lifting for any function obeying the branching recursion (h_rec, the cited Hecke restriction rule) with free base values; the Hecke character and the base-character table are not stated",
+        "reviewed_at": "2026-12-11T16:33:24.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "universal_braid_branching (universal-braid-branching.lean:287) takes 'chi : List ℕ → ℝ' free, hypothesis 'h_rec : ∀ lam, lam.sum > 3 → chi lam = ((oneCellRemovals lam).map chi).sum' and 'h_base : chi [3] = chi_sym ∧ chi [2, 1] = chi_std ∧ chi [1, 1, 1] = chi_alt', and concludes chi lam = Σ skewSYTCount μ lam · chi_μ over μ ∈ {[3],[2,1],[1,1,1]}. The .md's formula is that conclusion once chi is the Hecke character (branching is the standard restriction theorem, cited hoefsmit1974/wenzl1988), but the .md also claims the table of χ^sym/std/alt for 4_1, B_3, unknot, which no theorem states (only chebyshev_sl2_cube, line 357, under an assumed Cayley–Hamilton relation)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1457,6 +1476,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9f20e6d22f62",
+          "ts": "0fe9e0ed40b1",
+          "lean": "a9e6c434dd23"
+        },
+        "result": "warn",
+        "notes": "Partial: the combinatorial induction is genuine and the branching rule is a cited standard theorem, but the base-character table of S(B) has no Lean and chi is not tied to ρ_λ",
+        "reviewed_at": "2026-12-11T16:33:24.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection: L(B) holds for any function satisfying h_rec, so it says nothing about Frobenius characters of H_k(R,q), and the seminormal base values are unproved. Partly rebutted: h_rec is the branching rule ρ_λ↓H_{k−1} = ⊕ρ_μ, a cited classical result, and the proof (strong induction with pieri_skew_syt, base_enum) derives the f^{λ/μ} formula. The table in the .md (e.g. χ^std(4_1) = (2 − [3]_q)² − 2) remains unformalised."
       }
     ],
     "da-citation-misuse": [

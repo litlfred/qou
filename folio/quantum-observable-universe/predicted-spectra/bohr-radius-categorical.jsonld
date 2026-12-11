@@ -23,7 +23,6 @@
     "transport-sketch",
     "derivation-open"
   ],
-  "leanRef": "qou:QOU.MassTheory.bohr_radius_categorical",
   "text": "bohr-radius-categorical.md",
   "provenance": "authored"
 }

@@ -26,6 +26,7 @@
     "references/shi2002",
     "references/aharonov2003"
   ],
+  "leanRef": "qou:QOU.Information.qGameOfLife_reversible_and_well_defined",
   "text": "q-game-of-life-proof.md",
   "provenance": "authored"
 }

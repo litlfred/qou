@@ -100,41 +100,51 @@ since their Seifert genera $1, 2, 3$ are each $\leq 4$, the same
 ambient host as the saturating EM/strong carriers
 $\{T_{2,9}, T_{3,5}\}$.
 
-### Proof
+### Remark on ranks and pure vectors (computation)
 
-The argument mirrors
-[Two-strand spectral completeness over a commutative ring $R$](#thm:em-spectral-completeness)
-applied to the two-strand idempotent decomposition $w_+ + w_- = 1$
-on the EM sector:
+The following values concern $H_6(q)$ over $\mathbb{Q}(q)$ in Young's seminormal form. They were computed with exact symbolic arithmetic and are not part of the proposition; the counting argument after them explains them.
 
-**Step 1 — Two-strand completeness per carrier.**
-For each generator $\sigma_i$ ($i = 1, 3, 5$) the Hecke relation gives
-$e^{+}(\sigma_i) + e^{-}(\sigma_i) = \mathbf{1}$ and
-$e^{+}(\sigma_i)\, e^{-}(\sigma_i) = 0$, and the carrier
-$\sigma_i^{2k}$ acts by $q^{2k}$ on the image of $e^{+}(\sigma_i)$ and by
-$q^{-2k}$ on the image of $e^{-}(\sigma_i)$.
+**Ranks.** In $H_6(q)$ over $R = \mathbb{Q}(q)$, the $E_{abc}$ have ranks
+$11$ (all sym), $9$ (each of the six mixed patterns) and $11$ (all
+alt) on $\bigoplus_{\lambda \vdash 6} V_\lambda$, which has rank
+$\sum_{\lambda \vdash 6} f_\lambda = 76$.
 
-**Step 2 — Joint decomposition on disjoint strand pairs.**
-The three carriers do not share one copy of $H_2(q)$: $H_2(q)$ has only
-two primitive idempotents, so the symmetric blocks of
-$T(2,4), T(2,6), T(2,8)$ inside a single $H_2(q)$ would all be the same
-idempotent $e^{+}$. Distinct twist parameters $k = 2, 3, 4$ give
-distinct eigenvalues but not distinct idempotents. Instead each carrier
-acts on its own strand pair through $\sigma_1, \sigma_3, \sigma_5$,
-which pairwise commute. Applying Step 1 to each generator and
-multiplying gives the eight joint projectors $E_{abc}$, which are
-pairwise orthogonal idempotents summing to $\mathbf{1}$ in
-$H_2(q)^{\otimes 3}$.
-
-**Step 2a — Exhaustion and equality.** Each carrier $\sigma_i^{2k}$ is a
-power of $\sigma_i$, so $\mathcal{A}_{\rm EW} \subseteq
-R\langle \sigma_1, \sigma_3, \sigma_5 \rangle$ with no hypothesis. For the
-converse, the Hecke relation reduces every power to degree one:
-$\sigma^m = a_m \sigma + b_m$ with $a_0 = 0$, $b_0 = 1$,
-$a_{m+1} = (q - q^{-1}) a_m + b_m$, $b_{m+1} = a_m$. By induction,
+**Pure vectors.** Of these $76$ seminormal basis vectors, $20$ are **pure**, i.e. joint
+eigenvectors of all three generators, with per-pattern multiplicities
+$(4, 2, 1, 3, 3, 1, 2, 4)$. The trace of
+$\sigma_1^4 \sigma_3^6 \sigma_5^8$ over the pure vectors only is the
+**bar-self-dual pure cell-content trace**
 
 $$
-  a_m \, [2]_q \;=\; q^m - (-q^{-1})^m,
+  \mathrm{tr}_{\rm pure}\bigl(\sigma_1^4 \sigma_3^6 \sigma_5^8\bigr)
+  \;=\;
+  4\bigl(q^{18} + q^{-18}\bigr) +
+  2\bigl(q^{10} + q^{-10}\bigr) +
+  \bigl(q^{6} + q^{-6}\bigr) +
+  3\bigl(q^{2} + q^{-2}\bigr)
+  \;\in\; R,
+$$
+
+which is read off from cell-content multiplicities without Plancherel
+weights.
+
+*Why the ranks are $11$, $9$, $11$.* Work over $\mathbb{Q}(q)$ in
+[Hoefsmit's seminormal form](#thm:hoefsmit-ew-cell-content) on
+$\bigoplus_{\lambda\vdash 6} V_\lambda$. Every matrix entry is a rational function
+whose denominator is a product of $q$-integers $[d]_q$. Each such factor equals $d \ne 0$
+at $q = 1$, so the matrices of $E_{abc}$ can be specialised at $q = 1$. The trace of an
+idempotent matrix over a field of characteristic zero is its rank. So
+$\mathrm{tr}\,E_{abc}$ is an integer constant in $\mathbb{Q}(q)$, and it equals its own
+value at $q = 1$. At $q = 1$ the generators become the transpositions
+$s_1, s_3, s_5$, and $E_{abc}$ becomes the projector onto the $\chi_{abc}$-isotypic part
+for the subgroup $S_2^3 = \langle s_1, s_3, s_5\rangle$, where $\chi_{abc}$ is the
+character that is trivial in the $+$ slots and the sign character in the $-$ slots.
+Hence
+
+$$
+  \mathrm{rank}\,E_{abc}
+  \;=\; \frac18 \sum_{g\in S_2^3}\chi_{abc}(g)\sum_{\lambda\vdash 6}\chi_\lambda(g)
+  \;=\; \frac18 \sum_{g\in S_2^3}\chi_{abc}(g)\,\#\{x\in S_6 : x^2 = g\},
 $$
 
 so $a_{2k} [2]_q = q^{2k} - q^{-2k}$. When this is a unit, $a_{2k}$ is a

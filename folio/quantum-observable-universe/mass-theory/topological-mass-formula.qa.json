@@ -1144,6 +1144,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "topological-mass-formula.lean:71-72 '(h_baseline : baseline = vol) (h_exceptional : exceptional = vol * (1 / (quantumPlanck q) ^ 2 - 1))'; lean:68 extra 'hq : 1 < q'; md:84 'from experimental mass ratios'",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "c71eef759841",
+          "ts": "b0bcacd79cb7",
+          "lean": "e0347d091b26"
+        },
+        "result": "pass",
+        "notes": "Conjecture block; Lean honestly proves only the Step-3 combination with Steps 1-2 as explicit hypotheses, exactly as the narrative says ('Only Step 3 is proved'); no fake proof of the conjecture.",
+        "reviewed_at": "2026-12-11T15:54:59.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: conjectured m(K) = Vol(K)/hbar_q^2; the md's sketch says 'Step 2 takes an identity as a hypothesis. Only Step 3 is proved' and Step 3 is Vol + Vol(hbar_q^{-2} − 1) = Vol/hbar_q^2. Lean: theorem ArchimedeanMassFormula (topological-mass-formula.lean) takes h_baseline : baseline = vol and h_exceptional : exceptional = vol * (1 / (quantumPlanck q)^2 − 1) and concludes baseline + exceptional = archimedeanMass q vol by field_simp; ring, with quantumPlanck q = (q−1)/q matching hbar_q = 1 − 1/q. The docstring states 'This theorem proves only Step 3', so the Lean and narrative agree on what is and is not proved."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -1178,6 +1197,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c71eef759841",
+          "ts": "b0bcacd79cb7",
+          "lean": "e0347d091b26"
+        },
+        "result": "warn",
+        "notes": "Lean proves only the Step-3 algebra; the conjectured identifications (baseline = Vol, exceptional = Vol(1/hbar^2 - 1)) are hypotheses, as the .md discloses.",
+        "reviewed_at": "2026-12-11T16:43:43.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "ArchimedeanMassFormula (topological-mass-formula.lean:69) assumes baseline = vol and exceptional = vol * (1/quantumPlanck q ^ 2 - 1) and proves baseline + exceptional = archimedeanMass q vol = vol / ħ_q^2. The .md presents m(K) = Vol(K)/ħ_q^2 as conjectured and says 'Step 2 takes an identity as a hypothesis. Only Step 3 is proved'; the Lean matches that scope but does not state m(K) = Vol/ħ_q^2 for a knot mass functional."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1439,6 +1477,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c71eef759841",
+          "ts": "b0bcacd79cb7",
+          "lean": "e0347d091b26"
+        },
+        "result": "warn",
+        "notes": "Partial, disclosed: the Lean is the final algebraic step; the identifications carrying the content are assumed.",
+        "reviewed_at": "2026-12-11T16:43:43.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: with h_exceptional assumed, the conclusion is a field_simp rearrangement (topological-mass-formula.lean:76-83), so L(B) does not establish the mass formula. Partly rebutted: the .md states the formula as conjectural and discloses that only Step 3 is proved, which is what the Lean covers; no class or carrier fakes the remaining steps."
       }
     ],
     "da-citation-misuse": [

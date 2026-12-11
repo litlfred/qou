@@ -148,6 +148,25 @@
         "reviewed_sha": "23fc026edf21b04a988e283e396f6462faf5d87e",
         "severity": "major",
         "evidence": "Full read of the block after #8853. The PR narrows the statement to the V_s-power family and adds a remark on the ruled electron sigma0 sigma1 sigma0 and the ruled photon's term alphabet. Pre-existing, not introduced by #8853: lean.ref inverse_trefoil_not_gammaGamma still encodes only the odd-length side remark; the proposition (pass exactly for K = V_s^3 at q0) is a 40-digit numerical result and is not in Lean. The new QOU/Molecular/H2RuledElectronBond.lean proves chi_(2,1)(sigma0 sigma1 sigma0)=0 and the derived-insertion closed form (remark items 1 and 4) but is not the block's lean.ref and is not imported from QOU.lean. The .ts status note discloses that the selection result is not formalized."
+      },
+      {
+        "field_hash": {
+          "md": "01ca0dd9e6b0",
+          "ts": "3d3da8bebf1c",
+          "lean": "0b2edad2572e"
+        },
+        "result": "pass",
+        "notes": "Remark (renamed from prop:); it presents the q0 computation explicitly as 'a computation at one calibrated value of q, not a proposition'. The Lean ref covers exactly the formal sub-claim (inverse trefoil has odd length so is not a γγ word; V_s^3 is a γγ word), matching the narrative argument. Photon written in the current form 1 + φ0σ0 + φ1σ1 + φ01σ0σ1⁻¹.",
+        "reviewed_at": "2026-12-11T15:59:49.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "md: 'Every γγ word has even length, since each vertex contributes two letters, and the inverse trefoil has three. So it is not a γγ word and cannot be the bond word under the one rule.' Lean (ilp-covalent-bond.lean): theorem inverse_trefoil_not_gammaGamma : ¬ GammaGammaWord inverse_trefoil := not_gammaGamma_of_odd_length (by decide), with inverse_trefoil = [⟨0,false⟩,⟨1,false⟩,⟨0,false⟩]; theorem bond_V3_gammaGamma (s) : GammaGammaWord (vertex s ++ (vertex s ++ (vertex s ++ []))) by three .cons steps. The reading-3 selection at q0 is reported as a computation and is not claimed as a proved result; no measured value enters a proof."
       }
     ],
     "proof-statement-integrity": [
@@ -176,6 +195,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "01ca0dd9e6b0",
+          "ts": "3d3da8bebf1c",
+          "lean": "0b2edad2572e"
+        },
+        "result": "warn",
+        "notes": "Remark: Lean covers only the inverse-trefoil exclusion; the q0 reading-3 selection of V^3 is a disclosed numerical computation",
+        "reviewed_at": "2026-12-11T16:40:34.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "inverse_trefoil_not_gammaGamma (ilp-covalent-bond.lean:30) proves the 3-letter inverse trefoil is not a GammaGammaWord (odd length), and bond_V3_gammaGamma that V^3 is one; the remark's main claim, that the bonded H2 word passes reading 3 exactly for K = V_s^3 at q0, is a 40-digit computation stated as 'not a proposition' and is not in Lean."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -724,6 +762,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "01ca0dd9e6b0",
+          "ts": "3d3da8bebf1c",
+          "lean": "0b2edad2572e"
+        },
+        "result": "warn",
+        "notes": "Remark: Lean covers only the inverse-trefoil exclusion; the q0 reading-3 selection of V^3 is a disclosed numerical computation",
+        "reviewed_at": "2026-12-11T16:40:34.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "inverse_trefoil_not_gammaGamma (ilp-covalent-bond.lean:30) proves the 3-letter inverse trefoil is not a GammaGammaWord (odd length), and bond_V3_gammaGamma that V^3 is one; the remark's main claim, that the bonded H2 word passes reading 3 exactly for K = V_s^3 at q0, is a 40-digit computation stated as 'not a proposition' and is not in Lean."
       }
     ],
     "da-citation-misuse": [

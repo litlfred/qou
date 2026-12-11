@@ -103,7 +103,7 @@ theorem jonesMarkovCoefficient_eq_wenzlClosedForm
     JonesMarkovCoefficient lam t
       = QOU.HeckeAlgebra.JonesMarkovWenzl.wenzlClosedForm lam t := rfl
 
-/-- At a square root `t` of the substrate parameter, the Markov parameter of the
+/-- At a square root `t` of the aether parameter, the Markov parameter of the
     half-power variable is the substrate's `markovParameter` (convention D). -/
 theorem markovZ_eq_markovParameter (r : QSubstrate.SubstrateRoot) :
     QOU.HeckeAlgebra.JonesMarkovWenzl.markovZ r.t = QSubstrate.markovParameter := by
@@ -148,7 +148,7 @@ sum is `0`, not `1`.
 
 Two further mismatches, independent of that collapse and worth recording:
 `wenzlClosedForm`'s prefactor `QSubstrate.markovParameter ^ (n-1)` is a bare
-constant pinned at the substrate `q_0` and does not depend on the quantified
+constant pinned at the aether `q_0` and does not depend on the quantified
 `q`; and AGENTS.md records the measured fact that the q-deformed weights do not
 sum to 1 away from `q = 1` either (0.987 … 1.517 across `n = 3…12`). Wenzl's
 lemma is about a normalised trace, where the weights enter against their
@@ -305,7 +305,7 @@ noncomputable def markovTraceOnWedderburn {n : ℕ} (r : QSubstrate.SubstrateRoo
     the categorical content that the Python compute layer
     implements in `wedderburn_jones_markov.py`.
 
-    **The `q` is `QSubstrate.q_0`, not a `∀`-bound variable.** It now enters as the half-power `r.t` of a `SubstrateRoot` (`r.t² = q_0`), so the point is still pinned to the substrate.  It used
+    **The `q` is `QSubstrate.q_0`, not a `∀`-bound variable.** It now enters as the half-power `r.t` of a `SubstrateRoot` (`r.t² = q_0`), so the point is still pinned to the aether.  It used
     to be universally quantified, which is the same defect the former
     `MarkovTrace_markov_axiom` had (bean `qou-ck1f`) and equally corrosive here:
     `markovTraceOnWedderburn x` does not mention `q`, so a `∀ q` on the

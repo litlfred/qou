@@ -1391,6 +1391,25 @@
       },
       {
         "field_hash": {
+          "md": "5c5c691d722a",
+          "ts": "229a1c7bff6a",
+          "lean": "b210a103238d"
+        },
+        "result": "pass",
+        "notes": "Fix (c)+(b): lean.ref repointed from the def groebner_shirshov_energy (legacy step weight, docstring now says so) to the new theorem groebner_shirshov_energy_spec, which proves item 1 (new nonHecke_rules_preserve_energy: YB, far-comm and Bokut-Shiao rules preserve wordEnergy), item 2 telescoping, item 3 single-step change and the new heckeStep_lowers_energy_of_lt (|h|(l-1)<2 lowers E, matching 'sign not fixed'), item 4 skein invariance, and the short-model beta-decay difference. Confluence is cited (GS main theorem), as the proof says. Proof Parts 1 and 3 now explain the length count and the sign.",
+        "reviewed_at": "2026-12-11T19:32:45.000Z",
+        "reviewed_sha": "39ae054e5133fceb3a492761336016804dea8dae",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "groebner-shirshov-energy.md items 1-4; groebner-shirshov-energy-proof.md Parts 1-4; groebner-shirshov-energy.lean groebner_shirshov_energy_spec; lean-verify exit 0 sorry-free"
+      },
+      {
+        "field_hash": {
           "md": "8f9df9490a49",
           "ts": "25652800130a",
           "lean": "da8f9e8452ec",
@@ -1474,6 +1493,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5c5c691d722a",
+          "ts": "39178509b779",
+          "lean": "9165f003348b"
+        },
+        "result": "fail",
+        "notes": "lean.ref resolves to a def alias, not a theorem; items 1-2 are definitional, confluence unformalised.",
+        "reviewed_at": "2026-12-11T16:45:24.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.MassTheory.Archimedean.groebner_shirshov_energy (groebner-shirshov-energy.lean:171) is a noncomputable def := totalEnergyChange q coeffs, a toy non-negative step sum that contradicts the .md's sign-indefinite step change; item 1 holds by definition of stepEnergyChange and item 2's telescoping (energyPath_telescopes) holds for any function, with confluence/path-independence not encoded. Items 3-4 and the short-model beta-decay sign are proved in sibling lemmas."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1793,6 +1831,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5c5c691d722a",
+          "ts": "39178509b779",
+          "lean": "9165f003348b"
+        },
+        "result": "fail",
+        "notes": "lean.ref resolves to a def alias, not a theorem; items 1-2 are definitional, confluence unformalised.",
+        "reviewed_at": "2026-12-11T16:45:25.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.MassTheory.Archimedean.groebner_shirshov_energy (groebner-shirshov-energy.lean:171) is a noncomputable def := totalEnergyChange q coeffs, a toy non-negative step sum that contradicts the .md's sign-indefinite step change; item 1 holds by definition of stepEnergyChange and item 2's telescoping (energyPath_telescopes) holds for any function, with confluence/path-independence not encoded. Items 3-4 and the short-model beta-decay sign are proved in sibling lemmas."
       }
     ],
     "da-citation-misuse": [

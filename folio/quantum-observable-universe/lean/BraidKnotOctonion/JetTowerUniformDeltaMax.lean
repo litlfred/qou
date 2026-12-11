@@ -50,13 +50,13 @@ class JetTowerUniformDeltaMax (ρ : Type*) where
   /-- The uniform-bound hypothesis. -/
   uniform_bound : ∀ n : ℕ, 1 ≤ n → |delta n| ≤ delta_max
 
-/-- The substrate Planck constant squared, instantiated abstractly. -/
+/-- The aether Planck constant squared, instantiated abstractly. -/
 noncomputable def hbarQSq (q : ℝ) : ℝ := (1 - q⁻¹) ^ 2
 
 /-- Conditional theorem: under the uniform-bound conjecture, the
     geometric-tail bound holds.
 
-    For a substrate parameter `q` with `0 < ℏ_q² < 1`, the tail
+    For an aether parameter `q` with `0 < ℏ_q² < 1`, the tail
     of the brane-tower mass series after the first `N` terms is
     bounded by `delta_max · ℏ_q^{2(N+1)} / (1 - ℏ_q²)`. -/
 -- Ref: [leitner2026] conj:jet-tower-uniform-delta-max §"What the conjecture commits to"

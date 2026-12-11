@@ -1270,6 +1270,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "bond-order-eq-jet-degree.lean:45 `body_eq_graded : ∀ n, bodyTerm n = gradedTerm n`; :47 `total_eq`",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "bda689c2c128",
+          "ts": "869a1d1890d4",
+          "lean": "6bb2c3cf6e87"
+        },
+        "result": "warn",
+        "notes": "Conjecture; narrative proof states that the graded match and exhaustiveness are hypotheses, and bodyorder_eq_jet_total derives the sum identity from exactly those structure fields, so the two agree; but bodyTerm/gradedTerm/total are free reals with no Hecke algebra or GS filtration, so Steps 1-2 are carried, not stated; free-carrier class C",
+        "reviewed_at": "2026-12-11T16:05:14.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures Σ_n (n-body term) = Σ_n gr_n for the GS length filtration of H_{3A}(q), with (1) the n-cluster at jet degree n and (2) gr_n the n-body contribution; the -proof.md ends 'the graded match (Steps 1–2) and exhaustiveness are the hypotheses, and the body-order = jet-graded sum identity follows from them'. Sibling bond-order-eq-jet-degree.lean:52 theorem bodyorder_eq_jet_total proves 'S.total = Σ_{n < maxOrder} S.bodyTerm n' from fields body_eq_graded and total_eq of structure BodyOrderJetGrading, whose gradedTerm, bodyTerm, total are free ℝ-valued. The Lean faithfully mirrors the conditional argument (no sorry), but nothing ties gradedTerm to the GS filtration or bodyTerm to clusters."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1339,6 +1358,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bda689c2c128",
+          "ts": "869a1d1890d4",
+          "lean": "6bb2c3cf6e87"
+        },
+        "result": "fail",
+        "notes": "Conjecture's content (items 1-2: cluster at jet degree n, gr_n = n-body contribution) is the structure field body_eq_graded over free reals; trivially inhabited, so the conjecture is not stated",
+        "reviewed_at": "2026-12-11T16:49:11.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "bodyorder_eq_jet_total (bond-order-eq-jet-degree.lean:~60) proves 'S.total = ∑ n ∈ Finset.range S.maxOrder, S.bodyTerm n' from structure BodyOrderJetGrading, whose fields 'gradedTerm : ℕ → ℝ', 'bodyTerm : ℕ → ℝ', 'total : ℝ' are free and whose 'body_eq_graded : ∀ n, bodyTerm n = gradedTerm n' is exactly items 1-2 of the .md. No braid B_K, H_{3A}(q), GS filtration or cluster appears; any sequence inhabits the structure."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1651,6 +1689,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bda689c2c128",
+          "ts": "869a1d1890d4",
+          "lean": "6bb2c3cf6e87"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the theorem is vacuously implied by its structure fields and is docstring-labelled '(C)', the open identification",
+        "reviewed_at": "2026-12-11T16:49:11.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: with body_eq_graded and total_eq as fields over free reals, bodyorder_eq_jet_total is a sum rewrite true of any data, yet its docstring presents it as '(C). The total binding is the body-order series — the cluster filtration coincides with the jet-graded filtration'. The -proof.md concedes 'the graded match (Steps 1–2) and exhaustiveness are the hypotheses', confirming that the conjectured identification is assumed, not stated about the GS filtration."
       }
     ],
     "da-citation-misuse": [

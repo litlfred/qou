@@ -70,7 +70,7 @@ namespace QOU.QBeta
 
 variable {F : Type*} [Field F] [CharZero F]
 
-/-- The substrate variable `h = q − 1/q`. -/
+/-- The aether variable `h = q − 1/q`. -/
 def hOf (q : F) : F := q - 1 / q
 
 /-- The counit (augmentation) of the short decay element, `ε(Δ_S) = h²/2 − h`.
@@ -86,7 +86,7 @@ derived trace→MeV conversion, fixed by CAL-1 and CAL-2 alone. -/
 def E0 (me q : F) : F := me / (q * (q - 1))
 
 /-- The ladder's leading term `Q_A = m_e·|q²−2q−1|·(q+1)/(2q³)`, written with the
-sign it carries on the substrate branch (`q² − 2q − 1 < 0` for `q` near `q₀`), so
+sign it carries on the aether branch (`q² − 2q − 1 < 0` for `q` near `q₀`), so
 the identity below is an equation and not an equation-up-to-sign. -/
 def QA (me q : F) : F := me * (-(q ^ 2 - 2 * q - 1)) * (q + 1) / (2 * q ^ 3)
 

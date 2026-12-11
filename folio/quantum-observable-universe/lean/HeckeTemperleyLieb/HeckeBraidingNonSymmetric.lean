@@ -19,7 +19,7 @@ QOU's category is **not** symmetric. The corpus asserts this in prose
 (`qou-definition-intro.md`: *"the non-symmetric braiding provides a canonical
 well-ordering on the Hecke basis"*). This file supplies the **reason**, as a
 theorem rather than an assertion: non-symmetry is forced by the Hecke relation
-together with `q² ≠ 1`, and the substrate sits at `q₀ ≈ 1.10998 > 1`.
+together with `q² ≠ 1`, and the aether sits at `q₀ ≈ 1.10998 > 1`.
 
 ## What is proved, and what is not
 
@@ -31,7 +31,7 @@ file is entirely wall-side, with no `ℝ` anywhere):
   quadratic `σ² = (q - q⁻¹)σ + 1`, and it needs `q ≠ 0`.
 * `double_braiding_eq_one_iff` — **the main statement**: an element satisfying
   the Hecke relation squares to `1` if and only if `q² = 1`. Both directions.
-The archimedean specialisation to the substrate value lives in a **separate**
+The archimedean specialisation to the aether value lives in a **separate**
 file, `QOU.Archimedean.HeckeBraidingSubstrateNonSymmetric`, per §7c: nothing
 below mentions `ℝ`, an ordering, or any archimedean construct.
 
@@ -76,7 +76,7 @@ theorem hecke_rel_iff_factored (q : R) (σ : A) (hq : q ≠ 0) :
 braiding exactly when `q² = 1`.
 
 The forward direction is the one that matters for the eightfold surface: if the
-braiding were symmetric, the substrate parameter would be forced onto `q² = 1`.
+braiding were symmetric, the aether parameter would be forced onto `q² = 1`.
 The reverse direction is what makes this an honest `iff` rather than a bound —
 at `q² = 1` the Hecke relation really does degenerate to `σ² = 1`, so the
 statement is not vacuously one-sided. -/

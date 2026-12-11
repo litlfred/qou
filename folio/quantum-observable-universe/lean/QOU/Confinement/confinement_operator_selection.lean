@@ -49,8 +49,10 @@ the **full Brunnian property's decidable core**: deleting any strand leaves a
 2-braid trivial in `B₂ ≅ ℤ` (exponent sum 0), hence each 2-sublink closes to the
 unlink — no general unknot recognition needed, because `B₂` is free abelian on
 one generator. **Crossing-minimality** at `n = 3` is now also machine-proved, by
-`native_decide`, in `QOU.Knots.TL.borromean_crossing_minimal`
-(`../Knots/KauffmanTL3.lean`): enumerating every 3-braid word of length `< 6`,
+kernel evaluation (`decide +kernel`), in `QOU.Knots.TL.borromean_crossing_minimal`
+(`../BraidsAndKnots/KauffmanTL3.lean`), and `pure_brunnian_below6_freely_trivial`
+there shows every shorter pure Brunnian word is the trivial braid; the block's
+`lean.ref` is `QOU.Knots.TL.borromean_confinement_selection`: enumerating every 3-braid word of length `< 6`,
 none is simultaneously Brunnian (the `B₂` test above) and nontrivial (the
 writhe-normalised Kauffman/`TL₃` bracket = Jones invariant), while the Borromean
 `(σ₁σ₂⁻¹)³` at length 6 is — cross-checking the Python enumeration oracle. So the

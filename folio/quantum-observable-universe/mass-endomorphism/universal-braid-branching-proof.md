@@ -14,7 +14,7 @@ The trace of $K$ on a direct sum is the sum of its traces on the summands, which
 
 **Base characters.** In the two one-dimensional channels $T_1$ and $T_2$ act by the same scalar, $q$ in $[3]$ and $-q^{-1}$ in $[1^3]$, so $T_1 T_2^{-1}$ acts by $1$, and so does any word of total exponent sum zero, in particular every power of $T_1 T_2^{-1}$. This gives $\chi^{\mathrm{sym}} = \chi^{\mathrm{alt}} = 1$ for all three rows, and the identity braid has standard character $\dim \rho_{[2,1]} = 2$.
 
-In the standard channel $[2{,}1]$ the Hoefsmit matrices are $T_1 = \mathrm{diag}(q, -q^{-1})$ and $T_2$ with diagonal entries $\alpha = -1/(q^3{+}q)$ and $\gamma = q^3/(q^2{+}1)$. Put $M = T_1 T_2^{-1}$ and $h = q - q^{-1}$. The quadratic relation $T_2^2 = h T_2 + 1$ gives $T_2^{-1} = T_2 - h$, hence
+In the standard channel $[2{,}1]$ the Hoefsmit matrices are $T_1 = \mathrm{diag}(q, -q^{-1})$ and $T_2$ with diagonal entries $\alpha = -1/(q^3{+}q)$ and $\gamma = q^3/(q^2{+}1)$. Its off-diagonal entries can be taken to be $1$ and $1 + \alpha\gamma$, so that $\det T_2 = -1$. The two diagonal entries are forced: $\alpha + \gamma = q - q^{-1}$ makes the eigenvalues of $T_2$ equal to $q$ and $-q^{-1}$, and the particular split between $\alpha$ and $\gamma$ is what makes $T_1T_2T_1 = T_2T_1T_2$ hold. Only $q$, $q^{-1}$ and $(1+q^2)^{-1}$ appear, so the computation works in any commutative ring where $q$ and $1 + q^2$ are units. Put $M = T_1 T_2^{-1}$ and $h = q - q^{-1}$. The quadratic relation $T_2^2 = h T_2 + 1$ gives $T_2^{-1} = T_2 - h$, hence
 
 $$
   \mathrm{tr}(M) = \mathrm{tr}(T_1 T_2) - h\,\mathrm{tr}(T_1).

@@ -48,6 +48,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c98b645ec144",
+          "ts": "4ab7b8472b25",
+          "lean": "ad8813d565a9"
+        },
+        "result": "warn",
+        "notes": "Honest uninstantiated conjecture class, but it encodes only the numeric closed form with caller-supplied ratio; the categorical swap-invariance half is explicitly not encoded (Class B partial). Block itself deprecated by audit M2 as a 305 ppm fit.",
+        "reviewed_at": "2026-12-11T15:54:35.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: the regularised crystal functional leaves the canonical isospin swap invariant up to a single Z/2-antisymmetric residue, which resolves to Delta m/M_N = hbar_q^2 h [2]_q (1+hbar_q^3)/3. Lean class IsospinFromCanonicalBowtie (q ratio : R) (mass-theory/isospin-from-canonical-bowtie.lean:116) has fields q_pos, q_ne_one, residue_eq : ratio = (1-q^-1)^2*(q-q^-1)*(q+q^-1)*(1+(1-q^-1)^3)/3, no instance; its header states 'NOT encoded - the categorical half'. Since ratio is a free parameter, the class constrains nothing about the measured split; the .ts deprecated note records audit M2 verdict NOT-A-CONJECTURE. No fake proof, but the Lean does not capture the block's headline claim."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -82,6 +101,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c98b645ec144",
+          "ts": "4ab7b8472b25",
+          "lean": "ad8813d565a9"
+        },
+        "result": "warn",
+        "notes": "Class honestly encodes the numerical split formula for the caller's ratio (no instance); the categorical residue of the regularised crystal functional is not encoded",
+        "reviewed_at": "2026-12-11T16:29:25.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class IsospinFromCanonicalBowtie (q ratio : ℝ) (sibling isospin-from-canonical-bowtie.lean:116) has q_pos, q_ne_one and residue_eq : ratio = (1−q⁻¹)²(q−q⁻¹)(q+q⁻¹)(1+(1−q⁻¹)³)/3, no instance, with a refutability theorem. This is the .md's displayed formula for Δm/M_N, but the first half of the conjecture (the isospin swap of the regularised crystal functional leaves a single ℤ/2-antisymmetric residue) is absent, as the file header states."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -460,6 +498,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c98b645ec144",
+          "ts": "4ab7b8472b25",
+          "lean": "ad8813d565a9"
+        },
+        "result": "warn",
+        "notes": "Class honestly encodes the numerical split formula for the caller's ratio (no instance); the categorical residue of the regularised crystal functional is not encoded",
+        "reviewed_at": "2026-12-11T16:29:25.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class IsospinFromCanonicalBowtie (q ratio : ℝ) (sibling isospin-from-canonical-bowtie.lean:116) has q_pos, q_ne_one and residue_eq : ratio = (1−q⁻¹)²(q−q⁻¹)(q+q⁻¹)(1+(1−q⁻¹)³)/3, no instance, with a refutability theorem. This is the .md's displayed formula for Δm/M_N, but the first half of the conjecture (the isospin swap of the regularised crystal functional leaves a single ℤ/2-antisymmetric residue) is absent, as the file header states."
       }
     ],
     "da-citation-misuse": [

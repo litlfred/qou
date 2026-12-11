@@ -34,7 +34,7 @@ inductive Flavor where
     flavor-sums in hadronic mass formulas are then natural
     transformations, not ad-hoc weighted sums.
 
-    Instances at specific substrate parameter values (e.g. `q = q₀`)
+    Instances at specific aether parameter values (e.g. `q = q₀`)
     live in sibling files; this class carries only the structural
     signature + positivity. -/
 -- Ref: [leitner2026] braids-and-knots/flavor-dressing-functor

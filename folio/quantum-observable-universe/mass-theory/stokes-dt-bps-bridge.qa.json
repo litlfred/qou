@@ -1752,6 +1752,26 @@
         "reviewed_at": "2026-11-24T12:46:54.550Z",
         "reviewed_tree": "8be87afe11abbc9de6e68f0b1774c4d482650705",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "914910dacbe4",
+          "ts": "5e091c4757cd",
+          "lean": "9bbcc14d09da",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Nuclear/StokesDTBPSBridge.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) is an equality of unconstrained fields.",
+        "reviewed_at": "2026-12-11T16:41:41.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: StokesDTBPSBridge (lean/QOU/Nuclear/StokesDTBPSBridge.lean:86-98) is satisfiable by any equal triple of integer functions and says nothing about Stokes constants or BPS spectra. It survives; the certified 4_1 datum fourOne_stokes_datum (:105) is independent of the class."
       }
     ],
     "da-citation-misuse": [
@@ -1988,6 +2008,50 @@
         },
         "reviewed_at": "2026-11-24T12:46:54.550Z",
         "reviewed_tree": "8be87afe11abbc9de6e68f0b1774c4d482650705"
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "914910dacbe4",
+          "ts": "5e091c4757cd",
+          "lean": "9bbcc14d09da",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Nuclear/StokesDTBPSBridge.lean"
+        },
+        "result": "warn",
+        "notes": "Honest hypothesis-only class (no instance), but its three integer carriers are free functions Knot→ℤ unconnected to state integrals/DT/BPS, so the class is trivially inhabitable (all zero); Class C.",
+        "reviewed_at": "2026-12-11T15:53:29.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'S(K) = Omega_DT(K) = dim H_BPS(T[K])' for hyperbolic K. Lean: class StokesDTBPSBridge (QOU/Nuclear/StokesDTBPSBridge.lean:83, namespace QOU.QBeta) with free fields stokesConstant dtInvariant bpsDim : Knot → ℤ and stokes_eq_dt, dt_eq_bps. No instance is provided and aomega_fourOne_dt_count (line 117) is a correct conditional rewrite, so nothing is faked; but nothing ties the carriers to the actual Stokes constant or DT invariant, so the encoding is weaker than the narrative claim."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "914910dacbe4",
+          "ts": "5e091c4757cd",
+          "lean": "9bbcc14d09da",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Nuclear/StokesDTBPSBridge.lean"
+        },
+        "result": "fail",
+        "notes": "Conjecture class has three free Knot -> Z functions asserted equal; trivially inhabited (all zero).",
+        "reviewed_at": "2026-12-11T16:41:41.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class StokesDTBPSBridge Knot (lean/QOU/Nuclear/StokesDTBPSBridge.lean:86) has fields stokesConstant, dtInvariant, bpsDim : Knot → ℤ with stokes_eq_dt and dt_eq_bps; nothing ties them to the state integral, the KS invariant or H_BPS(T[K]), so setting all three to 0 inhabits it. The .md conjecture S(K) = Ω_DT(K) = dim H_BPS(T[K]) is not stated."
       }
     ]
   },

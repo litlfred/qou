@@ -11,7 +11,7 @@
 **Ground ring**: archimedean specialisation over `ℝ` (AGENTS.md §7c).
 The proofs below use ordering, division, and positivity, so they live
 over `ℝ`; the underlying combinatorial content stays generic to any
-commutative ring with the same `q`-data.  `R_q := ℝ` is the substrate
+commutative ring with the same `q`-data.  `R_q := ℝ` is the aether
 specialisation `ι : ℤ[q, q⁻¹] → ℝ, q ↦ q₀`.
 -/
 import QOU.Core.QuantumObservableUniverse
@@ -27,7 +27,7 @@ namespace QOU.Information
 noncomputable section
 
 /-- Ground ring: archimedean specialisation `R_q := ℝ` (AGENTS.md §7c).
-    The numerical substrate value `q₀ ≈ 1.1097` lives in `ℝ`. -/
+    The numerical aether value `q₀ ≈ 1.1097` lives in `ℝ`. -/
 abbrev R_q := ℝ
 
 /-- **Proposed boundary pressure term** (ansatz, not derived).

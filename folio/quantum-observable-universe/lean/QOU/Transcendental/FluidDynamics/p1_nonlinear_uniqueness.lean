@@ -14,7 +14,7 @@ initial data coincide for all `t ≥ 0`.*
 ## Formalisation notes
 - **Base ring (§7c) — `ℝ` is genuinely required here.** The statement uses
   `Real.exp` and order throughout (energies, norms, Gronwall bounds); this
-  block sits **after** the substrate→archimedean wall, so `ℝ` is the
+  block sits **after** the aether→archimedean wall, so `ℝ` is the
   correct base per §7c ("`ℝ` only when an archimedean construct is
   genuinely required").
 - **Non-degenerate conditional (§3b-cond cond. 5) — (c) is derived.**

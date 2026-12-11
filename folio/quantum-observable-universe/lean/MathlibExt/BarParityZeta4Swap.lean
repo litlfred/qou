@@ -25,7 +25,7 @@ translator is multiplication by `ζ₄ = i`.
 continuation of the evaluation.**  Here `ζ` multiplies the (already complex)
 *shape / coefficient* variable `x` — the geometric tetrahedron shape
 (`z = e^{iπ/3}` for `4₁`) or the cyclotomic/Habiro coefficient — **not** the real
-substrate evaluation point `q₀`.  So the bar-odd (decay/binding) object is
+aether evaluation point `q₀`.  So the bar-odd (decay/binding) object is
 obtained by ζ₄-transporting the *solved* bar-even (geometric) object
 **algebraically**, and then evaluating at the **same real `q₀`**.  No analytic
 continuation of the `q₀` evaluation off the real axis is needed: the `ζ = i`

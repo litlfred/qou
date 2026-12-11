@@ -21,7 +21,7 @@ LaTeX label: `def:contact-affine-chart`
 **Ground ring**: `R_q = ℤ[q, q⁻¹]` (Laurent polynomials over ℤ) names the
 canonical indeterminate `q`. The affine coordinate `Z = α_H / ι_ξ α` is a
 quotient, so its target is a *field* `R`; specialise via the fibre functor
-`ι : R_q → ℝ, q ↦ q₀` (the substrate→archimedean wall) before taking the
+`ι : R_q → ℝ, q ↦ q₀` (the aether→archimedean wall) before taking the
 deep-quantum archimedean limit.
 -/
 
@@ -74,7 +74,7 @@ theorem ContactAffineChart.affineCoord_welldefined {M : Type*} {R : Type*} [Fiel
 
 /-- The deep-quantum limit: `|Z|` is small when the Reeb contraction is
     large relative to the horizontal component (the archimedean image
-    `R = ℝ` of the substrate, after the fibre functor). -/
+    `R = ℝ` of the aether, after the fibre functor). -/
 -- Ref: [leitner2026] Chapter 1
 theorem deep_quantum_limit {M : Type*} {R : Type*}
     [Field R] [LinearOrder R] [IsStrictOrderedRing R]

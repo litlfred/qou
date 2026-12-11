@@ -77,7 +77,7 @@ noncomputable def ySign (_q : R) : R := 0
 `dim V_{(1,1,1)} = 1`.
 
 An identity of rational functions in `q`, hypothesised only on
-`q^2 + 1 ≠ 0` — no substrate value is involved. -/
+`q^2 + 1 ≠ 0` — no aether value is involved. -/
 theorem markov_normalisation_three (q : R) (hq : q ^ 2 + 1 ≠ 0) :
     yTriv q * 1 + yStd q * 2 + ySign q * 1 = 1 := by
   unfold yTriv yStd ySign

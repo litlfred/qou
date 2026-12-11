@@ -420,10 +420,10 @@ theorem omega_delta_one (q : ℝ) (hq : 1 < q) :
 
 `def:qns-unit-layers`: enstrophies convert between the layers by `(q − 1)²`,
 `Ω_sub = Ω_phys / (q − 1)²`.  If the data are held fixed in the **physical**
-layer, with physical enstrophy `Ω_phys > 0`, the substrate-layer value
+layer, with physical enstrophy `Ω_phys > 0`, the aether-layer value
 diverges like `(q − 1)^{−2}` by the conversion alone, whatever the dynamics.
 So that reading of Part A is satisfied with `α = 2` by unit conversion and
-carries no dynamical content; and the **substrate**-layer reading (data fixed
+carries no dynamical content; and the **aether**-layer reading (data fixed
 there) is the one refuted above inside `QNsWellposednessContext`. -/
 
 /-- **Unit-artifact divergence.**  For fixed `Ω_phys > 0`,

@@ -349,7 +349,9 @@ structure KnotEigenbasisData (q qi : R_q) (n : ℕ) where
 
     This is the combining step: Schur–Weyl provides the decomposition,
     Alexander provides the braid representative, and the Markov trace
-    confirms detection. -/
+    confirms detection.
+
+    **Wrapper (2026-12-11).** The paper cites the q-Schur–Weyl decomposition (part (1) of prop:knot-eigenbasis-complete) (`provedIn jimbo1986`); this declaration is a wrapper around the cited theorem and does not prove it. The decomposition, Alexander's theorem and summand detection are fields of `KnotEigenbasisData`; only the combining step is checked. Formalising the cited theorem in Lean is bean `qou-vaxh`. -/
 theorem knot_eigenbasis_complete {q qi : R_q} {n : ℕ}
     (kec : KnotEigenbasisData q qi n)
     (v : kec.decomp.tensorPower) :

@@ -14,7 +14,7 @@ namespace QOU.Archimedean
 
 /-- Abstract nuclear-binding-energy context. -/
 class IntegerStabilityContext where
-  /-- The substrate parameter `q`, with `q > 1`. -/
+  /-- The aether parameter `q`, with `q > 1`. -/
   q : ℝ
   q_gt_one : 1 < q
   /-- Coulomb scale `λ_C > 0`. -/

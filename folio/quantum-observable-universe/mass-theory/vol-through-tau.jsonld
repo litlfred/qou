@@ -12,7 +12,7 @@
   ],
   "label": "prop:vol-through-tau",
   "kind": "proposition",
-  "title": "$\\mathrm{Vol}(K)$ factors strictly through the fibre functor $\\tau$",
+  "title": "$\\mathrm{Vol}(K)$ factors through the fibre functor $\\tau$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor",
     "papers/quantum-observable-universe/blocks/conj-kashaev-volume-conjecture",

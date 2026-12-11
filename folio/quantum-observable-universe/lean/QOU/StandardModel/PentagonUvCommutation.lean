@@ -30,9 +30,9 @@ Substantive derivation: 4 steps in the narrative `.md`:
   4. Descent splitting: residual `R_q = u v - q • (v u)` lies in the
      descended subspace `im τ_desc` (`τ_desc R_q = R_q`), so its transient
      projection `τ_trans R_q = R_q - τ_desc R_q` vanishes
-     (`pentagon_uv_commutation_on_transient`), and when the descended
-     projection also vanishes (`τ_desc R_q = 0`), `u * v = q • (v * u)`
-     holds on the nose (`pentagon_uv_commutation_inter_level`).
+     (`pentagon_uv_commutation_on_transient`). The inter-level relation
+     `u * v = q • (v * u)` itself is the open conjecture; it is named, not
+     asserted, as `PentagonInterLevelCommutation`.
 
 ## Non-nilpotent graded jet-tower model (`JetSeq R := ℕ → R`)
 
@@ -266,21 +266,21 @@ theorem pentagon_uv_commutation_on_transient
     abel
   exact sub_eq_zero.mp (hsub.trans h0)
 
-/-- **Exact inter-level quantum-torus commutation on the transient kernel.**
-    When the descended residual vanishes (`tau_desc R_q = 0`), the lifted
-    operators satisfy `u * v = q • (v * u)` on the nose. -/
--- Ref: [conj:pentagon-uv-commutation]
-theorem pentagon_uv_commutation_inter_level
-    (d : PentagonInterLevelDescent R A)
-    (hker : d.tau_desc d.residual = 0) :
-    d.u * d.v = d.q • (d.v * d.u) := by
-  have hres : d.residual = 0 := by
-    unfold residual at hker ⊢
-    rw [← d.residual_in_descended]
-    exact hker
-  exact sub_eq_zero.mp hres
-
 end PentagonInterLevelDescent
+
+/-- **The statement of `conj:pentagon-uv-commutation`, named and not asserted.**
+    For an inter-level descent datum `d`, the lifted pair `u = Ũ_i Ũ_j` and the
+    singleton `v = Ũ_k` satisfy the quantum-torus relation `u v = q v u`.
+
+    This is a `Prop`, not a theorem: nothing here proves it, and no hypothesis
+    supplies it. The objects it should be applied to, the operator lifts of the
+    traced volumes at adjacent jet levels together with the operator
+    quantisation of the descent involution, are not yet constructed; until
+    they are, `d` ranges over arbitrary descent data. -/
+-- Ref: [leitner2026] conj:pentagon-uv-commutation
+def PentagonInterLevelCommutation {R : Type u} {A : Type u}
+    [CommRing R] [Ring A] [Algebra R A] (d : PentagonInterLevelDescent R A) : Prop :=
+  d.u * d.v = d.q • (d.v * d.u)
 
 /-! ## Non-nilpotent graded jet-tower operator model (`JetSeq R := ℕ → R`)
 
@@ -451,8 +451,8 @@ def jetPentagonDescent {R : Type u} [CommRing R] (q : R) :
   residual_in_descended := by
     rw [jetScaleQ_mul_jetAscend_eq_q_smul q, sub_self, map_zero]
 
-/-- The descended residual of `jetPentagonDescent q` vanishes unconditionally, discharging
-    `pentagon_uv_commutation_inter_level` without contradictory hypotheses. -/
+/-- The descended residual of `jetPentagonDescent q` vanishes unconditionally: the jet-sequence
+    model satisfies `u * v = q • (v * u)` exactly (`jetScaleQ_mul_jetAscend_eq_q_smul`). -/
 theorem jetPentagonDescent_residual_eq_zero {R : Type u} [CommRing R] (q : R) :
     (jetPentagonDescent q).tau_desc (jetPentagonDescent q).residual = 0 := by
   unfold PentagonInterLevelDescent.residual jetPentagonDescent

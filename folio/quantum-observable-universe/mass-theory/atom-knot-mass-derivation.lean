@@ -46,6 +46,7 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Topology.Basic
 import Mathlib.Tactic
+import HeckeTemperleyLieb.MarkovTraceOnHecke
 
 namespace QOU.BraidKnot
 
@@ -68,8 +69,6 @@ structure MassDerivationCertificate where
   nu_SDP_factor : ℕ                  -- structural prefactor: SDP-solution multiplicity in Wedderburn decomp (was rho_factor)
   markov_trace_at_q0_hp50 : String   -- ≥ 50-dps tr_M(T_w)|_{q=q_0}
   B_pred_MeV : ℝ                     -- m_e · ν_SDP · m(𝔥)|_{q=q_0}
-  B_AME_MeV : ℝ                      -- AME 2020 reference
-  err_ppb : ℤ                        -- residual in ppb
   methodology : DerivationMethodology
   filtration_certificate_path : String  -- path to gb-filtration witness
   jet_order_log_path : String           -- path to gb-filtration witness
@@ -185,15 +184,12 @@ theorem categorical_mass_invariant_finite (T_w : Type*) :
     2026-11-20 (owner, bean `qou-w8cg`): this predicate also required
     `|B_pred − B_AME| ≤ B_AME/4`. The largest recorded miss is 19.5 % (⁴⁰Ca),
     so the 25 % bound was sized to the data — a fit under the no-fitting rule.
-    It is dropped. The AME comparison is kept as recorded data
-    (`ameRelativeResidual`), with no bound asserted. -/
+    It is dropped. 2026-12-11 (owner ruling "Symbolic + remark
+    (Recommended)"): the AME reference field, the recorded residual and the
+    per-atom certificates are removed from Lean; the comparison is in
+    `rem:atom-knot-mass-derivation-measured-comparison`. -/
 def MassIdentity (cert : MassDerivationCertificate) : Prop :=
   cert.B_pred_MeV ≥ 0
-
-/-- The recorded relative residual `|B_pred − B_AME| / B_AME` against AME 2020.
-    Data for comparison; no theorem bounds it. -/
-noncomputable def ameRelativeResidual (cert : MassDerivationCertificate) : ℝ :=
-  |cert.B_pred_MeV - cert.B_AME_MeV| / cert.B_AME_MeV
 
 -- **Substrate axiom (S2).** Yekutieli + collapse + Archimedean
 -- realization ⇒ the mass identity `B(𝔥) := m_e · M(𝔥)|_{q=q_0}`
@@ -288,21 +284,70 @@ theorem atom_knot_mass_derivation [h : AtomKnotMassDerivationConjecture]
 theorem yekutieli_of_inhabited (T_w : Type*) [Inhabited T_w] :
     YekutieliFiniteSliceMultiplicativeTrace T_w := ⟨default⟩
 
-/-! ## Per-atom witness theorems
+/-! ## The categorical mass invariant, symbolically
 
-    For each AME-validated atom in `mass-table-ppb.witness.json`,
-    construct a canonical `MassDerivationCertificate` with the
-    recorded `B_pred_MeV` value and prove `MassIdentity` directly
-    (no recourse to the substrate axiom).  `MassIdentity` reduces
-    to `B_pred_MeV ≥ 0` which is `Decidable` for any concrete
-    real-literal cert — we close each by `norm_num`. (Until 2026-11-20 these
-    also proved the 25 % AME bound; that bound is removed as fitted.)  These are
-    `theorem`s, not `axiom`-instances.
+    `M(𝔥) = ν_SDP · [tr_M(T_w) + tower(T_w) + tr_M(C_{dim_q})]` and
+    `B(𝔥) = m_e · M(𝔥)`, with every term a free symbol in a commutative
+    ring. No evaluated or measured value enters (owner ruling 2026-12-11,
+    "Symbolic + remark (Recommended)"). Until 2026-12-11 this section held
+    ten per-atom certificates carrying the recorded predictions and the
+    AME 2020 values, each closed by `norm_num`; they are kept byte-identical
+    in the Recycle Bin at
+    `fsh-guts/retired-lean/measured-to-symbolic-2026-12-11/mass-theory/atom-knot-mass-derivation.lean`
+    (fsh-guts commit 7726067ad), and the numbers are in
+    `rem:atom-knot-mass-derivation-measured-comparison`. -/
 
-    Ref: `computations/mass-table-ppb.witness.json`. -/
+section Symbolic
 
-private def witnessCert (name : String) (Z A : ℕ) (B_pred B_AME : ℝ)
-    (err_ppb : ℤ) : MassDerivationCertificate :=
+variable {R : Type*} [CommRing R]
+
+/-- The categorical mass invariant `ν_SDP · [tr_M(T_w) + tower(T_w) + tr_M(C_{dim_q})]`
+    for a multiplicity `ν` and the three trace terms as symbols. -/
+def categoricalMassInvariant (ν : ℕ) (trT tower trC : R) : R :=
+  (ν : R) * (trT + tower + trC)
+
+/-- The realised binding `m_e · M(𝔥)`. -/
+def realisedBinding (mₑ : R) (ν : ℕ) (trT tower trC : R) : R :=
+  mₑ * categoricalMassInvariant ν trT tower trC
+
+/-- The realised binding is additive in the three terms:
+    `B = ν·m_e·tr_M(T_w) + ν·m_e·tower(T_w) + ν·m_e·tr_M(C_{dim_q})`. -/
+theorem realisedBinding_expand (mₑ : R) (ν : ℕ) (trT tower trC : R) :
+    realisedBinding mₑ ν trT tower trC =
+      (ν : R) * mₑ * trT + (ν : R) * mₑ * tower + (ν : R) * mₑ * trC := by
+  unfold realisedBinding categoricalMassInvariant; ring
+
+/-- Multiplicity `ν` scales the binding: `B(ν) = ν · B(1)`. -/
+theorem realisedBinding_nu (mₑ : R) (ν : ℕ) (trT tower trC : R) :
+    realisedBinding mₑ ν trT tower trC = (ν : R) * realisedBinding mₑ 1 trT tower trC := by
+  unfold realisedBinding categoricalMassInvariant; push_cast; ring
+
+end Symbolic
+
+/-- The realised binding is non-negative when the scale and the three terms
+    are (archimedean side: an ordered ring). -/
+theorem realisedBinding_nonneg {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] (mₑ : R) (ν : ℕ) (trT tower trC : R)
+    (hm : 0 ≤ mₑ) (h1 : 0 ≤ trT) (h2 : 0 ≤ tower) (h3 : 0 ≤ trC) :
+    0 ≤ realisedBinding mₑ ν trT tower trC := by
+  unfold realisedBinding categoricalMassInvariant
+  have : (0 : R) ≤ (ν : R) := Nat.cast_nonneg ν
+  positivity
+
+/-- **Mass identity from the realisation, for any certificate.** A
+    certificate whose prediction is `m_e · M` with `m_e ≥ 0` and `M ≥ 0`
+    satisfies `MassIdentity`. Symbols only; this replaces the ten per-atom
+    `norm_num` checks. -/
+theorem massIdentity_of_realisation (cert : MassDerivationCertificate)
+    (mₑ M : ℝ) (hm : 0 ≤ mₑ) (hM : 0 ≤ M) (hB : cert.B_pred_MeV = mₑ * M) :
+    MassIdentity cert := by
+  show cert.B_pred_MeV ≥ 0
+  rw [hB]; exact mul_nonneg hm hM
+
+/-- A certificate with the given name, level, strand count and predicted
+    binding; the remaining fields are empty. Used only for `refutingCert`. -/
+private def witnessCert (name : String) (Z A : ℕ) (B_pred : ℝ) :
+    MassDerivationCertificate :=
   { particle_name := name
     ell := A
     n_0 := Z + A
@@ -311,92 +356,10 @@ private def witnessCert (name : String) (Z A : ℕ) (B_pred B_AME : ℝ)
     nu_SDP_factor := 1
     markov_trace_at_q0_hp50 := ""
     B_pred_MeV := B_pred
-    B_AME_MeV := B_AME
-    err_ppb := err_ppb
     methodology := DerivationMethodology.principledDerivation
     filtration_certificate_path := ""
     jet_order_log_path := ""
     spectral_sequence_collapse_at := 2 }
-
-/-- Deuterium witness certificate (²H, B_pred ≈ 2.2488 MeV). -/
-def deuterium_cert : MassDerivationCertificate :=
-  witnessCert "2H" 1 2 2.2488207948647343 2.22456612 10903104
-
-theorem mass_identity_deuterium : MassIdentity deuterium_cert := by
-  show (2.2488207948647343 : ℝ) ≥ 0
-  norm_num
-
-/-- Tritium witness certificate (³H, B_pred ≈ 8.4686 MeV). -/
-def tritium_cert : MassDerivationCertificate :=
-  witnessCert "3H" 1 3 8.46859838653302 8.4817984 (-1556275)
-
-theorem mass_identity_tritium : MassIdentity tritium_cert := by
-  show (8.46859838653302 : ℝ) ≥ 0
-  norm_num
-
-/-- Helium-3 witness certificate (³He, B_pred ≈ 7.4889 MeV). -/
-def helium3_cert : MassDerivationCertificate :=
-  witnessCert "3He" 2 3 7.48891930977096 7.7180375 (-29686069)
-
-theorem mass_identity_helium3 : MassIdentity helium3_cert := by
-  show (7.48891930977096 : ℝ) ≥ 0
-  norm_num
-
-/-- Helium-4 witness certificate (⁴He, B_pred ≈ 29.956 MeV). -/
-def helium4_cert : MassDerivationCertificate :=
-  witnessCert "4He" 2 4 29.95567723908384 28.2956912 58665683
-
-theorem mass_identity_helium4 : MassIdentity helium4_cert := by
-  show (29.95567723908384 : ℝ) ≥ 0
-  norm_num
-
-/-- Beryllium-8 witness certificate (⁸Be, B_pred ≈ 62.338 MeV). -/
-def beryllium8_cert : MassDerivationCertificate :=
-  witnessCert "8Be" 4 8 62.338343981930535 56.49951 103343091
-
-theorem mass_identity_beryllium8 : MassIdentity beryllium8_cert := by
-  show (62.338343981930535 : ℝ) ≥ 0
-  norm_num
-
-/-- Carbon-12 witness certificate (¹²C, B_pred ≈ 97.148 MeV). -/
-def carbon12_cert : MassDerivationCertificate :=
-  witnessCert "12C" 6 12 97.1480002285401 92.16175 54103250
-
-theorem mass_identity_carbon12 : MassIdentity carbon12_cert := by
-  show (97.1480002285401 : ℝ) ≥ 0
-  norm_num
-
-/-- Oxygen-16 witness certificate (¹⁶O, B_pred ≈ 134.385 MeV). -/
-def oxygen16_cert : MassDerivationCertificate :=
-  witnessCert "16O" 8 16 134.38464597891252 127.61929 53012017
-
-theorem mass_identity_oxygen16 : MassIdentity oxygen16_cert := by
-  show (134.38464597891252 : ℝ) ≥ 0
-  norm_num
-
-/-- Neon-20 witness certificate (²⁰Ne, B_pred ≈ 174.048 MeV). -/
-def neon20_cert : MassDerivationCertificate :=
-  witnessCert "20Ne" 10 20 174.0482812330478 160.64486 83435108
-
-theorem mass_identity_neon20 : MassIdentity neon20_cert := by
-  show (174.0482812330478 : ℝ) ≥ 0
-  norm_num
-
-/-- Magnesium-24 witness certificate (²⁴Mg, B_pred ≈ 216.139 MeV). -/
-def magnesium24_cert : MassDerivationCertificate :=
-  witnessCert "24Mg" 12 24 216.1389059909459 198.2569 90196134
-
-theorem mass_identity_magnesium24 : MassIdentity magnesium24_cert := by
-  show (216.1389059909459 : ℝ) ≥ 0
-  norm_num
-
-/-- Calcium-40 witness certificate (⁴⁰Ca, B_pred ≈ 408.771 MeV). -/
-def calcium40_cert : MassDerivationCertificate :=
-  witnessCert "40Ca" 20 40 408.771300060167 342.05212 195055596
-
-theorem mass_identity_calcium40 : MassIdentity calcium40_cert := by
-  show (408.771300060167 : ℝ) ≥ 0
-  norm_num
 
 /-! ## Upstream-substrate-bridge cross-reference (item #5)
 
@@ -417,19 +380,12 @@ theorem mass_identity_calcium40 : MassIdentity calcium40_cert := by
     * `complete_upstream_discharge R q q_ℝ z G z_G` (aggregate
       over all 7 substrate axioms)
 
-    The per-atom `MassIdentity` theorems below use direct
-    `norm_num` proofs on the certificate's `B_pred_MeV` /
-    `B_AME_MeV` values — no recourse to the substrate axiom or
-    upstream bridge needed.  The bridge is documented for
-    downstream consumers who need the substrate-axiom layer
-    discharged.
+    `massIdentity_of_realisation` above derives `MassIdentity` from
+    the realisation `B = m_e · M` for any certificate; the bridge is
+    documented for downstream consumers who need the substrate-axiom
+    layer discharged.
 
     Cross-reference: `QOU.Mathlib.UpstreamSubstrateBridge`. -/
-
-/-- The collection of witness-validated atoms.  Each has a
-    `MassIdentity` theorem (above) proved without recourse to the
-    substrate axiom. -/
-def witnessedAtomCount : ℕ := 10
 
 /-! ## Why S2 needs `IsPipelineDerived`: the unrestricted shape is false
 
@@ -456,37 +412,19 @@ theorem unrestrictedS2_entails_all (h : UnrestrictedS2)
     `MassDerivationCertificate`, which is the point — nothing in the type
     records that a certificate came from the categorical chain. -/
 def refutingCert : MassDerivationCertificate :=
-  witnessCert "refuting" 0 0 (-1) 0 0
+  witnessCert "refuting" 0 0 (-1)
 
 /-- **The unrestricted S2 shape is false**, hence the class carrying it had no
     instance and every theorem conditional on it was vacuous.
 
     Scope: this is a **structural exclusion** about the *encoding*. It says
     nothing about whether the pipeline's own certificates satisfy the mass
-    identity — the ten below are proved directly, without the class. -/
+    identity. -/
 theorem not_unrestrictedS2 : ¬ UnrestrictedS2 := by
   intro h
   have hm := unrestrictedS2_entails_all h refutingCert
   have hneg : (-1 : ℝ) ≥ 0 := hm
   linarith
-
-/-- All 10 witness-validated atoms satisfy `MassIdentity`,
-    proved as a conjunction of the per-atom theorems above. -/
-theorem mass_identity_witnessed_atoms_all_proved :
-    MassIdentity deuterium_cert ∧
-    MassIdentity tritium_cert ∧
-    MassIdentity helium3_cert ∧
-    MassIdentity helium4_cert ∧
-    MassIdentity beryllium8_cert ∧
-    MassIdentity carbon12_cert ∧
-    MassIdentity oxygen16_cert ∧
-    MassIdentity neon20_cert ∧
-    MassIdentity magnesium24_cert ∧
-    MassIdentity calcium40_cert :=
-  ⟨mass_identity_deuterium, mass_identity_tritium, mass_identity_helium3,
-   mass_identity_helium4, mass_identity_beryllium8, mass_identity_carbon12,
-   mass_identity_oxygen16, mass_identity_neon20, mass_identity_magnesium24,
-   mass_identity_calcium40⟩
 
 /-! ## Per-atom Hecke-level mapping (cohort wiring)
 
@@ -526,21 +464,6 @@ def cohortNameForAtom (cert : MassDerivationCertificate) : String :=
   | 8 => "n8_cohort"
   | _ => "compound (multi-Hecke)"
 
-/-- For every witness-validated atom in the collection, the
-    cohort lookup returns a non-empty string. -/
-theorem cohortName_nonempty :
-    cohortNameForAtom deuterium_cert ≠ "" ∧
-    cohortNameForAtom tritium_cert ≠ "" ∧
-    cohortNameForAtom helium3_cert ≠ "" ∧
-    cohortNameForAtom helium4_cert ≠ "" ∧
-    cohortNameForAtom beryllium8_cert ≠ "" ∧
-    cohortNameForAtom carbon12_cert ≠ "" ∧
-    cohortNameForAtom oxygen16_cert ≠ "" ∧
-    cohortNameForAtom neon20_cert ≠ "" ∧
-    cohortNameForAtom magnesium24_cert ≠ "" ∧
-    cohortNameForAtom calcium40_cert ≠ "" := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
-
 /-- Pipeline stages (post-revision: single categorical pipeline). -/
 inductive PipelineStage where
   | jointTowerSdp                    -- 1 — produces canonical T_w + filtration
@@ -564,5 +487,101 @@ def pipelineStatus : PipelineStage → String
   | PipelineStage.ameCompare => "OK — mass-table-ppb witness"
   | PipelineStage.methodologyTag => "OK — methodology-deprecation.witness.json"
   | PipelineStage.postArchimedeanNaming => "OK as borrowed theorem (volume conjecture)"
+
+
+/-! ## The mass invariant on the actual Markov trace of `H₃(q)` (added 2026-12-11)
+
+The symbolic section above treats `tr_M(T_w)` and `tr_M(C_{dim_q})` as free
+symbols.  Here they are the actual Markov trace of `H₃(q)`:
+`QOU.Machinery.H3.trM z h` on the Gröbner–Shirshov normal-form module
+`Fin 6 → R` (basis `γ, σ₀, σ₁, L₊, L₋, e⁻`, weights `1, z, z, z², z², hz² + z`,
+`h = q − q⁻¹`), whose cyclicity and Markov property are proved in that file.
+A braid word is reduced to normal form by the right actions of the generators;
+an inverse letter acts as `σᵢ⁻¹ = σᵢ − h` (the Hecke relation
+`σᵢ² = hσᵢ + 1`).  The tower term stays a symbol: it is transcendental
+(a sum of quantum dilogarithms) and has no ring-level value. -/
+
+section ActualTrace
+
+open QOU.Machinery.H3
+
+variable {R : Type*} [CommRing R]
+
+/-- Right action of one braid letter `(i, ε)` on the normal-form module:
+    `σ₀` or `σ₁` for `ε = true`, and `σᵢ⁻¹ = σᵢ − h` for `ε = false`. -/
+def letterAct (h : R) : Bool × Bool → (Fin 6 → R) → (Fin 6 → R)
+  | (false, true), v => mulσ₀ h v
+  | (true, true), v => mulσ₁ h v
+  | (false, false), v => mulσ₀ h v - h • v
+  | (true, false), v => mulσ₁ h v - h • v
+
+/-- The unit `γ = 1` of `H₃(q)` in normal-form coordinates. -/
+def nfOne : Fin 6 → R := ![1, 0, 0, 0, 0, 0]
+
+/-- The normal form of the Hecke element `T_w` of a braid word `w` (letters
+    `(generator, sign)`, generator `false = σ₀`, `true = σ₁`), read left to
+    right. -/
+def wordNF (h : R) (w : List (Bool × Bool)) : Fin 6 → R :=
+  w.foldl (fun v a => letterAct h a v) nfOne
+
+/-- The inverse letter really inverts the generator: `σ₀ · (σ₀ − h) = 1` on
+    the normal-form module (the Hecke relation). -/
+theorem letterAct_inv_σ₀ (h : R) (v : Fin 6 → R) :
+    letterAct h (false, false) (letterAct h (false, true) v) = v := by
+  funext i
+  fin_cases i <;> simp [letterAct, mulσ₀]
+
+/-- The categorical mass invariant of a braid word in `H₃(q)`, on the actual
+    Markov trace: `ν · [tr_M(T_w) + tower + tr_M(C)]`, for a central (or any)
+    element `C` of `H₃(q)` in normal form and a symbolic tower term. -/
+def massInvariantH3 (ν : ℕ) (z h : R) (w : List (Bool × Bool)) (tower : R)
+    (C : Fin 6 → R) : R :=
+  (ν : R) * (trM z h (wordNF h w) + tower + trM z h C)
+
+/-- **The mass identity on the actual traces.**  For every braid word `w` in
+    `B₃`, every element `C` of `H₃(q)` and every tower term,
+    `M = ν · [tr_M(T_w) + tower + tr_M(C)]` is the categorical mass invariant
+    of the symbolic section evaluated on the Markov trace of `H₃(q)`, and the
+    two trace terms combine into one trace:
+    `M = ν · [tr_M(T_w + C) + tower]`. -/
+theorem atom_knot_mass_identity (ν : ℕ) (z h : R) (w : List (Bool × Bool)) (tower : R)
+    (C : Fin 6 → R) :
+    massInvariantH3 ν z h w tower C =
+        categoricalMassInvariant ν (trM z h (wordNF h w)) tower (trM z h C) ∧
+      massInvariantH3 ν z h w tower C =
+        (ν : R) * (trM z h (wordNF h w + C) + tower) := by
+  refine ⟨rfl, ?_⟩
+  unfold massInvariantH3
+  rw [trM_add]; ring
+
+/-- The realised binding `m_e · M` on the actual traces splits into the three
+    contributions `ν m_e tr_M(T_w)`, `ν m_e tower`, `ν m_e tr_M(C)`. -/
+theorem atom_knot_binding_expand (mₑ : R) (ν : ℕ) (z h : R) (w : List (Bool × Bool))
+    (tower : R) (C : Fin 6 → R) :
+    mₑ * massInvariantH3 ν z h w tower C =
+      (ν : R) * mₑ * trM z h (wordNF h w) + (ν : R) * mₑ * tower +
+        (ν : R) * mₑ * trM z h C := by
+  unfold massInvariantH3; ring
+
+/-- The mass invariant is invariant under conjugating the braid element:
+    `tr_M(u · T_w) = tr_M(T_w · u)` (cyclicity of the Markov trace), so `M`
+    depends on `T_w` only through its class under conjugation. -/
+theorem massInvariantH3_trace_cyclic (z h : R) (u v : Fin 6 → R) :
+    trM z h (mulNF h u v) = trM z h (mulNF h v u) :=
+  trM_cyclic z h u v
+
+/-- Worked value: the electron word `σ₀σ₁σ₀` (Hopf-link closure in `B₃`) has
+    normal form `e⁻` and Markov trace `h z² + z`. -/
+theorem trM_electron_word (z h : R) :
+    trM z h (wordNF h [(false, true), (true, true), (false, true)]) = h * z ^ 2 + z := by
+  simp [wordNF, letterAct, nfOne, trM, TRM, mulσ₀, mulσ₁, Fin.sum_univ_succ]
+
+/-- Worked value: the trefoil word `σ₀³` has Markov trace `h + (1 + h²) z`. -/
+theorem trM_trefoil_word (z h : R) :
+    trM z h (wordNF h [(false, true), (false, true), (false, true)]) =
+      h + (1 + h ^ 2) * z := by
+  simp [wordNF, letterAct, nfOne, trM, TRM, mulσ₀, Fin.sum_univ_succ]; ring
+
+end ActualTrace
 
 end QOU.BraidKnot

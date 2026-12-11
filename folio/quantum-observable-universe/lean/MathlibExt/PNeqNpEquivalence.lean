@@ -7,7 +7,7 @@ Structural companion to [`QouPNeqNp`](QouPNeqNp.lean) /
 [`conj:qou-p-neq-np`](../../../quantum-observable-universe/information-theory/qou-p-neq-np.md).
 The conjecture asserts an *equivalence*
 $\mathrm{P} \neq \mathrm{NP} \iff \mathrm{res}_{\mathcal{R}}(\chi(A)) \neq 0$
-at the non-torsion substrate point $q_0$.  This module decomposes the
+at the non-torsion aether point $q_0$.  This module decomposes the
 equivalence into its two directions and proves — **sorry-free** —
 everything that is not the irreducible open kernel:
 
@@ -29,7 +29,7 @@ everything that is not the irreducible open kernel:
   transparent torsion levels are exactly the
   Jaeger--Vertigan--Welsh tractable set $n \mid 6$.
 * `nontorsion_of_one_lt` — any real $q > 1$ (in particular the
-  substrate $q_0 \approx 1.10998$) is non-torsion in
+  aether $q_0 \approx 1.10998$) is non-torsion in
   $\mathbb{G}_m(\mathbb{R})$: no positive power returns to $1$, so no
   finite Kummer level applies.
 
@@ -98,7 +98,7 @@ theorem conclusion_of_faithful {P : Prop} {r : ℝ} (hr : r ≠ 0)
 theorem chi_mod_vanishes_iff (n : ℤ) : (-6 : ℤ) % n = 0 ↔ n ∣ 6 := by
   rw [← Int.dvd_iff_emod_eq_zero, dvd_neg]
 
-/-- **The substrate point is non-torsion (sorry-free).**  Any real
+/-- **The aether point is non-torsion (sorry-free).**  Any real
     $q > 1$ — in particular $q_0 \approx 1.10998$ — has no positive
     power equal to $1$, so no finite Kummer level applies to it:
     $q_0$ sits permanently outside the transparent set. -/
@@ -207,7 +207,7 @@ $[n]_q! \neq 0$).  Stage 1 formalises the parameter-side condition
 that any real $q > 1$ satisfies it at **every** rank, carries the
 criterion itself as a cited hypothesis class (`WenzlCriterion`, no
 instance: the Hecke radical theory is stage 2, bean `qou-vndn`), and
-composes end-to-end: for the substrate $q_0 > 1$ the semisimplicity
+composes end-to-end: for the aether $q_0 > 1$ the semisimplicity
 hypothesis of `counting_faithfulness` is *discharged*, so the
 companion faithfulness needs only the two cited classes plus
 $\mathrm{FP} \neq \#\mathrm{P}$.  Notably the residual drops out: the
@@ -232,7 +232,7 @@ theorem wenzlGeneric_of_nontorsion {M : Type*} [Monoid M] {q : M}
     (h : ∀ k : ℕ, k ≠ 0 → q ^ k ≠ 1) (n : ℕ) : WenzlGeneric q n :=
   fun k h2 _ => h k (by omega)
 
-/-- **The substrate is Wenzl-generic at every rank (sorry-free).**
+/-- **The aether is Wenzl-generic at every rank (sorry-free).**
     Any real $q > 1$ — in particular $q_0 \approx 1.10998$ — satisfies
     the Wenzl genericity condition for all $n$: the semisimplicity
     *hypothesis* is discharged by pure order arithmetic. -/
@@ -260,13 +260,13 @@ theorem semisimple_of_one_lt {q : ℝ} {ss : ℕ → Prop}
   W.semisimple_of_generic n (wenzlGeneric_of_one_lt hq n)
 
 /-- **End-to-end companion faithfulness, bridge discharged (sorry-free
-    modulo the two cited classes).**  For the real substrate
+    modulo the two cited classes).**  For the real aether
     $q_0 > 1$: given $\mathrm{FP} \neq \#\mathrm{P}$, exact Jones
     evaluation at $q_0$ is not polynomial-time.  The semisimplicity
     leg is *supplied* (Wenzl genericity from $q_0 > 1$), no longer
     assumed — and the obstruction residual does not appear: the
     reachable counting statement depends only on the genericity of the
-    substrate parameter.  What remains open beyond citations is
+    aether parameter.  What remains open beyond citations is
     exactly the pair displayed by `faithfulness_of_transfer`. -/
 theorem counting_faithfulness_of_one_lt {q : ℝ} {ss : ℕ → Prop}
     {JonesInFP FPeqSharpP PeqNP : Prop}

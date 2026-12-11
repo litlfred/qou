@@ -131,6 +131,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c9f7fbb83009",
+          "ts": "2d062d9da723",
+          "lean": "405b74ba81a4",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/MarkovTraceProduct.lean"
+        },
+        "result": "pass",
+        "notes": "Lean proves tr of a generator-monotone chain word = ∏(z a_i + b_i) for every Markov trace from the Markov axiom; rotation by cyclicity and the interleaved counterexample are separate theorems.",
+        "reviewed_at": "2026-12-11T16:41:08.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.Hecke.markov_trace_product (lean/HeckeTemperleyLieb/MarkovTraceProduct.lean:118) proves T.tr (chainListWord T cs n) = chainProduct T.z cs = ∏ vertexVolume (z·a_i + b_i) for any MarkovTrace T, where each chain is a reduced letter a_iσ_i + b_i, matching the .md's product formula with z the trace's parameter."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -536,6 +556,26 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "c9f7fbb83009",
+          "ts": "2d062d9da723",
+          "lean": "405b74ba81a4",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/MarkovTraceProduct.lean"
+        },
+        "result": "pass",
+        "notes": "Lean proves tr of a generator-monotone chain word = ∏(z a_i + b_i) for every Markov trace from the Markov axiom; rotation by cyclicity and the interleaved counterexample are separate theorems.",
+        "reviewed_at": "2026-12-11T16:41:08.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.Hecke.markov_trace_product (lean/HeckeTemperleyLieb/MarkovTraceProduct.lean:118) proves T.tr (chainListWord T cs n) = chainProduct T.z cs = ∏ vertexVolume (z·a_i + b_i) for any MarkovTrace T, where each chain is a reduced letter a_iσ_i + b_i, matching the .md's product formula with z the trace's parameter."
       }
     ],
     "da-citation-misuse": [

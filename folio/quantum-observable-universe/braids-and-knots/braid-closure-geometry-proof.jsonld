@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-braid-closure-geometry"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidClosure.lcm_componentLengths",
+  "leanRef": "qou:QOU.BraidsAndKnots.BraidClosure.braid_closure_geometry",
   "text": "braid-closure-geometry-proof.md",
   "provenance": "authored"
 }

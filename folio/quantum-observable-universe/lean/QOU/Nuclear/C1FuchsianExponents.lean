@@ -37,7 +37,7 @@ factorisation `(q−1)² − 4(q−1) = (q−1)(q−5)` are **not** introduced h
 predate this file in [`C1ZeroSideExponents.lean`](C1ZeroSideExponents.lean)
 (bean `qou-wgnx`), over a generic `CommRing` rather than the `ℚ[X]` used here,
 and that file additionally proves the exponents are a **conjugate pair** for
-`1 < q < 5` (so the substrate `q₀ ≈ 1.11` is inside) and that `|t|² = q−1`.
+`1 < q < 5` (so the aether `q₀ ≈ 1.11` is inside) and that `|t|² = q−1`.
 Neither is reproved here.  What is genuinely new below is only the
 **non-square** proof.
 

@@ -670,6 +670,26 @@
         "reviewed_at": "2026-11-24T09:17:42.955Z",
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "70364e36a75e",
+          "ts": "cd2ba4119e5a",
+          "lean": "8742f5e16906",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Nuclear/InterfaceScalar.lean"
+        },
+        "result": "pass",
+        "notes": "Repeat-stabilisation forces z^2 = hz + 1, which fails at z = q^3/(q^2+1) for all q > 0.",
+        "reviewed_at": "2026-12-11T16:45:26.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "markov_stabilisation_fails_on_repeat (Nuclear/InterfaceScalar.lean:523) assumes linear tr, sigma^2 = (q-q^-1) sigma + 1, tr 1 = 1, tr sigma = q^3/(q^2+1), q > 0, and concludes tr(sigma*sigma) != z * tr sigma; markov_repeat_forces_quadratic and conventionD_markov_defect(_neg) give the .md's z^2 = hz+1 implication and the closed-form negative defect."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1684,6 +1704,26 @@
         "reviewed_at": "2026-11-24T09:17:42.955Z",
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "70364e36a75e",
+          "ts": "cd2ba4119e5a",
+          "lean": "8742f5e16906",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Nuclear/InterfaceScalar.lean"
+        },
+        "result": "pass",
+        "notes": "Repeat-stabilisation forces z^2 = hz + 1, which fails at z = q^3/(q^2+1) for all q > 0.",
+        "reviewed_at": "2026-12-11T16:45:26.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "markov_stabilisation_fails_on_repeat (Nuclear/InterfaceScalar.lean:523) assumes linear tr, sigma^2 = (q-q^-1) sigma + 1, tr 1 = 1, tr sigma = q^3/(q^2+1), q > 0, and concludes tr(sigma*sigma) != z * tr sigma; markov_repeat_forces_quadratic and conventionD_markov_defect(_neg) give the .md's z^2 = hz+1 implication and the closed-form negative defect."
       }
     ],
     "da-citation-misuse": [

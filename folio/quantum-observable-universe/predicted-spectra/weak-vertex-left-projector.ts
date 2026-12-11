@@ -13,6 +13,11 @@ export default proposition({
   authorNotes: [
     { kind: "status", date: "2026-12-11", body: "lean.ref is the sibling bundle `weak_vertex_left_projector` (boxed identity and consequences 1–3, over an ordered field). The statement now names the ordered field, the $|q| = 1$ convention and the hypothesis $P_L \\neq 0$ of consequence 1 (standing rule 2). The knot-level scope and the provenance of $W$ are in `rem:weak-vertex-left-projector-scope` (rule 3)." },
     {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Restated (owner card 2026-12-11, \"Apply all\"): the hypothesis P_L != 0 (Lean hL : leftLine q s != 0) is now in the statement; the Lean ref points to the bundled theorem weak_vertex_left_projector (identity plus consequences 1-3); the H_3 knot-level trace paragraph, its computation (moved from the proof) and the -9.33% at q0 are now a remark, not formalised.",
+    },
+    {
       kind: "note",
       date: "2026-11-15",
       body:

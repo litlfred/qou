@@ -25,7 +25,7 @@ Per [`mass-endomorphism-conjecture.md` §"Established results"]:
   `Vol(K)` (transcendental) are *different* knot invariants; the only known
   bridge is the Volume Conjecture
   \cite{kashaev1997, murakami-murakami2001}. The transient brane tower
-  `Σ Φ_q(z_i)` is conjectured to close this gap at the substrate `q_0`.
+  `Σ Φ_q(z_i)` is conjectured to close this gap at the aether `q_0`.
 
 ## What this carrier does (§3b-cond non-degenerate)
 

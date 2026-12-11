@@ -1391,6 +1391,27 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9f05ef1d083d",
+          "ts": "7bc6ffe73b7b",
+          "lean": "04dc5d2f2a9e",
+          "lean_ref": "5074e5165553",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/SU2EmergenceRankForced.lean"
+        },
+        "result": "pass",
+        "notes": "Rank-naturality with r = 1, dagger and det hypotheses give N = 2 and G ⊆ SU(N), as the .md states.",
+        "reviewed_at": "2026-12-11T17:00:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.su2_emergence_of_rankNaturality (Core/SU2EmergenceRankForced.lean:158) takes [RankNaturality N s 1], G with g * star g = 1 and det g = 1, and proves N = 2 ∧ ∀ g ∈ G, g ∈ specialUnitaryGroup (Fin N) ℂ; RankNaturality is the Prop class span : s + r = n^2, signed : s - r = n."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1662,6 +1683,27 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9f05ef1d083d",
+          "ts": "7bc6ffe73b7b",
+          "lean": "04dc5d2f2a9e",
+          "lean_ref": "5074e5165553",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/SU2EmergenceRankForced.lean"
+        },
+        "result": "pass",
+        "notes": "Objection rebutted: RankNaturality N s 1 is the .md's (1)+(3) (s + r = N², s - r = N, r = 1) as a genuine hypothesis, and (2) is h_dag, h_det; both conclusions are stated.",
+        "reviewed_at": "2026-12-11T17:00:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.su2_emergence_of_rankNaturality (Core/SU2EmergenceRankForced.lean:158) takes [RankNaturality N s 1], G with g * star g = 1 and det g = 1, and proves N = 2 ∧ ∀ g ∈ G, g ∈ specialUnitaryGroup (Fin N) ℂ; RankNaturality is the Prop class span : s + r = n^2, signed : s - r = n."
       }
     ],
     "da-citation-misuse": [

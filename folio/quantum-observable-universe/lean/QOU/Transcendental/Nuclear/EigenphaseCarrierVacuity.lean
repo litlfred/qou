@@ -78,7 +78,7 @@ would delete the proof that the superseded encoding was empty.
 branch 2 of that trichotomy — `M` arbitrary, circularly dischargeable by
 `circularWitness` — so it buys a carrier that constrains its argument and a
 theorem that is a genuine implication, and buys **no** evidence about the
-substrate. Branch 3 (KZ / Kohno–Drinfeld holonomy) remains where a derivation
+aether. Branch 3 (KZ / Kohno–Drinfeld holonomy) remains where a derivation
 of `α` must live, and remains uncarried out.
 -/
 
@@ -192,7 +192,7 @@ gives a three-way split with only one contentful branch:
    and a bounded `arccos` does not — "algebraic, therefore excluded" is not the
    statement.
 2. **`M` arbitrary** — *circular*.  `rotationOfPhase` below satisfies the
-   obligation for any `α` whatsoever, so it says nothing about the substrate.
+   obligation for any `α` whatsoever, so it says nothing about the aether.
 3. **`M` an exponential/holonomy of an independently-defined connection whose
    monodromy reproduces the Hecke braiding** — the only remaining option, and
    the only one that could be contentful.  It escapes (1) because a holonomy is
@@ -252,7 +252,7 @@ theorem rotationOfPhase_det (a : ℝ) : (rotationOfPhase a).det = 1 := by
 
 /-- **The circularity, stated.**  `TransferMatrixSpectrum` is satisfiable for
 every `q` — by a matrix built from the eigenphase itself.  So satisfying it is
-not evidence about the substrate; the content is entirely in *which* `M`. -/
+not evidence about the aether; the content is entirely in *which* `M`. -/
 instance circularWitness (q : ℝ) :
     TransferMatrixSpectrum q (rotationOfPhase (eigenphase q)) where
   trace_eq := rotationOfPhase_trace _

@@ -66,7 +66,7 @@ ring; τ is a functor from the braided category
 to be constructible says nothing about τ, and `evalAt` should not be cited as
 progress on it.
 
--- Ref: [leitner2026] quantum-observable-universe/substrate-parameter.md
+-- Ref: [leitner2026] quantum-observable-universe/aether-parameter.md
 -/
 
 namespace QOU.Archimedean
@@ -109,14 +109,14 @@ theorem evalAt_q_param_mul_inv (q0 : ℝˣ) :
     evalAt q0 GroundRing.q_param * evalAt q0 GroundRing.q_inv_param = 1 := by
   rw [← map_mul, GroundRing.q_param_mul_inv, map_one]
 
-/-- **An archimedean realisation of a categorical substrate parameter.**
+/-- **An archimedean realisation of a categorical aether parameter.**
 
     The archimedean layer is *produced from* the categorical one through `ι`,
     rather than posited beside it. The two order axioms remain assumptions —
     they are archimedean facts about the chosen `q₀` and do not follow from the
     categorical layer — but they are now stated about the realised values. -/
 structure ArchimedeanRealisation (M : Type*) where
-  /-- The categorical substrate parameter being realised. -/
+  /-- The categorical aether parameter being realised. -/
   sp : QOU.AetherParameter M
   /-- The chosen specialisation point, a unit because `q` is invertible in `R_q`. -/
   q0 : ℝˣ
@@ -172,11 +172,11 @@ noncomputable def constRealisation (M : Type*) (q0 : ℝˣ)
     quantified over *arbitrary* `ArchimedeanAetherField`s, using a witness
     with `field ≡ 2` on `PUnit`. Because that structure's field is independent
     of any categorical parameter, the refuted statement could in principle have
-    been a strawman — a real-valued function with no substrate behind it.
+    been a strawman — a real-valued function with no aether behind it.
 
     It is not. The witness arises from a genuine `ArchimedeanRealisation`: the
     categorical parameter is the indeterminate `q`, specialised at `q₀ = 2`. So
-    `d_q²` fails to vanish on a substrate the framework can actually produce.
+    `d_q²` fails to vanish on an aether the framework can actually produce.
 
     This is the first thing the tie buys beyond hygiene, and it is why
     `qou-w7sc` concluded the migration it proposed was the wrong shape: there

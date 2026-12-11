@@ -125,6 +125,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e3447483e8f5",
+          "ts": "ef6b8dc6a917",
+          "lean": "90047cdf4503",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/TrMHopfSigma1SqClosedForm.lean"
+        },
+        "result": "fail",
+        "notes": "Class field asserts the closed form (self-assuming); canonical instance closes it by rfl",
+        "reviewed_at": "2026-12-11T17:03:41.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class TrMHopfSigma1SqClosedForm (lean/BraidKnotOctonion/TrMHopfSigma1SqClosedForm.lean:35) has a free trM_sigma1_sq : K with field closed_form : trM_sigma1_sq = (q^4+1)/(q^2+1); the canonical instance (:69) sets the value to the formula with closed_form := rfl. tr_M(σ1^2) is never computed from the Hecke relation and Markov property (the caveat concedes this step is not formalised)."
       }
     ],
     "proof-no-self-assuming-projection": [

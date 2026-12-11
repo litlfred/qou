@@ -181,6 +181,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6ae900ca8eef",
+          "ts": "5f76065d618a",
+          "lean": "27d9a87cfbf2"
+        },
+        "result": "pass",
+        "notes": "Exact identity over CommRing with ⅟2 and q a unit",
+        "reviewed_at": "2026-12-11T17:03:09.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "meson_EM_closed_form (meson-em-sinh-closed-form.lean:66) states 1 + ħ_q - ħ_q^2·⅟2 = (3q^2-1)·⅟2·(q^-1)^2 with hbarQ q = (q-1)q^-1 (:54); _inverse (:78) and _planck (:85) give the other two links of the .md chain."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -442,6 +461,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6ae900ca8eef",
+          "ts": "5f76065d618a",
+          "lean": "27d9a87cfbf2"
+        },
+        "result": "pass",
+        "notes": "Objection rebutted: the .md claims only the rational identity chain",
+        "reviewed_at": "2026-12-11T17:03:09.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md says the chain is its entire content; meson_EM_closed_form (:66) plus :78, :85 prove each link with the same hypotheses (2 invertible, q unit)."
       }
     ],
     "da-citation-misuse": [

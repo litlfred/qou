@@ -9,7 +9,7 @@ import Mathlib.Tactic.Ring
 
 Split out of `QOU.MassTheory.HadronicMass` (qou-dk7p, owner card choice B, 2026-12-05).
 The algebra — the Skein relation in the half-power variable `t`, the quark flavour
-factor, the pair Skein masses and the substrate-pure flavour split — stays in
+factor, the pair Skein masses and the aether-pure flavour split — stays in
 `QOU.MassTheory.HadronicMass`. This module holds what is measured or analytic: the
 CODATA constants, the CODATA-pinned rows, the topological mass of simple knots, the
 real-power facts about `q^{1/2}` and the false proton/neutron/deuteron Skein
@@ -23,7 +23,7 @@ The other archimedean statements of this file are one per module in the `Hadroni
 /- No decimal `q` lives here. The stale muon-pin literal `substrate_q := 1.1097` (moved
    from `QOU.MassTheory.MassDerivation` earlier on 2026-12-11) is retired with the two
    theorems that evaluated at it (owner card 2026-12-11, "Restate symbolic, retire windows").
-   Every definition below that used it takes the substrate parameter `q` as an argument; the
+   Every definition below that used it takes the aether parameter `q` as an argument; the
    production `q₀` is the exact proton-pin cut, which the compute carries, not Lean. The
    pre-symbolic file is archived in fsh-guts,
    `retired-lean/hadronic-mass-data-2026-12-11/`. -/
@@ -133,7 +133,7 @@ former reading. -/
 
 /-! ### Row 1: Proton (m_p) — Q(q) 𝓜(ℒ_Hopf)_uud -/
 
-/-- Proton quark content at substrate parameter `q`: 2 up quarks, 1 down quark. -/
+/-- Proton quark content at aether parameter `q`: 2 up quarks, 1 down quark. -/
 noncomputable def proton_quarks (q : ℝ) : QuarkFlavorFactor where
   q := q
   n_up := 2
@@ -146,7 +146,7 @@ noncomputable def proton_quarks (q : ℝ) : QuarkFlavorFactor where
     The proton mass arises from three quark tubes in Borromean
     configuration (6₂³), bound by the Hopf link strong force.
     The quark flavor factor Q(q) for uud content was read as
-    producing the observed proton mass. The record is taken at the substrate `q₀`
+    producing the observed proton mass. The record is taken at the aether `q₀`
     (`QSubstrate.q_0`, the single home of the pin); its value does not depend on `q`.
     NIST CODATA 2022: 938.272 089 43(29) MeV/c².
 
@@ -156,7 +156,7 @@ noncomputable def proton_topological : ℝ :=
 
 /-! ### Row 2: Neutron (m_n) — Q(q) 𝓜(ℒ_Hopf)_udd -/
 
-/-- Neutron quark content at substrate parameter `q`: 1 up quark, 2 down quarks. -/
+/-- Neutron quark content at aether parameter `q`: 1 up quark, 2 down quarks. -/
 noncomputable def neutron_quarks (q : ℝ) : QuarkFlavorFactor where
   q := q
   n_up := 1
@@ -202,13 +202,13 @@ theorem row3_deuteron_formula :
     deuteron_topological = proton_mass_MeV + neutron_mass_MeV - binding_energy_QOU := by
   rfl
 
-/-! ## Section 7: Connection to Substrate Parameter
+/-! ## Section 7: Connection to Aether Parameter
 
 These definitions connect the hadronic mass table back to the fundamental
-topological mass formula `m = Vol(K) / ℏ_q²`, symbolic in the substrate
+topological mass formula `m = Vol(K) / ℏ_q²`, symbolic in the aether
 parameter `q`. -/
 
-/-- The quantum Planck constant at substrate parameter `q`. -/
+/-- The quantum Planck constant at aether parameter `q`. -/
 noncomputable def h_q_at_substrate (q : ℝ) : ℝ := quantum_planck q
 
 /-- The quantum Planck constant squared. -/

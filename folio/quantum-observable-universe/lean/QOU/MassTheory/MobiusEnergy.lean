@@ -367,9 +367,9 @@ end LinkEmbedding
 
     LaTeX: `\label{prop:mobius-energy}` -/
 structure CategoricalMobiusEnergy (M : Type*) where
-  /-- The substrate parameter governing the q-deformation. -/
+  /-- The aether parameter governing the q-deformation. -/
   sp : ArchimedeanAetherField M
-  /-- A chosen base point for evaluating the substrate field. -/
+  /-- A chosen base point for evaluating the aether field. -/
   basepoint : M
   /-- The q-parameter value at the base point. -/
   q : ℝ := sp.field basepoint
@@ -398,7 +398,7 @@ structure CategoricalMobiusEnergy (M : Type*) where
   classicalLimitConst : ℝ
   classicalLimit : energy = (1 / 4) * classicalEnergy.value + classicalLimitConst
 
-/-- The quantum Planck constant at a given substrate parameter value. -/
+/-- The quantum Planck constant at a given aether parameter value. -/
 noncomputable def hbarQ (q : ℝ) : ℝ := QStep.stepBwd q⁻¹
 /-- The quantum integer `[2]_q = q + q⁻¹`. -/
 noncomputable def quantumTwo (q : ℝ) : ℝ := q + q⁻¹

@@ -157,7 +157,7 @@ theorem id_eq_zero_of_unitCounit_eq_zero [Preadditive C] [MonoidalPreadditive C]
     the disjunction does.
 
     The conclusion: `A` is a zero object, or a retract of `𝟙_C`. There is no
-    third case, and in particular no non-trivial substrate.
+    third case, and in particular no non-trivial aether.
 
     **This is the negative answer to bean `qou-aawz`** in the linear setting. It
     is silent about a bare monoidal category, where `σ = 0` is not statable. -/

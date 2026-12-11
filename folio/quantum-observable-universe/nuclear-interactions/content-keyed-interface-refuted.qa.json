@@ -935,7 +935,7 @@
           "in_degree": 0,
           "cone_size": 15,
           "depth": 9,
-          "pagerank": 0.000076,
+          "pagerank": 7.6e-05,
           "edge_span_max": 2,
           "edge_span_mean": 2,
           "worst_target": ""
@@ -1579,6 +1579,50 @@
         "reviewed_at": "2026-12-08T00:18:12.188Z",
         "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "evidence": "lean/QOU/Nuclear/InterfaceScalar.lean:379 content_keyed_interface_refuted states exactly the fibre argument of the proof (content : Channel -> Content, B : Content -> R over an ordered field, same content, 0 < B on triplet, B <= 0 on singlet -> False); only signs used, as in the narrative. Finding (not drift): measured values 2.224566 MeV / -0.066 MeV appear in the statement .md:8,:41, and the archimedean boilerplate (.md 'numerical evaluation at q_0') is inapplicable to an ordered-field argument."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "88a359ab67ed",
+          "ts": "b9fe8bef64fe",
+          "lean": "8742f5e16906",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Nuclear/InterfaceScalar.lean"
+        },
+        "result": "pass",
+        "notes": "Lean states the fibre argument with the experimental signs as hypotheses",
+        "reviewed_at": "2026-12-11T16:40:40.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "content_keyed_interface_refuted (lean/QOU/Nuclear/InterfaceScalar.lean:379) derives False from content pn_triplet = content pn_singlet, 0 < B(content pn_triplet) and B(content pn_singlet) <= 0 for any B : Content -> R; this is the .md refutation, with the deuteron/virtual-state data entering as the two sign hypotheses."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "88a359ab67ed",
+          "ts": "b9fe8bef64fe",
+          "lean": "8742f5e16906",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Nuclear/InterfaceScalar.lean"
+        },
+        "result": "pass",
+        "notes": "Lean states the fibre argument with the experimental signs as hypotheses",
+        "reviewed_at": "2026-12-11T16:40:40.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "content_keyed_interface_refuted (lean/QOU/Nuclear/InterfaceScalar.lean:379) derives False from content pn_triplet = content pn_singlet, 0 < B(content pn_triplet) and B(content pn_singlet) <= 0 for any B : Content -> R; this is the .md refutation, with the deuteron/virtual-state data entering as the two sign hypotheses."
       }
     ]
   },

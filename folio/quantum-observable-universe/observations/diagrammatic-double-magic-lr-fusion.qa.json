@@ -1373,6 +1373,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "34eabe155c0d",
+          "ts": "a7c6dd05cd6a",
+          "lean": "fb8a7e09c09f"
+        },
+        "result": "pass",
+        "notes": "Retired conjecture: Lean encodes it faithfully over genuine Young diagrams and the defined LR coefficient, and proves its refutation by the same row-sum/column-sum argument the md remark explains; no sorry.",
+        "reviewed_at": "2026-12-11T15:54:40.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: rigidity 'V_{λ_Z} ⊗ V_{μ_N} ≅ V_{ν_ZN}(A)' with c^{ν_ZN}_{λ_Z,μ_N} = 1 and all other LR coefficients vanishing; the remark proves it fails because 'two distinct shapes always occur', the row sum λ+μ and the column sum λ∪μ. Lean: class DoubleMagicConjecture (diagrammatic-double-magic-lr-fusion.lean:206) with fields lr_unique_at_nu and lr_vanishes_off over Partition n = {μ : YoungDiagram // μ.card = n}, and theorem not_doubleMagicConjecture (l.353) via not_lr_rigid (l.322), which uses lrCoeff_rowSum_pos, lrCoeff_colSum_pos and rowSum_ne_colSum. The narrative remark tracks exactly this argument; no sorry in the file."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1442,6 +1461,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "34eabe155c0d",
+          "ts": "a7c6dd05cd6a",
+          "lean": "fb8a7e09c09f"
+        },
+        "result": "pass",
+        "notes": "Rigidity stated with genuine LR coefficients; class is not trivially inhabited.",
+        "reviewed_at": "2026-12-11T16:45:29.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class DoubleMagicConjecture (diagrammatic-double-magic-lr-fusion.lean:206) carries double-magic Z, N, self-conjugate lambdaZ, muN and fields lr lambdaZ muN nuZN = 1 and lr = 0 off nuZN, where lr is LittlewoodRichardson.lrCoeff; nu self-conjugacy is derived (nu_selfConjugate) and the Z = N = 2 case is shown uninhabited. This honestly states the .md's rigidity conjecture, which the .md's own remark shows cannot hold."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1837,6 +1875,25 @@
         "severity": "minor",
         "evidence": "The .md states self-conjugacy of ν_ZN as PART of the conjecture ('for a uniquely determined self-conjugate ν_ZN with ν_ZN = ν_ZN''). The Lean now DERIVES it, so the .md assumes strictly more than the Lean does. The .md also carries two claims with no Lean counterpart: c(ν_ZN) = 0 / Σ_{x ∈ ν_ZN} c(x) = 0 (the content-sum vanishing), and the tensor-product isomorphism V_λ ⊗ V_μ ≅ V_ν itself — the Lean has only LR coefficients, and `Specht` is an unused carrier field.",
         "notes": "warn at minor: the divergence is in the safe direction (Lean proves what the .md assumes). Weakening the .md's statement of the conjecture is a claim change about the paper and is NOT taken here."
+      },
+      {
+        "field_hash": {
+          "md": "34eabe155c0d",
+          "ts": "a7c6dd05cd6a",
+          "lean": "fb8a7e09c09f"
+        },
+        "result": "pass",
+        "notes": "Rigidity stated with genuine LR coefficients; class is not trivially inhabited.",
+        "reviewed_at": "2026-12-11T16:45:29.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class DoubleMagicConjecture (diagrammatic-double-magic-lr-fusion.lean:206) carries double-magic Z, N, self-conjugate lambdaZ, muN and fields lr lambdaZ muN nuZN = 1 and lr = 0 off nuZN, where lr is LittlewoodRichardson.lrCoeff; nu self-conjugacy is derived (nu_selfConjugate) and the Z = N = 2 case is shown uninhabited. This honestly states the .md's rigidity conjecture, which the .md's own remark shows cannot hold."
       }
     ],
     "da-citation-misuse": [

@@ -1421,6 +1421,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "31bbde1e1203",
+          "ts": "d1fc879cedaa",
+          "lean": "518cd865d94f"
+        },
+        "result": "pass",
+        "notes": "Lean states items 1-3 with the .md's hypotheses (field R, finrank A = 2, β non-scalar, Hecke normalisation b = 1, q ∈ spectrum); proof-carrying, no sorry.",
+        "reviewed_at": "2026-12-11T16:43:44.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "braiding_hecke_extraction (braiding-eigenvalue-extraction.lean:337) assumes finrank R A = 2, β ∉ range algebraMap, b=1 normalisation and q ∈ spectrum R β, and concludes ∃ qinv, q*qinv=1 ∧ β^2=(q-qinv)•β+1 ∧ spectrum R β = {q,-qinv} ∧ (β-q)(β+qinv)=0, i.e. items 1-3 of the .md unweakened."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1741,6 +1760,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "31bbde1e1203",
+          "ts": "d1fc879cedaa",
+          "lean": "518cd865d94f"
+        },
+        "result": "pass",
+        "notes": "Objection that the qou braiding's Hecke hypotheses are assumed is rebutted by the .md itself, which defers that to conj:braiding-eigenvalue-extraction-conjecture; the stated algebraic theorem is fully proved.",
+        "reviewed_at": "2026-12-11T16:43:44.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: hnorm is a strong hypothesis that could be vacuous; but it is exactly the .md's 'assume b = 1' normalisation, and the quadratic relation comes from spectral_decomposition_of_braiding, not an assumption. L(B) at braiding-eigenvalue-extraction.lean:337 proves S(B)."
       }
     ],
     "da-citation-misuse": [

@@ -1,4 +1,4 @@
-*Let $\mathcal{U}$ be a :refterm[quantum observable universe]{#quantum-observable-universe} at :refterm[aether parameter]{#aether-parameter} $q_0$. The joint mass-tower confinement SDP is:*
+Let $\mathcal{U}$ be a :refterm[quantum observable universe]{#quantum-observable-universe} at :refterm[aether parameter]{#aether-parameter} $q_0$. The joint mass-tower confinement SDP is the following feasibility problem.
 
 $$
 \boxed{\quad
@@ -15,6 +15,6 @@ $$
 \quad}
 $$
 
-*The solution is a structured certificate containing the canonical Hecke element per atom, its filtration grading, and its jet-order log.*
+A solution, when one exists, is a structured certificate containing the canonical Hecke element per atom, its filtration grading, and its jet-order log.
 
-The per-atom SDP alone cannot enforce cross-level consistency. The joint formulation guarantees that the filtration grading and jet ordering remain consistent across confinement levels. The output provides the precise coefficients $M(\mathfrak{H}) = \rho(\mathfrak{H}) \cdot \mathrm{tr}_M(T_w(\mathfrak{H}))$ for the mass evaluation.
+The per-atom SDP alone cannot enforce cross-level consistency; the joint formulation imposes it as constraints, so that the filtration grading and jet ordering agree across confinement levels. Feasibility of the joint problem is not established. A feasible point would provide the precise coefficients $M(\mathfrak{H}) = \rho(\mathfrak{H}) \cdot \mathrm{tr}_M(T_w(\mathfrak{H}))$ for the mass evaluation.

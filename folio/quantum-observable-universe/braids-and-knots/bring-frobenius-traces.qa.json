@@ -19,6 +19,90 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "QOU.AlgebraicSubstrate.bring_hasse_table (QOU/BringsSurface/BringFrobeniusTraces.lean:52): '∀ x ∈ bringFrobeniusTraces, 0 < x.1 ∧ x.2 ^ 2 < 4 * x.1 := by decide' — a check on a hard-coded literal list, which by itself says nothing about the curve. The narrative asserts three things: (1) the point counts of 50a1 determine the listed a_p; (2) a_p^2 < 4p; (3) under J(B) ~ E^4, (1 - a_pT + pT^2)^4 has complex-conjugate reciprocal roots of modulus p^{1/2}. lean.ref covers only (2). (1) is the separate decl ec50a1Trace_table (line 45) and (3) is in QOU/Transcendental/BringsSurface/BringHasseLocalZeta.lean (hasseLocalZeta_norm, stated under a ≤ hypothesis); neither is named by lean.ref. No narrative proof in the block.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "0447f3d10e79",
+          "ts": "aa4e1fd2b614",
+          "lean": "aeda62f3d219",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/BringHasseLocalZeta.lean"
+        },
+        "result": "pass",
+        "notes": "Fix (b)+(c): new bundled theorem bring_frobenius_traces covers all three parts at the ten pairs (point counts give a_p via ec50a1Trace_table; a_p^2 < 4p; characteristic polynomial (X^2 - a_pX + p)^4 of the local factor with eigenvalues alpha, conj alpha four times each; new hasseRoot_im_ne_zero shows the pair is non-real; every eigenvalue has modulus p^(1/2)). lean.ref repointed; narrative proof rewritten to explain the route. The isogeny J(B) ~ E^4 and Weil rationality are cited in both statement and proof, which is what identifies this local factor with Bring's curve.",
+        "reviewed_at": "2026-12-11T19:24:07.000Z",
+        "reviewed_sha": "66c411712977f45404b9424f47d78574cedc41ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "lean/QOU/Transcendental/BringsSurface/BringHasseLocalZeta.lean: bring_frobenius_traces (end of file); bring-frobenius-traces-proof.md"
+      },
+      {
+        "field_hash": {
+          "md": "0447f3d10e79",
+          "ts": "aa4e1fd2b614",
+          "lean": "aeda62f3d219",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/BringHasseLocalZeta.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: The narrative proof's three steps are ec50a1Trace_table (point counts give a_p, by decide +kernel), bring_hasse_table (a_p^2 < 4p), and hasseLocalZeta_charPoly / hasseRoot_im_ne_zero / hasseLocalZeta_norm (char poly (X^2 - a_pX + p)^4, non-real pair, modulus p^{1/2}), bundled in bring_frobenius_traces. The isogeny J(B) ~ E^4 is cited in both.",
+        "reviewed_at": "2026-12-11T19:55:22.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/BringHasseLocalZeta.lean:200"
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "0447f3d10e79",
+          "ts": "aa4e1fd2b614",
+          "lean": "aeda62f3d219",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/BringHasseLocalZeta.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Point counts are computed from the curve equation (ec50a1Count), not read from a table. The root statements are proved for the quadratic and the cited isogeny is disclosed. No vacuity, no measured values.",
+        "reviewed_at": "2026-12-11T19:55:22.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/BringsSurface/BringFrobeniusTraces.lean:31"
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "0447f3d10e79",
+          "ts": "aa4e1fd2b614",
+          "lean": "aeda62f3d219",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/BringHasseLocalZeta.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Strongest case: hasseLocalZeta takes alpha and its conjugate as eigenvalues by construction, so 'Bring's local factor' is a reading. The statement says 'under the cited isogeny' and the Lean docstring says the same, so they do not diverge.",
+        "reviewed_at": "2026-12-11T19:55:22.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/BringHasseLocalZeta.lean:85"
       }
     ]
   },

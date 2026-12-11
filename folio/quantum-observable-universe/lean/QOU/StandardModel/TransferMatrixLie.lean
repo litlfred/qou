@@ -232,6 +232,58 @@ theorem transfer_pow_recurrence {h c d : R} {σ : A} (H : σ * σ = h • σ + 1
         rw [mul_sub, mul_smul_comm, ← pow_succ, Algebra.algebraMap_eq_smul_one, mul_smul_comm,
           mul_one]
 
+/-- **R4, the value of `T` under a character.** An `R`-algebra map `χ : A → R` sending `σ`
+to `s` sends `T = cσ + d` to `cs + d`. -/
+theorem transfer_char_value {c d s : R} {σ : A} (χ : A →ₐ[R] R) (hχ : χ σ = s) :
+    χ (c • σ + algebraMap R A d) = c * s + d := by
+  rw [map_add, map_smul, AlgHom.commutes, hχ, smul_eq_mul, Algebra.algebraMap_self,
+    RingHom.id_apply]
+
+/-- **R4, the character values are roots.** If a scalar `s` satisfies the Hecke quadratic
+`s² = hs + 1` (as the value of `σ` under any character must), then `t = cs + d` is a root of
+the characteristic polynomial `t² − (ch + 2d)t + (d² + cdh − c²)` of the recurrence. -/
+theorem transfer_char_root {h c d s : R} (hs : s * s = h * s + 1) :
+    (c * s + d) * (c * s + d)
+      = (c * h + 2 * d) * (c * s + d) - (d ^ 2 + c * d * h - c ^ 2) := by
+  linear_combination c ^ 2 * hs
+
+/-- **R4, the two characteristic roots for `h = q − q⁻¹`.** For a unit `q`, the scalars `q`
+and `−q⁻¹` both satisfy `s² = hs + 1`, and the two values `cq + d`, `d − cq⁻¹` have sum
+`ch + 2d` and product `d² + cdh − c²`: they are the roots of the characteristic polynomial. -/
+theorem transfer_char_roots (q : Rˣ) (c d : R) :
+    ((q : R) * q = ((q : R) - (q⁻¹ : Rˣ)) * q + 1) ∧
+    ((-((q⁻¹ : Rˣ) : R)) * (-((q⁻¹ : Rˣ) : R))
+        = ((q : R) - (q⁻¹ : Rˣ)) * (-((q⁻¹ : Rˣ) : R)) + 1) ∧
+    ((c * q + d) + (d - c * (q⁻¹ : Rˣ)) = c * ((q : R) - (q⁻¹ : Rˣ)) + 2 * d) ∧
+    ((c * q + d) * (d - c * (q⁻¹ : Rˣ))
+        = d ^ 2 + c * d * ((q : R) - (q⁻¹ : Rˣ)) - c ^ 2) := by
+  have hu : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · linear_combination hu
+  · linear_combination hu
+  · ring
+  · linear_combination (-c ^ 2) * hu
+
+/-- **`prop:transfer-matrix-difference-equation`, bundled.** For `σ` with `σ² = hσ + 1` in an
+`R`-algebra and `T = cσ + d`: the quadratic `T² = (ch + 2d)T − (d² + cdh − c²)`, the
+second-order recurrence for every `n`, and, when `h = q − q⁻¹` for a unit `q`, the fact that
+`cq + d` and `d − cq⁻¹` (the values of `T` at `σ ↦ q` and `σ ↦ −q⁻¹`) have the sum and product
+of the characteristic roots. -/
+theorem transfer_matrix_difference_equation {h c d : R} {σ : A} (H : σ * σ = h • σ + 1) :
+    ((c • σ + algebraMap R A d) * (c • σ + algebraMap R A d)
+        = (c * h + 2 * d) • (c • σ + algebraMap R A d)
+          - algebraMap R A (d ^ 2 + c * d * h - c ^ 2)) ∧
+    (∀ n : ℕ, (c • σ + algebraMap R A d) ^ (n + 2)
+        = (c * h + 2 * d) • (c • σ + algebraMap R A d) ^ (n + 1)
+          - (d ^ 2 + c * d * h - c ^ 2) • (c • σ + algebraMap R A d) ^ n) ∧
+    (∀ q : Rˣ, h = (q : R) - (q⁻¹ : Rˣ) →
+        (c * q + d) + (d - c * (q⁻¹ : Rˣ)) = c * h + 2 * d ∧
+        (c * q + d) * (d - c * (q⁻¹ : Rˣ)) = d ^ 2 + c * d * h - c ^ 2) := by
+  refine ⟨transfer_sq H, fun n => transfer_pow_recurrence H n, fun q hq => ?_⟩
+  obtain ⟨-, -, h3, h4⟩ := transfer_char_roots q c d
+  subst hq
+  exact ⟨h3, h4⟩
+
 end R4
 
 /-! ## E. Jones's Baxterisation: the spectral Yang–Baxter equation -/

@@ -983,7 +983,7 @@
           "in_degree": 0,
           "cone_size": 1,
           "depth": 1,
-          "pagerank": 0.000076,
+          "pagerank": 7.6e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1219,6 +1219,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "994564d8d5ac",
+          "ts": "defc07e4900a",
+          "lean": "cd02128d0902"
+        },
+        "result": "pass",
+        "notes": "lw(2) = (q+1)^2/(3q) stated for all q>0 with genuine q-hook dimensions.",
+        "reviewed_at": "2026-12-11T17:03:56.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "selection-rule-c2-prediction.lean:78 theorem selection_rule_c2_prediction_derived (hq : 0 < q) : (dimQ q [3] + dimQ q [2,1] + dimQ q [1,1,1]) / 3 = (q + 1)^2 / (3 * q), over an ordered field, with dimQ the q-hook-length formula; this is the .md's lw(2)(q) = (1/3) sum_{lambda |- 3} dim_q V_lambda = (q+1)^2/(3q)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1480,6 +1499,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "994564d8d5ac",
+          "ts": "defc07e4900a",
+          "lean": "cd02128d0902"
+        },
+        "result": "pass",
+        "notes": "Objection rebutted: all three partitions of 3 are summed and dim_q is computed, so L(B) states S(B) exactly.",
+        "reviewed_at": "2026-12-11T17:03:56.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the Lean might fix dim_q values or a subset of partitions. Rebutted: [3],[2,1],[1,1,1] are all lambda |- 3 and dimQ = [n]_q!/prod [hook]_q from the shape; the intermediate form (2 + [2]_q)/3 is an equal expression."
       }
     ],
     "da-citation-misuse": [

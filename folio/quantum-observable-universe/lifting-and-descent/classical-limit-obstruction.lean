@@ -48,9 +48,9 @@ structure ClassicalLimitObstruction where
   -- Ref: [yekutieli2010] https://doi.org/10.1016/j.aim.2009.12.006
   extends_iff_zero : ∀ (obs : carrier),
     deformation_extends obs ↔ obs = (0 : carrier)
-  /-- The obstruction class of the substrate parameter. -/
+  /-- The obstruction class of the aether parameter. -/
   substrate_class : carrier
-  /-- The substrate class is non-trivial (q ≠ 1 is essential). -/
+  /-- The aether class is non-trivial (q ≠ 1 is essential). -/
   substrate_nontrivial : substrate_class ≠ (0 : carrier)
 
 end QOU.AlgebraicSubstrate

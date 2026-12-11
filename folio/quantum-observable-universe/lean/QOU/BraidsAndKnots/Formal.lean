@@ -28,7 +28,7 @@ a commutative ring `R` so that:
   obtained from `R := ℤ` by reduction mod p.
 
 * `R := ℝ` recovers the archimedean form via realification at
-  the QOU substrate value `q_0` (see
+  the QOU aether value `q_0` (see
   `QOU.HeckeAlgebra.Realification`).
 
 ## Design philosophy: F_p compatibility

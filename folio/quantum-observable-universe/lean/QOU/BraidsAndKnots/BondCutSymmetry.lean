@@ -86,7 +86,7 @@ even a flipped sign is an order of magnitude short.
 ## What is and is not proved
 
 Everything in this file is proved for arbitrary energies and counts over a
-generic ring or ordered field (§7c); the substrate enters only through the
+generic ring or ordered field (§7c); the aether enters only through the
 *hypotheses* `0 < b < 1`, `1 < q`, `0 < δ_f`, which are measurement. The
 archimedean specialisation — the `e = -ln b` letters, the convex interface
 and the `2 ln q` bound of invariant (1) — lives in the sibling

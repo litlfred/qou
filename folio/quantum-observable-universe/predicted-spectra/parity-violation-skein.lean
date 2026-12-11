@@ -23,7 +23,7 @@ LaTeX label: `prop:parity-violation-skein`
 
 **Ground ring**: `ℝ` (archimedean realisation). The parity-invariance
 claim uses the strict order `0 < q` and the field inverse `1 / q`
-(`q⁻¹`), so it lives past the substrate→archimedean wall (§7c) and is
+(`q⁻¹`), so it lives past the aether→archimedean wall (§7c) and is
 stated over `ℝ` at the evaluation `q ↦ q₀`. The categorical
 `R_q = ℤ[q, q⁻¹]` layer is the pre-evaluation home of the coefficients;
 the order/field statements here are facts about their `ℝ`-evaluation.
@@ -33,7 +33,7 @@ namespace QOU.Archimedean
 
 /- The Skein parity statements below are genuinely archimedean: they use
    division (`1 / q`, `q⁻¹`) and the strict order (`0 < q`, `1 < q`), so
-   they live past the substrate→archimedean wall and are stated over `ℝ`
+   they live past the aether→archimedean wall and are stated over `ℝ`
    (per §7c). The categorical `R_q = ℤ[q, q⁻¹]` Laurent layer is the
    pre-evaluation home of the *coefficients*; the parity-invariance claim
    itself is an order/field fact about the evaluation `q ↦ q₀ ∈ ℝ`. -/

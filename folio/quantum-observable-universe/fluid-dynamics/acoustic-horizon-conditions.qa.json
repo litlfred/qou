@@ -1169,6 +1169,25 @@
         "severity": "major",
         "evidence": "Lean: Mach = 1 from `ctx.transonic` (\\|v\\|= c_s), a tautology. The sound-speed formula, its limits (c_s → ∞ as ρ → 0) and item 3 (\"ρ > 0 and Q ≥ 0 automatically guarantee the null energy condition\") are unproved; positivity of T₀₀ does not imply T_μν k^μ k^ν ≥ 0",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "ffc96779915a",
+          "ts": "1e50c9d60f77",
+          "lean": "e6057be62a1d"
+        },
+        "result": "warn",
+        "notes": "Re-kinded to rem:. Lean ref acoustic_horizon_conditions derives Mach = 1 from the class field transonic; the sound-speed formula and the md's 'automatically guarantee' NEC derivation are assumed or absent.",
+        "reviewed_at": "2026-12-11T16:04:34.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "md (now a remark): horizons form where |v| = c_s, the sound speed is c_s^2 = c_q^2(1 - ...), and the inequalities rho > 0 and Q_q >= 0 are said to automatically guarantee the null energy condition. Lean: theorem acoustic_horizon_conditions (acoustic-horizon-conditions.lean:92) is the forward direction of acoustic_horizon_criterion_iff applied to the field transonic : vAbs = cs (line 67); energy_condition : 0 <= T00 (line 71) is a field returned by def acoustic_horizon_regularity, whose docstring says 'Not derived here'. The iff |v| = c_s <-> M = 1 is genuinely proved; the c_s formula is absent, and the Lean adds a Hawking-temperature field that the md does not state. The md has no narrative proof."
       }
     ],
     "proof-statement-integrity": [
@@ -1184,6 +1203,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ffc96779915a",
+          "ts": "1e50c9d60f77",
+          "lean": "e6057be62a1d"
+        },
+        "result": "fail",
+        "notes": "ts-ref concludes mach = 1 from the class field transonic : vAbs = cs; c_s formula absent and the energy condition is an assumed field.",
+        "reviewed_at": "2026-12-11T16:27:46.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "acoustic-horizon-conditions.lean:92 acoustic_horizon_conditions [ctx : AcousticHorizonContext] : ctx.mach = 1 := (acoustic_horizon_criterion_iff).mp ctx.transonic, where transonic : vAbs = cs (:67) is a hypothesis field, so the horizon condition is assumed. The .md's sound-speed law c_s^2 = c_q^2(1 - ...) has no Lean counterpart, and the null-energy guarantee is the field energy_condition : 0 <= T00 returned unchanged by acoustic_horizon_regularity ('Not derived here'). Only the iff |v| = c_s <-> M = 1 is genuine."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1445,6 +1483,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ffc96779915a",
+          "ts": "1e50c9d60f77",
+          "lean": "e6057be62a1d"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) restates an assumed field via a definitional iff; the substantive .md content is absent or assumed.",
+        "reviewed_at": "2026-12-11T16:27:46.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) derives M = 1 from a context that stipulates |v| = c_s, and returns the energy condition as an assumed field, so it proves neither that horizons form where |v| = c_s for this fluid, nor the c_s^2 formula, nor that rho > 0, Q_q >= 0 guarantee the energy condition."
       }
     ],
     "da-citation-misuse": [

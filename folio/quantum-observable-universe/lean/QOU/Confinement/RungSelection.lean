@@ -9,7 +9,7 @@ rung-selection function from crystal-graph data.
 
 The k=2 truncation of the τ_M Kashiwara derivation drops k ≥ 3
 rungs as "non-canonical" — meaning no derivation rule from
-substrate gives them. Option E's substantive content is to
+aether gives them. Option E's substantive content is to
 **derive** the k ≥ 3 rungs canonically from crystal-graph
 structure.
 
@@ -21,7 +21,7 @@ by the **depth** of the vertex in the crystal's directed-graph
 structure (= max distance from a source vertex along directed
 edges).
 
-The substrate-derivation property requires:
+The aether-derivation property requires:
 
 1. `kCan` depends ONLY on the crystal-graph topology, NOT on
    AME measurements.  **(Not checkable in Lean — see the
@@ -104,7 +104,7 @@ theorem depthBasedRule_second_rung
     NOTE: on the current **placeholder** depth function `k v := v.idx + 1` this
     holds for every `Γ`; the previous `depthBasedRule_reaches_k3` carried an
     **unused** `h : 3 ≤ Γ.vertexCount` and a "k ≥ 3 reach property" docstring it
-    did not establish. The substantive "substrate-derived k ≥ 3" content — that
+    did not establish. The substantive "aether-derived k ≥ 3" content — that
     the *concrete* crystal-graph depth reaches 3 below the k = 2 horizon — is the
     open Option-E goal (property 2 in the header), not this placeholder unfolding. -/
 theorem depthBasedRule_third_rung

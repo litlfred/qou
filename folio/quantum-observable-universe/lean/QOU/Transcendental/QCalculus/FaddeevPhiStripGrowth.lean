@@ -16,7 +16,7 @@ Pure norm-algebraic comparability class extracted from the `PhiBProd` coupling
   `Φ_ref` have bounded ratio `‖Φ₁ z / Φ₂ z‖ ≤ C₁ · C₂` off `Φ₂`'s zeros.
 
 Specializing `Φ_ref` to `phiBProd b` (`FaddeevPhiStripGrowth` in
-`QOU/Transcendental/QCalculus/PhiBProd.lean`) recovers the concrete substrate class
+`QOU/Transcendental/QCalculus/PhiBProd.lean`) recovers the concrete aether class
 definitionally (`abbrev`).
 
 -- Ref: [faddeev1995] Faddeev, Lett. Math. Phys. 34 (1995) 249.

@@ -66,6 +66,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5913e39e3f4e",
+          "ts": "c4c5bd9a40fc",
+          "lean": "a1d5c8fa347c",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/ZeqNRhoCorrection.lean"
+        },
+        "result": "warn",
+        "notes": "Honest hypothesis-only class (no instance), formula matches, but bindingEnergy and m_e are class fields, so the class is inhabitable by defining bindingEnergy as the formula: the binding energy is not tied to anything (A2-like, Class C). The md body is headed 'Proposition' in a conj: block, and its sign claim ('The correction is negative') has no Lean counterpart.",
+        "reviewed_at": "2026-12-11T15:57:29.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: B(Z=N=k, q) = m_e·Vol_hyp(K_A)·(rho_struct + A − [A]_q), with 'At q=1, [A]_q = A and the correction vanishes' and 'The correction is negative'. Lean: class ZeqNRhoCorrection (A : ℕ) (K : KnotAssignment A) (BraidKnotOctonion/ZeqNRhoCorrection.lean) with free fields m_e, bindingEnergy and q_correction (q) : bindingEnergy q = m_e * K.vol_hyp * ((K.rho_struct : ℝ) + (A : ℝ) − qIntBal q A); dimensionalAnomaly_at_one and zeqN_at_one_via_q_correction correctly prove the q=1 limit. No instance, so nothing is faked, but no theorem covers the sign of A − [A]_q for q>1 and the KnotAssignment structure is a placeholder."
       }
     ],
     "proof-statement-integrity": [
@@ -81,6 +101,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5913e39e3f4e",
+          "ts": "c4c5bd9a40fc",
+          "lean": "a1d5c8fa347c",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/ZeqNRhoCorrection.lean"
+        },
+        "result": "fail",
+        "notes": "Conjecture class has free bindingEnergy field; trivially inhabited by defining bindingEnergy as the formula",
+        "reviewed_at": "2026-12-11T16:40:30.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class ZeqNRhoCorrection (lean/BraidKnotOctonion/ZeqNRhoCorrection.lean:80) has free fields m_e and bindingEnergy with q_correction : bindingEnergy q = m_e*vol*(rho+A-[A]_q); setting bindingEnergy to the right-hand side inhabits it (classical_limit holds since [A]_1 = A), so the class does not constrain any physical binding energy."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -342,6 +382,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5913e39e3f4e",
+          "ts": "c4c5bd9a40fc",
+          "lean": "a1d5c8fa347c",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/ZeqNRhoCorrection.lean"
+        },
+        "result": "fail",
+        "notes": "Conjecture class has free bindingEnergy field; trivially inhabited by defining bindingEnergy as the formula",
+        "reviewed_at": "2026-12-11T16:40:30.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class ZeqNRhoCorrection (lean/BraidKnotOctonion/ZeqNRhoCorrection.lean:80) has free fields m_e and bindingEnergy with q_correction : bindingEnergy q = m_e*vol*(rho+A-[A]_q); setting bindingEnergy to the right-hand side inhabits it (classical_limit holds since [A]_1 = A), so the class does not constrain any physical binding energy."
       }
     ],
     "da-citation-misuse": [

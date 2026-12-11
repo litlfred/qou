@@ -33,7 +33,7 @@
     "principled-pipeline",
     "algorithm"
   ],
-  "leanRef": "qou:QOU.BraidKnot.atom_knot_mass_derivation",
+  "leanRef": "qou:QOU.BraidKnot.atom_knot_mass_identity",
   "text": "atom-knot-mass-derivation.md",
   "leanSource": "atom-knot-mass-derivation.lean",
   "provenance": "authored"

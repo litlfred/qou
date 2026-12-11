@@ -336,9 +336,9 @@ section RadiativeLiftHypothesis
 the symbolic-period Bring–Schwinger electroweak fixed point `IsElectroweakVevFixedPointP p q α_v`
 to the non-zero neutrino mass scale `mNu` inside `[sweedlerMassLift 12 me q, ewCrossingMassLift 3 me α_v]`. -/
 class NeutrinoRadiativeLiftClass (p q me αv mNu : ℝ) : Prop where
-  /-- Substrate parameter lies above the classical `q = 1` point. -/
+  /-- Aether parameter lies above the classical `q = 1` point. -/
   q_gt_one : 1 < q
-  /-- Substrate parameter lies in the convergent Sweedler window `q² < 2` (`q < √2`). -/
+  /-- Aether parameter lies in the convergent Sweedler window `q² < 2` (`q < √2`). -/
   q_sq_lt_two : q ^ 2 < 2
   /-- Positive CAL-1 electron mass scale. -/
   me_pos : 0 < me

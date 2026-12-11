@@ -25,19 +25,33 @@ $$
 using $q^4 + 1 = q^2 [2]_{q^2}$ and $q^2 + 1 = q\,[2]_q$. No half-integral
 power of $q$ appears; the result is rational in $q$.
 
-Stabilisation ([Primitive Markov-trace axioms](#rem:markov-axioms-primitive)
-axiom 3 and its $\sigma_n^{-1}$ consequence) scales the trace by
-$z$ for an adjoined positive crossing and by
-$z_{-} = z - (q - q^{-1})$ for a negative one. Neither case arises
-here: $\sigma_1^2$ involves only the first generator, and the Markov
-trace is compatible with the tower inclusions
-$H_2(q) \subset H_n(q)$, so its trace in $H_n$ for any $n \geq 2$
-coincides with the trace in $H_2$ — no stabilisation factor enters
-because no new crossing is adjoined.
+Why the answer is the same in every $H_n(q)$: the computation above used only
+three facts, the quadratic relation for $\sigma_1$, $\mathrm{tr}_M(1) = 1$ and
+$\mathrm{tr}_M(\sigma_1) = z$, and all three already live in $H_2(q)$. A Markov
+trace is compatible with the inclusions $H_2(q) \subset H_3(q) \subset \cdots$,
+so the trace of $\sigma_1^2$ computed in $H_n$ is the trace computed in $H_2$.
+No new crossing is adjoined, so no stabilisation factor $z$ or
+$z_- = z - (q - q^{-1})$ enters. The argument therefore holds for any Markov
+trace with parameter $z$; it does not need the trace to be built in a
+particular way, only to exist.
 
 ## Taylor expansion at $q = 1 + \varepsilon$
 
-Split off the polynomial part by division:
+The low-order coefficients can be read off without any analysis. Clearing
+denominators, one checks the polynomial identity
+$$
+  16\,(q^4 - q^2) \;=\; (q^2+1)\bigl(16\varepsilon + 24\varepsilon^2 - 4\varepsilon^4
+  + 4\varepsilon^5 - 2\varepsilon^6 + \varepsilon^8 - \varepsilon^9\bigr)
+  + \varepsilon^{10}(1+\varepsilon), \qquad q = 1 + \varepsilon .
+$$
+Since $q^2 + 1 = 2 + 2\varepsilon + \varepsilon^2$ is invertible as a power
+series, dividing by it shows that $\mathrm{tr}_M(\sigma_1^2) - 1$ agrees with
+$\varepsilon + \tfrac32\varepsilon^2 - \tfrac14\varepsilon^4 + \tfrac14\varepsilon^5
+- \tfrac18\varepsilon^6 + \tfrac1{16}\varepsilon^8 - \tfrac1{16}\varepsilon^9$ up to
+order $\varepsilon^{10}$. This gives the coefficients $-1/4$, $-1/8$, $+1/16$ of
+$\varepsilon^4, \varepsilon^6, \varepsilon^8$ quoted in the statement.
+
+For the general coefficient, split off the polynomial part by division:
 
 $$
   \mathrm{tr}_M(\sigma_1^2) - 1

@@ -20,7 +20,7 @@ dimension `dim_q(λ)`, the classical Plancherel weight `w_λ = d_λ²/n!`,
 and the `q`-deformed weight `w̃_λ = dim_q(λ)²/[n]_q!` are all algebraic.
 The context is therefore parameterised over a **generic field**
 `(R : Type*) [Field R]` rather than specialised to `ℝ`; the
-substrate→archimedean evaluation at `q₀ ∈ ℝ` happens at the
+aether→archimedean evaluation at `q₀ ∈ ℝ` happens at the
 instantiation site `(R := ℝ)`, never in this shared shape.
 
 **Usage**:

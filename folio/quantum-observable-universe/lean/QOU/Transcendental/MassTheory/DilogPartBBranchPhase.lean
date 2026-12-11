@@ -5,7 +5,7 @@ import QOU.Transcendental.MassTheory.DilogPartBBranchPhase.ClogOneSubOfGtOne
 
 Part A (fixed `x∈(0,1)`, `q→1⁻`) is closed sorry-free: `ArchimedeanLimit x` is
 inhabited off `x=0` (`archimedeanLimit_Ioo`, `DilogPartAConvergence.lean`). The
-remaining open content is **Part B** — the substrate continuation `q→1⁺` (to
+remaining open content is **Part B** — the aether continuation `q→1⁺` (to
 `q₀≈1.11 > 1`) and the `x→1⁻` edge, where the factors `1 − x qᵏ` change sign and
 the algebraic poles of `Φ_n` approach the `Li₂` branch cut.
 

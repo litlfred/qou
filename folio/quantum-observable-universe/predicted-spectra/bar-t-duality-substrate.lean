@@ -8,9 +8,9 @@ import Mathlib.Algebra.Order.Field.Basic
 
 
 /-!
-# QOU.Archimedean.bar_t_duality_substrate — Substrate-level bar T-duality
+# QOU.Archimedean.bar_t_duality_substrate — Aether-level bar T-duality
 
-The bar involution q ↦ q⁻¹ on the substrate parameter induces an
+The bar involution q ↦ q⁻¹ on the aether parameter induces an
 involution on the Descartes-family elliptic curves: 𝓔_q ↔ 𝓔_{q⁻¹}.
 This is distinct from the X ↔ z target-space T-duality of a single
 curve; it acts on the moduli parameter q.
@@ -24,7 +24,7 @@ LaTeX label: `prop:bar-t-duality-aether`
 
 ## References
 
-- [leitner2026] §6/bar-t-duality-substrate
+- [leitner2026] §6/bar-t-duality-aether
 - [leitner2026] §6/golden-skew-dual-node
 - [leitner2026] §6/bar-self-dual-confinement-band
 -/
@@ -35,25 +35,25 @@ namespace QOU.Archimedean.BarTDualitySubstrate
 noncomputable def bar (q : ℝ) : ℝ := q⁻¹
 
 /-- The bar involution is an involution on nonzero reals. -/
--- Ref: [leitner2026] §6/bar-t-duality-substrate
+-- Ref: [leitner2026] §6/bar-t-duality-aether
 theorem bar_involutive (q : ℝ) (_ : q ≠ 0) : bar (bar q) = q := by
   unfold bar
   exact inv_inv q
 
 /-- Bar fixes 1: bar 1 = 1. -/
--- Ref: [leitner2026] §6/bar-t-duality-substrate
+-- Ref: [leitner2026] §6/bar-t-duality-aether
 theorem bar_one : bar (1 : ℝ) = 1 := by
   unfold bar
   exact inv_one
 
 /-- Bar maps positives to positives. -/
--- Ref: [leitner2026] §6/bar-t-duality-substrate
+-- Ref: [leitner2026] §6/bar-t-duality-aether
 theorem bar_pos {q : ℝ} (hq : 0 < q) : 0 < bar q := by
   unfold bar
   exact inv_pos.mpr hq
 
 /-- The unique positive fixed point of bar is 1. -/
--- Ref: [leitner2026] §6/bar-t-duality-substrate
+-- Ref: [leitner2026] §6/bar-t-duality-aether
 theorem bar_fixed_point_pos {q : ℝ} (hq : 0 < q) :
     bar q = q ↔ q = 1 := by
   unfold bar
@@ -71,7 +71,7 @@ theorem bar_fixed_point_pos {q : ℝ} (hq : 0 < q) :
     exact inv_one
 
 /-- Bar is order-reversing on positives. -/
--- Ref: [leitner2026] §6/bar-t-duality-substrate
+-- Ref: [leitner2026] §6/bar-t-duality-aether
 theorem bar_lt_iff {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     bar a < bar b ↔ b < a := by
   unfold bar
@@ -80,20 +80,20 @@ theorem bar_lt_iff {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
 /-- A discriminant function f : ℝ → ℝ has a "bar-paired zero locus":
     if f(a) = 0 then (f ∘ bar)(a⁻¹) = 0. This is the abstract content
     of the bar T-duality on discriminants. -/
--- Ref: [leitner2026] §6/bar-t-duality-substrate
+-- Ref: [leitner2026] §6/bar-t-duality-aether
 theorem bar_paired_zero_locus
     {f : ℝ → ℝ} {a : ℝ} (ha : 0 < a) (hf : f a = 0) :
     (f ∘ bar) (a⁻¹) = 0 := by
   simp only [Function.comp_apply, bar, inv_inv]
   exact hf
 
-/-- **Substrate-level bar T-duality** (Proposition):
+/-- **Aether-level bar T-duality** (Proposition):
 
-    The bar involution bar : ℝ → ℝ on the substrate parameter is
+    The bar involution bar : ℝ → ℝ on the aether parameter is
     self-inverse, fixes 1, and is order-reversing on positives.
     Any zero of a "discriminant" function f at q = a is bar-paired
     to a zero of f ∘ bar at q = a⁻¹. -/
--- Ref: [leitner2026] §6/bar-t-duality-substrate
+-- Ref: [leitner2026] §6/bar-t-duality-aether
 theorem bar_t_duality_substrate :
     (∀ q : ℝ, q ≠ 0 → bar (bar q) = q) ∧
     bar 1 = 1 ∧

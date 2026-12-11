@@ -97,6 +97,46 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "Statement: Σ_{k=1}^{N−1} Cl₃(2πk/N) = −(N²−1)/N²·ζ(3). Lean cl3_orbit_sum (field of characteristic 0, ζ a primitive N-th root): the exact truncated distribution identity Σ_k cl3Trunc(ζ^k, NM) + (ζ₃Trunc(NM) − ζ₃Trunc(M)) = −(N²−1)/N²·ζ₃Trunc(M), ring-first; letting M → ∞ gives the statement. The narrative proof is the same roots-of-unity filter (Σ_k ζ^{kj} = N·[N|j]) on the series, then real parts.",
         "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      },
+      {
+        "field_hash": {
+          "md": "89e361e4a598",
+          "ts": "a8f208daacdf",
+          "lean": "fb4a9f83fd40",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CyclotomicCl3OrbitSumReal.lean"
+        },
+        "result": "pass",
+        "notes": "RE-REVIEW after ref repoint: the new ref cl3_orbit_sum_real proves the md identity analytically, with Cl_3(theta) as the series sum cos(m theta)/m^3 and zeta(3) as the sum 1/m^3. Its route (sum_cos_roots_real: sum over k of cos(2 pi k m/N) is N or 0, then tsum_multiples over multiples of N) is exactly the argument the narrative gives for Step 1, applied to real parts directly, so Step 2 ('take real part') is built in rather than a separate step. Steps 3 onward (parity halving, Cl_3(pi) = -3/4 zeta(3), asymptotics) are corollaries outside the boxed statement and have no Lean; that is supplementary material, not drift in the proved identity.",
+        "reviewed_at": "2026-12-11T17:18:17.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CyclotomicCl3OrbitSumReal.lean:cl3_orbit_sum_real (theorem cl3_orbit_sum_real, hrange / tsum_multiples steps)"
+      },
+      {
+        "field_hash": {
+          "md": "89e361e4a598",
+          "ts": "d614659a7eb9",
+          "lean": "fb4a9f83fd40",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CyclotomicCl3OrbitSumReal.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Steps 1-2 (orthogonality of N-th roots: Sum_k zeta^{kj} = N if N|j else 0; remove k=0; zeta(3) real) are the Lean's sum_cos_roots_real + tsum_multiples on the real cosine series directly, equivalent to Re Li_3. Step 3 parity reductions and Cl_3(pi)=-3/4 zeta(3) are extra derived remarks in the proof not formalised; they are checked correct (N=4 gives -3/32 zeta(3)).",
+        "reviewed_at": "2026-12-11T19:53:19.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CyclotomicCl3OrbitSumReal.lean:85"
       }
     ],
     "proof-statement-integrity": [
@@ -125,6 +165,66 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "89e361e4a598",
+          "ts": "472ed72885e1",
+          "lean": "ce8b4d14b220",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/CyclotomicCl3OrbitSum.lean"
+        },
+        "result": "warn",
+        "notes": "Ref decl is the truncated algebraic identity in a char-0 field, not the analytic Cl_3/zeta(3) identity; the analytic version exists as cl3_orbit_sum_real but is not the ref",
+        "reviewed_at": "2026-12-11T16:40:28.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "cl3_orbit_sum (lean/BraidKnotOctonion/CyclotomicCl3OrbitSum.lean:175) proves, for a primitive N-th root zeta in a char-0 field, sum_{k=1}^{N-1} cl3Trunc (zeta^k) (N M) + (zeta3Trunc (N M) - zeta3Trunc M) = -((N^2-1)/N^2) * zeta3Trunc M, finite sums with algCos z = (z + z⁻¹)/2. The .md's sum Cl_3(2 pi k/N) = -((N^2-1)/N^2) zeta(3) is proved as cl3_orbit_sum_real (lean/QOU/Transcendental/BraidKnotOctonion/CyclotomicCl3OrbitSumReal.lean:85), which the block does not reference."
+      },
+      {
+        "field_hash": {
+          "md": "89e361e4a598",
+          "ts": "a8f208daacdf",
+          "lean": "fb4a9f83fd40",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CyclotomicCl3OrbitSumReal.lean"
+        },
+        "result": "pass",
+        "notes": "RE-REVIEW after ref repoint: cl3_orbit_sum_real (N : N) (hN : 1 <= N) states sum_{k in Ico 1 N} tsum_m cos(2 pi k m/N)/m^3 = cl3OrbitSumPredicted N (tsum_m 1/m^3), where cl3OrbitSumPredicted N z = -((N^2-1)/N^2) * z (MathlibExt/Polylogarithm.lean:34). This is the md identity, unweakened (it even holds from N >= 1, where both sides are 0), with genuine analytic content (summability, tsum interchange). The m = 0 term is 0 on both sides by Lean's 1/0 = 0, which is harmless. No True, free Prop, self-assumption or measured value. The old rfl tautology flagged in the .ts caveat of 2026-08-08 is no longer the ref.",
+        "reviewed_at": "2026-12-11T17:18:17.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CyclotomicCl3OrbitSumReal.lean:cl3_orbit_sum_real; lean/MathlibExt/Polylogarithm.lean:34-35"
+      },
+      {
+        "field_hash": {
+          "md": "89e361e4a598",
+          "ts": "d614659a7eb9",
+          "lean": "fb4a9f83fd40",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CyclotomicCl3OrbitSumReal.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: cl3_orbit_sum_real states the real identity with zeta(3) as the series Sum' 1/m^3 itself (m=0 term is 0 in Lean), not a free argument; holds for N>=1 (md says N>=2). Non-vacuous, no measured values, correctly in Transcendental layer.",
+        "reviewed_at": "2026-12-11T19:53:19.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CyclotomicCl3OrbitSumReal.lean:85"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -639,6 +739,66 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "89e361e4a598",
+          "ts": "472ed72885e1",
+          "lean": "ce8b4d14b220",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/CyclotomicCl3OrbitSum.lean"
+        },
+        "result": "warn",
+        "notes": "Ref decl is the truncated algebraic identity in a char-0 field, not the analytic Cl_3/zeta(3) identity; the analytic version exists as cl3_orbit_sum_real but is not the ref",
+        "reviewed_at": "2026-12-11T16:40:28.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "cl3_orbit_sum (lean/BraidKnotOctonion/CyclotomicCl3OrbitSum.lean:175) proves, for a primitive N-th root zeta in a char-0 field, sum_{k=1}^{N-1} cl3Trunc (zeta^k) (N M) + (zeta3Trunc (N M) - zeta3Trunc M) = -((N^2-1)/N^2) * zeta3Trunc M, finite sums with algCos z = (z + z⁻¹)/2. The .md's sum Cl_3(2 pi k/N) = -((N^2-1)/N^2) zeta(3) is proved as cl3_orbit_sum_real (lean/QOU/Transcendental/BraidKnotOctonion/CyclotomicCl3OrbitSumReal.lean:85), which the block does not reference."
+      },
+      {
+        "field_hash": {
+          "md": "89e361e4a598",
+          "ts": "a8f208daacdf",
+          "lean": "fb4a9f83fd40",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CyclotomicCl3OrbitSumReal.lean"
+        },
+        "result": "pass",
+        "notes": "RE-REVIEW after ref repoint: the divergence earlier reviewers raised (the ref was a truncated algebraic identity in a char-0 field) is gone: the ref is now the analytic series identity the md states. The strongest remaining objection is that the md's second-paragraph claim (with Tate-rationality of the imaginary parts, the depth-3 surface reduces to at most floor((N-1)/2) - 1 new reals) has no Lean. It is an interpretive count that follows from the identity plus the parity pairing of the proof, not part of the boxed claim, so it does not survive as a divergence. Housekeeping only: the .ts notes still name cl3_orbit_sum / orbit_sum_general and the rfl caveat, which are stale.",
+        "reviewed_at": "2026-12-11T17:18:17.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CyclotomicCl3OrbitSumReal.lean:cl3_orbit_sum_real; cyclotomic-cl3-orbit-sum-general.ts:5-33"
+      },
+      {
+        "field_hash": {
+          "md": "89e361e4a598",
+          "ts": "d614659a7eb9",
+          "lean": "fb4a9f83fd40",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CyclotomicCl3OrbitSumReal.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Strongest case: the md's last claim (with Tate-rationality, at most floor((N-1)/2)-1 new reals) and the parity/even-N half sums are not in Lean; these are corollary prose, not the displayed statement.",
+        "reviewed_at": "2026-12-11T19:53:20.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CyclotomicCl3OrbitSumReal.lean:85"
       }
     ],
     "da-citation-misuse": [

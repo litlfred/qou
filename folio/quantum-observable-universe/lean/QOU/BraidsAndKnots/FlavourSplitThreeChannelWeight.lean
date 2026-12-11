@@ -10,7 +10,7 @@ vanishing order.  Both files record that **the `/3` was untouched** — bar-pari
 cannot see it (`3` is bar-invariant) and neither can the order argument.
 
 This file identifies it.  `docs/audits/2026-06-17-hecke-channel-chirality-binding.md`
-carries three substrate weights per crossing,
+carries three aether weights per crossing,
 
     w_sym = w_alt = q²/(q⁴+4q²+1),      w_std = (q²+1)²/(q⁴+4q²+1)
 
@@ -92,7 +92,7 @@ noncomputable def symValue (q : R) : R := q ^ 2 - (q ^ 2)⁻¹
 /-- `α = (q⁴+1)/(q²+1)²`, the augmentation-to-`z_D` ratio. -/
 noncomputable def alphaOf (q : R) : R := (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2
 
-/-- Common denominator of the three substrate weights. -/
+/-- Common denominator of the three aether weights. -/
 noncomputable def weightDen (q : R) : R := q ^ 4 + 4 * q ^ 2 + 1
 
 /-- `w_sym = w_alt = q²/(q⁴+4q²+1)` — the `(3)` and `(1³)` weights. -/
@@ -170,7 +170,7 @@ theorem weightRatio_at_one [CharZero R] : weightRatio (1 : R) = 1 / 3 := by
 
 This is the notation register's own rule made precise for this weight: the
 `q`-deformed and classical measures *coincide at `q = 1` and nowhere else*.  So
-using `1/3` at the substrate `q₀ ≈ 1.11` is a genuine choice of the classical
+using `1/3` at the aether `q₀ ≈ 1.11` is a genuine choice of the classical
 measure, not a harmless simplification — and by `weights_at_one` that is the
 Plancherel measure of `S₃`.
 

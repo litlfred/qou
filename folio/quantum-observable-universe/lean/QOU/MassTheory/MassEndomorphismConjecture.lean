@@ -8,7 +8,7 @@ The mass-endomorphism conjecture asserts that the Hecke mass element
 Φ_mass(β) ∈ H_n(R, q) admits a closed-form NF decomposition expressible
 in terms of:
   - the braid word β,
-  - the substrate parameter q,
+  - the aether parameter q,
   - the quantum dilogarithm Φ_q.
 
 **Conditional-class axiomatisation** (AGENTS.md §3b).  This file
@@ -36,7 +36,7 @@ namespace QOU.MassEndomorphism
     A `MassEndomorphism R β` instance asserts the existence of a
     closed-form NF decomposition for the Hecke mass element
     Φ_mass(β).  The fields encode the closed-form data:
-    - `q : R` — the substrate parameter (in any commutative ring R
+    - `q : R` — the aether parameter (in any commutative ring R
       ⊇ ℤ[q^±1]).
     - `N : ℕ` — the number of brane levels.
     - `z : Fin N → R` — the algebraic-volume coordinates `z_i`.

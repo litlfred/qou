@@ -23,7 +23,7 @@ namespace QOU.Archimedean
     (ii) the polynomial-degree bound, and (iii) the binomial cost
     `(A choose 2)` of the algorithm. -/
 class SkeinPolynomialTransferMatrixContext where
-  /-- Substrate parameter `q : ℝ`. -/
+  /-- Aether parameter `q : ℝ`. -/
   q : ℝ
   /-- Proton number `Z`. -/
   Z : ℕ
@@ -50,7 +50,7 @@ class SkeinPolynomialTransferMatrixContext where
 
 /-- **Manuscript statement** (full body):
 
-The substrate parameter $q$ is the variable of the nuclear Skein
+The aether parameter $q$ is the variable of the nuclear Skein
 polynomial.  The transfer matrix product computes this polynomial
 in factored form without expansion.
 

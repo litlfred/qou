@@ -78,6 +78,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c883853a319b",
+          "ts": "8d84e78b435b",
+          "lean": "e537eec42d4b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/JetOrderIndependenceAlgebra.lean"
+        },
+        "result": "fail",
+        "notes": "Carrier JetOrderIndependence holds jacobianRank as free ℕ-valued data (inhabited by fun _ => 3) and ofPivots 'discharges' it from constant pivots with no link to any coloured-Jones coefficients; the Lean jet rows/pivots (det −11/4, pivots (1/4, 1, −11)) contradict the md's (det 1/16, pivots (1/4, 2, 1/8)) (Class A + D).",
+        "reviewed_at": "2026-12-11T16:01:59.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: the Habiro expansions of J_{4₁}, J_{5₂}, J_{B₃} 'are algebraically independent modulo (q;q)_{N+1}', and the base certificate has 'jet-Jacobian rows (1/4, −1, 55/16), (1/2, 0, −1/16), and (1, 0, 0). Their elimination determinant is 1/16 ≠ 0 (LU pivots (1/4, 2, 1/8))'. Lean: class JetOrderIndependence where jacobianRank : ℕ → ℕ; full_rank : ∀ N, 3 ≤ N → jacobianRank N = 3 (lean/QOU/Core/JetOrderIndependenceAlgebra.lean:23-27); JetOrderIndependence.ofPivots (l.91-99) and jetPivots := fun _ => (1/4, 1, -11) (l.114), whose docstring gives rows (1/4, 0, 11/4), (1/2, 1, 1/4), (1, 0, 0) and determinant −11/4. No coloured-Jones series, Habiro ring or Jacobian matrix is defined, so the rank field states nothing about the knots, and its recorded data disagree with the md."
       }
     ],
     "proof-statement-integrity": [
@@ -93,6 +113,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c883853a319b",
+          "ts": "8d84e78b435b",
+          "lean": "e537eec42d4b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/JetOrderIndependenceAlgebra.lean"
+        },
+        "result": "fail",
+        "notes": "free carrier jacobianRank : ℕ → ℕ; class trivially inhabited, not tied to J_K",
+        "reviewed_at": "2026-12-11T16:43:03.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "JetOrderIndependence (lean/QOU/Core/JetOrderIndependenceAlgebra.lean:23) has fields jacobianRank : ℕ → ℕ and full_rank : ∀ N ≥ 3, jacobianRank N = 3. Nothing links jacobianRank to the coloured-Jones cyclotomic coefficients of 4₁, 5₂, B₃, so jacobianRank := fun _ => 3 inhabits it."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1328,6 +1368,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c883853a319b",
+          "ts": "8d84e78b435b",
+          "lean": "e537eec42d4b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/JetOrderIndependenceAlgebra.lean"
+        },
+        "result": "fail",
+        "notes": "encoding is vacuous: the rank function is a free field",
+        "reviewed_at": "2026-12-11T16:43:03.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: L(B) states that some function ℕ → ℕ is eventually 3, which is trivially satisfiable and says nothing about the three knots. The objection survives."
       }
     ],
     "da-citation-misuse": [

@@ -200,8 +200,8 @@ theorem esymm_bar_even {R : Type u} [CommRing R] {n : ℕ} (bar : R →+* R)
   *unit* of the fibre ring, never a nonzero element of a field: the statements
   below carry `q : Rˣ` over a bare `CommRing R` and evaluate at the coercion
   `↑q⁻¹`. No ordering, radical, or `Real.*` construct occurs, so nothing here
-  crosses the substrate→archimedean wall; the archimedean evaluation at the
-  substrate `q_0` happens downstream by instantiating `R := ℝ` with
+  crosses the aether→archimedean wall; the archimedean evaluation at the
+  aether `q_0` happens downstream by instantiating `R := ℝ` with
   `q := Units.mk0 q_0 _`.
 
   Ref: docs/audits/2026-06-13-qbeta-root-of-unity-residue-program.md -/

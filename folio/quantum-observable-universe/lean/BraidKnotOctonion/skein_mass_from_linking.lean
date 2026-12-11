@@ -2,6 +2,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Real.Basic
 import MathlibExt.QStep
 import Mathlib.Algebra.Module.LinearMap.Defs
+import Mathlib.Algebra.Polynomial.Laurent
+import Mathlib.Algebra.Ring.Subring.Basic
 
 /-!
 # QOU.BraidsKnots.skein_mass_from_linking
@@ -112,7 +114,7 @@ Bean `qou-z9ws`.
 
 namespace QOU.BraidsKnots
 
-/-- Substrate q-Planck constant `ℏ_q = 1 − q⁻¹`.
+/-- Aether q-Planck constant `ℏ_q = 1 − q⁻¹`.
 
 A definition rather than a data field with a `hbar_q_def` hypothesis: as a
 field an instance chooses `hbar_q` and the constraint merely records the
@@ -184,6 +186,78 @@ theorem skein_mass_from_linking_of_resolution
     skein_mass_from_linking q (mass H) Q (mass L_Hopf) n Vol_K := by
   unfold skein_mass_from_linking
   rw [hT, map_add, map_smul, map_sum, smul_eq_mul]
+  simp only [hV]
+
+/-! ## The terminal-resolution form: `Q(q) ∈ ℤ[q^{±1}]` and linearity only along the resolution
+
+The theorem above takes (L) as a global linear map on the module.  The lemma asks less: the
+mass functional need only be additive and homogeneous on the one combination that the
+terminal resolution produces, and the proof of the lemma rules out a global skein-linear
+mass.  It also asserts that the Hopf coefficient `Q(q)` is a Laurent polynomial with integer
+coefficients.  The declarations below encode both: `Q` is the sum over branches of the
+products of skein coefficients `±1`, `±(q − q⁻¹)`, shown to be the value at `q` of an element
+of `ℤ[T, T⁻¹]`, and (L) is a single equation on the terminal combination. -/
+
+/-- Evaluation `ℤ[T, T⁻¹] → ℝ` at a unit `q` (`T ↦ q`, `T⁻¹ ↦ q⁻¹`). -/
+noncomputable def laurentEvalAt (q : ℝˣ) : LaurentPolynomial ℤ →+* ℝ :=
+  LaurentPolynomial.eval₂ (Int.castRingHom ℝ) q
+
+/-- A skein coefficient: `±1` (the crossing-change term) or `±(q − q⁻¹)` (the smoothing term)
+of `L₊ − L₋ = (q − q⁻¹) L₀`. -/
+def IsSkeinFactor (q : ℝˣ) (x : ℝ) : Prop :=
+  x = 1 ∨ x = -1 ∨ x = (q : ℝ) - ((q⁻¹ : ℝˣ) : ℝ) ∨ x = -((q : ℝ) - ((q⁻¹ : ℝˣ) : ℝ))
+
+/-- Each skein coefficient is the value at `q` of a Laurent polynomial with integer
+coefficients (`1`, `−1`, `T − T⁻¹`, `T⁻¹ − T`). -/
+theorem skeinFactor_mem_range (q : ℝˣ) {x : ℝ} (hx : IsSkeinFactor q x) :
+    x ∈ (laurentEvalAt q).range := by
+  have hh : (q : ℝ) - ((q⁻¹ : ℝˣ) : ℝ) ∈ (laurentEvalAt q).range :=
+    ⟨LaurentPolynomial.T 1 - LaurentPolynomial.T (-1), by
+      simp [laurentEvalAt, map_sub, LaurentPolynomial.eval₂_T]⟩
+  rcases hx with rfl | rfl | rfl | rfl
+  · exact Subring.one_mem _
+  · exact Subring.neg_mem _ (Subring.one_mem _)
+  · exact hh
+  · exact Subring.neg_mem _ hh
+
+/-- **The Hopf coefficient is a Laurent polynomial.**  If `Q` is the sum, over the branches of
+the resolution that end in a Hopf-linked pair, of the product of the skein coefficients met
+along the branch, then `Q = P(q)` for some `P ∈ ℤ[T, T⁻¹]`. -/
+theorem skeinCoeff_mem_range (q : ℝˣ) (branches : List (List ℝ))
+    (hfac : ∀ b ∈ branches, ∀ x ∈ b, IsSkeinFactor q x) :
+    ∃ P : LaurentPolynomial ℤ, laurentEvalAt q P = (branches.map List.prod).sum := by
+  have hmem : (branches.map List.prod).sum ∈ (laurentEvalAt q).range := by
+    apply Subring.list_sum_mem
+    intro y hy
+    obtain ⟨b, hb, rfl⟩ := List.mem_map.mp hy
+    exact Subring.list_prod_mem _ (fun x hx => skeinFactor_mem_range q (hfac b hb x hx))
+  obtain ⟨P, hP⟩ := hmem
+  exact ⟨P, hP⟩
+
+/-- **`lem:skein-mass-from-linking` in the form the lemma states.**
+* (T) `hT`: the terminal resolution of `H` is `Q · L_Hopf + Σ_{i<n} K_i`, where `Q` is the
+  branch sum of products of skein coefficients;
+* (L) `hL`: the mass functional `mass : M → ℝ` (any function, not assumed linear) is
+  additive and homogeneous on that one combination, with the `K_i` unresolved;
+* (V) `hV`: `𝔪(K_i) = Vol(K_i) / ℏ_q²`.
+
+Then `Q = P(q)` for some `P ∈ ℤ[T, T⁻¹]`, and the decomposition `skein_mass_from_linking`
+holds for `𝔪(H)`. -/
+theorem skein_mass_from_linking_terminal
+    {M : Type*} [AddCommGroup M] [Module ℝ M] (mass : M → ℝ)
+    (q : ℝˣ) (branches : List (List ℝ))
+    (hfac : ∀ b ∈ branches, ∀ x ∈ b, IsSkeinFactor q x)
+    (H L_Hopf : M) (n : ℕ) (K : ℕ → M) (Vol_K : ℕ → ℝ)
+    (hT : H = (branches.map List.prod).sum • L_Hopf + (Finset.range n).sum K)
+    (hL : mass ((branches.map List.prod).sum • L_Hopf + (Finset.range n).sum K)
+      = (branches.map List.prod).sum * mass L_Hopf + (Finset.range n).sum (fun i => mass (K i)))
+    (hV : ∀ i, mass (K i) = Vol_K i / hbarQ (q : ℝ) ^ 2) :
+    (∃ P : LaurentPolynomial ℤ, laurentEvalAt q P = (branches.map List.prod).sum) ∧
+    skein_mass_from_linking (q : ℝ) (mass H) ((branches.map List.prod).sum) (mass L_Hopf)
+      n Vol_K := by
+  refine ⟨skeinCoeff_mem_range q branches hfac, ?_⟩
+  unfold skein_mass_from_linking
+  rw [hT, hL]
   simp only [hV]
 
 end QOU.BraidsKnots

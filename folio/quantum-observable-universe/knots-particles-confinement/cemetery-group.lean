@@ -33,11 +33,11 @@ universe u
     realise the cemetery group concretely is the Brundan–Kleshchev
     isomorphism, which is not yet formalised in Mathlib. The structure
     records the data needed by downstream blocks (the strand count, the
-    substrate parameter, and the predicate witnessing membership). -/
+    aether parameter, and the predicate witnessing membership). -/
 structure CemeteryGroup (R : Type u) [CommRing R] where
   /-- Number of braid strands `n` of the ambient `H_n(R, q)`. -/
   nStrands : ℕ
-  /-- Substrate parameter. -/
+  /-- Aether parameter. -/
   q : R
   /-- Predicate: a state index `i` lies in the cemetery group iff its
       KLR lift has vanishing graded Euler characteristic. -/

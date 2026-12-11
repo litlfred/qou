@@ -3712,6 +3712,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "beck-robins2015" },
   { id: "conway-sloane1991" },
   { id: "seifert1935" },
+  // Positive-braid genus and JSJ volume (2026-12-11)
+  { id: "stallings1978" },
+  { id: "cromwell1989" },
+  { id: "soma1981" },
   // Isoradial (critical and massive) Laplacians (F3c, 2026-11-30)
   { id: "kenyon2002" },
   { id: "boutillier-detiliere-raschel2017" },

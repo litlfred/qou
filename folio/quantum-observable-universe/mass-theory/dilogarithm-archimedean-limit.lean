@@ -37,7 +37,7 @@ Difficulty split (see audit
   lacked; built 2026-07-19). A sorry-free Lean proof of Part A is now
   gated only on the remaining Mathlib Riemann-sum-to-integral convergence
   of `(1-q) log Φ_n → ∫`.
-* **Part B** — the substrate continuation `q → 1⁺` (to `q₀ ≈ 1.11`) and
+* **Part B** — the aether continuation `q → 1⁺` (to `q₀ ≈ 1.11`) and
   uniformity as `x → 1⁻` — is the genuine open content: there the factors
   `1 - x q^k` change sign (the poles of `Φ_n` approach the `Li₂` branch
   cut) and the Frobenius-pairing pole cancellation must do real work.

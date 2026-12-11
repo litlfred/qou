@@ -157,7 +157,7 @@ Carries the Beasley–Witten localization's vacuum S-matrix row `bwS0` as an abs
 alongside the global-dimension root `D` (`0 < D`, `D² = Σ d_q²`), and states the open conjecture
 `bwS0_eq_hecke : bwS0 l = qDim q l / D`. -/
 class BWVacuumRowIsHecke (q : ℝ) (P : Finset (List ℕ)) where
-  /-- Substrate regime `q > 1` (positivity of the Hecke q-dimensions). -/
+  /-- Aether regime `q > 1` (positivity of the Hecke q-dimensions). -/
   hq : 1 < q
   /-- The blocks are weakly-decreasing partitions. -/
   hsorted : ∀ l ∈ P, l.Sorted (· ≥ ·)

@@ -76,7 +76,7 @@ object. Numerically cross-checked in
 `computations/qbeta/qbeta_c3_reeb_rotation_phase_probe.py`. -/
 
 /-- **`tr M + 2` is a perfect square.** Hence `tr M_{4₁}(q) ≥ −2` for every real
-    `q ≠ 0`: the Reeb rotation never reaches `θ = π` on the real substrate axis
+    `q ≠ 0`: the Reeb rotation never reaches `θ = π` on the real aether axis
     (it does so only at the complex cusp shape `q² = e^{iπ/3}`, where the square's
     base `q² − 1 + q⁻²` — i.e. `q⁴ − q² + 1 = Φ₆(q²)` — vanishes). -/
 -- Ref: [leitner2026] prop:figure-eight-reeb-rotation

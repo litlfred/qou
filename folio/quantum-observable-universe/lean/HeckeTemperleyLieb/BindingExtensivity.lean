@@ -35,7 +35,7 @@ measured binding energies: p5-p95 residual spread `1592x` for law 1 against
 
 **Proved:** everything above, for an arbitrary base `t` with `1 < t` and
 arbitrary bond energies. The growth-class separation is pure ordered-field
-algebra and needs no substrate constant.
+algebra and needs no aether constant.
 
 **Measurement, and NOT proved here:** that `t_p = 1.1457596925 > 1`, and that the
 three bond energies `-ln b_pp = 0.4899`, `-ln b_pn = 0.6768`, `-ln b_nn = 0.9073`

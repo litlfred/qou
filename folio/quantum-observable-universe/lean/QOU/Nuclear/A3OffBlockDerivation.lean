@@ -90,7 +90,7 @@ genuinely archimedean; same generic ordered-field pattern as
 `QOU.…DeltaLambdaL1Ceiling`).  Part 5: generic `[CommRing R]` with an abstract bar
 `σ : R →+* R`.  No `ℝ`, no `Real.*`; the numerics `r* ≈ 1.585`, `c₃ = 0.297`,
 `μ₃ = 0.4708` live only in the Python witness / audit, downstream of the
-substrate→archimedean wall.
+aether→archimedean wall.
 
 ## References
 

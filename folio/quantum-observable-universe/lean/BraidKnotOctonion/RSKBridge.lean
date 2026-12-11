@@ -90,7 +90,7 @@ theorem BurnsideFromRSK (n : ℕ) [R : RSKBijection n] :
 -- requires the upstream theorem; a constant-zero dim would
 -- give `0 = n.factorial` which fails for every `n : ℕ`.
 
-/-- **The substrate identity, PROVED** (S-RSK-bijection).  The RSK bijection's cardinality
+/-- **The aether identity, PROVED** (S-RSK-bijection).  The RSK bijection's cardinality
     consequence for every `n : ℕ`, stated with the **genuine `#SYT` count**
     (`QOU.Mathlib.RSKBurnsideHolds n := ∑_{p ⊢ n} (dimSYT p)² = n!`), not a hollow existential.
 

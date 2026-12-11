@@ -15,7 +15,6 @@ export default conjecture({
     "def:quantum-dilogarithm-disambiguation",
     "def:borromean-baryon",
     "prop:atom-knot-exists",
-    "conj:reeb-bundle-complement-equals-volume",
   ],
   cites: [
     "pachner1991",

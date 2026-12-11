@@ -19,7 +19,8 @@
     "co-casimir",
     "gap-a",
     "deuteron",
-    "formalize-the-refutation"
+    "formalize-the-refutation",
+    "symbolic"
   ],
   "leanRef": "qou:QOU.BraidKnot.DeltaLambdaRefutation.coCasimir_refuted_deuteron",
   "text": "frobenius-cocasimir-refuted-deuteron.md",

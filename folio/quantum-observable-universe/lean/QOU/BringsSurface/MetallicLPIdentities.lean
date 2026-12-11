@@ -244,7 +244,7 @@ class CSCSilverIsCFLTransition (K : Type*) [Field K] [LinearOrder K] [IsStrictOr
   silver_pos : 0 < δ_silver
   /-- Silver quadratic relation `δ_silver² = 2·δ_silver + 1`. -/
   silver_sq : δ_silver ^ 2 = 2 * δ_silver + 1
-  /-- The substrate-density correspondence `q ↦ ρ`. -/
+  /-- The aether-density correspondence `q ↦ ρ`. -/
   rho : K → K
   /-- The CFL transition density `ρ_c`. -/
   rho_c : K
@@ -260,7 +260,7 @@ class BarMirrorPhi2CFLgCFLTransition (K : Type*) [Field K] [LinearOrder K] [IsSt
   phi_pos : 0 < φ
   /-- Golden quadratic relation `φ² = φ + 1`. -/
   phi_sq : φ ^ 2 = φ + 1
-  /-- The `CFL → gCFL` phase boundary as a value of the substrate modulus `q`. -/
+  /-- The `CFL → gCFL` phase boundary as a value of the aether modulus `q`. -/
   q_boundary : K
   /-- **The conjecture**: the boundary lies at `q = φ²`. -/
   holds : q_boundary = φ ^ 2

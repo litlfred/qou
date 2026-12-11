@@ -1448,6 +1448,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "90922e701406",
+          "ts": "516dba3c1e60",
+          "lean": "9f5d405c57c8"
+        },
+        "result": "pass",
+        "notes": "Lean states finiteness for every g, the exact six-pair set at g=4, and |G|=7; non-vacuous.",
+        "reviewed_at": "2026-12-11T16:20:57.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "torus-knot-generators.lean theorem torus_knot_generators : (forall g, (torusKnotPairs g).Finite) and (pq in torusKnotPairs 4 <-> pq in bringsTorusKnotFinset) and (fullTorusGeneratorFinset 4).card = 7, matching the .md claims that (m-1)(n-1) <= 8 admits exactly six coprime pairs with m >= 2 and |G| = 7; the .md gives the genus bound only as a necessary ('only if') condition, which is what torusKnotPairs encodes."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1756,6 +1775,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "90922e701406",
+          "ts": "516dba3c1e60",
+          "lean": "9f5d405c57c8"
+        },
+        "result": "pass",
+        "notes": "Objection (embedding reduced to genus bound) rebutted: the .md itself uses the bound only as a necessary condition and claims the count.",
+        "reviewed_at": "2026-12-11T16:20:57.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) never touches embedding into Sigma_4. Rebutted by S(B)'s own wording: 'embeds ... only if g(T_{m,n}) <= 4' and the enumerated claim is about the constraint set, which torus_knot_generators proves exactly (and more: finiteness for all g)."
       }
     ],
     "da-citation-misuse": [

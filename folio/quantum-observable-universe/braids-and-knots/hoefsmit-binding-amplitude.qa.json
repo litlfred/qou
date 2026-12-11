@@ -481,6 +481,44 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a13fabf90835",
+          "ts": "8ea491bceb94",
+          "lean": "ea1795dcd3cd"
+        },
+        "result": "warn",
+        "notes": "Lean honest but covers only the q-integer half; gap disclosed in caveat",
+        "reviewed_at": "2026-12-11T17:02:43.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection: L(B) (hoefsmit_b_sq_eq_q3_over_q2sq, :119) never ties b to the seminormal matrix, so it proves a different identity than S(B). Partially rebutted: the identity [3]_q/[2]_q^2 = 1 - 1/[2]_q^2 is real and the caveat discloses that the b-identification is not formalised."
+      },
+      {
+        "field_hash": {
+          "md": "a13fabf90835",
+          "ts": "9560d977c63a",
+          "lean": "2761c147e613"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Strongest case: b is a sqrt in the .md but only b^2 = ac + 1 in Lean. The statement is about b^2 and 1 - b^2 only, so the two do not diverge.",
+        "reviewed_at": "2026-12-11T19:55:22.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/braids-and-knots/hoefsmit-binding-amplitude.lean:251"
       }
     ],
     "da-non-sequitur": [
@@ -1059,6 +1097,63 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "QOU.BraidsAndKnots.hoefsmit_b_sq_eq_q3_over_q2sq (braids-and-knots/hoefsmit-binding-amplitude.lean:119): '(hq2 : qInt2 q ≠ 0) : qInt3 q / (qInt2 q) ^ 2 = 1 - 1 / (qInt2 q) ^ 2' — a q-integer identity ([3] = [2]^2 - 1) that never mentions b or the Hoefsmit matrix. Narrative: 'The off-diagonal element b of the Hoefsmit seminormal matrix for the standard representation (2,1) of H_3(q) satisfies b^2 = [3]_q/[2]_q^2'. The load-bearing step a_rho·a_{-rho} = -1/[2]_q^2 with b^2 = a_rho a_{-rho} + 1 (prf block) has no Lean counterpart; binding_amplitude_iff only relates two forms of an unconstrained b. The .ts caveat concedes this. Lean proves less (the identification of b is the content).",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "a13fabf90835",
+          "ts": "e7e0d6052020",
+          "lean": "2761c147e613"
+        },
+        "result": "pass",
+        "notes": "Fix (b)+(c): new Lean derives the amplitude from the seminormal entries: seminormal_denominators_mul ((1-q^-4)(1-q^4) = -h^2[2]^2), hoefsmit_diag_product (a_2 a_-2 [2]^2 = -1 for q^4 != 1, integral domain), hoefsmit_offdiag_sq (b^2 = a_2 a_-2 + 1 implies b^2[2]^2 = [3] and (1-b^2)[2]^2 = 1, ring-first) and hoefsmit_b_sq_ratio (field quotient form, exactly the statement). lean.ref repointed to hoefsmit_b_sq_ratio; stale caveat replaced by a status note; narrative proof gains a paragraph explaining the division-free route. Old declarations kept.",
+        "reviewed_at": "2026-12-11T19:16:11.000Z",
+        "reviewed_sha": "1e07de282ce0e25bcd99dd853898f168fa1320d9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "braids-and-knots/hoefsmit-binding-amplitude.lean: hoefsmit_offdiag_sq, hoefsmit_b_sq_ratio (section SeminormalEntries); hoefsmit-binding-amplitude-proof.md last paragraph"
+      },
+      {
+        "field_hash": {
+          "md": "a13fabf90835",
+          "ts": "9560d977c63a",
+          "lean": "2761c147e613"
+        },
+        "result": "pass",
+        "notes": "Re-recorded after the final .ts edit (keeps the 2026-11-29 caveat beside the new status note) so the field hash is current; content as in the previous entry: hoefsmit_offdiag_sq derives b^2[2]^2 = [3] from the seminormal entries (ring-first, integral domain, q^4 != 1); lean.ref hoefsmit_b_sq_ratio is the quotient form of the statement.",
+        "reviewed_at": "2026-12-11T19:16:33.000Z",
+        "reviewed_sha": "1e07de282ce0e25bcd99dd853898f168fa1320d9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "braids-and-knots/hoefsmit-binding-amplitude.lean section SeminormalEntries; hoefsmit-binding-amplitude-proof.md last paragraph"
+      },
+      {
+        "field_hash": {
+          "md": "a13fabf90835",
+          "ts": "9560d977c63a",
+          "lean": "2761c147e613"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: The proof's division-free second paragraph matches hoefsmit_diag_product and hoefsmit_offdiag_sq (a(1-q^-4) = h, c(1-q^4) = h, b^2 = ac + 1, q^4 != 1). The quotient step matches hoefsmit_b_sq_ratio, including deriving [2]^2 != 0 from (1-b^2)[2]^2 = 1.",
+        "reviewed_at": "2026-12-11T19:55:22.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/braids-and-knots/hoefsmit-binding-amplitude.lean:249, folio/quantum-observable-universe/braids-and-knots/hoefsmit-binding-amplitude.lean:262"
       }
     ],
     "proof-no-axiom-growth": [
@@ -1332,6 +1427,44 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a13fabf90835",
+          "ts": "8ea491bceb94",
+          "lean": "ea1795dcd3cd"
+        },
+        "result": "fail",
+        "notes": "Lean proves only the q-integer identity; the Hoefsmit entry b never appears",
+        "reviewed_at": "2026-12-11T17:02:43.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "hoefsmit_b_sq_eq_q3_over_q2sq (hoefsmit-binding-amplitude.lean:119) states qInt3 q / (qInt2 q)^2 = 1 - 1/(qInt2 q)^2; binding_amplitude_iff (b : R) takes b as a free scalar. The .md claim that the off-diagonal Hoefsmit entry b of the (2,1) block satisfies b^2 = [3]_q/[2]_q^2 is not stated (the caveat says so)."
+      },
+      {
+        "field_hash": {
+          "md": "a13fabf90835",
+          "ts": "9560d977c63a",
+          "lean": "2761c147e613"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: The entries are carried through their defining equations, not assumed in closed form, so the identity is derived. The ref is the field quotient form; the ring-first core hoefsmit_offdiag_sq is in the same file.",
+        "reviewed_at": "2026-12-11T19:55:22.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/braids-and-knots/hoefsmit-binding-amplitude.lean:262"
       }
     ],
     "proof-substantive": [

@@ -28,7 +28,7 @@ The `Filter.Tendsto ... Filter.atTop` specialisation over `ℝ` lives in
 
 namespace QOU.BraidsAndKnots
 
-/-- Substrate `q`-Planck constant `ℏ_q = 1 − q⁻¹` over a field `K`. -/
+/-- Aether `q`-Planck constant `ℏ_q = 1 − q⁻¹` over a field `K`. -/
 def hbarQ {K : Type*} [Field K] (q : K) : K := QStep.stepBwd q⁻¹
 
 /-- The `q`-integer `[2]_q = q + q⁻¹` over a field `K`. -/
@@ -119,7 +119,7 @@ theorem nsi_q_kernel_hard_singularity
 class NsiQDeformedKernelContext
     (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     (E : Type*) [AddCommGroup E] where
-  /-- Substrate deformation parameter `q`. -/
+  /-- Aether deformation parameter `q`. -/
   q : K
   /-- Vortex filament curve `ϱ : K → E`. -/
   ϱ : K → E

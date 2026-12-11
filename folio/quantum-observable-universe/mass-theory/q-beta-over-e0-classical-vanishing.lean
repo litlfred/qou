@@ -3,9 +3,9 @@
 
   Sibling .lean for the `prop:q-beta-over-e0-classical-vanishing`
   block.  Algebraic content: the simplified ratio
-  `S(q) = (2q + 1 − q²)·(q² − 1) / (2q²)` of the substrate closed
+  `S(q) = (2q + 1 − q²)·(q² − 1) / (2q²)` of the aether closed
   forms for Q_β and E_0 (N=0 variant) inherits a (q − 1) factor in
-  its numerator from the (q² − 1) = (q+1)(q−1) substrate expression.
+  its numerator from the (q² − 1) = (q+1)(q−1) aether expression.
   Hence S(1) = 0, and the audit doc's "c_k from u_ladder Taylor of
   S(q)" recipe is degenerate when S is interpreted as Q_β/E_0.
 
@@ -45,7 +45,7 @@ universe u
 
 /-- **Numerator of $S(q) = Q_\beta(q)/E_0(q)$ vanishes at $q = 1$.**
 
-    The simplified ratio of the substrate closed forms factors as
+    The simplified ratio of the aether closed forms factors as
     `S(q) = (2q + 1 − q²) · (q² − 1) / (2q²)`.  At `q = 1` the second
     factor `q² − 1` is zero, so the whole numerator vanishes — an
     algebraic identity over any commutative ring.  This is the

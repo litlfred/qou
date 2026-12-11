@@ -346,7 +346,7 @@ theorem hecke_lever_arm_gt_nine_iff
     linarith
 
 /-- Cleared ordered-ring inequality certifying `2 * dLoop > 19 * step_h` (i.e. Hecke logarithmic
-elasticity `d_q / h_q > 19 / 2`) across the rational substrate enclosure `1 < q` and
+elasticity `d_q / h_q > 19 / 2`) across the rational aether enclosure `1 < q` and
 `108 * (q - 1) < 12` (equivalently `9 * (q - 1) < 1`, covering `[1, 10 / 9)` including `q₀`),
 without float literals or field division. -/
 theorem hecke_lever_arm_gt_nine

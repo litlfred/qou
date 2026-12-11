@@ -108,6 +108,25 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "Full review 2026-11-21. Improved: Pre.pairSum (lean:~70) now sums over all pairs p.1<p.2, matching md:10-12 (0<=i<j<=n-2); the Li2q sign hypothesis MassPositivityHyp.li2q_nonpos_on_neg is now restricted to [0,rho) with ArgumentsBelow, removing the earlier false global sign assumption; the md Fin n vs n-1 indexing is now documented. Remains: the md's claim is the evaluation formula for m(rho); the Lean takes that formula as the definition Pre.massPoly and the ref mass_endomorphism_positive proves positivity, a proposition the md never states. No theorem derives the formula or the z^2 pair weight 'from the Markov-trace factorization' (md:20). V i, frobeniusNorm and li2q are abstract data, and the sign on [0,rho) and rho itself are hypotheses. The Lean module docstring still carries the empirical 'refuted ... isospin symmetry; mirror-nucleus pathologies' sentence (comment only). No photon/electron ruling conflict."
+      },
+      {
+        "field_hash": {
+          "md": "4e69bfaa24a2",
+          "ts": "47d509e081dd",
+          "lean": "c2198dbf3f34"
+        },
+        "result": "warn",
+        "notes": "Honest instance-free conjecture class with the boxed formula (convention D z, all-pairs sum, signs) faithfully encoded in Pre.massPoly; but mass, V, li2q and frobeniusNorm are caller-supplied parameters, so Li2^q's series and the braid-derived V_i^full are not pinned (Class B partial).",
+        "reviewed_at": "2026-12-11T15:59:34.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: m(rho) = |prod V_i^full| - sum Li2^q(-|V_i|) - sum_{i<j} z^2 Li2^q(-|V_i V_j|), z = q^3/(q^2+1), Li2^q(z) = sum z^n/(n [n]_q). Lean class MassEndomorphismTowerConj (mass-theory/mass-endomorphism-tower.lean) has the single field mass_eq : forall v, mass v = Pre.massPoly frobeniusNorm li2q q (gens v) (V v), with no instance; Pre.massPoly is frobeniusNorm (prod V i) - sum li2q(-frobeniusNorm (V i)) - (markovZD q)^2 * pairSum, markovZD q = q^3/(q^2+1), pairSum over all p.1 < p.2. Since li2q and V are parameters, not the q-series and not computed from beta, the encoding is the formula's shape only; mass_endomorphism_nonneg/positive are genuine conditional positivity lemmas. No fake proof."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -142,6 +161,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4e69bfaa24a2",
+          "ts": "47d509e081dd",
+          "lean": "c2198dbf3f34"
+        },
+        "result": "warn",
+        "notes": "Honest instance-free conjecture class encoding the boxed formula's shape (z = q^3/(q^2+1), all-pairs z^2 term, signs), but li2q and V are caller-supplied, so Li2^q's series and the braid-derived V_i^full are not pinned.",
+        "reviewed_at": "2026-12-11T16:38:31.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class MassEndomorphismTowerConj (mass-endomorphism-tower.lean) has the single field mass_eq : mass v = Pre.massPoly frobeniusNorm li2q q (gens v) (V v), where massPoly = norm(prod V i) - sum li2q(-norm V i) - markovZD(q)^2 * pairSum over p.1 < p.2. No instance, no fake proof; positivity lemmas are genuine and conditional. The .md's specific Li2^q(z) = sum z^n/(n [n]_q) and V_i^full from beta are parameters, so the encoding is partial."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -403,6 +441,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4e69bfaa24a2",
+          "ts": "47d509e081dd",
+          "lean": "c2198dbf3f34"
+        },
+        "result": "warn",
+        "notes": "Honest instance-free conjecture class encoding the boxed formula's shape (z = q^3/(q^2+1), all-pairs z^2 term, signs), but li2q and V are caller-supplied, so Li2^q's series and the braid-derived V_i^full are not pinned.",
+        "reviewed_at": "2026-12-11T16:38:31.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class MassEndomorphismTowerConj (mass-endomorphism-tower.lean) has the single field mass_eq : mass v = Pre.massPoly frobeniusNorm li2q q (gens v) (V v), where massPoly = norm(prod V i) - sum li2q(-norm V i) - markovZD(q)^2 * pairSum over p.1 < p.2. No instance, no fake proof; positivity lemmas are genuine and conditional. The .md's specific Li2^q(z) = sum z^n/(n [n]_q) and V_i^full from beta are parameters, so the encoding is partial."
       }
     ],
     "da-citation-misuse": [

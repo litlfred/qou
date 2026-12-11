@@ -1274,6 +1274,25 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "minor",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: two cross-reference phrases reworded. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Lean builds `NonDegenerateFrobeniusPairing` from the `FrobeniusHopfData` snake fields: matches, honestly by axiom 2 (proof says so). Warn: statement says \"adjoint A → A^∨ is an isomorphism\", but QU has no A^∨ (not rigid); the content is self-duality via coev/ev. Reword \"A^∨\""
+      },
+      {
+        "field_hash": {
+          "md": "7ae1df8bf4cf",
+          "ts": "4c88dcca712c",
+          "lean": "dc1efe6d5341"
+        },
+        "result": "pass",
+        "notes": "Narrative proof (existence by composition; non-degeneracy from the snake identities that axiom 2 of the Frobenius-Hopf data asserts) matches both Lean views in the sibling: the categorical construction FrobeniusHopfData.nonDegeneratePairing (pairing := mul >> frobeniusForm, snakes from the fh fields) and the lean.ref pairing_bijective (module model: given Frobenius form + copairing with both snake identities, A -> A^dual is bijective). Explanatory, honest that non-degeneracy is an axiom, not derived.",
+        "reviewed_at": "2026-12-11T15:59:33.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: 'The non-degenerate Frobenius pairing <.,.> = int_A o mu exists as a morphism in C. Its adjoint A -> A^vee is an isomorphism.' The proof block: 'The Frobenius-Hopf structure carries a coevaluation eta : 1 -> A (x) A together with the two snake identities for ev = int_A o mu ... asserting them is exactly what axiom 2 does.' frobenius-pairing-exists.lean: 'def FrobeniusHopfData.nonDegeneratePairing ... pairing := fh.mul >> fh.frobeniusForm ... snake_left := fh.pairing_snake_left, snake_right := fh.pairing_snake_right', and the lean.ref 'theorem pairing_bijective [F : FrobeniusCopairingData R A] (snake2 : forall b, ... = b) : Function.Bijective (pairing F.eps)' proving injectivity from F.snake and surjectivity via the preimage rid (lTensor phi F.gamma). Hypotheses (snake identities) match the narrative's source of non-degeneracy."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1343,6 +1362,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "7ae1df8bf4cf",
+          "ts": "4c88dcca712c",
+          "lean": "dc1efe6d5341"
+        },
+        "result": "warn",
+        "notes": "Module model (disclosed in the block note): the adjoint A → A^∨ of ε(ab) is bijective given the Frobenius copairing and both snake identities.",
+        "reviewed_at": "2026-12-11T17:00:29.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.FrobeniusPairing.pairing_bijective (frobenius-pairing-exists.lean:127) assumes [FrobeniusCopairingData R A] and the second snake identity and proves Function.Bijective (pairing F.ε), pairing a b = ε(a*b). The .md states the nondegenerate pairing ∫_A ∘ μ exists in C with adjoint A ≅ A^∨."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1663,6 +1701,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "7ae1df8bf4cf",
+          "ts": "4c88dcca712c",
+          "lean": "dc1efe6d5341"
+        },
+        "result": "warn",
+        "notes": "Partial, disclosed: the categorical claim (pairing as a morphism in C) is read through R-modules; the note says so.",
+        "reviewed_at": "2026-12-11T17:00:29.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.FrobeniusPairing.pairing_bijective (frobenius-pairing-exists.lean:127) assumes [FrobeniusCopairingData R A] and the second snake identity and proves Function.Bijective (pairing F.ε), pairing a b = ε(a*b). The .md states the nondegenerate pairing ∫_A ∘ μ exists in C with adjoint A ≅ A^∨."
       }
     ],
     "da-citation-misuse": [

@@ -99,12 +99,12 @@ theorem imFullPotential_eq_two_mul_imComplexVolume (s : ℝ) (u : ℂ) :
   unfold imFullPotential imComplexVolume
   rw [kappaFull_eq_two_mul_kappaCV]; ring
 
-/-- On the real substrate ray (`u = r : ℝ`): `Im 𝔙(r) = κ_pot·r²`. -/
+/-- On the real aether ray (`u = r : ℝ`): `Im 𝔙(r) = κ_pot·r²`. -/
 @[simp] theorem imComplexVolume_ofReal (s r : ℝ) :
     imComplexVolume s (r : ℂ) = kappaCV s * r ^ 2 := by
   simp [imComplexVolume]
 
-/-- On the real substrate ray (`u = r : ℝ`): `Im Φ(r) = κ_shape·r² = 2·(κ_pot·r²)`.
+/-- On the real aether ray (`u = r : ℝ`): `Im Φ(r) = κ_shape·r² = 2·(κ_pot·r²)`.
     The boost factor relative to the complex-volume scale `κ_pot·r²` is exactly
     `2` for the full potential. -/
 @[simp] theorem imFullPotential_ofReal (s r : ℝ) :

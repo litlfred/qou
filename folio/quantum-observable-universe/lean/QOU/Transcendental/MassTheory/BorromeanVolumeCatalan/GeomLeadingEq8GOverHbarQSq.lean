@@ -15,7 +15,7 @@ open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller _root_.Di
 open Real
 
 /-- The proton/neutron VolDensity base factor `Vol(𝓑₃)/ℏ_q²` at the
-    substrate is `8·G · q²/(q−1)²`, a rational function in (q, G).
+    aether is `8·G · q²/(q−1)²`, a rational function in (q, G).
 
     This is the LEADING factor of the canonical mass formula
     `m(𝓑₃) = m_e · VolDensity(𝓑₃) = m_e · (8G/ℏ_q²) · linking_weight(q)`.

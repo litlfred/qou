@@ -9,7 +9,7 @@ import Mathlib.Tactic.Ring
 
 Real-valued companion to `qbeta_counit_vs_trace.lean` / `qbeta_energy_scale.lean`
 and the conjecture `qbeta-trace-counit-convergence`. These lemmas bound and
-order the two functionals at the substrate — the structural facts that hold
+order the two functionals at the aether — the structural facts that hold
 *without* the (non-perturbative, conjectural) trace→counit convergence.
 
 Notation: `h = q − q⁻¹ > 0`, Markov loop `z ∈ (0,1)`; on the nucleon
@@ -24,13 +24,13 @@ theorem counit_lt_trace (h z : ℝ) (hh : 0 < h) (hz : z < 1) :
     h ^ 2 / 2 - h < h ^ 2 / 2 - h * z := by
   nlinarith [mul_pos hh (show (0:ℝ) < 1 - z by linarith)]
 
-/-- **Trace negative at the substrate.** When `h < 2z` the Markov-trace value
+/-- **Trace negative at the aether.** When `h < 2z` the Markov-trace value
     on the nucleon difference is negative. -/
 theorem trace_neg (h z : ℝ) (hh : 0 < h) (hz : h < 2 * z) :
     h ^ 2 / 2 - h * z < 0 := by
   nlinarith [mul_pos hh (show (0:ℝ) < 2 * z - h by linarith)]
 
-/-- **Dominance.** At the substrate (`h > 0`, `h < 2z`, `z < 1`) both values
+/-- **Dominance.** At the aether (`h > 0`, `h < 2z`, `z < 1`) both values
     are negative and the counit is the more negative, so the counit dominates
     in magnitude: `|ε(Δ)| > |tr_M(Δ)|`. This is exactly why the counit form
     reaches `Q_β` while the trace falls short. -/

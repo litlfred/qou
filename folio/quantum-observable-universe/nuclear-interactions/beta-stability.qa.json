@@ -1421,6 +1421,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b032f2cb9c45",
+          "ts": "25e38ed62d92",
+          "lean": "9bcd712819d4"
+        },
+        "result": "pass",
+        "notes": "Lean states unique minimiser, beta-stability line and unique fixed point exactly",
+        "reviewed_at": "2026-12-11T16:40:37.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "beta_stability_unique_minimiser_and_fixed_point (beta-stability.lean:260) proves for a_C >= 0, a_A > 0 that E_A(Z) - E_A(p*) = (a_C/A^{1/3} + 4a_A/A)(Z-p*)^2, p* is the unique minimiser, p* = p iff A = p(2 + a_C/(2a_A) A^{2/3}), and the fixed point A* exists uniquely; the q-integer coefficient assignments are disclosed as assigned."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1740,6 +1759,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b032f2cb9c45",
+          "ts": "25e38ed62d92",
+          "lean": "9bcd712819d4"
+        },
+        "result": "pass",
+        "notes": "Lean states unique minimiser, beta-stability line and unique fixed point exactly",
+        "reviewed_at": "2026-12-11T16:40:37.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "beta_stability_unique_minimiser_and_fixed_point (beta-stability.lean:260) proves for a_C >= 0, a_A > 0 that E_A(Z) - E_A(p*) = (a_C/A^{1/3} + 4a_A/A)(Z-p*)^2, p* is the unique minimiser, p* = p iff A = p(2 + a_C/(2a_A) A^{2/3}), and the fixed point A* exists uniquely; the q-integer coefficient assignments are disclosed as assigned."
       }
     ],
     "da-citation-misuse": [

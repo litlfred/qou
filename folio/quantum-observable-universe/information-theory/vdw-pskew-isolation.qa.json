@@ -129,6 +129,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "dc47887cb8b7",
+          "ts": "6dd84e902117",
+          "lean": "8c97ea105a51"
+        },
+        "result": "pass",
+        "notes": "Bar-even/odd splitting identity stated ring-first and proved.",
+        "reviewed_at": "2026-12-11T16:31:38.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "hopf_bar_even_odd_decomposition (vdw-pskew-isolation.lean:56) proves 2(q^2 a + qi^2 b) = barEven (a+b) + barOdd (a-b) over a CommRing, and vdw_is_bar_odd_residual (line 66) isolates the bar-odd part under a + b = 1 (e_+ + e_- = 1). barEven/barOdd are q^2 +/- qi^2, the .md's 2cosh/2sinh written formally."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -390,6 +409,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "dc47887cb8b7",
+          "ts": "6dd84e902117",
+          "lean": "8c97ea105a51"
+        },
+        "result": "pass",
+        "notes": "No divergence: the formal identity is exactly what the .md says it uses.",
+        "reviewed_at": "2026-12-11T16:31:38.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md says it uses the formal identities q^2+q^-2 = 2cosh 2lambda etc.; the Lean states the identity with those formal symbols, so no transcendental gap."
       }
     ],
     "da-citation-misuse": [

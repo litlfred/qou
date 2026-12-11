@@ -26,7 +26,7 @@ root-family agreement (Habiro-injectivity, #3681).
 * `foldPoints_card` — the finset of fold values has `N − 1` elements.
 * `eq_of_root_family_agreement` — if the gauge row and value-map polynomials agree
   on the level-`N` fold points and both have degree `< N − 1`, they are equal (hence
-  agree at the substrate `t₀`).
+  agree at the aether `t₀`).
 
 **Honest scope (STRICT).** This proves the *interpolation-points* half of the
 Habiro root-family agreement — that enough distinct points exist and that agreement
@@ -91,7 +91,7 @@ theorem foldPoints_card (N : ℕ) (hN : 0 < N) :
 
 /-- **The root family triggers rigidity.** If the gauge-row polynomial `bwPoly` and
 the value-map polynomial `valPoly` agree at every level-`N` fold value and both have
-degree `< N − 1`, then they are equal — hence agree at the substrate `t₀`.  The
+degree `< N − 1`, then they are equal — hence agree at the aether `t₀`.  The
 antecedent is the concrete *root-of-unity agreement* (the WRT invariant equals the
 modular datum at each fibre root); by `KeystoneGaugeRowRigidity` this pins the
 continuation. -/

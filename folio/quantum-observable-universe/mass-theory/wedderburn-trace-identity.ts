@@ -16,7 +16,7 @@ export default proposition({
     "hecke-algebra",
     "partition",
   ],
-  lean: { ref: "qou:QOU.BraidsAndKnots.PlancherelViaRecipe.plancherel_via_recipe",
+  lean: { ref: "qou:QOU.BraidsAndKnots.wedderburn_trace_identity_of_wenzl",
     validation: "not_checked",
   },
   uses: ["prop:three-parameters-wedderburn"],
@@ -27,6 +27,11 @@ export default proposition({
       "§2–§3, Thm. 3.4 (Wedderburn decomposition tr_M = Σ_{λ⊢n} y_λ χ^λ of the normalised Markov trace on semisimple H_n(q), giving 1 = tr_M(1) = Σ_{λ⊢n} d_λ y_λ(q); see also jones1987, §5)",
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Lean ref repointed to `QOU.BraidsAndKnots.wedderburn_trace_identity_of_wenzl` (`mass-theory/y-lambda-recipe-from-partition.lean`, sorry-free, any field): under the hypothesis class `WenzlRecipeSpec` (Wenzl's identification of the Jones–Markov coefficient $y_\\lambda$ with the recipe $s_\\lambda / Z_n$; cited, no instance) and $Z_n(q) \\neq 0$, it proves $\\sum_{\\lambda \\vdash n} f^\\lambda\\, y_\\lambda(q) = 1$ over the genuine partitions `partitionsOf n`, via `y_lambda_recipe_correct` and `plancherel_via_recipe`. The decomposition $\\mathrm{tr}_M = \\sum y_\\lambda \\chi^\\lambda$ on $H_n(R, q)$ itself is cited (`provedIn`), not formalised. The earlier ref `QOU.BraidsAndKnots.PlancherelViaRecipe.plancherel_via_recipe` (arbitrary data) is kept.",
+    },
     {
       kind: "status",
       date: "2026-12-09",

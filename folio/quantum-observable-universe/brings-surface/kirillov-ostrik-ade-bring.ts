@@ -9,7 +9,6 @@ export default proposition({
   title:
     "Kirillov–Ostrik algebras at the icosahedral level: $E_8$ at $k = 28$ carries the Fibonacci twist",
   uses: [
-    "conj:klein-bring-icosahedral-bridge",
   ],
   cites: ["kirillov-ostrik2002", "mckay1980graphs", "klein1888"],
   tags: [

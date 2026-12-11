@@ -1261,6 +1261,25 @@
         "severity": "major",
         "evidence": "q-heat-equation-exists.lean:24-33: theorem QHeatEquation.exists_solution (S) [Nonempty S] : Nonempty (QHeatEquation S) := <u := 0, dt_u := 0, dq_u := 0, evolves := by simp>; QAnalysis.lean:45-53 QHeatEquation has dt_u and dq_u as FREE fields unrelated to u or any Delta_q, and no initial datum.",
         "notes": "Vacuous relative to the statement (existence with u(0)=u0 for a QOU slice, title also claims uniqueness): Lean exhibits the zero triple of an unconstrained record, no Delta_q, no initial data, no uniqueness; ground ring is R (real time), not ring-first. Narrative proof (formal exp(-t Delta_q) series / Peter-Weyl expansion) is not what the Lean proves. Proposed fix: either formalise u(t)=sum_n (-t)^n Delta_q^n u0 / n! (divided powers) in R[[t]] with u(0)=u0 and derivative = -Delta_q u for a given linear Delta_q, or narrow the statement to what is proved / restate as conjecture with a bean; drop 'uniqueness' from the title."
+      },
+      {
+        "field_hash": {
+          "md": "61ea419e46f5",
+          "ts": "361472209d71",
+          "lean": "467cd27448b6"
+        },
+        "result": "fail",
+        "notes": "Conjecture block whose lean.ref still resolves to QHeatEquation.exists_solution, a class-A2 Nonempty kernel witnessed by the all-zero record (no Delta_q, no initial datum u_0); its docstring falsely says it is 'witnessed by the formal semigroup exp(-t Delta_q) u_0'. Not an honest encoding of the conjecture.",
+        "reviewed_at": "2026-12-11T15:56:11.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md claims for every u_0 in V the series u(t) = sum (-t)^n/n! Delta_q^n u_0 satisfies u(0) = u_0 and partial_t u = -Delta_q u. q-heat-equation-exists.lean:26-35 proves 'theorem QHeatEquation.exists_solution (S : Type*) [Nonempty S] : Nonempty (QHeatEquation S)' with '{ u := fun _ _ => 0, dt_u := fun _ _ => 0, dq_u := fun _ _ => 0, evolves := ... by simp }' - the comment says 'Trivial zero-solution witness', while the docstring says 'witnessed by the formal semigroup u(t) = exp(-t Delta_q) u_0'. The 2026-12-08 status note concedes the Lean 'exhibits the zero triple of a record whose dt_u and dq_u are free fields, with no Delta_q and no initial datum', yet the lean.ref was kept on the conjecture. The narrative (now a heuristic) itself says the coefficient identity 'is not yet formalised'."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1330,6 +1349,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "61ea419e46f5",
+          "ts": "361472209d71",
+          "lean": "467cd27448b6"
+        },
+        "result": "fail",
+        "notes": "Lean ref still names QHeatEquation.exists_solution, which inhabits a record with free dt_u, dq_u fields by the all-zero triple; no Δ_q, no initial datum u_0, no power series. It is a fake version of the existence claim.",
+        "reviewed_at": "2026-12-11T16:57:56.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QHeatEquation.exists_solution (q-heat-equation-exists.lean:24) proves Nonempty (QHeatEquation S) with u, dt_u, dq_u := 0; QHeatEquation (Core/QAnalysis.lean:45) has dt_u and dq_u as free fields tied only by evolves : dt_u = -dq_u. The .md claims u(t) = Σ (-t)^n/n! Δ_q^n u_0 satisfies u(0) = u_0 and ∂_t u = -Δ_q u for every u_0."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1601,6 +1639,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "61ea419e46f5",
+          "ts": "361472209d71",
+          "lean": "467cd27448b6"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) is vacuous (zero witness of an unconstrained record) and remains the lean ref, while S(B)'s formal-exponential solution for arbitrary u_0 has no Lean statement.",
+        "reviewed_at": "2026-12-11T16:57:56.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: S(B) is the classical formal solution exp(-tΔ_q)u_0; L(B) (q-heat-equation-exists.lean:24) never mentions Δ_q or u_0 and is satisfied by zeros. The .ts status note itself calls the Lean vacuous yet keeps it as lean.ref, so the encoding fakes the claim rather than stating it."
       }
     ],
     "da-citation-misuse": [

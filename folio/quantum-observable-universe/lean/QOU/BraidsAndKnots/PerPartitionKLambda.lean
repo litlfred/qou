@@ -19,7 +19,7 @@ blocks, collapses all three atoms' brane-tower magnitudes to
 `|tower| < 2` (vs uniform-k towers of 5–11).
 
 This file encodes the per-partition `k_λ` predicate as a Lean
-structure. The conjectural claim (that the substrate-derivable
+structure. The conjectural claim (that the aether-derivable
 selector matches the empirical max-|μ| pattern) is the open form.
 
 LaTeX label: `rem:per-partition-k-lambda-rule`
@@ -28,13 +28,13 @@ LaTeX label: `rem:per-partition-k-lambda-rule`
 
 * `KLambdaRule` — a partition-indexed assignment `λ → ℕ_≥1`.
 * `PerPartitionRecovery` — the propositional content: there exists
-  a `KLambdaRule` derivable from substrate data alone that closes
+  a `KLambdaRule` derivable from aether data alone that closes
   the AME light-isotope binding to within `eps`.
 
 ## Conjectural status
 
 Per AGENTS.md §3b: this is a structural axiom. The OPEN content
-is the **structural** existence of the rule (substrate-derivable,
+is the **structural** existence of the rule (aether-derivable,
 not per-atom retuned). This file does not close the conjecture;
 it makes the propositional content checkable.
 
@@ -169,7 +169,7 @@ theorem tritium_per_partition_tower_magnitude_bounded :
   norm_num [abs_lt]
 
 /-- **The open structural form.** The conjecture that there exists
-    a substrate-derivable `isMaxEigSpectrum` predicate such that the
+    an aether-derivable `isMaxEigSpectrum` predicate such that the
     `candidateRule` based on it closes the AME binding for all atoms
     `{D, T, ³He}` within `eps = 0.05` (= 5%).
 
@@ -177,7 +177,7 @@ theorem tritium_per_partition_tower_magnitude_bounded :
     after PR #638 refuted scalar and per-eigenvalue forms and PR #639
     showed the per-partition relaxation is sufficient.
 
-    "Substrate-derivable" excludes per-atom retuning: the same
+    "Aether-derivable" excludes per-atom retuning: the same
     `isMaxEigSpectrum` predicate must apply to all atoms. -/
 def OpenPerPartitionConjecture : Prop :=
   ∃ (isMaxEigSpectrum : Partition → Bool),
@@ -195,7 +195,7 @@ def OpenPerPartitionConjecture : Prop :=
 /-- The OpenPerPartitionConjecture is **CONDITIONALLY** witnessed
     by the empirical max-|μ| selector — but the predicate
     `isMaxEigSpectrum` is itself decidable only via eigenvalue
-    evaluation, not via a closed-form substrate rule. Closing the
+    evaluation, not via a closed-form aether rule. Closing the
     structural identification of `isMaxEigSpectrum` is the open
     R&D part flagged in `rem:per-partition-k-lambda-rule`. -/
 theorem open_per_partition_witnessed_empirically :
@@ -227,12 +227,12 @@ CLOSED (this file):
   * Per-atom numerical brackets `|tower| < 2` for all three atoms
     under the empirically-derived constants from PR #639's witness.
   * Existence (`OpenPerPartitionConjecture`) — trivially, with a
-    placeholder selector. The CONTENT (substrate-derivability) is
+    placeholder selector. The CONTENT (aether-derivability) is
     NOT closed.
 
 OPEN:
   * Structural identification of `isMaxEigSpectrum` as a closed-form
-    substrate rule. Candidate routes per
+    aether rule. Candidate routes per
     `rem:per-partition-k-lambda-rule`:
     - Hoefsmit hook-content asymptotic for max eigenvalue magnitude
     - Type-B-folded-crystal weight asymptotic

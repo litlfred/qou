@@ -143,7 +143,7 @@ variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 Fix two protons and two neutrons. If the mixed factor is smaller than the p-p
 one and larger than the n-n one — `f_nn < f_pn < f_pp`, which is what the
-substrate anchor delivers — then
+aether anchor delivers — then
 
 * `pnnp` (which trades the canonical `pp` interface for a second `pn`) sits
   strictly **below** the canonical `ppnn`, and

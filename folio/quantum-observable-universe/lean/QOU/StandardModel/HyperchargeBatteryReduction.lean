@@ -53,7 +53,7 @@ then an integer and the whole battery is integer arithmetic, closed by
 
 **Honest scope (AGENTS.md anti-laundering).** `Y = B - L` on the left-handed
 sector is a *standard Standard-Model identity*, not a QOU derivation, and
-nothing here derives `B`, `L`, or `Y` from the substrate.  The content is
+nothing here derives `B`, `L`, or `Y` from the aether.  The content is
 the **reduction**: B2 imposes one independent condition, not two, and B1 is
 its `L = 0` restriction.  A candidate supplying `B` alone therefore closes
 B1 and the quark rows of B2-LH while leaving the lepton-number half open.

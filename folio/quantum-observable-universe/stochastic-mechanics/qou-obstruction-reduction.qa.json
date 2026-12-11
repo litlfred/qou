@@ -1151,6 +1151,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e9196fcc9da5",
+          "ts": "d255d65b5450",
+          "lean": "c097300866ba",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BringsSurface/qou_obstruction_reduction.lean"
+        },
+        "result": "pass",
+        "notes": "Conjecture (conditional on conj:wigner-axiom) stated as 'take as hypotheses (1)-(4), then (a),(b)'; Lean qou_obstruction_reduction takes exactly those four as fields of QouObstructionReductionContext (vdb_duality, drinfeld_rigidity, kappa_vanishes_def, hattori_stallings/trace_pairing_cast/chern_character) and derives (a) dim HH^2 = 1, phi_1 = chi_A and (b) n | chi_A, sorry-free; the narrative proof of (a),(b) is the same one-step composition. Honest hypothesis encoding (Lean doc admits free dimension functions). Stale: 2026-09-15 status note says the carrier 'still carries 6 sorry' - none remain.",
+        "reviewed_at": "2026-12-11T16:01:38.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: hypotheses '(twisted duality) dim HH^i(U_q, Ad) = dim HH_{3-i}(U_q, _nu Ad)', '(twisted rigidity) dim HH_1(U_q, _nu Ad) = 1', '(Kummer vanishing) ... iff n | kappa_0', '(trace) ... sends chi_A to kappa_0, and ... phi_1 equals that trace'; conclusions '(a) dim HH^2 = 1, and phi_1 = chi_A' and '(b) ... vanishes at Kummer level n iff n | chi_A'. qou_obstruction_reduction.lean:171-182 'theorem qou_obstruction_reduction [ctx : QouObstructionReductionContext] : ctx.hhCohDim 2 = 1 and ctx.phi_1_image = (ctx.chi_A : R) and forall n, 1 <= n -> (ctx.kappa_vanishes n <-> (n : Z) | ctx.chi_A)' with '(ctx.vdb_duality 2 (by decide)).trans ctx.drinfeld_rigidity' for (a) and obstruction_trace_gap for (b); lines 269-273 give the QOU.BringsSurface alias the lean.ref names. The proof block: 'Hypothesis (1) at i = 2 gives dim HH^2 = dim HH_1(..), which is 1 by hypothesis (2)', matching."
       }
     ],
     "proof-statement-integrity": [
@@ -1166,6 +1186,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e9196fcc9da5",
+          "ts": "d255d65b5450",
+          "lean": "c097300866ba",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BringsSurface/qou_obstruction_reduction.lean"
+        },
+        "result": "pass",
+        "notes": "The .md's four inputs are class fields (hypotheses) and conclusions (a),(b) are derived, not projected.",
+        "reviewed_at": "2026-12-11T17:00:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BringsSurface.qou_obstruction_reduction (qou_obstruction_reduction.lean:269, alias of QOU.AlgebraicSubstrate.qou_obstruction_reduction at :171) under [QouObstructionReductionContext] proves hhCohDim 2 = 1 ∧ phi_1_image = χ_A ∧ ∀ n ≥ 1, (kappa_vanishes n ↔ n ∣ χ_A), from fields vdb_duality, drinfeld_rigidity, kappa_vanishes_def, hattori_stallings, chern_character."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1487,6 +1527,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e9196fcc9da5",
+          "ts": "d255d65b5450",
+          "lean": "c097300866ba",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BringsSurface/qou_obstruction_reduction.lean"
+        },
+        "result": "warn",
+        "notes": "Partial: HH dimensions, χ_A and κ₀ are free numbers (docstring discloses), plus an extra field trace_pairing_cast; the Lean shows the reduction's arithmetic, not anything about HH of U_q.",
+        "reviewed_at": "2026-12-11T17:00:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BringsSurface.qou_obstruction_reduction (qou_obstruction_reduction.lean:269, alias of QOU.AlgebraicSubstrate.qou_obstruction_reduction at :171) under [QouObstructionReductionContext] proves hhCohDim 2 = 1 ∧ phi_1_image = χ_A ∧ ∀ n ≥ 1, (kappa_vanishes n ↔ n ∣ χ_A), from fields vdb_duality, drinfeld_rigidity, kappa_vanishes_def, hattori_stallings, chern_character."
       }
     ],
     "da-citation-misuse": [

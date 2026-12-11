@@ -1,4 +1,4 @@
-*The [chain form](#prop:canonical-closure-torus-chain) has an algebraic
+*The [chain form](#conj:canonical-closure-torus-chain) has an algebraic
 consequence that is stronger than the topological one. Write the canonical
 Hecke word as $\prod_i p_i(\sigma_i)$, one polynomial per generator in Coxeter
 order -- the averaged letters sit inside the power of their own generator, so
@@ -113,7 +113,7 @@ the "no many-body binding" conclusion holds for either word. What is
 ordering-specific is the stronger per-generator statement.
 
 The same caveat applies one level up, to the [chain
-form](#prop:canonical-closure-torus-chain): "every generator occurs in exactly
+form](#conj:canonical-closure-torus-chain): "every generator occurs in exactly
 one contiguous run", so that the closure is a linear connected sum of $(2,k)$
 torus links, is again a property of the assembly. With the confinement core
 alternating, a nucleon's letters no longer form two runs, so that reading of the

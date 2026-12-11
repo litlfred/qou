@@ -53,7 +53,6 @@ Modes
   --table PATH     write the markdown per-module table
   --triage PATH    write the convenience/genuine split of analytic-proof theorems
   --write          write the baseline docs/audits/transcendental-per-theorem-baseline.json
-  --shrink         lower each baseline entry to min(baseline, current); never absorbs growth
 Each module names its one archimedean statement in its docstring:
   Archimedean step: T1 <decl>   divided-power index continuation (Bohr–Mollerup)
   Archimedean step: T2 <decl>   integer-index tower summed at a point, with a rate
@@ -66,6 +65,17 @@ bridge per Mathlib function (exp, log, π, Γ, ζ, Li_s, θ, Φ_b, …) and is i
 `--check` also flags any import of a Bridges module from outside Bridges (the root excepted).
 
   --check          compare debt per module against the baseline (exit 1 on growth)
+  --shrink         lower each baseline entry to the module's current debt (never raises one);
+                   admissions of modules that reach 0 are dropped with them
+  --admit-moved --base REV --bean ID
+                   admit debt that came in from REV (normally origin/main), tracked by drain
+                   bean ID (owner card 2026-12-11, "Admit, tracked"). A module's entry is
+                   raised to its current debt only when that debt is <= the module's debt in
+                   the merge-base tree of HEAD and REV: main's own debt is admitted, growth on
+                   this branch never is. Each admitted module is recorded under "admitted"
+                   with the bean, the merge-base and the debt admitted. Refused modules are
+                   listed and stay GREW.
+  --selftest       check the admission rule on fixed cases
 """
 from __future__ import annotations
 import json, re, sys
@@ -303,6 +313,7 @@ def tally(mod: dict) -> dict:
 
 
 def scan_all() -> dict:
+    """Scan QOU/Transcendental/ under the current LEAN root (see `scan_tree`)."""
     defrx = _defrx(analytic_def_names())
     short = analytic_short_defs(defrx)
     out = {}
@@ -425,7 +436,114 @@ def write_table(path: str, inv: dict) -> None:
     print(f"wrote {path}")
 
 
+LEAN_REL = LEAN.relative_to(ROOT).as_posix()
+
+
+def scan_tree(rev: str) -> dict:
+    """Per-module debt of QOU/Transcendental/ as committed at git revision `rev` (read-only:
+    `git archive` into a temporary directory, then the same scan with LEAN pointed there)."""
+    import subprocess, tarfile, tempfile, io
+    global LEAN, TRANS
+    blob = subprocess.run(["git", "archive", "--format=tar", rev, f"{LEAN_REL}/QOU/Transcendental"],
+                          cwd=ROOT, capture_output=True, check=True).stdout
+    saved = (LEAN, TRANS)
+    with tempfile.TemporaryDirectory() as tmp:
+        with tarfile.open(fileobj=io.BytesIO(blob)) as tf:
+            tf.extractall(tmp, filter="data")
+        LEAN = Path(tmp) / LEAN_REL
+        TRANS = LEAN / "QOU/Transcendental"
+        try:
+            inv = scan_all()
+        finally:
+            LEAN, TRANS = saved
+    return module_debt(inv)
+
+
+def module_debt(inv: dict) -> dict:
+    # Realisation/ and Bridges/ are the designed transcendental surface: listed, not counted as debt.
+    return {f: (0 if f.startswith((REALISATION, BRIDGES)) else tally(m)["debt"]) for f, m in inv.items()}
+
+
+def plan_admission(current: dict, baseline: dict, at_base: dict) -> tuple[dict, list]:
+    """Owner card 2026-12-11 ("Admit, tracked"). For each module over its baseline: admit it at
+    its current debt when that is <= its debt at the merge base (the debt came from main);
+    refuse it otherwise (this branch grew it). Returns ({module: debt to admit}, [(module,
+    baseline, current, at_base)] refused)."""
+    admit, refused = {}, []
+    for f, v in sorted(current.items()):
+        b = baseline.get(f, 0)
+        if v <= b:
+            continue
+        if v <= at_base.get(f, 0):
+            admit[f] = v
+        else:
+            refused.append((f, b, v, at_base.get(f, 0)))
+    return admit, refused
+
+
+def write_baseline(data: dict) -> None:
+    data["debt"] = {f: v for f, v in sorted(data["debt"].items()) if v}
+    adm = {f: a for f, a in sorted(data.get("admitted", {}).items()) if f in data["debt"] and a.get("units", 0) > 0}
+    if adm:
+        data["admitted"] = adm
+    else:
+        data.pop("admitted", None)
+    BASELINE.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
+
+
+def admit_moved(debt: dict) -> int:
+    import subprocess
+    def arg(flag):
+        if flag not in sys.argv or sys.argv.index(flag) + 1 >= len(sys.argv):
+            print(f"refused: --admit-moved needs {flag}"); sys.exit(2)
+        return sys.argv[sys.argv.index(flag) + 1]
+    base_rev, bean = arg("--base"), arg("--bean")
+    if not re.fullmatch(r"qou-[0-9a-z]{4}", bean) or not list((ROOT / "beans/defs").glob(f"{bean}--*.md")):
+        print(f"refused: no drain bean beans/defs/{bean}--*.md"); return 2
+    mb = subprocess.run(["git", "merge-base", "HEAD", base_rev], cwd=ROOT, capture_output=True, text=True)
+    if mb.returncode:
+        print(f"refused: no merge base of HEAD and {base_rev} (UNKNOWN; deepen the fetch)"); return 3
+    mb = mb.stdout.strip()
+    at_base = scan_tree(mb)
+    data = json.loads(BASELINE.read_text())
+    admit, refused = plan_admission(debt, data["debt"], at_base)
+    adm = data.setdefault("admitted", {})
+    units = 0
+    for f, v in admit.items():
+        added = v - data["debt"].get(f, 0)
+        units += added
+        adm[f] = {"bean": bean, "base": mb[:11], "units": adm.get(f, {}).get("units", 0) + added}
+        data["debt"][f] = v
+    write_baseline(data)
+    for f, b, v, a in refused:
+        print(f"REFUSED {f}  {b} -> {v}  (merge base {mb[:11]} has {a}: grown on this branch, drain it)")
+    print(f"admitted {len(admit)} modules / {units} units from merge base {mb[:11]} of HEAD and "
+          f"{base_rev}, tracked by {bean}; refused {len(refused)}")
+    return 1 if refused else 0
+
+
+def selftest() -> int:
+    cases = [
+        # (current, baseline, at merge base) -> (admitted, refused modules)
+        ({"a": 3}, {}, {"a": 3}, {"a": 3}, []),          # came in from main unchanged
+        ({"a": 2}, {}, {"a": 3}, {"a": 2}, []),          # main's debt, partly drained here
+        ({"a": 4}, {}, {"a": 3}, {}, ["a"]),             # grown on this branch past main
+        ({"a": 9}, {"a": 7}, {"a": 7}, {}, ["a"]),       # baseline module grown here
+        ({"a": 5}, {"a": 5}, {"a": 8}, {}, []),          # not over baseline: untouched
+        ({"a": 3}, {}, {}, {}, ["a"]),                   # new module on this branch
+    ]
+    bad = 0
+    for k, (cur, base, mb, want_a, want_r) in enumerate(cases):
+        a, r = plan_admission(cur, base, mb)
+        if a != want_a or [x[0] for x in r] != want_r:
+            bad += 1; print(f"FAIL case {k}: got {a} {r}, want {want_a} {want_r}")
+    print(f"selftest: {len(cases) - bad}/{len(cases)} pass")
+    return 1 if bad else 0
+
+
 def main() -> int:
+    if "--selftest" in sys.argv:
+        return selftest()
     inv = scan_all()
     if "--json" in sys.argv:
         Path(sys.argv[sys.argv.index("--json") + 1]).write_text(json.dumps(inv, indent=1, ensure_ascii=False))
@@ -433,8 +551,7 @@ def main() -> int:
         write_triage(sys.argv[sys.argv.index("--triage") + 1], inv)
     if "--table" in sys.argv:
         write_table(sys.argv[sys.argv.index("--table") + 1], inv)
-    # Realisation/ and Bridges/ are the designed transcendental surface: listed, not counted as debt.
-    debt = {f: (0 if f.startswith((REALISATION, BRIDGES)) else tally(m)["debt"]) for f, m in inv.items()}
+    debt = module_debt(inv)
     if "--write" in sys.argv:
         BASELINE.parent.mkdir(parents=True, exist_ok=True)
         BASELINE.write_text(json.dumps({"schema": "transcendental-per-theorem/v1",
@@ -442,16 +559,20 @@ def main() -> int:
                                        indent=1, ensure_ascii=False) + "\n")
         print(f"wrote {BASELINE.relative_to(ROOT)}: {sum(debt.values())} debt in {sum(1 for v in debt.values() if v)} modules")
         return 0
+    if "--admit-moved" in sys.argv:
+        return admit_moved(debt)
     if "--shrink" in sys.argv:
-        # Lower-only update: each module's entry becomes min(baseline, current). Growth and
-        # new modules are never absorbed (strangler-guard: baselines only shrink).
-        base = json.loads(BASELINE.read_text())["debt"]
-        low = {f: min(b, debt.get(f, 0)) for f, b in base.items()}
-        low = {f: v for f, v in low.items() if v}
-        BASELINE.write_text(json.dumps({"schema": "transcendental-per-theorem/v1", "debt": low},
-                                       indent=1, ensure_ascii=False) + "\n")
-        print(f"shrank {BASELINE.relative_to(ROOT)}: {sum(base.values())} -> {sum(low.values())}"
-              f" ({sum(1 for f in base if low.get(f, 0) < base[f])} modules lowered; growth not absorbed)")
+        data = json.loads(BASELINE.read_text())
+        before = sum(data["debt"].values())
+        old = dict(data["debt"])
+        data["debt"] = {f: min(b, debt.get(f, 0)) for f, b in old.items()}
+        for f, a in data.get("admitted", {}).items():
+            # A drop drains the admitted units first; the admitted list only shrinks.
+            a["units"] = max(0, a["units"] - (old.get(f, 0) - data["debt"].get(f, 0)))
+        write_baseline(data)
+        lowered = sum(1 for f in old if data["debt"].get(f, 0) < old[f])
+        print(f"shrank {BASELINE.relative_to(ROOT)}: {before} -> {sum(data['debt'].values())}"
+              f" ({lowered} modules lowered; growth not absorbed, never raises an entry)")
         return 0
     if "--check" in sys.argv:
         base = json.loads(BASELINE.read_text())["debt"]

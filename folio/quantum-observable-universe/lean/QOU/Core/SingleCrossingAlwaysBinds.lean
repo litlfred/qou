@@ -3,7 +3,7 @@ import QOU.Core.QStep
 import Mathlib.Data.Real.Basic
 
 /-!
-# No single-crossing interface can unbind at the substrate anchor
+# No single-crossing interface can unbind at the aether anchor
 
 **Algebraic part, moved out of `QOU.Transcendental.Nuclear.SingleCrossingAlwaysBinds`** (per-theorem strangler,
 `skills/local/qou-lean-rules.md` §7e). Every declaration keeps its old name and namespace.
@@ -28,9 +28,9 @@ single-crossing interface binds as soon as `z < 1`, and
 
     z < 1  ⟺  q³ < q² + 1.
 
-At the substrate anchor `q₀ ≈ 1.10998` that reads `1.3676 < 2.2321` — satisfied
+At the aether anchor `q₀ ≈ 1.10998` that reads `1.3676 < 2.2321` — satisfied
 with a wide margin. Unbinding through a single crossing would need
-`q > 1.46557…`, the real root of `q³ = q² + 1`; the substrate sits **24 % below**
+`q > 1.46557…`, the real root of `q³ = q² + 1`; the aether sits **24 % below**
 it, so this is not a near-miss that a small correction could flip.
 
 ## What the file proves (sorry-free)
@@ -54,7 +54,7 @@ it, so this is not a near-miss that a small correction could flip.
 without the writhe normalisation, produces a **bound** channel whenever
 `q³ < q² + 1`. No choice of `d` — no colour weighting, no isospin projector, no
 crossing-sign assignment — can give an unbound two-nucleon channel at the
-substrate anchor. The invariant is `μ ≤ z < 1` and it is proved here.
+aether anchor. The invariant is `μ ≤ z < 1` and it is proved here.
 
 **NOT excluded:** unbinding as such. `computations/probes/stacked_interface_writhe_normalised_probe.py`
 shows the writhe-normalised **even negative stacked** powers `σ^{-2}, σ^{-4}, …`
@@ -72,7 +72,7 @@ The corpus already records that the Hecke spectral **projectors** cannot unbind
 (`InterfaceScalar.mu_sum_eq_one`: `μ₊ + μ₋ = 1` forces both `< 1`). That is the
 same conclusion for a *two-element* sub-family. This generalises it to the whole
 admissible interval and, more importantly, identifies the *reason* — `z < 1` —
-which is a statement about the substrate anchor rather than about projectors. It
+which is a statement about the aether anchor rather than about projectors. It
 converts "the two-nucleon signs come out wrong" from a measurement into an
 invariant, which is what tells a later agent not to look for a better `d`.
 
@@ -159,7 +159,7 @@ theorem interface_mem_Ioo {q d : ℝ} (hq : 0 < q)
 
 /-- **Contrapositive: unbinding needs a large `q`.** If some admissible single
 crossing fails to bind, then `q² + 1 ≤ q³` — i.e. `q` is at least the real root
-of `q³ = q² + 1` (`≈ 1.46557`). The substrate anchor `q₀ ≈ 1.10998` is 24 % below
+of `q³ = q² + 1` (`≈ 1.46557`). The aether anchor `q₀ ≈ 1.10998` is 24 % below
 that, so this is not a near-miss. -/
 theorem unbinding_needs_large_q {q d : ℝ} (hq : 0 < q)
     (hlo : -heckeH q ≤ d) (hhi : d ≤ 0) (hub : 1 ≤ markovZ q + d) :
@@ -235,7 +235,7 @@ theorem reciprocal_ratio_strictMono {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
   have hsq : t ^ 2 < u ^ 2 := by nlinarith
   exact mul_lt_mul_of_pos_left hsq hab
 
-/-- **Non-vacuity at the substrate anchor.** `q₀ ≈ 1.10998` satisfies the
+/-- **Non-vacuity at the aether anchor.** `q₀ ≈ 1.10998` satisfies the
 hypothesis with room: `q³ ≈ 1.3676` against `q² + 1 ≈ 2.2321`. Stated on a
 rational bracket so it is checkable by `norm_num`. -/
 theorem substrate_satisfies_hypothesis :

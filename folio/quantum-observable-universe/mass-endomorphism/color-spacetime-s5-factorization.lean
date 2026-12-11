@@ -21,7 +21,7 @@ observables are three structures on the *one* trace object `H₂(q) ⊕ H₃(q)`
   carried by the *color* sector.
 
 Bring's five homogeneous coordinates split as
-`(x₀,x₁) = spacetime | (x₂,x₃,x₄) = color`, and the substrate Galois group
+`(x₀,x₁) = spacetime | (x₂,x₃,x₄) = color`, and the aether Galois group
 is `S₅ ⊇ S₂ × S₃`. The factorisation is faithful and the color factor fixes
 the spacetime coordinates: color and electromagnetism are orthogonal at the
 `S₂ × S₃` level, so the discrete color label is not a function of the

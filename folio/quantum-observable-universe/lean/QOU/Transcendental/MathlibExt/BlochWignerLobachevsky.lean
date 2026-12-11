@@ -286,7 +286,7 @@ So, precisely:
 
 * The numerical cross-check that used to be the only evidence is retained as a
   control, not as grounds: `computations/qbeta/xi_classical_limit_probe.py`
-  matches the two forms at the substrate anchor to ~1e-6 series accuracy, and
+  matches the two forms at the aether anchor to ~1e-6 series accuracy, and
   Routes 72–73 match them to `1e-41`/`1e-45` at five shapes including `y₁`.
 
 Consequence for `qou-idvt` T2 / `qou-5gai` H4: the target factors as
@@ -307,7 +307,7 @@ a symbol named `blochWignerD` to be the constant `0`
 (`QOU/Machinery/QDilogarithm.lean`, removed 2026-08-07, bean `qou-ir1l`). Here
 it is derived from `Lob_zero` and `Lob_pi` instead of asserted, and it says what
 is actually true: the vanishing is a property of degenerate *shapes*, not a
-statement that Bloch–Wigner is trivial on the substrate. -/
+statement that Bloch–Wigner is trivial on the aether. -/
 theorem BlochWigner_lob_eq_zero_of_angles (z : ℂ)
     (h₁ : tetAngle₁ z = 0 ∨ tetAngle₁ z = Real.pi)
     (h₂ : tetAngle₂ z = 0 ∨ tetAngle₂ z = Real.pi)

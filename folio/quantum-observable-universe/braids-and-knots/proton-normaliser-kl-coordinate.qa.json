@@ -1105,7 +1105,7 @@
           "in_degree": 0,
           "cone_size": 15,
           "depth": 8,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 22,
           "edge_span_mean": 11.5,
           "worst_target": ""
@@ -3236,6 +3236,25 @@
         "reviewed_at": "2026-11-21T23:45:15.000Z",
         "reviewed_sha": "c9a999cbd340aba9864b8500b8b368e47c2279fc",
         "evidence": "Re-read of conj:proton-normaliser-kl-coordinate at c9a999cbd3 (md:12 now reads -c_sign/[3]_q!; status note 'Kept as a conjecture that does not derive the normaliser', tag 'negative-result'). No .lean changed since 1da25adb4a; earlier lean-direct results stand (exit 0, standard axioms). No instance."
+      },
+      {
+        "field_hash": {
+          "md": "4d67ff170603",
+          "ts": "bef96e336aa3",
+          "lean": "e733351da4ef"
+        },
+        "result": "warn",
+        "notes": "Honest, non-vacuous partial encoding; gap disclosed",
+        "reviewed_at": "2026-12-11T17:03:10.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection that the class is used to fake the conjecture is rebutted: kl_element_meets_conditions (:41) only shows consistency, and the docstring says satisfiability does not prove the identification; the identification itself is not stated, as the .md and authorNotes disclose."
       }
     ],
     "da-citation-misuse": [
@@ -4504,6 +4523,48 @@
         "reviewed_at": "2026-11-21T23:45:15.000Z",
         "reviewed_sha": "c9a999cbd340aba9864b8500b8b368e47c2279fc",
         "evidence": "Re-read of conj:proton-normaliser-kl-coordinate at c9a999cbd3 (md:12 now reads -c_sign/[3]_q!; status note 'Kept as a conjecture that does not derive the normaliser', tag 'negative-result'). No .lean changed since 1da25adb4a; earlier lean-direct results stand (exit 0, standard axioms). Not applicable."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4d67ff170603",
+          "ts": "bef96e336aa3",
+          "lean": "e733351da4ef"
+        },
+        "result": "warn",
+        "notes": "Honest, no fake proof: sibling class KLCoordinateConjecture u v carries conditions (1)-(2) and unit_eq_pm_one derives u = ±1, matching the .md; the proved negative results live in MassTheory/ProtonQ3SchurElement, ProtonQ3OcneanuSlopes, ProtonNormaliserBarSchur. But the conjectured identification (normaliser q⁻³ = −∂_c t read in such a coordinate) is not stated in any Lean class, and the .ts has no lean.ref.",
+        "reviewed_at": "2026-12-11T16:01:28.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: the conjecture is that q⁻³ in c_sign = [3]_q! q⁻³ equals −∂_c t at z_0 in a coordinate b = uσ_1 + v with (1) u a unit of Z[q, q⁻¹] and (2) b bar-invariant; \"Conditions (1) and (2) together force u = ±1\"; open: that the normaliser is computed in such a coordinate. Sibling proton-normaliser-kl-coordinate.lean: class KLCoordinateConjecture (u v : ℤ[T;T⁻¹]) { spans : IsUnit u; bar_invariant : IsBarInvariantCoord u v }, theorem unit_eq_pm_one giving (u = 1 ∨ u = −1) ∧ ∃ c, invert c = c ∧ v = −u·T 1 + c, and kl_element_meets_conditions showing satisfiability; its header says the identification \"is not carried\" and cites kl_coordinate_derivative (lean/QOU/MassTheory/ProtonQ3SchurElement.lean:544) and bar_normaliser_vs_production (ProtonNormaliserBarSchur.lean:314). The proved parts agree with the narrative; the conjecture proper has no Lean statement."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "4d67ff170603",
+          "ts": "bef96e336aa3",
+          "lean": "e733351da4ef"
+        },
+        "result": "warn",
+        "notes": "Conjecture's conditions honestly encoded and the proved part derived; the open identification is not stated",
+        "reviewed_at": "2026-12-11T17:03:10.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class KLCoordinateConjecture u v (proton-normaliser-kl-coordinate.lean:28) carries IsUnit u and IsBarInvariantCoord u v, not trivially inhabited; unit_eq_pm_one (:35) derives u = ±1 and v = -u·T 1 + c. The open part (F_Bor read in such a coordinate) is not encoded, as the module docstring says."
       }
     ]
   },

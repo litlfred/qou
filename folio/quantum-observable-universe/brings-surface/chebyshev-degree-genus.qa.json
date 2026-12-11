@@ -1341,6 +1341,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f201ffde2a3c",
+          "ts": "ea3b02950857",
+          "lean": "1f8a372e629e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/chebyshev_degree_genus.lean"
+        },
+        "result": "pass",
+        "notes": "Degree (p-1)/2 and monic leading coefficient in u = s^2 stated for odd p",
+        "reviewed_at": "2026-12-11T16:27:10.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "chebyshev_degree_genus_in_u (lean/QOU/MassTheory/chebyshev_degree_genus.lean:185) states, for odd p, ∃ g ∈ ℤ[u] with heckeRecurrence p = expand ℤ 2 g, g.natDegree = (p-1)/2 and g monic, where heckeRecurrence is a_{n+2} = X a_{n+1} + a_n, a_0 = 0, a_1 = 1 (:59) — the .md lemma."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1674,6 +1694,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f201ffde2a3c",
+          "ts": "ea3b02950857"
+        },
+        "result": "pass",
+        "notes": "Objection rebutted: same recurrence, same conclusion",
+        "reviewed_at": "2026-12-11T16:27:10.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "chebyshev_degree_genus_in_u (:185) encodes a_p as a polynomial in u = s^2 via expand ℤ 2 and proves degree (p-1)/2 and leading coefficient 1; the identification (p-1)/2 = g(T_{2,p}) is the standard torus-knot genus formula, quoted not claimed as new."
       }
     ],
     "da-citation-misuse": [

@@ -16,7 +16,7 @@ no `Real.*` construct, no radical; the content is the single reciprocal
 relation `c_q · (q − 1) = 1`.  A field was only ever needed because the two
 reciprocals were written as divisions, so both are now carried as **units**:
 
-* `q : kˣ` — the substrate parameter, invertible in the ground ring
+* `q : kˣ` — the aether parameter, invertible in the ground ring
   `ℤ[q, q⁻¹]` by construction, so `q⁻¹` is a ring element `↑q⁻¹`;
 * `d : kˣ` with `↑d = q − 1` — the temporal coupling weight.  Over a field
   "`q − 1` is a unit" is exactly the old side condition `q ≠ 1`, so no
@@ -35,7 +35,7 @@ namespace QOU.Information
 
 variable {k : Type*} [CommRing k]
 
-/-- **Speed of light** at substrate parameter q.
+/-- **Speed of light** at aether parameter q.
 
     c_q := 1 / (q - 1)
 

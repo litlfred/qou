@@ -1193,6 +1193,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "484c2ae6d028",
+          "ts": "d6d63ab8c4d3",
+          "lean": "2c21545c9abb"
+        },
+        "result": "pass",
+        "notes": "Conjecture class states the Faddeev-scaling epsilon-delta limit (1-q) log Phi_n(x;q) -> Li_2(x); the instance for x in (0,1) (Part A, called proved) is proved, not assumed",
+        "reviewed_at": "2026-12-11T16:40:31.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class ArchimedeanLimit (x) (lean/QOU/Transcendental/MathlibExt/DilogarithmArchimedeanLimit.lean:110) has faddeev_limit: forall eps > 0, ∃ delta > 0 with 1-delta < q < 1 and n(1-q) > delta⁻¹ implying ‖(1-q) log (partialProductLocal q x n) - LiTwo x‖ < eps, with LiTwo the series sum x^(k+1)/(k+1)^2 and partialProductLocal the inverse product. archimedeanLimit_Ioo (DilogPartAConvergence/ArchimedeanLimitIoo.lean:22) builds the instance for 0 < x < 1 with no sorry; the x >= 1 continuation stays open, as the .md says."
       }
     ],
     "da-citation-misuse": [
@@ -1434,6 +1453,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "484c2ae6d028",
+          "ts": "d6d63ab8c4d3",
+          "lean": "2c21545c9abb"
+        },
+        "result": "pass",
+        "notes": "Honest conjecture encoding: class ArchimedeanLimit x states the Faddeev-scaling convergence (1-q) log Phi_n(x;q) -> LiTwo x with LiTwo a concrete series; the 'Part A now PROVED' claim is backed by archimedeanLimit_Ioo / partialProduct_to_LiTwo_Ioo for x in (0,1); the x > 1 off-resonance statement is the no-instance class OffResonanceArchimedeanLimit; not_archimedeanLimit_one covers the cusp. Minor: Lean scaling is one-sided q < 1 while the headline writes q -> 1.",
+        "reviewed_at": "2026-12-11T16:00:37.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: lim (1-q) log Phi_n(x;q) = Li_2(x) under q -> 1, n -> ∞, n|1-q| -> ∞; 'Part A now PROVED' for x in (0,1); for x > 1 the off-resonance limit Re Li_2(x) restricted to |1 - x q^k| >= eta (1-q). Lean QOU/Transcendental/MathlibExt/DilogarithmArchimedeanLimit.lean:110 class ArchimedeanLimit (x) with faddeev_limit (ε-δ, 1-δ < q < 1, n(1-q) > δ⁻¹), LiTwo := ∑' x^(k+1)/(k+1)^2 (:65); DilogPartAConvergence.lean partialProduct_to_LiTwo_Ioo via archimedeanLimit_Ioo (no sorry in that cone); ArchimedeanLimitAboveOne.lean:207 class OffResonanceArchimedeanLimit (x η) matching the .md condition, no instance."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -1468,6 +1506,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "484c2ae6d028",
+          "ts": "d6d63ab8c4d3",
+          "lean": "2c21545c9abb"
+        },
+        "result": "pass",
+        "notes": "Conjecture class states the Faddeev-scaling epsilon-delta limit (1-q) log Phi_n(x;q) -> Li_2(x); the instance for x in (0,1) (Part A, called proved) is proved, not assumed",
+        "reviewed_at": "2026-12-11T16:40:31.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class ArchimedeanLimit (x) (lean/QOU/Transcendental/MathlibExt/DilogarithmArchimedeanLimit.lean:110) has faddeev_limit: forall eps > 0, ∃ delta > 0 with 1-delta < q < 1 and n(1-q) > delta⁻¹ implying ‖(1-q) log (partialProductLocal q x n) - LiTwo x‖ < eps, with LiTwo the series sum x^(k+1)/(k+1)^2 and partialProductLocal the inverse product. archimedeanLimit_Ioo (DilogPartAConvergence/ArchimedeanLimitIoo.lean:22) builds the instance for 0 < x < 1 with no sorry; the x >= 1 continuation stays open, as the .md says."
       }
     ],
     "proof-no-self-assuming-projection": [

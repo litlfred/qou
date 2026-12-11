@@ -79,7 +79,7 @@
   the object being defined is not in that ring.  `Field` is the weakest
   class in the §7c table that admits the construction.  Nothing here is
   archimedean — no ordering, no `Real.*` — so the file is already on the
-  substrate side of the wall; the `Field` is an algebraic inverse, not a
+  aether side of the wall; the `Field` is an algebraic inverse, not a
   post-τ one.
 
   Refs: prop:y-lambda-recipe-from-partition (this block),
@@ -149,7 +149,7 @@ def hookDim (lam : List ℕ) : ℕ :=
 
 /-! ## Step 2: Universal X substitution
 
-    Polymorphic in the ground field `R`.  `q ∈ R` is the substrate
+    Polymorphic in the ground field `R`.  `q ∈ R` is the aether
     parameter; `v ∈ R` is its formal square root with `v² = q`.
     No `Real.sqrt`. -/
 
@@ -173,7 +173,7 @@ noncomputable def universalX {R : Type u} [CommRing R] (q : R) : R :=
 
     This is the lemma the old convention-C form could not state: there the
     same inversion gives `z_W = q^{3/2}/(q+1)` and an effective level of
-    about `2.5995` at the substrate anchor, which is not an integer and so
+    about `2.5995` at the aether anchor, which is not an integer and so
     not on the lattice at all. -/
 theorem universalX_eq_lattice {R : Type u} [Field R] (q : R) (hq2 : q ^ 2 + 1 ≠ 0) :
     markovZW q / (1 - q ^ 2 + markovZW q) = universalX q := by
@@ -257,7 +257,7 @@ inductive MarkovTraceConvention : Type
     rather than relying on prose annotations or external audit
     docs. -/
 structure MarkovTraceCoefficient (R : Type u) where
-  /-- The y_λ value at the substrate parameter (in the ground ring). -/
+  /-- The y_λ value at the aether parameter (in the ground ring). -/
   value : R
   /-- The Markov-trace convention this value follows. -/
   convention : MarkovTraceConvention
@@ -361,6 +361,25 @@ theorem plancherel_via_recipe {R : Type u} [Field R]
     rw [yLambdaRecipe, hsum, div_eq_mul_inv, mul_assoc]
   rw [List.map_congr_left hrw, List.sum_map_mul_right, ← partitionFunctionZ_eq_sum,
     mul_inv_cancel₀ hZ]
+
+/-- **`prop:wedderburn-trace-identity` from Wenzl's closed form.** Under `WenzlRecipeSpec`
+    (Wenzl 1988: the Jones–Markov coefficient `y_λ` of a genuine partition equals the recipe
+    value `s_λ / Z_n`), the Markov weights satisfy `Σ_{λ ⊢ n} d_λ · y_λ(q) = 1`, with
+    `d_λ = hookDim λ = f^λ`, wherever `Z_n(q) ≠ 0`.  The proof replaces each `y_λ` by its
+    closed form and applies `plancherel_via_recipe` (`Σ d_λ s_λ / Z_n = Z_n / Z_n`). -/
+-- Ref: [wenzl1988] Wenzl, "Hecke algebras of type A_n and subfactors," Invent. Math. 92 (1988). Verified-clean — see folio/bib-qa-verifications.json
+theorem wedderburn_trace_identity_of_wenzl {R : Type u} [Field R] [WenzlRecipeSpec R]
+    (q : R) (n : ℕ) (hZ : partitionFunctionZ n q ≠ 0) :
+    ((partitionsOf n).map
+      (fun lam => (hookDim lam : R) * JonesMarkovCoefficient q lam)).sum = (1 : R) := by
+  have hrw : ∀ lam ∈ partitionsOf n,
+      (hookDim lam : R) * JonesMarkovCoefficient q lam =
+        (hookDim lam : R) * yLambdaRecipe lam q := by
+    intro lam hlam
+    obtain ⟨hs, hpos, -⟩ := QOU.Mathlib.PartitionsOfBridge.mem_partitionsOf.mp hlam
+    rw [y_lambda_recipe_correct q lam hpos hs]
+  rw [List.map_congr_left hrw]
+  exact plancherel_via_recipe q n hZ
 
 /-- The **cyclotomic denominator** of `y_λ`:
     `D_λ(q) = (1 + q²)^n · ∏_{(i,j) ∈ λ} (1 − q^{2 h(i,j)})`, with `n = |λ|`.

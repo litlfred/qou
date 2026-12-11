@@ -145,11 +145,11 @@ instance archimedeanLimit_zero : ArchimedeanLimit 0 where
     rw [faddeev_limit_at_zero]
     simpa using hε
 
-/-! ## Part B primitives — the substrate `q → 1⁺` continuation
+/-! ## Part B primitives — the aether `q → 1⁺` continuation
 
 Sorry-free primitives for the Part-B derivation
 (`docs/audits/2026-07-17-dilog-archimedean-limit-partB-pole-cancellation.md`,
-`computations/dilog_archimedean_partB_probe.py`): the substrate continuation
+`computations/dilog_archimedean_partB_probe.py`): the aether continuation
 crosses the cusp `x = 1`, where the factors `1 − x qᵏ` with `k > k*` turn
 negative. The two facts formalizable within this module's imports (`Log.Basic`,
 `InfiniteSum.Basic`) are the **algebraic pole-subtraction** and the reduction of

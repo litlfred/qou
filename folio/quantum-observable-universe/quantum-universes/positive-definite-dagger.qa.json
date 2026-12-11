@@ -5786,6 +5786,26 @@
         "reviewed_at": "2026-11-21T18:30:00.000Z",
         "reviewed_sha": "f8f7d9976add6c809325fd76ead0087eba3572c0",
         "evidence": "Re-read at f8f7d9976ad (5b1eb73b63..f8f7d9976ad). Only item 2 of the .md changed: it is now scoped to left multiplications ('this is checked only on left multiplications'). .ts and Lean unchanged (Lean verified at d973e91a678). No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "0005f8912632",
+          "ts": "77c7f5a53dd7",
+          "lean": "3116836791d2",
+          "lean_path": "folio/quantum-observable-universe/lean/TwistedFrobeniusHopf/frobenius_dagger_positive_definite.lean"
+        },
+        "result": "pass",
+        "notes": "Items 1–3 are conjuncts (adjoint, uniqueness, involutivity, product reversal, scalars); item 4 is frobeniusDagger_pos beside it.",
+        "reviewed_at": "2026-12-11T17:00:29.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.frobenius_dagger_positive_definite (frobenius_dagger_positive_definite.lean:120) assumes [FrobeniusAntipodeData R A] (S linear, involutive, anti-multiplicative, unital) over an ordered comm ring with h positive definite, and proves L_{S x} is the unique R-linear adjoint of L_x, L_x is adjoint of L_{S x}, L_{xy} has adjoint L_{S y}L_{S x}, and S fixes algebraMap r."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -7092,6 +7112,26 @@
         "reviewed_sha": "f8f7d9976add6c809325fd76ead0087eba3572c0",
         "severity": "minor",
         "evidence": "Re-read at f8f7d9976ad. Item 2 is now scoped to left multiplications, so the link to def:involutive-structure no longer claims the endofunctor or monoidal structure the Lean does not prove. Remaining minor: item 4 lives in frobeniusDagger_pos as a hypothesis readback (disclosed in the .md)."
+      },
+      {
+        "field_hash": {
+          "md": "0005f8912632",
+          "ts": "77c7f5a53dd7",
+          "lean": "3116836791d2",
+          "lean_path": "folio/quantum-observable-universe/lean/TwistedFrobeniusHopf/frobenius_dagger_positive_definite.lean"
+        },
+        "result": "pass",
+        "notes": "Objection rebutted: the uniqueness of the adjoint uses positivity genuinely; item 4 is, as the .md itself says, the positivity hypothesis read through f†f = h(f,f).",
+        "reviewed_at": "2026-12-11T17:00:29.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.frobenius_dagger_positive_definite (frobenius_dagger_positive_definite.lean:120) assumes [FrobeniusAntipodeData R A] (S linear, involutive, anti-multiplicative, unital) over an ordered comm ring with h positive definite, and proves L_{S x} is the unique R-linear adjoint of L_x, L_x is adjoint of L_{S x}, L_{xy} has adjoint L_{S y}L_{S x}, and S fixes algebraMap r."
       }
     ],
     "da-citation-misuse": [

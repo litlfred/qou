@@ -5,7 +5,7 @@ import Mathlib.Tactic
 
 **Proposition** ([`prop:hoefsmit-seminormal-form`](../../../quantum-observable-universe/braids-and-knots/hoefsmit-seminormal-form.md)).
 
-*For each partition `λ ⊢ n` and substrate parameter `q > 1`, the
+*For each partition `λ ⊢ n` and aether parameter `q > 1`, the
 Hoefsmit seminormal form gives an explicit matrix representation
 `ρ_λ : H_n(R, q) → M_{d_λ}(ℂ)` where `d_λ = |SYT(λ)|` is the number
 of standard Young tableaux of shape `λ`.  The generator `σᵢ` acts on
@@ -42,7 +42,7 @@ open Classical
 /-- Abstract context for the Hoefsmit seminormal form. -/
 class HoefsmitSeminormalContext (n : ℕ) where
   -- Witness: computations/none
-  /-- The substrate parameter `q > 1`. -/
+  /-- The aether parameter `q > 1`. -/
   q : ℝ
   q_gt_one : 1 < q
   /-- Indexing type for partitions of `n`. -/
@@ -70,7 +70,9 @@ class HoefsmitSeminormalContext (n : ℕ) where
 /-- **Hoefsmit seminormal form matrix entries** ([`prop:hoefsmit-seminormal-form`]).
 
     `ρ_λ(σᵢ)_{s s'}` evaluates to `a_ρ` on the diagonal, `b` on the
-    swap-i result (when valid), and `0` elsewhere. -/
+    swap-i result (when valid), and `0` elsewhere.
+
+    **Wrapper (2026-12-11).** The paper cites Hoefsmit's seminormal representation (`provedIn hoefsmit1974`); this declaration is a wrapper around the cited theorem and does not prove it. It reads the case split off `HoefsmitSeminormalContext`; that the matrices satisfy the Hecke and braid relations is not proved here. Formalising the cited theorem in Lean is bean `qou-kaz0`. -/
 -- Ref: [leitner2026] quantum-observable-universe/braids-and-knots/hoefsmit-seminormal-form.md
 -- Ref: [hoefsmit1974]
 theorem hoefsmit_seminormal_form

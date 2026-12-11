@@ -1274,6 +1274,25 @@
         "reviewed_at": "2026-07-07T14:26:56.679495Z",
         "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
         "notes": "Reviewed and passes basic QA."
+      },
+      {
+        "field_hash": {
+          "md": "16d8e32fe3fa",
+          "ts": "90781a4c15ae",
+          "lean": "081a988a03a0"
+        },
+        "result": "fail",
+        "notes": "Class asserts an equation among opaque reals; the S5 action on H_n at the EW slice is not encoded.",
+        "reviewed_at": "2026-12-11T16:45:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class NVBringAction (n-v-bring-action.lean:120) has the single field rescale_eq : tau_M_C_dim_q_EW slice * rescale_EW slice = 120 * tau_M_C_dim_q_EW slice, where ElectroweakSlice, tau_M_C_dim_q_EW and rescale_EW are opaque. The .md's faithful trace-fixing S5 action on H_{n_EW}(R,q) is not stated."
       }
     ],
     "da-citation-misuse": [
@@ -1559,6 +1578,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "16d8e32fe3fa",
+          "ts": "90781a4c15ae",
+          "lean": "081a988a03a0"
+        },
+        "result": "fail",
+        "notes": "Carrier NVBringAction is one equation between opaque reals (tau_M_C_dim_q_EW, rescale_EW) over opaque types; no S₅ action, faithfulness or trace invariance is encoded, so the class stands in for the claim without stating it (Class A/B).",
+        "reviewed_at": "2026-12-11T15:56:14.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'the Iwahori–Hecke algebra H_{n_EW}(R, q) carries a faithful action of S₅ that fixes the Markov trace tr_M. The Markov-trace-residual rescaling factor equals |S₅| = 120.' Lean: opaque ElectroweakSlice : Type, opaque HeckeAtEW, noncomputable opaque tau_M_C_dim_q_EW, noncomputable opaque rescale_EW (n-v-bring-action.lean:29-47); class NVBringAction (slice) with rescale_eq : tau_M_C_dim_q_EW slice * rescale_EW slice = 120 * tau_M_C_dim_q_EW slice (l.120-125), no instance; rescale_EW_eq_120 (l.139) cancels the trace. S₅ appears only in the import; the faithful trace-preserving action, which is the first half of the conjecture, has no Lean counterpart, and the rescaling factor is an uninterpreted constant."
       }
     ],
     "proof-statement-integrity": [
@@ -1574,6 +1612,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "16d8e32fe3fa",
+          "ts": "90781a4c15ae",
+          "lean": "081a988a03a0"
+        },
+        "result": "fail",
+        "notes": "Class asserts an equation among opaque reals; the S5 action on H_n at the EW slice is not encoded.",
+        "reviewed_at": "2026-12-11T16:45:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class NVBringAction (n-v-bring-action.lean:120) has the single field rescale_eq : tau_M_C_dim_q_EW slice * rescale_EW slice = 120 * tau_M_C_dim_q_EW slice, where ElectroweakSlice, tau_M_C_dim_q_EW and rescale_EW are opaque. The .md's faithful trace-fixing S5 action on H_{n_EW}(R,q) is not stated."
       }
     ],
     "proof-no-self-assuming-projection": [

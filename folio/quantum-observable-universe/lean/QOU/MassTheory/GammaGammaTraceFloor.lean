@@ -47,7 +47,7 @@ hypotheses, per §3b — a hypothesis-carrying lemma proves the implication, nev
 the premise.
 
 The numerical crossing (the floor exceeds `Q_β/E₀ = 0.185059` at `n ≤ 5` and
-falls below it at `n = 6`) is archimedean arithmetic at the substrate pin and
+falls below it at `n = 6`) is archimedean arithmetic at the aether pin and
 lives in the probe, not here.
 
 🛑 **And that crossing is NOT an exclusion of `Q_β`** — the companion probes

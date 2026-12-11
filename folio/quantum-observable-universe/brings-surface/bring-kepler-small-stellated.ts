@@ -6,7 +6,6 @@ export default remark({
   tags: ["brings-surface", "icosahedral", "kepler-poinsot", "regular-map"],
   uses: [
     "def:brings-surface",
-    "conj:klein-bring-icosahedral-bridge",
   ],
   cites: ["weber2005", "klein1884ikosaeder"],
   authorNotes: [

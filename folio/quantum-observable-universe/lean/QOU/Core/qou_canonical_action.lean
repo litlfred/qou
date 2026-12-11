@@ -22,7 +22,7 @@ namespace QOU
     conjecture is not a logical claim), not faked by projecting a
     `claim_*` field. -/
 class QouCanonicalActionContext where
-  /-- Substrate parameter `q : ℝ`. -/
+  /-- Aether parameter `q : ℝ`. -/
   q : ℝ
   /-- The categorical action `𝒮_q`. -/
   S_q : ℝ
@@ -38,7 +38,7 @@ class QouCanonicalActionContext where
 Let $(\mathbf{C}, A, \tau)$ be a
 ([quantum observable universe](#def:quantum-observable-universe)) equipped with
 connection $\nabla$ ([categorical connection](#def:categorical-connection)),
-substrate parameter $q$ ([substrate parameter](#def:aether-parameter)),
+aether parameter $q$ ([aether parameter](#def:aether-parameter)),
 $q$-Hodge star $\star_q$ ([$q$-Hodge star](#def:q-hodge-star)),
 and state $\psi \colon \mathbf{1} \to A$.
 Then $(\mathbf{C}, A, \tau)$ determines a

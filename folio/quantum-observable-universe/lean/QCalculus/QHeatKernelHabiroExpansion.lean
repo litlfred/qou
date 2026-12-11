@@ -41,7 +41,7 @@ root-of-unity evaluation trichotomy:
    `habiro_heat_kernel_trichotomy`):**
    - At any $N$-th root of unity ($q^N = 1$, $N \ge 1$), $(q;q)_n = 0$ for all $n \ge N$, so the
      partial sums `habiroPartialSum q a M` stabilize identically at $M = N$.
-   - At the real archimedean substrate pin $q_0 > 1$, the exact reflection identity
+   - At the real archimedean aether pin $q_0 > 1$, the exact reflection identity
      $$a_n\,(q_0; q_0)_n \;=\; (-1)^n\,q_0^{n(n+1)/2}\,a_n\,(q_0^{-1}; q_0^{-1})_n$$
      exhibits the $q_0^{n(n+1)/2}$ blow-up factor (resolved by dividing by the RSZ $q$-Borel
      kernel $q_0^{n(n+1)/2}$ to pass to the convergent bar-partner $(q_0^{-1}; q_0^{-1})_n$),
@@ -224,7 +224,7 @@ Packages the three regimes of the Habiro expansion $\sum_{n \ge 0} a_n(\alpha)\,
 2. **($(1 - q)$-adic jet exactness at $q \to 1$):** The quadratic Habiro sum with
    `heatKernelHabiroCoeff α` matches $1 + \alpha(1-q) + \frac{\alpha^2}{2}(1-q)^2$ up to
    $-\frac{\alpha^2}{4}(1-q)^3$;
-3. **(Archimedean non-convergence at $q_0 > 1$):** On the real archimedean substrate locus
+3. **(Archimedean non-convergence at $q_0 > 1$):** On the real archimedean aether locus
    $q_0 > 1$ (`∀ n ≥ N₀, 2 ≤ q₀ ^ (n + 1)`), the cyclotomic basis does not tend to $0$
    (`¬ QOU.Core.CutLimit.ConvergesTo (fun n => qPoch q₀ n) 0`). -/
 theorem habiro_heat_kernel_trichotomy {R : Type*} [CommRing R]

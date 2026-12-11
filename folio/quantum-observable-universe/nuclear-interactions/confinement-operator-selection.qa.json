@@ -1376,6 +1376,26 @@
         "reviewed_at": "2026-12-11T15:36:52.616Z",
         "reviewed_sha": "d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1",
         "evidence": "borromean_crossing_minimal (KauffmanTL3.lean:267): B3 pure && Brunnian (b2class exponent sums) && Jones != unlink, length 6, and no word in wordsBelow6 (all 4^0..4^5 words) passes; statement now is exactly this braid-word fact. WARNING: closed by native_decide, axioms Lean.ofReduceBool + Lean.trustCompiler (disclosed in proof as compiled evaluation); acceptable only as justified finite check."
+      },
+      {
+        "field_hash": {
+          "md": "64d043ffcf5e",
+          "ts": "8c9aa61ca25a",
+          "lean": "1036d8342f04",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/KauffmanTL3.lean"
+        },
+        "result": "pass",
+        "notes": "Fix (c)+(b)+(a): lean.ref repointed to QOU.Knots.TL.borromean_confinement_selection (KauffmanTL3.lean), the n=3 statement the block makes: Borromean (s1 s2^-1)^3 pure, Brunnian (2-sublink exponent sums 0, B2 = Z), Jones-nontrivial, 6 crossings; and new pure_brunnian_below6_freely_trivial: every pure Brunnian word of length <6 freely reduces to the empty word, so no shorter nontrivial Brunnian 3-braid closure exists. native_decide replaced by decide +kernel (no compiler trust). Proof's minimality paragraph now explains this cancellation argument (Rolfsen table kept as an alternative); Jones invariance and Borromean nontriviality are cited. The old context-class theorem is no longer the ref.",
+        "reviewed_at": "2026-12-11T19:46:12.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "confinement-operator-selection.md:1; confinement-operator-selection-proof.md Topological selection + Minimality; lean/QOU/BraidsAndKnots/KauffmanTL3.lean borromean_confinement_selection, pure_brunnian_below6_freely_trivial, borromean_crossing_minimal (decide +kernel); lean-verify exit 0 sorry-free"
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1445,6 +1465,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "64d043ffcf5e",
+          "ts": "a70d2ca4cdd9",
+          "lean": "e3cf548d7b7f",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/confinement_operator_selection.lean"
+        },
+        "result": "fail",
+        "notes": "Every conjunct is a projection of a BorromeanConfinement context field",
+        "reviewed_at": "2026-12-11T16:40:39.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "confinement_operator_selection (lean/QOU/Confinement/confinement_operator_selection.lean:194) returns ctx.exists_impl_three_le, ctx.three_le_impl_exists, ctx.is_nontrivial, ctx.is_brunnian, ctx.is_minimal, ctx.borromean_identity and ctx.confine_three; the .md selection of (sigma0 sigma1^-1)^3 as the crossing-minimal nontrivial Brunnian closure is assumed, not proved."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1756,6 +1796,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "64d043ffcf5e",
+          "ts": "a70d2ca4cdd9",
+          "lean": "e3cf548d7b7f",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/confinement_operator_selection.lean"
+        },
+        "result": "fail",
+        "notes": "Every conjunct is a projection of a BorromeanConfinement context field",
+        "reviewed_at": "2026-12-11T16:40:39.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "confinement_operator_selection (lean/QOU/Confinement/confinement_operator_selection.lean:194) returns ctx.exists_impl_three_le, ctx.three_le_impl_exists, ctx.is_nontrivial, ctx.is_brunnian, ctx.is_minimal, ctx.borromean_identity and ctx.confine_three; the .md selection of (sigma0 sigma1^-1)^3 as the crossing-minimal nontrivial Brunnian closure is assumed, not proved."
       }
     ],
     "da-citation-misuse": [

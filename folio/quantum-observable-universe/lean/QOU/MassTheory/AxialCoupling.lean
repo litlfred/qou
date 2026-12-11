@@ -94,7 +94,7 @@ noncomputable def borromeanColorAvg : TMatrix :=
 noncomputable def axialCouplingRatio : FractionRing R_t :=
   -- Algebraic ratio: tr_std(h₀₁+h₁₂+h₀₂) / 3
   -- The 5/3 prefactor and absolute value are applied in the
-  -- numerical evaluation at the substrate parameter q₀ (Chapter 7).
+  -- numerical evaluation at the aether parameter q₀ (Chapter 7).
   -- Ref: [leitner2026] §7/axial-coupling
   axialCouplingAlgebraic
 

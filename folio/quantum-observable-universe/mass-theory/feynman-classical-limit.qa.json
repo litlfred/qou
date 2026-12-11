@@ -105,6 +105,25 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-16 review: label citation replaced by title. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: lean.ref is the structure ClassicalLimitDegeneration; none of items 1-5 is a theorem. The block is conditional on conj:classical-limit-stpart but carries no class hypothesis (sec 3b-cond). I checked item 2 by hand: at z=1/2 the normalised permutation character 2^{c(w)-n} satisfies the Markov property."
+      },
+      {
+        "field_hash": {
+          "md": "61554809cd4a",
+          "ts": "322ef83c5130",
+          "lean": "66982c84ddb3"
+        },
+        "result": "warn",
+        "notes": "No fake proof, but most of the statement is not formalised: the lean.ref ClassicalLimitDegeneration (QOU/StandardModel/FeynmanPathIntegrals.lean:287) is a structure whose fields carry the degenerations as data (T^2 = 1 at q = 1, hbar_q -> 0, [m]_q -> m); item 2 (tr_M(w) -> 2^{-(n-c(w))}), item 3 and item 5 are not stated. The sibling's ClassicalLimitStpart is an honest parameter predicate (J_K(1) = 1), but its instance uses torusTwoKnotJones K q := q^K (1 + q^2 - q^(2K+2)), labelled 'Exact Jones polynomial' of T(2,2K+1), which is wrong for the trefoil (gives q + q^3 - q^5, not t + t^3 - t^4), so the 'separates the trefoil ... value -22 at q = 2' certificate is not about the trefoil. Class B + D.",
+        "reviewed_at": "2026-12-11T16:05:07.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'H_n(R,q) -> k[S_n], tr_M(w) -> 2^{-(n-c(w))}' with items 1-5 (Hecke -> symmetric group, Markov -> flat character trace, action, eigenbasis collapse J_K(1) = 1, symmetric braiding). Lean FeynmanPathIntegrals.lean:287 structure ClassicalLimitDegeneration with symmetric_degeneration, planck_limit, qdim_limit as fields; :227 hecke_degeneration_symmetric : q = 1 -> q - q⁻¹ = 0. Sibling feynman-classical-limit.lean: class ClassicalLimitStpart (jones) (jones_trivial_at_one), feynman_classical_limit_g3_conditional, classicalLimitStpart_not_trivial, def torusTwoKnotJones K q := q^K * (1 + q^2 - q^(2K+2)) and instance instClassicalLimitStpartTorusKnots."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -139,6 +158,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "61554809cd4a",
+          "ts": "322ef83c5130",
+          "lean": "66982c84ddb3"
+        },
+        "result": "fail",
+        "notes": "Ref is a structure whose fields carry the degenerations as data; tr_M -> 2^{-(n-c(w))} and J_K(1)=1 not proved",
+        "reviewed_at": "2026-12-11T16:29:20.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Ref QOU.FeynmanPathIntegrals.ClassicalLimitDegeneration (lean/QOU/StandardModel/FeynmanPathIntegrals.lean:287) is a structure with fields symmetric_degeneration, planck_limit, qdim_limit assumed as data, not a theorem. The Markov-trace limit tr_M(w) -> 2^{-(n-c(w))} and the classical-action clause are not stated; the sibling class ClassicalLimitStpart assumes jones K 1 = 1 as a field (instance only for the T(2,2K+1) family)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -400,6 +438,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "61554809cd4a",
+          "ts": "322ef83c5130",
+          "lean": "66982c84ddb3"
+        },
+        "result": "fail",
+        "notes": "Ref is a structure whose fields carry the degenerations as data; tr_M -> 2^{-(n-c(w))} and J_K(1)=1 not proved",
+        "reviewed_at": "2026-12-11T16:29:20.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Ref QOU.FeynmanPathIntegrals.ClassicalLimitDegeneration (lean/QOU/StandardModel/FeynmanPathIntegrals.lean:287) is a structure with fields symmetric_degeneration, planck_limit, qdim_limit assumed as data, not a theorem. The Markov-trace limit tr_M(w) -> 2^{-(n-c(w))} and the classical-action clause are not stated; the sibling class ClassicalLimitStpart assumes jones K 1 = 1 as a field (instance only for the T(2,2K+1) family)."
       }
     ],
     "da-citation-misuse": [

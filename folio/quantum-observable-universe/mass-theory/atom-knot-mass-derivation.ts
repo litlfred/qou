@@ -5,7 +5,7 @@ export default conjecture({
   title:
     "End-to-end derivation of atomic binding energies $B = \\nu_{\\mathrm{SDP}} \\cdot m_e \\cdot \\mathrm{Vol}_{\\mathrm{hyp}}(\\widehat{T_w})$ from the categorical action",
   lean: {
-    ref: "qou:QOU.BraidKnot.atom_knot_mass_derivation",
+    ref: "qou:QOU.BraidKnot.atom_knot_mass_identity",
     validation: "not_checked",
   },
   uses: [
@@ -38,11 +38,14 @@ export default conjecture({
     status: "not_run",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "lean.ref repointed from `atom_knot_mass_derivation` (which proves only B_pred ≥ 0) to `atom_knot_mass_identity`, the identity M = ν[tr_M(T_w) + tower + tr_M(C)] = ν[tr_M(T_w + C) + tower] on the actual Markov trace of H₃(q) (owner card 2026-12-11, \"Apply all\"). The spectral-sequence framing is dropped from the statement, the proof sketch and Table 1 (finiteness comes from the Wedderburn decomposition); the electron word is σ₀σ₁σ₀ ∈ B₃, and the Table 3 row computed for σ₁³ = T_{2,3} was removed (it is in fsh-guts with the superseded wording)." },
+    { kind: "status", date: "2026-12-11", body: "Lean strengthened (agent:strengthen-2026-12-11), section ActualTrace: the identity M = ν[tr_M(T_w) + tower + tr_M(C)] is now on the actual Markov trace of H₃(q) (QOU.Machinery.H3.trM from HeckeTemperleyLieb/MarkovTraceOnHecke.lean). letterAct / wordNF reduce a braid word to GB normal form (inverse letter σ - h, letterAct_inv_σ₀ checks it); massInvariantH3 defines M; atom_knot_mass_identity proves M equals categoricalMassInvariant on the actual traces and M = ν[tr_M(T_w + C) + tower] (trace linearity, trM_add); atom_knot_binding_expand splits m_e·M; massInvariantH3_trace_cyclic records conjugation invariance (trM_cyclic); trM_electron_word (σ₀σ₁σ₀ ↦ hz² + z) and trM_trefoil_word (σ₀³ ↦ h + (1+h²)z) are worked values. OPEN: H₃ only (no H_n normal form for n > 3 used); the tower term stays a symbol (transcendental); C_{dim_q} is undefined at z = q³/(q²+1), so the identity is proved for every C but not evaluated there. The conjecture's lean ref atom_knot_mass_derivation is unchanged (still B ≥ 0 under the pipeline class)." },
+    { kind: "status", date: "2026-12-11", body: "Lean made symbolic (owner ruling 2026-12-11, verbatim option \"Symbolic + remark (Recommended)\"): the AME field B_AME_MeV, err_ppb, ameRelativeResidual and the ten per-atom certificates with their norm_num MassIdentity theorems are removed; added categoricalMassInvariant, realisedBinding (with expansion, ν-linearity and non-negativity) and massIdentity_of_realisation over symbols. The per-atom predictions and the AME comparison moved to rem:atom-knot-mass-derivation-measured-comparison. The conjecture's lean ref atom_knot_mass_derivation is unchanged; it still proves only B_pred ≥ 0 (trivial once symbolic: a product of non-negatives); the identity M = ν[tr_M + tower + tr_M(C)] for the actual traces is not proved." },
     { kind: "note", date: "2026-12-07", body: "Tracking: bean qou-twjt holds the open work on this conjecture (result-completeness case (b), issue #13032)." },
     {
       kind: "refined-framing",
       date: "2026-12-07",
-      body: "`MassIdentity` is B_pred ≥ 0, derived in the conjecture class from B = m_e·M(𝔥) with m_e, M ≥ 0; the AME comparison is recorded data (`ameRelativeResidual`) with no bound.",
+      body: "`MassIdentity` is B_pred ≥ 0, derived in the conjecture class from B = m_e·M(𝔥) with m_e, M ≥ 0; the AME comparison is in rem:atom-knot-mass-derivation-measured-comparison (until 2026-12-11 it was recorded data `ameRelativeResidual` in Lean), with no bound.",
     },
     {
       kind: "status",

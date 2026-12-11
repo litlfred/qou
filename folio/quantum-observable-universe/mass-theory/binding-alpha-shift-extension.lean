@@ -23,7 +23,7 @@
 
       B(K) = m_e · ρ_0 · α_shift(T(p_K, k_K))
 
-  with `ρ_0` a substrate-universal per-rep coupling (deuteron pins it
+  with `ρ_0` an aether-universal per-rep coupling (deuteron pins it
   at ρ_0 ≈ 14.7 MeV/rad per `binding_rotation_phase_lead.py`).
 
   This is the A≥3 analogue of:
@@ -68,7 +68,7 @@ universe u
 def bindingAlphaShift (p k : ℕ) : ℕ := k * (p - 1)
 
 /- The α_shift specialisations relevant to A ≥ 3 binding (open math
-   per Phase 3 of this extension): the substrate-specific force-
+   per Phase 3 of this extension): the aether-specific force-
    carrier torus knot for each light nucleus is yet to be identified.
    Candidate forms per the agent-survey hypothesis. -/
 section CandidateForceCarrierKnots
@@ -84,24 +84,24 @@ end CandidateForceCarrierKnots
     `A`, the binding energy `B(A)` scales as `m_e · ρ_0 · α_shift_K`
     where `α_shift_K` is the pole order of σ on the column-rich
     irrep of the binding-specific force-carrier torus knot
-    `T(p_K, k_K)`, and `ρ_0` is the substrate-universal per-rep
+    `T(p_K, k_K)`, and `ρ_0` is the aether-universal per-rep
     Reeb coupling pinned by the deuteron (≈ 14.7 MeV/rad per
     `binding_rotation_phase_lead.py`).
 
     Per AGENTS.md §3b-cond: the binding closure is gated on the
-    **per-rep Reeb phase axiom** (substrate identity) and the
+    **per-rep Reeb phase axiom** (aether identity) and the
     **force-carrier knot identification** (Phase 3 open math).  -/
 class BindingPerRepReebPhase {R : Type u} [Semiring R]
     (B : ℕ → R) (m_e ρ_0 : R) where
   /-- B(A) factors through α_shift at the binding-specific torus
       knot.  The function `αShiftAt` records, per nucleus index A,
-      the proved α_shift value `k_A · (p_A − 1)` of the substrate-
+      the proved α_shift value `k_A · (p_A − 1)` of the aether-
       identified force-carrier torus knot `T(p_A, k_A)`. -/
   αShiftAt : ℕ → ℕ
-  /-- B(A) = m_e · ρ_0 · (αShiftAt A : R).  Substrate identity. -/
+  /-- B(A) = m_e · ρ_0 · (αShiftAt A : R).  Aether identity. -/
   factors : ∀ A : ℕ, B A = m_e * ρ_0 * (αShiftAt A : R)
 
-/-- **Force-carrier knot identification class.**  The substrate
+/-- **Force-carrier knot identification class.**  The aether
     fixes a torus knot `T(p_A, k_A)` per nucleus A such that
     `αShiftAt A = bindingAlphaShift p_A k_A = k_A · (p_A − 1)`.
 
@@ -118,7 +118,7 @@ class BindingForceCarrierKnot
 
 /-- **Binding uniqueness theorem (via α_shift).**  Given the
     per-rep Reeb phase axiom + the force-carrier knot identification,
-    two binding evaluators sharing the same substrate parameters
+    two binding evaluators sharing the same aether parameters
     (m_e, ρ_0, knot identification) agree pointwise.
 
     Per AGENTS.md §3b-cond: sorry-free conditional on the two
@@ -187,7 +187,7 @@ theorem binding_subsingleton
     - calibration consistency with the `binding_rotation_phase_lead.py`
       probe: `rho_full(D) = 14.6673 MeV/rad` is the per-deuteron
       phase-weighted aggregation (witness output); the abstract
-      substrate coupling `ρ_0` in the class signature is the
+      aether coupling `ρ_0` in the class signature is the
       dimensionless ratio `B(D)/(m_e · 3) ≈ 1.451` derived after
       dividing by `m_e · α_shift`.  The two quantities are **distinct**
       — bridged by the `α_shift = 3` normalisation — see the .md
@@ -202,7 +202,7 @@ theorem binding_subsingleton
     is the substrate's unique choice — requires the per-nucleus
     H_{3A}(q) Wedderburn-block minimisation queued alongside the
     meson force-carrier identification.  This block provides the
-    instance scaffolding; substrate-uniqueness is the remaining
+    instance scaffolding; aether-uniqueness is the remaining
     open math. -/
 
 /-- Light-nuclei force-carrier `p`-index selector at A ∈ {2, 3, 4}.
@@ -253,7 +253,7 @@ theorem light_nucleus_alpha_shift_at_He4 :
     `matches_alpha_shift` holds **definitionally** — the proof is
     `rfl`.  **No** `sorry`.
 
-    Substrate-uniqueness of each `(p_A, k_A)` — proving these are
+    Aether-uniqueness of each `(p_A, k_A)` — proving these are
     the substrate's choices rather than candidates — remains open
     pending the H_{3A}(q) Wedderburn-block minimisation. -/
 instance lightNucleiForceCarrierKnot :

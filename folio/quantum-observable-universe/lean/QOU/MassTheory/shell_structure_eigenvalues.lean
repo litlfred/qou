@@ -94,7 +94,7 @@ are the Binet/Chebyshev sequence.
 
 The single categorical input is that `λ_±` are the **two distinct roots**
 of the characteristic polynomial (existence of distinct real roots is the
-substrate-positivity fact `(q − q⁻¹)² + 4 > 0`).  Both Vieta relations
+aether-positivity fact `(q − q⁻¹)² + 4 > 0`).  Both Vieta relations
 and the Binet recurrence are then *derived*:
 
 * (i) `λ_+ · λ_- = −1`         (Vieta product = constant coefficient);

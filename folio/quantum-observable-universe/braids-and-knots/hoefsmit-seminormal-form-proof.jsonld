@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
   ],
+  "cites": [
+    "references/hoefsmit1974"
+  ],
   "text": "hoefsmit-seminormal-form-proof.md",
   "provenance": "authored"
 }

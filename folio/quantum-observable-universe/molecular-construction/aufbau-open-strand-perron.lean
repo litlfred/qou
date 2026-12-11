@@ -16,7 +16,7 @@ rotation-invariant q-dimension trace gives `a=+2` — and **none produces `a=+1`
 
 **What this file formalizes (true regardless).** The Hecke generator `σ_i`
 satisfies `σ² − (q−q⁻¹)σ − 1 = 0` in **every** representation, so its eigenvalues
-are `{q, −q⁻¹}` in every block, and for the substrate `q > 1` the eigenvalue `q`
+are `{q, −q⁻¹}` in every block, and for the aether `q > 1` the eigenvalue `q`
 **strictly dominates** in modulus (`|−q⁻¹| = q⁻¹ < q`). So the `a=+1` weight `q^ℓ`
 is *not* special to the scalar block — it is the Perron power of an **open** strand
 (`(σ^ℓ)` matrix element) in any block.
@@ -59,7 +59,7 @@ theorem hecke_eigenvalue_mem (q x : ℝ) (hq : q ≠ 0)
   · exact Or.inr (by linarith)
 
 /-- **Perron dominance — the dominant eigenvalue is `q` on every block.** For the
-substrate `q > 1`, the eigenvalue `q` strictly dominates `−q⁻¹` in modulus:
+aether `q > 1`, the eigenvalue `q` strictly dominates `−q⁻¹` in modulus:
 `|−q⁻¹| = q⁻¹ < q = |q|`. So the dominant (largest-modulus) eigenvalue of every
 Hecke generator is `q`, independent of the representation — an **open** strand
 (Perron-dominated transfer element) weighs `q^L` on *every* block. (This does

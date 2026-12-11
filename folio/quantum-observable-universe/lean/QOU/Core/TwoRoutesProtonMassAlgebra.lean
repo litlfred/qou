@@ -21,10 +21,10 @@ noncomputable section
 /-- The deformation parameter h = q − q⁻¹. -/
 def h : ℝ := q - 1/q
 
-/-- The substrate Planck constant `ℏ_q = 1 − q⁻¹` (`qou-6bla`). -/
+/-- The aether Planck constant `ℏ_q = 1 − q⁻¹` (`qou-6bla`). -/
 def hbarQ : ℝ := QStep.stepBwd q⁻¹
 /-- Route 1: F_Bor = |tr_M(B₃)| × [3]_q!/q³.
-    The substrate identity gives m_p/m_e = 2(m_μ/m_e)F_Bor − 12. -/
+    The aether identity gives m_p/m_e = 2(m_μ/m_e)F_Bor − 12. -/
 def F_Bor : ℝ := 0 -- |tr_M(borromean, q)| × [3]_q!/q³
 
 /-- The EXACT Hoefsmit Borromean character on the standard irrep
@@ -40,7 +40,7 @@ def geomScale (G : ℝ) : ℝ := 8 * G / (hbarQ q) ^ 2
 
 /-- Route 1 effective linking weight:
     lw_eff = m_p(Route 1) / (Vol(B₃)/ℏ²).
-    This is what the substrate identity IMPLICITLY uses. -/
+    This is what the aether identity IMPLICITLY uses. -/
 def lwProduction : ℝ := 0 -- m_p_N0 / (8G/ℏ²)
 
 /- EMPIRICAL CLAIM (not a Lean theorem — see disposition note below).
@@ -50,7 +50,7 @@ def lwProduction : ℝ := 0 -- m_p_N0 / (8G/ℏ²)
 
    This is the structural relationship: the spectral correction
    (arccos of the Borromean character on V_{(2,1)}) reproduces the
-   substrate identity's effective linking weight.  The 130 ppm
+   aether identity's effective linking weight.  The 130 ppm
    residual is the h⁴ linking-weight correction (transcendental,
    from the arccos Taylor truncation).
 

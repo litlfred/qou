@@ -4,13 +4,13 @@ import Mathlib.Tactic
 /-!
 # QOU.LocalQ.QHarmonicFlow
 
-q-harmonic-map heat flow for the substrate field `δq(p)` (Route 2b of the
+q-harmonic-map heat flow for the aether field `δq(p)` (Route 2b of the
 local-q programme,
 [`docs/scope/2026-06-16-local-q-evolution-routes.md`] Step 3).
 
 Route 2a (`prop:germ-commutator-q-curvature`) gives the *kinematic* half:
 the germ `δq(p)` is the `q`-curvature on the loop. Route 2b supplies the
-*dynamical* half — a candidate **time-evolution law** for the substrate
+*dynamical* half — a candidate **time-evolution law** for the aether
 field promoting `q(p)` itself to a diffusing field:
 
   `∂_t q = -Δ_q q`,   `Δ_q = q⁻²Δ + q⁻¹(1-q⁻¹)𝔠 + (1-q⁻¹)²Δ_ξ`.
@@ -35,16 +35,16 @@ prop:germ-commutator-q-curvature, prop:q-gaussian-solves-q-heat
 
 namespace QOU.LocalQ
 
-/-- **q-harmonic-map heat flow (ANSATZ).** A substrate-field configuration
+/-- **q-harmonic-map heat flow (ANSATZ).** An aether-field configuration
     `q ∈ V`, its time-derivative `dq = ∂_t q`, and the `q`-Laplacian
     `Δq`, postulated to satisfy the gradient/heat-flow law
     `∂_t q = -Δ_q q`.
 
-    The *existence* of such a structure for the physical substrate field
+    The *existence* of such a structure for the physical aether field
     is the conjecture (Route 2b Step 3 ansatz); every theorem in this
     namespace is a verified consequence *conditional on* the class. -/
 class QHarmonicFlow (V : Type*) [AddCommGroup V] where
-  /-- The substrate-field configuration `q(p)` (a single time-slice). -/
+  /-- The aether-field configuration `q(p)` (a single time-slice). -/
   q : V
   /-- The time-derivative `∂_t q` of the configuration. -/
   dq : V

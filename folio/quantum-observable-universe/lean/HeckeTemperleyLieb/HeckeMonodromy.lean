@@ -34,7 +34,7 @@ on two points, the `quad` and `shadow_involution` fields are theorems:
 the Hecke and braid relations and is conjugate to Jimbo's `Ř` (`KohnoAssembly.kz_conj_jimbo`,
 `kz_conj_jimbo_real`; sorry-free, standard axioms only). A class whose fields are the KZ transport,
 and which implies this one, is `KZGeom.KZMonodromyTower` (`KZMonodromyTower.heckeMonodromy`). It is
-open that the substrate connection *is* KZ (bean `qou-d0qq`: P1–P3 for the aether connection;
+open that the aether connection *is* KZ (bean `qou-d0qq`: P1–P3 for the aether connection;
 `KZPullbackGeneratorsKZ` at `n = 3`). No scalar-holonomy connection can be it
 (`KZPullbackTrivial.not_of_image_scalar`). The polynomial `F(σ)` is the eigenvalue relation of the monodromy of a
 flat connection; "curvature" in older text means this.
@@ -192,7 +192,7 @@ The rank-one tower: `A = R = ℤ[q, q⁻¹]`, every generator is `q` (the trivia
 one-dimensional representation of the Hecke algebra, `q² = (q − q⁻¹) q + 1`), the trace is the
 identity, and `ε : ℤ[q, q⁻¹] → ℤ` evaluates at `q = 1`. It satisfies every field of
 `HeckeMonodromy`, and its shadow ring `ℤ` is not zero. So the restated class is consistent with a
-nonzero shadow, which the field-based form was not. The model says nothing about the substrate
+nonzero shadow, which the field-based form was not. The model says nothing about the aether
 connection. -/
 
 namespace HeckeMonodromy.LaurentModel

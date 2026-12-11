@@ -12,4 +12,5 @@ export default proof({
     "shi2002",
     "aharonov2003",
   ],
+  lean: { ref: "qou:QOU.Information.qGameOfLife_reversible_and_well_defined" },
 });

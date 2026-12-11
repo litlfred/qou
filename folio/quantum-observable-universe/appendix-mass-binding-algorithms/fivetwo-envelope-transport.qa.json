@@ -952,7 +952,7 @@
           "in_degree": 0,
           "cone_size": 2,
           "depth": 2,
-          "pagerank": 0.000076,
+          "pagerank": 7.6e-05,
           "edge_span_max": 6,
           "edge_span_mean": 6,
           "worst_target": ""
@@ -1390,6 +1390,50 @@
         "reviewed_at": "2026-12-07T23:42:54.714Z",
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "severity": "Lean envelopeS_total: ContinuousOn S [0,pi] and HasDerivAt S (2 phi) on Ico 0 pi minus one point c gives S pi = S 0 + pi^2; matches the statement exactly. Lean routes through envelope_integrate / constant-off-one-point, the narrative through the mean value theorem split at c; same argument. Non-vacuity companion present. Cone (22 modules) compiled lean-direct; axioms standard."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "b681582bce81",
+          "ts": "f4568324eca4",
+          "lean": "6dcb20149a06",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FiveTwoTransport/EnvelopeSTotal.lean"
+        },
+        "result": "pass",
+        "notes": "envelopeS_total: continuity + S'=2φ off one point ⇒ S(π) = S(0) + π², as stated.",
+        "reviewed_at": "2026-12-11T16:34:37.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "envelopeS_total (lean/QOU/Transcendental/Nuclear/FiveTwoTransport/EnvelopeSTotal.lean:20): for root paths Y₁ Y₂ Y₃ and c, ContinuousOn (envelopeS …) (Icc 0 π) and HasDerivAt … (2φ) on Ico 0 π minus c give envelopeS π = envelopeS 0 + π^2; envelopeS is the sum of Re deformedV over the three paths (LogNegRoute.lean:19). Same hypotheses and conclusion as the .md (paths as parameters, one exceptional point)."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "b681582bce81",
+          "ts": "f4568324eca4",
+          "lean": "6dcb20149a06",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FiveTwoTransport/EnvelopeSTotal.lean"
+        },
+        "result": "pass",
+        "notes": "Objection (conditional result) rebutted: the .md states it as conditional and says non-vacuity and the concrete instance are proved separately.",
+        "reviewed_at": "2026-12-11T16:34:37.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the theorem only integrates a hypothesised derivative. The .md states exactly that (\"Suppose S is continuous … Then\"), and its Scope says the integration step is the proposition. Rebutted."
       }
     ]
   },

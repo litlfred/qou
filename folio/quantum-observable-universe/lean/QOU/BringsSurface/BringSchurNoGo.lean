@@ -93,7 +93,7 @@ theorem perm_invariant_matrix (M : Matrix (Fin 5) (Fin 5) K)
 lemma aIbJ_form (a b : K) (u y : Fin 5 → K) (hu : ∑ i, u i = 0) :
     ∑ i, ∑ j, u i * ((if i = j then a else 0) + b) * y j = a * ∑ i, u i * y i := by
   simp only [Fin.sum_univ_five] at hu ⊢
-  simp only [Fin.isValue, Fin.reduceEq, ↓reduceIte, mul_zero, zero_add, add_zero]
+  simp only [Fin.isValue, Fin.reduceEq, ↓reduceIte, zero_add]
   linear_combination (b * (y 0 + y 1 + y 2 + y 3 + y 4)) * hu
 
 /-- **No-go on `H₀` (bilinear).** For an `S₅`-invariant matrix `M` and `u, y` with `Σ u = 0`:

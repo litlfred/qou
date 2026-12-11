@@ -93,7 +93,7 @@ hypothesis, never used as a fact.
 
 Ground ring: `[CommRing K]` for the weight algebra, `[Field K] [CharZero K]`
 where the two halves of an evaluation pair are divided (§7c). Nothing
-archimedean appears except in the explicitly real substrate corollary.
+archimedean appears except in the explicitly real aether corollary.
 -/
 
 namespace QOU.Mass.QGaugeSpectralRigidity
@@ -260,7 +260,7 @@ theorem colorCubic_weighted_rigid (l m n : K)
 
 end Field
 
-/-- **The substrate case.** The gauge scalars are `q^ℤ` and the substrate modulus
+/-- **The aether case.** The gauge scalars are `q^ℤ` and the aether modulus
 is real with `q₀ > 1`, so every nontrivial gauge scalar is a real `t > 1`; no such
 `t` leaves any non-leading coefficient of a monic cubic alive. Stated for a
 general real `t > 1` so that no numerical value enters the Lean. -/

@@ -64,7 +64,7 @@ alone is ambiguous. Verified against `lw`'s recorded closed form by `lw_eq_close
 BASE RING (§7c). Everything is stated over a generic `{R : Type*} [Field R]`: these are
 rational-function identities with no archimedean content, so no ordering, no `Real.sqrt`,
 no `ℝ`. `BindingMassRung` specialises to `ℝ` for the archimedean limit statements; that
-is the correct side of the substrate→archimedean wall and this file stays generic.
+is the correct side of the aether→archimedean wall and this file stays generic.
 
 No empirical input of any kind enters: there is no CODATA value, no anchor, no `q₀`.
 -/

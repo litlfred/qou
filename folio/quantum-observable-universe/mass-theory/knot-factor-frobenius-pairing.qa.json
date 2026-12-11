@@ -65,6 +65,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "00879cb48dc1",
+          "ts": "ecbabee8a0c4",
+          "lean": "5ae7e0c0ff7e",
+          "lean_path": "folio/quantum-observable-universe/mass-endomorphism/markov-trace-hecke-functional.lean"
+        },
+        "result": "fail",
+        "notes": "Statement/Lean mismatch (Class B): the .md asserts B_bulk(Z,N) = E_0(|tr_M(W_free)| - |tr_M(W_atom)|) with E_0 from neutron beta decay and a Skein eigenvalue product; the ref'd markovKnotFactor only builds the braid-level tr_M x = tau(x kappa) pairing and encodes no binding claim.",
+        "reviewed_at": "2026-12-11T15:57:25.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement (.md): 'B_bulk(Z,N) = E_0 (|tr_M(W_free)| - |tr_M(W_atom)|)' and 'The categorical knot factor identifies as the closed-form Skein eigenvalue product over all signed proton-neutron crossings'. Lean ref markovKnotFactor (mass-endomorphism/markov-trace-hecke-functional.lean:608) is a noncomputable def packaging heckeMarkovTrace as a KnotFactorFrobeniusPairing, with markov_trace_eq_tau_mul_knotFactor proving heckeMarkovTrace x = tau(x * knotFactor ...). That is a genuine sorry-free braid-level theorem, but the .md never states it, and nothing in the Lean states the bulk-binding formula, the E_0 calibration (empirical) or the Skein product. The .ts notes themselves say 'the binding half ... is still open'."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -114,6 +134,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "00879cb48dc1",
+          "ts": "ecbabee8a0c4",
+          "lean": "5ae7e0c0ff7e",
+          "lean_path": "folio/quantum-observable-universe/mass-endomorphism/markov-trace-hecke-functional.lean"
+        },
+        "result": "fail",
+        "notes": "lean.ref markovKnotFactor is a def for the braid-level trace pairing; the bulk-binding identity B_bulk = E_0(|tr_M(W_free)| - |tr_M(W_atom)|) is not stated anywhere in Lean.",
+        "reviewed_at": "2026-12-11T16:38:27.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": ".ts ref QOU.BraidKnot.HeckeFunctional.markovKnotFactor (mass-endomorphism/markov-trace-hecke-functional.lean) is a noncomputable def packaging heckeMarkovTrace, with a genuine lemma heckeMarkovTrace x = tau(x * knotFactor). The .md claim (bulk binding as E_0 times a Markov-trace defect, knot factor = Skein eigenvalue product) has no Lean statement; the Lean states something different."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -480,6 +520,26 @@
         },
         "reviewed_tree": "dd7e8543ac122af2939b2892fe68a5e0900d128f",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "00879cb48dc1",
+          "ts": "ecbabee8a0c4",
+          "lean": "5ae7e0c0ff7e",
+          "lean_path": "folio/quantum-observable-universe/mass-endomorphism/markov-trace-hecke-functional.lean"
+        },
+        "result": "fail",
+        "notes": "lean.ref markovKnotFactor is a def for the braid-level trace pairing; the bulk-binding identity B_bulk = E_0(|tr_M(W_free)| - |tr_M(W_atom)|) is not stated anywhere in Lean.",
+        "reviewed_at": "2026-12-11T16:38:28.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": ".ts ref QOU.BraidKnot.HeckeFunctional.markovKnotFactor (mass-endomorphism/markov-trace-hecke-functional.lean) is a noncomputable def packaging heckeMarkovTrace, with a genuine lemma heckeMarkovTrace x = tau(x * knotFactor). The .md claim (bulk binding as E_0 times a Markov-trace defect, knot factor = Skein eigenvalue product) has no Lean statement; the Lean states something different."
       }
     ],
     "da-citation-misuse": [

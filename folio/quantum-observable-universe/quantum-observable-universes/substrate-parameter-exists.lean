@@ -78,5 +78,5 @@ theorem aether_parameter_exists_statement (T : Eˣ) (lp lm : R) (q : Rˣ) (hq : 
   rw [← map_pow, hqk, map_one]
 
 -- Ref: [kassel1995] Hecke normalisation of the braiding
--- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/substrate-parameter-exists.ts
+-- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/aether-parameter-exists.ts
 end QOU.AetherParameterAlgebra

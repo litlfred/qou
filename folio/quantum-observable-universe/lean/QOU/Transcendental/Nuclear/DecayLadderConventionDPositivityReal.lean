@@ -23,7 +23,7 @@ theorem one_lt_sqrt_of_one_lt {q : ℝ} (hq : 1 < q) : 1 < Real.sqrt q := by
   have : Real.sqrt 1 < Real.sqrt q := Real.sqrt_lt_sqrt zero_le_one hq
   simpa using this
 
-/-- **`z_C(q) < 1/2` on the whole substrate regime `q > 1`.** -/
+/-- **`z_C(q) < 1/2` on the whole aether regime `q > 1`.** -/
 theorem zC_lt_half (q : ℝ) (hq : 1 < q) : zC q < 1 / 2 := by
   rw [zC_eq_zCt q (by linarith)]
   exact zCt_lt_half _ (one_lt_sqrt_of_one_lt hq)

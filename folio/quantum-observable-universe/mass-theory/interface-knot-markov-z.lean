@@ -236,13 +236,13 @@ theorem interface_knot_markov_z_negative
     lives at the archimedean realisation) is `z - h/2`.  Together with the
     positive (`z`) and negative (`z - h`) identities above, this shows all
     THREE interface factors are forced by **one** Markov move
-    `τ_M(α·σ) = z·τ_M(α)` plus the skein — no fit (cf. `prop:averaging-resonance-rule`).
+    `τ_M(α·σ) = z·τ_M(α)` plus the skein — no fit (cf. `conj:averaging-resonance-rule`).
 
     Stated division-free over a generic `CommRing R` (the 1/2 is deferred to
     the archimedean step, per AGENTS.md §7c base-ring convention). -/
 -- Ref: [jones1987] Hecke algebra representations of braid groups
 -- Ref: [leitner2026] prop:interface-knot-markov-z §"Averaged (bar-invariant) interface"
--- Ref: prop:averaging-resonance-rule.md
+-- Ref: conj:averaging-resonance-rule.md
 theorem interface_knot_markov_z_bar_symmetric
     {R : Type*} [CommRing R] [inst : MarkovHeckeSkeinAlgebra R]
     (alpha sigma : R)
@@ -489,7 +489,7 @@ theorem productModel_3body_nonpos {c f_a f_b f_c : ℝ}
 *pairwise* interface is an enhancing factor `fᵢ > 1`.  Under convention D the positive
 (Markov) factor is `z = q³/(q² + 1)`, and `z < 1` holds exactly when `q³ < q² + 1`,
 i.e. for `1 < q` below the real root `≈ 1.4656` of `q³ = q² + 1`
-(`markovZD_lt_one_iff`).  The substrate value `q₀ ≈ 1.110` lies in this range, where
+(`markovZD_lt_one_iff`).  The aether value `q₀ ≈ 1.110` lies in this range, where
 `z ≈ 0.6127`; the other factors `z − h` and `z − h/2` are smaller still for `q > 1`.
 So at `q₀` no pairwise interface enhances the trace, but this is a statement about
 the range of `q`, not about every `q > 0`.

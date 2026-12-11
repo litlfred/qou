@@ -11,12 +11,12 @@ q-hook product with its small worked shapes. It names no real-number type, no
 order relation and no archimedean construct anywhere in its code.
 
 The archimedean material that used to sit interleaved with this — the
-sign lemmas about `qInteger` (which assume the substrate parameter exceeds
+sign lemmas about `qInteger` (which assume the aether parameter exceeds
 one), the real-valued Markov parameter, and the whole brane-fluid /
 Navier–Stokes development — stays in `QOU.GaugeFieldFluidDynamics`, which
 imports this module. Per AGENTS.md §7c a block belongs to the algebraic
-substrate or the archimedean specialisation, never both; this file is the
-substrate side.
+aether or the archimedean specialisation, never both; this file is the
+aether side.
 
 (Those constructs are described in words rather than written out: the q-regime
 detector greps this file, so a worked example in a docstring would score the

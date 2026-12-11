@@ -791,7 +791,7 @@
           "in_degree": 0,
           "cone_size": 13,
           "depth": 8,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 730,
           "edge_span_mean": 730,
           "worst_target": ""
@@ -1311,6 +1311,46 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Ref does not resolve. Partial backing exists (BraidKnotOctonion.ClambdaColumn: #row-class tableaux = 1,3,8,10 for the four self-conjugate shapes), but the seminormal form is not proved to be an H_n representation, chi_lambda(sigma)=c_lambda h for all lambda of n<=7 is not formalised, and the [3,1,1] pair/triple characters (6x6 matrices) are absent."
+      },
+      {
+        "field_hash": {
+          "md": "cedd2291e521",
+          "ts": "4f86ad422067",
+          "lean": "575223ae4e14",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/symbolic_character_table.lean"
+        },
+        "result": "fail",
+        "notes": "Class D fixed: lean.ref repointed to the existing QOU.BraidKnot.symbolic_character_table, which proves chi_lambda(sigma_1) = c_lambda h for the four self-conjugate shapes ([2,1],[3,1,1],[3,2,1],[4,1,1,1]; c = 1,3,8,10) with chi the diagonal seminormal sigma_1-character. Still fail (Class B, scope): the statement's first sentence (every lambda of n <= 7, c_lambda in Q(q^2)) and the [3,1,1] pair/triple characters are not proved in Lean (the pair/triple values are only definitions), and the seminormal form is not shown to be an H_n representation. These parts are compute-verified (probe). Needs the owner: move the general table and pair characters to a computation-backed remark, or formalise them.",
+        "reviewed_at": "2026-12-11T19:39:12.000Z",
+        "reviewed_sha": "d8837fee88ac2a0460a199b5107e01af08bf2b93",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/BraidKnotOctonion/symbolic_character_table.lean:95"
+      },
+      {
+        "field_hash": {
+          "md": "cedd2291e521",
+          "ts": "4f86ad422067",
+          "lean": "575223ae4e14",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/symbolic_character_table.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Class C (Lean proves a strict subset): symbolic_character_table covers only Step 3 for the four self-conjugate shapes. Step 2 (chi_lambda(sigma_1) = c_lambda h with c_lambda in Q(q^2) for EVERY lambda, n <= 7) and Step 4 (the [3,1,1] pair/triple traces from the 6x6 seminormal matrices) are not formalised.",
+        "reviewed_at": "2026-12-11T19:53:01.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "symbolic_character_table.lean:95"
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1380,6 +1420,46 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "cedd2291e521",
+          "ts": "9ae732e6c325",
+          "lean": "575223ae4e14",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/symbolic_character_table.lean"
+        },
+        "result": "fail",
+        "notes": "Only the four self-conjugate rows are proved; the all-partitions n<=7 claim is absent and the [3,1,1] pair/triple characters are defined as their claimed values.",
+        "reviewed_at": "2026-12-11T16:41:41.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "symbolic_character_table (lean/BraidKnotOctonion/symbolic_character_table.lean:95) proves sigmaOneCharacter (shapeOf λ) q h = c_λ h for λ in the four-element SelfConjugatePartition type with c = 1, 3, 8, 10, a genuine seminormal computation. The .md's main claim (for every λ ⊢ n ≤ 7, χ_λ(σ) = c_λ h with c_λ ∈ Q(q^2)) is not stated, and chi311_adjacentPair, chi311_farPair, chi311_triple (:121-129) are defs equal to h^2, h^2-2, -h, not computed characters."
+      },
+      {
+        "field_hash": {
+          "md": "cedd2291e521",
+          "ts": "4f86ad422067",
+          "lean": "575223ae4e14",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/symbolic_character_table.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: chi311_adjacentPair, chi311_farPair, chi311_triple are DEFINED as h^2, h^2-2, -h; chi311_pair_commutation_defect and chi311_adjacent_eq_triple_sq are identities about those definitions, so no Hecke trace is checked. The docstring calls them 'sorry-free algebraic identities' of the manuscript values. The self-conjugate part is genuine (sigmaOneCharacter_eq_card_mul + per-shape counts).",
+        "reviewed_at": "2026-12-11T19:53:01.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "symbolic_character_table.lean:136"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1843,6 +1923,46 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "cedd2291e521",
+          "ts": "9ae732e6c325",
+          "lean": "575223ae4e14",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/symbolic_character_table.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: Lean covers four table rows; the general statement and pair characters are not formalised, undisclosed in the .md.",
+        "reviewed_at": "2026-12-11T16:41:41.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) is much narrower than S(B) and fakes the pair characters. It survives: only the self-conjugate σ1 factorisation is proved (symbolic_character_table.lean:95); the pair/triple values are definitions whose only theorems (:131-145) relate the defs to each other."
+      },
+      {
+        "field_hash": {
+          "md": "cedd2291e521",
+          "ts": "4f86ad422067",
+          "lean": "575223ae4e14",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/symbolic_character_table.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: A reader of 'Lean verified' would take the displayed [3,1,1] pair/triple characters and the all-lambda Q(q^2) claim as checked; Lean checks neither. Also h is a free variable: the theorem holds for the eigenvalue pair (q, h - q), which is the paper's only when h = q - q^-1.",
+        "reviewed_at": "2026-12-11T19:53:01.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "symbolic_character_table.lean:126"
       }
     ],
     "expo-milnor-clarity": [

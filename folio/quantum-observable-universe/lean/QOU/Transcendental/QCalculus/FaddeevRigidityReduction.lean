@@ -23,7 +23,7 @@ independent proofs of the same Liouville step are a confirmation, not waste.
 **What remains open (anti-laundering, explicit).** Unchanged: (i) `Φ_b`
 holomorphic + divisor cancellation so the solutions are entire (the true `Φ_b` is
 meromorphic — this is the idealized nowhere-zero-entire setting), (ii) the basis
-non-degeneracy `b² ∉ ℝ` (substrate `arg b = π/4`; fails for real `b`), (iii) the
+non-degeneracy `b² ∉ ℝ` (aether `arg b = π/4`; fails for real `b`), (iii) the
 `i/b`-period everywhere (identity theorem off the dual pole lattice). Nothing here
 is axiomatized.
 
@@ -44,8 +44,8 @@ open DoublyPeriodicLiouville
 
 namespace QOU.QBeta.FaddeevRigidityReduction
 
-/-- **Cleaner form — the basis is discharged by the substrate non-degeneracy.**
-Given `b² ∉ ℝ` (the substrate branch `arg b = π/4`; fails for real `b`), the
+/-- **Cleaner form — the basis is discharged by the aether non-degeneracy.**
+Given `b² ∉ ℝ` (the aether branch `arg b = π/4`; fails for real `b`), the
 period lattice `⟨ib, i/b⟩` is automatically a basis
 (`PeriodLatticeBasis.exists_period_basis`), so Faddeev–Volkov rigidity reduces to
 just **two** open inputs: the two solutions are entire, and the ratio is

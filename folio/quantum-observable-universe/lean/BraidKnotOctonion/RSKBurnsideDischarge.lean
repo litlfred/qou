@@ -72,7 +72,7 @@ theorem rskBurnsideHolds (n : ℕ) [SnWedderburnPartitionBridge.SnIsotypicSpecht
       (fun i => (numSYT i.diagram) ^ 2)]
   exact OVTopAssembly.sum_numSYT_sq_eq_factorial n
 
-/-- The concrete witness the abstract substrate axiom asked for, now unconditional
+/-- The concrete witness the abstract aether axiom asked for, now unconditional
 (`RSKBurnsideTarget.rskBurnside_imp_substrate` applied to the theorem above). -/
 theorem substrate_witness (n : ℕ) [SnWedderburnPartitionBridge.SnIsotypicSpechtSplit ℚ] :
     ∃ dimFn : Nat.Partition n → ℕ, ∑ p : Nat.Partition n, (dimFn p) ^ 2 = n.factorial :=

@@ -1272,6 +1272,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2b88d46ee571",
+          "ts": "7ed1e659b29e",
+          "lean": "9e13bf392a1e"
+        },
+        "result": "fail",
+        "notes": "Class fields are opaque Props standing in for the three sub-claims.",
+        "reviewed_at": "2026-12-11T16:45:29.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class ComplexChiralityRotation (complex-chirality-rotation.lean:46) bundles opaque CrossingEnergyPhaseFactorHolds, ChiralityInterpolationHolds and CPTAsQuotientHolds; these free Prop carriers state nothing about S_c(T_{p,k}; |q|e^{i theta}) = S_c e^{i n_c theta}, the chirality rotation or the Z2 quotient of the .md."
       }
     ],
     "da-citation-misuse": [
@@ -1518,6 +1537,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2b88d46ee571",
+          "ts": "7ed1e659b29e",
+          "lean": "9e13bf392a1e"
+        },
+        "result": "fail",
+        "notes": "Conjecture carrier is three opaque Props (free Prop carriers with no content), and sub-claim 3 in Lean says C is the residue while the md says the residue is parity and C is not reached (Class A + D/C drift).",
+        "reviewed_at": "2026-12-11T15:54:07.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement part 3: 'The residue of continuous chirality rotation is the mirror, which is parity; charge conjugation C acts on strand weights and is not reached by the rotation.' Lean: opaque CrossingEnergyPhaseFactorHolds (n_c : ℤ) : Prop, opaque ChiralityInterpolationHolds (phi : ℝ) : Prop, opaque CPTAsQuotientHolds : Prop (complex-chirality-rotation.lean:29-40) bundled in class ComplexChiralityRotation (l.46-49) with no instance. The opaque Props have no definition, so the class states nothing checkable about S_c(T_{p,k}; |q|e^{iθ}) = S_c(...)e^{in_cθ}; and the docstring of CPTAsQuotientHolds says 'charge conjugation C is the residue of the continuous rotation', contradicting the md."
       }
     ],
     "proof-statement-integrity": [
@@ -1533,6 +1571,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2b88d46ee571",
+          "ts": "7ed1e659b29e",
+          "lean": "9e13bf392a1e"
+        },
+        "result": "fail",
+        "notes": "Class fields are opaque Props standing in for the three sub-claims.",
+        "reviewed_at": "2026-12-11T16:45:29.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class ComplexChiralityRotation (complex-chirality-rotation.lean:46) bundles opaque CrossingEnergyPhaseFactorHolds, ChiralityInterpolationHolds and CPTAsQuotientHolds; these free Prop carriers state nothing about S_c(T_{p,k}; |q|e^{i theta}) = S_c e^{i n_c theta}, the chirality rotation or the Z2 quotient of the .md."
       }
     ],
     "proof-no-self-assuming-projection": [

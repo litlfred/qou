@@ -10,7 +10,7 @@ observable line by a class whose archimedean image is the Euler class
 degree-two cohomology of the base and not the degree-two Hochschild cohomology*
 `HH²(M₀) = H¹(M₀, T_{M₀})`, the space the corpus's older `χ`-chain used.
 
-The argument is equivariance. The substrate carries the `S₅`-symmetry of Bring's
+The argument is equivariance. The aether carries the `S₅`-symmetry of Bring's
 curve; the observable line is `S₅`-trivial (a scalar); an equivariant map out of a
 trivial module lands in the invariants of its target. The character ledger
 `QOU.Brings.S5Char.hochschild_invariants_of_base` computes, exactly, that the

@@ -107,6 +107,26 @@
         "reviewed_sha": "677b0a1284456bd582792110bdc22f48ab47322d",
         "severity": "minor",
         "evidence": "Re-read 2026-11-17. borromean_trace_standard proves the displayed chi_(2,1) formula (value 2 at q = 1 checked). Not formalised: det rho_(2,1)(beta) = 1 for even length (each letter has det q(-q^{-1}) = -1) and the unit-circle criterion |chi| <= 2. Both are elementary and the headline formula is proved, so warn rather than fail."
+      },
+      {
+        "field_hash": {
+          "md": "f081f123696f",
+          "ts": "b1b1954e2523",
+          "lean": "9c77036ab42e",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/UnitModulusEigenvalue.lean"
+        },
+        "result": "pass",
+        "notes": "Lean package proves every clause of the statement (even-word det 1, discriminant iff |χ|≤2, σ1² witness, Borromean trace formula, value 2 at q=1) on an explicit V_(2,1) model; the -proof.md narrative follows the same argument (Hecke eigenvalues → det, explicit model, multiply out).",
+        "reviewed_at": "2026-12-11T15:56:01.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: for even signed 3-strand words det ρ_(2,1)(β) = 1, χ²−4 ≤ 0 iff |χ| ≤ 2, χ(σ1²) = q²+q⁻² is a witness, and χ(β_Bor) = −(q⁴−q²+1)(q⁸−2q⁶−2q²+1)/q⁶, equal to 2 at q = 1. Lean: theorem unit_modulus_eigenvalue_package (BraidKnotOctonion/UnitModulusEigenvalue.lean:317) concludes exactly these five conjuncts under hq : q ≠ 0, hq2 : q^2+1 ≠ 0, from unitMod_det_even (:273), unit_circle_discriminant_iff (:103), unitMod_trace_s1_sq (:284), borromean_trace_standard (:198) and borromean_trace_formula_at_one; the model's braid relation is unitMod_braid (:170). The proof narrative gives the same model (diag(q,−q⁻¹), the σ2 matrix, σ2⁻¹ = σ2 − h) and explains why det = (−1)^n. No sorry."
       }
     ],
     "proof-statement-integrity": [
@@ -135,6 +155,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f081f123696f",
+          "ts": "b1b1954e2523",
+          "lean": "9c77036ab42e",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/UnitModulusEigenvalue.lean"
+        },
+        "result": "pass",
+        "notes": "All clauses stated: det = 1 for even words, discriminant criterion, sigma1^2 counterexample, Borromean character and its value 2 at q = 1.",
+        "reviewed_at": "2026-12-11T16:46:48.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "unit_modulus_eigenvalue_package (lean/BraidKnotOctonion/UnitModulusEigenvalue.lean:317) proves, over a field with q ≠ 0, q^2+1 ≠ 0, det(unitModEval q w) = 1 for every even-length signed word on the explicit 2-dim matrices σ1 = diag(q, -q⁻¹), σ2 (:152-156); χ^2 - 4 ≤ 0 ↔ |χ| ≤ 2 over a strictly ordered ring; tr(σ1^2) = q^2 + q^-2; tr of (σ1σ2⁻¹)^3 = -(q^4-q^2+1)(q^8-2q^6-2q^2+1)/q^6; and that expression equals 2 at q = 1. This is the .md statement clause by clause."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -649,6 +689,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f081f123696f",
+          "ts": "b1b1954e2523",
+          "lean": "9c77036ab42e",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/UnitModulusEigenvalue.lean"
+        },
+        "result": "pass",
+        "notes": "Objection that the representation is ad hoc is rebutted: explicit matrices satisfy the Hecke relations and the trace is computed, not assumed.",
+        "reviewed_at": "2026-12-11T16:46:48.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: unitModEval could be any 2×2 assignment. Rebutted: the generators are the explicit seminormal matrices (UnitModulusEigenvalue.lean:152-210, with σ1σ1⁻¹ = 1 proved), the Borromean trace is computed from the word (unitModEval_borromean :297, borromean_trace_standard), and the discriminant clause is proved over a general strictly ordered ring as the .md states."
       }
     ],
     "da-citation-misuse": [

@@ -48,6 +48,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "02a98045c7dd",
+          "ts": "0a6bc2cc4d4a",
+          "lean": "5f562310693b"
+        },
+        "result": "fail",
+        "notes": "Class A2: both kernel and prolongationSymbol are free N -> R fields with kernel_eq_symbol between them, so any equal pair (e.g. both 0) inhabits the class; neither the binding q-difference operator L_K nor the SW jet-prolongation symbol is encoded, nor the slope-1/2 Newton-polygon claim.",
+        "reviewed_at": "2026-12-11T16:04:44.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: the q-difference kernel R(q,x) of the binding generating function, carried by the rank-2 module of L_K = (q^2 x - 1) sigma^2 - (q-1) sigma - (q-1) (pure isoclinic of slope 1/2), is the symbol of the jet-prolongation operator J^n E -> J^{n+1} E of the Seiberg-Witten connection. Lean class QDifferenceKernelIsProlongationSymbol (R) (mass-theory/qdifference-kernel-prolongation-symbol.lean:33) has fields kernel : N -> R, prolongationSymbol : N -> R and kernel_eq_symbol : forall j, kernel j = prolongationSymbol j; kernel_is_prolongation_symbol returns that field. Because both sides are instance-chosen, the class asserts nothing about L_K or the SW connection."
       }
     ],
     "proof-statement-integrity": [
@@ -63,6 +82,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "02a98045c7dd",
+          "ts": "0a6bc2cc4d4a",
+          "lean": "5f562310693b"
+        },
+        "result": "fail",
+        "notes": "Conjecture class trivially inhabited: two free sequences asserted equal; L_K, slope, SW prolongation absent.",
+        "reviewed_at": "2026-12-11T16:35:08.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class QDifferenceKernelIsProlongationSymbol (qdifference-kernel-prolongation-symbol.lean:33) has free fields kernel, prolongationSymbol : ℕ → R and kernel_eq_symbol : ∀ j, kernel j = prolongationSymbol j, inhabited by setting both to 0; kernel_is_prolongation_symbol (:43) projects it. The .md conjecture (the kernel of L_K = (q^2x-1)σ^2 - (q-1)σ - (q-1) is the symbol of J^nE → J^{n+1}E of the SW connection) is not encoded."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -312,6 +350,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "02a98045c7dd",
+          "ts": "0a6bc2cc4d4a",
+          "lean": "5f562310693b"
+        },
+        "result": "fail",
+        "notes": "Objection survives: Lean is a vacuous equality of unconstrained fields.",
+        "reviewed_at": "2026-12-11T16:35:09.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) is satisfiable by any equal pair of sequences and says nothing about R(q,x) or the SW jet prolongation. It survives: qdifference-kernel-prolongation-symbol.lean:33-46 defines neither the q-difference kernel nor the prolongation symbol."
       }
     ],
     "da-citation-misuse": [

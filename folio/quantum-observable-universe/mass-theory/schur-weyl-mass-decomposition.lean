@@ -72,7 +72,9 @@ noncomputable def schurWeylWeight {n : ℕ} (lam : PartitionOfN n) (q : ℝ) : �
     consistent (`schurWeylMassDecomposition_of_sum`).
 
     Ref: [leitner2026] `thm:wedderburn-mass-formula`,
-         `prop:three-parameters-wedderburn`. -/
+         `prop:three-parameters-wedderburn`.
+
+    **Wrapper (2026-12-11).** The paper cites the level-2 Markov-trace weight decomposition (`provedIn wenzl1988`); this declaration is a wrapper around the cited theorem and does not prove it. Its decomposition field carries the identity. Formalising the cited theorem in Lean is bean `qou-m9sh`. -/
 class SchurWeylMassDecomposition (A : ℕ) (trace : ℝ)
     (weight character : Nat.Partition (3 * A) → ℝ) : Prop where
   /-- Decomposition: the trace is the weighted sum over all partitions of `3A`. -/

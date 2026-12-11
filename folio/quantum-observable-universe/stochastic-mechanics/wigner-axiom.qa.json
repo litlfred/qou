@@ -1106,6 +1106,132 @@
         "reviewed_at": "2026-09-15T22:25:48.611Z",
         "reviewed_sha": "de0de8a0d424e5c757ec7b913c7bb35cf1469966"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5d843a45287a",
+          "ts": "9e404b23e82e",
+          "lean": "c85d3cdec371",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BringsSurface/WignerAxiom.lean"
+        },
+        "result": "pass",
+        "notes": "Primary conjecture honestly encoded as a hypothesis class with no instance: WignerAxiom k Obs H realise euler has fields finrank Obs = 1 (W1), euler in range realise (W2a) and euler != 0 (W2b), matching (W1)/(W2); derived consequences only. Obs/H are parameters (no Hochschild cohomology in Mathlib), so the content lies in instantiating them with HH^2(U_q, U_q) and H^2(M_0; k). Minor: lean.ref 'QOU.BringsSurface.WignerAxiom' names the module; the declaration is QOU.AlgebraicSubstrate.WignerAxiom; Lean doc still calls the companion thm:qou-obstruction-reduction.",
+        "reviewed_at": "2026-12-11T16:03:09.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: '(W1) dim_k Obs(C, q -> 1) = 1; (W2) the archimedean realisation Obs(C, q -> 1) -> H^2(M_0; k) carries a generator w(A) onto the Euler class e(TM_0), which is non-zero'. QOU/BringsSurface/WignerAxiom.lean:77-86: 'class WignerAxiom (k) [CommRing k] (Obs) [AddCommGroup Obs] [Module k Obs] (H) ... (realise : Obs ->_l[k] H) (euler : H) : Prop where finrank_obs_eq_one : Module.finrank k Obs = 1; euler_mem_range : euler in LinearMap.range realise; euler_ne_zero : euler != 0', docstring 'No instance is provided.' Derived: WignerAxiom.exists_generator (exists w != 0, realise w = euler), eq_smul_of_ne_zero, and pairing_of_generator with Poincare-Hopf 'pair euler = chi' as an explicit hypothesis, matching the .md's 'consequently <e(TM_0), [M_0]> = chi_eu(M_0)'."
+      },
+      {
+        "field_hash": {
+          "md": "5d843a45287a",
+          "ts": "93a135c0469b",
+          "lean": "484da71ff3a4",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BringsSurface/WignerAxiom.lean"
+        },
+        "result": "n/a",
+        "notes": "REREVIEW 2026-12-11: Conjecture/axiom with no proof; Lean derives only consequences (exists_generator, eq_smul_of_ne_zero, pairing_of_generator) from the class, not the axiom itself.",
+        "reviewed_at": "2026-12-11T19:53:03.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "WignerAxiom.lean:77"
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "5d843a45287a",
+          "ts": "9e404b23e82e",
+          "lean": "c85d3cdec371",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BringsSurface/WignerAxiom.lean"
+        },
+        "result": "pass",
+        "notes": "Conjecture stated as a Prop class over caller-supplied Obs, H, realise, euler, with (W1) finrank = 1 and (W2) euler ≠ 0 in range; no instance.",
+        "reviewed_at": "2026-12-11T17:00:31.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.AlgebraicSubstrate.WignerAxiom (BringsSurface/WignerAxiom.lean:77) is a Prop class with finrank_obs_eq_one : finrank k Obs = 1, euler_mem_range : euler ∈ range realise, euler_ne_zero : euler ≠ 0; since Obs and euler are parameters the class is not self-inhabited, and no instance is supplied."
+      },
+      {
+        "field_hash": {
+          "md": "5d843a45287a",
+          "ts": "93a135c0469b",
+          "lean": "484da71ff3a4",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BringsSurface/WignerAxiom.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: WignerAxiom takes Obs, H, realise, euler as parameters (not instance-chosen fields), so it is a genuine predicate on caller data; W1 finrank = 1 and W2 euler in range, non-zero match the prose. Poincare-Hopf enters as an explicit hypothesis in pairing_of_generator. No measured value.",
+        "reviewed_at": "2026-12-11T19:53:03.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "WignerAxiom.lean:77"
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "5d843a45287a",
+          "ts": "9e404b23e82e",
+          "lean": "c85d3cdec371",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BringsSurface/WignerAxiom.lean"
+        },
+        "result": "warn",
+        "notes": "Partial: Obs is a parameter, not HH²(U_q, U_q), so the class is the conjecture's shape (disclosed in the docstring); the lean.ref namespace QOU.BringsSurface does not match QOU.AlgebraicSubstrate.",
+        "reviewed_at": "2026-12-11T17:00:31.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.AlgebraicSubstrate.WignerAxiom (BringsSurface/WignerAxiom.lean:77) is a Prop class with finrank_obs_eq_one : finrank k Obs = 1, euler_mem_range : euler ∈ range realise, euler_ne_zero : euler ≠ 0; since Obs and euler are parameters the class is not self-inhabited, and no instance is supplied."
+      },
+      {
+        "field_hash": {
+          "md": "5d843a45287a",
+          "ts": "93a135c0469b",
+          "lean": "484da71ff3a4",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BringsSurface/WignerAxiom.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Strongest case: nothing in Lean ties Obs to HH^2(U_q(g), U_q(g)) or H to H^2(M_0;k), so the class could be instantiated with unrelated spaces; that is the normal form of a parametrised axiom and the prose names the spaces. Lean docstring's 'measured S5-equivariance' wording is odd but not a divergence.",
+        "reviewed_at": "2026-12-11T19:53:03.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "WignerAxiom.lean:44"
+      }
     ]
   },
   "updated_at": "2026-09-15T22:25:48.611Z"

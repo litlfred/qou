@@ -22,7 +22,12 @@ Then:
 
    the unnormalised Markov-trace polynomial of the closure.
 
-2. **Path independence on $\mathcal{S}_p$.**  Two braiding operations
+2. **Path independence on $\mathcal{S}_p$ (conditional on
+   [vertex operators factor through $\mathcal{S}_p$](#conj:vertex-is-exceptional-divisor)).**
+   Assume that conjecture, so that every braiding operation on
+   $\mathfrak{H}$ takes place in the :refterm[exceptional divisor]{#exceptional-divisor}
+   $\mathcal{S}_p$ and is recorded by the braid word it produces.
+   Then two braiding operations
    $T_1, T_2$ on $\mathfrak{H}$ that produce isotopy-equivalent
    configurations
    have the same writhe-normalised categorical transfer matrix:

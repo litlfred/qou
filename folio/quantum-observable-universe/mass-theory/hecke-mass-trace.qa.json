@@ -86,6 +86,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "S↔L: the ref resolves to the library lean/QOU/Braiding/hecke_mass_trace.lean:88, which is self-assuming. Both claims are class fields (`claim_cat_mass_eq_norm_trace`, `claim_trace_decomposition`, l.70-82) and are returned as a pair, with `cat_mass` and `norm` free. The sibling .lean differs: it has no `hecke_mass_trace`, it *defines* the mass as |markovTrace| (lean:127-128), the decomposition is a structure field (l.66-67, 108), and it adds ℝ positivity variants. S↔P: steps 1-4 (prf:1-20) are assertions about τ (\"exact and monoidal … norm preservation\") rather than an argument. \"|·|\" on the Laurent ring R is never defined, which is the point the sibling's own two-tier note raises (lean:16-21). The decomposition needs Φ_mass = Φ^desc + ΣΦ^trans_i, which is asserted (\"τ … preserves the idempotent splitting\", prf:27-28), not shown. Quantum Schur–Weyl gives End_{U_q}(V^⊗n) as a quotient of H_n (TL), not H_n itself (prf:10-11).",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "830737a3ccfb",
+          "ts": "3fa9a69b1a99",
+          "lean": "7e8951ed7c62"
+        },
+        "result": "fail",
+        "notes": "Vacuous carrier: lean.ref HeckeMassTraceContext (QOU/BraidsAndKnots/hecke_mass_trace.lean) has cat_mass : R and norm : R -> R as free fields alongside claim_cat_mass_eq_norm_trace : cat_mass = norm (trace Phi_mass), so it is inhabited by setting cat_mass to that value; nothing ties cat_mass to the categorical mass of a vortex in a QOU or Phi_mass to the Hecke mass element of beta. The trace-split half is derived honestly by linearity (trace_split_of_phi_split). Class A2.",
+        "reviewed_at": "2026-12-11T16:03:58.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'The categorical mass equals the norm of the Markov trace of the Hecke mass element: m(rho_beta) = |tr_M(Phi_mass(beta))|' plus the descended/transient trace split. Lean QOU/BraidsAndKnots/hecke_mass_trace.lean:45 class HeckeMassTraceContext with R, q, n, A, heckeInst, markovInst, Phi_mass Phi_desc : A, Phi_trans : List A, cat_mass : R, norm : R -> R, claim_cat_mass_eq_norm_trace : cat_mass = norm (markovInst.trace Phi_mass); :89 trace_foldr_add supports the split. Proof sketch step 4: 'This step is asserted, not proved'."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -113,6 +132,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "830737a3ccfb",
+          "ts": "3fa9a69b1a99",
+          "lean": "7e8951ed7c62"
+        },
+        "result": "fail",
+        "notes": "Ref class carries the mass identity as a field claim_cat_mass_eq_norm_trace (self-assuming)",
+        "reviewed_at": "2026-12-11T16:29:25.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class HeckeMassTraceContext (lean/QOU/BraidsAndKnots/hecke_mass_trace.lean:45) has free cat_mass : R, norm : R → R and field claim_cat_mass_eq_norm_trace : cat_mass = norm (markovInst.trace Phi_mass). The .md identity 𝔪(ϱ_β) = |tr_M(Φ_mass(β))| is thus assumed, with cat_mass and norm unconstrained; only the descended/transient split follows (trace_foldr_add, additivity of the trace)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -374,6 +412,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "830737a3ccfb",
+          "ts": "3fa9a69b1a99",
+          "lean": "7e8951ed7c62"
+        },
+        "result": "fail",
+        "notes": "Ref class carries the mass identity as a field claim_cat_mass_eq_norm_trace (self-assuming)",
+        "reviewed_at": "2026-12-11T16:29:25.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class HeckeMassTraceContext (lean/QOU/BraidsAndKnots/hecke_mass_trace.lean:45) has free cat_mass : R, norm : R → R and field claim_cat_mass_eq_norm_trace : cat_mass = norm (markovInst.trace Phi_mass). The .md identity 𝔪(ϱ_β) = |tr_M(Φ_mass(β))| is thus assumed, with cat_mass and norm unconstrained; only the descended/transient split follows (trace_foldr_add, additivity of the trace)."
       }
     ],
     "da-citation-misuse": [

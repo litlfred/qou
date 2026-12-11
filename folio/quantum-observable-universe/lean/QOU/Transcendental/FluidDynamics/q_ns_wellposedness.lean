@@ -83,7 +83,7 @@ open Set
     as a field.  The energy inequality is a theorem below; spectral decay
     is a theorem for transfer-free flows only. -/
 class QNsWellposednessContext where
-  /-- The substrate parameter `q : ℝ`. -/
+  /-- The aether parameter `q : ℝ`. -/
   q : ℝ
   q_gt_one : 1 < q
   /-- The kinematic viscosity `ν_q = ½(1 − q⁻¹) > 0`. -/
@@ -256,7 +256,7 @@ theorem q_ns_wellposedness [ctx : QNsWellposednessContext] :
     ⟨ctx.smooth_of_isSolution sol hsol,
      fun t ht => q_ns_energy_inequality sol hsol t ht⟩⟩
 
-/-- Canonical resting-fluid instance of `QNsWellposednessContext` at substrate
+/-- Canonical resting-fluid instance of `QNsWellposednessContext` at aether
     parameter `q = 2` (`ν_q = 1/4 > 0`), with `Velocity = Unit`, `Pressure = Unit`,
     and unique stationary equilibrium trajectory `sol = fun _ => ((), ())`.
     Witnesses that all fields and differential hypotheses of

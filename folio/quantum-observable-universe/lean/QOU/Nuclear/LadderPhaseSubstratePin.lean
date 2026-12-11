@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 litlfred. All rights reserved.
 
-# The ladder-phase exclusion is non-vacuous at the substrate pin
+# The ladder-phase exclusion is non-vacuous at the aether pin
 
 Bean `qou-q2oa`. The archimedean half of `QOU.QBeta.LadderPhaseFromWeights`,
 split out per §7c: that file is generic `[Field F]` throughout, and this one
@@ -21,7 +21,7 @@ that hypothesis is exactly the non-vanishing of
     q⁴ - 2q³ - 2q + 1.
 
 This file proves that quartic is strictly negative on `[1, 2]`, an interval
-containing the substrate pin `q₀ ≈ 1.1099785827513808` (proton / experimental
+containing the aether pin `q₀ ≈ 1.1099785827513808` (proton / experimental
 anchor, 2026-08-07 owner directive). So the exclusion's hypothesis genuinely
 holds where the physics is evaluated, and the exclusion has content there.
 
@@ -45,7 +45,7 @@ namespace QOU.QBeta
 open _root_.ZBarParity
 
 /-- **The quartic `q⁴ - 2q³ - 2q + 1` is strictly negative on `[1, 2]`**,
-    an interval containing the substrate pin `q₀ ≈ 1.10998`.
+    an interval containing the aether pin `q₀ ≈ 1.10998`.
 
     Combined with `zD_loopMean_sub_two_num`, this says `2·z_D - h ≠ 2` at the
     pin, so `no_weight_function_gives_phase` applies there and its exclusion

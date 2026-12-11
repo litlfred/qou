@@ -1356,6 +1356,63 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] Lean builds the record from a caller-supplied `dualValue`, so existence is ⟨rfl⟩. `energy : Option R := none` is never tied to \\ | u_λ\\ | ; no absolute value, no generic locus, no [k]_q! appears. The md says E = \\ | u_λ\\ | ∈ \\ | R\\ | ; Lean says nothing about E. Inline proof: calls u_λ \"the shadow price\" and leans on LP duality, but `def:knot-operator-energy`'s 2026-09-05 note says the subtrahend is the weight minimum, not an LP dual (the net-constraint dual is identically 0). Symbols drift: u_λ in md, y_λ in Lean."
+      },
+      {
+        "field_hash": {
+          "md": "f2303d63050b",
+          "ts": "d2bea0fc118a",
+          "lean": "62e40e158d7d"
+        },
+        "result": "fail",
+        "notes": "Class A2/C: Lean is Nonempty of a record built from a caller-supplied dualValue map; no hook-length formula, generic locus or absolute value, so the md's existence of |u_lambda(q)| in |R| is not stated.",
+        "reviewed_at": "2026-12-11T16:04:34.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "md states that E(lambda,q) = |u_lambda(q)| exists as an element of the absolute-value image |R| on the generic locus [k]_q! != 0, proved via the quantum hook-length formula. Lean: theorem KnotOperatorEnergy.exists (knot-operator-energy-exists.lean:68) concludes Nonempty (KnotOperatorEnergy dualValue partition q) from the term ofDualValue, where dualValue : List N -> R -> R is an arbitrary parameter. The record is inhabited by construction (A2 Nonempty kernel); u_lambda's closed form, [k]_q!, d_lambda and |.| never appear, so the narrative proof's argument is not tracked."
+      },
+      {
+        "field_hash": {
+          "md": "890de05dc4bd",
+          "ts": "020e71b7aa86",
+          "lean": "742a8602848f"
+        },
+        "result": "pass",
+        "notes": "Fix (b)+(c): new KnotOperatorEnergy.energy_exists formalises the closed form over any CommRing with q a unit: on the generic locus (IsUnit [k]_Q!) each hook q-integer divides [k]_Q! (hook_bounds_of_mem_cells) and is a unit, so the Schur element and d_lambda = [k]_Q!/c_lambda are units, u_lambda = (d_lambda - 1)/[k]_Q!, and E = |u_lambda| lies in the image of the absolute value. Matches the narrative proof step by step; ref repointed; old Nonempty theorem kept. Lean uses geometric q-integers (unit-equivalent to balanced; noted in .ts and proof).",
+        "reviewed_at": "2026-12-11T19:15:22.000Z",
+        "reviewed_sha": "1e07de282ce0e25bcd99dd853898f168fa1320d9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/climax-volume-mass/knot-operator-energy-exists.lean: energy_exists, qDim_isUnit, shadowPriceU_eq, hookQInt_isUnit"
+      },
+      {
+        "field_hash": {
+          "md": "890de05dc4bd",
+          "ts": "020e71b7aa86",
+          "lean": "742a8602848f"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: The inline proof's divisibility argument and closed form u = (d - 1)/[k]! match qIntGeo_dvd_qFactGeo, hookQInt_isUnit, schurLaurent_isUnit, qDim_isUnit and shadowPriceU_eq, bundled in energy_exists. The geometric versus balanced q-integer difference (a unit power of q) is disclosed in the .ts.",
+        "reviewed_at": "2026-12-11T19:55:24.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/climax-volume-mass/knot-operator-energy-exists.lean:174"
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1425,6 +1482,44 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f2303d63050b",
+          "ts": "d2bea0fc118a",
+          "lean": "62e40e158d7d"
+        },
+        "result": "fail",
+        "notes": "Trivial inhabitation of a record built from an arbitrary caller-supplied dualValue; no generic locus, no |R|.",
+        "reviewed_at": "2026-12-11T17:03:55.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "knot-operator-energy-exists.lean theorem KnotOperatorEnergy.exists (dualValue : List N -> R -> R) (partition) (q) : Nonempty (KnotOperatorEnergy dualValue partition q) := <ofDualValue ...>, with shadowPrice_eq := rfl. The .md claims E(lambda,q) = |u_lambda(q)| exists in |R| for q in the generic locus [k]_q! != 0; the Lean has no u_lambda, no [k]_q!, no absolute value (energy : Option R := none), and holds for every dualValue and every q."
+      },
+      {
+        "field_hash": {
+          "md": "890de05dc4bd",
+          "ts": "020e71b7aa86",
+          "lean": "742a8602848f"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Clauses 1-2 are substantive (d_lambda a unit, closed form on the generic locus). Clause 3, energyAbs in Set.range abv, is the tautology <_, rfl>; harmless but adds nothing. d_lambda is defined by the hook formula, which the .md cites.",
+        "reviewed_at": "2026-12-11T19:55:24.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/climax-volume-mass/knot-operator-energy-exists.lean:181"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1736,6 +1831,44 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f2303d63050b",
+          "ts": "d2bea0fc118a",
+          "lean": "62e40e158d7d"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) is vacuously true for any function and never mentions the generic-locus condition that carries the .md claim.",
+        "reviewed_at": "2026-12-11T17:03:55.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the record is inhabited by construction for every q, including non-generic q where [k]_q! = 0, so L(B) cannot be the .md existence claim, whose content is that u_lambda(q) is defined (no pole) on the generic locus; that content is pushed into the arbitrary parameter dualValue."
+      },
+      {
+        "field_hash": {
+          "md": "890de05dc4bd",
+          "ts": "020e71b7aa86",
+          "lean": "742a8602848f"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Strongest case: the three base-ring bullets (images of |.| on R, Q_p, F_p) are not in Lean. They describe the codomain and are standard, so the gap is minor. Mechanical note: this file and knot-operator-energy-unique.lean both declare QOU.BraidKnot.KnotOperatorEnergy and its qDim/shadowPriceU/..., so the two cannot be imported together.",
+        "reviewed_at": "2026-12-11T19:55:24.000Z",
+        "reviewed_sha": "a7c0c4e44553c50ecac95880a00c7b86cfd339d4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/climax-volume-mass/knot-operator-energy-exists.lean:51"
       }
     ],
     "da-citation-misuse": [

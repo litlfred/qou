@@ -7,6 +7,11 @@ export default proposition({
   },
   title: "Main Commutative Diagram",
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Owner card 2026-12-11, \"Apply all\": the Lean does not encode the result (each edge is a field of the input structure); formalisation bean qou-th6g. The md holds a single statement and proof, so there was no superseded variant to move.",
+    },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration diagram_commutes chains three equalities that are fields of its input structure, one for each edge of the diagram; none of the edges is derived." },
     {
       kind: "note",
@@ -31,6 +36,7 @@ export default proposition({
     },
   ],
   uses: ["def:q-yang-mills-levi"],
+  tracking: ["qou-th6g"],
   proofs: ["prf:main-commutative-diagram"],
   tags: ["commutative-diagram", "main-result"],
   rendered: [

@@ -20,7 +20,7 @@ and `LoopWeightIsHodgeGram W → LoopWeightIsRealSymm W → TauRhoHodgeLift`.
 **Why this advances the wall (honestly).** The open categorical input shrinks from
 "the loop weight is a real symmetric *positive-semidefinite* Gram" to just "the loop
 weight is **real and symmetric**." Both are the *derivable* Hecke-side properties —
-reality from the seminormal / Young-orthogonal representations at the real substrate
+reality from the seminormal / Young-orthogonal representations at the real aether
 `q₀`, symmetry from the Markov-trace bilinear form — and the harder **positivity**
 (Wenzl's positive Markov trace, the compact real form) is a *bonus*, not a
 requirement. So a future discharge of the wall need only exhibit the loop weight as

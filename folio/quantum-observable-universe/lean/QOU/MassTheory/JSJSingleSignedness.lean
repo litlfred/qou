@@ -3,7 +3,7 @@
 
 **The hinge of the #5817-vs-#5812 adjudication.**
 
-`conj:jsj-decomposition-linearity` sources a term from the JSJ decomposition of
+`prop:jsj-decomposition-linearity` sources a term from the JSJ decomposition of
 the atomic knot complement, as a sum of piece volumes. Hyperbolic volume is
 non-negative, so any such term is a sum of non-negative pieces.
 

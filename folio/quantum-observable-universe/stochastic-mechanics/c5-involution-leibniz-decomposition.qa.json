@@ -1709,6 +1709,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f8363aae819a",
+          "ts": "4732d37c33d6",
+          "lean": "ecda018a26f3"
+        },
+        "result": "pass",
+        "notes": "c5Decomposition q = -3/2 + 1/[2]_q^2 for q ≠ 0, via the b² = 1 - 1/[2]_q² companion theorem.",
+        "reviewed_at": "2026-12-11T17:00:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidKnot.c5_decomposition_via_quantum_two (c5-involution-leibniz-decomposition.lean:84) proves c5Decomposition q = -3/2 + 1/(quantumTwo q)^2 for q ≠ 0, with c5Decomposition = -hoefsmitBSq - 1/2 and hoefsmitBSq = (q^4+q^2+1)/(q^2+1)^2; the b² identity is hoefsmit_b_squared_eq_one_minus_inv_quantum_two_squared in the same file."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2036,6 +2055,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f8363aae819a",
+          "ts": "4732d37c33d6",
+          "lean": "ecda018a26f3"
+        },
+        "result": "pass",
+        "notes": "Objection rebutted: the .md asserts only the algebraic identities (no identification with the ladder c_5), and both are proved for real q ≠ 0.",
+        "reviewed_at": "2026-12-11T17:00:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidKnot.c5_decomposition_via_quantum_two (c5-involution-leibniz-decomposition.lean:84) proves c5Decomposition q = -3/2 + 1/(quantumTwo q)^2 for q ≠ 0, with c5Decomposition = -hoefsmitBSq - 1/2 and hoefsmitBSq = (q^4+q^2+1)/(q^2+1)^2; the b² identity is hoefsmit_b_squared_eq_one_minus_inv_quantum_two_squared in the same file."
       }
     ],
     "da-citation-misuse": [

@@ -100,12 +100,12 @@ mechanism linking the two — the bare and dressed ratios are numerically
 distinct, so no single Markov-normalised `X*` can annihilate both volumes.
 
 That result is now stated for **every** `q > 1.1` rather than at one
-hard-coded substrate literal.  The old version pinned
+hard-coded aether literal.  The old version pinned
 `1.109978595554181` — the CODATA-2018 muon derivation — into the statement,
 which per AGENTS.md §q₀-anchor is not the default pin and, more to the point,
 was never needed: the proof only ever used `q > 1.1`, so the conclusion is
 **pin-independent**.  `annihilation_ratios_distinct` instantiates it at the
-substrate value and the choice of anchor can no longer affect it.
+aether value and the choice of anchor can no longer affect it.
 
 Bean `qou-z9ws`.
 -/
@@ -127,7 +127,7 @@ noncomputable def dressedAnnihilationRatio (q : ℝ) : ℝ := q ^ (-10 : ℤ)
     ratio `q⁻¹⁰` differs from the bare ratio `0.537`.
 
     `q > 1.1` gives `q¹⁰ > 1.1¹⁰ > 2.5`, hence `q⁻¹⁰ < 0.4 < 0.537`.  The
-    substrate anchor never enters, which is the point: the claim does not
+    aether anchor never enters, which is the point: the claim does not
     depend on which `q₀` pin is in force. -/
 -- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/atomic-lp-stability.md
 theorem bare_ne_dressed_ratio (q : ℝ) (hq : (1.1 : ℝ) < q) :

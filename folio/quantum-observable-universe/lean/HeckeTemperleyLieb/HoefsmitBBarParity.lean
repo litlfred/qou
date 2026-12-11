@@ -3,7 +3,7 @@
 -- Bar-parity of the Hoefsmit ladder base `b` and the Q_β expansion
 -- variable `u = b·ℏ_q²`.
 --
--- The canonical Hoefsmit ladder base (the one whose substrate value
+-- The canonical Hoefsmit ladder base (the one whose aether value
 -- reproduces `u ≈ 0.00852`, used by the mainstream c_k probes and grounded
 -- in `SilverAnchorGrounding.lean` via `b² = (q⁴+q²+1)/(q²+1)²`) is
 --
@@ -26,7 +26,7 @@
 -- `−1 ≠ −q^{−4}`) still holds, but the "parity-split ladder" mechanism does
 -- not — `u` carries no per-rung sign.
 --
--- Statements are over `ℝ` (the substrate parameter `q`); they use no
+-- Statements are over `ℝ` (the aether parameter `q`); they use no
 -- `Real.sqrt` — we work with `b²` and `u²`, so they are field identities
 -- (positivity only discharges the `q²+1 > 0` denominators).
 

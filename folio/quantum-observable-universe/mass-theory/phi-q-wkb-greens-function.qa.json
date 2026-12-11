@@ -48,6 +48,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "32c5e03bf920",
+          "ts": "dc8c5c6ce4be",
+          "lean": "1242074f801f"
+        },
+        "result": "fail",
+        "notes": "Class A: both sides of the encoded identity are opaque placeholders (diracLogDet, nextOrderCorrection), so WKBGreensFunction states a limit between two unspecified functions; the Dirac operator, the q-Pochhammer residual and the Green's-function realisation are not encoded. Audit M2: 'the Lean placeholders are opaque'.",
+        "reviewed_at": "2026-12-11T16:02:06.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: under Faddeev scaling the sub-leading term is S_1(x_0) = -1/2 log det(D_nabla|_{x_0}), and its archimedean realisation is the hyperbolic Green's function at the cusp. Lean class WKBGreensFunction (x) (mass-theory/phi-q-wkb-greens-function.lean:99) has field one_loop_determinant : forall eps > 0, exists delta > 0, ... ||nextOrderCorrection q x n - diracLogDet x|| < eps, where diracLogDet := diracLogDetAux.1 and nextOrderCorrection := nextOrderCorrectionAux.1 are 'opaque' constants whose only known property is vanishing at 0. Neither is defined from Phi_n(x;q) or from the categorical Dirac operator, so the class does not express the conjecture; the instance at x = 0 is the trivial boundary. The Green's-function clause is absent."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -82,6 +101,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "32c5e03bf920",
+          "ts": "dc8c5c6ce4be",
+          "lean": "1242074f801f"
+        },
+        "result": "fail",
+        "notes": "Both sides of the encoded limit are opaque placeholders (diracLogDet, nextOrderCorrection, known only to vanish at 0), and the file supplies an instance at x = 0; the Dirac operator, the Faddeev partial product and the Green's-function clause are not encoded.",
+        "reviewed_at": "2026-12-11T16:38:34.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class WKBGreensFunction (x) (phi-q-wkb-greens-function.lean) has field one_loop_determinant : ||nextOrderCorrection q x n - diracLogDet x|| < eps in the Faddeev scaling regime, where both functions are opaque Aux constants (default 0). instance wkbGreensFunction_zero inhabits it trivially. The .md's S_1(x_0) = -1/2 log det(D_nabla|x_0) and its realisation as the hyperbolic Green's function are not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -343,6 +381,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "32c5e03bf920",
+          "ts": "dc8c5c6ce4be",
+          "lean": "1242074f801f"
+        },
+        "result": "fail",
+        "notes": "Both sides of the encoded limit are opaque placeholders (diracLogDet, nextOrderCorrection, known only to vanish at 0), and the file supplies an instance at x = 0; the Dirac operator, the Faddeev partial product and the Green's-function clause are not encoded.",
+        "reviewed_at": "2026-12-11T16:38:34.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class WKBGreensFunction (x) (phi-q-wkb-greens-function.lean) has field one_loop_determinant : ||nextOrderCorrection q x n - diracLogDet x|| < eps in the Faddeev scaling regime, where both functions are opaque Aux constants (default 0). instance wkbGreensFunction_zero inhabits it trivially. The .md's S_1(x_0) = -1/2 log det(D_nabla|x_0) and its realisation as the hyperbolic Green's function are not stated."
       }
     ],
     "da-citation-misuse": [

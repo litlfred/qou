@@ -33,7 +33,7 @@ abbrev Saturated (n : ℕ) : Prop := MagicNumbers.Saturated n
     `n`. The conjecture below asks whether this page vanishes above
     the `E_2` line.
 
-    Concretely the QOU substrate instantiates `EInfty p q` as
+    Concretely the QOU aether instantiates `EInfty p q` as
     `H^q(gr_F^p A_n)` where `A_n` is the descent-graded brane-tower
     algebra and `F` is the BB-filtration induced by the descent
     projection `τ̂`. -/

@@ -25,7 +25,7 @@
     "torus-knot",
     "hopf-link"
   ],
-  "leanRef": "qou:QOU.BraidsKnots.skein_mass_from_linking_of_resolution",
+  "leanRef": "qou:QOU.BraidsKnots.skein_mass_from_linking_terminal",
   "text": "skein-mass-from-linking.md",
   "provenance": "authored"
 }

@@ -1341,6 +1341,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fd82a4aba237",
+          "ts": "3af08b763630",
+          "lean": "b89f40b93da4",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/brings_euler_characteristic.lean"
+        },
+        "result": "warn",
+        "notes": "g = 4 and χ = -6 derived by adjunction arithmetic; χ_eu and HH ranks are definitional",
+        "reviewed_at": "2026-12-11T16:26:07.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "brings_euler_characteristic (lean/QOU/MassTheory/brings_euler_characteristic.lean:207) states g = 4, χ = 2 - 2g = -6 and HH ranks (4, 2, 4) with alternating sum -6. g comes from the (1,2,3) complete-intersection degrees (brings_adjunction_invariants, :110), but topologicalEulerChar is defined as -canonicalDegree (:77) and hochschildRank g is defined as (g, 2, g) (:142), so the topological and Hochschild readings are encoded by definition."
       }
     ],
     "proof-no-trivial-true": [
@@ -1627,6 +1647,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fd82a4aba237",
+          "ts": "3af08b763630"
+        },
+        "result": "warn",
+        "notes": "Numerical claim honest; 'topological' and Hochschild content definitional",
+        "reviewed_at": "2026-12-11T16:26:07.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection: L(B) (:207) defines χ_eu as -deg K_C and HH dims by formula, so it does not prove a topological or HKR statement. Partly rebutted: the genus is genuinely derived from the complete-intersection degrees and the .md's numbers all match."
       }
     ],
     "da-citation-misuse": [

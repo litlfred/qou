@@ -42,7 +42,7 @@ hypothesis `IsJuxtaposition` names exactly the disjoint-strand condition.
   `QOU.Mass.ArchimedeanTraceBridge` **at the algebraic level the bridge actually uses** — the bridge
   needs "the assembly amplitude factorises", and that is exactly `IsJuxtaposition` + this theorem.
   What remains an input (and cannot be removed by any amount of formalisation) is the *modelling
-  identification* that the substrate assembly amplitude IS this trace; see `qou-301d`.
+  identification* that the aether assembly amplitude IS this trace; see `qou-301d`.
 
 ## Upstreamable
 

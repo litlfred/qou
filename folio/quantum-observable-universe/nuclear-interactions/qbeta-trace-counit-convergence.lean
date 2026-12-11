@@ -14,7 +14,7 @@ and the proved algebraic core in `QOU/Interactions/qbeta_energy_scale.lean`.
   `𝔪(n) − 𝔪(p) − m_e`, the tower-summed observable built on `tr_M`.
 
 These must agree (same physical observable). The agreement is **not
-perturbative**: at the substrate the `N=0` Markov-trace term alone misses
+perturbative**: at the aether the `N=0` Markov-trace term alone misses
 `Q_β` by −56% (magnitude `|tr_M(Δ)|·𝔈₀ ≈ 0.345` MeV vs `0.78` MeV, ~2.3×
 low), so the convergence is a *functional-consistency identity* between
 the trace and counit functionals, not a small-correction limit.

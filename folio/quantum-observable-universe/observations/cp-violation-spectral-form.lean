@@ -7,7 +7,7 @@ CP-violating discriminant `δ_CP` as the imaginary part of the
 alternating/symmetric Wedderburn-block trace ratio.
 
 Conditional on `complex_chirality_rotation` — the complexification of
-the substrate parameter `q = |q| exp(iθ)`.
+the aether parameter `q = |q| exp(iθ)`.
 
 LaTeX label: `conj:cp-violation-spectral-form`
 
@@ -19,7 +19,7 @@ LaTeX label: `conj:cp-violation-spectral-form`
 
 namespace QOU.Observations
 
-/-- Conjectural class: the substrate parameter is complexified, with
+/-- Conjectural class: the aether parameter is complexified, with
     the alternating-block character carrying the residual phase. -/
 class ComplexSubstrate where
   q_modulus : ℝ
@@ -27,7 +27,7 @@ class ComplexSubstrate where
   modulus_pos : 0 < q_modulus
 
 /-- Wedderburn-block characters as complex numbers under the
-    complexified substrate. -/
+    complexified aether. -/
 structure WedderburnComplexCharacters where
   chiAlt : ℂ                         -- χ_{(1^n)}(β)
   chiSym : ℂ                         -- χ_{(n)}(β)

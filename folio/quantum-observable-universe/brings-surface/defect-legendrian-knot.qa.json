@@ -60,6 +60,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f9c0c1e1a64e",
+          "ts": "c7e0e1a7af1f",
+          "lean": "5fea2c5052d9"
+        },
+        "result": "fail",
+        "notes": "Class A (named predicate over free morphisms): def defect_legendrian_knot A θ supp zero : Prop := θ ≫ supp = zero ≫ supp only names a condition on arbitrary endomorphisms and asserts nothing; it holds at θ = zero. No contact manifold, torsion leaf L_q, unit particle state or knot appears.",
+        "reviewed_at": "2026-12-11T16:02:19.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures that the unit particle defect is a Legendrian knot in the q-torsion leaf L_q: Θ|_{supp(Li_q)} = 0, and that Legendrian curves in the 3-dimensional L_q are knots. Sibling defect-legendrian-knot.lean: def defect_legendrian_knot (A : C) (θ supp zero : A ⟶ A) : Prop := θ ≫ supp = zero ≫ supp in an arbitrary monoidal category; its docstring says it \"names the condition rather than proving it\". There is no conjecture class, hypothesis or theorem asserting the predicate for the QOU data, θ, supp and zero are free morphisms, and the composition θ ≫ supp (θ first) is not the restriction of θ to the support. The Lean neither states nor proves the claim."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -94,6 +113,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f9c0c1e1a64e",
+          "ts": "c7e0e1a7af1f",
+          "lean": "5fea2c5052d9"
+        },
+        "result": "fail",
+        "notes": "Predicate over free morphisms; holds at θ = zero; no contact structure",
+        "reviewed_at": "2026-12-11T16:27:37.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "def defect_legendrian_knot (defect-legendrian-knot.lean:49) is θ ≫ supp = zero ≫ supp for arbitrary morphisms in a monoidal category: no contact form, no leaf L_q, no knot; it is satisfied by θ = zero, so it does not state the conjecture."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -355,6 +393,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f9c0c1e1a64e",
+          "ts": "c7e0e1a7af1f",
+          "lean": "5fea2c5052d9"
+        },
+        "result": "warn",
+        "notes": "Vacuous encoding, but the status note records 'VACUOUS-LEAN' and nothing is proved from it",
+        "reviewed_at": "2026-12-11T16:27:38.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection survives that L(B) (:49) says nothing about Legendrian curves; mitigated because the block's status notes (conjecture audit 2026-11-28, demotion bean qou-8b0q) disclose that the def only names the condition."
       }
     ],
     "da-citation-misuse": [

@@ -1,3 +1,5 @@
+This sketch argues for [the chain conjecture](#conj:canonical-closure-torus-chain); its topological steps are cited and its exponent table is checked by computation, so it is not yet a proof.
+
 Every generator occurs once in the chain form, and in increasing order. So the word can be cut at any single generator into a left part acting on the lower strands and a right part acting on the upper strands, and the two parts share one strand. Cutting a closed braid at a shared strand is a connected sum. The closure therefore falls apart into the closures of its individual powers $\sigma_j^{e}$, the $2$-strand torus links $T(2, e)$. Bridge number and total curvature are then read off component by component, and Milnor's theorem turns the bridge number into curvature.
 
 **Step 1: the chain form.** In the [canonical word](#def:canonical-braid-interface-composition) of the [atomic braid](#def:atomic-braid), the letters of nucleon $k$ lie on generators $3k$ and $3k+1$, those on $3k$ coming before those on $3k+1$. Nucleon $k$ is joined to nucleon $k+1$ by the single interface generator $3k+2$. Once each averaged letter is resolved to $\sigma$ or $\sigma^{-1}$, the letters of one block on one generator merge into a single power. The exponent is the signed letter count. It depends only on the flavour of the nucleon, or of the pair at an interface, and is given by the exponent table of the statement. Because the count is made block by block, the chain form holds for every $A$, and the table holds for every $A$ as well. In every case $a_k \in \{3, 5, 7\}$ is odd and at least $3$, $b_k \in \{-2, -4\}$ is even and non-zero, and $\varepsilon_k = \pm 1$.
@@ -16,4 +18,4 @@ Each $T(2, \varepsilon_k)$ is the unknot, and summing with an unknot changes not
 
 **Step 5: curvature.** [Milnor's theorem](#prop:milnor-total-curvature-bridge) \cite{milnor1950} states that the infimum of total curvature over the isotopy class is $2\pi\,b(L)$. With Step 4 this is $2\pi(2A+1)$.
 
-The two topological inputs, the shared-strand decomposition and Milnor's theorem, are classical results that are cited and not reproved here. Steps 1, 2 and 4 are proved directly. ∎
+The two topological inputs, the shared-strand decomposition and Milnor's theorem, are classical results that are cited and not reproved here. Steps 1, 2 and 4 are argued directly here.

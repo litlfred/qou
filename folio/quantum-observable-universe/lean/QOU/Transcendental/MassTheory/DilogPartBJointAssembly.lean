@@ -36,7 +36,7 @@ terms), **not** a curvature term (ledger 2026-07-26 correction).
 ## Base ring (§7c)
 
 Archimedean throughout (`ℝ`): `LiTwo`, `Real.log`, `Real.pi`, and the one-sided filter
-`𝓝[<] 1` live past the substrate→archimedean wall.
+`𝓝[<] 1` live past the aether→archimedean wall.
 
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit; docs/coordination/dilog-part-b-cusp-attack.md
 -- Ref: [faddeev1994] https://doi.org/10.1142/S0217732394002793
@@ -54,7 +54,7 @@ open _root_.DilogPartBWP1Capstone
 open Filter Topology _root_.QPochhammer
 
 /-- **Joint-limit Part-B total (conditional on Diophantine no-resonance).**  Along any filter
-    `l` carrying substrate data `q → 1` (`1 < q` eventually), a partition index `n`, and a
+    `l` carrying aether data `q → 1` (`1 < q` eventually), a partition index `n`, and a
     fixed target `0 < x`, with the going-up endpoint reaching the branch point
     (`x·qⁿ → 1⁻`) and the Diophantine no-resonance bound `c·(q−1) ≤ 1 − x·qⁿ` (`c > 0`), the
     Part-B combination

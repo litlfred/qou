@@ -1,7 +1,7 @@
 import QOU.Core.CategoricalFoundations
 
 /-!
-# What the Frobenius relation forces on a substrate carrying an antipode
+# What the Frobenius relation forces on an aether carrying an antipode
 
 `QOU.FrobeniusHopfData` carries the Frobenius relation `μ ≫ Δ = (Δ ▷ A) ≫ α ≫
 (A ◁ μ)`, so its `Δ` is the **Frobenius** comultiplication — a map of
@@ -29,18 +29,18 @@ Consequently:
 * `counit_comp_unit_of_unital` : if `ε(1) = 1` then `ε ≫ η = 𝟙_A`;
 * `isoUnitOfUnital` : and then `A ≅ 𝟙_C`;
 * `counit_not_unital_of_nontrivial` : contrapositive — **a non-trivial
-  substrate has a non-unital counit.**
+  aether has a non-unital counit.**
 
 `ε(1) = 1` is Mathlib's `BimonObj.one_counit`, and is what every bialgebra and
 every Hopf algebra assumes without comment.  So the axiom added on 2026-09-14
 does not sit quietly beside the Frobenius relation: the two together leave the
-substrate one standard normalisation away from being the tensor unit.
+aether one standard normalisation away from being the tensor unit.
 
 **Scope, and it is load-bearing.**  `ε(1) = 1` is *not* a field of
 `FrobeniusHopfData`, and nothing here supplies it.  So this is **not** a proof
 that the current axioms are inconsistent, nor that `A = 𝟙_C`.  What is proved is
 the identity `ε(1)·x = ε(x)·1` and its contrapositive.  Whether the corpus wants
-a substrate whose counit is non-unital is a question for the owner, not one this
+an aether whose counit is non-unital is a question for the owner, not one this
 file decides; it is recorded in bean `qou-aawz`.
 
 ## The weaker result that prompted the file: the bimonoid axiom is excluded
@@ -48,7 +48,7 @@ file decides; it is recorded in bean `qou-aawz`.
 The block's `authorNotes` recorded the bialgebra (bimonoid) compatibility as
 merely *absent*, and left adding it as an open option.  It is not one.  One of
 the four bimonoid axioms *on its own* — `Δ ∘ η = η ⊗ η`, Mathlib's
-`CategoryTheory.BimonObj.one_comul` — collapses the substrate with no appeal to
+`CategoryTheory.BimonObj.one_comul` — collapses the aether with no appeal to
 the antipode:
 
 * `comul_eq_of_one_comul` : `Δ = (λ_A)⁻¹ ≫ (η ▷ A)`, i.e. `Δ(x) = 1 ⊗ x`;
@@ -72,7 +72,7 @@ counit, and are statable over a bare monoidal category:
 | `one_comul` : `η ≫ Δ = (λ_𝟙)⁻¹ ≫ (η ⊗ η)` | `Δ(1) = 1 ⊗ 1` | `not_one_comul_of_nontrivial` |
 | `one_counit` : `η ≫ ε = 𝟙_𝟙` | `ε(1) = 1` | `counit_not_unital_of_nontrivial` |
 
-A non-trivial substrate satisfies **neither**.  The second is the sharper
+A non-trivial aether satisfies **neither**.  The second is the sharper
 statement, because `ε(1) = 1` is a *normalisation* rather than a structural
 compatibility — it is assumed without comment of every coalgebra with a unit in
 sight, and it is excluded here by the antipode axiom the definition now carries.
@@ -87,7 +87,7 @@ counit forces `x = ε(x) • 1` for every `x` (bean `qou-aj49`).
 It is the expected state of affairs, and it is why the name "Frobenius–Hopf"
 needs reading with care. A finite-dimensional Hopf algebra *is* Frobenius — but
 its Frobenius comultiplication is **not** its Hopf comultiplication. Forcing the
-two to coincide is what collapses. The substrate takes `Δ` to be the Frobenius
+two to coincide is what collapses. The aether takes `Δ` to be the Frobenius
 one (that is what `frobenius_relation` says), so it is a Frobenius monoid with
 an antipode, not a Hopf monoid in Mathlib's sense, and results about
 `CategoryTheory.HopfObj` — `antipode_antipode` among them — do not transfer to
@@ -182,7 +182,7 @@ theorem counit_comp_unit
 
 /-- **`A ≅ 𝟙_C`.**  Adding the second unit-side bimonoid axiom
     `η ≫ ε = 𝟙` (Mathlib's `BimonObj.one_counit`) upgrades the retract to an
-    isomorphism: the substrate object *is* the tensor unit. -/
+    isomorphism: the aether object *is* the tensor unit. -/
 def isoUnit
     (h : F.unit ≫ F.comul
       = (λ_ (𝟙_ C)).inv ≫ (MonoidalCategory.tensorHom F.unit F.unit))
@@ -193,7 +193,7 @@ def isoUnit
   hom_inv_id := F.counit_comp_unit h
   inv_hom_id := h'
 
-/-- **Contrapositive, which is the usable form.**  If the substrate object is
+/-- **Contrapositive, which is the usable form.**  If the aether object is
     *not* a retract of the tensor unit — i.e. `ε ≫ η ≠ 𝟙_A`, which is what
     "the quantum vacuum is not the trivial object" means — then the bimonoid
     unit axiom **fails**.
@@ -286,7 +286,7 @@ theorem scalar_id_eq_counit_unit_of_convolutionLeft (hconv : F.ConvolutionLeft) 
   rw [h]
   simp only [comp_whiskerRight, Category.assoc, F.one_mul]
 
-/-- **The substrate is the tensor unit as soon as its counit is unital.**
+/-- **The aether is the tensor unit as soon as its counit is unital.**
 
     `η ≫ ε = 𝟙` is `ε(1) = 1` — Mathlib's `BimonObj.one_counit`, and what any
     bialgebra or Hopf algebra assumes without comment.  Given it,
@@ -313,7 +313,7 @@ def isoUnitOfUnital (hconv : F.ConvolutionLeft)
 /-- **Contrapositive, the usable form.**  A `FrobeniusHopfData` whose object is
     not a retract of the tensor unit has a **non-unital counit**: `ε(1) ≠ 1`.
 
-    So a non-trivial substrate is not merely "not a bialgebra" — its counit
+    So a non-trivial aether is not merely "not a bialgebra" — its counit
     fails the most basic normalisation any coalgebra-with-unit is assumed to
     have. That is the live question recorded in bean `qou-aawz`. -/
 theorem counit_not_unital_of_nontrivial (hconv : F.ConvolutionLeft)
@@ -328,7 +328,7 @@ anti-automorphism package repairs the `S = 𝟙_A` degeneracy **exactly where `A
 is non-(braided-)commutative**: if `F.antipode = 𝟙 F.obj`, then `antipode_anti_mul`
 reduces to `(β_ A A).hom ≫ μ = μ` and `antipode_anti_comul` reduces to
 `Δ ≫ (β_ A A).hom = Δ`. Conversely, any non-braided-commutative (or
-non-braided-cocommutative) substrate refutes `F.antipode = 𝟙 F.obj`. -/
+non-braided-cocommutative) aether refutes `F.antipode = 𝟙 F.obj`. -/
 
 /-- **If `S = 𝟙_A`, multiplication is braided-commutative (`qou-c64q`).** -/
 theorem braided_comm_of_antipode_eq_id (hS : F.antipode = 𝟙 F.obj) :

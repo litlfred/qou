@@ -1206,6 +1206,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d35fbf0c05c7",
+          "ts": "25b95641052e",
+          "lean": "b2fe6013b6bb",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/fibre_functor_atlas.lean"
+        },
+        "result": "pass",
+        "notes": "Lean states item 1 (g ↦ g ≫ η₀ bijective Aut(a) → Iso(a,b) in any category) and item 2 (cocycle ⇒ g_ii = 1, g_ji = g_ij⁻¹); the context class holds only the .md's cocycle hypothesis, not the conclusions.",
+        "reviewed_at": "2026-12-11T16:53:15.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "fibre_functor_atlas_torsor (fibre_functor_atlas.lean:76) proves Function.Bijective (fun g : a ≅ a => g ≪≫ η₀) ∧ (∀ i, g i i = 1) ∧ (∀ i j, g j i = (g i j)⁻¹), where FibreFunctorAtlasContext (line 25) carries only cocycle : g i k = g j k * g i j. These are items 1-2 of the .md; the gerbe/cocycle-for-fibre-functors claim is a separate conjecture."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1527,6 +1547,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d35fbf0c05c7",
+          "ts": "25b95641052e",
+          "lean": "b2fe6013b6bb",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/fibre_functor_atlas.lean"
+        },
+        "result": "pass",
+        "notes": "Objection of a self-assuming context class is rebutted: the class field is the cocycle hypothesis the .md assumes, and g_ii = 1 and inverses are derived from it.",
+        "reviewed_at": "2026-12-11T16:53:15.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: a [ctx] class can smuggle conclusions; here FibreFunctorAtlasContext holds only the cocycle condition S(B) hypothesises, and L(B) (fibre_functor_atlas.lean:76) derives the identity and inverse laws plus the general torsor bijection, matching S(B)."
       }
     ],
     "da-citation-misuse": [

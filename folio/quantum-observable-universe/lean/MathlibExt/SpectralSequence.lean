@@ -12,7 +12,7 @@ QOU's GB-filtration spectral sequence and Wedderburn-block
 arguments need.  Mathlib has homological-algebra primitives
 (`HomotopyCategory`, `DerivedCategory`, `ChainComplex`) but no
 `E_r`-page abstraction with collapse criteria.  This file fills
-that gap with the **smallest** API the QOU substrate consumes:
+that gap with the **smallest** API the QOU aether consumes:
 
 1. `SpectralSequence R` — pages indexed by `ℕ × ℤ × ℤ` (page,
    bidegree (p, q)), valued in `R`-modules that are abstractly
@@ -32,7 +32,7 @@ as an upstreamable candidate.  Migration to Mathlib proper would
 keep the same shape with `R`-modules replaced by
 `Mathlib.CategoryTheory.GradedObject` machinery.
 
-LaTeX label: substrate axiom `S-spectral-sequence-collapse`
+LaTeX label: aether axiom `S-spectral-sequence-collapse`
 (AGENTS.md §3b — class axiomatisation).
 -/
 
@@ -100,7 +100,7 @@ theorem trivial_collapses_everywhere (R : Type u) (r₀ : ℕ) :
   intro c _ _
   rfl
 
-/-- Specialisation: collapse at `E_2` is the QOU substrate axiom. -/
+/-- Specialisation: collapse at `E_2` is the QOU aether axiom. -/
 abbrev CollapsesAtE2 {R : Type u} (S : SpectralSequence R) : Prop :=
   CollapsesAt S 2
 
@@ -109,7 +109,7 @@ theorem trivial_collapses_at_E2 (R : Type u) :
     CollapsesAtE2 (trivial R) :=
   trivial_collapses_everywhere R 2
 
-/-- **§3b-cond class hypothesis**: a substrate-supplied spectral
+/-- **§3b-cond class hypothesis**: an aether-supplied spectral
     sequence that collapses at `E_2`.  Downstream theorems take
     `[GBFiltrationCollapsesAtE2 R]` as an instance hypothesis and
     remain fully verified. -/
@@ -125,7 +125,7 @@ class GBFiltrationCollapsesAtE2 (R : Type u) where
     It was an `instance` until 2026-08-24 (bean `qou-fngs`), which meant
     typeclass resolution supplied it for *every* `R`. Any downstream theorem
     taking `[GBFiltrationCollapsesAtE2 R]` was therefore unconditional, and the
-    substrate axiom `S-GB-spectral-collapse` asserted nothing. Same
+    aether axiom `S-GB-spectral-collapse` asserted nothing. Same
     self-assuming shape that `hasDqSquaredNonvanishing_of_fact` and
     `hasCategoricalIrreducibility_of_subsingleton` were deleted for.
 

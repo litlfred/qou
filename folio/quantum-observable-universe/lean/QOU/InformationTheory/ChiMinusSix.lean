@@ -12,7 +12,7 @@ QOU, χ(A) = -6" — never an unconditional numerology.
 
 The value is the **topological Euler characteristic of Bring's curve**,
 the genus-4 Riemann surface cut out by the icosahedral (`A₅`) geometry of
-the substrate:
+the aether:
 
   `χ(A) = χ_top(Bring) = 2 - 2·g = 2 - 2·4 = -6`.
 
@@ -36,7 +36,7 @@ def eulerChar (g : ℕ) : ℤ := 2 - 2 * (g : ℤ)
 
 /-- **The cohomological assumptions a QOU is built from.**  A QOU's
     obstruction context is fixed by two Hochschild-cohomology facts of
-    the categorical substrate `A`:
+    the categorical aether `A`:
 
     * **observability** — the observability axiom kills degree-0
       obstructions, `HH⁰(A) = 0`; and
@@ -72,7 +72,7 @@ theorem obstruction_rank_one [Q : QOUCohomology] : Q.hh2 = 1 :=
 
 /-- **The QOU obstruction data (§3b-cond class).**  Extends the
     cohomological assumptions with the geometric inputs that pin the
-    scalar's *value*: the substrate Bring surface (genus 4, icosahedral
+    scalar's *value*: the aether Bring surface (genus 4, icosahedral
     `A₅` geometry) and the Riemann–Roch identification of `χ(A)` with its
     Euler characteristic.  All are *inputs*; the value `-6` is derived. -/
 class QOUObstruction extends QOUCohomology where
@@ -80,7 +80,7 @@ class QOUObstruction extends QOUCohomology where
   bringGenus : ℕ
   /-- Bring's curve is a genus-4 Riemann surface. -/
   bringGenus_eq_four : bringGenus = 4
-  /-- The universal obstruction residue at the substrate (the scalar in
+  /-- The universal obstruction residue at the aether (the scalar in
       `HH² ≅ k`). -/
   chi : ℤ
   /-- **Obstruction reduction** (`prf:qou-obstruction-reduction`):

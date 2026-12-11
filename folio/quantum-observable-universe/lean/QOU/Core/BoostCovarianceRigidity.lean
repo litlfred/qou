@@ -25,7 +25,7 @@ boost-covariant" is the statement `Q = k · coneForm c_q` for some scalar `k`.
 
 Consequence, recorded in `qou-2k68`: for the corpus's concrete Dirac operator `substrateDirac`
 (`ChenMultiplicativeIntegralBridge.lean`), whose data `Ω, M, N` do not depend on `q`, imposing
-covariance at `q₀` would determine `q₀` from substrate data. The owner ruling of 2026-08-02
+covariance at `q₀` would determine `q₀` from aether data. The owner ruling of 2026-08-02
 forbids that. So route 2b needs a Dirac datum whose traces scale with `q` as
 `A/C = -1/(q - 1)²`; this file does not construct one.
 -/

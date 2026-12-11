@@ -1470,6 +1470,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a7068707832f",
+          "ts": "321dcae4a41a",
+          "lean": "2ab6dbe28dbb"
+        },
+        "result": "warn",
+        "notes": "honest partial: proves the writhe arithmetic, leaves the conjectural items unstated",
+        "reviewed_at": "2026-12-11T16:42:59.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: the conjecture's open content (orbital count and energy scaling on the two-component closure) is absent from L(B). Partially rebutted: the .md marks items 2-3 open and the Lean proves the proved part genuinely from levelWord; the Markov-stabilisation closure claim remains unformalised."
       }
     ],
     "da-citation-misuse": [
@@ -1697,6 +1716,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a7068707832f",
+          "ts": "321dcae4a41a",
+          "lean": "2ab6dbe28dbb"
+        },
+        "result": "warn",
+        "notes": "Writhe part of item 1 is genuinely proved for the ruled electron (levelWord 1 = σ₀σ₁σ₀, writhe n+2, n = w−2); the closure staying T(2,2) is quoted (Markov), items 2-3 are honestly open; but the 'conditional on Borromean quark' witness uses a local mirror class unrelated to the md's dependency, and the md (a conj:) still heads itself '**Proposition**' (Class C/D).",
+        "reviewed_at": "2026-12-11T16:00:33.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'e_n = σ₀σ₁σ₀σ₂σ₃⋯σ_n ∈ B_{n+2}', 'the closure of e_n remains the positive Hopf link T(2,2). The writhe of e_n is w = n + 2, so the shell level is n = w − 2'; orbital counting and energy scaling are stated as open. Lean: theorem hydrogen_shell_writhe_ruled : levelWord 1 = σ 0 * σ 1 * σ 0 ∧ (∀ n, 1 ≤ n → exponentSum (n + 1) (levelWord n) = Multiplicative.ofAdd ((n : ℤ) + 2)) ∧ (... → (n : ℤ) = w - 2) (hydrogen-shell-writhe.lean:28-34), from writhe_levelWord and shell_eq_writhe_sub_two (lean/QOU/BraidsAndKnots/ElectronLevelWord.lean:73,84, no sorry; that file says the Markov theorem 'is quoted, not formalised'). hydrogen_shell_writhe_conditional_on_borromean_quark (l.90-93) only reads bareMass_pos off a local class BorromeanQuark (l.75-82), not the canonical def:borromean-quark carrier."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -1746,6 +1784,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a7068707832f",
+          "ts": "321dcae4a41a",
+          "lean": "2ab6dbe28dbb"
+        },
+        "result": "warn",
+        "notes": "item 1 writhe computation proved; open items 2-3 and the Hopf-closure claim not stated",
+        "reviewed_at": "2026-12-11T16:42:59.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "hydrogen_shell_writhe_ruled (predicted-spectra/hydrogen-shell-writhe.lean:28) proves levelWord 1 = σ0σ1σ0, exponent sum of levelWord n = n + 2 for n ≥ 1, and n = w − 2. The closure-stays-Hopf claim of item 1 and the conjectural items 2-3 have no Lean statement; nothing is faked."
       }
     ],
     "proof-no-self-assuming-projection": [

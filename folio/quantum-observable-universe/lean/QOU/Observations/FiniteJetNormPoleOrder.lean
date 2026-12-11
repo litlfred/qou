@@ -200,7 +200,7 @@ theorem no_laurent_trace_ratio_pole_at_one (Pnum : F[X]) (k₁ : ℕ) (Pden : F[
   unfold laurentRatio evalLaurent
   simp
 
-/-- Substrate inverse-Planck square `(1 - q⁻¹)⁻² = q² / (q - 1)²`. -/
+/-- Aether inverse-Planck square `(1 - q⁻¹)⁻² = q² / (q - 1)²`. -/
 def hbarInvSq (q : F) : F := ((1 - q⁻¹) ^ 2)⁻¹
 
 theorem hbarInvSq_eq (q : F) (hq : q ≠ 0) :

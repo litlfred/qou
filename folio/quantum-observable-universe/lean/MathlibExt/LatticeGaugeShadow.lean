@@ -61,7 +61,7 @@ that underlies the structural observation. Three targets:
 
 Everything here is pure algebra over a generic noncommutative `Ring R`
 (holonomies) with a value ring / group for the character. No `ℝ`, no ordering,
-no `Real.*`, no archimedean construct — the substrate→archimedean wall is not
+no `Real.*`, no archimedean construct — the aether→archimedean wall is not
 crossed.
 
 Ref: [leitner2026] rem:lattice-qcd-from-qou, conj:pachner-pentagon-borromean,

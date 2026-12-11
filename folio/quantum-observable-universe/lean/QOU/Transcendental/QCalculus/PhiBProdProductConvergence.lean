@@ -9,7 +9,7 @@ infinite products `∏' k, numFactor b · k`, `∏' k, denFactor b · k` to a si
 **local-uniform convergence** fact about their `Finset.range` partial products. This file
 supplies that fact from Mathlib's uniform-product API and thereby closes input 1
 **unconditionally on the product-supported branch `Im b² > 0`** — in particular at the
-physical substrate b-map.
+physical aether b-map.
 
 ## The estimate
 
@@ -47,8 +47,8 @@ open QOU.MathlibExt.PhiBProd
 
 namespace QOU.QBeta.PhiBProdProductConvergence
 
-/-- **`phiBProd` is meromorphic at the physical substrate b-map** (`t = ln q₀ > 0`), with no
-analytic hypothesis remaining — the substrate branch satisfies `Im b² > 0`. -/
+/-- **`phiBProd` is meromorphic at the physical aether b-map** (`t = ln q₀ > 0`), with no
+analytic hypothesis remaining — the aether branch satisfies `Im b² > 0`. -/
 theorem phiBProd_meromorphicOn_substrate {t : ℝ} (ht : 0 < t) :
     MeromorphicOn (phiBProd (substrateB t)) univ :=
   phiBProd_meromorphicOn _ (substrateB_sq_im_pos ht)

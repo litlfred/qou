@@ -18,11 +18,11 @@ namespace QOU.Observations.EnergyScale
 
 open Filter Topology Polynomial
 
-/-- A scale chart at the substrate point: a unit `Λ` and a categorical weight per object. -/
+/-- A scale chart at the aether point: a unit `Λ` and a categorical weight per object. -/
 structure Chart (ι : Type*) where
   /-- MeV per categorical unit. -/
   unit : ℝ
-  /-- Categorical weight of each object, evaluated at the substrate point. -/
+  /-- Categorical weight of each object, evaluated at the aether point. -/
   weight : ι → ℝ
 
 /-- The three calibration data: the electron value (CAL-1) and the two ratios

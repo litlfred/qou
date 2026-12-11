@@ -41,7 +41,7 @@ the proton case, and nobody has to assert it twice.
 
 `ℝ` is required for the same reason as the generic sibling: the claim is about
 an archimedean evaluation compared against a mass, on the observable side of the
-substrate wall by construction.
+aether wall by construction.
 -/
 
 namespace QOU.BraidKnot.HabiroResidueSumEquivalence.protonExample

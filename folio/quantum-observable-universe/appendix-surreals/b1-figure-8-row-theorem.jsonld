@@ -16,9 +16,6 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-b1-soft-sharpness-theorem"
   ],
-  "proofs": [
-    "papers/quantum-observable-universe/blocks/prf-b1-figure-8-row-theorem"
-  ],
   "cites": [
     "references/murakami-murakami2001",
     "references/andersen-hansen2006",
@@ -35,7 +32,6 @@
     "murakami-murakami",
     "graded-mikusinski"
   ],
-  "leanRef": "qou:QOU.AppendixSurreals.B1Figure8RowTheorem.b1_figure_8_row",
   "text": "b1-figure-8-row-theorem.md",
   "provenance": "authored"
 }

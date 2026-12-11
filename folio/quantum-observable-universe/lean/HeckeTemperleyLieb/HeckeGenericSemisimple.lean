@@ -44,10 +44,10 @@ theorem isSemisimpleRing_of_qGeneric {q : K} (hq : q ≠ 1) {n : ℕ}
   isSemisimpleRing_of_regTraceForm_nondegenerate
     (hgram.mpr ((qFactorial_ne_zero_iff hq n).mpr hgen))
 
-/-- **The substrate specialisation (sorry-free).**  For the real
-    substrate `q > 1`, genericity is automatic (`qGeneric_of_one_lt`),
+/-- **The aether specialisation (sorry-free).**  For the real
+    aether `q > 1`, genericity is automatic (`qGeneric_of_one_lt`),
     so — modulo the same Gram–factorial identity — `A` is semisimple at
-    every rank.  This is the shape in which the substrate discharges the
+    every rank.  This is the shape in which the aether discharges the
     semisimplicity leg of the `P ≠ NP`-in-QOU counting argument. -/
 theorem isSemisimpleRing_of_one_lt {q : ℝ} {B : Type*} [Ring B]
     [Algebra ℝ B] [FiniteDimensional ℝ B] (hq : 1 < q) {n : ℕ}

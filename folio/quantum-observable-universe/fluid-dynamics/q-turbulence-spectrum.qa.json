@@ -1270,6 +1270,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "86ac83b6c25f",
+          "ts": "bbe95dbddb30",
+          "lean": "405acc8c6a92",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/q_turbulence_spectrum.lean"
+        },
+        "result": "warn",
+        "notes": "Now conj:. Honest conditional: (iii) is derived from the named cutoff hypothesis and (iv) is genuinely proved, but (i) and (ii) are definitions (rfl), so the conjectured q-Kolmogorov law and exponential transfer drop are not stated as claims.",
+        "reviewed_at": "2026-12-11T16:04:35.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "md: 1. E_q(k) = C_q eps^{2/3} [k]_q^{-5/3}/([k]_q/k); 2. 'The transfer rate thus drops exponentially at high wavenumbers'; 3. N_modes <= floor(log_q(Re_q^{3/4})); 4. Delta E_gap > 0. Lean: theorem q_turbulence_spectrum (q_turbulence_spectrum.lean:225) under [QTurbulenceCascadeModel], whose field cutoff : q ^ N_modes <= Re_q ^ (3/4) (line 169) yields (iii); (iv) is ΔE_gap_pos, proved from q > 1. (i) and (ii) close by rfl against noncomputable def E_q (line 96) and transferRate. No fake proof, but half the conjectural content is definitional."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1339,6 +1359,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "86ac83b6c25f",
+          "ts": "bbe95dbddb30",
+          "lean": "405acc8c6a92",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/q_turbulence_spectrum.lean"
+        },
+        "result": "fail",
+        "notes": "Claims (i)-(ii) close by rfl against definitions E_q and transferRate; (iii) follows from an assumed cutoff field; only (iv) is substantive.",
+        "reviewed_at": "2026-12-11T16:31:46.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "q_turbulence_spectrum.lean:225 q_turbulence_spectrum [cm : QTurbulenceCascadeModel] := <fun _ _ => rfl, fun _ => rfl, finite_cascade_depth_of_cutoff, DeltaE_gap_pos>: E_q (:96) and transferRate are noncomputable defs equal to the .md formulas, so (i) 'the spectrum evaluates to' and (ii) are definitional, and the 'drops exponentially at high wavenumbers' claim is not stated; (iii) derives N <= (3/4) log Re_q / log q from the class field cutoff : q^N_modes <= Re_q^(3/4). DeltaE_gap > 0 is genuinely proved from q > 1."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1643,6 +1683,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "86ac83b6c25f",
+          "ts": "bbe95dbddb30",
+          "lean": "405acc8c6a92",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/q_turbulence_spectrum.lean"
+        },
+        "result": "warn",
+        "notes": "Partial: the Lean is honest that (i)-(ii) are definitions and (iii) rests on a cutoff hypothesis, but the .md states the spectrum as a derived law.",
+        "reviewed_at": "2026-12-11T16:31:46.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: S(B) asserts that turbulent energy obeys E_q(k) = C_q eps^(2/3)[k]_q^(-5/3)/([k]_q/k) and that transfer decays exponentially, while L(B) defines E_q to be that expression and never relates it to a vortex tangle. Rebutted only for (iii) (derived from an explicit physical cutoff) and (iv) (spectral gap positive for q > 1)."
       }
     ],
     "da-citation-misuse": [

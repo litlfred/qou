@@ -9,7 +9,7 @@
   (AGENTS.md §7c). The thermal quantities below specialise the
   generic combinatorial content to `q : M → ℝ`, since the positivity
   and reciprocal identities used here are archimedean. Specialise the
-  substrate field to `q₀ ≈ 1.1097` for numerical evaluation.
+  aether field to `q₀ ≈ 1.1097` for numerical evaluation.
 -/
 import QOU.Core.QuantumObservableUniverse
 import QOU.Core.MathConstants

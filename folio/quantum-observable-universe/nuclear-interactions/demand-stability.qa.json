@@ -1358,6 +1358,26 @@
         "reviewed_at": "2026-12-11T15:36:53.904Z",
         "reviewed_sha": "d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1",
         "evidence": "demand_stability_general (demand_stability.lean, new 1b): over any Fintype basis, shell-closed iff demand magnitude 0, and the one-channel comparison; clauses 1,3 are definitions as the statement says. Axioms standard."
+      },
+      {
+        "field_hash": {
+          "md": "a3cea773abc8",
+          "ts": "c5d2a37a337f",
+          "lean": "9df2a8f92e67",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/demand_stability.lean"
+        },
+        "result": "pass",
+        "notes": "Fix (b): nfDemandMag, IsShellClosedNF and the package now range over any finite basis ι of a Hecke algebra (H_3 is ι = Fin 6), with the e-channel comparison for any distinguished channel; this matches clause 2 'every element of a Hecke algebra written in normal form' and the comparison lemma in the proof. Clauses 1 and 3 are definitions; the landscape claim is the conjecture, as the proof says.",
+        "reviewed_at": "2026-12-11T19:29:04.000Z",
+        "reviewed_sha": "39ae054e5133fceb3a492761336016804dea8dae",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "demand-stability.md:13 clause 2; demand-stability-proof.md:3-5; lean/QOU/Confinement/demand_stability.lean demand_stability_package (ι : Type*) [Fintype ι], shell_closed_iff_nfDemandMag_eq_zero, nfDemandMag_lt_of_more_neg_channel; lean-verify exit 0 sorry-free"
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1427,6 +1447,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a3cea773abc8",
+          "ts": "c5d2a37a337f",
+          "lean": "a00ea9d750c1",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/demand_stability.lean"
+        },
+        "result": "pass",
+        "notes": "Clause 2 (the result) stated as shell-closed iff zero demand, plus the e^- comparison",
+        "reviewed_at": "2026-12-11T16:40:41.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "demand_stability_package (lean/QOU/Confinement/demand_stability.lean:131) proves IsShellClosedNF c <-> nfDemandMag c = 0 for every NF vector c : Fin 6 -> R, and that a less negative e^- coefficient with other channels non-negative gives the smaller demand; clauses 1 and 3 of the .md are definitions."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1738,6 +1778,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a3cea773abc8",
+          "ts": "c5d2a37a337f",
+          "lean": "a00ea9d750c1",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/demand_stability.lean"
+        },
+        "result": "pass",
+        "notes": "Clause 2 (the result) stated as shell-closed iff zero demand, plus the e^- comparison",
+        "reviewed_at": "2026-12-11T16:40:41.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "demand_stability_package (lean/QOU/Confinement/demand_stability.lean:131) proves IsShellClosedNF c <-> nfDemandMag c = 0 for every NF vector c : Fin 6 -> R, and that a less negative e^- coefficient with other channels non-negative gives the smaller demand; clauses 1 and 3 of the .md are definitions."
       }
     ],
     "da-citation-misuse": [

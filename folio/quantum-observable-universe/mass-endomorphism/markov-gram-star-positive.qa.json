@@ -1726,6 +1726,26 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "0b6254225f47",
+          "ts": "29a57521d7ef",
+          "lean": "64f98172afae",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Nuclear/GramSignature.lean"
+        },
+        "result": "fail",
+        "notes": "Ref proves only 0 ≤ y₁t₁ + y₂t₂ for non-negative reals; the Gram matrix of the named basis, its PSD-ness via the Wedderburn split, and the kernel description are not stated.",
+        "reviewed_at": "2026-12-11T16:41:07.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.QBeta.GramSignature.markov_star_nonneg (lean/QOU/Nuclear/GramSignature.lean:264) is `0 ≤ y₁ * t₁ + y₂ * t₂` from four non-negativity hypotheses, by positivity. S_ij = tr_M(b_i b_j*) on {γ, σ₀, σ₁, L₊, L₋, e⁻}, its positive semidefiniteness and 'kernel = blocks with y_λ = 0' do not appear; the block step in Backing/MarkovGramStarPositive.lean is not the ref and does not model H₃(q)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2044,6 +2064,26 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "0b6254225f47",
+          "ts": "29a57521d7ef",
+          "lean": "64f98172afae",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Nuclear/GramSignature.lean"
+        },
+        "result": "fail",
+        "notes": "Ref proves only 0 ≤ y₁t₁ + y₂t₂ for non-negative reals; the Gram matrix of the named basis, its PSD-ness via the Wedderburn split, and the kernel description are not stated.",
+        "reviewed_at": "2026-12-11T16:41:07.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.QBeta.GramSignature.markov_star_nonneg (lean/QOU/Nuclear/GramSignature.lean:264) is `0 ≤ y₁ * t₁ + y₂ * t₂` from four non-negativity hypotheses, by positivity. S_ij = tr_M(b_i b_j*) on {γ, σ₀, σ₁, L₊, L₋, e⁻}, its positive semidefiniteness and 'kernel = blocks with y_λ = 0' do not appear; the block step in Backing/MarkovGramStarPositive.lean is not the ref and does not model H₃(q)."
       }
     ],
     "da-citation-misuse": [

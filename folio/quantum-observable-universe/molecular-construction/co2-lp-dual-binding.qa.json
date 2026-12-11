@@ -1274,6 +1274,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b8a4c4d40c49",
+          "ts": "c596524998c7",
+          "lean": "13f6457d15ee",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/co2_lp_dual_binding.lean"
+        },
+        "result": "warn",
+        "notes": "Honest hypothesis class, but scope drift (Class B): the md's unconditional claim that capacity budgets force (k1,k2) = (2,2) is not proved (Lean sets k1 = k2 = 2 definitionally and checks 2+2 ≤ 4), Co2Config lists only the five k1+k2 = 4 points rather than all k1+k2 ≤ 4, and minimisation over electron assignments and 66-strand orderings is replaced by minimisation over these five bond configs with a free Phi1_config.",
+        "reviewed_at": "2026-12-11T15:59:18.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: the symmetric O=C=O 'minimises Φ1 over all possible: 1. Bond order assignments (k1, k2) with k1 + k2 ≤ 4 ... 2. Electron-bond assignments ... 3. Strand orderings: permutations of 66 strands'; 'The bond orders alone are fixed without the minimisation ... the only such point is (k1, k2) = (2, 2)'. Lean (QOU/Observations/co2_lp_dual_binding.lean): inductive Co2Config with sym, asym31, asym13, asym40, asym04; context fields k1_def : k1 = 2, k2_def : k2 = 2; class Co2SymmetricSelection with symmetric_minimises : ∀ c : Co2Config, Phi1_config sym ≤ Phi1_config c; theorem co2_lp_dual_binding conjoins k1 + k2 ≤ 4, n_strands = 66 and two instances of the hypothesis."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1343,6 +1363,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b8a4c4d40c49",
+          "ts": "c596524998c7",
+          "lean": "13f6457d15ee",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/co2_lp_dual_binding.lean"
+        },
+        "result": "fail",
+        "notes": "Selection class over a free Phi1_config field is trivially inhabited",
+        "reviewed_at": "2026-12-11T16:40:33.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "co2_lp_dual_binding (lean/QOU/Observations/co2_lp_dual_binding.lean:161) uses Co2SymmetricSelection.symmetric_minimises over ctx.Phi1_config, a free function on three candidate configs; any constant inhabits it, so the conjecture about the 66-strand CO2 braid's Phi1 is not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1654,6 +1694,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b8a4c4d40c49",
+          "ts": "c596524998c7",
+          "lean": "13f6457d15ee",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/co2_lp_dual_binding.lean"
+        },
+        "result": "fail",
+        "notes": "Selection class over a free Phi1_config field is trivially inhabited",
+        "reviewed_at": "2026-12-11T16:40:33.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "co2_lp_dual_binding (lean/QOU/Observations/co2_lp_dual_binding.lean:161) uses Co2SymmetricSelection.symmetric_minimises over ctx.Phi1_config, a free function on three candidate configs; any constant inhabits it, so the conjecture about the 66-strand CO2 braid's Phi1 is not stated."
       }
     ],
     "da-citation-misuse": [

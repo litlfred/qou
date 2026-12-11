@@ -18,7 +18,7 @@ KC13). So the bar image of `L(w)` is `L̄(w) = E₋(w)/E₋(w₀)` with
 `E₋(w) = h²/2 + h·w`, and the even/odd parts are `(L ± L̄)/2`.
 
 All statements hold over an arbitrary field of characteristic ≠ 2 (the
-substrate→archimedean wall is not crossed: no ordering, no `Real.sqrt`).
+aether→archimedean wall is not crossed: no ordering, no `Real.sqrt`).
 See AGENTS.md §7c. Companion probe:
 `computations/qbeta/qbeta_crossing_weight_affine_probe.py` (12/12, sympy-exact).
 

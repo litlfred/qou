@@ -1729,6 +1729,26 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "91a9836423ca",
+          "ts": "688a052de023",
+          "lean": "fbb73ea9ed5d",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/GramDegeneracyBlocksConnes.lean"
+        },
+        "result": "pass",
+        "notes": "Lean states the .md's 'no upper bound' form directly, for a seminorm with L k = 0 and φ k ≠ ψ k, in a setting covering ℝ and ℂ.",
+        "reviewed_at": "2026-12-11T16:41:06.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "connes_sup_unbounded (lean/QOU/MassTheory/Backing/GramDegeneracyBlocksConnes.lean:39) assumes subadditive L with L(t•x) = abv t·L x, linear φ ψ, L k = 0, φ k ≠ ψ k, and proves ∀ M, ∃ b, L b ≤ 1 ∧ M < abv(φ b − ψ b), via the line t•k, which is the .md statement and argument."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2047,6 +2067,26 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "91a9836423ca",
+          "ts": "688a052de023",
+          "lean": "fbb73ea9ed5d",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/GramDegeneracyBlocksConnes.lean"
+        },
+        "result": "pass",
+        "notes": "Lean states the .md's 'no upper bound' form directly, for a seminorm with L k = 0 and φ k ≠ ψ k, in a setting covering ℝ and ℂ.",
+        "reviewed_at": "2026-12-11T16:41:06.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "connes_sup_unbounded (lean/QOU/MassTheory/Backing/GramDegeneracyBlocksConnes.lean:39) assumes subadditive L with L(t•x) = abv t·L x, linear φ ψ, L k = 0, φ k ≠ ψ k, and proves ∀ M, ∃ b, L b ≤ 1 ∧ M < abv(φ b − ψ b), via the line t•k, which is the .md statement and argument."
       }
     ],
     "da-citation-misuse": [

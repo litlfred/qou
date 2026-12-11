@@ -110,7 +110,7 @@ def CriticalLineSpectrum (ρ : ℕ → Fin 8 → ℂ) : Prop :=
   ∀ (n : ℕ) (i : Fin 8), (ρ n i).re = 1 / 2
 
 /-- One system: a candidate zeta function, its Chebyshev-type counting
-    function, and the Reeb spectrum of the same substrate.
+    function, and the Reeb spectrum of the same aether.
 
     The three fields exist to be related to **each other**. Quantifying
     over them independently is precisely the defect that made the removed
@@ -127,7 +127,7 @@ structure SubstrateSpectralDatum where
 /-- **Primary conjecture (open — no instance is provided, and none should
     be added without a proof).**
 
-    For one substrate datum, macroscopic stability, the Riemann hypothesis
+    For one aether datum, macroscopic stability, the Riemann hypothesis
     for that datum's zeta function, and critical-line behaviour of that
     datum's Reeb spectrum are pairwise equivalent.
 

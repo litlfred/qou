@@ -1,3 +1,5 @@
+This argument supports the [conjecture](#conj:frobenius-self-duality-forces-lp-dual-extraction) but does not prove it. Two steps are not established: Step 2 needs the trace pairing on $TL_n(q)$ to be unimodular over $R$, which is checked here only blockwise over the fraction field; and Steps 4–5 identify $\tau$-extraction with the dual map by definition, so the claim that the extracted coefficients are the LP shadow prices still rests on the [mass-coefficient shadow-price conjecture](#conj:mass-coefficient-shadow-price).
+
 The argument has one idea: once the trace pairing is non-degenerate, the map $a \mapsto \tau(a \cdot -)$ identifies the algebra with its dual, so extracting an observable with $\tau$ is the same as producing a dual vector. For the operator-selection programme, the dual vectors that matter are the dual variables of its constraints, so under strong duality the extracted coefficients are shadow prices. Since the Markov trace is degenerate on $H_n$ for $n \ge 3$, the argument is run on the quotient where it is not.
 
 **Step 1: :refterm[Frobenius pairing]{#frobenius-pairing}.** The Markov trace
@@ -105,4 +107,4 @@ $$
 
 where $u^{(\ell)*}$ is the optimal LP-dual at filtration level
 $\ell$ (see
-mass-formula-iterative-lp-dual). $\square$
+mass-formula-iterative-lp-dual).

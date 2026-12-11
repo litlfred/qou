@@ -18,7 +18,7 @@ The substantive claim is that the nucleon normal-form (NF) net coefficients
   net(𝔫) ≈ +0.811          (quarks u₁, d₂, d₃),
 
 are the Gröbner–Shirshov normal forms of the Borromean-confined product
-`𝓑₃ · C(u,u;σ₀) · C(u,d;σ₀) · C(u,d;σ₁)` evaluated at the substrate `q₀`,
+`𝓑₃ · C(u,u;σ₀) · C(u,d;σ₀) · C(u,d;σ₁)` evaluated at the aether `q₀`,
 and that this NF is **independent of the photon polarization**
 `(φ₀, φ₁, φ₀₁)` (confinement universality).
 
@@ -55,10 +55,10 @@ def nucleonPairCount : ℕ := 3
     chiral vertex by owner ruling 2026-11-18). -/
 def photonColorTerms : ℕ := 4
 
-/-- The proton NF net coefficient at the substrate `q₀` (`≈ 0.999`). -/
+/-- The proton NF net coefficient at the aether `q₀` (`≈ 0.999`). -/
 def protonNetTarget : ℝ := 0.999
 
-/-- The neutron NF net coefficient at the substrate `q₀` (`≈ 0.811`). -/
+/-- The neutron NF net coefficient at the aether `q₀` (`≈ 0.811`). -/
 def neutronNetTarget : ℝ := 0.811
 
 /-- **Construction counts (derived).**  The nucleon is confined from exactly

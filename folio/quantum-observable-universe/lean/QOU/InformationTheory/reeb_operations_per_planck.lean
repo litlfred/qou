@@ -31,19 +31,19 @@ one jet-prolongation step, advancing the phase by `ℏ_q` of a full circuit.
   application, one `R`-matrix evaluation per `f_q`-iteration), carried as
   honest data fields — not self-assumed conclusions.
 - **Base ring (§7c) — `ℝ` here is correct.** The class inherits a generic
-  coefficient ring `R` from `MarkovTraceContext`, but the substrate parameter
+  coefficient ring `R` from `MarkovTraceContext`, but the aether parameter
   is deliberately specialised: the whole
   proposition rests on the ordering hypothesis `1 < q_real`, and the proof runs
   through `lt_trans`, `div_pos`, `div_lt_one` and `linarith`.  Ordering and
   `linarith` are archimedean, so this block sits after the
-  substrate→archimedean wall.  Reviewed under bean `qou-mtcx`; do not "port" it
+  aether→archimedean wall.  Reviewed under bean `qou-mtcx`; do not "port" it
   to `R` to reduce an `ℝ` count.
 - **`q_real` is now tied to the inherited `q : R`** (bean `qou-mt7r`). The class
   extends `QOU.Shared.ArchimedeanEval`, which carries an assumed evaluation
   `eval : R →+* ℝ` and *derives* `q_real := eval q`. It used to be an
   independent field, so a context could set `q_real := 37` alongside an
   unrelated `q` and this proposition still held — it was a statement about *a*
-  real number, not about this universe's substrate parameter. The evaluation is
+  real number, not about this universe's aether parameter. The evaluation is
   assumed, not constructed: it is **not** the archimedean τ-functor, and
   `ArchimedeanEval.ofRingHom` machine-checks how little it takes to inhabit.
 
@@ -54,7 +54,7 @@ namespace QOU.Information
 
 /-- Inputs for the Reeb-operations-per-Planck identity.
 
-    The substrate definitions (`ℏ_q = (q−1)/q`, `t_P = q/(q−1)`,
+    The aether definitions (`ℏ_q = (q−1)/q`, `t_P = q/(q−1)`,
     `n_R = t_P`) are carried as fields; the arithmetic identities
     `t_P = 1/ℏ_q` and `0 < ℏ_q < 1` are *derived* in the theorem, not
     assumed. The per-iteration operation counts are modelling data. -/
@@ -63,9 +63,9 @@ class ReebOperationsPerPlanckContext extends QOU.Shared.ArchimedeanEval where
 
       `q_real` is no longer a field here: it is `ArchimedeanEval.q_real`, i.e.
       `eval q`, so this bound now constrains the image of the inherited
-      substrate parameter rather than a free real (bean `qou-mt7r`). -/
+      aether parameter rather than a free real (bean `qou-mt7r`). -/
   q_gt_one : 1 < toArchimedeanEval.q_real
-  /-- Substrate q-Planck constant `ℏ_q`. -/
+  /-- Aether q-Planck constant `ℏ_q`. -/
   hbar_q : ℝ
   /-- **Definition:** `ℏ_q = (q − 1)/q`. -/
   hbar_q_eq : hbar_q = (toArchimedeanEval.q_real - 1) / toArchimedeanEval.q_real
@@ -92,7 +92,7 @@ class ReebOperationsPerPlanckContext extends QOU.Shared.ArchimedeanEval where
 
     `n_R = t_P = q/(q − 1) = 1/ℏ_q`, the phase increment satisfies
     `0 < ℏ_q < 1`, and each iteration performs one `∇_q` application and
-    one `R`-matrix evaluation — all *derived* from the substrate
+    one `R`-matrix evaluation — all *derived* from the aether
     definitions and `q > 1`. -/
 -- Ref: [leitner2026] quantum-observable-universe/information-theory/reeb-operations-per-planck.md
 theorem reeb_operations_per_planck [ctx : ReebOperationsPerPlanckContext] :

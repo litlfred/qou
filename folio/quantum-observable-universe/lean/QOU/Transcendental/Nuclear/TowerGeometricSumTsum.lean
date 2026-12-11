@@ -42,7 +42,7 @@ eigenvalue `lam ^ n`, the tower is geometric in `ℏ_q² · lam`. -/
 -- `1 < q` is deliberately ABSENT: the linter flagged it unused, and it is -- the
 -- geometric sum needs only `0 ≤ ℏ_q² · lam < 1`, so the theorem is STRONGER
 -- without it and holds wherever the ratio is admissible, not only above the
--- substrate. Keeping an unused hypothesis would understate it.
+-- aether. Keeping an unused hypothesis would understate it.
 theorem towerSum_iterated {q : ℝ} (lam : ℝ) (hlam : 0 ≤ lam)
     (h : hbarQ q ^ 2 * lam < 1) :
     ∑' n : ℕ, hbarQ q ^ (2 * n) * lam ^ n = (1 - hbarQ q ^ 2 * lam)⁻¹ := by

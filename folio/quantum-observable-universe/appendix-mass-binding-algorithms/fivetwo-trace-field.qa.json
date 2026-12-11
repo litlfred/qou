@@ -1432,6 +1432,50 @@
         "reviewed_sha": "4fa608d4d90519b66373202df916c1c77731a822",
         "evidence": "Statement (Vieta e1=2,e2=3,e3=1 over any CommRing gives disc -23; f=X^3-2X^2+3X-1 irreducible over Q; -23 and (-7)(-23)=161 not squares in Q) matches FiveTwo.fiveTwo_trace_field conjunct by conjunct (lean/QOU/Nuclear/FiveTwoTraceFieldArithmetic.lean:79-87; disc via disc_eq_neg_23, FiveTwoSumRuleIntegrand.lean:249-253, from the ring identity disc_eq_symm :232-239). Hypotheses identical, not vacuous (complex roots exist). Narrative proof explains each step (symmetric-function reason, rational root theorem, degree-3 factor must be linear, sign and 12^2<161<13^2) and mirrors the Lean route. sympy: discriminant(f)=-23, f irreducible over Q, f(1)=1, f(-1)=-7, 36-108-32+108-27=-23. lean-verify exit 0 sorry-free; axioms propext, Classical.choice, Quot.sound. No measured values."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "0841eb6f4c4c",
+          "ts": "18fc20215340",
+          "lean": "ab59e6b5870b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Nuclear/FiveTwoTraceFieldArithmetic.lean"
+        },
+        "result": "pass",
+        "notes": "fiveTwo_trace_field states all four conjuncts with the .md binders.",
+        "reviewed_at": "2026-12-11T16:34:37.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "FiveTwo.fiveTwo_trace_field (lean/QOU/Nuclear/FiveTwoTraceFieldArithmetic.lean:79): ∀ CommRing R and y₁ y₂ y₃ with the three Vieta relations, ((y₁−y₂)(y₁−y₃)(y₂−y₃))^2 = −23; Irreducible saddleCubicQ; ¬IsSquare (−23 : ℚ); ¬IsSquare ((−7)(−23)). Identical to the .md statement."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "0841eb6f4c4c",
+          "ts": "18fc20215340",
+          "lean": "ab59e6b5870b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Nuclear/FiveTwoTraceFieldArithmetic.lean"
+        },
+        "result": "pass",
+        "notes": "Objection (field-theoretic reading not proved) rebutted: the .md puts that reading in a separate remark.",
+        "reviewed_at": "2026-12-11T16:34:37.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the trace-field identification is not in Lean. The .md statement claims only the discriminant identity, irreducibility and two non-squares, and sends the field-theory reading to rem:fivetwo-trace-field-arithmetic. Rebutted."
+      }
     ]
   },
   "updated_at": "2026-12-08T00:33:02.126Z"

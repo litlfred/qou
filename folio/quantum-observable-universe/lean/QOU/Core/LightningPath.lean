@@ -24,11 +24,11 @@ in the QOU formalization.  Its purpose is twofold:
    | Gauge group emergence | VolumeForm | `SU2Emergence.det_one` |
    | Self-dual instantons | Instanton | `categorical_self_duality` |
    | Topological mass decomposition | TopologicalMass | `topological_mass_decomposition` |
-   | Derived substrate parameter | CODATAChain | `end_to_end` |
+   | Derived aether parameter | CODATAChain | `end_to_end` |
    | Descartes terminality | ArchimedeanUniverse | `descartes_terminal` |
 
 > **Canonical-accuracy note.** This synthesis node bundles the *proved*
-> pillars. Pillar 4 (`end_to_end`) is only the derived substrate parameter;
+> pillars. Pillar 4 (`end_to_end`) is only the derived aether parameter;
 > pillar 3 uses the deprecated `Vol(K)/ℏ_q²` mass shape, **not** the
 > canonical muon-anchored Hecke energy (`computations/canonical_mass.py`).
 > Read pillars 3–4 below with those caveats — per-isotope binding is the
@@ -100,7 +100,7 @@ open HadronicMass CODATAChain ArchimedeanUniverse Torsion
        mass (read with `K = 𝓑₃` it gives `m_p ≈ 966` MeV, +2.96%; the λ_A
        linking weight is a fit).  See `docs/canonical-mass-formula-guardrail.md`.
 
-    4. **Substrate parameter**: `q ≈ 1.1097` is *derived* (not assumed) from
+    4. **Aether parameter**: `q ≈ 1.1097` is *derived* (not assumed) from
        `Vol(4₁)` and the muon/electron ratio, with `|q − 1.1097| < 0.001`
        proved by interval arithmetic (`CODATAChain.end_to_end`).  The former
        CODATA nucleon and deuteron rows held by construction and were removed
@@ -134,7 +134,7 @@ theorem lightning_path_synthesis :
     ∧ (∀ {M : Type*} (tmd : TopologicalMassDecomposition M),
         tmd.totalMass = tmd.baselineHolonomy +
           (Finset.univ.sum fun i => tmd.exceptionalContribution i))
-    -- Pillar 4: the substrate parameter is derived (the former CODATA
+    -- Pillar 4: the aether parameter is derived (the former CODATA
     -- nucleon rows held by construction and were removed, PR #8897)
     ∧ (∀ q R : ℝ, q > 1 → R ≠ 0 →
         R = KnotRegistry.figureEightEntry.volume.value / (MassDerivation.quantum_planck q) ^ 2 →

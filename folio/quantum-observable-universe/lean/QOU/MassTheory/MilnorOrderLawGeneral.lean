@@ -206,7 +206,7 @@ theorem borromean_tight_slice :
 
 /-! ### 4. A=4 (Helium, #4378): the MEASURED order (cited, NOT proved) -/
 
-/-- Measured genuine-Brunnian level trace at the substrate for A=4 (#4378, cited to
+/-- Measured genuine-Brunnian level trace at the aether for A=4 (#4378, cited to
 `a4-h12-brunnian-deficit-measure.witness.json`, `w₄ = [[A₀₁,A₁₂],A₂₃]`,
 Brunnian-verified via the strand-forgetting map): `τ_L₄ ≈ 1.000146 > 1`.  MEASURED
 input — NOT a proved closed form. -/

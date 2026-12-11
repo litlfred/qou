@@ -21,20 +21,20 @@
 
       beta2 = −6.087415        beta3 = 0.0499
 
-  and `"fitted": 0` beside them.  `beta2` matches `−2[3]_q` at the substrate
+  and `"fitted": 0` beside them.  `beta2` matches `−2[3]_q` at the aether
   modulus to 4.2 × 10⁻⁷.  `beta3_of_beta2` below then *forces* the third
   coefficient to `−beta2/2 − 3 = 0.0437073`; the recorded `0.0499` is 14.2 %
   away.  So the two recorded numbers are **mutually inconsistent as a pair**,
   independently of which one anyone prefers — a stronger statement than
   "they disagree with the published `h_A²`", and one that needs no appeal to
-  the substrate value of `q` at all.
+  the aether value of `q` at all.
 
   Measured counterpart, with the pre-declared candidate set showing `0.0499` is
   not reachable from the Wedderburn weights its producer's comment claims:
   `computations/wedderburn_beta3_provenance_probe.py`.
 
   Base ring: a generic `Field R` (§7c).  Nothing here is archimedean — no
-  ordering, no `Real.sqrt`, no substrate value of `q` is used or needed.
+  ordering, no `Real.sqrt`, no aether value of `q` is used or needed.
 
   -- Ref: [leitner2026] AGENTS.md §7a (Hecke–Skein convention)
   -- Ref: [leitner2026] docs/audits/2026-08-25-atom-mass-complete-wedderburn-witness-recovered.md

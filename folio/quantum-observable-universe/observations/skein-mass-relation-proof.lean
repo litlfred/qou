@@ -24,7 +24,7 @@ namespace QOU.HadronicMass
     - `m_minus`: mass of the `L₋` resolution (negative crossing)
     - `m_zero`:  mass of the `L₀` resolution (smoothing) -/
 structure SkeinMassRelation where
-  /-- The substrate parameter q > 1. -/
+  /-- The aether parameter q > 1. -/
   q : ℝ
   /-- q is greater than 1. -/
   q_gt_one : q > 1

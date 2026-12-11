@@ -95,6 +95,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a97f5fd9fb5e",
+          "ts": "ffeaf94c6148",
+          "lean": "5ad20707cd6e"
+        },
+        "result": "pass",
+        "notes": "Minimality, unique witness (1,3,5) and enumeration stated as N-arithmetic.",
+        "reviewed_at": "2026-12-11T16:31:41.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "electroweak_triplet_far_commuting_minimal (electroweak-triplet-far-commuting-minimal.lean:119) proves 6 <= strandsFor c for 1 <= a, a+2 <= b, b+2 <= c, the witness (1,3,5) with strandsFor 5 = 6, uniqueness a=1,b=3,c=5 when strandsFor c = 6, and 1 <= torusLinkGenus k <= 3 iff k in {2,3,4}. The .md states both halves as elementary N-arithmetic with ordering and g = k-1 given."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1514,6 +1533,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a97f5fd9fb5e",
+          "ts": "ffeaf94c6148",
+          "lean": "5ad20707cd6e"
+        },
+        "result": "pass",
+        "notes": "No divergence beyond what the .md declares elementary.",
+        "reviewed_at": "2026-12-11T16:31:41.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Ordering a<b<c and genus k-1 are hypotheses/definitions in both the .md and the Lean; conclusions coincide."
       }
     ],
     "da-citation-misuse": [

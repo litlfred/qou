@@ -112,6 +112,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "Ref `chi_block_antipode_pairing` exists in both the sibling and lean/QOU/BraidKnot/QBetaPerBlockChiClosedForms.lean:198; in both, `chi_block_3/21/111` are defined as the claimed closed forms, so the pairing and the q = 1 vanishing are identities between the stated rational functions (claimed value taken as definition). Δ_{T_β} is never constructed from Hoefsmit matrices, here or in the statement. The library copy's `chi_block_21` docstring says twice \"this is the GROUPED-frame form\" above a body that is the borromean form. Proof: proves only the pairing and the vanishing. The closed forms, which are the main claim, are not derived. Checked by hand: P(1) = −1; q⁶χ_bor = −Pχ_grp; the O(w) coefficients −2, −1, −2. Extension 4 builds z(q) = √q/(1+q) (convention C) and says the canonical weights \"require √q\". Under D they are rational: y_(3) = (q⁴+1)/(q²+1)², y_(2,1) = q²/(q²+1)², y_(1³) = 0 (sympy solve; Lean `canonicalInstance` already exists)"
+      },
+      {
+        "field_hash": {
+          "md": "4180f47bb7ac",
+          "ts": "01e0ccbb090a",
+          "lean": "a202463fd206"
+        },
+        "result": "warn",
+        "notes": "Conjecture; Lean proves only the Evidence-paragraph algebra on the closed forms taken as definitions (vanishing at q = 1, antipode pairing, q²−1 factor); the open identification with the characters of Δ_{T_β} is not stated by any class, and docstrings call the defs 'per-block characters'",
+        "reviewed_at": "2026-12-11T16:00:02.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures that the three rational functions are χ_λ(Δ_{T_β}) on H_3(q) and states 'What is open is that these rational functions are the characters of Δ_{T_β}'. The ref chi_block_antipode_pairing (sibling qbeta-per-block-chi-closed-forms.lean:130; library lean/QOU/BraidsAndKnots/QBetaPerBlockChiClosedForms.lean:190) proves 'chi_block_111 q = q⁻¹ ^ 4 * chi_block_3 q' by field_simp, where chi_block_111 and chi_block_3 (lines 71-102) are defined as the closed forms; chi_blocks_vanish_at_one (line 110) is norm_num on the definitions. This matches the .md's Evidence paragraph and is not a fake proof of the conjecture, but nothing in Lean states the conjectural identification, so the conjecture itself is unencoded (the .ts caveat of 2026-11-29 says the same)."
       }
     ],
     "proof-statement-integrity": [
@@ -140,6 +159,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4180f47bb7ac",
+          "ts": "01e0ccbb090a",
+          "lean": "a202463fd206"
+        },
+        "result": "fail",
+        "notes": "Conjecture unencoded: chi_block_* are DEFINED as the conjectured rational forms and docstring-labelled 'Per-block character'; the ref proves only the Evidence algebra",
+        "reviewed_at": "2026-12-11T16:26:25.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md (conj builder) conjectures the three rational functions are χ_λ(Δ_{T_β}) on H_3(q) and says 'What is open is that these rational functions are the characters of Δ_{T_β}'. Sibling qbeta-per-block-chi-closed-forms.lean defines 'noncomputable def chi_block_3 (q : ℝ) : ℝ := -(q^2 - 1) * (q^2 + 1)^2 / (4 * q)' (and chi_block_21, chi_block_111) under the docstring 'Per-block character χ_(3)(Δ_{T_β})(q)'; the ref chi_block_antipode_pairing (.lean:130) proves 'chi_block_111 q = q⁻¹ ^ 4 * chi_block_3 q' by field_simp. No Hecke trace or seminormal representation appears, so the conjectured identification is replaced by a definition."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -654,6 +692,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4180f47bb7ac",
+          "ts": "01e0ccbb090a",
+          "lean": "a202463fd206"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the Lean proves facts about definitions named as characters, and its docstrings claim the vanishing 'confirms Δτ_M(1) = 0'",
+        "reviewed_at": "2026-12-11T16:26:25.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: chi_blocks_vanish_at_one's docstring says 'This confirms Δτ_M(1) = 0 regardless of the y_λ weights', but chi_block_3/21/111 (qbeta-per-block-chi-closed-forms.lean:71-102) are the closed forms by definition, so nothing about Δ_{T_β} = B_n − B_p is checked. The .md's Evidence paragraph and its 'What is open' sentence disclose the gap, which rebuts dishonesty in the prose but not the Lean: L(B) is the Evidence algebra, a different statement from S(B)."
       }
     ],
     "da-citation-misuse": [

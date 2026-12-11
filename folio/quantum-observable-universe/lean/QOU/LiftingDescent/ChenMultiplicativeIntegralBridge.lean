@@ -7,7 +7,7 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 set_option autoImplicit false
 
 /-!
-# Algebraic Chen Multiplicative Integral, Shuffle–Deconcatenation Bialgebra, & `MassTraceIdentity` Substrate `nablaEndo` Instantiation
+# Algebraic Chen Multiplicative Integral, Shuffle–Deconcatenation Bialgebra, & `MassTraceIdentity` Aether `nablaEndo` Instantiation
 
 Workstream W7 (`Q-Gap-5`; beans `qou-9sj3`, `qou-ywyq`, `qou-wp3h`, `qou-ni4b`, `qou-5ufw`).
 
@@ -25,9 +25,9 @@ live behind the transcendental boundary in `QOU.Transcendental.LiftingDescent.An
      the division-free binomial shuffle identity (`shuffleEval_wordProd`), segment group-likeness
      (`isShuffleGroupLike_segmentSig`), and **group-like closure under Chen path concatenation**
      (`IsShuffleGroupLike.chenSigMul`, i.e. `Δ_sh(J(γ₁ ⋆ γ₂)) = J(γ₁ ⋆ γ₂) ⊗ J(γ₁ ⋆ γ₂)`).
-2. **Concrete Non-Commutative Matrix Substrate & `nablaEndo` Instantiation (§4–§5):**
+2. **Concrete Non-Commutative Matrix Aether & `nablaEndo` Instantiation (§4–§5):**
    - Constructs the `R`-linear braided monoidal category `FinMatObj R` and the non-commutative
-     `d²`-dimensional matrix Frobenius–Hopf substrate `matFrobHopf d` (`Mat_d(R)`), discharging
+     `d²`-dimensional matrix Frobenius–Hopf aether `matFrobHopf d` (`Mat_d(R)`), discharging
      `frobeniusForm = counit` definitionally (`rfl`) and evaluating both forms of
      `MassTraceIdentity` (`∫_A(Ψ ∘ hol w) = Tr(M₁ ⋯ M_k)` and `tr_{End(A)}(L_{hol w} ∘ Ψ) = d · Tr(M₁ ⋯ M_k)`).
    - Instantiates `QOU.CategoricalConnection` via the genuine Leibniz inner derivation
@@ -36,7 +36,7 @@ live behind the transcendental boundary in `QOU.Transcendental.LiftingDescent.An
      hypotheses (`hQn`, `hQp`, `hNabla`, `hCross`, `hReebN`, `hReebP`, `hHoriz`, `hMatReebN`,
      `hMatReebP`) of `CategoricalLagrangianTwoTermBridge.trace_lagrangian_diff_concrete_borromean_weight_space`.
      **Scope honesty:** this proves non-vacuous joint satisfiability and structural consistency of
-     the substrate axioms (`∫_A = ε`, `nablaEndo ≠ 0`, automatic `hCross` and `hHoriz` vanishing
+     the aether axioms (`∫_A = ε`, `nablaEndo ≠ 0`, automatic `hCross` and `hHoriz` vanishing
      by Leibniz + trace cyclicity); selecting the continuum Reeb sector matrices `(M, N)` from a
      first-principles variational principle remains an explicit physical modelling input.
    - Constructs division-free `[CommRing R]` Hecke and KZ residue representations on `B_3` (`[2,1]`, `d = 2`)
@@ -568,7 +568,7 @@ theorem isShuffleGroupLike_piecewiseLinear {K : Type*} [Field K] [CharZero K]
 
 end ChenShuffleCoalgebra
 
-/-! ## §4. Non-Commutative Matrix Substrate `FinMatObj R`, `matFrobHopf`, & `nablaEndo` Instantiation
+/-! ## §4. Non-Commutative Matrix Aether `FinMatObj R`, `matFrobHopf`, & `nablaEndo` Instantiation
     (Continuous Picard–Dyson / Grönwall `§3` lives in `QOU.Transcendental.LiftingDescent.AnalyticChenKZODE`.) -/
 
 section MatrixSubstrate
@@ -1002,7 +1002,7 @@ lemma prodVec_stdVec (X Y : FinMatObj R) (x : X.carrier) (y : Y.carrier) :
   exact act_permHom_stdVec (X := X) (Y := X ⊗ 𝟙_ (FinMatObj R))
     (Equiv.prodPUnit X.carrier).symm x
 
-/-! ### Non-commutative `d × d` matrix Frobenius–Hopf substrate `matFrobHopf` -/
+/-! ### Non-commutative `d × d` matrix Frobenius–Hopf aether `matFrobHopf` -/
 
 /-- Matrix algebra object `Mat_d(R)` in `FinMatObj R`, of carrier `Fin d × Fin d` (rank `d²`). -/
 def matObj (R : Type*) (d : ℕ) : FinMatObj R := ⟨Fin d × Fin d⟩
@@ -1152,7 +1152,7 @@ def matCoev (d : ℕ) : (𝟙_ (FinMatObj R)) ⟶ (matObj R d ⊗ matObj R d) :=
       · subst hia; have hli : l ≠ i := Ne.symm h1; simp [hli]
       · simp [hia]
 
-/-- **Concrete `d × d` Matrix `FrobeniusHopfData` Substrate (`Mat_d(R)`):**
+/-- **Concrete `d × d` Matrix `FrobeniusHopfData` Aether (`Mat_d(R)`):**
     non-commutative for `d ≥ 2`, with `frobeniusForm = counit` (`= Tr`) holding definitionally. -/
 @[reducible]
 def matFrobHopf (d : ℕ) : QOU.FrobeniusHopfData (FinMatObj R) where
@@ -1443,7 +1443,7 @@ def adLin {d : ℕ} (Ω : Matrix (Fin d) (Fin d) R) :
   map_add' X Y := by rw [Matrix.mul_add, Matrix.add_mul]; abel
   map_smul' r X := by simp [smul_sub]
 
-/-- **Concrete Substrate `nablaEndo` (`adEndo Ω`)** on `matFrobHopf d`: `X ↦ [Ω, X]`. -/
+/-- **Concrete Aether `nablaEndo` (`adEndo Ω`)** on `matFrobHopf d`: `X ↦ [Ω, X]`. -/
 def adEndo {d : ℕ} (Ω : Matrix (Fin d) (Fin d) R) : matObj R d ⟶ matObj R d :=
   matEndo (adLin Ω)
 
@@ -1673,7 +1673,7 @@ def substrateLagrangian {d : ℕ} (q qinv : R) (hq : q * qinv = 1)
       (e00Costate d ≫ ofMat (Matrix.single 0 0 1) ≫ (substrateDirac q qinv hq Ω M N).dirac)
   lagrangian_formula := rfl
 
-/-- The substrate Lagrangian state is normalised (`state ≫ costate = 𝟙`). -/
+/-- The aether Lagrangian state is normalised (`state ≫ costate = 𝟙`). -/
 theorem substrateLagrangian_normalised {d : ℕ} (q qinv : R) (hq : q * qinv = 1)
     (Ω M N : Matrix (Fin (d + 2)) (Fin (d + 2)) R) :
     (substrateLagrangian q qinv hq Ω M N).state ≫
@@ -1805,9 +1805,9 @@ theorem substrateLagrangian_trace_hyps {d : ℕ} (q qinv : R) (hq : q * qinv = 1
 
 end CategoryStructure
 
-/-- **Concrete Unconditional Substrate Instantiation of `CategoricalLagrangianTwoTermBridge`:**
+/-- **Concrete Unconditional Aether Instantiation of `CategoricalLagrangianTwoTermBridge`:**
     for any `[Field F]`, `q ≠ 0`, and any spatial KZ connection matrix `Ω : Mat_3(F)`,
-    the concrete substrate configurations `L_n` and `L_p` on `matFrobHopf 3` satisfy every
+    the concrete aether configurations `L_n` and `L_p` on `matFrobHopf 3` satisfy every
     hypothesis of `trace_lagrangian_diff_concrete_borromean_weight_space` without uninstantiated
     oracles. -/
 theorem substrate_borromean_two_term_instantiation {F : Type*} [Field F]

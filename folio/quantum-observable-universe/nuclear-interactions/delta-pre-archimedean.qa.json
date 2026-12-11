@@ -772,7 +772,7 @@
           "in_degree": 0,
           "cone_size": 114,
           "depth": 29,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 4,
           "edge_span_mean": 4,
           "worst_target": "emits fwd-ref to quantum-observable-universe/mass-theory: def:archimedean-realization-functor"
@@ -1231,6 +1231,46 @@
         "reviewed_at": "2026-11-21T08:13:15.206Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: 'We form' -> 'Form'. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: "
+      },
+      {
+        "field_hash": {
+          "md": "912947f00635",
+          "ts": "734ea4bbf74f",
+          "lean": "ea67d98301c4"
+        },
+        "result": "warn",
+        "notes": "Part 1 (additive fold commutes with subtraction) is proved and matches the narrative. Part 2 is only an existence witness for some τ : ℤ → ℤ (squaring); nothing is proved about the archimedean realisation τ, and the narrative's key step (commuting with all subtractions ⇔ additivity; τ is not additive) has no Lean counterpart. Class B.",
+        "reviewed_at": "2026-12-11T16:02:26.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: f(x_n − x_p) = f(x_n) − f(x_p) for any fibre fold, and for the archimedean realisation 'τ(x_n) − τ(x_p) ≠ τ(x_n − x_p)' in general. Lean (QOU/Confinement/delta_pre_archimedean.lean, re-exported by the sibling): theorem fold_commutes_sub (f : FibreFold R) (xn xp) : f.toFun (xn − xp) = f.toFun xn − f.toFun xp, via FibreFold.map_neg; theorem archimedean_does_not_commute_sub : ∃ (τ : ℤ → ℤ) (xn xp : ℤ), τ xn − τ xp ≠ τ (xn − xp) with τ = (·)^2, 2, 1. The -proof.md argues τ is non-additive and that subtraction-commuting maps are additive; Lean only shows that squaring is a counterexample map."
+      },
+      {
+        "field_hash": {
+          "md": "912947f00635",
+          "ts": "734ea4bbf74f",
+          "lean": "d7c9ae3b76bf",
+          "lean_ref": "fffc73a9e312",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/delta_pre_archimedean.lean"
+        },
+        "result": "pass",
+        "notes": "Both halves now formalised. Part 1: fold_commutes_sub (additive fold commutes with the delta). Key step of part 2: map_sub_iff_map_add proves, for any map between additive groups, that commuting with every subtraction is equivalent to additivity (both directions, as in the narrative proof), with contrapositive exists_map_sub_ne_of_not_additive. Part 2 itself: li2q_tower_not_additive (behind QOU/Transcendental/) proves that the Li2^q tower tau(z) = sum z^n/(n [n]_q), the archimedean realisation the narrative names, is not additive for every real q > 0, q != 1 (witness tau(1/4+1/4) != 2 tau(1/4), via [n]_q >= 1 and a positive n = 2 term) and so fails tau(a-b) = tau(a) - tau(b) at a = 1/2, b = 1/4. The squaring example is kept as the illustration the narrative calls it. Residual: the abstract ArchimedeanRealizationFunctor structure is not linked to the tower; the block identifies tau with the tower in words only.",
+        "reviewed_at": "2026-12-11T18:58:43.000Z",
+        "reviewed_sha": "9c7e8c31897022bc230fd4a66b479849505bccad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:scope-gap-fix-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Confinement/delta_pre_archimedean.lean:74; folio/quantum-observable-universe/lean/QOU/Confinement/delta_pre_archimedean.lean:107; folio/quantum-observable-universe/lean/QOU/Transcendental/Confinement/DeltaPreArchimedeanLi2qTower.lean:40"
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1300,6 +1340,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "912947f00635",
+          "ts": "734ea4bbf74f",
+          "lean": "ea67d98301c4"
+        },
+        "result": "warn",
+        "notes": "Fold additivity proved; non-commutation shown only for a squaring stand-in, not the Li2^q tower tau",
+        "reviewed_at": "2026-12-11T16:40:40.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "fold_commutes_sub (lean/QOU/Confinement/delta_pre_archimedean.lean:68) proves f(xn - xp) = f xn - f xp for an additive FibreFold; the .md's second claim about the archimedean realisation tau is covered only by archimedean_does_not_commute_sub, a witness with tau = squaring on Z, which the docstring says stands in for the real tau."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1617,6 +1676,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "912947f00635",
+          "ts": "734ea4bbf74f",
+          "lean": "ea67d98301c4"
+        },
+        "result": "warn",
+        "notes": "Fold additivity proved; non-commutation shown only for a squaring stand-in, not the Li2^q tower tau",
+        "reviewed_at": "2026-12-11T16:40:41.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "fold_commutes_sub (lean/QOU/Confinement/delta_pre_archimedean.lean:68) proves f(xn - xp) = f xn - f xp for an additive FibreFold; the .md's second claim about the archimedean realisation tau is covered only by archimedean_does_not_commute_sub, a witness with tau = squaring on Z, which the docstring says stands in for the real tau."
       }
     ],
     "da-citation-misuse": [

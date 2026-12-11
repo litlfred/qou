@@ -14,7 +14,7 @@
     • PR #4559 (`DeltaLambdaDTModuliUnderdetermined`): matching `Δ_λ` as a
       Behrend-signed DT count UNDER-DETERMINES the moduli dimension (pins only
       parity + count `dim V_λ`); the Springer dimension `n(λ)` must enter from an
-      INDEPENDENT substrate map, and the residual obstruction it isolated is
+      INDEPENDENT aether map, and the residual obstruction it isolated is
       exactly the SINGLE-DEGREE CONCENTRATION: the substrate's natural coinvariant
       grading spreads `V_λ` across the fake-degree polynomial `f_λ(q)`, whose
       SIGNED evaluation `f_λ(-1)` is generically NOT `Δ_λ`.  Only selecting the
@@ -67,7 +67,7 @@
   factor through the ungraded Wedderburn algebra `⊕_λ End(V_λ)`, and the grading
   is not a function of that algebra (witnessed by `G_λ` vs `H_λ`).  It does NOT
   claim top-degree is excluded from every closure — an INDEPENDENT graded
-  substrate map (the a-function = Gröbner–Shirshov jet-order valuation, per
+  aether map (the a-function = Gröbner–Shirshov jet-order valuation, per
   `docs/coordination/option-e.md`) could still supply it; that map is the precise
   next obstruction.  It DOES answer the bean's exact question: the confinement SDP
   / canonical `T_w`, as constructed, does not force the projection.  Nothing here

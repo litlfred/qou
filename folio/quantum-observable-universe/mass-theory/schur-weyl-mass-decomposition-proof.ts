@@ -9,5 +9,5 @@ export default proof({
     "prop:markov-pair-z2",
     "def:atomic-braid",
   ],
-  cites: ["jimbo1986", "macdonald1995", "jones1987"],
+  cites: ["jimbo1986", "macdonald1995", "jones1987", "wenzl1988"],
 });

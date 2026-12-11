@@ -17,14 +17,14 @@ Empirical match: -0.67% from m_W anchor; +0.44% from m_Z anchor.
   ✓ Structural identity: 6/5 = |S_3| / |partitions(4)|
   ✓ Structural identity: Vol(B_3)/4 = 2G (Catalan)
   ✓ Algebraic shape: m_H_formula(m_W, h_0, etc.) is well-defined
-  ✓ The formula's components are computable from substrate + W anchor
+  ✓ The formula's components are computable from aether + W anchor
 
 ## What this file does NOT prove (sorry)
 
   ✗ That m_H_formula actually EQUALS m_H (requires categorical
     derivation of the 6/5 leading term + h^4 correction; both currently
     have ~1% empirical residuals)
-  ✗ Derivation of m_W from substrate (still external SM anchor)
+  ✗ Derivation of m_W from aether (still external SM anchor)
   ✗ The 6/5 leading term itself (PR #1154 NEGATIVE on direct match)
 
 ## Honest status

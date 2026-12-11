@@ -46,7 +46,7 @@ universe u v
 
     Here `xi_f p = ξ(f)(p)` and `bracket_q_xi_Xf p = [ξ, X_f]_q(p)` are the
     pointwise values over the ground ring `R_q`, and `q_inv` is the local
-    value of `q⁻¹` (the image of `q_inv_param` under the substrate
+    value of `q⁻¹` (the image of `q_inv_param` under the aether
     specialisation `ι : R_q → R_q`).
 
     LaTeX: `\label{def:q-reeb-vector-field}` -/

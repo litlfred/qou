@@ -1184,6 +1184,25 @@
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
         "notes": "Lean and narrative statements for 'CPT closure: D6 + D7 + D8 jointly imply $C \\\\cdot P \\\\cdot T$ preserves the Markov trace' are structurally aligned.",
         "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "86a6550f7404",
+          "ts": "584979e2ac03",
+          "lean": "22a4c39fc05d"
+        },
+        "result": "fail",
+        "notes": "Class is a predicate on an arbitrary carrier, trace and composite (satisfied by the identity); H_n(q) and the actual C, P, T absent",
+        "reviewed_at": "2026-12-11T16:40:40.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class CPTClosure (cpt-d6-d7-d8-closure.lean:100) has the single field cpt_trace_preserved : cpt_closure markovTrace cptComposite over free B, markovTrace and cptComposite; the .md's existence claim for actions on closed braids of H_n(q) is trivially met by cptComposite = id, and the .md's own refutation (braid inversion sends z to z - (q - q^-1)) is not formalised."
       }
     ],
     "da-citation-misuse": [
@@ -1353,6 +1372,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "86a6550f7404",
+          "ts": "584979e2ac03",
+          "lean": "22a4c39fc05d"
+        },
+        "result": "warn",
+        "notes": "Block's Lean is an honest conjecture over free (tr, cpt) plus a correct reduction lemma, but it is detached from the concrete C, P, T, and the md itself says the stated conjecture is refuted (σ0 trace z ↦ z − (q − q⁻¹)) with qCPT proved; those results live in HeckeTemperleyLieb/MarkovTraceSymmetries.lean (cpt_not_trace_preserving, qcpt_law), which the block's lean.ref does not point to. A conj: whose narrative records its own refutation needs a status decision. Class B/C.",
+        "reviewed_at": "2026-12-11T16:01:54.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "md: 'The composite C·P·T preserves the Markov trace' and, under 'Refutation in the stated form', 'This does not preserve the Markov trace: on σ0 ∈ B2 it changes z to z − (q − q⁻¹)'; 'qCPT (proved)'. Block Lean (cpt-d6-d7-d8-closure.lean): class CPTClosure (R) (B) (markovTrace : B → R) (cptComposite : B → B) with cpt_trace_preserved : cpt_closure markovTrace cptComposite (no instance) and theorem cptClosure_of_components (composite of trace-preserving maps preserves the trace, by rw). The refutation and qCPT are theorems cpt_not_trace_preserving (:257) and qcpt_law (:376) in lean/HeckeTemperleyLieb/MarkovTraceSymmetries.lean."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -1410,6 +1448,25 @@
         "severity": "minor",
         "evidence": "This is a conjecture block, so the Lean is not expected to prove the md claim -- but it previously claimed a stronger epistemic status than it had. The module docstring said the conjecture was 'axiomatised as a Lean class with no instance'. That was FALSE: CPTClosure carried ClosedBraid, markovTrace and cptComposite as FIELDS, so ClosedBraid := Unit, markovTrace := fun _ => 0, cptComposite := id inhabits it and a [CPTClosure R] binder assumed nothing. The class is now parameterised over (B, tr, cpt) and genuinely has no instance. Still open and unproved: each of the three component conjectures -- that the colour-sheet flavour swap, the braid-diagram mirror and Markov-trace word reversal individually preserve tr_M.",
         "notes": "SUPERSEDES an earlier entry of mine on this criterion, which is now inert by field_hash but stated one thing wrongly. It said the md edit 'did not create that debt' about sidecar staleness. Measured: the block was at needs-agent 30 before the edit and 40 after, so 30 was pre-existing and TEN are mine -- the whole trap-* family, which I have since re-adjudicated with evidence. Everything else in that entry stands. Substance: cpt_closure was a def returning inst.cpt_trace_preserved, the conjecture field handed back (AGENTS.md 3b-cond item 5). It is now a named Prop over caller-supplied data, asserting nothing (1a disposition 3). One implication became DERIVED: cptClosure_of_components proves that if C, P and T each preserve tr_M then so does C o P o T, which is exactly the md's claim that the three components 'collectively constitute the conjecture'. Bean qou-z9ws."
+      },
+      {
+        "field_hash": {
+          "md": "86a6550f7404",
+          "ts": "584979e2ac03",
+          "lean": "22a4c39fc05d"
+        },
+        "result": "fail",
+        "notes": "Class is a predicate on an arbitrary carrier, trace and composite (satisfied by the identity); H_n(q) and the actual C, P, T absent",
+        "reviewed_at": "2026-12-11T16:40:40.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class CPTClosure (cpt-d6-d7-d8-closure.lean:100) has the single field cpt_trace_preserved : cpt_closure markovTrace cptComposite over free B, markovTrace and cptComposite; the .md's existence claim for actions on closed braids of H_n(q) is trivially met by cptComposite = id, and the .md's own refutation (braid inversion sends z to z - (q - q^-1)) is not formalised."
       }
     ],
     "proof-no-self-assuming-projection": [

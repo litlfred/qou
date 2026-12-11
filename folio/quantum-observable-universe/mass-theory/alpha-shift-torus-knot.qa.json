@@ -280,6 +280,25 @@
         "reviewed_at": "2026-12-07T15:49:26.000Z",
         "reviewed_sha": "0c464f86b45ef7c54ab5f8fc8f1d3fae97490fa1",
         "evidence": "Re-stamped after removing construction-history notes. Item 2 restated to unique maximality for every (p,k); the proof block's full-twist content-sum valuation bound proves it, item 1 is the explicit monomial."
+      },
+      {
+        "field_hash": {
+          "md": "bf0eb11f5ac6",
+          "ts": "a09bc933899e",
+          "lean": "bd97374d4642"
+        },
+        "result": "pass",
+        "notes": "Both parts stated for all p = m+1, k ≥ 1 over any valued field with v(q) < 1: the column (1^p) has valuation v(q)^{−k(p−1)}, every other shape strictly smaller; seminormal representations, not assumed",
+        "reviewed_at": "2026-12-11T16:38:51.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "alpha_shift_torus_knot_seminormal (alpha-shift-torus-knot.lean:240) concludes, for μ ⊢ m+1 and the seminormal representation of gamma q m ^ k (the braid (σ_1⋯σ_m)^k), '(μ.rowLens = List.replicate (m + 1) 1 → v(trace) = v q ^ (-(k*m)))' and '(μ.rowLens ≠ List.replicate (m + 1) 1 → v(trace) < v q ^ (-(k*m)))'. With v(q) < 1 this is pole order exactly k(p−1) for V_{(1^p)} and strictly smaller for every other λ, i.e. the .md's parts 1–2; gcd(p,k) = 1 is not needed, so the Lean is at least as general."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1146,6 +1165,25 @@
         "reviewed_at": "2026-12-07T15:49:26.000Z",
         "reviewed_sha": "0c464f86b45ef7c54ab5f8fc8f1d3fae97490fa1",
         "evidence": "Re-stamped after removing construction-history notes. Statement now claims maximality for every (p,k); Lean alpha_shift_torus_knot is rfl on alphaShift p k := k*(p-1) and does not compute characters. Recorded in the .ts authorNotes for the formaliser."
+      },
+      {
+        "field_hash": {
+          "md": "bf0eb11f5ac6",
+          "ts": "a09bc933899e",
+          "lean": "bd97374d4642"
+        },
+        "result": "pass",
+        "notes": "Objection (only six pairs checked numerically) rebutted: the Lean proves the general statement via valuation bounds; the six pairs are the witness, not the proof",
+        "reviewed_at": "2026-12-11T16:38:51.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the .md says the six pairs 'are checked by exact computation', suggesting only finite evidence. Rebutted: alpha_shift_torus_knot_seminormal (line 240) is uniform in m and k, built from valuation_character_column, valuation_character_torus_le and contentSum2_bound, so S(B)'s general claim is proved; the braid-vs-knot invariance remark is prose and consistent with the Lean being stated for β_{p,k}."
       }
     ],
     "da-citation-misuse": [

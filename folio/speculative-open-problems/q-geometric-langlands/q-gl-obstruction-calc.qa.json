@@ -1300,6 +1300,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6939ff17dfb9",
+          "ts": "7ca965e1f780",
+          "lean": "2f03f6a6aa50",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/q_gl_obstruction_calc.lean"
+        },
+        "result": "fail",
+        "notes": "Self-assuming context: items 1-2 are class fields returned verbatim, q_flat/kappa_vanishes are free Props, item 3 is the bridge field plus arithmetic, item 4 weakened from density 1 to 'arbitrarily large'; lifting clause of item 2 absent",
+        "reviewed_at": "2026-12-11T16:16:39.000Z",
+        "reviewed_sha": "3b24c464eb76bb7087099c65048cd9e88d633ca6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement items: (1) F_q^intr = Θ⁻¹(κ0) ≠ 0 when κ0 ≠ 0; (2) q-flatness is vanishing of F_q^conn and lifting to level n needs κ0 ∈ nH²; (3) κ0 mod n = 0 iff n | χ(A); (4) κ0 ≢ 0 mod n at a density-1 set of n. Lean QOU.q_gl_obstruction_calc (InformationTheory/q_gl_obstruction_calc.lean:125) over QGlObstructionCalcContext returns ctx.intrinsic_curvature_nonzero and ctx.q_flatness_equiv (fields equal to items 1-2), derives (3) from field kappa_kummer_bridge (kappa_vanishes n ↔ chi_A % n = 0) plus kummer_divisibility_criterion, and proves (4) only as ∀ N, ∃ n > N not dividing χ. q_flat : Prop and kappa_vanishes : ℕ → Prop are unconstrained; (H-HKR), (H-tr) are not modelled (block caveat says so). The narrative proof explains via (H-HKR)/(H-tr), which the Lean does not encode."
       }
     ],
     "proof-rater-strategy-clarity": [

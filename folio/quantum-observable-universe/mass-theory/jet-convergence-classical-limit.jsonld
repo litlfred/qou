@@ -13,9 +13,6 @@
   "label": "conj:jet-convergence-classical-limit",
   "kind": "conjecture",
   "title": "Jet-filtered knot invariant converges to classical dimension-weighted average",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/conj-jet-filtered-knot-factor"
-  ],
   "cites": [
     "references/ivanov-olshanski2003",
     "references/feray-meliot2012",
@@ -30,7 +27,6 @@
     "jet-filtration",
     "fitted-input"
   ],
-  "leanRef": "qou:BraidKnotOctonion.jet_convergence_classical_limit",
   "text": "jet-convergence-classical-limit.md",
   "provenance": "authored"
 }

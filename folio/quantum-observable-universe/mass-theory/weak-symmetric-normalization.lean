@@ -57,12 +57,13 @@ def IsRootOfUnity {R : Type*} [Monoid R] (q : R) : Prop :=
   the carriers are exactly `T(2,4), T(2,6), T(2,8)` (`k ∈ {2,3,4}`),
   `H ↔ T(2,8)` is the singlet, and `W ↔ T(2,4)`, `Z ↔ T(2,6)` are doublets.
 
-  This restates the content of
-  `QOU.ParticleInteractions.EWHiggsTorusLinkTriplet` together with its
-  enumeration node `EWSectorEnumeration`
+  This restates, on the twist index `k`, the content of
+  `QOU.ParticleInteractions.EWHiggsTorusLinkTriplet` together with the
+  theorem `ew_enumeration` (the former enumeration node, now proved there
+  from the selection rule `IsEWCarrier`)
   (`knots-particles-confinement/electroweak-higgs-torus-link-triplet.lean`).
   That file is a content-block sibling, not a library module, so it cannot
-  be imported here; the restatement is kept field-for-field with it.
+  be imported here; there the statements are on braid words, here on `k`.
   No instance: the identification is open.
 -/
 -- @conjecture: primary

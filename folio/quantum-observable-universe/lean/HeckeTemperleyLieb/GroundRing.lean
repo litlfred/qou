@@ -12,7 +12,7 @@ Laurent polynomial ring `ℤ[q, q⁻¹]`.  This is an integral domain
 with no zero divisors.  Results do NOT require ℝ.
 
 **Note to reader**: all Lean proofs in this module work exclusively
-over `ℤ[q, q⁻¹]`.  Numerical evaluations at the substrate parameter
+over `ℤ[q, q⁻¹]`.  Numerical evaluations at the aether parameter
 `q₀ ≈ 1.1098` appear only in Chapter 7 (Physical Observations) and
 are NOT part of the formal chain.
 

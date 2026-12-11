@@ -1,7 +1,8 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:joint-tower-sdp-confinement",
+export default remark({
+  label: "rem:joint-tower-sdp-confinement",
+  renamedFrom: ["conj:joint-tower-sdp-confinement"],
   title:
     "Joint mass-tower confinement SDP at $q_0$ with GB-filtration + jet-order tracking",
   lean: {
@@ -26,6 +27,11 @@ export default conjecture({
     status: "verified",
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Kind changed conjecture -> remark (owner card 2026-12-11, \"Apply all\"): the block specifies an SDP and states no claim with a target, so it is a design remark. Label conj: -> rem:.",
+    },
     {
       kind: "note",
       date: "2026-11-28",

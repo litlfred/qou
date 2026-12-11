@@ -1224,6 +1224,25 @@
         "severity": "major",
         "evidence": "lean/QOU/Core/QAnalysis.lean:123-127: primitive_left : (coprod log_q).1 = log_q; primitive_right : (coprod log_q).2 = log_q; counit_eq_zero : counit log_q = 0 — exactly the antecedents of prim_rigid (QAnalysisUniqueness.lean:89-90), so prim_rigid l1.log_q ... : l1.log_q = 0.",
         "notes": "Lean QOU.QLogarithm.unique_of_prim_rigid mirrors the md wording, but prim_rigid is self-assuming: log_q itself satisfies (coprod log_q).1 = log_q, .2 = log_q and counit log_q = 0 (structure fields), so prim_rigid forces l1.log_q = 0 = l2.log_q directly; the conclusion is degenerate. Also 'primitive' is encoded as coprod x = (x, x) (a diagonal/grouplike shape), not Δx = x⊗1 + 1⊗x (Class D/C drift). Proposed fix: model primitivity as Δx = x⊗1+1⊗x in a real bialgebra, state rigidity on the D_q-fixed graded piece with a normalisation that log_q does not trivially meet, or restate as conjecture with a bean."
+      },
+      {
+        "field_hash": {
+          "md": "c3e7dc2dd015",
+          "ts": "747d6716f4db",
+          "lean": "09e89c9d0beb"
+        },
+        "result": "fail",
+        "notes": "Conjecture block whose lean.ref still resolves to QLogarithm.unique_of_prim_rigid, whose prim_rigid hypothesis (primitive with zero counit vanishes) is self-assuming - the .md and proof text say it 'would force log_q = 0' - and which encodes primitivity as coprod x = (x, x), not Delta x = x(x)1 + 1(x)x. Does not encode the conjecture (class A/C).",
+        "reviewed_at": "2026-12-11T15:56:40.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures at most one primitive p with E_q(p) = exp_q, and says '\"every primitive with vanishing counit is zero\" is false here'. The proof text adds 'The stronger hypothesis ... is not available, since log_q itself is such a primitive and the hypothesis would force log_q = 0.' The .ts lean ref is 'qou:QOU.QLogarithm.unique_of_prim_rigid', whose statement (witness extract in q-logarithm-unique.lean:40-47) takes '(prim_rigid : forall x : H, (l1.coprod x).1 = x -> (l1.coprod x).2 = x -> l1.counit x = 0 -> x = 0)' - exactly that rejected hypothesis, with primitivity as coprod x = (x, x). The 2026-12-08 status note concedes it 'is self-assuming ... forces log_q = 0'."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1293,6 +1312,27 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c3e7dc2dd015",
+          "ts": "747d6716f4db",
+          "lean": "09e89c9d0beb",
+          "lean_ref": "35b80d516633",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/QAnalysisUniqueness.lean"
+        },
+        "result": "fail",
+        "notes": "Lean ref still names QLogarithm.unique_of_prim_rigid, whose prim_rigid hypothesis (every primitive with zero counit is 0) is met by log_q itself and so forces log_q = 0; the .md explicitly says that form is false. Primitivity is also encoded as coprod x = (x, x), not Δx = x⊗1 + 1⊗x.",
+        "reviewed_at": "2026-12-11T16:58:50.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QLogarithm.unique_of_prim_rigid (QAnalysisUniqueness.lean:83) assumes prim_rigid : ∀ x, (coprod x).1 = x → (coprod x).2 = x → counit x = 0 → x = 0 and concludes l₁.log_q = l₂.log_q. The .md: '\"every primitive with vanishing counit is zero\" is false here, and the conjecture rests on the normalisation E_q(p) = exp_q and on the grading'; neither E_q nor the grading appears in the Lean."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1565,6 +1605,27 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c3e7dc2dd015",
+          "ts": "747d6716f4db",
+          "lean": "09e89c9d0beb",
+          "lean_ref": "35b80d516633",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/QAnalysisUniqueness.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B)'s hypothesis is self-defeating for any genuine log_q, as the .md itself states, and E_q(ℓ) = exp_q is absent, so the Lean is a vacuous fake of the conjecture.",
+        "reviewed_at": "2026-12-11T16:58:50.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: S(B) conjectures uniqueness of a primitive p with E_q(p) = exp_q in the graded completion; L(B) (QAnalysisUniqueness.lean:83) instead assumes zero-dimensional primitive rigidity, which the .md rejects as false, with a non-standard encoding of primitivity. The .ts acknowledges this but keeps the lean.ref."
       }
     ],
     "da-citation-misuse": [

@@ -117,6 +117,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "eb3fe826370d",
+          "ts": "45b696341cfe",
+          "lean": "c384b785faa6"
+        },
+        "result": "fail",
+        "notes": "sibling Lean is a vacuous existential ∃ κ, κ = gramKappa … (self-flagged)",
+        "reviewed_at": "2026-12-11T16:42:59.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The block is a conjecture with no lean.ref, but its sibling gram_determinant_plancherel_ratio (predicted-spectra/gram-determinant-plancherel-ratio.lean) concludes ∃ κ : ℝ, κ = gramKappa n q_factorial n_factorial cs cw by ⟨_, rfl⟩, over a placeholder CharacterDecomposition with free ℝ-valued fields. Its own docstring says the statement does not carry the claim; the CS Gram ratio is never denoted."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -378,6 +397,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "eb3fe826370d",
+          "ts": "45b696341cfe",
+          "lean": "c384b785faa6"
+        },
+        "result": "fail",
+        "notes": "sibling Lean is vacuously true and does not mention the Gram ratio",
+        "reviewed_at": "2026-12-11T16:42:59.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: the only Lean for the block is a tautological existential over a free placeholder structure. The objection survives; the .md admits the product is not yet well defined, but the sibling still presents a theorem."
       }
     ],
     "da-citation-misuse": [

@@ -42,7 +42,7 @@ namespace QOU.FluidDynamics
     conjecture proper: enstrophy is unbounded on every punctured
     neighbourhood of $q = 1$. -/
 class CriticalExponent where
-  /-- Enstrophy of the flow at substrate parameter $q$. -/
+  /-- Enstrophy of the flow at aether parameter $q$. -/
   enstrophy : ℝ → ℝ
   /-- The critical exponent governing the asymptotic
       $\mathrm{enstrophy}(q) \sim |q-1|^{-\gamma_c}$ as $q \to 1$. -/
@@ -55,7 +55,7 @@ class CriticalExponent where
   /-- **The conjecture itself.**  The enstrophy diverges as $q \to 1$:
       on *every* punctured neighbourhood of $q = 1$ it exceeds every
       bound $M$.  This is the finite-time-blowup statement at the
-      substrate-parameter level.
+      aether-parameter level.
 
       The `1 < q ∧ q - 1 < ε` conjunct localises the divergence at
       $q = 1$ and is essential: without it the field asserts only that
@@ -66,7 +66,7 @@ class CriticalExponent where
       `docs/audits/2026-08-29-q-ns-conjecture-statement-strength-probe.lean`).
 
       The neighbourhood is one-sided, matching the statement's
-      $q \to 1^{+}$ and the substrate regime $q > 1$.
+      $q \to 1^{+}$ and the aether regime $q > 1$.
 
       The field asserts unboundedness on every right-neighbourhood of
       $1$, which is weaker than the accompanying asymptotic

@@ -27,11 +27,8 @@
     "rung-selection",
     "bar-invariant",
     "level-selection-rule",
-    "closure-tier-a",
-    "phase-1-discharge"
+    "open-conjecture"
   ],
-  "leanRef": "qou:QOU.BraidKnot.AveragingResonanceRule.AveragingResonanceRule",
   "text": "averaging-resonance-rule.md",
-  "leanSource": "averaging-resonance-rule.lean",
   "provenance": "authored"
 }

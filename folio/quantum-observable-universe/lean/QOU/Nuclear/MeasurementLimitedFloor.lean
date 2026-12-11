@@ -17,7 +17,7 @@ This file supplies the missing *gate arithmetic* that composes with them:
 an observable whose prediction error is at least one experimental sigma
 automatically misses the 100x target (sigma/100) by a factor >= 100. The
 premise `sigma <= err` is exactly what the anchor-dependence theorems
-establish structurally (absent a substrate-q_0 derivation) and what the L2
+establish structurally (absent an aether-q_0 derivation) and what the L2
 dashboard measures concretely for Q_beta (err = 1248 ppb >= sigma = 779.7
 ppb). Nothing here claims the premise; the theorems make the *consequence*
 ("the 100x target is out of reach by >= 100x") a one-step composition
@@ -53,7 +53,7 @@ theorem hundredfold_target_unreachable (σ err : ℝ) (hσ : 0 < σ) (h : σ ≤
 
 /-- Contrapositive, the actionable reading: beating the 100x target forces the
 prediction error strictly below one experimental sigma — i.e. below the
-measurement floor. Absent a substrate-q_0 derivation, the anchor-dependence
+measurement floor. Absent an aether-q_0 derivation, the anchor-dependence
 theorems exclude exactly this for the c_3-routed observables. -/
 theorem err_lt_sigma_of_beats_target (σ err : ℝ) (hσ : 0 < σ)
     (hbeat : err < σ / 100) : err < σ := by

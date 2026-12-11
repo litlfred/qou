@@ -13,7 +13,7 @@ sorry-free bodies of work that look like they collide, and this file proves they
 
 **One side.** `QOU/QBeta/SingleCrossingAlwaysBinds.lean` proves that a **single-crossing**
 interface can never unbind: its scalar is `μ = z + d` with `d ∈ [-h, 0]`, which lies in
-`(0,1)` at the substrate anchor, so `B = −α·log μ > 0` (`single_crossing_binds`). Its
+`(0,1)` at the aether anchor, so `B = −α·log μ > 0` (`single_crossing_binds`). Its
 `t3_grading_cannot_unbind_pp` adds that the `T₃` / writhe grading cannot rescue the sign,
 and its docstring states the conclusion in strong terms — the framework "picked a sign that
 makes unbinding **impossible**, whatever the magnitude".
