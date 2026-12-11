@@ -22,3 +22,5 @@ Ratchet: scripts/transcendental-per-theorem-audit.py --check (strict lean-qa row
 Target: Transcendental shrinks from 955 modules to Realisation + Bridges + T3 citations + rate-free named conjectures (estimate 20–40 modules).
 
 Children: qou-tnz1 … qou-tnzb. Sits under epic qou-dk7p.
+
+2026-12-11 count (main 08df7223c55): per-theorem debt 5612 (baseline 6814, 216 drained); gate RED, grew 65 (first: Audit/OldVolumeCarriersRefuted 0→4, BraidKnotOctonion/BorromeanLevelCut 0→6, KashaevConstantCut 0→9). QOU/Transcendental holds 2974 .lean files, 35 in Bridges + Realisation (target 20–40 total). Children: 5 done, 3 in progress, 14 todo (tnz+sdx). Parent umbrella: qou-stm0.
