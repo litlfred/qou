@@ -92,9 +92,8 @@ theorem sub_right (a b b' : A) : β a (b - b') = β a b - β a b' := by
   change β.toFun a (b - b') = β.toFun a b - β.toFun a b'
   linear_combination -h
 
-theorem sum_right {ι : Type*} (s : Finset ι) (a : A) (f : ι → A) :
+theorem sum_right {ι : Type*} [DecidableEq ι] (s : Finset ι) (a : A) (f : ι → A) :
     β a (∑ i ∈ s, f i) = ∑ i ∈ s, β a (f i) := by
-  classical
   induction s using Finset.induction_on with
   | empty => simp
   | insert j s hj ih =>
