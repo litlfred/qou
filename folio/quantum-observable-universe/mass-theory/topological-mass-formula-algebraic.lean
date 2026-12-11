@@ -75,10 +75,14 @@ is tied to `q` by the hypothesis `u = q² + 1`, so `u⁻¹` is the inverse of `q
 Markov parameter `z = q³ (q²+1)⁻¹` and the Hecke parameter `h = q − q⁻¹` lie in `L`, hence
 so does every polynomial in `z` with coefficients in `ℤ[h]`.
 
-Item 1 of the proposition is conditional: the Markov trace `tr_M(β)` enters as an element
-`trM : R` with the hypothesis `trM ∈ ℤ[z, h]`, which is item 1 of the cleared mass trace
-conjecture (`conj:full-pole-structure-mass-trace`, bean qou-3dh8). The theorem does not
-prove that hypothesis. -/
+Item 1 of the proposition is conditional, on two stated hypotheses. The Markov trace
+`tr_M(β)` enters as an element `trM : R` together with a finite family indexed by `s`:
+(i) the Hecke normal-form expansion `trM = Σ_w c w * t w`, with coefficients
+`c w ∈ ℤ[h]` (the normal form of `β` is a `ℤ[h]`-combination of standard basis elements
+`T_w`, and the trace is linear; `t w` stands for `tr_M(T_w)`); and (ii) `t w ∈ ℤ[z, h]` for
+each `w`, which is item 1 of the cleared mass trace conjecture
+(`conj:full-pole-structure-mass-trace`, bean qou-3dh8). The theorem proves neither
+hypothesis; it proves that they put `trM` in `L`. -/
 
 namespace QOU.Torsion
 
@@ -115,15 +119,26 @@ theorem algebraicMass_unique {R : Type*} [CommRing R] (w : Rˣ) (Φ₁ m : R) :
   · rintro rfl; rw [mul_assoc, w.inv_mul, mul_one]
 
 /-- **prop:topological-mass-formula-algebraic**, bundled.
-Item 1 (conditional): if `u = q² + 1` and the Markov trace `trM` lies in `ℤ[z, h]`
-(item 1 of `conj:full-pole-structure-mass-trace`, taken as the hypothesis `htr`), then
-`trM ∈ ℤ[q^{±1}][(q²+1)^{-1}]`. Item 2: `𝔪_alg = Φ₁ / ℏ_q²` is the unique solution of
-`𝔪 · ℏ_q² = Φ₁`. -/
+Item 1 (conditional): let `u = q² + 1`. Assume the Hecke normal-form expansion
+`trM = Σ_{w ∈ s} c w * t w` with `c w ∈ ℤ[h]` (hypotheses `hc`, `hβ`: the normal form of
+`β` is a `ℤ[h]`-combination of the `T_w` and the trace is linear, `t w = tr_M(T_w)`), and
+assume `t w ∈ ℤ[z, h]` for every `w` (hypothesis `ht`, item 1 of
+`conj:full-pole-structure-mass-trace`). Then `trM ∈ ℤ[q^{±1}][(q²+1)^{-1}]`.
+Item 2: `𝔪_alg = Φ₁ / ℏ_q²` is the unique solution of `𝔪 · ℏ_q² = Φ₁`. -/
 theorem topological_mass_formula_algebraic {R : Type*} [CommRing R] (q u w : Rˣ) (Φ₁ : R)
-    (hu : (u : R) = (q : R) ^ 2 + 1) (trM : R)
-    (htr : trM ∈ Algebra.adjoin ℤ {(q : R) ^ 3 * ↑u⁻¹, (q : R) - ↑q⁻¹}) :
+    (hu : (u : R) = (q : R) ^ 2 + 1)
+    {ι : Type*} (s : Finset ι) (c t : ι → R) (trM : R)
+    (hc : ∀ i ∈ s, c i ∈ Algebra.adjoin ℤ {(q : R) - ↑q⁻¹})
+    (ht : ∀ i ∈ s, t i ∈ Algebra.adjoin ℤ {(q : R) ^ 3 * ↑u⁻¹, (q : R) - ↑q⁻¹})
+    (hβ : trM = ∑ i ∈ s, c i * t i) :
     trM ∈ preTauRing q u ∧
-    ∀ m : R, m * (w : R) = Φ₁ ↔ m = Φ₁ * ↑w⁻¹ :=
-  ⟨(preTau_mem q u hu).2.2.2 htr, fun m => algebraicMass_unique w Φ₁ m⟩
+    ∀ m : R, m * (w : R) = Φ₁ ↔ m = Φ₁ * ↑w⁻¹ := by
+  refine ⟨?_, fun m => algebraicMass_unique w Φ₁ m⟩
+  have hle := (preTau_mem q u hu).2.2.2
+  subst hβ
+  refine Subalgebra.sum_mem _ fun i hi => Subalgebra.mul_mem _ (hle ?_) (hle (ht i hi))
+  have hs : ({(q : R) - ↑q⁻¹} : Set R) ⊆ {(q : R) ^ 3 * ↑u⁻¹, (q : R) - ↑q⁻¹} := by
+    intro x hx; exact Or.inr hx
+  exact Algebra.adjoin_mono hs (hc i hi)
 
 end QOU.Torsion
