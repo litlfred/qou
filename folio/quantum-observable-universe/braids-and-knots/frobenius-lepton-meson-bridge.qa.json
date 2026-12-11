@@ -172,6 +172,44 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "lean.ref QOU.BraidsAndKnots.standard_restricts_to_both_leptons (braids-and-knots/frobenius-lepton-meson-bridge.lean:501) is '(branchingH3H2 1 0 = 1 ∧ branchingH3H2 1 1 = 1) ∧ (∀ a b c : ℤ, (σ2-invariance of both axes for mesonSigma2Lin a b c) ↔ b = 0)', proved by '⟨⟨rfl, rfl⟩, ...⟩'. The restriction/multiplicity claim is read off a hand-written lookup table branchingH3H2 (definitional laundering), and the decoupling conjunct is a generic fact about any symmetric 2x2 integer matrix, not about the Hoefsmit block with b = sqrt(a_ρ a_-ρ + 1). The substantive content (mesonStandard_restrict_equiv :315, hom_restrict_leptonSym/Anti_equiv) exists in the file but is not the referenced declaration.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "80689ba1cb56",
+          "ts": "4b47adbeabe3",
+          "lean": "a2f21a219599"
+        },
+        "result": "pass",
+        "notes": "Fix (b)+(c): new theorem frobenius_lepton_meson_bridge bundles the substantive declarations already in the file (explicit H2-isomorphism Res V_(2,1) = V_(2) + V_(1,1), Schur non-isomorphism, decoupling iff b = 0 for the actual Hoefsmit entries P.b, rank-one Hom spaces on both sides of Frobenius reciprocity), replacing the lookup-table reference. Narrative proof rewritten to follow the Lean's route (seminormal basis, sigma_1 diagonal, [2]_q != 0 forces multiplicity one, restriction-coinduction adjunction); Ind = Coind for the symmetric Hecke algebras is cited (geckpfeiffer2000). Lean holds for any seminormal data satisfying the Hecke and braid relations.",
+        "reviewed_at": "2026-12-11T19:14:33.000Z",
+        "reviewed_sha": "1e07de282ce0e25bcd99dd853898f168fa1320d9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "braids-and-knots/frobenius-lepton-meson-bridge.lean: frobenius_lepton_meson_bridge (end of file); frobenius-lepton-meson-bridge-proof.md:1"
+      },
+      {
+        "field_hash": {
+          "md": "80689ba1cb56",
+          "ts": "d0bfc903cb51",
+          "lean": "a2f21a219599"
+        },
+        "result": "pass",
+        "notes": "Re-recorded after the .ts gained a status note naming the Lean declarations (voice-leak pass) so the field hash is current; substance as the previous entry: frobenius_lepton_meson_bridge bundles the explicit restriction isomorphism, Schur, decoupling iff b = 0 and rank-one Frobenius reciprocity.",
+        "reviewed_at": "2026-12-11T19:22:39.000Z",
+        "reviewed_sha": "66c411712977f45404b9424f47d78574cedc41ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "braids-and-knots/frobenius-lepton-meson-bridge.lean frobenius_lepton_meson_bridge"
       }
     ],
     "proof-statement-integrity": [

@@ -115,6 +115,25 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "lean.ref QOU.BraidsAndKnots.pontryagin_dual_coxeter_character_structural (pontryagin-dual-coxeter-character.lean:98) proves only '(∀ (φ ψ : ZMod 2 →+ ZMod 2), φ 1 = ψ 1 → φ = ψ) ∧ Equiv.Perm.sign (Equiv.swap 0 1 : Fin n) = -1'. The narrative claims S_n^ab ≅ Z/2 and Hom(Z/2, C^×) ≅ Z/2 canonically via the sign character, plus the identification with the bar-involution Z/2. None of these is stated: no abelianisation, no C^×-valued character group (endomorphisms of ZMod 2 are used instead), no isomorphism, no bar involution; sign(swap 0 1) = -1 is only surjectivity of sign, not that it is the abelianisation. Stub weakening (Class A): true, sorry-free facts that do not carry the theorem. The .ts caveat already admits this. Fix: prove Abelianization (Perm (Fin n)) ≃* Multiplicative (ZMod 2) for n ≥ 2 (via sign and Mathlib's closure of swaps), and (ZMod 2 →* ℂˣ) ≃ ZMod 2 (or Multiplicative (ZMod 2) →* ℂˣ), bundled; drop or separately formalise the bar-involution sentence.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "11a1c4841a18",
+          "ts": "22dab500c11d",
+          "lean": "ecc4bce84b6f"
+        },
+        "result": "warn",
+        "notes": "Fix (b)+(c): new Lean proves the theorem's mathematical content: abelianizationPermEquivSign (S_n^ab = {+-1} via the sign, n >= 2, from conjugacy of transpositions and swap induction), characters_units_int + signCharC_ne_one (Hom({+-1}, C^x) is exactly {1, inclusion}), and the bundle pontryagin_dual_coxeter_character (non-trivial character pulled back to S_n is the sign). lean.ref repointed; narrative proof rewritten to explain this route. Warn, not pass, only because the statement's last sentence (same Z/2 as the bar involution) is not formalised; owner decision noted in the .ts.",
+        "reviewed_at": "2026-12-11T19:26:39.000Z",
+        "reviewed_sha": "0c014296962dca536b10aee27f8d4dcc8989236a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "braids-and-knots/pontryagin-dual-coxeter-character.lean section Abelianisation; pontryagin-dual-coxeter-character.md:3"
       }
     ],
     "proof-statement-integrity": [

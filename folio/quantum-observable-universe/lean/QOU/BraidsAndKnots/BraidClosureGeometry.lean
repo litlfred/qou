@@ -189,4 +189,50 @@ theorem three_strand_period (W : List (Letter 3)) :
     have := Nat.le_of_dvd (by norm_num) hd
     interval_cases k <;> simp_all
 
+/-! ## The proposition, items 1–4 together -/
+
+/-- **Odd words in `B₃`: genus `(L − 3)/2`.** An odd-length word on three strands closes to two
+components, so the count `χ = 3 − L = 2 − 2g − C` of `seifert_genus` gives `2g = L − 3`. -/
+theorem odd_word_genus (W : List (Letter 3)) (hW : Odd W.length) (g : ℤ)
+    (hχ : (3 - W.length : ℤ) = 2 - 2 * g - numComponents W) :
+    2 * g = W.length - 3 := by
+  rw [odd_word_two_components W hW] at hχ
+  push_cast at hχ
+  linarith
+
+/-- **The proposition `prop:braid-closure-geometry`, items 1–4.**
+1. the cycle lengths of `π_W` sum to `n`, their lcm is the order of `π_W`, and the positions recur
+   after `m` traversals iff that lcm divides `m`;
+2. the rotor pair keeps squared distance `a₀² = (2h)²`, over any commutative ring, and a spectator
+   at offset `|d| ≥ 3h` keeps squared distance at least `(2h)²` from both rotor points, over any
+   strictly ordered commutative ring;
+3. `χ = n − L = 2 − 2g − C` gives `2g = L − n − C + 2`;
+4. on three strands the period is 1, 2 or 3 revolutions, and an odd word closes to two components
+   with braid-Seifert genus `(L − 3)/2`.
+The identification of closure components with cycles of `π_W` (`componentLengths` is defined that
+way) and Seifert's `χ = n − L` (a hypothesis of item 3) are cited, not formalised. -/
+theorem braid_closure_geometry :
+    (∀ {n : ℕ} (W : List (Letter n)),
+        (componentLengths W).sum = n ∧
+        (componentLengths W).lcm = orderOf (strandPerm W) ∧
+        ∀ m : ℕ, strandPerm W ^ m = 1 ↔ (componentLengths W).lcm ∣ m) ∧
+    (∀ {R : Type} [CommRing R] (mx my h c s : R), c ^ 2 + s ^ 2 = 1 →
+        ((mx + h * c) - (mx - h * c)) ^ 2 + ((my + h * s) - (my - h * s)) ^ 2 = (2 * h) ^ 2) ∧
+    (∀ {K : Type} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] (d c s h ε : K),
+        0 ≤ h → c ^ 2 + s ^ 2 = 1 → 3 * h ≤ |d| → (ε = 1 ∨ ε = -1) →
+        (2 * h) ^ 2 ≤ (d - ε * h * c) ^ 2 + (ε * h * s) ^ 2) ∧
+    (∀ n L C g : ℤ, n - L = 2 - 2 * g - C → 2 * g = L - n - C + 2) ∧
+    (∀ W : List (Letter 3),
+        ((componentLengths W).lcm = 1 ∨ (componentLengths W).lcm = 2 ∨
+          (componentLengths W).lcm = 3) ∧
+        (Odd W.length → numComponents W = 2 ∧
+          ∀ g : ℤ, (3 - W.length : ℤ) = 2 - 2 * g - numComponents W →
+            2 * g = W.length - 3)) :=
+  ⟨fun W => ⟨sum_componentLengths W, lcm_componentLengths W, period_iff W⟩,
+   fun mx my h c s hcs => rotor_pair_dist mx my h c s hcs,
+   fun d c s h ε hh hcs hd hε => spectator_clear d c s h hh hcs hd ε hε,
+   fun n L C g hχ => seifert_genus n L C g hχ,
+   fun W => ⟨three_strand_period W, fun hW =>
+     ⟨odd_word_two_components W hW, fun g hg => odd_word_genus W hW g hg⟩⟩⟩
+
 end QOU.BraidsAndKnots.BraidClosure

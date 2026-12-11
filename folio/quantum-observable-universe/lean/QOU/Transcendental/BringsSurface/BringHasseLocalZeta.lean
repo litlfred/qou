@@ -182,4 +182,33 @@ example (i : Fin 8) : ‖bringLocalZeta7.eigenvalues i‖ = (7 : ℝ) ^ (1 / 2 :
   have := hasseLocalZeta_norm 7 2 (by norm_num) (by norm_num) i
   simpa using this
 
+/-- Under the strict inequality `a² < 4p` the Frobenius root is not real, so the two roots of
+`X² − aX + p` are a genuinely complex-conjugate pair. -/
+theorem hasseRoot_im_ne_zero (p a : ℤ) (h : a ^ 2 < 4 * p) : (hasseRoot p a).im ≠ 0 := by
+  rw [hasseRoot_im]
+  have h' : (0 : ℝ) < 4 * (p : ℝ) - (a : ℝ) ^ 2 := by
+    have : ((a ^ 2 : ℤ) : ℝ) < ((4 * p : ℤ) : ℝ) := by exact_mod_cast h
+    push_cast at this; linarith
+  exact div_ne_zero (Real.sqrt_pos.mpr h').ne' two_ne_zero
+
+/-- **The proposition `prop:bring-frobenius-traces`, bundled.** At each of the ten listed pairs
+`(p, a_p)`: the projective point count of 50a1 gives `a_p`; the strict Hasse inequality
+`a_p² < 4p` holds; the local factor with eigenvalues `α, ᾱ` (four times each), the one the cited
+isogeny `J(ℬ) ~ E⁴` and Weil rationality assign to Bring's curve, has characteristic polynomial
+`(X² − a_p X + p)⁴` (the reversed form of `(1 − a_pT + pT²)⁴`); its roots are a non-real conjugate
+pair; and every one of them has modulus `p^{1/2}`. -/
+theorem bring_frobenius_traces :
+    ∀ x ∈ bringFrobeniusTraces,
+      ec50a1Trace x.1.toNat = x.2 ∧ x.2 ^ 2 < 4 * x.1 ∧
+      ∃ (hp : 0 < x.1) (h : x.2 ^ 2 ≤ 4 * x.1),
+        (hasseLocalZeta x.1 x.2 hp h).charPoly
+            = (Polynomial.X ^ 2 - Polynomial.C (x.2 : ℂ) * Polynomial.X
+                + Polynomial.C (x.1 : ℂ)) ^ 4 ∧
+        (hasseRoot x.1 x.2).im ≠ 0 ∧
+        ∀ i : Fin 8, ‖(hasseLocalZeta x.1 x.2 hp h).eigenvalues i‖ = (x.1 : ℝ) ^ (1 / 2 : ℝ) := by
+  intro x hx
+  obtain ⟨hp, hlt⟩ := bring_hasse_table x hx
+  exact ⟨ec50a1Trace_table x hx, hlt, hp, hlt.le, hasseLocalZeta_charPoly _ _ hp hlt.le,
+    hasseRoot_im_ne_zero _ _ hlt, hasseLocalZeta_norm _ _ hp hlt.le⟩
+
 end QOU.AlgebraicSubstrate

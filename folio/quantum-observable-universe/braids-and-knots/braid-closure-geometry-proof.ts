@@ -5,7 +5,7 @@ export default proof({
   of: "prop:braid-closure-geometry",
   title: "Proof of the closed-braid geometry",
   uses: ["prop:braid-closure-geometry"],
-  lean: { ref: "qou:QOU.BraidsAndKnots.BraidClosure.lcm_componentLengths" },
+  lean: { ref: "qou:QOU.BraidsAndKnots.BraidClosure.braid_closure_geometry" },
   authorNotes: [
     {
       kind: "status",

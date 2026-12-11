@@ -1078,6 +1078,44 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "QOU.BraidsAndKnots.hoefsmit_b_sq_eq_q3_over_q2sq (braids-and-knots/hoefsmit-binding-amplitude.lean:119): '(hq2 : qInt2 q ≠ 0) : qInt3 q / (qInt2 q) ^ 2 = 1 - 1 / (qInt2 q) ^ 2' — a q-integer identity ([3] = [2]^2 - 1) that never mentions b or the Hoefsmit matrix. Narrative: 'The off-diagonal element b of the Hoefsmit seminormal matrix for the standard representation (2,1) of H_3(q) satisfies b^2 = [3]_q/[2]_q^2'. The load-bearing step a_rho·a_{-rho} = -1/[2]_q^2 with b^2 = a_rho a_{-rho} + 1 (prf block) has no Lean counterpart; binding_amplitude_iff only relates two forms of an unconstrained b. The .ts caveat concedes this. Lean proves less (the identification of b is the content).",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "a13fabf90835",
+          "ts": "e7e0d6052020",
+          "lean": "2761c147e613"
+        },
+        "result": "pass",
+        "notes": "Fix (b)+(c): new Lean derives the amplitude from the seminormal entries: seminormal_denominators_mul ((1-q^-4)(1-q^4) = -h^2[2]^2), hoefsmit_diag_product (a_2 a_-2 [2]^2 = -1 for q^4 != 1, integral domain), hoefsmit_offdiag_sq (b^2 = a_2 a_-2 + 1 implies b^2[2]^2 = [3] and (1-b^2)[2]^2 = 1, ring-first) and hoefsmit_b_sq_ratio (field quotient form, exactly the statement). lean.ref repointed to hoefsmit_b_sq_ratio; stale caveat replaced by a status note; narrative proof gains a paragraph explaining the division-free route. Old declarations kept.",
+        "reviewed_at": "2026-12-11T19:16:11.000Z",
+        "reviewed_sha": "1e07de282ce0e25bcd99dd853898f168fa1320d9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "braids-and-knots/hoefsmit-binding-amplitude.lean: hoefsmit_offdiag_sq, hoefsmit_b_sq_ratio (section SeminormalEntries); hoefsmit-binding-amplitude-proof.md last paragraph"
+      },
+      {
+        "field_hash": {
+          "md": "a13fabf90835",
+          "ts": "9560d977c63a",
+          "lean": "2761c147e613"
+        },
+        "result": "pass",
+        "notes": "Re-recorded after the final .ts edit (keeps the 2026-11-29 caveat beside the new status note) so the field hash is current; content as in the previous entry: hoefsmit_offdiag_sq derives b^2[2]^2 = [3] from the seminormal entries (ring-first, integral domain, q^4 != 1); lean.ref hoefsmit_b_sq_ratio is the quotient form of the statement.",
+        "reviewed_at": "2026-12-11T19:16:33.000Z",
+        "reviewed_sha": "1e07de282ce0e25bcd99dd853898f168fa1320d9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "braids-and-knots/hoefsmit-binding-amplitude.lean section SeminormalEntries; hoefsmit-binding-amplitude-proof.md last paragraph"
       }
     ],
     "proof-no-axiom-growth": [
