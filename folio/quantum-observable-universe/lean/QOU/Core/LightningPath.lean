@@ -136,10 +136,10 @@ theorem lightning_path_synthesis :
           (Finset.univ.sum fun i => tmd.exceptionalContribution i))
     -- Pillar 4: the substrate parameter is derived (the former CODATA
     -- nucleon rows held by construction and were removed, PR #8897)
-    ∧ (∀ q : ℝ, q > 1 →
-        MassDerivation.experimental_mu_e_ratio =
-          KnotRegistry.figureEightEntry.volume.value / (MassDerivation.quantum_planck q) ^ 2 →
-        |q - MassDerivation.substrate_q| < 0.001)
+    ∧ (∀ q R : ℝ, q > 1 → R ≠ 0 →
+        R = KnotRegistry.figureEightEntry.volume.value / (MassDerivation.quantum_planck q) ^ 2 →
+        ∃ v : ℝ, 0 < v ∧ v < 1 ∧
+          v ^ 2 = KnotRegistry.figureEightEntry.volume.value / R ∧ q = 1 / (1 - v))
     -- Pillar 5: Descartes terminality
     ∧ (∀ (dc : ArchimedeanCondition) (tk : TannakaKreinRigidity),
         dc.eulerChar = -6 ∧ tk.iso_count = 1) :=

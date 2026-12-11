@@ -40,20 +40,6 @@ attribute [local instance] Matrix.seminormedAddCommGroup
 
 namespace MvPolynomial
 
-section Map
-
-variable {R S : Type*} [CommRing R] [CommRing S]
-
-/-- `map` commutes with `ofBox`: applying a ring hom to the coefficient vector is applying it to
-the polynomial. -/
-theorem map_ofBox {m : ℕ} (f : R →+* S) (r : Fin m → ℕ) (c : (Fin m →₀ ℕ) → R) :
-    map f (ofBox r c) = ofBox r (fun n => f (c n)) := by
-  classical
-  rw [ofBox, ofBox, map_sum]
-  exact Finset.sum_congr rfl (fun n _ => map_monomial f n (c n))
-
-end Map
-
 section IntegralBasis
 
 variable {K : Type*} [Field K] [NumberField K]
