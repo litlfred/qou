@@ -86,3 +86,14 @@ Enumeration therefore cannot pick the cell: the constraint is not existence but 
 so finding the cell needs a principle that fixes w (a derived cell word), never a choice by the miss. The only
 parameter-free central words are the identity (0), z₀ (−9.0 MeV), z₁ (undefined) and z₂ (+∞), and none of them is
 a finite positive cell.
+
+## q-strand average over all ⁴He strand routings (preregistered in `PREREGISTRATION_QSTRAND.md`)
+Carl's suggestion (18:31Z). All 1296 routings ((S₃)⁴ relabellings of the PR 13472 route endpoints; P_(2,1) cells,
+cup–cap "over") were computed exactly in ball arithmetic (`probe_qstrand.jsonl`, `summarise_qstrand.out.txt`):
+
+- B over routings: min **13.97**, max **16.38** MeV (identity route 15.77). Histogram: 13 → 1, 14 → 293, 15 → 961,
+  16 → 41 (MeV floor: count).
+- q-weighted average (q^{2 Σ inv(πᵢ)}, Hecke divided-power weights): **15.24 MeV**. Uniform average: 15.29 MeV.
+- The free trace does not depend on the routing, so every positive-weight strand average lies in [13.97, 16.38] MeV.
+  Strand averaging cannot reach the comparison value (28.30 MeV) for any positive weights. That is a no-go for strand
+  averaging on this route family, and nothing is chosen.
