@@ -28,7 +28,7 @@
     "convention-d",
     "trace-convention"
   ],
-  "leanRef": "qou:QOU.QBeta.GramSignature.markov_star_nonneg",
+  "leanRef": "qou:QOU.MassTheory.Backing.MarkovGramStarPositive.markov_gram_star_positive",
   "text": "markov-gram-star-positive.md",
   "provenance": "authored"
 }

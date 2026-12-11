@@ -54,7 +54,7 @@ theorem eq_one_or_neg_one_of_offDiag_eq_zero (hq0 : q ≠ 0) (hq2 : QOU.SchurWey
     have hinv : q ^ (-2 * d) = A⁻¹ := by
       rw [hAdef, ← zpow_neg]; congr 1; ring
     have hnegd : q ^ (-2 * -d) = A := by rw [hAdef]; congr 1; ring
-    rw [seminormalParam, seminormalParam, hinv, hnegd] at hzero
+    rw [seminormalParam_eq_div, seminormalParam_eq_div, hinv, hnegd] at hzero
     have hd1 : (1 : K) - A⁻¹ ≠ 0 := by
       intro h
       apply hA1
