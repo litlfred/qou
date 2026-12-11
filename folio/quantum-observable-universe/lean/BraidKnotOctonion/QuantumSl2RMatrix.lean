@@ -189,7 +189,60 @@ theorem rcoef_succ (s : 𝕜) (n : ℕ) (hn : qint (s ^ 2) (n + 1) ≠ 0) :
     | zero => rfl
     | succ k => simp only [Nat.add_sub_cancel]; ring
   rw [e, pow_add, pow_succ, ← pow_mul]
-  field_simp
+  have hQ := inv_mul_cancel₀ hn
+  simp only [div_eq_mul_inv, mul_inv]
+  linear_combination (s ^ (n * (n - 1)) * s ^ (2 * n) * (s ^ 2 - (s ^ 2)⁻¹) ^ n
+    * (s ^ 2 - (s ^ 2)⁻¹) * (∏ k ∈ Finset.range n, qint (s ^ 2) (k + 1))⁻¹) * hQ
+
+/-! ### `[n]!` and `c_n` over a commutative ring
+
+`qfactOf q qi n = [1][2]⋯[n]` with the division-free `qintOf`; `rcoefOf s si n` is
+`c_n = s^{n(n−1)} (s² − si²)ⁿ ([n]!)⁻¹`, the inverse being `Ring.inverse` (a unit hypothesis
+on `[n]!` makes it the true inverse).  Over a field with `q − q⁻¹ ≠ 0` they are `qfact` and
+`rcoef` (`qfact_eq_qfactOf`, `rcoef_eq_rcoefOf`). -/
+
+section RingForm
+
+variable {R : Type*} [CommRing R]
+
+/-- The quantum factorial over a commutative ring. -/
+def qfactOf (q qi : R) (n : ℕ) : R := ∏ k ∈ Finset.range n, qintOf q qi (k + 1)
+
+theorem qfactOf_succ (q qi : R) (n : ℕ) :
+    qfactOf q qi (n + 1) = qfactOf q qi n * qintOf q qi (n + 1) :=
+  Finset.prod_range_succ _ _
+
+/-- The R-matrix coefficient over a commutative ring, `si` standing for `s⁻¹`. -/
+noncomputable def rcoefOf (s si : R) (n : ℕ) : R :=
+  s ^ (n * (n - 1)) * (s ^ 2 - si ^ 2) ^ n * Ring.inverse (qfactOf (s ^ 2) (si ^ 2) n)
+
+/-- `c_{n+1} [n+1] = c_n q^n (q − qi)` over a commutative ring, when `[n+1]!` is a unit. -/
+theorem rcoefOf_succ (s si : R) (n : ℕ) (hn : IsUnit (qfactOf (s ^ 2) (si ^ 2) (n + 1))) :
+    rcoefOf s si (n + 1) * qintOf (s ^ 2) (si ^ 2) (n + 1)
+      = rcoefOf s si n * (s ^ 2) ^ n * (s ^ 2 - si ^ 2) := by
+  rw [qfactOf_succ] at hn
+  have h1 : IsUnit (qintOf (s ^ 2) (si ^ 2) (n + 1)) := isUnit_of_mul_isUnit_right hn
+  have hQ := Ring.inverse_mul_cancel _ h1
+  unfold rcoefOf
+  rw [qfactOf_succ, Ring.mul_inverse_rev]
+  have e : (n + 1) * (n + 1 - 1) = n * (n - 1) + 2 * n := by
+    cases n with
+    | zero => rfl
+    | succ k => simp only [Nat.add_sub_cancel]; ring
+  rw [e, pow_add, pow_succ, ← pow_mul]
+  linear_combination (s ^ (n * (n - 1)) * s ^ (2 * n) * (s ^ 2 - si ^ 2) ^ n * (s ^ 2 - si ^ 2)
+    * Ring.inverse (qfactOf (s ^ 2) (si ^ 2) n)) * hQ
+
+end RingForm
+
+/-- Over a field with `q − q⁻¹ ≠ 0`, `qfact` is the ring quantum factorial at `qi = q⁻¹`. -/
+theorem qfact_eq_qfactOf {q : 𝕜} (hq2 : q - q⁻¹ ≠ 0) (n : ℕ) : qfact q n = qfactOf q q⁻¹ n :=
+  Finset.prod_congr rfl fun k _ => qint_eq_qintOf hq2 (k + 1)
+
+/-- Over a field with `s² − s⁻² ≠ 0`, `rcoef` is the ring coefficient at `si = s⁻¹`. -/
+theorem rcoef_eq_rcoefOf {s : 𝕜} (hq2 : s ^ 2 - (s ^ 2)⁻¹ ≠ 0) (n : ℕ) :
+    rcoef s n = rcoefOf s s⁻¹ n := by
+  rw [rcoef, rcoefOf, inv_pow, ← qfact_eq_qfactOf hq2, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 namespace Rep
 
@@ -221,13 +274,13 @@ theorem rcoef_term (s : 𝕜) (hs : s ≠ 0) (hq2 : s ^ 2 - (s ^ 2)⁻¹ ≠ 0) 
   rw [Km_F_pow hq, smul_smul, hc]
   unfold Dk
   have h4 : s ^ 4 - 1 ≠ 0 := by
-    intro h; apply hq2; field_simp; linear_combination h
+    intro h; apply hq2; linear_combination (s ^ 2)⁻¹ * h - s ^ 2 * mul_inv_cancel₀ hq
   simp only [mul_sub, mul_smul_comm]
+  have eD : (s ^ 2 - (s ^ 2)⁻¹) * (s ^ 2 - (s ^ 2)⁻¹)⁻¹ = 1 := mul_inv_cancel₀ hq2
+  have eQ : (s ^ 2) ^ k * (s ^ 2)⁻¹ ^ k = 1 := by rw [← mul_pow, mul_inv_cancel₀ hq, one_pow]
   match_scalars
-  · field_simp
-    rw [mul_assoc, ← mul_pow, mul_one_div_cancel (pow_ne_zero 2 hs), one_pow, mul_one]
-  · field_simp
-    ring
+  · linear_combination rcoef s k * (s ^ 2) ^ k * (s ^ 2)⁻¹ ^ k * eD + rcoef s k * eQ
+  · linear_combination (-(rcoef s k * (s ^ 2) ^ k * (s ^ 2) ^ k)) * eD
 
 /-- **`S Δ(E) = Δ'(E) S`** with `Δ(E) = E⊗K + 1⊗E` and `Δ'(E) = 1⊗E + E⊗K⁻¹`, whenever
 `E^{M+1} = 0` on the first factor and `[k] ≠ 0` for `1 ≤ k ≤ M`. -/
@@ -334,14 +387,17 @@ theorem rcoef_termF (s : 𝕜) (hs : s ≠ 0) (hq2 : s ^ 2 - (s ^ 2)⁻¹ ≠ 0)
   have hq : s ^ 2 ≠ 0 := pow_ne_zero 2 hs
   have hc := rcoef_succ s k hk
   have h4 : s ^ 4 - 1 ≠ 0 := by
-    intro h; apply hq2; field_simp; linear_combination h
+    intro h; apply hq2; linear_combination (s ^ 2)⁻¹ * h - s ^ 2 * mul_inv_cancel₀ hq
   rw [smul_neg, smul_smul, hc]
   unfold Dk
   simp only [smul_mul_assoc, sub_mul, Kp_E_pow, Km_E_pow hq]
-  match_scalars <;>
-  · field_simp
-    ring_nf
-    rw [mul_assoc, ← mul_pow, mul_inv_cancel₀ hs, one_pow, mul_one]
+  have eD : (s ^ 2 - (s ^ 2)⁻¹) * (s ^ 2 - (s ^ 2)⁻¹)⁻¹ = 1 := mul_inv_cancel₀ hq2
+  have eQ : (s ^ 2) ^ k * (s ^ 2)⁻¹ ^ k = 1 := by rw [← mul_pow, mul_inv_cancel₀ hq, one_pow]
+  match_scalars
+  · linear_combination (-(rcoef s k * ((s ^ 2) ^ 2) ^ k * (s ^ 2) ^ k * (s ^ 2)⁻¹ ^ k)) * eD
+      - rcoef s k * ((s ^ 2) ^ 2) ^ k * eQ
+  · linear_combination rcoef s k * ((s ^ 2) ^ k) ^ 2 * ((s ^ 2)⁻¹ ^ k) ^ 2 * eD
+      + rcoef s k * ((s ^ 2) ^ k * (s ^ 2)⁻¹ ^ k + 1) * eQ
 
 /-- **`S Δ(F) = Δ'(F) S`** with `Δ(F) = K⁻¹⊗F + F⊗1` and `Δ'(F) = F⊗1 + K⊗F`, whenever
 `F^{M+1} = 0` on the second factor and `[k] ≠ 0` for `1 ≤ k ≤ M`. -/
@@ -542,5 +598,63 @@ theorem rMat_Km (m m' : ℕ) :
   rw [irrepKm, irrepKm, diagonal_kronecker_diagonal, cartanTheta_comm_diag]
 
 end RMatrix
+
+/-! ### The R-matrix over a commutative ring
+
+`zpowOf s si hsi n` is `sⁿ` for `n : ℤ`, `s` a unit with inverse `si`; `cartanThetaOf`, `rSumOf`,
+`rMatOf` are `Θ`, `S`, `R = Θ S` built from it, `rcoefOf` and the ring irreducibles.  Over a
+field with `s² − s⁻² ≠ 0` they are the field objects at `si = s⁻¹` (`rMat_eq_rMatOf`). -/
+
+section RingForm
+
+variable {R : Type*} [CommRing R]
+
+/-- `sⁿ` for `n : ℤ` over a commutative ring: the power of the unit `s` with inverse `si`. -/
+def zpowOf (s si : R) (hsi : s * si = 1) (n : ℤ) : R := ((Units.mkOfMulEqOne s si hsi ^ n : Rˣ) : R)
+
+theorem zpowOf_add (s si : R) (hsi : s * si = 1) (a b : ℤ) :
+    zpowOf s si hsi (a + b) = zpowOf s si hsi a * zpowOf s si hsi b := by
+  simp only [zpowOf, zpow_add, Units.val_mul]
+
+theorem zpowOf_natCast (s si : R) (hsi : s * si = 1) (n : ℕ) :
+    zpowOf s si hsi n = s ^ n := by
+  simp only [zpowOf, zpow_natCast, Units.val_pow_eq_pow_val, Units.val_mkOfMulEqOne]
+
+/-- The Cartan factor `Θ = s^{H⊗H}` over a commutative ring. -/
+def cartanThetaOf (s si : R) (hsi : s * si = 1) (m m' : ℕ) :
+    Matrix (Fin (m + 1) × Fin (m' + 1)) (Fin (m + 1) × Fin (m' + 1)) R :=
+  Matrix.diagonal fun x => zpowOf s si hsi (wt m x.1 * wt m' x.2)
+
+/-- The truncated polynomial part `S = Σ_{n ≤ M} c_n Eⁿ ⊗ Fⁿ` over a commutative ring. -/
+noncomputable def rSumOf {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+    (s si : R) (E : Matrix ι ι R) (F : Matrix κ κ R) (M : ℕ) : Matrix (ι × κ) (ι × κ) R :=
+  ∑ n ∈ Finset.range (M + 1), rcoefOf s si n • ((E ^ n) ⊗ₖ (F ^ n))
+
+/-- **The `U_q(sl₂)` R-matrix over a commutative ring** on `V_{m+1} ⊗ V_{m'+1}`. -/
+noncomputable def rMatOf (s si : R) (hsi : s * si = 1) (m m' : ℕ) :
+    Matrix (Fin (m + 1) × Fin (m' + 1)) (Fin (m + 1) × Fin (m' + 1)) R :=
+  cartanThetaOf s si hsi m m' *
+    rSumOf s si (irrepEOf (s ^ 2) (si ^ 2) m) (irrepFOf (s ^ 2) (si ^ 2) m') (rOrder m m')
+
+end RingForm
+
+/-- Over a field, `zpowOf s s⁻¹` is `zpow`. -/
+theorem zpowOf_inv {s : 𝕜} (hs : s ≠ 0) (n : ℤ) : zpowOf s s⁻¹ (mul_inv_cancel₀ hs) n = s ^ n := by
+  rw [zpowOf, Units.val_zpow_eq_zpow_val, Units.val_mkOfMulEqOne]
+
+theorem cartanTheta_eq_cartanThetaOf {s : 𝕜} (hs : s ≠ 0) (m m' : ℕ) :
+    cartanTheta s m m' = cartanThetaOf s s⁻¹ (mul_inv_cancel₀ hs) m m' := by
+  simp only [cartanTheta, cartanThetaOf, zpowOf_inv hs]
+
+theorem rSum_eq_rSumOf {s : 𝕜} (hq2 : s ^ 2 - (s ^ 2)⁻¹ ≠ 0) {ι κ : Type*} [Fintype ι]
+    [DecidableEq ι] [Fintype κ] [DecidableEq κ] (ρ : Rep (s ^ 2) ι) (σ : Rep (s ^ 2) κ) (M : ℕ) :
+    Rep.rSum s ρ σ M = rSumOf s s⁻¹ ρ.E σ.F M := by
+  simp only [Rep.rSum, rSumOf, rcoef_eq_rcoefOf hq2]
+
+/-- **Over a field with `s² − s⁻² ≠ 0`, `rMat` is the ring R-matrix at `si = s⁻¹`.** -/
+theorem rMat_eq_rMatOf {s : 𝕜} (hs : s ≠ 0) (hq2 : s ^ 2 - (s ^ 2)⁻¹ ≠ 0) (m m' : ℕ) :
+    rMat s hs m m' = rMatOf s s⁻¹ (mul_inv_cancel₀ hs) m m' := by
+  rw [rMat, rMatOf, cartanTheta_eq_cartanThetaOf hs, rSum_eq_rSumOf hq2, inv_pow]
+  simp only [irrep, irrepE_eq_irrepEOf hq2, irrepF_eq_irrepFOf hq2]
 
 end QOU.Mass.QuantumSl2

@@ -1168,6 +1168,7 @@ import QOU.Core.QFaithfulObservableUniverseWitness
 import QOU.Core.QGammaAtlas
 import QOU.Core.QGammaStep
 import QOU.Core.QGammaTower
+import QOU.Core.QHankelEulerCut
 import QOU.Core.QHankelPochhammer
 import QOU.Core.QIntegerConventionBridge
 import QOU.Core.QIntegralTransforms
@@ -1722,6 +1723,7 @@ import QOU.MassTheory.MTower.CableSymmetriserTrace
 import QOU.MassTheory.MTower.CableSymmetriserWeight
 import QOU.MassTheory.MTower.CableTransferCut
 import QOU.MassTheory.MTower.CableOctetCut
+import QOU.MassTheory.MTower.CableH4Cut
 import QOU.MassTheory.MTower.CentreChartVsTrace
 import QOU.MassTheory.MTower.CentreTraceChart
 import QOU.MassTheory.MTower.ChainChartFactorisation
