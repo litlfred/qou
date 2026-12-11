@@ -388,7 +388,7 @@ def negatedDiagonalFeedback (b₀ : Bool) : GuardedFeedbackOp boolJetTower where
   nextStage N f := @Fin.snoc (N + 1) (fun _ => Bool) f (!(f (Fin.last N)))
   coherent_step N f := by
     funext i
-    simp [boolJetTower, Fin.snoc_castSucc]
+    exact Fin.snoc_castSucc (α := fun _ => Bool) ..
 
 /-- At accuracy order `N + 1`, the frontier bit of `(negatedDiagonalFeedback b₀).fixedPoint` is the
 exact negation of the order-`N` frontier bit. -/
@@ -397,7 +397,7 @@ theorem negatedDiagonalFeedback_frontier_step (b₀ : Bool) (N : ℕ) :
       !((negatedDiagonalFeedback b₀).fixedPoint N (Fin.last N)) := by
   change @Fin.snoc (N + 1) (fun _ => Bool) ((negatedDiagonalFeedback b₀).fixedPoint N)
       (!((negatedDiagonalFeedback b₀).fixedPoint N (Fin.last N))) (Fin.last (N + 1)) = _
-  simp [Fin.snoc_last]
+  exact Fin.snoc_last (α := fun _ => Bool) ..
 
 /-- Closed-form alternation `(Bool.not^[N]) b₀` of the frontier bit across all accuracy orders `N`. -/
 theorem negatedDiagonalFeedback_frontier_closed_form (b₀ : Bool) (N : ℕ) :
@@ -743,7 +743,7 @@ theorem boolJetTower_restrict_univ_surjective (N : ℕ) :
   simp only [Finset.mem_image, Finset.mem_univ, true_and]
   refine ⟨fun _ => trivial, fun _ => ⟨@Fin.snoc (N + 1) (fun _ => Bool) f false, ?_⟩⟩
   funext i
-  simp [boolJetTower, Fin.snoc_castSucc]
+  exact Fin.snoc_castSucc (α := fun _ => Bool) ..
 
 /-- Order-`(N + 1)` consistency reflection sentence asserting the existence of an admissible state
 refuting the pulled-back order-`N` absurdity `.bot`. -/

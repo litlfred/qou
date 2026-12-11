@@ -386,10 +386,10 @@ theorem toMA_mapElem (hb : ∀ w, back (w.map e) = w) (f : AlgElement H k) :
   rw [Finset.sum_congr rfl (fun x _ => by rw [Φ_ofW])]
   apply toMA_ext
   intro m
-  rw [toMA_apply, Finsupp.finset_sum_apply]
-  have key : ∀ i, (f.coeff i • ofW (i.map e) : MA G k) (FreeMonoid.ofList m) =
+  rw [toMA_apply, MonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply]
+  have key : ∀ i, (f.coeff i • ofW (i.map e) : MA G k).coeff (FreeMonoid.ofList m) =
       if i.map e = m then f.coeff i else 0 := fun i => by
-    rw [Finsupp.smul_apply, ofW_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
+    rw [MonoidAlgebra.coeff_smul, Finsupp.smul_apply, ofW_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
   rw [Finset.sum_congr rfl (fun i _ => key i)]
   by_cases h : (back m).map e = m
   · have hiff : ∀ p, p.map e = m ↔ p = back m := fun p =>
@@ -525,7 +525,7 @@ theorem JM_incl_of_lm_nil (ic : InclusionComposition G k ord) (hin : ic.inner �
   have hrel : toMA ic.inner.relation = ic.inner.lc ord • (ofW [] : MA G k) := by
     apply toMA_ext
     intro m
-    rw [toMA_apply, Finsupp.smul_apply, ofW_apply, smul_eq_mul]
+    rw [toMA_apply, MonoidAlgebra.coeff_smul, Finsupp.smul_apply, ofW_apply, smul_eq_mul]
     by_cases hm : m = []
     · subst hm
       simp only [if_true, mul_one]
@@ -576,6 +576,10 @@ def commElem (x : G₁) (y : G₂) : AlgElement (G₁ ⊕ G₂) k where
 /-- The commutation rule `y x ↦ x y`. -/
 def commRule (x : G₁) (y : G₂) : ReductionRule (G₁ ⊕ G₂) k :=
   ⟨commElem x y, ⟨_, Finset.mem_insert_self _ _⟩⟩
+
+-- Lean 4.35 port: `simp` no longer unfolds the anonymous-constructor projection by itself.
+@[simp] theorem commRule_relation (x : G₁) (y : G₂) :
+    (commRule (k := k) x y).relation = commElem x y := rfl
 
 /-- **The tensor rewriting system**: the two copies of `Σ₁` and `Σ₂`, and every
     commutator. It does not depend on the orders. -/
@@ -631,7 +635,7 @@ theorem toMA_commElem (x : G₁) (y : G₂) :
   rw [← ofW_append, ← ofW_append]
   apply toMA_ext
   intro m
-  rw [toMA_apply, Finsupp.sub_apply, ofW_apply, ofW_apply]
+  rw [toMA_apply, MonoidAlgebra.coeff_sub, Finsupp.sub_apply, ofW_apply, ofW_apply]
   simp only [commElem, List.singleton_append]
   by_cases h₁ : m = [Sum.inr y, Sum.inl x]
   · subst h₁; simp
@@ -720,7 +724,7 @@ theorem comm_block (Q : Monomial G₂) (P : Monomial G₁) : ∀ (a b : Monomial
 /-- `y·Φ₁(F) − Φ₁(F)·y` is trivial below `v` when every word of `F`, with `y` in front,
     lies below `v`. -/
 theorem comm_sum₁ (y : G₂) (F : MA G₁ k) {v : Monomial (G₁ ⊕ G₂)}
-    (hF : ∀ p ∈ F.support, (tensorOrder o₁ o₂).lt ([Sum.inr y] ++ (FreeMonoid.toList p).map Sum.inl) v) :
+    (hF : ∀ p ∈ F.coeff.support, (tensorOrder o₁ o₂).lt ([Sum.inr y] ++ (FreeMonoid.toList p).map Sum.inl) v) :
     JM O S v (ofW [Sum.inr y] * Φ Sum.inl F - Φ Sum.inl F * ofW [Sum.inr y]) := by
   rw [ma_eq_sum F, map_sum, Finset.mul_sum, Finset.sum_mul, ← Finset.sum_sub_distrib]
   refine JM.sum _ _ (fun p hp => ?_)
@@ -733,7 +737,7 @@ theorem comm_sum₁ (y : G₂) (F : MA G₁ k) {v : Monomial (G₁ ⊕ G₂)}
 /-- `Φ₂(F)·x − x·Φ₂(F)` is trivial below `v` when every word of `F`, with `x` behind,
     lies below `v`. -/
 theorem comm_sum₂ (x : G₁) (F : MA G₂ k) {v : Monomial (G₁ ⊕ G₂)}
-    (hF : ∀ p ∈ F.support, (tensorOrder o₁ o₂).lt ((FreeMonoid.toList p).map Sum.inr ++ [Sum.inl x]) v) :
+    (hF : ∀ p ∈ F.coeff.support, (tensorOrder o₁ o₂).lt ((FreeMonoid.toList p).map Sum.inr ++ [Sum.inl x]) v) :
     JM O S v (Φ Sum.inr F * ofW [Sum.inl x] - ofW [Sum.inl x] * Φ Sum.inr F) := by
   rw [ma_eq_sum F, map_sum, Finset.mul_sum, Finset.sum_mul, ← Finset.sum_sub_distrib]
   refine JM.sum _ _ (fun p hp => ?_)
@@ -745,11 +749,11 @@ theorem comm_sum₂ (x : G₁) (F : MA G₂ k) {v : Monomial (G₁ ⊕ G₂)}
 
 /-- The tail of a relation, `toMA rel − lc • lm`, has every word strictly below `lm`. -/
 theorem tail_lt {G : Type*} [DecidableEq G] {ord : AdmissibleOrder G} (r : ReductionRule G k) :
-    ∀ p ∈ (toMA r.relation - r.lc ord • (ofW (r.lm ord) : MA G k)).support,
+    ∀ p ∈ (toMA r.relation - r.lc ord • (ofW (r.lm ord) : MA G k)).coeff.support,
       ord.lt (FreeMonoid.toList p) (r.lm ord) := by
   intro p hp
-  rw [Finsupp.mem_support_iff, ← FreeMonoid.ofList_toList p, Finsupp.sub_apply,
-    Finsupp.smul_apply, toMA_apply, ofW_apply, smul_eq_mul] at hp
+  rw [Finsupp.mem_support_iff, ← FreeMonoid.ofList_toList p, MonoidAlgebra.coeff_sub, Finsupp.sub_apply,
+    MonoidAlgebra.coeff_smul, Finsupp.smul_apply, toMA_apply, ofW_apply, smul_eq_mul] at hp
   set q := FreeMonoid.toList p
   by_cases hq : r.lm ord = q
   · exfalso
