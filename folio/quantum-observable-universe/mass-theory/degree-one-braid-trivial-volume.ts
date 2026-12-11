@@ -23,6 +23,7 @@ export default lemma({
     "unknot",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-11", body: "Fix round 2 (review rr-left): the non-linearity clause is now stated for n >= 3 only (for n = 2 every closure is a (2,k)-torus link and the zero map agrees with the volume). The proof adds the step from n = 3 to n >= 4: right multiplication by sigma_3...sigma_{n-1} is n - 3 Markov stabilisations, so the S_3 permutation braids and the 4_1 word keep their closures in H_n(q)." },
     { kind: "note", date: "2026-12-11", body: "Case (c), owner card 2026-12-11 (cite textbooks + Lean beans, recommended option). The topological input, that the unlinks and the unknot are not hyperbolic, is provedIn martelli2016 (locators checked against the LaTeX source of arXiv:1610.02592v3 held in library/). That a braid word of at most one crossing closes to an unlink is a one-move diagram argument, in the proof. Lean formalisation of the cited facts: bean qou-xes2. The non-linearity clause stays proved in Lean (linearVol_eq_zero_of_mem_span)." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration linearVol_eq_zero_of_mem_span proves that a linear functional vanishing on a set vanishes on its span, which gives the clause that no linear map on H_n(q) extends the volume; the vanishing of the hyperbolic volume of the closures of 1 and σ_i^{±1} is not formalised." },
     {

@@ -44,8 +44,14 @@ noncomputable def zC (u : K) : K := u / (u ^ 2 + 1)
 /-- `h` in the square-root variable: `h = q - q⁻¹ = u² - (u²)⁻¹`. -/
 def hu (u : K) : K := u ^ 2 - (u ^ 2)⁻¹
 
-/-- The Markov traced volume of the pp transfer matrix, `V̂ = z·h + 1`
-(`beta-decay-transfer-matrix-proof.md`: `V̂ = z·M₁₁ + M₂₁` with `T_pp = [[h,1],[1,0]]`).
+/-- The first-row (first-column) readout of the pp transfer matrix, `z·h + 1`
+(`z·M₁₁ + M₂₁` with `T_pp = [[h,1],[1,0]]`). This is `tr_M(σ·σ) = tr_M(hσ + 1)`,
+the traced volume of the chain `σ·X` with a bare `σ` in front of one pp
+crossing, i.e. of two pp crossings. It is NOT the traced volume of a single pp
+crossing under the second-row readout `z·M₂₁ + M₂₂` of
+`prop:skein-polynomial-transfer-matrix` (that value is `z`); the Q_β bridge
+that uses this definition still carries the old readout (fix round 2,
+2026-12-11: reported, value not changed here).
 Carried with `z` FREE — a convention enters only when `z` is instantiated. -/
 def tracedVolume (z h : K) : K := z * h + 1
 

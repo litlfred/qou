@@ -62,7 +62,7 @@ $$
 $$
 
 computed by exactly $\binom{A}{2}$ transfer matrix multiplications
-(one per nucleon pair), with polynomial degree $\leq A^2 - 1$.
+(one per nucleon pair), with Laurent numerator of span $\leq (A-1)(A+3)$ over the denominator $(q^2+1)^{A-1}$.
 The factored form is never expanded — each factor $\hat{V}_i(q)$ is
 a rational function in $q^{1/2}$ obtained from a chain of
 $2 \times 2$ matrix products.  The step count ranges from trivial
