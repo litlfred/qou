@@ -1,0 +1,19 @@
+---
+# qou-j4cz
+$schema: bean/1.0.0
+title: 'Prove or refute that the Molien-weighted residue functional extracts the high-tower (k >= 4) mass contribution (conj:plancherel-term-7-formulation)'
+status: todo
+type: task
+priority: normal
+tags:
+    - result-completeness
+    - tracking
+created_at: 2026-12-11T14:30:59Z
+updated_at: 2026-12-11T14:30:59Z
+---
+
+Demoted from prop:plancherel-term-7-formulation by the result-completeness drain 2026-12-11 (owner standing rule, verbatim "Yes, standing rule (Recommended)", rule 1). The block defines the curvature-rank-k residue functional with the Molien weight and asserts that the high-tower mass contribution is alpha * sum_{k>=4} Phi_k with alpha = m_e 8G. No theorem states the claim: the lean.ref plancherel_term_7 is a def over abstract blocks with the dim_q^2/[n]! weight, not the Molien weight. Its checkable mathematical content (normalisation and positivity of the Molien weight) rests on the fake-degree identity (steinberg1964).
+
+## Done when
+
+Split the block: (a) a definition of Phi_k with the Molien weight; (b) a proposition, proved in Lean, that the Molien weights are positive for q > 1 and sum to 1 (fake-degree identity, citing steinberg1964 or proved); (c) the extraction claim kept as a conjecture with a precise statement of what "extracts the high-tower contribution" means, with no measured constant in the formal statement.
