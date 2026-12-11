@@ -16,8 +16,10 @@
   Refs: prop:demazure-fiber-markov-trace (this block),
         prop:macdonald-hook-telescope,
         prop:y-lambda-closed-form-wenzl-bridge,
-        [kashiwara1991] Kashiwara, "On crystal bases of the q-analogue
-                       of universal enveloping algebras", Duke Math. 63;
+        [fulton-harris1991] Fulton–Harris, Representation Theory,
+                       Thm. 6.3 (character of S_λ ℂⁿ is s_λ);
+        [macdonald1995] Macdonald, Symmetric Functions, I (5.12)
+                       (s_λ as the sum over semistandard tableaux);
         [lecouvey2007] Lecouvey, "Combinatorics of crystal graphs and
                        Kostka–Foulkes polynomials"
 -/
@@ -26,6 +28,7 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Ring
+import Mathlib.Combinatorics.Young.SemistandardTableau
 
 namespace QOU.BraidsAndKnots
 
@@ -148,6 +151,50 @@ theorem demazure_at_w0_equals_y_lambda_of_tableau_sum
   unfold demazureFiberMarkovTrace demazureRatio
   rw [div_self hne]
   ring
+
+/-! ## Non-emptiness of the tableau set, proved
+
+The non-emptiness `hS` above is not a cited input: it is proved here for
+the set of semistandard Young tableaux of shape `μ` with entries in
+`{0, …, n − 1}` (Mathlib's `SemistandardYoungTableau`, 0-indexed, so entry
+`k` stands for `k + 1`).  The witness is Mathlib's `highestWeight μ`, which
+fills row `i` with `i`; its entries are `< n` as soon as the first column
+has length `ℓ(λ) = μ.colLen 0 ≤ n`.  The only remaining hypothesis taken
+from the literature is the tableau expansion `hD`, over any finite set `S`
+containing every such tableau. -/
+
+/-- The row-filling tableau (row `i` filled with `i`) has all entries `< n`
+    when the first column has length at most `n`. -/
+theorem highestWeight_entries_lt (μ : YoungDiagram) (n : ℕ) (hμ : μ.colLen 0 ≤ n)
+    (i j : ℕ) (h : (i, j) ∈ μ) : SemistandardYoungTableau.highestWeight μ i j < n := by
+  rw [SemistandardYoungTableau.highestWeight_apply, if_pos h]
+  have hi : i < μ.colLen j := YoungDiagram.mem_iff_lt_colLen.mp h
+  exact lt_of_lt_of_le (lt_of_lt_of_le hi (μ.colLen_anti 0 j (Nat.zero_le j))) hμ
+
+/-- **Non-emptiness**: a finite set containing every semistandard tableau of
+    shape `μ` with entries `< n` is non-empty when `μ.colLen 0 ≤ n`. -/
+theorem ssyt_set_nonempty (μ : YoungDiagram) (n : ℕ) (hμ : μ.colLen 0 ≤ n)
+    (S : Finset (SemistandardYoungTableau μ))
+    (hS : ∀ T : SemistandardYoungTableau μ, (∀ i j, (i, j) ∈ μ → T i j < n) → T ∈ S) :
+    S.Nonempty :=
+  ⟨_, hS _ (highestWeight_entries_lt μ n hμ)⟩
+
+/-- **Saturation at `w₀` with only the tableau expansion assumed**: for
+    `q > 0`, a shape `μ` with `ℓ(λ) = μ.colLen 0 ≤ n`, and `D_{w₀}(λ)` equal
+    to the sum `hD` of `q`-powers over a finite set `S` containing every
+    semistandard tableau of shape `μ` with entries `< n`, the denominator is
+    non-zero and `T^Dem(λ; w₀) = y_λ`.  Non-emptiness is proved, not assumed. -/
+theorem demazure_at_w0_equals_y_lambda_of_ssyt_sum
+    (lam : Partition n) {q : ℝ} (hq : 0 < q)
+    (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ n)
+    (S : Finset (SemistandardYoungTableau μ))
+    (hS : ∀ T : SemistandardYoungTableau μ, (∀ i j, (i, j) ∈ μ → T i j < n) → T ∈ S)
+    (e : SemistandardYoungTableau μ → ℕ)
+    (hD : inst.demazureCharacter lam inst.w0 q = ∑ T ∈ S, q ^ e T) :
+    demazureFiberMarkovTrace lam inst.w0 q = yLambda lam q ∧
+      inst.demazureCharacter lam inst.w0 q ≠ 0 :=
+  demazure_at_w0_equals_y_lambda_of_tableau_sum lam hq S
+    (ssyt_set_nonempty μ n hμ S hS) e hD
 
 /-! ## Schur recovery at principal specialisation
 
