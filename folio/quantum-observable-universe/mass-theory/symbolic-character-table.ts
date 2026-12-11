@@ -1,13 +1,16 @@
-import { conjecture } from "../../schema/builders";
-export default conjecture({
-  label: "conj:symbolic-character-table",
-  renamedFrom: ["prop:symbolic-character-table"],
-  tracking: ["qou-d7kc"],
+import { proposition } from "../../schema/builders";
+export default proposition({
+  label: "prop:symbolic-character-table",
   title: "Symbolic character table $\\chi_\\lambda(\\sigma)$ for all partitions $H_2$--$H_7$",
+  lean: {
+    ref: "qou:QOU.BraidKnot.SeminormalCharacterTable.symbolic_character_table_hecke",
+  },
+  proofs: ["prf:symbolic-character-table"],
   uses: ["prop:wedderburn-trace-identity"],
+  cites: ["hoefsmit1974", "sagan2001"],
   tags: ["character", "seminormal", "symbolic", "partition", "self-conjugate"],
   authorNotes: [
-    { kind: "status", date: "2026-12-11", body: "Restated as a conjecture (result-completeness standing rule 1, bean qou-d7kc): the lean.ref named no declaration, and the Lean in the tree proves only the tableau counts $c_\\lambda = f^\\lambda/2$ (`QOU.BraidKnot.ClambdaColumn`), not that the Hecke character is $c_\\lambda h$. The argument (Hoefsmit's seminormal form, a tableau count, and an exact computation for the $[3,1,1]$ pair characters) is kept as `rem:symbolic-character-table-argument`." },
+    { kind: "status", date: "2026-12-11", body: "Upgraded back from conj:symbolic-character-table (bean qou-d7kc): `QOU.BraidKnot.SeminormalCharacterTable.symbolic_character_table_hecke` proves the three parts as characters of Hoefsmit's seminormal representation `seminormalRep` of $H_{n+1}(q)$, over a field with $q$ not a root of unity. Part (i) is proved for every shape, so the bound $n \\le 7$ is no longer a restriction." },
     {
       kind: "note",
       date: "2026-07-19",
@@ -20,8 +23,7 @@ export default conjecture({
         "$2c_\\lambda = \\#\\mathrm{SYT}$ (`two_mul_card_rowClass_eq_card`) together " +
         "with the machine-checked Frame–Robinson–Thrall hook-length formula " +
         "(`QOU.Mathlib.numStandardYoungTableaux_mul_hookLengthProduct`), which pins " +
-        "$\\#\\mathrm{SYT} \\in \\{2,6,16,20\\}$. The general $n\\le 7$ table and the " +
-        "pair characters remain compute-verified (probe), not yet Lean-proved.",
+        "$\\#\\mathrm{SYT} \\in \\{2,6,16,20\\}$.",
     },
   ],
   computation: {
