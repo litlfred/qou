@@ -6,5 +6,3 @@ $$
 $$
 
 If moreover $\tau$ is faithful on morphisms $A \to \mathbf{1}$ (as it is on the observable quotient $\mathbf{C}_\tau$), then $\int_A^{(2)} = c \int_A^{(1)}$ with $c \in \mathrm{Aut}_{\mathbf{C}}(\mathbf{1}) \cong R^{\times}$, and the induced [Frobenius pairings](#def:frobenius-pairing) $\langle \cdot, \cdot \rangle_i = \int_A^{(i)} \circ \mu$ differ by the same scalar.
-
-Neither hypothesis can be dropped: for $B = M_n(R)$ the forms $x \mapsto \mathrm{tr}(a x)$ with $a$ invertible and non-scalar are non-degenerate, non-symmetric, and not proportional to $\mathrm{tr}$; and for $B = R \times R$ with $2 \in R^{\times}$ the symmetric forms $(x, y) \mapsto x + y$ and $(x, y) \mapsto x + 2y$ are not proportional.
