@@ -98,6 +98,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "The proposition states the Markov trace is multiplicative over parallel (split) fibres. Lean: the class field multiplicative (ParallelNonInteraction.lean:13) asserts tr_M (parallel A B) = tr_M A * tr_M B, and the theorem returns inst.multiplicative F_A F_B (line 21). The conclusion is assumed, so nothing is proved."
+      },
+      {
+        "field_hash": {
+          "md": "f66b6d2295eb",
+          "ts": "05ca1059e6a2",
+          "lean": "260974fa4c15",
+          "lean_path": "folio/quantum-observable-universe/information-theory/one-dim-qou-channel.lean"
+        },
+        "result": "pass",
+        "notes": "Fix (c)+(b): ref moved off the self-assuming SplitLinkTrace class projection (lean/QOU/InformationTheory/OneDimChannel/ParallelNonInteraction.lean) to QOU.Information.OneDimChannel.parallel_commMonoid_laws in one-dim-qou-channel.lean, which bundles factorisation (rfl, the definition), comm, assoc and two-sided vacuum identity, plus a CommMonoid instance; matches the statement, which takes the product rule as the definition.",
+        "reviewed_at": "2026-12-11T19:19:54.000Z",
+        "reviewed_sha": "1e07de282ce0e25bcd99dd853898f168fa1320d9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "one-dim-qou-channel.lean:73; parallel-fibre-noninteraction-proof.md rewritten to explain equality via traces"
       }
     ],
     "proof-statement-integrity": [

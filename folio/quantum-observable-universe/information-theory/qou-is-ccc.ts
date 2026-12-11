@@ -15,6 +15,12 @@ export default proposition({
   cites: ["penrose2010"],
   authorNotes: [
     {
+      kind: "note",
+      date: "2026-12-11",
+      body:
+        "The Lean statement `QOU.qou_is_ccc` was strengthened: CCC-1 is now the rescaling invariance of the boundary datum itself (via `horizon_conformal_invariance`, over modules with $A_0$ as a submodule), and CCC-3 is the vanishing of degree-0 sections plus the identical vanishing of every degree-0 pairing. The degree-1 and degree-2 leak fields are no longer part of it (they remain as `ccc_boundary_data_exists`). The 2026-09-14 note below describes the earlier form.",
+    },
+    {
       kind: "refined-framing",
       date: "2026-09-14",
       body:

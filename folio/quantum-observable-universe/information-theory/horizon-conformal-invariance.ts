@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration horizon_conformal_invariance proves only that every degree-zero section of a jet horizon vanishes, which is a field of the horizon structure; invariance of the boundary datum $(A_1/A_0, A_2/A_0)|_{\\mathcal{H}}$ under $A_0 \\mapsto \\lambda A_0$ is not formalised." },
+    { kind: "note", date: "2026-12-11", body: "The Lean declaration horizon_conformal_invariance now states and proves the rescaling invariance itself, over any commutative ring $\\mathcal{O}(U)$ with $\\Gamma(U,A_k)$ modelled as modules containing $A_0$ as a submodule and restriction to $\\mathcal{H}$ as the quotient by $\\mathfrak{h}A_k$: $(\\lambda)A_0 = A_0$, the same after adding $\\mathfrak{h}A_k$, and $(\\lambda g) = (g)$ with equal zero loci. It replaces the earlier statement (degree-zero sections vanish), which is kept as horizon_degree_zero_vanishes." },
   ],
   label: "prop:horizon-conformal-invariance",
   title: "Conformal invariance at the jet horizon",

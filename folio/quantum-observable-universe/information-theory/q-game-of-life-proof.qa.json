@@ -2234,6 +2234,26 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "evidence": "lean.ref names the def QOU.Information.qGameOfLife. Library QGameOfLife.lean proves most steps (heckeCrossing_mul_inv_and_inv_mul, heckeCrossing_involutive_iff_classical, qGameOfLife_reversible_of_gate_inverses, toffoliDiagD_pos_everywhere, toffoliQAndD_eq_zero_iff_eq_one) and should be the ref. Missing: the step that Toff_q itself is a product of unit crossing factors. A Mathlib-only lemma ((x+d)(x-(h+d)) = 1 - dh - d^2 both ways when x^2 = hx + 1; sigma_1 + h sigma_0 sigma_1 = sigma_0^2 sigma_1) verified standalone, but not added: the sibling imports the library module, whose olean is not built here.",
         "notes": "lean.ref names the def QOU.Information.qGameOfLife. Library QGameOfLife.lean proves most steps (heckeCrossing_mul_inv_and_inv_mul, heckeCrossing_involutive_iff_classical, qGameOfLife_reversible_of_gate_inverses, toffoliDiagD_pos_everywhere, toffoliQAndD_eq_zero_iff_eq_one) and should be the ref. Missing: the step that Toff_q itself is a product of unit crossing factors. A Mathlib-only lemma ((x+d)(x-(h+d)) = 1 - dh - d^2 both ways when x^2 = hx + 1; sigma_1 + h sigma_0 sigma_1 = sigma_0^2 sigma_1) verified standalone, but not added: the sibling imports the library module, whose olean is not built here."
+      },
+      {
+        "field_hash": {
+          "md": "eff8ec20b956",
+          "ts": "7c718f11986f",
+          "lean": "2a6973366db7",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/QGameOfLife.lean"
+        },
+        "result": "pass",
+        "notes": "Fix (b)+(c): the missing step (Toff_q is a product of unit shifted crossings) is now in Lean: heckeShift_mul_eq, heckeShift_scalar_factor, heckeShift_isUnit_of_between, toffoli_allProton_eq_sq_mul, qToffoli_factors_isUnit; proof .ts now refs the capstone qGameOfLife_reversible_and_well_defined. Outside Lean by the proof's own account: item 2 universality (cited, Shi/Aharonov), item 3 rule circuit (a construction), item 5 bandwidth (a counting reading of Planck steps).",
+        "reviewed_at": "2026-12-11T19:19:53.000Z",
+        "reviewed_sha": "1e07de282ce0e25bcd99dd853898f168fa1320d9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QGameOfLife.lean:154 (shift unit for d between 0 and q^-1-q), :178 (product of shifted crossings is a unit), :466 (capstone: tick unit, non-involution, P77>0, P76=0 iff q=1); q-game-of-life-proof.md para 1 now explains (sigma+d)(sigma-h-d)=-(q+d)(d-q^-1)"
       }
     ]
   },

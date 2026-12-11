@@ -102,6 +102,93 @@ theorem heckeCrossing_not_involutive_nor_unit_eigenvalues_at_two :
   change (2 : ℚ) ≠ 1 / 2 ∧ (2 : ℚ) ^ 2 ≠ 1 ∧ (-(1 / 2 : ℚ)) ^ 2 ≠ 1
   norm_num
 
+/-- **Shifted crossings are units (`0 sorry`, `[CommRing R]`):** if `σ² = hσ + 1` then
+`(σ + d)(σ − (h + d)) = (1 − dh − d²)·1` on both sides, so `σ + d` is a unit as soon as the scalar
+`1 − dh − d²` is a unit of `R`. With `h = q − q⁻¹` this scalar factors as `−(q + d)(d − q⁻¹)`
+(`heckeShift_scalar_factor`), the product of the two eigenvalues `q + d` and `−q⁻¹ + d` of `σ + d`. -/
+theorem heckeShift_mul_eq
+    {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+    (h d : R) {σ : A} (hquad : σ ^ 2 = h • σ + 1) :
+    (σ + d • (1 : A)) * (σ - (h + d) • (1 : A)) = (1 - d * h - d ^ 2) • (1 : A) ∧
+    (σ - (h + d) • (1 : A)) * (σ + d • (1 : A)) = (1 - d * h - d ^ 2) • (1 : A) := by
+  have hσ : σ * σ = algebraMap R A h * σ + 1 := by rw [← sq, hquad, Algebra.smul_def]
+  have hcD : σ * algebraMap R A d = algebraMap R A d * σ := (Algebra.commutes d σ).symm
+  have hcH : σ * algebraMap R A h = algebraMap R A h * σ := (Algebra.commutes h σ).symm
+  have hHD : algebraMap R A h * algebraMap R A d = algebraMap R A d * algebraMap R A h := by
+    rw [← map_mul, ← map_mul, mul_comm]
+  simp only [Algebra.smul_def, mul_one, map_sub, map_add, map_mul, map_one, sq]
+  constructor
+  · simp only [add_mul, mul_add, mul_sub, hσ, hcD, hcH]
+    abel
+  · simp only [add_mul, mul_add, sub_mul, hσ, hcD, hHD]
+    abel
+
+/-- `1 − d(q − q⁻¹) − d² = −(q + d)(d − q⁻¹)` for a unit `q`: the scalar of `heckeShift_mul_eq` is
+minus the product of the two eigenvalues of the shifted crossing. -/
+theorem heckeShift_scalar_factor {R : Type*} [CommRing R] (q : Rˣ) (d : R) :
+    1 - d * ((q : R) - ((q⁻¹ : Rˣ) : R)) - d ^ 2 = -(((q : R) + d) * (d - ((q⁻¹ : Rˣ) : R))) := by
+  have hqq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+  linear_combination -hqq
+
+/-- **A shifted crossing is a unit when both shifted eigenvalues are** (`[CommRing R]`):
+`IsUnit (q + d)` and `IsUnit (d − q⁻¹)` give `IsUnit (σ + d)`. -/
+theorem heckeShift_isUnit
+    {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+    (q : Rˣ) (d : R) {σ : A}
+    (hquad : σ ^ 2 = ((q : R) - ((q⁻¹ : Rˣ) : R)) • σ + 1)
+    (h1 : IsUnit ((q : R) + d)) (h2 : IsUnit (d - ((q⁻¹ : Rˣ) : R))) :
+    IsUnit (σ + d • (1 : A)) := by
+  set h : R := (q : R) - ((q⁻¹ : Rˣ) : R)
+  obtain ⟨hR, hL⟩ := heckeShift_mul_eq h d hquad
+  have hc : IsUnit (1 - d * h - d ^ 2) := by
+    rw [heckeShift_scalar_factor q d]; exact (h1.mul h2).neg
+  obtain ⟨u, hu⟩ := hc
+  refine ⟨⟨σ + d • (1 : A), ((↑u⁻¹ : R)) • (σ - (h + d) • (1 : A)), ?_, ?_⟩, rfl⟩
+  · rw [mul_smul_comm, hR, smul_smul, ← hu, Units.inv_mul, one_smul]
+  · rw [smul_mul_assoc, hL, smul_smul, ← hu, Units.inv_mul, one_smul]
+
+/-- **The shifts of the `q`-Toffoli factors are units for every `q > 0`** (ordered field): for `d`
+between `0` and `−(q − q⁻¹) = q⁻¹ − q`, the shifted eigenvalue `q + d` lies between `q` and `q⁻¹`, so is
+positive, and `d − q⁻¹` lies between `−q⁻¹` and `−q`, so is negative; hence `σ + d` is a unit. This covers
+the three shifts `d ∈ {0, −ħ/2, −ħ}` of `prop:toffoli-lp-stability` item 4. -/
+theorem heckeShift_isUnit_of_between
+    {K A : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Ring A] [Algebra K A]
+    (q : Kˣ) (hq : 0 < (q : K)) (d : K) {σ : A}
+    (hquad : σ ^ 2 = ((q : K) - ((q⁻¹ : Kˣ) : K)) • σ + 1)
+    (hd : (0 ≤ d ∧ d ≤ ((q⁻¹ : Kˣ) : K) - q) ∨ (((q⁻¹ : Kˣ) : K) - q ≤ d ∧ d ≤ 0)) :
+    IsUnit (σ + d • (1 : A)) := by
+  have hqi : 0 < ((q⁻¹ : Kˣ) : K) := by
+    have : ((q⁻¹ : Kˣ) : K) = (q : K)⁻¹ := Units.val_inv_eq_inv_val q
+    rw [this]; exact inv_pos.mpr hq
+  have hpos : 0 < (q : K) + d := by rcases hd with ⟨h0, h1⟩ | ⟨h0, h1⟩ <;> linarith
+  have hneg : d - ((q⁻¹ : Kˣ) : K) < 0 := by rcases hd with ⟨h0, h1⟩ | ⟨h0, h1⟩ <;> linarith
+  exact heckeShift_isUnit q d hquad (isUnit_iff_ne_zero.mpr hpos.ne') (isUnit_iff_ne_zero.mpr hneg.ne)
+
+/-- **All-proton Toffoli factorisation:** if `σ₀² = hσ₀ + 1` then `σ₁ + hσ₀σ₁ = σ₀²σ₁`, so the all-proton
+`T_q` is a product of two crossings and hence a unit. -/
+theorem toffoli_allProton_eq_sq_mul
+    {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+    (h : R) {σ₀ σ₁ : A} (hquad : σ₀ ^ 2 = h • σ₀ + 1) :
+    σ₁ + h • (σ₀ * σ₁) = σ₀ ^ 2 * σ₁ := by
+  rw [hquad, add_mul, one_mul, smul_mul_assoc, add_comm]
+
+/-- **Every product of shifted crossings is a unit** (`prf:q-game-of-life`, Toffoli factors): a
+`q`-Toffoli gate written as a product of factors `σᵢ + dᵢ`, each `σᵢ` a Hecke crossing and each shift
+`dᵢ` between `0` and `q⁻¹ − q`, is a unit for every `q > 0`. -/
+theorem qToffoli_factors_isUnit
+    {K A : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Ring A] [Algebra K A]
+    (q : Kˣ) (hq : 0 < (q : K)) (factors : List (A × K))
+    (hfac : ∀ p ∈ factors, p.1 ^ 2 = ((q : K) - ((q⁻¹ : Kˣ) : K)) • p.1 + 1 ∧
+      ((0 ≤ p.2 ∧ p.2 ≤ ((q⁻¹ : Kˣ) : K) - q) ∨ (((q⁻¹ : Kˣ) : K) - q ≤ p.2 ∧ p.2 ≤ 0))) :
+    IsUnit (factors.map (fun p => p.1 + p.2 • (1 : A))).prod := by
+  induction factors with
+  | nil => simp
+  | cons p ps ih =>
+    rw [List.map_cons, List.prod_cons]
+    obtain ⟨hquad, hd⟩ := hfac p (by simp)
+    exact (heckeShift_isUnit_of_between q hq p.2 hquad hd).mul
+      (ih (fun x hx => hfac x (by simp [hx])))
+
 end HeckeCrossingInvertibility
 
 /-! ## §2 — Multi-Gate Automaton Tick & Reverse-Order Circuit Reversibility -/

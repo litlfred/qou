@@ -64,6 +64,29 @@ theorem vacuum_parallel (A : OneDimChannel R) : parallel vacuum A = A := by
 theorem parallel_vacuum (A : OneDimChannel R) : parallel A vacuum = A := by
   cases A; simp only [parallel, vacuum, mul_one]
 
+
+/-- **Parallel fibres form a commutative monoid** (`prop:parallel-fibre-noninteraction`).
+The trace of a parallel placement is the product of the traces (by definition of `parallel`),
+and placement is commutative, associative and has the vacuum channel as two-sided identity;
+each law is the corresponding law of multiplication in the commutative ring `R`, transported
+through the trace (`OneDimChannel.ext`). -/
+theorem parallel_commMonoid_laws :
+    (∀ A B : OneDimChannel R, (parallel A B).trace = A.trace * B.trace) ∧
+    (∀ A B : OneDimChannel R, parallel A B = parallel B A) ∧
+    (∀ A B C : OneDimChannel R, parallel (parallel A B) C = parallel A (parallel B C)) ∧
+    (∀ A : OneDimChannel R, parallel vacuum A = A ∧ parallel A vacuum = A) :=
+  ⟨parallel_noninteraction, parallel_comm, parallel_assoc,
+    fun A => ⟨vacuum_parallel A, parallel_vacuum A⟩⟩
+
+/-- Channels under parallel placement, with the vacuum channel as unit, as a `CommMonoid`. -/
+instance instCommMonoid : CommMonoid (OneDimChannel R) where
+  mul := parallel
+  one := vacuum
+  mul_assoc := parallel_assoc
+  one_mul := vacuum_parallel
+  mul_one := parallel_vacuum
+  mul_comm := parallel_comm
+
 end OneDimChannel
 
 end QOU.Information
