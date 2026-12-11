@@ -5,14 +5,15 @@ $\mathfrak{B}(q)(R)$ replaces this with the **pentagon
 identity** of the quantum dilogarithm $\Phi_q$:
 
 $$
-  \Phi_q(u)\,\Phi_q(v)
+  \Phi_q(v)\,\Phi_q(u)
   \;=\;
-  \Phi_q(v)\,\Phi_q(uv)\,\Phi_q(u)
-  \qquad \text{where } uv = qvu
+  \Phi_q(u)\,\Phi_q(-vu)\,\Phi_q(v)
+  \qquad \text{where } uv = qvu ,
 $$
 
-In the form $e_q(a)\,e_q(b) = e_q(b)\,e_q(-ba)\,e_q(a)$ with $ab = qba$, this is the Faddeev–Kashaev pentagon relation, a quantum analogue of the Rogers five-term relation \cite[§2.5, Thm. I, eq. (2.60)]{kirillov1995}. This identity is the **Yang–Baxter equation in
-exponential form**.
+for the [quantum dilogarithm product](#def:quantum-dilogarithm-disambiguation) $\Phi_q(z) = \prod_{k \geq 1}(1 - q^{-k}z)^{-1}$, read as a formal series in $q^{-1}$. The middle argument $-vu = -q^{-1}uv$ carries the non-commutative factor $-q^{-1}$; the identity is proved in [the Faddeev–Kashaev pentagon in the quantum plane](#prop:faddeev-kashaev-pentagon-quantum-plane). In Kirillov's normalisation $e_q(x) = \sum_j x^j/(q;q)_j$ it reads $e_q(a)\,e_q(b) = e_q(b)\,e_q(-ba)\,e_q(a)$ with $ab = qba$: the Faddeev–Kashaev pentagon relation, a quantum analogue of the Rogers five-term relation \cite[§2.5, Thm. I, eq. (2.60)]{kirillov1995}.
+
+The pentagon is not itself the Yang–Baxter equation; the two are related through the Heisenberg double. A Hopf algebra's Heisenberg double carries a canonical element $S$ satisfying the pentagon relation, the Drinfeld double embeds in the tensor square of the Heisenberg double, and its universal $R$-matrix is a product of four factors built from $S$ (copies, transposes and partial inverses), $R_{12,34} = S''_{14}\,S_{13}\,\tilde S_{24}\,S'_{23}$. The Yang–Baxter equation for $R$ then follows from eight pentagon relations \cite[§3, eqs. (3.5), (3.7), (3.8)]{kashaev1996-heisenberg-double}.
 
 The connection to the QOU framework — why $\Phi_1$ is a quantum
 dilogarithm, the Kashaev invariant, and the pre-archimedean
