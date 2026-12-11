@@ -64,6 +64,7 @@ PRODUCERS = {
     "trace_cells_a4.py": ["trace_cells_a4.out.md", "trace_cells_a4.out.json"],
     "trace_single_bond_labels.py": ["trace_single_bond_labels.out.md", "trace_single_bond_labels.out.json"],
     "literal_cells_a4.py": ["literal_cells_a4.out.md", "literal_cells_a4.out.json"],
+    "trace_bond_spin_channels.py": ["trace_bond_spin_channels.out.md", "trace_bond_spin_channels.out.json"],
 }
 LIBRARIES = {"mobius_cells.py", "fcc_shapes.py", "cell_expansion_qa.py"}
 
@@ -205,6 +206,9 @@ def check_invariants(rep, D=None):
               abs(a4["b2"] - 2.9532388) < 1e-6 and abs(a4["over"]["b4_4He"] + 0.4603) < 5e-4
               and abs(a4["under"]["b4_4He"] + 0.4187) < 5e-4)
 
+    sc = json.loads((D / "trace_bond_spin_channels.out.json").read_text())
+    rep.check("invariants", "spin-1/2 sector: one bond reads exactly 1 for every order",
+              all(abs(v["total_bonds"] - 1) < 1e-12 for v in sc.values()))
     lc = json.loads((D / "literal_cells_a4.out.json").read_text())
     ok = True
     for var in ("over", "under"):

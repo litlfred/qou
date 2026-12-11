@@ -146,6 +146,16 @@ def:cell-term read literally takes O(T) = binding of the isolated sub-nucleus T,
 
 Inside ⁴He (4 pn, 1 pp, 1 nn, 2+2 triangles, 1 tetrahedron) the missing 11.0 MeV is **pairs −8.67, triangles +14.43, tetrahedron +5.25** (under: −8.67 / +14.25 / +5.21; total 10.80). So, read literally, the gap is not one tetrahedral cell: it is mostly rank three, plus a rank-four cell about half as large, offset by the trace binding the unbound pp and nn pairs. The trace's bond is blind to labels and to the pair's spin–isospin channel, while the data bind only the T = 0 pn pair; that difference is the whole pair-rank discrepancy. The 9.7 MeV tetrahedron of §5 is the same total redistributed by the uniform convention.
 
+### 8.3 Does the bond see pair spin? (card cmsg_01CLiYvjTLE97k3bqmy2GDQM51DWjxGd9QacS4jeepNppG, recommended option)
+
+`trace_bond_spin_channels.py`: restrict the H_6 two-row trace to the physical sector (both nucleons of type p21, spin ½; projector from each nucleon's full twist, which commutes with the nucleon words) and split by pair spin (j = 1 on λ = (4,2), j = 0 on (3,3)).
+
+- In the spin-½ sector one bond still reads **exactly one bond** in total, for bare, pn, np, pp and nn.
+- Bare (no nucleon words) the bond does split by pair spin: j = 1 reads 1.171 bonds (3.46 MeV), j = 0 reads 0.578 (1.71 MeV). So the bare cup–cap bond favours the deuteron's spin channel, but it still binds spin 0.
+- With the nucleon words the per-channel ratios are not positive at the real pin (j = 1 reads about −2 bonds; the j = 0 ratio is negative, −8 to −14), while the total stays exactly 1. That is the non-positive Markov state at real q₀ that the M1 thread met (Dec 5). A positive spin-resolved bond therefore does not exist at the pin, and the trace cannot make pp and nn unbound through pair spin.
+
+What remains open is a positive state on the nucleon sector. The M1 thread's unitary route needs |q| = 1, a master-parameter question that is Carl's to decide. Nothing is chosen or wired.
+
 ## 9. QA review (owner "make sure all compute is updated and complete … set up QA")
 
 `computations/cell_expansion/cell_expansion_qa.py` is the standing check, registered as compute-qa gates `cell-expansion` (warn, with self-test; step in `witness-staleness.yml`) and `cell-expansion-rerun` (advisory). It checks:
