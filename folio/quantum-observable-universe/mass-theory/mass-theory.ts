@@ -496,6 +496,8 @@ export default chapter({
         "phi-q-categorical-truncation",
         "qz-bicompletion",
         "q-pochhammer-partial-product",
+        "faddeev-kashaev-pentagon-quantum-plane",
+        "faddeev-kashaev-pentagon-quantum-plane-proof",
         "q-rogers-pentagon-archimedean",
         "q-rogers-pentagon-archimedean-proof",
         "pachner-pentagon-borromean",
