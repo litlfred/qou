@@ -2,14 +2,14 @@
 # qou-afvn
 $schema: bean/1.0.0
 title: 'master_atlas --render-markdown is stale: it reverts owner-ruled Annex A table text (aether, muon/tau rows)'
-status: todo
+status: in-progress
 type: bug
 priority: high
 tags:
     - stability
     - annex-a
 created_at: 2026-12-11T18:10:00Z
-updated_at: 2026-12-11T18:10:00Z
+updated_at: 2026-12-11T19:55:00Z
 parent: qou-5vkl
 ---
 
@@ -26,3 +26,5 @@ Found 2026-12-11 by thread 'Drain the strangulation milestones' (session_01VQDpP
 Fix: either port the hand edits back into `render_annex_a_tables` / `scrub_registry_markdown`, or retire the renderer to fsh-guts and let the tables read only `:val[...]` values (they already do for the numbers). This is the owner's call: put it on a card.
 
 Done when: `--render-markdown` on main produces no diff, or the flag is retired.
+
+Claimed 2026-12-11T19:55:00Z by thread 'Drain the strangulation milestones' (session_01VQDpPg2RGjqg4fd6gi7hFe), branch `claude/sleepy-sagan-34c977`, via a background sibling. Owner: 'do all. launch sibling'.
