@@ -56,3 +56,28 @@ Noted for the next preregistration:
 ## Next step (proposed, needs a new preregistration)
 
 **Stage 1′: a deformed cylindrical basis.** Use oscillator quanta `(n_z, n_⊥, Λ)` with `ω_z`, `ω_⊥` taken from the quadrupole part of `f_g` itself. These are derived from the shape, not fitted. This is the standard remedy for slow spherical-basis convergence at large deformation (as in Bengtsson & Ragnarsson 1985). In that basis the quadrupole is diagonal, and only `ρ²Y₄₀`, `l²` and `l·s` couple shells. The rule would be the same as here (two consecutive steps below 1 keV, cap fixed in advance), checked at the Strutinsky setting that stage 2 will use. Order 4 or 6 at width 1.2 is suggested by S3.
+
+---
+
+# Stage 1′: the bean's ΔN ≤ 2 hexadecapole (owner card *"Bean-literal ΔN≤2 Y40, same basis"*)
+
+- **Preregistration:** `PREREGISTRATION_dn2m_stage1prime_ladder_y40_convergence.md` (2424b829f), committed before the run. It discloses that the stage-1 diagnostic informed the operator choice.
+- **Witness:** `dn2m-stage1prime-ladder-y40-convergence.witness.json`. Run time 57 min. Eigenvalue bound 7.1 × 10⁻¹¹ ħω₀.
+
+## Verdict (preregistered): **passes**, `N* = 23`
+
+| Check | Result |
+|---|---|
+| S1b, shell minima at the 8 corners | rise at every shell, N = 0..32 |
+| S1c, ground level | drift over the last two shells < 10⁻⁵ keV |
+| S2 at order 6, width 1.2 | first violation through N = 22. **Full maximum over all 9,222 pairs: 0.971 keV at N = 23, 0.650 keV at N = 24.** |
+| C1's setting (order 2, width 1.0), report only | 5.86 keV at N = 23, 3.95 keV at N = 24. Not converged. |
+| S3 plateau at N* (order 6 through 1.2) | 9,222 / 9,222 |
+| `D` sensitivity, report only | `D = 0.020137`: 0.746 / 0.698 keV (N = 23 / 24). `D = 0.025560`: **3.19 / 2.42 keV**, so not converged at 23 at the upper end. |
+
+**Reading.**
+- With the bean's operator and the order-6 smoothing at width 1.2, the Strutinsky shell correction is converged to < 1 keV across the C1 grid and scope at `N_max = 23`.
+- The margin is thin at N = 23 (0.97 keV).
+- Convergence depends on the named choice `D`. At the upper end of the chamber interval it fails at N* by a factor of about 3.
+
+**Stage 2** (scoring against arm_4 on 1,051 `Q_α`, 2,548 B and 1,009 `Q_β⁻`) can now be preregistered on this spectrum: `κ = 1`, `P₂(ρ²Y₄₀)`, order 6 at width 1.2, `N_max = 24`. That is `N* + 1`, where both steps are below 1 keV. This choice is written down here, before any scoring.
