@@ -134,7 +134,7 @@ Premise (stated, not derived): the ground state takes a P1 routing with the most
 
 ### 8.1 Where the trace's label dependence starts (owner "continue")
 
-Card cmsg_01CLiYvjTLE97k3bqmy2GDQMNNNCfUn5cATJT4fqpbZx1r (recommended: dressed bonds with max-weight routing). Exact single-bond traces on two nucleons (`trace_single_bond_labels.py`; 90 words: orders bare, pn, np, pp, nn; all 9 port pairs; both mirror bits; arb at 200 bits) read **exactly one bond** in every case, |value − 1| ≤ 3e-57. So a single bond does not see labels, ports or the mirror bit, the "dressed bond" reading is identical to ν3, and max-weight routing changes nothing. The trace's label dependence starts at closed cycles: the triangle cells of §5 (³H +0.031/+0.081, ³He +0.056/+0.096 MeV), both positive and differing by ≤ 0.025 MeV between charge types. An octahedron's sub-leading label dependence is therefore carried by its cycle cells, of order tenths of an MeV, against the 125.6 MeV the charge rule assigns ²⁰⁸Pb's octahedra. Conclusion: the trace supplies no label rule at the MeV scale; the 2p2n-vs-quartet question has to be settled outside the trace (Wigner / qou-h1e0). The exact trace on the octahedron itself would need a canonical port and route rule and thousands of words at A = 6 (the dense engine takes 13 s per word at A = 4 and > 10 min at A = 5); not run.
+Card cmsg_01CLiYvjTLE97k3bqmy2GDQMNNNCfUn5cATJT4fqpbZx1r (recommended: dressed bonds with max-weight routing). Exact single-bond traces on two nucleons (`trace_single_bond_labels.py`; 90 words: orders bare, pn, np, pp, nn; all 9 port pairs; both mirror bits; arb at 200 bits) read **exactly one bond** in every case, |value − 1| ≤ 3e-57. So a single bond does not see labels, ports or the mirror bit, the "dressed bond" reading is identical to ν3, and max-weight routing changes nothing. This is the connected-sum property of PR 13472 (trees are additive): closing two nucleon boxes joined by one cup–cap gives a connected sum, and the normalised Markov trace is multiplicative under connected sum, so the bond's reading cannot depend on what is inside either box. The same argument covers any projector inside a box, which is why the spin-½ restriction of §8.3 also reads exactly 1. The trace's label dependence starts at closed cycles: the triangle cells of §5 (³H +0.031/+0.081, ³He +0.056/+0.096 MeV), both positive and differing by ≤ 0.025 MeV between charge types. An octahedron's sub-leading label dependence is therefore carried by its cycle cells, of order tenths of an MeV, against the 125.6 MeV the charge rule assigns ²⁰⁸Pb's octahedra. Conclusion: the trace supplies no label rule at the MeV scale; the 2p2n-vs-quartet question has to be settled outside the trace (Wigner / qou-h1e0). The exact trace on the octahedron itself would need a canonical port and route rule and thousands of words at A = 6 (the dense engine takes 13 s per word at A = 4 and > 10 min at A = 5); not run.
 
 ### 8.2 The missing ⁴He binding, rank by rank, read literally (owner "keep going")
 
@@ -165,6 +165,16 @@ What remains open is a positive state on the nucleon sector. The M1 thread's uni
 - With the nucleon words the physical-sector traces are **negative** (shares ≈ −2e-3 to −1e-2) and the channel ratios have the wrong signs (j = 1 ≈ −1.7 to −3.5, j = 0 ≈ +7 to +12), as at the real pin.
 
 So the failure of positivity comes from the nucleon words, not from q being real. The letters `I` = σ − h and `A` = σ − h/2 make x a non-positive element even in a unitary representation. A unitary pin would not give a spin-resolved bond either, and the spin route to unbinding pp and nn is closed inside the present nucleon words. Nothing was adopted.
+
+### 8.5 Fermi antisymmetry of identical nucleons (owner "keep working")
+
+The connected-sum argument fails only for an operator that straddles both boxes. The natural one is the exact block exchange S (three strands over three), which commutes with x for identical nucleons (pp, nn; checked to 1e-59). Its eigenvalues are real, nonzero and continuous in q, so each keeps the sign of its q → 1 limit; the Fermi sector is the negative part. `trace_bond_exchange_sectors.py` (probe; spectral projectors by mpmath at 50 digits) reads, inside the spin-½ sector:
+
+- pp: antisymmetric 0.851 bonds (2.51 MeV), symmetric 0.870; nn: 0.845 / 0.878; recombined exactly 1.
+- bare: 1.169 / 0.908. (pn is listed only for reference: S does not commute with x there.)
+- The antisymmetric sector's trace is **negative** for pp and nn (−0.030), so it is not a positive state.
+
+So Fermi antisymmetry lowers the pp and nn bond by about 15 %, not to zero. Unbinding pp and nn, and the +14.4 MeV of rank-three cells in ⁴He, are not reached by spin or exchange symmetry inside the present nucleon words. Nothing adopted.
 
 ## 9. QA review (owner "make sure all compute is updated and complete … set up QA")
 
