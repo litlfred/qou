@@ -81,6 +81,7 @@ export default chapter({
         "deuteron-fusion-frame",
         "deuteron-fusion-frame-proof",
         "frakD-energy-decomposition",
+        "frakD-energy-decomposition-proof",
         "transfer-matrix-operator",
         "wedderburn-mass-formula",
         "motivic-mass-measure",
