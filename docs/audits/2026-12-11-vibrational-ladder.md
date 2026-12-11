@@ -148,3 +148,9 @@ Each pair's marginal share of the quadratic S-polynomial reductions, signed + fo
 - Leading branch: signed W(s = 0, 1, 2) = 5, 0, 1. All branches: 28, 4, 13.
 - T0 FAIL for both: the corpus ordering s = 1 is the MINIMUM of the signed weight, i.e. an energy maximum (a barrier, not a well). The repulsive crossings take their largest share exactly at s = 1 (p1p2 + e1e2 = 4 of 4 leading reductions vs 2 at s = 0).
 - Reading: counting reductions, signed or not, does not give a bound minimum at the corpus H2 ordering. Strand-order separation (three points) is too coarse to carry a curve.
+
+## Addendum Q: R25, depth n as the q^k tower resonance level (preregistered, Carl 21:09Z idea; heavily contaminated)
+Reading: the vibrational mode sits n q-steps below the electronic resonance, q0^n = (mu/m_e)^(1/2) (mode rate q0) or q0^(2n) = (mu/m_e)^(1/2) (level rate q0^2); twist ladder x = 1/(n+2).
+- (a) mode rate: H2 n = 32.69, x +4.6 % PASS; D2 +32.6 %, HD +15.3 % FAIL; isotope ratio (n+2) D2/H2 = 1.096 vs BO 1.414 FAIL.
+- (b) level rate: all FAIL (+98 to +152 %).
+- Reading: counting q-steps gives a depth that grows like ln(mu), but Born-Oppenheimer needs n + 2 proportional to mu^(1/2). The H2 match of (a) is a coincidence of one mass. A tower reading can only work if the number of steps itself scales as mu^(1/2), not the product of step rates.
