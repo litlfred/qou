@@ -40,7 +40,7 @@ Borromean (Brunnian) picture does not describe this closure.
 
 ## Argument
 
-The argument below is complete except for its inputs: Steps 1–2 are not formalised, and the two topological facts it uses are cited to sources whose exact locators have not been checked (bean qou-72du).
+The argument below is complete except for its inputs: the chain form, the component count and the bridge-number bound are argued but not formalised, and the two topological facts it uses are cited to sources whose exact locators have not been checked (bean qou-72du).
 
 *Chain form.* Each nucleon block uses generator $3k$ seven times and generator
 $3k+1$ four times, in that order, and the interface to the next block is the

@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/def-atomic-braid",
     "papers/quantum-observable-universe/blocks/def-canonical-braid-interface-composition",
     "papers/quantum-observable-universe/blocks/prop-closed-braid-connected-sum",
-    "papers/quantum-observable-universe/blocks/prop-milnor-total-curvature-bridge"
+    "papers/quantum-observable-universe/blocks/prop-milnor-total-curvature-bridge",
+    "papers/quantum-observable-universe/blocks/prop-torus-knot-seifert-alexander"
   ],
   "cites": [
     "references/birman1974",

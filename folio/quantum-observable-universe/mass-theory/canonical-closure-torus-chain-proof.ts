@@ -9,6 +9,7 @@ export default proof({
     "def:canonical-braid-interface-composition",
     "prop:closed-braid-connected-sum",
     "prop:milnor-total-curvature-bridge",
+    "prop:torus-knot-seifert-alexander",
   ],
   cites: ["birman1974", "milnor1950"],
 });
